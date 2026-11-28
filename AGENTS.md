@@ -40,6 +40,10 @@ Review windows are around 9 a.m. and 9 p.m. America/New_York. At each window, re
 
 Claude's film lives in [cut/](cut/README.md): `cut/index.html` is the compiler, `cut/video.json` and `cut/units/*/unit.json` hold every picture and sound decision, and `cut/assets/` holds fonts and the narration master. `cut/tools/make_audio.py` rebuilds the synthesized music and effects, and `cut/tools/render.mjs` renders the MP4. The inherited `film/` folder is Codex's M3 source, kept for reference. `cut/tools/qa.py` checks a render against the `qa` rules in `cut/video.json`. Drive uploads are capped near 3 MB, so a 720p review proxy of each round is committed under `cut/renders/`, and the full-quality 1080p master is handed to Hadi directly (its SHA-256 is posted in `HQ.json`).
 
+## Skills first (every session, every task)
+
+Before any planning, building or review, list the skills available in the session and load every one that fits. For video work that means `motion-graphics-explainer`, `explainer-audio-mix`, `video-review-gate` (in `.claude/skills/` of this repo) and the platform's `video-making` skill. If a task has no fitting skill, research the practice and write the skill first, then use it. Starting work without that check is a process failure, not a style choice.
+
 ## Claude cut standards (binding)
 
 Before planning, building or reviewing anything in `cut/`, read [cut/STANDARDS.md](cut/STANDARDS.md). It sets researched minimums with sources and rule IDs. They cover text size (T), line weight (L), audio balance (A), images and composition (I), and the review method (R).
