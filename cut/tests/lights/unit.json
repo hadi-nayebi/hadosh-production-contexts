@@ -1,0 +1,134 @@
+{
+ "id": "lights-test",
+ "title": "E5 test: window lights on the mid skyline",
+ "duration": 4.0,
+ "copy": "copy.json",
+ "assets": {
+  "mid": {
+   "src": "../../units/01-scale/assets/img/U1-skyline-mid.png",
+   "kind": "image"
+  },
+  "sky": {
+   "src": "../../units/01-scale/assets/img/U1-sky-dusk.png",
+   "kind": "image"
+  },
+  "win": {
+   "src": "U1-skyline-mid.windows.json",
+   "kind": "data"
+  }
+ },
+ "cues": {},
+ "camera": {
+  "x": [
+   [
+    0,
+    500
+   ]
+  ],
+  "y": [
+   [
+    0,
+    281.25
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "audio": [],
+ "scenes": [
+  {
+   "id": "s",
+   "time": [
+    0,
+    4.0
+   ],
+   "nodes": [
+    {
+     "id": "sky",
+     "type": "image",
+     "asset": "sky",
+     "space": "world",
+     "at": [
+      -60,
+      -40
+     ],
+     "size": [
+      1120,
+      630
+     ],
+     "time": [
+      0,
+      4.0
+     ]
+    },
+    {
+     "id": "mid",
+     "type": "image",
+     "asset": "mid",
+     "space": "world",
+     "at": [
+      -500,
+      140
+     ],
+     "size": [
+      2000,
+      555.6
+     ],
+     "time": [
+      0,
+      4.0
+     ]
+    },
+    {
+     "id": "lights",
+     "type": "lights",
+     "space": "world",
+     "time": [
+      0,
+      4.0
+     ],
+     "at": [
+      -500,
+      140
+     ],
+     "size": [
+      2000,
+      555.6
+     ],
+     "rectsAsset": "win",
+     "color": "windowWarm",
+     "blend": "color-dodge",
+     "glow": 0,
+     "ignite": {
+      "time": [
+       0.3,
+       3.0
+      ],
+      "order": "wave",
+      "from": [
+       0,
+       600
+      ],
+      "ramp": 0.3,
+      "jitter": 0.25
+     },
+     "flicker": {
+      "amount": 0.06,
+      "hz": [
+       0.2,
+       0.6
+      ]
+     },
+     "level": [
+      0.55,
+      0.8
+     ]
+    }
+   ]
+  }
+ ]
+}

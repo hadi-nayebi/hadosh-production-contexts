@@ -148,7 +148,7 @@ hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 't
 AG = lambda cid, hi, g: clip(radio_u, cid, 'agents', gain_dB=g, fadeIn=0.03, fadeOut=0.06, filter={'type': 'bandpass', 'lo': 300, 'hi': hi})
 SFX = lambda i, at, g=0: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
 # A3 and A4 recede with the pull-back: -2 dB / 3.6 kHz, then -5 dB / 3.0 kHz (inverse-square law, PLAN 1.4-1.5)
-radio_audio = [AG('A1', 3400, 0), AG('A2', 3400, 0), AG('A3', 3600, -2), AG('A4', 3000, -5)]
+radio_audio = [AG('A1', 3400, 3), AG('A2', 3400, 3), AG('A3', 3600, 1), AG('A4', 3000, -2)]   # radio sits ~4 dB under the narrator, then recedes 2 and 5 dB
 radio_audio += [SFX('sfx-radio-click', 0.25), SFX('sfx-radio-static', 0.30, -6),
                 SFX('sfx-tuning-sweep', radio_u.t(A1e + 0.02)), SFX('sfx-tuning-sweep', radio_u.t(A2e + 0.02)), SFX('sfx-tuning-sweep', radio_u.t(A3e + 0.02)),
                 SFX('sfx-tuning-final', radio_u.t(A4e + 0.02))]

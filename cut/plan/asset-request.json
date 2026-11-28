@@ -8,91 +8,528 @@
     "U4": "Morning. Clear daylight from tall windows at camera left, soft dust in the light shafts, a pale blue-grey classroom."
   },
   "images": [
-    {"id": "U1-room", "type": "plate", "size": "3840x2160", "alpha": "window glass area transparent", "prompt": "Interior of a dark, quiet room at dusk, seen from inside. A large single window right of centre with a deep wooden sill at its bottom edge. The room wall is dark plaster in shadow. Window glass area left fully transparent so the sky plate shows through. Camera at sill height, looking straight at the window."},
-    {"id": "U1-window-frame", "type": "cutout", "size": "3840x2160", "alpha": "yes", "prompt": "The same window's wooden frame and mullions only (no glass, no wall), as a foreground layer, slightly out of focus, rim-lit by dusk light from outside."},
-    {"id": "U1-radio", "type": "cutout", "size": "2048 long side", "alpha": "yes", "prompt": "A 1950s tabletop valve radio in walnut wood with a cloth speaker grille on the left and a long horizontal tuning dial window on the right with station markings as tiny unreadable ticks, front three-quarter view from slightly above, rim-lit from the right by window light, sitting on nothing (cut-out). Dial window dark (lamp off)."},
-    {"id": "U1-radio-dial-glow", "type": "cutout", "size": "same frame as U1-radio", "alpha": "yes", "prompt": "Only the radio's dial window lit from inside with a warm amber lamp glow, aligned pixel-for-pixel with U1-radio, everything else transparent."},
-    {"id": "U1-radio-needle", "type": "cutout", "size": "same frame as U1-radio", "alpha": "yes", "prompt": "Only the thin red-orange tuning needle of the same radio dial, vertical, at the far left of the dial window, aligned with U1-radio, everything else transparent."},
-    {"id": "U1-sky-dusk", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "Open dusk sky over a city horizon line at the bottom tenth: warm amber band at the horizon fading to teal and deep blue at the top, a few long thin clouds lit pink-gold from below. No buildings (they come in separate layers)."},
-    {"id": "U1-skyline-far", "type": "cutout", "size": "5760x1200", "alpha": "yes (sky transparent)", "prompt": "A distant city skyline silhouette at dusk, hazy blue-grey with atmospheric perspective, a few lit windows as tiny points, wide panoramic strip, sky transparent."},
-    {"id": "U1-skyline-mid", "type": "cutout", "size": "5760x1600", "alpha": "yes (sky transparent)", "prompt": "Nearer mid-rise city rooftops at dusk: water towers, chimneys, a church spire, antennas, darker than the far skyline, some warm lit windows, wide strip, sky transparent."},
-    {"id": "U1-clouds", "type": "cutout", "size": "5760x2000", "alpha": "yes", "prompt": "Thin wispy dusk clouds only, lit from below in pink-gold, on transparent background, for a slow-drifting layer."},
-    {"id": "U1-starling-sheet", "type": "sprite", "size": "8 frames of 128x128 in one 1024x128 strip", "alpha": "yes", "prompt": "Sprite strip of a single European starling silhouette in flight, side-on, dark near-black, 8 evenly spaced wing poses forming one complete wing-beat cycle (up, mid, down, mid). Clean edges, no background."},
-
-    {"id": "U2-street-night", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "A city street at night from the pavement, looking up a little at a row of 6-8 storey mixed-use buildings. Sodium street lamps, wet asphalt reflections, parked cars, overhead power lines crossing the top of frame."},
-    {"id": "U2-facade-A", "type": "cutout", "size": "5760x3240", "alpha": "sky transparent", "prompt": "Front face of a single 8-storey brick apartment and office building at night, straight-on, about 12 windows per floor, all windows dark (unlit) with curtains/blinds visible, sky transparent. Claude lights the windows."},
-    {"id": "U2-skyline-night", "type": "cutout", "size": "5760x1600", "alpha": "sky transparent", "prompt": "Distant night skyline behind the street: towers with scattered lit windows, aircraft warning lights, sky transparent."},
-    {"id": "U2-window-search", "type": "plate", "size": "3840x2160", "alpha": "no", "prompt": "Inside a lit apartment window at night, over-the-shoulder view of a person (back of head and shoulder only) at a kitchen table with an open laptop; the laptop screen is a plain flat mid-grey rectangle facing camera (Claude replaces it)."},
-    {"id": "U2-window-voice", "type": "plate", "size": "3840x2160", "alpha": "no", "prompt": "Inside a lit window at night, a person in side silhouette holding a phone near their mouth, speaking; the phone screen is a plain flat mid-grey rectangle facing camera."},
-    {"id": "U2-window-document", "type": "plate", "size": "3840x2160", "alpha": "no", "prompt": "Inside a lit office window at night, a person seen from behind at a desk with a thick printed report (about 60 pages, bound) on the desk in front of them, desk lamp on."},
-    {"id": "U2-window-shelter", "type": "plate", "size": "3840x2160", "alpha": "no", "prompt": "A community shelter entrance at night: a glass door with a plain white A3 notice board on the wall beside it, notice board blank (Claude writes the text), warm light inside."},
-    {"id": "U2-power-lines", "type": "cutout", "size": "5760x1200", "alpha": "yes", "prompt": "Overhead electric power lines on a wooden utility pole with insulators and a transformer, seen from street level against the night, as a foreground strip, sky transparent."},
-    {"id": "U2-data-cable", "type": "cutout", "size": "5760x800", "alpha": "yes", "prompt": "A thick black telecom/fibre cable bundle on messenger wire running between buildings at night, with a junction box, as a horizontal strip, background transparent."},
-    {"id": "U2-load-bulb", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A clear incandescent light bulb in a simple pendant socket, lit with a warm glowing filament."},
-    {"id": "U2-load-motor", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A small industrial electric motor (cast iron, cooling fins, shaft and pulley), three-quarter view."},
-    {"id": "U2-load-heater", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A vintage electric bar heater with its elements glowing orange."},
-    {"id": "U2-load-radio", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A small transistor radio, front view, dial lit."},
-    {"id": "U2-city-aerial-night", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "Aerial view straight down on a dense city at night from about 2 km: street grid traced in amber lights, rivers dark."},
-    {"id": "U2-region-night", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "Satellite-style night view of a region about 300 km across: several city light clusters connected by highways of light, coastline dark."},
-    {"id": "U2-earth-night", "type": "cutout", "size": "4096x4096", "alpha": "yes (space transparent)", "prompt": "Planet Earth at night from space, full disc, city lights on continents in warm amber, thin blue atmosphere rim, space transparent."},
-    {"id": "U2-industrial", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "An old industrial waterfront district at night: brick factory halls with tall chimneys, a rail yard with tracks, a river in the foreground reflecting lights. Space in the foreground and midground for four large machines to be placed."},
-    {"id": "U2-steam-engine", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A 19th-century stationary steam engine with a large flywheel and piston, brass and iron, lit warmly, three-quarter view."},
-    {"id": "U2-loom", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A 19th-century power loom with fabric being woven, iron frame, three-quarter view."},
-    {"id": "U2-locomotive", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A 19th-century steam locomotive, side three-quarter view, with steam from the chimney, headlamp lit."},
-    {"id": "U2-printing-press", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A 19th-century rotary printing press with paper running through its rollers, three-quarter view."},
-    {"id": "U2-towers", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "Modern glass office towers across a river at night, many lit floors; four large windows in the lower-middle area are clearly visible and plain-lit (Claude composites people into them)."},
-    {"id": "U2-cog-doctor", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A doctor seen from behind/side studying a chest X-ray on a lightbox, no identifiable face."},
-    {"id": "U2-cog-scientist", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A scientist seen from behind writing equations on a whiteboard (equations as abstract unreadable marks)."},
-    {"id": "U2-cog-translator", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A translator at a desk between two open books in different scripts, seen from the side, no identifiable face."},
-    {"id": "U2-cog-engineer", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "An engineer leaning over a large technical drawing on a drafting table, seen from behind."},
-    {"id": "U2-library-window", "type": "plate", "size": "3840x2160", "alpha": "no", "prompt": "Exterior of an old stone library building at night, one tall arched window warmly lit with bookshelves faintly visible inside, centred."},
-
-    {"id": "U3-reading-room", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "A library reading room at night, three-quarter elevated view from the doorway: tall wooden bookshelves receding, a single long wooden desk in the midground lit only by a green banker's lamp, deep shadows, an arched window at the back right."},
-    {"id": "U3-desk", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "Close elevated view (about 60 degrees down) of the same dark oak desk surface under the green banker's lamp, a warm pool of light in the centre falling off to shadow, empty surface (objects are separate cut-outs), lamp base at top right edge."},
-    {"id": "U3-lamp", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A green glass banker's lamp with a brass base, switched on, seen from about 60 degrees above, matching the desk view."},
-    {"id": "U3-lamp-cone", "type": "cutout", "size": "3840x2160", "alpha": "yes", "prompt": "Only the soft warm light cone and floating dust from the banker's lamp, for an additive light layer, background transparent."},
-    {"id": "U3-paper-folded", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A printed academic paper (about 10 stapled A4 pages) folded in half lengthwise, lying on a desk, seen from 60 degrees above, lamp-lit from the top right; page text is fine grey texture, not readable."},
-    {"id": "U3-paper-half", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "The same paper half unfolded, same angle and light."},
-    {"id": "U3-paper-open", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "The same paper fully open, flat, first page up, with an empty band at the top where a title would be (Claude sets the title), body as unreadable text texture."},
-    {"id": "U3-dictionary-closed", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "A thick old leather-bound dictionary, closed, same 60-degree view and lamp light."},
-    {"id": "U3-dictionary-open", "type": "cutout", "size": "2048", "alpha": "yes", "prompt": "The same dictionary lying open in the middle, dense two-column entries as unreadable texture."},
-    {"id": "U3-cup", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A white porcelain tea cup on a saucer, same view and light."},
-    {"id": "U3-pencil", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A yellow wooden pencil, same view and light."},
-    {"id": "U3-tile", "type": "cutout", "size": "1024x512", "alpha": "yes", "prompt": "A blank rectangular light-wood letter tile (like a large Scrabble tile, 2:1 wide), bevelled edges, soft contact shadow, same view and lamp light, no letters."},
-    {"id": "U3-tile-glow", "type": "cutout", "size": "1024x512", "alpha": "yes", "prompt": "The same blank tile but glowing softly amber from within, no letters."},
-    {"id": "U3-stamp", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A wooden-handled rubber office stamp, side three-quarter view, red ink on the rubber face."},
-    {"id": "U3-ink-mark", "type": "cutout", "size": "1024x512", "alpha": "yes", "prompt": "An empty rectangular rubber-stamp border impression in red ink with uneven ink texture, no text inside."},
-    {"id": "U3-blocks", "type": "cutout", "size": "1024 each, 3 files U3-block-1..3", "alpha": "yes", "prompt": "Three plain light-wood building blocks of the same width (one slightly taller), blank faces, same view and light, each as its own file."},
-    {"id": "U3-room-mezzanine", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "The same reading room seen from a high mezzanine looking down: the lamp-lit desk small at the centre, shelves all around."},
-    {"id": "U3-room-ceiling", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "The same reading room seen from directly under the ceiling looking straight down: rows and rings of shelves filling the frame, the tiny lamp-lit desk at the centre."},
-
-    {"id": "U4-classroom", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "A classroom in the morning from the back of the room: rows of empty wooden desks, tall windows along the left wall with sunlight shafts and dust, a large blackboard on the front wall (board area plain dark slate, no writing)."},
-    {"id": "U4-desks-foreground", "type": "cutout", "size": "5760x1400", "alpha": "yes", "prompt": "The back row of wooden school desks and chairs as a foreground layer, slightly out of focus, same light, background transparent."},
-    {"id": "U4-board", "type": "plate", "size": "5760x3240", "alpha": "no", "prompt": "Straight-on view of the same blackboard filling the frame: dark green-black slate with faint ghosting of old erased chalk, a wooden frame, and a wooden chalk rail along the bottom holding two chalk sticks and a felt eraser. Morning light from the left."},
-    {"id": "U4-chalk", "type": "cutout", "size": "512", "alpha": "yes", "prompt": "A single white chalk stick, slightly worn at one end, three-quarter view."},
-    {"id": "U4-eraser", "type": "cutout", "size": "1024", "alpha": "yes", "prompt": "A felt blackboard eraser with a wooden back, seen face-on as if pressed to the board, a little chalk dust on the felt."}
+    {
+      "id": "U1-room",
+      "type": "plate",
+      "size": "3840x2160",
+      "alpha": "window glass area transparent",
+      "prompt": "Interior of a dark, quiet room at dusk, seen from inside. A large single window right of centre with a deep wooden sill at its bottom edge. The room wall is dark plaster in shadow. Window glass area left fully transparent so the sky plate shows through. Camera at sill height, looking straight at the window."
+    },
+    {
+      "id": "U1-window-frame",
+      "type": "cutout",
+      "size": "3840x2160",
+      "alpha": "yes",
+      "prompt": "The same window's wooden frame and mullions only (no glass, no wall), as a foreground layer, slightly out of focus, rim-lit by dusk light from outside."
+    },
+    {
+      "id": "U1-radio",
+      "type": "cutout",
+      "size": "2048 long side",
+      "alpha": "yes",
+      "prompt": "A 1950s tabletop valve radio in walnut wood with a cloth speaker grille on the left and a long horizontal tuning dial window on the right with station markings as tiny unreadable ticks, front three-quarter view from slightly above, rim-lit from the right by window light, sitting on nothing (cut-out). Dial window dark (lamp off)."
+    },
+    {
+      "id": "U1-radio-dial-glow",
+      "type": "cutout",
+      "size": "same frame as U1-radio",
+      "alpha": "yes",
+      "prompt": "Only the radio's dial window lit from inside with a warm amber lamp glow, aligned pixel-for-pixel with U1-radio, everything else transparent."
+    },
+    {
+      "id": "U1-radio-needle",
+      "type": "cutout",
+      "size": "same frame as U1-radio",
+      "alpha": "yes",
+      "prompt": "Only the thin red-orange tuning needle of the same radio dial, vertical, at the far left of the dial window, aligned with U1-radio, everything else transparent."
+    },
+    {
+      "id": "U1-sky-dusk",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Open dusk sky over a city horizon line at the bottom tenth: warm amber band at the horizon fading to teal and deep blue at the top, a few long thin clouds lit pink-gold from below. No buildings (they come in separate layers)."
+    },
+    {
+      "id": "U1-skyline-far",
+      "type": "cutout",
+      "size": "5760x1200",
+      "alpha": "yes (sky transparent)",
+      "prompt": "A distant city skyline silhouette at dusk, hazy blue-grey with atmospheric perspective, a few lit windows as tiny points, wide panoramic strip, sky transparent."
+    },
+    {
+      "id": "U1-skyline-mid",
+      "type": "cutout",
+      "size": "5760x1600",
+      "alpha": "yes (sky transparent)",
+      "prompt": "Nearer mid-rise city rooftops at dusk: water towers, chimneys, a church spire, antennas, darker than the far skyline, some warm lit windows, wide strip, sky transparent."
+    },
+    {
+      "id": "U1-clouds",
+      "type": "cutout",
+      "size": "5760x2000",
+      "alpha": "yes",
+      "prompt": "Thin wispy dusk clouds only, lit from below in pink-gold, on transparent background, for a slow-drifting layer."
+    },
+    {
+      "id": "U1-starling-sheet",
+      "type": "sprite",
+      "size": "8 frames of 128x128 in one 1024x128 strip",
+      "alpha": "yes",
+      "prompt": "Sprite strip of a single European starling silhouette in flight, side-on, dark near-black, 8 evenly spaced wing poses forming one complete wing-beat cycle (up, mid, down, mid). Clean edges, no background."
+    },
+    {
+      "id": "U2-street-night",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "A city street at night from the pavement, looking up a little at a row of 6-8 storey mixed-use buildings. Sodium street lamps, wet asphalt reflections, parked cars, overhead power lines crossing the top of frame."
+    },
+    {
+      "id": "U2-facade-A",
+      "type": "cutout",
+      "size": "5760x3240",
+      "alpha": "sky transparent",
+      "prompt": "Front face of a single 8-storey brick apartment and office building at night, straight-on, about 12 windows per floor, all windows dark (unlit) with curtains/blinds visible, sky transparent. Claude lights the windows."
+    },
+    {
+      "id": "U2-facade-A-lit",
+      "type": "cutout",
+      "size": "5760x3240",
+      "alpha": "sky transparent",
+      "prompt": "The exact same image as U2-facade-A (same building, framing, every pixel registered), but with every window lit from inside in warm white-amber, with varied interiors (lamps, curtains half drawn, silhouettes) and a few windows a little dimmer. Nothing else changes, so the two images can be blended window by window."
+    },
+    {
+      "id": "U2-skyline-night",
+      "type": "cutout",
+      "size": "5760x1600",
+      "alpha": "sky transparent",
+      "prompt": "Distant night skyline behind the street: towers with scattered lit windows, aircraft warning lights, sky transparent."
+    },
+    {
+      "id": "U2-window-search",
+      "type": "plate",
+      "size": "3840x2160",
+      "alpha": "no",
+      "prompt": "Inside a lit apartment window at night, over-the-shoulder view of a person (back of head and shoulder only) at a kitchen table with an open laptop; the laptop screen is a plain flat mid-grey rectangle facing camera (Claude replaces it)."
+    },
+    {
+      "id": "U2-window-voice",
+      "type": "plate",
+      "size": "3840x2160",
+      "alpha": "no",
+      "prompt": "Inside a lit window at night, a person in side silhouette holding a phone near their mouth, speaking; the phone screen is a plain flat mid-grey rectangle facing camera."
+    },
+    {
+      "id": "U2-window-document",
+      "type": "plate",
+      "size": "3840x2160",
+      "alpha": "no",
+      "prompt": "Inside a lit office window at night, a person seen from behind at a desk with a thick printed report (about 60 pages, bound) on the desk in front of them, desk lamp on."
+    },
+    {
+      "id": "U2-window-shelter",
+      "type": "plate",
+      "size": "3840x2160",
+      "alpha": "no",
+      "prompt": "A community shelter entrance at night: a glass door with a plain white A3 notice board on the wall beside it, notice board blank (Claude writes the text), warm light inside."
+    },
+    {
+      "id": "U2-power-lines",
+      "type": "cutout",
+      "size": "5760x1200",
+      "alpha": "yes",
+      "prompt": "Overhead electric power lines on a wooden utility pole with insulators and a transformer, seen from street level against the night, as a foreground strip, sky transparent."
+    },
+    {
+      "id": "U2-data-cable",
+      "type": "cutout",
+      "size": "5760x800",
+      "alpha": "yes",
+      "prompt": "A thick black telecom/fibre cable bundle on messenger wire running between buildings at night, with a junction box, as a horizontal strip, background transparent."
+    },
+    {
+      "id": "U2-load-bulb",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A clear incandescent light bulb in a simple pendant socket, lit with a warm glowing filament."
+    },
+    {
+      "id": "U2-load-motor",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A small industrial electric motor (cast iron, cooling fins, shaft and pulley), three-quarter view."
+    },
+    {
+      "id": "U2-load-heater",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A vintage electric bar heater with its elements glowing orange."
+    },
+    {
+      "id": "U2-load-radio",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A small transistor radio, front view, dial lit."
+    },
+    {
+      "id": "U2-city-aerial-night",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Aerial view straight down on a dense city at night from about 2 km: street grid traced in amber lights, rivers dark."
+    },
+    {
+      "id": "U2-region-night",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Satellite-style night view of a region about 300 km across: several city light clusters connected by highways of light, coastline dark."
+    },
+    {
+      "id": "U2-earth-night",
+      "type": "cutout",
+      "size": "4096x4096",
+      "alpha": "yes (space transparent)",
+      "prompt": "Planet Earth at night from space, full disc, city lights on continents in warm amber, thin blue atmosphere rim, space transparent."
+    },
+    {
+      "id": "U2-industrial",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "An old industrial waterfront district at night: brick factory halls with tall chimneys, a rail yard with tracks, a river in the foreground reflecting lights. Space in the foreground and midground for four large machines to be placed."
+    },
+    {
+      "id": "U2-steam-engine",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A 19th-century stationary steam engine with a large flywheel and piston, brass and iron, lit warmly, three-quarter view."
+    },
+    {
+      "id": "U2-loom",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A 19th-century power loom with fabric being woven, iron frame, three-quarter view."
+    },
+    {
+      "id": "U2-locomotive",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A 19th-century steam locomotive, side three-quarter view, with steam from the chimney, headlamp lit."
+    },
+    {
+      "id": "U2-printing-press",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A 19th-century rotary printing press with paper running through its rollers, three-quarter view."
+    },
+    {
+      "id": "U2-towers",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Modern glass office towers across a river at night, many lit floors; four large windows in the lower-middle area are clearly visible and plain-lit (Claude composites people into them)."
+    },
+    {
+      "id": "U2-cog-doctor",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A doctor seen from behind/side studying a chest X-ray on a lightbox, no identifiable face."
+    },
+    {
+      "id": "U2-cog-scientist",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A scientist seen from behind writing equations on a whiteboard (equations as abstract unreadable marks)."
+    },
+    {
+      "id": "U2-cog-translator",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A translator at a desk between two open books in different scripts, seen from the side, no identifiable face."
+    },
+    {
+      "id": "U2-cog-engineer",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "An engineer leaning over a large technical drawing on a drafting table, seen from behind."
+    },
+    {
+      "id": "U2-library-window",
+      "type": "plate",
+      "size": "3840x2160",
+      "alpha": "no",
+      "prompt": "Exterior of an old stone library building at night, one tall arched window warmly lit with bookshelves faintly visible inside, centred."
+    },
+    {
+      "id": "U3-reading-room",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "A library reading room at night, three-quarter elevated view from the doorway: tall wooden bookshelves receding, a single long wooden desk in the midground lit only by a green banker's lamp, deep shadows, an arched window at the back right."
+    },
+    {
+      "id": "U3-desk",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Close elevated view (about 60 degrees down) of the same dark oak desk surface under the green banker's lamp, a warm pool of light in the centre falling off to shadow, empty surface (objects are separate cut-outs), lamp base at top right edge."
+    },
+    {
+      "id": "U3-lamp",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A green glass banker's lamp with a brass base, switched on, seen from about 60 degrees above, matching the desk view."
+    },
+    {
+      "id": "U3-lamp-cone",
+      "type": "cutout",
+      "size": "3840x2160",
+      "alpha": "yes",
+      "prompt": "Only the soft warm light cone and floating dust from the banker's lamp, for an additive light layer, background transparent."
+    },
+    {
+      "id": "U3-paper-folded",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A printed academic paper (about 10 stapled A4 pages) folded in half lengthwise, lying on a desk, seen from 60 degrees above, lamp-lit from the top right; page text is fine grey texture, not readable."
+    },
+    {
+      "id": "U3-paper-half",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "The same paper half unfolded, same angle and light."
+    },
+    {
+      "id": "U3-paper-open",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "The same paper fully open, flat, first page up, with an empty band at the top where a title would be (Claude sets the title), body as unreadable text texture."
+    },
+    {
+      "id": "U3-dictionary-closed",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "A thick old leather-bound dictionary, closed, same 60-degree view and lamp light."
+    },
+    {
+      "id": "U3-dictionary-open",
+      "type": "cutout",
+      "size": "2048",
+      "alpha": "yes",
+      "prompt": "The same dictionary lying open in the middle, dense two-column entries as unreadable texture."
+    },
+    {
+      "id": "U3-cup",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A white porcelain tea cup on a saucer, same view and light."
+    },
+    {
+      "id": "U3-pencil",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A yellow wooden pencil, same view and light."
+    },
+    {
+      "id": "U3-tile",
+      "type": "cutout",
+      "size": "1024x512",
+      "alpha": "yes",
+      "prompt": "A blank rectangular light-wood letter tile (like a large Scrabble tile, 2:1 wide), bevelled edges, soft contact shadow, same view and lamp light, no letters."
+    },
+    {
+      "id": "U3-tile-glow",
+      "type": "cutout",
+      "size": "1024x512",
+      "alpha": "yes",
+      "prompt": "The same blank tile but glowing softly amber from within, no letters."
+    },
+    {
+      "id": "U3-stamp",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A wooden-handled rubber office stamp, side three-quarter view, red ink on the rubber face."
+    },
+    {
+      "id": "U3-ink-mark",
+      "type": "cutout",
+      "size": "1024x512",
+      "alpha": "yes",
+      "prompt": "An empty rectangular rubber-stamp border impression in red ink with uneven ink texture, no text inside."
+    },
+    {
+      "id": "U3-blocks",
+      "type": "cutout",
+      "size": "1024 each, 3 files U3-block-1..3",
+      "alpha": "yes",
+      "prompt": "Three plain light-wood building blocks of the same width (one slightly taller), blank faces, same view and light, each as its own file."
+    },
+    {
+      "id": "U3-room-mezzanine",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "The same reading room seen from a high mezzanine looking down: the lamp-lit desk small at the centre, shelves all around."
+    },
+    {
+      "id": "U3-room-ceiling",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "The same reading room seen from directly under the ceiling looking straight down: rows and rings of shelves filling the frame, the tiny lamp-lit desk at the centre."
+    },
+    {
+      "id": "U4-classroom",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "A classroom in the morning from the back of the room: rows of empty wooden desks, tall windows along the left wall with sunlight shafts and dust, a large blackboard on the front wall (board area plain dark slate, no writing)."
+    },
+    {
+      "id": "U4-desks-foreground",
+      "type": "cutout",
+      "size": "5760x1400",
+      "alpha": "yes",
+      "prompt": "The back row of wooden school desks and chairs as a foreground layer, slightly out of focus, same light, background transparent."
+    },
+    {
+      "id": "U4-board",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Straight-on view of the same blackboard filling the frame: dark green-black slate with faint ghosting of old erased chalk, a wooden frame, and a wooden chalk rail along the bottom holding two chalk sticks and a felt eraser. Morning light from the left."
+    },
+    {
+      "id": "U4-chalk",
+      "type": "cutout",
+      "size": "512",
+      "alpha": "yes",
+      "prompt": "A single white chalk stick, slightly worn at one end, three-quarter view."
+    },
+    {
+      "id": "U4-eraser",
+      "type": "cutout",
+      "size": "1024",
+      "alpha": "yes",
+      "prompt": "A felt blackboard eraser with a wooden back, seen face-on as if pressed to the board, a little chalk dust on the felt."
+    }
   ],
   "fonts": [
-    {"id": "hand-chalk", "request": "An OFL-licensed handwriting font file (for example Caveat or Kalam, regular and bold), with its OFL licence text, for chalk lettering drawn along its strokes."}
+    {
+      "id": "hand-chalk",
+      "request": "An OFL-licensed handwriting font file (for example Caveat or Kalam, regular and bold), with its OFL licence text, for chalk lettering drawn along its strokes."
+    }
   ],
   "audio": [
-    {"id": "music-r3", "type": "music", "length": "about 150 s", "request": "One instrumental track, no vocals, licensed or generated with attribution. Calm and cinematic: piano or soft keys, warm pad, light pulse. Sections at film times: 9.8 s swell into L01; 44 s gentle pulse for Unit 2; a full stop at 80.2 s; resume at 81.9 s; 91.7 s warmer, slower for Unit 3; 127.4 s light and bright for Unit 4; resolve by 149 s. If possible deliver stems (keys, pad, pulse)."},
-    {"id": "sfx-radio-click", "type": "sfx", "request": "Rotary switch of an old valve radio turning on (single click, about 0.15 s)."},
-    {"id": "sfx-radio-static", "type": "sfx", "request": "Old AM radio static burst as it warms up (0.3 s)."},
-    {"id": "sfx-tuning-sweep", "type": "sfx", "request": "Three different short AM tuning sweeps (0.35 s each): heterodyne whistle gliding across static, snippets of tones."},
-    {"id": "sfx-tuning-final", "type": "sfx", "request": "One longer full-dial tuning sweep (0.75 s) that ends abruptly into silence."},
-    {"id": "sfx-wind-gust", "type": "sfx", "request": "A soft wind gust with a rush of many wings (starling flock passing), 1.5 s."},
-    {"id": "sfx-push-whoosh", "type": "sfx", "request": "Two soft cinematic air whooshes (0.8 s) for the camera passing through a window."},
-    {"id": "sfx-paper-unfold", "type": "sfx", "request": "Paper pages unfolding on a wooden desk (0.6 s)."},
-    {"id": "sfx-page-turn", "type": "sfx", "request": "A heavy book opening and one page turning (0.8 s)."},
-    {"id": "sfx-stamp", "type": "sfx", "request": "A rubber stamp pressed firmly on paper on a wooden desk (single thud, 0.3 s)."},
-    {"id": "sfx-chalk", "type": "sfx", "request": "Real chalk writing on a slate blackboard: 6 short phrases of 1-2 s each, plus 3 single chalk taps."},
-    {"id": "sfx-eraser", "type": "sfx", "request": "A felt eraser swiping across a blackboard (1.0 s)."}
+    {
+      "id": "music-r3",
+      "type": "music",
+      "length": "about 150 s",
+      "request": "One instrumental track, no vocals, licensed or generated with attribution. Calm and cinematic: piano or soft keys, warm pad, light pulse. Sections at film times: 9.8 s swell into L01; 44 s gentle pulse for Unit 2; a full stop at 80.2 s; resume at 81.9 s; 91.7 s warmer, slower for Unit 3; 127.4 s light and bright for Unit 4; resolve by 149 s. If possible deliver stems (keys, pad, pulse)."
+    },
+    {
+      "id": "sfx-radio-click",
+      "type": "sfx",
+      "request": "Rotary switch of an old valve radio turning on (single click, about 0.15 s)."
+    },
+    {
+      "id": "sfx-radio-static",
+      "type": "sfx",
+      "request": "Old AM radio static burst as it warms up (0.3 s)."
+    },
+    {
+      "id": "sfx-tuning-sweep",
+      "type": "sfx",
+      "request": "Three different short AM tuning sweeps (0.35 s each): heterodyne whistle gliding across static, snippets of tones."
+    },
+    {
+      "id": "sfx-tuning-final",
+      "type": "sfx",
+      "request": "One longer full-dial tuning sweep (0.75 s) that ends abruptly into silence."
+    },
+    {
+      "id": "sfx-wind-gust",
+      "type": "sfx",
+      "request": "A soft wind gust with a rush of many wings (starling flock passing), 1.5 s."
+    },
+    {
+      "id": "sfx-push-whoosh",
+      "type": "sfx",
+      "request": "Two soft cinematic air whooshes (0.8 s) for the camera passing through a window."
+    },
+    {
+      "id": "sfx-paper-unfold",
+      "type": "sfx",
+      "request": "Paper pages unfolding on a wooden desk (0.6 s)."
+    },
+    {
+      "id": "sfx-page-turn",
+      "type": "sfx",
+      "request": "A heavy book opening and one page turning (0.8 s)."
+    },
+    {
+      "id": "sfx-stamp",
+      "type": "sfx",
+      "request": "A rubber stamp pressed firmly on paper on a wooden desk (single thud, 0.3 s)."
+    },
+    {
+      "id": "sfx-chalk",
+      "type": "sfx",
+      "request": "Real chalk writing on a slate blackboard: 6 short phrases of 1-2 s each, plus 3 single chalk taps."
+    },
+    {
+      "id": "sfx-eraser",
+      "type": "sfx",
+      "request": "A felt eraser swiping across a blackboard (1.0 s)."
+    }
   ],
   "voice": [
-    {"id": "L01", "text": "Did you know 3.2 quadrillion tokens are processed every month?", "spoken": "Did you know three point two QUADRILLION tokens are processed every month?", "voice": "Hadi's approved cloned voice", "notes": "Full onset on 'three', stress on 'quadrillion'. Replaces the old L01."},
-    {"id": "L13", "text": "Words written in one language are read in another.", "spoken": "Words written in one language are red in another.", "voice": "Hadi's approved cloned voice", "notes": "Past-tense 'read' must sound like 'red'."},
-    {"id": "A1", "text": "Forty-page contract read.", "spoken": "Forty-page contract red.", "voice": "the same synthetic agent voice as the current A1", "notes": "Past-tense 'read' must sound like 'red'. Only this first clause is used."},
-    {"id": "word-times", "request": "If the voice engine returns word timestamps for any take, include them as JSON next to the WAV."}
+    {
+      "id": "L01",
+      "text": "Did you know 3.2 quadrillion tokens are processed every month?",
+      "spoken": "Did you know three point two QUADRILLION tokens are processed every month?",
+      "voice": "Hadi's approved cloned voice",
+      "notes": "Full onset on 'three', stress on 'quadrillion'. Replaces the old L01."
+    },
+    {
+      "id": "L13",
+      "text": "Words written in one language are read in another.",
+      "spoken": "Words written in one language are red in another.",
+      "voice": "Hadi's approved cloned voice",
+      "notes": "Past-tense 'read' must sound like 'red'."
+    },
+    {
+      "id": "A1",
+      "text": "Forty-page contract read.",
+      "spoken": "Forty-page contract red.",
+      "voice": "the same synthetic agent voice as the current A1",
+      "notes": "Past-tense 'read' must sound like 'red'. Only this first clause is used."
+    },
+    {
+      "id": "word-times",
+      "request": "If the voice engine returns word timestamps for any take, include them as JSON next to the WAV."
+    }
   ]
 }

@@ -382,7 +382,7 @@ function tintedSprite(img, color, amount) { const key = img.src + '|' + color + 
   c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
   x.globalCompositeOperation = 'source-atop'; x.globalAlpha = amount; x.fillStyle = col(color); x.fillRect(0, 0, c.width, c.height); tintCache.set(key, c); return c; }
 // Blend modes for light layers (E4): screen/add brighten (lamp cones, glows, window light), multiply darkens.
-const BLEND = {screen: 'screen', add: 'lighter', lighter: 'lighter', multiply: 'multiply', overlay: 'overlay', 'soft-light': 'soft-light'};
+const BLEND = {screen: 'screen', add: 'lighter', lighter: 'lighter', multiply: 'multiply', overlay: 'overlay', 'soft-light': 'soft-light', 'color-dodge': 'color-dodge'}; // color-dodge lights glass but keeps dark frames dark
 // Image state sequences (E3): `frames` lists asset ids; the `frame` track picks one. A fractional frame
 // crossfades between neighbours, unless frameMode is "step" (hard swap, e.g. a needle at detents).
 function drawImageFit(g, n, im, x, y, w, h) {
@@ -447,6 +447,27 @@ function strokePolyline(g, pts, upto, width, rough, seed, sub) {
     for (let i = 0; i <= upto; i++) { const [x, y] = pts[i]; const jx = rough ? (vnoise(i * .35, seed + s * 7.1) * rough * width * 1.2) : 0, jy = rough ? (vnoise(i * .35 + 40, seed + s * 3.7) * rough * width * 1.2) : 0; i ? g.lineTo(x + jx, y + jy) : g.moveTo(x + jx, y + jy); }
     g.stroke(); }
 }
+// Window lights (E5): rectangles (e.g. windows found on a facade plate by tools/find_windows.py) that switch on
+// in order and then live with a slow flicker. Positions come from `rects` ([x, y, w, h] in the node's units) or a
+// JSON asset (`rectsAsset`, rects normalised 0-1 to the node's `size`). With `litAsset` (a lit twin of the plate,
+// registered to the same at/size) each window reveals the twin's real pixels; otherwise it is filled with `color`. Ignition: `wave` from a point, `random`, or
+// `index`, spread over ignite.time; each light ramps up over ignite.ramp s with a small flicker on catch.
+TYPES.lights = { draw(g, n, t, ctx) {
+  const L = n._lights ??= (() => { let R = n.rects; if (n.rectsAsset) { const a = n._u.assets[n.rectsAsset]; R = (a._json || []).map(([x, y, w, h]) => [n.at[0] + x * n.size[0], n.at[1] + y * n.size[1], w * n.size[0], h * n.size[1]]); }
+    const I = n.ignite || {time: [0, 0]}, r = rng(n.seed || 7), [t0, t1] = [T(n._u, I.time[0]), T(n._u, I.time[1])];
+    const key = R.map(([x, y, w, h], i) => I.order === 'random' ? r() : I.order === 'index' ? i / Math.max(1, R.length - 1) : Math.hypot(x + w / 2 - I.from[0], y + h / 2 - I.from[1]));
+    const kmax = Math.max(1e-9, ...key); return R.map((q, i) => ({q, ti: t0 + (t1 - t0) * key[i] / kmax + (I.jitter || 0) * (r() - .5), ph: r() * 100, hz: lerp(...(n.flicker?.hz || [.2, .6]), r()), lvl: lerp(...(n.level || [.75, 1]), r())})); })();
+  const ramp = n.ignite?.ramp ?? .25, fk = n.flicker?.amount ?? .06, glow = n.glow || 0, c = col(n.color), tt = nodeTime(n, t);
+  const lit = n.litAsset ? n._u.assets[n.litAsset]._img : null, sxk = lit ? lit.width / n.size[0] : 0, syk = lit ? lit.height / n.size[1] : 0;
+  g.fillStyle = c;
+  for (const o of L) { if (tt < o.ti) continue; const p = prog(tt, o.ti, o.ti + ramp); let a = o.lvl * (p < 1 ? (p < .4 ? p / .4 : p < .55 ? .55 : smooth((p - .55) / .45)) : 1);
+    a *= 1 + fk * Math.sin(TAU * (tt * o.hz + o.ph)); a = clamp(a) * ctx.opacity; if (a <= .002) continue;
+    const [x, y, w, h] = o.q;
+    if (lit) { g.globalAlpha = a; g.drawImage(lit, (x - n.at[0]) * sxk, (y - n.at[1]) * syk, w * sxk, h * syk, x, y, w, h); continue; } // reveal the lit twin plate's own window
+    if (glow) { g.globalAlpha = a * .22; g.fillRect(x - glow, y - glow, w + 2 * glow, h + 2 * glow); g.globalAlpha = a * .35; g.fillRect(x - glow / 2, y - glow / 2, w + glow, h + glow); }
+    g.globalAlpha = a; g.fillRect(x, y, w, h); }
+  g.globalAlpha = 1; } };
+
 TYPES.path = { draw(g, n, t, ctx) {
   const sp = pathPoints(n), d = clamp(track(n.draw, t, 1)); if (d <= 0) return; const B = n.brush, w = track(B.width, t, 1);
   let pts = sp.pts;
@@ -927,7 +948,7 @@ async function load() {
     const u = await fetchJSON(VBASE + ref.src); u.base = (VBASE + ref.src).replace(/[^/]+$/, ''); u.start = start; start += u.duration; units.push(u); u.byId = {};
     u.copyDeck = await fetchJSON(u.base + u.copy);
     for (const [id, a] of Object.entries(u.assets)) { if (a.kind === 'copy' || a.kind === 'audioSpec') continue; let src = u.base + a.src; if (a.fallback && !(await exists(src))) src = u.base + a.fallback;
-      if (a.kind === 'svg') a._svg = parseSVG(await (await fetch(src)).text()); else a._img = await loadImage(src); }
+      if (a.kind === 'svg') a._svg = parseSVG(await (await fetch(src)).text()); else if (a.kind === 'data') a._json = await (await fetch(src)).json(); else a._img = await loadImage(src); }
     for (const sc of u.scenes) { sc._time = [T(u, sc.time[0]), T(u, sc.time[1])]; for (const n of sc.nodes) prepareNode(u, n, null, {time: sc._time, space: n.space}); }
   }
   duration = start;

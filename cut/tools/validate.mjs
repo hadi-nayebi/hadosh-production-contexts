@@ -77,7 +77,8 @@ for (const ref of video.units) {
     if (n.type === 'image') { if (!!n.asset === !!n.frames) err(w, 'image needs exactly one of asset or frames'); assetRef(n.asset, w); for (const f of n.frames || []) assetRef(f, w);
       if (n.frameMode && n.frameMode !== 'step') err(w, `frameMode must be "step" or omitted`); }
     else if (['svg', 'instance'].includes(n.type)) assetRef(n.asset, w);
-    if (n.blend && !['screen', 'add', 'multiply', 'overlay', 'soft-light'].includes(n.blend)) err(w, `unknown blend ${n.blend}`);
+    if (n.blend && !['screen', 'add', 'multiply', 'overlay', 'soft-light', 'color-dodge'].includes(n.blend)) err(w, `unknown blend ${n.blend}`);
+    if (n.type === 'lights') { if (!n.rects === !n.rectsAsset) err(w, 'lights needs exactly one of rects or rectsAsset'); assetRef(n.rectsAsset, w); if (n.rectsAsset && !n.size) err(w, 'lights with rectsAsset needs at and size'); assetRef(n.litAsset, w); if (!n.litAsset && !n.color) err(w, 'lights needs color or litAsset'); }
     if (n.classStyle) for (const [cls, st] of Object.entries(n.classStyle)) for (const k of ['fill', 'stroke']) color(st[k], `${w} .${cls}.${k}`);
     if (n.type === 'shape') { if (!schema.types.shape.shapes.includes(n.shape)) err(w, `unknown shape ${n.shape}`); for (const k of ['stroke']) color(n[k], w);
       if (typeof n.fill === 'string') color(n.fill, w); }
