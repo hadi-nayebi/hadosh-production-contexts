@@ -64,3 +64,27 @@ def depth_unproject(screen_at, screen_size, d, cam, rest=(W / 2, H / 2)):
 
 def write(path, obj):
     Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + '\n')
+
+def chalk_text(id_, text, strokes, size, at, t0, cps=9.0, brush=None, tier='T1', time_end=None, tip=None):
+    """Handwritten text as chalk `path` nodes (STANDARDS L4): each glyph's pen strokes from tools/strokes.py,
+    scaled to `size` (u, font size), drawn one after another at `cps` characters per second, in writing order.
+    `strokes` is the loaded strokes JSON. Returns (nodes, end_time). Chalk writing obeys the text tiers: `size`
+    must meet the tier's minimum (checked here, since paths aren't measured as text by the audit)."""
+    mins = {k: v['min'] for k, v in VIDEO['standards']['text'].items()}
+    assert size >= mins[tier], f'{id_}: chalk text {size} u below {tier} minimum {mins[tier]} u'
+    G, x, t, nodes, k = strokes['glyphs'], at[0], t0, [], 0
+    per_char = 1.0 / cps
+    for ch in text:
+        g = G.get(ch) or {'adv': 0.3, 'strokes': []}
+        segs = g['strokes']; total = sum(sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(s, s[1:])) for s in segs) or 1
+        for s in segs:
+            L = sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(s, s[1:]))
+            dt = max(0.05, per_char * L / total)
+            pts = [[R3(x + px * size), R3(at[1] + py * size)] for px, py in s]
+            n = {'id': f'{id_}-s{k}', 'type': 'path', 'space': 'world', 'time': [R3(t), time_end or R3(t + 600)], 'points': pts,
+                 'draw': [[R3(t), 0], [R3(t + dt), 1, 'linear']], 'brush': brush or {'width': 4.2, 'color': 'chalk', 'roughness': 0.35, 'grain': 0.55, 'substrokes': 3, 'seed': 4402 + k},
+                 'strokeRole': 'primary', '_tier': tier}
+            if tip: n['tip'] = tip
+            nodes.append(n); t += dt + 0.03; k += 1   # a brief lift between strokes
+        x += g['adv'] * size; t += 0.02
+    return nodes, R3(t)
