@@ -8,6 +8,10 @@ The hourly scheduled run and live sessions both work from this file. Take the fi
 - `[x]` done (with the commit)
 - `[B]` blocked (by what)
 
+## Source of truth
+
+`cut/index.html` is the only compiler source; edit it directly. The r2 unit builders are kept for reference in `cut/plan/build/r2-reference/` (they read r2 cue tables; r3 builders go in `cut/plan/build/`). Hadi reviews audio by ear when asked: send him the WAVs.
+
 ## Every run, before the queue
 
 Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request maps to a point in the review checklist and to a beat in `PLAN.md`. Fix any gap in the plan first, and log it. While waiting on Codex, use spare time to tighten the plan against the verbatim feedback.
@@ -20,7 +24,7 @@ Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request
 4. [x] E8: `tools/audit.mjs` plus a compiler audit pass (`window.film.audit`) enforce T1–T3, T5, L1–L3 and I3 on the sizes actually drawn, with thresholds in video.json `standards`. On r2 it fails at P9 (2024/2026 at 17 u against 33 u) and P14 (analogy labels outside title-safe), as required. Nodes take `tier` (T1/T2/T3), `role: "texture"` and `strokeRole`.
 5. [x] E9: `mix.py --stems` writes each bus and the clip map. `tools/audioqa.py` checks, per voice and agent clip, speech minus each other stem separately (A3), effect onsets near speech (A5), continuous beds from the effects stem's floor (A6) and loudness (A1); thresholds are in video.json `standards.audio`. The master target is now −14 LUFS / −1 dBTP. On r2 it fails 18 clips on effects (L18 at 16.2 dB, L24 at 17.1 dB), finds the beds (agent static 0.6–7.9 s, Unit 2 hum 42–78 s, Unit 3–4 room tone 89.5–151.8 s) and the −16.1 LUFS loudness, matching Hadi's review.
 6. [x] E1: layer `depth` (parallax, scale under dolly, Koschmieder haze, contrast, depth-of-field blur with a `focus` camera track for rack focus), constants in STANDARDS I10 and video.json `depth`. Blurred layers are drawn and blurred at reduced resolution (same image, mean difference 0.26/255; 1.22 → 0.82 s per motion-blurred 1080p frame). Test film `tests/depth/` built from the delivered U1 plates (sky d 8, clouds 6, far skyline 4, mid skyline 2.5, room set 1; pull-back then rack focus to the skyline). `?video=` / `--video` load any film. (hourly run 2026-11-28 22:35Z, commit 67e9ad1)
-7. [ ] E3/E4: image `frames` sequences and `blend` modes.
+7. [~] (live session, 23:05Z) E3/E4: image `frames` sequences and `blend` modes.
 8. [ ] E2: bird agents (sprite wing poses by flap phase, heading orientation, topological 7-neighbour kNN, turn-rate limit), then a test murmuration and text formation, using the U1-starling-sheet placeholder until the real strip arrives.
 9. [ ] E5: `lights` node (window rectangles, ignition, flicker), plus a window-finder tool for facade plates.
 10. [ ] E6: `tools/strokes.py` (skeletonize handwriting-font glyphs into stroke paths). Build and test it on Crimson Text Italic now; switch to the `hand-chalk` font when it arrives.
@@ -55,3 +59,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 - 2026-11-28 22:35Z: item 5 (E9 audio checks) done by the live session; item 6 (E1 depth layers) is next.
 - 2026-11-28 22:50Z: intake of the three voice takes and the 10 U1 images, all accepted; `tools/timeline.py` and `plan/gaps.json` added; timeline regenerated (149.6 s).
 - 2026-11-28 23:00Z (hourly run): feedback pass found P12 only partly mapped (Hadi named the Unit 2 example borders; the plan had no beat for them). Added "Example frames" to Unit 2 in PLAN and the P12 row. Item 6 (E1 depth layers) done; item 7 (E3/E4 frames and blend) is next. Codex is uploading U2 images to Drive (U2-cog-doctor, U2-cog-translator, U2-library-window seen at 22:33Z); intake waits for the git delivery, as with every earlier batch. Codex's 22 SFX and the Kalam font are in Drive only; asked for them in git.
+- 2026-11-28 23:05Z: Hadi approved the A1, L01 and L13 takes by ear. r2 builders copied to `cut/plan/build/r2-reference/`. Live session took E3/E4.
