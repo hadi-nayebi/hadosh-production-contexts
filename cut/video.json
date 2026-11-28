@@ -46,7 +46,9 @@
     "dictCloth": "#6E1F24",
     "board": "#1F2A26",
     "chalk": "#F2F2EA",
-    "chalkDim": "#9FA8A2"
+    "chalkDim": "#9FA8A2",
+    "textWarm": "#F4EFE6",
+    "heroAmber": "#FFB547"
   },
   "fonts": {
     "display": "assets/fonts/InterDisplay-SemiBold.otf",
@@ -82,8 +84,12 @@
   },
   "units": [
     {
-      "id": "u1-scale",
-      "src": "units/01-scale/unit.json"
+      "id": "u1-radio",
+      "src": "units/01-scale/radio.json"
+    },
+    {
+      "id": "u1-sky",
+      "src": "units/01-scale/sky.json"
     },
     {
       "id": "u2-work",

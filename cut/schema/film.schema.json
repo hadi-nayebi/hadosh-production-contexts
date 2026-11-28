@@ -108,17 +108,18 @@
       "type"
     ],
     "optional": [
-      "time",
-      "space",
       "at",
-      "size",
-      "origin",
-      "tracks",
-      "style",
-      "step",
-      "z",
       "blend",
-      "depth"
+      "depth",
+      "origin",
+      "size",
+      "space",
+      "step",
+      "strokeRole",
+      "style",
+      "time",
+      "tracks",
+      "z"
     ],
     "notes": "time and space are required on top-level scene nodes; children inherit them when omitted. depth (I8) is allowed only on top-level world nodes: a number d or {d, haze, contrast, blur, hazeColor}. blend: screen | add | multiply | overlay | soft-light (E4)."
   },
@@ -206,8 +207,10 @@
         "maxWidth",
         "out",
         "reveal",
+        "role",
         "spacing",
         "style",
+        "tier",
         "valign",
         "weight"
       ]

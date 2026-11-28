@@ -258,6 +258,7 @@ TYPES.text = {
     g.font = lay.font; g.letterSpacing = n.spacing ? `${n.spacing * n.size}px` : '0px'; g.textBaseline = 'middle'; g.textAlign = 'left';
     const color = col(n.color), rel = textReleases.get(n.id);
     g.globalAlpha = ctx.opacity; g.fillStyle = color;
+    if (n._filter && ctx.shadows) { const sh = n._filter, k = deviceScale(g); g.shadowOffsetX = sh.dx * k; g.shadowOffsetY = sh.dy * k; g.shadowBlur = sh.blur * k; g.shadowColor = sh.color; } // legibility shadow (T6); reset by drawNode's restore
     const underline = n.style?.textDecoration === 'underline';
     const drawRange = (L, a, b, dx = 0, dy = 0, alpha = 1) => { // chars a..b of line L
       if (b <= a) return; if (rel) { for (let i = a; i < b; i++) { const rt = rel(L.start + i); if (rt != null && t >= rt) continue; const fa = rt != null ? 1 - prog(t, rt - .12, rt) : 1;
@@ -829,7 +830,7 @@ function drawDepth(g, n, t, ctx, u, cam, K_) {
   if (P.haze > .002) { dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-atop'; dg.globalAlpha = P.haze; dg.fillStyle = col(P.color); dg.fillRect(0, 0, w, h); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = 1; }
   const fl = []; if (Math.abs(P.contrast - 1) > .002) fl.push(`contrast(${P.contrast.toFixed(3)})`); if (bpx > .25) fl.push(`blur(${(bpx / f).toFixed(2)}px)`);
   dg2.setTransform(1, 0, 0, 1, 0, 0); dg2.globalAlpha = 1; dg2.clearRect(0, 0, w, h); dg2.filter = fl.join(' ') || 'none'; dg2.drawImage(depthCv, 0, 0); dg2.filter = 'none';
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; if (n.blend) g.globalCompositeOperation = n.blend; g.imageSmoothingQuality = 'high';
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; if (n.blend) g.globalCompositeOperation = BLEND[n.blend] || 'source-over'; g.imageSmoothingQuality = 'high';
   g.drawImage(depthCv2, 0, 0, w * f, h * f); g.restore();
 }
 function camAt(u, t) { const c = u.camera || {}; let x = track(c.x, t, W / 2), y = track(c.y, t, H / 2), z = track(c.zoom, t, 1), r = track(c.rot, t, 0);

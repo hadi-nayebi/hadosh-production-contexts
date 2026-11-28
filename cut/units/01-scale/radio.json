@@ -1,0 +1,1930 @@
+{
+ "id": "u1-radio",
+ "title": "Unit 1a · the radio room (PLAN 1.0-1.6)",
+ "duration": 9.9,
+ "copy": "assets/copy-radio.json",
+ "assets": {
+  "U1-room": {
+   "src": "assets/img/U1-room.png",
+   "kind": "image"
+  },
+  "U1-window-frame": {
+   "src": "assets/img/U1-window-frame.png",
+   "kind": "image"
+  },
+  "U1-radio": {
+   "src": "assets/img/U1-radio.png",
+   "kind": "image"
+  },
+  "U1-radio-dial-glow": {
+   "src": "assets/img/U1-radio-dial-glow.png",
+   "kind": "image"
+  },
+  "U1-radio-needle": {
+   "src": "assets/img/U1-radio-needle.png",
+   "kind": "image"
+  },
+  "U1-sky-dusk": {
+   "src": "assets/img/U1-sky-dusk.png",
+   "kind": "image"
+  },
+  "U1-skyline-far": {
+   "src": "assets/img/U1-skyline-far.png",
+   "kind": "image"
+  },
+  "U1-skyline-mid": {
+   "src": "assets/img/U1-skyline-mid.png",
+   "kind": "image"
+  },
+  "U1-clouds": {
+   "src": "assets/img/U1-clouds.png",
+   "kind": "image"
+  },
+  "U1-starling-sheet": {
+   "src": "assets/img/U1-starling-sheet.png",
+   "kind": "image"
+  },
+  "copy": {
+   "src": "assets/copy-radio.json",
+   "kind": "copy"
+  }
+ },
+ "cues": {
+  "A1": 0.6,
+  "A2": 2.81,
+  "A3": 5.69,
+  "A4": 7.3,
+  "handoff": 9.9
+ },
+ "camera": {
+  "x": [
+   [
+    0,
+    540
+   ],
+   [
+    5.19,
+    540
+   ],
+   [
+    8.61,
+    600,
+    "signature"
+   ],
+   [
+    9.9,
+    642,
+    "in"
+   ]
+  ],
+  "y": [
+   [
+    0,
+    340
+   ],
+   [
+    5.19,
+    340
+   ],
+   [
+    8.61,
+    320,
+    "signature"
+   ],
+   [
+    9.9,
+    195,
+    "in"
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    2.0
+   ],
+   [
+    5.19,
+    2.0
+   ],
+   [
+    8.61,
+    1.55,
+    "signature"
+   ],
+   [
+    9.9,
+    3.6,
+    "in"
+   ]
+  ],
+  "focus": [
+   [
+    0,
+    1
+   ],
+   [
+    8.61,
+    1
+   ],
+   [
+    9.9,
+    2.5,
+    "signature"
+   ]
+  ],
+  "_why": "hold close on the radio for A1-A2; single-axis pull-back through A3-A4 as the voices recede (P2); then accelerate (ease in) through the window: the push continues into sky.json, which eases it out"
+ },
+ "audio": [
+  {
+   "id": "A1",
+   "asset": "../../assets/audio/agents/A1.wav",
+   "at": 0.31,
+   "gain_dB": 0,
+   "bus": "agents",
+   "fadeIn": 0.03,
+   "fadeOut": 0.06,
+   "filter": {
+    "type": "bandpass",
+    "lo": 300,
+    "hi": 3400
+   }
+  },
+  {
+   "id": "A2",
+   "asset": "../../assets/audio/agents/A2.wav",
+   "at": 2.61,
+   "gain_dB": 0,
+   "bus": "agents",
+   "from": 0.06,
+   "to": 2.62,
+   "fadeIn": 0.03,
+   "fadeOut": 0.06,
+   "filter": {
+    "type": "bandpass",
+    "lo": 300,
+    "hi": 3400
+   }
+  },
+  {
+   "id": "A3",
+   "asset": "../../assets/audio/agents/A3.wav",
+   "at": 5.49,
+   "gain_dB": -2,
+   "bus": "agents",
+   "from": 0.06,
+   "to": 1.38,
+   "fadeIn": 0.03,
+   "fadeOut": 0.06,
+   "filter": {
+    "type": "bandpass",
+    "lo": 300,
+    "hi": 3600
+   }
+  },
+  {
+   "id": "A4",
+   "asset": "../../assets/audio/agents/A4.wav",
+   "at": 7.11,
+   "gain_dB": -5,
+   "bus": "agents",
+   "from": 0.06,
+   "to": 1.7,
+   "fadeIn": 0.03,
+   "fadeOut": 0.06,
+   "filter": {
+    "type": "bandpass",
+    "lo": 300,
+    "hi": 3000
+   }
+  },
+  {
+   "id": "sfx-radio-click@0.25",
+   "asset": "assets/audio/sfx-radio-click.wav",
+   "at": 0.25,
+   "gain_dB": 0,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-radio-static@0.3",
+   "asset": "assets/audio/sfx-radio-static.wav",
+   "at": 0.3,
+   "gain_dB": -6,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-tuning-sweep@2.28",
+   "asset": "assets/audio/sfx-tuning-sweep.wav",
+   "at": 2.28,
+   "gain_dB": 0,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-tuning-sweep@5.16",
+   "asset": "assets/audio/sfx-tuning-sweep.wav",
+   "at": 5.16,
+   "gain_dB": 0,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-tuning-sweep@6.77",
+   "asset": "assets/audio/sfx-tuning-sweep.wav",
+   "at": 6.77,
+   "gain_dB": 0,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-tuning-final@8.63",
+   "asset": "assets/audio/sfx-tuning-final.wav",
+   "at": 8.63,
+   "gain_dB": 0,
+   "bus": "fx"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "room",
+   "time": [
+    0,
+    9.9
+   ],
+   "nodes": [
+    {
+     "id": "out-sky",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      9.9
+     ],
+     "asset": "U1-sky-dusk",
+     "at": [
+      95.108,
+      28.016
+     ],
+     "size": [
+      845.283,
+      475.472
+     ],
+     "depth": {
+      "d": 8,
+      "_why": "farthest plate; the warm band sits low behind the skyline"
+     },
+     "z": 0
+    },
+    {
+     "id": "out-clouds",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      9.9
+     ],
+     "asset": "U1-clouds",
+     "at": [
+      -118.194,
+      49.724
+     ],
+     "size": [
+      976.744,
+      339.14
+     ],
+     "depth": {
+      "d": 6,
+      "_why": "thin clouds drift (ambient layer); the hook-shaped wisp starts out of frame left"
+     },
+     "z": 1,
+     "tracks": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        9.9,
+        -3,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        0,
+        0.8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "out-skyline-far",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      9.9
+     ],
+     "asset": "U1-skyline-far",
+     "at": [
+      171.864,
+      302.566
+     ],
+     "size": [
+      727.273,
+      151.515
+     ],
+     "depth": {
+      "d": 4,
+      "_why": "far towers at the horizon, hazed by depth; spires stay below y 420 so labels sit in clean sky (I3)"
+     },
+     "z": 2
+    },
+    {
+     "id": "out-skyline-mid",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      9.9
+     ],
+     "asset": "U1-skyline-mid",
+     "at": [
+      262.682,
+      301.039
+     ],
+     "size": [
+      588.235,
+      163.382
+     ],
+     "depth": {
+      "d": 2.5,
+      "_why": "nearer roofs, water towers and spire along the bottom fifth"
+     },
+     "z": 3
+    },
+    {
+     "id": "room-set",
+     "type": "group",
+     "space": "world",
+     "time": [
+      0,
+      9.9
+     ],
+     "z": 5,
+     "depth": {
+      "d": 1,
+      "_why": "focus plane: wall, window and radio share it"
+     },
+     "children": [
+      {
+       "id": "room",
+       "type": "image",
+       "asset": "U1-room",
+       "at": [
+        0,
+        0
+       ],
+       "size": [
+        1000,
+        562.5
+       ]
+      },
+      {
+       "id": "radio-shadow",
+       "type": "shape",
+       "shape": "ellipse",
+       "center": [
+        583,
+        478
+       ],
+       "radius": [
+        158,
+        9
+       ],
+       "fill": {
+        "radial": {
+         "stops": [
+          [
+           0,
+           "#000000B3"
+          ],
+          [
+           1,
+           "#00000000"
+          ]
+         ]
+        }
+       },
+       "_why": "contact shadow on the sill (I8)"
+      },
+      {
+       "id": "radio",
+       "type": "image",
+       "asset": "U1-radio",
+       "at": [
+        430,
+        278
+       ],
+       "size": [
+        300,
+        200
+       ]
+      },
+      {
+       "id": "radio-glow",
+       "type": "image",
+       "asset": "U1-radio-dial-glow",
+       "at": [
+        430,
+        278
+       ],
+       "size": [
+        300,
+        200
+       ],
+       "blend": "add",
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          0
+         ],
+         [
+          0.42,
+          0.85
+         ],
+         [
+          0.46,
+          0.4
+         ],
+         [
+          0.52,
+          1
+         ],
+         [
+          9.21,
+          1
+         ],
+         [
+          9.61,
+          0.15,
+          "exit"
+         ]
+        ]
+       },
+       "_why": "the dial lamp warms up with a two-frame flicker (1.0) and dims at the final change (1.6)"
+      },
+      {
+       "id": "radio-needle",
+       "type": "image",
+       "asset": "U1-radio-needle",
+       "at": [
+        430,
+        278
+       ],
+       "size": [
+        300,
+        200
+       ],
+       "tracks": {
+        "x": [
+         [
+          0,
+          0
+         ],
+         [
+          0.32,
+          0
+         ],
+         [
+          0.55,
+          16,
+          "signature"
+         ],
+         [
+          2.28,
+          16
+         ],
+         [
+          2.76,
+          38,
+          "signature"
+         ],
+         [
+          5.16,
+          38
+         ],
+         [
+          5.64,
+          58,
+          "signature"
+         ],
+         [
+          6.77,
+          58
+         ],
+         [
+          7.25,
+          76,
+          "signature"
+         ],
+         [
+          8.65,
+          76
+         ],
+         [
+          9.3,
+          92,
+          "signature"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "radio-needle-glow",
+       "type": "image",
+       "asset": "U1-radio-needle",
+       "at": [
+        430,
+        278
+       ],
+       "size": [
+        300,
+        200
+       ],
+       "blend": "add",
+       "tracks": {
+        "x": [
+         [
+          0,
+          0
+         ],
+         [
+          0.32,
+          0
+         ],
+         [
+          0.55,
+          16,
+          "signature"
+         ],
+         [
+          2.28,
+          16
+         ],
+         [
+          2.76,
+          38,
+          "signature"
+         ],
+         [
+          5.16,
+          38
+         ],
+         [
+          5.64,
+          58,
+          "signature"
+         ],
+         [
+          6.77,
+          58
+         ],
+         [
+          7.25,
+          76,
+          "signature"
+         ],
+         [
+          8.65,
+          76
+         ],
+         [
+          9.3,
+          92,
+          "signature"
+         ]
+        ],
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.5,
+          0.8
+         ]
+        ]
+       },
+       "style": {
+        "filter": "drop-shadow(0px 0px 3px rgba(255,170,90,0.9))"
+       },
+       "_why": "the thin needle gets a glow so it reads at phone size (ASSETS intake note, I9)"
+      }
+     ]
+    },
+    {
+     "id": "A1-w0",
+     "type": "text",
+     "copy": "A1.w0",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      330,
+      252
+     ],
+     "time": [
+      0.73,
+      2.51
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        0.73,
+        6
+       ],
+       [
+        1.13,
+        0,
+        "enter"
+       ],
+       [
+        2.51,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        0.73,
+        0
+       ],
+       [
+        2.51,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        0.73,
+        0
+       ],
+       [
+        1.13,
+        1,
+        "enter"
+       ],
+       [
+        2.21,
+        1
+       ],
+       [
+        2.51,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A1-w1",
+     "type": "text",
+     "copy": "A1.w1",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      426.27,
+      252
+     ],
+     "time": [
+      1.41,
+      2.51
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        1.41,
+        6
+       ],
+       [
+        1.81,
+        0,
+        "enter"
+       ],
+       [
+        2.51,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        1.41,
+        0
+       ],
+       [
+        2.51,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        1.41,
+        0
+       ],
+       [
+        1.81,
+        1,
+        "enter"
+       ],
+       [
+        2.21,
+        1
+       ],
+       [
+        2.51,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A1-w2",
+     "type": "text",
+     "copy": "A1.w2",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      499.06,
+      252
+     ],
+     "time": [
+      1.97,
+      2.87
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        1.97,
+        6
+       ],
+       [
+        2.37,
+        0,
+        "enter"
+       ],
+       [
+        2.87,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        1.97,
+        0
+       ],
+       [
+        2.87,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        1.97,
+        0
+       ],
+       [
+        2.37,
+        1,
+        "enter"
+       ],
+       [
+        2.57,
+        1
+       ],
+       [
+        2.87,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A2-w0",
+     "type": "text",
+     "copy": "A2.w0",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      330,
+      240
+     ],
+     "time": [
+      2.85,
+      5.39
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        2.85,
+        6
+       ],
+       [
+        3.25,
+        0,
+        "enter"
+       ],
+       [
+        5.39,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        2.85,
+        0
+       ],
+       [
+        5.39,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        2.85,
+        0
+       ],
+       [
+        3.25,
+        1,
+        "enter"
+       ],
+       [
+        5.09,
+        1
+       ],
+       [
+        5.39,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A2-w1",
+     "type": "text",
+     "copy": "A2.w1",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      424.56,
+      240
+     ],
+     "time": [
+      3.58,
+      5.39
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        3.58,
+        6
+       ],
+       [
+        3.98,
+        0,
+        "enter"
+       ],
+       [
+        5.39,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        3.58,
+        0
+       ],
+       [
+        5.39,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        3.58,
+        0
+       ],
+       [
+        3.98,
+        1,
+        "enter"
+       ],
+       [
+        5.09,
+        1
+       ],
+       [
+        5.39,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A2-w2",
+     "type": "text",
+     "copy": "A2.w2",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      455.19,
+      240
+     ],
+     "time": [
+      4.02,
+      5.39
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        4.02,
+        6
+       ],
+       [
+        4.42,
+        0,
+        "enter"
+       ],
+       [
+        5.39,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        4.02,
+        0
+       ],
+       [
+        5.39,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        4.02,
+        0
+       ],
+       [
+        4.42,
+        1,
+        "enter"
+       ],
+       [
+        5.09,
+        1
+       ],
+       [
+        5.39,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A2-w3",
+     "type": "text",
+     "copy": "A2.w3",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      330,
+      264
+     ],
+     "time": [
+      4.29,
+      5.39
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        4.29,
+        6
+       ],
+       [
+        4.69,
+        0,
+        "enter"
+       ],
+       [
+        5.39,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        4.29,
+        0
+       ],
+       [
+        5.39,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        4.29,
+        0
+       ],
+       [
+        4.69,
+        1,
+        "enter"
+       ],
+       [
+        5.09,
+        1
+       ],
+       [
+        5.39,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A2-w4",
+     "type": "text",
+     "copy": "A2.w4",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      384.87,
+      264
+     ],
+     "time": [
+      4.51,
+      5.41
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        4.51,
+        6
+       ],
+       [
+        4.91,
+        0,
+        "enter"
+       ],
+       [
+        5.41,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        4.51,
+        0
+       ],
+       [
+        5.41,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        4.51,
+        0
+       ],
+       [
+        4.91,
+        1,
+        "enter"
+       ],
+       [
+        5.11,
+        1
+       ],
+       [
+        5.41,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A2-w5",
+     "type": "text",
+     "copy": "A2.w5",
+     "font": "display",
+     "size": 18,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      419.84,
+      264
+     ],
+     "time": [
+      4.74,
+      5.64
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        4.74,
+        6
+       ],
+       [
+        5.14,
+        0,
+        "enter"
+       ],
+       [
+        5.64,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        4.74,
+        0
+       ],
+       [
+        5.64,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        4.74,
+        0
+       ],
+       [
+        5.14,
+        1,
+        "enter"
+       ],
+       [
+        5.34,
+        1
+       ],
+       [
+        5.64,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A3-w0",
+     "type": "text",
+     "copy": "A3.w0",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      352,
+      236
+     ],
+     "time": [
+      5.77,
+      7.0
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        5.77,
+        6
+       ],
+       [
+        6.17,
+        0,
+        "enter"
+       ],
+       [
+        7.0,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        5.77,
+        0
+       ],
+       [
+        7.0,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        5.77,
+        0
+       ],
+       [
+        6.17,
+        1,
+        "enter"
+       ],
+       [
+        6.7,
+        1
+       ],
+       [
+        7.0,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A3-w1",
+     "type": "text",
+     "copy": "A3.w1",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      403.94,
+      236
+     ],
+     "time": [
+      5.97,
+      7.0
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        5.97,
+        6
+       ],
+       [
+        6.37,
+        0,
+        "enter"
+       ],
+       [
+        7.0,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        5.97,
+        0
+       ],
+       [
+        7.0,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        5.97,
+        0
+       ],
+       [
+        6.37,
+        1,
+        "enter"
+       ],
+       [
+        6.7,
+        1
+       ],
+       [
+        7.0,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A3-w2",
+     "type": "text",
+     "copy": "A3.w2",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      450.96,
+      236
+     ],
+     "time": [
+      6.12,
+      7.02
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        6.12,
+        6
+       ],
+       [
+        6.52,
+        0,
+        "enter"
+       ],
+       [
+        7.02,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        6.12,
+        0
+       ],
+       [
+        7.02,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        6.12,
+        0
+       ],
+       [
+        6.52,
+        1,
+        "enter"
+       ],
+       [
+        6.72,
+        1
+       ],
+       [
+        7.02,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A4-w0",
+     "type": "text",
+     "copy": "A4.w0",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      372,
+      238
+     ],
+     "time": [
+      7.3,
+      8.91
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        7.3,
+        6
+       ],
+       [
+        7.7,
+        0,
+        "enter"
+       ],
+       [
+        8.91,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        7.3,
+        0
+       ],
+       [
+        8.91,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        7.3,
+        0
+       ],
+       [
+        7.7,
+        1,
+        "enter"
+       ],
+       [
+        8.61,
+        1
+       ],
+       [
+        8.91,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A4-w1",
+     "type": "text",
+     "copy": "A4.w1",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      382.47,
+      238
+     ],
+     "time": [
+      7.48,
+      8.91
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        7.48,
+        6
+       ],
+       [
+        7.88,
+        0,
+        "enter"
+       ],
+       [
+        8.91,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        7.48,
+        0
+       ],
+       [
+        8.91,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        7.48,
+        0
+       ],
+       [
+        7.88,
+        1,
+        "enter"
+       ],
+       [
+        8.61,
+        1
+       ],
+       [
+        8.91,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A4-w2",
+     "type": "text",
+     "copy": "A4.w2",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      432.28,
+      238
+     ],
+     "time": [
+      7.71,
+      8.91
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        7.71,
+        6
+       ],
+       [
+        8.11,
+        0,
+        "enter"
+       ],
+       [
+        8.91,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        7.71,
+        0
+       ],
+       [
+        8.91,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        7.71,
+        0
+       ],
+       [
+        8.11,
+        1,
+        "enter"
+       ],
+       [
+        8.61,
+        1
+       ],
+       [
+        8.91,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A4-w3",
+     "type": "text",
+     "copy": "A4.w3",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      486.97,
+      238
+     ],
+     "time": [
+      7.88,
+      8.91
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        7.88,
+        6
+       ],
+       [
+        8.28,
+        0,
+        "enter"
+       ],
+       [
+        8.91,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        7.88,
+        0
+       ],
+       [
+        8.91,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        7.88,
+        0
+       ],
+       [
+        8.28,
+        1,
+        "enter"
+       ],
+       [
+        8.61,
+        1
+       ],
+       [
+        8.91,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "A4-w4",
+     "type": "text",
+     "copy": "A4.w4",
+     "font": "display",
+     "size": 22,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T1",
+     "space": "world",
+     "z": 8,
+     "at": [
+      558.84,
+      238
+     ],
+     "time": [
+      8.3,
+      9.2
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 1px 3px rgba(0,0,0,0.75))"
+     },
+     "tracks": {
+      "y": [
+       [
+        8.3,
+        6
+       ],
+       [
+        8.7,
+        0,
+        "enter"
+       ],
+       [
+        9.2,
+        -9,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        8.3,
+        0
+       ],
+       [
+        9.2,
+        5,
+        "linear"
+       ]
+      ],
+      "opacity": [
+       [
+        8.3,
+        0
+       ],
+       [
+        8.7,
+        1,
+        "enter"
+       ],
+       [
+        8.9,
+        1
+       ],
+       [
+        9.2,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_todo": "E2: dissolve into birds (text-pixel source) instead of fading"
+    },
+    {
+     "id": "hero",
+     "type": "shape",
+     "shape": "dot",
+     "space": "world",
+     "time": [
+      8.91,
+      9.9
+     ],
+     "z": 9,
+     "depth": {
+      "d": 1
+     },
+     "center": [
+      616.0,
+      362.0
+     ],
+     "radius": 2.0,
+     "fill": "heroAmber",
+     "halo": {
+      "radius": 5,
+      "color": "heroAmber"
+     },
+     "tracks": {
+      "x": [
+       [
+        8.91,
+        0
+       ],
+       [
+        9.9,
+        46.0,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        8.91,
+        0
+       ],
+       [
+        9.9,
+        -133.0,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        8.91,
+        0
+       ],
+       [
+        9.11,
+        1
+       ]
+      ]
+     },
+     "_why": "the hero token leaves the radio with the last channel and heads out of the window (PLAN §1 character)"
+    }
+   ]
+  }
+ ]
+}
