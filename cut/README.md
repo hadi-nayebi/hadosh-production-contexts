@@ -25,6 +25,7 @@ python3 tools/mix.py mix.wav --report        # place every clip as the JSON says
 node tools/render.mjs video picture.mp4      # 1920x1080, 30 fps, 6-sub-frame motion blur (chunks: --from/--to)
 node tools/render.mjs mux picture.mp4 mix.wav film.mp4      # loudness-normalised AAC
 node tools/audit.mjs [--from s --to s --step 0.2]   # picture audit: text tiers, title-safe, strokes, overlaps (STANDARDS R2)
+python3 tools/mix.py mix.wav --stems stems/ && python3 tools/audioqa.py stems/ film.mp4   # audio rules A1, A3, A5, A6 per clip and stem
 python3 tools/qa.py film.mp4                  # frozen-stretch, single-frame-pop and loudness checks (thresholds in video.json "qa")
 node tools/validate.mjs                      # the JSON obeys the contract
 ```

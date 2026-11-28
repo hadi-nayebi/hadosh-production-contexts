@@ -18,7 +18,7 @@ Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request
 2. [x] Beat sheet and timeline from the voice track: `tools/beats.py`, `plan/beats.json`, `plan/timeline.json`
 3. [x] r3 shot plan (`PLAN.md`) and asset request (`plan/asset-request.json`), posted to Codex in HQ.json
 4. [x] E8: `tools/audit.mjs` plus a compiler audit pass (`window.film.audit`) enforce T1–T3, T5, L1–L3 and I3 on the sizes actually drawn, with thresholds in video.json `standards`. On r2 it fails at P9 (2024/2026 at 17 u against 33 u) and P14 (analogy labels outside title-safe), as required. Nodes take `tier` (T1/T2/T3), `role: "texture"` and `strokeRole`.
-5. [ ] E9: `mix.py` writes separate stems (voice, agents, music, fx); `qa.py` checks separation per voice clip against music and fx separately, effect onsets within 0.3 s of speech, the noise-bed detector, and −14 LUFS / −1 dBTP. Test it against r2: it must flag the Unit 3 room tone (P4) and the Unit 4 chalk (P5).
+5. [x] E9: `mix.py --stems` writes each bus and the clip map. `tools/audioqa.py` checks, per voice and agent clip, speech minus each other stem separately (A3), effect onsets near speech (A5), continuous beds from the effects stem's floor (A6) and loudness (A1); thresholds are in video.json `standards.audio`. The master target is now −14 LUFS / −1 dBTP. On r2 it fails 18 clips on effects (L18 at 16.2 dB, L24 at 17.1 dB), finds the beds (agent static 0.6–7.9 s, Unit 2 hum 42–78 s, Unit 3–4 room tone 89.5–151.8 s) and the −16.1 LUFS loudness, matching Hadi's review.
 6. [ ] E1: layer `depth` (parallax, scale under dolly, haze, contrast, cached depth-of-field blur), then a test scene with 3 plates (I8).
 7. [ ] E3/E4: image `frames` sequences and `blend` modes.
 8. [ ] E2: bird agents (sprite wing poses by flap phase, heading orientation, topological 7-neighbour kNN, turn-rate limit), then a test murmuration and text formation, using the U1-starling-sheet placeholder until the real strip arrives.
@@ -50,3 +50,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 - 2026-11-28 22:00Z: item 4 (E8 audit) done by the live session; item 5 is next.
 - 2026-11-28 22:10Z: verbatim review ledger added; a sentence-by-sentence pass found two partly captured points, now P21 (symbol size) and P22 (board colour), with STANDARDS I9 and plan updates.
 - 2026-11-28 22:20Z: placeholders for all 74 requested assets; ChatGPT handoff written for Hadi; nothing in the queue blocks on assets now.
+- 2026-11-28 22:35Z: item 5 (E9 audio checks) done by the live session; item 6 (E1 depth layers) is next.

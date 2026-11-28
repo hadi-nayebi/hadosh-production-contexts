@@ -75,8 +75,9 @@
       "gain_dB": 0
     },
     "master": {
-      "target_LUFS": -16,
-      "limit_dBTP": -2.0
+      "target_LUFS": -14,
+      "limit_dBTP": -1.0,
+      "_rule": "A1"
     }
   },
   "units": [
@@ -196,6 +197,26 @@
       "defaultRole": "primary"
     },
     "lineCoverMax": 0.02,
-    "textOverlapMax": 0.0
+    "textOverlapMax": 0.0,
+    "audio": {
+      "_rule": "A1-A6",
+      "separationMin": 20,
+      "musicTarget": 22,
+      "effectGap": 0.3,
+      "gateBelowPeak": 30,
+      "gateFloor": -60,
+      "bed": {
+        "minSeconds": 5,
+        "floor": -60,
+        "window": 1.0,
+        "_note": "a non-voice stem whose 1 s minimum level stays above floor dBFS for minSeconds is a continuous bed (A6) Music is checked by A4 instead, as a designed bed.",
+        "buses": [
+          "fx"
+        ]
+      },
+      "lufs": -14,
+      "lufsTolerance": 1,
+      "truePeakMax": -1
+    }
   }
 }

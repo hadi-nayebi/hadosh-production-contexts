@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Mix the film's audio exactly as the JSON places it (video-agnostic).
 
-    python3 tools/mix.py out.wav [--report]
+    python3 tools/mix.py out.wav [--report] [--stems dir]
 
 Reads video.json and every unit.json: places each clip (asset, at, from, to,
 fades, gain, optional band-pass) on its bus, applies each unit's ducking rules
 (music under voice), bus gains and bus peak limits, and writes a 48 kHz mono
 float WAV. The final loudness normalisation happens in `render.mjs mux`.
 --report prints the speech-to-music separation over every voice clip.
+--stems dir also writes each bus as its own WAV (after ducking and bus limits, before
+loudness normalisation) plus stems.json, with the sample range of every voice and agent clip,
+for tools/audioqa.py.
 """
 import json, sys, wave
 from pathlib import Path
@@ -66,7 +69,7 @@ def main():
             if fo: x[-fo:] *= np.linspace(1, 0, fo)
             x *= 10 ** ((c['gain_dB'] + video['audioBus'][c['bus']].get('gain_dB', 0)) / 20)
             i = int((u['_start'] + c['at']) * SR); j = min(N, i + len(x)); unit_bus[c['bus']][i:j] += x[:j - i]
-            if c['bus'] == 'voice': voice_windows.append((i, j, c['id']))
+            if c['bus'] in ('voice', 'agents'): voice_windows.append((i, j, c['id'], c['bus']))
         for d in u.get('duck', []):
             g = (rms_db(unit_bus[d['under']]) > d['threshold_dB']).astype(float)
             g = smooth_gate(g, d['attack'], d['release'])
@@ -80,11 +83,18 @@ def main():
     mix = sum(buses.values())[:int(start * SR)]
     if report:
         sep = []
-        for i, j, cid in voice_windows:
+        for i, j, cid, _ in voice_windows:
             v = buses['voice'][i:j]; m = buses['music'][i:j]
             vd = 10 * np.log10(np.mean(v * v) + 1e-12); md = 10 * np.log10(np.mean(m * m) + 1e-12); sep.append((cid, vd - md))
         print('speech-to-music separation (dB):', ', '.join(f'{c} {s:.1f}' for c, s in sep))
         print('minimum separation: %.1f dB' % min(s for _, s in sep))
+    if '--stems' in sys.argv:
+        d = Path(sys.argv[sys.argv.index('--stems') + 1]); d.mkdir(parents=True, exist_ok=True)
+        for b, x in buses.items():
+            with wave.open(str(d / f'{b}.wav'), 'wb') as w:
+                w.setnchannels(1); w.setsampwidth(4); w.setframerate(SR); w.writeframes((np.clip(x[:int(start * SR)], -1, 1) * 2147483647).astype(np.int32).tobytes())
+        (d / 'stems.json').write_text(json.dumps({'sr': SR, 'duration': start, 'buses': list(buses),
+            'clips': [{'id': cid, 'bus': bus, 'from': i, 'to': j} for i, j, cid, bus in voice_windows]}, indent=1))
     with wave.open(out_path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(4); w.setframerate(SR)
         w.writeframes((np.clip(mix, -1, 1) * 2147483647).astype(np.int32).tobytes())
