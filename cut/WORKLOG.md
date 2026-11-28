@@ -8,6 +8,10 @@ The hourly scheduled run and live sessions both work from this file. Take the fi
 - `[x]` done (with the commit)
 - `[B]` blocked (by what)
 
+## Every run, before the queue
+
+Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request maps to a point in the review checklist and to a beat in `PLAN.md`. Fix any gap in the plan first, and log it. While waiting on Codex, use spare time to tighten the plan against the verbatim feedback.
+
 ## Queue
 
 1. [x] Standards, skills, review notes, scene decisions, asset audit (cad1566 and earlier)
@@ -43,3 +47,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 
 - 2026-11-28 21:45Z: queue created; items 1–3 done.
 - 2026-11-28 22:00Z: item 4 (E8 audit) done by the live session; item 5 is next.
+- 2026-11-28 22:10Z: verbatim review ledger added; a sentence-by-sentence pass found two partly captured points, now P21 (symbol size) and P22 (board colour), with STANDARDS I9 and plan updates.

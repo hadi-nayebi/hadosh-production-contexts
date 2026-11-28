@@ -2,7 +2,7 @@
 
 Reviewed: `claude-cut-r2.mp4` (commit 3af0c78, SHA-256 6616b259…). Score: **−10 / 100**. Overall verdict: it still reads as a slide presentation, not a motion-graphic film. Values for size, weight and level were chosen without research.
 
-Each point below must be resolved, with the rule from `cut/STANDARDS.md` it now follows, or answered in the r3 plan.
+The verbatim review is `r2-hadi-verbatim.md`; each point below traces to a sentence there. Each point below must be resolved, with the rule from `cut/STANDARDS.md` it now follows, or answered in the r3 plan.
 
 ## Audio
 
@@ -12,7 +12,7 @@ Each point below must be resolved, with the rule from `cut/STANDARDS.md` it now 
 4. **Unit 3 has a continuous noise bed** (the synthesized room tone). Remove it. (A6)
 5. **Unit 4 chalk sound** reads as crumpling paper and is louder than the speech. Replace it. (A3, A7)
 6. **"Think about it"**: keep the effect, and cut the pause after it to about 50–60% of its current length.
-7. **L13 "are read in another language"** is spoken as "reed". Respell it for the voice regeneration (for example "red", or phonetic spelling).
+7. **L13 "are read in another language"**, in the Unit 2 examples, is spoken as "reed". Respell it for the voice regeneration (for example "red", or phonetic spelling). A1 "contract read" has the same past-tense word and is respelled too.
 8. **L01** becomes "Did you know 3.2 quadrillion tokens are processed every month?"
 
 ## Text and lines
@@ -35,3 +35,5 @@ Each point below must be resolved, with the rule from `cut/STANDARDS.md` it now 
 18. **Unit 3 dotted lines**: the static lines of dots have no purpose. Remove them, or make them a moving flock.
 19. **Units 3 and 4 look like slides.** Use real image assets with alpha instead of vector drawings. The desk is a real desktop with objects, not a flat brown plane. Chalk must look hand-drawn, not typed text and straight lines. (I1, L4)
 20. **No scenes.** Every unit plays on a plain background with assets floating on it. Every unit must happen inside a deliberately chosen place, such as a classroom for the board or a library for Unit 3. Without a scene it's a slideshow. (I6)
+21. **Symbols too small, not only too thin.** Hadi: "The individual symbols are too thin and small for the video, which so much real estate we have on the frame." Every symbol or object that carries meaning on its own must be large enough to recognise on a phone. (I9)
+22. **The blackboard's colour was a random choice.** It must be a real board, photographed, with a real slate surface, frame and rail, not a chosen fill colour. (I1, L4)

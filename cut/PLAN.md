@@ -1,6 +1,6 @@
 # Claude cut: r3 director's plan
 
-Written 2026-11-28 with the skills **motion-graphics-explainer**, **explainer-audio-mix** and **video-review-gate**, against `STANDARDS.md` (rule IDs in brackets) and Hadi's r2 review (`reviews/r2-hadi.md`, points P1–P20). The r2 plan is in git history.
+Written 2026-11-28 with the skills **motion-graphics-explainer**, **explainer-audio-mix** and **video-review-gate**, against `STANDARDS.md` (rule IDs in brackets) and Hadi's r2 review (`reviews/r2-hadi-verbatim.md`, worked into points P1–P22 in `reviews/r2-hadi.md`). The r2 plan is in git history.
 
 **Timing source.** Every time below comes from `plan/beats.json`, measured from the voice WAVs by `tools/beats.py` (speech spans, phrases and syllable-aligned word onsets), and from `plan/timeline.json`, which places each clip using the gaps designed here. Film times are seconds. "L03+2.53" means 2.53 s after the start of L03's clip. Build scripts read both files, so a new take re-times every shot tied to it.
 
@@ -254,7 +254,7 @@ Each beat records:
 - **A:** U2-power-lines (foreground, alpha), U2-data-cable, and four real loads in windows: U2-load-bulb, U2-load-motor, U2-load-heater, U2-load-radio.
 - **C:** pull out of the window and tilt up to the overhead lines. Both lines are held in frame. Only a 1.00 → 1.06 push, so the labels are never cropped (P14).
 - **M:**
-  - At "electron" (L14+0.42), blue-white current pulses run along the power line (4 u stroke and glow) and light the four loads in a row of windows.
+  - At "electron" (L14+0.42), blue-white current pulses run along the power line (4 u stroke and glow) and light the four loads in a row of windows. Each load is at least 112 u tall on screen (I9), so the four sit in two large windows per side, not a row of small icons.
   - At "token" (L14+4.20), the lower data cable lights amber, and token motes flow into windows showing the earlier examples.
 - **T:**
   - "electron stream → energy" at T1 36 u, centred at x 500, y 90.
@@ -271,12 +271,12 @@ Each beat records:
 
 **2.10 L17 "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.", 81.99–89.25**
 - **C:** a fast descent (reverse zoom, 81.9–83.1) to the city's old industrial waterfront (U2-industrial). At "era" (L17+4.57), a pan across the river (single axis, 1.0 s) to U2-towers.
-- **M, physical side:** at "physical" (L17+2.18), four distinct machines come to life in sequence:
+- **M, physical side:** at "physical" (L17+2.18), four distinct machines come to life in sequence, each at least 150 u tall as it's lit (I9):
   - a steam engine (piston moves)
   - a power loom (shuttle runs)
   - a locomotive (wheels turn, smoke)
   - a printing press (rollers turn)
-- **M, cognitive side:** windows on the towers show distinct thinking work, fed by token motes:
+- **M, cognitive side:** windows on the towers show distinct thinking work, fed by token motes. Each window is framed at least 150 u tall (I9):
   - a doctor reading a scan
   - a scientist at a whiteboard
   - a translator between two texts
@@ -432,3 +432,5 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 | P18 Dotted lines | 3.1 |
 | P19 Slide look | I1 and I6 throughout, 4.1 |
 | P20 No scenes | §1 Scenes |
+| P21 Symbol size | I9; 2.7 (loads ≥ 112 u), 2.10 (machines and windows ≥ 150 u), 1.0 (radio at 62% of height), 3.x (desk objects fill the frame) |
+| P22 Board colour | 4.1: the photographed board plate U4-board; no fill colour anywhere |
