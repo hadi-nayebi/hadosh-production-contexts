@@ -10,7 +10,10 @@ and a script file giving each clip's spoken text, then measures from the audio:
     (proportional fallback when the counts disagree; the mismatch is reported per phrase)
 
 Usage:
-    python3 tools/beats.py script.json out.json [--pause 0.12]
+    python3 tools/beats.py script.json out.json [--pause 0.12] [--take ID=path ...]
+
+--take measures a new take for clip ID from the given WAV (whole file), instead of the clip's
+current source in the unit JSON.
 
 script.json: {"L01": "three point two quadrillion tokens ...", ...}  (spoken forms, not display text)
 All times are clip-local seconds (0 = the clip's "from" point), so the plan can place clips freely.
@@ -24,6 +27,7 @@ args = sys.argv[1:]
 script = json.loads(Path(args[0]).read_text())
 out_path = Path(args[1])
 PAUSE = float(args[args.index('--pause') + 1]) if '--pause' in args else 0.12
+TAKES = dict(args[i + 1].split('=', 1) for i, a in enumerate(args) if a == '--take')
 HOP = 0.01
 
 def read(path):
@@ -72,7 +76,8 @@ for ref in video['units']:
 result = {"_about": "Measured from the voice WAVs by tools/beats.py. Times are clip-local seconds (0 = the clip's 'from').",
           "pauseThreshold": PAUSE, "clips": {}}
 for unit, base, c in clips:
-    x, sr = read(base / c['asset'])
+    if c['id'] in TAKES: c = {**c, 'asset': str((ROOT / TAKES[c['id']]).relative_to(base, walk_up=True)) if False else None, 'from': None, 'to': None, '_path': ROOT / TAKES[c['id']]}
+    x, sr = read(c.get('_path') or base / c['asset'])
     a = int((c.get('from') or 0) * sr); b = int(c['to'] * sr) if c.get('to') else len(x)
     x = x[a:b]; db = envelope(x, sr)
     gate = max(db.max() - 30, -45)
@@ -101,7 +106,7 @@ for unit, base, c in clips:
             onsets.append({"word": w, "t": round(q * HOP, 2), "syllables": n})
             k += n
     result["clips"][c['id']] = {
-        "unit": unit, "asset": c['asset'], "from": c.get('from'), "to": c.get('to'),
+        "unit": unit, "asset": str(c['_path'].relative_to(ROOT)) if c.get('_path') else c['asset'], "from": c.get('from'), "to": c.get('to'),
         "speech": [round(idx[0] * HOP, 2), round((idx[-1] + 1) * HOP, 2)],
         "phrases": [[round(r0 * HOP, 2), round((r1 + 1) * HOP, 2)] for r0, r1 in runs],
         "syllablesMeasured": len(nuc), "syllablesInScript": total,

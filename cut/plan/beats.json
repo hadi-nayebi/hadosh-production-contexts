@@ -4,17 +4,17 @@
  "clips": {
   "A1": {
    "unit": "u1-scale",
-   "asset": "../../assets/audio/agents/A1.wav",
-   "from": 0.07,
-   "to": 2.05,
+   "asset": "assets/audio/agents/A1.wav",
+   "from": null,
+   "to": null,
    "speech": [
-    0.22,
-    1.88
+    0.29,
+    1.95
    ],
    "phrases": [
     [
-     0.22,
-     1.88
+     0.29,
+     1.95
     ]
    ],
    "syllablesMeasured": 7,
@@ -22,22 +22,22 @@
    "words": [
     {
      "word": "Forty",
-     "t": 0.35,
+     "t": 0.42,
      "syllables": 2
     },
     {
      "word": "page",
-     "t": 0.62,
+     "t": 0.69,
      "syllables": 1
     },
     {
      "word": "contract",
-     "t": 1.03,
+     "t": 1.1,
      "syllables": 2
     },
     {
-     "word": "read.",
-     "t": 1.59,
+     "word": "red.",
+     "t": 1.66,
      "syllables": 1
     }
    ]
@@ -174,64 +174,96 @@
   },
   "L01": {
    "unit": "u1-scale",
-   "asset": "../../assets/audio/narration/L01.wav",
+   "asset": "assets/audio/narration/L01.wav",
    "from": null,
    "to": null,
    "speech": [
-    0.29,
-    3.24
+    0.22,
+    4.74
    ],
    "phrases": [
     [
-     0.29,
-     2.11
+     0.22,
+     0.77
     ],
     [
-     2.24,
-     3.24
+     0.9,
+     1.13
+    ],
+    [
+     1.24,
+     1.45
+    ],
+    [
+     1.56,
+     3.46
+    ],
+    [
+     3.57,
+     4.74
     ]
    ],
-   "syllablesMeasured": 12,
-   "syllablesInScript": 15,
+   "syllablesMeasured": 16,
+   "syllablesInScript": 19,
    "words": [
     {
+     "word": "Did",
+     "t": 0.22,
+     "syllables": 1
+    },
+    {
+     "word": "you",
+     "t": 0.52,
+     "syllables": 1
+    },
+    {
+     "word": "know",
+     "t": 0.9,
+     "syllables": 1
+    },
+    {
      "word": "three",
-     "t": 0.33,
+     "t": 1.24,
      "syllables": 1
     },
     {
      "word": "point",
-     "t": 0.56,
+     "t": 1.24,
      "syllables": 1
     },
     {
      "word": "two",
-     "t": 0.86,
+     "t": 1.64,
      "syllables": 1
     },
     {
      "word": "quadrillion",
-     "t": 0.86,
+     "t": 1.95,
      "syllables": 3
     },
     {
      "word": "tokens",
-     "t": 1.76,
+     "t": 2.9,
      "syllables": 2
     },
     {
+     "word": "are",
+     "t": 3.3,
+     "syllables": 1
+    },
+    {
      "word": "processed",
-     "t": 1.94,
+     "t": 3.57,
      "syllables": 3
     },
     {
      "word": "every",
-     "t": 2.69,
+     "t": 4.14,
      "syllables": 3
     },
     {
-     "word": "month.",
-     "t": 3.05,
+     "word": "month?",
+     "t": 4.57,
      "syllables": 1
     }
    ]
@@ -1150,69 +1182,69 @@
   },
   "L13": {
    "unit": "u2-work",
-   "asset": "../../assets/audio/narration/master.wav",
-   "from": 54.82,
-   "to": 58.322,
+   "asset": "assets/audio/narration/L13.wav",
+   "from": null,
+   "to": null,
    "speech": [
-    0.07,
-    3.33
+    0.24,
+    2.93
    ],
    "phrases": [
     [
-     0.07,
-     2.94
+     0.24,
+     1.81
     ],
     [
-     3.14,
-     3.33
+     1.95,
+     2.93
     ]
    ],
-   "syllablesMeasured": 12,
+   "syllablesMeasured": 11,
    "syllablesInScript": 13,
    "words": [
     {
      "word": "Words",
-     "t": 0.21,
+     "t": 0.24,
      "syllables": 1
     },
     {
      "word": "written",
-     "t": 0.48,
+     "t": 0.64,
      "syllables": 2
     },
     {
      "word": "in",
-     "t": 1.05,
+     "t": 1.08,
      "syllables": 1
     },
     {
      "word": "one",
-     "t": 1.33,
+     "t": 1.08,
      "syllables": 1
     },
     {
      "word": "language",
-     "t": 1.59,
+     "t": 1.32,
      "syllables": 2
     },
     {
      "word": "are",
-     "t": 1.93,
+     "t": 1.95,
      "syllables": 1
     },
     {
-     "word": "read",
-     "t": 2.19,
+     "word": "red",
+     "t": 2.12,
      "syllables": 1
     },
     {
      "word": "in",
-     "t": 2.51,
+     "t": 2.45,
      "syllables": 1
     },
     {
      "word": "another.",
-     "t": 2.57,
+     "t": 2.45,
      "syllables": 3
     }
    ]

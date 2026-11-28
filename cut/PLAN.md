@@ -75,7 +75,7 @@ Every shot has a background plate, a midground set and a foreground layer. Camer
 
 ## 2. Timeline
 
-All film times come from `plan/timeline.json`.
+All film times come from `plan/timeline.json`, which `tools/timeline.py` generates from the measured takes (`plan/beats.json`) and the designed gaps (`plan/gaps.json`). Build scripts read it, so the table below is a snapshot. On 2026-11-28 the real L01 take (4.52 s) and L13 take (2.69 s) arrived, which moved everything after L01 by up to +0.95 s. The film now ends at 149.6 s.
 
 | Clip | Speech (film s) | Gap before | Why that gap |
 |---|---|---|---|

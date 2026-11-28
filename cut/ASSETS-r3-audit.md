@@ -37,3 +37,10 @@ Every image is a PNG or WebP. Layered pieces have alpha. Each is lit to match it
 | Audio | — | Instrumental music (licensed or generated) with attribution. Effects: radio tuning sweeps and static bursts, a chalk tap and scratch, an eraser swipe, paper and page sounds, a stamp thud. |
 
 Requests go to Codex through `HQ.json` together with the r3 shot plan, with one prompt per asset (subject, angle, lighting, size, alpha).
+
+## Intake log
+
+| Date | Asset | Check | Result |
+|---|---|---|---|
+| 2026-11-28 | A1, L01, L13 takes (Codex f90ab83) | 48 kHz WAVs; speech measured with `tools/beats.py --take`. A1 is the single clause "Forty-page contract red." (1.66 s). L01 opens with "Did you know" (4.52 s). L13 is 2.69 s, with "red" measured at 2.12 s. | **Accepted.** Timeline regenerated with `tools/timeline.py` (film end 149.6 s). The pronunciation still needs a human listen (explainer-audio-mix §2). |
+| 2026-11-28 | U1-room, U1-window-frame, U1-radio, U1-radio-dial-glow, U1-radio-needle, U1-sky-dusk, U1-skyline-far, U1-skyline-mid, U1-clouds, U1-starling-sheet (Codex 2f03519) | Every size matches the request. Alpha is a real channel wherever requested: the room's window opening is transparent, and the skylines' and clouds' skies are transparent. The dial glow and needle are registered to the radio's dial window. Light is dusk throughout. | **Accepted, all 10.** One note: the tuning needle is very thin in the image, so the build gives it a slight glow so it reads at phone size (I9). |
