@@ -11,6 +11,7 @@ Use this skill for any narrated explainer or motion-graphics video. Use it toget
 
 A shot reads as a slideshow if any of these is true. Each one means rework, not a note.
 
+- There's no scene: assets float on a solid or gradient background instead of playing out in a real place.
 - Elements fade in and then sit still. Opacity is the only thing that changes.
 - A new static layout appears for each narration line: boxes, cards or centred text.
 - Objects are drawn as thin vector outlines when an image of the real thing could be used.
@@ -44,6 +45,9 @@ Write the plan first. It should hold at least 80% of the decisions; anything lef
 
 ## 2. Visual rules
 
+- **Every unit happens in a scene.** Before designing anything, choose a real place for each unit: a room, a street, a library, a classroom, a sky over a city. Build it from image plates in depth (a background plate, midground set pieces, foreground elements) with light that has a direction and a time of day. Every motion graphic plays out inside that place, and objects touch its surfaces, catch its light and cast shadows into it.
+  - A solid colour or gradient with assets floating on it is a slide, not a scene. It fails review.
+  - The plan states each unit's place, why the place fits the idea, and how one place hands over to the next (a window, a zoom, light that carries through).
 - **Images for objects.** Use photographic or rendered PNG/WebP with alpha. Use vector line art only for diagrams and data, never for physical objects or surfaces.
 - **The subject fills the frame.** Its bounding box is at least 50% of frame width or 60% of frame height while it's being discussed. Supporting elements sit around it, not stacked in a corner.
 - **Depth.** Every shot has at least three planes: background, midground and foreground. When the camera moves, the planes move at different rates (parallax; the foreground moves fastest). Objects that rest on a surface cast contact shadows.

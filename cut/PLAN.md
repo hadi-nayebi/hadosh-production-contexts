@@ -1,3 +1,16 @@
+# r3 scene decisions (2026-11-28)
+
+Each unit plays inside one place (STANDARDS I6). The film runs from dusk to the next morning, and the token hands each place over to the next.
+
+| Unit | Scene | Why this place | Handover to the next unit |
+|---|---|---|---|
+| 1 Scale | A dark room at dusk. An old radio sits on the windowsill, and a city skyline lies beyond the glass. | The agent voices come out of the radio. Their words lift off as particles, pass through the window, and become a real murmuration over the city at dusk, the place starlings actually gather. It forms "3.2 quadrillion" against the sky. | The flock settles into the city's lit windows. |
+| 2 Work | The same city at night, from street level up its building faces. Every lit window is a place where tokens are doing a job (search, translation, a document, an answer). Power lines and data lines feed the buildings. | The examples become real windows in a real city. "Electron stream" runs along the power lines and "token stream" along the data lines. The crane-up and zoom-out to region and Earth leave from this city. | Earth at night, then down into one lit window: a desk in a library. |
+| 3 Origin | A library reading room at night: a wooden desk with a green banker's lamp, real papers, a dictionary and a cup, and shelves receding behind. | This is where the 2017 paper and the idea of language from vast collections of text belong. The closing pull-out rises through the library's rings of shelves. | The lamp light becomes morning light through a classroom window. |
+| 4 Board | A classroom in the morning. Light falls from the window across rows of desks, and the camera pushes in to the blackboard, with its wooden frame, chalk rail, chalk and eraser. | This is the start of the series' lessons. The token becomes the piece of chalk's mark. | End of the segment. |
+
+Scene plates (background, midground set pieces, foreground elements, all with alpha where layered) are requested from Codex with the full r3 asset list.
+
 # 3.2 Quadrillion Tokens — Claude cut · Director's plan (r3)
 
 ## r3: the plan now lives in the JSON and assets

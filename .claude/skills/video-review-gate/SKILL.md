@@ -57,6 +57,7 @@ For each item, report the measured value, the limit, and pass or fail, with the 
 
 For each shot, mark every slideshow smell present:
 
+- no scene: assets on a solid or gradient background instead of a real place
 - static after a fade
 - vector outlines where an image belongs
 - a flat fill posing as a surface

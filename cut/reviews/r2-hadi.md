@@ -34,3 +34,4 @@ Each point below must be resolved, with the rule from `cut/STANDARDS.md` it now 
 17. **Physical vs cognitive power** repeats one engine icon and one dot web. Use distinct images: industrial-revolution outcomes on one side, human problem-solving on the other. (I4)
 18. **Unit 3 dotted lines**: the static lines of dots have no purpose. Remove them, or make them a moving flock.
 19. **Units 3 and 4 look like slides.** Use real image assets with alpha instead of vector drawings. The desk is a real desktop with objects, not a flat brown plane. Chalk must look hand-drawn, not typed text and straight lines. (I1, L4)
+20. **No scenes.** Every unit plays on a plain background with assets floating on it. Every unit must happen inside a deliberately chosen place, such as a classroom for the board or a library for Unit 3. Without a scene it's a slideshow. (I6)
