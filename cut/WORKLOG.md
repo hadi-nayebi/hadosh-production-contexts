@@ -13,7 +13,7 @@ The hourly scheduled run and live sessions both work from this file. Take the fi
 1. [x] Standards, skills, review notes, scene decisions, asset audit (cad1566 and earlier)
 2. [x] Beat sheet and timeline from the voice track: `tools/beats.py`, `plan/beats.json`, `plan/timeline.json`
 3. [x] r3 shot plan (`PLAN.md`) and asset request (`plan/asset-request.json`), posted to Codex in HQ.json
-4. [ ] E8: `validate.mjs` enforces T1–T3, T5, L1–L3 and I3 on effective sizes, sampled every 0.1 s. Test it against r2: it must fail r2 on point P9 (2024/2026) and point P14 (stream labels).
+4. [~] (live session, 21:45Z) E8: `validate.mjs` enforces T1–T3, T5, L1–L3 and I3 on effective sizes, sampled every 0.1 s. Test it against r2: it must fail r2 on point P9 (2024/2026) and point P14 (stream labels).
 5. [ ] E9: `mix.py` writes separate stems (voice, agents, music, fx); `qa.py` checks separation per voice clip against music and fx separately, effect onsets within 0.3 s of speech, the noise-bed detector, and −14 LUFS / −1 dBTP. Test it against r2: it must flag the Unit 3 room tone (P4) and the Unit 4 chalk (P5).
 6. [ ] E1: layer `depth` (parallax, scale under dolly, haze, contrast, cached depth-of-field blur), then a test scene with 3 plates (I8).
 7. [ ] E3/E4: image `frames` sequences and `blend` modes.
@@ -35,7 +35,7 @@ The hourly scheduled run and live sessions both work from this file. Take the fi
 
 | Request | Posted | Status |
 |---|---|---|
-| r3 images (59), font, music, 12 sound effects, L01, L13 and A1 takes (s-claude-009) | 2026-11-28 | waiting |
+| r3 images (60), font, music, 12 sound effects, L01, L13 and A1 takes (s-claude-009) | 2026-11-28 | waiting |
 
 If a request is still waiting more than 6 hours after Codex's next scheduled run, post a reminder in `HQ.json` naming the missing IDs, and say so in the run's final message so Hadi can push Codex.
 
