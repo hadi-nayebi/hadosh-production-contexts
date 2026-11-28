@@ -50,7 +50,16 @@ Write the plan first. It should hold at least 80% of the decisions; anything lef
   - The plan states each unit's place, why the place fits the idea, and how one place hands over to the next (a window, a zoom, light that carries through).
 - **Images for objects.** Use photographic or rendered PNG/WebP with alpha. Use vector line art only for diagrams and data, never for physical objects or surfaces.
 - **The subject fills the frame.** Its bounding box is at least 50% of frame width or 60% of frame height while it's being discussed. Supporting elements sit around it, not stacked in a corner.
-- **Depth.** Every shot has at least three planes: background, midground and foreground. When the camera moves, the planes move at different rates (parallax; the foreground moves fastest). Objects that rest on a surface cast contact shadows.
+- **Depth in 2D.** The video is 2D, and depth is built from the assets and the animation, never left flat. Every shot has at least three planes: background, midground and foreground. Each shot uses at least four depth cues:
+  - occlusion
+  - parallax (the foreground moves fastest)
+  - relative scale that changes with dolly
+  - atmospheric haze and lower contrast on distant layers
+  - depth-of-field blur away from the focus plane
+  - cast and contact shadows
+  - light falloff from the scene's source
+  - motion that slows and shrinks as things move away
+  - Give each layer a depth value, and derive parallax, scale, haze and blur from it.
 - **Three motion layers in every shot.** A shot that looks flat usually lacks the secondary or ambient layer.
   - primary: the subject's action
   - secondary: elements that react to it, such as shadows, particles or connected parts

@@ -1,0 +1,2540 @@
+{
+ "_about": "Measured from the voice WAVs by tools/beats.py. Times are clip-local seconds (0 = the clip's 'from').",
+ "pauseThreshold": 0.12,
+ "clips": {
+  "A1": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/agents/A1.wav",
+   "from": 0.07,
+   "to": 2.05,
+   "speech": [
+    0.22,
+    1.88
+   ],
+   "phrases": [
+    [
+     0.22,
+     1.88
+    ]
+   ],
+   "syllablesMeasured": 7,
+   "syllablesInScript": 6,
+   "words": [
+    {
+     "word": "Forty",
+     "t": 0.35,
+     "syllables": 2
+    },
+    {
+     "word": "page",
+     "t": 0.62,
+     "syllables": 1
+    },
+    {
+     "word": "contract",
+     "t": 1.03,
+     "syllables": 2
+    },
+    {
+     "word": "read.",
+     "t": 1.59,
+     "syllables": 1
+    }
+   ]
+  },
+  "A2": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/agents/A2.wav",
+   "from": 0.06,
+   "to": 2.62,
+   "speech": [
+    0.2,
+    2.53
+   ],
+   "phrases": [
+    [
+     0.2,
+     2.53
+    ]
+   ],
+   "syllablesMeasured": 12,
+   "syllablesInScript": 12,
+   "words": [
+    {
+     "word": "Translating",
+     "t": 0.24,
+     "syllables": 3
+    },
+    {
+     "word": "the",
+     "t": 0.97,
+     "syllables": 1
+    },
+    {
+     "word": "shelter",
+     "t": 1.41,
+     "syllables": 2
+    },
+    {
+     "word": "notice",
+     "t": 1.68,
+     "syllables": 2
+    },
+    {
+     "word": "into",
+     "t": 1.9,
+     "syllables": 2
+    },
+    {
+     "word": "Spanish.",
+     "t": 2.13,
+     "syllables": 2
+    }
+   ]
+  },
+  "A3": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/agents/A3.wav",
+   "from": 0.06,
+   "to": 1.38,
+   "speech": [
+    0.2,
+    1.26
+   ],
+   "phrases": [
+    [
+     0.2,
+     1.26
+    ]
+   ],
+   "syllablesMeasured": 5,
+   "syllablesInScript": 5,
+   "words": [
+    {
+     "word": "Both",
+     "t": 0.28,
+     "syllables": 1
+    },
+    {
+     "word": "bids",
+     "t": 0.48,
+     "syllables": 1
+    },
+    {
+     "word": "compared.",
+     "t": 0.63,
+     "syllables": 3
+    }
+   ]
+  },
+  "A4": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/agents/A4.wav",
+   "from": 0.06,
+   "to": 1.7,
+   "speech": [
+    0.19,
+    1.5
+   ],
+   "phrases": [
+    [
+     0.19,
+     1.5
+    ]
+   ],
+   "syllablesMeasured": 7,
+   "syllablesInScript": 7,
+   "words": [
+    {
+     "word": "I",
+     "t": 0.19,
+     "syllables": 1
+    },
+    {
+     "word": "read",
+     "t": 0.37,
+     "syllables": 1
+    },
+    {
+     "word": "what",
+     "t": 0.6,
+     "syllables": 1
+    },
+    {
+     "word": "comes",
+     "t": 0.77,
+     "syllables": 2
+    },
+    {
+     "word": "before.",
+     "t": 1.19,
+     "syllables": 2
+    }
+   ]
+  },
+  "L01": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/L01.wav",
+   "from": null,
+   "to": null,
+   "speech": [
+    0.29,
+    3.24
+   ],
+   "phrases": [
+    [
+     0.29,
+     2.11
+    ],
+    [
+     2.24,
+     3.24
+    ]
+   ],
+   "syllablesMeasured": 12,
+   "syllablesInScript": 15,
+   "words": [
+    {
+     "word": "three",
+     "t": 0.33,
+     "syllables": 1
+    },
+    {
+     "word": "point",
+     "t": 0.56,
+     "syllables": 1
+    },
+    {
+     "word": "two",
+     "t": 0.86,
+     "syllables": 1
+    },
+    {
+     "word": "quadrillion",
+     "t": 0.86,
+     "syllables": 3
+    },
+    {
+     "word": "tokens",
+     "t": 1.76,
+     "syllables": 2
+    },
+    {
+     "word": "processed",
+     "t": 1.94,
+     "syllables": 3
+    },
+    {
+     "word": "every",
+     "t": 2.69,
+     "syllables": 3
+    },
+    {
+     "word": "month.",
+     "t": 3.05,
+     "syllables": 1
+    }
+   ]
+  },
+  "L02": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 3.129,
+   "to": 6.713,
+   "speech": [
+    0.15,
+    3.38
+   ],
+   "phrases": [
+    [
+     0.15,
+     1.6
+    ],
+    [
+     2.02,
+     3.38
+    ]
+   ],
+   "syllablesMeasured": 12,
+   "syllablesInScript": 12,
+   "words": [
+    {
+     "word": "And",
+     "t": 0.15,
+     "syllables": 1
+    },
+    {
+     "word": "that",
+     "t": 0.32,
+     "syllables": 1
+    },
+    {
+     "word": "is",
+     "t": 0.5,
+     "syllables": 1
+    },
+    {
+     "word": "Google",
+     "t": 0.75,
+     "syllables": 2
+    },
+    {
+     "word": "alone,",
+     "t": 1.16,
+     "syllables": 2
+    },
+    {
+     "word": "by",
+     "t": 2.3,
+     "syllables": 1
+    },
+    {
+     "word": "Google's",
+     "t": 2.48,
+     "syllables": 2
+    },
+    {
+     "word": "own",
+     "t": 2.78,
+     "syllables": 1
+    },
+    {
+     "word": "count.",
+     "t": 3.11,
+     "syllables": 1
+    }
+   ]
+  },
+  "L03": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 6.993,
+   "to": 11.742,
+   "speech": [
+    0.06,
+    4.16
+   ],
+   "phrases": [
+    [
+     0.06,
+     3.61
+    ],
+    [
+     3.72,
+     4.16
+    ]
+   ],
+   "syllablesMeasured": 19,
+   "syllablesInScript": 18,
+   "words": [
+    {
+     "word": "Its",
+     "t": 0.06,
+     "syllables": 1
+    },
+    {
+     "word": "monthly",
+     "t": 0.21,
+     "syllables": 2
+    },
+    {
+     "word": "processing",
+     "t": 0.58,
+     "syllables": 3
+    },
+    {
+     "word": "grew",
+     "t": 1.29,
+     "syllables": 1
+    },
+    {
+     "word": "by",
+     "t": 1.56,
+     "syllables": 1
+    },
+    {
+     "word": "more",
+     "t": 1.77,
+     "syllables": 1
+    },
+    {
+     "word": "than",
+     "t": 2.32,
+     "syllables": 1
+    },
+    {
+     "word": "three",
+     "t": 2.53,
+     "syllables": 1
+    },
+    {
+     "word": "hundred",
+     "t": 2.73,
+     "syllables": 2
+    },
+    {
+     "word": "times",
+     "t": 3.07,
+     "syllables": 2
+    },
+    {
+     "word": "in",
+     "t": 3.72,
+     "syllables": 1
+    },
+    {
+     "word": "two",
+     "t": 3.89,
+     "syllables": 1
+    },
+    {
+     "word": "years.",
+     "t": 4.12,
+     "syllables": 1
+    }
+   ]
+  },
+  "L04": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/L04.wav",
+   "from": null,
+   "to": null,
+   "speech": [
+    0.27,
+    7.11
+   ],
+   "phrases": [
+    [
+     0.27,
+     0.72
+    ],
+    [
+     0.83,
+     3.91
+    ],
+    [
+     4.2,
+     5.48
+    ],
+    [
+     5.65,
+     7.11
+    ]
+   ],
+   "syllablesMeasured": 31,
+   "syllablesInScript": 33,
+   "words": [
+    {
+     "word": "To",
+     "t": 0.29,
+     "syllables": 1
+    },
+    {
+     "word": "grasp",
+     "t": 0.41,
+     "syllables": 1
+    },
+    {
+     "word": "the",
+     "t": 0.83,
+     "syllables": 1
+    },
+    {
+     "word": "scale:",
+     "t": 0.98,
+     "syllables": 2
+    },
+    {
+     "word": "all",
+     "t": 1.61,
+     "syllables": 1
+    },
+    {
+     "word": "the",
+     "t": 1.7,
+     "syllables": 1
+    },
+    {
+     "word": "usable",
+     "t": 1.85,
+     "syllables": 3
+    },
+    {
+     "word": "public",
+     "t": 2.16,
+     "syllables": 2
+    },
+    {
+     "word": "text",
+     "t": 2.54,
+     "syllables": 1
+    },
+    {
+     "word": "people",
+     "t": 2.8,
+     "syllables": 2
+    },
+    {
+     "word": "have",
+     "t": 3.3,
+     "syllables": 1
+    },
+    {
+     "word": "written",
+     "t": 3.56,
+     "syllables": 2
+    },
+    {
+     "word": "is",
+     "t": 4.2,
+     "syllables": 1
+    },
+    {
+     "word": "estimated",
+     "t": 4.39,
+     "syllables": 4
+    },
+    {
+     "word": "at",
+     "t": 5.09,
+     "syllables": 1
+    },
+    {
+     "word": "about",
+     "t": 5.29,
+     "syllables": 2
+    },
+    {
+     "word": "three",
+     "t": 5.73,
+     "syllables": 1
+    },
+    {
+     "word": "hundred",
+     "t": 5.82,
+     "syllables": 2
+    },
+    {
+     "word": "trillion",
+     "t": 6.32,
+     "syllables": 2
+    },
+    {
+     "word": "tokens.",
+     "t": 6.87,
+     "syllables": 2
+    }
+   ]
+  },
+  "L05": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 19.795,
+   "to": 23.003,
+   "speech": [
+    0.08,
+    2.96
+   ],
+   "phrases": [
+    [
+     0.08,
+     2.67
+    ],
+    [
+     2.83,
+     2.96
+    ]
+   ],
+   "syllablesMeasured": 13,
+   "syllablesInScript": 12,
+   "words": [
+    {
+     "word": "That's",
+     "t": 0.08,
+     "syllables": 1
+    },
+    {
+     "word": "about",
+     "t": 0.37,
+     "syllables": 2
+    },
+    {
+     "word": "a",
+     "t": 0.64,
+     "syllables": 1
+    },
+    {
+     "word": "tenth",
+     "t": 0.96,
+     "syllables": 1
+    },
+    {
+     "word": "of",
+     "t": 1.2,
+     "syllables": 1
+    },
+    {
+     "word": "Google's",
+     "t": 1.45,
+     "syllables": 2
+    },
+    {
+     "word": "monthly",
+     "t": 2.1,
+     "syllables": 2
+    },
+    {
+     "word": "volume.",
+     "t": 2.5,
+     "syllables": 2
+    }
+   ]
+  },
+  "L06": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 23.283,
+   "to": 25.1,
+   "speech": [
+    0.1,
+    1.51
+   ],
+   "phrases": [
+    [
+     0.1,
+     1.26
+    ],
+    [
+     1.46,
+     1.51
+    ]
+   ],
+   "syllablesMeasured": 5,
+   "syllablesInScript": 6,
+   "words": [
+    {
+     "word": "Let",
+     "t": 0.1,
+     "syllables": 1
+    },
+    {
+     "word": "me",
+     "t": 0.3,
+     "syllables": 1
+    },
+    {
+     "word": "say",
+     "t": 0.54,
+     "syllables": 1
+    },
+    {
+     "word": "that",
+     "t": 0.54,
+     "syllables": 1
+    },
+    {
+     "word": "again.",
+     "t": 0.73,
+     "syllables": 2
+    }
+   ]
+  },
+  "L07": {
+   "unit": "u1-scale",
+   "asset": "../../assets/audio/narration/L07.wav",
+   "from": null,
+   "to": null,
+   "speech": [
+    0.27,
+    7.25
+   ],
+   "phrases": [
+    [
+     0.27,
+     0.85
+    ],
+    [
+     1.18,
+     3.88
+    ],
+    [
+     4.0,
+     4.17
+    ],
+    [
+     4.82,
+     5.56
+    ],
+    [
+     5.7,
+     7.25
+    ]
+   ],
+   "syllablesMeasured": 28,
+   "syllablesInScript": 33,
+   "words": [
+    {
+     "word": "Every",
+     "t": 0.27,
+     "syllables": 3
+    },
+    {
+     "word": "month,",
+     "t": 1.18,
+     "syllables": 1
+    },
+    {
+     "word": "Google",
+     "t": 1.18,
+     "syllables": 2
+    },
+    {
+     "word": "alone",
+     "t": 1.59,
+     "syllables": 2
+    },
+    {
+     "word": "processes",
+     "t": 2.1,
+     "syllables": 3
+    },
+    {
+     "word": "more",
+     "t": 2.5,
+     "syllables": 1
+    },
+    {
+     "word": "than",
+     "t": 2.61,
+     "syllables": 1
+    },
+    {
+     "word": "ten",
+     "t": 2.89,
+     "syllables": 1
+    },
+    {
+     "word": "times",
+     "t": 3.13,
+     "syllables": 2
+    },
+    {
+     "word": "that",
+     "t": 3.69,
+     "syllables": 1
+    },
+    {
+     "word": "whole",
+     "t": 3.69,
+     "syllables": 2
+    },
+    {
+     "word": "estimate.",
+     "t": 4.09,
+     "syllables": 3
+    },
+    {
+     "word": "The",
+     "t": 5.12,
+     "syllables": 1
+    },
+    {
+     "word": "same",
+     "t": 5.44,
+     "syllables": 1
+    },
+    {
+     "word": "words,",
+     "t": 5.44,
+     "syllables": 1
+    },
+    {
+     "word": "passing",
+     "t": 5.7,
+     "syllables": 2
+    },
+    {
+     "word": "through",
+     "t": 6.14,
+     "syllables": 1
+    },
+    {
+     "word": "again",
+     "t": 6.42,
+     "syllables": 2
+    },
+    {
+     "word": "and",
+     "t": 6.74,
+     "syllables": 1
+    },
+    {
+     "word": "again.",
+     "t": 6.95,
+     "syllables": 2
+    }
+   ]
+  },
+  "L08": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 35.457,
+   "to": 40.578,
+   "speech": [
+    0.1,
+    4.54
+   ],
+   "phrases": [
+    [
+     0.1,
+     1.38
+    ],
+    [
+     2.37,
+     3.6
+    ],
+    [
+     3.77,
+     4.03
+    ],
+    [
+     4.2,
+     4.54
+    ]
+   ],
+   "syllablesMeasured": 15,
+   "syllablesInScript": 16,
+   "words": [
+    {
+     "word": "And",
+     "t": 0.1,
+     "syllables": 1
+    },
+    {
+     "word": "here",
+     "t": 0.19,
+     "syllables": 1
+    },
+    {
+     "word": "is",
+     "t": 0.43,
+     "syllables": 1
+    },
+    {
+     "word": "what",
+     "t": 0.68,
+     "syllables": 1
+    },
+    {
+     "word": "it",
+     "t": 0.88,
+     "syllables": 1
+    },
+    {
+     "word": "does:",
+     "t": 1.07,
+     "syllables": 1
+    },
+    {
+     "word": "every",
+     "t": 2.37,
+     "syllables": 3
+    },
+    {
+     "word": "token",
+     "t": 2.84,
+     "syllables": 2
+    },
+    {
+     "word": "of",
+     "t": 3.22,
+     "syllables": 1
+    },
+    {
+     "word": "it",
+     "t": 3.4,
+     "syllables": 1
+    },
+    {
+     "word": "goes",
+     "t": 3.77,
+     "syllables": 1
+    },
+    {
+     "word": "to",
+     "t": 4.2,
+     "syllables": 1
+    },
+    {
+     "word": "work.",
+     "t": 4.3,
+     "syllables": 1
+    }
+   ]
+  },
+  "L09": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 40.858,
+   "to": 44.067,
+   "speech": [
+    0.03,
+    3.0
+   ],
+   "phrases": [
+    [
+     0.03,
+     1.41
+    ],
+    [
+     1.63,
+     2.68
+    ],
+    [
+     2.83,
+     3.0
+    ]
+   ],
+   "syllablesMeasured": 12,
+   "syllablesInScript": 11,
+   "words": [
+    {
+     "word": "A",
+     "t": 0.03,
+     "syllables": 1
+    },
+    {
+     "word": "search",
+     "t": 0.31,
+     "syllables": 1
+    },
+    {
+     "word": "comes",
+     "t": 0.55,
+     "syllables": 2
+    },
+    {
+     "word": "back",
+     "t": 1.15,
+     "syllables": 1
+    },
+    {
+     "word": "as",
+     "t": 1.66,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 1.9,
+     "syllables": 1
+    },
+    {
+     "word": "written",
+     "t": 2.09,
+     "syllables": 2
+    },
+    {
+     "word": "answer.",
+     "t": 2.61,
+     "syllables": 2
+    }
+   ]
+  },
+  "L10": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 44.347,
+   "to": 47.943,
+   "speech": [
+    0.2,
+    3.36
+   ],
+   "phrases": [
+    [
+     0.2,
+     1.27
+    ],
+    [
+     1.42,
+     1.46
+    ],
+    [
+     1.67,
+     2.45
+    ],
+    [
+     2.57,
+     2.67
+    ],
+    [
+     2.85,
+     3.36
+    ]
+   ],
+   "syllablesMeasured": 13,
+   "syllablesInScript": 15,
+   "words": [
+    {
+     "word": "A",
+     "t": 0.2,
+     "syllables": 1
+    },
+    {
+     "word": "voice",
+     "t": 0.28,
+     "syllables": 1
+    },
+    {
+     "word": "becomes",
+     "t": 0.57,
+     "syllables": 3
+    },
+    {
+     "word": "text;",
+     "t": 0.96,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 1.67,
+     "syllables": 1
+    },
+    {
+     "word": "long",
+     "t": 1.86,
+     "syllables": 1
+    },
+    {
+     "word": "document,",
+     "t": 2.12,
+     "syllables": 3
+    },
+    {
+     "word": "a",
+     "t": 2.85,
+     "syllables": 1
+    },
+    {
+     "word": "summary.",
+     "t": 2.85,
+     "syllables": 3
+    }
+   ]
+  },
+  "L11": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 48.223,
+   "to": 51.048,
+   "speech": [
+    0.23,
+    2.29
+   ],
+   "phrases": [
+    [
+     0.23,
+     1.3
+    ],
+    [
+     1.41,
+     1.57
+    ],
+    [
+     1.75,
+     2.07
+    ],
+    [
+     2.18,
+     2.29
+    ]
+   ],
+   "syllablesMeasured": 8,
+   "syllablesInScript": 9,
+   "words": [
+    {
+     "word": "Millions",
+     "t": 0.23,
+     "syllables": 2
+    },
+    {
+     "word": "of",
+     "t": 0.82,
+     "syllables": 1
+    },
+    {
+     "word": "hours",
+     "t": 1.12,
+     "syllables": 1
+    },
+    {
+     "word": "of",
+     "t": 1.41,
+     "syllables": 1
+    },
+    {
+     "word": "speech",
+     "t": 1.41,
+     "syllables": 1
+    },
+    {
+     "word": "become",
+     "t": 1.75,
+     "syllables": 2
+    },
+    {
+     "word": "text.",
+     "t": 2.18,
+     "syllables": 1
+    }
+   ]
+  },
+  "L12": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 51.328,
+   "to": 54.54,
+   "speech": [
+    0.33,
+    2.72
+   ],
+   "phrases": [
+    [
+     0.33,
+     2.72
+    ]
+   ],
+   "syllablesMeasured": 13,
+   "syllablesInScript": 13,
+   "words": [
+    {
+     "word": "Billions",
+     "t": 0.41,
+     "syllables": 2
+    },
+    {
+     "word": "of",
+     "t": 0.9,
+     "syllables": 1
+    },
+    {
+     "word": "searches",
+     "t": 1.02,
+     "syllables": 2
+    },
+    {
+     "word": "are",
+     "t": 1.46,
+     "syllables": 1
+    },
+    {
+     "word": "answered",
+     "t": 1.53,
+     "syllables": 3
+    },
+    {
+     "word": "in",
+     "t": 2.04,
+     "syllables": 1
+    },
+    {
+     "word": "written",
+     "t": 2.25,
+     "syllables": 2
+    },
+    {
+     "word": "words.",
+     "t": 2.5,
+     "syllables": 1
+    }
+   ]
+  },
+  "L13": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 54.82,
+   "to": 58.322,
+   "speech": [
+    0.07,
+    3.33
+   ],
+   "phrases": [
+    [
+     0.07,
+     2.94
+    ],
+    [
+     3.14,
+     3.33
+    ]
+   ],
+   "syllablesMeasured": 12,
+   "syllablesInScript": 13,
+   "words": [
+    {
+     "word": "Words",
+     "t": 0.21,
+     "syllables": 1
+    },
+    {
+     "word": "written",
+     "t": 0.48,
+     "syllables": 2
+    },
+    {
+     "word": "in",
+     "t": 1.05,
+     "syllables": 1
+    },
+    {
+     "word": "one",
+     "t": 1.33,
+     "syllables": 1
+    },
+    {
+     "word": "language",
+     "t": 1.59,
+     "syllables": 2
+    },
+    {
+     "word": "are",
+     "t": 1.93,
+     "syllables": 1
+    },
+    {
+     "word": "read",
+     "t": 2.19,
+     "syllables": 1
+    },
+    {
+     "word": "in",
+     "t": 2.51,
+     "syllables": 1
+    },
+    {
+     "word": "another.",
+     "t": 2.57,
+     "syllables": 3
+    }
+   ]
+  },
+  "L14": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 58.602,
+   "to": 66.062,
+   "speech": [
+    0.09,
+    7.35
+   ],
+   "phrases": [
+    [
+     0.09,
+     2.96
+    ],
+    [
+     3.1,
+     3.33
+    ],
+    [
+     3.78,
+     5.68
+    ],
+    [
+     5.8,
+     6.95
+    ],
+    [
+     7.11,
+     7.35
+    ]
+   ],
+   "syllablesMeasured": 33,
+   "syllablesInScript": 31,
+   "words": [
+    {
+     "word": "If",
+     "t": 0.09,
+     "syllables": 1
+    },
+    {
+     "word": "the",
+     "t": 0.25,
+     "syllables": 1
+    },
+    {
+     "word": "electron",
+     "t": 0.42,
+     "syllables": 3
+    },
+    {
+     "word": "stream",
+     "t": 1.01,
+     "syllables": 1
+    },
+    {
+     "word": "was",
+     "t": 1.25,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 1.41,
+     "syllables": 1
+    },
+    {
+     "word": "general",
+     "t": 1.95,
+     "syllables": 3
+    },
+    {
+     "word": "form",
+     "t": 2.56,
+     "syllables": 1
+    },
+    {
+     "word": "of",
+     "t": 2.91,
+     "syllables": 1
+    },
+    {
+     "word": "energy,",
+     "t": 3.22,
+     "syllables": 3
+    },
+    {
+     "word": "the",
+     "t": 4.03,
+     "syllables": 1
+    },
+    {
+     "word": "token",
+     "t": 4.2,
+     "syllables": 2
+    },
+    {
+     "word": "stream",
+     "t": 4.87,
+     "syllables": 1
+    },
+    {
+     "word": "is",
+     "t": 5.02,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 5.25,
+     "syllables": 1
+    },
+    {
+     "word": "general",
+     "t": 5.56,
+     "syllables": 3
+    },
+    {
+     "word": "form",
+     "t": 6.31,
+     "syllables": 1
+    },
+    {
+     "word": "of",
+     "t": 6.6,
+     "syllables": 1
+    },
+    {
+     "word": "intelligence.",
+     "t": 6.89,
+     "syllables": 4
+    }
+   ]
+  },
+  "L15": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 66.341,
+   "to": 71.097,
+   "speech": [
+    0.26,
+    4.44
+   ],
+   "phrases": [
+    [
+     0.26,
+     0.42
+    ],
+    [
+     0.54,
+     4.44
+    ]
+   ],
+   "syllablesMeasured": 24,
+   "syllablesInScript": 21,
+   "words": [
+    {
+     "word": "So",
+     "t": 0.26,
+     "syllables": 1
+    },
+    {
+     "word": "humanity,",
+     "t": 0.32,
+     "syllables": 4
+    },
+    {
+     "word": "with",
+     "t": 1.06,
+     "syllables": 1
+    },
+    {
+     "word": "its",
+     "t": 1.22,
+     "syllables": 1
+    },
+    {
+     "word": "machines,",
+     "t": 1.36,
+     "syllables": 3
+    },
+    {
+     "word": "is",
+     "t": 1.85,
+     "syllables": 1
+    },
+    {
+     "word": "now",
+     "t": 2.39,
+     "syllables": 1
+    },
+    {
+     "word": "processing",
+     "t": 2.6,
+     "syllables": 3
+    },
+    {
+     "word": "language",
+     "t": 3.23,
+     "syllables": 2
+    },
+    {
+     "word": "at",
+     "t": 3.62,
+     "syllables": 1
+    },
+    {
+     "word": "this",
+     "t": 3.88,
+     "syllables": 1
+    },
+    {
+     "word": "scale.",
+     "t": 4.17,
+     "syllables": 2
+    }
+   ]
+  },
+  "L16": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 71.378,
+   "to": 72.649,
+   "speech": [
+    0.17,
+    0.9
+   ],
+   "phrases": [
+    [
+     0.17,
+     0.9
+    ]
+   ],
+   "syllablesMeasured": 4,
+   "syllablesInScript": 4,
+   "words": [
+    {
+     "word": "Think",
+     "t": 0.21,
+     "syllables": 1
+    },
+    {
+     "word": "about",
+     "t": 0.42,
+     "syllables": 2
+    },
+    {
+     "word": "it.",
+     "t": 0.75,
+     "syllables": 1
+    }
+   ]
+  },
+  "L17": {
+   "unit": "u2-work",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 72.929,
+   "to": 80.42,
+   "speech": [
+    0.01,
+    7.27
+   ],
+   "phrases": [
+    [
+     0.01,
+     3.1
+    ],
+    [
+     3.47,
+     7.27
+    ]
+   ],
+   "syllablesMeasured": 36,
+   "syllablesInScript": 41,
+   "words": [
+    {
+     "word": "If",
+     "t": 0.01,
+     "syllables": 1
+    },
+    {
+     "word": "industrialization",
+     "t": 0.13,
+     "syllables": 6
+    },
+    {
+     "word": "multiplied",
+     "t": 0.95,
+     "syllables": 3
+    },
+    {
+     "word": "humanity's",
+     "t": 1.36,
+     "syllables": 4
+    },
+    {
+     "word": "physical",
+     "t": 2.18,
+     "syllables": 3
+    },
+    {
+     "word": "power,",
+     "t": 2.6,
+     "syllables": 2
+    },
+    {
+     "word": "this",
+     "t": 3.47,
+     "syllables": 1
+    },
+    {
+     "word": "could",
+     "t": 3.74,
+     "syllables": 1
+    },
+    {
+     "word": "be",
+     "t": 3.74,
+     "syllables": 1
+    },
+    {
+     "word": "the",
+     "t": 3.86,
+     "syllables": 1
+    },
+    {
+     "word": "start",
+     "t": 3.98,
+     "syllables": 1
+    },
+    {
+     "word": "of",
+     "t": 4.22,
+     "syllables": 1
+    },
+    {
+     "word": "an",
+     "t": 4.44,
+     "syllables": 1
+    },
+    {
+     "word": "era",
+     "t": 4.57,
+     "syllables": 2
+    },
+    {
+     "word": "that",
+     "t": 5.06,
+     "syllables": 1
+    },
+    {
+     "word": "multiplies",
+     "t": 5.06,
+     "syllables": 3
+    },
+    {
+     "word": "humanity's",
+     "t": 5.54,
+     "syllables": 4
+    },
+    {
+     "word": "cognitive",
+     "t": 6.65,
+     "syllables": 3
+    },
+    {
+     "word": "power.",
+     "t": 6.94,
+     "syllables": 2
+    }
+   ]
+  },
+  "L18": {
+   "unit": "u3-origin",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 80.7,
+   "to": 88.193,
+   "speech": [
+    0.45,
+    7.15
+   ],
+   "phrases": [
+    [
+     0.45,
+     1.66
+    ],
+    [
+     2.33,
+     4.81
+    ],
+    [
+     4.92,
+     5.4
+    ],
+    [
+     5.74,
+     7.15
+    ]
+   ],
+   "syllablesMeasured": 29,
+   "syllablesInScript": 27,
+   "words": [
+    {
+     "word": "What",
+     "t": 0.45,
+     "syllables": 1
+    },
+    {
+     "word": "set",
+     "t": 0.66,
+     "syllables": 1
+    },
+    {
+     "word": "this",
+     "t": 0.88,
+     "syllables": 1
+    },
+    {
+     "word": "in",
+     "t": 1.1,
+     "syllables": 1
+    },
+    {
+     "word": "motion?",
+     "t": 1.33,
+     "syllables": 2
+    },
+    {
+     "word": "The",
+     "t": 1.52,
+     "syllables": 1
+    },
+    {
+     "word": "trail",
+     "t": 2.5,
+     "syllables": 1
+    },
+    {
+     "word": "leads",
+     "t": 2.79,
+     "syllables": 1
+    },
+    {
+     "word": "back",
+     "t": 3.09,
+     "syllables": 1
+    },
+    {
+     "word": "to",
+     "t": 3.29,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 3.46,
+     "syllables": 1
+    },
+    {
+     "word": "paper",
+     "t": 3.69,
+     "syllables": 2
+    },
+    {
+     "word": "from",
+     "t": 4.14,
+     "syllables": 1
+    },
+    {
+     "word": "twenty",
+     "t": 4.27,
+     "syllables": 2
+    },
+    {
+     "word": "seventeen:",
+     "t": 4.62,
+     "syllables": 3
+    },
+    {
+     "word": "Attention",
+     "t": 5.12,
+     "syllables": 3
+    },
+    {
+     "word": "Is",
+     "t": 6.35,
+     "syllables": 1
+    },
+    {
+     "word": "All",
+     "t": 6.49,
+     "syllables": 1
+    },
+    {
+     "word": "You",
+     "t": 6.64,
+     "syllables": 1
+    },
+    {
+     "word": "Need.",
+     "t": 6.79,
+     "syllables": 1
+    }
+   ]
+  },
+  "L19": {
+   "unit": "u3-origin",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 88.473,
+   "to": 95.167,
+   "speech": [
+    0.03,
+    6.4
+   ],
+   "phrases": [
+    [
+     0.03,
+     0.39
+    ],
+    [
+     0.51,
+     1.96
+    ],
+    [
+     2.24,
+     4.3
+    ],
+    [
+     4.68,
+     6.4
+    ]
+   ],
+   "syllablesMeasured": 27,
+   "syllablesInScript": 24,
+   "words": [
+    {
+     "word": "By",
+     "t": 0.03,
+     "syllables": 1
+    },
+    {
+     "word": "then,",
+     "t": 0.23,
+     "syllables": 1
+    },
+    {
+     "word": "building",
+     "t": 0.51,
+     "syllables": 2
+    },
+    {
+     "word": "AI",
+     "t": 0.91,
+     "syllables": 1
+    },
+    {
+     "word": "models",
+     "t": 1.6,
+     "syllables": 2
+    },
+    {
+     "word": "that",
+     "t": 2.24,
+     "syllables": 1
+    },
+    {
+     "word": "could",
+     "t": 2.46,
+     "syllables": 1
+    },
+    {
+     "word": "understand",
+     "t": 2.59,
+     "syllables": 3
+    },
+    {
+     "word": "and",
+     "t": 3.27,
+     "syllables": 1
+    },
+    {
+     "word": "translate",
+     "t": 3.41,
+     "syllables": 2
+    },
+    {
+     "word": "language",
+     "t": 3.84,
+     "syllables": 2
+    },
+    {
+     "word": "had",
+     "t": 4.68,
+     "syllables": 1
+    },
+    {
+     "word": "long",
+     "t": 4.79,
+     "syllables": 1
+    },
+    {
+     "word": "been",
+     "t": 5.26,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 5.51,
+     "syllables": 1
+    },
+    {
+     "word": "holy",
+     "t": 5.89,
+     "syllables": 2
+    },
+    {
+     "word": "grail.",
+     "t": 6.34,
+     "syllables": 1
+    }
+   ]
+  },
+  "L20": {
+   "unit": "u3-origin",
+   "asset": "../../assets/audio/narration/L20.wav",
+   "from": null,
+   "to": null,
+   "speech": [
+    0.3,
+    3.59
+   ],
+   "phrases": [
+    [
+     0.3,
+     3.59
+    ]
+   ],
+   "syllablesMeasured": 14,
+   "syllablesInScript": 19,
+   "words": [
+    {
+     "word": "Predicting",
+     "t": 0.3,
+     "syllables": 3
+    },
+    {
+     "word": "the",
+     "t": 0.72,
+     "syllables": 1
+    },
+    {
+     "word": "next",
+     "t": 0.89,
+     "syllables": 1
+    },
+    {
+     "word": "word",
+     "t": 1.3,
+     "syllables": 1
+    },
+    {
+     "word": "offered",
+     "t": 1.3,
+     "syllables": 3
+    },
+    {
+     "word": "a",
+     "t": 1.9,
+     "syllables": 1
+    },
+    {
+     "word": "way",
+     "t": 1.9,
+     "syllables": 1
+    },
+    {
+     "word": "into",
+     "t": 2.24,
+     "syllables": 2
+    },
+    {
+     "word": "the",
+     "t": 2.73,
+     "syllables": 1
+    },
+    {
+     "word": "patterns",
+     "t": 2.73,
+     "syllables": 2
+    },
+    {
+     "word": "of",
+     "t": 3.18,
+     "syllables": 1
+    },
+    {
+     "word": "language.",
+     "t": 3.36,
+     "syllables": 2
+    }
+   ]
+  },
+  "L21": {
+   "unit": "u3-origin",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 100.978,
+   "to": 105.349,
+   "speech": [
+    0.29,
+    4.18
+   ],
+   "phrases": [
+    [
+     0.29,
+     0.74
+    ],
+    [
+     0.96,
+     2.62
+    ],
+    [
+     2.76,
+     3.9
+    ],
+    [
+     4.02,
+     4.18
+    ]
+   ],
+   "syllablesMeasured": 17,
+   "syllablesInScript": 18,
+   "words": [
+    {
+     "word": "So,",
+     "t": 0.29,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 0.4,
+     "syllables": 1
+    },
+    {
+     "word": "team",
+     "t": 0.96,
+     "syllables": 1
+    },
+    {
+     "word": "at",
+     "t": 1.15,
+     "syllables": 1
+    },
+    {
+     "word": "Google",
+     "t": 1.3,
+     "syllables": 2
+    },
+    {
+     "word": "built",
+     "t": 1.74,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 1.95,
+     "syllables": 1
+    },
+    {
+     "word": "new",
+     "t": 2.17,
+     "syllables": 1
+    },
+    {
+     "word": "architecture",
+     "t": 2.17,
+     "syllables": 4
+    },
+    {
+     "word": "around",
+     "t": 3.16,
+     "syllables": 2
+    },
+    {
+     "word": "attention.",
+     "t": 3.62,
+     "syllables": 3
+    }
+   ]
+  },
+  "L22": {
+   "unit": "u3-origin",
+   "asset": "../../assets/audio/narration/L22.wav",
+   "from": null,
+   "to": null,
+   "speech": [
+    0.29,
+    4.76
+   ],
+   "phrases": [
+    [
+     0.29,
+     2.17
+    ],
+    [
+     2.48,
+     4.76
+    ]
+   ],
+   "syllablesMeasured": 21,
+   "syllablesInScript": 25,
+   "words": [
+    {
+     "word": "It",
+     "t": 0.29,
+     "syllables": 1
+    },
+    {
+     "word": "could",
+     "t": 0.42,
+     "syllables": 1
+    },
+    {
+     "word": "weigh",
+     "t": 0.57,
+     "syllables": 1
+    },
+    {
+     "word": "which",
+     "t": 0.8,
+     "syllables": 1
+    },
+    {
+     "word": "earlier",
+     "t": 0.8,
+     "syllables": 2
+    },
+    {
+     "word": "words",
+     "t": 1.29,
+     "syllables": 1
+    },
+    {
+     "word": "mattered",
+     "t": 1.6,
+     "syllables": 3
+    },
+    {
+     "word": "and",
+     "t": 2.0,
+     "syllables": 1
+    },
+    {
+     "word": "pay",
+     "t": 2.48,
+     "syllables": 1
+    },
+    {
+     "word": "more",
+     "t": 2.65,
+     "syllables": 1
+    },
+    {
+     "word": "attention",
+     "t": 2.82,
+     "syllables": 3
+    },
+    {
+     "word": "to",
+     "t": 3.24,
+     "syllables": 1
+    },
+    {
+     "word": "them",
+     "t": 3.39,
+     "syllables": 1
+    },
+    {
+     "word": "when",
+     "t": 3.48,
+     "syllables": 1
+    },
+    {
+     "word": "predicting",
+     "t": 3.86,
+     "syllables": 3
+    },
+    {
+     "word": "the",
+     "t": 4.11,
+     "syllables": 1
+    },
+    {
+     "word": "next",
+     "t": 4.32,
+     "syllables": 1
+    },
+    {
+     "word": "word.",
+     "t": 4.58,
+     "syllables": 1
+    }
+   ]
+  },
+  "L23": {
+   "unit": "u3-origin",
+   "asset": "../../assets/audio/narration/L23.wav",
+   "from": null,
+   "to": null,
+   "speech": [
+    0.26,
+    4.6
+   ],
+   "phrases": [
+    [
+     0.26,
+     1.78
+    ],
+    [
+     1.97,
+     4.6
+    ]
+   ],
+   "syllablesMeasured": 19,
+   "syllablesInScript": 20,
+   "words": [
+    {
+     "word": "The",
+     "t": 0.26,
+     "syllables": 1
+    },
+    {
+     "word": "Transformer",
+     "t": 0.48,
+     "syllables": 3
+    },
+    {
+     "word": "was",
+     "t": 1.08,
+     "syllables": 1
+    },
+    {
+     "word": "born:",
+     "t": 1.42,
+     "syllables": 1
+    },
+    {
+     "word": "a",
+     "t": 1.6,
+     "syllables": 1
+    },
+    {
+     "word": "model",
+     "t": 2.15,
+     "syllables": 2
+    },
+    {
+     "word": "of",
+     "t": 2.52,
+     "syllables": 1
+    },
+    {
+     "word": "language",
+     "t": 2.75,
+     "syllables": 2
+    },
+    {
+     "word": "built",
+     "t": 3.01,
+     "syllables": 1
+    },
+    {
+     "word": "from",
+     "t": 3.3,
+     "syllables": 1
+    },
+    {
+     "word": "vast",
+     "t": 3.44,
+     "syllables": 1
+    },
+    {
+     "word": "collections",
+     "t": 3.81,
+     "syllables": 3
+    },
+    {
+     "word": "of",
+     "t": 4.21,
+     "syllables": 1
+    },
+    {
+     "word": "text.",
+     "t": 4.43,
+     "syllables": 1
+    }
+   ]
+  },
+  "L24": {
+   "unit": "u4-board",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 119.951,
+   "to": 128.586,
+   "speech": [
+    0.01,
+    8.53
+   ],
+   "phrases": [
+    [
+     0.01,
+     0.04
+    ],
+    [
+     0.21,
+     0.93
+    ],
+    [
+     1.04,
+     1.23
+    ],
+    [
+     1.61,
+     3.98
+    ],
+    [
+     4.82,
+     8.53
+    ]
+   ],
+   "syllablesMeasured": 35,
+   "syllablesInScript": 35,
+   "words": [
+    {
+     "word": "In",
+     "t": 0.21,
+     "syllables": 1
+    },
+    {
+     "word": "this",
+     "t": 0.37,
+     "syllables": 1
+    },
+    {
+     "word": "series,",
+     "t": 0.71,
+     "syllables": 2
+    },
+    {
+     "word": "we",
+     "t": 1.75,
+     "syllables": 1
+    },
+    {
+     "word": "will",
+     "t": 1.91,
+     "syllables": 1
+    },
+    {
+     "word": "learn",
+     "t": 2.17,
+     "syllables": 1
+    },
+    {
+     "word": "how",
+     "t": 2.36,
+     "syllables": 1
+    },
+    {
+     "word": "one",
+     "t": 2.53,
+     "syllables": 1
+    },
+    {
+     "word": "ability",
+     "t": 2.73,
+     "syllables": 4
+    },
+    {
+     "word": "grew",
+     "t": 3.55,
+     "syllables": 1
+    },
+    {
+     "word": "into",
+     "t": 3.71,
+     "syllables": 2
+    },
+    {
+     "word": "another:",
+     "t": 4.82,
+     "syllables": 3
+    },
+    {
+     "word": "how",
+     "t": 5.34,
+     "syllables": 1
+    },
+    {
+     "word": "predicting",
+     "t": 5.48,
+     "syllables": 3
+    },
+    {
+     "word": "the",
+     "t": 5.9,
+     "syllables": 1
+    },
+    {
+     "word": "next",
+     "t": 6.22,
+     "syllables": 1
+    },
+    {
+     "word": "word",
+     "t": 6.36,
+     "syllables": 1
+    },
+    {
+     "word": "became",
+     "t": 6.61,
+     "syllables": 2
+    },
+    {
+     "word": "agentic",
+     "t": 6.98,
+     "syllables": 3
+    },
+    {
+     "word": "systems",
+     "t": 7.39,
+     "syllables": 2
+    },
+    {
+     "word": "doing",
+     "t": 8.1,
+     "syllables": 1
+    },
+    {
+     "word": "jobs.",
+     "t": 8.3,
+     "syllables": 1
+    }
+   ]
+  },
+  "L25": {
+   "unit": "u4-board",
+   "asset": "../../assets/audio/narration/master.wav",
+   "from": 128.866,
+   "to": 139.426,
+   "speech": [
+    0.59,
+    10.11
+   ],
+   "phrases": [
+    [
+     0.59,
+     2.23
+    ],
+    [
+     2.54,
+     4.59
+    ],
+    [
+     5.17,
+     7.26
+    ],
+    [
+     7.89,
+     8.69
+    ],
+    [
+     8.95,
+     9.73
+    ],
+    [
+     9.87,
+     10.11
+    ]
+   ],
+   "syllablesMeasured": 36,
+   "syllablesInScript": 39,
+   "words": [
+    {
+     "word": "We",
+     "t": 0.59,
+     "syllables": 1
+    },
+    {
+     "word": "will",
+     "t": 0.74,
+     "syllables": 1
+    },
+    {
+     "word": "trace",
+     "t": 1.04,
+     "syllables": 1
+    },
+    {
+     "word": "how",
+     "t": 1.38,
+     "syllables": 1
+    },
+    {
+     "word": "it",
+     "t": 1.7,
+     "syllables": 1
+    },
+    {
+     "word": "matured,",
+     "t": 1.85,
+     "syllables": 3
+    },
+    {
+     "word": "from",
+     "t": 2.54,
+     "syllables": 1
+    },
+    {
+     "word": "twenty",
+     "t": 2.87,
+     "syllables": 2
+    },
+    {
+     "word": "seventeen",
+     "t": 3.14,
+     "syllables": 3
+    },
+    {
+     "word": "to",
+     "t": 3.69,
+     "syllables": 1
+    },
+    {
+     "word": "today,",
+     "t": 3.92,
+     "syllables": 2
+    },
+    {
+     "word": "and",
+     "t": 4.21,
+     "syllables": 1
+    },
+    {
+     "word": "build",
+     "t": 5.17,
+     "syllables": 1
+    },
+    {
+     "word": "an",
+     "t": 5.36,
+     "syllables": 1
+    },
+    {
+     "word": "intuitive",
+     "t": 5.36,
+     "syllables": 3
+    },
+    {
+     "word": "understanding",
+     "t": 6.14,
+     "syllables": 4
+    },
+    {
+     "word": "of",
+     "t": 6.94,
+     "syllables": 1
+    },
+    {
+     "word": "it:",
+     "t": 7.15,
+     "syllables": 1
+    },
+    {
+     "word": "how",
+     "t": 7.89,
+     "syllables": 1
+    },
+    {
+     "word": "to",
+     "t": 8.16,
+     "syllables": 1
+    },
+    {
+     "word": "use",
+     "t": 8.39,
+     "syllables": 1
+    },
+    {
+     "word": "it,",
+     "t": 8.6,
+     "syllables": 1
+    },
+    {
+     "word": "and",
+     "t": 8.6,
+     "syllables": 1
+    },
+    {
+     "word": "how",
+     "t": 9.05,
+     "syllables": 1
+    },
+    {
+     "word": "to",
+     "t": 9.19,
+     "syllables": 1
+    },
+    {
+     "word": "live",
+     "t": 9.47,
+     "syllables": 1
+    },
+    {
+     "word": "through",
+     "t": 9.57,
+     "syllables": 1
+    },
+    {
+     "word": "it.",
+     "t": 9.87,
+     "syllables": 1
+    }
+   ]
+  }
+ }
+}

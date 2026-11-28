@@ -1,0 +1,44 @@
+# r3 work queue
+
+The hourly scheduled run and live sessions both work from this file. Take the first item that isn't done and isn't blocked, finish a verified increment, tick it, add a line to the log, then commit and push.
+
+**Status keys:**
+- `[ ]` open
+- `[~]` in progress (note the session and the hour)
+- `[x]` done (with the commit)
+- `[B]` blocked (by what)
+
+## Queue
+
+1. [x] Standards, skills, review notes, scene decisions, asset audit (cad1566 and earlier)
+2. [x] Beat sheet and timeline from the voice track: `tools/beats.py`, `plan/beats.json`, `plan/timeline.json`
+3. [x] r3 shot plan (`PLAN.md`) and asset request (`plan/asset-request.json`), posted to Codex in HQ.json
+4. [ ] E8: `validate.mjs` enforces T1–T3, T5, L1–L3 and I3 on effective sizes, sampled every 0.1 s. Test it against r2: it must fail r2 on point P9 (2024/2026) and point P14 (stream labels).
+5. [ ] E9: `mix.py` writes separate stems (voice, agents, music, fx); `qa.py` checks separation per voice clip against music and fx separately, effect onsets within 0.3 s of speech, the noise-bed detector, and −14 LUFS / −1 dBTP. Test it against r2: it must flag the Unit 3 room tone (P4) and the Unit 4 chalk (P5).
+6. [ ] E1: layer `depth` (parallax, scale under dolly, haze, contrast, cached depth-of-field blur), then a test scene with 3 plates (I8).
+7. [ ] E3/E4: image `frames` sequences and `blend` modes.
+8. [ ] E2: bird agents (sprite wing poses by flap phase, heading orientation, topological 7-neighbour kNN, turn-rate limit), then a test murmuration and text formation. Until U1-starling-sheet arrives, use a temporary drawn sprite that is marked as a placeholder.
+9. [ ] E5: `lights` node (window rectangles, ignition, flicker), plus a window-finder tool for facade plates.
+10. [ ] E6: `tools/strokes.py` (skeletonize handwriting-font glyphs into stroke paths). Blocked until the `hand-chalk` font arrives.
+11. [ ] E7: rewrite `build_u1.py` … `build_u4.py` into `cut/plan/build/` to read `beats.json` and `timeline.json`, following `PLAN.md` beat by beat.
+12. [ ] Asset intake: as Codex delivers, check each file (size, alpha, matching light and angle), record it in `ASSETS-r3-audit.md`, and ask for a redo if it fails.
+13. [ ] Unit 1 build, then stills at the busiest moment of each beat at full size, then 25%-scale and phone-width review.
+14. [ ] Unit 2 build and stills
+15. [ ] Unit 3 build and stills
+16. [ ] Unit 4 build and stills
+17. [ ] Mix: music and effects per §4 of `PLAN.md`; measure with `qa.py`.
+18. [ ] Full render (per-unit files, concat with `-c copy`, mux).
+19. [ ] Review gate (`video-review-gate`, ideally a fresh agent), written to `reviews/r3-gate.md`. Fix and repeat until it passes.
+20. [ ] Deliver: send the master to Hadi in chat, post the 720p proxy and the gate result in `HQ.json`.
+
+## Waiting on Codex
+
+| Request | Posted | Status |
+|---|---|---|
+| r3 images (59), font, music, 12 sound effects, L01, L13 and A1 takes (s-claude-009) | 2026-11-28 | waiting |
+
+If a request is still waiting more than 6 hours after Codex's next scheduled run, post a reminder in `HQ.json` naming the missing IDs, and say so in the run's final message so Hadi can push Codex.
+
+## Log
+
+- 2026-11-28 21:45Z: queue created; items 1–3 done.

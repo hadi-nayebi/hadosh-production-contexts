@@ -1,0 +1,180 @@
+{
+ "_about": "r3 film placement of each voice clip (speech start/end, film seconds). Gaps are designed in PLAN.md; L01 includes an estimate for the new take until it is measured.",
+ "end": 149.19,
+ "clips": {
+  "A1": {
+   "unit": "1-scale",
+   "speechStart": 0.6,
+   "speechEnd": 2.26,
+   "gapBefore": 0.6
+  },
+  "A2": {
+   "unit": "1-scale",
+   "speechStart": 2.81,
+   "speechEnd": 5.14,
+   "gapBefore": 0.55
+  },
+  "A3": {
+   "unit": "1-scale",
+   "speechStart": 5.69,
+   "speechEnd": 6.75,
+   "gapBefore": 0.55
+  },
+  "A4": {
+   "unit": "1-scale",
+   "speechStart": 7.3,
+   "speechEnd": 8.61,
+   "gapBefore": 0.55
+  },
+  "L01": {
+   "unit": "1-scale",
+   "speechStart": 9.76,
+   "speechEnd": 13.33,
+   "gapBefore": 1.15
+  },
+  "L02": {
+   "unit": "1-scale",
+   "speechStart": 13.66,
+   "speechEnd": 16.89,
+   "gapBefore": 0.33
+  },
+  "L03": {
+   "unit": "1-scale",
+   "speechStart": 17.33,
+   "speechEnd": 21.43,
+   "gapBefore": 0.44
+  },
+  "L04": {
+   "unit": "1-scale",
+   "speechStart": 22.13,
+   "speechEnd": 28.97,
+   "gapBefore": 0.7
+  },
+  "L05": {
+   "unit": "1-scale",
+   "speechStart": 29.34,
+   "speechEnd": 32.22,
+   "gapBefore": 0.37
+  },
+  "L06": {
+   "unit": "1-scale",
+   "speechStart": 32.56,
+   "speechEnd": 33.97,
+   "gapBefore": 0.34
+  },
+  "L07": {
+   "unit": "1-scale",
+   "speechStart": 34.82,
+   "speechEnd": 41.8,
+   "gapBefore": 0.85
+  },
+  "L08": {
+   "unit": "2-work",
+   "speechStart": 44.4,
+   "speechEnd": 48.84,
+   "gapBefore": 2.6
+  },
+  "L09": {
+   "unit": "2-work",
+   "speechStart": 49.91,
+   "speechEnd": 52.88,
+   "gapBefore": 1.07
+  },
+  "L10": {
+   "unit": "2-work",
+   "speechStart": 53.41,
+   "speechEnd": 56.57,
+   "gapBefore": 0.53
+  },
+  "L11": {
+   "unit": "2-work",
+   "speechStart": 57.22,
+   "speechEnd": 59.28,
+   "gapBefore": 0.65
+  },
+  "L12": {
+   "unit": "2-work",
+   "speechStart": 59.82,
+   "speechEnd": 62.21,
+   "gapBefore": 0.54
+  },
+  "L13": {
+   "unit": "2-work",
+   "speechStart": 63.01,
+   "speechEnd": 66.27,
+   "gapBefore": 0.8
+  },
+  "L14": {
+   "unit": "2-work",
+   "speechStart": 67.11,
+   "speechEnd": 74.37,
+   "gapBefore": 0.84
+  },
+  "L15": {
+   "unit": "2-work",
+   "speechStart": 75.12,
+   "speechEnd": 79.3,
+   "gapBefore": 0.75
+  },
+  "L16": {
+   "unit": "2-work",
+   "speechStart": 80.39,
+   "speechEnd": 81.12,
+   "gapBefore": 1.09
+  },
+  "L17": {
+   "unit": "2-work",
+   "speechStart": 81.99,
+   "speechEnd": 89.25,
+   "gapBefore": 0.87
+  },
+  "L18": {
+   "unit": "3-origin",
+   "speechStart": 91.75,
+   "speechEnd": 98.45,
+   "gapBefore": 2.5
+  },
+  "L19": {
+   "unit": "3-origin",
+   "speechStart": 99.26,
+   "speechEnd": 105.63,
+   "gapBefore": 0.81
+  },
+  "L20": {
+   "unit": "3-origin",
+   "speechStart": 106.56,
+   "speechEnd": 109.85,
+   "gapBefore": 0.93
+  },
+  "L21": {
+   "unit": "3-origin",
+   "speechStart": 110.47,
+   "speechEnd": 114.36,
+   "gapBefore": 0.62
+  },
+  "L22": {
+   "unit": "3-origin",
+   "speechStart": 115.15,
+   "speechEnd": 119.62,
+   "gapBefore": 0.79
+  },
+  "L23": {
+   "unit": "3-origin",
+   "speechStart": 120.52,
+   "speechEnd": 124.86,
+   "gapBefore": 0.9
+  },
+  "L24": {
+   "unit": "4-board",
+   "speechStart": 127.46,
+   "speechEnd": 135.98,
+   "gapBefore": 2.6
+  },
+  "L25": {
+   "unit": "4-board",
+   "speechStart": 136.67,
+   "speechEnd": 146.19,
+   "gapBefore": 0.69
+  }
+ }
+}
