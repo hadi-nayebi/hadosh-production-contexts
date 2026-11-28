@@ -31,6 +31,15 @@ const cv = document.getElementById('film'), g0 = cv.getContext('2d');
 const ui = document.getElementById('ui'), bar = document.getElementById('bar'), mirror = document.getElementById('mirror');
 let video, units = [], duration = 0, W = 0, H = 0, K = 1, playing = false, clock0 = 0, at = 0;
 const assets = new Map();          // url -> loaded asset
+// Audit (STANDARDS R2): when AUDIT is set, drawing records what is actually drawn: each text node's effective
+// size and frame-space box, and each node's thinnest stroke in frame units. AUDIT_MODE 'lines' draws only line-like nodes.
+let AUDIT = null, AUDIT_NODE = null, AUDIT_MODE = null, AUDIT_CANVAS = null;
+const LINE_TYPES = new Set(['path', 'follow', 'flow', 'swarm', 'swarmDensity']);
+{ const orig = CanvasRenderingContext2D.prototype.stroke;
+  CanvasRenderingContext2D.prototype.stroke = function (...a) {
+    if (AUDIT && AUDIT_NODE && this === AUDIT_CANVAS && this.globalAlpha > .05) { const m = this.getTransform(), w = this.lineWidth * Math.hypot(m.a, m.b) / (this.canvas.width / W);
+      const r = AUDIT.strokes.get(AUDIT_NODE.id); if (!r || w < r.w) AUDIT.strokes.set(AUDIT_NODE.id, {w, role: AUDIT_NODE.strokeRole || null, type: AUDIT_NODE.type}); }
+    return orig.apply(this, a); }; }
 const scratch = document.createElement('canvas').getContext('2d');
 const Q = new URLSearchParams(location.search), RENDER = Q.has('render');
 
@@ -201,7 +210,8 @@ function drawNode(g, n, t, ctx) {
   const c2 = {...ctx, opacity: op};
   if (n.blend) g.globalCompositeOperation = n.blend === 'screen' ? 'screen' : n.blend;
   if (n.type === 'group') for (const c of n.children) drawNode(g, c, t, c2);
-  else TYPES[n.type].draw(g, n, t, c2);
+  else if (AUDIT_MODE === 'lines' && !(LINE_TYPES.has(n.type) || (n.type === 'shape' && !n.fill))) { /* audit: only line-like nodes */ }
+  else { const prev = AUDIT_NODE; AUDIT_NODE = n; TYPES[n.type].draw(g, n, t, c2); AUDIT_NODE = prev; }
   g.restore();
 }
 function withShadow(g, n, ctx, fn) {
@@ -239,6 +249,10 @@ const textReleases = new Map(); // node id -> function(charIndexGlobal) -> relea
 TYPES.text = {
   draw(g, n, t, ctx) {
     const lay = textLayout(n), R = n.reveal || {mode: 'none'}, t0 = T(n._u, R.at ?? n._time[0]);
+    if (AUDIT && g === AUDIT_CANVAS) { const m = g.getTransform(), k = g.canvas.width / W, sc = Math.hypot(m.a, m.b) / k; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const L of lay.lines) for (const [px, py] of [[L.x0, L.y - n.size * .5], [L.x0 + L.w, L.y - n.size * .5], [L.x0, L.y + n.size * .5], [L.x0 + L.w, L.y + n.size * .5]]) {
+        const X = (m.a * px + m.c * py + m.e) / k, Y = (m.b * px + m.d * py + m.f) / k; x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y); }
+      AUDIT.texts.push({id: n.id, tier: n.tier || null, role: n.role || null, size: n.size * sc, box: [x0, y0, x1, y1], opacity: ctx.opacity, chars: lay.count}); }
     g.font = lay.font; g.letterSpacing = n.spacing ? `${n.spacing * n.size}px` : '0px'; g.textBaseline = 'middle'; g.textAlign = 'left';
     const color = col(n.color), rel = textReleases.get(n.id);
     g.globalAlpha = ctx.opacity; g.fillStyle = color;
@@ -776,7 +790,8 @@ function unitAt(T_) { for (const u of units) if (T_ >= u.start && T_ < u.start +
 
 function drawFrame(g, T_, opts = {}) {
   const u = unitAt(T_), t = Math.min(T_ - u.start, u.duration - 1e-6), K_ = g.canvas.width / W;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = col(video.background || 'black'); g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (opts.clear) g.clearRect(0, 0, g.canvas.width, g.canvas.height); else { g.fillStyle = col(video.background || 'black'); g.fillRect(0, 0, g.canvas.width, g.canvas.height); }
   const cam = camAt(u, t), frameM = new DOMMatrix([K_, 0, 0, K_, 0, 0]), worldM = new DOMMatrix([K_, 0, 0, K_, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(cam.z, cam.z).translateSelf(-cam.x, -cam.y);
   const ctx = {opacity: 1, cam, frameMatrix: frameM, shadows: true}, cap = capturedAt(u, t), list = [];
   for (const sc of u.scenes) { if (t < sc._time[0] - 1e-9 || t > sc._time[1] + 1e-9) continue; for (const n of sc.nodes) list.push(n); }
@@ -801,6 +816,21 @@ function renderOutput(T_) {
   FRAME_T = null; ag.globalAlpha = 1; post(ag, unitAt(T_), T_); return acc;
 }
 
+// Audit of one moment (no motion blur): texts with effective size and frame box, thinnest stroke per node,
+// and for each text the share of its box covered by line-like nodes (paths, flows, swarms, outline shapes).
+const auditCv = document.createElement('canvas'), auditG = auditCv.getContext('2d', {willReadFrequently: true});
+function auditAt(T_) {
+  auditCv.width = 960; auditCv.height = Math.round(960 * H / W); AUDIT_CANVAS = auditG;
+  AUDIT = {texts: [], strokes: new Map()}; drawFrame(auditG, T_, {post: false});
+  const texts = AUDIT.texts, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
+  AUDIT_MODE = 'lines'; AUDIT = {texts: [], strokes: new Map()}; drawFrame(auditG, T_, {post: false, clear: true}); AUDIT_MODE = null; AUDIT = null; AUDIT_CANVAS = null;
+  const k = auditCv.width / W, img = auditG.getImageData(0, 0, auditCv.width, auditCv.height).data;
+  for (const tx of texts) { const [x0, y0, x1, y1] = tx.box.map(v => v * k), X0 = Math.max(0, Math.floor(x0)), Y0 = Math.max(0, Math.floor(y0)), X1 = Math.min(auditCv.width, Math.ceil(x1)), Y1 = Math.min(auditCv.height, Math.ceil(y1));
+    let hit = 0, all = 0; for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) { all++; if (img[(y * auditCv.width + x) * 4 + 3] > 80) hit++; }
+    tx.lineCover = all ? hit / all : 0; }
+  return {t: T_, unit: unitAt(T_).id, texts, strokes};
+}
+
 // ---------- loading ----------
 async function load() {
   if (RENDER) document.body.classList.add('render');
@@ -819,7 +849,7 @@ async function load() {
   for (const kind of ['flow', 'sphere', 'swarm']) for (const n of all) if (n.type === kind) TYPES[kind].mount(n);
   buildMirror(); layout(); addEventListener('resize', layout);
   window.film = {ready: true, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
-    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t)};
+    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), audit: t => auditAt(t), standards: video.standards || null};
   renderAt(Q.has('t') ? +Q.get('t') : 0); if (!RENDER) ui.hidden = false;
 }
 function layout() { if (RENDER) { cv.width = video.output.width; cv.height = video.output.height; cv.style.width = '100%'; cv.style.height = '100%'; return; }

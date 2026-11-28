@@ -163,5 +163,39 @@
       ]
     ],
     "_note": "allowStill: the two designed stillnesses ('Let me say that again', 'Think about it'). allowPops: Unit 3 stop-motion, where pose changes land on single frames by design."
+  },
+  "standards": {
+    "_about": "Thresholds from STANDARDS.md, read by tools/audit.mjs. Text sizes and strokes are effective frame units (1000 x 562.5 frame).",
+    "text": {
+      "T1": {
+        "min": 33,
+        "rule": "T1"
+      },
+      "T2": {
+        "min": 25,
+        "rule": "T2"
+      },
+      "T3": {
+        "min": 42,
+        "max": 63,
+        "rule": "T3"
+      }
+    },
+    "defaultTier": "T1",
+    "readableOpacity": 0.5,
+    "titleSafe": [
+      50,
+      28.125,
+      950,
+      534.375
+    ],
+    "stroke": {
+      "floor": 1.05,
+      "primary": 3,
+      "secondary": 2,
+      "defaultRole": "primary"
+    },
+    "lineCoverMax": 0.02,
+    "textOverlapMax": 0.0
   }
 }

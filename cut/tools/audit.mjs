@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// Picture audit (STANDARDS R2), video-agnostic. Samples the film every --step seconds through
+// window.film.audit(t), which measures what is actually drawn, and checks the thresholds in
+// video.json "standards":
+//   text size per tier (T1-T3) on effective size, title-safe containment (T5), text overlap and
+//   line-like nodes crossing text (I3), stroke floor and primary/secondary minimums (L1-L3).
+// Text with role "texture" is exempt from size and safe-area checks. Only moments where a text is
+// at least `readableOpacity` visible are checked.
+//
+//   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--json report.json]
+// Exit code 1 if anything fails.
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const types = {'.html': 'text/html', '.json': 'application/json', '.wav': 'audio/wav', '.otf': 'font/otf', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp'};
+const server = createServer(async (req, res) => {
+  try { const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)); if (!p.startsWith(root)) throw 0; const body = await readFile(p);
+    res.writeHead(200, {'content-type': types[path.extname(p)] || 'application/octet-stream'}); res.end(req.method === 'HEAD' ? undefined : body); }
+  catch { res.writeHead(404); res.end(); }
+}).listen(0, '127.0.0.1');
+await new Promise(r => server.once('listening', r));
+const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--force-color-profile=srgb', '--js-flags=--max-old-space-size=8192']});
+const page = await browser.newPage({viewport: {width: 640, height: 360}});
+page.on('pageerror', e => console.error('page error:', e.message));
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render`);
+await page.waitForFunction(() => window.film?.ready || window.filmError, null, {timeout: 600000});
+const err = await page.evaluate(() => window.filmError); if (err) { console.error(err); process.exit(1); }
+const {duration, S} = await page.evaluate(() => ({duration: window.film.duration, S: window.film.standards}));
+if (!S) { console.error('video.json has no "standards" block'); process.exit(1); }
+const from = +opt('--from', 0), to = +opt('--to', duration), step = +opt('--step', 0.2);
+
+const fails = new Map(); // key -> {rule, id, msg, t0, t1, worst}
+const add = (rule, id, t, msg, val) => { const k = rule + '|' + id; const f = fails.get(k);
+  if (f && t - f.t1 <= step * 1.5) { f.t1 = t; if (val != null && (f.worst == null || val < f.worst)) { f.worst = val; f.msg = msg; } }
+  else if (!f) fails.set(k, {rule, id, msg, t0: t, t1: t, worst: val}); else { fails.set(k + '|' + t, {rule, id, msg, t0: t, t1: t, worst: val}); } };
+const [sx0, sy0, sx1, sy1] = S.titleSafe;
+let samples = 0;
+for (let t = from; t < to; t += step) {
+  const a = await page.evaluate(t => window.film.audit(t), t); samples++;
+  const readable = a.texts.filter(x => x.role !== 'texture' && x.opacity >= S.readableOpacity && x.chars > 0);
+  for (const x of readable) {
+    const tier = x.tier || S.defaultTier, R = S.text[tier];
+    if (R && x.size < R.min - 1e-6) add(R.rule, x.id, t, `${tier} text at ${x.size.toFixed(1)} u, minimum ${R.min} u`, x.size);
+    if (R?.max && x.size > R.max + 1e-6) add(R.rule, x.id, t, `${tier} text at ${x.size.toFixed(1)} u, maximum ${R.max} u`, -x.size);
+    const [x0, y0, x1, y1] = x.box;
+    if (x0 < sx0 || y0 < sy0 || x1 > sx1 || y1 > sy1) add('T5', x.id, t, `outside title-safe: box ${x.box.map(v => v.toFixed(0)).join(',')}`, null);
+    if (x.lineCover > S.lineCoverMax) add('I3', x.id, t, `line-like nodes cover ${(x.lineCover * 100).toFixed(1)}% of the text box`, -x.lineCover);
+  }
+  for (let i = 0; i < readable.length; i++) for (let j = i + 1; j < readable.length; j++) { const A = readable[i].box, B = readable[j].box;
+    const ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
+    if (ox > 0 && oy > 0 && readable[i].id !== readable[j].id) add('I3', readable[i].id + '×' + readable[j].id, t, `readable texts overlap (${ox.toFixed(0)}×${oy.toFixed(0)} u)`, null); }
+  for (const s of a.strokes) { const role = s.role || S.stroke.defaultRole, min = Math.max(S.stroke.floor, S.stroke[role] ?? 0);
+    if (s.w < min - 1e-6) add(s.w < S.stroke.floor ? 'L1' : role === 'primary' ? 'L2' : 'L3', s.id, t, `${role} stroke at ${s.w.toFixed(2)} u, minimum ${min} u`, s.w); }
+}
+await browser.close(); server.close();
+const list = [...fails.values()].sort((a, b) => a.t0 - b.t0);
+for (const f of list) console.log(`${f.rule.padEnd(3)} ${f.t0.toFixed(1).padStart(6)}–${f.t1.toFixed(1).padEnd(6)} ${f.id}: ${f.msg}`);
+const byRule = {}; for (const f of list) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
+console.log(`\n${samples} samples, ${from.toFixed(1)}–${to.toFixed(1)} s every ${step} s. ` + (list.length ? 'FAIL: ' + Object.entries(byRule).map(([r, n]) => `${r} ×${n}`).join(', ') : 'PASS'));
+if (opt('--json')) await writeFile(opt('--json'), JSON.stringify({samples, from, to, step, failures: list}, null, 1));
+process.exit(list.length ? 1 : 0);

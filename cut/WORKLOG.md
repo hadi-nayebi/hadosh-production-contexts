@@ -13,7 +13,7 @@ The hourly scheduled run and live sessions both work from this file. Take the fi
 1. [x] Standards, skills, review notes, scene decisions, asset audit (cad1566 and earlier)
 2. [x] Beat sheet and timeline from the voice track: `tools/beats.py`, `plan/beats.json`, `plan/timeline.json`
 3. [x] r3 shot plan (`PLAN.md`) and asset request (`plan/asset-request.json`), posted to Codex in HQ.json
-4. [~] (live session, 21:45Z) E8: `validate.mjs` enforces T1–T3, T5, L1–L3 and I3 on effective sizes, sampled every 0.1 s. Test it against r2: it must fail r2 on point P9 (2024/2026) and point P14 (stream labels).
+4. [x] E8: `tools/audit.mjs` plus a compiler audit pass (`window.film.audit`) enforce T1–T3, T5, L1–L3 and I3 on the sizes actually drawn, with thresholds in video.json `standards`. On r2 it fails at P9 (2024/2026 at 17 u against 33 u) and P14 (analogy labels outside title-safe), as required. Nodes take `tier` (T1/T2/T3), `role: "texture"` and `strokeRole`.
 5. [ ] E9: `mix.py` writes separate stems (voice, agents, music, fx); `qa.py` checks separation per voice clip against music and fx separately, effect onsets within 0.3 s of speech, the noise-bed detector, and −14 LUFS / −1 dBTP. Test it against r2: it must flag the Unit 3 room tone (P4) and the Unit 4 chalk (P5).
 6. [ ] E1: layer `depth` (parallax, scale under dolly, haze, contrast, cached depth-of-field blur), then a test scene with 3 plates (I8).
 7. [ ] E3/E4: image `frames` sequences and `blend` modes.
@@ -42,3 +42,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 ## Log
 
 - 2026-11-28 21:45Z: queue created; items 1–3 done.
+- 2026-11-28 22:00Z: item 4 (E8 audit) done by the live session; item 5 is next.
