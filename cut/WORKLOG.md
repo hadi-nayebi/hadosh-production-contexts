@@ -32,7 +32,7 @@ Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request
 11b. [x] Placeholders: `tools/placeholders.py` wrote 74 labelled placeholders (images at the requested size and alpha; silent sound effects; a 1 s music stand-in) at the exact paths Codex delivers to. Nothing in the queue waits on assets. The gate fails while any placeholder remains (R4).
 12. [~] Asset intake (running log in `ASSETS-r3-audit.md`; 13 of 77 delivered and accepted so far): as Codex delivers, check each file (size, alpha, matching light and angle), record it in `ASSETS-r3-audit.md`, and ask for a redo if it fails.
 13. [~] (live session, 23:43Z: flock beats 1.2–1.14) Unit 1 build (against placeholders until assets land), then stills at the busiest moment of each beat at full size, then 25%-scale and phone-width review.
-14. [ ] Unit 2 build and stills
+14. [~] (live session, 23:57Z) Unit 2 build and stills
 15. [ ] Unit 3 build and stills
 16. [ ] Unit 4 build and stills
 17. [ ] Mix: music and effects per §4 of `PLAN.md`; measure with `qa.py`.
@@ -67,3 +67,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 - 2026-11-28 23:47Z: Unit 1 flock beats built (live). Words break into warm-lit birds that fly to the window; the sky murmuration forms "3.2 quadrillion" with the hero as the decimal point; the 2024 knot of 11 grows into the 2026 disk (×300); people's writing rises warm from the city at 1/10 the area; Google splits into ten such flocks; the river and the ten laps past the gate, with a ×1…×10 counter; the dive into the city. Compiler: sprite `tint`. Audit on 0–44.6 s at 0.25 s: PASS. Next for Unit 1: real sound effects and music when Codex delivers them; a review clip for Hadi.
 - 2026-11-28 23:53Z: E5 window lights done (live); lit-twin facade requested from Codex. Unit 1 review clip rendering.
 - 2026-11-28 23:55Z: E6 chalk strokes done (live).
+- 2026-11-28 23:57Z: live session takes Unit 2 (item 14). Hourly runs: take Unit 3 (item 15) next, using `plan/build/lib.py` and `build_u1.py` as the pattern. Unit 3's images are placeholders at their requested sizes, so build against them.
