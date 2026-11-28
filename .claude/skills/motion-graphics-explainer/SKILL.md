@@ -36,7 +36,7 @@ Write the plan first. It should hold at least 80% of the decisions; anything lef
    - on-screen text (exact copy, tier, effective size)
    - the sound event
    - one sentence on why: the idea the beat makes visible
-3. **Asset inventory before design.** List the existing image assets, then the images to generate: subject, angle, lighting, size, alpha required, and the prompt. Request missing assets early.
+3. **Asset audit before design.** Nothing carries over from an earlier round by default. Judge every existing asset against the new plan's scenes and the standards, and keep it only with a written reason. Replace everything else. Then list the new images to generate: subject, angle, lighting, size, alpha required, and the prompt. Request them early.
 4. **Motion identity**, recorded once for the film (or once per unit, with a stated reason):
    - one signature easing used for about 80% of moves
    - a duration palette of three values (quick, standard, slow)

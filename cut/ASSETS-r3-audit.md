@@ -1,0 +1,39 @@
+# r3 asset audit (2026-11-28)
+
+**Rule:** nothing carries over from r1 or r2 by default. Every asset was judged against the r3 scenes in `PLAN.md` and the rules in `STANDARDS.md` (I1 image assets, I6 scenes, A6/A7 audio). An asset is kept only when it fits its new scene and passes those rules; the reason is written next to it. Everything else is retired and replaced with a new asset made for r3.
+
+## Existing assets
+
+| Asset | Decision | Reason |
+|---|---|---|
+| All 43 SVG drawings (U1 `arc-two-years`; U2 devices, engines, loads, circuits, city, region, building; U3 dictionary, stamp, tiles, blocks, layers, paper sheet, fallbacks; U4 chalk drawings, eraser, board fallback) | **Retire** | Vector line drawings of physical objects, with strokes below L2. Each is replaced by an image asset or by chalk drawn as handwriting. |
+| `03-origin/img/desk.jpg` | **Retire** | A bare top-down wood plane that read as a flat brown fill. r3's desk sits inside a library reading room, lamp-lit, with objects on it. |
+| `03-origin/img/library.jpg` | **Retire** | A top-down ring of shelves. Its look, lighting and perspective don't match the r3 reading room, so the pull-out at the end of Unit 3 gets new plates made in the same light and perspective as the new desk. |
+| `03-origin/img/paper.png` | **Retire** | It's RGB with no alpha, so it can't be a cut-out. It's replaced by a paper cut-out lit to match the lamp. |
+| `04-board/img/board.jpg` | **Retire** | A slate crop with no room around it. r3 needs a classroom: room plate, blackboard with frame and rail, desks, window light. |
+| `02-work/img/landmask.png` (and fallback) | **Retire as visual** | The r2 globe was drawn dots. r3 uses a real night-Earth image with city lights. The mask may stay as data only (where cities are), not as something seen. |
+| `assets/audio/narration/master.wav` | **Keep**, except for changed lines | It's the published voice master (Hadi's cloned voice). L01 needs a new take ("Did you know 3.2 quadrillion tokens…"), and so does L13 (respelled "red" for past-tense "read"). The other lines are kept unless their transcript changes. |
+| Retakes L04, L07, L20, L22, L23 | **Keep** | Approved transcript lines. Each take will be re-checked for pronunciation under explainer-audio-mix §3. |
+| Agent voices A1–A4 | **Keep the takes, redo all processing** | The words are approved. The radio processing, cuts and channel changes are rebuilt (review points 1–2). The blind listen is still open. If a line stays unclear after processing, a new take is requested. |
+| Synthesized `music.wav`, `fx.wav`, `radio.wav` (all units) | **Retire** | Synthesized effects failed identification (the chalk read as crumpling paper), and the Unit 3 bed was a noise bed (A6, A7). They're replaced by generated or recorded effects and an instrumental music track. |
+| Fonts: Inter, InterDisplay SemiBold, Crimson Text | **Keep** | They meet T7 at the r3 sizes. |
+| `Montserrat-VF.ttf` on the board | **Retire for chalk** | It renders Thin by default, and a typed font isn't chalk handwriting (L4). It's replaced by stroke-path chalk lettering, or a handwritten chalk face drawn along its strokes. |
+| Mono fonts (Anonymous Pro, DejaVu Sans Mono) | **Re-judge per shot** | They're kept only where a shot shows a screen or code, and only at T1 sizes. |
+
+## Codex's existing library
+
+Codex's M3 manifest lists about 750 images (calendar leaves, banks, opening words, washes and so on), built for its own scenes. Before requesting anything, each r3 asset is checked against that library. A match is reused only if it fits the r3 scene's place, light and perspective. Most of that library was made for Codex's dark-field staging, so most r3 scene plates are expected to be new.
+
+## New assets for r3 (first pass; the final list comes with the shot plan)
+
+Every image is a PNG or WebP. Layered pieces have alpha. Each is lit to match its scene's light direction and time of day.
+
+| Unit | Scene plates | Cut-outs and props |
+|---|---|---|
+| 1 Scale | Dark room at dusk: wall, window frame (foreground layer), sill. City skyline at dusk in three depth layers (far skyline, mid buildings, sky with clouds). | An old radio with a glowing dial and a tuning needle. Starling silhouettes in 6–8 wing poses for the flock. |
+| 2 Work | The city at night: street-level plate, building faces in two depth layers, rooftop and aerial plates, a region at night, Earth at night with city lights. Power lines and pylons; data-cable runs. | Window interiors for each example (someone searching, translating a notice, reading a document, asking a question). Distinct physical-power images (steam engine, loom, locomotive, factory, printing press) and distinct cognitive-power images (a doctor reading a scan, a scientist at a whiteboard, a translator, an engineer at a drawing). |
+| 3 Origin | Library reading room at night (shelves receding, warm lamp light). A desk surface plate from above in the same light. Pull-out plates of the room from higher viewpoints, all in matching perspective. | A green banker's lamp; the "Attention Is All You Need" paper (folded, then open); a dictionary (closed, then open); a cup; a pencil; word tiles; a rubber stamp and its ink mark. |
+| 4 Board | Classroom in the morning: a room plate with window light falling across desks, and a blackboard with wooden frame and chalk rail as its own layer. | Chalk stick, felt eraser, chalk dust; chalk handwriting as stroke paths. |
+| Audio | — | Instrumental music (licensed or generated) with attribution. Effects: radio tuning sweeps and static bursts, a chalk tap and scratch, an eraser swipe, paper and page sounds, a stamp thud. |
+
+Requests go to Codex through `HQ.json` together with the r3 shot plan, with one prompt per asset (subject, angle, lighting, size, alpha).

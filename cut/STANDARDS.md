@@ -49,6 +49,7 @@ These rules are binding for every plan, JSON value and asset in `cut/`. Each rul
 | I3 | No line, connector or particle crosses readable text. Readable elements never overlap each other. | Hadi r2 review |
 | I4 | Repeated identical symbols aren't used to mean "many of a kind" when the narration names variety. Each instance is a distinct, recognisable object. | Hadi r2 review (repeated engines and dot webs) |
 | I6 | Every unit happens inside a chosen scene: a real place (a room, a street, a library, a classroom) built from image plates with depth (background plate, midground set pieces, foreground elements), with light that has a direction and a time of day. All motion graphics play out inside that place. A solid colour or gradient background with assets floating on it is a slide, not a scene, and fails review. The plan names each unit's scene, why it fits the idea, and how one scene hands over to the next. | Hadi's direction (r1, r2, 2026-11-28) |
+| I7 | Assets don't carry over between rounds by default. Each round, every existing asset is re-judged against the new plan's scenes and these rules, and is kept only with a written reason in that round's asset audit. Anything that doesn't fit is replaced with a new asset made for the new plan. | Hadi's direction (2026-11-28) |
 | I5 | Anything the camera is about to name stays inside action-safe (93%) until it has been named. The camera doesn't push in past an element before the narration reaches it. | SMPTE ST 2046-1; Hadi r2 review (×10 numbers left frame before "ten" was said) |
 
 ## Review method
@@ -63,3 +64,4 @@ These rules are binding for every plan, JSON value and asset in `cut/`. Each rul
 
 - 2026-11-28: First version, written after Hadi's r2 review.
 - 2026-11-28: I6 added (every unit plays inside a real scene).
+- 2026-11-28: I7 added (assets re-judged every round; no carry-over by default).
