@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Validate a film folder against schema/film.schema.json. Video-agnostic.
-//   node tools/validate.mjs [filmFolder]
+//   node tools/validate.mjs [filmFolder | path/to/video.json]
 // Checks: required/unknown fields per node type, palette and font tokens, copy keys,
 // asset ids and files (or declared fallbacks), audio files, time windows and track order.
 import {readFile, access} from 'node:fs/promises';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(process.argv[2] || path.join(here, '..'));
+const arg = path.resolve(process.argv[2] || path.join(here, '..')), root = arg.endsWith('.json') ? path.dirname(arg) : arg, videoFile = arg.endsWith('.json') ? path.basename(arg) : 'video.json';
 const schema = JSON.parse(await readFile(path.join(here, '..', 'schema', 'film.schema.json'), 'utf8'));
 const errors = [], warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -16,7 +16,7 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const exists = async p => access(p).then(() => true, () => false);
 const isHex = v => typeof v === 'string' && /^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(v);
 
-const video = JSON.parse(await readFile(path.join(root, 'video.json'), 'utf8'));
+const video = JSON.parse(await readFile(path.join(root, videoFile), 'utf8'));
 function fields(obj, spec, where) {
   for (const k of spec.required) if (!(k in obj)) err(where, `missing required field "${k}"`);
   const allowed = new Set([...spec.required, ...spec.optional]);
@@ -52,7 +52,8 @@ for (const ref of video.units) {
   for (const c of u.audio) { fields(c, schema.audioClip, `${W} audio ${c.id}`); if (!schema.audioClip.buses.includes(c.bus)) err(`${W} audio ${c.id}`, `unknown bus ${c.bus}`);
     if (!await exists(path.join(base, c.asset))) err(`${W} audio ${c.id}`, `audio file missing: ${c.asset} (generate with tools/make_audio.py if synthesized)`); }
   for (const d of u.duck || []) fields(d, schema.duck, `${W} duck`);
-  for (const k of ['x', 'y', 'zoom', 'rot']) checkTrack(u.camera[k], `${W} camera.${k}`);
+  for (const k of ['x', 'y', 'zoom', 'rot', 'focus']) checkTrack(u.camera[k], `${W} camera.${k}`);
+  for (const D of [video.depth, u.depth]) if (D) { for (const k of Object.keys(D)) if (!schema.depth.fields.includes(k) && !k.startsWith('_')) err(`${W} depth`, `unknown field "${k}"`); color(D.hazeColor, `${W} depth`); }
   // nodes
   const ids = new Set();
   const copyRef = (c, where) => { const key = Array.isArray(c) ? c[0] : c; if (!(key in copy)) err(where, `copy key "${key}" not in ${u.copy}`);
@@ -65,6 +66,9 @@ for (const ref of video.units) {
     const spec = schema.types[n.type]; if (!spec) { err(w, `unknown type ${n.type}`); return; }
     fields(n, {required: [...schema.common.required, ...spec.required], optional: [...schema.common.optional, ...spec.optional]}, w);
     const time = n.time || inherited.time, space = n.space || inherited.space;
+    if (n.depth != null) { const o = typeof n.depth === 'number' ? {d: n.depth} : n.depth;
+      if (!inherited.top) err(w, 'depth is only allowed on top-level scene nodes'); if (space === 'frame') err(w, 'depth on a frame-space node');
+      if (!(o.d > 0)) err(w, 'depth.d must be > 0'); for (const k of Object.keys(o)) if (!schema.depth.node.includes(k) && !k.startsWith('_')) err(w, `unknown depth field "${k}"`); color(o.hazeColor, w); }
     if (!time) err(w, 'no time window (own or inherited)'); if (!space) err(w, 'no space (own or inherited)');
     if (time && n.time && inherited.time && (n.time[0] < inherited.time[0] - 1e-6 || n.time[1] > inherited.time[1] + 1e-6)) warn(w, `time ${n.time} extends past parent ${inherited.time}`);
     for (const [k, tr] of Object.entries(n.tracks || {})) { if (!schema.animatable.includes(k)) err(w, `track "${k}" is not animatable`); checkTrack(tr, `${w} track ${k}`); }
@@ -92,7 +96,7 @@ for (const ref of video.units) {
     if (n.child) node(n.child, w, {time, space});
     for (const l of n.layers || []) if (l.node) node(l.node, w, {time, space});
   }
-  for (const s of u.scenes) { fields(s, schema.scene, `${W} scene ${s.id}`); for (const n of s.nodes) node(n, `${W}/${s.id}`, {time: s.time, space: null}); }
+  for (const s of u.scenes) { fields(s, schema.scene, `${W} scene ${s.id}`); for (const n of s.nodes) node(n, `${W}/${s.id}`, {time: s.time, space: null, top: true}); }
   // references between nodes
   const refsOk = r => ids.has(r);
   for (const s of u.scenes) for (const n of s.nodes) if (n.type === 'zoomstack') { if (!refsOk(n.handoff.node)) err(`${W}/${n.id}`, `handoff node ${n.handoff.node} unknown`);

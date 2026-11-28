@@ -37,7 +37,7 @@ const browser = await chromium.launch({executablePath: process.env.CHROME || '/u
 const page = await browser.newPage({viewport: {width: 640, height: 360}});
 page.on('pageerror', e => console.error('page error:', e.message)); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
 const t0 = Date.now();
-await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render`);
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render${opt('--video') ? '&video=' + encodeURIComponent(opt('--video')) : ''}`);
 await page.waitForFunction(() => window.film?.ready || window.filmError, null, {timeout: 600000});
 const err = await page.evaluate(() => window.filmError); if (err) { console.error(err); process.exit(1); }
 const {duration, fps} = await page.evaluate(() => ({duration: window.film.duration, fps: window.film.fps}));

@@ -27,7 +27,7 @@ await new Promise(r => server.once('listening', r));
 const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--force-color-profile=srgb', '--js-flags=--max-old-space-size=8192']});
 const page = await browser.newPage({viewport: {width: 640, height: 360}});
 page.on('pageerror', e => console.error('page error:', e.message));
-await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render`);
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render${opt('--video') ? '&video=' + encodeURIComponent(opt('--video')) : ''}`);
 await page.waitForFunction(() => window.film?.ready || window.filmError, null, {timeout: 600000});
 const err = await page.evaluate(() => window.filmError); if (err) { console.error(err); process.exit(1); }
 const {duration, S} = await page.evaluate(() => ({duration: window.film.duration, S: window.film.standards}));

@@ -1,0 +1,342 @@
+{
+  "id": "depth-test",
+  "title": "Depth-layer test",
+  "duration": 8,
+  "copy": "copy.json",
+  "assets": {
+    "U1-sky-dusk": {
+      "src": "../../units/01-scale/assets/img/U1-sky-dusk.png",
+      "kind": "image"
+    },
+    "U1-clouds": {
+      "src": "../../units/01-scale/assets/img/U1-clouds.png",
+      "kind": "image"
+    },
+    "U1-skyline-far": {
+      "src": "../../units/01-scale/assets/img/U1-skyline-far.png",
+      "kind": "image"
+    },
+    "U1-skyline-mid": {
+      "src": "../../units/01-scale/assets/img/U1-skyline-mid.png",
+      "kind": "image"
+    },
+    "U1-room": {
+      "src": "../../units/01-scale/assets/img/U1-room.png",
+      "kind": "image"
+    },
+    "U1-window-frame": {
+      "src": "../../units/01-scale/assets/img/U1-window-frame.png",
+      "kind": "image"
+    },
+    "U1-radio": {
+      "src": "../../units/01-scale/assets/img/U1-radio.png",
+      "kind": "image"
+    },
+    "U1-radio-dial-glow": {
+      "src": "../../units/01-scale/assets/img/U1-radio-dial-glow.png",
+      "kind": "image"
+    }
+  },
+  "cues": {},
+  "camera": {
+    "x": [
+      [
+        0,
+        500
+      ],
+      [
+        0.5,
+        500
+      ],
+      [
+        6,
+        530,
+        "inout"
+      ],
+      [
+        8,
+        530
+      ]
+    ],
+    "y": [
+      [
+        0,
+        281.25
+      ],
+      [
+        0.5,
+        281.25
+      ],
+      [
+        6,
+        290,
+        "inout"
+      ],
+      [
+        8,
+        290
+      ]
+    ],
+    "zoom": [
+      [
+        0,
+        1
+      ],
+      [
+        0.5,
+        1
+      ],
+      [
+        6,
+        0.88,
+        "inout"
+      ],
+      [
+        8,
+        0.88
+      ]
+    ],
+    "focus": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        6.5,
+        2.5,
+        "inout"
+      ],
+      [
+        8,
+        2.5
+      ]
+    ],
+    "_why": "single-axis pull-back with a slight pan (skill section 5), then a rack focus from the room to the skyline"
+  },
+  "audio": [],
+  "scenes": [
+    {
+      "id": "room-at-dusk",
+      "time": [
+        0,
+        8
+      ],
+      "nodes": [
+        {
+          "id": "sky",
+          "type": "image",
+          "space": "world",
+          "time": [
+            0,
+            8
+          ],
+          "asset": "U1-sky-dusk",
+          "at": [
+            -150,
+            -84
+          ],
+          "size": [
+            1300,
+            731.25
+          ],
+          "depth": {
+            "d": 8,
+            "_why": "sky: farthest plate, haze capped at hazeMax"
+          },
+          "z": 0
+        },
+        {
+          "id": "clouds",
+          "type": "image",
+          "space": "world",
+          "time": [
+            0,
+            8
+          ],
+          "asset": "U1-clouds",
+          "at": [
+            -200,
+            -40
+          ],
+          "size": [
+            1400,
+            486.1
+          ],
+          "depth": {
+            "d": 6
+          },
+          "z": 1,
+          "tracks": {
+            "x": {
+              "loop": {
+                "period": 80,
+                "keys": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    80,
+                    -60,
+                    "linear"
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "skyline-far",
+          "type": "image",
+          "space": "world",
+          "time": [
+            0,
+            8
+          ],
+          "asset": "U1-skyline-far",
+          "at": [
+            -250,
+            150
+          ],
+          "size": [
+            1500,
+            312.5
+          ],
+          "depth": {
+            "d": 4
+          },
+          "z": 2
+        },
+        {
+          "id": "skyline-mid",
+          "type": "image",
+          "space": "world",
+          "time": [
+            0,
+            8
+          ],
+          "asset": "U1-skyline-mid",
+          "at": [
+            -60,
+            215
+          ],
+          "size": [
+            1100,
+            305.6
+          ],
+          "depth": {
+            "d": 2.5
+          },
+          "z": 3
+        },
+        {
+          "id": "room-set",
+          "type": "group",
+          "space": "world",
+          "time": [
+            0,
+            8
+          ],
+          "z": 4,
+          "depth": {
+            "d": 1,
+            "_why": "focus plane: wall, window, sill and radio share it so nothing slides against the sill"
+          },
+          "children": [
+            {
+              "id": "room",
+              "type": "image",
+              "asset": "U1-room",
+              "at": [
+                -125,
+                -70.3125
+              ],
+              "size": [
+                1250,
+                703.125
+              ]
+            },
+            {
+              "id": "window-frame",
+              "type": "image",
+              "asset": "U1-window-frame",
+              "at": [
+                -125,
+                -70.3125
+              ],
+              "size": [
+                1250,
+                703.125
+              ]
+            },
+            {
+              "id": "radio-contact",
+              "type": "shape",
+              "shape": "ellipse",
+              "center": [
+                742,
+                534
+              ],
+              "radius": [
+                150,
+                10
+              ],
+              "fill": {
+                "radial": {
+                  "center": [
+                    742,
+                    534
+                  ],
+                  "r0": 0,
+                  "r1": 150,
+                  "stops": [
+                    [
+                      0,
+                      "#000000C0"
+                    ],
+                    [
+                      1,
+                      "#00000000"
+                    ]
+                  ]
+                }
+              },
+              "_why": "contact shadow (I8 cue: cast and contact shadows)"
+            },
+            {
+              "id": "radio",
+              "type": "image",
+              "asset": "U1-radio",
+              "at": [
+                600,
+                345
+              ],
+              "size": [
+                285,
+                190
+              ]
+            },
+            {
+              "id": "radio-glow",
+              "type": "image",
+              "asset": "U1-radio-dial-glow",
+              "at": [
+                600,
+                345
+              ],
+              "size": [
+                285,
+                190
+              ],
+              "blend": "screen"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

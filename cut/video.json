@@ -218,5 +218,18 @@
       "lufsTolerance": 1,
       "truePeakMax": -1
     }
+  },
+  "depth": {
+    "_rule": "I10",
+    "hazeColor": "#0B1B2E",
+    "hazeMax": 0.35,
+    "hazeFar": 6,
+    "contrastMin": 1.0,
+    "blurPerDiopter": 3.0,
+    "blurMax": 3.0,
+    "rest": [
+      500,
+      281.25
+    ]
   }
 }

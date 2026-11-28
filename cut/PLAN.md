@@ -56,13 +56,13 @@ The film is 2D, so depth comes from the assets and the animation. There is no 3D
 
 - **Parallax:** camera translation is multiplied by 1/d.
 - **Scale under dolly:** zoom is applied as 1 + (z − 1)/d.
-- **Haze:** a tint toward the scene's sky or ambient colour, 0–35% for d > 1.
-- **Contrast:** reduced for distant layers.
-- **Blur:** depth-of-field blur in proportion to |1/d − 1/d_focus|.
+- **Haze:** a tint toward the scene's sky or ambient colour, 1 − e^(−β(d − 1)), capped at 35% (I10).
+- **Contrast:** lowered by the haze tint itself, by (1 − haze) (I10).
+- **Blur:** depth-of-field blur σ = 3.0 u × |1/d − 1/focus|, capped at 3.0 u; `focus` is a camera track, so rack focus is one track (I10).
 
 Objects that rest on a surface get contact shadows. Moving objects get cast shadows from the scene's light. Light falls off from its source (the lamp in Unit 3, the window in Units 1 and 4).
 
-Every shot has a background plate, a midground set and a foreground layer. Camera moves give them parallax, with depth factors 0.4, 1.0 and 1.6. Every shot also has three motion layers. The ambient layer per unit:
+Every shot has a background plate, a midground set and a foreground layer. Camera moves give them parallax, with parallax factors 0.4, 1.0 and 1.6 (depth values d = 2.5, 1.0 and 0.625). The constants (haze, blur, focus) are STANDARDS I10; E1 implements them, and `tests/depth/` shows the Unit 1 room at dusk with sky d 8, clouds d 6, far skyline d 4, mid skyline d 2.5 and the room set d 1, then a rack focus to the skyline. Anything that rests on a surface (the radio on the sill, objects on the desk, chalk on the rail) shares that surface's layer, so it never slides against it. Every shot also has three motion layers. The ambient layer per unit:
 
 | Unit | Ambient motion |
 |---|---|
@@ -210,6 +210,8 @@ Each beat records:
 - **♪:** a recorded wind gust or whoosh in the gap. The music transitions.
 
 ### Unit 2 · Work (44.4–91.75)
+
+**Example frames (P12).** Hadi named the borders of the r2 Unit 2 example cards as too thin. In r3 the examples (2.2–2.6) have no drawn card borders: each example is framed by a real window (its photographed frame is the border), and the screens, the phone and the notice board are image assets with their own physical edges. The one drawn element, the "Summary · 3 key points" card in 2.3, is a paper cut-out (paper edge, no outline); if any outline is ever drawn on an example, it is a primary stroke of at least 4 u (L2, emphasis weight) and is checked by `tools/audit.mjs`.
 
 **2.1 L08 "And here is what it does: every token of it goes to work.", 44.40–48.84**
 - **A:** U2-street-night, U2-facade-A (window cutouts), U2-skyline-night.
@@ -423,7 +425,7 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 | P9 2024/2026 size | 1.9 |
 | P10 Unit 3 words | 3.1–3.6 (T1/T3) |
 | P11 Unit 4 size | 4.1–4.2 |
-| P12 Strokes | Tier table, L2, 2.7, 3.5, 4.x |
+| P12 Strokes | Tier table, L2, "Example frames" at the top of Unit 2 (the example borders Hadi named), 2.7, 3.5, 4.x |
 | P13 ×10 framing | 1.13 |
 | P14 Stream labels | 2.7 |
 | P15 Frame use | I2 is stated in every beat |

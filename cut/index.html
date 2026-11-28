@@ -42,6 +42,8 @@ const LINE_TYPES = new Set(['path', 'follow', 'flow', 'swarm', 'swarmDensity']);
     return orig.apply(this, a); }; }
 const scratch = document.createElement('canvas').getContext('2d');
 const Q = new URLSearchParams(location.search), RENDER = Q.has('render');
+// ?video=path/to/video.json loads another film (tests, other projects); every path in it resolves from its own folder.
+const VIDEO = Q.get('video') || 'video.json', VBASE = VIDEO.replace(/[^/]*$/, '');
 
 // ---------- math ----------
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
@@ -781,6 +783,40 @@ TYPES.zoomstack = {
 // Frame composition, camera, post-processing, motion blur, loading,
 // playback and the render interface.
 // ======================================================================
+// Depth layers (STANDARDS I8): a top-level world node with `depth` (a number d, or {d, haze, contrast, blur, hazeColor})
+// sees the camera through its depth. d = 1 is the focus plane; d > 1 is farther, d < 1 nearer.
+//   parallax: camera offset from the rest point x 1/d    scale under dolly: 1 + (zoom - 1)/d
+//   haze: 1 - e^(-beta (d - 1)) for d > 1 (Koschmieder), beta set so d = hazeFar gets hazeMax; tints toward hazeColor
+//   (the scene's sky colour). The tint already lowers contrast by (1 - haze); contrastMin adds more only if set below 1.
+//   contrast: falls with haze down to contrastMin       blur: blurPerDiopter x |1/d - 1/focus| (u), capped at blurMax
+// Constants come from video.json `depth`, overridden per unit by unit `depth`; the focus distance is the unit
+// camera's `focus` track (rack focus). Explicit haze/contrast/blur on the node override the derived values.
+function depthOf(u, n, cam, t) {
+  const D = {...(video.depth || {}), ...(u.depth || {})}, o = typeof n.depth === 'number' ? {d: n.depth} : n.depth, d = Math.max(o.d, .05), p = 1 / d;
+  const [rx, ry] = D.rest || [W / 2, H / 2], hm = D.hazeMax ?? 0;
+  const haze = o.haze ?? (d > 1 && hm ? Math.min(hm, 1 - Math.pow(1 - hm, (d - 1) / ((D.hazeFar ?? 4) - 1))) : 0); // Koschmieder: 1 - e^(-beta x)
+  const contrast = o.contrast ?? (hm ? 1 - (1 - (D.contrastMin ?? 1)) * haze / hm : 1);
+  const focus = track(u.camera?.focus, t, 1), blur = o.blur ?? Math.min(D.blurMax ?? 0, (D.blurPerDiopter ?? 0) * Math.abs(p - 1 / focus));
+  return {d, z: Math.max(1 + (cam.z - 1) * p, .02), cx: rx + (cam.x - rx) * p, cy: ry + (cam.y - ry) * p, haze, contrast, blur, color: o.hazeColor || D.hazeColor || 'black'};
+}
+const depthCv = document.createElement('canvas'), dg = depthCv.getContext('2d'), depthCv2 = document.createElement('canvas'), dg2 = depthCv2.getContext('2d');
+function drawDepth(g, n, t, ctx, u, cam, K_) {
+  const P = depthOf(u, n, cam, t), bpx = P.blur * K_;
+  const fx = g !== AUDIT_CANVAS && (P.haze > .002 || Math.abs(P.contrast - 1) > .002 || bpx > .25);
+  const M = f => new DOMMatrix([K_ / f, 0, 0, K_ / f, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(P.z, P.z).translateSelf(-P.cx, -P.cy);
+  if (!fx) { g.setTransform(M(1)); drawNode(g, n, t, ctx); return; } // the audit measures geometry only
+  // A blurred layer is drawn and blurred at 1/f resolution (f up to 4 while sigma stays >= 1.5 px), then scaled up:
+  // the result is the same soft image at a fraction of the cost of a full-resolution blur.
+  const f = bpx >= 3 ? Math.min(4, Math.floor(bpx / 1.5)) : 1, w = Math.ceil(g.canvas.width / f), h = Math.ceil(g.canvas.height / f);
+  for (const c of [depthCv, depthCv2]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalAlpha = 1; dg.globalCompositeOperation = 'source-over'; dg.filter = 'none'; dg.clearRect(0, 0, w, h);
+  dg.setTransform(M(f)); drawNode(dg, n, t, ctx);
+  if (P.haze > .002) { dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-atop'; dg.globalAlpha = P.haze; dg.fillStyle = col(P.color); dg.fillRect(0, 0, w, h); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = 1; }
+  const fl = []; if (Math.abs(P.contrast - 1) > .002) fl.push(`contrast(${P.contrast.toFixed(3)})`); if (bpx > .25) fl.push(`blur(${(bpx / f).toFixed(2)}px)`);
+  dg2.setTransform(1, 0, 0, 1, 0, 0); dg2.globalAlpha = 1; dg2.clearRect(0, 0, w, h); dg2.filter = fl.join(' ') || 'none'; dg2.drawImage(depthCv, 0, 0); dg2.filter = 'none';
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; if (n.blend) g.globalCompositeOperation = n.blend; g.imageSmoothingQuality = 'high';
+  g.drawImage(depthCv2, 0, 0, w * f, h * f); g.restore();
+}
 function camAt(u, t) { const c = u.camera || {}; let x = track(c.x, t, W / 2), y = track(c.y, t, H / 2), z = track(c.zoom, t, 1), r = track(c.rot, t, 0);
   const A = video.ambient?.camera; if (A) { let k = 1; for (const [a, b] of c.ambientMute || []) k = Math.min(k, 1 - smooth(prog(t, a - .5, a)) + smooth(prog(t, b, b + .5)));
     z *= 1 + A.zoomBreath * Math.sin(TAU * t / A.breathPeriod) * k; x += A.drift[0] * vnoise(t / A.driftPeriod[0], 3.1) * k; y += A.drift[1] * vnoise(t / A.driftPeriod[1], 7.7) * k; }
@@ -795,7 +831,7 @@ function drawFrame(g, T_, opts = {}) {
   const cam = camAt(u, t), frameM = new DOMMatrix([K_, 0, 0, K_, 0, 0]), worldM = new DOMMatrix([K_, 0, 0, K_, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(cam.z, cam.z).translateSelf(-cam.x, -cam.y);
   const ctx = {opacity: 1, cam, frameMatrix: frameM, shadows: true}, cap = capturedAt(u, t), list = [];
   for (const sc of u.scenes) { if (t < sc._time[0] - 1e-9 || t > sc._time[1] + 1e-9) continue; for (const n of sc.nodes) list.push(n); }
-  list.map((n, i) => [n, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).forEach(([n]) => { if (cap.has(n.id)) return; g.setTransform(n._space === 'frame' ? frameM : worldM); drawNode(g, n, t, ctx); });
+  list.map((n, i) => [n, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).forEach(([n]) => { if (cap.has(n.id)) return; if (n.depth != null && n._space !== 'frame') return drawDepth(g, n, t, ctx, u, cam, K_); g.setTransform(n._space === 'frame' ? frameM : worldM); drawNode(g, n, t, ctx); });
   if (opts.post !== false) post(g, u, T_);
 }
 let grainTiles = null;
@@ -834,11 +870,11 @@ function auditAt(T_) {
 // ---------- loading ----------
 async function load() {
   if (RENDER) document.body.classList.add('render');
-  video = await fetchJSON('video.json'); W = video.frame[0]; H = video.frame[1];
-  for (const [tok, file] of Object.entries(video.fonts)) { const f = new FontFace(FONT(tok), `url(${file})`, tok === 'chalk' ? {weight: '100 900'} : {}); await f.load(); document.fonts.add(f); }
+  video = await fetchJSON(VIDEO); W = video.frame[0]; H = video.frame[1];
+  for (const [tok, file] of Object.entries(video.fonts)) { const f = new FontFace(FONT(tok), `url(${VBASE + file})`, tok === 'chalk' ? {weight: '100 900'} : {}); await f.load(); document.fonts.add(f); }
   let start = 0;
   for (const ref of video.units) {
-    const u = await fetchJSON(ref.src); u.base = ref.src.replace(/[^/]+$/, ''); u.start = start; start += u.duration; units.push(u); u.byId = {};
+    const u = await fetchJSON(VBASE + ref.src); u.base = (VBASE + ref.src).replace(/[^/]+$/, ''); u.start = start; start += u.duration; units.push(u); u.byId = {};
     u.copyDeck = await fetchJSON(u.base + u.copy);
     for (const [id, a] of Object.entries(u.assets)) { if (a.kind === 'copy' || a.kind === 'audioSpec') continue; let src = u.base + a.src; if (a.fallback && !(await exists(src))) src = u.base + a.fallback;
       if (a.kind === 'svg') a._svg = parseSVG(await (await fetch(src)).text()); else a._img = await loadImage(src); }
@@ -849,7 +885,7 @@ async function load() {
   for (const kind of ['flow', 'sphere', 'swarm']) for (const n of all) if (n.type === kind) TYPES[kind].mount(n);
   buildMirror(); layout(); addEventListener('resize', layout);
   window.film = {ready: true, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
-    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), audit: t => auditAt(t), standards: video.standards || null};
+    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: t => auditAt(t), standards: video.standards || null};
   renderAt(Q.has('t') ? +Q.get('t') : 0); if (!RENDER) ui.hidden = false;
 }
 function layout() { if (RENDER) { cv.width = video.output.width; cv.height = video.output.height; cv.style.width = '100%'; cv.style.height = '100%'; return; }

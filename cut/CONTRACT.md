@@ -60,6 +60,16 @@ node (common fields)
 
 **Animatable properties** (all node types): `x`, `y`, `scale`, `scaleX`, `scaleY`, `rotation`, `opacity`, `blur`, `brightness`, `z`. Type-specific properties are listed per type.
 
+**Depth layers (STANDARDS I8, I10).** A top-level world node can carry `depth`: a number `d`, or `{d, haze, contrast, blur, hazeColor}`. `d = 1` is the focus plane, `d > 1` is farther and `d < 1` nearer. The compiler derives everything else from `d`, using the constants in `video.json` `depth` (`hazeColor`, `hazeMax`, `hazeFar`, `contrastMin`, `blurPerDiopter`, `blurMax`, `rest`), which a unit can override with its own `depth` block:
+
+- parallax: the camera's offset from `rest` is multiplied by 1/d
+- scale under dolly: the zoom becomes 1 + (zoom − 1)/d
+- haze: 1 − e^(−β(d − 1)) toward `hazeColor` (Koschmieder), with β set so that `d = hazeFar` gets `hazeMax`
+- contrast: the haze tint already lowers it by (1 − haze); `contrastMin` below 1 adds more
+- depth-of-field blur: `blurPerDiopter` × |1/d − 1/focus| frame units (Gaussian σ), capped at `blurMax`. `focus` is a track on the unit camera (default 1), so a rack focus is one track.
+
+Explicit `haze`, `contrast` or `blur` on a node override the derived values. A group with `depth` moves as one layer, so objects that touch a surface share its layer and never slide against it. The audit measures depth layers through their own camera (sizes include the layer's zoom). `window.film.depth(t, id)` returns the derived values for inspection. The test film is `tests/depth/` (`?video=tests/depth/video.json`).
+
 **Easing names** (compiler library): `linear`, `hold`, `smooth`, `smoother`, `in`, `out`, `inout` (cubic), `back(c)`, `elastic(a, p)`, `spring(k, damping)`, `steps(n)`. The JSON names which one; the compiler only implements them.
 
 **Time references:** a number (unit seconds), a cue name, `[cue, offset]`, or `[clipId, offsetIntoClip]`. A visual tied to a word in a narration clip moves automatically when that clip is replaced by a re-take with a different length, once its cue table is updated.
@@ -136,7 +146,7 @@ Music and sound effects are assets. When they're synthesized, the tool `tools/ma
 
 ## 6. Render interface
 
-`window.film = { ready, duration, fps, renderAt(t), units }`. `tools/render.mjs` serves `cut/` on loopback, calls `renderAt` for each frame, pipes the frames to ffmpeg, and mixes audio from the JSON. It is video-agnostic and takes its output size and fps from `video.json`. Rendering supports `--from/--to` chunks, so a long film renders in restartable pieces.
+`window.film = { ready, duration, fps, renderAt(t), units, depth(t, id) }`. `index.html?video=path/to/video.json` loads another film (a test, another project); every path in that file resolves from its own folder. `render.mjs` and `audit.mjs` take `--video path`, and `validate.mjs` takes a folder or a video.json path. `tools/render.mjs` serves `cut/` on loopback, calls `renderAt` for each frame, pipes the frames to ffmpeg, and mixes audio from the JSON. It is video-agnostic and takes its output size and fps from `video.json`. Rendering supports `--from/--to` chunks, so a long film renders in restartable pieces.
 
 ## 7. Directory layout
 
@@ -162,6 +172,7 @@ Each component is generic code in the compiler. Its specific use is JSON plus as
 |---|---|---|
 | Swarm | Fixed-step particles, forces, sources, gates, snapshots. | Unit 1 murmuration and formations; Unit 3 sand; Unit 4 chalk dust. |
 | Infinity zoom (`zoomstack`) | Log-zoom layer selection and crossfade. | Unit 2: circuit → building → city → region → Earth. Unit 3: desk → library. |
+| Depth layers (`depth`) | Per-layer camera from depth: parallax, dolly scale, Koschmieder haze, depth-of-field blur with rack focus. | Every r3 scene: sky, skylines, room, desk and board plates (I6, I8). |
 | Path flow (`flow`) | Pulses on paths, junction splitting. | Unit 2 circuit current; Unit 2 globe arcs. |
 | Stroke drawing (`path` + brush) | Progressive stroke with roughness, grain and tip particles. | Unit 2 wires drawing on; Unit 4 chalk; arrows. |
 | Stop-motion (`step`) | Quantized time and pose jitter for a subtree. | Unit 3 tabletop. |

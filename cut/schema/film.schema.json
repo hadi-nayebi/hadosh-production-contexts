@@ -18,7 +18,8 @@
       "easings",
       "post",
       "qa",
-      "standards"
+      "standards",
+      "depth"
     ]
   },
   "unit": {
@@ -35,7 +36,8 @@
     ],
     "optional": [
       "duck",
-      "post"
+      "post",
+      "depth"
     ]
   },
   "asset": {
@@ -115,9 +117,10 @@
       "style",
       "step",
       "z",
-      "blend"
+      "blend",
+      "depth"
     ],
-    "notes": "time and space are required on top-level scene nodes; children inherit them when omitted."
+    "notes": "time and space are required on top-level scene nodes; children inherit them when omitted. depth (I8) is allowed only on top-level world nodes: a number d or {d, haze, contrast, blur, hazeColor}."
   },
   "animatable": [
     "x",
@@ -431,5 +434,24 @@
     "copy": "key into the unit copy deck, or [key, index] for list entries",
     "assets": "id in the unit's assets table",
     "times": "unit seconds, a cue name, or [cue, offset]"
+  },
+  "depth": {
+    "fields": [
+      "hazeColor",
+      "hazeMax",
+      "hazeFar",
+      "contrastMin",
+      "blurPerDiopter",
+      "blurMax",
+      "rest"
+    ],
+    "node": [
+      "d",
+      "haze",
+      "contrast",
+      "blur",
+      "hazeColor"
+    ],
+    "notes": "Parallax x 1/d, dolly scale 1 + (zoom - 1)/d, haze and contrast from d, depth-of-field blur from |1/d - 1/focus|; focus is the unit camera's `focus` track (default 1)."
   }
 }
