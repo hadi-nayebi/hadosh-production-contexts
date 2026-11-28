@@ -60,6 +60,7 @@ These rules are binding for every plan, JSON value and asset in `cut/`. Each rul
 |---|---|---|
 | R1 | Every shot is checked at 25% scale (480 × 270): if text has to be squinted at, it's too small. Contact sheets are made at that scale, not smaller. | cursa.app ("if you have to squint at 25% zoom, it's too small") |
 | R2 | `tools/validate.mjs` enforces T1–T3, T5, L1–L3 and I3 on effective sizes over each node's visible window. `tools/qa.py` enforces A1, A3, A4 and A6 per voice clip, separately against the music and effects stems. A render that fails either check isn't delivered. | This contract |
+| R4 | Builds may use labelled placeholders (`tools/placeholders.py`) while assets are being made, so work never waits on assets. A render isn't deliverable while `tools/placeholders.py --status` reports any placeholder remaining. | Hadi's direction (2026-11-28): build with placeholders, swap in real assets as they arrive |
 | R3 | A rule here can be changed only with a new source, or by Hadi. Changes are logged at the bottom of this file. | — |
 
 ## Change log
@@ -69,3 +70,4 @@ These rules are binding for every plan, JSON value and asset in `cut/`. Each rul
 - 2026-11-28: I7 added (assets re-judged every round; no carry-over by default).
 - 2026-11-28: I8 added (2D film, depth built from 2D cues).
 - 2026-11-28: I9 added (meaning-carrying symbols ≥ 20% of frame height).
+- 2026-11-28: R4 added (placeholders allowed while building; none at delivery).

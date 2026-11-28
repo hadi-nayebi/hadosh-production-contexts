@@ -21,12 +21,13 @@ Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request
 5. [ ] E9: `mix.py` writes separate stems (voice, agents, music, fx); `qa.py` checks separation per voice clip against music and fx separately, effect onsets within 0.3 s of speech, the noise-bed detector, and −14 LUFS / −1 dBTP. Test it against r2: it must flag the Unit 3 room tone (P4) and the Unit 4 chalk (P5).
 6. [ ] E1: layer `depth` (parallax, scale under dolly, haze, contrast, cached depth-of-field blur), then a test scene with 3 plates (I8).
 7. [ ] E3/E4: image `frames` sequences and `blend` modes.
-8. [ ] E2: bird agents (sprite wing poses by flap phase, heading orientation, topological 7-neighbour kNN, turn-rate limit), then a test murmuration and text formation. Until U1-starling-sheet arrives, use a temporary drawn sprite that is marked as a placeholder.
+8. [ ] E2: bird agents (sprite wing poses by flap phase, heading orientation, topological 7-neighbour kNN, turn-rate limit), then a test murmuration and text formation, using the U1-starling-sheet placeholder until the real strip arrives.
 9. [ ] E5: `lights` node (window rectangles, ignition, flicker), plus a window-finder tool for facade plates.
-10. [ ] E6: `tools/strokes.py` (skeletonize handwriting-font glyphs into stroke paths). Blocked until the `hand-chalk` font arrives.
+10. [ ] E6: `tools/strokes.py` (skeletonize handwriting-font glyphs into stroke paths). Build and test it on Crimson Text Italic now; switch to the `hand-chalk` font when it arrives.
 11. [ ] E7: rewrite `build_u1.py` … `build_u4.py` into `cut/plan/build/` to read `beats.json` and `timeline.json`, following `PLAN.md` beat by beat.
+11b. [x] Placeholders: `tools/placeholders.py` wrote 74 labelled placeholders (images at the requested size and alpha; silent sound effects; a 1 s music stand-in) at the exact paths Codex delivers to. Nothing in the queue waits on assets. The gate fails while any placeholder remains (R4).
 12. [ ] Asset intake: as Codex delivers, check each file (size, alpha, matching light and angle), record it in `ASSETS-r3-audit.md`, and ask for a redo if it fails.
-13. [ ] Unit 1 build, then stills at the busiest moment of each beat at full size, then 25%-scale and phone-width review.
+13. [ ] Unit 1 build (against placeholders until assets land), then stills at the busiest moment of each beat at full size, then 25%-scale and phone-width review.
 14. [ ] Unit 2 build and stills
 15. [ ] Unit 3 build and stills
 16. [ ] Unit 4 build and stills
@@ -39,7 +40,7 @@ Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request
 
 | Request | Posted | Status |
 |---|---|---|
-| r3 images (60), font, music, 12 sound effects, L01, L13 and A1 takes (s-claude-009) | 2026-11-28 | waiting |
+| r3 images (62 files), font, music, 12 sound effects, L01, L13 and A1 takes (s-claude-009; handoff for Hadi to paste: `plan/codex-handoff.md`) | 2026-11-28 | waiting |
 
 If a request is still waiting more than 6 hours after Codex's next scheduled run, post a reminder in `HQ.json` naming the missing IDs, and say so in the run's final message so Hadi can push Codex.
 
@@ -48,3 +49,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 - 2026-11-28 21:45Z: queue created; items 1–3 done.
 - 2026-11-28 22:00Z: item 4 (E8 audit) done by the live session; item 5 is next.
 - 2026-11-28 22:10Z: verbatim review ledger added; a sentence-by-sentence pass found two partly captured points, now P21 (symbol size) and P22 (board colour), with STANDARDS I9 and plan updates.
+- 2026-11-28 22:20Z: placeholders for all 74 requested assets; ChatGPT handoff written for Hadi; nothing in the queue blocks on assets now.

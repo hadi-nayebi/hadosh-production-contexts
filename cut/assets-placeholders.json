@@ -1,0 +1,372 @@
+{
+ "U1-room": {
+  "path": "units/01-scale/assets/img/U1-room.png",
+  "sha": "a196e84f0484cd98a065eb1ae8c6b6183eb22e95e56a2e579f7e8f6d8357b91f",
+  "kind": "image"
+ },
+ "U1-window-frame": {
+  "path": "units/01-scale/assets/img/U1-window-frame.png",
+  "sha": "a298d8d58b310dde4f5f206ae5b8571f4423e748a35c020c443c66e5a5979417",
+  "kind": "image"
+ },
+ "U1-radio": {
+  "path": "units/01-scale/assets/img/U1-radio.png",
+  "sha": "592a610bac5454a98e6e65eb7e8fa9e297f608772b10d56c62c2f62bf0ed36b1",
+  "kind": "image"
+ },
+ "U1-radio-dial-glow": {
+  "path": "units/01-scale/assets/img/U1-radio-dial-glow.png",
+  "sha": "4d8f20e5b436824f76f3fa0e9cb09ef837b7e3cef51964d8f00ec0f7603ec5bd",
+  "kind": "image"
+ },
+ "U1-radio-needle": {
+  "path": "units/01-scale/assets/img/U1-radio-needle.png",
+  "sha": "9e60f1855ec94e5f925c35ca0a4dd0f4c65fbf871c2593a00514f58d0c690d9a",
+  "kind": "image"
+ },
+ "U1-sky-dusk": {
+  "path": "units/01-scale/assets/img/U1-sky-dusk.png",
+  "sha": "9c0c146441c8f896b21bb0942aaafc47640083c3bb257efbf1db3d449cc626ae",
+  "kind": "image"
+ },
+ "U1-skyline-far": {
+  "path": "units/01-scale/assets/img/U1-skyline-far.png",
+  "sha": "f7646715a6b32469ce60bc1f104a34237e87a17bb2707e14ba7bb4dc69ea1ad1",
+  "kind": "image"
+ },
+ "U1-skyline-mid": {
+  "path": "units/01-scale/assets/img/U1-skyline-mid.png",
+  "sha": "1c16922a2a063a22a6be03f78ad62b735c9cb04e1eed08cdb6d17e5d2313e08b",
+  "kind": "image"
+ },
+ "U1-clouds": {
+  "path": "units/01-scale/assets/img/U1-clouds.png",
+  "sha": "25772b7fc87d420b1e7e5df290bb1d80bbdb000e7b9370ad30fd1b89acc434ae",
+  "kind": "image"
+ },
+ "U1-starling-sheet": {
+  "path": "units/01-scale/assets/img/U1-starling-sheet.png",
+  "sha": "f6cd5a4039b62d1e18d63d3463ed7708c8b58df7241f3663c93fbbf22c885cf9",
+  "kind": "image"
+ },
+ "U2-street-night": {
+  "path": "units/02-work/assets/img/U2-street-night.png",
+  "sha": "cbf7b1e2c02b0b9d8ac439e57b72df73a42ebc73bb35c32b4895092818c2fe93",
+  "kind": "image"
+ },
+ "U2-facade-A": {
+  "path": "units/02-work/assets/img/U2-facade-A.png",
+  "sha": "db63afa3cd281fc1db228d1d4e007d9783b326ddf2a23fc80a52e17025a24780",
+  "kind": "image"
+ },
+ "U2-skyline-night": {
+  "path": "units/02-work/assets/img/U2-skyline-night.png",
+  "sha": "363d222565580f47608bb5608a9097094d0a94ab4456e504412d8714c45bf3a6",
+  "kind": "image"
+ },
+ "U2-window-search": {
+  "path": "units/02-work/assets/img/U2-window-search.png",
+  "sha": "959f7d4f7cc46f6f0b7f9d191157168ac1c4912dd9b37f313211bb48cd532663",
+  "kind": "image"
+ },
+ "U2-window-voice": {
+  "path": "units/02-work/assets/img/U2-window-voice.png",
+  "sha": "f5c9eeadef38ada7700c46b0145087e58fe8862ff0b26ab67493315bcb3941ea",
+  "kind": "image"
+ },
+ "U2-window-document": {
+  "path": "units/02-work/assets/img/U2-window-document.png",
+  "sha": "16125e8dc951b25a59ec19c7a38df9d5d08bef2bc39efb61c7ae74f5f670f7a7",
+  "kind": "image"
+ },
+ "U2-window-shelter": {
+  "path": "units/02-work/assets/img/U2-window-shelter.png",
+  "sha": "3e0ea6e946fdc2f656dbf662c0286e4b6daafa9927da2314377c1e9040265b70",
+  "kind": "image"
+ },
+ "U2-power-lines": {
+  "path": "units/02-work/assets/img/U2-power-lines.png",
+  "sha": "9210baf3c39c98d36e3eda5462ac43d701e617fbf97e747756367a769f0c8a4a",
+  "kind": "image"
+ },
+ "U2-data-cable": {
+  "path": "units/02-work/assets/img/U2-data-cable.png",
+  "sha": "d3d873cf337b6a64d18e37d928a14705fe8fec7203b848110388f9025b2742e9",
+  "kind": "image"
+ },
+ "U2-load-bulb": {
+  "path": "units/02-work/assets/img/U2-load-bulb.png",
+  "sha": "b811ffa20874b42e163cb70736230e3f1312ae6ca5ee2580f7fa8f6ae7d36753",
+  "kind": "image"
+ },
+ "U2-load-motor": {
+  "path": "units/02-work/assets/img/U2-load-motor.png",
+  "sha": "887686dcbaad7cabf9e20f8045884b8a1f93f62c96f2c04c8afd776d661762f3",
+  "kind": "image"
+ },
+ "U2-load-heater": {
+  "path": "units/02-work/assets/img/U2-load-heater.png",
+  "sha": "2b19a2f9e51b7f2787726e32145e670ab4c82044351fd94c180494fc6d7d2979",
+  "kind": "image"
+ },
+ "U2-load-radio": {
+  "path": "units/02-work/assets/img/U2-load-radio.png",
+  "sha": "7e071fcb5affe798c060e138cb1469fe6a2376d12d75823852e15c00f6e3592b",
+  "kind": "image"
+ },
+ "U2-city-aerial-night": {
+  "path": "units/02-work/assets/img/U2-city-aerial-night.png",
+  "sha": "0e1536d2fb05e9d277ce0292a046ef2bc8c29862337ddfa52ed04cd8391b43f8",
+  "kind": "image"
+ },
+ "U2-region-night": {
+  "path": "units/02-work/assets/img/U2-region-night.png",
+  "sha": "fb55a23bb031afa1b0114314e97441298abb2734604ba571bd77ad4fffae0898",
+  "kind": "image"
+ },
+ "U2-earth-night": {
+  "path": "units/02-work/assets/img/U2-earth-night.png",
+  "sha": "7a5cb16d28723a50b2a93cc3e4d619e89111c4e4524ea6f8c9e5b0af9acb4a07",
+  "kind": "image"
+ },
+ "U2-industrial": {
+  "path": "units/02-work/assets/img/U2-industrial.png",
+  "sha": "859f24b9b7fc6b014c379692047688a977e89fdf73c1aca008491de637406d29",
+  "kind": "image"
+ },
+ "U2-steam-engine": {
+  "path": "units/02-work/assets/img/U2-steam-engine.png",
+  "sha": "92319b94888f11a5f62a21cda2ef2200f510e7c61ca7d4d89a6459ee75af3d88",
+  "kind": "image"
+ },
+ "U2-loom": {
+  "path": "units/02-work/assets/img/U2-loom.png",
+  "sha": "ad4a3ffc1684111849f85a9d754047ac2a02475f64323478866213eb5ced6041",
+  "kind": "image"
+ },
+ "U2-locomotive": {
+  "path": "units/02-work/assets/img/U2-locomotive.png",
+  "sha": "a6cdb4ba1b03fa2e407becc29e46a1d5d89667785d8e51139d4976ba56ce90e5",
+  "kind": "image"
+ },
+ "U2-printing-press": {
+  "path": "units/02-work/assets/img/U2-printing-press.png",
+  "sha": "68a25805a5f9e1a1c2c8acf2bc2354f485dffcac12d5e6ab0ff822453f210f0a",
+  "kind": "image"
+ },
+ "U2-towers": {
+  "path": "units/02-work/assets/img/U2-towers.png",
+  "sha": "a80287a1cd09af5693ff5ec210eb8a5ef1e399253ff7eb84a6a34be745cd1528",
+  "kind": "image"
+ },
+ "U2-cog-doctor": {
+  "path": "units/02-work/assets/img/U2-cog-doctor.png",
+  "sha": "1f662cc3dbc8f42c3ab4767e9e24ccd005d6936f0829661e9b3748b5923af3df",
+  "kind": "image"
+ },
+ "U2-cog-scientist": {
+  "path": "units/02-work/assets/img/U2-cog-scientist.png",
+  "sha": "a1b6cbe5a2f954b94a45f424228b0bb0b2af3307e72285950634052326cbbb1d",
+  "kind": "image"
+ },
+ "U2-cog-translator": {
+  "path": "units/02-work/assets/img/U2-cog-translator.png",
+  "sha": "b075fc78596ee0e84c21a2601b6d26f72d774ae189d82c660abd043b72ea30f1",
+  "kind": "image"
+ },
+ "U2-cog-engineer": {
+  "path": "units/02-work/assets/img/U2-cog-engineer.png",
+  "sha": "2eaf769e108a73376ed9571d7e76dac0a23e613bb6fbf233cf8eeae8225cccb1",
+  "kind": "image"
+ },
+ "U2-library-window": {
+  "path": "units/02-work/assets/img/U2-library-window.png",
+  "sha": "b3588d38b73a9721ecaf1ba13688ba0b5f0e6f24ef932f8f54caa79afc960e66",
+  "kind": "image"
+ },
+ "U3-reading-room": {
+  "path": "units/03-origin/assets/img/U3-reading-room.png",
+  "sha": "1e2f3d9b7021b1edb039ffa362169f83f21cfacc23f882fe7908bbee4d09b63b",
+  "kind": "image"
+ },
+ "U3-desk": {
+  "path": "units/03-origin/assets/img/U3-desk.png",
+  "sha": "07bb39db40a8bf16c967fe81a2aac971d3fee38980213a71d3106b8d81f952fd",
+  "kind": "image"
+ },
+ "U3-lamp": {
+  "path": "units/03-origin/assets/img/U3-lamp.png",
+  "sha": "4235b82fd938641ea29d1db8f632168f62bef5bd500a7bdc8a101f3fef97e998",
+  "kind": "image"
+ },
+ "U3-lamp-cone": {
+  "path": "units/03-origin/assets/img/U3-lamp-cone.png",
+  "sha": "cb88702ea4065cbfcb38cdea1fde7f9dc947e7a92e6ec9c2b5f0c5831799139a",
+  "kind": "image"
+ },
+ "U3-paper-folded": {
+  "path": "units/03-origin/assets/img/U3-paper-folded.png",
+  "sha": "31f31a36afb7e5cf4d52404a19dee2d5765a47e1767245052adbc8a909d15c50",
+  "kind": "image"
+ },
+ "U3-paper-half": {
+  "path": "units/03-origin/assets/img/U3-paper-half.png",
+  "sha": "2cf30c269cdbc3310f4b0ffec1913098ae68dda94767acc3ce18d391df211546",
+  "kind": "image"
+ },
+ "U3-paper-open": {
+  "path": "units/03-origin/assets/img/U3-paper-open.png",
+  "sha": "0d98be924e3bdb7deb7109a8cea1cc5ec3d0022d669f80e396df973caf2ca4a0",
+  "kind": "image"
+ },
+ "U3-dictionary-closed": {
+  "path": "units/03-origin/assets/img/U3-dictionary-closed.png",
+  "sha": "a73e541b5ef44e19f84dd250e3734954c23ade172285993cd11cc7ec31d32efd",
+  "kind": "image"
+ },
+ "U3-dictionary-open": {
+  "path": "units/03-origin/assets/img/U3-dictionary-open.png",
+  "sha": "fe52f240cdc6a1b99521f0c513f05462dc8e6020698a538cecdc740e9f500187",
+  "kind": "image"
+ },
+ "U3-cup": {
+  "path": "units/03-origin/assets/img/U3-cup.png",
+  "sha": "2c6b9206cb99bbf3cf2727feba91cf1e426dc855895a7927743487e09f5fb615",
+  "kind": "image"
+ },
+ "U3-pencil": {
+  "path": "units/03-origin/assets/img/U3-pencil.png",
+  "sha": "2dbdffb6783a9a1d0dd80feba79b3ef0c374e21aa9f518bf08f9065ee1509522",
+  "kind": "image"
+ },
+ "U3-tile": {
+  "path": "units/03-origin/assets/img/U3-tile.png",
+  "sha": "814de9385eb8d9542f3cbf2f559f70dcf7d4aeb7658973b439bc10f4a79ebeb2",
+  "kind": "image"
+ },
+ "U3-tile-glow": {
+  "path": "units/03-origin/assets/img/U3-tile-glow.png",
+  "sha": "ccfdbf3368bda30e9106c1d7f26a752ce3491ee5f5993f865fa3fa8dc5d3da09",
+  "kind": "image"
+ },
+ "U3-stamp": {
+  "path": "units/03-origin/assets/img/U3-stamp.png",
+  "sha": "e0caad51326028aa87b476e39c58bdfe083f36fb92342572699cc2b96f58d2e8",
+  "kind": "image"
+ },
+ "U3-ink-mark": {
+  "path": "units/03-origin/assets/img/U3-ink-mark.png",
+  "sha": "3b218be130e14048c65fce81cf4abb2466ac3a624ee0248b3c6b57d56b949d3d",
+  "kind": "image"
+ },
+ "U3-block-1": {
+  "path": "units/03-origin/assets/img/U3-block-1.png",
+  "sha": "e102295e62254b7d92a5bf4ff8785700aeab69fe8e0aae3cfb4c372635383a4b",
+  "kind": "image"
+ },
+ "U3-block-2": {
+  "path": "units/03-origin/assets/img/U3-block-2.png",
+  "sha": "89e2dc5169e792482677f52cbddc70f904c5e1f18e0a9b8eed2d5e9d6bb040b7",
+  "kind": "image"
+ },
+ "U3-block-3": {
+  "path": "units/03-origin/assets/img/U3-block-3.png",
+  "sha": "d58c5f69d763aa630b9ab1ae56a3fbd12e206299577905693254be70148dae42",
+  "kind": "image"
+ },
+ "U3-room-mezzanine": {
+  "path": "units/03-origin/assets/img/U3-room-mezzanine.png",
+  "sha": "8df7a8f5b88efbbd40a91e60d8c32736d40abe5007f86765c2bf36e47266ecb2",
+  "kind": "image"
+ },
+ "U3-room-ceiling": {
+  "path": "units/03-origin/assets/img/U3-room-ceiling.png",
+  "sha": "707e5e7e40d99fea01f1f597266415fe497ff22e1fd22b603bbfe2a6fa62283b",
+  "kind": "image"
+ },
+ "U4-classroom": {
+  "path": "units/04-board/assets/img/U4-classroom.png",
+  "sha": "99ebacf8add35439f5407d340bdc6a7b26f2fd84e4cc5ddcc5f4a4f01522fe86",
+  "kind": "image"
+ },
+ "U4-desks-foreground": {
+  "path": "units/04-board/assets/img/U4-desks-foreground.png",
+  "sha": "a2784ede71b2032f6db247d4203fd70f3f2b62c882f6afc67878e48e6491df96",
+  "kind": "image"
+ },
+ "U4-board": {
+  "path": "units/04-board/assets/img/U4-board.png",
+  "sha": "44e4316ec2f57961ad882aa8e721b4baea747ae70130ac1de2b0d52fd68cc998",
+  "kind": "image"
+ },
+ "U4-chalk": {
+  "path": "units/04-board/assets/img/U4-chalk.png",
+  "sha": "2d2e62635938025636530a9186008a8a208e98dc6267f92208454a6b613d1df4",
+  "kind": "image"
+ },
+ "U4-eraser": {
+  "path": "units/04-board/assets/img/U4-eraser.png",
+  "sha": "d796536c8e8f6322a59a84d6705f80528df082185f2e54b1bdecd6a5dea82754",
+  "kind": "image"
+ },
+ "music-r3": {
+  "path": "assets/audio/music-r3.wav",
+  "sha": "0a8f76d89c709043814cb74f331a4578d17ff61256303bd0019a263d053f86e8",
+  "kind": "audio"
+ },
+ "sfx-radio-click": {
+  "path": "units/01-scale/assets/audio/sfx-radio-click.wav",
+  "sha": "655c4ca36623a53b40211d93cfaa64c99e69f96b96b8ec17b6e74c33d59f4448",
+  "kind": "audio"
+ },
+ "sfx-radio-static": {
+  "path": "units/01-scale/assets/audio/sfx-radio-static.wav",
+  "sha": "4ec8fb3ebbb1131ff17a1bdcef3c4bfea5ddb24bd9d6ae1cb8c74822d5589ff2",
+  "kind": "audio"
+ },
+ "sfx-tuning-sweep": {
+  "path": "units/01-scale/assets/audio/sfx-tuning-sweep.wav",
+  "sha": "9bce7cdb136f2d22fe7328253f952f6901c306e2ee85750482b97f1ba56f7c99",
+  "kind": "audio"
+ },
+ "sfx-tuning-final": {
+  "path": "units/01-scale/assets/audio/sfx-tuning-final.wav",
+  "sha": "66ec68d16b9e6fcdd9729dff098a8d730375bb5bd0bbb17ff3274a206164d3d0",
+  "kind": "audio"
+ },
+ "sfx-wind-gust": {
+  "path": "units/01-scale/assets/audio/sfx-wind-gust.wav",
+  "sha": "afd806c31f8a1953f2c16a88e0510613374e9428725f1d5301cdb78db497fda7",
+  "kind": "audio"
+ },
+ "sfx-push-whoosh": {
+  "path": "units/02-work/assets/audio/sfx-push-whoosh.wav",
+  "sha": "b436ca8d6ba26dd2ca1f95a60a4b2d59e55b4cd2b5d73ddfa0a83c58e1f0d9a8",
+  "kind": "audio"
+ },
+ "sfx-paper-unfold": {
+  "path": "units/03-origin/assets/audio/sfx-paper-unfold.wav",
+  "sha": "9b9d6eec71c9d0efdcc08394a43f3e90608559e3caf300416fc5a59aab8d44d6",
+  "kind": "audio"
+ },
+ "sfx-page-turn": {
+  "path": "units/03-origin/assets/audio/sfx-page-turn.wav",
+  "sha": "b436ca8d6ba26dd2ca1f95a60a4b2d59e55b4cd2b5d73ddfa0a83c58e1f0d9a8",
+  "kind": "audio"
+ },
+ "sfx-stamp": {
+  "path": "units/03-origin/assets/audio/sfx-stamp.wav",
+  "sha": "4ec8fb3ebbb1131ff17a1bdcef3c4bfea5ddb24bd9d6ae1cb8c74822d5589ff2",
+  "kind": "audio"
+ },
+ "sfx-chalk": {
+  "path": "units/04-board/assets/audio/sfx-chalk.wav",
+  "sha": "191509da6168a95c13358fc9806dd4cf5e3692715e476c402428d86834518541",
+  "kind": "audio"
+ },
+ "sfx-eraser": {
+  "path": "units/04-board/assets/audio/sfx-eraser.wav",
+  "sha": "0a8f76d89c709043814cb74f331a4578d17ff61256303bd0019a263d053f86e8",
+  "kind": "audio"
+ }
+}
