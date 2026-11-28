@@ -1,0 +1,228 @@
+{
+ "id": "frames-test",
+ "title": "E3/E4 test: image frames and blend modes",
+ "duration": 3.0,
+ "copy": "copy.json",
+ "assets": {
+  "room": {
+   "src": "../../units/01-scale/assets/img/U1-room.png",
+   "kind": "image"
+  },
+  "sky": {
+   "src": "../../units/01-scale/assets/img/U1-sky-dusk.png",
+   "kind": "image"
+  },
+  "radio": {
+   "src": "../../units/01-scale/assets/img/U1-radio.png",
+   "kind": "image"
+  },
+  "glow": {
+   "src": "../../units/01-scale/assets/img/U1-radio-dial-glow.png",
+   "kind": "image"
+  },
+  "needle": {
+   "src": "../../units/01-scale/assets/img/U1-radio-needle.png",
+   "kind": "image"
+  },
+  "p0": {
+   "src": "../../units/03-origin/assets/img/U3-paper-folded.png",
+   "kind": "image"
+  },
+  "p1": {
+   "src": "../../units/03-origin/assets/img/U3-paper-half.png",
+   "kind": "image"
+  },
+  "p2": {
+   "src": "../../units/03-origin/assets/img/U3-paper-open.png",
+   "kind": "image"
+  }
+ },
+ "cues": {},
+ "camera": {
+  "x": [
+   [
+    0,
+    500
+   ]
+  ],
+  "y": [
+   [
+    0,
+    281.25
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "audio": [],
+ "scenes": [
+  {
+   "id": "s",
+   "time": [
+    0,
+    3.0
+   ],
+   "nodes": [
+    {
+     "id": "sky",
+     "type": "image",
+     "asset": "sky",
+     "space": "world",
+     "at": [
+      -200,
+      -100
+     ],
+     "size": [
+      1400,
+      787.5
+     ],
+     "time": [
+      0,
+      3.0
+     ]
+    },
+    {
+     "id": "room",
+     "type": "image",
+     "asset": "room",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "space": "world",
+     "time": [
+      0,
+      3.0
+     ]
+    },
+    {
+     "id": "radio",
+     "type": "group",
+     "space": "world",
+     "time": [
+      0,
+      3.0
+     ],
+     "children": [
+      {
+       "id": "radio-body",
+       "type": "image",
+       "asset": "radio",
+       "at": [
+        60,
+        170
+       ],
+       "size": [
+        560,
+        373.2
+       ]
+      },
+      {
+       "id": "radio-glow",
+       "type": "image",
+       "asset": "glow",
+       "at": [
+        60,
+        170
+       ],
+       "size": [
+        560,
+        373.2
+       ],
+       "blend": "add",
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.3,
+          1
+         ],
+         [
+          0.35,
+          0.6
+         ],
+         [
+          0.4,
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "id": "radio-needle",
+       "type": "image",
+       "asset": "needle",
+       "at": [
+        60,
+        170
+       ],
+       "size": [
+        560,
+        373.2
+       ],
+       "tracks": {
+        "x": [
+         [
+          0.5,
+          0
+         ],
+         [
+          1.2,
+          70,
+          "signature"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "paper",
+     "type": "image",
+     "frames": [
+      "p0",
+      "p1",
+      "p2"
+     ],
+     "at": [
+      640,
+      180
+     ],
+     "size": [
+      300,
+      300
+     ],
+     "space": "world",
+     "time": [
+      0,
+      3.0
+     ],
+     "tracks": {
+      "frame": [
+       [
+        1.0,
+        0
+       ],
+       [
+        2.5,
+        2,
+        "signature"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

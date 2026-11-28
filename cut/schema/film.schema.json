@@ -120,7 +120,7 @@
       "blend",
       "depth"
     ],
-    "notes": "time and space are required on top-level scene nodes; children inherit them when omitted. depth (I8) is allowed only on top-level world nodes: a number d or {d, haze, contrast, blur, hazeColor}."
+    "notes": "time and space are required on top-level scene nodes; children inherit them when omitted. depth (I8) is allowed only on top-level world nodes: a number d or {d, haze, contrast, blur, hazeColor}. blend: screen | add | multiply | overlay | soft-light (E4)."
   },
   "animatable": [
     "x",
@@ -135,7 +135,8 @@
     "fill",
     "fillOpacity",
     "stroke",
-    "glow"
+    "glow",
+    "frame"
   ],
   "easings": [
     "linear",
@@ -162,13 +163,15 @@
       ]
     },
     "image": {
-      "required": [
-        "asset"
-      ],
+      "required": [],
       "optional": [
+        "asset",
+        "frames",
+        "frameMode",
         "fit",
         "crop"
-      ]
+      ],
+      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step')."
     },
     "svg": {
       "required": [

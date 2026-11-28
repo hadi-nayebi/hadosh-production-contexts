@@ -74,7 +74,10 @@ for (const ref of video.units) {
     for (const [k, tr] of Object.entries(n.tracks || {})) { if (!schema.animatable.includes(k)) err(w, `track "${k}" is not animatable`); checkTrack(tr, `${w} track ${k}`); }
     if (n.type === 'text') { copyRef(n.copy, w); if (!(n.font in video.fonts)) err(w, `font token "${n.font}" unknown`); color(n.color, w);
       if (n.reveal && !schema.reveals.includes(n.reveal.mode)) err(w, `unknown reveal ${n.reveal.mode}`); }
-    if (['svg', 'image', 'instance'].includes(n.type)) assetRef(n.asset, w);
+    if (n.type === 'image') { if (!!n.asset === !!n.frames) err(w, 'image needs exactly one of asset or frames'); assetRef(n.asset, w); for (const f of n.frames || []) assetRef(f, w);
+      if (n.frameMode && n.frameMode !== 'step') err(w, `frameMode must be "step" or omitted`); }
+    else if (['svg', 'instance'].includes(n.type)) assetRef(n.asset, w);
+    if (n.blend && !['screen', 'add', 'multiply', 'overlay', 'soft-light'].includes(n.blend)) err(w, `unknown blend ${n.blend}`);
     if (n.classStyle) for (const [cls, st] of Object.entries(n.classStyle)) for (const k of ['fill', 'stroke']) color(st[k], `${w} .${cls}.${k}`);
     if (n.type === 'shape') { if (!schema.types.shape.shapes.includes(n.shape)) err(w, `unknown shape ${n.shape}`); for (const k of ['stroke']) color(n[k], w);
       if (typeof n.fill === 'string') color(n.fill, w); }
