@@ -397,7 +397,7 @@ Each beat records:
 | ID | Feature | For |
 |---|---|---|
 | E1 | Per-group `depth` under the world camera: parallax, scale under dolly, haze tint, contrast and depth-of-field blur (cached per layer) | Every scene layer (I6, I8) |
-| E2 | Bird agents: sprite-sheet wing poses chosen by flap phase, oriented to heading. Topological 7-nearest flocking via a grid kNN, with a turn-rate limit. | P16 |
+| E2 | Bird agents: sprite-sheet wing poses chosen by flap phase, oriented to heading. Topological 7-nearest flocking via a grid kNN, with a turn-rate limit. **Done:** swarm `flock.topo`, forces `minSpeed`/`turnRate`, population `shape: "sprite"` (flap and glide), smoothed heading, `impulse.mode: "tangent"`; tested in `tests/flock/` (words → birds → murmuration → "3.2 quadrillion" → tangent release). | P16 |
 | E3 | Image state sequences (a `frames` list with a stepped `frame` track) | Radio needle, paper, dictionary, tile flips |
 | E4 | `blend` modes (screen, add) for light layers | Dial glow, lamp cone, window lights, sun shafts |
 | E5 | A `lights` node: per-window rectangles from facade JSON, with ignition times and flicker | 1.14, 2.1, 2.5 |

@@ -374,7 +374,8 @@
         "shape",
         "shadow",
         "space",
-        "blend"
+        "blend",
+        "sprite"
       ]
     },
     "sourceKinds": [
@@ -397,7 +398,9 @@
       "wind",
       "vibrate",
       "attach",
-      "path"
+      "path",
+      "minSpeed",
+      "turnRate"
     ],
     "seekTargets": [
       "text",

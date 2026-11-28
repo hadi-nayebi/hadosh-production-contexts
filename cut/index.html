@@ -513,7 +513,7 @@ TYPES.swarm = {
     let N = 0; S.popStart = {}; for (const p of pops) { S.popStart[p.id] = N; N += p.count; } S.N = N;
     const F = () => new Float32Array(N);
     Object.assign(S, {x: F(), y: F(), vx: F(), vy: F(), birth: F().fill(Infinity), bx: F(), by: F(), bvx: F(), bvy: F(), alive: new Uint8Array(N), dead: F().fill(Infinity),
-      pop: new Uint8Array(N), color: new Uint8Array(N), band: new Uint8Array(N), size: F(), rim: new Uint8Array(N), lastPass: F().fill(-1e9), rnd: F(), events: []});
+      pop: new Uint8Array(N), color: new Uint8Array(N), band: new Uint8Array(N), size: F(), rim: new Uint8Array(N), lastPass: F().fill(-1e9), rnd: F(), hd: F(), events: []});
     pops.forEach((p, pi) => { const r = rng(n.seed + pi * 101), cw = p.weights, bandsCum = []; let acc = 0; for (const b of p.depthBands) bandsCum.push(acc += b.share);
       for (let i = 0; i < p.count; i++) { const j = S.popStart[p.id] + i; S.pop[j] = pi; let c = 0, rr = r(), a2 = 0; for (; c < cw.length - 1; c++) { a2 += cw[c]; if (rr < a2) break; } S.color[j] = c;
         const rb = r(); let b = 0; while (b < bandsCum.length - 1 && rb > bandsCum[b]) b++; S.band[j] = b;
@@ -555,8 +555,8 @@ TYPES.swarm = {
     for (let s = 0; s < steps; s++) { if (t >= nextSnap - 1e-9) { S.snaps.push(this.snap(n, t)); nextSnap += S.snapEvery; } this.step(n, t, true); t = S.t0 + (s + 1) * S.dt; }
   },
   reset(n) { const S = n._sim; S.alive.fill(0); S.dead.fill(Infinity); S.rim.fill(0); S.lastPass.fill(-1e9); for (const p of S.phases) p.ready = false; S.cur = S.t0; },
-  snap(n, t) { const S = n._sim; return {t, x: S.x.slice(), y: S.y.slice(), vx: S.vx.slice(), vy: S.vy.slice(), alive: S.alive.slice(), dead: S.dead.slice(), rim: S.rim.slice(), lastPass: S.lastPass.slice()}; },
-  restore(n, s) { const S = n._sim; for (const k of ['x', 'y', 'vx', 'vy', 'alive', 'dead', 'rim', 'lastPass']) S[k].set(s[k]); S.cur = s.t; },
+  snap(n, t) { const S = n._sim; return {t, x: S.x.slice(), y: S.y.slice(), vx: S.vx.slice(), vy: S.vy.slice(), alive: S.alive.slice(), dead: S.dead.slice(), rim: S.rim.slice(), lastPass: S.lastPass.slice(), hd: S.hd.slice()}; },
+  restore(n, s) { const S = n._sim; for (const k of ['x', 'y', 'vx', 'vy', 'alive', 'dead', 'rim', 'lastPass', 'hd']) S[k].set(s[k]); S.cur = s.t; },
   stateAt(n, t) { const S = n._sim; t = Math.min(Math.max(t, S.t0), n._time[1]); const target = S.t0 + Math.round((t - S.t0) / S.dt) * S.dt;
     if (!(S.cur <= target + 1e-9 && target - S.cur < .3)) { let k = Math.min(S.snaps.length - 1, Math.floor((target - S.t0) / S.snapEvery + 1e-9)); while (k > 0 && S.snaps[k].t > target + 1e-9) k--; this.restore(n, S.snaps[k]); }
     while (S.cur < target - 1e-9) { this.step(n, S.cur, false); S.cur += S.dt; } },
@@ -602,7 +602,7 @@ TYPES.swarm = {
     const S = n._sim, u = n._u, dt = S.dt, N = S.N;
     for (const P of S.phases) if (!P.ready && t >= P.t0 - 1e-9) this.setupPhase(n, P, t);
     // births and deaths
-    for (let j = 0; j < N; j++) { if (!S.alive[j] && t >= S.birth[j] && t < S.dead[j]) { S.alive[j] = 1; S.x[j] = S.bx[j]; S.y[j] = S.by[j]; S.vx[j] = S.bvx[j]; S.vy[j] = S.bvy[j]; } }
+    for (let j = 0; j < N; j++) { if (!S.alive[j] && t >= S.birth[j] && t < S.dead[j]) { S.alive[j] = 1; S.x[j] = S.bx[j]; S.y[j] = S.by[j]; S.vx[j] = S.bvx[j]; S.vy[j] = S.bvy[j]; S.hd[j] = Math.hypot(S.bvx[j], S.bvy[j]) > 1e-3 ? Math.atan2(S.bvy[j], S.bvx[j]) : (S.rnd[j] - .5) * .6; } }
     // governing phase per particle: last matching active phase
     const active = S.phases.filter(P => t >= P.t0 && t < P.t1);
     let flockers = null; if (active.some(P => P.forces.flock)) flockers = this.grid(n);
@@ -612,6 +612,9 @@ TYPES.swarm = {
       if (!P) { S.x[j] += S.vx[j] * dt; S.y[j] += S.vy[j] * dt; continue; }
       this.applyPhase(n, P, j, t, dt, flockers);
     }
+    // heading (E2): eases toward the velocity direction at headingRate rad/s; slow agents (hovering in a formed shape) keep their last heading
+    const HR = (n.render.headingRate ?? 8) * dt, HV = n.render.headingMinSpeed ?? 25;
+    for (let j = 0; j < N; j++) { if (!S.alive[j]) continue; const vx = S.vx[j], vy = S.vy[j]; if (vx * vx + vy * vy < HV * HV) continue; let da = Math.atan2(vy, vx) - S.hd[j]; da -= TAU * Math.round(da / TAU); S.hd[j] += clamp(da, -HR, HR); }
     // gates
     for (const G of S.gates) { if (t < G.t0 || t >= G.t1) continue; for (let j = 0; j < N; j++) { if (!S.alive[j] || !G.test(j)) continue;
       if (Math.hypot(S.x[j] - G.at[0], S.y[j] - G.at[1]) < G.radius && t - S.lastPass[j] > .2) { S.lastPass[j] = t; S.rim[j] = 1;
@@ -636,7 +639,10 @@ TYPES.swarm = {
       const dx = px - x, dy = py - y, l = Math.hypot(dx, dy) || 1; ax += A.strength * dx / l * Math.min(1, l / 60); ay += A.strength * dy / l * Math.min(1, l / 60); }
     if (F.contain) { const [rx, ry, rw, rh] = F.contain.rect, s = F.contain.strength; if (x < rx) ax += s; if (x > rx + rw) ax -= s; if (y < ry) ay += s; if (y > ry + rh) ay -= s; }
     if (F.wind) { const Wd = F.wind, fx = track(Wd.front.x, t, 1e9); if (x < fx) { ax += Wd.dir[0] * Wd.strength; ay += Wd.dir[1] * Wd.strength; const [c1, c2] = curl(x * Wd.turbulence.scale, y * Wd.turbulence.scale, t); ax += c1 * Wd.turbulence.strength; ay += c2 * Wd.turbulence.strength; } }
-    if (F.impulse && P.impulseSet.has(j) && Math.abs(t - F.impulse.at) < dt / 2) { const I = F.impulse, dx = x - I.from[0], dy = y - I.from[1], l = Math.hypot(dx, dy) || 1, sp = lerp(I.speed[0], I.speed[1], S.rnd[j]); S.vx[j] += dx / l * sp; S.vy[j] += dy / l * sp; }
+    if (F.impulse && P.impulseSet.has(j) && Math.abs(t - F.impulse.at) < dt / 2) { const I = F.impulse, dx = x - I.from[0], dy = y - I.from[1], l = Math.hypot(dx, dy) || 1, sp = lerp(I.speed[0], I.speed[1], S.rnd[j]);
+      // mode "tangent" (skill §6): release along the shape's tangent (perpendicular to the radius from `from`), with `outward` share of radial push
+      if (I.mode === 'tangent') { const dir = I.direction || 1, o = I.outward ?? .25, tx = -dy / l * dir, ty = dx / l * dir; S.vx[j] += (tx * (1 - o) + dx / l * o) * sp; S.vy[j] += (ty * (1 - o) + dy / l * o) * sp; }
+      else { S.vx[j] += dx / l * sp; S.vy[j] += dy / l * sp; } }
     let spring = null;
     if (F.seek) { const d = P.data.get(j), A = F.seek.arrive; let tx = d.tx, ty = d.ty;
       if (P.rTrack && typeof P.rTrack !== 'number') { const k = track(P.rTrack, t, P.r0) / P.r0, cxp = d.gx, cyp = d.gy; tx = cxp + (tx - cxp) * k; ty = cyp + (ty - cyp) * k; }
@@ -648,13 +654,29 @@ TYPES.swarm = {
     if (spring) { ax += spring[2] * (spring[0] - x) - spring[3] * vx; ay += spring[2] * (spring[1] - y) - spring[3] * vy; }
     let nvx = S.vx[j] + ax * dt, nvy = S.vy[j] + ay * dt;
     if (F.damping) { const k = Math.exp(-F.damping * dt); nvx *= k; nvy *= k; }
+    // Flight envelope (E2): free-flying agents (no arrival spring) keep a minimum airspeed and turn no faster than turnRate rad/s.
+    if (!spring && F.turnRate) { const a0 = Math.atan2(vy, vx), a1 = Math.atan2(nvy, nvx), s0 = Math.hypot(nvx, nvy); let da = a1 - a0; da -= TAU * Math.round(da / TAU);
+      const lim = F.turnRate * dt; if (Math.hypot(vx, vy) > 1 && Math.abs(da) > lim) { const a = a0 + Math.sign(da) * lim; nvx = Math.cos(a) * s0; nvy = Math.sin(a) * s0; } }
+    if (!spring && F.minSpeed) { const s0 = Math.hypot(nvx, nvy); if (s0 < F.minSpeed) { if (s0 > 1e-3) { nvx *= F.minSpeed / s0; nvy *= F.minSpeed / s0; } else { const a = S.rnd[j] * TAU; nvx = Math.cos(a) * F.minSpeed; nvy = Math.sin(a) * F.minSpeed; } } }
     const sp = Math.hypot(nvx, nvy); if (sp > maxSp) { nvx *= maxSp / sp; nvy *= maxSp / sp; }
     S.vx[j] = nvx; S.vy[j] = nvy; S.x[j] = x + nvx * dt; S.y[j] = y + nvy * dt;
   },
   grid(n) { const S = n._sim, cs = 26, cols = 80, rows = 60, head = new Int32Array(cols * rows).fill(-1), next = new Int32Array(S.N).fill(-1);
     for (let j = 0; j < S.N; j++) { if (!S.alive[j]) continue; const c = clamp(Math.floor((S.x[j] + 500) / cs), 0, cols - 1), r = clamp(Math.floor((S.y[j] + 500) / cs), 0, rows - 1), k = r * cols + c; next[j] = head[k]; head[k] = j; }
     return {cs, cols, rows, head, next}; },
-  neighbors(n, G, j, fl) { const S = n._sim, x = S.x[j], y = S.y[j], c = clamp(Math.floor((x + 500) / G.cs), 0, G.cols - 1), r = clamp(Math.floor((y + 500) / G.cs), 0, G.rows - 1);
+  // Topological flocking (E2): with `flock.topo: k`, alignment and cohesion use the k nearest flockmates
+  // regardless of distance (Ballerini et al. 2008: starlings track ~7 neighbours); separation stays metric.
+  neighborsTopo(n, G, j, fl) { const S = n._sim, x = S.x[j], y = S.y[j], K = fl.topo, c = clamp(Math.floor((x + 500) / G.cs), 0, G.cols - 1), r = clamp(Math.floor((y + 500) / G.cs), 0, G.rows - 1);
+    const bd = new Float32Array(K).fill(Infinity), bi = new Int32Array(K).fill(-1); let sx = 0, sy = 0, ns = 0; const rs = fl.sep[0];
+    for (let ring = 0; ring <= (fl.searchRings ?? 3); ring++) { // expand rings until K found and the ring is farther than the K-th
+      if (ring > 1 && bi[K - 1] >= 0 && bd[K - 1] < ((ring - 1) * G.cs) ** 2) break;
+      for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) { if (Math.max(Math.abs(dr), Math.abs(dc)) !== ring) continue; const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= G.rows || cc >= G.cols) continue;
+        for (let k = G.head[rr * G.cols + cc]; k >= 0; k = G.next[k]) { if (k === j) continue; const dx = x - S.x[k], dy = y - S.y[k], d2 = dx * dx + dy * dy;
+          if (d2 < rs * rs && d2 > 1e-6) { sx += dx / d2; sy += dy / d2; ns++; }
+          if (d2 < bd[K - 1]) { let q = K - 1; while (q > 0 && bd[q - 1] > d2) { bd[q] = bd[q - 1]; bi[q] = bi[q - 1]; q--; } bd[q] = d2; bi[q] = k; } } } }
+    let alx = 0, aly = 0, cx = 0, cy = 0, m = 0; for (let q = 0; q < K; q++) { const k = bi[q]; if (k < 0) break; alx += S.vx[k]; aly += S.vy[k]; cx += S.x[k]; cy += S.y[k]; m++; }
+    return [sx, sy, alx, aly, cx, cy, ns, fl.ali ? m : 0, fl.coh ? m : 0]; },
+  neighbors(n, G, j, fl) { if (fl.topo) return this.neighborsTopo(n, G, j, fl); const S = n._sim, x = S.x[j], y = S.y[j], c = clamp(Math.floor((x + 500) / G.cs), 0, G.cols - 1), r = clamp(Math.floor((y + 500) / G.cs), 0, G.rows - 1);
     let sx = 0, sy = 0, alx = 0, aly = 0, cx = 0, cy = 0, ns = 0, na = 0, nc = 0, seen = 0; const rs = fl.sep[0], ra = fl.ali ? fl.ali[0] : 0, rc = fl.coh ? fl.coh[0] : 0;
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= G.rows || cc >= G.cols) continue;
       for (let k = G.head[rr * G.cols + cc]; k >= 0 && seen < 24; k = G.next[k]) { if (k === j) continue; const dx = x - S.x[k], dy = y - S.y[k], d2 = dx * dx + dy * dy; seen++;
@@ -680,6 +702,12 @@ TYPES.swarm = {
         for (const e of effectors) { const d = Math.hypot(x - e[0], y - e[1]); if (d < e[2].radius) a *= 1 + (e[2].gain - 1) * (1 - d / e[2].radius); }
         if (gate?.onPass?.flash && S.lastPass[j] > -1e8) { const age = t - S.lastPass[j]; if (age < gate.onPass.flash.life) a *= 1 + (gate.onPass.flash.gain - 1) * (1 - age / gate.onPass.flash.life); }
         const c = colors[S.color[j]];
+        if (p.shape === 'sprite') { // E2: bird agents from a wing-beat strip (frames side by side, body registered, facing +x)
+          const Sp = p.sprite, img = u.assets[Sp.asset]._img, nf = Sp.frames, fw = img.width / nf, fh = img.height, hz = lerp(Sp.flapHz[0], Sp.flapHz[1], S.rnd[j]);
+          let fi = Math.floor((S.rnd[j] * 7.31 + t * hz) * nf) % nf;
+          if (Sp.glide && Math.sin(TAU * (t / Sp.glide.period + S.rnd[j] * 3.7)) > 1 - 2 * Sp.glide.share) fi = Sp.glideFrame ?? 0;
+          const h = S.hd[j], w = sz, hh = sz * fh / fw; g.globalAlpha = Math.min(1, a); g.save(); g.translate(x, y); g.rotate(h); if (Math.cos(h) < 0) g.scale(1, -1);
+          g.drawImage(img, fi * fw, 0, fw, fh, -w / 2, -hh / 2, w, hh); g.restore(); continue; }
         if (p.shape === 'grain') { const rot = S.rnd[j] * 3; g.globalAlpha = Math.min(1, a) * (p.shadow ? p.shadow.alpha : 0); if (p.shadow) { g.fillStyle = '#000'; g.fillRect(x + p.shadow.offset[0] - sz / 2, y + p.shadow.offset[1] - sz / 2, sz, sz * .8); }
           g.globalAlpha = Math.min(1, a); g.fillStyle = c; g.save(); g.translate(x, y); g.rotate(rot); g.fillRect(-sz / 2, -sz * .4, sz, sz * .8); g.restore(); continue; }
         if (p.halo) drawGlow(g, x, y, p.halo.radius * band.size, c, Math.min(1, a * p.halo.alpha * 1.6));

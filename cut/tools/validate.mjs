@@ -86,9 +86,11 @@ for (const ref of video.units) {
     if (n.type === 'sphere') assetRef(n.mask, w);
     if (n.type === 'flow') assetRef(n.paths.asset, w);
     if (n.type === 'swarm') {
-      for (const p of n.populations) { fields(p, schema.swarm.population, `${w} population ${p.id}`); p.colors.forEach(c => color(c, `${w} population ${p.id}`)); }
+      for (const p of n.populations) { fields(p, schema.swarm.population, `${w} population ${p.id}`); p.colors.forEach(c => color(c, `${w} population ${p.id}`));
+        if (p.shape === 'sprite') { if (!p.sprite?.asset || !p.sprite.frames || !p.sprite.flapHz) err(`${w} population ${p.id}`, 'sprite needs asset, frames and flapHz'); else assetRef(p.sprite.asset, `${w} population ${p.id}`); } }
       for (const s of n.sources) if (!schema.swarm.sourceKinds.includes(s.kind)) err(`${w} source ${s.id}`, `unknown kind ${s.kind}`);
-      for (const ph of n.phases) { for (const f of Object.keys(ph.forces)) if (!schema.swarm.forces.includes(f)) err(`${w} phase ${ph.id}`, `unknown force ${f}`);
+      for (const ph of n.phases) { for (const f of Object.keys(ph.forces)) if (!f.startsWith('_') && !schema.swarm.forces.includes(f)) err(`${w} phase ${ph.id}`, `unknown force ${f}`);
+        if (ph.forces.impulse?.mode && !['radial', 'tangent'].includes(ph.forces.impulse.mode)) err(`${w} phase ${ph.id}`, `unknown impulse mode ${ph.forces.impulse.mode}`);
         const sk = ph.forces.seek; if (sk) { for (const t of Object.keys(sk.targets)) if (!schema.swarm.seekTargets.includes(t)) err(`${w} phase ${ph.id}`, `unknown seek target ${t}`);
           if (sk.targets.text) copyRef(sk.targets.text.copy, `${w} phase ${ph.id}`);
           if (sk.targets.textChar) copyRef(sk.targets.textChar.copy, `${w} phase ${ph.id}`);
