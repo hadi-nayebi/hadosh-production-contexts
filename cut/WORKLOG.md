@@ -53,12 +53,12 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 ## Log
 
 - 2026-11-28 21:45Z: queue created; items 1–3 done.
-- 2026-11-28 22:00Z: item 4 (E8 audit) done by the live session; item 5 is next.
-- 2026-11-28 22:10Z: verbatim review ledger added; a sentence-by-sentence pass found two partly captured points, now P21 (symbol size) and P22 (board colour), with STANDARDS I9 and plan updates.
-- 2026-11-28 22:20Z: placeholders for all 74 requested assets; ChatGPT handoff written for Hadi; nothing in the queue blocks on assets now.
-- 2026-11-28 22:35Z: item 5 (E9 audio checks) done by the live session; item 6 (E1 depth layers) is next.
-- 2026-11-28 22:50Z: intake of the three voice takes and the 10 U1 images, all accepted; `tools/timeline.py` and `plan/gaps.json` added; timeline regenerated (149.6 s).
+- 2026-11-28 21:40Z: item 4 (E8 audit) done by the live session; item 5 is next.
+- 2026-11-28 21:46Z: verbatim review ledger added; a sentence-by-sentence pass found two partly captured points, now P21 (symbol size) and P22 (board colour), with STANDARDS I9 and plan updates.
+- 2026-11-28 21:57Z: placeholders for all 74 requested assets; ChatGPT handoff written for Hadi; nothing in the queue blocks on assets now.
+- 2026-11-28 22:16Z: item 5 (E9 audio checks) done by the live session; item 6 (E1 depth layers) is next.
+- 2026-11-28 22:17Z: intake of the three voice takes and the 10 U1 images, all accepted; `tools/timeline.py` and `plan/gaps.json` added; timeline regenerated (149.6 s).
 - 2026-11-28 23:00Z (hourly run): feedback pass found P12 only partly mapped (Hadi named the Unit 2 example borders; the plan had no beat for them). Added "Example frames" to Unit 2 in PLAN and the P12 row. Item 6 (E1 depth layers) done; item 7 (E3/E4 frames and blend) is next. Codex is uploading U2 images to Drive (U2-cog-doctor, U2-cog-translator, U2-library-window seen at 22:33Z); intake waits for the git delivery, as with every earlier batch. Codex's 22 SFX and the Kalam font are in Drive only; asked for them in git.
 - 2026-11-28 23:05Z: Hadi approved the A1, L01 and L13 takes by ear. r2 builders copied to `cut/plan/build/r2-reference/`. Live session took E3/E4.
-- 2026-11-28 23:30Z: E3/E4 done (live). The live session takes E7 for the builder framework and Unit 1. The hourly run should take E2 (flock) next.
-- 2026-11-29 00:30Z: Unit 1 first build (live): radio room with real assets, agent words at measured onsets with transcript spellings, push-through into the dusk sky, all labels at their beats; audit passes. Compiler: text legibility shadows; depth layers honour named blends. E2 (flock) is now the critical path for Unit 1.
+- 2026-11-28 23:07Z: E3/E4 done (live). The live session takes E7 for the builder framework and Unit 1. The hourly run should take E2 (flock) next. (Log times corrected to commit times.)
+- 2026-11-28 23:14Z: Unit 1 first build (live): radio room with real assets, agent words at measured onsets with transcript spellings, push-through into the dusk sky, all labels at their beats; audit passes. Compiler: text legibility shadows; depth layers honour named blends. E2 (flock) is now the critical path for Unit 1.
