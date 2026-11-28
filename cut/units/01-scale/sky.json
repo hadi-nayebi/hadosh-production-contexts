@@ -382,7 +382,8 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -437,7 +438,8 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -492,7 +494,8 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -506,8 +509,8 @@
      "tier": "T1",
      "space": "frame",
      "at": [
-      760,
-      318
+      740,
+      385
      ],
      "time": [
       10.85,
@@ -547,7 +550,8 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -561,8 +565,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      760,
-      110
+      440,
+      150
      ],
      "time": [
       11.39,
@@ -602,7 +606,8 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -616,8 +621,8 @@
      "tier": "T1",
      "space": "frame",
      "at": [
-      500,
-      318
+      340,
+      276
      ],
      "time": [
       18.64,
@@ -657,22 +662,23 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
-     "id": "l-300t-sub",
+     "id": "l-300t-sub1",
      "type": "text",
-     "copy": "trillionSub",
+     "copy": "trillionSub1",
      "font": "body",
-     "size": 25,
-     "color": "cream",
+     "size": 26,
+     "color": "textWarm",
      "align": "center",
      "tier": "T2",
      "space": "frame",
      "at": [
-      500,
-      360
+      340,
+      312
      ],
      "time": [
       18.94,
@@ -712,7 +718,64 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
+     }
+    },
+    {
+     "id": "l-300t-sub2",
+     "type": "text",
+     "copy": "trillionSub2",
+     "font": "body",
+     "size": 26,
+     "color": "textWarm",
+     "align": "center",
+     "tier": "T2",
+     "space": "frame",
+     "at": [
+      340,
+      342
+     ],
+     "time": [
+      18.94,
+      23.61
+     ],
+     "tracks": {
+      "y": [
+       [
+        18.94,
+        8
+       ],
+       [
+        19.54,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        18.94,
+        0
+       ],
+       [
+        19.54,
+        1,
+        "enter"
+       ],
+       [
+        23.26,
+        1
+       ],
+       [
+        23.61,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -726,8 +789,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      790,
-      110
+      300,
+      105
      ],
      "time": [
       21.27,
@@ -767,7 +830,8 @@
       ]
      },
      "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
+      "_why": "legibility over the bright horizon band (T6)"
      }
     },
     {
@@ -785,8 +849,8 @@
       110
      ],
      "time": [
-      29.12,
-      29.709
+      28.896,
+      29.302
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -794,11 +858,11 @@
      "tracks": {
       "scale": [
        [
-        29.12,
+        28.896,
         1.12
        ],
        [
-        29.3,
+        29.076,
         1,
         "enter"
        ]
@@ -820,8 +884,8 @@
       110
      ],
      "time": [
-      29.709,
-      30.256
+      29.302,
+      29.708
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -829,11 +893,11 @@
      "tracks": {
       "scale": [
        [
-        29.709,
+        29.302,
         1.12
        ],
        [
-        29.889,
+        29.482,
         1,
         "enter"
        ]
@@ -855,8 +919,8 @@
       110
      ],
      "time": [
-      30.256,
-      30.757
+      29.708,
+      30.114
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -864,11 +928,11 @@
      "tracks": {
       "scale": [
        [
-        30.256,
+        29.708,
         1.12
        ],
        [
-        30.436,
+        29.888,
         1,
         "enter"
        ]
@@ -890,8 +954,8 @@
       110
      ],
      "time": [
-      30.757,
-      31.211
+      30.114,
+      30.52
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -899,11 +963,11 @@
      "tracks": {
       "scale": [
        [
-        30.757,
+        30.114,
         1.12
        ],
        [
-        30.937,
+        30.294,
         1,
         "enter"
        ]
@@ -925,8 +989,8 @@
       110
      ],
      "time": [
-      31.211,
-      31.613
+      30.52,
+      30.926
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -934,11 +998,11 @@
      "tracks": {
       "scale": [
        [
-        31.211,
+        30.52,
         1.12
        ],
        [
-        31.391,
+        30.7,
         1,
         "enter"
        ]
@@ -960,8 +1024,8 @@
       110
      ],
      "time": [
-      31.613,
-      31.959
+      30.926,
+      31.332
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -969,11 +1033,11 @@
      "tracks": {
       "scale": [
        [
-        31.613,
+        30.926,
         1.12
        ],
        [
-        31.793,
+        31.106,
         1,
         "enter"
        ]
@@ -995,8 +1059,8 @@
       110
      ],
      "time": [
-      31.959,
-      32.241
+      31.332,
+      31.738
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -1004,11 +1068,11 @@
      "tracks": {
       "scale": [
        [
-        31.959,
+        31.332,
         1.12
        ],
        [
-        32.139,
+        31.512,
         1,
         "enter"
        ]
@@ -1030,8 +1094,8 @@
       110
      ],
      "time": [
-      32.241,
-      32.448
+      31.738,
+      32.144
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
@@ -1039,11 +1103,11 @@
      "tracks": {
       "scale": [
        [
-        32.241,
+        31.738,
         1.12
        ],
        [
-        32.421,
+        31.918,
         1,
         "enter"
        ]
@@ -1065,7 +1129,7 @@
       110
      ],
      "time": [
-      32.448,
+      32.144,
       32.55
      ],
      "style": {
@@ -1074,11 +1138,11 @@
      "tracks": {
       "scale": [
        [
-        32.448,
+        32.144,
         1.12
        ],
        [
-        32.628,
+        32.324,
         1,
         "enter"
        ]
@@ -1132,41 +1196,842 @@
      }
     },
     {
-     "id": "hero",
-     "type": "shape",
-     "shape": "dot",
+     "id": "sky-birds",
+     "type": "swarm",
      "space": "world",
      "time": [
       0,
       34.7
      ],
-     "z": 9,
-     "depth": {
-      "d": 1
-     },
-     "center": [
-      500,
-      200
-     ],
-     "radius": 4,
-     "fill": "heroAmber",
-     "halo": {
-      "radius": 10,
-      "color": "heroAmber"
-     },
-     "tracks": {
-      "opacity": [
-       [
-        0,
+     "z": 6,
+     "seed": 4417,
+     "step": 0.016666666666666666,
+     "populations": [
+      {
+       "id": "G",
+       "count": 2600,
+       "colors": [
+        "black"
+       ],
+       "weights": [
         1
        ],
-       [
-        34.7,
-        1
+       "size": [
+        10,
+        13
+       ],
+       "shape": "sprite",
+       "sprite": {
+        "asset": "U1-starling-sheet",
+        "frames": 8,
+        "flapHz": [
+         2.6,
+         3.4
+        ],
+        "glideFrame": 2,
+        "glide": {
+         "share": 0.3,
+         "period": 2.4
+        }
+       },
+       "depthBands": [
+        {
+         "share": 0.2,
+         "size": 1.35,
+         "alpha": 0.95,
+         "parallax": 1.15
+        },
+        {
+         "share": 0.55,
+         "size": 1.0,
+         "alpha": 0.92,
+         "parallax": 1.0
+        },
+        {
+         "share": 0.25,
+         "size": 0.65,
+         "alpha": 0.62,
+         "parallax": 0.85,
+         "_why": "far birds smaller and fainter (I8)"
+        }
        ]
-      ]
+      },
+      {
+       "id": "H",
+       "count": 260,
+       "colors": [
+        "black"
+       ],
+       "weights": [
+        1
+       ],
+       "size": [
+        10,
+        13
+       ],
+       "shape": "sprite",
+       "sprite": {
+        "asset": "U1-starling-sheet",
+        "frames": 8,
+        "flapHz": [
+         2.6,
+         3.4
+        ],
+        "glideFrame": 2,
+        "glide": {
+         "share": 0.25,
+         "period": 2.4
+        },
+        "tint": "heroAmber",
+        "tintAmount": 0.55
+       },
+       "_why": "people's writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10)",
+       "depthBands": [
+        {
+         "share": 1.0,
+         "size": 1.0,
+         "alpha": 0.95,
+         "parallax": 1.0
+        }
+       ]
+      }
+     ],
+     "hero": {
+      "population": "G",
+      "index": 0,
+      "size": 3.2,
+      "coreColor": "heroAmber",
+      "haloColor": "heroAmber",
+      "haloRadius": 10,
+      "source": {
+       "fall": {
+        "time": [
+         0,
+         0.7
+        ],
+        "from": [
+         572,
+         403
+        ],
+        "to": [
+         560,
+         300
+        ],
+        "ease": "signature"
+       }
+      },
+      "_why": "continues from the room hero; becomes the decimal point (1.7)"
      },
-     "_todo": "E2: fly with the flock and land as the decimal point of 3.2; screen position at t=0 must match the room hero at handoff"
+     "sources": [
+      {
+       "id": "src-G",
+       "population": "G",
+       "range": [
+        1,
+        2600
+       ],
+       "kind": "edges",
+       "birth": [
+        0.0,
+        0.9
+       ],
+       "speed": [
+        120,
+        180
+       ],
+       "ribbons": [
+        {
+         "from": [
+          620,
+          600
+         ],
+         "dir": [
+          -0.15,
+          -1
+         ],
+         "width": 160
+        },
+        {
+         "from": [
+          -60,
+          140
+         ],
+         "dir": [
+          1,
+          0.1
+         ],
+         "width": 90
+        },
+        {
+         "from": [
+          1060,
+          110
+         ],
+         "dir": [
+          -1,
+          0.15
+         ],
+         "width": 90
+        }
+       ],
+       "_why": "birds pour up from where the camera came through the window and stream in from both sides"
+      },
+      {
+       "id": "src-H",
+       "population": "H",
+       "kind": "edges",
+       "birth": [
+        14.76,
+        15.96
+       ],
+       "speed": [
+        90,
+        140
+       ],
+       "ribbons": [
+        {
+         "from": [
+          300,
+          470
+         ],
+         "dir": [
+          0,
+          -1
+         ],
+         "width": 260
+        }
+       ],
+       "_why": "sparks rise from the city's lit windows: people's writing (1.10)"
+      }
+     ],
+     "render": {
+      "headingRate": 7,
+      "headingMinSpeed": 25,
+      "breathe": {
+       "radius": 1.5,
+       "period": [
+        1.6,
+        2.6
+       ]
+      }
+     },
+     "phases": [
+      {
+       "id": "murmur",
+       "time": [
+        0,
+        0.73
+       ],
+       "members": {
+        "population": "G"
+       },
+       "forces": {
+        "flock": {
+         "topo": 7,
+         "sep": [
+          5,
+          0.5
+         ],
+         "ali": [
+          0,
+          2.4
+         ],
+         "coh": [
+          0,
+          1.8
+         ],
+         "_why": "topological 7 neighbours (Ballerini et al. 2008); separation metric"
+        },
+        "noise": {
+         "scale": 0.005,
+         "strength": 26,
+         "drift": 0.2
+        },
+        "attract": {
+         "lissajous": {
+          "center": [
+           500,
+           175
+          ],
+          "amp": [
+           230,
+           55
+          ],
+          "period": 7.5,
+          "phase": 0
+         },
+         "strength": 240
+        },
+        "contain": {
+         "rect": [
+          -40,
+          -20,
+          1080,
+          400
+         ],
+         "strength": 120
+        },
+        "minSpeed": 55,
+        "maxSpeed": 190,
+        "turnRate": 4.0,
+        "_why": "starlings never hover: speed band and turn-rate limit (skill §6)"
+       }
+      },
+      {
+       "id": "form-number",
+       "time": [
+        0.73,
+        8.38
+       ],
+       "members": {
+        "population": "G",
+        "range": [
+         1,
+         2600
+        ]
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "text": {
+           "copy": "number",
+           "font": "display",
+           "size": 130,
+           "at": [
+            500,
+            160
+           ],
+           "sample": 2.0
+          }
+         },
+         "assign": "nearest",
+         "delayBy": "distance",
+         "delayRange": [
+          0,
+          0.9
+         ],
+         "arrive": {
+          "maxSpeed": 420,
+          "slowRadius": 45,
+          "k": 42,
+          "damping": 9
+         }
+        },
+        "noise": {
+         "scale": 0.02,
+         "strength": 5,
+         "drift": 0.3
+        },
+        "_why": "\"3.2 quadrillion\" at 130 u, ~820 u wide (1.7, I2)"
+       }
+      },
+      {
+       "id": "hero-point",
+       "time": [
+        0.73,
+        8.38
+       ],
+       "members": {
+        "hero": true
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "textChar": {
+           "copy": "number",
+           "font": "display",
+           "size": 130,
+           "at": [
+            500,
+            160
+           ],
+           "sample": 2.0,
+           "char": 1
+          }
+         },
+         "arrive": {
+          "maxSpeed": 420,
+          "slowRadius": 45,
+          "k": 42,
+          "damping": 9
+         }
+        },
+        "_why": "the hero is the decimal point"
+       }
+      },
+      {
+       "id": "knot-2024",
+       "time": [
+        8.38,
+        10.85
+       ],
+       "members": {
+        "population": "G",
+        "range": [
+         1,
+         12
+        ]
+       },
+       "forces": {
+        "orbit": {
+         "center": [
+          205,
+          250
+         ],
+         "radius": [
+          12,
+          22
+         ],
+         "omega": 1.3,
+         "direction": 1,
+         "follow": {
+          "k": 18,
+          "damping": 6
+         }
+        },
+        "maxSpeed": 400,
+        "_why": "2024: 11 birds (1/300 of the flock) (1.9)"
+       }
+      },
+      {
+       "id": "leave",
+       "time": [
+        8.38,
+        10.85
+       ],
+       "members": {
+        "population": "G",
+        "range": [
+         12,
+         2600
+        ]
+       },
+       "forces": {
+        "impulse": {
+         "at": 8.4,
+         "from": [
+          500,
+          160
+         ],
+         "speed": [
+          90,
+          170
+         ],
+         "mode": "tangent",
+         "direction": 1,
+         "outward": 0.3
+        },
+        "seek": {
+         "targets": {
+          "line": {
+           "from": [
+            1160,
+            90
+           ],
+           "to": [
+            1260,
+            330
+           ],
+           "spread": 30
+          }
+         },
+         "assign": "nearest",
+         "delayBy": "distance",
+         "delayRange": [
+          0,
+          0.6
+         ],
+         "arrive": {
+          "maxSpeed": 520,
+          "slowRadius": 45,
+          "k": 30,
+          "damping": 7
+         }
+        },
+        "_why": "the rest of the flock leaves frame right, so only 2024's knot remains"
+       }
+      },
+      {
+       "id": "hero-2024",
+       "time": [
+        8.38,
+        10.85
+       ],
+       "members": {
+        "hero": true
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "point": [
+           232,
+           236
+          ]
+         },
+         "arrive": {
+          "maxSpeed": 300,
+          "slowRadius": 45,
+          "k": 30,
+          "damping": 8
+         }
+        }
+       }
+      },
+      {
+       "id": "grow-2026",
+       "time": [
+        10.85,
+        13.18
+       ],
+       "members": {
+        "population": "G"
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "cluster": {
+           "center": [
+            740,
+            205
+           ],
+           "radius": 140,
+           "distribution": "disk",
+           "jitter": 0.12
+          }
+         },
+         "assign": "nearest",
+         "delayBy": "distance",
+         "delayRange": [
+          0,
+          0.8
+         ],
+         "arrive": {
+          "maxSpeed": 520,
+          "slowRadius": 45,
+          "k": 30,
+          "damping": 8
+         }
+        },
+        "noise": {
+         "scale": 0.012,
+         "strength": 18,
+         "drift": 0.3
+        },
+        "_why": "the knot streams right and the returning flock fills a disk 300x its area (1.9)"
+       }
+      },
+      {
+       "id": "hold-2026",
+       "time": [
+        13.18,
+        21.27
+       ],
+       "members": {
+        "population": "G"
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "cluster": {
+           "center": [
+            740,
+            205
+           ],
+           "radius": 140,
+           "distribution": "disk",
+           "jitter": 0.12
+          }
+         },
+         "assign": "nearest",
+         "arrive": {
+          "maxSpeed": 420,
+          "slowRadius": 45,
+          "k": 30,
+          "damping": 8
+         }
+        },
+        "noise": {
+         "scale": 0.012,
+         "strength": 20,
+         "drift": 0.3
+        }
+       }
+      },
+      {
+       "id": "people",
+       "time": [
+        14.76,
+        25.87
+       ],
+       "members": {
+        "population": "H"
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "cluster": {
+           "center": [
+            300,
+            205
+           ],
+           "radius": 44,
+           "distribution": "disk",
+           "jitter": 0.15
+          }
+         },
+         "assign": "nearest",
+         "delayBy": "distance",
+         "delayRange": [
+          0,
+          0.6
+         ],
+         "arrive": {
+          "maxSpeed": 320,
+          "slowRadius": 45,
+          "k": 40,
+          "damping": 8
+         }
+        },
+        "noise": {
+         "scale": 0.02,
+         "strength": 12,
+         "drift": 0.3
+        },
+        "_why": "all usable public text: a compact warm flock, 1/10 of Google's disk (1.10)"
+       }
+      },
+      {
+       "id": "ten-flocks",
+       "time": [
+        21.27,
+        25.87
+       ],
+       "members": {
+        "population": "G"
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "grid": {
+           "groups": 10,
+           "cols": 5,
+           "origin": [
+            520,
+            120
+           ],
+           "spacing": [
+            95,
+            105
+           ],
+           "radius": 44,
+           "distribution": "disk",
+           "membersBy": "index",
+           "jitter": 0.15
+          }
+         },
+         "assign": "nearest",
+         "arrive": {
+          "maxSpeed": 420,
+          "slowRadius": 45,
+          "k": 40,
+          "damping": 8
+         }
+        },
+        "noise": {
+         "scale": 0.02,
+         "strength": 12,
+         "drift": 0.3
+        },
+        "_why": "Google's month divides into ten flocks the size of all human writing (1.11); they hold through \"Let me say that again\" (1.12)"
+       }
+      },
+      {
+       "id": "river",
+       "time": [
+        25.87,
+        32.85
+       ],
+       "members": {
+        "population": "G"
+       },
+       "forces": {
+        "orbit": {
+         "center": [
+          480,
+          215
+         ],
+         "radius": [
+          150,
+          172
+         ],
+         "omega": 0.9,
+         "direction": 1,
+         "follow": {
+          "k": 18,
+          "damping": 6
+         },
+         "enter": {
+          "delayBy": "index",
+          "delayRange": [
+           0,
+           0.9
+          ]
+         }
+        },
+        "maxSpeed": 700,
+        "_why": "the month as a river looping over the city (1.13)"
+       }
+      },
+      {
+       "id": "laps",
+       "time": [
+        25.87,
+        32.85
+       ],
+       "members": {
+        "population": "H"
+       },
+       "forces": {
+        "orbit": {
+         "center": [
+          480,
+          215
+         ],
+         "radius": [
+          96,
+          112
+         ],
+         "laps": {
+          "count": 10,
+          "start": 28.49,
+          "end": 32.55,
+          "spread": 3.6
+         },
+         "direction": 1,
+         "follow": {
+          "k": 90,
+          "damping": 16
+         }
+        },
+        "_why": "all of people's writing passes the gate ten times (1.13)"
+       }
+      },
+      {
+       "id": "hero-gate",
+       "time": [
+        25.87,
+        32.85
+       ],
+       "members": {
+        "hero": true
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "point": [
+           480,
+           319
+          ]
+         },
+         "arrive": {
+          "maxSpeed": 300,
+          "slowRadius": 45,
+          "k": 40,
+          "damping": 8
+         }
+        }
+       }
+      },
+      {
+       "id": "dive",
+       "time": [
+        32.85,
+        34.7
+       ],
+       "members": {
+        "population": "all"
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "line": {
+           "from": [
+            140,
+            470
+           ],
+           "to": [
+            860,
+            470
+           ],
+           "spread": 20
+          }
+         },
+         "assign": "orderX",
+         "delayBy": "distance",
+         "delayRange": [
+          0,
+          0.8
+         ],
+         "arrive": {
+          "maxSpeed": 900,
+          "slowRadius": 45,
+          "k": 50,
+          "damping": 7
+         }
+        },
+        "_why": "the flock dives into the city; each bird will light a window in Unit 2 (1.14)"
+       }
+      },
+      {
+       "id": "hero-dive",
+       "time": [
+        32.85,
+        34.7
+       ],
+       "members": {
+        "hero": true
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "point": [
+           600,
+           470
+          ]
+         },
+         "arrive": {
+          "maxSpeed": 900,
+          "slowRadius": 45,
+          "k": 50,
+          "damping": 7
+         }
+        }
+       }
+      }
+     ],
+     "gates": [
+      {
+       "id": "gate",
+       "time": [
+        28.49,
+        32.849999999999994
+       ],
+       "at": [
+        480,
+        319
+       ],
+       "radius": 16,
+       "members": {
+        "population": "H"
+       },
+       "onPass": {
+        "flash": {
+         "gain": 1.8,
+         "life": 0.18
+        }
+       }
+      }
+     ]
     }
    ]
   }

@@ -113,6 +113,28 @@ words_nodes += agent_words('A2', [(330, 240, 3), (330, 264, 3)], 18, A2e + 0.25)
 words_nodes += agent_words('A3', [(352, 236, 3)], 22, A3e + 0.25)
 words_nodes += agent_words('A4', [(372, 238, 5)], 22, A4e + 0.30)
 
+# ---------------- words become birds (1.2-1.6, P16): one text-pixel source per word ----------------
+SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.25, 'period': 2.4}}
+FLIGHT = {'minSpeed': 55, 'maxSpeed': 190, 'turnRate': 4.0, '_why': 'starlings never hover: speed band and turn-rate limit (skill §6)'}
+sources, k0 = [], 0
+for wn in words_nodes:
+    nchar = len(COPY[wn['copy']]); n = max(10, int(nchar * 4.5)); end = wn['time'][1]
+    sources.append({'id': f"src-{wn['id']}", 'population': 'words', 'range': [k0, k0 + n], 'kind': 'textPixels', 'textNode': wn['id'], 'sample': 1.1,
+                    'charDelay': 'none', 'birth': [R3(end - 0.42), R3(end - 0.12)], 'velocity': [30, 70]})
+    k0 += n
+    wn['tracks']['opacity'][-2] = [R3(end - 0.45), 1]; wn['tracks']['opacity'][-1] = [R3(end - 0.15), 0, 'exit']   # the word fades as its birds leave it (I3)
+    wn.pop('_todo', None)
+room_birds = {'id': 'room-birds', 'type': 'swarm', 'space': 'world', 'time': [0, radio_u.duration], 'z': 8, 'seed': 1207, 'step': 1 / 60,
+  'populations': [{'id': 'words', 'count': k0, 'colors': ['black'], 'weights': [1], 'size': [6.5, 8.5], 'shape': 'sprite', 'sprite': {**SPRITE, 'tint': 'textWarm', 'tintAmount': 0.85},
+                   '_why': 'birds made of the words keep the words\' warm light, so they read against the dark wall and the sky',
+                   'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
+  'sources': sources, 'render': {'headingRate': 7, 'headingMinSpeed': 25},
+  'phases': [{'id': 'to-window', 'time': [0, radio_u.duration], 'members': {'population': 'all'},
+              'forces': {'flock': {'topo': 7, 'sep': [4, 0.5], 'ali': [0, 2.2], 'coh': [0, 1.4]}, 'noise': {'scale': 0.01, 'strength': 20, 'drift': 0.25},
+                         'attract': {'lissajous': {'center': [700, 190], 'amp': [70, 40], 'period': 4.0, 'phase': 0}, 'strength': 170}, **FLIGHT,
+                         '_why': 'the words lift off as birds and circle toward the open window, where the sky flock waits (1.2-1.6)'}}],
+  '_why': 'P16: the spoken tokens visibly become the flock'}
+
 # ---------------- hero ember leaves the dial at the final change (1.6) ----------------
 HERO_W0 = [RADIO_AT[0] + 0.62 * RADIO_SIZE[0], RADIO_AT[1] + 0.42 * RADIO_SIZE[1]]
 hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [radio_u.t(A4e + 0.3), radio_u.duration], 'z': 9,
@@ -135,7 +157,7 @@ radio_json = {'id': radio_u.id, 'title': 'Unit 1a · the radio room (PLAN 1.0-1.
   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-radio.json', 'kind': 'copy'}},
   'cues': {'A1': radio_u.t(A1s), 'A2': radio_u.t(A2s), 'A3': radio_u.t(A3s), 'A4': radio_u.t(A4s), 'handoff': radio_u.duration},
   'camera': room_cam, 'audio': radio_audio,
-  'scenes': [{'id': 'room', 'time': [0, radio_u.duration], 'nodes': outside_room + [radio_set] + words_nodes + [hero_room]}]}
+  'scenes': [{'id': 'room', 'time': [0, radio_u.duration], 'nodes': outside_room + [radio_set] + words_nodes + [room_birds, hero_room]}]}
 
 # ---------------- the sky (beats 1.7-1.14) ----------------
 s = sky_u.t
@@ -155,7 +177,7 @@ def label(id_, copy_key, text, font, size, tier, color, center, t_in, t_out, sha
     n = {'id': id_, 'type': 'text', 'copy': copy_key, 'font': font, 'size': size, 'color': color, 'align': 'center', 'tier': tier,
          'space': 'frame', 'at': center, 'time': [s(t_in), s(t_out)],
          'tracks': {'y': [[s(t_in), 8], [R3(s(t_in) + 0.6), 0, 'enter']], 'opacity': [[s(t_in), 0], [R3(s(t_in) + 0.6), 1, 'enter'], [R3(s(t_out) - 0.35), 1], [s(t_out), 0, 'exit']]}}
-    if shadow: n['style'] = {'filter': 'drop-shadow(0px 2px 6px rgba(4,10,20,0.85))'}
+    if shadow: n['style'] = {'filter': 'drop-shadow(0px 2px 8px rgba(4,10,20,0.95))', '_why': 'legibility over the bright horizon band (T6)'}
     return n
 COPY_SKY = {}
 L02s, L02e = speech('L02'); L03s, L03e = speech('L03'); L04s, L04e = speech('L04'); L05s, L05e = speech('L05'); L06s, L06e = speech('L06'); L07s, L07e = speech('L07')
@@ -163,24 +185,94 @@ labels = [
  label('l-tokens', 'tokens', 'tokens processed every month', 'display', 36, 'T1', 'textWarm', [500, 318], word('L01', 'tokens'), L03s + 0.2),
  label('l-google', 'google', "Google alone · by Google's own count", 'body', 27, 'T2', 'amber', [500, 362], word('L02', 'Google'), L03s + 0.2),
  label('l-2024', 'y2024', '2024', 'display', 42, 'T1', 'textWarm', [205, 318], L03s + 0.4, L04s - 0.1),
- label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [760, 318], word('L03', 'three'), L04s - 0.1),
- label('l-x300', 'x300', '×300', 'display', 60, 'T3', 'amber', [760, 110], word('L03', 'times'), L04s - 0.1),
- label('l-300t', 'trillion', '≈ 300 trillion tokens', 'display', 38, 'T1', 'textWarm', [500, 318], word('L04', 'three'), L06s),
- label('l-300t-sub', 'trillionSub', 'all usable public text people have written · Epoch AI estimate', 'body', 25, 'T2', 'cream', [500, 360], word('L04', 'three') + 0.3, L06s),
- label('l-tenth', 'tenth', '1/10', 'display', 48, 'T3', 'amber', [790, 110], word('L05', 'tenth'), L06e + 0.5),
+ label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [740, 385], word('L03', 'three'), L04s - 0.1),
+ label('l-x300', 'x300', '×300', 'display', 60, 'T3', 'amber', [440, 150], word('L03', 'times'), L04s - 0.1),
+ label('l-300t', 'trillion', '≈ 300 trillion tokens', 'display', 38, 'T1', 'textWarm', [340, 276], word('L04', 'three'), L06s),
+ label('l-300t-sub1', 'trillionSub1', 'all usable public text people have written', 'body', 26, 'T2', 'textWarm', [340, 312], word('L04', 'three') + 0.3, L06s),
+ label('l-300t-sub2', 'trillionSub2', 'Epoch AI estimate', 'body', 26, 'T2', 'textWarm', [340, 342], word('L04', 'three') + 0.3, L06s),
+ label('l-tenth', 'tenth', '1/10', 'display', 48, 'T3', 'amber', [300, 105], word('L05', 'tenth'), L06e + 0.5),
 ]
 # ×1 ... ×10 counter: 10 laps between "ten" and the second "again" (accelerating)
 t_ten, t_again2 = word('L07', 'ten'), word('L07', 'again', 2)
-laps = [R3(t_ten + (t_again2 - t_ten) * (1 - (1 - k / 10) ** 1.6)) for k in range(1, 11)]
+laps = [R3(t_ten + (t_again2 - t_ten) * k / 10) for k in range(1, 11)]   # one tick per lap of the human flock past the gate
 for k, tl in enumerate(laps, 1):
     t_next = laps[k] if k < 10 else L07e + 1.2
     COPY_SKY[f'lap{k}'] = f'×{k}'
     labels.append({'id': f'l-lap{k}', 'type': 'text', 'copy': f'lap{k}', 'font': 'display', 'size': 52, 'color': 'amber', 'align': 'center', 'tier': 'T3',
                    'space': 'frame', 'at': [810, 110], 'time': [s(tl), s(t_next)], 'style': {'filter': 'drop-shadow(0px 2px 6px rgba(4,10,20,0.85))'},
                    'tracks': {'scale': [[s(tl), 1.12], [R3(s(tl) + 0.18), 1, 'enter']]} if k < 10 else {'scale': [[s(tl), 1.2], [R3(s(tl) + 0.3), 1, 'enter']], 'opacity': [[R3(s(t_next) - 0.4), 1], [s(t_next), 0, 'exit']]}})
-hero_sky = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, sky_u.duration], 'z': 9, 'depth': {'d': 1},
-  'center': [500, 200], 'radius': 4, 'fill': 'heroAmber', 'halo': {'radius': 10, 'color': 'heroAmber'},
-  'tracks': {'opacity': [[0, 1], [sky_u.duration, 1]]}, '_todo': 'E2: fly with the flock and land as the decimal point of 3.2; screen position at t=0 must match the room hero at handoff'}
+# ---------------- the sky flock (1.7-1.14): Google's murmuration (G) and people's writing (H) ----------------
+NG, NH = 2600, 260               # H's disk (r 44) is 1/10 of G's disk (r 140) at the same bird density (1.10-1.11)
+t_three = s(word('L01', 'three')); FORM = R3(t_three - 0.15)
+t3 = s(L03s); t300 = s(word('L03', 'three')); t4 = s(L04s); t_use = s(word('L04', 'usable')); t_tenth = s(word('L05', 'tenth')); t7 = s(L07s)
+t_ten_u, t_again_u, t7e, END = s(t_ten), s(t_again2), s(L07e), sky_u.duration
+HAND_HERO = [572, 403]           # the room hero's screen position at the handoff (room world (662, 229) through the handoff camera)
+GATE = [480, 319]                # the front of the lap loop, where the hero waits as the gate (1.13)
+G_ALL = {'population': 'G'}
+FL = {'topo': 7, 'sep': [5, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.8], '_why': 'topological 7 neighbours (Ballerini et al. 2008); separation metric'}
+ARR = lambda k=40, d=8, v=420: {'maxSpeed': v, 'slowRadius': 45, 'k': k, 'damping': d}
+NUMBER = {'copy': 'number', 'font': 'display', 'size': 130, 'at': [500, 160], 'sample': 2.0}
+COPY_SKY['number'] = '3.2 quadrillion'
+sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, END], 'z': 6, 'seed': 4417, 'step': 1 / 60,
+ 'populations': [
+   {'id': 'G', 'count': NG, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite', 'sprite': {**SPRITE, 'glide': {'share': 0.3, 'period': 2.4}},
+    'depthBands': [{'share': 0.2, 'size': 1.35, 'alpha': 0.95, 'parallax': 1.15}, {'share': 0.55, 'size': 1.0, 'alpha': 0.92, 'parallax': 1.0},
+                   {'share': 0.25, 'size': 0.65, 'alpha': 0.62, 'parallax': 0.85, '_why': 'far birds smaller and fainter (I8)'}]},
+   {'id': 'H', 'count': NH, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite',
+    'sprite': {**SPRITE, 'tint': 'heroAmber', 'tintAmount': 0.55}, '_why': 'people\'s writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10)',
+    'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
+ 'hero': {'population': 'G', 'index': 0, 'size': 3.2, 'coreColor': 'heroAmber', 'haloColor': 'heroAmber', 'haloRadius': 10,
+          'source': {'fall': {'time': [0, 0.7], 'from': HAND_HERO, 'to': [560, 300], 'ease': 'signature'}}, '_why': 'continues from the room hero; becomes the decimal point (1.7)'},
+ 'sources': [
+   {'id': 'src-G', 'population': 'G', 'range': [1, NG], 'kind': 'edges', 'birth': [0.0, 0.9], 'speed': [120, 180],
+    'ribbons': [{'from': [620, 600], 'dir': [-0.15, -1], 'width': 160}, {'from': [-60, 140], 'dir': [1, 0.1], 'width': 90}, {'from': [1060, 110], 'dir': [-1, 0.15], 'width': 90}],
+    '_why': 'birds pour up from where the camera came through the window and stream in from both sides'},
+   {'id': 'src-H', 'population': 'H', 'kind': 'edges', 'birth': [t_use, R3(t_use + 1.2)], 'speed': [90, 140],
+    'ribbons': [{'from': [300, 470], 'dir': [0, -1], 'width': 260}], '_why': 'sparks rise from the city\'s lit windows: people\'s writing (1.10)'}],
+ 'render': {'headingRate': 7, 'headingMinSpeed': 25, 'breathe': {'radius': 1.5, 'period': [1.6, 2.6]}},
+ 'phases': [
+   {'id': 'murmur', 'time': [0, FORM], 'members': G_ALL, 'forces': {'flock': FL, 'noise': {'scale': 0.005, 'strength': 26, 'drift': 0.2},
+     'attract': {'lissajous': {'center': [500, 175], 'amp': [230, 55], 'period': 7.5, 'phase': 0}, 'strength': 240},
+     'contain': {'rect': [-40, -20, 1080, 400], 'strength': 120}, **FLIGHT}},
+   {'id': 'form-number', 'time': [FORM, t3], 'members': {'population': 'G', 'range': [1, NG]},
+    'forces': {'seek': {'targets': {'text': NUMBER}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.9], 'arrive': ARR(42, 9)},
+               'noise': {'scale': 0.02, 'strength': 5, 'drift': 0.3}, '_why': '"3.2 quadrillion" at 130 u, ~820 u wide (1.7, I2)'}},
+   {'id': 'hero-point', 'time': [FORM, t3], 'members': {'hero': True},
+    'forces': {'seek': {'targets': {'textChar': {**NUMBER, 'char': 1}}, 'arrive': ARR(42, 9)}, '_why': 'the hero is the decimal point'}},
+   {'id': 'knot-2024', 'time': [t3, t300], 'members': {'population': 'G', 'range': [1, 12]},
+    'forces': {'orbit': {'center': [205, 250], 'radius': [12, 22], 'omega': 1.3, 'direction': 1, 'follow': {'k': 18, 'damping': 6}}, 'maxSpeed': 400,
+               '_why': '2024: 11 birds (1/300 of the flock) (1.9)'}},
+   {'id': 'leave', 'time': [t3, t300], 'members': {'population': 'G', 'range': [12, NG]},
+    'forces': {'impulse': {'at': R3(t3 + 0.02), 'from': [500, 160], 'speed': [90, 170], 'mode': 'tangent', 'direction': 1, 'outward': 0.3},
+               'seek': {'targets': {'line': {'from': [1160, 90], 'to': [1260, 330], 'spread': 30}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.6], 'arrive': ARR(30, 7, 520)},
+               '_why': 'the rest of the flock leaves frame right, so only 2024\'s knot remains'}},
+   {'id': 'hero-2024', 'time': [t3, t300], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [232, 236]}, 'arrive': ARR(30, 8, 300)}}},
+   {'id': 'grow-2026', 'time': [t300, t4], 'members': G_ALL,
+    'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(30, 8, 520)},
+               'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the knot streams right and the returning flock fills a disk 300x its area (1.9)'}},
+   {'id': 'hold-2026', 'time': [t4, t_tenth], 'members': G_ALL,
+    'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'arrive': ARR(30, 8)},
+               'noise': {'scale': 0.012, 'strength': 20, 'drift': 0.3}}},
+   {'id': 'people', 'time': [t_use, t7], 'members': {'population': 'H'},
+    'forces': {'seek': {'targets': {'cluster': {'center': [300, 205], 'radius': 44, 'distribution': 'disk', 'jitter': 0.15}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.6], 'arrive': ARR(40, 8, 320)},
+               'noise': {'scale': 0.02, 'strength': 12, 'drift': 0.3}, '_why': 'all usable public text: a compact warm flock, 1/10 of Google\'s disk (1.10)'}},
+   {'id': 'ten-flocks', 'time': [t_tenth, t7], 'members': G_ALL,
+    'forces': {'seek': {'targets': {'grid': {'groups': 10, 'cols': 5, 'origin': [520, 120], 'spacing': [95, 105], 'radius': 44, 'distribution': 'disk', 'membersBy': 'index', 'jitter': 0.15}},
+               'assign': 'nearest', 'arrive': ARR(40, 8)}, 'noise': {'scale': 0.02, 'strength': 12, 'drift': 0.3},
+               '_why': 'Google\'s month divides into ten flocks the size of all human writing (1.11); they hold through "Let me say that again" (1.12)'}},
+   {'id': 'river', 'time': [t7, t7e], 'members': G_ALL,
+    'forces': {'orbit': {'center': [480, 215], 'radius': [150, 172], 'omega': 0.9, 'direction': 1, 'follow': {'k': 18, 'damping': 6}, 'enter': {'delayBy': 'index', 'delayRange': [0, 0.9]}}, 'maxSpeed': 700,
+               '_why': 'the month as a river looping over the city (1.13)'}},
+   {'id': 'laps', 'time': [t7, t7e], 'members': {'population': 'H'},
+    'forces': {'orbit': {'center': [480, 215], 'radius': [96, 112], 'laps': {'count': 10, 'start': t_ten_u, 'end': t_again_u, 'spread': 3.6}, 'direction': 1, 'follow': {'k': 90, 'damping': 16}},
+               '_why': 'all of people\'s writing passes the gate ten times (1.13)'}},
+   {'id': 'hero-gate', 'time': [t7, t7e], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': GATE}, 'arrive': ARR(40, 8, 300)}}},
+   {'id': 'dive', 'time': [t7e, END], 'members': {'population': 'all'},
+    'forces': {'seek': {'targets': {'line': {'from': [140, 470], 'to': [860, 470], 'spread': 20}}, 'assign': 'orderX', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(50, 7, 900)},
+               '_why': 'the flock dives into the city; each bird will light a window in Unit 2 (1.14)'}},
+   {'id': 'hero-dive', 'time': [t7e, END], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [600, 470]}, 'arrive': ARR(50, 7, 900)}}}],
+ 'gates': [{'id': 'gate', 'time': [t_ten_u, t_again_u + 0.3], 'at': GATE, 'radius': 16, 'members': {'population': 'H'},
+            'onPass': {'flash': {'gain': 1.8, 'life': 0.18}}}]}
 L01_audio = clip(sky_u, 'L01', 'voice')
 sky_audio = [L01_audio] + [clip(sky_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L02', 'L03', 'L04', 'L05', 'L06', 'L07']] + \
   [{'id': 'music', 'asset': '../../assets/audio/music-r3.wav', 'at': 0, 'gain_dB': -22, 'bus': 'music', '_todo': 'real track: set level so music is 22 dB under speech (A4), measured by audioqa'},
@@ -190,7 +282,7 @@ sky_json = {'id': sky_u.id, 'title': 'Unit 1b · the dusk sky over the city (PLA
   'cues': {'L01': s(L01s), 'L02': s(L02s), 'L03': s(L03s), 'L04': s(L04s), 'L05': s(L05s), 'L06': s(L06s), 'L07': s(L07s), 'end': sky_u.duration},
   'camera': {**sky_cam, 'ambientMute': [[s(L06s - 0.2), s(L07s + 0.1)]]}, 'audio': sky_audio,
   'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
-  'scenes': [{'id': 'sky', 'time': [0, sky_u.duration], 'nodes': sky_plates + labels + [hero_sky]}]}
+  'scenes': [{'id': 'sky', 'time': [0, sky_u.duration], 'nodes': sky_plates + labels + [sky_birds]}]}
 
 write(U / 'assets/copy-radio.json', COPY); write(U / 'assets/copy-sky.json', COPY_SKY)
 write(U / 'radio.json', radio_json); write(U / 'sky.json', sky_json)
