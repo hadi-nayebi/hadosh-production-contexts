@@ -1,0 +1,63 @@
+# Production standards: Claude cut
+
+These rules are binding for every plan, JSON value and asset in `cut/`. Each rule has an ID. A size, stroke, level or margin in `PLAN.md` or a unit JSON must cite the rule it satisfies (for example `"_rule": "T1"`). If a value isn't covered by a rule, add the rule here first, with its source or Hadi's direction. Nothing is set by eye.
+
+**Units.** The frame is 1000 × 562.5 units (u). At 1920 × 1080 output, 1 u = 1.92 px, and 1% of frame height = 5.625 u.
+
+**Effective size.** Every on-screen measure means size as seen: value × camera zoom × node scale × any zoomstack scale, at every frame where the element is visible.
+
+## Text
+
+| ID | Rule | Value in this cut | Source |
+|---|---|---|---|
+| T1 | Text the viewer must read (numbers, labels that carry meaning, words the narration points at) has a line height of at least 7% of frame height. BBC sets 7–8% for 16:9, and says small phones get the authored size unmodified. Font size = line height ÷ 1.2. | ≥ 33 u font size (≥ 63 px). Default 36 u. | BBC Subtitle Guidelines §9.2.1 and §9.2.2: https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/ |
+| T2 | Secondary text (a qualifier under a T1 line, a role under a name) is 60–80% of the T1 text it supports, and never below the 1080p lower-third floor of 48 px. | ≥ 25 u, and ≥ 0.6 × its T1. | cursa.app "Titles and Simple Graphics" (lower-third 48–64 px at 1080p; secondary 60–80% of primary) |
+| T3 | Titles. | 42–63 u (80–120 px). | Same source (1080p primary title 80–120 px) |
+| T4 | Texture text (paper body copy, dictionary print, background micro-lines) is allowed only when it carries no information and the narration never refers to it. It is marked `"role": "texture"` in JSON. Anything without that mark is checked against T1 or T2. | — | House rule, so texture can't hide unreadable information |
+| T5 | All readable text stays inside the SMPTE title-safe area (90% of width and height) for the whole time it's on screen, including during camera moves. | x 50–950 u, y 28.1–534.4 u | SMPTE ST 2046-1 (action safe 93%, title safe 90%) |
+| T6 | Contrast: readable text is at least 4.5:1 against its local background; text at T3 size is at least 3:1. | measured per text node | WCAG 2.2 SC 1.4.3 |
+| T7 | Weight: readable text uses Regular or heavier. Variable fonts must be instanced explicitly. Measured: `Montserrat-VF.ttf` defaults to its Thin instance (stem 0.020 em) unless a weight ≥ 500 is set. | Inter Regular stem 0.088 em; InterDisplay SemiBold 0.123 em | Measured from the font files in `assets/fonts/`; cursa.app (avoid hairlines; thin fonts need more weight to survive compression) |
+| T8 | A callout label stays on screen 2–6 s. A word or number appears no earlier than the narration needs it, and stays at least until the line that names it ends. | — | cursa.app (callout label 2–6 s) |
+
+## Lines and strokes
+
+| ID | Rule | Value in this cut | Source |
+|---|---|---|---|
+| L1 | Floor: no visible stroke is thinner than 2 px at 1080p. Thinner strokes shimmer in mobile playback. | ≥ 1.05 u | design-system-git.pages.dev/motion (stroke 2 at video resolution; 1.5 px shimmers on mobile) |
+| L2 | Primary strokes (icon outlines, device and card borders, connectors, timelines, swarm trails drawn as lines) are at least the stem width of T1 text in the font beside them, so lines and words read at the same weight. | ≥ 3 u (Inter Regular 0.088 em × 33 u = 2.9 u). Emphasis strokes ≥ 4 u (SemiBold 0.123 em × 33 u). | Derived from T1 and the measured stems in T7 |
+| L3 | Secondary strokes (ticks, inner detail, hatching) are at least 2 u and at most 0.7 × the primary stroke they sit with. | ≥ 2 u | Derived from L1/L2; cursa.app (avoid delicate hairlines) |
+| L4 | Chalk lines meet L2 (≥ 4 u). They are drawn as hand-made strokes (pressure, grain, wobble), never as geometric lines. Chalk writing also obeys T1–T3. | ≥ 4 u | Hadi r2 review; L2 |
+
+## Audio
+
+| ID | Rule | Value in this cut | Source |
+|---|---|---|---|
+| A1 | Delivery loudness: −14 LUFS integrated (YouTube's playback reference), true peak ≤ −1 dBTP. | −14 LUFS / −1 dBTP (was −16 LUFS in r2) | YouTube reference −14 LUFS (Shotcut forum; Sweetwater on YouTube's −13 to −15 guidance); true-peak ceiling −1 dBTP (josephnilo.com, dialogue loudness for web video) |
+| A2 | Speech (narration and agent voices) is the anchor. Every other sound is measured against the speech it overlaps. | per voice clip | Netflix dialogue-gated loudness (dialogue as the mix anchor); hackernoon "Mix in relationship: dialogue leads" |
+| A3 | Anything that overlaps speech (music, effects, beds) is at least 20 dB below that speech, measured over the overlap. WCAG exempts occasional sounds of 1–2 s; this cut doesn't use that exemption while a word is being spoken. | ≥ 20 dB below speech | WCAG 2.2 SC 1.4.7 (background ≥ 20 dB below foreground speech) |
+| A4 | Music sits 22 dB below speech while speech plays, ducked in with attack 30–80 ms and release 250–700 ms. Between lines it can rise by the duck depth (6–12 dB). | −22 dB re speech; duck 9 dB, attack 50 ms, release 400 ms | foximusic (20–25 dB under VO for explainers); OverseerOS (18–24 dB, 22–30 for educational); CapCut ducking (6–12 dB, attack 30–80 ms, release 250–700 ms); WCAG A3 |
+| A5 | Effects punctuate; they don't compete. The hierarchy is voice, then important effects, then music. A transition effect goes in a gap of at least 0.3 s between spoken words and peaks no louder than the speech's short-term loudness. Within 0.3 s of speech it follows A3. | — | OverseerOS "YouTube sound design" (voiceover → important SFX → music); open-design.ai (a sharp effect can obscure a word even when overall levels pass) |
+| A6 | No continuous noise beds: no room tone, hiss or static under narration. Room tone is a tool for editing recorded production dialogue; this film's narration is studio-clean. | none | WCAG 1.4.7 "No Background" option; room tone's purpose is dialogue editing (Syracuse NH Training, "The Art of Sound Mixing") |
+| A7 | Effects must be identifiable as what they depict (chalk sounds like chalk, a radio tuning sounds like a radio tuning). Synthesized effects that don't pass a blind identification by a listener are replaced with recorded or generated effects from Codex. | — | Hadi r2 review (Unit 4 chalk read as crumpling paper) |
+
+## Images and composition
+
+| ID | Rule | Source |
+|---|---|---|
+| I1 | Objects are image assets (photographic or rendered PNG/WebP with an alpha channel), from Codex's existing library or generated on request. Vector line art is used only where no image can carry the idea (axes, data lines), and then obeys L1–L3. A flat colour fill never stands in for a surface (a desk is a photographed desk with objects on it). | Hadi's direction, r1 and r2 reviews |
+| I2 | The narration's subject fills the frame: its bounding box is at least 50% of frame width or 60% of frame height while it's being discussed. Supporting elements are placed around it, not stacked into one corner. | House rule from Hadi's r2 review (Unit 3 used about 10% of the frame) |
+| I3 | No line, connector or particle crosses readable text. Readable elements never overlap each other. | Hadi r2 review |
+| I4 | Repeated identical symbols aren't used to mean "many of a kind" when the narration names variety. Each instance is a distinct, recognisable object. | Hadi r2 review (repeated engines and dot webs) |
+| I5 | Anything the camera is about to name stays inside action-safe (93%) until it has been named. The camera doesn't push in past an element before the narration reaches it. | SMPTE ST 2046-1; Hadi r2 review (×10 numbers left frame before "ten" was said) |
+
+## Review method
+
+| ID | Rule | Source |
+|---|---|---|
+| R1 | Every shot is checked at 25% scale (480 × 270): if text has to be squinted at, it's too small. Contact sheets are made at that scale, not smaller. | cursa.app ("if you have to squint at 25% zoom, it's too small") |
+| R2 | `tools/validate.mjs` enforces T1–T3, T5, L1–L3 and I3 on effective sizes over each node's visible window. `tools/qa.py` enforces A1, A3, A4 and A6 per voice clip, separately against the music and effects stems. A render that fails either check isn't delivered. | This contract |
+| R3 | A rule here can be changed only with a new source, or by Hadi. Changes are logged at the bottom of this file. | — |
+
+## Change log
+
+- 2026-11-28: First version, written after Hadi's r2 review.

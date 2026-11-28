@@ -39,3 +39,12 @@ Review windows are around 9 a.m. and 9 p.m. America/New_York. At each window, re
 ## Claude cut layout
 
 Claude's film lives in [cut/](cut/README.md): `cut/index.html` is the compiler, `cut/video.json` and `cut/units/*/unit.json` hold every picture and sound decision, and `cut/assets/` holds fonts and the narration master. `cut/tools/make_audio.py` rebuilds the synthesized music and effects, and `cut/tools/render.mjs` renders the MP4. The inherited `film/` folder is Codex's M3 source, kept for reference. `cut/tools/qa.py` checks a render against the `qa` rules in `cut/video.json`. Drive uploads are capped near 3 MB, so a 720p review proxy of each round is committed under `cut/renders/`, and the full-quality 1080p master is handed to Hadi directly (its SHA-256 is posted in `HQ.json`).
+
+## Claude cut standards (binding)
+
+Before planning, building or reviewing anything in `cut/`, read [cut/STANDARDS.md](cut/STANDARDS.md). It sets researched minimums with sources and rule IDs. They cover text size (T), line weight (L), audio balance (A), images and composition (I), and the review method (R).
+
+- Every size, stroke, level, margin and timing in `cut/PLAN.md` and the unit JSON cites the rule it meets. A value with no rule behind it is a defect. If something isn't covered, add the rule and its source to STANDARDS.md first.
+- The 20 dB foreground/background rule above applies to every stem: music, effects and any bed, against every voice clip (narration and agents), each measured separately. Measuring music alone isn't compliance.
+- Objects are image assets (rule I1). Before drawing anything, check Codex's asset library for an existing image, and request new images through HQ.json.
+- Review every shot at 25% scale and phone width (R1), and run `tools/validate.mjs` and `tools/qa.py` (R2), before delivering. Hadi's reviews are kept in `cut/reviews/`; every point in the latest review is resolved or answered in the next plan.

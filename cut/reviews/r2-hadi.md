@@ -1,0 +1,36 @@
+# Hadi's review of r2 (2026-11-28)
+
+Reviewed: `claude-cut-r2.mp4` (commit 3af0c78, SHA-256 6616b259…). Score: **−10 / 100**. Overall verdict: it still reads as a slide presentation, not a motion-graphic film. Values for size, weight and level were chosen without research.
+
+Each point below must be resolved, with the rule from `cut/STANDARDS.md` it now follows, or answered in the r3 plan.
+
+## Audio
+
+1. **Cold-open channel change** (0:00–0:07). The tuning effect is too faint, and the voices run straight into one another. Each change needs an obvious tuning sound and a beat of silence. The final change into Hadi's voice must land as a new channel. (A5, A7)
+2. **Agent voices recede** as the camera pulls back and the words turn into dots. Their level falls with the zoom.
+3. **Effects compete with narration** throughout, worst at "What set this in motion" and in all of Unit 4. Voice, music and effect levels must come from established practice. (A2–A5)
+4. **Unit 3 has a continuous noise bed** (the synthesized room tone). Remove it. (A6)
+5. **Unit 4 chalk sound** reads as crumpling paper and is louder than the speech. Replace it. (A3, A7)
+6. **"Think about it"**: keep the effect, and cut the pause after it to about 50–60% of its current length.
+7. **L13 "are read in another language"** is spoken as "reed". Respell it for the voice regeneration (for example "red", or phonetic spelling).
+8. **L01** becomes "Did you know 3.2 quadrillion tokens are processed every month?"
+
+## Text and lines
+
+9. **2024 / 2026 labels** need to be about 2–3× larger. Every other piece of on-screen text needs the same check. (T1, T2)
+10. **Unit 3 words** are barely legible. (T1)
+11. **Unit 4 writing and timeline** are too small and thin. (T1, L4)
+12. **Strokes are too thin everywhere**: icons, Unit 2 example borders, the timeline, chalk. (L1–L4)
+
+## Framing and composition
+
+13. **×10 shot**: the camera pushes in before "ten times" is said, and the numbers leave the frame at about ×5. (I5, T5)
+14. **"Electron stream" / "token stream"** are left-aligned and exit the frame during the zoom. Center them so they stay in frame. (T5)
+15. **Unit 3 uses about 10% of the frame**, with lines crossing words. (I2, I3)
+
+## Visual approach
+
+16. **The swarm** still doesn't read as a real murmuration or school of fish. The spoken tokens must visibly become the flock, then form the number when Hadi's voice comes in.
+17. **Physical vs cognitive power** repeats one engine icon and one dot web. Use distinct images: industrial-revolution outcomes on one side, human problem-solving on the other. (I4)
+18. **Unit 3 dotted lines**: the static lines of dots have no purpose. Remove them, or make them a moving flock.
+19. **Units 3 and 4 look like slides.** Use real image assets with alpha instead of vector drawings. The desk is a real desktop with objects, not a flat brown plane. Chalk must look hand-drawn, not typed text and straight lines. (I1, L4)
