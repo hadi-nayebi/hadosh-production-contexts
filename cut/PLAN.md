@@ -75,25 +75,25 @@ Every shot has a background plate, a midground set and a foreground layer. Camer
 
 ## 2. Timeline
 
-All film times come from `plan/timeline.json`, which `tools/timeline.py` generates from the measured takes (`plan/beats.json`) and the designed gaps (`plan/gaps.json`). Build scripts read it, so the table below is a snapshot. On 2026-11-28 the real L01 take (4.52 s) and L13 take (2.69 s) arrived, which moved everything after L01 by up to +0.95 s. The film now ends at 149.6 s.
+All film times come from `plan/timeline.json`, which `tools/timeline.py` generates from the measured takes (`plan/beats.json`) and the designed gaps (`plan/gaps.json`). Build scripts read it, so the table below is a snapshot, regenerated 2026-11-29 13:50Z (hourly run) with the beat headers in §3: the locked radio gaps (S4, S5) and the Unit 4 tail moved everything after A1 by up to 3.2 s. The timeline ends at 154.42 s. The current film runs 2.62 s longer, all in Unit 2, which still mounts the r2 unit (WORKLOG item 14).
 
 | Clip | Speech (film s) | Gap before | Why that gap |
 |---|---|---|---|
-| A1 | 0.60–2.26 | 0.60 | Radio switches on: a click, then a static burst (P1) |
-| A2 | 2.81–5.14 | 0.55 | Channel change: 0.35 s sweep, then 0.20 s silence. In r2 this gap was 0.04 s, which is why no change registered (P1). |
-| A3 | 5.69–6.75 | 0.55 | Channel change |
-| A4 | 7.30–8.61 | 0.55 | Channel change |
-| L01 | 9.76–13.33 | 1.15 | The final change into the narrator: a 0.75 s sweep, then 0.40 s silence (P1). Includes an estimate for the new take, re-measured on delivery. |
-| L02–L07 | 13.66–41.80 | 0.33–0.85 | Hadi's natural gaps from the master |
-| L08 | 44.40–48.84 | 2.60 | Unit 1 → 2: the flock dives into the city |
-| L09–L15 | 49.91–79.30 | 0.53–1.07 | Natural gaps |
-| L16 | 80.39–81.12 | 1.09 | The kept "Think about it" silence |
-| L17 | 81.99–89.25 | 0.87 | 55% of r2's 1.58 s (P6) |
-| L18 | 91.75–98.45 | 2.50 | Unit 2 → 3: push through the library window |
-| L19–L23 | 99.26–124.86 | 0.62–0.93 | Natural gaps |
-| L24 | 127.46–135.98 | 2.60 | Unit 3 → 4: dawn light into the classroom |
-| L25 | 136.67–146.19 | 0.69 | Natural gap |
-| End | 146.2–149.2 | — | Chalk title |
+| A1 | 1.40–3.06 | 1.40 | The set switches on: a click, a valve warm-up, then static until the dial finds station 1 (S4, locked) |
+| A2 | 3.91–6.24 | 0.85 | The dial moves: A1 sinks back muffled, a heterodyne whistle glides only while the dial moves, A2 rises out of the static (S4, A8). In r2 this gap was 0.04 s, which is why no change registered (P1). |
+| A3 | 7.09–8.15 | 0.85 | Channel change, as A2 |
+| A4 | 9.00–10.31 | 0.85 | Channel change, as A2 |
+| L01 | 12.01–16.53 | 1.70 | The final change into the narrator: the dial sweeps further, the set cuts out, then 0.80 s of silence (S5, Hadi doubled it from 0.40; locked) |
+| L02–L07 | 16.86–45.00 | 0.33–0.85 | Hadi's natural gaps from the master |
+| L08 | 47.60–52.04 | 2.60 | Unit 1 → 2: the flock dives into the city |
+| L09–L15 | 53.11–81.93 | 0.53–1.07 | Natural gaps |
+| L16 | 83.02–83.75 | 1.09 | The kept "Think about it" silence |
+| L17 | 84.62–91.88 | 0.87 | 55% of r2's 1.58 s (P6) |
+| L18 | 94.38–101.08 | 2.50 | Unit 2 → 3: push through the library window |
+| L19–L23 | 101.89–127.49 | 0.62–0.93 | Natural gaps |
+| L24 | 130.09–138.61 | 2.60 | Unit 3 → 4: dawn light into the classroom |
+| L25 | 139.30–148.82 | 0.69 | Natural gap |
+| End | 148.82–154.42 | 5.60 (tail) | Eraser, then the chalk title with the hero as its decimal point, a 1.5 s hold and a 0.3 s fade (4.3) |
 
 ---
 
@@ -110,9 +110,11 @@ Each beat records:
 - **Sound** (♪)
 - **Why** (W)
 
-### Unit 1 · Scale (0.0–44.4)
+### Unit 1 · Scale (0.0–47.6)
 
-**1.0 Radio on, 0.00–0.60**
+_Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those beats, the radio's own times (dial, needle, lamp, push-through) are the r3a draft; the authority is the locked render `plan/locked/u1-radio.json` (S5), which this plan does not change._
+
+**1.0 Radio on, 0.00–1.40**
 - **S:** the radio, filling 62% of frame height (I2).
 - **A:** U1-room, U1-window-frame (foreground), U1-radio, U1-radio-dial-glow, U1-radio-needle, U1-sky-dusk (soft, through the glass).
 - **M:** fade from black over 0–0.4 s (entrance easing). The dial lamp warms from 0.30 to 0.60, with a 2-frame flicker. Dust motes drift in the window light (ambient).
@@ -120,38 +122,38 @@ Each beat records:
 - **♪:** the radio is one continuous source (A8, S4), locked in `plan/locked/u1-radio.json` (Hadi approved r3b, S5): `tools/synth_audio.py`'s tuner model shares the needle's dial track. A switch click and a valve warm-up, then static between stations. Nothing in 1.0–1.6 is a separate clip butted against another.
 - **W:** we're scanning the air. These are voices of agents at work.
 
-**1.1 A1 "Forty-page contract read.", 0.60–2.26**
+**1.1 A1 "Forty-page contract read.", 1.40–3.06**
 - **M:**
   - The needle glides to station 1 over 0.30–0.58, ending in a lock click.
   - Each word appears at its measured onset, rising from the speaker grille: rise 24 u and fade over 0.4 s, then a slow drift toward the window at 18 u/s with turbulence.
 - **T:** the spoken words, T1 36 u, InterDisplay SemiBold, warm white `#F4EFE6` with an amber edge glow. They sit at most 24 characters per line, above and beside the radio, and never cross the grille (I3). Contrast is measured against the wall (T6).
 - **♪:** A1 rises out of the static as the dial reaches station 1, band-passed 300–3400 Hz, at −11.4 dB re the narrator (A8, S1, S2: Hadi asked for the radio "at least 50–60% down"). The A1 take says "red" (P7), approved by Hadi.
 
-**1.2 Channel change, 2.26–2.81**
+**1.2 Channel change, 3.06–3.91**
 - **M:**
   - The needle slides to station 2.
   - A1's floating words break apart: each glyph becomes 3–6 birds (text-pixel source, then bird agents) that flap toward the window. The words become the flock, the start of P16.
 - **♪:** A1 sinks back, muffled, as the dial leaves; a heterodyne whistle glides only while the dial moves, over static (A8, S4). No delivered "sweep" files: they measured as pure tones and were heard as a horn (A7, S3).
 
-**1.3 A2 "Translating the shelter notice into Spanish.", 2.81–5.14**
+**1.3 A2 "Translating the shelter notice into Spanish.", 3.91–6.24**
 - **M / T:** as in 1.1, in two lines at 36 u. This line returns in 2.6.
 
-**1.4 A3 "Both bids compared.", 5.69–6.75 (change at 5.14–5.69)**
+**1.4 A3 "Both bids compared.", 7.09–8.15 (change at 6.24–7.09)**
 - **C:** the pull-back begins. Zoom goes 1.00 → 0.80 over 5.2–8.6 (signature easing). The window and the city come into view. The radio, in the foreground, moves out fastest.
 - **♪:** the voices recede with the pull-back (P2, S2, inverse-square law): A2 −11.3, A3 −12.9 dB re the narrator, high frequencies rolling off.
 
-**1.5 A4 "I read what comes before.", 7.30–8.61 (change at 6.75–7.30)**
+**1.5 A4 "I read what comes before.", 9.00–10.31 (change at 8.15–9.00)**
 - **M:** about 600 birds made from the four lines swirl in the room toward the window.
 - **♪:** A4 at −18.1 dB re the narrator, further low-passed, for the greater distance (P2, S2).
 
-**1.6 Final change, 8.61–9.76**
+**1.6 Final change, 10.31–12.01**
 - **M:**
   - The needle sweeps the full dial over 8.65–9.30, and the dial lamp dims over 9.2–9.6.
   - The hero ember leaves the dial and joins the birds.
 - **C:** a push-through. The camera dollies to the window (zoom 0.80 → 1.6 over 8.7–9.9). The window frame passes out of shot at the edges (foreground depth 1.6). Outside is the dusk sky, where about 3,000 birds are already flocking (topological model, 7 neighbours, denser at the edge). The room's birds pour into them.
 - **♪:** the most obvious change in the film (P1): the dial sweeps further, the set cuts out, then 0.80 s of complete silence before the narrator, clean and full-band. Hadi doubled this pause from 0.40 s (S5); it is locked.
 
-**1.7 L01 "Did you know 3.2 quadrillion tokens are processed every month?", 9.76–13.33**
+**1.7 L01 "Did you know 3.2 quadrillion tokens are processed every month?", 12.01–16.53**
 - **A:** U1-sky-dusk, U1-skyline-far, U1-skyline-mid, U1-clouds, U1-starling-sheet.
 - **M:**
   - At "three point two", the murmuration sweeps into the shape "3.2 quadrillion": 130 u glyph height, about 820 u wide, filling the frame (I2), dark birds against the bright dusk band.
@@ -162,13 +164,13 @@ Each beat records:
 - **♪:** a clean, full-band narrator, the first time the voice isn't filtered. Music enters at −22 dB relative to the voice (A4).
 - **W:** the spoken tokens literally become the number (P16).
 
-**1.8 L02 "And that is Google alone, by Google's own count.", 13.66–16.89**
+**1.8 L02 "And that is Google alone, by Google's own count.", 16.86–20.09**
 - **M:**
   - The number holds; the camera stays still while the text is read.
   - Ambient: clouds drift, birds jitter, city windows come on.
 - **T:** at "Google", "Google alone · by Google's own count" in T2 27 u amber, under the T1 line.
 
-**1.9 L03 "…grew by more than 300 times in two years.", 17.33–21.43**
+**1.9 L03 "…grew by more than 300 times in two years.", 20.53–24.63**
 - **M:**
   - At L03's start, the number releases back into flock along its tangent, and the text exits over 0.3 s.
   - The flock compresses into a small knot of 11 birds in the left sky.
@@ -180,19 +182,19 @@ Each beat records:
   - All inside title-safe, with no birds over the labels (I3).
 - **C:** still (I5).
 
-**1.10 L04 "To grasp the scale: … about 300 trillion tokens.", 22.13–28.97**
+**1.10 L04 "To grasp the scale: … about 300 trillion tokens.", 25.33–32.17**
 - **M:** at "usable" (L04+1.85), warm sparks rise from the city's lit windows (people's writing) and gather into a compact warm-lit flock, one tenth of the Google flock's area.
 - **T:** at "three hundred trillion" (L04+5.73), "≈ 300 trillion tokens" in T1 38 u, and "all usable public text people have written · Epoch AI estimate" in T2 25 u.
 
-**1.11 L05 "That's about a tenth of Google's monthly volume.", 29.34–32.22**
+**1.11 L05 "That's about a tenth of Google's monthly volume.", 32.54–35.42**
 - **M:** at "tenth" (L05+0.96), the Google murmuration divides into 10 sub-flocks the size of the human flock, arranged on an arc. The human flock settles beside them.
 - **T:** "1/10" at T3 48 u.
 
-**1.12 L06 "Let me say that again.", 32.56–33.97 (designed stillness, 32.4–34.8)**
+**1.12 L06 "Let me say that again.", 35.76–37.17 (designed stillness, 35.6–38.0)**
 - **M:** the birds slow to 5% speed mid-air, and everything holds.
 - **♪:** the music drops to silence.
 
-**1.13 L07 "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.", 34.82–41.80**
+**1.13 L07 "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.", 38.02–45.00**
 - **M:**
   - Time resumes at "Every".
   - The murmuration becomes a great river looping over the city, an ellipse seen in perspective. The human flock enters the loop.
@@ -201,7 +203,7 @@ Each beat records:
 - **T:** the counter "×1 … ×10" at T3 52 u, upper right, inside title-safe.
 - **C:** still and wide. No push in before "ten" (P13, I5).
 
-**1.14 Transition, 41.80–44.40**
+**1.14 Transition, 45.00–47.60**
 - **M:**
   - The river breaks, and the flock dives toward the city in one sweep.
   - Dusk turns to night inside the move.
@@ -209,11 +211,11 @@ Each beat records:
 - **C:** a crane down (tilt, 1.0 s, signature easing).
 - **♪:** a recorded wind gust or whoosh in the gap. The music transitions.
 
-### Unit 2 · Work (44.4–91.75)
+### Unit 2 · Work (47.6–94.38)
 
 **Example frames (P12).** Hadi named the borders of the r2 Unit 2 example cards as too thin. In r3 the examples (2.2–2.6) have no drawn card borders: each example is framed by a real window (its photographed frame is the border), and the screens, the phone and the notice board are image assets with their own physical edges. The one drawn element, the "Summary · 3 key points" card in 2.3, is a paper cut-out (paper edge, no outline); if any outline is ever drawn on an example, it is a primary stroke of at least 4 u (L2, emphasis weight) and is checked by `tools/audit.mjs`.
 
-**2.1 L08 "And here is what it does: every token of it goes to work.", 44.40–48.84**
+**2.1 L08 "And here is what it does: every token of it goes to work.", 47.60–52.04**
 - **A:** U2-street-night, U2-facade-A (window cutouts), U2-skyline-night.
 - **S:** the facade, filling 80% of the frame.
 - **M:**
@@ -222,29 +224,29 @@ Each beat records:
   - Silhouettes move inside (ambient), and car light streaks pass at street level.
 - **T:** none; the picture carries the line.
 
-**2.2 L09 "A search comes back as a written answer.", 49.91–52.88**
+**2.2 L09 "A search comes back as a written answer.", 53.11–56.08**
 - **A:** U2-window-search (a person at a laptop, over the shoulder).
-- **C:** a push-through into the window over 48.9–49.9. The window frame passes out of shot.
+- **C:** a push-through into the window over 52.1–53.1. The window frame passes out of shot.
 - **M / T:**
   - The laptop screen layer types "how do I fix a leaking tap?" at T1 34 u effective.
   - At "written" (L09+2.09), the answer streams in: "Turn off the water, then replace the washer." at T1 34 u, then two texture lines (T4).
   - Token motes flow from outside into the screen (secondary).
 
-**2.3 L10 "A voice becomes text; a long document, a summary.", 53.41–56.57**
+**2.3 L10 "A voice becomes text; a long document, a summary.", 56.61–59.77**
 - **C:** pull back and pan right (single axis, 0.5 s) to the next window.
 - **M:**
   - **U2-window-voice:** a person speaks to their phone. At "text" (L10+0.96), the visible voice wave becomes "Pick up milk on the way home" in T1 34 u on the phone.
   - **At "long" (L10+1.86):** pan to U2-window-document. A person holds a thick printed report, which collapses into one card, "Summary · 3 key points", at T1 34 u.
 
-**2.4 L11 "Millions of hours of speech become text.", 57.22–59.28**
+**2.4 L11 "Millions of hours of speech become text.", 60.42–62.48**
 - **C:** pull back; zoom 1 → 0.55 across the block.
 - **M:** in hundreds of windows, small speech waves turn into lines of text (secondary).
 
-**2.5 L12 "Billions of searches are answered in written words.", 59.82–62.21**
+**2.5 L12 "Billions of searches are answered in written words.", 63.02–65.41**
 - **C:** continue up to roof level.
 - **M:** windows across the whole skyline flicker with cyan answer-light.
 
-**2.6 L13 "Words written in one language are read in another.", 63.01–66.27**
+**2.6 L13 "Words written in one language are read in another.", 66.21–68.90**
 - **A:** U2-window-shelter (a shelter entrance with a notice board).
 - **C:** push in.
 - **T:**
@@ -252,7 +254,7 @@ Each beat records:
   - At "another" (L13+2.57), "Entrada del refugio: use la puerta lateral." writes in beneath at T1 34 u. This pays off the A2 agent line.
 - **♪:** the L13 take is re-requested with "read" respelled "red" (P7).
 
-**2.7 L14 "If the electron stream was a general form of energy, the token stream is a general form of intelligence.", 67.11–74.37**
+**2.7 L14 "If the electron stream was a general form of energy, the token stream is a general form of intelligence.", 69.74–77.00**
 - **A:** U2-power-lines (foreground, alpha), U2-data-cable, and four real loads in windows: U2-load-bulb, U2-load-motor, U2-load-heater, U2-load-radio.
 - **C:** pull out of the window and tilt up to the overhead lines. Both lines are held in frame. Only a 1.00 → 1.06 push, so the labels are never cropped (P14).
 - **M:**
@@ -262,17 +264,17 @@ Each beat records:
   - "electron stream → energy" at T1 36 u, centred at x 500, y 90.
   - "token stream → intelligence" at T1 36 u, centred at x 500, y 470.
 
-**2.8 L15 "So humanity, with its machines, is now processing language at this scale.", 75.12–79.30**
+**2.8 L15 "So humanity, with its machines, is now processing language at this scale.", 77.75–81.93**
 - **A:** U2-city-aerial-night, U2-region-night, U2-earth-night (city lights).
 - **C:** a log-space zoom out from the street to Earth over 3.2 s. At "scale" (L15+4.17), Earth fills 70% of frame height.
 - **M:** amber token arcs run between cities (60 arcs, 3 u, glowing).
 
-**2.9 L16 "Think about it.", 80.39–81.12 (designed stillness, 80.2–81.9)**
+**2.9 L16 "Think about it.", 83.02–83.75 (designed stillness, 82.8–84.5)**
 - **M:** the arcs freeze.
-- **♪:** a hard cut to silence at 80.2, keeping r2's effect, which Hadi kept. The gap after it is shortened to 0.87 s (P6).
+- **♪:** a hard cut to silence at 82.8, keeping r2's effect, which Hadi kept. The gap after it is shortened to 0.87 s (P6).
 
-**2.10 L17 "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.", 81.99–89.25**
-- **C:** a fast descent (reverse zoom, 81.9–83.1) to the city's old industrial waterfront (U2-industrial). At "era" (L17+4.57), a pan across the river (single axis, 1.0 s) to U2-towers.
+**2.10 L17 "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.", 84.62–91.88**
+- **C:** a fast descent (reverse zoom, 84.5–85.7) to the city's old industrial waterfront (U2-industrial). At "era" (L17+4.57), a pan across the river (single axis, 1.0 s) to U2-towers.
 - **M, physical side:** at "physical" (L17+2.18), four distinct machines come to life in sequence, each at least 150 u tall as it's lit (I9):
   - a steam engine (piston moves)
   - a power loom (shuttle runs)
@@ -286,12 +288,12 @@ Each beat records:
 - **T:** "physical power" and later "cognitive power", each T1 36 u, centred top.
 - **W:** distinct, real images replace the repeated icons (P17, I4).
 
-**2.11 Transition, 89.25–91.75**
+**2.11 Transition, 91.88–94.38**
 - **C:** the camera finds one tall, warmly lit window in an old stone building (U2-library-window) and pushes through it.
 
-### Unit 3 · Origin (91.75–127.46)
+### Unit 3 · Origin (94.38–130.09)
 
-**3.1 L18 "What set this in motion? The trail leads back to a paper from 2017: Attention Is All You Need.", 91.75–98.45**
+**3.1 L18 "What set this in motion? The trail leads back to a paper from 2017: Attention Is All You Need.", 94.38–101.08**
 - **A:** U3-reading-room, U3-desk, U3-lamp (with a light-cone layer), U3-paper-folded, U3-paper-half, U3-paper-open.
 - **M:**
   - The reading room establishes: shelves recede, and the desk sits under the lamp.
@@ -300,7 +302,7 @@ Each beat records:
 - **C:** a dolly in with the hero, zoom 1.0 → 2.2 over 2.0 s, ending on the desk.
 - **T:** at "Attention" (L18+5.12), "Attention Is All You Need" at T3 46 u (Crimson Text Bold) and "Vaswani et al. · 2017" at T2 26 u, as layers on the paper. The paper fills 55% of frame width (I2).
 
-**3.2 L19 "…understand and translate language had long been a holy grail.", 99.26–105.63**
+**3.2 L19 "…understand and translate language had long been a holy grail.", 101.89–108.26**
 - **A:** U3-dictionary-closed, U3-dictionary-open.
 - **M:**
   - The paper slides to the upper left of the desk.
@@ -309,14 +311,14 @@ Each beat records:
   - At "holy grail" (L19+5.89), lamp light glints on the open book.
 - **T:** the tiles at T1 36 u.
 
-**3.3 L20 "Predicting the next word offered a way into the patterns of language.", 106.56–109.85**
+**3.3 L20 "Predicting the next word offered a way into the patterns of language.", 109.19–112.48**
 - **A:** U3-tile (blank wooden tiles) and U3-tile-glow.
 - **M:**
   - Tiles slide in to form "She took the bread out of the" plus a glowing blank tile, about 820 u wide, at y ≈ 400.
   - At "next" (L20+0.89), candidates rise above the blank: oven 62%, bag 17%, fridge 12%, box 9%, each with a bar.
 - **T:** tile words at T1 33 u; candidates at T1 33 u; percentages at T2 26 u. Nothing overlaps (I3).
 
-**3.4 L21 "So, a team at Google built a new architecture around attention.", 110.47–114.36**
+**3.4 L21 "So, a team at Google built a new architecture around attention.", 113.10–116.99**
 - **A:** U3-stamp, U3-blocks.
 - **M:**
   - The camera pans back to the paper.
@@ -324,23 +326,23 @@ Each beat records:
   - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", T2 26 u.
   - At "attention" (L21+3.62), the top block glows.
 
-**3.5 L22 "It could weigh which earlier words mattered…", 115.15–119.62**
+**3.5 L22 "It could weigh which earlier words mattered…", 117.78–122.25**
 - **M:**
   - The camera pans to the tiles.
   - From the blank tile, red threads arc **above** the tiles to earlier words, never crossing text (I3). Thickness follows weight: "bread" 8 u, "took" 5 u, the others 3 u (L2).
   - At "mattered" (L22+1.6), the weighted tiles lift 8 u, catching lamp light, and their shadows grow (secondary).
   - At "next" (L22+4.32), the blank flips to "oven".
 
-**3.6 L23 "The Transformer was born: a model of language built from vast collections of text.", 120.52–124.86**
+**3.6 L23 "The Transformer was born: a model of language built from vast collections of text.", 123.15–127.49**
 - **A:** U3-room-mezzanine and U3-room-ceiling: pull-out plates in the same light and perspective.
 - **M:** at "Transformer" (L23+0.48), the title "the Transformer" appears at T3 52 u in the upper third.
 - **C:** the camera pulls up and out from the desk through the room plates. At "vast" (L23+3.44), shelves fill the frame.
 - **M (P18):** at "collections", 520 text-birds (U1-starling-sheet, tinted cream so they read on the amber floor) lift off the two shelf rings around the desk, 95–150 u from it, and wheel around the desk as one flock (topological 7 neighbours). They stay under the title (I3) and above the lamp dim, so the text is still lit as the room darkens.
-- **Ending:** the lamp dims over 125.5–126.5. The hero remains the last light, then rises to the reading-room window. Dawn light floods the frame over 126.6–127.4, the transition into Unit 4.
+- **Ending:** the lamp dims over 128.1–129.1. The hero remains the last light, then rises to the reading-room window. Dawn light floods the frame over 129.2–130.0, the transition into Unit 4.
 
-### Unit 4 · Board (127.46–149.2)
+### Unit 4 · Board (130.09–154.42)
 
-**4.1 L24 "In this series, we will learn how one ability grew into another: how predicting the next word became agentic systems doing jobs.", 127.46–135.98**
+**4.1 L24 "In this series, we will learn how one ability grew into another: how predicting the next word became agentic systems doing jobs.", 130.09–138.61**
 - **A:** U4-classroom, U4-desks-foreground, U4-board (slate with frame and chalk rail), U4-chalk, U4-dust, plus the handwriting font for stroke paths.
 - **C:**
   - The classroom resolves out of the flare. The camera is at the back of the room, with desks in the foreground and sun shafts with dust.
@@ -383,8 +385,8 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
   - Fitting the score to the picture (A9): the score is 150.0 s and the film runs longer, so it's edited by whole bars at measured downbeats, never stretched. Unit 4: the Bm bar (source 130.92–134.46) plays twice, so the order is D · Bm · Bm · G · A · F♯m → D and the final D lands at unit 21.45 s, on the title's first stroke after the eraser, ringing under the title to the end (fade 1.5 s). Splice at unit 7.35 s under L24, 20 ms crossfade ending on the attack: no high-frequency step (−67 dB, as at the score's own bar lines). Fixes Codex s-codex-029 (score silent from board time 22.60 s while the title was still being written).
 - **Effects:** all recorded or generated (A7), placed in speech gaps where possible (A5), and otherwise ≥ 20 dB under the voice (A3):
   - radio click and valve warm-up (inside the tuner render; the delivered tuning-sweep files are not used, S3)
-  - wind whoosh at 41.9
-  - push-through whooshes at 48.9 and 89.3
+  - wind whoosh at 45.1
+  - push-through whooshes at 52.1 and 91.9
   - paper unfold, stamp thud, page turn
   - chalk on slate, eraser swipe
 - **No beds:** there are no continuous noise beds (A6). The Unit 3 room tone is gone (P4).
