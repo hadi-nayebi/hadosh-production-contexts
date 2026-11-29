@@ -24,6 +24,10 @@
    "src": "assets/img/U4-eraser-plate.png",
    "kind": "image"
   },
+  "U4-slate-shade": {
+   "src": "assets/img/U4-slate-shade.png",
+   "kind": "image"
+  },
   "copy": {
    "src": "assets/copy.json",
    "kind": "copy"
@@ -420,6 +424,36 @@
      },
      "z": 0,
      "_why": "I6/I1/P22: the photographed classroom with a real slate, frame and chalk rail; the board plane is the focus plane (d 1)"
+    },
+    {
+     "id": "slate-shade",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      25.08
+     ],
+     "asset": "U4-slate-shade",
+     "at": [
+      268.0,
+      53.0
+     ],
+     "size": [
+      482.0,
+      218.0
+     ],
+     "depth": {
+      "d": 1
+     },
+     "z": 1,
+     "edgeFade": {
+      "left": 0.03,
+      "right": 0.03,
+      "top": 0.06,
+      "bottom": 0.02
+     },
+     "_rule": "T6 (R5): chalk across the sun shafts measured 1.8-2.9:1; the window light on the slate keeps 25% of its lift here (plan/build/u4_slate_shade.py), under the chalk",
+     "_why": "gate 3e: the same photograph, the shafts weaker on the writing area only (wall, frame and rail untouched); feathered into the plate"
     },
     {
      "id": "desks-fg",

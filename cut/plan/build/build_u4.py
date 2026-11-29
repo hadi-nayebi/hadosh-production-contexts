@@ -20,7 +20,7 @@ L24s, L24e = speech('L24'); L25s, L25e = speech('L25')
 U4_START, END_FILM = R3(L24s - 0.75), R3(json.loads((CUT / 'plan/timeline.json').read_text())['end'])   # opens 0.75 s before its first line, as Units 2 and 3
 u = Unit('u4-board', U4_START, END_FILM); t = u.t; END = u.duration
 SRC = lambda i: img_src('units/04-board', i)
-ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser', 'U4-eraser-plate']}
+ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser', 'U4-eraser-plate', 'U4-slate-shade']}
 MUSIC_GAIN = -19.5   # Unit 3's base gain
 # A4 (22 dB under speech, measured with tools/audioqa.py on review-u4): at -19.5 the score sat 27.3 dB under L24 and
 # 28.7 under L25, so it plays +4.5 dB (clip gainTrack). Unit 3's desk score ends its tail at the same +4.5, so the join
@@ -28,6 +28,7 @@ MUSIC_GAIN = -19.5   # Unit 3's base gain
 # After the A9 bar repeat (below) the bars under L25 are G, A and F#m instead of A, F#m and D: measured 21.8 under at
 # +6.4, so L25 plays +6.1 (+1.6 over L24).
 MUSIC_RISE = [[0, 4.5], [R3(L24e - U4_START), 4.5], [R3(L25s - U4_START - 0.05), 6.1]]
+from u4_slate_shade import AREA as SHADE_AREA   # the derived slate plate's world box (gate 3e)
 STROKES = json.loads((U / 'assets/strokes.json').read_text())   # tools/strokes.py on Kalam-Regular (E6)
 
 # ---- the board in the classroom plate (world = the plate at 1000 x 562.5 u), measured on a 5 u grid ----
@@ -47,6 +48,10 @@ cam = {'x': [[0, 500], [DOLLY[1], CAM_END[0], 'signature']], 'y': [[0, 281.25], 
 nodes = [
  {'id': 'classroom', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U4-classroom', 'at': [0, 0], 'size': [1000, 562.5], 'depth': {'d': 1}, 'z': 0,
   '_why': 'I6/I1/P22: the photographed classroom with a real slate, frame and chalk rail; the board plane is the focus plane (d 1)'},
+ {'id': 'slate-shade', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U4-slate-shade', 'at': [SHADE_AREA[0], SHADE_AREA[1]],
+  'size': [R3(SHADE_AREA[2] - SHADE_AREA[0]), R3(SHADE_AREA[3] - SHADE_AREA[1])], 'depth': {'d': 1}, 'z': 1, 'edgeFade': {'left': 0.03, 'right': 0.03, 'top': 0.06, 'bottom': 0.02},
+  '_rule': 'T6 (R5): chalk across the sun shafts measured 1.8-2.9:1; the window light on the slate keeps 25% of its lift here (plan/build/u4_slate_shade.py), under the chalk',
+  '_why': 'gate 3e: the same photograph, the shafts weaker on the writing area only (wall, frame and rail untouched); feathered into the plate'},
  {'id': 'desks-fg', 'type': 'image', 'space': 'world', 'time': [0, R3(DOLLY[1] + 0.1)], 'asset': 'U4-desks-foreground', 'at': [0, 330], 'size': [1000, 243.1], 'depth': {'d': 0.6}, 'z': 5,
   '_why': 'I8 foreground plane: a nearer row of desks, d 0.6, so it grows and slides out of the bottom of frame fastest during the dolly (parallax, relative scale)'},
  {'id': 'flare-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [0, 0.6], 'z': 30, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',
