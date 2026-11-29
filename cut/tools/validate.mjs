@@ -56,6 +56,11 @@ for (const ref of video.units) {
   for (const c of u.audio) { fields(c, schema.audioClip, `${W} audio ${c.id}`); if (!schema.audioClip.buses.includes(c.bus)) err(`${W} audio ${c.id}`, `unknown bus ${c.bus}`);
     if (!await exists(path.join(base, c.asset))) err(`${W} audio ${c.id}`, `audio file missing: ${c.asset} (generate with tools/make_audio.py if synthesized)`); }
   for (const d of u.duck || []) fields(d, schema.duck, `${W} duck`);
+  // qa: designed exceptions for tools/qa.py, in unit time (number | cue | [cue, offset]), inside the unit
+  const ut = v => typeof v === 'number' ? v : typeof v === 'string' ? (v in u.cues ? ut(u.cues[v]) : NaN) : Array.isArray(v) && v.length === 2 ? ut(v[0]) + v[1] : NaN;
+  for (const [k, ws] of Object.entries(u.qa || {})) { if (k.startsWith('_')) continue;
+    if (!['allowStill', 'allowPops'].includes(k)) { err(`${W} qa`, `unknown field "${k}"`); continue; }
+    for (const w of ws) { const [a, b] = (w || []).map(ut); if (!(a >= 0 && b > a && b <= u.duration + 1e-6)) err(`${W} qa.${k}`, `bad window ${JSON.stringify(w)} -> [${a}, ${b}] (unit 0-${u.duration})`); } }
   for (const k of ['x', 'y', 'zoom', 'rot', 'focus']) checkTrack(u.camera[k], `${W} camera.${k}`);
   for (const P of u.camera.paths || []) { if (!Array.isArray(P.time) || P.time.length !== 2) err(`${W} camera.paths`, 'time must be [t0, t1]'); if (P.ease && !(P.ease in (video.easings || {})) && !schema.easings.includes(P.ease)) err(`${W} camera.paths`, `unknown easing "${P.ease}"`);
     for (const k of Object.keys(P)) if (!['time', 'rho', 'ease'].includes(k) && !k.startsWith('_')) err(`${W} camera.paths`, `unknown field "${k}"`); }

@@ -8678,5 +8678,20 @@
   "grain": {
    "amount": 0.035
   }
+ },
+ "qa": {
+  "allowStill": [
+   [
+    [
+     "L16",
+     -0.2
+    ],
+    [
+     "L17",
+     -0.1
+    ]
+   ]
+  ],
+  "_note": "PLAN 2.9 designed stillness: the hard cut to silence at 'Think about it' holds until the descent starts just before L17."
  }
 }

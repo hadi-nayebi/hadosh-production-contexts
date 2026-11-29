@@ -177,23 +177,9 @@
   },
   "qa": {
     "holdMax": 1.5,
-    "allowStill": [
-      [
-        29.6,
-        31.4
-      ],
-      [
-        78.3,
-        80.8
-      ]
-    ],
-    "allowPops": [
-      [
-        90.8,
-        128.2
-      ]
-    ],
-    "_note": "allowStill: the two designed stillnesses ('Let me say that again', 'Think about it'). allowPops: Unit 3 stop-motion, where pose changes land on single frames by design."
+    "allowStill": [],
+    "allowPops": [],
+    "_note": "Film-wide thresholds only. Designed exceptions live in each unit's own \"qa\" (unit time, cues), so they follow retiming: u1-sky 'Let me say that again' (PLAN 1.12), u2-work 'Think about it' (2.9). r3 Unit 3's stepped frames are clean cuts, not pops, so it needs no allowPops. The r2 film-time windows here (29.6-31.4, 78.3-80.8, pops 90.8-128.2) were retired 2026-11-29 (hourly run 13:34Z)."
   },
   "standards": {
     "_about": "Thresholds from STANDARDS.md, read by tools/audit.mjs. Text sizes and strokes are effective frame units (1000 x 562.5 frame).",
