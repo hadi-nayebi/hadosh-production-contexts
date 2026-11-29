@@ -157,6 +157,15 @@ for wn in words_nodes:
     k0 += n
     wn['tracks']['opacity'][-2] = [R3(end - 0.45), 1]; wn['tracks']['opacity'][-1] = [R3(end - 0.15), 0, 'exit']   # the word fades as its birds leave it (I3)
     wn.pop('_todo', None)
+# I3 (gate run 1: birds over "bids compared." at 7.4-7.6 s and "before." at 10.4 s): birds from an earlier line milled
+# across the next line while it was readable. Each word's box repels the flock from its entrance until its own release
+# begins (end - 0.45 s); it starts 0.5 s before the word is written, so its space is clear when it appears (birds
+# already there took 0.1-0.2 s to leave when the push started at the onset). So no bird crosses readable text and a word's own birds still lift out of it. The box is the
+# drawn box (middle baseline: y +- size/2) grown by the word's drift (x +5, y -9 over its life) and a 4 u pad.
+REPEL = {'strength': 900, 'margin': 16, 'rects': [], '_rule': 'I3; strength well above attract (170) and noise (20) inside the 16 u margin'}
+for wn in words_nodes:
+    sz = wn['size']; w_ = text_width('display', sz, COPY[wn['copy']]); x_, y_ = wn['at']
+    REPEL['rects'].append({'rect': [R3(x_ - 4), R3(y_ - sz / 2 - 13), R3(w_ + 13), R3(sz + 17)], 'time': [R3(max(0, wn['time'][0] - 0.5)), R3(wn['time'][1] - 0.45)], 'text': wn['id']})
 room_birds = {'id': 'room-birds', 'type': 'swarm', 'space': 'world', 'time': [0, radio_u.duration], 'z': 8, 'seed': 1207, 'step': 1 / 60,
   'populations': [{'id': 'words', 'count': k0, 'colors': ['black'], 'weights': [1], 'size': [6.5, 8.5], 'shape': 'sprite', 'sprite': {**SPRITE, 'tint': 'textWarm', 'tintAmount': 0.85},
                    '_why': 'birds made of the words keep the words\' warm light, so they read against the dark wall and the sky',
@@ -164,7 +173,7 @@ room_birds = {'id': 'room-birds', 'type': 'swarm', 'space': 'world', 'time': [0,
   'sources': sources, 'render': {'headingRate': 7, 'headingMinSpeed': 25},
   'phases': [{'id': 'to-window', 'time': [0, radio_u.duration], 'members': {'population': 'all'},
               'forces': {'flock': {'topo': 7, 'sep': [4, 0.5], 'ali': [0, 2.2], 'coh': [0, 1.4]}, 'noise': {'scale': 0.01, 'strength': 20, 'drift': 0.25},
-                         'attract': {'lissajous': {'center': [700, 190], 'amp': [70, 40], 'period': 4.0, 'phase': 0}, 'strength': 170}, **FLIGHT,
+                         'attract': {'lissajous': {'center': [700, 190], 'amp': [70, 40], 'period': 4.0, 'phase': 0}, 'strength': 170}, 'repel': REPEL, **FLIGHT,
                          '_why': 'the words lift off as birds and circle toward the open window, where the sky flock waits (1.2-1.6)'}}],
   '_why': 'P16: the spoken tokens visibly become the flock'}
 

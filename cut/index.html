@@ -283,13 +283,14 @@ function drawHalo(g, n, lay, rel, t, ctx) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.shadowColor = 'transparent'; g.globalAlpha = ctx.opacity * (h.alpha ?? 1); g.drawImage(haloCv, 0, 0); g.restore();
 }
 const textReleases = new Map(); // node id -> function(charIndexGlobal) -> release time (set by swarm sources)
+const textDissolve = new Map(); // node id -> unit time its own textPixels source starts taking it apart (audit: I3 no longer applies, STANDARDS I3)
 TYPES.text = {
   draw(g, n, t, ctx) {
     const lay = textLayout(n), R = n.reveal || {mode: 'none'}, t0 = T(n._u, R.at ?? n._time[0]);
     if (AUDIT && g === AUDIT_CANVAS) { const m = g.getTransform(), k = g.canvas.width / W, sc = Math.hypot(m.a, m.b) / k; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (const L of lay.lines) for (const [px, py] of [[L.x0, L.y - n.size * .5], [L.x0 + L.w, L.y - n.size * .5], [L.x0, L.y + n.size * .5], [L.x0 + L.w, L.y + n.size * .5]]) {
         const X = (m.a * px + m.c * py + m.e) / k, Y = (m.b * px + m.d * py + m.f) / k; x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y); }
-      AUDIT.texts.push({id: n.id, tier: n.tier || null, role: n.role || null, size: n.size * sc, box: [x0, y0, x1, y1], opacity: ctx.opacity, chars: lay.count, color: n.color}); }
+      AUDIT.texts.push({id: n.id, tier: n.tier || null, role: n.role || null, size: n.size * sc, box: [x0, y0, x1, y1], opacity: ctx.opacity, chars: lay.count, color: n.color, dissolving: textDissolve.has(n.id) && t >= textDissolve.get(n.id)}); }
     g.font = lay.font; g.letterSpacing = n.spacing ? `${n.spacing * n.size}px` : '0px'; g.textBaseline = 'middle'; g.textAlign = 'left';
     const color = col(n.color), rel = textReleases.get(n.id);
     g.globalAlpha = ctx.opacity; g.fillStyle = color;
@@ -675,6 +676,7 @@ TYPES.swarm = {
         for (const tn of nodes) { const smp = glyphSamples(tn, src.sample), Rv = tn.reveal || {}, t0 = T(u, Rv.at ?? tn._time[0]);
           const rel = src.charDelay === 'typed' ? (ci => t0 + ci / Rv.cps + src.hold) : (() => T(u, src.birth[0]));
           textReleases.set(tn.id, src.charDelay === 'typed' ? rel : (() => T(u, src.birth[0]) + .35));
+          textDissolve.set(tn.id, src.charDelay === 'typed' ? rel(0) : T(u, src.birth[0]));
           per.push({tn, smp, rel}); }
         const total = per.reduce((s, q) => s + q.smp.length, 0), count = b - a; let j = a;
         per.forEach((q, qi) => { const share = src.quota === 'evenAcrossNodes' ? Math.round(count / per.length) : Math.round(count * q.smp.length / total);
@@ -786,6 +788,12 @@ TYPES.swarm = {
     if (F.attract) { const A = F.attract; let px, py; if (A.lissajous) { const L = A.lissajous, ph = TAU * t / L.period + (L.phase || 0); px = L.center[0] + L.amp[0] * Math.sin(ph); py = L.center[1] + L.amp[1] * Math.sin(2 * ph); } else [px, py] = A.point || track(A.track, t);
       const dx = px - x, dy = py - y, l = Math.hypot(dx, dy) || 1; ax += A.strength * dx / l * Math.min(1, l / 60); ay += A.strength * dy / l * Math.min(1, l / 60); }
     if (F.contain) { const [rx, ry, rw, rh] = F.contain.rect, s = F.contain.strength; if (x < rx) ax += s; if (x > rx + rw) ax -= s; if (y < ry) ay += s; if (y > ry + rh) ay -= s; }
+    if (F.repel) { const Rp = F.repel, m = Rp.margin || 10; // generic (STANDARDS I3): agents near an active rect are pushed out of it, so a flock flies around readable text instead of through it. repel {strength, margin, rects: [{rect [x, y, w, h], time [t0, t1]}]}
+      for (const r of Rp.rects) { if (r.time && (t < r.time[0] || t >= r.time[1])) continue; const [rx, ry, rw, rh] = r.rect;
+        const dx = Math.max(rx - x, 0, x - rx - rw), dy = Math.max(ry - y, 0, y - ry - rh), d = Math.hypot(dx, dy); if (d >= m) continue; let nx, ny;
+        if (d > 0) { nx = (x < rx ? -dx : x > rx + rw ? dx : 0) / d; ny = (y < ry ? -dy : y > ry + rh ? dy : 0) / d; }
+        else { const l = x - rx, rr = rx + rw - x, tp = y - ry, b = ry + rh - y, mn = Math.min(l, rr, tp, b); nx = mn === l ? -1 : mn === rr ? 1 : 0; ny = mn === l || mn === rr ? 0 : mn === tp ? -1 : 1; }
+        const k = Rp.strength * (1 - d / m); ax += nx * k; ay += ny * k; } }
     if (F.wind) { const Wd = F.wind, fx = track(Wd.front.x, t, 1e9); if (x < fx) { ax += Wd.dir[0] * Wd.strength; ay += Wd.dir[1] * Wd.strength; const [c1, c2] = curl(x * Wd.turbulence.scale, y * Wd.turbulence.scale, t); ax += c1 * Wd.turbulence.strength; ay += c2 * Wd.turbulence.strength; } }
     if (F.impulse && P.impulseSet.has(j) && Math.abs(t - F.impulse.at) < dt / 2) { const I = F.impulse, dx = x - I.from[0], dy = y - I.from[1], l = Math.hypot(dx, dy) || 1, sp = lerp(I.speed[0], I.speed[1], S.rnd[j]);
       // mode "tangent" (skill §6): release along the shape's tangent (perpendicular to the radius from `from`), with `outward` share of radial push

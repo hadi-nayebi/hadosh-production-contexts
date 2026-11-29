@@ -44,6 +44,7 @@ const add = (rule, id, t, msg, val) => { const k = rule + '|' + id; const f = fa
   else if (!f) fails.set(k, {rule, id, msg, t0: t, t1: t, worst: val}); else { fails.set(k + '|' + t, {rule, id, msg, t0: t, t1: t, worst: val}); } };
 const [sx0, sy0, sx1, sy1] = S.titleSafe;
 let samples = 0;
+let dissolveSkips = 0;
 const CONTRAST = args.includes('--contrast'), C = S.contrast, clog = [];
 if (CONTRAST && !C) { console.error('video.json standards has no "contrast" block'); process.exit(1); }
 for (let t = from; t < to; t += step) {
@@ -58,7 +59,8 @@ for (let t = from; t < to; t += step) {
     if (CONTRAST && x.contrastSkip && x.opacity >= C.opacity) clog.push({id: x.id, t: +t.toFixed(2), skip: x.contrastSkip});
     if (CONTRAST && x.contrast != null && x.opacity >= C.opacity) { const min = C.titleTiers.includes(tier) ? C.minTitle : C.min; clog.push({id: x.id, t: +t.toFixed(2), contrast: +x.contrast.toFixed(2), bare: +x.contrastBare.toFixed(2), min});
       if (x.contrast < min - 1e-6) add(C.rule, x.id, t, `contrast ${x.contrast.toFixed(2)}:1 as seen (bare ${x.contrastBare.toFixed(2)}:1), minimum ${min}:1`, x.contrast); }
-    if (x.lineCover > S.lineCoverMax) add('I3', x.id, t, `line-like nodes cover ${(x.lineCover * 100).toFixed(1)}% of the text box`, -x.lineCover);
+    if (x.dissolving && x.lineCover > S.lineCoverMax) dissolveSkips++;   // the word is coming apart into its own particles (STANDARDS I3): not readable text any more
+    else if (x.lineCover > S.lineCoverMax) add('I3', x.id, t, `line-like nodes cover ${(x.lineCover * 100).toFixed(1)}% of the text box`, -x.lineCover);
   }
   for (let i = 0; i < readable.length; i++) for (let j = i + 1; j < readable.length; j++) { const A = readable[i].box, B = readable[j].box;
     const ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
@@ -70,6 +72,7 @@ await browser.close(); server.close();
 const list = [...fails.values()].sort((a, b) => a.t0 - b.t0);
 for (const f of list) console.log(`${f.rule.padEnd(3)} ${f.t0.toFixed(1).padStart(6)}–${f.t1.toFixed(1).padEnd(6)} ${f.id}: ${f.msg}`);
 const byRule = {}; for (const f of list) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
+if (dissolveSkips) console.log(`I3 not applied ${dissolveSkips}× to text already dissolving into its own particles (STANDARDS I3)`);
 console.log(`\n${samples} samples, ${from.toFixed(1)}–${to.toFixed(1)} s every ${step} s. ` + (list.length ? 'FAIL: ' + Object.entries(byRule).map(([r, n]) => `${r} ×${n}`).join(', ') : 'PASS'));
 if (opt('--contrast-log')) await writeFile(opt('--contrast-log'), JSON.stringify(clog));
 if (opt('--json')) await writeFile(opt('--json'), JSON.stringify({samples, from, to, step, failures: list}, null, 1));
