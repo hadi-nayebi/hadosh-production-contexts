@@ -707,6 +707,8 @@ TYPES.swarm = {
           setBirth(j, lerp(T(u, src.birth[0]), T(u, src.birth[1]), r()), rb.from[0] - dy * off - dx * back, rb.from[1] + dx * off - dy * back, 0); const sp = lerp(src.speed[0], src.speed[1], r()); S.bvx[j] = dx * sp; S.bvy[j] = dy * sp; }
       } else if (src.kind === 'field') { const f = src.field, fr = rng(f.seed); for (let j = a; j < b; j++) { let x, y, k = 0; do { x = f.rect[0] + fr() * f.rect[2]; y = f.rect[1] + fr() * f.rect[3]; k++; } while (vnoise(x * f.noiseScale, y * f.noiseScale) < f.threshold && k < 40); setBirth(j, src.at, x, y, 0); }
       } else if (src.kind === 'annulus') { for (let j = a; j < b; j++) { const ang = r() * TAU, rad = lerp(src.radius[0], src.radius[1], Math.sqrt(r())); setBirth(j, lerp(T(u, src.birth[0]), T(u, src.birth[1]), r()), src.center[0] + Math.cos(ang) * rad, src.center[1] + Math.sin(ang) * rad * .82); }
+      } else if (src.kind === 'points') {   // explicit births [x, y, vx, vy] in the swarm's space: a flock handed over from another unit keeps every bird
+        for (let j = a; j < b; j++) { const q = src.points[(j - a) % src.points.length]; setBirth(j, T(u, src.at ?? 0), q[0], q[1], 0); S.bvx[j] = q[2] || 0; S.bvy[j] = q[3] || 0; if (q[4]) S.size[j] = q[4]; }   // [x, y, vx, vy, size?]
       } else throw Error('Unknown source kind ' + src.kind);
     }
     if (S.hero >= 0) { const hs = n.hero.source; if (hs.textNode) { const tn = u.byId[hs.textNode], lay = textLayout(tn), L = lay.lines[lay.lines.length - 1], ci = L.text.length - 1;
@@ -848,7 +850,7 @@ TYPES.swarm = {
     for (let ring = 0; ring <= (fl.searchRings ?? 3); ring++) { // expand rings until K found and the ring is farther than the K-th
       if (ring > 1 && bi[K - 1] >= 0 && bd[K - 1] < ((ring - 1) * G.cs) ** 2) break;
       for (let dr = -ring; dr <= ring; dr++) for (let dc = -ring; dc <= ring; dc++) { if (Math.max(Math.abs(dr), Math.abs(dc)) !== ring) continue; const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= G.rows || cc >= G.cols) continue;
-        for (let k = G.head[rr * G.cols + cc]; k >= 0; k = G.next[k]) { if (k === j) continue; const dx = x - S.x[k], dy = y - S.y[k], d2 = dx * dx + dy * dy;
+        for (let k = G.head[rr * G.cols + cc]; k >= 0; k = G.next[k]) { if (k === j || (fl.mates === 'population' && S.pop[k] !== S.pop[j])) continue; const dx = x - S.x[k], dy = y - S.y[k], d2 = dx * dx + dy * dy;   // mates 'population': a flock aligns with its own birds only
           if (d2 < rs * rs && d2 > 1e-6) { sx += dx / d2; sy += dy / d2; ns++; }
           if (d2 < bd[K - 1]) { let q = K - 1; while (q > 0 && bd[q - 1] > d2) { bd[q] = bd[q - 1]; bi[q] = bi[q - 1]; q--; } bd[q] = d2; bi[q] = k; } } } }
     let alx = 0, aly = 0, cx = 0, cy = 0, m = 0; for (let q = 0; q < K; q++) { const k = bi[q]; if (k < 0) break; alx += S.vx[k]; aly += S.vy[k]; cx += S.x[k]; cy += S.y[k]; m++; }
@@ -881,6 +883,8 @@ TYPES.swarm = {
         for (const e of effectors) { const d = Math.hypot(x - e[0], y - e[1]); if (d < e[2].radius) a *= 1 + (e[2].gain - 1) * (1 - d / e[2].radius); }
         if (gate?.onPass?.flash && S.lastPass[j] > -1e8) { const age = t - S.lastPass[j]; if (age < gate.onPass.flash.life) a *= 1 + (gate.onPass.flash.gain - 1) * (1 - age / gate.onPass.flash.life); }
         const c = colors[S.color[j]];
+        if (AUDIT?.birds && g === AUDIT_CANVAS && !AUDIT_MODE) { const m = g.getTransform(), k = g.canvas.width / W;   // swarm handoffs: birds as drawn, in frame units
+          AUDIT.birds.push({swarm: n.id, pop: p.id, i: j - a0, color: S.color[j], at: [(m.a * x + m.c * y + m.e) / k, (m.b * x + m.d * y + m.f) / k], v: [(m.a * S.vx[j] + m.c * S.vy[j]) / k, (m.b * S.vx[j] + m.d * S.vy[j]) / k], size: sz * Math.hypot(m.a, m.b) / k, alpha: a}); }
         if (p.shape === 'sprite') { // E2: bird agents from a wing-beat strip (frames side by side, body registered, facing +x)
           const Sp = p.sprite, img = u.assets[Sp.asset]._img, nf = Sp.frames, fw = img.width / nf, fh = img.height, hz = lerp(Sp.flapHz[0], Sp.flapHz[1], S.rnd[j]);
           let fi = Math.floor((S.rnd[j] * 7.31 + t * hz) * nf) % nf;
@@ -1116,15 +1120,15 @@ function renderOutput(T_) {
 const auditCv = document.createElement('canvas'), auditG = auditCv.getContext('2d', {willReadFrequently: true});
 function auditAt(T_, opts = {}) {
   auditCv.width = 960; auditCv.height = Math.round(960 * H / W); AUDIT_CANVAS = auditG;
-  AUDIT = {texts: [], strokes: new Map(), heroes: []}; drawFrame(auditG, T_, {post: false});
-  const texts = AUDIT.texts, heroes = AUDIT.heroes, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
+  AUDIT = {texts: [], strokes: new Map(), heroes: [], birds: opts.birds ? [] : null}; drawFrame(auditG, T_, {post: false});
+  const texts = AUDIT.texts, heroes = AUDIT.heroes, birds = AUDIT.birds, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
   AUDIT_MODE = 'lines'; AUDIT = {texts: [], strokes: new Map()}; drawFrame(auditG, T_, {post: false, clear: true}); AUDIT_MODE = null; AUDIT = null; AUDIT_CANVAS = null;
   const k = auditCv.width / W, img = auditG.getImageData(0, 0, auditCv.width, auditCv.height).data;
   for (const tx of texts) { const [x0, y0, x1, y1] = tx.box.map(v => v * k), X0 = Math.max(0, Math.floor(x0)), Y0 = Math.max(0, Math.floor(y0)), X1 = Math.min(auditCv.width, Math.ceil(x1)), Y1 = Math.min(auditCv.height, Math.ceil(y1));
     let hit = 0, all = 0; for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) { all++; if (img[(y * auditCv.width + x) * 4 + 3] > 80) hit++; }
     tx.lineCover = all ? hit / all : 0; }
   if (opts.contrast) contrastPass(T_, texts, opts);
-  return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes};
+  return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes, ...(birds ? {birds} : {})};
 }
 // T6 contrast (STANDARDS R5), at the output resolution, no motion blur. The frame is drawn with and without its text, each
 // with and without post (grade, vignette, grain). Glyph pixels are those the text moved towards its own colour (before

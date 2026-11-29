@@ -10,7 +10,7 @@ show the same sky.
 Flock (E2) beats are marked TODO(E2): until the bird agents exist, words fade instead of becoming
 birds, and the number isn't formed.
 """
-import sys
+import sys, json
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
 from lib import *
 
@@ -305,6 +305,15 @@ COPY_SKY['number'] = '3.2 quadrillion'
 # while its halo was still fading up with it. A tight outline (spread, as Unit 3's labels) carries it through the entrance.
 for n in labels:
     if n['id'] == 'l-tokens': n['halo'] = {**n['halo'], 'spread': 0.04, '_rule': n['halo'].get('_rule', '') + '; spread 0.04 em for the entrance over the flock (T6, R5)'}
+# The radio's word-birds cross the 12.15 s handoff (fresh-agent gate 18:45Z: 452 warm birds vanished in one frame and the sky
+# opened empty). Their drawn state on the last radio frame (plan/handoff/u1-room-birds.json, frame units; sky world = frame
+# units at the handoff, as HAND_HERO) is advanced one frame and becomes population W: same birds, same tint, same drawn size.
+# They are near the camera (23-30 u against the sky flock's 10-13 u), so they lift over it and leave the top of the frame,
+# each to its nearest exit point, and are retired there (consumeAt), so they never join the later phases.
+_hb = json.load(open(CUT / 'plan/handoff/u1-room-birds.json'))
+_dt = HANDOFF - _hb['t']   # from the last radio frame to sky t = 0
+W_POINTS = [[round(b['at'][0] + b['v'][0] * _dt, 1), round(b['at'][1] + b['v'][1] * _dt, 1), b['v'][0], b['v'][1], b['size']] for b in _hb['birds']]
+NW = len(W_POINTS)
 sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, END], 'z': 6, 'seed': 4417, 'step': 1 / 60,
  'populations': [
    {'id': 'G', 'count': NG, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite', 'sprite': {**SPRITE, 'glide': {'share': 0.3, 'period': 2.4}},
@@ -312,7 +321,9 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
                    {'share': 0.25, 'size': 0.65, 'alpha': 0.62, 'parallax': 0.85, '_why': 'far birds smaller and fainter (I8)'}]},
    {'id': 'H', 'count': NH, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite',
     'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 1.0}, '_why': 'people\'s writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10). I12: heroAmber at 0.55 landed on the sky\'s own luminance (measured 1.2-1.5:1, gate run 1 "faint"); a light sunlit amber clears 3:1 and stays apart from the dark flock',
-    'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
+    'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]},
+   {'id': 'W', 'count': NW, 'colors': ['black'], 'weights': [1], 'size': [6.5, 8.5], 'shape': 'sprite', 'sprite': {**SPRITE, 'glide': {'share': 0.25, 'period': 2.4}, 'tint': 'textWarm', 'tintAmount': 0.85},
+    'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}], '_why': 'the radio\'s word-birds, continued across the 12.15 s handoff (same tint and alpha as radio.json; per-bird drawn size from the handoff file)'}],
  'hero': {'population': 'G', 'index': 0, **hero_swarm(),
           'source': {'fall': {'time': [0, 0.7], 'from': HAND_HERO, 'via': HAND_VIA, 'to': [560, 300], 'ease': 'outQuint'}}, '_why': 'continues from the room hero; becomes the decimal point (1.7)'},
  'sources': [
@@ -320,12 +331,16 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
     'ribbons': [{'from': [620, 600], 'dir': [-0.15, -1], 'width': 160}, {'from': [-60, 140], 'dir': [1, 0.1], 'width': 90}, {'from': [1060, 110], 'dir': [-1, 0.15], 'width': 90}],
     '_why': 'birds pour up from where the camera came through the window and stream in from both sides'},
    {'id': 'src-H', 'population': 'H', 'kind': 'edges', 'birth': [t_use, R3(t_use + 1.2)], 'speed': [90, 140],
-    'ribbons': [{'from': [300, 470], 'dir': [0, -1], 'width': 260}], '_why': 'sparks rise from the city\'s lit windows: people\'s writing (1.10)'}],
+    'ribbons': [{'from': [300, 470], 'dir': [0, -1], 'width': 260}], '_why': 'sparks rise from the city\'s lit windows: people\'s writing (1.10)'},
+   {'id': 'src-W', 'population': 'W', 'kind': 'points', 'at': 0, 'points': W_POINTS, '_why': 'every radio word-bird is born where it was drawn on the last radio frame, at its velocity and size'}],
  'render': {'headingRate': 7, 'headingMinSpeed': 25, 'breathe': {'radius': 1.5, 'period': [1.6, 2.6]}},
  'phases': [
-   {'id': 'murmur', 'time': [0, FORM], 'members': G_ALL, 'forces': {'flock': FL, 'noise': {'scale': 0.005, 'strength': 26, 'drift': 0.2},
+   {'id': 'murmur', 'time': [0, FORM], 'members': G_ALL, 'forces': {'flock': {**FL, 'mates': 'population', '_mates': 'the radio word-birds (W) pass overhead in the first second; the murmuration flocks with its own birds only'}, 'noise': {'scale': 0.005, 'strength': 26, 'drift': 0.2},
      'attract': {'lissajous': {'center': [500, 175], 'amp': [230, 55], 'period': 7.5, 'phase': 0}, 'strength': 240},
      'contain': {'rect': [-40, -20, 1080, 400], 'strength': 120}, **FLIGHT}},
+   {'id': 'overhead', 'time': [0, 3.0], 'members': {'population': 'W'},
+    'forces': {'seek': {'targets': {'line': {'from': [-120, -70], 'to': [1120, -70], 'spread': 60}}, 'assign': 'nearest', 'arrive': ARR(30, 6, 380), 'consumeAt': 30}},
+    '_why': 'the near word-birds lift over the camera and leave the top of the frame while the flock pours up from the window (handoff continuity, skill section 5)'},
    {'id': 'form-number', 'time': [FORM, t3], 'members': {'population': 'G', 'range': [1, NG]},
     'forces': {'seek': {'targets': {'text': NUMBER}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.9], 'arrive': ARR(42, 9)},
                'noise': {'scale': 0.02, 'strength': 5, 'drift': 0.3}, '_why': '"3.2 quadrillion" at 130 u, ~820 u wide (1.7, I2)'}},

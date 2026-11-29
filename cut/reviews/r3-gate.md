@@ -96,3 +96,20 @@ Units 1, 3 and 4 alone would score 4 on assets and transitions; Unit 2 holds the
 4. Re-run in a fresh agent on the candidate render.
 3g. ~~I13 certified the field from glowAlpha alone~~ (s-codex-039; fixed 18:34Z run, dc0c032): the field is now measured as drawn (glowAlpha × node opacity), enforced on the settled hero (opacity ≥ 0.95), with fades limited to 1.0 s. Fades measured at 0.05 s: one or two frames each (10.75, 99.00, 125.75–125.80 s). Units 1, 3, 4 hero spans PASS.
 3h. ~~Unit 4 ending A/B pictures differ~~ (s-codex-038; fixed 18:34Z run, 2889159): the B side is derived from unit.json by `build_u4.py` with only the score swapped; A vs B max pixel difference 0 at board 18.04, 23.50, 24.60 s. The A/B is a clean score-only choice for Hadi's ear.
+
+## Fresh-agent pre-check, Units 1, 3, 4 (2026-11-29 18:45Z; a reviewer that did not build the film)
+
+Step 2 (look at the film) and Step 4 (craft) only; Unit 2 skipped (claimed); audio not reviewed. Timecodes are rendered film time while Unit 2 is still the r2 length (Units 3 and 4 run 2.62 s later than `plan/timeline.json`). Evidence frames were made in the run's scratch space (not kept); the two verified ones are reproduced in `r3-gate-evidence/` when fixed. Verdict: **don't deliver.** Craft: direction 2, motion craft 2, visual assets and depth 2, legibility 3, transitions 1 (all but legibility block, Step 4).
+
+| # | Finding (fresh agent) | Status |
+|---|---|---|
+| 4a | Radio → sky seam 12.15 s: the ~450 warm word-birds vanish in one frame; the sky opens empty until about 13 s (unconnected cut) | **verified** (bird capture: 452 drawn at 12.133 s, 0 at 12.15 s). **Fixed** 18:34Z run: the sky unit continues every word-bird from its drawn state (population W, compiler `points` source, `plan/handoff/u1-room-birds.json`); they lift out over the top by 15 s while the flock pours up from the window |
+| 4b | Unit 3 pull-out 126.0–131.9 s: plate swaps through three different libraries (desk on a rug, mezzanine, rotunda), double exposure at 128.0 s; none matches the establishing room at 96.25 s | **verified** in frames (126.15–128.5 s). Open: needs one continuous place (one plate set built in depth, or a requested matching plate series) |
+| 4c | Unit 1 sky 12.2–46.85 s: one locked frame for 34.6 s, no parallax, labels fade in line by line; 21–24 s "2024" over 2–3 specks | reported, to verify |
+| 4d | Dark band along the top edge for one frame at 12.15 s | seen in the 12.133 s frame (thin dark strip at the top edge); open |
+| 4e | Unit 4 134.5–152 s: camera locked about 20 s while the board writes itself without a hand (reads as a bullet slide); 153.0 s eraser hangs off the board and half-erases ("predict the" survives); title over the ghost of the stick figure | reported, to verify |
+| 4f | Unit 3 desk 99.6–120.5 s: props fade in as ghosts at 99.67; top half empty desk at 114.5/116.0; percentages and "attention / feed-forward / × N" need a squint at phone width; paper title over the image's own headline bars at 102.5; labels half-faded at 112.5 | reported, to verify |
+| 4g | Unit 1 exit 45.6–46.85 s: the flock flattens into a horizontal bar; the planned dive, night and window match are not there | partly seen (46.0 s still: a horizontal band over the skyline); to compare with PLAN 1.14 |
+| 4h | T2 lines at phone width: "Epoch AI estimate" (28–37 s), "Google alone · by Google's own count" (19–20.5 s) | reported, to verify (they pass T2 by measurement; the reviewer squinted at 390 px) |
+| 4i | Agent words 2.6–10.3 s each on their own baseline; a line crosses the window jamb. Teacup cut at the right frame edge 99.8–126 s | reported, to verify |
+
