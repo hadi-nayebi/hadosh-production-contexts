@@ -117,7 +117,7 @@ Each beat records:
 - **A:** U1-room, U1-window-frame (foreground), U1-radio, U1-radio-dial-glow, U1-radio-needle, U1-sky-dusk (soft, through the glass).
 - **M:** fade from black over 0–0.4 s (entrance easing). The dial lamp warms from 0.30 to 0.60, with a 2-frame flicker. Dust motes drift in the window light (ambient).
 - **C:** still, framed on the radio.
-- **♪:** a switch click at 0.25. A static burst from 0.30 to 0.60. Both are recorded effects, not synthesized (A7).
+- **♪:** the radio is one continuous source (A8, S4), locked in `plan/locked/u1-radio.json` (Hadi approved r3b, S5): `tools/synth_audio.py`'s tuner model shares the needle's dial track. A switch click and a valve warm-up, then static between stations. Nothing in 1.0–1.6 is a separate clip butted against another.
 - **W:** we're scanning the air. These are voices of agents at work.
 
 **1.1 A1 "Forty-page contract read.", 0.60–2.26**
@@ -125,31 +125,31 @@ Each beat records:
   - The needle glides to station 1 over 0.30–0.58, ending in a lock click.
   - Each word appears at its measured onset, rising from the speaker grille: rise 24 u and fade over 0.4 s, then a slow drift toward the window at 18 u/s with turbulence.
 - **T:** the spoken words, T1 36 u, InterDisplay SemiBold, warm white `#F4EFE6` with an amber edge glow. They sit at most 24 characters per line, above and beside the radio, and never cross the grille (I3). Contrast is measured against the wall (T6).
-- **♪:** A1 band-passed 300–3400 Hz at the voice anchor level. The A1 take is re-requested with "read" respelled "red" (P7).
+- **♪:** A1 rises out of the static as the dial reaches station 1, band-passed 300–3400 Hz, at −11.4 dB re the narrator (A8, S1, S2: Hadi asked for the radio "at least 50–60% down"). The A1 take says "red" (P7), approved by Hadi.
 
 **1.2 Channel change, 2.26–2.81**
 - **M:**
   - The needle slides to station 2.
   - A1's floating words break apart: each glyph becomes 3–6 birds (text-pixel source, then bird agents) that flap toward the window. The words become the flock, the start of P16.
-- **♪:** a 0.35 s tuning sweep (a heterodyne whistle gliding over filtered noise), then 0.20 s of complete silence.
+- **♪:** A1 sinks back, muffled, as the dial leaves; a heterodyne whistle glides only while the dial moves, over static (A8, S4). No delivered "sweep" files: they measured as pure tones and were heard as a horn (A7, S3).
 
 **1.3 A2 "Translating the shelter notice into Spanish.", 2.81–5.14**
 - **M / T:** as in 1.1, in two lines at 36 u. This line returns in 2.6.
 
 **1.4 A3 "Both bids compared.", 5.69–6.75 (change at 5.14–5.69)**
 - **C:** the pull-back begins. Zoom goes 1.00 → 0.80 over 5.2–8.6 (signature easing). The window and the city come into view. The radio, in the foreground, moves out fastest.
-- **♪:** the voices recede (P2, inverse-square law). A3 is −2 dB with a 3.6 kHz low-pass.
+- **♪:** the voices recede with the pull-back (P2, S2, inverse-square law): A2 −11.3, A3 −12.9 dB re the narrator, high frequencies rolling off.
 
 **1.5 A4 "I read what comes before.", 7.30–8.61 (change at 6.75–7.30)**
 - **M:** about 600 birds made from the four lines swirl in the room toward the window.
-- **♪:** A4 is −5 dB with a 3.0 kHz low-pass, for roughly 1.8× the distance.
+- **♪:** A4 at −18.1 dB re the narrator, further low-passed, for the greater distance (P2, S2).
 
 **1.6 Final change, 8.61–9.76**
 - **M:**
   - The needle sweeps the full dial over 8.65–9.30, and the dial lamp dims over 9.2–9.6.
   - The hero ember leaves the dial and joins the birds.
 - **C:** a push-through. The camera dollies to the window (zoom 0.80 → 1.6 over 8.7–9.9). The window frame passes out of shot at the edges (foreground depth 1.6). Outside is the dusk sky, where about 3,000 birds are already flocking (topological model, 7 neighbours, denser at the edge). The room's birds pour into them.
-- **♪:** the most obvious change in the film: a 0.75 s sweep, then 0.40 s of complete silence (P1).
+- **♪:** the most obvious change in the film (P1): the dial sweeps further, the set cuts out, then 0.80 s of complete silence before the narrator, clean and full-band. Hadi doubled this pause from 0.40 s (S5); it is locked.
 
 **1.7 L01 "Did you know 3.2 quadrillion tokens are processed every month?", 9.76–13.33**
 - **A:** U1-sky-dusk, U1-skyline-far, U1-skyline-mid, U1-clouds, U1-starling-sheet.
@@ -176,7 +176,7 @@ Each beat records:
 - **T:**
   - "2024" at T1 42 u under the knot (P9, about 3× the r2 size).
   - "2026" at T1 42 u under the full flock.
-  - "×300" at T3 60 u amber, at "times" (L03+3.07).
+  - ">300×" at T3 60 u amber, at "times" (L03+3.07). The narration says "more than 300 times", so the label carries the "more than" (Codex peer review s-codex-024, 026, 027).
   - All inside title-safe, with no birds over the labels (I3).
 - **C:** still (I5).
 
@@ -375,13 +375,13 @@ Each beat records:
 ## 4. Sound plan (explainer-audio-mix)
 
 - **Anchor:** Hadi's narration.
-- **Radio:** the agent voices are radio-processed (300–3400 Hz) and recede on A3 and A4.
+- **Radio (locked, S5):** one continuous tuner (A8, S4), stations −11 to −18 dB re the narrator and receding (S1, S2), no tonal sweep files (S3), 0.80 s silence before L01. Measured values and Hadi's approval are in `plan/locked/u1-radio.json`; nothing here changes without his request.
 - **Music:** one instrumental of about 150 s, requested from Codex, with section cues: L01 swell, Unit 2 pulse, silence at "Think about it", warm Unit 3, light Unit 4.
   - Under speech it sits at −22 dB relative to the voice (A4).
   - Ducking: 9 dB, 50 ms attack, 400 ms release.
   - In gaps of 2 s or more it rises to −10 dB relative to the voice.
 - **Effects:** all recorded or generated (A7), placed in speech gaps where possible (A5), and otherwise ≥ 20 dB under the voice (A3):
-  - radio click, static burst, three tuning sweeps and the final sweep
+  - radio click and valve warm-up (inside the tuner render; the delivered tuning-sweep files are not used, S3)
   - wind whoosh at 41.9
   - push-through whooshes at 48.9 and 89.3
   - paper unfold, stamp thud, page turn
@@ -436,3 +436,8 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 | P20 No scenes | §1 Scenes |
 | P21 Symbol size | I9; 2.7 (loads ≥ 112 u), 2.10 (machines and windows ≥ 150 u), 1.0 (radio at 62% of height), 3.x (desk objects fill the frame) |
 | P22 Board colour | 4.1: the photographed board plate U4-board; no fill colour anywhere |
+| S1 Opening effects too loud, come and go | 1.0–1.6 and §4: the radio is one tuner render; gap effects ≥ 10 dB under the narration (A5) |
+| S2 Radio must fall 50–60% and recede | 1.1–1.5: −11.4, −11.3, −12.9, −18.1 dB re the narrator, measured in the mix (A8) |
+| S3 Horn-like "sweeps" | 1.2 and §4: the tonal sweep files are dropped; intake measures every effect's content (A7) |
+| S4 A list of clips, not a radio | 1.0–1.6: one continuous tuner sharing the needle's dial track (A8, `tools/synth_audio.py`) |
+| S5 Approved; double the pause, then seal | 1.6: 0.80 s; locked in `plan/locked/u1-radio.json`, guarded in the builder and renderer |

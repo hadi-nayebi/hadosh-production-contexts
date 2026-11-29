@@ -37,3 +37,13 @@ The verbatim review is `r2-hadi-verbatim.md`; each point below traces to a sente
 20. **No scenes.** Every unit plays on a plain background with assets floating on it. Every unit must happen inside a deliberately chosen place, such as a classroom for the board or a library for Unit 3. Without a scene it's a slideshow. (I6)
 21. **Symbols too small, not only too thin.** Hadi: "The individual symbols are too thin and small for the video, which so much real estate we have on the frame." Every symbol or object that carries meaning on its own must be large enough to recognise on a phone. (I9)
 22. **The blackboard's colour was a random choice.** It must be a real board, photographed, with a real slate surface, frame and rail, not a chosen fill colour. (I1, L4)
+
+## Hadi's r3 sound review of the Unit 1 opening (2026-11-28 21:38 and 21:54 ET)
+
+Traced to the last two sections of `r2-hadi-verbatim.md`. Resolved in PLAN 1.0–1.6, §4 and §6.
+
+23. **S1 Effects too loud, coming and going** at the opening. Gap effects stay ≥ 10 dB under the narration. (A5)
+24. **S2 Radio voices 50–60% down and receding** (repeats P2). The robots were louder than the narrator. (A8)
+25. **S3 Horn-like sound effects.** The delivered tuning sweeps are pure tones; dropped, and every effect's content is measured at intake. (A7)
+26. **S4 A list of clips, not a radio.** The radio is one continuous tuner whose stations rise from and sink into static with the dial. (A8)
+27. **S5 Approved (r3b).** Double the pause before the narrator (0.40 → 0.80 s), then seal it. Locked in `plan/locked/u1-radio.json`.
