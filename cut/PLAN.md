@@ -413,7 +413,7 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 
 | Point | Resolved in |
 |---|---|
-| P1 Channel change | 1.0–1.6 and the timeline (sweeps plus silence; final 1.15 s) |
+| P1 Channel change | 1.0–1.6 and the timeline: the tuner's static and heterodyne glides between stations (the tonal sweep files are retired, S3), then the set cuts out and 0.80 s of silence before the narrator (S5, locked) |
 | P2 Voices recede | 1.4–1.5 |
 | P3 Effects compete | §4 (A3–A5, measured) |
 | P4 Noise bed | §4 (removed) |
