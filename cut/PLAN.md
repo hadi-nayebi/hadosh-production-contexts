@@ -366,7 +366,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
 
 **4.3 End (after L25, 149.7–154.0)**
 - **M:** the eraser sweeps the upper left of the board (0.6 s), leaving ghost smears where it passed (skill §7), and the chalk title "3.2 Quadrillion Tokens" is written there at T3 60 u (12 cps: 1.8 s), with the hero landing as its decimal point. Hold 1.5 s, then fade 0.3 s.
-- **Timing:** this needs 5.2 s after L25 ends; `plan/gaps.json` "tail" goes from 3.0 to 5.2 s (film end 151.82 → 154.02) when 4.3 is built. The score's last section must cover it (mix item).
+- **Timing:** measured in the build: the title is finished 4.4 s after L25 ends, so `plan/gaps.json` "tail" is 5.6 s (was 3.0; film end 151.82 → 154.42), leaving the 1.5 s hold and the 0.3 s fade. The score's last section must cover it (mix item).
 - **♪:** an eraser swipe in the gap. The music resolves.
 
 ---

@@ -1,6 +1,6 @@
 {
- "_about": "Designed silence before each clip's first voiced frame (seconds). Reasons: PLAN.md \u00a72. tools/timeline.py turns these and plan/beats.json into plan/timeline.json.",
- "tail": 3.0,
+ "_about": "Designed silence before each clip's first voiced frame (seconds). Reasons: PLAN.md §2. tools/timeline.py turns these and plan/beats.json into plan/timeline.json.",
+ "tail": 5.6,
  "order": [
   "A1",
   "A2",
@@ -94,5 +94,6 @@
   "L24": "4-board",
   "L25": "4-board"
  },
- "_why_radio": "A1 1.40 s: the set is switched on and warms up while the dial tunes in (P1). A2-A4 0.85 s: one continuous channel change, the outgoing voice sinking into static, whistles gliding, the next station rising out of the noise (tools/synth_audio.py tuner). L01 1.70 s: 0.75 s sweep to the end of the dial + the set cutting out (0.15 s) + 0.80 s of silence, then the narrator, clean (P1). Approved and locked by Hadi 2026-11-28 21:54 ET: plan/locked/u1-radio.json."
+ "_why_radio": "A1 1.40 s: the set is switched on and warms up while the dial tunes in (P1). A2-A4 0.85 s: one continuous channel change, the outgoing voice sinking into static, whistles gliding, the next station rising out of the noise (tools/synth_audio.py tuner). L01 1.70 s: 0.75 s sweep to the end of the dial + the set cutting out (0.15 s) + 0.80 s of silence, then the narrator, clean (P1). Approved and locked by Hadi 2026-11-28 21:54 ET: plan/locked/u1-radio.json.",
+ "_tail_why": "tail 5.6 s after L25: PLAN 4.3 needs the eraser (0.6 s), the handwritten chalk title (1.8 s), a 1.5 s hold and a 0.3 s fade after \"live through it\" is finished"
 }

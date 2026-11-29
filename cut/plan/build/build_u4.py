@@ -100,7 +100,47 @@ hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time':
         'at': [LX0, LY], 'radius': R3(4 / ZB), 'fill': 'heroAmber', 'halo': {'radius': R3(10 / ZB), 'color': 'heroAmber'},
         'tracks': {'x': [[R3(t_2017), 0], [R3(t_today), R3(LX1 - LX0), 'signature']], 'opacity': [[R3(t_2017), 0], [R3(t_2017 + 0.15), 1], [R3(t_today + 0.3), 1], [R3(t_today + 0.6), 0, 'exit']]},
         '_why': 'PLAN §1 character: the hero runs the line from 2017 to today as the words are said (PLAN 4.2)'}
-nodes += chalk + [hero]
+
+# ---- 4.3: the eraser clears the upper left, and the chalk title is written there (PLAN 4.3) ----
+ER = (SLATE[0], SLATE[1], SLATE[2], 150.0)    # erased region: the title, both boxes and the arrow, across the board
+te0 = R3(e_live + 0.1); te1 = R3(te0 + 0.6)
+P1y, P2y = 86, 136                            # two passes: left to right along the title row, back along the boxes row
+def erase_time(n):
+    xs = [p[0] for p in n['points']]; ys = [p[1] for p in n['points']]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+    if not (ER[0] <= cx <= ER[2] and ER[1] <= cy <= ER[3]): return None
+    f = (cx - ER[0]) / (ER[2] - ER[0])
+    return R3(te0 + 0.3 * f) if cy < (P1y + P2y) / 2 else R3(te0 + 0.3 + 0.3 * (1 - f))
+for n in chalk:
+    te = erase_time(n)
+    if te is not None and n['time'][0] < te0:
+        n['tracks'] = {**n.get('tracks', {}), 'opacity': [[te, 1], [R3(te + 0.08), 0.08, 'linear']]}
+        n['_erased'] = 'ghost left at 8% where the eraser passed (skill §7)'
+ERASER_S = 64
+eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [R3(te0 - 0.15), R3(te1 + 0.2)], 'asset': 'U4-eraser', 'at': [ER[0] - ERASER_S / 2, P1y - ERASER_S / 2],
+          'size': [ERASER_S, ERASER_S], 'z': 14, 'depth': {'d': 1},
+          'tracks': {'x': [[te0, 0], [R3(te0 + 0.3), ER[2] - ER[0], 'inout'], [te1, 0, 'inout']], 'y': [[R3(te0 + 0.27), 0], [R3(te0 + 0.33), P2y - P1y, 'inout']],
+                     'opacity': [[R3(te0 - 0.15), 0], [te0, 1], [te1, 1], [R3(te1 + 0.2), 0]]},
+          '_why': 'the photographed eraser makes two passes (a hand wiping a board); 64 u world = 108 u on screen (I9 >= 112 is for meaning-carrying objects; this one acts, the smears carry the idea)'}
+smears = [{'id': f'smear-{k}', 'type': 'path', 'space': 'world', 'time': [ta, END], 'points': pts, 'draw': [[ta, 0], [R3(ta + 0.3), 1, 'inout']],
+           'brush': {'width': 34, 'color': 'chalk', 'roughness': 0.5, 'grain': 0.85, 'substrokes': 5, 'seed': 2100 + k}, 'tracks': {'opacity': [[ta, 0.09]]},
+           'strokeRole': 'texture', 'z': 9, 'depth': {'d': 1}, '_why': 'erased smears stay where the eraser passed (skill §7); texture, not a stroke to read'}
+          for k, (pts, ta) in enumerate([([[ER[0] + 18, P1y], [ER[2] - 18, P1y]], te0), ([[ER[2] - 18, P2y], [ER[0] + 18, P2y]], R3(te0 + 0.3))])]   # inset by half the 34 u brush: the smear stays on the slate (I11)
+# the title: "3", the hero as the decimal point, then "2 Quadrillion Tokens" (T3 60 u on screen)
+TS, TX, TY = W(60), X0, 118
+t3 = R3(te1 + 0.05)
+e_3 = chalk_write('title-3', '3', 60, [TX, TY], t3, 12.0, 'T3', 2300)
+DOT = (R3(TX + STROKES['glyphs']['3']['adv'] * TS + 0.115 * TS), R3(TY - 0.066 * TS))
+t_land = R3(e_3 + 0.35)
+hero_end = {'id': 'hero-title', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [R3(e_3 - 0.1), END], 'z': 12, 'depth': {'d': 1},
+            'at': [LX1, LY], 'radius': R3(4 / ZB), 'fill': 'heroAmber', 'halo': {'radius': R3(10 / ZB), 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 20},
+            'tracks': {'x': [[R3(e_3 - 0.1), 0], [t_land, R3(DOT[0] - LX1), 'signature']], 'y': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.12), -40, 'signature'], [t_land, R3(DOT[1] - LY), 'signature']],
+                       'opacity': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.05), 1]]},
+            '_why': 'PLAN §1 / 4.3: the hero leaves "today" on an arc (skill §4) and lands as the decimal point of the title'}
+e_title = chalk_write('title-b', '2 Quadrillion Tokens', 60, [R3(TX + (STROKES['glyphs']['3']['adv'] + STROKES['glyphs']['.']['adv']) * TS), TY], R3(t_land + 0.05), 12.0, 'T3', 2400)
+fade = {'id': 'fade-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(e_title + 1.5), END], 'z': 40, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
+        'tracks': {'opacity': [[R3(e_title + 1.5), 0], [END, 1, 'in']]}, '_why': 'PLAN 4.3: hold 1.5 s on the title, then fade'}
+assert END - (e_title + 1.5) >= 0.25, ('gaps.json tail too short for the 4.3 hold and fade', END, e_title)
+nodes += chalk + [hero, eraser, hero_end, fade] + smears
 
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
 audio.append(music_clip(u, -19.5))   # Unit 3's measured gain; Unit 4's own A3/A4 check is the mix item (WORKLOG 17)
@@ -111,4 +151,4 @@ unit = {'id': u.id, 'title': 'Unit 4 · the morning classroom and the board (PLA
         'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
         'scenes': [{'id': 'classroom', 'time': [0, END], 'nodes': nodes}]}
 write(U / 'assets/copy.json', {}); write(U / 'unit.json', unit)
-print(f'4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (L25 at {t(L25s)})')
+print(f'4.3 title done {e_title}, end {END}; 4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (L25 at {t(L25s)})')
