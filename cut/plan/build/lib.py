@@ -138,6 +138,34 @@ def music_clip(unit, gain_dB, base='../../', **kw):
          'gain_dB': gain_dB, 'bus': 'music'}
     c.update(kw); return c
 
+MUSIC_KEYS_STEM = 'assets/audio/music-r3-keys.wav'   # the score's keys stem: its attacks mark the downbeats (A9)
+
+def music_downbeat(t_src, window=0.35):
+    """The score's downbeat nearest source time t_src (s): the steepest rise of the keys stem's envelope (2 ms
+    hop, 8 ms smoothing) within +-window. Measured, so a splice lands on the attack, not on a guessed grid (A9)."""
+    import wave, numpy as np
+    with wave.open(str(CUT / MUSIC_KEYS_STEM)) as w:
+        sr = w.getframerate(); a = max(0, int((t_src - window - 0.1) * sr)); w.setpos(a); n = int((2 * window + 0.2) * sr)
+        x = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float64) / 32768
+    hop = int(sr * 0.002); e = np.sqrt(np.convolve(x ** 2, np.ones(4 * hop) / (4 * hop), 'same')[::hop]); de = np.diff(e)
+    lo, hi = int(0.1 * sr / hop), int((2 * window + 0.1) * sr / hop)
+    return R3(a / sr + (lo + int(np.argmax(de[lo:hi]))) * hop / sr)
+
+def music_bar_repeat(unit, gain_dB, bar, gainTrack=None, xfade=0.02, tailFade=1.5, base='../../'):
+    """The unit's score span with one whole bar played twice (A9), so everything after the repeat lands one bar
+    later. bar = (d0, d1), measured source downbeats. Two clips: the first ends on the downbeat d1, the second
+    re-enters at d0, crossfaded over `xfade` s ending on the attack (inside premasking). gainTrack keys are in
+    unit-clip seconds and are re-based for the second clip. The tail fades over `tailFade` s where the unit ends
+    before the score's own decay does."""
+    d0, d1 = bar; start = max(unit.start, MUSIC_SHIFT); src0 = R3(start - MUSIC_SHIFT); at0 = unit.t(start)
+    at_splice = R3(at0 + (d1 - src0))                                 # where d1 falls in unit time
+    a = {'id': 'music', 'asset': base + MUSIC_ASSET, 'at': at0, 'from': src0, 'to': d1, 'fadeOut': xfade, 'gain_dB': gain_dB, 'bus': 'music', '_rule': 'A9 (splice), A4 (level)'}
+    b = {'id': 'music-2', 'asset': base + MUSIC_ASSET, 'at': R3(at_splice - xfade), 'from': R3(d0 - xfade),
+         'to': R3(unit.end - MUSIC_SHIFT - (d1 - d0)), 'fadeIn': xfade, 'fadeOut': tailFade, 'gain_dB': gain_dB, 'bus': 'music', '_rule': 'A9 (splice, tail), A4 (level)'}
+    if gainTrack:
+        a['gainTrack'] = gainTrack; b['gainTrack'] = [[R3(q - b['at']), db] for q, db in gainTrack]
+    return [a, b]
+
 def clip_level(cid):
     """Loudest short-term level (dBFS, 400 ms) of a narration clip as played: its own file, or its span of the master
     (the same measure as wav_level, so effect gains set against it compare like with like)."""

@@ -25,7 +25,9 @@ MUSIC_GAIN = -19.5   # Unit 3's base gain
 # A4 (22 dB under speech, measured with tools/audioqa.py on review-u4): at -19.5 the score sat 27.3 dB under L24 and
 # 28.7 under L25, so it plays +4.5 dB (clip gainTrack). Unit 3's desk score ends its tail at the same +4.5, so the join
 # doesn't step. Measured at a flat +4.5: 22.8 under L24, 24.4 under L25, so L25 gets +1.9 more, ramped in the gap before it.
-MUSIC_RISE = [[0, 4.5], [R3(L24e - U4_START), 4.5], [R3(L25s - U4_START - 0.05), 6.4]]
+# After the A9 bar repeat (below) the bars under L25 are G, A and F#m instead of A, F#m and D: measured 21.8 under at
+# +6.4, so L25 plays +6.1 (+1.6 over L24).
+MUSIC_RISE = [[0, 4.5], [R3(L24e - U4_START), 4.5], [R3(L25s - U4_START - 0.05), 6.1]]
 STROKES = json.loads((U / 'assets/strokes.json').read_text())   # tools/strokes.py on Kalam-Regular (E6)
 
 # ---- the board in the classroom plate (world = the plate at 1000 x 562.5 u), measured on a 5 u grid ----
@@ -248,7 +250,16 @@ dust = {'id': 'dust', 'type': 'swarm', 'space': 'frame', 'time': [0, END], 'z': 
 nodes.append(dust)
 
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
-audio.append(music_clip(u, MUSIC_GAIN, gainTrack=MUSIC_RISE))
+# The score is 150.0 s (resolve decays to 149.69) but this unit needs source time to 152.17 (Codex s-codex-029: silent
+# from board time 22.60 while the title is still being written). A9: one whole bar is played twice instead. The bars
+# here (measured, keys attacks; one pad chord per bar): D 127.40, Bm 130.92, G 134.46, A 138.03, F#m 141.48, D 145.00.
+# The Bm bar is the most self-continuous (pad chroma, end vs own start 0.987; full mix 0.30, the highest of the five),
+# so the order becomes D Bm Bm G A F#m -> D, and the final D lands one bar (3.54 s) later: on the title's first chalk
+# stroke, after the eraser, with its decay under the title to the unit's end.
+MUSIC_BAR = (music_downbeat(130.92), music_downbeat(134.46))
+audio += music_bar_repeat(u, MUSIC_GAIN, MUSIC_BAR, gainTrack=MUSIC_RISE)
+_final_D = R3(music_downbeat(145.0) - MUSIC_SHIFT - U4_START + (MUSIC_BAR[1] - MUSIC_BAR[0]))   # unit time of the cadence
+assert _final_D < END - 3.0, ('A9: the cadence must ring >= 3 s before the end', _final_D, END)
 
 # ---- chalk and eraser sound (PLAN 4.1-4.3 ♪, P5): Codex's recorded chalk-on-slate phrases, taps and eraser ----
 # P5: r2's chalk read as crumpling paper and buried the speech. These files measure as noise (spectral flatness

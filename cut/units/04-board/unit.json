@@ -100,9 +100,11 @@
    "asset": "../../assets/audio/music-r3.wav",
    "at": 0.0,
    "from": 127.09,
-   "to": 152.17,
+   "to": 134.46,
+   "fadeOut": 0.02,
    "gain_dB": -19.5,
    "bus": "music",
+   "_rule": "A9 (splice), A4 (level)",
    "gainTrack": [
     [
      0,
@@ -114,7 +116,33 @@
     ],
     [
      9.91,
-     6.4
+     6.1
+    ]
+   ]
+  },
+  {
+   "id": "music-2",
+   "asset": "../../assets/audio/music-r3.wav",
+   "at": 7.35,
+   "from": 130.9,
+   "to": 148.63,
+   "fadeIn": 0.02,
+   "fadeOut": 1.5,
+   "gain_dB": -19.5,
+   "bus": "music",
+   "_rule": "A9 (splice, tail), A4 (level)",
+   "gainTrack": [
+    [
+     -7.35,
+     4.5
+    ],
+    [
+     1.92,
+     4.5
+    ],
+    [
+     2.56,
+     6.1
     ]
    ]
   },

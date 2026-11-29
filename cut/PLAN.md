@@ -380,6 +380,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
   - Under speech it sits at −22 dB relative to the voice (A4).
   - Ducking: 9 dB, 50 ms attack, 400 ms release.
   - In gaps of 2 s or more it rises to −10 dB relative to the voice.
+  - Fitting the score to the picture (A9): the score is 150.0 s and the film runs longer, so it's edited by whole bars at measured downbeats, never stretched. Unit 4: the Bm bar (source 130.92–134.46) plays twice, so the order is D · Bm · Bm · G · A · F♯m → D and the final D lands at unit 21.45 s, on the title's first stroke after the eraser, ringing under the title to the end (fade 1.5 s). Splice at unit 7.35 s under L24, 20 ms crossfade ending on the attack: no high-frequency step (−67 dB, as at the score's own bar lines). Fixes Codex s-codex-029 (score silent from board time 22.60 s while the title was still being written).
 - **Effects:** all recorded or generated (A7), placed in speech gaps where possible (A5), and otherwise ≥ 20 dB under the voice (A3):
   - radio click and valve warm-up (inside the tuner render; the delivered tuning-sweep files are not used, S3)
   - wind whoosh at 41.9
