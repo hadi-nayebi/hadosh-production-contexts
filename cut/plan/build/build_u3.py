@@ -3,9 +3,9 @@
 
 Split like Unit 1. room.json: the library reading room at night establishes during "What set this in
 motion?", the hero flies in through the arched window at "trail", and the camera pushes in to the desk
-(beat 3.1, first half). desk.json: the desk under the banker's lamp (3.1-3.5), then the pull up and out
-through the mezzanine and ceiling plates at "vast collections of text" (3.6), where the tokens rise from
-the shelves as a flock (P18), and the dawn flare hands over to Unit 4.
+(beat 3.1, first half). desk.json: the desk under the banker's lamp (3.1-3.5), then the pull back out
+into the same reading room (the opening push backwards, gate 4b) at "vast collections of text" (3.6), where
+the tokens rise from its shelves as a flock (P18), and the hero rises to the window as dawn floods in.
 
 Boundaries: each unit opens 0.75 s before its first line (as Unit 1's sky -> Unit 2), so Unit 3 starts at
 L18 - 0.75 and ends at L24 - 0.75. The room->desk handoff is a push-through: the last 0.35 s of room.json
@@ -26,7 +26,7 @@ r, d = room_u.t, desk_u.t
 SRC = lambda i: img_src('units/03-origin', i)
 IDS = ['U3-reading-room', 'U3-desk', 'U3-lamp-cone', 'U3-paper-folded', 'U3-paper-half', 'U3-paper-open', 'U3-dictionary-closed',
        'U3-dictionary-open', 'U3-tile', 'U3-tile-glow', 'U3-stamp', 'U3-ink-mark', 'U3-block-1', 'U3-block-2', 'U3-block-3',
-       'U3-cup', 'U3-pencil', 'U3-room-mezzanine', 'U3-room-ceiling']
+       'U3-cup', 'U3-pencil']
 ASSETS = {i: SRC(i) for i in IDS}
 ASSETS['U1-starling-sheet'] = {'src': '../01-scale/assets/img/U1-starling-sheet.png', 'kind': 'image'}
 SFX = lambda i, at, g: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
@@ -146,10 +146,12 @@ keys = [(0, DESK_CAM0, None), (1.0, CAM_A, 'out'), (R3(t_17), CAM_A, None), (R3(
         (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t21 - 0.35), CAM_B, None), (R3(t21 + 0.5), CAM_D, 'signature'), (R3(t22 - 0.3), CAM_D, None),
         (R3(t22 + 0.5), CAM_E, 'signature'), (R3(t23 + 0.1), CAM_E, None)]
 
-# 3.6 match zoom (gate note 2026-11-29: at film 126.5 s the tiles and paper ghosted, still, over the mezzanine plate as it
-# zoomed out -- an unconnected crossfade, skill §5). The desk camera now pulls back in lockstep with the mezzanine plate:
-# the screen point the desk camera centres on rides the mezzanine's desk point and the desk scales by the same factor, so
-# for the 0.5 s dissolve both layers are one shrinking desk. Same easing as the plate ('signature', video.json easings).
+# 3.6 pull-out (gate 4b, 2026-11-29: the old pull ran through three unrelated libraries -- desk on a rug, mezzanine,
+# rotunda -- with a double exposure at film 128.0 s; none was the room that opened the unit). The pull now returns to
+# the establishing reading room: the opening push run backwards. The desk sits rigidly in the room's world exactly as the
+# opening placed it (CAM_END <-> DESK_CAM0, lamp shades matched, gate 3d), so one room-camera path drives both: the desk
+# camera rides it until the room plate covers the desk, and the plate is drawn in frame space with the same transform.
+# The zoom runs in log space with the signature ease (perceived zoom speed is (dz/dt)/z; gate note 126.5 s).
 def _bez(x1, y1, x2, y2):
     def f(x):
         lo, hi = 0.0, 1.0
@@ -159,22 +161,42 @@ def _bez(x1, y1, x2, y2):
         m = (lo + hi) / 2; return 3 * (1 - m) ** 2 * m * y1 + 3 * (1 - m) * m * m * y2 + m ** 3
     return f
 SIG = _bez(0.4, 0, 0.2, 1)
-MEZ_DESK_, MEZ_S0, MEZ_OFF = (600, 350), 6.0, (-100, -70)        # the mezzanine node's origin, start scale and start offset
-_tm0, _tm1, _cov = R3(t23 + 0.45), R3(t_vast - 0.9), R3(t23 + 0.45 + 0.5)
-# The zoom runs in log space: perceived zoom speed is (ds/dt)/s, so a 6 -> 1 scale eased linearly barely moves for its
-# first half-second (6 -> 5.8 at +0.25 s) and the dissolve over it read as a still crossfade. ln(s) eased by 'signature'
-# keeps one perceived speed curve; sampled at 30 fps with linear segments (the compiler's node tracks are linear in value).
-def mez_at(tt):
-    p = SIG(min(1, max(0, (tt - _tm0) / (_tm1 - _tm0))))
-    s = MEZ_S0 ** (1 - p); q = (MEZ_S0 - s) / (MEZ_S0 - 1)      # q: share of the scale change done, drives the offset
-    return s, (MEZ_OFF[0] * (1 - q), MEZ_OFF[1] * (1 - q))
-MEZ_KEYS = [R3(_tm0 + (_tm1 - _tm0) * i / round((_tm1 - _tm0) * 30)) for i in range(round((_tm1 - _tm0) * 30) + 1)]
-W0 = (CAM_E[0], CAM_E[1])                                        # the desk point at frame centre when the pull starts
-for i, tt in enumerate(k for k in MEZ_KEYS if k <= _cov + 1e-6):
-    s, off = mez_at(tt)
-    P = (MEZ_DESK_[0] + off[0], MEZ_DESK_[1] + off[1])           # the mezzanine's desk point on screen
-    z = CAM_E[2] * s / MEZ_S0                                    # the desk scales by the same factor
-    keys.append((R3(tt), (R3(W0[0] - (P[0] - 500) / z), R3(W0[1] - (P[1] - 281.25) / z), R3(z)), 'linear' if i else None))
+C0 = (500, 281.25)
+def room_from_desk(cd):          # the room camera that shows the room exactly as desk camera cd shows the desk
+    z = cd[2] * CAM_END[2] / DESK_CAM0[2]
+    return (CAM_END[0] - (DESK_CAM0[0] - cd[0]) * DESK_CAM0[2] / CAM_END[2], CAM_END[1] - (DESK_CAM0[1] - cd[1]) * DESK_CAM0[2] / CAM_END[2], z)
+def desk_from_room(rc):          # inverse: the desk camera equivalent to room camera rc
+    zd = DESK_CAM0[2] * rc[2] / CAM_END[2]
+    return (DESK_CAM0[0] - (CAM_END[0] - rc[0]) * CAM_END[2] / DESK_CAM0[2], DESK_CAM0[1] - (CAM_END[1] - rc[1]) * CAM_END[2] / DESK_CAM0[2], zd)
+RS, RW = room_from_desk(CAM_E), (500, 281.25, 1.0)       # pull start (the tiles shot, in room terms) and the establishing frame
+_tp0, _tp1 = R3(t23 + 0.1), R3(t_coll - 0.25)          # the pull lands before the text-birds are born on the shelves (3.6)
+import math as _m
+def room_cam_at(tt):
+    p = SIG(min(1, max(0, (tt - _tp0) / (_tp1 - _tp0))))
+    z = RS[2] ** (1 - p) * RW[2] ** p
+    if z >= CAM_END[2]:          # leg 1: the tiles shot to the opening's matched framing (desk camera CAM_E -> DESK_CAM0)
+        q = (RS[2] - z) / (RS[2] - CAM_END[2]); return (RS[0] + (CAM_END[0] - RS[0]) * q, RS[1] + (CAM_END[1] - RS[1]) * q, z)
+    # leg 2: out to the establishing frame. The centre eases in (q^2): the desk plate is still dissolving out just past the
+    # match, and a linear centre slid it 4x faster in desk units, so its edges entered the frame (stills, 126.42 s)
+    q = ((CAM_END[2] - z) / (CAM_END[2] - RW[2])) ** 2
+    return (CAM_END[0] + (RW[0] - CAM_END[0]) * q, CAM_END[1] + (RW[1] - CAM_END[1]) * q, z)
+def room_screen(pt, tt):         # a room-world point on screen at time tt
+    c = room_cam_at(tt); return ((pt[0] - c[0]) * c[2] + C0[0], (pt[1] - c[1]) * c[2] + C0[1])
+PULL_KEYS = [R3(_tp0 + (_tp1 - _tp0) * i / round((_tp1 - _tp0) * 30)) for i in range(round((_tp1 - _tp0) * 30) + 1)]
+for tt in PULL_KEYS:             # every pulled frame keeps the room plate over the whole frame
+    c = room_cam_at(tt); hw, hh = 500 / c[2], 281.25 / c[2]
+    assert c[0] - hw >= -0.01 and c[0] + hw <= 1000.01 and c[1] - hh >= -0.01 and c[1] + hh <= 562.51, ('room plate leaves the frame (I6)', tt, c)
+# the room plate dissolves in once the pull has passed the opening's matched framing (desk zoom 0.82: the lamp is in shot),
+# and only after the props have left (PROP_OUT, below)
+_t_match = next(tt for tt in PULL_KEYS if room_cam_at(tt)[2] <= CAM_END[2])
+XF0 = R3(max(t23 + 0.4, _t_match - 0.30)); XF1 = R3(XF0 + 0.35)   # t23 + 0.4: the props are out (PROP_OUT)
+for tt in PULL_KEYS:             # the desk plate covers the frame for as long as any of it is drawn (I6: no black edge in the dissolve)
+    if tt > XF1 + 1e-6: break
+    dc = desk_from_room(room_cam_at(tt)); hw, hh = 500 / dc[2], 281.25 / dc[2]
+    assert dc[0] - hw >= DESK_PLATE['at'][0] and dc[0] + hw <= DESK_PLATE['at'][0] + DESK_PLATE['size'][0] and dc[1] - hh >= DESK_PLATE['at'][1] and dc[1] + hh <= DESK_PLATE['at'][1] + DESK_PLATE['size'][1], ('desk plate edge in frame during the pull', tt, dc)
+for i, tt in enumerate(k for k in PULL_KEYS if k <= XF1 + 1e-6):
+    dc = desk_from_room(room_cam_at(tt))
+    keys.append((R3(tt), (R3(dc[0]), R3(dc[1]), R3(dc[2])), 'linear' if i else None))
 desk_cam = {ax: [[k[0], k[1][i]] + ([k[2]] if k[2] else []) for k in keys] for i, ax in enumerate(['x', 'y', 'zoom'])}
 desk_cam['focus'] = [[0, 1]]
 desk_cam['_why'] = 'push eases out on the desk; holds while text is read; single moves to the title (at "Attention", I5), back to the desk (L19), to the paper (L21), to the tiles (L22), then the pull-out begins (3.6)'
@@ -250,7 +272,7 @@ for k, wob in enumerate([[0, -10, 7, -5, 0], [0, 8, -9, 6, 0]]):
 SFX_LIST.append(SFX('sfx-page-turn', R3(t_und - 0.1), fx_under('sfx-page-turn', 'L19')))
 
 # ---- the sentence on tiles (3.3, 3.5) ----
-COVERED = R3(t23 + 0.45 + 0.5)   # the mezzanine plate is fully opaque over the desk from here (3.6)
+COVERED = XF1   # the room plate is fully opaque over the desk from here (3.6)
 SENT = ['She', 'took', 'the', 'bread', 'out', 'of', 'the']
 GAP, ROW_Y = 10, 452
 ws = [max(110 if len(w) > 3 else 0, text_width('display', 34, w) + 40) for w in SENT] + [120]
@@ -348,12 +370,12 @@ for k, (w, (cx, i)) in enumerate(sorted(tiles.items(), key=lambda kv: -abs(kv[1]
                   '_why': f'weight shown as thickness: {width} u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)'})
 
 # ---- hero: lands on the paper, then the blank tile, then rises at the end ----
-hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.2)], 'z': 30, 'depth': {'d': 1}, 'at': list(HERO_DESK),
+hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.1)], 'z': 30, 'depth': {'d': 1}, 'at': list(HERO_DESK),
         **hero_dot(screen=True), 'streak': {'factor': 0.05, 'max': 26},
         'tracks': {'x': [[0, 0], [0.5, 0, 'out'], [R3(t_paper), 0], [R3(t_paper + 0.6), 300, 'signature'], [R3(t20 - 0.2), 300], [R3(t20 + 0.6), BX - HERO_DESK[0], 'signature']],
                    'y': [[0, 0], [R3(t_paper), 0], [R3(t_paper + 0.6), 90, 'signature'], [R3(t20 - 0.2), 90], [R3(t20 + 0.6), ROW_Y - TILE_H / 2 - 10 - HERO_DESK[1], 'signature']],
-                   'opacity': [[0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
-        '_why': 'the hero lands on the paper as it opens, waits at the desk edge, then becomes the light over the blank next word (PLAN §1 character)'}
+                   'opacity': [[0, 1]]},
+        '_why': 'hero-back continues it from the pull start (3.6); the hero lands on the paper as it opens, waits at the desk edge, then becomes the light over the blank next word (PLAN §1 character)'}
 nodes.append(hero)
 
 # The paper settles onto the desk just after the room -> desk cut (gate 3d): a 10 u drop and fade over 0.35 s ('enter',
@@ -375,10 +397,11 @@ for n in nodes:
 # the pull's start fades out from 0.1 s before the mezzanine appears to 0.2 s after (9 frames, inside the skill's 8-12 frame
 # exit), on a fast-start curve ('enter': a fade must lose most of its opacity before the room desk is visible under it;
 # an ease-in held the tiles at 30% over the chair at film 126.4 s). The desk plate and lamp cone carry the matched dissolve.
-PROP_OUT = (R3(t23 + 0.35), R3(t23 + 0.65))
+PROP_OUT = (R3(t23 + 0.1), R3(t23 + 0.4))   # with the pull start (gate 4b): out before the room dissolves in
 for n in nodes:
     if n['id'] in ('desk', 'lamp-cone') or n.get('space') == 'frame' or not (n['time'][0] < PROP_OUT[0] < n['time'][1]): continue
     op = n.setdefault('tracks', {}).setdefault('opacity', [[n['time'][0], 1]])
+    if op[-1][1] == 0 and op[-1][0] <= PROP_OUT[1]: continue   # already gone by the end of the prop exit (the attention threads)
     assert op[-1][0] <= PROP_OUT[0], (n['id'], 'opacity keys after the pull start', op[-1])
     op += [[PROP_OUT[0], op[-1][1]], [PROP_OUT[1], 0, 'enter']]
     def _clamp(m):
@@ -386,50 +409,74 @@ for n in nodes:
         for c in m.get('children', []) + m.get('nodes', []): _clamp(c)
     _clamp(n)
 
-# ---- 3.6: pull up and out through the mezzanine and ceiling plates (match zoom on the desk) ----
-MEZ_DESK, CEIL_DESK = (600, 350), (500, 258)   # the desk in each plate, frame units (measured on the plates)
-tm0, tm1, tc0, tc1 = R3(t23 + 0.45), R3(t_vast - 0.9), R3(t_vast - 1.15), R3(t_vast)
+# ---- 3.6: pull back out into the reading room (gate 4b) ----
+def _pulled(fn):                 # tracks for a frame-space group that draws room-world content under the room camera
+    return {'scale': [[k, R3(room_cam_at(k)[2])] + (['linear'] if i else []) for i, k in enumerate(PULL_KEYS)],
+            'x': [[k, R3((C0[0] - room_cam_at(k)[0]) * room_cam_at(k)[2])] + (['linear'] if i else []) for i, k in enumerate(PULL_KEYS)],
+            'y': [[k, R3((C0[1] - room_cam_at(k)[1]) * room_cam_at(k)[2])] + (['linear'] if i else []) for i, k in enumerate(PULL_KEYS)]}
+room_tr = _pulled(None); room_tr['opacity'] = [[XF0, 0], [XF1, 1, 'signature']]
 pull = [
- {'id': 'mezzanine', 'type': 'image', 'space': 'frame', 'time': [tm0, R3(tc0 + 0.6)], 'asset': 'U3-room-mezzanine', 'at': [0, 0], 'size': [1000, 562.5], 'z': 40, 'origin': list(MEZ_DESK),
-  'tracks': {'scale': [[k, R3(mez_at(k)[0])] + (['linear'] if i else []) for i, k in enumerate(MEZ_KEYS)],
-             'x': [[k, R3(mez_at(k)[1][0])] + (['linear'] if i else []) for i, k in enumerate(MEZ_KEYS)],
-             'y': [[k, R3(mez_at(k)[1][1])] + (['linear'] if i else []) for i, k in enumerate(MEZ_KEYS)],
-             'opacity': [[tm0, 0], [R3(tm0 + 0.5), 1, 'signature']]},
-  '_pull': 'log-space zoom sampled from mez_at(); the desk camera rides the same curve until the plate covers it (gate note 126.5 s)',
-  '_why': 'match zoom: the mezzanine plate starts with its desk filling the frame where the desk was, and pulls back until the desk is small (3.6)'},
- {'id': 'ceiling', 'type': 'image', 'space': 'frame', 'time': [tc0, END], 'asset': 'U3-room-ceiling', 'at': [0, 0], 'size': [1000, 562.5], 'z': 41, 'origin': list(CEIL_DESK),
-  'tracks': {'scale': [[tc0, 2.0], [tc1, 1.0, 'signature']], 'x': [[tc0, MEZ_DESK[0] - CEIL_DESK[0]], [tc1, 0, 'signature']], 'y': [[tc0, MEZ_DESK[1] - CEIL_DESK[1]], [tc1, 0, 'signature']],
-             'opacity': [[tc0, 0], [R3(tc0 + 0.5), 1, 'signature']]},
-  '_why': 'second match: from straight above, rings of shelves fill the frame at "vast" (3.6)'},
+ {'id': 'room-back', 'type': 'group', 'space': 'frame', 'time': [XF0, END], 'z': 40, 'origin': list(C0), 'tracks': room_tr,
+  '_why': 'gate 4b: the pull-out returns to the reading room that opened the unit (the opening push, backwards); one room camera drives the plate and the desk camera, so the dissolve shares the lamp and the desk',
+  'children': [
+   {'id': 'room-back-plate', 'type': 'image', 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5], '_why': 'I6: the same place as 96.25 s'},
+   {**{k: v for k, v in lamp_glow.items() if k not in ('space', 'depth', 'time', 'z')}, 'id': 'room-back-lamp-glow',
+    'tracks': {'opacity': [[XF0, 0.9], [R3(XF0 + 0.9), 1.0, 'linear'], [R3(XF0 + 1.4), 0.85, 'linear'], [R3(XF0 + 2.2), 1.0, 'linear'], [END, 0.9, 'linear']]},
+    '_why': 'ambient layer: the lamp pool breathes as in the opening (PLAN §1 ambient, Unit 3)'}]},
 ]
-# P18: the tokens move as a flock: at "collections of text", warm text-birds rise from the shelf rings and wheel around the desk
-SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.3, 'period': 2.4}, 'tint': 'cream', 'tintAmount': 0.92}   # cream, not amber: amber birds on the amber-lit floor measured near 1:1 and read as scratches
+# the desk's lamp corner leaves last (the opening's lamp lead, reversed: 4 frames), so one lamp is seen through the dissolve (gate 3d)
+_ca = [DESK_PLATE['at'][0] + LAMP_CROP[0] * DESK_PLATE['size'][0], DESK_PLATE['at'][1] + LAMP_CROP[1] * DESK_PLATE['size'][1]]
+pull.append({'id': 'xf-back-lamp', 'type': 'image', 'space': 'world', 'depth': {'d': 1}, 'time': [XF0, XF1], 'asset': 'U3-desk', 'crop': list(LAMP_CROP),
+             'at': [R3(_ca[0]), R3(_ca[1])], 'size': [R3(LAMP_CROP[2] * DESK_PLATE['size'][0]), R3(LAMP_CROP[3] * DESK_PLATE['size'][1])], 'z': 40.5,
+             'edgeFade': {'left': 0.3, 'bottom': 0.35}, 'tracks': {'opacity': [[XF0, 1], [R3(XF1 - LAMP_LEAD), 1], [XF1, 0, 'signature']]},
+             '_why': 'the opening lamp lead run backwards (skill §5 shared element: the lamp)'})
+# P18: at "collections of text", cream text-birds lift off the room's own shelves (measured on U3-reading-room, plate units =
+# frame units once the pull has landed) and wheel over the reading room as one flock; the title repels them (I3)
+SHELVES = [[148, 10, 85, 270], [262, 140, 125, 135], [418, 140, 82, 120], [522, 140, 56, 110], [592, 140, 36, 105]]   # below the title box where they share its columns (I3)
+TITLE_BOX = [290, 52, 420, 82]   # 'the Transformer' at 54 u centred on (500, 92), with its halo
+SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.3, 'period': 2.4}, 'tint': 'cream', 'tintAmount': 0.92}   # cream: amber birds on the amber room read as scratches
 NB = 520
+ORBIT_C = (520, 360)
 flock = {'id': 'text-flock', 'type': 'swarm', 'space': 'frame', 'time': [R3(t_coll - 0.2), END], 'z': 47, 'seed': 3323, 'step': 1 / 60,   # z 47: above the lamp dim (46), so the text stays lit as the room darkens
          'populations': [{'id': 'T', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [17, 21], 'shape': 'sprite', 'sprite': SPRITE,
                           'depthBands': [{'share': 0.6, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}, {'share': 0.4, 'size': 0.7, 'alpha': 0.7, 'parallax': 0.9}]}],
-         'sources': [{'id': 'src-shelves', 'population': 'T', 'range': [0, NB], 'kind': 'annulus', 'birth': [R3(t_coll - 0.2), R3(t_coll + 0.9)],
-                      'center': list(CEIL_DESK), 'radius': [95, 150],
-                      '_why': 'the birds are born on the two shelf rings around the desk (measured on U3-room-ceiling: 95-150 u from the desk), so the text visibly lifts out of the books (P18); the outer bound keeps them under the title (I3)'}],
+         'sources': [{'id': 'src-shelves', 'population': 'T', 'range': [0, NB], 'kind': 'rects', 'rects': SHELVES, 'birth': [R3(t_coll - 0.2), R3(t_coll + 0.9)], 'velocity': [10, 30],
+                      '_why': 'the birds are born on the reading room\'s bookcases (left wall and back wall, measured on U3-reading-room), so the text visibly lifts out of the books (P18)'}],
          'render': {'headingRate': 7, 'headingMinSpeed': 25},
          'phases': [{'id': 'wheel', 'time': [R3(t_coll - 0.2), END], 'members': {'population': 'all'},
                      'forces': {'flock': {'topo': 7, 'sep': [4, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.6]}, 'noise': {'scale': 0.01, 'strength': 16, 'drift': 0.25},
-                                'orbit': {'center': list(CEIL_DESK), 'radius': [80, 125], 'omega': 1.1, 'direction': 1, 'follow': {'k': 6, 'damping': 4}},
+                                'orbit': {'center': list(ORBIT_C), 'radius': [110, 175], 'omega': 1.1, 'direction': 1, 'follow': {'k': 6, 'damping': 4}},
+                                'repel': {'strength': 900, 'margin': 14, 'rects': [{'rect': TITLE_BOX, 'time': [R3(t_coll - 0.2), END]}], '_rule': 'I3'},
                                 'minSpeed': 55, 'maxSpeed': 220, 'turnRate': 4.0,
-                                '_why': 'P18: the text the model was built from moves as a flock (topological 7 neighbours), not as static dotted lines; it stays below the title (I3)'}}],
-         '_why': 'P18 and 3.6: vast collections of text, gathered as one murmuration around the desk'}
+                                '_why': 'P18: the text the model was built from moves as a flock (topological 7 neighbours), not as static dotted lines; it wheels over the open floor of the room and stays off the title (I3)'}}],
+         '_why': 'P18 and 3.6: vast collections of text, gathered as one murmuration in the reading room'}
 title23 = text('l-transformer', 'transformer', 'the Transformer', 'serifBold', 54, 'T3', 'textWarm', [500, 92], t_tr, END, space='frame', z=50)
-# lamp dims, the hero rises as the last light, dawn floods (handover to Unit 4)
-t_dim = R3(END - 1.35)
+# the hero: from the blank tile it stays through the pull (the same room-world point, so it rides the pull with the desk),
+# settles on the lit book by the lamp, is the last light as the lamp dims, then rises to the arched window as dawn floods in
+H_DESK = (BX, ROW_Y - TILE_H / 2 - 10)
+_hs = desk_screen(H_DESK, (0, 0), CAM_E)[0]                                     # its screen point when the pull starts
+H_ROOM = (CAM_END[0] + (desk_screen(H_DESK, (0, 0))[0][0] - 500) / CAM_END[2], CAM_END[1] + (desk_screen(H_DESK, (0, 0))[0][1] - 281.25) / CAM_END[2])
+BOOK, WINDOW = (722, 300), (905, 120)                                           # the lit open book and the arched window, room plate units
+t_dim = R3(END - 1.35); t_rise = R3(t23e - 0.2)
+_hk = []
+for tt in PULL_KEYS:             # rides the pull at H_ROOM, gliding to the book over the pull's second half
+    f = SIG(min(1, max(0, (tt - (_tp0 + _tp1) / 2) / ((_tp1 - _tp0) / 2))))
+    _hk.append((tt, room_screen((H_ROOM[0] + (BOOK[0] - H_ROOM[0]) * f, H_ROOM[1] + (BOOK[1] - H_ROOM[1]) * f), tt)))
+hero_back = {'id': 'hero-back', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [_tp0, END], 'z': 47, 'at': [0, 0], **hero_dot(),
+             'streak': {'factor': 0.05, 'max': 26},
+             'heroMoment': 'the last light rises to the window and grows 4x into the dawn (PLAN 3.6)',
+             'tracks': {'x': [[k, R3(p[0])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[0]], [END, WINDOW[0], 'in']],
+                        'y': [[k, R3(p[1])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[1]], [R3(t_rise + 0.25), BOOK[1] + 6, 'out'], [END, WINDOW[1], 'in']],
+                        'scale': [[t_rise, 1], [END, 4.0, 'in']]},
+             '_why': 'the character stays in shot through the pull (skill §1.5), rests on the book under the lamp, then rises to the reading-room window (PLAN 3.6 ending; a 6 u dip before the rise is its anticipation, skill §4)'}
+assert abs(_hk[0][1][0] - _hs[0]) < 0.5 and abs(_hk[0][1][1] - _hs[1]) < 0.5, ('hero jumps at the pull start', _hk[0], _hs)
 ending = [
  {'id': 'dim', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [t_dim, END], 'z': 46, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
   'tracks': {'opacity': [[t_dim, 0], [R3(t_dim + 0.8), 0.6, 'signature']]}, '_why': 'the lamp dims (3.6 ending)'},
- {'id': 'hero-rise', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [R3(t23e - 0.2), END], 'z': 47, 'at': list(CEIL_DESK), **hero_dot(),
-  'heroMoment': 'the last light rises toward the camera and grows 4x into the dawn (PLAN 3.6)', 'tracks': {'scale': [[R3(t23e - 0.2), 1], [END, 4.0, 'in']], 'opacity': [[R3(t23e - 0.2), 0], [R3(t23e + 0.1), 1]]},
-  '_why': 'the hero remains the last light and rises toward the camera'},
+ hero_back,
  {'id': 'dawn', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(END - 0.75), END], 'z': 48, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',
-  'fill': {'radial': {'center': [500, 258], 'stops': [[0, '#FFE2B0'], [1, '#FFB547']]}}, 'tracks': {'opacity': [[R3(END - 0.75), 0], [END, 1, 'in']]},
-  '_why': 'dawn light floods the frame: the transition into the classroom (Unit 4 resolves out of the flare)'},
+  'fill': {'radial': {'center': list(WINDOW), 'stops': [[0, '#FFE2B0'], [1, '#FFB547']]}}, 'tracks': {'opacity': [[R3(END - 0.75), 0], [END, 1, 'in']]},
+  '_why': 'dawn floods in through the arched window the hero rose to: the transition into the classroom (Unit 4 resolves out of the flare)'},
 ]
 desk_audio = [clip(desk_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L19', 'L20', 'L21', 'L22', 'L23']]
 # A4 (item 17): measured with tools/audioqa.py on the full film at a flat -19.5, the score sat 28.7 / 24.3 / 27.3 / 26.3 /

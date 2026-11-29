@@ -334,11 +334,12 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
   - At "next" (L22+4.32), the blank flips to "oven".
 
 **3.6 L23 "The Transformer was born: a model of language built from vast collections of text.", 123.15–127.49**
-- **A:** U3-room-mezzanine and U3-room-ceiling: pull-out plates in the same light and perspective.
-- **M:** at "Transformer" (L23+0.48), the title "the Transformer" appears at T3 52 u in the upper third.
-- **C:** the camera pulls up and out from the desk through the room plates. At "vast" (L23+3.44), shelves fill the frame.
-- **M (P18):** at "collections", 520 text-birds (U1-starling-sheet, tinted cream so they read on the amber floor) lift off the two shelf rings around the desk, 95–150 u from it, and wheel around the desk as one flock (topological 7 neighbours). They stay under the title (I3) and above the lamp dim, so the text is still lit as the room darkens.
-- **Ending:** the lamp dims over 128.1–129.1. The hero remains the last light, then rises to the reading-room window. Dawn light floods the frame over 129.2–130.0, the transition into Unit 4.
+- **A:** U3-reading-room (the establishing plate of 3.1) and U3-desk. One place: the pull-out returns to the room the unit opened in (gate 4b, 2026-11-29: the r3 pull ran through U3-room-mezzanine and U3-room-ceiling, three unrelated libraries with a double exposure; both plates are retired, ASSETS-r3-audit.md).
+- **M:** at "Transformer" (L23+0.48), the title "the Transformer" appears at T3 54 u in the upper third. The tiles, paper and props leave as the line starts (L23+0.1 → +0.4, 9 frames, skill §4 exit).
+- **C:** the opening push run backwards, in one move: the camera pulls from the tiles (L23+0.1) back to the opening's matched framing (desk camera 0.82, the lamp in shot), where the reading room dissolves in over 0.35 s with the desk's lamp corner leaving last (the 3.1 lamp lead reversed, shared element: the lamp, skill §5), and on out to the establishing frame by "collections" − 0.25 s. The desk sits rigidly in the room's world as 3.1 placed it, so one room-camera path drives both plates; log-space zoom, signature ease; the centre eases in on the second leg so the desk plate's edge never enters the frame (asserted at build time). At "vast" the shelves fill the left two thirds of the frame.
+- **M (P18):** at "collections", 520 text-birds (U1-starling-sheet, tinted cream) lift off the room's own bookcases (five shelf rects measured on U3-reading-room, kept below the title where they share its columns) and wheel over the open floor as one flock (topological 7 neighbours, orbit about (520, 360)); the title's box repels them (I3). They stay above the lamp dim, so the text is still lit as the room darkens.
+- **Character:** the hero stays in shot through the pull (it rides the same room point), glides onto the lit open book by the lamp, and is the last light.
+- **Ending:** the lamp dims over the last 1.35 s. The hero dips (anticipation, skill §4) and rises to the arched reading-room window, growing 4× (heroMoment); dawn floods in from that window over the last 0.75 s, the transition into Unit 4.
 
 ### Unit 4 · Board (130.09–154.42)
 
