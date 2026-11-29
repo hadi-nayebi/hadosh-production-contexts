@@ -117,7 +117,37 @@ t23, t_tr, t_vast, t_coll, t23e, END = d(L23s), d(word('L23', 'Transformer')), d
 CAM_A, CAM_T, CAM_B, CAM_D, CAM_E = (500, 281.25, 1.0), (606, 160, 1.75), (500, 281.25, 1.0), (300, 190, 1.7), (500, 360, 1.0)
 keys = [(0, DESK_CAM0, None), (1.0, CAM_A, 'out'), (R3(t_17), CAM_A, None), (R3(t_att - 0.05), CAM_T, 'signature'), (R3(t19 - 0.25), CAM_T, None),
         (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t21 - 0.35), CAM_B, None), (R3(t21 + 0.5), CAM_D, 'signature'), (R3(t22 - 0.3), CAM_D, None),
-        (R3(t22 + 0.5), CAM_E, 'signature'), (R3(t23 + 0.1), CAM_E, None), (R3(t23 + 0.9), (500, 330, 1.0), 'signature')]
+        (R3(t22 + 0.5), CAM_E, 'signature'), (R3(t23 + 0.1), CAM_E, None)]
+
+# 3.6 match zoom (gate note 2026-11-29: at film 126.5 s the tiles and paper ghosted, still, over the mezzanine plate as it
+# zoomed out -- an unconnected crossfade, skill §5). The desk camera now pulls back in lockstep with the mezzanine plate:
+# the screen point the desk camera centres on rides the mezzanine's desk point and the desk scales by the same factor, so
+# for the 0.5 s dissolve both layers are one shrinking desk. Same easing as the plate ('signature', video.json easings).
+def _bez(x1, y1, x2, y2):
+    def f(x):
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            m = (lo + hi) / 2; bx = 3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3
+            lo, hi = (m, hi) if bx < x else (lo, m)
+        m = (lo + hi) / 2; return 3 * (1 - m) ** 2 * m * y1 + 3 * (1 - m) * m * m * y2 + m ** 3
+    return f
+SIG = _bez(0.4, 0, 0.2, 1)
+MEZ_DESK_, MEZ_S0, MEZ_OFF = (600, 350), 6.0, (-100, -70)        # the mezzanine node's origin, start scale and start offset
+_tm0, _tm1, _cov = R3(t23 + 0.45), R3(t_vast - 0.9), R3(t23 + 0.45 + 0.5)
+# The zoom runs in log space: perceived zoom speed is (ds/dt)/s, so a 6 -> 1 scale eased linearly barely moves for its
+# first half-second (6 -> 5.8 at +0.25 s) and the dissolve over it read as a still crossfade. ln(s) eased by 'signature'
+# keeps one perceived speed curve; sampled at 30 fps with linear segments (the compiler's node tracks are linear in value).
+def mez_at(tt):
+    p = SIG(min(1, max(0, (tt - _tm0) / (_tm1 - _tm0))))
+    s = MEZ_S0 ** (1 - p); q = (MEZ_S0 - s) / (MEZ_S0 - 1)      # q: share of the scale change done, drives the offset
+    return s, (MEZ_OFF[0] * (1 - q), MEZ_OFF[1] * (1 - q))
+MEZ_KEYS = [R3(_tm0 + (_tm1 - _tm0) * i / round((_tm1 - _tm0) * 30)) for i in range(round((_tm1 - _tm0) * 30) + 1)]
+W0 = (CAM_E[0], CAM_E[1])                                        # the desk point at frame centre when the pull starts
+for i, tt in enumerate(k for k in MEZ_KEYS if k <= _cov + 1e-6):
+    s, off = mez_at(tt)
+    P = (MEZ_DESK_[0] + off[0], MEZ_DESK_[1] + off[1])           # the mezzanine's desk point on screen
+    z = CAM_E[2] * s / MEZ_S0                                    # the desk scales by the same factor
+    keys.append((R3(tt), (R3(W0[0] - (P[0] - 500) / z), R3(W0[1] - (P[1] - 281.25) / z), R3(z)), 'linear' if i else None))
 desk_cam = {ax: [[k[0], k[1][i]] + ([k[2]] if k[2] else []) for k in keys] for i, ax in enumerate(['x', 'y', 'zoom'])}
 desk_cam['focus'] = [[0, 1]]
 desk_cam['_why'] = 'push eases out on the desk; holds while text is read; single moves to the title (at "Attention", I5), back to the desk (L19), to the paper (L21), to the tiles (L22), then the pull-out begins (3.6)'
@@ -299,12 +329,32 @@ hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time':
         '_why': 'the hero lands on the paper as it opens, waits at the desk edge, then becomes the light over the blank next word (PLAN §1 character)'}
 nodes.append(hero)
 
+# The props leave before the desks dissolve (gate note, film 126.5 s): the close-up's desk and the mezzanine's desk are
+# different objects, so tiles and paper dissolving over the room desk's chair read as a double exposure. Every prop live at
+# the pull's start fades out from 0.1 s before the mezzanine appears to 0.2 s after (9 frames, inside the skill's 8-12 frame
+# exit), on a fast-start curve ('enter': a fade must lose most of its opacity before the room desk is visible under it;
+# an ease-in held the tiles at 30% over the chair at film 126.4 s). The desk plate and lamp cone carry the matched dissolve.
+PROP_OUT = (R3(t23 + 0.35), R3(t23 + 0.65))
+for n in nodes:
+    if n['id'] in ('desk', 'lamp-cone') or n.get('space') == 'frame' or not (n['time'][0] < PROP_OUT[0] < n['time'][1]): continue
+    op = n.setdefault('tracks', {}).setdefault('opacity', [[n['time'][0], 1]])
+    assert op[-1][0] <= PROP_OUT[0], (n['id'], 'opacity keys after the pull start', op[-1])
+    op += [[PROP_OUT[0], op[-1][1]], [PROP_OUT[1], 0, 'enter']]
+    def _clamp(m):
+        if isinstance(m.get('time'), list) and len(m['time']) == 2 and isinstance(m['time'][1], (int, float)): m['time'][1] = min(m['time'][1], PROP_OUT[1])
+        for c in m.get('children', []) + m.get('nodes', []): _clamp(c)
+    _clamp(n)
+
 # ---- 3.6: pull up and out through the mezzanine and ceiling plates (match zoom on the desk) ----
 MEZ_DESK, CEIL_DESK = (600, 350), (500, 258)   # the desk in each plate, frame units (measured on the plates)
 tm0, tm1, tc0, tc1 = R3(t23 + 0.45), R3(t_vast - 0.9), R3(t_vast - 1.15), R3(t_vast)
 pull = [
  {'id': 'mezzanine', 'type': 'image', 'space': 'frame', 'time': [tm0, R3(tc0 + 0.6)], 'asset': 'U3-room-mezzanine', 'at': [0, 0], 'size': [1000, 562.5], 'z': 40, 'origin': list(MEZ_DESK),
-  'tracks': {'scale': [[tm0, 6.0], [tm1, 1.0, 'signature']], 'x': [[tm0, -100], [tm1, 0, 'signature']], 'y': [[tm0, -70], [tm1, 0, 'signature']], 'opacity': [[tm0, 0], [R3(tm0 + 0.5), 1, 'signature']]},
+  'tracks': {'scale': [[k, R3(mez_at(k)[0])] + (['linear'] if i else []) for i, k in enumerate(MEZ_KEYS)],
+             'x': [[k, R3(mez_at(k)[1][0])] + (['linear'] if i else []) for i, k in enumerate(MEZ_KEYS)],
+             'y': [[k, R3(mez_at(k)[1][1])] + (['linear'] if i else []) for i, k in enumerate(MEZ_KEYS)],
+             'opacity': [[tm0, 0], [R3(tm0 + 0.5), 1, 'signature']]},
+  '_pull': 'log-space zoom sampled from mez_at(); the desk camera rides the same curve until the plate covers it (gate note 126.5 s)',
   '_why': 'match zoom: the mezzanine plate starts with its desk filling the frame where the desk was, and pulls back until the desk is small (3.6)'},
  {'id': 'ceiling', 'type': 'image', 'space': 'frame', 'time': [tc0, END], 'asset': 'U3-room-ceiling', 'at': [0, 0], 'size': [1000, 562.5], 'z': 41, 'origin': list(CEIL_DESK),
   'tracks': {'scale': [[tc0, 2.0], [tc1, 1.0, 'signature']], 'x': [[tc0, MEZ_DESK[0] - CEIL_DESK[0]], [tc1, 0, 'signature']], 'y': [[tc0, MEZ_DESK[1] - CEIL_DESK[1]], [tc1, 0, 'signature']],
