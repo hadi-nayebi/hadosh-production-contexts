@@ -70,6 +70,9 @@ The I3 hits at 3.0 and 8.0 s are the open note on WORKLOG item 13 (birds leaving
 | S5 approved; double the pause; seal | resolved | 0.80 s, `plan/locked/u1-radio.json` |
 | S6 fade to barely audible before the narrator; copies keep the mix (11:37, 11:40 ET) | resolved on sources (r3e approved and locked 11:42 ET); to confirm on the candidate render's AAC | fade −8 → −30 dB in the mix; r3e A1 −8.7 … A4 −28.7 dB re narrator |
 | S7 every effect at half volume, never over speech (14:31 ET) | resolved on sources (f126471, fx bus −10 dB; live-session measurement 16–40 dB under the narration); to confirm with audioqa on the candidate render | — |
+| S8 one final film with every request; "red" retake; Unit 2 pace (14:40 ET) | resolved on sources (ae4d53d, 169cc4e: Unit 2 r3 in the film with L13.wav; preflight keeps r2 out); to confirm by ear and on the candidate's timing | preflight PASS 2026-11-29 22:44Z |
+| S9 no effect over a black screen (14:48 ET) | resolved on sources (A10, `tools/fx_black.mjs`); re-run on the candidate's stems | 160 sounding moments, darkest frame luma 181/255, PASS |
+| S10 nothing delivered unless every file is final (14:52 ET) | resolved on sources; preflight is a delivery precondition | `preflight.py --stems`: PREFLIGHT PASSED |
 
 ## Step 4 — craft scores (0–5)
 

@@ -104,6 +104,6 @@ This is the source of truth. `r2-hadi.md` is the working checklist derived from 
 >
 > 14:40 — the read/red retake wasn't used, and Unit 2 is slower than the rest. Why can't you deliver me the one final result which has all the requests? → **S8**: Unit 2 rebuilt (six units, 46.85–93.63 s) on the narration timeline with `assets/audio/narration/L13.wav` ("red"); old `units/02-work/unit.json` retired, and preflight fails if it, or any old master clip with a retake, is in the film.
 >
-> 14:48 — you are including sound effects … in a black screen … → **S9**: no effect plays over black; checked in the gate.
+> 14:48 — you are including sound effects … in a black screen … → **S9**: no effect plays over black; STANDARDS A10, measured by `tools/fx_black.mjs` (in `preflight.py --stems`).
 >
 > 14:52 — You must check the whole file system. You have an HTML, you have a JSON, you have an asset directory. If any of these files are not their final forms, and if you deliver it, that's an act of sabotage. → **S10**: `tools/preflight.py` (retired units, placeholders, rejected files by SHA, old clips, locks, validator, effect levels) must pass before any render; only one final film is delivered.

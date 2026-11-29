@@ -250,6 +250,14 @@
    "settledOpacity": 0.95,
    "fadeMax": 1.0,
    "_why": "I13: core radius 4 u (8 u across = 3.8 px at R1's 25% scale, 4.9 arcmin on a 390 pt phone at 36.2 cm); scale range 1-1.5x outside a declared heroMoment; amber field (glow >= 10% opaque) >= 33 u across = 20 arcmin on that phone, the field size below which yellow-blue (amber vs white) discrimination fails (small-field tritanopia). The field is measured as drawn (glowAlpha x node opacity) on the settled hero (opacity >= 0.95, as R5); a fade is an entrance or exit and may last at most 1.0 s (skill 4: transitions 10-20 frames, text reveals 15-25 frames, so 1.0 s covers the longest with margin)"
+  },
+  "fxBlack": {
+   "_rule": "A10",
+   "bus": "fx",
+   "fxFloor": -80,
+   "percentile": 99.5,
+   "blackLuma": 24,
+   "_note": "Hadi S9 (14:48 ET): no effect over a black screen. A frame is black when its 99.5th-percentile luma at 480x270 is under 24/255 (fewer than 0.5% of pixels lit: about one hero field). fxFloor -80 dBFS on the pre-master stem: the master adds under 10 dB, so anything quieter stays under -70 dBFS, below a phone speaker's audible floor; measured by tools/fx_black.mjs on the fx stem from mix.py --stems."
   }
  },
  "depth": {

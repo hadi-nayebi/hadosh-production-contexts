@@ -391,6 +391,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
   - push-through whooshes at 52.1 and 91.9
   - paper unfold, stamp thud, page turn
   - chalk on slate, eraser swipe
+- **Never over black (S9, A10):** no effect sounds while the picture is black; `tools/fx_black.mjs` measures every sounding moment.
 - **No beds:** there are no continuous noise beds (A6). The Unit 3 room tone is gone (P4).
 - **Delivery:** −14 LUFS, true peak ≤ −1 dBTP (A1). Bus ceilings: voice −1.5, agents −3, fx −3 dBFS (recorded chalk's transients clipped the master before the fx ceiling). The master step (`render.mjs master`, used by `mux`) applies the gain to −14 LUFS, then a limiter at 4× oversampling 0.8 dB under −1 dBTP, iterated to within 0.2 LU; one-pass loudnorm missed A1 (−15.3 LUFS on Unit 4). Unit 4 measured after AAC: −14.2 LUFS, −1.3 dBTP.
 - **Measurement:** separation is measured per voice clip against music and effects separately, with `tools/qa.py`.
@@ -448,3 +449,6 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 | S5 Approved; double the pause, then seal | 1.6: 0.80 s; locked in `plan/locked/u1-radio.json`, guarded in the builder and renderer |
 | S6 Fade to barely audible before the narrator; listening copies must keep the mix | 1.1–1.5: linear-in-dB fade −8 → −30 dB; copies mastered with static gain and checked by `render.mjs listen`; r3e approved and locked (11:42 ET) |
 | S7 Every effect at half volume, never over speech (14:31 ET) | §4: effects bus −10 dB (video.json `audioBus.fx`, f126471) on top of each effect's own A3/A5 placement; the radio lock is not touched |
+| S8 One final film with every request; the "red" retake; Unit 2 at the film's pace (14:40 ET) | Unit 2 (six units on the narration timeline, L13 retake); `plan/retired.json` and `tools/preflight.py` keep the r2 unit and old clips out |
+| S9 No effect over a black screen (14:48 ET) | §4 and STANDARDS A10, `tools/fx_black.mjs` (in `preflight.py --stems`) |
+| S10 Nothing delivered unless every file is final (14:52 ET) | §5 and the delivery step: `tools/preflight.py` must pass before the delivery render and again on its stems |

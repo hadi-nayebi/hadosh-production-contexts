@@ -11,7 +11,8 @@ Fails when:
   - a narration line plays from the old master although an approved retake exists (assets/audio/narration/<id>.wav);
   - a locked item changed (plan/locked/*.json: the builders' and renderer's own guards are run);
   - tools/validate.mjs reports an error;
-  - with --stems: any effect rises within 16 dB of the narration (Hadi, 2026-11-29: effects at half volume or less).
+  - with --stems: any effect rises within 16 dB of the narration (Hadi, 2026-11-29: effects at half volume or less);
+  - with --stems: any effect sounds over a black screen (STANDARDS A10, Hadi S9; tools/fx_black.mjs).
 """
 import hashlib, json, subprocess, sys
 from pathlib import Path
@@ -64,6 +65,10 @@ if '--stems' in sys.argv:
     sf, sv = st(f), st(v); ref = np.percentile(sv[sv > -50], 90); worst = sf.max() - ref
     notes.append(f'loudest effect: {worst:+.1f} dB re narration (limit -16)')
     if worst > -16: fails.append(f'an effect at {np.argmax(sf) / sr:.2f} s is only {-worst:.1f} dB under the narration (limit 16)')
+    # S9 / A10: no effect over a black screen (tools/fx_black.mjs draws the frame wherever the fx stem sounds)
+    r = subprocess.run(['node', 'tools/fx_black.mjs', '--stems', str(d.resolve())], cwd=root, capture_output=True, text=True)
+    out = r.stdout.strip().splitlines(); notes.append('fx_black.mjs: ' + (out[-1] if out else (r.stderr.strip().splitlines() or ['no output'])[-1]))
+    if r.returncode: fails.append('effects over a black screen (A10): ' + ('; '.join(l.strip() for l in out if 'FAIL ' in l) or r.stderr.strip() or 'fx_black.mjs failed'))
 
 print('\n'.join(notes))
 print(('PREFLIGHT FAILED:\n- ' + '\n- '.join(fails)) if fails else 'PREFLIGHT PASSED')
