@@ -159,12 +159,34 @@ for n in chalk:
     if te is not None and n['time'][0] < te0:
         n['tracks'] = {**n.get('tracks', {}), 'opacity': [[te, 1], [R3(te + 0.08), 0.08, 'linear']]}
         n['_erased'] = 'ghost left at 8% where the eraser passed (skill §7)'
-ERASER_S = 64
-eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [R3(te0 - 0.15), R3(te1 + 0.2)], 'asset': 'U4-eraser', 'at': [ER[0] - ERASER_S / 2, P1y - ERASER_S / 2],
-          'size': [ERASER_S, ERASER_S], 'z': 14, 'depth': {'d': 1},
-          'tracks': {'x': [[te0, 0], [R3(te0 + 0.3), ER[2] - ER[0], 'inout'], [te1, 0, 'inout']], 'y': [[R3(te0 + 0.27), 0], [R3(te0 + 0.33), P2y - P1y, 'inout']],
-                     'opacity': [[R3(te0 - 0.15), 0], [te0, 1], [te1, 1], [R3(te1 + 0.2), 0]]},
-          '_why': 'the photographed eraser makes two passes (a hand wiping a board); 64 u world = 108 u on screen (I9 >= 112 is for meaning-carrying objects; this one acts, the smears carry the idea)'}
+# The eraser is the plate's own, on the rail (measured at the final framing: centre world (703.4, 273.8), 50.8 x 17.6 u).
+# It is lifted from the rail, makes its two passes and is put back; while it is off the rail, a patch cloned from an
+# empty stretch of the same rail (world x 540-595, same rows: plain slate and rail, out of the shafts) covers its spot,
+# so there are never two erasers. U4-eraser's visible part is 62.6 x 20.6 u at a 64 u box, so a 52 u box matches it.
+RAIL_E = (703.4, 273.8); ERASER_S = 52
+t_lift, t_back = R3(te0 - 0.45), R3(te1 + 0.6)   # lifted while "live through it" is finished (the other hand), put back while the title begins
+def via(a, b, f, lift):                          # an arc key between a and b (skill §4 arcs, 1/3 rule: no single move crosses > 1/3 of the frame)
+    return [R3(a[0] + (b[0] - a[0]) * f), R3(a[1] + (b[1] - a[1]) * f - lift)]
+P_start, P_end = (ER[0], P1y), (ER[0], P2y)
+k_out = [(t_lift, RAIL_E), (R3(t_lift + 0.15), via(RAIL_E, P_start, 0.33, 30)), (R3(t_lift + 0.3), via(RAIL_E, P_start, 0.66, 30)), (te0, P_start)]
+k_back = [(te1, P_end), (R3(te1 + 0.2), via(P_end, RAIL_E, 0.33, 25)), (R3(te1 + 0.4), via(P_end, RAIL_E, 0.66, 25)), (t_back, RAIL_E)]
+xs = [[t_, p_[0], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.3), ER[2], 'inout']] + [[t_, p_[0], 'inout'] for t_, p_ in k_back]
+ys = [[t_, p_[1], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.27), P1y], [R3(te0 + 0.33), P2y, 'inout']] + [[t_, p_[1], 'inout'] for t_, p_ in k_back[1:]]
+xs[0] = xs[0][:2]; ys[0] = ys[0][:2]
+eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.05)], 'asset': 'U4-eraser', 'at': [-ERASER_S / 2, -ERASER_S / 2],
+          'size': [ERASER_S, ERASER_S], 'z': 14, 'depth': {'d': 1}, 'tracks': {'x': xs, 'y': ys},
+          '_why': 'the board\'s own eraser: lifted from the rail on keyed arcs, two passes (a hand wiping a board), put back; 52 u world = 88 u on screen, the plate eraser\'s size (I9 is for meaning-carrying objects; this one acts, the smears carry the idea)'}
+SRCX = 540.0   # the eraser and its base: x 679.7-730.7, y 266.5-282.4 (measured on the plate); the rail top is at y 275.5
+# Two patches, each graded to the spot it covers, measured in linear light on the plate: the clone's slate rows are
+# 1.06 stops brighter than the slate above the eraser, its rail rows 0.42 stops brighter than the rail beside it (the
+# shafts' spill falls off to the right).
+def rail_patch(id_, box, stops):
+    return {'id': id_, 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.02)], 'asset': 'U4-classroom', 'at': box[:2], 'size': box[2:],
+            'crop': [SRCX / 1000, box[1] / 562.5, box[2] / 1000, box[3] / 562.5], 'grade': {'exposure': stops}, 'z': 1, 'depth': {'d': 1},
+            '_why': 'the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail (I1: no fill colour stands in for a surface)'}
+# The compiler's grade is CSS brightness on display (sRGB) values, so a linear ratio r becomes r^(1/2.4) there: slate
+# -1.06 -> -0.44 stops, rail -0.42 -> -0.18 (checked by eye at full size on the rail, hourly run 2026-11-29).
+patches = [rail_patch('rail-patch-slate', [677.0, 265.0, 56.0, 10.5], -0.44), rail_patch('rail-patch-rail', [677.0, 275.5, 56.0, 8.5], -0.18)]
 smears = [{'id': f'smear-{k}', 'type': 'path', 'space': 'world', 'time': [ta, END], 'points': pts, 'draw': [[ta, 0], [R3(ta + 0.3), 1, 'inout']],
            'brush': {'width': 34, 'color': 'chalk', 'roughness': 0.5, 'grain': 0.85, 'substrokes': 5, 'seed': 2100 + k}, 'tracks': {'opacity': [[ta, 0.09]]},
            'strokeRole': 'texture', 'z': 9, 'depth': {'d': 1}, '_why': 'erased smears stay where the eraser passed (skill §7); texture, not a stroke to read'}
@@ -184,7 +206,7 @@ e_title = chalk_write('title-b', '2 Quadrillion Tokens', 60, [R3(TX + (STROKES['
 fade = {'id': 'fade-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(e_title + 1.5), END], 'z': 40, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
         'tracks': {'opacity': [[R3(e_title + 1.5), 0], [END, 1, 'in']]}, '_why': 'PLAN 4.3: hold 1.5 s on the title, then fade'}
 assert END - (e_title + 1.5) >= 0.25, ('gaps.json tail too short for the 4.3 hold and fade', END, e_title)
-nodes += chalk + [hero, eraser, hero_end, fade] + smears
+nodes += chalk + [hero] + patches + [eraser, hero_end, fade] + smears
 
 # ambient layer (PLAN §1: dust in the sun shafts). The first try (70 faint motes kept left of the board) was invisible at
 # full size, so Unit 4 had only the writing moving (a slideshow smell). Now: motes fill the air of the left half of the

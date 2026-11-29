@@ -18473,21 +18473,85 @@
      "_why": "PLAN §1 character: the hero runs the line from 2017 to today as the words are said (PLAN 4.2)"
     },
     {
+     "id": "rail-patch-slate",
+     "type": "image",
+     "space": "world",
+     "time": [
+      19.99,
+      21.66
+     ],
+     "asset": "U4-classroom",
+     "at": [
+      677.0,
+      265.0
+     ],
+     "size": [
+      56.0,
+      10.5
+     ],
+     "crop": [
+      0.54,
+      0.4711111111111111,
+      0.056,
+      0.018666666666666668
+     ],
+     "grade": {
+      "exposure": -0.44
+     },
+     "z": 1,
+     "depth": {
+      "d": 1
+     },
+     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail (I1: no fill colour stands in for a surface)"
+    },
+    {
+     "id": "rail-patch-rail",
+     "type": "image",
+     "space": "world",
+     "time": [
+      19.99,
+      21.66
+     ],
+     "asset": "U4-classroom",
+     "at": [
+      677.0,
+      275.5
+     ],
+     "size": [
+      56.0,
+      8.5
+     ],
+     "crop": [
+      0.54,
+      0.48977777777777776,
+      0.056,
+      0.015111111111111112
+     ],
+     "grade": {
+      "exposure": -0.18
+     },
+     "z": 1,
+     "depth": {
+      "d": 1
+     },
+     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail (I1: no fill colour stands in for a surface)"
+    },
+    {
      "id": "eraser",
      "type": "image",
      "space": "world",
      "time": [
-      20.29,
-      21.24
+      19.99,
+      21.69
      ],
      "asset": "U4-eraser",
      "at": [
-      236.0,
-      54.0
+      -26.0,
+      -26.0
      ],
      "size": [
-      64,
-      64
+      52,
+      52
      ],
      "z": 14,
      "depth": {
@@ -18496,51 +18560,97 @@
      "tracks": {
       "x": [
        [
+        19.99,
+        703.4
+       ],
+       [
+        20.14,
+        559.718,
+        "inout"
+       ],
+       [
+        20.29,
+        416.036,
+        "inout"
+       ],
+       [
         20.44,
-        0
+        268.0,
+        "inout"
        ],
        [
         20.74,
-        482.0,
+        750.0,
         "inout"
        ],
        [
         21.04,
-        0,
+        268.0,
+        "inout"
+       ],
+       [
+        21.24,
+        411.682,
+        "inout"
+       ],
+       [
+        21.44,
+        555.364,
+        "inout"
+       ],
+       [
+        21.64,
+        703.4,
         "inout"
        ]
       ],
       "y": [
        [
-        20.71,
-        0
+        19.99,
+        273.8
        ],
        [
-        20.77,
-        50,
+        20.14,
+        181.826,
         "inout"
-       ]
-      ],
-      "opacity": [
+       ],
        [
         20.29,
-        0
+        119.852,
+        "inout"
        ],
        [
         20.44,
-        1
+        86,
+        "inout"
        ],
        [
-        21.04,
-        1
+        20.71,
+        86
+       ],
+       [
+        20.77,
+        136,
+        "inout"
        ],
        [
         21.24,
-        0
+        156.474,
+        "inout"
+       ],
+       [
+        21.44,
+        201.948,
+        "inout"
+       ],
+       [
+        21.64,
+        273.8,
+        "inout"
        ]
       ]
      },
-     "_why": "the photographed eraser makes two passes (a hand wiping a board); 64 u world = 108 u on screen (I9 >= 112 is for meaning-carrying objects; this one acts, the smears carry the idea)"
+     "_why": "the board's own eraser: lifted from the rail on keyed arcs, two passes (a hand wiping a board), put back; 52 u world = 88 u on screen, the plate eraser's size (I9 is for meaning-carrying objects; this one acts, the smears carry the idea)"
     },
     {
      "id": "hero-title",

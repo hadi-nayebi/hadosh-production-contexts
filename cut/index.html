@@ -406,6 +406,9 @@ const BLEND = {screen: 'screen', add: 'lighter', lighter: 'lighter', multiply: '
 function drawImageFit(g, n, im, x, y, w, h) {
   if (n.fit === 'contain' || n.fit === 'cover') { const s = (n.fit === 'cover' ? Math.max : Math.min)(w / im.width, h / im.height), dw = im.width * s, dh = im.height * s;
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore(); }
+  // `crop` [sx, sy, sw, sh]: draw only that part of the source, as fractions of its width and height (e.g. a patch of a
+  // plate cloned over a nearby spot of the same plate)
+  else if (n.crop) { const [a, b, c, d] = n.crop; g.drawImage(im, a * im.width, b * im.height, c * im.width, d * im.height, x, y, w, h); }
   else g.drawImage(im, x, y, w, h); }
 TYPES.image = { draw(g, n, t, ctx) {
   const [x, y] = n.at, [w, h] = n.size;
