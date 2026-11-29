@@ -1,5 +1,5 @@
 {
- "title": "3.2 Quadrillion Tokens · Claude cut",
+ "title": "3.2 Quadrillion Tokens \u00b7 Claude cut",
  "branch": "quadrillions/claude-cut",
  "frame": [
   1000,
@@ -88,12 +88,16 @@
  },
  "units": [
   {
-   "id": "u2-street",
-   "src": "units/02-work/street.json"
+   "id": "u2-energy",
+   "src": "units/02-work/energy.json"
   },
   {
-   "id": "u2-windows",
-   "src": "units/02-work/windows.json"
+   "id": "u2-earth",
+   "src": "units/02-work/earth.json"
+  },
+  {
+   "id": "u2-power",
+   "src": "units/02-work/power.json"
   }
  ],
  "ambient": {
@@ -270,7 +274,7 @@
   ]
  },
  "character": {
-  "_about": "The recurring character's look (PLAN §1 character, STANDARDS I13). Builders read it; every hero node carries role 'hero' (dot) or is a swarm hero, and tools/audit.mjs checks it.",
+  "_about": "The recurring character's look (PLAN \u00a71 character, STANDARDS I13). Builders read it; every hero node carries role 'hero' (dot) or is a swarm hero, and tools/audit.mjs checks it.",
   "hero": {
    "color": "heroAmber",
    "core": 4.0,

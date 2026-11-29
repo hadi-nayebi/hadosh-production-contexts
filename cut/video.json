@@ -96,8 +96,28 @@
       "src": "units/01-scale/sky.json"
     },
     {
-      "id": "u2-work",
-      "src": "units/02-work/unit.json"
+      "id": "u2-street",
+      "src": "units/02-work/street.json"
+    },
+    {
+      "id": "u2-windows",
+      "src": "units/02-work/windows.json"
+    },
+    {
+      "id": "u2-city",
+      "src": "units/02-work/city.json"
+    },
+    {
+      "id": "u2-energy",
+      "src": "units/02-work/energy.json"
+    },
+    {
+      "id": "u2-earth",
+      "src": "units/02-work/earth.json"
+    },
+    {
+      "id": "u2-power",
+      "src": "units/02-work/power.json"
     },
     {
       "id": "u3-room",

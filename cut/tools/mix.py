@@ -60,6 +60,7 @@ def main():
     N = int(start * SR) + SR
     buses = {b: np.zeros(N) for b in video['audioBus'] if b != 'master'}
     cache, voice_windows = {}, []
+    pending = []
     for u in units:
         unit_bus = {b: np.zeros(N) for b in buses}
         for c in u['audio']:
@@ -77,8 +78,13 @@ def main():
             if c.get('voiceWindows'):   # a rendered source holding several voices (a radio): its speech spans, by id, for audioqa
                 for vid, a0, a1 in c['voiceWindows']: voice_windows.append((int((u['_start'] + a0) * SR), int((u['_start'] + a1) * SR), vid, c['bus']))
             elif c['bus'] in ('voice', 'agents'): voice_windows.append((i, j, c['id'], c['bus']))
+        pending.append((u, unit_bus))
+    # Duck after every unit is placed: a line that runs on past its unit's end (L10 into u2-windows) must still
+    # duck the next unit's music, so the gate listens to the film's whole voice bus, not the unit's own.
+    whole = {b: sum(ub[b] for _, ub in pending) for b in buses}
+    for u, unit_bus in pending:
         for d in u.get('duck', []):
-            g = (rms_db(unit_bus[d['under']]) > d['threshold_dB']).astype(float)
+            g = (rms_db(whole[d['under']]) > d['threshold_dB']).astype(float)
             g = smooth_gate(g, d['attack'], d['release'])
             unit_bus[d['bus']] *= 1 - g * (1 - 10 ** (d['depth_dB'] / 20))
         for b in buses: buses[b] += unit_bus[b]

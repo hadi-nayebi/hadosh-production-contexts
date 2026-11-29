@@ -258,3 +258,285 @@ windows_json = {'id': wn.id, 'title': 'Unit 2b · two windows on the street (PLA
 write(U / 'assets/copy-windows.json', COPY2); write(U / 'windows.json', windows_json)
 print(f'windows {wn.duration} s ({wn.start}-{wn.end})')
 print(f'street {st.duration} s ({st.start}-{st.end}); windows {len(WIN_A)}{" (provisional)" if PROVISIONAL else ""}; glass zoom {Z1:.1f}, end zoom {CAM_SCREEN[2]:.1f}, text world {tz:.2f}')
+
+# ======================================================================================================================
+# 2.4-2.11. Shared helpers.
+import copy, math, random
+from PIL import Image as _Im
+def plate(id_, asset, rect, z, d=1, unit_dur=None, **kw):
+    n = {'id': id_, 'type': 'image', 'asset': asset, 'space': 'world', 'at': [R3(rect[0]), R3(rect[1])], 'size': [R3(rect[2]), R3(rect[3])],
+         'z': z, 'depth': {'d': d}, 'time': [0, unit_dur]}
+    n.update(kw); return n
+def grid_rects(F, f, g=0.08):
+    R = json.loads((U / 'assets' / f).read_text())
+    return [[R3(F[0] + (x - g * w) * F[2]), R3(F[1] + (y - g * h) * F[3]), R3(w * (1 + 2 * g) * F[2]), R3(h * (1 + 2 * g) * F[3])] for x, y, w, h in R]
+def label(id_, key, text, at, t0, t1, copyd, size=36, tier='T1', space='world', z=12):
+    copyd[key] = text
+    return {'id': id_, 'type': 'text', 'copy': key, 'font': 'display', 'size': size, 'color': 'textWarm', 'align': 'center', 'tier': tier, 'space': space, 'z': z,
+            'at': at, 'time': [t0, t1], 'style': {'filter': 'drop-shadow(0px 2px 8px rgba(4,10,20,0.95))'},
+            'tracks': {'opacity': [[t0, 0], [R3(t0 + 0.4), 1, 'enter'], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}}
+def unit_json(u, title, copyf, assets, cam, audio, nodes, cues=None):
+    return {'id': u.id, 'title': title, 'duration': u.duration, 'copy': f'assets/{copyf}',
+            'assets': {**{i: IMGU2(i) for i in assets}, 'copy': {'src': f'assets/{copyf}', 'kind': 'copy'}},
+            'cues': {**(cues or {}), 'end': u.duration}, 'camera': cam, 'audio': audio,
+            'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
+            'scenes': [{'id': u.id, 'time': [0, u.duration], 'nodes': nodes}]}
+VOICE = lambda u, *ids: [clip(u, i, 'voice') for i in ids]
+
+# the windows unit leaves on a whip to the left, which the street pull-back lands
+cam2['x'] += [[R3(wn.duration - 0.2), CAM_D[0]], [wn.duration, R3(CAM_D[0] - 2 * W / CAM_D[2]), 'in']]
+write(U / 'windows.json', windows_json)
+
+# ================= 2.4-2.6 (u2-city): L11 street pull-back, L12 the city from above, L13 the shelter notice =================
+L11s, L11e = speech('L11'); L12s, L12e = speech('L12'); L13s, L13e = speech('L13')
+cu = Unit('u2-city', TL['L11']['at'], TL['L14']['at']); c = cu.t; C3 = {}
+street = [copy.deepcopy(p) for p in plates]
+for p in street:
+    p['time'] = [0, cu.duration]
+    if p['id'] == 'sky': p.update({'at': [-700, -420], 'size': [2400, 1350]})
+def facade_lights(id_, F, lit, f, z, t_on):
+    return {'id': id_, 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': z, 'depth': {'d': 1}, 'at': F[:2], 'size': F[2:], 'rects': grid_rects(F, f),
+            'litAsset': lit, 'ignite': {'time': [t_on, R3(t_on + 0.5)], 'order': 'random', 'ramp': 0.25}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]}, 'level': [0.8, 1.0],
+            'content': {'kind': 'wave-to-lines', 'time': [c(L11s), c(L11e - 0.6)], 'dur': 1.3, 'share': 0.6, 'color': 'white', 'alpha': 0.85, 'width': 1.6},
+            '_why': '2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)'}
+ASSETS.update({i: IMGU2(i) for i in ['U2-facade-B-lit', 'U2-facade-C-lit']})
+city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.windows.json', 4, 0),
+               facade_lights('lights-B', FB, 'U2-facade-B-lit', 'U2-facade-B.windows.json', 2.5, 0),
+               facade_lights('lights-C', FC, 'U2-facade-C-lit', 'U2-facade-C.windows.json', 2.6, 0)]
+# 2.5: a vertical whip up from the street lands on the city seen from above (U2-city-aerial-night), placed above the
+# street in world space; billions of answers flicker cyan across it
+AER = [0, -1500, 1000, 562.5]
+T_UP = R3(L11e + 0.12)
+rng = random.Random(12)
+aer_r = json.loads((U / 'assets/U2-city-aerial.lights.json').read_text()); rng.shuffle(aer_r); aer_r = aer_r[:2600]
+aer_lights = {'id': 'answers', 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': 6, 'depth': {'d': 1}, 'at': AER[:2], 'size': AER[2:],
+  'rects': [[R3(AER[0] + x * AER[2]), R3(AER[1] + y * AER[3]), R3(max(w * AER[2], 1.4)), R3(max(h * AER[3], 1.4))] for x, y, w, h in aer_r],
+  'color': '#8FF3FF', 'blend': 'screen', 'glow': 3, 'ignite': {'time': [c(word('L12', 'searches')), c(word('L12', 'words'))], 'order': 'random', 'ramp': 0.15},
+  'flicker': {'amount': 0.55, 'hz': [1.5, 4.0]}, 'level': [0.45, 1.0], '_why': '2.5: billions of searches answered: answer-light flickers in every lit spot of the city'}
+# 2.6: whip right to the shelter entrance; the notice on the wall reads in English, then the Spanish writes in beneath
+SH = [1100, -1500, 1000, 562.5]
+BD = [SH[0] + 0.823 * SH[2], SH[1] + 0.242 * SH[3], 0.124 * SH[2], 0.344 * SH[3]]   # the notice board (measured on the plate)
+T_SH = R3(L12e + 0.15)
+CAM_SH0, CAM_SH1 = (SH[0] + 1000 - 500 / 1.7, BD[1] + BD[3] / 2, 1.7), (SH[0] + 1000 - 500 / 2.15, BD[1] + BD[3] / 2, 2.15)
+TS = R3(34 / CAM_SH1[2])
+def board_lines(keyp, lines, y0, t0, color, cps=None):
+    out = []
+    for i, ln in enumerate(lines):
+        k = f'{keyp}{i}'; C3[k] = ln
+        n = {'id': k, 'type': 'text', 'copy': k, 'font': 'body', 'size': TS, 'color': color, 'align': 'left', 'tier': 'T1', 'space': 'world', 'z': 8,
+             'at': [R3(BD[0] + 8), R3(y0 + i * TS * 1.15)], 'time': [c(t0), cu.duration]}
+        if cps: n['reveal'] = {'mode': 'type', 'cps': cps, 'at': c(t0 + sum(len(x) for x in lines[:i]) / cps)}
+        else: n['tracks'] = {'opacity': [[c(t0), 0], [c(t0 + 0.3), 1, 'enter']]}
+        out.append(n)
+    return out
+notice = board_lines('en', ['Shelter', 'entrance:', 'use the side', 'door.'], BD[1] + 12 + 1.6 * TS, T_SH + 0.25, '#1D2430') + \
+         board_lines('es', ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'], BD[1] + 12 + 1.6 * TS + 4 * TS * 1.15 + 9, word('L13', 'another'), '#1F4E9A', cps=30)
+for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
+CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75); CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
+cam_c = {'zoomSpace': 'log',
+  'x': [[0, R3(CAM_CW[0] + 2 * W / CAM_CW[2])], [0.2, CAM_CW[0], 'out'], [max(0.21, c(L11s)), CAM_CW[0]], [c(T_UP), CAM_CP[0], 'signature'], [c(T_UP + 0.35), CAM_AER[0]],
+        [c(T_SH), CAM_AER[0]], [c(T_SH + 0.35), R3(CAM_SH0[0]), 'signature'], [cu.duration, R3(CAM_SH1[0]), 'signature']],
+  'y': [[0, CAM_CW[1]], [c(L11s), CAM_CW[1]], [c(T_UP), CAM_CP[1], 'signature'], [c(T_UP + 0.35), R3(CAM_AER[1]), 'signature'], [c(T_SH), R3(CAM_AER[1])],
+        [c(T_SH + 0.35), R3(CAM_SH0[1]), 'signature']],
+  'zoom': [[0, CAM_CW[2]], [c(L11s), CAM_CW[2]], [c(T_UP), CAM_CP[2], 'signature'], [c(T_UP + 0.35), 1.0, 'signature'], [c(T_SH), 1.12],
+           [c(T_SH + 0.35), CAM_SH0[2], 'signature'], [cu.duration, CAM_SH1[2], 'signature']],
+  '_why': '2.4 pull back across the block (1.5 -> 0.75); a vertical whip up to the city from above, a slow push; a whip right to the shelter and a push in on the notice'}
+city_nodes = street + city_lights + [plate('aerial', 'U2-city-aerial-night', AER, 5, unit_dur=cu.duration), aer_lights,
+              plate('shelter', 'U2-window-shelter', SH, 5, unit_dur=cu.duration)] + notice
+write(U / 'assets/copy-city.json', C3)
+write(U / 'city.json', unit_json(cu, 'Unit 2c · the street pulls back, the city answers, a notice in two languages (PLAN 2.4-2.6)', 'copy-city.json',
+      ['U2-sky-night', 'U2-skyline-night', 'U2-facade-A', 'U2-facade-A-lit', 'U2-facade-B', 'U2-facade-B-lit', 'U2-facade-C', 'U2-facade-C-lit', 'U2-street-ground',
+       'U2-power-lines', 'U2-city-aerial-night', 'U2-window-shelter'], cam_c, VOICE(cu, 'L11', 'L12', 'L13') + [music_clip(cu, -15)], city_nodes,
+      {'L11': c(L11s), 'L12': c(L12s), 'L13': c(L13s)}))
+print(f'city {cu.duration} s ({cu.start}-{cu.end})')
+
+# ================= 2.7 (u2-energy) L14: the electron stream and the token stream =================
+L14s, L14e = speech('L14')
+eu = Unit('u2-energy', TL['L14']['at'], TL['L15']['at']); e = eu.t; C4 = {}
+t_el, t_tok, t_int = word('L14', 'electron'), word('L14', 'token'), word('L14', 'intelligence')
+PL = [-700, -10, 2400, 500]                     # the overhead lines plate: wires, pole, low buildings at its foot
+WIRE_Y = lambda x: R3(PL[1] + 0.42 * PL[3] - max(0, x - 560) * 0.08)   # the lowest main wire (measured: 42% down, rising toward the pole)
+LOADS = [('U2-load-bulb', 170), ('U2-load-motor', 390), ('U2-load-heater', 610), ('U2-load-radio', 830)]
+LS = 175                                         # each load 175 u (its subject fills ~75% of the image, so >= 120 u on screen: I9 >= 112)
+DROP = 46                                        # drop cable length above each load
+t_pulse0, t_pulse1 = R3(t_el - 0.1), R3(t_el + 1.5)
+px = lambda x: t_pulse0 + (x + 80) / (1080 + 80) * (t_pulse1 - t_pulse0)    # when the pulse passes x (linear run along the wire)
+energy = [plate('sky', 'U2-sky-night', [-800, -700, 2600, 1462.5], 0, d=6, unit_dur=eu.duration, depth={'d': 6, 'hazeColor': NIGHT_AIR}),
+          plate('lines', 'U2-power-lines', PL, 2, unit_dur=eu.duration)]
+for i, (a, x) in enumerate(LOADS):
+    y0 = WIRE_Y(x); ta = px(x)
+    sway = [[0, 0]] + [[R3(k * 0.9), (1.6 if k % 2 else -1.6), 'smooth'] for k in range(1, int(eu.duration / 0.9) + 1)]
+    grp = {'id': f'load-{i}', 'type': 'group', 'space': 'world', 'z': 5, 'depth': {'d': 0.95}, 'time': [0, eu.duration], 'origin': [x, y0],
+           'tracks': {'rotation': sway}, '_why': 'hangs from the line on its drop cable and sways (ambient layer)', 'children': [
+        {'id': f'drop-{i}', 'type': 'path', 'points': [[x, y0], [x, R3(y0 + DROP + 8)]], 'draw': [[0, 1]], 'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}, 'strokeRole': 'secondary'},
+        {'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'grade': {'exposure': -1.8, 'saturation': 0.6}},
+        {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
+        {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(y0 + DROP + LS * 0.5)], 'radius': [LS * 0.75, LS * 0.75], 'blend': 'add',
+         'fill': {'radial': {'stops': [[0, '#FFD9A055' if i != 0 else '#FFE2A088'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]}
+    energy.append(grp)
+    energy.append({'id': f'spark-{i}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'depth': {'d': 0.95}, 'time': [e(ta), e(ta + 0.25)], 'blend': 'add',
+                   'center': [x, y0], 'radius': [9, 9], 'fill': {'radial': {'stops': [[0, '#E8F4FFFF'], [1, '#9CD0FF00']]}},
+                   'tracks': {'y': [[e(ta), 0], [e(ta + 0.22), DROP, 'in']], 'opacity': [[e(ta), 1], [e(ta + 0.25), 0]]}})
+# the current: a blue-white pulse runs the line left to right with a short glowing tail
+pulse_x = [[e(t_pulse0), -80], [e(t_pulse1), 1080, 'linear']]
+pulse_y = [[e(t_pulse0), WIRE_Y(-80)]] + [[e(px(x)), WIRE_Y(x), 'linear'] for x in (560, 1080)]
+for k, (r, a) in enumerate([(16, 'FF'), (11, 'AA'), (8, '66')]):
+    energy.append({'id': f'pulse-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'time': [e(t_pulse0), e(t_pulse1 + 0.1)], 'blend': 'add',
+                   'center': [0, 0], 'radius': [r * 1.8, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{a}'], [0.4, f'#7FC4FF{a}'], [1, '#7FC4FF00']]}},
+                   'tracks': {'x': [[t, v - 14 * k] for t, v, *z in pulse_x], 'y': pulse_y}, 'strokeRole': 'primary'})
+energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 40], e(t_el - 0.1), e(t_tok + 0.6), C4))
+# the token stream: tilt down past the low roofs to the data cable running along a cornice; tokens flow along it and the
+# building's windows light, each doing language work (the 2.1 building, seen again)
+DC = [-500, 600, 2000, 277.8]; FA2 = [80, 760, 840, 472.5]
+CABLE_Y = R3(DC[1] + 0.33 * DC[3])
+energy += [plate('cable', 'U2-data-cable', DC, 7, unit_dur=eu.duration),
+           plate('facade-A2', 'U2-facade-A', FA2, 4, unit_dur=eu.duration),
+           {'id': 'windows-A2', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 4.5, 'depth': {'d': 1}, 'at': FA2[:2], 'size': FA2[2:], 'rects': grid_rects(FA2, 'U2-facade-A.windows.json'),
+            'litAsset': 'U2-facade-A-lit', 'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 760], 'ramp': 0.3}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]},
+            'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 0.7, 'color': 'white', 'alpha': 0.85, 'width': 1.6}}]
+for k in range(28):
+    t0 = t_tok + 0.15 + k * 0.07; x0 = -60 if k % 2 else 1060
+    energy.append({'id': f'token-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 8, 'time': [e(t0), e(t0 + 1.4)], 'blend': 'add', 'center': [0, 0],
+                   'radius': [5, 5], 'fill': {'radial': {'stops': [[0, '#FFE3A8FF'], [0.45, '#FFB547CC'], [1, '#FFB54700']]}},
+                   'tracks': {'x': [[e(t0), x0], [e(t0 + 1.2), 500 + (k - 14) * 22, 'out']], 'y': [[e(t0), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 1.2), CABLE_Y + 150 + (k % 4) * 40, 'in']],
+                                 'opacity': [[e(t0), 0], [e(t0 + 0.1), 1], [e(t0 + 1.2), 1], [e(t0 + 1.4), 0]]}})
+energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 588], e(t_tok - 0.1), eu.duration, C4))
+CAM_E = (500, 220, 1.0); CAM_T = (500, 840, 1.0)
+cam_e = {'x': [[0, 500]], 'y': [[0, CAM_E[1]], [e(t_tok - 0.55), CAM_E[1]], [e(t_tok + 0.25), CAM_T[1], 'signature']],
+         'zoom': [[0, 1.0], [e(t_tok - 0.55), 1.06, 'signature'], [e(t_tok + 0.25), 1.0, 'signature'], [eu.duration, 1.04, 'signature']],
+         '_why': 'hold on the line while the current runs (1.00 -> 1.06, the labels never crop, P14); a tilt down to the token cable at "token"'}
+write(U / 'assets/copy-energy.json', C4)
+write(U / 'energy.json', unit_json(eu, 'Unit 2d · the electron stream and the token stream (PLAN 2.7)', 'copy-energy.json',
+      ['U2-sky-night', 'U2-power-lines', 'U2-load-bulb', 'U2-load-motor', 'U2-load-heater', 'U2-load-radio', 'U2-data-cable', 'U2-facade-A', 'U2-facade-A-lit'],
+      cam_e, VOICE(eu, 'L14') + [music_clip(eu, -15)], energy, {'L14': e(L14s), 'electron': e(t_el), 'token': e(t_tok)}))
+print(f'energy {eu.duration} s ({eu.start}-{eu.end})')
+
+# ================= 2.8-2.9 (u2-earth) L15: from the street to the whole Earth; L16 "Think about it." holds still =================
+L15s, L15e = speech('L15'); L16s, L16e = speech('L16')
+ou = Unit('u2-earth', TL['L15']['at'], TL['L17']['at']); o = ou.t; C5 = {}
+EASES = json.loads((CUT / 'video.json').read_text())['easings']
+def bez(x1, y1, x2, y2):
+    def f(x):
+        t = x
+        for _ in range(30):
+            cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3; dx = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t
+            t = min(1, max(0, t - (cx - x) / (dx or 1e-6)))
+        return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3
+    return f
+def zoompan(v0, v1, rho, p):   # van Wijk & Nuij, the compiler's camera paths (same formula)
+    (x0, y0, w0), (x1, y1, w1) = v0, v1; dx, dy = x1 - x0, y1 - y0; d2 = dx * dx + dy * dy; d1 = math.sqrt(d2); r2 = rho * rho
+    if d1 < 1e-6: return x0, y0, w0 * (w1 / w0) ** p
+    b0 = (w1 * w1 - w0 * w0 + r2 * r2 * d2) / (2 * w0 * r2 * d1); b1 = (w1 * w1 - w0 * w0 - r2 * r2 * d2) / (2 * w1 * r2 * d1)
+    r0 = math.log(math.sqrt(b0 * b0 + 1) - b0); r1 = math.log(math.sqrt(b1 * b1 + 1) - b1); S = (r1 - r0) / rho; s_ = p * S
+    cr = math.cosh(r0); uu = w0 / r2 * (cr * math.tanh(rho * s_ + r0) - math.sinh(r0))
+    return x0 + dx * uu / d1, y0 + dy * uu / d1, w0 * cr / math.cosh(rho * s_ + r0)
+def zoom_times(cam0, cam1, t0, t1, ease, thresholds):
+    """Film times at which the path's zoom crosses each threshold (zoom falling from cam0 to cam1)."""
+    f = bez(*EASES[ease]); out = []
+    for z in thresholds:
+        lo, hi = 0.0, 1.0
+        for _ in range(50):
+            m = (lo + hi) / 2; zz = W / zoompan((cam0[0], cam0[1], W / cam0[2]), (cam1[0], cam1[1], W / cam1[2]), 1.42, f(m))[2]
+            if (zz > z) == (cam0[2] > cam1[2]): lo = m
+            else: hi = m
+        out.append(R3(t0 + (t1 - t0) * (lo + hi) / 2))
+    return out
+# nested plates, all in one world: Earth (a 4096 px square, globe ~93.5% of it), the region inside it, the city inside that
+GE = 1000.0; EARTH = [0, 0, GE, GE]; GC = (0.496 * GE, 0.4945 * GE); GD = 0.935 * GE
+cities = json.loads((U / 'assets/U2-earth.cities.json').read_text())
+anchor = min(cities, key=lambda p: (p[0] - 0.62) ** 2 + (p[1] - 0.30) ** 2)        # a lit region in the northern hemisphere, toward the viewer
+RG = [R3(anchor[0] * GE - 40), R3(anchor[1] * GE - 22.5), 80, 45]                    # the region plate: 80 u of Earth
+AE = [R3(RG[0] + 40 - 4), R3(RG[1] + 22.5 - 2.25), 8, 4.5]                           # the city plate inside it
+CAM_O0 = (AE[0] + 4, AE[1] + 2.25, W / AE[2] * 1.02)                                 # the city fills the frame (continues 2.4's aerial view)
+CAM_O1 = (GC[0], GC[1], 0.7 * H / GD)                                                # Earth fills 70% of the frame height at "scale"
+t_o0, t_scale = R3(L15s - 0.2), word('L15', 'scale')
+tz = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / AE[2] * 0.7, W / AE[2] * 0.35, W / RG[2] * 0.7, W / RG[2] * 0.35])
+earth = [plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
+         plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': [[o(tz[2]), 1], [o(tz[3]), 0, 'smooth']]}, edgeFade={'left': 0.15, 'right': 0.15, 'top': 0.15, 'bottom': 0.15}),
+         plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': [[o(tz[0]), 1], [o(tz[1]), 0, 'smooth']]}, edgeFade={'left': 0.12, 'right': 0.12, 'top': 0.12, 'bottom': 0.12})]
+# token arcs between lit cities: 48 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
+rng = random.Random(15); vis = [p for p in cities if (p[0] * GE - GC[0]) ** 2 + (p[1] * GE - GC[1]) ** 2 < (0.43 * GE) ** 2]
+t_arc0, t_arc1 = R3(word('L15', 'processing') - 0.2), R3(t_scale + 0.6)
+NARC = 48
+for k in range(NARC):
+    while True:   # short and medium hops between lit cities (long chords across the disc read as a ball of yarn)
+        a, b = rng.sample(vis, 2)
+        if 0.06 < math.hypot(a[0] - b[0], a[1] - b[1]) < 0.28: break
+    ax, ay, bx, by = a[0] * GE, a[1] * GE, b[0] * GE, b[1] * GE
+    mx, my = (ax + bx) / 2, (ay + by) / 2; nx, ny = mx - GC[0], my - GC[1]; nl = math.hypot(nx, ny) or 1; L_ = math.hypot(bx - ax, by - ay)
+    cx_, cy_ = mx + nx / nl * L_ * 0.22, my + ny / nl * L_ * 0.22
+    pts = [[R3((1 - u) ** 2 * ax + 2 * u * (1 - u) * cx_ + u * u * bx), R3((1 - u) ** 2 * ay + 2 * u * (1 - u) * cy_ + u * u * by)] for u in [i / 24 for i in range(25)]]
+    t0 = t_arc0 + (t_arc1 - t_arc0 - 0.8) * k / (NARC - 1)
+    earth.append({'id': f'arc-{k}', 'type': 'path', 'space': 'world', 'z': 5, 'time': [o(t0), ou.duration], 'points': pts, 'curve': 'smooth',
+                  'draw': [[o(t0), 0], [o(t0 + 0.8), 1, 'out']], 'brush': {'width': R3(3 / CAM_O1[2]), 'color': 'heroAmber', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': k},
+                  'style': {'filter': 'drop-shadow(0px 0px 6px rgba(255,181,71,0.9))'}, 'strokeRole': 'secondary'})
+cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, CAM_O0[1]], [o(t_o0), CAM_O0[1]], [o(t_scale), CAM_O1[1]]],
+         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
+         '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
+write(U / 'assets/copy-earth.json', C5)
+write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
+      cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15)], earth, {'L15': o(L15s), 'L16': o(L16s)}))
+print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}')
+
+# ================= 2.10-2.11 (u2-power) L17: physical power, cognitive power; the library window =================
+L17s, L17e = speech('L17')
+U3_START = R3(speech('L18')[0] - 0.75)
+pu = Unit('u2-power', TL['L17']['at'], U3_START); q = pu.t; C6 = {}
+t_phys, t_era, t_cog = word('L17', 'physical'), word('L17', 'era'), word('L17', 'cognitive')
+t_lib = R3(L17e + 0.15)   # the whip to the library window
+T_LOB = R3(t_era + 1.3)   # across the river and into the lit lobby, landing before "cognitive"
+IND = [0, 0, 1000, 562.5]; TOW = [1000, 0, 1000, 562.5]; LIB = [2100, 0, 1000, 562.5]
+# the descent: the industrial waterfront is a spot on the Earth we left; the globe is placed so that spot is IND, and the
+# camera falls from the whole Earth (as 2.9 ended) onto it
+SPOT = min(cities, key=lambda p: (p[0] - 0.53) ** 2 + (p[1] - 0.29) ** 2)
+K = 160.0                                                                     # Earth is K x the plate's width
+side = K * 1000                                      # world size of the Earth plate's side
+EARTH2 = [R3(500 - SPOT[0] * side), R3(281.25 - SPOT[1] * side), side, side]
+GD2 = 0.935 * side; GC2 = (EARTH2[0] + 0.496 * side, EARTH2[1] + 0.4945 * side)
+CAM_P0 = (GC2[0], GC2[1], 0.7 * H / GD2); CAM_P1 = (500, 281.25, 1.0)
+t_fall0, t_fall1 = pu.start, R3(pu.start + min(1.2, q(t_phys) - 0.4))   # film times
+tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [0.25, 0.6])
+power = [plate('earth', 'U2-earth-night', EARTH2, 1, unit_dur=pu.duration, tracks={'opacity': [[q(tf[0]), 1], [q(tf[1]), 0, 'smooth']]}),
+         plate('industrial', 'U2-industrial', IND, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[0]), 0], [q(tf[1]), 1, 'smooth']]}, edgeFade={'left': 0.06, 'right': 0.06, 'top': 0.06, 'bottom': 0.06}),
+         plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration), plate('library', 'U2-library-window', LIB, 2, unit_dur=pu.duration)]
+# four machines on the quay come to life in turn at "physical": each 175 u (I9 >= 150), dark until its turn, then lit and moving
+MACH = [('U2-steam-engine', 225, 'rock'), ('U2-loom', 430, 'rock'), ('U2-locomotive', 650, 'roll'), ('U2-printing-press', 860, 'rock')]
+MS, MB = 175, 512
+for i, (a, x, mode) in enumerate(MACH):
+    ta = t_phys + 0.1 + i * 0.35; osc = [[q(ta), 0]] + [[R3(q(ta) + k * 0.18), (0.6 if k % 2 else -0.6), 'smooth'] for k in range(1, 40) if q(ta) + k * 0.18 < pu.duration]
+    tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, 60, 'linear']]}
+    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, MB], 'tracks': tr, 'children': [
+        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'grade': {'exposure': -2.2, 'saturation': 0.4},
+         'tracks': {'opacity': [[0, 0], [q(tf[1]), 0], [q(tf[1] + 0.3), 1]]}},
+        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
+        {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, MB - MS * 0.45], 'radius': [MS * 0.7, MS * 0.55], 'blend': 'add',
+         'fill': {'radial': {'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
+power.append(label('lab-p', 'lp', 'physical power', [500, 52], q(t_phys - 0.1), q(t_era + 0.3), C6))
+# across the river: the towers; inside the lit lobby four people do four kinds of thinking work (150 u each, I9)
+LOB = [TOW[0] + 0.62 * TOW[2], TOW[1] + 0.447 * TOW[3], 0.30 * TOW[2], 0.087 * TOW[3]]   # the lit lobby rooms (measured on a render: world y 251-300)
+COG = ['U2-cog-doctor', 'U2-cog-scientist', 'U2-cog-translator', 'U2-cog-engineer']; CS = 50   # x zoom 4.2 = 210 u; each person ~75% of it, >= 150 u (I9)
+for i, a in enumerate(COG):
+    x = LOB[0] + LOB[2] / 2 + (i - 1.5) * 57; ta = T_LOB - 0.1 + i * 0.3
+    power.append(plate(f'cog-{i}', a, [R3(x - CS / 2), R3(LOB[1] + LOB[3] - CS), CS, CS], 3, unit_dur=pu.duration, through={'rect': [R3(v) for v in LOB], 'd': 1},
+                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}))
+    for m in range(5):
+        tm = ta - 0.5 + m * 0.08
+        power.append({'id': f'cog-{i}-mote-{m}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 5, 'time': [q(tm), q(tm + 0.6)], 'blend': 'add', 'center': [R3(x + (m - 2) * 4), R3(LOB[1] - 60)],
+                      'radius': [2.2, 2.2], 'fill': {'radial': {'stops': [[0, '#FFE3A8FF'], [1, '#FFB54700']]}},
+                      'tracks': {'y': [[q(tm), 0], [q(tm + 0.55), 75, 'in']], 'opacity': [[q(tm), 0], [q(tm + 0.1), 1], [q(tm + 0.6), 0]]}})
+power.append(label('lab-c', 'lc', 'cognitive power', [500, 52], q(T_LOB - 0.1), q(t_lib + 0.15), C6, space='frame'))
+power[-1]['_why'] = 'frame space while the camera is pushed in on the lobby (T1 36 u effective)'
+# 2.11: a whip right finds the library's tall lit window; push through its glass (Unit 3 opens inside)
+WIN = (LIB[0] + 0.522 * LIB[2], LIB[1] + 0.43 * LIB[3]); ZW = 1000 / (0.175 * LIB[2]) * 1.1
+CAM_TOW = (TOW[0] + 500, 281.25, 1.0); CAM_LOB = (LOB[0] + LOB[2] / 2, LOB[1] + LOB[3] / 2, 4.2)
+cam_p = {'zoomSpace': 'log',
+  'x': [[0, R3(CAM_P0[0])], [q(t_fall1), 500], [q(t_era), 500], [q(T_LOB), R3(CAM_LOB[0])], [q(t_lib), R3(CAM_LOB[0])], [q(t_lib + 0.4), R3(WIN[0]), 'signature']],
+  'y': [[0, R3(CAM_P0[1])], [q(t_fall1), 281.25], [q(t_era), 281.25], [q(T_LOB), R3(CAM_LOB[1])], [q(t_lib), R3(CAM_LOB[1])], [q(t_lib + 0.4), R3(WIN[1]), 'signature']],
+  'zoom': [[0, round(CAM_P0[2], 7)], [q(t_fall1), 1.0], [q(t_era), 1.05, 'signature'], [q(T_LOB), 4.2], [q(t_lib), 4.3, 'linear'], [q(t_lib + 0.4), 1.0, 'signature'], [pu.duration, R3(ZW), 'in']],
+  'paths': [{'time': [0, q(t_fall1)], 'ease': 'signature'}, {'time': [q(t_era), q(T_LOB)], 'ease': 'signature', '_why': 'across the river and up into the lit lobby in one move'}],
+  '_why': 'fall to the waterfront; a single-axis pan across the river at "era"; a push in on the lit lobby at "cognitive"; a whip to the library window and a push through its glass'}
+write(U / 'assets/copy-power.json', C6)
+write(U / 'power.json', unit_json(pu, 'Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)', 'copy-power.json',
+      ['U2-earth-night', 'U2-industrial', 'U2-towers', 'U2-library-window'] + [m[0] for m in MACH] + COG,
+      cam_p, VOICE(pu, 'L17') + [music_clip(pu, -15)], [n for n in power if n], {'L17': q(L17s), 'physical': q(t_phys), 'era': q(t_era), 'cognitive': q(t_cog)}))
+print(f'power {pu.duration} s ({pu.start}-{pu.end}); Earth side {side:.0f} u, fall zoom {CAM_P0[2]:.5f}')

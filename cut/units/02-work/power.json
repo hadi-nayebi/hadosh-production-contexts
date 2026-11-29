@@ -1,0 +1,2845 @@
+{
+ "id": "u2-power",
+ "title": "Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)",
+ "duration": 9.02,
+ "copy": "assets/copy-power.json",
+ "assets": {
+  "U2-earth-night": {
+   "src": "assets/img/U2-earth-night.png",
+   "kind": "image"
+  },
+  "U2-industrial": {
+   "src": "assets/img/U2-industrial.jpg",
+   "kind": "image"
+  },
+  "U2-towers": {
+   "src": "assets/img/U2-towers.jpg",
+   "kind": "image"
+  },
+  "U2-library-window": {
+   "src": "assets/img/U2-library-window.jpg",
+   "kind": "image"
+  },
+  "U2-steam-engine": {
+   "src": "assets/img/U2-steam-engine.png",
+   "kind": "image"
+  },
+  "U2-loom": {
+   "src": "assets/img/U2-loom.png",
+   "kind": "image"
+  },
+  "U2-locomotive": {
+   "src": "assets/img/U2-locomotive.png",
+   "kind": "image"
+  },
+  "U2-printing-press": {
+   "src": "assets/img/U2-printing-press.png",
+   "kind": "image"
+  },
+  "U2-cog-doctor": {
+   "src": "assets/img/U2-cog-doctor.png",
+   "kind": "image"
+  },
+  "U2-cog-scientist": {
+   "src": "assets/img/U2-cog-scientist.png",
+   "kind": "image"
+  },
+  "U2-cog-translator": {
+   "src": "assets/img/U2-cog-translator.png",
+   "kind": "image"
+  },
+  "U2-cog-engineer": {
+   "src": "assets/img/U2-cog-engineer.png",
+   "kind": "image"
+  },
+  "copy": {
+   "src": "assets/copy-power.json",
+   "kind": "copy"
+  }
+ },
+ "cues": {
+  "L17": 0.01,
+  "physical": 2.18,
+  "era": 4.57,
+  "cognitive": 6.65,
+  "end": 9.02
+ },
+ "camera": {
+  "zoomSpace": "log",
+  "x": [
+   [
+    0,
+    -8028.0
+   ],
+   [
+    1.2,
+    500
+   ],
+   [
+    4.57,
+    500
+   ],
+   [
+    5.87,
+    1770.0
+   ],
+   [
+    7.42,
+    1770.0
+   ],
+   [
+    7.82,
+    2622.0,
+    "signature"
+   ]
+  ],
+  "y": [
+   [
+    0,
+    34953.25
+   ],
+   [
+    1.2,
+    281.25
+   ],
+   [
+    4.57,
+    281.25
+   ],
+   [
+    5.87,
+    275.906
+   ],
+   [
+    7.42,
+    275.906
+   ],
+   [
+    7.82,
+    241.875,
+    "signature"
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    0.002632
+   ],
+   [
+    1.2,
+    1.0
+   ],
+   [
+    4.57,
+    1.05,
+    "signature"
+   ],
+   [
+    5.87,
+    4.2
+   ],
+   [
+    7.42,
+    4.3,
+    "linear"
+   ],
+   [
+    7.82,
+    1.0,
+    "signature"
+   ],
+   [
+    9.02,
+    6.286,
+    "in"
+   ]
+  ],
+  "paths": [
+   {
+    "time": [
+     0,
+     1.2
+    ],
+    "ease": "signature"
+   },
+   {
+    "time": [
+     4.57,
+     5.87
+    ],
+    "ease": "signature",
+    "_why": "across the river and up into the lit lobby in one move"
+   }
+  ],
+  "_why": "fall to the waterfront; a single-axis pan across the river at \"era\"; a push in on the lit lobby at \"cognitive\"; a whip to the library window and a push through its glass"
+ },
+ "audio": [
+  {
+   "id": "L17",
+   "asset": "../../assets/audio/narration/master.wav",
+   "at": 0.0,
+   "gain_dB": 0,
+   "bus": "voice",
+   "from": 72.929,
+   "to": 80.42
+  },
+  {
+   "id": "music",
+   "asset": "../../assets/audio/music-r3.wav",
+   "at": 0.0,
+   "from": 82.36,
+   "to": 91.38,
+   "gain_dB": -15,
+   "bus": "music"
+  }
+ ],
+ "duck": [
+  {
+   "bus": "music",
+   "under": "voice",
+   "depth_dB": -9,
+   "attack": 0.05,
+   "release": 0.4,
+   "threshold_dB": -40,
+   "_rule": "A4"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "u2-power",
+   "time": [
+    0,
+    9.02
+   ],
+   "nodes": [
+    {
+     "id": "earth",
+     "type": "image",
+     "asset": "U2-earth-night",
+     "space": "world",
+     "at": [
+      -87388.0,
+      -44166.75
+     ],
+     "size": [
+      160000.0,
+      160000.0
+     ],
+     "z": 1,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0.593,
+        1
+       ],
+       [
+        0.787,
+        0,
+        "smooth"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "industrial",
+     "type": "image",
+     "asset": "U2-industrial",
+     "space": "world",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 2,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        0.593,
+        0
+       ],
+       [
+        0.787,
+        1,
+        "smooth"
+       ]
+      ]
+     },
+     "edgeFade": {
+      "left": 0.06,
+      "right": 0.06,
+      "top": 0.06,
+      "bottom": 0.06
+     }
+    },
+    {
+     "id": "towers",
+     "type": "image",
+     "asset": "U2-towers",
+     "space": "world",
+     "at": [
+      1000,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 2,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ]
+    },
+    {
+     "id": "library",
+     "type": "image",
+     "asset": "U2-library-window",
+     "space": "world",
+     "at": [
+      2100,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 2,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ]
+    },
+    {
+     "id": "machine-0",
+     "type": "group",
+     "space": "world",
+     "z": 4,
+     "time": [
+      0,
+      5.97
+     ],
+     "origin": [
+      225,
+      512
+     ],
+     "tracks": {
+      "rotation": [
+       [
+        2.28,
+        0
+       ],
+       [
+        2.46,
+        0.6,
+        "smooth"
+       ],
+       [
+        2.64,
+        -0.6,
+        "smooth"
+       ],
+       [
+        2.82,
+        0.6,
+        "smooth"
+       ],
+       [
+        3.0,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.18,
+        0.6,
+        "smooth"
+       ],
+       [
+        3.36,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.54,
+        0.6,
+        "smooth"
+       ],
+       [
+        3.72,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.9,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.08,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.26,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.44,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.62,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.8,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.98,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.16,
+        -0.6,
+        "smooth"
+       ],
+       [
+        5.34,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.52,
+        -0.6,
+        "smooth"
+       ],
+       [
+        5.7,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.88,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.06,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.24,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.42,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.6,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.78,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.96,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.14,
+        0.6,
+        "smooth"
+       ],
+       [
+        7.32,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.5,
+        0.6,
+        "smooth"
+       ],
+       [
+        7.68,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.86,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.04,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.22,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.4,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.58,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.76,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.94,
+        0.6,
+        "smooth"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "m0-dim",
+       "type": "image",
+       "asset": "U2-steam-engine",
+       "at": [
+        137.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "grade": {
+        "exposure": -2.2,
+        "saturation": 0.4
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.787,
+          0
+         ],
+         [
+          1.087,
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m0-lit",
+       "type": "image",
+       "asset": "U2-steam-engine",
+       "at": [
+        137.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          2.28,
+          0
+         ],
+         [
+          2.58,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m0-glow",
+       "type": "shape",
+       "shape": "ellipse",
+       "center": [
+        225,
+        433.25
+       ],
+       "radius": [
+        122.49999999999999,
+        96.25000000000001
+       ],
+       "blend": "add",
+       "fill": {
+        "radial": {
+         "stops": [
+          [
+           0,
+           "#FFB86A44"
+          ],
+          [
+           1,
+           "#FFB86A00"
+          ]
+         ]
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          2.28,
+          0
+         ],
+         [
+          2.58,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "machine-1",
+     "type": "group",
+     "space": "world",
+     "z": 4,
+     "time": [
+      0,
+      5.97
+     ],
+     "origin": [
+      430,
+      512
+     ],
+     "tracks": {
+      "rotation": [
+       [
+        2.63,
+        0
+       ],
+       [
+        2.81,
+        0.6,
+        "smooth"
+       ],
+       [
+        2.99,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.17,
+        0.6,
+        "smooth"
+       ],
+       [
+        3.35,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.53,
+        0.6,
+        "smooth"
+       ],
+       [
+        3.71,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.89,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.07,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.25,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.43,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.61,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.79,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.97,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.15,
+        -0.6,
+        "smooth"
+       ],
+       [
+        5.33,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.51,
+        -0.6,
+        "smooth"
+       ],
+       [
+        5.69,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.87,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.05,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.23,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.41,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.59,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.77,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.95,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.13,
+        0.6,
+        "smooth"
+       ],
+       [
+        7.31,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.49,
+        0.6,
+        "smooth"
+       ],
+       [
+        7.67,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.85,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.03,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.21,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.39,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.57,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.75,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.93,
+        0.6,
+        "smooth"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "m1-dim",
+       "type": "image",
+       "asset": "U2-loom",
+       "at": [
+        342.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "grade": {
+        "exposure": -2.2,
+        "saturation": 0.4
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.787,
+          0
+         ],
+         [
+          1.087,
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m1-lit",
+       "type": "image",
+       "asset": "U2-loom",
+       "at": [
+        342.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          2.63,
+          0
+         ],
+         [
+          2.93,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m1-glow",
+       "type": "shape",
+       "shape": "ellipse",
+       "center": [
+        430,
+        433.25
+       ],
+       "radius": [
+        122.49999999999999,
+        96.25000000000001
+       ],
+       "blend": "add",
+       "fill": {
+        "radial": {
+         "stops": [
+          [
+           0,
+           "#FFB86A44"
+          ],
+          [
+           1,
+           "#FFB86A00"
+          ]
+         ]
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          2.63,
+          0
+         ],
+         [
+          2.93,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "machine-2",
+     "type": "group",
+     "space": "world",
+     "z": 4,
+     "time": [
+      0,
+      5.97
+     ],
+     "origin": [
+      650,
+      512
+     ],
+     "tracks": {
+      "x": [
+       [
+        2.98,
+        0
+       ],
+       [
+        9.02,
+        60,
+        "linear"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "m2-dim",
+       "type": "image",
+       "asset": "U2-locomotive",
+       "at": [
+        562.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "grade": {
+        "exposure": -2.2,
+        "saturation": 0.4
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.787,
+          0
+         ],
+         [
+          1.087,
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m2-lit",
+       "type": "image",
+       "asset": "U2-locomotive",
+       "at": [
+        562.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          2.98,
+          0
+         ],
+         [
+          3.28,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m2-glow",
+       "type": "shape",
+       "shape": "ellipse",
+       "center": [
+        650,
+        433.25
+       ],
+       "radius": [
+        122.49999999999999,
+        96.25000000000001
+       ],
+       "blend": "add",
+       "fill": {
+        "radial": {
+         "stops": [
+          [
+           0,
+           "#FFB86A44"
+          ],
+          [
+           1,
+           "#FFB86A00"
+          ]
+         ]
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          2.98,
+          0
+         ],
+         [
+          3.28,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "machine-3",
+     "type": "group",
+     "space": "world",
+     "z": 4,
+     "time": [
+      0,
+      5.97
+     ],
+     "origin": [
+      860,
+      512
+     ],
+     "tracks": {
+      "rotation": [
+       [
+        3.33,
+        0
+       ],
+       [
+        3.51,
+        0.6,
+        "smooth"
+       ],
+       [
+        3.69,
+        -0.6,
+        "smooth"
+       ],
+       [
+        3.87,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.05,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.23,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.41,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.59,
+        0.6,
+        "smooth"
+       ],
+       [
+        4.77,
+        -0.6,
+        "smooth"
+       ],
+       [
+        4.95,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.13,
+        -0.6,
+        "smooth"
+       ],
+       [
+        5.31,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.49,
+        -0.6,
+        "smooth"
+       ],
+       [
+        5.67,
+        0.6,
+        "smooth"
+       ],
+       [
+        5.85,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.03,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.21,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.39,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.57,
+        -0.6,
+        "smooth"
+       ],
+       [
+        6.75,
+        0.6,
+        "smooth"
+       ],
+       [
+        6.93,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.11,
+        0.6,
+        "smooth"
+       ],
+       [
+        7.29,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.47,
+        0.6,
+        "smooth"
+       ],
+       [
+        7.65,
+        -0.6,
+        "smooth"
+       ],
+       [
+        7.83,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.01,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.19,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.37,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.55,
+        0.6,
+        "smooth"
+       ],
+       [
+        8.73,
+        -0.6,
+        "smooth"
+       ],
+       [
+        8.91,
+        0.6,
+        "smooth"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "m3-dim",
+       "type": "image",
+       "asset": "U2-printing-press",
+       "at": [
+        772.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "grade": {
+        "exposure": -2.2,
+        "saturation": 0.4
+       },
+       "tracks": {
+        "opacity": [
+         [
+          0,
+          0
+         ],
+         [
+          0.787,
+          0
+         ],
+         [
+          1.087,
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m3-lit",
+       "type": "image",
+       "asset": "U2-printing-press",
+       "at": [
+        772.5,
+        337
+       ],
+       "size": [
+        175,
+        175
+       ],
+       "tracks": {
+        "opacity": [
+         [
+          3.33,
+          0
+         ],
+         [
+          3.63,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "m3-glow",
+       "type": "shape",
+       "shape": "ellipse",
+       "center": [
+        860,
+        433.25
+       ],
+       "radius": [
+        122.49999999999999,
+        96.25000000000001
+       ],
+       "blend": "add",
+       "fill": {
+        "radial": {
+         "stops": [
+          [
+           0,
+           "#FFB86A44"
+          ],
+          [
+           1,
+           "#FFB86A00"
+          ]
+         ]
+        }
+       },
+       "tracks": {
+        "opacity": [
+         [
+          3.33,
+          0
+         ],
+         [
+          3.63,
+          1,
+          "enter"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "lab-p",
+     "type": "text",
+     "copy": "lp",
+     "font": "display",
+     "size": 36,
+     "color": "textWarm",
+     "align": "center",
+     "tier": "T1",
+     "space": "world",
+     "z": 12,
+     "at": [
+      500,
+      52
+     ],
+     "time": [
+      2.08,
+      4.87
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        2.08,
+        0
+       ],
+       [
+        2.48,
+        1,
+        "enter"
+       ],
+       [
+        4.57,
+        1
+       ],
+       [
+        4.87,
+        0,
+        "exit"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-0",
+     "type": "image",
+     "asset": "U2-cog-doctor",
+     "space": "world",
+     "at": [
+      1659.5,
+      250.375
+     ],
+     "size": [
+      50,
+      50
+     ],
+     "z": 3,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ],
+     "through": {
+      "rect": [
+       1620.0,
+       251.438,
+       300.0,
+       48.938
+      ],
+      "d": 1
+     },
+     "tracks": {
+      "opacity": [
+       [
+        5.77,
+        0
+       ],
+       [
+        6.12,
+        1,
+        "enter"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-0-mote-0",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.27,
+      5.87
+     ],
+     "blend": "add",
+     "center": [
+      1676.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.27,
+        0
+       ],
+       [
+        5.82,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.27,
+        0
+       ],
+       [
+        5.37,
+        1
+       ],
+       [
+        5.87,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-0-mote-1",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.35,
+      5.95
+     ],
+     "blend": "add",
+     "center": [
+      1680.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.35,
+        0
+       ],
+       [
+        5.9,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.35,
+        0
+       ],
+       [
+        5.45,
+        1
+       ],
+       [
+        5.95,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-0-mote-2",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.43,
+      6.03
+     ],
+     "blend": "add",
+     "center": [
+      1684.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.43,
+        0
+       ],
+       [
+        5.98,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.43,
+        0
+       ],
+       [
+        5.53,
+        1
+       ],
+       [
+        6.03,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-0-mote-3",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.51,
+      6.11
+     ],
+     "blend": "add",
+     "center": [
+      1688.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.51,
+        0
+       ],
+       [
+        6.06,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.51,
+        0
+       ],
+       [
+        5.61,
+        1
+       ],
+       [
+        6.11,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-0-mote-4",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.59,
+      6.19
+     ],
+     "blend": "add",
+     "center": [
+      1692.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.59,
+        0
+       ],
+       [
+        6.14,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.59,
+        0
+       ],
+       [
+        5.69,
+        1
+       ],
+       [
+        6.19,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-1",
+     "type": "image",
+     "asset": "U2-cog-scientist",
+     "space": "world",
+     "at": [
+      1716.5,
+      250.375
+     ],
+     "size": [
+      50,
+      50
+     ],
+     "z": 3,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ],
+     "through": {
+      "rect": [
+       1620.0,
+       251.438,
+       300.0,
+       48.938
+      ],
+      "d": 1
+     },
+     "tracks": {
+      "opacity": [
+       [
+        6.07,
+        0
+       ],
+       [
+        6.42,
+        1,
+        "enter"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-1-mote-0",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.57,
+      6.17
+     ],
+     "blend": "add",
+     "center": [
+      1733.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.57,
+        0
+       ],
+       [
+        6.12,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.57,
+        0
+       ],
+       [
+        5.67,
+        1
+       ],
+       [
+        6.17,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-1-mote-1",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.65,
+      6.25
+     ],
+     "blend": "add",
+     "center": [
+      1737.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.65,
+        0
+       ],
+       [
+        6.2,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.65,
+        0
+       ],
+       [
+        5.75,
+        1
+       ],
+       [
+        6.25,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-1-mote-2",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.73,
+      6.33
+     ],
+     "blend": "add",
+     "center": [
+      1741.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.73,
+        0
+       ],
+       [
+        6.28,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.73,
+        0
+       ],
+       [
+        5.83,
+        1
+       ],
+       [
+        6.33,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-1-mote-3",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.81,
+      6.41
+     ],
+     "blend": "add",
+     "center": [
+      1745.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.81,
+        0
+       ],
+       [
+        6.36,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.81,
+        0
+       ],
+       [
+        5.91,
+        1
+       ],
+       [
+        6.41,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-1-mote-4",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.89,
+      6.49
+     ],
+     "blend": "add",
+     "center": [
+      1749.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.89,
+        0
+       ],
+       [
+        6.44,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.89,
+        0
+       ],
+       [
+        5.99,
+        1
+       ],
+       [
+        6.49,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-2",
+     "type": "image",
+     "asset": "U2-cog-translator",
+     "space": "world",
+     "at": [
+      1773.5,
+      250.375
+     ],
+     "size": [
+      50,
+      50
+     ],
+     "z": 3,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ],
+     "through": {
+      "rect": [
+       1620.0,
+       251.438,
+       300.0,
+       48.938
+      ],
+      "d": 1
+     },
+     "tracks": {
+      "opacity": [
+       [
+        6.37,
+        0
+       ],
+       [
+        6.72,
+        1,
+        "enter"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-2-mote-0",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.87,
+      6.47
+     ],
+     "blend": "add",
+     "center": [
+      1790.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.87,
+        0
+       ],
+       [
+        6.42,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.87,
+        0
+       ],
+       [
+        5.97,
+        1
+       ],
+       [
+        6.47,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-2-mote-1",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      5.95,
+      6.55
+     ],
+     "blend": "add",
+     "center": [
+      1794.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        5.95,
+        0
+       ],
+       [
+        6.5,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        5.95,
+        0
+       ],
+       [
+        6.05,
+        1
+       ],
+       [
+        6.55,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-2-mote-2",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.03,
+      6.63
+     ],
+     "blend": "add",
+     "center": [
+      1798.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.03,
+        0
+       ],
+       [
+        6.58,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.03,
+        0
+       ],
+       [
+        6.13,
+        1
+       ],
+       [
+        6.63,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-2-mote-3",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.11,
+      6.71
+     ],
+     "blend": "add",
+     "center": [
+      1802.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.11,
+        0
+       ],
+       [
+        6.66,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.11,
+        0
+       ],
+       [
+        6.21,
+        1
+       ],
+       [
+        6.71,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-2-mote-4",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.19,
+      6.79
+     ],
+     "blend": "add",
+     "center": [
+      1806.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.19,
+        0
+       ],
+       [
+        6.74,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.19,
+        0
+       ],
+       [
+        6.29,
+        1
+       ],
+       [
+        6.79,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-3",
+     "type": "image",
+     "asset": "U2-cog-engineer",
+     "space": "world",
+     "at": [
+      1830.5,
+      250.375
+     ],
+     "size": [
+      50,
+      50
+     ],
+     "z": 3,
+     "depth": {
+      "d": 1
+     },
+     "time": [
+      0,
+      9.02
+     ],
+     "through": {
+      "rect": [
+       1620.0,
+       251.438,
+       300.0,
+       48.938
+      ],
+      "d": 1
+     },
+     "tracks": {
+      "opacity": [
+       [
+        6.67,
+        0
+       ],
+       [
+        7.02,
+        1,
+        "enter"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-3-mote-0",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.17,
+      6.77
+     ],
+     "blend": "add",
+     "center": [
+      1847.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.17,
+        0
+       ],
+       [
+        6.72,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.17,
+        0
+       ],
+       [
+        6.27,
+        1
+       ],
+       [
+        6.77,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-3-mote-1",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.25,
+      6.85
+     ],
+     "blend": "add",
+     "center": [
+      1851.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.25,
+        0
+       ],
+       [
+        6.8,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.25,
+        0
+       ],
+       [
+        6.35,
+        1
+       ],
+       [
+        6.85,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-3-mote-2",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.33,
+      6.93
+     ],
+     "blend": "add",
+     "center": [
+      1855.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.33,
+        0
+       ],
+       [
+        6.88,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.33,
+        0
+       ],
+       [
+        6.43,
+        1
+       ],
+       [
+        6.93,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-3-mote-3",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.41,
+      7.01
+     ],
+     "blend": "add",
+     "center": [
+      1859.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.41,
+        0
+       ],
+       [
+        6.96,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.41,
+        0
+       ],
+       [
+        6.51,
+        1
+       ],
+       [
+        7.01,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cog-3-mote-4",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "z": 5,
+     "time": [
+      6.49,
+      7.09
+     ],
+     "blend": "add",
+     "center": [
+      1863.5,
+      191.438
+     ],
+     "radius": [
+      2.2,
+      2.2
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFE3A8FF"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "y": [
+       [
+        6.49,
+        0
+       ],
+       [
+        7.04,
+        75,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        6.49,
+        0
+       ],
+       [
+        6.59,
+        1
+       ],
+       [
+        7.09,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "lab-c",
+     "type": "text",
+     "copy": "lc",
+     "font": "display",
+     "size": 36,
+     "color": "textWarm",
+     "align": "center",
+     "tier": "T1",
+     "space": "frame",
+     "z": 12,
+     "at": [
+      500,
+      52
+     ],
+     "time": [
+      5.77,
+      7.57
+     ],
+     "style": {
+      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
+     },
+     "tracks": {
+      "opacity": [
+       [
+        5.77,
+        0
+       ],
+       [
+        6.17,
+        1,
+        "enter"
+       ],
+       [
+        7.27,
+        1
+       ],
+       [
+        7.57,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "_why": "frame space while the camera is pushed in on the lobby (T1 36 u effective)"
+    }
+   ]
+  }
+ ]
+}
