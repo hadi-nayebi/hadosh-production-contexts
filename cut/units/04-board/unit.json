@@ -17817,6 +17817,96 @@
       "d": 1
      },
      "_why": "erased smears stay where the eraser passed (skill §7); texture, not a stroke to read"
+    },
+    {
+     "id": "dust",
+     "type": "swarm",
+     "space": "frame",
+     "time": [
+      0,
+      25.08
+     ],
+     "z": 20,
+     "seed": 4417,
+     "step": 0.03333333333333333,
+     "populations": [
+      {
+       "id": "M",
+       "count": 70,
+       "colors": [
+        "cream"
+       ],
+       "weights": [
+        1
+       ],
+       "size": [
+        1.6,
+        3.2
+       ],
+       "depthBands": [
+        {
+         "share": 0.6,
+         "size": 1.0,
+         "alpha": 0.5,
+         "parallax": 1.0
+        },
+        {
+         "share": 0.4,
+         "size": 0.6,
+         "alpha": 0.3,
+         "parallax": 0.8
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "id": "src-motes",
+       "population": "M",
+       "range": [
+        0,
+        70
+       ],
+       "kind": "field",
+       "at": 0,
+       "field": {
+        "rect": [
+         0,
+         30,
+         115,
+         500
+        ],
+        "seed": 77,
+        "noiseScale": 0.012,
+        "threshold": 0.45
+       }
+      }
+     ],
+     "render": {
+      "headingRate": 2,
+      "headingMinSpeed": 1
+     },
+     "phases": [
+      {
+       "id": "drift",
+       "time": [
+        0,
+        25.08
+       ],
+       "members": {
+        "population": "all"
+       },
+       "forces": {
+        "noise": {
+         "scale": 0.008,
+         "strength": 6,
+         "drift": 0.08
+        },
+        "maxSpeed": 9
+       }
+      }
+     ],
+     "_why": "ambient motion layer (skill §2, PLAN §1 Unit 4): dust lit by the window shafts, slow (<= 9 u/s), faint, kept left of the writing (frame x < 125) so no mote crosses text (I3)"
     }
    ]
   }

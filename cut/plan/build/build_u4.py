@@ -142,6 +142,19 @@ fade = {'id': 'fade-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 't
 assert END - (e_title + 1.5) >= 0.25, ('gaps.json tail too short for the 4.3 hold and fade', END, e_title)
 nodes += chalk + [hero, eraser, hero_end, fade] + smears
 
+# ambient layer (PLAN §1: dust in the sun shafts): motes drift slowly in the window light on the left, in front of the board
+NM = 70
+dust = {'id': 'dust', 'type': 'swarm', 'space': 'frame', 'time': [0, END], 'z': 20, 'seed': 4417, 'step': 1 / 30,
+        'populations': [{'id': 'M', 'count': NM, 'colors': ['cream'], 'weights': [1], 'size': [1.6, 3.2],
+                         'depthBands': [{'share': 0.6, 'size': 1.0, 'alpha': 0.5, 'parallax': 1.0}, {'share': 0.4, 'size': 0.6, 'alpha': 0.3, 'parallax': 0.8}]}],
+        'sources': [{'id': 'src-motes', 'population': 'M', 'range': [0, NM], 'kind': 'field', 'at': 0,
+                     'field': {'rect': [0, 30, 115, 500], 'seed': 77, 'noiseScale': 0.012, 'threshold': 0.45}}],
+        'render': {'headingRate': 2, 'headingMinSpeed': 1},
+        'phases': [{'id': 'drift', 'time': [0, END], 'members': {'population': 'all'},
+                    'forces': {'noise': {'scale': 0.008, 'strength': 6, 'drift': 0.08}, 'maxSpeed': 9}}],
+        '_why': 'ambient motion layer (skill §2, PLAN §1 Unit 4): dust lit by the window shafts, slow (<= 9 u/s), faint, kept left of the writing (frame x < 125) so no mote crosses text (I3)'}
+nodes.append(dust)
+
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
 audio.append(music_clip(u, -19.5))   # Unit 3's measured gain; Unit 4's own A3/A4 check is the mix item (WORKLOG 17)
 
