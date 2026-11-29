@@ -10,6 +10,12 @@
    "at": "2026-11-29 11:37 ET",
    "words": "The volume should slowly decrease so that it is barely audible with the last sentence of the robotic voice before it switches to my voice.",
    "change": "radio gain: one steady fade, linear in dB, from A1's first word (-8 dB) to A4's last (-30 dB) (was -9 -> -16, mostly in the last 3 s)"
+  },
+  "final": {
+   "at": "2026-11-29 11:42 ET",
+   "words": "Okay, lock this R3E and then let's move on.",
+   "listening_copy": "unit1-sound-r3e.m4a",
+   "sha256": "de52c015d3a44ad7b42bb9da61568fe03f96038af51bda9aef98586fa38808c4"
   }
  },
  "gaps": {
