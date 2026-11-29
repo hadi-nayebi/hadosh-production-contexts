@@ -398,8 +398,26 @@ TYPES.image = { draw(g, n, t, ctx) {
     if (aA > 0) { g.globalAlpha = ctx.opacity * aA; drawImageFit(g, n, A, x, y, w, h); }
     if (aB > 0) { g.globalAlpha = ctx.opacity * aB; drawImageFit(g, n, B, x, y, w, h); }
     g.globalAlpha = 1; return; }
-  const im = n._u.assets[n.asset]._img; g.globalAlpha = ctx.opacity;
-  drawImageFit(g, n, im, x, y, w, h); g.globalAlpha = 1; } };
+  const im = n.edgeFade ? fadedImage(n) : n._u.assets[n.asset]._img; g.globalAlpha = ctx.opacity;
+  // `grade`: {exposure: stops, saturation}: a photographic grade of a plate (exposure as a linear-light gain of
+  // 2^stops approximated by CSS brightness; saturation multiplies chroma). For matching a plate to the scene's light,
+  // e.g. lifting a dusk sky so dark birds read against it (T6), never for decoration.
+  const gr = n.grade, pf = g.filter; if (gr) g.filter = `brightness(${Math.pow(2, gr.exposure || 0).toFixed(3)}) saturate(${gr.saturation ?? 1})`;
+  drawImageFit(g, n, im, x, y, w, h); if (gr) g.filter = pf; g.globalAlpha = 1; } };
+// image `edgeFade`: {top, bottom, left, right}, each a fraction of the image's height or width over which its alpha
+// ramps (smoothstep) to 0 at that edge. For plates whose content stops at a hard edge inside the frame (a cloud bank
+// cut off at the plate's bottom): the edge dissolves instead of drawing a line. Computed once per node.
+function fadedImage(n) {
+  if (n._faded) return n._faded; const im = n._u.assets[n.asset]._img, c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in';
+  // destination-in keeps only what the source covers, so each edge's mask spans the whole image: transparent at the
+  // edge, smoothstep up to opaque at the fade fraction, opaque beyond it.
+  const F = n.edgeFade, W_ = im.width, H_ = im.height;
+  const mask = (x0, y0, x1, y1, f) => { const gr = x.createLinearGradient(x0, y0, x1, y1); for (let k = 0; k <= 8; k++) { const q = k / 8; gr.addColorStop(q * f, `rgba(0,0,0,${q * q * (3 - 2 * q)})`); } gr.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = gr; x.fillRect(0, 0, W_, H_); };
+  if (F.bottom) mask(0, H_, 0, 0, F.bottom); if (F.top) mask(0, 0, 0, H_, F.top);
+  if (F.left) mask(0, 0, W_, 0, F.left); if (F.right) mask(W_, 0, 0, 0, F.right);
+  return n._faded = c;
+}
 
 // ---------- shapes ----------
 function fillOf(g, f, box) { if (typeof f === 'string') return col(f); const R = f.radial; const c = R.center || [box[0] + box[2] / 2, box[1] + box[3] / 2];
@@ -602,7 +620,7 @@ TYPES.swarm = {
     // ---- precompute the whole run ----
     S.snaps = []; S.snapEvery = .25; this.reset(n); let t = S.t0, nextSnap = S.t0; S.consumed = []; S.recording = true; // consumed: [t, x, y, agent] (lights can ignite from it)
     const steps = Math.ceil((n._time[1] - S.t0) / S.dt) + 2;
-    for (let s = 0; s < steps; s++) { if (t >= nextSnap - 1e-9) { S.snaps.push(this.snap(n, t)); nextSnap += S.snapEvery; } this.step(n, t, true); t = S.t0 + (s + 1) * S.dt; } S.recording = false;
+    for (let s = 0; s < steps; s++) { if (t >= nextSnap - 1e-9) { S.snaps.push(this.snap(n, t)); nextSnap += S.snapEvery; } this.step(n, t, true); t = S.t0 + (s + 1) * S.dt; } S.recording = false; S.cur = t; // the arrays now hold the end state: the first seek must restore a snapshot
   },
   reset(n) { const S = n._sim; S.alive.fill(0); S.dead.fill(Infinity); S.rim.fill(0); S.lastPass.fill(-1e9); for (const p of S.phases) p.ready = false; S.cur = S.t0; },
   snap(n, t) { const S = n._sim; return {t, x: S.x.slice(), y: S.y.slice(), vx: S.vx.slice(), vy: S.vy.slice(), alive: S.alive.slice(), dead: S.dead.slice(), rim: S.rim.slice(), lastPass: S.lastPass.slice(), hd: S.hd.slice()}; },

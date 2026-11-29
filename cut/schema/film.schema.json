@@ -169,12 +169,14 @@
       "required": [],
       "optional": [
         "asset",
-        "frames",
-        "frameMode",
+        "crop",
+        "edgeFade",
         "fit",
-        "crop"
+        "frameMode",
+        "frames",
+        "grade"
       ],
-      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step')."
+      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step'). edgeFade: {top, bottom, left, right} fractions of the image over which alpha ramps to 0 at that edge. grade: {exposure (stops), saturation}."
     },
     "svg": {
       "required": [

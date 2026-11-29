@@ -241,9 +241,14 @@
      ],
      "depth": {
       "d": 8,
+      "hazeColor": "#547275",
       "_why": "farthest plate; the warm band sits low behind the skyline"
      },
-     "z": 0
+     "z": 0,
+     "grade": {
+      "exposure": 0.7,
+      "_why": "T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)"
+     }
     },
     {
      "id": "clouds",
@@ -264,9 +269,13 @@
      ],
      "depth": {
       "d": 6,
-      "_why": "thin clouds drift (ambient layer); the hook-shaped wisp starts out of frame left"
+      "hazeColor": "#547275",
+      "_why": "thin clouds drift (ambient layer); the hook-shaped wisp starts out of frame left. Its dense lower band stops at the plate edge (y 456, above the roofs), so the lower 30% fades out (CLOUD_FADE): no hard line across the sky"
      },
      "z": 1,
+     "edgeFade": {
+      "bottom": 0.3
+     },
      "tracks": {
       "x": [
        [
@@ -306,6 +315,7 @@
      ],
      "depth": {
       "d": 4,
+      "hazeColor": "#547275",
       "_why": "far towers at the horizon, hazed by depth; spires stay below y 420 so labels sit in clean sky (I3)"
      },
      "z": 2
@@ -320,16 +330,17 @@
      ],
      "asset": "U1-skyline-mid",
      "at": [
-      -100,
+      -250,
       392
      ],
      "size": [
-      1200,
-      333.3
+      1500,
+      416.6
      ],
      "depth": {
       "d": 2.5,
-      "_why": "nearer roofs, water towers and spire along the bottom fifth"
+      "hazeColor": "#547275",
+      "_why": "nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)"
      },
      "z": 3
     },
@@ -1502,7 +1513,7 @@
            "size": 130,
            "at": [
             500,
-            160
+            185
            ],
            "sample": 2.0
           }
@@ -1546,7 +1557,7 @@
            "size": 130,
            "at": [
             500,
-            160
+            185
            ],
            "sample": 2.0,
            "char": 1

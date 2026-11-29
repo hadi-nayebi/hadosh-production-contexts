@@ -70,6 +70,8 @@ for (const ref of video.units) {
     const spec = schema.types[n.type]; if (!spec) { err(w, `unknown type ${n.type}`); return; }
     fields(n, {required: [...schema.common.required, ...spec.required], optional: [...schema.common.optional, ...spec.optional]}, w);
     const time = n.time || inherited.time, space = n.space || inherited.space;
+    if (n.grade != null) { if (n.type !== 'image') err(w, 'grade is for image nodes'); for (const k of Object.keys(n.grade)) if (!['exposure', 'saturation', '_why'].includes(k)) err(w, `unknown grade field ${k}`); }
+    if (n.edgeFade != null) { if (n.type !== 'image') err(w, 'edgeFade is for image nodes'); for (const [k, v] of Object.entries(n.edgeFade)) if (!['top', 'bottom', 'left', 'right'].includes(k) || !(v > 0 && v <= 1)) err(w, `edgeFade.${k} must be a fraction in (0, 1]`); }
     if (n.through != null) { const th = n.through; if (!inherited.top) err(w, 'through is only allowed on top-level scene nodes'); if (space === 'frame') err(w, 'through on a frame-space node');
       if (!Array.isArray(th.rect) || th.rect.length !== 4 || th.rect.some(v => typeof v !== 'number') || th.rect[2] <= 0 || th.rect[3] <= 0) err(w, 'through.rect must be [x, y, w, h] with w, h > 0');
       if (th.d != null && !(th.d > 0)) err(w, 'through.d must be > 0'); for (const k of Object.keys(th)) if (!['rect', 'd', 'radius', 'arch'].includes(k) && !k.startsWith('_')) err(w, `unknown through field "${k}"`); }

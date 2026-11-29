@@ -16,6 +16,7 @@ from lib import *
 
 U = CUT / 'units/01-scale'
 A1s, A1e = speech('A1'); A2s, A2e = speech('A2'); A3s, A3e = speech('A3'); A4s, A4e = speech('A4'); L01s, L01e = speech('L01')
+SKY_EXPOSURE = 0.7
 MUSIC_GAIN = -15   # measured: at -22 the real score sat 28.0-32.8 dB under L01-L07; +7 dB puts the closest line (L07) at 21 dB (A3 >= 20, A4 22)
 HANDOFF = R3(L01s + 0.14)             # the window fills the frame just after the narrator's first word starts
 radio_u = Unit('u1-radio', 0.0, HANDOFF)
@@ -27,11 +28,18 @@ ASSETS = {i: IMG(i) for i in ['U1-room', 'U1-window-frame', 'U1-radio', 'U1-radi
                               'U1-sky-dusk', 'U1-skyline-far', 'U1-skyline-mid', 'U1-clouds', 'U1-starling-sheet']}
 
 # ---------------- the outside composition (sky.json opens on this; frame units, camera at rest) ----------------
+CLOUD_FADE = {'bottom': 0.3}
+# Aerial perspective at dusk tends toward the airlight, the bright horizon sky, not toward dark navy (Koschmieder:
+# L = L0 t + A (1 - t), A = horizon sky luminance). AIRLIGHT is sampled from U1-sky-dusk at 62% of its height.
+AIRLIGHT = '#547275'
+# The upper sky in the plate is too dark for a dark murmuration to read (measured 1.3:1 behind the number; T6 needs 3:1
+# at T3 size), so the sky plate is exposed up as at the moment the starlings fly (blue hour, minutes after sunset).
+SKY_GRADE = {'exposure': SKY_EXPOSURE, '_why': 'T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)'}
 OUT = {  # id: (asset, at, size, depth d, why)
  'sky':  ('U1-sky-dusk', [-60, -40], [1120, 630], 8, 'farthest plate; the warm band sits low behind the skyline'),
- 'clouds': ('U1-clouds', [-420, -30], [1400, 486.1], 6, 'thin clouds drift (ambient layer); the hook-shaped wisp starts out of frame left'),
+ 'clouds': ('U1-clouds', [-420, -30], [1400, 486.1], 6, 'thin clouds drift (ambient layer); the hook-shaped wisp starts out of frame left. Its dense lower band stops at the plate edge (y 456, above the roofs), so the lower 30% fades out (CLOUD_FADE): no hard line across the sky'),
  'skyline-far': ('U1-skyline-far', [-100, 352], [1200, 250], 4, 'far towers at the horizon, hazed by depth; spires stay below y 420 so labels sit in clean sky (I3)'),
- 'skyline-mid': ('U1-skyline-mid', [-100, 392], [1200, 333.3], 2.5, 'nearer roofs, water towers and spire along the bottom fifth'),
+ 'skyline-mid': ('U1-skyline-mid', [-250, 392], [1500, 416.6], 2.5, 'nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)'),
 }
 
 # ---------------- the room camera (beats 1.0-1.6) ----------------
@@ -47,12 +55,31 @@ room_cam = {
  '_why': 'hold close on the radio for A1-A2; single-axis pull-back through A3-A4 as the voices recede (P2); then accelerate (ease in) through the window: the push continues into sky.json, which eases it out',
 }
 
+# coverage: through the whole room camera move, the nearest outside plate must reach below the window opening's
+# lower edge wherever the radio doesn't hide it (no black under the city; slideshow smell "black gaps")
+def cover_check():
+    import numpy as np
+    from PIL import Image
+    A = np.asarray(Image.open(CUT / 'units/01-scale/assets/img/U1-room.png'))[:, :, 3]; ys, xs = np.nonzero(A < 20)
+    o_bottom = ys.max() * 562.5 / A.shape[0]
+    at, size, d = OUT['skyline-mid'][1:4]; wa, ws = depth_unproject(at, size, d, CAM_HAND)
+    keys = [CAM_START, CAM_PULL, CAM_HAND]
+    for a, b in zip(keys, keys[1:]):
+        for f in np.linspace(0, 1, 41):
+            cam = tuple(a[i] + (b[i] - a[i]) * f for i in range(3))
+            ob = min((o_bottom - cam[1]) * cam[2] + H / 2, H)
+            (mx, my), (mw, mh) = depth_project(wa, ws, d, cam)
+            assert my + mh >= ob - 0.5, f'outside plate leaves {ob - my - mh:.1f} u of black under the city at camera {cam}'
+cover_check()
+
 # outside plates in the room: back-project the sky composition through the handoff camera
 outside_room = []
 for k, (a, at, size, d, why) in OUT.items():
     wa, ws = depth_unproject(at, size, d, CAM_HAND)
     node = {'id': f'out-{k}', 'type': 'image', 'space': 'world', 'time': [0, radio_u.duration], 'asset': a, 'at': wa, 'size': ws,
-            'depth': {'d': d, '_why': why}, 'z': {'sky': 0, 'clouds': 1, 'skyline-far': 2, 'skyline-mid': 3}[k]}
+            'depth': {'d': d, 'hazeColor': AIRLIGHT, '_why': why}, 'z': {'sky': 0, 'clouds': 1, 'skyline-far': 2, 'skyline-mid': 3}[k]}
+    if k == 'sky': node['grade'] = SKY_GRADE
+    if k == 'clouds': node['edgeFade'] = CLOUD_FADE
     if k == 'clouds': node['tracks'] = {'x': [[0, 0], [radio_u.duration, -3, 'linear']], 'opacity': [[0, 0.8]]}
     outside_room.append(node)
 
@@ -183,8 +210,10 @@ sky_cam = {'focus': [[0, 2.5]], 'x': [[0, 500], [s(L01e), 512, 'signature'], [sk
            '_why': 'focus stays at d 2.5 as the room camera ended; the push through the window eases out here (continuous with radio.json), then a slow 12 u pan right on the parallax layers (1.7); still from L02 on (I5)'}
 sky_plates = []
 for k, (a, at, size, d, why) in OUT.items():
-    n = {'id': k, 'type': 'image', 'space': 'world', 'time': [0, sky_u.duration], 'asset': a, 'at': at, 'size': size, 'depth': {'d': d, '_why': why},
+    n = {'id': k, 'type': 'image', 'space': 'world', 'time': [0, sky_u.duration], 'asset': a, 'at': at, 'size': size, 'depth': {'d': d, 'hazeColor': AIRLIGHT, '_why': why},
          'z': {'sky': 0, 'clouds': 1, 'skyline-far': 2, 'skyline-mid': 3}[k]}
+    if k == 'sky': n['grade'] = SKY_GRADE
+    if k == 'clouds': n['edgeFade'] = CLOUD_FADE
     if k == 'clouds': n['tracks'] = {'x': [[0, -3], [sky_u.duration, -50, 'linear']], 'opacity': [[0, 0.8]]}
     sky_plates.append(n)
 
@@ -227,7 +256,7 @@ GATE = [480, 319]                # the front of the lap loop, where the hero wai
 G_ALL = {'population': 'G'}
 FL = {'topo': 7, 'sep': [5, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.8], '_why': 'topological 7 neighbours (Ballerini et al. 2008); separation metric'}
 ARR = lambda k=40, d=8, v=420: {'maxSpeed': v, 'slowRadius': 45, 'k': k, 'damping': d}
-NUMBER = {'copy': 'number', 'font': 'display', 'size': 130, 'at': [500, 160], 'sample': 2.0}
+NUMBER = {'copy': 'number', 'font': 'display', 'size': 130, 'at': [500, 185], 'sample': 2.0}   # centre lowered 25 u into brighter sky (T6)
 COPY_SKY['number'] = '3.2 quadrillion'
 sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, END], 'z': 6, 'seed': 4417, 'step': 1 / 60,
  'populations': [
