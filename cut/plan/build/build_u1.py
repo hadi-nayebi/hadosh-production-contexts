@@ -335,8 +335,19 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
  'gates': [{'id': 'gate', 'time': [t_ten_u, t_again_u + 0.3], 'at': GATE, 'radius': 16, 'members': {'population': 'H'},
             'onPass': {'flash': {'gain': 1.8, 'life': 0.18}}}]}
 L01_audio = clip(sky_u, 'L01', 'voice')
+# A4 (item 17): measured with tools/audioqa.py on the full film at the flat MUSIC_GAIN, the score sat 24.1 / 24.0 / 24.4 /
+# 21.2 / 24.6 / 24.8 / 20.8 dB under L01-L07 (target 22). As in Unit 3, each line gets its own offset toward 22.5 dB
+# (0.5 dB of margin), ramped in the gap before it, never under a word (A4: music moves between lines).
+SKY_LINE_OFFSET = {'L01': 1.6, 'L02': 1.5, 'L03': 1.9, 'L04': -0.7, 'L05': 2.1, 'L06': 2.3, 'L07': -1.7}
+SKY_MUSIC_TRACK, _prev_end, _prev_off = [], 0.0, SKY_LINE_OFFSET['L01']
+for _cid in ['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07']:
+    _s0, _s1 = s(speech(_cid)[0]), s(speech(_cid)[1])
+    _a = max(_prev_end, 0.0); _b = max(_a, R3(_s0 - 0.05))
+    assert _cid == 'L01' or _b - _a >= 0.1, ('A4: no gap to move the score in before', _cid, _a, _b)
+    SKY_MUSIC_TRACK += [[R3(_a), _prev_off], [R3(_b), SKY_LINE_OFFSET[_cid]]]
+    _prev_end, _prev_off = _s1, SKY_LINE_OFFSET[_cid]
 sky_audio = [L01_audio] + [clip(sky_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L02', 'L03', 'L04', 'L05', 'L06', 'L07']] + \
-  [music_clip(sky_u, MUSIC_GAIN, fadeIn=1.2, _why='the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)'),
+  [music_clip(sky_u, MUSIC_GAIN, fadeIn=1.2, gainTrack=SKY_MUSIC_TRACK, _why='the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)'),
    SFX('sfx-wind-gust', s(L07e + CLEAR), fx_to('sfx-wind-gust', L01_LEVEL - 14))]   # the flock's rush in the gap after L07: an effect stays well under the voice (A2), 14 dB down
 sky_json = {'id': sky_u.id, 'title': 'Unit 1b · the dusk sky over the city (PLAN 1.7-1.14)', 'duration': sky_u.duration, 'copy': 'assets/copy-sky.json',
   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-sky.json', 'kind': 'copy'}},
