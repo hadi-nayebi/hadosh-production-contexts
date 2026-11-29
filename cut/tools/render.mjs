@@ -73,7 +73,7 @@ else if (mode === 'video') { const out = rest[0], a = +opt('--from', 0), b = Mat
   for (let i = 0; i < n; i++) { const buf = await frame(a + i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t1) / 1000 / (i + 1)).toFixed(2)} s/frame`); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('wrote', out, n, 'frames'); }
-else if (mode === 'chunks' || mode === 'film') await filmChunks();
+else if (mode === 'chunks' || mode === 'film' || mode === 'keys') await filmChunks();
 else if (mode === 'probe') { // print a JS expression's value at film times: node tools/render.mjs probe "<expr using t>" t1,t2,...
   const [expr, list] = rest; for (const t of list.split(',').map(Number)) console.log(t, JSON.stringify(await page.evaluate(([e, t]) => { window.film.renderAt(t); return eval(e); }, [expr, t]))); }
 else { console.error('unknown mode', mode); process.exitCode = 2; }
@@ -83,6 +83,7 @@ await browser.close(); server.close();
 // settings, joined with the concat demuxer and -c copy, then the audio muxed).
 //   node tools/render.mjs chunks dir [--only id,id]      render each unit's frames to dir/<id>.mp4 (skips current ones)
 //   node tools/render.mjs film out.mp4 [--chunks dir]    render what's stale, join, check seams, mix, master, mux
+//   node tools/render.mjs keys                           print each chunk's frame range and cache key
 // A chunk covers the film's own frame indices i in [ceil(start*fps), ceil(end*fps)), each drawn at t = i/fps, so the
 // joined picture is frame for frame the picture a single pass draws. Each chunk is keyed by a SHA-256 of the
 // compiler, video.json, the unit's JSON and every file they reference (followed through referenced JSON), its frame
@@ -90,21 +91,27 @@ await browser.close(); server.close();
 async function filmChunks() {
   const {createHash} = await import('node:crypto'), {existsSync, statSync} = await import('node:fs');
   const vfile = path.join(root, opt('--video', 'video.json')), vdir = path.dirname(vfile), video = JSON.parse(await readFile(vfile, 'utf8')), O = video.output, mb = O.motionBlur || {subframes: 1, shutter: 0};
-  const dir = mode === 'chunks' ? rest[0] : opt('--chunks', path.join(path.dirname(path.resolve(rest[0])), 'chunks')); await mkdir(dir, {recursive: true});
+  const dir = mode === 'chunks' ? rest[0] : opt('--chunks', mode === 'keys' ? 'build/chunks' : path.join(path.dirname(path.resolve(rest[0])), 'chunks')); if (mode !== 'keys') await mkdir(dir, {recursive: true});
   const ext = /\.(png|jpe?g|webp|svg|json|wav|ttf|otf|woff2?|mp3|m4a)$/i;
-  const refs = async (file, seen) => { if (seen.has(file)) return; seen.add(file); if (!/\.json$/i.test(file)) return;
+  const refs = async (file, seen, skip) => { if (seen.has(file) || skip?.has(file)) return; seen.add(file); if (!/\.json$/i.test(file)) return;
     const base = path.dirname(file), walk = async v => { if (typeof v === 'string') { if (!ext.test(v)) return;
-        for (const b of [base, vdir, root]) { const p = path.resolve(b, v); if (p.startsWith(root) && existsSync(p) && statSync(p).isFile()) { await refs(p, seen); break; } } }
+        for (const b of [base, vdir, root]) { const p = path.resolve(b, v); if (p.startsWith(root) && existsSync(p) && statSync(p).isFile()) { await refs(p, seen, skip); break; } } }
       else if (v && typeof v === 'object') for (const x of Object.values(v)) await walk(x); };
     await walk(JSON.parse(await readFile(file, 'utf8'))); };
   const hashOf = async files => { const h = createHash('sha256'); for (const f of [...files].sort()) h.update(path.relative(root, f) + '\0').update(await readFile(f)); return h.digest('hex'); };
-  const gSeen = new Set([path.join(root, 'index.html')]); await refs(vfile, gSeen);
+  // The shared hash covers the compiler, video.json and what video.json references, but not the unit JSON trees: a
+  // unit's own key adds its tree, so editing one unit leaves every other chunk current (s-codex-033). drawFrame draws
+  // one unit per instant, node RNGs are seeded per node and grain is keyed on film time, so a chunk's pixels depend
+  // only on the shared inputs, its own tree, its frame range and start, and a neighbour sampled at a blurred boundary.
+  const unitSrcs = new Set(video.units.map(r => path.resolve(vdir, r.src)));
+  const gSeen = new Set([path.join(root, 'index.html')]); await refs(vfile, gSeen, unitSrcs);
   const units = await page.evaluate(() => window.film.units), N = Math.round(duration * fps), g = await hashOf(gSeen), half = mb.shutter / 2 / fps;
   const U = []; for (const [k, [id, start, dur]] of units.entries()) { const seen = new Set(); await refs(path.join(vdir, video.units[k].src), seen);
     const i0 = k ? Math.ceil(start * fps - 1e-6) : 0; U.push({id, start, dur, i0, own: await hashOf(seen)}); }
   U.forEach((u, k) => { u.i1 = k + 1 < U.length ? U[k + 1].i0 : N; const h = createHash('sha256').update([g, u.own, u.i0, u.i1, u.start, fps, JSON.stringify(O)].join('|'));
     if (k > 0 && u.i0 / fps - half < u.start) h.update('prev ' + U[k - 1].own); if (k + 1 < U.length && (u.i1 - 1) / fps + half >= u.start + u.dur) h.update('next ' + U[k + 1].own);
     u.key = h.digest('hex'); u.file = path.join(dir, u.id + '.mp4'); u.keyFile = path.join(dir, u.id + '.key.json'); });
+  if (mode === 'keys') { for (const u of U) console.log(`${u.id}\t${u.i0}-${u.i1 - 1}\t${u.key}`); return; }
   const only = opt('--only') ? opt('--only').split(',') : null, current = async u => { try { return JSON.parse(await readFile(u.keyFile, 'utf8')).key === u.key && existsSync(u.file); } catch { return false; } };
   for (const u of U) { if (only && !only.includes(u.id)) continue; if (await current(u)) { console.log(`${u.id}: current (${u.key.slice(0, 12)})`); continue; }
     if (mode === 'film' && opt('--no-render') != null) throw Error(u.id + ' is stale and --no-render was given');
