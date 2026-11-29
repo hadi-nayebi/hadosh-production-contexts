@@ -350,8 +350,9 @@ Each beat records:
   - At "series" (L24+0.71), "In this series" is handwritten in strokes, top left, at T3 48 u. The strokes are ≥ 4 u wide, with grain and a wobbling baseline (L4).
   - At "one" (L24+2.53), a left sketch box: "predict the next word" at T1 34 u, with "the cat sat on the → mat" at T2 27 u.
   - At "another" (L24+4.82), an arrow is drawn (5 u).
-  - At "agentic" (L24+6.98), a right sketch: an agent figure with a checklist and a wrench, and "agents doing jobs" at T1 34 u.
-- **♪:** recorded chalk-on-slate, kept ≥ 20 dB under the voice while it speaks and only audible in gaps (A3, P5).
+  - At "agentic" (L24+6.98), the right box (revised 2026-11-29 hourly run): "agents doing jobs" at T1 34 u, written at 12 cps on the example row opposite "the cat sat on the mat", then, as "jobs" lands and through the breath before L25, a chalk sketch of an agent at work in the top-right of the slate: a figure raising a wrench beside a ticked checklist, figure and checklist each ≥ 112 u on screen (I9: placed beside the label on the boxes row it could only be ~90 u). Strokes 4.4 u, ticks and list lines 4.2 u (L4); 15 strokes in 1.1 s, drawn as a hand draws (skill §7). The timeline in 4.2 starts once the sketch is done, 0.16 s after the onset of "trace" (one hand).
+  - Ambient: dust in the window light. Motes fill the air of the left half and are lit only inside the sun shafts measured on the plate (bands 28° below horizontal), come up as the push settles, and are hidden around every handwritten line (I3).
+- **♪:** recorded chalk-on-slate (Codex's phrases, taps and eraser) on every written line and the sketch, through a 120 Hz high-pass (the files carry sub-100 Hz rumble and DC); under speech 24 dB under the line (A3), in gaps 14 dB under the narration (A5). Measured with `tools/audioqa.py` on review-u4: PASS, gap effects 14.4 dB under L25.
 
 **4.2 L25 "We will trace how it matured, from 2017 to today, and build an intuitive understanding of it: how to use it, and how to live through it." (timeline 139.30–148.82)**
 

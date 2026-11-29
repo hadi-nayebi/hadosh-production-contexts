@@ -73,20 +73,62 @@ chalk += [{'id': 'arrow', 'type': 'path', 'space': 'world', 'time': [R3(t_anothe
           {'id': 'arrow-head', 'type': 'path', 'space': 'world', 'time': [R3(t_another + 0.32), END], 'points': [[AX1 - 8, AY - 7], [AX1, AY], [AX1 - 8, AY + 7]],
            'draw': [[R3(t_another + 0.32), 0], [R3(t_another + 0.5), 1, 'linear']], 'brush': {**BRUSH(510), 'width': R3(5 / ZB)}, 'strokeRole': 'primary', 'z': 10, 'depth': {'d': 1}}]
 e3 = chalk_write('example', 'the cat sat on the mat', 27, [X0, ROW['example']], R3(t_pred2 - 0.1), 12.0, 'T2', 700)   # T2 27 u, while "predicting the next word" is said again
-e4 = chalk_write('agents', 'agents doing jobs', 34, [R3(AX1 + 14), ROW['boxes']], R3(max(t_agentic, e3 + 0.05)), 9.0, 'T1', 900)   # T1 34 u, at "agentic"
-assert e4 <= t(L25s), ('the right box must be written before L25', e4)
+# The right box (PLAN 4.1, revised 2026-11-29 08:50Z): a chalk sketch of an agent at work, a figure with a wrench beside a
+# checklist, in the top-right of the slate, then "agents doing jobs" under it on the example row (opposite "the cat sat on
+# the mat"). Beside the label on the boxes row the sketch could only be ~90 u tall, under I9 (>= 112 u for a symbol that
+# carries meaning on its own); here figure and checklist are each >= 112 u on screen. Drawn as a hand draws (skill §7):
+# figure head to feet, then the wrench in its hand, then the clipboard and its ticks; overdrawn joins, no ruler lines.
+def chalk_sketch(id_, strokes, t0, dur, seed, widths=None):
+    seglen = lambda s: sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(s, s[1:]))
+    L_all = sum(seglen(s) for s in strokes); pen = dur * 0.75; lift = dur * 0.25 / len(strokes); tt = t0   # 25% in-air, as chalk_text
+    for k, pts in enumerate(strokes):
+        dt = pen * seglen(pts) / L_all; w = (widths or {}).get(k, 4.4)
+        chalk.append({'id': f'{id_}-s{k}', 'type': 'path', 'space': 'world', 'time': [R3(tt), END], 'points': [[R3(x), R3(y)] for x, y in pts], 'curve': 'smooth',
+                      'draw': [[R3(tt), 0], [R3(tt + dt), 1, 'linear']], 'brush': {**BRUSH(seed + k), 'width': R3(w / ZB)},
+                      'strokeRole': 'primary' if w >= 4.4 else 'secondary', 'z': 10, 'depth': {'d': 1}, '_why': f'L4: {w} u on screen'})
+        tt += dt + lift
+    return R3(tt)
+import math
+def circle(cx, cy, r, a0=-100, n=14):          # a hand-drawn circle overshoots its start a little
+    return [[cx + r * math.cos(math.radians(a0 + 380 * i / n)), cy + r * math.sin(math.radians(a0 + 380 * i / n))] for i in range(n + 1)]
+SX = R3(AX1 + 18); SY0, SY1 = 70.0, 138.0     # world box of the sketch: 68 world u = 115 u on screen (I9 >= 112); the clip's top stays inside the slate's I11 inset (53 + 5% of 219 = 64)
+fig = [circle(SX + 30, SY0 + 9, 8.5),                                                     # head
+       [[SX + 30, SY0 + 18], [SX + 29.5, SY0 + 32], [SX + 30, SY0 + 45]],                  # body
+       [[SX + 30, SY0 + 45], [SX + 24, SY0 + 57], [SX + 20, SY1]],                         # left leg
+       [[SX + 30, SY0 + 45], [SX + 36, SY0 + 57], [SX + 41, SY1]],                         # right leg
+       [[SX + 29.5, SY0 + 25], [SX + 20, SY0 + 34], [SX + 15, SY0 + 43]],                  # left arm, down
+       [[SX + 29.5, SY0 + 25], [SX + 42, SY0 + 27], [SX + 52, SY0 + 22]],                  # right arm, raised to the wrench
+       [[SX + 50, SY0 + 25], [SX + 60, SY0 + 15], [SX + 68, SY0 + 7]],                     # wrench handle
+       [[SX + 71.5 + 6.5 * math.cos(math.radians(a)), SY0 + 3.5 + 6.5 * math.sin(math.radians(a))] for a in range(10, 265, 25)]]   # the wrench's open jaw: a C facing away from the handle
+CX0, CX1 = SX + 92, SX + 160                   # the checklist: a clipboard 68 x 70 world u (115 x 118 on screen)
+board = [[[CX0, SY0 + 1], [CX1, SY0], [CX1 + 1, SY1], [CX0, SY1 + 1], [CX0 + 0.5, SY0 - 1]],    # the board, one closed stroke
+         [[CX0 + 24, SY0 - 3], [CX0 + 44, SY0 - 3]]]                                       # its clip
+rows = []
+for i, ry in enumerate([SY0 + 20, SY0 + 40, SY0 + 60]):
+    rows.append([[CX0 + 8, ry - 1], [CX0 + 13, ry + 5], [CX0 + 23, ry - 7]])           # tick
+    rows.append([[CX0 + 30, ry - 1], [CX0 + 58, ry]])                                   # its line
+sk_strokes = fig + board + rows
+sk_w = {k: 4.2 for k in range(len(fig) + len(board), len(sk_strokes))}                   # ticks and lines: secondary detail, 4.2 u (L3/L4 >= 4)
+# Order: the words at "agentic" (12 cps, the T8 rule: a word appears when it is said), then the sketch as "jobs" lands and
+# in the breath before L25: the picture of the jobs follows the word for them.
+e4 = chalk_write('agents', 'agents doing jobs', 34, [SX, ROW['example']], R3(max(t_agentic, e3 + 0.05)), 12.0, 'T1', 900)   # T1 34 u
+t_sk = R3(e4 + 0.05)
+e_sk = chalk_sketch('agent-sketch', sk_strokes, t_sk, 1.1, 950, sk_w)                   # 15 strokes in 1.1 s: a quick sketch, as a teacher draws
+WRITES.append(('agent-sketch', t_sk, e_sk))
+assert e_sk <= t(word('L25', 'how')), ('the sketch must be finished while "trace" is still being said', e_sk)
 
 # ---- 4.2: the timeline and the series' three promises (PLAN 4.2, revised to the handwriting budget) ----
 t_trace, t_2017, t_today = t(word('L25', 'trace')), t(word('L25', 'twenty')), t(word('L25', 'today'))
 t_und, t_use, t_live = t(word('L25', 'understanding')), t(word('L25', 'use')), t(word('L25', 'live'))
+t_line = R3(max(t_trace, e_sk + 0.05))          # the line starts as "trace" is said, once the sketch is done (one hand)
 LX0, LX1, LY = X0, 730.0, ROW['line']
-line_draw = [[R3(t_trace), 0], [R3(t_trace + 0.6), 1, 'enter']]
-chalk.append({'id': 'timeline', 'type': 'path', 'space': 'world', 'time': [R3(t_trace), END],
+line_draw = [[t_line, 0], [R3(t_line + 0.6), 1, 'enter']]
+chalk.append({'id': 'timeline', 'type': 'path', 'space': 'world', 'time': [t_line, END],
               'points': [[LX0, LY], [R3(LX0 + (LX1 - LX0) * 0.35), LY - 1.2], [R3(LX0 + (LX1 - LX0) * 0.7), LY + 0.8], [LX1, LY]], 'curve': 'smooth',
               'draw': line_draw, 'brush': {**BRUSH(1100), 'width': R3(5 / ZB)}, 'strokeRole': 'primary', 'z': 10, 'depth': {'d': 1},
               '_why': 'PLAN 4.2 / P11: a hand-drawn timeline, 5 u on screen (L4), drawn left to right at "trace"'})
 for i in range(5):   # five unlabeled milestone ticks, each dropped as the line passes it
-    f = (i + 0.5) / 5; x = R3(LX0 + (LX1 - LX0) * f); tt = R3(t_trace + 0.6 * f + 0.05)
+    f = (i + 0.5) / 5; x = R3(LX0 + (LX1 - LX0) * f); tt = R3(t_line + 0.6 * f + 0.05)
     chalk.append({'id': f'tick-{i}', 'type': 'path', 'space': 'world', 'time': [tt, END], 'points': [[x, LY - 6], [x, LY + 6]],
                   'draw': [[tt, 0], [R3(tt + 0.08), 1, 'linear']], 'brush': {**BRUSH(1200 + i), 'width': R3(4.2 / ZB)}, 'strokeRole': 'secondary', 'z': 10, 'depth': {'d': 1},
                   '_why': 'milestones, unlabeled: none are spoken (T8, PLAN 4.2); 4.2 u on screen (L4 >= 4)'})
@@ -144,17 +186,39 @@ fade = {'id': 'fade-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 't
 assert END - (e_title + 1.5) >= 0.25, ('gaps.json tail too short for the 4.3 hold and fade', END, e_title)
 nodes += chalk + [hero, eraser, hero_end, fade] + smears
 
-# ambient layer (PLAN §1: dust in the sun shafts): motes drift slowly in the window light on the left, in front of the board
-NM = 70
+# ambient layer (PLAN §1: dust in the sun shafts). The first try (70 faint motes kept left of the board) was invisible at
+# full size, so Unit 4 had only the writing moving (a slideshow smell). Now: motes fill the air of the left half of the
+# room and are seen only where the window light falls (render.lightBands), as dust is. The shafts were measured on the
+# plate at the final framing (hourly run 2026-11-29 08:45Z: luminance high-pass, projection angle with the most band
+# contrast): bands run 28 deg below horizontal; bright across-band offsets (u from the frame origin) -60..-30, 45..120,
+# 155..205, 235..295, 345..380; lit across frame x 0-520. No mote may cross writing (I3): each handwritten line's box
+# (projected at the final framing, plus the brush) hides the motes inside it from its first stroke on (render.avoid).
+def frame_box(pts, pad):
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    X0_, Y0_ = (min(xs) - CAM_END[0]) * ZB + 500, (min(ys) - CAM_END[1]) * ZB + 281.25
+    X1_, Y1_ = (max(xs) - CAM_END[0]) * ZB + 500, (max(ys) - CAM_END[1]) * ZB + 281.25
+    return [R3(X0_ - pad), R3(Y0_ - pad), R3(X1_ - X0_ + 2 * pad), R3(Y1_ - Y0_ + 2 * pad)]
+groups = {}
+for n in chalk:
+    if n.get('strokeRole') == 'texture': continue
+    key = n['id'].rsplit('-s', 1)[0] if '-s' in n['id'] else n['id']
+    g = groups.setdefault(key, {'pts': [], 't0': n['time'][0]}); g['pts'] += n['points']; g['t0'] = min(g['t0'], n['time'][0])
+AVOID = [{'rect': frame_box(g['pts'], 4.4), 'time': [R3(g['t0'] - 0.2), END], '_id': k} for k, g in groups.items()]
+NM = 260
 dust = {'id': 'dust', 'type': 'swarm', 'space': 'frame', 'time': [0, END], 'z': 20, 'seed': 4417, 'step': 1 / 30,
-        'populations': [{'id': 'M', 'count': NM, 'colors': ['cream'], 'weights': [1], 'size': [1.6, 3.2],
-                         'depthBands': [{'share': 0.6, 'size': 1.0, 'alpha': 0.5, 'parallax': 1.0}, {'share': 0.4, 'size': 0.6, 'alpha': 0.3, 'parallax': 0.8}]}],
+        'populations': [{'id': 'M', 'count': NM, 'colors': ['cream'], 'weights': [1], 'size': [2.0, 4.0], 'blend': 'lighter',
+                         'depthBands': [{'share': 0.55, 'size': 1.0, 'alpha': 0.75, 'parallax': 1.0}, {'share': 0.45, 'size': 0.6, 'alpha': 0.45, 'parallax': 0.8}]}],
         'sources': [{'id': 'src-motes', 'population': 'M', 'range': [0, NM], 'kind': 'field', 'at': 0,
-                     'field': {'rect': [0, 30, 115, 500], 'seed': 77, 'noiseScale': 0.012, 'threshold': 0.45}}],
-        'render': {'headingRate': 2, 'headingMinSpeed': 1},
+                     'field': {'rect': [0, 20, 560, 525], 'seed': 77, 'noiseScale': 0.012, 'threshold': 0.3}}],
+        'render': {'headingRate': 2, 'headingMinSpeed': 1,
+                   'lightBands': {'angle': 28, 'origin': [0, 0], 'soft': 6, 'floor': 0.06, 'rect': [0, 0, 520, 562.5], 'rectSoft': 90,
+                                  'bands': [[-60, 30], [45, 75], [155, 50], [235, 60], [345, 40]], 'twinkle': {'hz': 0.35, 'depth': 0.45}},
+                   'avoid': {'margin': 8, 'rects': AVOID}},
         'phases': [{'id': 'drift', 'time': [0, END], 'members': {'population': 'all'},
-                    'forces': {'noise': {'scale': 0.008, 'strength': 6, 'drift': 0.08}, 'maxSpeed': 9}}],
-        '_why': 'ambient motion layer (skill §2, PLAN §1 Unit 4): dust lit by the window shafts, slow (<= 9 u/s), faint, kept left of the writing (frame x < 125) so no mote crosses text (I3)'}
+                    'forces': {'noise': {'scale': 0.008, 'strength': 7, 'drift': 0.08}, 'maxSpeed': 10,
+                               'contain': {'rect': [0, 20, 560, 525], 'strength': 6}}}],
+        'tracks': {'opacity': [[0, 0], [R3(DOLLY[1] - 0.3), 0], [R3(DOLLY[1] + 0.5), 1, 'enter']]},
+        '_why': 'ambient motion layer (skill §2, PLAN §1 Unit 4): the shafts were measured at the final framing, so the dust comes up as the push settles (during the push the frame-space bands would light motes where no light falls); dust lit only inside the measured sun shafts, slow (<= 10 u/s), hidden around every handwritten line (I3)'}
 nodes.append(dust)
 
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
@@ -187,7 +251,7 @@ def fx(name, a, dur=None, why=''):
     if dur and dur < full: c['to'] = R3(d); c['fadeOut'] = 0.06
     audio.append(c); FX_LOG.append((c['id'], where, g))
 USED = {}
-writes = WRITES + [('arrow', R3(t_another), R3(t_another + 0.5)), ('timeline', R3(t_trace), R3(t_trace + 0.6))]
+writes = WRITES + [('arrow', R3(t_another), R3(t_another + 0.5)), ('timeline', t_line, R3(t_line + 0.6))]
 for k, (wid, a, b) in enumerate(sorted(writes, key=lambda w: w[1])):
     d = R3(b - a + 0.08)                       # the last stroke's tail
     fits = [n for L, n in PHRASES if L >= d] or [PHRASES[-1][1]]
@@ -204,4 +268,4 @@ unit = {'id': u.id, 'title': 'Unit 4 · the morning classroom and the board (PLA
         'scenes': [{'id': 'classroom', 'time': [0, END], 'nodes': nodes}]}
 write(U / 'assets/copy.json', {}); write(U / 'unit.json', unit)
 for row in FX_LOG: print('fx', *row)
-print(f'4.3 title done {e_title}, end {END}; 4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (L25 at {t(L25s)})')
+print(f'4.3 title done {e_title}, end {END}; 4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (trace at {t(word("L25", "trace"))}); sketch {t_sk}-{e_sk}')

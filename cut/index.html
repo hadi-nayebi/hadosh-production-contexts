@@ -75,6 +75,22 @@ function hash(...n) { let h = 2166136261 >>> 0; for (const x of n) { h ^= (Math.
 function strHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function vnoise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), u = smooth(x - xi), v = smooth(y - yi), r = (i, j) => hash(i, j) * 2 - 1;
   return lerp(lerp(r(xi, yi), r(xi + 1, yi), u), lerp(r(xi, yi + 1), r(xi + 1, yi + 1), u), v); }
+// Swarm render light (generic): particles are seen only where light falls on them, as dust in sun shafts is.
+// lightBands {angle (deg, the bands' long axis, clockwise from +x), origin [x, y], bands [[offset, width], ...] measured
+// across the bands from origin, soft (u, edge ramp), rect [x, y, w, h] where the light exists, rectSoft (u),
+// floor (factor outside the light), twinkle {hz, depth} (a mote glints as it turns)}. Returns an alpha factor.
+function lightBandsAt(L, x, y, t, rnd) { const an = (L.angle || 0) * Math.PI / 180, o = L.origin || [0, 0], d = -(x - o[0]) * Math.sin(an) + (y - o[1]) * Math.cos(an), sf = L.soft || 1;
+  let inside = 0; for (const [off, w] of L.bands) inside = Math.max(inside, smooth(clamp((d - off) / sf + .5)) * smooth(clamp((off + w - d) / sf + .5)));
+  if (L.rect) { const [rx, ry, rw, rh] = L.rect, rs = L.rectSoft || 1; inside *= smooth(clamp((x - rx) / rs)) * smooth(clamp((rx + rw - x) / rs)) * smooth(clamp((y - ry) / rs)) * smooth(clamp((ry + rh - y) / rs)); }
+  let f = (L.floor ?? 0) + (1 - (L.floor ?? 0)) * inside;
+  if (L.twinkle) f *= 1 - L.twinkle.depth * .5 * (1 + Math.sin(TAU * (L.twinkle.hz * t + rnd * 7.13)));
+  return f; }
+// Swarm render avoid (generic, STANDARDS I3): particles are hidden inside readable boxes, fading over `margin` u
+// outside them, so none crosses text. avoid {margin, rects: [{rect [x, y, w, h], time [t0, t1]}]}.
+function avoidAt(A, x, y, t) { let f = 1; const m = A.margin || 1;
+  for (const r of A.rects) { if (r.time && (t < r.time[0] || t >= r.time[1])) continue; const [rx, ry, rw, rh] = r.rect;
+    const dx = Math.max(rx - x, 0, x - rx - rw), dy = Math.max(ry - y, 0, y - ry - rh); f = Math.min(f, clamp(Math.hypot(dx, dy) / m)); if (f <= 0) return 0; }
+  return f; }
 function curl(x, y, t) { const e = .03, n = (a, b) => vnoise(a + t * .37, b - t * .29) + .5 * vnoise(a * 2.1 - t * .5, b * 2.1 + 7.3);
   return [(n(x, y + e) - n(x, y - e)) / (2 * e), -(n(x + e, y) - n(x - e, y)) / (2 * e)]; }
 
@@ -769,6 +785,8 @@ TYPES.swarm = {
         let x = S.x[j], y = S.y[j]; if (!frame && band.parallax !== 1) { x += (cam.x - 500) * (1 - band.parallax); y += (cam.y - 281) * (1 - band.parallax); }
         if (R.breathe?.radius) { const per = lerp(R.breathe.period[0], R.breathe.period[1], S.rnd[j]), ph = S.rnd[j] * TAU + TAU * t / per; x += Math.cos(ph) * R.breathe.radius; y += Math.sin(ph) * R.breathe.radius; }
         let a = band.alpha * ctx.opacity, sz = S.size[j] * band.size;
+        if (R.lightBands) a *= lightBandsAt(R.lightBands, x, y, t, S.rnd[j]);
+        if (R.avoid) { a *= avoidAt(R.avoid, x, y, t); if (a <= 0.002) continue; }
         if (pulse) a *= 1 + pulse.depth * Math.sin(TAU * (t / pulse.period - x / 260));
         for (const e of effectors) { const d = Math.hypot(x - e[0], y - e[1]); if (d < e[2].radius) a *= 1 + (e[2].gain - 1) * (1 - d / e[2].radius); }
         if (gate?.onPass?.flash && S.lastPass[j] > -1e8) { const age = t - S.lastPass[j]; if (age < gate.onPass.flash.life) a *= 1 + (gate.onPass.flash.gain - 1) * (1 - age / gate.onPass.flash.life); }
