@@ -5,7 +5,8 @@
 
 Each glyph is rendered at --px, thinned to a one-pixel skeleton (Zhang-Suen), and traced into pen strokes:
 a stroke starts at an endpoint (or the top-left-most pixel of a closed loop) and follows its neighbours,
-preferring to keep its direction at junctions. Strokes are ordered the way a hand writes: by component
+preferring to keep its direction at junctions; an open stroke is then turned to run top to bottom (mostly
+vertical) or left to right (mostly horizontal), as a hand writes. Strokes are ordered the way a hand writes: by component
 left to right, then top to bottom. Output per character: {"adv": advance, "strokes": [[[x, y], ...], ...]}
 in em units (baseline at y = 0, y down), simplified to about 1 % of the em. Builders turn these into
 `path` nodes drawn on with the chalk brush, at the measured speed of handwriting.
@@ -48,8 +49,16 @@ def trace(sk):
         ends = [p for p in pts if len(nb(p)) == 1]
         start = min(ends or pts, key=lambda p: (p[1] + p[0] * 0.6))  # leftmost-topmost endpoint first, as a hand starts
         s = walk(start)
+        # pen direction: Latin handwriting runs top to bottom and left to right. A mostly vertical stroke starts at its
+        # upper end (s, c, 2, z), a mostly horizontal one at its left end (e, v, n); closed loops keep their start.
+        (y0, x0), (y1, x1) = s[0], s[-1]; dy, dx = y1 - y0, x1 - x0
+        if abs(dy) + abs(dx) > 2 and ((abs(dy) > 0.5 * abs(dx) and dy < 0) or (abs(dy) <= 0.5 * abs(dx) and dx < 0)): s = s[::-1]
         if len(s) >= 3: strokes.append(s)
-    return strokes
+    # thinning leaves short spurs where a thick stroke bends; a spur touches another stroke, while a dot (i, j, '.')
+    # stands alone. Drop short strokes (< 5% of the em) that touch another stroke.
+    def touches(a, others): return any(abs(p[0] - q[0]) <= 2 and abs(p[1] - q[1]) <= 2 for p in a for o in others for q in o)
+    keep = [st for i, st in enumerate(strokes) if len(st) >= 0.05 * PX or not touches(st, strokes[:i] + strokes[i + 1:])]
+    return keep
 
 def simplify(path, eps):
     if len(path) < 3: return path
