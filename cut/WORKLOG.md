@@ -53,7 +53,7 @@ Asset intake: Codex uploads only to the shared Google Drive folder `R3 productio
 | Voice takes L01, L13, A1 | 2026-11-28 | **delivered and accepted** (f90ab83) |
 | U1 images (10) | 2026-11-28 | **delivered and accepted** (2f03519) |
 | U2 (27, plus U2-facade-A-lit added 2026-11-29), U3 (20), U4 (5) images, font, music, 12 sound effects | 2026-11-28 | **delivered and accepted** (2c7eb6d, e2aa7f1) |
-| U2-sky-night redo at 5760×3240 (take 01 was a 5760×900 strip) | 2026-11-29 07:36Z | waiting |
+| U2-sky-night redo at 5760×3240 (take 01 was a 5760×900 strip) | 2026-11-29 07:36Z | **delivered and accepted** (take 02, s-codex-029; intake 09:45Z) |
 
 If a request is still waiting more than 6 hours after Codex's next scheduled run, post a reminder in `HQ.json` naming the missing IDs, and say so in the run's final message so Hadi can push Codex.
 
