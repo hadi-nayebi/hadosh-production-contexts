@@ -52,7 +52,11 @@ def place(src, dst, aid, kind):
         fails.append(f'{aid}: {dst.relative_to(ROOT)} already holds a delivered file; use --replace for a redo'); return False
     for old in dst.parent.glob(f'{aid}.*'):          # a placeholder with another extension
         if old != dst and is_placeholder(old, aid): log.append(f'  remove placeholder {old.relative_to(ROOT)}'); DRY or old.unlink()
-    DRY or shutil.copyfile(src, dst)
+    if not DRY:
+        im = Image.open(src) if src.suffix.lower() == '.png' else None
+        if im is not None and im.mode == 'P' and 'transparency' in im.info:   # palette + tRNS: store as RGBA so every tool sees the alpha
+            im.convert('RGBA').save(dst, optimize=True); log.append(f'  {aid}: palette transparency normalised to RGBA')
+        else: shutil.copyfile(src, dst)
     MAN[aid] = {**MAN.get(aid, {'sha': None}), 'path': str(dst.relative_to(ROOT)), 'kind': kind}
     log.append(f'{src.name:34s} -> {dst.relative_to(ROOT)}'); return True
 
@@ -79,7 +83,8 @@ def check_image(aid, p):
     if want and tuple(im.size) != want: fails.append(f'{aid}: size {im.size[0]}x{im.size[1]}, requested {want[0]}x{want[1]}')
     al = str(a.get('alpha', 'no')).lower()
     if al != 'no' and not al.startswith('no'):
-        if im.mode not in ('RGBA', 'LA'): fails.append(f'{aid}: alpha requested ("{a.get("alpha")}"), file has none')
+        if im.mode == 'P' and 'transparency' in im.info: pass   # palette alpha (tRNS); normalised to RGBA on placement
+        elif im.mode not in ('RGBA', 'LA'): fails.append(f'{aid}: alpha requested ("{a.get("alpha")}"), file has none')
         else:
             A = np.asarray(im.convert('RGBA'))[:, :, 3]
             if (A < 10).mean() < 0.02: fails.append(f'{aid}: alpha channel present but almost nothing is transparent')
