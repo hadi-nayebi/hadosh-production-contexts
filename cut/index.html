@@ -778,7 +778,8 @@ TYPES.swarm = {
     let flockers = null; if (active.some(P => P.forces.flock)) flockers = this.grid(n);
     for (let j = 0; j < N; j++) { if (!S.alive[j]) continue;
       let P = null; for (let k = active.length - 1; k >= 0; k--) if (active[k].test(j)) { P = active[k]; break; }
-      if (j === S.hero && S.heroFall && t <= S.heroFall.time[1]) { const p = easeFn(S.heroFall.ease)(prog(t, S.heroFall.time[0], S.heroFall.time[1])); S.x[j] = lerp(S.heroFall.from[0], S.heroFall.to[0], p); S.y[j] = lerp(S.heroFall.from[1], S.heroFall.to[1], p); S.vx[j] = 0; S.vy[j] = 0; continue; }
+      if (j === S.hero && S.heroFall && t <= S.heroFall.time[1]) { const p = easeFn(S.heroFall.ease)(prog(t, S.heroFall.time[0], S.heroFall.time[1])); const F = S.heroFall, V = F.via || [(F.from[0] + F.to[0]) / 2, (F.from[1] + F.to[1]) / 2], q = 1 - p;   // `via`: a quadratic arc through a control point, so the hero can leave along the direction it arrived in (skill §4 arcs)
+        S.x[j] = q * q * F.from[0] + 2 * q * p * V[0] + p * p * F.to[0]; S.y[j] = q * q * F.from[1] + 2 * q * p * V[1] + p * p * F.to[1]; S.vx[j] = 0; S.vy[j] = 0; continue; }
       if (!P) { S.x[j] += S.vx[j] * dt; S.y[j] += S.vy[j] * dt; continue; }
       this.applyPhase(n, P, j, t, dt, flockers);
     }

@@ -289,6 +289,12 @@ t_three = s(word('L01', 'three')); FORM = R3(t_three - 0.15)
 t3 = s(L03s); t300 = s(word('L03', 'three')); t4 = s(L04s); t_use = s(word('L04', 'usable')); t_tenth = s(word('L05', 'tenth')); t7 = s(L07s)
 t_ten_u, t_again_u, t7e, END = s(t_ten), s(t_again2), s(L07e), sky_u.duration
 HAND_HERO = [572, 403]           # the room hero's screen position at the handoff (room world (662, 229) through the handoff camera)
+# The room hero crosses the handoff falling at about (-130, +676) u/s on screen (audit hero log, 12.05-12.10 s; the camera's push
+# carries it down). A signature-eased straight fall started from rest, so it stopped dead and reversed in 3 frames. The sky's fall
+# now leaves along that velocity on an arc: with the 'outQuint' curve (start slope 1/0.22 = 4.55) over 0.7 s, a quadratic arc's
+# start velocity is 2 (via - from) x 4.55 / 0.7, so via = from + v x 0.077 s; it dips about 25 u, slows and turns up (skill §4
+# arcs, anticipation; gate 3f follow-up). The 'enter' curve (slope 14) reversed within one frame.
+HAND_VIA = [round(HAND_HERO[0] - 130 * 0.077, 1), round(HAND_HERO[1] + 676 * 0.077, 1)]
 GATE = [480, 319]                # the front of the lap loop, where the hero waits as the gate (1.13)
 G_ALL = {'population': 'G'}
 FL = {'topo': 7, 'sep': [5, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.8], '_why': 'topological 7 neighbours (Ballerini et al. 2008); separation metric'}
@@ -308,7 +314,7 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
     'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 1.0}, '_why': 'people\'s writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10). I12: heroAmber at 0.55 landed on the sky\'s own luminance (measured 1.2-1.5:1, gate run 1 "faint"); a light sunlit amber clears 3:1 and stays apart from the dark flock',
     'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
  'hero': {'population': 'G', 'index': 0, **hero_swarm(),
-          'source': {'fall': {'time': [0, 0.7], 'from': HAND_HERO, 'to': [560, 300], 'ease': 'signature'}}, '_why': 'continues from the room hero; becomes the decimal point (1.7)'},
+          'source': {'fall': {'time': [0, 0.7], 'from': HAND_HERO, 'via': HAND_VIA, 'to': [560, 300], 'ease': 'outQuint'}}, '_why': 'continues from the room hero; becomes the decimal point (1.7)'},
  'sources': [
    {'id': 'src-G', 'population': 'G', 'range': [1, NG], 'kind': 'edges', 'birth': [0.0, 0.9], 'speed': [120, 180],
     'ribbons': [{'from': [620, 600], 'dir': [-0.15, -1], 'width': 160}, {'from': [-60, 140], 'dir': [1, 0.1], 'width': 90}, {'from': [1060, 110], 'dir': [-1, 0.15], 'width': 90}],
@@ -336,6 +342,8 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
    {'id': 'grow-2026', 'time': [t300, t4], 'members': G_ALL,
     'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(30, 8, 520)},
                'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the knot streams right and the returning flock fills a disk 300x its area (1.9)'}},
+   {'id': 'hero-2026', 'time': [t300, t4], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [700, 262]}, 'arrive': ARR(30, 8, 300)}},
+    '_why': 'the hero joins the 2026 disk below the ">300×" label: streaming with the knot it flew through the label (I3, 24.0-24.25 s, once its I13 glow was visible)'},
    {'id': 'hold-2026', 'time': [t4, t_tenth], 'members': G_ALL,
     'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'arrive': ARR(30, 8)},
                'noise': {'scale': 0.012, 'strength': 20, 'drift': 0.3}}},

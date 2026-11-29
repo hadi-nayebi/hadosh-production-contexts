@@ -1540,11 +1540,15 @@
          572,
          403
         ],
+        "via": [
+         562.0,
+         455.1
+        ],
         "to": [
          560,
          300
         ],
-        "ease": "signature"
+        "ease": "outQuint"
        }
       },
       "_why": "continues from the room hero; becomes the decimal point (1.7)"
@@ -1946,6 +1950,33 @@
         },
         "_why": "the knot streams right and the returning flock fills a disk 300x its area (1.9)"
        }
+      },
+      {
+       "id": "hero-2026",
+       "time": [
+        10.85,
+        13.18
+       ],
+       "members": {
+        "hero": true
+       },
+       "forces": {
+        "seek": {
+         "targets": {
+          "point": [
+           700,
+           262
+          ]
+         },
+         "arrive": {
+          "maxSpeed": 300,
+          "slowRadius": 45,
+          "k": 30,
+          "damping": 8
+         }
+        }
+       },
+       "_why": "the hero joins the 2026 disk below the \">300×\" label: streaming with the knot it flew through the label (I3, 24.0-24.25 s, once its I13 glow was visible)"
       },
       {
        "id": "hold-2026",
