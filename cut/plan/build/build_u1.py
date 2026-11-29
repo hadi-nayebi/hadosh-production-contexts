@@ -114,6 +114,8 @@ radio_set = {'id': 'room-set', 'type': 'group', 'space': 'world', 'time': [0, ra
 
 # ---------------- agent words (T1 36 u effective; I2/T1/T5) ----------------
 COPY = {}
+# T6: a dark halo under readable text on the bright sky (measured by audit --contrast, STANDARDS R5)
+halo = lambda size: {'color': '#040A14', 'blur': max(10, round(0.3 * size)), 'passes': 8, 'alpha': 1, '_rule': 'T6, R5: the halo reaches the 0.25 em local background the audit measures'}
 # Display text (the transcript) is separate from the spoken script: each display word takes the onset of the
 # spoken word it starts on. "Forty-page" starts on spoken "Forty"; "read." is shown though the voice says "red".
 DISPLAY = {'A1': [('Forty-page', 0), ('contract', 2), ('read.', 3)],
@@ -131,7 +133,7 @@ def agent_words(cid, lines_at, size, lifetime_end):
             t0 = radio_u.t(tw); end = max(lifetime_end, tw + 0.9)   # every word is readable for at least 0.5 s at full opacity
             nodes.append({'id': f'{cid}-w{wi}', 'type': 'text', 'copy': key, 'font': 'display', 'size': size, 'color': 'textWarm', 'align': 'left',
               'tier': 'T1', 'space': 'world', 'z': 8, 'at': [round(x, 2), y0], 'time': [t0, radio_u.t(end)],
-              'style': {'filter': 'drop-shadow(0px 1px 3px rgba(0,0,0,0.75))'},
+              'style': {'filter': 'drop-shadow(0px 1px 3px rgba(0,0,0,0.75))'}, 'halo': halo(size),
               'tracks': {'y': [[t0, 6], [R3(t0 + 0.4), 0, 'enter'], [radio_u.t(end), -9, 'linear']],
                          'x': [[t0, 0], [radio_u.t(end), 5, 'linear']],
                          'opacity': [[t0, 0], [R3(t0 + 0.4), 1, 'enter'], [radio_u.t(end - 0.3), 1], [radio_u.t(end), 0, 'exit']]},
@@ -239,15 +241,20 @@ def label(id_, copy_key, text, font, size, tier, color, center, t_in, t_out, sha
          'space': 'frame', 'at': center, 'time': [s(t_in), s(t_out)],
          'tracks': {'y': [[s(t_in), 8], [R3(s(t_in) + 0.6), 0, 'enter']], 'opacity': [[s(t_in), 0], [R3(s(t_in) + 0.6), 1, 'enter'], [R3(s(t_out) - 0.35), 1], [s(t_out), 0, 'exit']]}}
     if shadow: n['style'] = {'filter': 'drop-shadow(0px 2px 8px rgba(4,10,20,0.95))', '_why': 'legibility over the bright horizon band (T6)'}
+    if shadow: n['halo'] = halo(size)
+    n['z'] = LABEL_Z
     return n
+# T6: the dusk sky's pink and peach band measured 1.4-2.4:1 behind the labels with the shadow alone (audit --contrast,
+# 2026-11-29). The halo darkens each label's own local sky (STANDARDS R5) instead of darkening the whole plate.
+LABEL_Z = 7   # above every sky layer and the birds (z 0-6): the labels were drawn under the clouds plate (z 1, opacity 0.8), which tinted them pink (T6, I3)
 COPY_SKY = {}
 L02s, L02e = speech('L02'); L03s, L03e = speech('L03'); L04s, L04e = speech('L04'); L05s, L05e = speech('L05'); L06s, L06e = speech('L06'); L07s, L07e = speech('L07')
 labels = [
  label('l-tokens', 'tokens', 'tokens processed every month', 'display', 36, 'T1', 'textWarm', [500, 318], word('L01', 'tokens'), L03s + 0.2),
- label('l-google', 'google', "Google alone · by Google's own count", 'body', 27, 'T2', 'amber', [500, 362], word('L02', 'Google'), L03s + 0.2),
+ label('l-google', 'google', "Google alone · by Google's own count", 'body', 27, 'T2', 'textWarm', [500, 362], word('L02', 'Google'), L03s + 0.2),
  label('l-2024', 'y2024', '2024', 'display', 42, 'T1', 'textWarm', [205, 318], L03s + 0.4, L04s - 0.1),
  label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [740, 385], word('L03', 'three'), L04s - 0.1),
- label('l-x300', 'x300', '×300', 'display', 60, 'T3', 'amber', [440, 150], word('L03', 'times'), L04s - 0.1),
+ label('l-x300', 'x300', '>300×', 'display', 60, 'T3', 'amber', [440, 150], word('L03', 'times'), L04s - 0.1),
  label('l-300t', 'trillion', '≈ 300 trillion tokens', 'display', 38, 'T1', 'textWarm', [340, 276], word('L04', 'three'), L06s),
  label('l-300t-sub1', 'trillionSub1', 'all usable public text people have written', 'body', 26, 'T2', 'textWarm', [340, 312], word('L04', 'three') + 0.3, L06s),
  label('l-300t-sub2', 'trillionSub2', 'Epoch AI estimate', 'body', 26, 'T2', 'textWarm', [340, 342], word('L04', 'three') + 0.3, L06s),
@@ -260,7 +267,8 @@ for k, tl in enumerate(laps, 1):
     t_next = laps[k] if k < 10 else L07e + 1.2
     COPY_SKY[f'lap{k}'] = f'×{k}'
     labels.append({'id': f'l-lap{k}', 'type': 'text', 'copy': f'lap{k}', 'font': 'display', 'size': 52, 'color': 'amber', 'align': 'center', 'tier': 'T3',
-                   'space': 'frame', 'at': [810, 110], 'time': [s(tl), s(t_next)], 'style': {'filter': 'drop-shadow(0px 2px 6px rgba(4,10,20,0.85))'},
+                   'space': 'frame', 'at': [810, 110], 'time': [s(tl), s(t_next) if k == 10 else R3(s(t_next) - 0.017)],   # ends half a frame before the next count (the compiler's interval is closed; I3 caught both on one frame)
+                   'style': {'filter': 'drop-shadow(0px 2px 6px rgba(4,10,20,0.85))'}, 'halo': halo(52), 'z': LABEL_Z,
                    'tracks': {'scale': [[s(tl), 1.12], [R3(s(tl) + 0.18), 1, 'enter']]} if k < 10 else {'scale': [[s(tl), 1.2], [R3(s(tl) + 0.3), 1, 'enter']], 'opacity': [[R3(s(t_next) - 0.4), 1], [s(t_next), 0, 'exit']]}})
 # ---------------- the sky flock (1.7-1.14): Google's murmuration (G) and people's writing (H) ----------------
 NG, NH = 2600, 260               # H's disk (r 44) is 1/10 of G's disk (r 140) at the same bird density (1.10-1.11)
@@ -354,7 +362,9 @@ sky_json = {'id': sky_u.id, 'title': 'Unit 1b · the dusk sky over the city (PLA
   'cues': {'L01': s(L01s), 'L02': s(L02s), 'L03': s(L03s), 'L04': s(L04s), 'L05': s(L05s), 'L06': s(L06s), 'L07': s(L07s), 'end': sky_u.duration},
   'camera': {**sky_cam, 'ambientMute': [[s(L06s - 0.2), s(L07s + 0.1)]]}, 'audio': sky_audio,
   'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
-  'scenes': [{'id': 'sky', 'time': [0, sky_u.duration], 'nodes': sky_plates + labels + [sky_birds]}]}
+  'scenes': [{'id': 'sky', 'time': [0, sky_u.duration], 'nodes': sky_plates + labels + [sky_birds]}],
+  'qa': {'allowStill': [[['L06', -0.16], 'L07']],
+         '_note': "PLAN 1.12 designed stillness: the birds slow to 5% and everything holds from just before 'Let me say that again' until 'Every' (L07)."}}
 
 write(U / 'assets/copy-radio.json', COPY); write(U / 'assets/copy-sky.json', COPY_SKY)
 write(U / 'radio.json', radio_json); write(U / 'sky.json', sky_json)

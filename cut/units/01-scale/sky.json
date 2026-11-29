@@ -456,7 +456,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 11,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-google",
@@ -464,7 +472,7 @@
      "copy": "google",
      "font": "body",
      "size": 27,
-     "color": "amber",
+     "color": "textWarm",
      "align": "center",
      "tier": "T2",
      "space": "frame",
@@ -512,7 +520,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 10,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-2024",
@@ -568,7 +584,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 13,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-2026",
@@ -624,7 +648,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 13,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-x300",
@@ -680,7 +712,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 18,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-300t",
@@ -736,7 +776,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 11,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-300t-sub1",
@@ -792,7 +840,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 10,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-300t-sub2",
@@ -848,7 +904,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 10,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-tenth",
@@ -904,7 +968,15 @@
      "style": {
       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))",
       "_why": "legibility over the bright horizon band (T6)"
-     }
+     },
+     "halo": {
+      "color": "#040A14",
+      "blur": 14,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7
     },
     {
      "id": "l-lap1",
@@ -922,11 +994,19 @@
      ],
      "time": [
       28.896,
-      29.302
+      29.285
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -957,11 +1037,19 @@
      ],
      "time": [
       29.302,
-      29.708
+      29.691
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -992,11 +1080,19 @@
      ],
      "time": [
       29.708,
-      30.114
+      30.097
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1027,11 +1123,19 @@
      ],
      "time": [
       30.114,
-      30.52
+      30.503
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1062,11 +1166,19 @@
      ],
      "time": [
       30.52,
-      30.926
+      30.909
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1097,11 +1209,19 @@
      ],
      "time": [
       30.926,
-      31.332
+      31.315
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1132,11 +1252,19 @@
      ],
      "time": [
       31.332,
-      31.738
+      31.721
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1167,11 +1295,19 @@
      ],
      "time": [
       31.738,
-      32.144
+      32.127
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1202,11 +1338,19 @@
      ],
      "time": [
       32.144,
-      32.55
+      32.533
      ],
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [
@@ -1242,6 +1386,14 @@
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(4,10,20,0.85))"
      },
+     "halo": {
+      "color": "#040A14",
+      "blur": 16,
+      "passes": 8,
+      "alpha": 1,
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+     },
+     "z": 7,
      "tracks": {
       "scale": [
        [

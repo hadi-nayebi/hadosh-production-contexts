@@ -21,6 +21,7 @@
 | A3 speech − fx | L10 17.3, L11 19.5, L13 19.5, L14 19.6, L15 15.3 dB; all others ≥ 20 | ≥ 20 | **fail** (Unit 2, r2 `fx.wav`) |
 | A5 gap effects | 95.35 s: 9.1 dB under L18 ("What set this in motion", the spot Hadi named) | ≥ 10 dB under | **fail** (Unit 2 → 3 gap, r2 effect) |
 | A6 beds | fx floor ≈ −39 dBFS over 47.9–83.2 and 87.3–93.0 s | none | **fail** (Unit 2, r2 hum) |
+| T6 contrast (`audit.mjs --contrast`, STANDARDS R5; added after run 1, 2026-11-29 15:12Z, on sources, not this render) | Units 1, 3 and 4 pass (0–46.8 s and 96.3–131.9 s; worst 5.4:1 Unit 3 tile words). Before the fix: 8 sky labels at 1.4–4.0:1 (drawn under the clouds plate), Unit 3 probability labels at 1.8:1 (under the lamp cone), the stamp at 3.5:1. Unit 2 (r2) fails; Unit 4 chalk is drawn as paths, which R5 doesn't measure | ≥ 4.5:1 (3:1 for T3) | pass outside Unit 2; chalk unmeasured |
 | R4 placeholders | 0 remaining (intake log) | 0 | pass |
 
 The I3 hits at 3.0 and 8.0 s are the open note on WORKLOG item 13 (birds leaving a word cross its neighbours).
@@ -84,6 +85,6 @@ Units 1, 3 and 4 alone would score 4 on assets and transitions; Unit 2 holds the
 ## To pass
 
 1. Unit 2 r3 (WORKLOG item 14, claimed by a live session since 2026-11-28 23:57Z with no commit since 03:02Z): street scene, real assets, P6/P12/P14/P17/P20/P21, its own fx and music at A3/A5, no beds; a connected join from the dive.
-2. Measure the orange source line's contrast (T6) at 18–20 s and fix if under 4.5:1; confirm the title's decimal point reads at 25%.
-3. Unit 1 growth label ">300×" (PLAN 1.9), and the I3 hits at 3.0 and 8.0 s (birds over the radio words).
+2. ~~Measure the orange source line's contrast (T6)~~: measured and fixed on sources (the line is warm white with a halo; every label in Units 1 and 3 ≥ 4.5:1). Still to confirm in the next render: the title's decimal point reads at 25%.
+3. ~~Unit 1 growth label ">300×"~~ (done on sources). Open: the I3 hits at 3.0, 7.8 and 10.3 s (birds over the radio words, item 13).
 4. Re-run in a fresh agent on the candidate render.

@@ -2227,8 +2227,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 10,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-bar-oven",
@@ -2239,7 +2247,7 @@
       12.73,
       15.7
      ],
-     "z": 14,
+     "z": 21,
      "depth": {
       "d": 1
      },
@@ -2343,8 +2351,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 8,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-bag",
@@ -2400,8 +2416,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 10,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-bar-bag",
@@ -2412,7 +2436,7 @@
       12.81,
       15.7
      ],
-     "z": 14,
+     "z": 21,
      "depth": {
       "d": 1
      },
@@ -2516,8 +2540,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 8,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-fridge",
@@ -2573,8 +2605,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 10,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-bar-fridge",
@@ -2585,7 +2625,7 @@
       12.89,
       15.7
      ],
-     "z": 14,
+     "z": 21,
      "depth": {
       "d": 1
      },
@@ -2689,8 +2729,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 8,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-box",
@@ -2746,8 +2794,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 10,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "c-bar-box",
@@ -2758,7 +2814,7 @@
       12.97,
       15.7
      ],
-     "z": 14,
+     "z": 21,
      "depth": {
       "d": 1
      },
@@ -2862,8 +2918,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 8,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 14
+     "z": 21
     },
     {
      "id": "stamp",
@@ -3001,7 +3065,11 @@
        "size": [
         190,
         95
-       ]
+       ],
+       "grade": {
+        "exposure": -0.6,
+        "_why": "matched to the deeper stamp ink of its text (T6)"
+       }
       },
       {
        "id": "ink-text",
@@ -3009,14 +3077,14 @@
        "copy": "stamp",
        "font": "display",
        "size": 16.5,
-       "color": "inkRed",
+       "color": "stampInk",
        "align": "center",
        "tier": "T2",
        "at": [
         216,
         215
        ],
-       "_why": "16.5 u x 1.7 = 28 u effective (T2)"
+       "_why": "16.5 u x 1.7 = 28 u effective (T2); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)"
       }
      ]
     },
@@ -3131,8 +3199,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 6,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 18,
+     "z": 21,
      "_why": "15.5 u x 1.7 = 26 u effective (T2)"
     },
     {
@@ -3235,8 +3311,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 6,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 18,
+     "z": 21,
      "_why": "15.5 u x 1.7 = 26 u effective (T2)"
     },
     {
@@ -3339,8 +3423,16 @@
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
      },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 6,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+     },
      "space": "world",
-     "z": 18,
+     "z": 21,
      "_why": "15.5 u x 1.7 = 26 u effective (T2)"
     },
     {
@@ -4513,6 +4605,14 @@
      "style": {
       "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
       "_why": "T6 over the dark desk"
+     },
+     "halo": {
+      "color": "#0A0602",
+      "spread": 0.08,
+      "blur": 16,
+      "passes": 3,
+      "alpha": 1,
+      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
      },
      "space": "frame",
      "z": 50

@@ -58,6 +58,7 @@ def text(id_, key, s, font, size, tier, color, at, t0, t1, ink=False, rot=0, ris
                     'opacity': [[R3(t0), 0], [R3(t0 + 0.6), 1, 'enter'], [R3(t1 - 0.3), 1], [R3(t1), 0, 'exit']]}}
     if rot: n['tracks']['rotation'] = [[R3(t0), rot]]
     if not ink: n['style'] = {'filter': 'drop-shadow(0px 2px 6px rgba(10,6,2,0.9))', '_why': 'T6 over the dark desk'}
+    if not ink: n['halo'] = {'color': '#0A0602', 'spread': 0.08, 'blur': max(6, round(0.3 * size)), 'passes': 3, 'alpha': 1, '_rule': 'T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)'}
     n.update(kw); return n
 
 # ======================= room.json: the reading room at night (3.1, first half) =======================
@@ -222,15 +223,16 @@ blank, _ = tile('t-blank', None, BX, ROW_Y, R3(t20 - 0.35), COVERED, glow=True, 
 blank['_why'] = 'the glowing blank waits for the next word; at "next" in L22 it flips to "oven" (3.5)'
 nodes.append(blank)
 # candidates rise above the blank at "next" (3.3): word (T1 33 u), bar (amber), share (T2 26 u)
+LABEL_Z = 21     # readable labels sit above the lamp cone (z 20, screen blend), which washed them to 1.8:1 (T6, measured by R5)
 CAND_BAR = 800   # bar start; the longest row (62 u bar + '62%' at 26 u) ends at x ~925, inside title-safe (T5)
 CANDS = [('oven', 62), ('bag', 17), ('fridge', 12), ('box', 9)]
 for k, (w, p) in enumerate(CANDS):
     y = R3(ROW_Y - 80 - 44 * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
-    nodes.append(text(f'c-{w}', f'cand.{w}', w, 'display', 34, 'T1', 'textWarm', [R3(CAND_BAR - 12), y], t0, t1, align='right', space='world', z=14))
-    nodes.append({'id': f'c-bar-{w}', 'type': 'shape', 'shape': 'rect', 'space': 'world', 'time': [t0, t1], 'z': 14, 'depth': {'d': 1},
+    nodes.append(text(f'c-{w}', f'cand.{w}', w, 'display', 34, 'T1', 'textWarm', [R3(CAND_BAR - 12), y], t0, t1, align='right', space='world', z=LABEL_Z))
+    nodes.append({'id': f'c-bar-{w}', 'type': 'shape', 'shape': 'rect', 'space': 'world', 'time': [t0, t1], 'z': LABEL_Z, 'depth': {'d': 1},
                   'at': [CAND_BAR, R3(y - 9)], 'size': [R3(1.0 * p), 18], 'fill': 'amber', 'origin': [CAND_BAR, y],
                   'tracks': {'scaleX': [[t0, 0], [R3(t0 + 0.5), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
-    nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 26, 'T2', 'textWarm', [R3(CAND_BAR + p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=14))
+    nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 26, 'T2', 'textWarm', [R3(CAND_BAR + p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=LABEL_Z))
 
 # ---- the stamp and the blocks (3.4) ----
 # The impression sits wholly on the small paper, tilted with it (its lower edge measures -9.9 deg; -8 leaves a hand-pressed
@@ -255,9 +257,9 @@ COPY['stamp'] = 'GOOGLE · 2017'
 nodes.append({'id': 'ink', 'type': 'group', 'space': 'world', 'time': [stamp_down, R3(t22 - 0.3)], 'z': 15, 'origin': list(MARK_C),
               'tracks': {'x': [[0, 0]], 'rotation': [[0, MARK_ROT]], 'opacity': [[stamp_down, 0], [R3(stamp_down + 0.05), 1], [R3(t22 - 0.6), 1], [R3(t22 - 0.3), 0, 'exit']]},
               '_why': f'I11: on the paper with {MARK_MARGIN:.1f} u to its nearest edge (needs >= {0.05 * PAPER_SHORT:.1f})', 'children': [
-               {'id': 'ink-mark', 'type': 'image', 'asset': 'U3-ink-mark', 'at': [R3(MARK_C[0] - 95), R3(MARK_C[1] - 30)], 'size': [190, 95]},
-               {'id': 'ink-text', 'type': 'text', 'copy': 'stamp', 'font': 'display', 'size': 16.5, 'color': 'inkRed', 'align': 'center', 'tier': 'T2', 'at': [MARK_C[0], R3(MARK_C[1] + 17)],
-                '_why': '16.5 u x 1.7 = 28 u effective (T2)'}]})
+               {'id': 'ink-mark', 'type': 'image', 'asset': 'U3-ink-mark', 'at': [R3(MARK_C[0] - 95), R3(MARK_C[1] - 30)], 'size': [190, 95], 'grade': {'exposure': -0.6, '_why': 'matched to the deeper stamp ink of its text (T6)'}},
+               {'id': 'ink-text', 'type': 'text', 'copy': 'stamp', 'font': 'display', 'size': 16.5, 'color': 'stampInk', 'align': 'center', 'tier': 'T2', 'at': [MARK_C[0], R3(MARK_C[1] + 17)],
+                '_why': '16.5 u x 1.7 = 28 u effective (T2); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)'}]})
 SFX_LIST.append(SFX('sfx-stamp', stamp_down, fx_under('sfx-stamp', 'L21')))
 BLK = [('U3-block-3', 'attention', 120), ('U3-block-1', 'feed-forward', 120), ('U3-block-2', '× N', 120)]   # top to bottom
 BLK_X, base_y = 420, 322
@@ -271,7 +273,7 @@ for k, (a, lab, s) in enumerate(BLK):
     if lab == 'attention': tr['brightness'] = [[R3(t_attn21 - 0.1), 1], [R3(t_attn21 + 0.4), 1.35, 'signature']]
     nodes.append({'id': f'block-{k}', 'type': 'image', 'space': 'world', 'time': [t0, R3(t22 + 0.5)], 'asset': a, 'at': [R3(BLK_X - s / 2), R3(y - s / 2 - 4)], 'size': [s, s],
                   'z': 17 - k, 'depth': {'d': 1}, 'tracks': tr, '_why': 'the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)'})
-    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', 15.5, 'T2', 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=18,
+    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', 15.5, 'T2', 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
                       _why='15.5 u x 1.7 = 26 u effective (T2)'))
 nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t_attn21 - 0.1), R3(t22 + 0.5)], 'z': 18, 'depth': {'d': 1}, 'blend': 'add',
               'center': [BLK_X, ys[0]], 'radius': [70, 55], 'fill': {'radial': {'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},

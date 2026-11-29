@@ -168,7 +168,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **M:**
   - The number holds; the camera stays still while the text is read.
   - Ambient: clouds drift, birds jitter, city windows come on.
-- **T:** at "Google", "Google alone · by Google's own count" in T2 27 u amber, under the T1 line.
+- **T:** at "Google", "Google alone · by Google's own count" in T2 27 u warm white (textWarm), under the T1 line. Amber measured 1.4:1 on the dusk band and could not reach 4.5:1 even with a halo, so the source line is warm white (T6, measured by R5). Every sky label carries a dark halo (`halo`, R5) and sits above the sky layers and birds (z 7).
 
 **1.9 L03 "…grew by more than 300 times in two years.", 20.53–24.63**
 - **M:**
@@ -315,15 +315,15 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **A:** U3-tile (blank wooden tiles) and U3-tile-glow.
 - **M:**
   - Tiles slide in to form "She took the bread out of the" plus a glowing blank tile, about 820 u wide, at y ≈ 400.
-  - At "next" (L20+0.89), candidates rise above the blank: oven 62%, bag 17%, fridge 12%, box 9%, each with a bar.
+  - At "next" (L20+0.89), candidates rise above the blank: oven 62%, bag 17%, fridge 12%, box 9%, each with a bar. The labels sit above the lamp cone (z 21; under it, its screen blend washed them to 1.8:1) with a tight dark halo (`halo` with `spread` 0.08 em, R5): every label ≥ 4.5:1 (T6).
 - **T:** tile words at T1 33 u; candidates at T1 33 u; percentages at T2 26 u. Nothing overlaps (I3).
 
 **3.4 L21 "So, a team at Google built a new architecture around attention.", 113.10–116.99**
 - **A:** U3-stamp, U3-blocks.
 - **M:**
   - The camera pans back to the paper.
-  - The stamp comes down in the phrase gap before "Google" (L21+1.3), leaving "GOOGLE · 2017" in red ink, T2 28 u. The impression lies wholly on the small paper, tilted with it (−8°), at least 14 u inside its edge (I11; it ran onto the desk before, s-codex-027).
-  - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", T2 26 u.
+  - The stamp comes down in the phrase gap before "Google" (L21+1.3), leaving "GOOGLE · 2017" in deep red stamp ink (`stampInk` #7A141C; the mark image graded −0.6 stops to match), T2 28 u. inkRed under the lamp measured 3.5:1 on the paper (T6). The impression lies wholly on the small paper, tilted with it (−8°), at least 14 u inside its edge (I11; it ran onto the desk before, s-codex-027).
+  - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", T2 26 u. Labels above the lamp cone with the same halo (T6).
   - At "attention" (L21+3.62), the top block glows.
 
 **3.5 L22 "It could weigh which earlier words mattered…", 117.78–122.25**

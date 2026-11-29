@@ -7,7 +7,11 @@
 // Text with role "texture" is exempt from size and safe-area checks. Only moments where a text is
 // at least `readableOpacity` visible are checked.
 //
-//   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--json report.json]
+// With --contrast it also measures T6 on every readable text (two extra frame draws per sample, STANDARDS R5):
+// the figure against the background as seen (with the node's legibility shadow) is checked; the bare figure is
+// reported beside it. --contrast-log file.json writes every measurement (id, t, contrast, bare).
+//
+//   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--contrast] [--json report.json]
 // Exit code 1 if anything fails.
 import {chromium} from 'playwright';
 import {createServer} from 'node:http';
@@ -40,8 +44,10 @@ const add = (rule, id, t, msg, val) => { const k = rule + '|' + id; const f = fa
   else if (!f) fails.set(k, {rule, id, msg, t0: t, t1: t, worst: val}); else { fails.set(k + '|' + t, {rule, id, msg, t0: t, t1: t, worst: val}); } };
 const [sx0, sy0, sx1, sy1] = S.titleSafe;
 let samples = 0;
+const CONTRAST = args.includes('--contrast'), C = S.contrast, clog = [];
+if (CONTRAST && !C) { console.error('video.json standards has no "contrast" block'); process.exit(1); }
 for (let t = from; t < to; t += step) {
-  const a = await page.evaluate(t => window.film.audit(t), t); samples++;
+  const a = await page.evaluate(([t, c]) => window.film.audit(t, {contrast: c}), [t, CONTRAST]); samples++;
   const readable = a.texts.filter(x => x.role !== 'texture' && x.opacity >= S.readableOpacity && x.chars > 0);
   for (const x of readable) {
     const tier = x.tier || S.defaultTier, R = S.text[tier];
@@ -49,6 +55,9 @@ for (let t = from; t < to; t += step) {
     if (R?.max && x.size > R.max + 1e-6) add(R.rule, x.id, t, `${tier} text at ${x.size.toFixed(1)} u, maximum ${R.max} u`, -x.size);
     const [x0, y0, x1, y1] = x.box;
     if (x0 < sx0 || y0 < sy0 || x1 > sx1 || y1 > sy1) add('T5', x.id, t, `outside title-safe: box ${x.box.map(v => v.toFixed(0)).join(',')}`, null);
+    if (CONTRAST && x.contrastSkip && x.opacity >= C.opacity) clog.push({id: x.id, t: +t.toFixed(2), skip: x.contrastSkip});
+    if (CONTRAST && x.contrast != null && x.opacity >= C.opacity) { const min = C.titleTiers.includes(tier) ? C.minTitle : C.min; clog.push({id: x.id, t: +t.toFixed(2), contrast: +x.contrast.toFixed(2), bare: +x.contrastBare.toFixed(2), min});
+      if (x.contrast < min - 1e-6) add(C.rule, x.id, t, `contrast ${x.contrast.toFixed(2)}:1 as seen (bare ${x.contrastBare.toFixed(2)}:1), minimum ${min}:1`, x.contrast); }
     if (x.lineCover > S.lineCoverMax) add('I3', x.id, t, `line-like nodes cover ${(x.lineCover * 100).toFixed(1)}% of the text box`, -x.lineCover);
   }
   for (let i = 0; i < readable.length; i++) for (let j = i + 1; j < readable.length; j++) { const A = readable[i].box, B = readable[j].box;
@@ -62,5 +71,6 @@ const list = [...fails.values()].sort((a, b) => a.t0 - b.t0);
 for (const f of list) console.log(`${f.rule.padEnd(3)} ${f.t0.toFixed(1).padStart(6)}–${f.t1.toFixed(1).padEnd(6)} ${f.id}: ${f.msg}`);
 const byRule = {}; for (const f of list) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
 console.log(`\n${samples} samples, ${from.toFixed(1)}–${to.toFixed(1)} s every ${step} s. ` + (list.length ? 'FAIL: ' + Object.entries(byRule).map(([r, n]) => `${r} ×${n}`).join(', ') : 'PASS'));
+if (opt('--contrast-log')) await writeFile(opt('--contrast-log'), JSON.stringify(clog));
 if (opt('--json')) await writeFile(opt('--json'), JSON.stringify({samples, from, to, step, failures: list}, null, 1));
 process.exit(list.length ? 1 : 0);
