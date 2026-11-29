@@ -20,7 +20,7 @@ L24s, L24e = speech('L24'); L25s, L25e = speech('L25')
 U4_START, END_FILM = R3(L24s - 0.75), R3(json.loads((CUT / 'plan/timeline.json').read_text())['end'])   # opens 0.75 s before its first line, as Units 2 and 3
 u = Unit('u4-board', U4_START, END_FILM); t = u.t; END = u.duration
 SRC = lambda i: img_src('units/04-board', i)
-ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser']}
+ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser', 'U4-eraser-plate']}
 MUSIC_GAIN = -19.5   # Unit 3's base gain
 # A4 (22 dB under speech, measured with tools/audioqa.py on review-u4): at -19.5 the score sat 27.3 dB under L24 and
 # 28.7 under L25, so it plays +4.5 dB (clip gainTrack). Unit 3's desk score ends its tail at the same +4.5, so the join
@@ -182,6 +182,19 @@ xs[0] = xs[0][:2]; ys[0] = ys[0][:2]
 eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.05)], 'asset': 'U4-eraser', 'at': [-ERASER_S / 2, -ERASER_S / 2],
           'size': [ERASER_S, ERASER_S], 'z': 14, 'depth': {'d': 1}, 'tracks': {'x': xs, 'y': ys},
           '_why': 'the board\'s own eraser: lifted from the rail on keyed arcs, two passes (a hand wiping a board), put back; 52 u world = 88 u on screen, the plate eraser\'s size (I9 is for meaning-carrying objects; this one acts, the smears carry the idea)'}
+# The plate's eraser sits felt-up on a thin wooden base; U4-eraser shows it as it wipes (wooden back to camera, felt
+# edge to the board). So it doesn't swap looks where it leaves and rejoins the rail, the flight starts and ends with
+# the plate's own eraser, cut from the plate's pixels (tools/cutout.py, polygon traced at 17.3 px/u: felt x 679.8-730.1,
+# y 266.6-279.4, base to 282.9; world box below), and turns into the wiping view while it moves: a 0.15 s crossfade on
+# the first and last arc segments (skill §4: the change happens in motion, under motion blur).
+ERASER_PLATE_BOX = (678.299, 265.625, 53.125, 18.229)   # printed by tools/cutout.py: where it lands on its own pixels
+TURN = 0.15
+eraser['tracks']['opacity'] = [[t_lift, 0], [R3(t_lift + TURN), 1, 'inout'], [R3(t_back - TURN - 0.05), 1], [R3(t_back - 0.05), 0, 'inout']]
+eraser_plate = {'id': 'eraser-plate', 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.05)], 'asset': 'U4-eraser-plate',
+                'at': [R3(ERASER_PLATE_BOX[0] - RAIL_E[0]), R3(ERASER_PLATE_BOX[1] - RAIL_E[1])], 'size': list(ERASER_PLATE_BOX[2:]), 'z': 14, 'depth': {'d': 1},
+                'tracks': {'x': xs, 'y': ys, 'opacity': [[t_lift, 1], [R3(t_lift + TURN), 0, 'inout'], [R3(t_back - TURN - 0.05), 0], [R3(t_back - 0.05), 1, 'inout']]},
+                '_why': 'the board\'s own eraser, cut from the plate, at both ends of its flight: no swap of looks where it leaves or rejoins the rail (I1)'}
+assert abs(xs[-1][1] - RAIL_E[0]) < 1e-6 and abs(ys[-1][1] - RAIL_E[1]) < 1e-6, 'the eraser must land exactly where it was lifted from'
 # While it is lifted, the eraser's spot is covered by the same plate cloned from an empty stretch of the rail (x 535-613,
 # clear of the chalk at 616.7; measured on U4-classroom at 6 px/u). Measured on the plate: the eraser and its base span
 # x 679.2-730.3, y 266.2-283.0, and the rail to its right (x 731.5-745) is 1.58 stops darker than to its left: the
@@ -221,7 +234,7 @@ e_title = chalk_write('title-b', '2 Quadrillion Tokens', 60, [R3(TX + (STROKES['
 fade = {'id': 'fade-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(e_title + 1.5), END], 'z': 40, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
         'tracks': {'opacity': [[R3(e_title + 1.5), 0], [END, 1, 'in']]}, '_why': 'PLAN 4.3: hold 1.5 s on the title, then fade'}
 assert END - (e_title + 1.5) >= 0.25, ('gaps.json tail too short for the 4.3 hold and fade', END, e_title)
-nodes += chalk + [hero] + patches + [eraser, hero_end, fade] + smears
+nodes += chalk + [hero] + patches + [eraser, eraser_plate, hero_end, fade] + smears
 
 # ambient layer (PLAN §1: dust in the sun shafts). The first try (70 faint motes kept left of the board) was invisible at
 # full size, so Unit 4 had only the writing moving (a slideshow smell). Now: motes fill the air of the left half of the

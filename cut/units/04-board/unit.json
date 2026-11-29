@@ -20,6 +20,10 @@
    "src": "assets/img/U4-eraser.png",
    "kind": "image"
   },
+  "U4-eraser-plate": {
+   "src": "assets/img/U4-eraser-plate.png",
+   "kind": "image"
+  },
   "copy": {
    "src": "assets/copy.json",
    "kind": "copy"
@@ -18768,9 +18772,165 @@
         273.8,
         "inout"
        ]
+      ],
+      "opacity": [
+       [
+        19.99,
+        0
+       ],
+       [
+        20.14,
+        1,
+        "inout"
+       ],
+       [
+        21.44,
+        1
+       ],
+       [
+        21.59,
+        0,
+        "inout"
+       ]
       ]
      },
      "_why": "the board's own eraser: lifted from the rail on keyed arcs, two passes (a hand wiping a board), put back; 52 u world = 88 u on screen, the plate eraser's size (I9 is for meaning-carrying objects; this one acts, the smears carry the idea)"
+    },
+    {
+     "id": "eraser-plate",
+     "type": "image",
+     "space": "world",
+     "time": [
+      19.99,
+      21.69
+     ],
+     "asset": "U4-eraser-plate",
+     "at": [
+      -25.101,
+      -8.175
+     ],
+     "size": [
+      53.125,
+      18.229
+     ],
+     "z": 14,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "x": [
+       [
+        19.99,
+        703.4
+       ],
+       [
+        20.14,
+        559.718,
+        "inout"
+       ],
+       [
+        20.29,
+        416.036,
+        "inout"
+       ],
+       [
+        20.44,
+        268.0,
+        "inout"
+       ],
+       [
+        20.74,
+        750.0,
+        "inout"
+       ],
+       [
+        21.04,
+        268.0,
+        "inout"
+       ],
+       [
+        21.24,
+        411.682,
+        "inout"
+       ],
+       [
+        21.44,
+        555.364,
+        "inout"
+       ],
+       [
+        21.64,
+        703.4,
+        "inout"
+       ]
+      ],
+      "y": [
+       [
+        19.99,
+        273.8
+       ],
+       [
+        20.14,
+        181.826,
+        "inout"
+       ],
+       [
+        20.29,
+        119.852,
+        "inout"
+       ],
+       [
+        20.44,
+        86,
+        "inout"
+       ],
+       [
+        20.71,
+        86
+       ],
+       [
+        20.77,
+        136,
+        "inout"
+       ],
+       [
+        21.24,
+        156.474,
+        "inout"
+       ],
+       [
+        21.44,
+        201.948,
+        "inout"
+       ],
+       [
+        21.64,
+        273.8,
+        "inout"
+       ]
+      ],
+      "opacity": [
+       [
+        19.99,
+        1
+       ],
+       [
+        20.14,
+        0,
+        "inout"
+       ],
+       [
+        21.44,
+        0
+       ],
+       [
+        21.59,
+        1,
+        "inout"
+       ]
+      ]
+     },
+     "_why": "the board's own eraser, cut from the plate, at both ends of its flight: no swap of looks where it leaves or rejoins the rail (I1)"
     },
     {
      "id": "hero-title",
