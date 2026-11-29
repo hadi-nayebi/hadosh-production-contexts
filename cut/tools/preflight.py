@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Pre-render and pre-delivery check of everything the film is compiled from: the compiler, the JSON, the assets.
+Nothing is rendered for delivery, and nothing is sent to Hadi, unless this passes (R4).
+
+    python3 tools/preflight.py [--stems DIR]     # --stems: also check effect levels against the narration in a mix
+
+Fails when:
+  - a unit in video.json is a retired round-2 file (plan/retired.json);
+  - any referenced image, sound or font is missing, is still a placeholder (assets-placeholders.json), or is a file
+    that was rejected (plan/rejected.json, by SHA-256);
+  - a narration line plays from the old master although an approved retake exists (assets/audio/narration/<id>.wav);
+  - a locked item changed (plan/locked/*.json: the builders' and renderer's own guards are run);
+  - tools/validate.mjs reports an error;
+  - with --stems: any effect rises within 16 dB of the narration (Hadi, 2026-11-29: effects at half volume or less).
+"""
+import hashlib, json, subprocess, sys
+from pathlib import Path
+import numpy as np, wave
+
+root = Path(__file__).resolve().parent.parent
+video = json.loads((root / 'video.json').read_text())
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+fails, notes = [], []
+retired = json.loads((root / 'plan/retired.json').read_text()) if (root / 'plan/retired.json').exists() else {'units': []}
+rejected = json.loads((root / 'plan/rejected.json').read_text()) if (root / 'plan/rejected.json').exists() else {'files': []}
+rej_sha = {r['sha256']: r for r in rejected['files']}
+man = json.loads((root / 'assets-placeholders.json').read_text())
+ph_sha = {v['sha'] for v in man.values() if v.get('sha')}
+retakes = {p.stem for p in (root / 'assets/audio/narration').glob('*.wav') if p.stem != 'master'}
+
+def check_file(p, what):
+    if not p.exists(): fails.append(f'missing {what}: {p.relative_to(root)}'); return
+    h = sha(p)
+    if h in ph_sha: fails.append(f'placeholder still in use: {p.relative_to(root)} ({what})')
+    if h in rej_sha: fails.append(f'rejected file in use: {p.relative_to(root)} ({rej_sha[h]["why"]})')
+
+for u in video['units']:
+    src = root / u['src']
+    if u['src'] in retired['units']: fails.append(f'retired round-2 unit in the film: {u["src"]}')
+    U = json.loads(src.read_text()); base = src.parent
+    for k, a in U.get('assets', {}).items():
+        if a.get('kind') in ('copy',): continue
+        check_file((base / a['src']).resolve(), f'{u["id"]} asset {k}')
+    for c in U.get('audio', []):
+        p = (base / c['asset']).resolve(); check_file(p, f'{u["id"]} audio {c["id"]}')
+        if p.name == 'master.wav' and c['id'] in retakes: fails.append(f'{u["id"]}: {c["id"]} plays the old master; the approved retake is assets/audio/narration/{c["id"]}.wav')
+for k, f in video.get('fonts', {}).items(): check_file(root / f if not isinstance(f, dict) else root / f['src'], f'font {k}')
+
+# locks: the guards live in the builder and the renderer; run them
+for cmd in (['python3', 'plan/build/build_u1.py'], ['python3', 'tools/synth_audio.py', 'units/01-scale/radio.json']):
+    r = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+    if r.returncode: fails.append(f'lock or build check failed: {" ".join(cmd)}: {(r.stderr or r.stdout).strip().splitlines()[-1]}')
+r = subprocess.run(['node', 'tools/validate.mjs'], cwd=root, capture_output=True, text=True)
+last = (r.stdout.strip().splitlines() or [''])[-1]
+if not last.startswith('0 error'): fails.append(f'validate.mjs: {last}')
+notes.append(f'validate.mjs: {last}')
+
+if '--stems' in sys.argv:
+    d = Path(sys.argv[sys.argv.index('--stems') + 1])
+    def rd(p):
+        with wave.open(str(p)) as w: return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int32).astype(float) / 2147483648, w.getframerate()
+    (f, sr), (v, _) = rd(d / 'fx.wav'), rd(d / 'voice.wav'); L = int(0.4 * sr)
+    st = lambda x: 10 * np.log10(np.maximum((np.cumsum(np.r_[0, x * x])[L:] - np.cumsum(np.r_[0, x * x])[:-L]) / L, 1e-12))
+    sf, sv = st(f), st(v); ref = np.percentile(sv[sv > -50], 90); worst = sf.max() - ref
+    notes.append(f'loudest effect: {worst:+.1f} dB re narration (limit -16)')
+    if worst > -16: fails.append(f'an effect at {np.argmax(sf) / sr:.2f} s is only {-worst:.1f} dB under the narration (limit 16)')
+
+print('\n'.join(notes))
+print(('PREFLIGHT FAILED:\n- ' + '\n- '.join(fails)) if fails else 'PREFLIGHT PASSED')
+sys.exit(1 if fails else 0)

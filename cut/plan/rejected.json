@@ -1,0 +1,40 @@
+{
+ "_about": "Files Hadi or the gate rejected; preflight fails if any is referenced.",
+ "files": [
+  {
+   "name": "U3-paper-half.png (as delivered)",
+   "sha256": "f2d31c08eea6896469e0602ad0ec9967127f6557efd8b0739344801a61ed3c07",
+   "why": "readable invented title and authors; texture text required (T4)"
+  },
+  {
+   "name": "sfx-tuning-sweep-1.wav",
+   "sha256": "21c4cc769a69d93ce2fd4287fa876dd5982092d9a908c95af80dbc0997aa647e",
+   "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  },
+  {
+   "name": "sfx-tuning-sweep-2.wav",
+   "sha256": "c4ea2e3bc3701a7350f2b9ffbbc3455aaf7e746ee10d631163578465b18f004e",
+   "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  },
+  {
+   "name": "sfx-tuning-sweep-3.wav",
+   "sha256": "c473712ee0bd903abc5d5ea1e2dbd68073f9fa8c9ece1f0f51f5b7099bf5050a",
+   "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  },
+  {
+   "name": "sfx-tuning-final.wav",
+   "sha256": "9a53ffea0e1d2e3abaeb56495348ec7a4f6311fe1e5cf9a1e748ecd7caa8e4ae",
+   "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  },
+  {
+   "name": "sfx-radio-click.wav",
+   "sha256": "5ecb2e5e483c9d430575e0faed1da477cd34b48d259d7af3c042d026e9de8444",
+   "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  },
+  {
+   "name": "sfx-radio-static.wav",
+   "sha256": "71a508b79d6a66c7346c4e7e0c598dc76f2141950b584c7e87be56ed21d89621",
+   "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  }
+ ]
+}

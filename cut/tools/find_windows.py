@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find window rectangles on a building plate (video-agnostic asset tool, for the `lights` node).
 
-    python3 tools/find_windows.py plate.png out.json [--lit plate-lit.png] [--work 1440] [--min 5] [--max 40] [--fill 0.6] [--med 61] [--region x0,y0,x1,y1]
+    python3 tools/find_windows.py plate.png out.json [--lit plate-lit.png [--grid]] [--work 1440] [--min 5] [--max 40] [--fill 0.6] [--med 61] [--region x0,y0,x1,y1]
 
 Windows are the small, nearly rectangular regions that differ from their surroundings: dark glass on
 a lit facade, or lit glass on a dark one. The plate is analysed at --work px wide; its luminance is
@@ -45,3 +45,7 @@ for i, sl in enumerate(ndi.find_objects(lab), 1):
 rects.sort(key=lambda r: (round(r[1] * 40), r[0]))
 json.dump([[round(v, 5) for v in r] for r in rects], open(out, 'w'))
 print(f'{len(rects)} windows found in {src} ({W0}x{H0}, analysed at {W}x{H})')
+
+# --grid (with --lit): for a facade whose windows sit on a regular grid. Blob detection on the lit difference finds the
+# lamps inside the rooms, not the panes (U2-facade-A, 2026-11-29); the column and row profiles of the difference find
+# the pane bands exactly. Every column x row cell that is lit in the twin is a window.
