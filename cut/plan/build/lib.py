@@ -136,3 +136,28 @@ def wav_peak(path):
     with wave.open(str(Path(__file__).resolve().parents[2] / path)) as w:
         sw = w.getsampwidth(); x = np.frombuffer(w.readframes(w.getnframes()), dtype={2: np.int16, 4: np.int32}[sw]).astype(np.float64) / {2: 32768, 4: 2147483648}[sw]
     return float(20 * np.log10(np.abs(x).max() + 1e-12))
+
+
+def surface_margin(surface_png, place, quad, res=0.5):
+    """STANDARDS I11: smallest distance (world u) from a mark's visible outline to the edge of the surface it is printed on.
+
+    surface_png: the surface image (its alpha is the surface); place(u, v) -> world (x, y) for image fractions u, v in [0, 1],
+    the surface's placement at the moment checked; quad: four world points of the mark's visible outline, in order.
+    Returns a negative number if any part of the outline leaves the surface."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    A = np.asarray(Image.open(CUT / surface_png))[..., 3] > 128; H, W = A.shape
+    (x0, y0), (x1, y1) = place(0, 0), place(1, 1)
+    xs, ys = np.arange(min(x0, x1), max(x0, x1), res), np.arange(min(y0, y1), max(y0, y1), res); X, Y = np.meshgrid(xs, ys)
+    U, V = (X - x0) / (x1 - x0) * W, (Y - y0) / (y1 - y0) * H          # place() must be axis-aligned (scale and translate)
+    ok = (U >= 0) & (U < W) & (V >= 0) & (V < H); inside = np.zeros(X.shape, bool); inside[ok] = A[V[ok].astype(int), U[ok].astype(int)]
+    dist = ndimage.distance_transform_edt(inside) * res
+    m = float('inf')
+    for i in range(4):
+        (ax, ay), (bx, by) = quad[i], quad[(i + 1) % 4]
+        for f in np.linspace(0, 1, 60):
+            x, y = ax + (bx - ax) * f, ay + (by - ay) * f; r, c = int((y - ys[0]) / res), int((x - xs[0]) / res)
+            if not (0 <= r < dist.shape[0] and 0 <= c < dist.shape[1]) or not inside[r, c]: return -1.0
+            m = min(m, dist[r, c])
+    return m

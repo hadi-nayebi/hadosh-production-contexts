@@ -135,7 +135,7 @@ nodes.append({'id': 'cup', 'type': 'image', 'space': 'world', 'time': [0, END], 
 
 # ---- the paper (3.1, then 3.4) ----
 PAPER_SMALL_C, PAPER_SMALL = (215, 175), 0.45
-paper_tracks = {'frame': [[0, 0], [R3(t_paper), 0], [R3(t_paper + 0.4), 1, 'linear'], [R3(t_paper + 0.6), 2, 'linear']],
+paper_tracks = {'frame': [[0, 0], [R3(t_paper + 0.15), 1, 'hold'], [R3(t_paper + 0.45), 2, 'hold']],   # three photographed states, 0.3 s on the half-open one (take 02)
                 'x': [[0, 0], [R3(t19 + 0.1), 0], [R3(t19 + 0.9), PAPER_SMALL_C[0] - PAPER_C[0], 'signature']],
                 'y': [[0, 0], [R3(t19 + 0.1), 0], [R3(t19 + 0.9), PAPER_SMALL_C[1] - PAPER_C[1], 'signature']],
                 'scale': [[0, 1], [R3(t19 + 0.1), 1], [R3(t19 + 0.9), PAPER_SMALL, 'signature']]}
@@ -144,7 +144,7 @@ nodes.append({'id': 'paper-shadow', 'type': 'shape', 'shape': 'ellipse', 'space'
               'tracks': {k: v for k, v in paper_tracks.items() if k != 'frame'}, '_why': 'contact shadow under the paper (I8)'})
 nodes.append({'id': 'paper', 'type': 'image', 'space': 'world', 'time': [0, END], 'frames': ['U3-paper-folded', 'U3-paper-half', 'U3-paper-open'], 'at': PAPER_AT,
               'size': [PAPER_S, PAPER_S], 'origin': list(PAPER_C), 'z': 4, 'frameMode': 'step', 'depth': {'d': 1}, 'tracks': paper_tracks,
-              '_why': 'the 2017 paper unfolds through its three photographed states at "paper" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state shows for 0.2 s only: its pages carry readable invented text (redo requested from Codex, s-claude-013)'})
+              '_why': 'the 2017 paper unfolds through its three photographed states at "paper" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state holds 0.3 s (take 02: unreadable texture, accepted e2aa7f1); each state is one exposure (compiler step frames)'})
 # the title sits in the right page's blank title band (measured on U3-paper-open: centre (0.638, 0.280) of the image, tilted -8.5 deg)
 BAND = (R3(PAPER_AT[0] + 0.638 * PAPER_S), R3(PAPER_AT[1] + 0.280 * PAPER_S))
 TITLE_W = 26   # world u; at the title camera's zoom 1.75 it is 45.5 u effective (T3 42-63)
@@ -162,7 +162,7 @@ nodes.append({'id': 'dict-shadow', 'type': 'shape', 'shape': 'ellipse', 'space':
               'center': [DICT_C[0] + 14, DICT_C[1] + 40], 'radius': [250, 150], 'fill': {'radial': {'stops': [[0, '#00000080'], [1, '#00000000']]}}, 'tracks': {'x': dict_tracks['x']}})
 nodes.append({'id': 'dictionary', 'type': 'image', 'space': 'world', 'time': [R3(t19 + 0.2), R3(t20 + 0.1)], 'frames': ['U3-dictionary-closed', 'U3-dictionary-open'],
               'at': [DICT_C[0] - DICT_S / 2, DICT_C[1] - DICT_S / 2], 'size': [DICT_S, DICT_S], 'z': 7, 'depth': {'d': 1}, 'tracks': dict_tracks,
-              '_why': 'slides in on the desk and opens at "understand" (3.2); its open pages are the requested redo (unreadable texture) and stay behind the tiles'})
+              '_why': 'slides in on the desk and opens at "understand" (3.2); its open pages are take 02 (unreadable texture, accepted e2aa7f1) and stay behind the tiles'})
 TILE_H = 72; TILE_IMG = lambda w: [R3(w / 0.84), R3(TILE_H / 0.69)]   # the tile's visible face is 84% x 69% of its image (alpha bbox)
 def tile(id_, word_, cx, cy, t0, t1, glow=False, size=36, tracks=None, z=12, extra=None, width=None):
     w = width or max(110, text_width('display', size, word_) + 48); iw, ih = TILE_IMG(w)
@@ -233,19 +233,31 @@ for k, (w, p) in enumerate(CANDS):
     nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 26, 'T2', 'textWarm', [R3(CAND_BAR + p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=14))
 
 # ---- the stamp and the blocks (3.4) ----
-MARK_C = (PAPER_SMALL_C[0] + 2, PAPER_SMALL_C[1] + 38)   # inside the small paper's lower half (paper visible x 75-355)
+# The impression sits wholly on the small paper, tilted with it (its lower edge measures -9.9 deg; -8 leaves a hand-pressed
+# 2 deg error), with every side >= 14 u inside the paper's outline: STANDARDS I11 asks >= 5% of the paper's shorter visible
+# side (212 u -> 10.6 u). Before this the box's lower right corner hung over the page edge onto the desk (Codex s-codex-027).
+MARK_C, MARK_ROT = (216, 198), -8
+MARK_VIS = [(9.8 - 95, 21.2 - 30), (179.4 - 95, 21.2 - 30), (179.4 - 95, 73.7 - 30), (9.8 - 95, 73.7 - 30)]   # U3-ink-mark alpha bbox in its 190 x 95 box, about MARK_C
+_r = __import__('math').radians(MARK_ROT)
+_quad = [(MARK_C[0] + x * __import__('math').cos(_r) - y * __import__('math').sin(_r), MARK_C[1] + x * __import__('math').sin(_r) + y * __import__('math').cos(_r)) for x, y in MARK_VIS]
+_small = lambda u, v: (PAPER_SMALL_C[0] + PAPER_SMALL * (PAPER_AT[0] + u * PAPER_S - PAPER_C[0]), PAPER_SMALL_C[1] + PAPER_SMALL * (PAPER_AT[1] + v * PAPER_S - PAPER_C[1]))
+MARK_MARGIN = surface_margin('units/03-origin/assets/img/U3-paper-open.png', _small, _quad)
+PAPER_SHORT = 212   # the small paper's visible height in world u (measured from the same alpha)
+assert MARK_MARGIN >= 0.05 * PAPER_SHORT, ('GOOGLE · 2017 impression leaves the paper (I11)', MARK_MARGIN)
 stamp_down = R3(t_google - 0.3)
 nodes.append({'id': 'stamp', 'type': 'image', 'space': 'world', 'time': [R3(stamp_down - 0.45), R3(stamp_down + 0.6)], 'asset': 'U3-stamp', 'at': [R3(MARK_C[0] - 70), R3(MARK_C[1] - 120)],
-              'size': [140, 140], 'z': 16, 'depth': {'d': 1},
+              'size': [140, 140], 'z': 16, 'depth': {'d': 1}, 'origin': list(MARK_C),
               'tracks': {'y': [[R3(stamp_down - 0.45), -170], [R3(stamp_down - 0.33), -180], [stamp_down, 0, 'in'], [R3(stamp_down + 0.08), 0], [R3(stamp_down + 0.6), -200, 'exit']],
+                         'rotation': [[0, MARK_ROT]],
                          'opacity': [[R3(stamp_down - 0.45), 0], [R3(stamp_down - 0.3), 1], [R3(stamp_down + 0.45), 1], [R3(stamp_down + 0.6), 0]]},
-              '_why': 'anticipation (lifts 10 u), strikes in, holds two frames, lifts away (skill §4)'})
+              '_why': 'anticipation (lifts 10 u), strikes in, holds two frames, lifts away (skill §4); turned with the impression it leaves'})
 COPY['stamp'] = 'GOOGLE · 2017'
 nodes.append({'id': 'ink', 'type': 'group', 'space': 'world', 'time': [stamp_down, R3(t22 - 0.3)], 'z': 15, 'origin': list(MARK_C),
-              'tracks': {'x': [[0, 0]], 'opacity': [[stamp_down, 0], [R3(stamp_down + 0.05), 1], [R3(t22 - 0.6), 1], [R3(t22 - 0.3), 0, 'exit']]}, 'children': [
+              'tracks': {'x': [[0, 0]], 'rotation': [[0, MARK_ROT]], 'opacity': [[stamp_down, 0], [R3(stamp_down + 0.05), 1], [R3(t22 - 0.6), 1], [R3(t22 - 0.3), 0, 'exit']]},
+              '_why': f'I11: on the paper with {MARK_MARGIN:.1f} u to its nearest edge (needs >= {0.05 * PAPER_SHORT:.1f})', 'children': [
                {'id': 'ink-mark', 'type': 'image', 'asset': 'U3-ink-mark', 'at': [R3(MARK_C[0] - 95), R3(MARK_C[1] - 30)], 'size': [190, 95]},
                {'id': 'ink-text', 'type': 'text', 'copy': 'stamp', 'font': 'display', 'size': 16.5, 'color': 'inkRed', 'align': 'center', 'tier': 'T2', 'at': [MARK_C[0], R3(MARK_C[1] + 17)],
-                'tracks': {'rotation': [[0, -3]]}, '_why': '16.5 u x 1.7 = 28 u effective (T2)'}]})
+                '_why': '16.5 u x 1.7 = 28 u effective (T2)'}]})
 SFX_LIST.append(SFX('sfx-stamp', stamp_down, fx_under('sfx-stamp', 'L21')))
 BLK = [('U3-block-3', 'attention', 120), ('U3-block-1', 'feed-forward', 120), ('U3-block-2', '× N', 120)]   # top to bottom
 BLK_X, base_y = 420, 322

@@ -320,7 +320,7 @@ Each beat records:
 - **A:** U3-stamp, U3-blocks.
 - **M:**
   - The camera pans back to the paper.
-  - The stamp comes down in the phrase gap before "Google" (L21+1.3), leaving "GOOGLE · 2017" in red ink, T2 28 u.
+  - The stamp comes down in the phrase gap before "Google" (L21+1.3), leaving "GOOGLE · 2017" in red ink, T2 28 u. The impression lies wholly on the small paper, tilted with it (−8°), at least 14 u inside its edge (I11; it ran onto the desk before, s-codex-027).
   - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", T2 26 u.
   - At "attention" (L21+3.62), the top block glows.
 

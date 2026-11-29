@@ -635,18 +635,14 @@
         0
        ],
        [
-        0.57,
-        0
-       ],
-       [
-        0.97,
+        0.72,
         1,
-        "linear"
+        "hold"
        ],
        [
-        1.17,
+        1.02,
         2,
-        "linear"
+        "hold"
        ]
       ],
       "x": [
@@ -695,7 +691,7 @@
        ]
       ]
      },
-     "_why": "the 2017 paper unfolds through its three photographed states at \"paper\" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state shows for 0.2 s only: its pages carry readable invented text (redo requested from Codex, s-claude-013)"
+     "_why": "the 2017 paper unfolds through its three photographed states at \"paper\" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state holds 0.3 s (take 02: unreadable texture, accepted e2aa7f1); each state is one exposure (compiler step frames)"
     },
     {
      "id": "title",
@@ -936,7 +932,7 @@
        ]
       ]
      },
-     "_why": "slides in on the desk and opens at \"understand\" (3.2); its open pages are the requested redo (unreadable texture) and stay behind the tiles"
+     "_why": "slides in on the desk and opens at \"understand\" (3.2); its open pages are take 02 (unreadable texture, accepted e2aa7f1) and stay behind the tiles"
     },
     {
      "id": "t-door",
@@ -2829,8 +2825,8 @@
      ],
      "asset": "U3-stamp",
      "at": [
-      147,
-      93
+      146,
+      78
      ],
      "size": [
       140,
@@ -2840,6 +2836,10 @@
      "depth": {
       "d": 1
      },
+     "origin": [
+      216,
+      198
+     ],
      "tracks": {
       "y": [
        [
@@ -2865,6 +2865,12 @@
         "exit"
        ]
       ],
+      "rotation": [
+       [
+        0,
+        -8
+       ]
+      ],
       "opacity": [
        [
         16.31,
@@ -2884,7 +2890,7 @@
        ]
       ]
      },
-     "_why": "anticipation (lifts 10 u), strikes in, holds two frames, lifts away (skill §4)"
+     "_why": "anticipation (lifts 10 u), strikes in, holds two frames, lifts away (skill §4); turned with the impression it leaves"
     },
     {
      "id": "ink",
@@ -2896,14 +2902,20 @@
      ],
      "z": 15,
      "origin": [
-      217,
-      213
+      216,
+      198
      ],
      "tracks": {
       "x": [
        [
         0,
         0
+       ]
+      ],
+      "rotation": [
+       [
+        0,
+        -8
        ]
       ],
       "opacity": [
@@ -2926,14 +2938,15 @@
        ]
       ]
      },
+     "_why": "I11: on the paper with 14.1 u to its nearest edge (needs >= 10.6)",
      "children": [
       {
        "id": "ink-mark",
        "type": "image",
        "asset": "U3-ink-mark",
        "at": [
-        122,
-        183
+        121,
+        168
        ],
        "size": [
         190,
@@ -2950,17 +2963,9 @@
        "align": "center",
        "tier": "T2",
        "at": [
-        217,
-        230
+        216,
+        215
        ],
-       "tracks": {
-        "rotation": [
-         [
-          0,
-          -3
-         ]
-        ]
-       },
        "_why": "16.5 u x 1.7 = 28 u effective (T2)"
       }
      ]
