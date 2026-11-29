@@ -82,7 +82,8 @@ HERO_DESK = (500, 300)                             # desk world point where the 
 DESK_CAM0 = (500, 281.25, 0.82)                    # desk.json's opening camera (the push continues and eases out)
 hero_screen = ((HERO_DESK[0] - DESK_CAM0[0]) * DESK_CAM0[2] + 500, (HERO_DESK[1] - DESK_CAM0[1]) * DESK_CAM0[2] + 281.25)
 hero_room_end = (R3(CAM_END[0] + (hero_screen[0] - 500) / CAM_END[2]), R3(CAM_END[1] + (hero_screen[1] - 281.25) / CAM_END[2]))
-hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [r(t_trail - 0.15), room_u.duration], 'z': 6, 'depth': {'d': 1},
+hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [r(t_trail - 0.15), room_u.duration], 'z': 11,   # above the push-through dissolve (z 9): the character stays visible across the cut (skill §1.5; gate 3d)
+              'depth': {'d': 1},
              'center': list(WIN), 'radius': 2.4, 'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
              'tracks': {'x': [[r(t_trail - 0.15), 0], [room_u.duration, hero_room_end[0] - WIN[0], 'signature']],
                         'y': [[r(t_trail - 0.15), 0], [R3(r(t_trail) + 0.2), 50, 'signature'], [room_u.duration, hero_room_end[1] - WIN[1], 'signature']],
@@ -95,7 +96,9 @@ def desk_screen(at, size, cam=DESK_CAM0):
 PAPER_C, PAPER_S = (500, 300), 760                 # paper centre and image box (visible spread 683 u wide = 68% of the frame, I2)
 PAPER_AT = [PAPER_C[0] - PAPER_S / 2, PAPER_C[1] - PAPER_S / 2]
 dissolve = []
-for k, (a, at, size) in {'desk': ('U3-desk', DESK_PLATE['at'], DESK_PLATE['size']), 'paper': ('U3-paper-folded', PAPER_AT, [PAPER_S, PAPER_S])}.items():
+# Only the desk plate dissolves across the cut (gate 3d, film 99.45 s: the folded paper dissolved in mid-air over the room
+# desk, where the room plate has no paper). The paper arrives on the desk side instead, settling as the hero lands on it.
+for k, (a, at, size) in {'desk': ('U3-desk', DESK_PLATE['at'], DESK_PLATE['size'])}.items():
     sa, ss = desk_screen(at, size)
     dissolve.append({'id': f'xf-{k}', 'type': 'image', 'space': 'frame', 'time': [R3(room_u.duration - 0.35), room_u.duration], 'asset': a, 'at': sa, 'size': ss, 'z': 9 + (k == 'paper'),
                      'tracks': {'opacity': [[R3(room_u.duration - 0.35), 0], [room_u.duration, 1, 'signature']]}})
@@ -328,6 +331,20 @@ hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time':
                    'opacity': [[0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
         '_why': 'the hero lands on the paper as it opens, waits at the desk edge, then becomes the light over the blank next word (PLAN §1 character)'}
 nodes.append(hero)
+
+# The paper settles onto the desk just after the room -> desk cut (gate 3d): a 10 u drop and fade over 0.35 s ('enter',
+# the skill's 15-25 frame text/object reveal kept short so it is down before it unfolds at 0.72 s), its shadow growing
+# under it from 90% (a contact shadow tightening as the sheet lands, I8).
+SETTLE = 0.35
+for n in nodes:
+    if n['id'] == 'paper':
+        tr = n['tracks']; assert tr['y'][0] == [0, 0] and 'opacity' not in tr, 'paper entrance assumes no earlier opacity keys'
+        tr['y'] = [[0, -10], [SETTLE, 0, 'enter']] + tr['y'][1:]
+        tr['opacity'] = [[0, 0], [R3(SETTLE - 0.1), 1, 'enter']]
+    if n['id'] == 'paper-shadow':
+        tr = n['tracks']; assert tr['scale'][0] == [0, 1] and 'opacity' not in tr, 'shadow entrance assumes no earlier opacity keys'
+        tr['scale'] = [[0, 0.9], [SETTLE, 1, 'enter']] + tr['scale'][1:]
+        tr['opacity'] = [[0, 0], [SETTLE, 1, 'enter']]
 
 # The props leave before the desks dissolve (gate note, film 126.5 s): the close-up's desk and the mezzanine's desk are
 # different objects, so tiles and paper dissolving over the room desk's chair read as a double exposure. Every prop live at
