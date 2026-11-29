@@ -335,6 +335,7 @@ Each beat records:
 - **A:** U3-room-mezzanine and U3-room-ceiling: pull-out plates in the same light and perspective.
 - **M:** at "Transformer" (L23+0.48), the title "the Transformer" appears at T3 52 u in the upper third.
 - **C:** the camera pulls up and out from the desk through the room plates. At "vast" (L23+3.44), shelves fill the frame.
+- **M (P18):** at "collections", 520 text-birds (U1-starling-sheet, tinted cream so they read on the amber floor) lift off the two shelf rings around the desk, 95–150 u from it, and wheel around the desk as one flock (topological 7 neighbours). They stay under the title (I3) and above the lamp dim, so the text is still lit as the room darkens.
 - **Ending:** the lamp dims over 125.5–126.5. The hero remains the last light, then rises to the reading-room window. Dawn light floods the frame over 126.6–127.4, the transition into Unit 4.
 
 ### Unit 4 · Board (127.46–149.2)

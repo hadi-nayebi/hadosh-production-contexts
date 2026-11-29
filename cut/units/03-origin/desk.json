@@ -4277,7 +4277,7 @@
       29.45,
       32.29
      ],
-     "z": 45,
+     "z": 47,
      "seed": 3323,
      "step": 0.016666666666666666,
      "populations": [
@@ -4307,8 +4307,8 @@
          "share": 0.3,
          "period": 2.4
         },
-        "tint": "heroAmber",
-        "tintAmount": 0.8
+        "tint": "cream",
+        "tintAmount": 0.92
        },
        "depthBands": [
         {
@@ -4334,61 +4334,20 @@
         0,
         520
        ],
-       "kind": "edges",
+       "kind": "annulus",
        "birth": [
         29.45,
-        30.35
+        30.55
        ],
-       "speed": [
-        90,
+       "center": [
+        500,
+        258
+       ],
+       "radius": [
+        95,
         150
        ],
-       "ribbons": [
-        {
-         "from": [
-          90,
-          560
-         ],
-         "dir": [
-          0.3,
-          -1
-         ],
-         "width": 160
-        },
-        {
-         "from": [
-          910,
-          560
-         ],
-         "dir": [
-          -0.3,
-          -1
-         ],
-         "width": 160
-        },
-        {
-         "from": [
-          -30,
-          300
-         ],
-         "dir": [
-          1,
-          -0.1
-         ],
-         "width": 120
-        },
-        {
-         "from": [
-          1030,
-          300
-         ],
-         "dir": [
-          -1,
-          -0.1
-         ],
-         "width": 120
-        }
-       ]
+       "_why": "the birds are born on the two shelf rings around the desk (measured on U3-room-ceiling: 95-150 u from the desk), so the text visibly lifts out of the books (P18); the outer bound keeps them under the title (I3)"
       }
      ],
      "render": {

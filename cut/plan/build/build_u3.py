@@ -310,14 +310,14 @@ pull = [
   '_why': 'second match: from straight above, rings of shelves fill the frame at "vast" (3.6)'},
 ]
 # P18: the tokens move as a flock: at "collections of text", warm text-birds rise from the shelf rings and wheel around the desk
-SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.3, 'period': 2.4}, 'tint': 'heroAmber', 'tintAmount': 0.8}
+SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.3, 'period': 2.4}, 'tint': 'cream', 'tintAmount': 0.92}   # cream, not amber: amber birds on the amber-lit floor measured near 1:1 and read as scratches
 NB = 520
-flock = {'id': 'text-flock', 'type': 'swarm', 'space': 'frame', 'time': [R3(t_coll - 0.2), END], 'z': 45, 'seed': 3323, 'step': 1 / 60,
+flock = {'id': 'text-flock', 'type': 'swarm', 'space': 'frame', 'time': [R3(t_coll - 0.2), END], 'z': 47, 'seed': 3323, 'step': 1 / 60,   # z 47: above the lamp dim (46), so the text stays lit as the room darkens
          'populations': [{'id': 'T', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [17, 21], 'shape': 'sprite', 'sprite': SPRITE,
                           'depthBands': [{'share': 0.6, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}, {'share': 0.4, 'size': 0.7, 'alpha': 0.7, 'parallax': 0.9}]}],
-         'sources': [{'id': 'src-shelves', 'population': 'T', 'range': [0, NB], 'kind': 'edges', 'birth': [R3(t_coll - 0.2), R3(t_coll + 0.7)], 'speed': [90, 150],
-                      'ribbons': [{'from': [90, 560], 'dir': [0.3, -1], 'width': 160}, {'from': [910, 560], 'dir': [-0.3, -1], 'width': 160},
-                                  {'from': [-30, 300], 'dir': [1, -0.1], 'width': 120}, {'from': [1030, 300], 'dir': [-1, -0.1], 'width': 120}]}],
+         'sources': [{'id': 'src-shelves', 'population': 'T', 'range': [0, NB], 'kind': 'annulus', 'birth': [R3(t_coll - 0.2), R3(t_coll + 0.9)],
+                      'center': list(CEIL_DESK), 'radius': [95, 150],
+                      '_why': 'the birds are born on the two shelf rings around the desk (measured on U3-room-ceiling: 95-150 u from the desk), so the text visibly lifts out of the books (P18); the outer bound keeps them under the title (I3)'}],
          'render': {'headingRate': 7, 'headingMinSpeed': 25},
          'phases': [{'id': 'wheel', 'time': [R3(t_coll - 0.2), END], 'members': {'population': 'all'},
                      'forces': {'flock': {'topo': 7, 'sep': [4, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.6]}, 'noise': {'scale': 0.01, 'strength': 16, 'drift': 0.25},
