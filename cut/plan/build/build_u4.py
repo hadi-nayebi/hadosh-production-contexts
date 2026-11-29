@@ -21,7 +21,10 @@ U4_START, END_FILM = R3(L24s - 0.75), R3(json.loads((CUT / 'plan/timeline.json')
 u = Unit('u4-board', U4_START, END_FILM); t = u.t; END = u.duration
 SRC = lambda i: img_src('units/04-board', i)
 ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser']}
-MUSIC_GAIN = -19.5   # measured below with tools/audioqa.py on this unit's mix (A4)
+MUSIC_GAIN = -19.5   # Unit 3's gain, so the score doesn't step at the join
+# A4 (22 dB under speech, measured with tools/audioqa.py on review-u4): at -19.5 the score sat 27.3 dB under L24 and
+# 28.7 under L25, so it rises +4.5 dB over the flare and push (clip gainTrack, 0-0.7 s, before L24 starts at 0.75 s).
+MUSIC_RISE = [[0, 0], [0.7, 4.5]]
 STROKES = json.loads((U / 'assets/strokes.json').read_text())   # tools/strokes.py on Kalam-Regular (E6)
 
 # ---- the board in the classroom plate (world = the plate at 1000 x 562.5 u), measured on a 5 u grid ----
@@ -244,7 +247,7 @@ dust = {'id': 'dust', 'type': 'swarm', 'space': 'frame', 'time': [0, END], 'z': 
 nodes.append(dust)
 
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
-audio.append(music_clip(u, MUSIC_GAIN))
+audio.append(music_clip(u, MUSIC_GAIN, gainTrack=MUSIC_RISE))
 
 # ---- chalk and eraser sound (PLAN 4.1-4.3 ♪, P5): Codex's recorded chalk-on-slate phrases, taps and eraser ----
 # P5: r2's chalk read as crumpling paper and buried the speech. These files measure as noise (spectral flatness

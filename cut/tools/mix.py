@@ -69,6 +69,8 @@ def main():
             if fi: x[:fi] *= np.linspace(0, 1, fi)
             if fo: x[-fo:] *= np.linspace(1, 0, fo)
             x *= 10 ** ((c['gain_dB'] + video['audioBus'][c['bus']].get('gain_dB', 0)) / 20)
+            if c.get('gainTrack'):   # [[t, dB], ...] in clip seconds from `at`, added to gain_dB, linear in dB between keys, held outside them
+                k = np.array(c['gainTrack'], float); x *= 10 ** (np.interp(np.arange(len(x)) / SR, k[:, 0], k[:, 1]) / 20)
             i = int((u['_start'] + c['at']) * SR); j = min(N, i + len(x)); unit_bus[c['bus']][i:j] += x[:j - i]
             if c.get('voiceWindows'):   # a rendered source holding several voices (a radio): its speech spans, by id, for audioqa
                 for vid, a0, a1 in c['voiceWindows']: voice_windows.append((int((u['_start'] + a0) * SR), int((u['_start'] + a1) * SR), vid, c['bus']))

@@ -1084,6 +1084,9 @@ function startAudio() { stopAudio(); const now = audioCtx.currentTime;
       const startAt = now + Math.max(0, abs - at);
       if (c.bus === 'music') for (const d of u.duck || []) for (const [a, b] of voiceWins) { const ta = now + (a - at), tb = now + (b - at); if (tb < now) continue; const dk = busG * Math.pow(10, d.depth_dB / 20);
         gn.gain.setTargetAtTime(dk, Math.max(now, ta - .05), d.attack / 3); gn.gain.setTargetAtTime(busG, Math.max(now, tb), d.release / 3); }
+      if (c.gainTrack) { const ge = audioCtx.createGain(), k = c.gainTrack, dbAt = q => { let i = 0; while (i < k.length - 1 && q > k[i + 1][0]) i++; const [a, b] = [k[i], k[Math.min(i + 1, k.length - 1)]]; return q <= a[0] ? a[1] : q >= b[0] ? b[1] : a[1] + (b[1] - a[1]) * (q - a[0]) / (b[0] - a[0]); };
+        ge.gain.setValueAtTime(Math.pow(10, dbAt(skip) / 20), now); for (const [q, db] of k) if (q > skip) ge.gain.linearRampToValueAtTime(Math.pow(10, db / 20), startAt + q - skip);   // clip-time dB keys (as tools/mix.py; the ramp is linear in gain here, in dB there: equal at the keys)
+        node.connect(ge); node = ge; }
       node.connect(gn).connect(audioCtx.destination); s.start(startAt, from + skip, len - skip); voices.push(s); } } }
 function stopAudio() { for (const s of voices) try { s.stop(); } catch {} voices = []; }
 function tick() { if (!playing) return; renderAt((performance.now() - clock0) / 1000); if (at >= duration) { pause(); return; } requestAnimationFrame(tick); }
