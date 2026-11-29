@@ -33,11 +33,11 @@
   "L25"
  ],
  "gaps": {
-  "A1": 0.6,
-  "A2": 1.0,
-  "A3": 1.0,
-  "A4": 1.0,
-  "L01": 1.55,
+  "A1": 1.4,
+  "A2": 0.85,
+  "A3": 0.85,
+  "A4": 0.85,
+  "L01": 1.3,
   "L02": 0.33,
   "L03": 0.44,
   "L04": 0.7,
@@ -94,5 +94,5 @@
   "L24": "4-board",
   "L25": "4-board"
  },
- "_why_radio": "A2-A4 1.00 s = 0.35 s clear of the outgoing voice (0.30 s, STANDARDS A5, plus one 50 ms analysis frame so the measured onset clears it) + 0.35 s tuning sweep + 0.30 s silence before the next voice. L01 1.55 s = 0.35 + 0.75 s final sweep + 0.45 s silence before the narrator: the most obvious change (P1; explainer-audio-mix \u00a74)."
+ "_why_radio": "A1 1.40 s: the set is switched on and warms up while the dial tunes in (P1). A2-A4 0.85 s: one continuous channel change, the outgoing voice sinking into static, whistles gliding, the next station rising out of the noise (tools/synth_audio.py tuner). L01 1.30 s: 0.75 s sweep to the end of the dial + the set cutting out + 0.40 s of silence, then the narrator, clean (P1)."
 }

@@ -56,6 +56,24 @@ def place(src, dst, aid, kind):
     MAN[aid] = {**MAN.get(aid, {'sha': None}), 'path': str(dst.relative_to(ROOT)), 'kind': kind}
     log.append(f'{src.name:34s} -> {dst.relative_to(ROOT)}'); return True
 
+NOISE_TYPES = ('static', 'wind', 'sweep', 'tuning', 'whoosh', 'eraser', 'chalk', 'paper', 'page')
+def check_audio(aid, p):
+    """A7: what the effect actually is. Spectral flatness (0 = a pure tone, 1 = white noise) and the dominant pitch over
+    time are printed for every effect; a noise-type effect that measures as a tone is rejected."""
+    import wave
+    with wave.open(str(p)) as w:
+        sr, sw, ch = w.getframerate(), w.getsampwidth(), w.getnchannels(); x = np.frombuffer(w.readframes(w.getnframes()), dtype={2: np.int16, 4: np.int32}[sw]).astype(float)
+    if ch > 1: x = x.reshape(-1, ch).mean(1)
+    x /= {2: 32768, 4: 2147483648}[sw]; n = 2048; fl, pk = [], []
+    for i in range(0, max(1, len(x) - n), n // 2):
+        seg = x[i:i + n]
+        if len(seg) < n or np.sqrt(np.mean(seg ** 2)) < 1e-4: continue
+        P = np.abs(np.fft.rfft(seg * np.hanning(n))) ** 2 + 1e-14; fl.append(np.exp(np.mean(np.log(P))) / np.mean(P)); pk.append(int(np.argmax(P) * sr / n))
+    f = float(np.mean(fl)) if fl else 0.0
+    log.append(f'  {aid}: flatness {f:.3f}, dominant Hz {pk[:8]}')
+    if any(k in aid for k in NOISE_TYPES) and f < 0.05 and 'music' not in aid:
+        fails.append(f'{aid}: a noise-type effect that measures as a tone (flatness {f:.3f}); listen before use, likely a redo (A7)')
+
 def check_image(aid, p):
     a = images[aid]; im = Image.open(p); want = size_of(a.get('size', ''))
     if want and tuple(im.size) != want: fails.append(f'{aid}: size {im.size[0]}x{im.size[1]}, requested {want[0]}x{want[1]}')
@@ -87,6 +105,7 @@ for p in files:
     base = max((a for a in audio if stem.startswith(a + '-')), key=len, default=None)  # a variant or stem: sfx-chalk-tap-2, music-r3-keys
     if ext == '.wav' and (stem in audio or base in audio):
         aid = stem if stem in audio else base
+        if not stem.startswith('music'): check_audio(stem, p)
         ph = MAN.get(aid, {}).get('path'); folder = (ROOT / ph).parent if ph else ROOT / 'assets/audio'
         dst = folder / f'{stem}.wav'
         if place(p, dst, stem, 'audio') and stem != aid and is_placeholder(folder / f'{aid}.wav', aid):   # a variant: the base placeholder is replaced by its variants

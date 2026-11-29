@@ -70,7 +70,9 @@ def main():
             if fo: x[-fo:] *= np.linspace(1, 0, fo)
             x *= 10 ** ((c['gain_dB'] + video['audioBus'][c['bus']].get('gain_dB', 0)) / 20)
             i = int((u['_start'] + c['at']) * SR); j = min(N, i + len(x)); unit_bus[c['bus']][i:j] += x[:j - i]
-            if c['bus'] in ('voice', 'agents'): voice_windows.append((i, j, c['id'], c['bus']))
+            if c.get('voiceWindows'):   # a rendered source holding several voices (a radio): its speech spans, by id, for audioqa
+                for vid, a0, a1 in c['voiceWindows']: voice_windows.append((int((u['_start'] + a0) * SR), int((u['_start'] + a1) * SR), vid, c['bus']))
+            elif c['bus'] in ('voice', 'agents'): voice_windows.append((i, j, c['id'], c['bus']))
         for d in u.get('duck', []):
             g = (rms_db(unit_bus[d['under']]) > d['threshold_dB']).astype(float)
             g = smooth_gate(g, d['attack'], d['release'])

@@ -35,9 +35,10 @@
       "scenes"
     ],
     "optional": [
+      "audioSynth",
+      "depth",
       "duck",
-      "post",
-      "depth"
+      "post"
     ]
   },
   "asset": {
@@ -69,11 +70,12 @@
       "bus"
     ],
     "optional": [
-      "from",
-      "to",
       "fadeIn",
       "fadeOut",
-      "filter"
+      "filter",
+      "from",
+      "to",
+      "voiceWindows"
     ],
     "buses": [
       "voice",
@@ -139,7 +141,9 @@
     "fillOpacity",
     "stroke",
     "glow",
-    "frame"
+    "frame",
+    "skewX",
+    "skewY"
   ],
   "easings": [
     "linear",
@@ -430,7 +434,8 @@
       "grid",
       "ring",
       "line",
-      "point"
+      "point",
+      "points"
     ],
     "assign": [
       "angle",
@@ -482,5 +487,32 @@
       "hazeColor"
     ],
     "notes": "Parallax x 1/d, dolly scale 1 + (zoom - 1)/d, haze and contrast from d, depth-of-field blur from |1/d - 1/focus|; focus is the unit camera's `focus` track (default 1)."
+  },
+  "audioSynth": {
+    "kinds": [
+      "tuner"
+    ],
+    "required": [
+      "id",
+      "kind",
+      "out",
+      "duration"
+    ],
+    "optional": [
+      "seed",
+      "reference",
+      "dial",
+      "stations",
+      "carriers",
+      "tuning",
+      "band",
+      "muffled",
+      "speaker",
+      "static",
+      "whistle",
+      "power",
+      "gain"
+    ],
+    "notes": "Rendered by tools/synth_audio.py into `out` (relative to the unit folder); the unit audio list places that file. tuner: see the tool docstring."
   }
 }

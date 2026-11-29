@@ -87,12 +87,15 @@ for k, (a, at, size, d, why) in OUT.items():
 RADIO_AT, RADIO_SIZE = [430, 278], [300, 200]          # feet on the sill (sill top y = 478)
 NEEDLE0 = 0                                             # needle x offset (u) at the left of the dial
 STATIONS = [16, 38, 58, 76]                              # needle offsets for A1..A4; full sweep ends at 92
-def needle_track():
-    # the needle travels while the tuning sweep sounds (CLEAR = 0.35 s after a voice, for the sweep's 0.35 s) and rests in the silence
-    k = [[0, NEEDLE0], [radio_u.t(0.15), NEEDLE0], [radio_u.t(0.45), STATIONS[0], 'signature']]   # the static as the set warms up
-    for i, e in enumerate([A1e, A2e, A3e]):
-        k += [[radio_u.t(e + 0.35), STATIONS[i]], [radio_u.t(e + 0.70), STATIONS[i + 1], 'signature']]
-    k += [[radio_u.t(A4e + 0.35), STATIONS[-1]], [radio_u.t(A4e + 1.10), 92, 'signature']]
+CARRIERS = [6, 27, 48, 67, 84, 89]                       # other stations on the band: whistles between ours (and two on the final sweep)
+FINAL_SWEEP = 0.75                                       # the last change: A4's end to the dial's end, then the set cuts out
+def dial_track():
+    """The dial position over time, in needle-offset units. The needle on screen and the tuner in the sound both read
+    these keys (tools/synth_audio.py ports the compiler's easing), so what is seen and heard is one radio (P1)."""
+    k = [[0, NEEDLE0], [radio_u.t(0.45), NEEDLE0], [radio_u.t(A1s - 0.12), STATIONS[0], 'signature']]  # tune in while the valves warm
+    for i, (e, s_next) in enumerate([(A1e, A2s), (A2e, A3s), (A3e, A4s)]):
+        k += [[radio_u.t(e - 0.15), STATIONS[i]], [radio_u.t(s_next - 0.10), STATIONS[i + 1], 'signature']]   # the last word sinks as the dial leaves
+    k += [[radio_u.t(A4e - 0.10), STATIONS[-1]], [radio_u.t(A4e + FINAL_SWEEP), 92, 'signature']]
     return k
 radio_set = {'id': 'room-set', 'type': 'group', 'space': 'world', 'time': [0, radio_u.duration], 'z': 5,
   'depth': {'d': 1, '_why': 'focus plane: wall, window and radio share it'}, 'children': [
@@ -103,9 +106,9 @@ radio_set = {'id': 'room-set', 'type': 'group', 'space': 'world', 'time': [0, ra
    {'id': 'radio-glow', 'type': 'image', 'asset': 'U1-radio-dial-glow', 'at': RADIO_AT, 'size': RADIO_SIZE, 'blend': 'add',
     'tracks': {'opacity': [[0, 0], [0.30, 0], [0.42, 0.85], [0.46, 0.4], [0.52, 1], [radio_u.t(A4e + 0.6), 1], [radio_u.t(A4e + 1.0), 0.15, 'exit']]},
     '_why': 'the dial lamp warms up with a two-frame flicker (1.0) and dims at the final change (1.6)'},
-   {'id': 'radio-needle', 'type': 'image', 'asset': 'U1-radio-needle', 'at': RADIO_AT, 'size': RADIO_SIZE, 'tracks': {'x': needle_track()}},
+   {'id': 'radio-needle', 'type': 'image', 'asset': 'U1-radio-needle', 'at': RADIO_AT, 'size': RADIO_SIZE, 'tracks': {'x': dial_track()}},
    {'id': 'radio-needle-glow', 'type': 'image', 'asset': 'U1-radio-needle', 'at': RADIO_AT, 'size': RADIO_SIZE, 'blend': 'add',
-    'tracks': {'x': needle_track(), 'opacity': [[0, 0], [0.5, 0.8]]}, 'style': {'filter': 'drop-shadow(0px 0px 3px rgba(255,170,90,0.9))'},
+    'tracks': {'x': dial_track(), 'opacity': [[0, 0], [0.5, 0.8]]}, 'style': {'filter': 'drop-shadow(0px 0px 3px rgba(255,170,90,0.9))'},
     '_why': 'the thin needle gets a glow so it reads at phone size (ASSETS intake note, I9)'},
   ]}
 
@@ -172,34 +175,39 @@ hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 't
              'opacity': [[radio_u.t(A4e + 0.3), 0], [radio_u.t(A4e + 0.5), 1]]},
   '_why': 'the hero token leaves the radio with the last channel and heads out of the window (PLAN §1 character)'}
 
-# ---------------- sound (explainer-audio-mix; A3 receding, A4 further; channel changes in the gaps) ----------------
-AG = lambda cid, hi, g: clip(radio_u, cid, 'agents', gain_dB=g, fadeIn=0.03, fadeOut=0.06, filter={'type': 'bandpass', 'lo': 300, 'hi': hi})
+# ---------------- sound: one radio (P1, P2; explainer-audio-mix §4) ----------------
+# r3 review (Hadi, 2026-11-28 21:38): the first build was a list of clips, voice / silence / tone / silence / voice, with
+# the robots louder than the narrator and tonal "sweeps" that sounded like a horn. The radio is now one continuous
+# source rendered by tools/synth_audio.py (kind tuner): stations rise out of the static as the dial reaches them and
+# sink back as it leaves; heterodyne whistles glide between; the set's AGC holds the static down on a station.
+# Levels (A2, P2), measured in the mix (the agents bus adds -3 dB): the radio's voices sit 11 dB under the narrator at A1-A2 (under half as loud), 13 dB at A3 and 18 dB by A4, receding with the
+# pull-back (PLAN 1.4-1.5). Static between stations sits 8 dB under the
+# radio's voices, 18 dB further down under AGC; whistles 14 dB under, and only while the dial moves. The final change sweeps to the end of the dial
+# and the set cuts out (0.1 s) as the camera leaves through the window: 0.40 s of silence, then the narrator, clean.
+STATION = lambda cid, f: {**{k: v for k, v in clip(radio_u, cid, 'agents').items() if k in ('asset', 'from', 'to', 'at')}, 'id': cid, 'freq': f}
+CUT_OFF = R3(A4e + FINAL_SWEEP + 0.05)
+RADIO_GAIN = [[0, -9], [radio_u.t(A2s), -9], [radio_u.t(A3s - 0.5), -10], [radio_u.t(A4e), -16, 'signature']]
+radio_synth = {'id': 'radio', 'kind': 'tuner', 'out': 'assets/audio/radio-tuner.wav', 'duration': radio_u.duration, 'seed': 1951,
+  'reference': '../../assets/audio/narration/L01.wav', 'dial': dial_track(),
+  'stations': [STATION(c, f) for c, f in zip(['A1', 'A2', 'A3', 'A4'], STATIONS)], 'carriers': CARRIERS,
+  'tuning': {'clear': 1.0, 'fade': 5.0}, 'band': [300, 3400], 'muffled': [550, 1500], 'speaker': [180, 4500],
+  'static': {'level_dB': -8, 'agc_dB': -18, 'crackle': 22, 'pops': 1.5, '_why': 'a faint hiss stays under a station (AGC -18 dB, 26 dB under its voice), so the radio never drops to dead silence between words'},
+  'whistle': {'level_dB': -14, 'agc_dB': -30, 'hzPerUnit': 480, 'span': 4.5, '_why': 'whistles only while the dial moves: held down on a station, gone 6 units from a carrier'},
+  'power': {'on': 0.10, 'warmup': 0.9, 'click_dB': -10, 'off': CUT_OFF, 'offFade': 0.10},
+  'gain': RADIO_GAIN, '_rule': 'A2 (effects and the radio under the narrator), P1, P2'}
+radio_audio = [{'id': 'radio', 'asset': 'assets/audio/radio-tuner.wav', 'at': 0, 'gain_dB': 0, 'bus': 'agents',
+                'voiceWindows': [[c, radio_u.t(speech(c)[0]), radio_u.t(speech(c)[1])] for c in ['A1', 'A2', 'A3', 'A4']]}]
 SFX = lambda i, at, g=0: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
-# A3 and A4 recede with the pull-back: -2 dB / 3.6 kHz, then -5 dB / 3.0 kHz (inverse-square law, PLAN 1.4-1.5)
-radio_audio = [AG('A1', 3400, 3), AG('A2', 3400, 3), AG('A3', 3600, 1), AG('A4', 3000, -2)]   # radio sits ~4 dB under the narrator, then recedes 2 and 5 dB
-# Channel changes (P1; explainer-audio-mix §4): each sweep starts CLEAR = 0.30 s after the outgoing voice and ends
-# >= 0.30 s before the next (STANDARDS A5; the gaps in plan/gaps.json are built for it), so it may peak near speech level:
-# each sweep's loudest short-term level is set 2 dB under its outgoing voice (as played, with that clip's gain), measured
-# from the files (lib.wav_level), so the three sweeps match although Codex's files differ by 10 dB. The final change, into
-# the narrator, is the most obvious: 0.75 s, at the narrator's level minus 4 dB, then 0.45 s of silence.
-CLEAR = 0.35   # 0.30 s (A5) plus one 50 ms analysis frame, so the measured onset clears the rule
-AU = 'units/01-scale/assets/audio/'
-VOICE_PEAK = max(wav_peak(f'assets/audio/agents/{c}.wav') + g for c, g in [('A1', 3), ('A2', 3)])
-def fx_to(name, target_dB):
-    # level: the effect's loudest short-term level lands on target_dB. Peak: a transient (a switch click) never peaks
-    # above the voices' sample peak minus 3 dB, so effects stay under the voice in the hierarchy (A5) and nothing clips.
-    f = AU + name + '.wav'; return R3(min(target_dB - wav_level(f)[1], VOICE_PEAK - 3 - wav_peak(f)))
-VOICE = {c: wav_level(f'assets/audio/agents/{c}.wav')[1] + g for c, g in [('A1', 3), ('A2', 3), ('A3', 1), ('A4', -2)]}
 L01_LEVEL = wav_level('assets/audio/narration/L01.wav')[1]
-SWEEPS = [('sfx-tuning-sweep-1', A1e, 'A1'), ('sfx-tuning-sweep-2', A2e, 'A2'), ('sfx-tuning-sweep-3', A3e, 'A3')]
-radio_audio += [SFX('sfx-radio-click', 0.10, fx_to('sfx-radio-click', VOICE['A1'] - 6)), SFX('sfx-radio-static', 0.15, fx_to('sfx-radio-static', VOICE['A1'] - 6))]
-radio_audio += [SFX(n, radio_u.t(e + CLEAR), fx_to(n, VOICE[c] - 2)) for n, e, c in SWEEPS]
-radio_audio += [SFX('sfx-tuning-final', radio_u.t(A4e + CLEAR), fx_to('sfx-tuning-final', L01_LEVEL - 4))]
+CLEAR = 0.35
+AU = 'units/01-scale/assets/audio/'
+def fx_to(name, target_dB):  # an effect's loudest short-term level onto target_dB (measured from the file)
+    return R3(target_dB - wav_level(AU + name + '.wav')[1])
 
 radio_json = {'id': radio_u.id, 'title': 'Unit 1a · the radio room (PLAN 1.0-1.6)', 'duration': radio_u.duration, 'copy': 'assets/copy-radio.json',
   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-radio.json', 'kind': 'copy'}},
   'cues': {'A1': radio_u.t(A1s), 'A2': radio_u.t(A2s), 'A3': radio_u.t(A3s), 'A4': radio_u.t(A4s), 'handoff': radio_u.duration},
-  'camera': room_cam, 'audio': radio_audio,
+  'camera': room_cam, 'audio': radio_audio, 'audioSynth': [radio_synth],
   'scenes': [{'id': 'room', 'time': [0, radio_u.duration], 'nodes': outside_room + [radio_set] + words_nodes + [room_birds, hero_room]}]}
 
 # ---------------- the sky (beats 1.7-1.14) ----------------
@@ -321,7 +329,7 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
 L01_audio = clip(sky_u, 'L01', 'voice')
 sky_audio = [L01_audio] + [clip(sky_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L02', 'L03', 'L04', 'L05', 'L06', 'L07']] + \
   [music_clip(sky_u, MUSIC_GAIN, fadeIn=1.2, _why='the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)'),
-   SFX('sfx-wind-gust', s(L07e + CLEAR), fx_to('sfx-wind-gust', L01_LEVEL - 4))]   # in the 2.6 s gap after L07, clear of speech (A5)
+   SFX('sfx-wind-gust', s(L07e + CLEAR), fx_to('sfx-wind-gust', L01_LEVEL - 14))]   # the flock's rush in the gap after L07: an effect stays well under the voice (A2), 14 dB down
 sky_json = {'id': sky_u.id, 'title': 'Unit 1b · the dusk sky over the city (PLAN 1.7-1.14)', 'duration': sky_u.duration, 'copy': 'assets/copy-sky.json',
   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-sky.json', 'kind': 'copy'}},
   'cues': {'L01': s(L01s), 'L02': s(L02s), 'L03': s(L03s), 'L04': s(L04s), 'L05': s(L05s), 'L06': s(L06s), 'L07': s(L07s), 'end': sky_u.duration},

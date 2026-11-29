@@ -192,9 +192,10 @@ function localMatrix(n, t) {
   if (n._step && n._step.jitter) { const k = Math.floor(stepTime(n, t) * n._step.fps + 1e-6), h = strHash(n.id); x += (hash(h, k, 1) - .5) * 2 * n._step.jitter; y += (hash(h, k, 2) - .5) * 2 * n._step.jitter; }
   m.translateSelf(x, y);
   const s = track(tr.scale, tt, 1), sx = s * track(tr.scaleX, tt, 1), sy = s * track(tr.scaleY, tt, 1), r = track(tr.rotation, tt, 0);
-  if (s !== 1 || sx !== 1 || sy !== 1 || r) {
+  const kx = track(tr.skewX, tt, 0), ky = track(tr.skewY, tt, 0); // degrees: lay text onto a surface seen at an angle (a screen, a notice)
+  if (s !== 1 || sx !== 1 || sy !== 1 || r || kx || ky) {
     const o = n.origin || n.at && n.type === 'text' && n.at || (n.at && n.size ? [n.at[0] + n.size[0] / 2, n.at[1] + n.size[1] / 2] : n.center || [0, 0]);
-    m.translateSelf(o[0], o[1]); if (r) m.rotateSelf(r); m.scaleSelf(sx, sy); m.translateSelf(-o[0], -o[1]);
+    m.translateSelf(o[0], o[1]); if (r) m.rotateSelf(r); if (kx) m.skewXSelf(kx); if (ky) m.skewYSelf(ky); m.scaleSelf(sx, sy); m.translateSelf(-o[0], -o[1]);
   }
   return m;
 }

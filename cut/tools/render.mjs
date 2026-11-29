@@ -6,6 +6,7 @@
 //   node tools/render.mjs stills dir t1,t2,...                    JPEG stills
 //   node tools/render.mjs sheet out.jpg --from s --to s --every s [--cols n]   contact sheet
 //   node tools/render.mjs mux picture.mp4 mix.wav out.mp4         add audio (loudness-normalized)
+//   node tools/render.mjs probe "<js expr using t>" t1,t2,...   print values (debugging: window.film.depth(t, id), ...)
 //
 // Needs Node, the `playwright` package, Chrome/Chromium (CHROME env or /usr/bin/google-chrome), ffmpeg.
 import {chromium} from 'playwright';
@@ -55,5 +56,7 @@ else if (mode === 'video') { const out = rest[0], a = +opt('--from', 0), b = Mat
   for (let i = 0; i < n; i++) { const buf = await frame(a + i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t1) / 1000 / (i + 1)).toFixed(2)} s/frame`); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('wrote', out, n, 'frames'); }
+else if (mode === 'probe') { // print a JS expression's value at film times: node tools/render.mjs probe "<expr using t>" t1,t2,...
+  const [expr, list] = rest; for (const t of list.split(',').map(Number)) console.log(t, JSON.stringify(await page.evaluate(([e, t]) => { window.film.renderAt(t); return eval(e); }, [expr, t]))); }
 else { console.error('unknown mode', mode); process.exitCode = 2; }
 await browser.close(); server.close();

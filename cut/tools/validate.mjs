@@ -49,6 +49,10 @@ for (const ref of video.units) {
     if (!ok) { if (a.fallback && await exists(path.join(base, a.fallback))) warn(`${W} asset ${id}`, `pending ${a.requestedFrom || ''}: ${a.src}; fallback in place`);
                else err(`${W} asset ${id}`, `file missing: ${a.src}${a.fallback ? ' and fallback missing: ' + a.fallback : ''}`); }
   }
+  for (const a of u.audioSynth || []) { fields(a, schema.audioSynth, `${W} audioSynth ${a.id}`); if (!schema.audioSynth.kinds.includes(a.kind)) err(`${W} audioSynth ${a.id}`, `unknown kind ${a.kind}`);
+    if (a.dial) checkTrack(a.dial, `${W} audioSynth ${a.id} dial`); if (Array.isArray(a.gain)) checkTrack(a.gain, `${W} audioSynth ${a.id} gain`);
+    for (const st of a.stations || []) if (!await exists(path.join(base, st.asset))) err(`${W} audioSynth ${a.id}`, `station audio missing: ${st.asset}`);
+    if (!(u.audio || []).some(c => c.asset === a.out)) err(`${W} audioSynth ${a.id}`, `rendered file ${a.out} is not placed in the unit audio`); }
   for (const c of u.audio) { fields(c, schema.audioClip, `${W} audio ${c.id}`); if (!schema.audioClip.buses.includes(c.bus)) err(`${W} audio ${c.id}`, `unknown bus ${c.bus}`);
     if (!await exists(path.join(base, c.asset))) err(`${W} audio ${c.id}`, `audio file missing: ${c.asset} (generate with tools/make_audio.py if synthesized)`); }
   for (const d of u.duck || []) fields(d, schema.duck, `${W} duck`);

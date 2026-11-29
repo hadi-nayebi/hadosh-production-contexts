@@ -59,3 +59,21 @@ This is the source of truth. `r2-hadi.md` is the working checklist derived from 
 > Check the scheduled task … make sure that it runs hourly … if ChatGPT is not providing you the assets … let me know → the hourly work run; "Waiting on Codex" in WORKLOG
 >
 > The read and read problem … in the examples … sentence written in one language is read in a different language … You have to review the feedback again and again and improve your plan while doing other jobs or waiting for the ChatGPT … → this file; it's re-read every run
+
+## Direction, 2026-11-28 21:06 ET
+
+> … ChatGPT seems to have delivered all your assets to Google Drive directories, and that's where all the asset will be delivered. If you continue asking them to be delivered in the GitHub branch, that's against our file transfer protocols. … You are responsible to move anything you need to your own GitHub branches … Never change the file transfer protocol between you and ChatGPT. → AGENTS.md "Asset transfer protocol"; handoff and asset-request corrected; `tools/intake.py`; HQ s-claude-012
+
+## Review of unit1-sound-r3.m4a (21:38 ET)
+
+> … the beginning, the sound effects are too loud and they come and go … → **S1** effects at speech level: STANDARDS A5 tightened (gap effects ≥ 10 dB under narration)
+>
+> … there is no decrease in the volume of that earlier section and how it transitioned to a clear audio change, channel change … → **S2** (repeats P2): the robot voices were set +3 dB, louder than the narrator. Now −11 dB at A1–A2, −13 at A3, −18 at A4, measured in the mix (A8)
+>
+> … you are using like horn signal or horn sound effects or like weird sound effects that they are not even radio sound effect … → **S3**: the delivered "tuning sweeps" are gliding pure tones (flatness 0.000). They're dropped; intake now measures every effect's content (A7)
+>
+> … you are having a sound effect, then an audio, then a sound effect, then an audio. They're completely segregated … a random collection of audios and noises … not even looking at how the audios are moving from one another … → **S4**: the radio is one continuous tuner (`tools/synth_audio.py`, A8). Stations rise out of the static and sink back, sharing the needle's dial track
+>
+> … I asked you to decrease the audio for the earlier part so that the channel changes, sound effects plus the audios at the beginning, they have to go down in audio at least 50-60% down in volume … → **S2**, A8 (≥ 10 dB under the narrator)
+>
+> … you are not telling me why you are doing this kind of garbage production. → answered in chat: each piece was tuned to pass a level checker one rule at a time; the opening was never designed as one continuous sound, and the effect files were never checked for what they are
