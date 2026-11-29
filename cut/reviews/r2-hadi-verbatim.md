@@ -81,3 +81,11 @@ This is the source of truth. `r2-hadi.md` is the working checklist derived from 
 ## Review of unit1-sound-r3b.m4a (21:54 ET)
 
 > Okay, the Unit 1 sound R3B is better. This is what a radio switching channel looks like. … I would only add just a fraction of a second, a bit more pause before my voice starts … double the pause after the final clearance of the audio channel switch … So seal this or consolidate this so that you don't change this again. → **S5**: pause 0.40 → 0.80 s; locked in `plan/locked/u1-radio.json` (builder and renderer guards). **Approved.**
+
+## Direction, 2026-11-29 11:37 ET
+
+> You are still not lowering the volume of the early section. The volume should decrease before it changes to my voice. … The volume should slowly decrease so that it is barely audible with the last sentence of the robotic voice before it switches to my voice. … what is your reasoning for not doing it? → **S6** (repeats P2 and S2): the radio fell only 7 dB, most of it in the last 3 s (A1 −11, A2 −11, A3 −13 dB re narrator), so it sounded constant. Now one steady fade, linear in dB, from A1's first word to A4's last: measured A1 −11→−14, A2 −17→−29, A3 −25→−31, A4 −30→−40 dB re narrator. Lock updated with his words (`plan/locked/u1-radio.json`, revisions). Answered in chat.
+
+## Direction, 2026-11-29 11:40 ET
+
+> Again, in R3D, you are not lowering the volume. … Why are you resisting my direct request? I want to understand your reasoning … → **S6 cause**: the mix had the fade (A4 −30 dB), but the export's one-pass loudnorm (dynamic mode) raised it back to −12 dB in every copy sent. Fixed: r3e from the film's static-gain master (A4 −28.7 dB in the file); `render.mjs listen` checks every listening copy against the mix. Answered in chat.

@@ -5,7 +5,12 @@
   "at": "2026-11-28 21:54 ET",
   "listened_to": "unit1-sound-r3b.m4a",
   "words": "This is what a radio switching channel looks like. This is much better. ... just make that pause twice as large ... seal this or consolidate this so that you don't change this again.",
-  "change_applied": "pause between the set cutting out and the narrator doubled: 0.40 -> 0.80 s (L01 gap 1.30 -> 1.70 s)"
+  "change_applied": "pause between the set cutting out and the narrator doubled: 0.40 -> 0.80 s (L01 gap 1.30 -> 1.70 s)",
+  "change_2": {
+   "at": "2026-11-29 11:37 ET",
+   "words": "The volume should slowly decrease so that it is barely audible with the last sentence of the robotic voice before it switches to my voice.",
+   "change": "radio gain: one steady fade, linear in dB, from A1's first word (-8 dB) to A4's last (-30 dB) (was -9 -> -16, mostly in the last 3 s)"
+  }
  },
  "gaps": {
   "A1": 1.4,
@@ -17,7 +22,7 @@
  "l01_after_a4": 1.7,
  "render": {
   "file": "units/01-scale/assets/audio/radio-tuner.wav",
-  "sha256": "4487c8b71495e97b9ba2fb843639cc70297d682b837b3faa841d9489cc1d001c"
+  "sha256": "6ffc9be9aee6c7cbb2419f69c0ce3a3f1a4b9d2c249029b46c1e185bba3be1ee"
  },
  "measured": {
   "radio_voices_dB_re_narrator": {
@@ -166,22 +171,23 @@
   "gain": [
    [
     0,
-    -9
+    -8
    ],
    [
-    3.91,
-    -9
-   ],
-   [
-    6.59,
-    -10
+    1.4,
+    -8
    ],
    [
     10.31,
-    -16,
-    "signature"
+    -30,
+    "linear"
    ]
   ],
   "_rule": "A2 (effects and the radio under the narrator), P1, P2"
- }
+ },
+ "revisions": [
+  {
+   "at": "Hadi 2026-11-29 11:37 ET: slowly decrease the radio so it is barely audible with the last robot sentence"
+  }
+ ]
 }

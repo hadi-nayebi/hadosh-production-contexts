@@ -119,6 +119,8 @@ def tuner(spec, base):
     return out
 
 KINDS = {'tuner': tuner}
+RELOCK = None   # --relock "<who, when, their words>": update a locked render after an explicit request from Hadi
+if '--relock' in sys.argv: i = sys.argv.index('--relock'); RELOCK = {'at': sys.argv[i + 1]}; del sys.argv[i:i + 2]
 units = [root / a for a in sys.argv[1:]] or [root / u['src'] for u in video['units']]
 for up in units:
     u = json.loads(up.read_text())
@@ -130,7 +132,11 @@ for up in units:
                 import hashlib, io
                 buf = io.BytesIO()
                 with wave.open(buf, 'wb') as w: w.setnchannels(1); w.setsampwidth(4); w.setframerate(SR); w.writeframes((x * 2147483647).astype(np.int32).tobytes())
-                assert hashlib.sha256(buf.getvalue()).hexdigest() == L['render']['sha256'], f'{spec["id"]} is locked ({lp.relative_to(root)}): the render no longer matches the approved one'
+                h = hashlib.sha256(buf.getvalue()).hexdigest()
+                if RELOCK:   # only on Hadi's explicit request: the lock follows the new render and records why
+                    L['render']['sha256'] = h; L['spec'] = spec; L.setdefault('revisions', []).append(RELOCK); lp.write_text(json.dumps(L, indent=1, ensure_ascii=False) + '\n')
+                    print(f'relocked {lp.relative_to(root)}: {RELOCK}')
+                assert h == L['render']['sha256'], f'{spec["id"]} is locked ({lp.relative_to(root)}): the render no longer matches the approved one'
         pk = np.max(np.abs(x)); assert pk < 1, f"{spec['id']}: clips (peak {20 * np.log10(pk):.1f} dBFS)"
         with wave.open(str(p), 'wb') as w:
             w.setnchannels(1); w.setsampwidth(4); w.setframerate(SR); w.writeframes((x * 2147483647).astype(np.int32).tobytes())

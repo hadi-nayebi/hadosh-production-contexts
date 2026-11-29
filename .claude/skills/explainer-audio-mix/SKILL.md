@@ -66,6 +66,8 @@ The values in these recipes are starting points to tune by listening. Record the
 - **Silence as an effect.** Before a key line, pull music and effects out completely. Bring them back only after the line has landed.
 - **Physical props** (paper, chalk, sand, stamps). Use short recorded foley, placed on the visual contact frame, inside speech gaps where possible. Keep it at least 20 dB under speech otherwise.
 
+**Check the file you send, not the mix you made.** Every listening copy is measured after export: each section's level against the narration must match the mix within 1.5 dB. Never normalise a preview with one-pass `loudnorm`: its dynamic mode works like an automatic volume control. It lifted a radio fade from −30 dB back to −12 dB, so the person heard no fade. Use a static gain to the loudness target plus a true-peak limiter.
+
 ## 5. Delivery
 
 - Keep the stems and the attribution for any licensed music or effects.

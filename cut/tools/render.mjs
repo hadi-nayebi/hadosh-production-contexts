@@ -12,7 +12,7 @@
 // Needs Node, the `playwright` package, Chrome/Chromium (CHROME env or /usr/bin/google-chrome), ffmpeg.
 import {chromium} from 'playwright';
 import {createServer} from 'node:http';
-import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -37,6 +37,24 @@ async function master(mix, out) {
   console.log(`master: gain ${g.toFixed(2)} dB -> ${m.I} LUFS, true peak ${m.TP} dBTP (A1: ${M.target_LUFS} LUFS, <= ${M.limit_dBTP} dBTP)`); return m;
 }
 if (mode === 'master') { await master(rest[0], rest[1]); process.exit(0); }
+// listen: a listening copy of a film span for Hadi. The film's own master (static gain + true-peak limiter), never
+// one-pass loudnorm: its dynamic mode lifted the Unit 1 radio fade from -30 dB back to -12 dB in every copy sent on
+// 2026-11-28/29 (S6). The copy is then measured against the mix: each named span's level re the reference span must
+// match within 1.5 dB, or it isn't written.   node tools/render.mjs listen mix.wav from to out.m4a "A1:1.4-2.9,..." ref:12-14
+if (mode === 'listen') {
+  const [mix, from, to, out, spans, refArg] = rest, tmp = out + '.cut.wav', mst = out + '.master.wav';
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', from, '-to', to, '-i', mix, '-c:a', 'pcm_s24le', tmp]); await master(tmp, mst);
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', mst, '-c:a', 'aac', '-b:a', '192k', out]);
+  const level = (f, a, b) => new Promise(ok => { const p = spawn('ffmpeg', ['-hide_banner', '-nostats', '-ss', String(a), '-to', String(b), '-i', f, '-af', 'volumedetect', '-f', 'null', '-']); let e = '';
+    p.stderr.on('data', d => e += d); p.on('close', () => ok(+e.match(/mean_volume: (-?[\d.]+) dB/)[1])); });
+  const [r0, r1] = refArg.replace('ref:', '').split('-').map(Number); let bad = 0;
+  for (const sp of spans.split(',')) { const [n, ab] = sp.split(':'), [a, b] = ab.split('-').map(Number);
+    const dm = (await level(tmp, a, b)) - (await level(tmp, r0, r1)), dc = (await level(out, a, b)) - (await level(out, r0, r1));
+    console.log(`${n}: mix ${dm.toFixed(1)} dB, copy ${dc.toFixed(1)} dB re reference`); if (Math.abs(dm - dc) > 1.5) bad++; }
+  await rm(tmp, {force: true}); await rm(mst, {force: true});
+  if (bad) { await rm(out, {force: true}); console.error('listening copy changes the balance: not written'); process.exit(3); }
+  process.exit(0);
+}
 if (mode === 'mux') {
   const [pic, mix, out] = rest, mastered = out.replace(/\.[^.]+$/, '') + '.master.wav'; await master(mix, mastered);
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', pic, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',

@@ -191,13 +191,17 @@ hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 't
 # the robots louder than the narrator and tonal "sweeps" that sounded like a horn. The radio is now one continuous
 # source rendered by tools/synth_audio.py (kind tuner): stations rise out of the static as the dial reaches them and
 # sink back as it leaves; heterodyne whistles glide between; the set's AGC holds the static down on a station.
-# Levels (A2, P2), measured in the mix (the agents bus adds -3 dB): the radio's voices sit 11 dB under the narrator at A1-A2 (under half as loud), 13 dB at A3 and 18 dB by A4, receding with the
-# pull-back (PLAN 1.4-1.5). Static between stations sits 8 dB under the
+# Levels (A2, P2, S6): RADIO_GAIN below, measured in the mix (the agents bus adds -3 dB); see plan/locked/u1-radio.json.
+# Static between stations sits 8 dB under the
 # radio's voices, 18 dB further down under AGC; whistles 14 dB under, and only while the dial moves. The final change sweeps to the end of the dial
 # and the set cuts out (0.1 s) as the camera leaves through the window: 0.80 s of silence, then the narrator, clean.
 STATION = lambda cid, f: {**{k: v for k, v in clip(radio_u, cid, 'agents').items() if k in ('asset', 'from', 'to', 'at')}, 'id': cid, 'freq': f}
 CUT_OFF = R3(A4e + FINAL_SWEEP + 0.05)
-RADIO_GAIN = [[0, -9], [radio_u.t(A2s), -9], [radio_u.t(A3s - 0.5), -10], [radio_u.t(A4e), -16, 'signature']]
+# Hadi, 2026-11-29 11:37 ET: "The volume should slowly decrease so that it is barely audible with the last sentence
+# of the robotic voice before it switches to my voice." One steady fade, linear in dB (a constant rate of fall, heard
+# as one continuous recede), from A1's first word to A4's last: 22 dB, about 2.6 dB a second, so each station is
+# clearly quieter than the one before and A4 ends 33 dB under the narrator (with the agents bus): barely audible.
+RADIO_GAIN = [[0, -8], [radio_u.t(A1s), -8], [radio_u.t(A4e), -30, 'linear']]
 RADIO_RENDER = R3(A4e + 1.44)   # the approved render's length (it ends in silence); fixed, so a longer pause before L01 doesn't re-roll the static
 radio_synth = {'id': 'radio', 'kind': 'tuner', 'out': 'assets/audio/radio-tuner.wav', 'duration': RADIO_RENDER, 'seed': 1951,
   'reference': '../../assets/audio/narration/L01.wav', 'dial': dial_track(),
