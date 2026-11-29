@@ -291,13 +291,17 @@ FL = {'topo': 7, 'sep': [5, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.8], '_why': 'top
 ARR = lambda k=40, d=8, v=420: {'maxSpeed': v, 'slowRadius': 45, 'k': k, 'damping': d}
 NUMBER = {'copy': 'number', 'font': 'display', 'size': 130, 'at': [500, 185], 'sample': 2.0}   # centre lowered 25 u into brighter sky (T6)
 COPY_SKY['number'] = '3.2 quadrillion'
+# T6 (audit 2026-11-29 15:52Z, 0.25 s step): l-tokens measured 4.45:1 at film 15.0 s, entering over the forming murmuration
+# while its halo was still fading up with it. A tight outline (spread, as Unit 3's labels) carries it through the entrance.
+for n in labels:
+    if n['id'] == 'l-tokens': n['halo'] = {**n['halo'], 'spread': 0.04, '_rule': n['halo'].get('_rule', '') + '; spread 0.04 em for the entrance over the flock (T6, R5)'}
 sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, END], 'z': 6, 'seed': 4417, 'step': 1 / 60,
  'populations': [
    {'id': 'G', 'count': NG, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite', 'sprite': {**SPRITE, 'glide': {'share': 0.3, 'period': 2.4}},
     'depthBands': [{'share': 0.2, 'size': 1.35, 'alpha': 0.95, 'parallax': 1.15}, {'share': 0.55, 'size': 1.0, 'alpha': 0.92, 'parallax': 1.0},
                    {'share': 0.25, 'size': 0.65, 'alpha': 0.62, 'parallax': 0.85, '_why': 'far birds smaller and fainter (I8)'}]},
    {'id': 'H', 'count': NH, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite',
-    'sprite': {**SPRITE, 'tint': 'heroAmber', 'tintAmount': 0.55}, '_why': 'people\'s writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10)',
+    'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 1.0}, '_why': 'people\'s writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10). I12: heroAmber at 0.55 landed on the sky\'s own luminance (measured 1.2-1.5:1, gate run 1 "faint"); a light sunlit amber clears 3:1 and stays apart from the dark flock',
     'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
  'hero': {'population': 'G', 'index': 0, 'size': 3.2, 'coreColor': 'heroAmber', 'haloColor': 'heroAmber', 'haloRadius': 10,
           'source': {'fall': {'time': [0, 0.7], 'from': HAND_HERO, 'to': [560, 300], 'ease': 'signature'}}, '_why': 'continues from the room hero; becomes the decimal point (1.7)'},

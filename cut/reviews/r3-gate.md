@@ -85,6 +85,8 @@ Units 1, 3 and 4 alone would score 4 on assets and transitions; Unit 2 holds the
 ## To pass
 
 1. Unit 2 r3 (WORKLOG item 14, claimed by a live session since 2026-11-28 23:57Z with no commit since 03:02Z): street scene, real assets, P6/P12/P14/P17/P20/P21, its own fx and music at A3/A5, no beds; a connected join from the dive.
-2. ~~Measure the orange source line's contrast (T6)~~: measured and fixed on sources (the line is warm white with a halo; every label in Units 1 and 3 ≥ 4.5:1). Still to confirm in the next render: the title's decimal point reads at 25%.
-3. ~~Unit 1 growth label ">300×"~~ (done on sources). Open: the I3 hits at 3.0, 7.8 and 10.3 s (birds over the radio words, item 13).
+2. ~~Measure the orange source line's contrast (T6)~~: measured and fixed on sources (the line is warm white with a halo; every label in Units 1 and 3 ≥ 4.5:1). The title's decimal point reads at 480×270 at 155.50 s (Codex, s-codex-035, on the compiler frame); confirm once more on the candidate render.
+3. ~~Unit 1 growth label ">300×"~~ (done on sources). ~~The I3 hits at 3.0, 7.8 and 10.3 s~~ (587dbe3): 3 were real (birds from the previous line across "bids compared." at 7.4–7.7 s and "before." at 10.4 s), fixed with a swarm `repel` around every readable line; the rest were words already dissolving into their own birds, which STANDARDS I3 now names and the audit counts as skipped. Audit 0–12.2 s @ 0.1 s: PASS (13 skips).
+3b. ~~Unit 3 → room pull-back at about 126.5 s ghosted tiles and paper over the wide (a still crossfade)~~ (d7d934c): log-space zoom, the desk camera matched to the mezzanine plate, props leave first. Checked full size, 25%, 390 px; audit with contrast PASS on Unit 3.
+3c. ~~The 1/10 human flock (28–37 s) is faint~~: measured 1.2–1.5:1 against the sky; now 3.37:1 (sunlit amber, STANDARDS I12 non-text contrast 3:1). l-tokens' entrance at 15.0 s (4.45:1 at the 0.25 s step) gets a tight halo outline.
 4. Re-run in a fresh agent on the candidate render.

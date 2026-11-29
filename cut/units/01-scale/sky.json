@@ -462,7 +462,8 @@
       "blur": 11,
       "passes": 8,
       "alpha": 1,
-      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
+      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures; spread 0.04 em for the entrance over the flock (T6, R5)",
+      "spread": 0.04
      },
      "z": 7
     },
@@ -1506,10 +1507,10 @@
          "share": 0.25,
          "period": 2.4
         },
-        "tint": "heroAmber",
-        "tintAmount": 0.55
+        "tint": "sunlitAmber",
+        "tintAmount": 1.0
        },
-       "_why": "people's writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10)",
+       "_why": "people's writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10). I12: heroAmber at 0.55 landed on the sky's own luminance (measured 1.2-1.5:1, gate run 1 \"faint\"); a light sunlit amber clears 3:1 and stays apart from the dark flock",
        "depthBands": [
         {
          "share": 1.0,
