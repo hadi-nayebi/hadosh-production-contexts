@@ -339,7 +339,20 @@ ending = [
   '_why': 'dawn light floods the frame: the transition into the classroom (Unit 4 resolves out of the flare)'},
 ]
 desk_audio = [clip(desk_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L19', 'L20', 'L21', 'L22', 'L23']]
-desk_audio.append(music_clip(desk_u, MUSIC_GAIN))
+# A4 (item 17): measured with tools/audioqa.py on the full film at a flat -19.5, the score sat 28.7 / 24.3 / 27.3 / 26.3 /
+# 25.2 dB under L19-L23 (target 22). Each line gets its own offset toward 22.5 dB (0.5 dB of margin), ramped in the gap
+# before it (A4: music moves between lines, not under words); after L23 it rises to Unit 4's level (+4.5), so the score
+# doesn't step at the board. L18 (21.4, in the room unit) keeps the flat gain.
+LINE_OFFSET = {'L19': 6.2, 'L20': 1.8, 'L21': 4.8, 'L22': 3.8, 'L23': 2.7}
+U4_LEVEL = 4.5
+gk, prev_end, prev_off = [], desk_u.t(speech('L18')[1]), 0.0
+for cid in ['L19', 'L20', 'L21', 'L22', 'L23']:
+    s0, s1 = desk_u.t(speech(cid)[0]), desk_u.t(speech(cid)[1])
+    a = max(prev_end, 0.0); b = max(a, R3(s0 - 0.05))
+    gk += [[R3(a), prev_off], [R3(b), LINE_OFFSET[cid]]]
+    prev_end, prev_off = s1, LINE_OFFSET[cid]
+gk += [[R3(prev_end + 0.3), prev_off], [desk_u.duration, U4_LEVEL]]
+desk_audio.append(music_clip(desk_u, MUSIC_GAIN, gainTrack=gk))
 desk_audio += SFX_LIST   # each placed at its visual contact frame (unit time), 22 dB under the line it lands in
 desk_json = {'id': desk_u.id, 'title': 'Unit 3b · the desk under the lamp, and the pull-out (PLAN 3.1-3.6)', 'duration': desk_u.duration, 'copy': 'assets/copy-desk.json',
              'assets': {**ASSETS, 'copy': {'src': 'assets/copy-desk.json', 'kind': 'copy'}},

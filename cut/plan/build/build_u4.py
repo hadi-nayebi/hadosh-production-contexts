@@ -21,10 +21,11 @@ U4_START, END_FILM = R3(L24s - 0.75), R3(json.loads((CUT / 'plan/timeline.json')
 u = Unit('u4-board', U4_START, END_FILM); t = u.t; END = u.duration
 SRC = lambda i: img_src('units/04-board', i)
 ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser']}
-MUSIC_GAIN = -19.5   # Unit 3's gain, so the score doesn't step at the join
+MUSIC_GAIN = -19.5   # Unit 3's base gain
 # A4 (22 dB under speech, measured with tools/audioqa.py on review-u4): at -19.5 the score sat 27.3 dB under L24 and
-# 28.7 under L25, so it rises +4.5 dB over the flare and push (clip gainTrack, 0-0.7 s, before L24 starts at 0.75 s).
-MUSIC_RISE = [[0, 0], [0.7, 4.5]]
+# 28.7 under L25, so it plays +4.5 dB (clip gainTrack). Unit 3's desk score ends its tail at the same +4.5, so the join
+# doesn't step. Measured at a flat +4.5: 22.8 under L24, 24.4 under L25, so L25 gets +1.9 more, ramped in the gap before it.
+MUSIC_RISE = [[0, 4.5], [R3(L24e - U4_START), 4.5], [R3(L25s - U4_START - 0.05), 6.4]]
 STROKES = json.loads((U / 'assets/strokes.json').read_text())   # tools/strokes.py on Kalam-Regular (E6)
 
 # ---- the board in the classroom plate (world = the plate at 1000 x 562.5 u), measured on a 5 u grid ----
