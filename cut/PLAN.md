@@ -321,7 +321,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 **3.4 L21 "So, a team at Google built a new architecture around attention.", 113.10–116.99**
 - **A:** U3-stamp, U3-blocks.
 - **M:**
-  - The camera pans back to the paper.
+  - The camera pans back to the paper and frames it alone for the stamp (camera P: centred on the small paper at zoom 2.2, the paper 75% of frame width, I2); at "architecture" it eases out to D, where the blocks land (a move to the thing being named, skill §5). Gate 4f: at D the right half of the frame had been empty desk for the ~1.9 s before the blocks.
   - The stamp comes down in the phrase gap before "Google" (L21+1.3), leaving "GOOGLE · 2017" in deep red stamp ink (`stampInk` #7A141C; the mark image graded −0.6 stops to match), T2 28 u. inkRed under the lamp measured 3.5:1 on the paper (T6). The impression lies wholly on the small paper, tilted with it (−8°), at least 14 u inside its edge (I11; it ran onto the desk before, s-codex-027).
   - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", T2 26 u. Labels above the lamp cone with the same halo (T6).
   - At "attention" (L21+3.62), the top block glows.

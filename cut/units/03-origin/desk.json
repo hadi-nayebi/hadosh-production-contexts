@@ -120,6 +120,15 @@
    ],
    [
     16.55,
+    215,
+    "signature"
+   ],
+   [
+    17.78,
+    215
+   ],
+   [
+    18.38,
     300,
     "signature"
    ],
@@ -280,6 +289,15 @@
    ],
    [
     16.55,
+    182,
+    "signature"
+   ],
+   [
+    17.78,
+    182
+   ],
+   [
+    18.38,
     190,
     "signature"
    ],
@@ -440,6 +458,15 @@
    ],
    [
     16.55,
+    2.2,
+    "signature"
+   ],
+   [
+    17.78,
+    2.2
+   ],
+   [
+    18.38,
     1.7,
     "signature"
    ],
@@ -3500,7 +3527,7 @@
         216,
         215
        ],
-       "_why": "16.5 u x 1.7 = 28 u effective (T2); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)"
+       "_why": "16.5 u x 2.2 = 36 u effective at the stamp (camera P), 28 u from \"architecture\" (x 1.7, camera D) (T2 >= 25); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)"
       }
      ]
     },

@@ -142,8 +142,13 @@ t23, t_tr, t_vast, t_coll, t23e, END = d(L23s), d(word('L23', 'Transformer')), d
 
 # camera keys (world = frame units at rest): A paper, A' title close-up, B wide desk, D paper corner, E tiles
 CAM_A, CAM_T, CAM_B, CAM_D, CAM_E = (500, 281.25, 1.0), (606, 160, 1.75), (500, 281.25, 1.0), (300, 190, 1.7), (500, 360, 1.0)
+# P: the small paper alone for the stamp (gate 4f, film 116.0 s: at D the right half of the frame was empty desk for the
+# ~1.9 s before the blocks arrive). Centred on the small paper at 2.2 its 342 u width fills 75% of the frame (I2 >= 50%);
+# at "architecture" the camera eases out to D, where the blocks land: a move to the thing being named (skill §5).
+CAM_P = (215, 182, 2.2)
 keys = [(0, DESK_CAM0, None), (1.0, CAM_A, 'out'), (R3(t_17), CAM_A, None), (R3(t_att - 0.05), CAM_T, 'signature'), (R3(t19 - 0.25), CAM_T, None),
-        (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t21 - 0.35), CAM_B, None), (R3(t21 + 0.5), CAM_D, 'signature'), (R3(t22 - 0.3), CAM_D, None),
+        (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t21 - 0.35), CAM_B, None), (R3(t21 + 0.5), CAM_P, 'signature'), (R3(t_arch - 0.15), CAM_P, None),
+        (R3(t_arch + 0.45), CAM_D, 'signature'), (R3(t22 - 0.3), CAM_D, None),
         (R3(t22 + 0.5), CAM_E, 'signature'), (R3(t23 + 0.1), CAM_E, None)]
 
 # 3.6 pull-out (gate 4b, 2026-11-29: the old pull ran through three unrelated libraries -- desk on a rug, mezzanine,
@@ -340,7 +345,7 @@ nodes.append({'id': 'ink', 'type': 'group', 'space': 'world', 'time': [stamp_dow
               '_why': f'I11: on the paper with {MARK_MARGIN:.1f} u to its nearest edge (needs >= {0.05 * PAPER_SHORT:.1f})', 'children': [
                {'id': 'ink-mark', 'type': 'image', 'asset': 'U3-ink-mark', 'at': [R3(MARK_C[0] - 95), R3(MARK_C[1] - 30)], 'size': [190, 95], 'grade': {'exposure': -0.6, '_why': 'matched to the deeper stamp ink of its text (T6)'}},
                {'id': 'ink-text', 'type': 'text', 'copy': 'stamp', 'font': 'display', 'size': 16.5, 'color': 'stampInk', 'align': 'center', 'tier': 'T2', 'at': [MARK_C[0], R3(MARK_C[1] + 17)],
-                '_why': '16.5 u x 1.7 = 28 u effective (T2); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)'}]})
+                '_why': '16.5 u x 2.2 = 36 u effective at the stamp (camera P), 28 u from "architecture" (x 1.7, camera D) (T2 >= 25); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)'}]})
 SFX_LIST.append(SFX('sfx-stamp', stamp_down, fx_under('sfx-stamp', 'L21')))
 BLK = [('U3-block-3', 'attention', 120), ('U3-block-1', 'feed-forward', 120), ('U3-block-2', '× N', 120)]   # top to bottom
 BLK_X, base_y = 420, 322
