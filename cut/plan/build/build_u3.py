@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Unit 3 (Origin), r3: PLAN.md beats 3.1-3.6. Writes units/03-origin/room.json and desk.json.
+
+Split like Unit 1. room.json: the library reading room at night establishes during "What set this in
+motion?", the hero flies in through the arched window at "trail", and the camera pushes in to the desk
+(beat 3.1, first half). desk.json: the desk under the banker's lamp (3.1-3.5), then the pull up and out
+through the mezzanine and ceiling plates at "vast collections of text" (3.6), where the tokens rise from
+the shelves as a flock (P18), and the dawn flare hands over to Unit 4.
+
+Boundaries: each unit opens 0.75 s before its first line (as Unit 1's sky -> Unit 2), so Unit 3 starts at
+L18 - 0.75 and ends at L24 - 0.75. The room->desk handoff is a push-through: the last 0.35 s of room.json
+dissolves into the desk plate as the desk camera first sees it, so the cut has a shared element.
+All sizes cite STANDARDS (T1-T3 effective, L2, I2, I9); timings are measured word onsets (beats.json).
+"""
+import sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
+from lib import *
+
+U = CUT / 'units/03-origin'
+L18s, L18e = speech('L18'); L19s, L19e = speech('L19'); L20s, L20e = speech('L20'); L21s, L21e = speech('L21')
+L22s, L22e = speech('L22'); L23s, L23e = speech('L23'); L24s = speech('L24')[0]
+U3_START, U3_END = R3(L18s - 0.75), R3(L24s - 0.75)
+HANDOFF = R3(word('L18', 'trail') + 0.62)                 # the push lands on the desk just after "trail" (3.1)
+room_u, desk_u = Unit('u3-room', U3_START, HANDOFF), Unit('u3-desk', HANDOFF, U3_END)
+r, d = room_u.t, desk_u.t
+SRC = lambda i: img_src('units/03-origin', i)
+IDS = ['U3-reading-room', 'U3-desk', 'U3-lamp-cone', 'U3-paper-folded', 'U3-paper-half', 'U3-paper-open', 'U3-dictionary-closed',
+       'U3-dictionary-open', 'U3-tile', 'U3-tile-glow', 'U3-stamp', 'U3-ink-mark', 'U3-block-1', 'U3-block-2', 'U3-block-3',
+       'U3-cup', 'U3-pencil', 'U3-room-mezzanine', 'U3-room-ceiling']
+ASSETS = {i: SRC(i) for i in IDS}
+ASSETS['U1-starling-sheet'] = {'src': '../01-scale/assets/img/U1-starling-sheet.png', 'kind': 'image'}
+SFX = lambda i, at, g: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
+def clip_level(cid):
+    """Loudest short-term level (dBFS, 400 ms) of a narration clip as played: its own file, or its span of the master."""
+    import numpy as np, wave, tempfile
+    b = BEATS[cid]; path = b['asset'].replace('../../', '')
+    if b.get('from') is None: return wav_level(path)[1]
+    with wave.open(str(CUT / path)) as w:
+        sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth(); w.setpos(int(b['from'] * sr)); raw = w.readframes(int((b['to'] - b['from']) * sr))
+    tmp = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
+    with wave.open(tmp, 'wb') as o: o.setnchannels(ch); o.setsampwidth(sw); o.setframerate(sr); o.writeframes(raw)
+    return wav_level(tmp)[1]
+NARR = {c: clip_level(c) for c in ['L18', 'L19', 'L21']}
+def fx_under(name, clip_id):
+    """An effect that lands inside speech: its loudest short-term level 22 dB under that line (A3 >= 20, A5)."""
+    return R3(NARR[clip_id] - 22 - wav_level(f'units/03-origin/assets/audio/{name}.wav')[1])
+# Measured with tools/audioqa.py on this unit's mix (A3 >= 20, A4 22 under speech): at Unit 1's -15 the score's warm
+# Unit 3 section sat only 16.9 dB under L18 and 19.8 under L20. -19.5 puts every line at 20-27 dB.
+MUSIC_GAIN_ROOM = MUSIC_GAIN = -19.5   # one gain across the room->desk cut, so the score does not step
+DUCK = [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}]
+COPY = {}
+def text(id_, key, s, font, size, tier, color, at, t0, t1, ink=False, rot=0, rise=8, **kw):
+    """A readable text node with the film's entrance (rise + fade, 18 frames, enter easing) and a 0.3 s exit."""
+    COPY[key] = s
+    n = {'id': id_, 'type': 'text', 'copy': key, 'font': font, 'size': size, 'color': color, 'align': kw.pop('align', 'center'), 'tier': tier,
+         'at': at, 'time': [R3(t0), R3(t1)],
+         'tracks': {'y': [[R3(t0), rise], [R3(t0 + 0.6), 0, 'enter']],
+                    'opacity': [[R3(t0), 0], [R3(t0 + 0.6), 1, 'enter'], [R3(t1 - 0.3), 1], [R3(t1), 0, 'exit']]}}
+    if rot: n['tracks']['rotation'] = [[R3(t0), rot]]
+    if not ink: n['style'] = {'filter': 'drop-shadow(0px 2px 6px rgba(10,6,2,0.9))', '_why': 'T6 over the dark desk'}
+    n.update(kw); return n
+
+# ======================= room.json: the reading room at night (3.1, first half) =======================
+WIN, DESK_BOOK = (900, 118), (715, 303)          # arched window and the lit open book on the desk, in plate units (frame at rest)
+# the push ends where the room's lamp sits on screen where desk.json's lamp first appears (screen (900, 87), shade ~250 u wide),
+# so the dissolve shares the lamp instead of doubling it (measured on the two plates)
+CAM_END = (665, 275.5, 2.75)
+t_trail = word('L18', 'trail')
+room_cam = {'x': [[0, 500], [r(word('L18', 'The')), 520], [room_u.duration, CAM_END[0], 'in']],
+            'y': [[0, 281.25], [r(word('L18', 'The')), 285], [room_u.duration, CAM_END[1], 'in']],
+            'zoom': [[0, 1.0], [r(word('L18', 'The')), 1.06, 'signature'], [room_u.duration, CAM_END[2], 'in']],
+            '_why': 'a slow settle while the question is asked (camera still for the line, R: hold while read), then a single push to the desk that accelerates into the cut; desk.json eases it out'}
+room_plate = {'id': 'room', 'type': 'image', 'space': 'world', 'time': [0, room_u.duration], 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5],
+              'depth': {'d': 1}, 'z': 0, 'tracks': {'opacity': [[0, 0], [0.6, 1, 'enter']]}, '_why': 'I6: the library reading room at night (fades up from Unit 2\'s push through the library window)'}
+lamp_glow = {'id': 'lamp-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, room_u.duration], 'z': 1, 'depth': {'d': 1},
+             'center': [790, 270], 'radius': [120, 70], 'blend': 'add', 'fill': {'radial': {'stops': [[0, '#FFB54755'], [1, '#FFB54700']]}},
+             'tracks': {'opacity': [[0, 0.8], [0.9, 1.0, 'linear'], [1.3, 0.85, 'linear'], [2.2, 1.0, 'linear'], [2.6, 0.9, 'linear'], [room_u.duration, 1.0, 'linear']]},
+             '_why': 'ambient layer: the lamp pool breathes with a faint flicker (PLAN §1 ambient, Unit 3)'}
+# the hero comes in through the window at "trail" and lands where the paper will be (screen point matched to desk.json)
+HERO_DESK = (500, 300)                             # desk world point where the hero lands (on the folded paper)
+DESK_CAM0 = (500, 281.25, 0.82)                    # desk.json's opening camera (the push continues and eases out)
+hero_screen = ((HERO_DESK[0] - DESK_CAM0[0]) * DESK_CAM0[2] + 500, (HERO_DESK[1] - DESK_CAM0[1]) * DESK_CAM0[2] + 281.25)
+hero_room_end = (R3(CAM_END[0] + (hero_screen[0] - 500) / CAM_END[2]), R3(CAM_END[1] + (hero_screen[1] - 281.25) / CAM_END[2]))
+hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [r(t_trail - 0.15), room_u.duration], 'z': 6, 'depth': {'d': 1},
+             'center': list(WIN), 'radius': 2.4, 'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
+             'tracks': {'x': [[r(t_trail - 0.15), 0], [room_u.duration, hero_room_end[0] - WIN[0], 'signature']],
+                        'y': [[r(t_trail - 0.15), 0], [R3(r(t_trail) + 0.2), 50, 'signature'], [room_u.duration, hero_room_end[1] - WIN[1], 'signature']],
+                        'opacity': [[r(t_trail - 0.15), 0], [r(t_trail), 1]]},
+             '_why': 'the hero flies in from the arched window at "trail"; its streak is the trail and fades with it (no inert dots, P18)'}
+# push-through: the desk as desk.json first frames it, dissolving in over the last 0.35 s (shared element across the cut)
+DESK_PLATE = {'at': [-160, -90], 'size': [1320, 742.5]}
+def desk_screen(at, size, cam=DESK_CAM0):
+    return [R3((at[0] - cam[0]) * cam[2] + 500), R3((at[1] - cam[1]) * cam[2] + 281.25)], [R3(size[0] * cam[2]), R3(size[1] * cam[2])]
+PAPER_C, PAPER_S = (500, 300), 760                 # paper centre and image box (visible spread 683 u wide = 68% of the frame, I2)
+PAPER_AT = [PAPER_C[0] - PAPER_S / 2, PAPER_C[1] - PAPER_S / 2]
+dissolve = []
+for k, (a, at, size) in {'desk': ('U3-desk', DESK_PLATE['at'], DESK_PLATE['size']), 'paper': ('U3-paper-folded', PAPER_AT, [PAPER_S, PAPER_S])}.items():
+    sa, ss = desk_screen(at, size)
+    dissolve.append({'id': f'xf-{k}', 'type': 'image', 'space': 'frame', 'time': [R3(room_u.duration - 0.35), room_u.duration], 'asset': a, 'at': sa, 'size': ss, 'z': 9 + (k == 'paper'),
+                     'tracks': {'opacity': [[R3(room_u.duration - 0.35), 0], [room_u.duration, 1, 'signature']]}})
+room_audio = [clip(room_u, 'L18', 'voice', fadeIn=0.01, fadeOut=0.02), music_clip(room_u, MUSIC_GAIN_ROOM, fadeIn=0.4)]
+room_json = {'id': room_u.id, 'title': 'Unit 3a · the library reading room (PLAN 3.1)', 'duration': room_u.duration, 'copy': 'assets/copy-room.json',
+             'assets': {**ASSETS, 'copy': {'src': 'assets/copy-room.json', 'kind': 'copy'}}, 'cues': {'L18': r(L18s), 'trail': r(t_trail), 'handoff': room_u.duration},
+             'camera': room_cam, 'audio': room_audio, 'duck': DUCK,
+             'scenes': [{'id': 'room', 'time': [0, room_u.duration], 'nodes': [room_plate, lamp_glow, hero_room] + dissolve}]}
+
+# ======================= desk.json: the desk under the lamp (3.1-3.6) =======================
+t_paper, t_att, t_17 = d(word('L18', 'paper')), d(word('L18', 'Attention')), d(word('L18', 'twenty'))
+t19, t_und, t_tra, t_holy = d(L19s), d(word('L19', 'understand')), d(word('L19', 'translate')), d(word('L19', 'holy'))
+t20, t_next20 = d(L20s), d(word('L20', 'next'))
+t21, t_google, t_arch, t_attn21 = d(L21s), d(word('L21', 'Google')), d(word('L21', 'architecture')), d(word('L21', 'attention'))
+t22, t_matt, t_next22 = d(L22s), d(word('L22', 'mattered')), d(word('L22', 'next'))
+t23, t_tr, t_vast, t_coll, t23e, END = d(L23s), d(word('L23', 'Transformer')), d(word('L23', 'vast')), d(word('L23', 'collections')), d(L23e), desk_u.duration
+
+# camera keys (world = frame units at rest): A paper, A' title close-up, B wide desk, D paper corner, E tiles
+CAM_A, CAM_T, CAM_B, CAM_D, CAM_E = (500, 281.25, 1.0), (606, 160, 1.75), (500, 281.25, 1.0), (300, 190, 1.7), (500, 360, 1.0)
+keys = [(0, DESK_CAM0, None), (1.0, CAM_A, 'out'), (R3(t_17), CAM_A, None), (R3(t_att - 0.05), CAM_T, 'signature'), (R3(t19 - 0.25), CAM_T, None),
+        (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t21 - 0.35), CAM_B, None), (R3(t21 + 0.5), CAM_D, 'signature'), (R3(t22 - 0.3), CAM_D, None),
+        (R3(t22 + 0.5), CAM_E, 'signature'), (R3(t23 + 0.1), CAM_E, None), (R3(t23 + 0.9), (500, 330, 1.0), 'signature')]
+desk_cam = {ax: [[k[0], k[1][i]] + ([k[2]] if k[2] else []) for k in keys] for i, ax in enumerate(['x', 'y', 'zoom'])}
+desk_cam['focus'] = [[0, 1]]
+desk_cam['_why'] = 'push eases out on the desk; holds while text is read; single moves to the title (at "Attention", I5), back to the desk (L19), to the paper (L21), to the tiles (L22), then the pull-out begins (3.6)'
+
+nodes = []
+nodes.append({'id': 'desk', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-desk', **DESK_PLATE, 'depth': {'d': 1}, 'z': 0,
+              '_why': 'I6/I1: the photographed oak desk under the banker\'s lamp (lamp in the plate, top right); every object rests on it at d 1'})
+nodes.append({'id': 'lamp-cone', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-lamp-cone', 'at': [-60, -120], 'size': [1180, 663.75], 'blend': 'screen', 'z': 20,
+              'depth': {'d': 1}, 'tracks': {'opacity': [[0, 0.55], [2.0, 0.62, 'linear'], [2.4, 0.5, 'linear'], [4.0, 0.6, 'linear'], [R3(t_holy - 0.1), 0.58, 'linear'],
+                                                         [R3(t_holy + 0.25), 0.95, 'enter'], [R3(t_holy + 1.0), 0.6, 'exit'], [R3(t23 + 2.0), 0.6, 'linear']]},
+              '_why': 'secondary and ambient: the light cone with floating dust over everything on the desk; it flickers faintly and glints at "holy grail" (3.2)'})
+nodes.append({'id': 'pencil', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-pencil', 'at': [-70, 470], 'size': [230, 230], 'z': 25,
+              'depth': {'d': 0.7}, '_why': 'foreground layer (I8): near the desk edge, closer than the focus plane, so it blurs and moves faster under pans'})
+nodes.append({'id': 'cup', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-cup', 'at': [930, 470], 'size': [240, 240], 'z': 25,
+              'depth': {'d': 0.7}, '_why': 'foreground layer (I8), opposite corner'})
+
+# ---- the paper (3.1, then 3.4) ----
+PAPER_SMALL_C, PAPER_SMALL = (215, 175), 0.45
+paper_tracks = {'frame': [[0, 0], [R3(t_paper), 0], [R3(t_paper + 0.4), 1, 'linear'], [R3(t_paper + 0.6), 2, 'linear']],
+                'x': [[0, 0], [R3(t19 + 0.1), 0], [R3(t19 + 0.9), PAPER_SMALL_C[0] - PAPER_C[0], 'signature']],
+                'y': [[0, 0], [R3(t19 + 0.1), 0], [R3(t19 + 0.9), PAPER_SMALL_C[1] - PAPER_C[1], 'signature']],
+                'scale': [[0, 1], [R3(t19 + 0.1), 1], [R3(t19 + 0.9), PAPER_SMALL, 'signature']]}
+nodes.append({'id': 'paper-shadow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, END], 'z': 3, 'depth': {'d': 1}, 'center': [PAPER_C[0] + 18, PAPER_C[1] + 30],
+              'radius': [330, 175], 'origin': list(PAPER_C), 'fill': {'radial': {'stops': [[0, '#00000066'], [1, '#00000000']]}},
+              'tracks': {k: v for k, v in paper_tracks.items() if k != 'frame'}, '_why': 'contact shadow under the paper (I8)'})
+nodes.append({'id': 'paper', 'type': 'image', 'space': 'world', 'time': [0, END], 'frames': ['U3-paper-folded', 'U3-paper-half', 'U3-paper-open'], 'at': PAPER_AT,
+              'size': [PAPER_S, PAPER_S], 'origin': list(PAPER_C), 'z': 4, 'frameMode': 'step', 'depth': {'d': 1}, 'tracks': paper_tracks,
+              '_why': 'the 2017 paper unfolds through its three photographed states at "paper" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state shows for 0.2 s only: its pages carry readable invented text (redo requested from Codex, s-claude-013)'})
+# the title sits in the right page's blank title band (measured on U3-paper-open: centre (0.638, 0.280) of the image, tilted -8.5 deg)
+BAND = (R3(PAPER_AT[0] + 0.638 * PAPER_S), R3(PAPER_AT[1] + 0.280 * PAPER_S))
+TITLE_W = 26   # world u; at the title camera's zoom 1.75 it is 45.5 u effective (T3 42-63)
+nodes.append(text('title', 'title', 'Attention Is\nAll You Need', 'serifBold', TITLE_W, 'T3', 'dark1', [BAND[0], BAND[1]], t_att, R3(t19 + 0.05), ink=True, rot=-8.5,
+                  space='world', z=5, lineHeight=1.05, rise=3))
+nodes.append(text('byline', 'byline', 'Vaswani et al. · 2017', 'display', 15, 'T2', 'dark1', [R3(BAND[0] - 8), R3(BAND[1] + 68)], R3(t_att + 0.5), R3(t19 + 0.05), ink=True, rot=-8.5,
+                  space='world', z=5, rise=3, _why='15 u x 1.75 = 26 u effective (T2 >= 25 and >= 0.6 x 45.5)'))
+SFX_LIST = [SFX('sfx-paper-unfold', t_paper, fx_under('sfx-paper-unfold', 'L18'))]
+
+# ---- the dictionary and the two words (3.2) ----
+DICT_C, DICT_S = (640, 255), 470
+dict_tracks = {'x': [[R3(t19 + 0.2), 520], [R3(t19 + 1.0), 0, 'enter'], [R3(t20 - 0.6), 0], [R3(t20 + 0.1), 560, 'exit']],
+               'frame': [[0, 0], [R3(t_und - 0.1), 0], [R3(t_und + 0.35), 1, 'signature']]}
+nodes.append({'id': 'dict-shadow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t19 + 0.2), R3(t20 + 0.1)], 'z': 6, 'depth': {'d': 1},
+              'center': [DICT_C[0] + 14, DICT_C[1] + 40], 'radius': [250, 150], 'fill': {'radial': {'stops': [[0, '#00000080'], [1, '#00000000']]}}, 'tracks': {'x': dict_tracks['x']}})
+nodes.append({'id': 'dictionary', 'type': 'image', 'space': 'world', 'time': [R3(t19 + 0.2), R3(t20 + 0.1)], 'frames': ['U3-dictionary-closed', 'U3-dictionary-open'],
+              'at': [DICT_C[0] - DICT_S / 2, DICT_C[1] - DICT_S / 2], 'size': [DICT_S, DICT_S], 'z': 7, 'depth': {'d': 1}, 'tracks': dict_tracks,
+              '_why': 'slides in on the desk and opens at "understand" (3.2); its open pages are the requested redo (unreadable texture) and stay behind the tiles'})
+TILE_H = 72; TILE_IMG = lambda w: [R3(w / 0.84), R3(TILE_H / 0.69)]   # the tile's visible face is 84% x 69% of its image (alpha bbox)
+def tile(id_, word_, cx, cy, t0, t1, glow=False, size=36, tracks=None, z=12, extra=None, width=None):
+    w = width or max(110, text_width('display', size, word_) + 48); iw, ih = TILE_IMG(w)
+    g = {'id': id_, 'type': 'group', 'space': 'world', 'time': [R3(t0), R3(t1)], 'z': z, 'origin': [cx, cy], 'tracks': tracks or {}, 'children': [
+        {'id': f'{id_}-img', 'type': 'image', 'asset': 'U3-tile-glow' if glow else 'U3-tile', 'at': [R3(cx - iw / 2), R3(cy - ih / 2)], 'size': [iw, ih]}]}
+    if word_:
+        COPY[f'tile.{id_}'] = word_
+        g['children'].append({'id': f'{id_}-word', 'type': 'text', 'copy': f'tile.{id_}', 'font': 'display', 'size': size, 'color': 'dark1', 'align': 'center', 'tier': 'T1', 'at': [cx, cy - 2]})
+    if extra: g['children'] += extra
+    return g, w
+lift = lambda t0, dx, dy: {'x': [[R3(t0), dx], [R3(t0 + 0.6), 0, 'enter']], 'y': [[R3(t0), dy], [R3(t0 + 0.6), 0, 'enter']],
+                           'opacity': [[R3(t0), 0], [R3(t0 + 0.4), 1, 'enter'], [R3(t20 - 0.4), 1], [R3(t20), 0, 'exit']]}
+door, wd = tile('t-door', 'door', 470, 452, t_tra, t20, tracks=lift(t_tra, DICT_C[0] - 470, DICT_C[1] - 452))
+puerta, wp = tile('t-puerta', 'puerta', 810, 452, R3(t_tra + 0.12), t20, tracks=lift(t_tra + 0.12, DICT_C[0] - 810, DICT_C[1] - 452))
+nodes += [door, puerta]
+# the red thread that won't settle: two hand-drawn variants trade places every 0.35 s (L2: 4 u primary)
+a_, b_ = 470 + wd / 2 + 4, 810 - wp / 2 - 4
+for k, wob in enumerate([[0, -10, 7, -5, 0], [0, 8, -9, 6, 0]]):
+    pts = [[R3(a_ + (b_ - a_) * i / 4), R3(452 + wob[i])] for i in range(5)]
+    flick = [[R3(t_tra + 0.6), 0]]
+    tt = t_tra + 0.6 + 0.35 * k
+    while tt < t20 - 0.4:
+        flick += [[R3(tt), 0], [R3(tt + 0.12), 1], [R3(tt + 0.35), 1], [R3(tt + 0.47), 0]]; tt += 0.7
+    nodes.append({'id': f'thread-{k}', 'type': 'path', 'space': 'world', 'time': [R3(t_tra + 0.6), R3(t20)], 'z': 11, 'depth': {'d': 1}, 'points': pts, 'curve': 'smooth',
+                  'draw': [[R3(t_tra + 0.6), 0], [R3(t_tra + 1.0), 1, 'signature']], 'brush': {'width': 4.5, 'color': 'thread', 'roughness': 0.2, 'grain': 0.15, 'substrokes': 2, 'seed': 31 + k},
+                  'strokeRole': 'primary', 'tracks': {'opacity': flick}, '_why': 'translation was a thread that never settled (3.2); 4.5 u, L2 emphasis'})
+SFX_LIST.append(SFX('sfx-page-turn', R3(t_und - 0.1), fx_under('sfx-page-turn', 'L19')))
+
+# ---- the sentence on tiles (3.3, 3.5) ----
+COVERED = R3(t23 + 0.45 + 0.5)   # the mezzanine plate is fully opaque over the desk from here (3.6)
+SENT = ['She', 'took', 'the', 'bread', 'out', 'of', 'the']
+GAP, ROW_Y = 10, 452
+ws = [max(110 if len(w) > 3 else 0, text_width('display', 34, w) + 40) for w in SENT] + [120]
+x0 = 500 - (sum(ws) + GAP * (len(ws) - 1)) / 2
+centres = []
+for w in ws: centres.append(R3(x0 + w / 2)); x0 += w + GAP
+assert centres[0] - ws[0] / 2 >= 55 and centres[-1] + ws[-1] / 2 <= 945, ('tiles outside title-safe (T5)', centres)
+# the row is out of shot (below the frame) while the camera is on the paper in L21; it is held hidden there so nothing
+# off-frame is measured against title-safe (tools/audit.mjs placed these boxes at y 532-577 though the stills show them off-frame)
+HIDE = [R3(t21 - 0.35), R3(t22 + 0.5)]   # out before the camera leaves for the paper, back when it has settled on the row (T5 during moves)
+row_in = lambda i: {'y': [[R3(t20 - 0.35 + 0.07 * i), 50], [R3(t20 + 0.25 + 0.07 * i), 0, 'enter']], 'opacity': [[R3(t20 - 0.35 + 0.07 * i), 0], [R3(t20 + 0.05 + 0.07 * i), 1, 'enter'], [R3(HIDE[0] - 0.3), 1], [HIDE[0], 0, 'exit'], [HIDE[1], 0], [R3(HIDE[1] + 0.35), 1, 'enter']]}
+WEIGHT = {'bread': 8, 'took': 5}                    # thread width by attention weight (3.5; L2 >= 3 u)
+tiles = {}
+for i, (w, cx) in enumerate(zip(SENT, centres[:-1])):
+    tr = row_in(i)
+    if w in WEIGHT:   # the weighted words lift 8 u and catch the lamp at "mattered"
+        tr['y'] += [[R3(t_matt), 0], [R3(t_matt + 0.4), -8, 'signature']]
+        tr['brightness'] = [[R3(t_matt), 1], [R3(t_matt + 0.4), 1.18, 'signature']]
+    g, _ = tile(f't{i}', w, cx, ROW_Y, R3(t20 - 0.35), COVERED, size=34, tracks=tr, width=ws[i]); tiles[w if w not in tiles else w + '2'] = (cx, i); nodes.append(g)
+BX = centres[-1]
+COPY['tile.blank'] = 'oven'
+flip_t = R3(t_next22 - 0.15)
+blank_tr = {**row_in(7), 'scaleX': [[R3(flip_t), 1], [R3(flip_t + 0.15), 0.02, 'exit'], [R3(flip_t + 0.32), 1, 'enter']]}
+blank, _ = tile('t-blank', None, BX, ROW_Y, R3(t20 - 0.35), COVERED, glow=True, tracks=blank_tr, width=ws[-1],
+                extra=[{'id': 't-blank-word', 'type': 'text', 'copy': 'tile.blank', 'font': 'display', 'size': 34, 'color': 'dark1', 'align': 'center', 'tier': 'T1',
+                        'at': [BX, ROW_Y - 2], 'time': [R3(flip_t + 0.32), COVERED]}])
+blank['_why'] = 'the glowing blank waits for the next word; at "next" in L22 it flips to "oven" (3.5)'
+nodes.append(blank)
+# candidates rise above the blank at "next" (3.3): word (T1 33 u), bar (amber), share (T2 26 u)
+CAND_BAR = 800   # bar start; the longest row (62 u bar + '62%' at 26 u) ends at x ~925, inside title-safe (T5)
+CANDS = [('oven', 62), ('bag', 17), ('fridge', 12), ('box', 9)]
+for k, (w, p) in enumerate(CANDS):
+    y = R3(ROW_Y - 80 - 44 * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
+    nodes.append(text(f'c-{w}', f'cand.{w}', w, 'display', 34, 'T1', 'textWarm', [R3(CAND_BAR - 12), y], t0, t1, align='right', space='world', z=14))
+    nodes.append({'id': f'c-bar-{w}', 'type': 'shape', 'shape': 'rect', 'space': 'world', 'time': [t0, t1], 'z': 14, 'depth': {'d': 1},
+                  'at': [CAND_BAR, R3(y - 9)], 'size': [R3(1.0 * p), 18], 'fill': 'amber', 'origin': [CAND_BAR, y],
+                  'tracks': {'scaleX': [[t0, 0], [R3(t0 + 0.5), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
+    nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 26, 'T2', 'textWarm', [R3(CAND_BAR + p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=14))
+
+# ---- the stamp and the blocks (3.4) ----
+MARK_C = (PAPER_SMALL_C[0] + 2, PAPER_SMALL_C[1] + 38)   # inside the small paper's lower half (paper visible x 75-355)
+stamp_down = R3(t_google - 0.3)
+nodes.append({'id': 'stamp', 'type': 'image', 'space': 'world', 'time': [R3(stamp_down - 0.45), R3(stamp_down + 0.6)], 'asset': 'U3-stamp', 'at': [R3(MARK_C[0] - 70), R3(MARK_C[1] - 120)],
+              'size': [140, 140], 'z': 16, 'depth': {'d': 1},
+              'tracks': {'y': [[R3(stamp_down - 0.45), -170], [R3(stamp_down - 0.33), -180], [stamp_down, 0, 'in'], [R3(stamp_down + 0.08), 0], [R3(stamp_down + 0.6), -200, 'exit']],
+                         'opacity': [[R3(stamp_down - 0.45), 0], [R3(stamp_down - 0.3), 1], [R3(stamp_down + 0.45), 1], [R3(stamp_down + 0.6), 0]]},
+              '_why': 'anticipation (lifts 10 u), strikes in, holds two frames, lifts away (skill §4)'})
+COPY['stamp'] = 'GOOGLE · 2017'
+nodes.append({'id': 'ink', 'type': 'group', 'space': 'world', 'time': [stamp_down, R3(t22 - 0.3)], 'z': 15, 'origin': list(MARK_C),
+              'tracks': {'x': [[0, 0]], 'opacity': [[stamp_down, 0], [R3(stamp_down + 0.05), 1], [R3(t22 - 0.6), 1], [R3(t22 - 0.3), 0, 'exit']]}, 'children': [
+               {'id': 'ink-mark', 'type': 'image', 'asset': 'U3-ink-mark', 'at': [R3(MARK_C[0] - 95), R3(MARK_C[1] - 30)], 'size': [190, 95]},
+               {'id': 'ink-text', 'type': 'text', 'copy': 'stamp', 'font': 'display', 'size': 16.5, 'color': 'inkRed', 'align': 'center', 'tier': 'T2', 'at': [MARK_C[0], R3(MARK_C[1] + 17)],
+                'tracks': {'rotation': [[0, -3]]}, '_why': '16.5 u x 1.7 = 28 u effective (T2)'}]})
+SFX_LIST.append(SFX('sfx-stamp', stamp_down, fx_under('sfx-stamp', 'L21')))
+BLK = [('U3-block-3', 'attention', 120), ('U3-block-1', 'feed-forward', 120), ('U3-block-2', '× N', 120)]   # top to bottom
+BLK_X, base_y = 420, 322
+ys = []
+for k, (a, lab, s) in enumerate(reversed(BLK)):   # build from the bottom up: each block visible ~61% of its box tall
+    h = s * 0.5; ys.append(R3(base_y - h * (k + 0.5)))   # 0.5 of the box: each block sits on the one below (isometric top face hidden)
+ys = list(reversed(ys))
+for k, (a, lab, s) in enumerate(BLK):
+    t0 = R3(t_arch + 0.12 * (2 - k)); y = ys[k]
+    tr = {'y': [[t0, -60], [R3(t0 + 0.45), 0, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.2), 1]]}
+    if lab == 'attention': tr['brightness'] = [[R3(t_attn21 - 0.1), 1], [R3(t_attn21 + 0.4), 1.35, 'signature']]
+    nodes.append({'id': f'block-{k}', 'type': 'image', 'space': 'world', 'time': [t0, R3(t22 + 0.5)], 'asset': a, 'at': [R3(BLK_X - s / 2), R3(y - s / 2 - 4)], 'size': [s, s],
+                  'z': 17 - k, 'depth': {'d': 1}, 'tracks': tr, '_why': 'the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)'})
+    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', 15.5, 'T2', 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=18,
+                      _why='15.5 u x 1.7 = 26 u effective (T2)'))
+nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t_attn21 - 0.1), R3(t22 + 0.5)], 'z': 18, 'depth': {'d': 1}, 'blend': 'add',
+              'center': [BLK_X, ys[0]], 'radius': [70, 55], 'fill': {'radial': {'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},
+              'tracks': {'opacity': [[R3(t_attn21 - 0.1), 0], [R3(t_attn21 + 0.4), 1, 'signature'], [R3(t22 + 0.2), 1], [R3(t22 + 0.5), 0]]}, '_why': 'the attention block glows (3.4)'})
+
+# ---- attention threads from the blank to earlier words, arcing above the row (3.5, I3) ----
+TOP = ROW_Y - TILE_H / 2 - 4
+for k, (w, (cx, i)) in enumerate(sorted(tiles.items(), key=lambda kv: -abs(kv[1][0] - BX))):
+    width = WEIGHT.get(w, 3.2); h = 40 + 0.28 * abs(BX - cx)
+    pts = [[R3(BX + (cx - BX) * f), R3(TOP - h * 4 * f * (1 - f))] for f in [i_ / 10 for i_ in range(11)]]   # a parabola over the row
+    t0 = R3(t22 + 0.35 + 0.08 * k)
+    nodes.append({'id': f'att-{i}', 'type': 'path', 'space': 'world', 'time': [t0, R3(t23 + 0.2)], 'z': 13, 'depth': {'d': 1}, 'points': pts, 'curve': 'smooth',
+                  'draw': [[t0, 0], [R3(t0 + 0.5), 1, 'signature']], 'brush': {'width': width, 'color': 'thread', 'roughness': 0.12, 'grain': 0.1, 'substrokes': 2, 'seed': 70 + i},
+                  'strokeRole': 'primary', 'tracks': {'opacity': [[t0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
+                  '_why': f'weight shown as thickness: {width} u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)'})
+
+# ---- hero: lands on the paper, then the blank tile, then rises at the end ----
+hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.2)], 'z': 30, 'depth': {'d': 1}, 'center': list(HERO_DESK), 'radius': 2.4,
+        'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
+        'tracks': {'x': [[0, 0], [0.5, 0, 'out'], [R3(t_paper), 0], [R3(t_paper + 0.6), 300, 'signature'], [R3(t20 - 0.2), 300], [R3(t20 + 0.6), BX - HERO_DESK[0], 'signature']],
+                   'y': [[0, 0], [R3(t_paper), 0], [R3(t_paper + 0.6), 90, 'signature'], [R3(t20 - 0.2), 90], [R3(t20 + 0.6), ROW_Y - TILE_H / 2 - 10 - HERO_DESK[1], 'signature']],
+                   'opacity': [[0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
+        '_why': 'the hero lands on the paper as it opens, waits at the desk edge, then becomes the light over the blank next word (PLAN §1 character)'}
+nodes.append(hero)
+
+# ---- 3.6: pull up and out through the mezzanine and ceiling plates (match zoom on the desk) ----
+MEZ_DESK, CEIL_DESK = (600, 350), (500, 258)   # the desk in each plate, frame units (measured on the plates)
+tm0, tm1, tc0, tc1 = R3(t23 + 0.45), R3(t_vast - 0.9), R3(t_vast - 1.15), R3(t_vast)
+pull = [
+ {'id': 'mezzanine', 'type': 'image', 'space': 'frame', 'time': [tm0, R3(tc0 + 0.6)], 'asset': 'U3-room-mezzanine', 'at': [0, 0], 'size': [1000, 562.5], 'z': 40, 'origin': list(MEZ_DESK),
+  'tracks': {'scale': [[tm0, 6.0], [tm1, 1.0, 'signature']], 'x': [[tm0, -100], [tm1, 0, 'signature']], 'y': [[tm0, -70], [tm1, 0, 'signature']], 'opacity': [[tm0, 0], [R3(tm0 + 0.5), 1, 'signature']]},
+  '_why': 'match zoom: the mezzanine plate starts with its desk filling the frame where the desk was, and pulls back until the desk is small (3.6)'},
+ {'id': 'ceiling', 'type': 'image', 'space': 'frame', 'time': [tc0, END], 'asset': 'U3-room-ceiling', 'at': [0, 0], 'size': [1000, 562.5], 'z': 41, 'origin': list(CEIL_DESK),
+  'tracks': {'scale': [[tc0, 2.0], [tc1, 1.0, 'signature']], 'x': [[tc0, MEZ_DESK[0] - CEIL_DESK[0]], [tc1, 0, 'signature']], 'y': [[tc0, MEZ_DESK[1] - CEIL_DESK[1]], [tc1, 0, 'signature']],
+             'opacity': [[tc0, 0], [R3(tc0 + 0.5), 1, 'signature']]},
+  '_why': 'second match: from straight above, rings of shelves fill the frame at "vast" (3.6)'},
+]
+# P18: the tokens move as a flock: at "collections of text", warm text-birds rise from the shelf rings and wheel around the desk
+SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.3, 'period': 2.4}, 'tint': 'heroAmber', 'tintAmount': 0.8}
+NB = 520
+flock = {'id': 'text-flock', 'type': 'swarm', 'space': 'frame', 'time': [R3(t_coll - 0.2), END], 'z': 45, 'seed': 3323, 'step': 1 / 60,
+         'populations': [{'id': 'T', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [17, 21], 'shape': 'sprite', 'sprite': SPRITE,
+                          'depthBands': [{'share': 0.6, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}, {'share': 0.4, 'size': 0.7, 'alpha': 0.7, 'parallax': 0.9}]}],
+         'sources': [{'id': 'src-shelves', 'population': 'T', 'range': [0, NB], 'kind': 'edges', 'birth': [R3(t_coll - 0.2), R3(t_coll + 0.7)], 'speed': [90, 150],
+                      'ribbons': [{'from': [90, 560], 'dir': [0.3, -1], 'width': 160}, {'from': [910, 560], 'dir': [-0.3, -1], 'width': 160},
+                                  {'from': [-30, 300], 'dir': [1, -0.1], 'width': 120}, {'from': [1030, 300], 'dir': [-1, -0.1], 'width': 120}]}],
+         'render': {'headingRate': 7, 'headingMinSpeed': 25},
+         'phases': [{'id': 'wheel', 'time': [R3(t_coll - 0.2), END], 'members': {'population': 'all'},
+                     'forces': {'flock': {'topo': 7, 'sep': [4, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.6]}, 'noise': {'scale': 0.01, 'strength': 16, 'drift': 0.25},
+                                'orbit': {'center': list(CEIL_DESK), 'radius': [80, 125], 'omega': 1.1, 'direction': 1, 'follow': {'k': 6, 'damping': 4}},
+                                'minSpeed': 55, 'maxSpeed': 220, 'turnRate': 4.0,
+                                '_why': 'P18: the text the model was built from moves as a flock (topological 7 neighbours), not as static dotted lines; it stays below the title (I3)'}}],
+         '_why': 'P18 and 3.6: vast collections of text, gathered as one murmuration around the desk'}
+title23 = text('l-transformer', 'transformer', 'the Transformer', 'serifBold', 54, 'T3', 'textWarm', [500, 92], t_tr, END, space='frame', z=50)
+# lamp dims, the hero rises as the last light, dawn floods (handover to Unit 4)
+t_dim = R3(END - 1.35)
+ending = [
+ {'id': 'dim', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [t_dim, END], 'z': 46, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
+  'tracks': {'opacity': [[t_dim, 0], [R3(t_dim + 0.8), 0.6, 'signature']]}, '_why': 'the lamp dims (3.6 ending)'},
+ {'id': 'hero-rise', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [R3(t23e - 0.2), END], 'z': 47, 'center': list(CEIL_DESK), 'radius': 2.4, 'fill': 'heroAmber',
+  'halo': {'radius': 9, 'color': 'heroAmber'}, 'tracks': {'scale': [[R3(t23e - 0.2), 1], [END, 4.0, 'in']], 'opacity': [[R3(t23e - 0.2), 0], [R3(t23e + 0.1), 1]]},
+  '_why': 'the hero remains the last light and rises toward the camera'},
+ {'id': 'dawn', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(END - 0.75), END], 'z': 48, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',
+  'fill': {'radial': {'center': [500, 258], 'stops': [[0, '#FFE2B0'], [1, '#FFB547']]}}, 'tracks': {'opacity': [[R3(END - 0.75), 0], [END, 1, 'in']]},
+  '_why': 'dawn light floods the frame: the transition into the classroom (Unit 4 resolves out of the flare)'},
+]
+desk_audio = [clip(desk_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L19', 'L20', 'L21', 'L22', 'L23']]
+desk_audio.append(music_clip(desk_u, MUSIC_GAIN))
+desk_audio += SFX_LIST   # each placed at its visual contact frame (unit time), 22 dB under the line it lands in
+desk_json = {'id': desk_u.id, 'title': 'Unit 3b · the desk under the lamp, and the pull-out (PLAN 3.1-3.6)', 'duration': desk_u.duration, 'copy': 'assets/copy-desk.json',
+             'assets': {**ASSETS, 'copy': {'src': 'assets/copy-desk.json', 'kind': 'copy'}},
+             'cues': {'L19': t19, 'L20': t20, 'L21': t21, 'L22': t22, 'L23': t23, 'end': END}, 'camera': desk_cam, 'audio': desk_audio, 'duck': DUCK,
+             'scenes': [{'id': 'desk', 'time': [0, END], 'nodes': nodes + pull + [flock, title23] + ending}]}
+
+COPY_ROOM = {}
+write(U / 'assets/copy-room.json', COPY_ROOM); write(U / 'assets/copy-desk.json', COPY)
+write(U / 'room.json', room_json); write(U / 'desk.json', desk_json)
+print('room', room_u.duration, 's; desk', desk_u.duration, 's; unit 3 film', U3_START, '-', U3_END)

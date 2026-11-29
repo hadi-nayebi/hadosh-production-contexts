@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mix the film's audio exactly as the JSON places it (video-agnostic).
 
-    python3 tools/mix.py out.wav [--report] [--stems dir]
+    python3 tools/mix.py out.wav [--report] [--stems dir] [--video film.json]
 
 Reads video.json and every unit.json: places each clip (asset, at, from, to,
 fades, gain, optional band-pass) on its bus, applies each unit's ducking rules
@@ -50,7 +50,8 @@ def smooth_gate(g, attack, release):
 
 def main():
     out_path = sys.argv[1]; report = '--report' in sys.argv
-    video = json.loads((root / 'video.json').read_text())
+    # --video name.json mixes another film file in this folder (for example a review list of some units), as render.mjs does
+    video = json.loads((root / (sys.argv[sys.argv.index('--video') + 1] if '--video' in sys.argv else 'video.json')).read_text())
     units, start = [], 0.0
     for ref in video['units']:
         u = json.loads((root / ref['src']).read_text()); u['_base'] = (root / ref['src']).parent; u['_start'] = start; start += u['duration']; units.append(u)

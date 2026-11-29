@@ -96,8 +96,12 @@
       "src": "units/02-work/unit.json"
     },
     {
-      "id": "u3-origin",
-      "src": "units/03-origin/unit.json"
+      "id": "u3-room",
+      "src": "units/03-origin/room.json"
+    },
+    {
+      "id": "u3-desk",
+      "src": "units/03-origin/desk.json"
     },
     {
       "id": "u4-board",

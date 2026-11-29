@@ -1,0 +1,4640 @@
+{
+ "id": "u3-desk",
+ "title": "Unit 3b · the desk under the lamp, and the pull-out (PLAN 3.1-3.6)",
+ "duration": 32.29,
+ "copy": "assets/copy-desk.json",
+ "assets": {
+  "U3-reading-room": {
+   "src": "assets/img/U3-reading-room.jpg",
+   "kind": "image"
+  },
+  "U3-desk": {
+   "src": "assets/img/U3-desk.jpg",
+   "kind": "image"
+  },
+  "U3-lamp-cone": {
+   "src": "assets/img/U3-lamp-cone.png",
+   "kind": "image"
+  },
+  "U3-paper-folded": {
+   "src": "assets/img/U3-paper-folded.png",
+   "kind": "image"
+  },
+  "U3-paper-half": {
+   "src": "assets/img/U3-paper-half.png",
+   "kind": "image"
+  },
+  "U3-paper-open": {
+   "src": "assets/img/U3-paper-open.png",
+   "kind": "image"
+  },
+  "U3-dictionary-closed": {
+   "src": "assets/img/U3-dictionary-closed.png",
+   "kind": "image"
+  },
+  "U3-dictionary-open": {
+   "src": "assets/img/U3-dictionary-open.png",
+   "kind": "image"
+  },
+  "U3-tile": {
+   "src": "assets/img/U3-tile.png",
+   "kind": "image"
+  },
+  "U3-tile-glow": {
+   "src": "assets/img/U3-tile-glow.png",
+   "kind": "image"
+  },
+  "U3-stamp": {
+   "src": "assets/img/U3-stamp.png",
+   "kind": "image"
+  },
+  "U3-ink-mark": {
+   "src": "assets/img/U3-ink-mark.png",
+   "kind": "image"
+  },
+  "U3-block-1": {
+   "src": "assets/img/U3-block-1.png",
+   "kind": "image"
+  },
+  "U3-block-2": {
+   "src": "assets/img/U3-block-2.png",
+   "kind": "image"
+  },
+  "U3-block-3": {
+   "src": "assets/img/U3-block-3.png",
+   "kind": "image"
+  },
+  "U3-cup": {
+   "src": "assets/img/U3-cup.png",
+   "kind": "image"
+  },
+  "U3-pencil": {
+   "src": "assets/img/U3-pencil.png",
+   "kind": "image"
+  },
+  "U3-room-mezzanine": {
+   "src": "assets/img/U3-room-mezzanine.jpg",
+   "kind": "image"
+  },
+  "U3-room-ceiling": {
+   "src": "assets/img/U3-room-ceiling.jpg",
+   "kind": "image"
+  },
+  "U1-starling-sheet": {
+   "src": "../01-scale/assets/img/U1-starling-sheet.png",
+   "kind": "image"
+  },
+  "copy": {
+   "src": "assets/copy-desk.json",
+   "kind": "copy"
+  }
+ },
+ "cues": {
+  "L19": 4.84,
+  "L20": 12.14,
+  "L21": 16.05,
+  "L22": 20.73,
+  "L23": 26.1,
+  "end": 32.29
+ },
+ "camera": {
+  "x": [
+   [
+    0,
+    500
+   ],
+   [
+    1.0,
+    500,
+    "out"
+   ],
+   [
+    1.15,
+    500
+   ],
+   [
+    1.95,
+    606,
+    "signature"
+   ],
+   [
+    4.59,
+    606
+   ],
+   [
+    5.49,
+    500,
+    "signature"
+   ],
+   [
+    15.7,
+    500
+   ],
+   [
+    16.55,
+    300,
+    "signature"
+   ],
+   [
+    20.43,
+    300
+   ],
+   [
+    21.23,
+    500,
+    "signature"
+   ],
+   [
+    26.2,
+    500
+   ],
+   [
+    27.0,
+    500,
+    "signature"
+   ]
+  ],
+  "y": [
+   [
+    0,
+    281.25
+   ],
+   [
+    1.0,
+    281.25,
+    "out"
+   ],
+   [
+    1.15,
+    281.25
+   ],
+   [
+    1.95,
+    160,
+    "signature"
+   ],
+   [
+    4.59,
+    160
+   ],
+   [
+    5.49,
+    281.25,
+    "signature"
+   ],
+   [
+    15.7,
+    281.25
+   ],
+   [
+    16.55,
+    190,
+    "signature"
+   ],
+   [
+    20.43,
+    190
+   ],
+   [
+    21.23,
+    360,
+    "signature"
+   ],
+   [
+    26.2,
+    360
+   ],
+   [
+    27.0,
+    330,
+    "signature"
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    0.82
+   ],
+   [
+    1.0,
+    1.0,
+    "out"
+   ],
+   [
+    1.15,
+    1.0
+   ],
+   [
+    1.95,
+    1.75,
+    "signature"
+   ],
+   [
+    4.59,
+    1.75
+   ],
+   [
+    5.49,
+    1.0,
+    "signature"
+   ],
+   [
+    15.7,
+    1.0
+   ],
+   [
+    16.55,
+    1.7,
+    "signature"
+   ],
+   [
+    20.43,
+    1.7
+   ],
+   [
+    21.23,
+    1.0,
+    "signature"
+   ],
+   [
+    26.2,
+    1.0
+   ],
+   [
+    27.0,
+    1.0,
+    "signature"
+   ]
+  ],
+  "focus": [
+   [
+    0,
+    1
+   ]
+  ],
+  "_why": "push eases out on the desk; holds while text is read; single moves to the title (at \"Attention\", I5), back to the desk (L19), to the paper (L21), to the tiles (L22), then the pull-out begins (3.6)"
+ },
+ "audio": [
+  {
+   "id": "L19",
+   "asset": "../../assets/audio/narration/master.wav",
+   "at": 4.81,
+   "gain_dB": 0,
+   "bus": "voice",
+   "from": 88.473,
+   "to": 95.167,
+   "fadeIn": 0.01,
+   "fadeOut": 0.02
+  },
+  {
+   "id": "L20",
+   "asset": "../../assets/audio/narration/L20.wav",
+   "at": 11.84,
+   "gain_dB": 0,
+   "bus": "voice",
+   "fadeIn": 0.01,
+   "fadeOut": 0.02
+  },
+  {
+   "id": "L21",
+   "asset": "../../assets/audio/narration/master.wav",
+   "at": 15.76,
+   "gain_dB": 0,
+   "bus": "voice",
+   "from": 100.978,
+   "to": 105.349,
+   "fadeIn": 0.01,
+   "fadeOut": 0.02
+  },
+  {
+   "id": "L22",
+   "asset": "../../assets/audio/narration/L22.wav",
+   "at": 20.44,
+   "gain_dB": 0,
+   "bus": "voice",
+   "fadeIn": 0.01,
+   "fadeOut": 0.02
+  },
+  {
+   "id": "L23",
+   "asset": "../../assets/audio/narration/L23.wav",
+   "at": 25.84,
+   "gain_dB": 0,
+   "bus": "voice",
+   "fadeIn": 0.01,
+   "fadeOut": 0.02
+  },
+  {
+   "id": "music",
+   "asset": "../../assets/audio/music-r3.wav",
+   "at": 0.0,
+   "from": 94.8,
+   "to": 127.09,
+   "gain_dB": -19.5,
+   "bus": "music"
+  },
+  {
+   "id": "sfx-paper-unfold@0.57",
+   "asset": "assets/audio/sfx-paper-unfold.wav",
+   "at": 0.57,
+   "gain_dB": 1.697,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-page-turn@7.3",
+   "asset": "assets/audio/sfx-page-turn.wav",
+   "at": 7.3,
+   "gain_dB": 1.014,
+   "bus": "fx"
+  },
+  {
+   "id": "sfx-stamp@16.76",
+   "asset": "assets/audio/sfx-stamp.wav",
+   "at": 16.76,
+   "gain_dB": -4.504,
+   "bus": "fx"
+  }
+ ],
+ "duck": [
+  {
+   "bus": "music",
+   "under": "voice",
+   "depth_dB": -9,
+   "attack": 0.05,
+   "release": 0.4,
+   "threshold_dB": -40,
+   "_rule": "A4"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "desk",
+   "time": [
+    0,
+    32.29
+   ],
+   "nodes": [
+    {
+     "id": "desk",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      32.29
+     ],
+     "asset": "U3-desk",
+     "at": [
+      -160,
+      -90
+     ],
+     "size": [
+      1320,
+      742.5
+     ],
+     "depth": {
+      "d": 1
+     },
+     "z": 0,
+     "_why": "I6/I1: the photographed oak desk under the banker's lamp (lamp in the plate, top right); every object rests on it at d 1"
+    },
+    {
+     "id": "lamp-cone",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      32.29
+     ],
+     "asset": "U3-lamp-cone",
+     "at": [
+      -60,
+      -120
+     ],
+     "size": [
+      1180,
+      663.75
+     ],
+     "blend": "screen",
+     "z": 20,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.55
+       ],
+       [
+        2.0,
+        0.62,
+        "linear"
+       ],
+       [
+        2.4,
+        0.5,
+        "linear"
+       ],
+       [
+        4.0,
+        0.6,
+        "linear"
+       ],
+       [
+        10.6,
+        0.58,
+        "linear"
+       ],
+       [
+        10.95,
+        0.95,
+        "enter"
+       ],
+       [
+        11.7,
+        0.6,
+        "exit"
+       ],
+       [
+        28.1,
+        0.6,
+        "linear"
+       ]
+      ]
+     },
+     "_why": "secondary and ambient: the light cone with floating dust over everything on the desk; it flickers faintly and glints at \"holy grail\" (3.2)"
+    },
+    {
+     "id": "pencil",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      32.29
+     ],
+     "asset": "U3-pencil",
+     "at": [
+      -70,
+      470
+     ],
+     "size": [
+      230,
+      230
+     ],
+     "z": 25,
+     "depth": {
+      "d": 0.7
+     },
+     "_why": "foreground layer (I8): near the desk edge, closer than the focus plane, so it blurs and moves faster under pans"
+    },
+    {
+     "id": "cup",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      32.29
+     ],
+     "asset": "U3-cup",
+     "at": [
+      930,
+      470
+     ],
+     "size": [
+      240,
+      240
+     ],
+     "z": 25,
+     "depth": {
+      "d": 0.7
+     },
+     "_why": "foreground layer (I8), opposite corner"
+    },
+    {
+     "id": "paper-shadow",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "time": [
+      0,
+      32.29
+     ],
+     "z": 3,
+     "depth": {
+      "d": 1
+     },
+     "center": [
+      518,
+      330
+     ],
+     "radius": [
+      330,
+      175
+     ],
+     "origin": [
+      500,
+      300
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#00000066"
+        ],
+        [
+         1,
+         "#00000000"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        4.94,
+        0
+       ],
+       [
+        5.74,
+        -285,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        4.94,
+        0
+       ],
+       [
+        5.74,
+        -125,
+        "signature"
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1
+       ],
+       [
+        4.94,
+        1
+       ],
+       [
+        5.74,
+        0.45,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "contact shadow under the paper (I8)"
+    },
+    {
+     "id": "paper",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      32.29
+     ],
+     "frames": [
+      "U3-paper-folded",
+      "U3-paper-half",
+      "U3-paper-open"
+     ],
+     "at": [
+      120.0,
+      -80.0
+     ],
+     "size": [
+      760,
+      760
+     ],
+     "origin": [
+      500,
+      300
+     ],
+     "z": 4,
+     "frameMode": "step",
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "frame": [
+       [
+        0,
+        0
+       ],
+       [
+        0.57,
+        0
+       ],
+       [
+        0.97,
+        1,
+        "linear"
+       ],
+       [
+        1.17,
+        2,
+        "linear"
+       ]
+      ],
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        4.94,
+        0
+       ],
+       [
+        5.74,
+        -285,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        4.94,
+        0
+       ],
+       [
+        5.74,
+        -125,
+        "signature"
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1
+       ],
+       [
+        4.94,
+        1
+       ],
+       [
+        5.74,
+        0.45,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "the 2017 paper unfolds through its three photographed states at \"paper\" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state shows for 0.2 s only: its pages carry readable invented text (redo requested from Codex, s-claude-013)"
+    },
+    {
+     "id": "title",
+     "type": "text",
+     "copy": "title",
+     "font": "serifBold",
+     "size": 26,
+     "color": "dark1",
+     "align": "center",
+     "tier": "T3",
+     "at": [
+      604.88,
+      132.8
+     ],
+     "time": [
+      2.0,
+      4.89
+     ],
+     "tracks": {
+      "y": [
+       [
+        2.0,
+        3
+       ],
+       [
+        2.6,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        2.0,
+        0
+       ],
+       [
+        2.6,
+        1,
+        "enter"
+       ],
+       [
+        4.59,
+        1
+       ],
+       [
+        4.89,
+        0,
+        "exit"
+       ]
+      ],
+      "rotation": [
+       [
+        2.0,
+        -8.5
+       ]
+      ]
+     },
+     "space": "world",
+     "z": 5,
+     "lineHeight": 1.05
+    },
+    {
+     "id": "byline",
+     "type": "text",
+     "copy": "byline",
+     "font": "display",
+     "size": 15,
+     "color": "dark1",
+     "align": "center",
+     "tier": "T2",
+     "at": [
+      596.88,
+      200.8
+     ],
+     "time": [
+      2.5,
+      4.89
+     ],
+     "tracks": {
+      "y": [
+       [
+        2.5,
+        3
+       ],
+       [
+        3.1,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        2.5,
+        0
+       ],
+       [
+        3.1,
+        1,
+        "enter"
+       ],
+       [
+        4.59,
+        1
+       ],
+       [
+        4.89,
+        0,
+        "exit"
+       ]
+      ],
+      "rotation": [
+       [
+        2.5,
+        -8.5
+       ]
+      ]
+     },
+     "space": "world",
+     "z": 5,
+     "_why": "15 u x 1.75 = 26 u effective (T2 >= 25 and >= 0.6 x 45.5)"
+    },
+    {
+     "id": "dict-shadow",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "time": [
+      5.04,
+      12.24
+     ],
+     "z": 6,
+     "depth": {
+      "d": 1
+     },
+     "center": [
+      654,
+      295
+     ],
+     "radius": [
+      250,
+      150
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#00000080"
+        ],
+        [
+         1,
+         "#00000000"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "x": [
+       [
+        5.04,
+        520
+       ],
+       [
+        5.84,
+        0,
+        "enter"
+       ],
+       [
+        11.54,
+        0
+       ],
+       [
+        12.24,
+        560,
+        "exit"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "dictionary",
+     "type": "image",
+     "space": "world",
+     "time": [
+      5.04,
+      12.24
+     ],
+     "frames": [
+      "U3-dictionary-closed",
+      "U3-dictionary-open"
+     ],
+     "at": [
+      405.0,
+      20.0
+     ],
+     "size": [
+      470,
+      470
+     ],
+     "z": 7,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "x": [
+       [
+        5.04,
+        520
+       ],
+       [
+        5.84,
+        0,
+        "enter"
+       ],
+       [
+        11.54,
+        0
+       ],
+       [
+        12.24,
+        560,
+        "exit"
+       ]
+      ],
+      "frame": [
+       [
+        0,
+        0
+       ],
+       [
+        7.3,
+        0
+       ],
+       [
+        7.75,
+        1,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "slides in on the desk and opens at \"understand\" (3.2); its open pages are the requested redo (unreadable texture) and stay behind the tiles"
+    },
+    {
+     "id": "t-door",
+     "type": "group",
+     "space": "world",
+     "time": [
+      8.22,
+      12.14
+     ],
+     "z": 12,
+     "origin": [
+      470,
+      452
+     ],
+     "tracks": {
+      "x": [
+       [
+        8.22,
+        170
+       ],
+       [
+        8.82,
+        0,
+        "enter"
+       ]
+      ],
+      "y": [
+       [
+        8.22,
+        -197
+       ],
+       [
+        8.82,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        8.22,
+        0
+       ],
+       [
+        8.62,
+        1,
+        "enter"
+       ],
+       [
+        11.74,
+        1
+       ],
+       [
+        12.14,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t-door-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        396.802,
+        399.826
+       ],
+       "size": [
+        146.396,
+        104.348
+       ]
+      },
+      {
+       "id": "t-door-word",
+       "type": "text",
+       "copy": "tile.t-door",
+       "font": "display",
+       "size": 36,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        470,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t-puerta",
+     "type": "group",
+     "space": "world",
+     "time": [
+      8.34,
+      12.14
+     ],
+     "z": 12,
+     "origin": [
+      810,
+      452
+     ],
+     "tracks": {
+      "x": [
+       [
+        8.34,
+        -170
+       ],
+       [
+        8.94,
+        0,
+        "enter"
+       ]
+      ],
+      "y": [
+       [
+        8.34,
+        -197
+       ],
+       [
+        8.94,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        8.34,
+        0
+       ],
+       [
+        8.74,
+        1,
+        "enter"
+       ],
+       [
+        11.74,
+        1
+       ],
+       [
+        12.14,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t-puerta-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        717.372,
+        399.826
+       ],
+       "size": [
+        185.256,
+        104.348
+       ]
+      },
+      {
+       "id": "t-puerta-word",
+       "type": "text",
+       "copy": "tile.t-puerta",
+       "font": "display",
+       "size": 36,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        810,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "thread-0",
+     "type": "path",
+     "space": "world",
+     "time": [
+      8.82,
+      12.14
+     ],
+     "z": 11,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       535.486,
+       452
+      ],
+      [
+       583.663,
+       442
+      ],
+      [
+       631.84,
+       459
+      ],
+      [
+       680.016,
+       447
+      ],
+      [
+       728.193,
+       452
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       8.82,
+       0
+      ],
+      [
+       9.22,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 4.5,
+      "color": "thread",
+      "roughness": 0.2,
+      "grain": 0.15,
+      "substrokes": 2,
+      "seed": 31
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        8.82,
+        0
+       ],
+       [
+        8.82,
+        0
+       ],
+       [
+        8.94,
+        1
+       ],
+       [
+        9.17,
+        1
+       ],
+       [
+        9.29,
+        0
+       ],
+       [
+        9.52,
+        0
+       ],
+       [
+        9.64,
+        1
+       ],
+       [
+        9.87,
+        1
+       ],
+       [
+        9.99,
+        0
+       ],
+       [
+        10.22,
+        0
+       ],
+       [
+        10.34,
+        1
+       ],
+       [
+        10.57,
+        1
+       ],
+       [
+        10.69,
+        0
+       ],
+       [
+        10.92,
+        0
+       ],
+       [
+        11.04,
+        1
+       ],
+       [
+        11.27,
+        1
+       ],
+       [
+        11.39,
+        0
+       ],
+       [
+        11.62,
+        0
+       ],
+       [
+        11.74,
+        1
+       ],
+       [
+        11.97,
+        1
+       ],
+       [
+        12.09,
+        0
+       ]
+      ]
+     },
+     "_why": "translation was a thread that never settled (3.2); 4.5 u, L2 emphasis"
+    },
+    {
+     "id": "thread-1",
+     "type": "path",
+     "space": "world",
+     "time": [
+      8.82,
+      12.14
+     ],
+     "z": 11,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       535.486,
+       452
+      ],
+      [
+       583.663,
+       460
+      ],
+      [
+       631.84,
+       443
+      ],
+      [
+       680.016,
+       458
+      ],
+      [
+       728.193,
+       452
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       8.82,
+       0
+      ],
+      [
+       9.22,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 4.5,
+      "color": "thread",
+      "roughness": 0.2,
+      "grain": 0.15,
+      "substrokes": 2,
+      "seed": 32
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        8.82,
+        0
+       ],
+       [
+        9.17,
+        0
+       ],
+       [
+        9.29,
+        1
+       ],
+       [
+        9.52,
+        1
+       ],
+       [
+        9.64,
+        0
+       ],
+       [
+        9.87,
+        0
+       ],
+       [
+        9.99,
+        1
+       ],
+       [
+        10.22,
+        1
+       ],
+       [
+        10.34,
+        0
+       ],
+       [
+        10.57,
+        0
+       ],
+       [
+        10.69,
+        1
+       ],
+       [
+        10.92,
+        1
+       ],
+       [
+        11.04,
+        0
+       ],
+       [
+        11.27,
+        0
+       ],
+       [
+        11.39,
+        1
+       ],
+       [
+        11.62,
+        1
+       ],
+       [
+        11.74,
+        0
+       ]
+      ]
+     },
+     "_why": "translation was a thread that never settled (3.2); 4.5 u, L2 emphasis"
+    },
+    {
+     "id": "t0",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      114.223,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        11.79,
+        50
+       ],
+       [
+        12.39,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        11.79,
+        0
+       ],
+       [
+        12.19,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t0-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        54.681,
+        399.826
+       ],
+       "size": [
+        119.085,
+        104.348
+       ]
+      },
+      {
+       "id": "t0-word",
+       "type": "text",
+       "copy": "tile.t0",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        114.223,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t1",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      229.239,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        11.86,
+        50
+       ],
+       [
+        12.46,
+        0,
+        "enter"
+       ],
+       [
+        22.04,
+        0
+       ],
+       [
+        22.44,
+        -8,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        11.86,
+        0
+       ],
+       [
+        12.26,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ],
+      "brightness": [
+       [
+        22.04,
+        1
+       ],
+       [
+        22.44,
+        1.18,
+        "signature"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t1-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        163.763,
+        399.826
+       ],
+       "size": [
+        130.952,
+        104.348
+       ]
+      },
+      {
+       "id": "t1-word",
+       "type": "text",
+       "copy": "tile.t1",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        229.239,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      339.323,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        11.93,
+        50
+       ],
+       [
+        12.53,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        11.93,
+        0
+       ],
+       [
+        12.33,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t2-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        285.651,
+        399.826
+       ],
+       "size": [
+        107.344,
+        104.348
+       ]
+      },
+      {
+       "id": "t2-word",
+       "type": "text",
+       "copy": "tile.t2",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        339.323,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      459.026,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.0,
+        50
+       ],
+       [
+        12.6,
+        0,
+        "enter"
+       ],
+       [
+        22.04,
+        0
+       ],
+       [
+        22.44,
+        -8,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        12.0,
+        0
+       ],
+       [
+        12.4,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ],
+      "brightness": [
+       [
+        22.04,
+        1
+       ],
+       [
+        22.44,
+        1.18,
+        "signature"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t3-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        382.1,
+        399.826
+       ],
+       "size": [
+        153.853,
+        104.348
+       ]
+      },
+      {
+       "id": "t3-word",
+       "type": "text",
+       "copy": "tile.t3",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        459.026,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      579.011,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.07,
+        50
+       ],
+       [
+        12.67,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.07,
+        0
+       ],
+       [
+        12.47,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t4-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        525.002,
+        399.826
+       ],
+       "size": [
+        108.017,
+        104.348
+       ]
+      },
+      {
+       "id": "t4-word",
+       "type": "text",
+       "copy": "tile.t4",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        579.011,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t5",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      670.001,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.14,
+        50
+       ],
+       [
+        12.74,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.14,
+        0
+       ],
+       [
+        12.54,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t5-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        627.593,
+        399.826
+       ],
+       "size": [
+        84.816,
+        104.348
+       ]
+      },
+      {
+       "id": "t5-word",
+       "type": "text",
+       "copy": "tile.t5",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        670.001,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t6",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      760.708,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.21,
+        50
+       ],
+       [
+        12.81,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.21,
+        0
+       ],
+       [
+        12.61,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t6-img",
+       "type": "image",
+       "asset": "U3-tile",
+       "at": [
+        707.036,
+        399.826
+       ],
+       "size": [
+        107.344,
+        104.348
+       ]
+      },
+      {
+       "id": "t6-word",
+       "type": "text",
+       "copy": "tile.t6",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        760.708,
+        450
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t-blank",
+     "type": "group",
+     "space": "world",
+     "time": [
+      11.79,
+      27.05
+     ],
+     "z": 12,
+     "origin": [
+      875.793,
+      452
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.28,
+        50
+       ],
+       [
+        12.88,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.28,
+        0
+       ],
+       [
+        12.68,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ],
+       [
+        21.23,
+        0
+       ],
+       [
+        21.58,
+        1,
+        "enter"
+       ]
+      ],
+      "scaleX": [
+       [
+        24.61,
+        1
+       ],
+       [
+        24.76,
+        0.02,
+        "exit"
+       ],
+       [
+        24.93,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "t-blank-img",
+       "type": "image",
+       "asset": "U3-tile-glow",
+       "at": [
+        804.365,
+        399.826
+       ],
+       "size": [
+        142.857,
+        104.348
+       ]
+      },
+      {
+       "id": "t-blank-word",
+       "type": "text",
+       "copy": "tile.blank",
+       "font": "display",
+       "size": 34,
+       "color": "dark1",
+       "align": "center",
+       "tier": "T1",
+       "at": [
+        875.793,
+        450
+       ],
+       "time": [
+        24.93,
+        27.05
+       ]
+      }
+     ],
+     "_why": "the glowing blank waits for the next word; at \"next\" in L22 it flips to \"oven\" (3.5)"
+    },
+    {
+     "id": "c-oven",
+     "type": "text",
+     "copy": "cand.oven",
+     "font": "display",
+     "size": 34,
+     "color": "textWarm",
+     "align": "right",
+     "tier": "T1",
+     "at": [
+      788,
+      372
+     ],
+     "time": [
+      12.73,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.73,
+        8
+       ],
+       [
+        13.33,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.73,
+        0
+       ],
+       [
+        13.33,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-bar-oven",
+     "type": "shape",
+     "shape": "rect",
+     "space": "world",
+     "time": [
+      12.73,
+      15.7
+     ],
+     "z": 14,
+     "depth": {
+      "d": 1
+     },
+     "at": [
+      800,
+      363
+     ],
+     "size": [
+      62.0,
+      18
+     ],
+     "fill": "amber",
+     "origin": [
+      800,
+      372
+     ],
+     "tracks": {
+      "scaleX": [
+       [
+        12.73,
+        0
+       ],
+       [
+        13.23,
+        1,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.73,
+        0
+       ],
+       [
+        13.03,
+        1
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "c-p-oven",
+     "type": "text",
+     "copy": "cand.p.oven",
+     "font": "display",
+     "size": 26,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      870,
+      372
+     ],
+     "time": [
+      12.98,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.98,
+        8
+       ],
+       [
+        13.58,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.98,
+        0
+       ],
+       [
+        13.58,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-bag",
+     "type": "text",
+     "copy": "cand.bag",
+     "font": "display",
+     "size": 34,
+     "color": "textWarm",
+     "align": "right",
+     "tier": "T1",
+     "at": [
+      788,
+      328
+     ],
+     "time": [
+      12.81,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.81,
+        8
+       ],
+       [
+        13.41,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.81,
+        0
+       ],
+       [
+        13.41,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-bar-bag",
+     "type": "shape",
+     "shape": "rect",
+     "space": "world",
+     "time": [
+      12.81,
+      15.7
+     ],
+     "z": 14,
+     "depth": {
+      "d": 1
+     },
+     "at": [
+      800,
+      319
+     ],
+     "size": [
+      17.0,
+      18
+     ],
+     "fill": "amber",
+     "origin": [
+      800,
+      328
+     ],
+     "tracks": {
+      "scaleX": [
+       [
+        12.81,
+        0
+       ],
+       [
+        13.31,
+        1,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.81,
+        0
+       ],
+       [
+        13.11,
+        1
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "c-p-bag",
+     "type": "text",
+     "copy": "cand.p.bag",
+     "font": "display",
+     "size": 26,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      825,
+      328
+     ],
+     "time": [
+      13.06,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        13.06,
+        8
+       ],
+       [
+        13.66,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        13.06,
+        0
+       ],
+       [
+        13.66,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-fridge",
+     "type": "text",
+     "copy": "cand.fridge",
+     "font": "display",
+     "size": 34,
+     "color": "textWarm",
+     "align": "right",
+     "tier": "T1",
+     "at": [
+      788,
+      284
+     ],
+     "time": [
+      12.89,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.89,
+        8
+       ],
+       [
+        13.49,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.89,
+        0
+       ],
+       [
+        13.49,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-bar-fridge",
+     "type": "shape",
+     "shape": "rect",
+     "space": "world",
+     "time": [
+      12.89,
+      15.7
+     ],
+     "z": 14,
+     "depth": {
+      "d": 1
+     },
+     "at": [
+      800,
+      275
+     ],
+     "size": [
+      12.0,
+      18
+     ],
+     "fill": "amber",
+     "origin": [
+      800,
+      284
+     ],
+     "tracks": {
+      "scaleX": [
+       [
+        12.89,
+        0
+       ],
+       [
+        13.39,
+        1,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.89,
+        0
+       ],
+       [
+        13.19,
+        1
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "c-p-fridge",
+     "type": "text",
+     "copy": "cand.p.fridge",
+     "font": "display",
+     "size": 26,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      820,
+      284
+     ],
+     "time": [
+      13.14,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        13.14,
+        8
+       ],
+       [
+        13.74,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        13.14,
+        0
+       ],
+       [
+        13.74,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-box",
+     "type": "text",
+     "copy": "cand.box",
+     "font": "display",
+     "size": 34,
+     "color": "textWarm",
+     "align": "right",
+     "tier": "T1",
+     "at": [
+      788,
+      240
+     ],
+     "time": [
+      12.97,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        12.97,
+        8
+       ],
+       [
+        13.57,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.97,
+        0
+       ],
+       [
+        13.57,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "c-bar-box",
+     "type": "shape",
+     "shape": "rect",
+     "space": "world",
+     "time": [
+      12.97,
+      15.7
+     ],
+     "z": 14,
+     "depth": {
+      "d": 1
+     },
+     "at": [
+      800,
+      231
+     ],
+     "size": [
+      9.0,
+      18
+     ],
+     "fill": "amber",
+     "origin": [
+      800,
+      240
+     ],
+     "tracks": {
+      "scaleX": [
+       [
+        12.97,
+        0
+       ],
+       [
+        13.47,
+        1,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        12.97,
+        0
+       ],
+       [
+        13.27,
+        1
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "c-p-box",
+     "type": "text",
+     "copy": "cand.p.box",
+     "font": "display",
+     "size": 26,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      817,
+      240
+     ],
+     "time": [
+      13.22,
+      15.7
+     ],
+     "tracks": {
+      "y": [
+       [
+        13.22,
+        8
+       ],
+       [
+        13.82,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        13.22,
+        0
+       ],
+       [
+        13.82,
+        1,
+        "enter"
+       ],
+       [
+        15.4,
+        1
+       ],
+       [
+        15.7,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 14
+    },
+    {
+     "id": "stamp",
+     "type": "image",
+     "space": "world",
+     "time": [
+      16.31,
+      17.36
+     ],
+     "asset": "U3-stamp",
+     "at": [
+      147,
+      93
+     ],
+     "size": [
+      140,
+      140
+     ],
+     "z": 16,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "y": [
+       [
+        16.31,
+        -170
+       ],
+       [
+        16.43,
+        -180
+       ],
+       [
+        16.76,
+        0,
+        "in"
+       ],
+       [
+        16.84,
+        0
+       ],
+       [
+        17.36,
+        -200,
+        "exit"
+       ]
+      ],
+      "opacity": [
+       [
+        16.31,
+        0
+       ],
+       [
+        16.46,
+        1
+       ],
+       [
+        17.21,
+        1
+       ],
+       [
+        17.36,
+        0
+       ]
+      ]
+     },
+     "_why": "anticipation (lifts 10 u), strikes in, holds two frames, lifts away (skill §4)"
+    },
+    {
+     "id": "ink",
+     "type": "group",
+     "space": "world",
+     "time": [
+      16.76,
+      20.43
+     ],
+     "z": 15,
+     "origin": [
+      217,
+      213
+     ],
+     "tracks": {
+      "x": [
+       [
+        0,
+        0
+       ]
+      ],
+      "opacity": [
+       [
+        16.76,
+        0
+       ],
+       [
+        16.81,
+        1
+       ],
+       [
+        20.13,
+        1
+       ],
+       [
+        20.43,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "id": "ink-mark",
+       "type": "image",
+       "asset": "U3-ink-mark",
+       "at": [
+        122,
+        183
+       ],
+       "size": [
+        190,
+        95
+       ]
+      },
+      {
+       "id": "ink-text",
+       "type": "text",
+       "copy": "stamp",
+       "font": "display",
+       "size": 16.5,
+       "color": "inkRed",
+       "align": "center",
+       "tier": "T2",
+       "at": [
+        217,
+        230
+       ],
+       "tracks": {
+        "rotation": [
+         [
+          0,
+          -3
+         ]
+        ]
+       },
+       "_why": "16.5 u x 1.7 = 28 u effective (T2)"
+      }
+     ]
+    },
+    {
+     "id": "block-0",
+     "type": "image",
+     "space": "world",
+     "time": [
+      18.17,
+      21.23
+     ],
+     "asset": "U3-block-3",
+     "at": [
+      360.0,
+      108.0
+     ],
+     "size": [
+      120,
+      120
+     ],
+     "z": 17,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "y": [
+       [
+        18.17,
+        -60
+       ],
+       [
+        18.62,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        18.17,
+        0
+       ],
+       [
+        18.37,
+        1
+       ]
+      ],
+      "brightness": [
+       [
+        19.28,
+        1
+       ],
+       [
+        19.78,
+        1.35,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)"
+    },
+    {
+     "id": "block-l0",
+     "type": "text",
+     "copy": "block.0",
+     "font": "display",
+     "size": 15.5,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      462,
+      172.0
+     ],
+     "time": [
+      18.37,
+      20.43
+     ],
+     "tracks": {
+      "y": [
+       [
+        18.37,
+        8
+       ],
+       [
+        18.97,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        18.37,
+        0
+       ],
+       [
+        18.97,
+        1,
+        "enter"
+       ],
+       [
+        20.13,
+        1
+       ],
+       [
+        20.43,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 18,
+     "_why": "15.5 u x 1.7 = 26 u effective (T2)"
+    },
+    {
+     "id": "block-1",
+     "type": "image",
+     "space": "world",
+     "time": [
+      18.05,
+      21.23
+     ],
+     "asset": "U3-block-1",
+     "at": [
+      360.0,
+      168.0
+     ],
+     "size": [
+      120,
+      120
+     ],
+     "z": 16,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "y": [
+       [
+        18.05,
+        -60
+       ],
+       [
+        18.5,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        18.05,
+        0
+       ],
+       [
+        18.25,
+        1
+       ]
+      ]
+     },
+     "_why": "the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)"
+    },
+    {
+     "id": "block-l1",
+     "type": "text",
+     "copy": "block.1",
+     "font": "display",
+     "size": 15.5,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      462,
+      232.0
+     ],
+     "time": [
+      18.25,
+      20.43
+     ],
+     "tracks": {
+      "y": [
+       [
+        18.25,
+        8
+       ],
+       [
+        18.85,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        18.25,
+        0
+       ],
+       [
+        18.85,
+        1,
+        "enter"
+       ],
+       [
+        20.13,
+        1
+       ],
+       [
+        20.43,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 18,
+     "_why": "15.5 u x 1.7 = 26 u effective (T2)"
+    },
+    {
+     "id": "block-2",
+     "type": "image",
+     "space": "world",
+     "time": [
+      17.93,
+      21.23
+     ],
+     "asset": "U3-block-2",
+     "at": [
+      360.0,
+      228.0
+     ],
+     "size": [
+      120,
+      120
+     ],
+     "z": 15,
+     "depth": {
+      "d": 1
+     },
+     "tracks": {
+      "y": [
+       [
+        17.93,
+        -60
+       ],
+       [
+        18.38,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        17.93,
+        0
+       ],
+       [
+        18.13,
+        1
+       ]
+      ]
+     },
+     "_why": "the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)"
+    },
+    {
+     "id": "block-l2",
+     "type": "text",
+     "copy": "block.2",
+     "font": "display",
+     "size": 15.5,
+     "color": "textWarm",
+     "align": "left",
+     "tier": "T2",
+     "at": [
+      462,
+      292.0
+     ],
+     "time": [
+      18.13,
+      20.43
+     ],
+     "tracks": {
+      "y": [
+       [
+        18.13,
+        8
+       ],
+       [
+        18.73,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        18.13,
+        0
+       ],
+       [
+        18.73,
+        1,
+        "enter"
+       ],
+       [
+        20.13,
+        1
+       ],
+       [
+        20.43,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "world",
+     "z": 18,
+     "_why": "15.5 u x 1.7 = 26 u effective (T2)"
+    },
+    {
+     "id": "block-glow",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "time": [
+      19.28,
+      21.23
+     ],
+     "z": 18,
+     "depth": {
+      "d": 1
+     },
+     "blend": "add",
+     "center": [
+      420,
+      172.0
+     ],
+     "radius": [
+      70,
+      55
+     ],
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFB54788"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        19.28,
+        0
+       ],
+       [
+        19.78,
+        1,
+        "signature"
+       ],
+       [
+        20.93,
+        1
+       ],
+       [
+        21.23,
+        0
+       ]
+      ]
+     },
+     "_why": "the attention block glows (3.4)"
+    },
+    {
+     "id": "att-0",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.08,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       799.636,
+       320.834
+      ],
+      [
+       723.479,
+       249.927
+      ],
+      [
+       647.322,
+       199.279
+      ],
+      [
+       571.165,
+       168.89
+      ],
+      [
+       495.008,
+       158.76
+      ],
+      [
+       418.851,
+       168.89
+      ],
+      [
+       342.694,
+       199.279
+      ],
+      [
+       266.537,
+       249.927
+      ],
+      [
+       190.38,
+       320.834
+      ],
+      [
+       114.223,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.08,
+       0
+      ],
+      [
+       21.58,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 3.2,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 70
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.08,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "att-1",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.16,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       811.138,
+       332.427
+      ],
+      [
+       746.482,
+       270.538
+      ],
+      [
+       681.827,
+       226.33
+      ],
+      [
+       617.171,
+       199.806
+      ],
+      [
+       552.516,
+       190.965
+      ],
+      [
+       487.861,
+       199.806
+      ],
+      [
+       423.205,
+       226.33
+      ],
+      [
+       358.55,
+       270.538
+      ],
+      [
+       293.894,
+       332.427
+      ],
+      [
+       229.239,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.16,
+       0
+      ],
+      [
+       21.66,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 5,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 71
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.16,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 5 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "att-2",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.24,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       822.146,
+       343.524
+      ],
+      [
+       768.499,
+       290.265
+      ],
+      [
+       714.852,
+       252.222
+      ],
+      [
+       661.205,
+       229.397
+      ],
+      [
+       607.558,
+       221.788
+      ],
+      [
+       553.911,
+       229.397
+      ],
+      [
+       500.264,
+       252.222
+      ],
+      [
+       446.617,
+       290.265
+      ],
+      [
+       392.97,
+       343.524
+      ],
+      [
+       339.323,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.24,
+       0
+      ],
+      [
+       21.74,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 3.2,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 72
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.24,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "att-3",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.32,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       834.116,
+       355.59
+      ],
+      [
+       792.44,
+       311.715
+      ],
+      [
+       750.763,
+       280.376
+      ],
+      [
+       709.086,
+       261.573
+      ],
+      [
+       667.409,
+       255.305
+      ],
+      [
+       625.733,
+       261.573
+      ],
+      [
+       584.056,
+       280.376
+      ],
+      [
+       542.379,
+       311.715
+      ],
+      [
+       500.703,
+       355.59
+      ],
+      [
+       459.026,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.32,
+       0
+      ],
+      [
+       21.82,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 8,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 73
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.32,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 8 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "att-4",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.4,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       846.115,
+       367.684
+      ],
+      [
+       816.437,
+       333.217
+      ],
+      [
+       786.758,
+       308.597
+      ],
+      [
+       757.08,
+       293.825
+      ],
+      [
+       727.402,
+       288.901
+      ],
+      [
+       697.724,
+       293.825
+      ],
+      [
+       668.046,
+       308.597
+      ],
+      [
+       638.367,
+       333.217
+      ],
+      [
+       608.689,
+       367.684
+      ],
+      [
+       579.011,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.4,
+       0
+      ],
+      [
+       21.9,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 3.2,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 74
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.4,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "att-5",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.48,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       855.214,
+       376.856
+      ],
+      [
+       834.635,
+       349.522
+      ],
+      [
+       814.055,
+       329.998
+      ],
+      [
+       793.476,
+       318.283
+      ],
+      [
+       772.897,
+       314.378
+      ],
+      [
+       752.318,
+       318.283
+      ],
+      [
+       731.739,
+       329.998
+      ],
+      [
+       711.159,
+       349.522
+      ],
+      [
+       690.58,
+       376.856
+      ],
+      [
+       670.001,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.48,
+       0
+      ],
+      [
+       21.98,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 3.2,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 75
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.48,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "att-6",
+     "type": "path",
+     "space": "world",
+     "time": [
+      21.56,
+      26.3
+     ],
+     "z": 13,
+     "depth": {
+      "d": 1
+     },
+     "points": [
+      [
+       875.793,
+       412.0
+      ],
+      [
+       864.284,
+       385.999
+      ],
+      [
+       852.776,
+       365.777
+      ],
+      [
+       841.268,
+       351.332
+      ],
+      [
+       829.759,
+       342.665
+      ],
+      [
+       818.25,
+       339.776
+      ],
+      [
+       806.742,
+       342.665
+      ],
+      [
+       795.234,
+       351.332
+      ],
+      [
+       783.725,
+       365.777
+      ],
+      [
+       772.216,
+       385.999
+      ],
+      [
+       760.708,
+       412.0
+      ]
+     ],
+     "curve": "smooth",
+     "draw": [
+      [
+       21.56,
+       0
+      ],
+      [
+       22.06,
+       1,
+       "signature"
+      ]
+     ],
+     "brush": {
+      "width": 3.2,
+      "color": "thread",
+      "roughness": 0.12,
+      "grain": 0.1,
+      "substrokes": 2,
+      "seed": 76
+     },
+     "strokeRole": "primary",
+     "tracks": {
+      "opacity": [
+       [
+        21.56,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+    },
+    {
+     "id": "hero",
+     "type": "shape",
+     "shape": "dot",
+     "space": "world",
+     "time": [
+      0,
+      26.3
+     ],
+     "z": 30,
+     "depth": {
+      "d": 1
+     },
+     "center": [
+      500,
+      300
+     ],
+     "radius": 2.4,
+     "fill": "heroAmber",
+     "halo": {
+      "radius": 7,
+      "color": "heroAmber"
+     },
+     "streak": {
+      "factor": 0.05,
+      "max": 26
+     },
+     "tracks": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0,
+        "out"
+       ],
+       [
+        0.57,
+        0
+       ],
+       [
+        1.17,
+        300,
+        "signature"
+       ],
+       [
+        11.94,
+        300
+       ],
+       [
+        12.74,
+        375.793,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        0,
+        0
+       ],
+       [
+        0.57,
+        0
+       ],
+       [
+        1.17,
+        90,
+        "signature"
+       ],
+       [
+        11.94,
+        90
+       ],
+       [
+        12.74,
+        106.0,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        0,
+        1
+       ],
+       [
+        26.0,
+        1
+       ],
+       [
+        26.3,
+        0
+       ]
+      ]
+     },
+     "_why": "the hero lands on the paper as it opens, waits at the desk edge, then becomes the light over the blank next word (PLAN §1 character)"
+    },
+    {
+     "id": "mezzanine",
+     "type": "image",
+     "space": "frame",
+     "time": [
+      26.55,
+      28.73
+     ],
+     "asset": "U3-room-mezzanine",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 40,
+     "origin": [
+      600,
+      350
+     ],
+     "tracks": {
+      "scale": [
+       [
+        26.55,
+        6.0
+       ],
+       [
+        28.38,
+        1.0,
+        "signature"
+       ]
+      ],
+      "x": [
+       [
+        26.55,
+        -100
+       ],
+       [
+        28.38,
+        0,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        26.55,
+        -70
+       ],
+       [
+        28.38,
+        0,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        26.55,
+        0
+       ],
+       [
+        27.05,
+        1,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "match zoom: the mezzanine plate starts with its desk filling the frame where the desk was, and pulls back until the desk is small (3.6)"
+    },
+    {
+     "id": "ceiling",
+     "type": "image",
+     "space": "frame",
+     "time": [
+      28.13,
+      32.29
+     ],
+     "asset": "U3-room-ceiling",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 41,
+     "origin": [
+      500,
+      258
+     ],
+     "tracks": {
+      "scale": [
+       [
+        28.13,
+        2.0
+       ],
+       [
+        29.28,
+        1.0,
+        "signature"
+       ]
+      ],
+      "x": [
+       [
+        28.13,
+        100
+       ],
+       [
+        29.28,
+        0,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        28.13,
+        92
+       ],
+       [
+        29.28,
+        0,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        28.13,
+        0
+       ],
+       [
+        28.63,
+        1,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "second match: from straight above, rings of shelves fill the frame at \"vast\" (3.6)"
+    },
+    {
+     "id": "text-flock",
+     "type": "swarm",
+     "space": "frame",
+     "time": [
+      29.45,
+      32.29
+     ],
+     "z": 45,
+     "seed": 3323,
+     "step": 0.016666666666666666,
+     "populations": [
+      {
+       "id": "T",
+       "count": 520,
+       "colors": [
+        "black"
+       ],
+       "weights": [
+        1
+       ],
+       "size": [
+        17,
+        21
+       ],
+       "shape": "sprite",
+       "sprite": {
+        "asset": "U1-starling-sheet",
+        "frames": 8,
+        "flapHz": [
+         2.6,
+         3.4
+        ],
+        "glideFrame": 2,
+        "glide": {
+         "share": 0.3,
+         "period": 2.4
+        },
+        "tint": "heroAmber",
+        "tintAmount": 0.8
+       },
+       "depthBands": [
+        {
+         "share": 0.6,
+         "size": 1.0,
+         "alpha": 0.95,
+         "parallax": 1.0
+        },
+        {
+         "share": 0.4,
+         "size": 0.7,
+         "alpha": 0.7,
+         "parallax": 0.9
+        }
+       ]
+      }
+     ],
+     "sources": [
+      {
+       "id": "src-shelves",
+       "population": "T",
+       "range": [
+        0,
+        520
+       ],
+       "kind": "edges",
+       "birth": [
+        29.45,
+        30.35
+       ],
+       "speed": [
+        90,
+        150
+       ],
+       "ribbons": [
+        {
+         "from": [
+          90,
+          560
+         ],
+         "dir": [
+          0.3,
+          -1
+         ],
+         "width": 160
+        },
+        {
+         "from": [
+          910,
+          560
+         ],
+         "dir": [
+          -0.3,
+          -1
+         ],
+         "width": 160
+        },
+        {
+         "from": [
+          -30,
+          300
+         ],
+         "dir": [
+          1,
+          -0.1
+         ],
+         "width": 120
+        },
+        {
+         "from": [
+          1030,
+          300
+         ],
+         "dir": [
+          -1,
+          -0.1
+         ],
+         "width": 120
+        }
+       ]
+      }
+     ],
+     "render": {
+      "headingRate": 7,
+      "headingMinSpeed": 25
+     },
+     "phases": [
+      {
+       "id": "wheel",
+       "time": [
+        29.45,
+        32.29
+       ],
+       "members": {
+        "population": "all"
+       },
+       "forces": {
+        "flock": {
+         "topo": 7,
+         "sep": [
+          4,
+          0.5
+         ],
+         "ali": [
+          0,
+          2.4
+         ],
+         "coh": [
+          0,
+          1.6
+         ]
+        },
+        "noise": {
+         "scale": 0.01,
+         "strength": 16,
+         "drift": 0.25
+        },
+        "orbit": {
+         "center": [
+          500,
+          258
+         ],
+         "radius": [
+          80,
+          125
+         ],
+         "omega": 1.1,
+         "direction": 1,
+         "follow": {
+          "k": 6,
+          "damping": 4
+         }
+        },
+        "minSpeed": 55,
+        "maxSpeed": 220,
+        "turnRate": 4.0,
+        "_why": "P18: the text the model was built from moves as a flock (topological 7 neighbours), not as static dotted lines; it stays below the title (I3)"
+       }
+      }
+     ],
+     "_why": "P18 and 3.6: vast collections of text, gathered as one murmuration around the desk"
+    },
+    {
+     "id": "l-transformer",
+     "type": "text",
+     "copy": "transformer",
+     "font": "serifBold",
+     "size": 54,
+     "color": "textWarm",
+     "align": "center",
+     "tier": "T3",
+     "at": [
+      500,
+      92
+     ],
+     "time": [
+      26.32,
+      32.29
+     ],
+     "tracks": {
+      "y": [
+       [
+        26.32,
+        8
+       ],
+       [
+        26.92,
+        0,
+        "enter"
+       ]
+      ],
+      "opacity": [
+       [
+        26.32,
+        0
+       ],
+       [
+        26.92,
+        1,
+        "enter"
+       ],
+       [
+        31.99,
+        1
+       ],
+       [
+        32.29,
+        0,
+        "exit"
+       ]
+      ]
+     },
+     "style": {
+      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+      "_why": "T6 over the dark desk"
+     },
+     "space": "frame",
+     "z": 50
+    },
+    {
+     "id": "dim",
+     "type": "shape",
+     "shape": "rect",
+     "space": "frame",
+     "time": [
+      30.94,
+      32.29
+     ],
+     "z": 46,
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "fill": "#000000",
+     "tracks": {
+      "opacity": [
+       [
+        30.94,
+        0
+       ],
+       [
+        31.74,
+        0.6,
+        "signature"
+       ]
+      ]
+     },
+     "_why": "the lamp dims (3.6 ending)"
+    },
+    {
+     "id": "hero-rise",
+     "type": "shape",
+     "shape": "dot",
+     "space": "frame",
+     "time": [
+      30.24,
+      32.29
+     ],
+     "z": 47,
+     "center": [
+      500,
+      258
+     ],
+     "radius": 2.4,
+     "fill": "heroAmber",
+     "halo": {
+      "radius": 9,
+      "color": "heroAmber"
+     },
+     "tracks": {
+      "scale": [
+       [
+        30.24,
+        1
+       ],
+       [
+        32.29,
+        4.0,
+        "in"
+       ]
+      ],
+      "opacity": [
+       [
+        30.24,
+        0
+       ],
+       [
+        30.54,
+        1
+       ]
+      ]
+     },
+     "_why": "the hero remains the last light and rises toward the camera"
+    },
+    {
+     "id": "dawn",
+     "type": "shape",
+     "shape": "rect",
+     "space": "frame",
+     "time": [
+      31.54,
+      32.29
+     ],
+     "z": 48,
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "blend": "add",
+     "fill": {
+      "radial": {
+       "center": [
+        500,
+        258
+       ],
+       "stops": [
+        [
+         0,
+         "#FFE2B0"
+        ],
+        [
+         1,
+         "#FFB547"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        31.54,
+        0
+       ],
+       [
+        32.29,
+        1,
+        "in"
+       ]
+      ]
+     },
+     "_why": "dawn light floods the frame: the transition into the classroom (Unit 4 resolves out of the flare)"
+    }
+   ]
+  }
+ ]
+}

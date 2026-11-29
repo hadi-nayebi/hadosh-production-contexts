@@ -1,0 +1,430 @@
+{
+ "id": "u3-room",
+ "title": "Unit 3a · the library reading room (PLAN 3.1)",
+ "duration": 3.42,
+ "copy": "assets/copy-room.json",
+ "assets": {
+  "U3-reading-room": {
+   "src": "assets/img/U3-reading-room.jpg",
+   "kind": "image"
+  },
+  "U3-desk": {
+   "src": "assets/img/U3-desk.jpg",
+   "kind": "image"
+  },
+  "U3-lamp-cone": {
+   "src": "assets/img/U3-lamp-cone.png",
+   "kind": "image"
+  },
+  "U3-paper-folded": {
+   "src": "assets/img/U3-paper-folded.png",
+   "kind": "image"
+  },
+  "U3-paper-half": {
+   "src": "assets/img/U3-paper-half.png",
+   "kind": "image"
+  },
+  "U3-paper-open": {
+   "src": "assets/img/U3-paper-open.png",
+   "kind": "image"
+  },
+  "U3-dictionary-closed": {
+   "src": "assets/img/U3-dictionary-closed.png",
+   "kind": "image"
+  },
+  "U3-dictionary-open": {
+   "src": "assets/img/U3-dictionary-open.png",
+   "kind": "image"
+  },
+  "U3-tile": {
+   "src": "assets/img/U3-tile.png",
+   "kind": "image"
+  },
+  "U3-tile-glow": {
+   "src": "assets/img/U3-tile-glow.png",
+   "kind": "image"
+  },
+  "U3-stamp": {
+   "src": "assets/img/U3-stamp.png",
+   "kind": "image"
+  },
+  "U3-ink-mark": {
+   "src": "assets/img/U3-ink-mark.png",
+   "kind": "image"
+  },
+  "U3-block-1": {
+   "src": "assets/img/U3-block-1.png",
+   "kind": "image"
+  },
+  "U3-block-2": {
+   "src": "assets/img/U3-block-2.png",
+   "kind": "image"
+  },
+  "U3-block-3": {
+   "src": "assets/img/U3-block-3.png",
+   "kind": "image"
+  },
+  "U3-cup": {
+   "src": "assets/img/U3-cup.png",
+   "kind": "image"
+  },
+  "U3-pencil": {
+   "src": "assets/img/U3-pencil.png",
+   "kind": "image"
+  },
+  "U3-room-mezzanine": {
+   "src": "assets/img/U3-room-mezzanine.jpg",
+   "kind": "image"
+  },
+  "U3-room-ceiling": {
+   "src": "assets/img/U3-room-ceiling.jpg",
+   "kind": "image"
+  },
+  "U1-starling-sheet": {
+   "src": "../01-scale/assets/img/U1-starling-sheet.png",
+   "kind": "image"
+  },
+  "copy": {
+   "src": "assets/copy-room.json",
+   "kind": "copy"
+  }
+ },
+ "cues": {
+  "L18": 0.75,
+  "trail": 2.8,
+  "handoff": 3.42
+ },
+ "camera": {
+  "x": [
+   [
+    0,
+    500
+   ],
+   [
+    1.82,
+    520
+   ],
+   [
+    3.42,
+    665,
+    "in"
+   ]
+  ],
+  "y": [
+   [
+    0,
+    281.25
+   ],
+   [
+    1.82,
+    285
+   ],
+   [
+    3.42,
+    275.5,
+    "in"
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    1.0
+   ],
+   [
+    1.82,
+    1.06,
+    "signature"
+   ],
+   [
+    3.42,
+    2.75,
+    "in"
+   ]
+  ],
+  "_why": "a slow settle while the question is asked (camera still for the line, R: hold while read), then a single push to the desk that accelerates into the cut; desk.json eases it out"
+ },
+ "audio": [
+  {
+   "id": "L18",
+   "asset": "../../assets/audio/narration/master.wav",
+   "at": 0.3,
+   "gain_dB": 0,
+   "bus": "voice",
+   "from": 80.7,
+   "to": 88.193,
+   "fadeIn": 0.01,
+   "fadeOut": 0.02
+  },
+  {
+   "id": "music",
+   "asset": "../../assets/audio/music-r3.wav",
+   "at": 0.0,
+   "from": 91.38,
+   "to": 94.8,
+   "gain_dB": -19.5,
+   "bus": "music",
+   "fadeIn": 0.4
+  }
+ ],
+ "duck": [
+  {
+   "bus": "music",
+   "under": "voice",
+   "depth_dB": -9,
+   "attack": 0.05,
+   "release": 0.4,
+   "threshold_dB": -40,
+   "_rule": "A4"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "room",
+   "time": [
+    0,
+    3.42
+   ],
+   "nodes": [
+    {
+     "id": "room",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      3.42
+     ],
+     "asset": "U3-reading-room",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "depth": {
+      "d": 1
+     },
+     "z": 0,
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        1,
+        "enter"
+       ]
+      ]
+     },
+     "_why": "I6: the library reading room at night (fades up from Unit 2's push through the library window)"
+    },
+    {
+     "id": "lamp-glow",
+     "type": "shape",
+     "shape": "ellipse",
+     "space": "world",
+     "time": [
+      0,
+      3.42
+     ],
+     "z": 1,
+     "depth": {
+      "d": 1
+     },
+     "center": [
+      790,
+      270
+     ],
+     "radius": [
+      120,
+      70
+     ],
+     "blend": "add",
+     "fill": {
+      "radial": {
+       "stops": [
+        [
+         0,
+         "#FFB54755"
+        ],
+        [
+         1,
+         "#FFB54700"
+        ]
+       ]
+      }
+     },
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0.8
+       ],
+       [
+        0.9,
+        1.0,
+        "linear"
+       ],
+       [
+        1.3,
+        0.85,
+        "linear"
+       ],
+       [
+        2.2,
+        1.0,
+        "linear"
+       ],
+       [
+        2.6,
+        0.9,
+        "linear"
+       ],
+       [
+        3.42,
+        1.0,
+        "linear"
+       ]
+      ]
+     },
+     "_why": "ambient layer: the lamp pool breathes with a faint flicker (PLAN §1 ambient, Unit 3)"
+    },
+    {
+     "id": "hero",
+     "type": "shape",
+     "shape": "dot",
+     "space": "world",
+     "time": [
+      2.65,
+      3.42
+     ],
+     "z": 6,
+     "depth": {
+      "d": 1
+     },
+     "center": [
+      900,
+      118
+     ],
+     "radius": 2.4,
+     "fill": "heroAmber",
+     "halo": {
+      "radius": 7,
+      "color": "heroAmber"
+     },
+     "streak": {
+      "factor": 0.05,
+      "max": 26
+     },
+     "tracks": {
+      "x": [
+       [
+        2.65,
+        0
+       ],
+       [
+        3.42,
+        -235.0,
+        "signature"
+       ]
+      ],
+      "y": [
+       [
+        2.65,
+        0
+       ],
+       [
+        3.0,
+        50,
+        "signature"
+       ],
+       [
+        3.42,
+        163.091,
+        "signature"
+       ]
+      ],
+      "opacity": [
+       [
+        2.65,
+        0
+       ],
+       [
+        2.8,
+        1
+       ]
+      ]
+     },
+     "_why": "the hero flies in from the arched window at \"trail\"; its streak is the trail and fades with it (no inert dots, P18)"
+    },
+    {
+     "id": "xf-desk",
+     "type": "image",
+     "space": "frame",
+     "time": [
+      3.07,
+      3.42
+     ],
+     "asset": "U3-desk",
+     "at": [
+      -41.2,
+      -23.175
+     ],
+     "size": [
+      1082.4,
+      608.85
+     ],
+     "z": 9,
+     "tracks": {
+      "opacity": [
+       [
+        3.07,
+        0
+       ],
+       [
+        3.42,
+        1,
+        "signature"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "xf-paper",
+     "type": "image",
+     "space": "frame",
+     "time": [
+      3.07,
+      3.42
+     ],
+     "asset": "U3-paper-folded",
+     "at": [
+      188.4,
+      -14.975
+     ],
+     "size": [
+      623.2,
+      623.2
+     ],
+     "z": 10,
+     "tracks": {
+      "opacity": [
+       [
+        3.07,
+        0
+       ],
+       [
+        3.42,
+        1,
+        "signature"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
