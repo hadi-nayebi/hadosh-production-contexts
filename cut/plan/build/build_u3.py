@@ -331,7 +331,7 @@ t_dim = R3(END - 1.35)
 ending = [
  {'id': 'dim', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [t_dim, END], 'z': 46, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
   'tracks': {'opacity': [[t_dim, 0], [R3(t_dim + 0.8), 0.6, 'signature']]}, '_why': 'the lamp dims (3.6 ending)'},
- {'id': 'hero-rise', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [R3(t23e - 0.2), END], 'z': 47, 'center': list(CEIL_DESK), 'radius': 2.4, 'fill': 'heroAmber',
+ {'id': 'hero-rise', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [R3(t23e - 0.2), END], 'z': 47, 'at': list(CEIL_DESK), 'radius': 2.4, 'fill': 'heroAmber',
   'halo': {'radius': 9, 'color': 'heroAmber'}, 'tracks': {'scale': [[R3(t23e - 0.2), 1], [END, 4.0, 'in']], 'opacity': [[R3(t23e - 0.2), 0], [R3(t23e + 0.1), 1]]},
   '_why': 'the hero remains the last light and rises toward the camera'},
  {'id': 'dawn', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(END - 0.75), END], 'z': 48, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',

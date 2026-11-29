@@ -353,22 +353,20 @@ Each beat records:
   - At "agentic" (L24+6.98), a right sketch: an agent figure with a checklist and a wrench, and "agents doing jobs" at T1 34 u.
 - **♪:** recorded chalk-on-slate, kept ≥ 20 dB under the voice while it speaks and only audible in gaps (A3, P5).
 
-**4.2 L25 "We will trace how it matured, from 2017 to today… how to use it, and how to live through it.", 136.67–146.19**
-- **C:** tilt down to the lower board.
-- **M:**
-  - At "trace" (L25+1.04), a hand-drawn timeline line is drawn (5 u).
-  - The years land between "twenty seventeen" (L25+2.87) and "today" (L25+3.92).
-  - At "use" (L25+8.39), "how to use it" is written. At "live" (L25+9.47), "how to live through it" (T1 34 u).
-- **T:** five years at T1 34 u, with descriptions at T2 25 u alternating above and below the line, so nothing overlaps (I3):
-  - 2017 · Transformer
-  - 2018–2020 · GPT-1, 2, 3
-  - 2022 · ChatGPT
-  - 2023–24 · tools and agents
-  - today · agents at work
+**4.2 L25 "We will trace how it matured, from 2017 to today, and build an intuitive understanding of it: how to use it, and how to live through it." (timeline 139.30–148.82)**
 
-**4.3 End, 146.2–149.2**
-- **M:** the eraser sweeps part of the board, leaving ghost smears.
-- **T:** the chalk title "3.2 Quadrillion Tokens" at T3 60 u, with the hero as the decimal point. Hold 1.5 s, then fade.
+Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything on the board is handwritten (L4), and `chalk_text` now keeps the rate it is given, so each line's writing time is its length ÷ rate. The r3 first draft put five years and five descriptions (86 characters) between "twenty seventeen" and "today", 1.05 s apart: that is 80 characters a second, which no hand can write, and none of the middle milestones are spoken (T8). The beat now writes only what the narration says, at 9–12 characters a second (a sped-up but legible hand).
+- **C:** holds. The push in 4.1 already frames the whole board with its rail (zoom 1.69), so the lower board is in shot; a tilt would be an arbitrary move (skill §5). (The first draft's "tilt down" is dropped for this reason.)
+- **M:**
+  - At "trace" (139.75), a hand-drawn timeline line across the lower board, world y 240, x 290–730 (5 u on screen, L4), drawn left to right over 0.6 s, with five short ticks (4 u) dropped along it as it passes: the milestones, unlabeled.
+  - At "twenty seventeen" (141.58), "2017" under the left end (T1 34 u, 12 cps: 0.33 s). At "today" (142.63), "today" under the right end (T1 34 u, 0.42 s).
+  - The hero (the amber chalk touch point) runs the line from 2017 to today between the two words: the film's character carries the history.
+  - The series' three promises, one row under the timeline, T1 34 u, each at its word: "understand it" at "understanding" (144.85, 9 cps: 1.44 s, done 146.3), "use it" at "use" (147.10, 0.67 s), "live through it" at "live" (148.18, 10 cps: 1.5 s, done 149.7).
+- **♪:** chalk phrases under each line, ≥ 20 dB under the voice (A3), the loudest only in gaps (A5, P5).
+
+**4.3 End (after L25, 149.7–154.0)**
+- **M:** the eraser sweeps the upper left of the board (0.6 s), leaving ghost smears where it passed (skill §7), and the chalk title "3.2 Quadrillion Tokens" is written there at T3 60 u (12 cps: 1.8 s), with the hero landing as its decimal point. Hold 1.5 s, then fade 0.3 s.
+- **Timing:** this needs 5.2 s after L25 ends; `plan/gaps.json` "tail" goes from 3.0 to 5.2 s (film end 151.82 → 154.02) when 4.3 is built. The score's last section must cover it (mix item).
 - **♪:** an eraser swipe in the gap. The music resolves.
 
 ---

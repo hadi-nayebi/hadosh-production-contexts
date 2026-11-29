@@ -56,20 +56,51 @@ def chalk_write(id_, s, eff, at, t0, cps, tier, seed):
     for k, n in enumerate(ns): n['brush'] = {**n['brush'], 'seed': seed + k}; n['z'] = 10; n['depth'] = {'d': 1}
     chalk.extend(ns); return e
 X0 = SLATE[0] + 22
-e1 = chalk_write('series', 'In this series', 48, [X0, 100], t_series, 9.0, 'T3', 100)                     # PLAN 4.1: T3 48 u, top left, at "series"
-e2 = chalk_write('predict', 'predict the next word', 34, [X0, 160], t_one, 9.5, 'T1', 300)               # T1 34 u, at "one"
+# board rows (world baselines on the slate, y 53-272): every row clears the next by >= 10 u on screen (I3), and the
+# lowest descender stays on the slate (I11 inset >= 5% of 219 u = 11 u from the frame is not met by the promises row's
+# descenders alone, so that row sits 17 u above the slate edge)
+ROW = {'title': 92, 'boxes': 140, 'example': 168, 'line': 192, 'years': 218, 'promises': 255}
+e1 = chalk_write('series', 'In this series', 48, [X0, ROW['title']], t_series, 9.0, 'T3', 100)                     # PLAN 4.1: T3 48 u, top left, at "series"
+e2 = chalk_write('predict', 'predict the next word', 34, [X0, ROW['boxes']], t_one, 9.5, 'T1', 300)               # T1 34 u, at "one"
 assert e2 <= t_another + 0.05, ('the left box must be written before "another"', e2, t_another)
 # the arrow at "another" (PLAN 4.1: 5 u on screen), drawn left to right then its head
-AX0, AX1, AY = R3(X0 + 196), R3(X0 + 238), 152
+AX0, AX1, AY = R3(X0 + 196), R3(X0 + 238), ROW['boxes'] - 8
 chalk += [{'id': 'arrow', 'type': 'path', 'space': 'world', 'time': [R3(t_another), END], 'points': [[AX0, AY], [R3((AX0 + AX1) / 2), AY - 1.5], [AX1, AY]], 'curve': 'smooth',
            'draw': [[R3(t_another), 0], [R3(t_another + 0.3), 1, 'enter']], 'brush': {**BRUSH(500), 'width': R3(5 / ZB)}, 'strokeRole': 'primary', 'z': 10, 'depth': {'d': 1},
            '_why': 'L4 / PLAN 4.1: 5 u on screen'},
           {'id': 'arrow-head', 'type': 'path', 'space': 'world', 'time': [R3(t_another + 0.32), END], 'points': [[AX1 - 8, AY - 7], [AX1, AY], [AX1 - 8, AY + 7]],
            'draw': [[R3(t_another + 0.32), 0], [R3(t_another + 0.5), 1, 'linear']], 'brush': {**BRUSH(510), 'width': R3(5 / ZB)}, 'strokeRole': 'primary', 'z': 10, 'depth': {'d': 1}}]
-e3 = chalk_write('example', 'the cat sat on the mat', 27, [X0, 195], R3(t_pred2 - 0.1), 12.0, 'T2', 700)   # T2 27 u, while "predicting the next word" is said again
-e4 = chalk_write('agents', 'agents doing jobs', 34, [R3(AX1 + 14), 160], R3(max(t_agentic, e3 + 0.05)), 9.0, 'T1', 900)   # T1 34 u, at "agentic"
+e3 = chalk_write('example', 'the cat sat on the mat', 27, [X0, ROW['example']], R3(t_pred2 - 0.1), 12.0, 'T2', 700)   # T2 27 u, while "predicting the next word" is said again
+e4 = chalk_write('agents', 'agents doing jobs', 34, [R3(AX1 + 14), ROW['boxes']], R3(max(t_agentic, e3 + 0.05)), 9.0, 'T1', 900)   # T1 34 u, at "agentic"
 assert e4 <= t(L25s), ('the right box must be written before L25', e4)
-nodes += chalk
+
+# ---- 4.2: the timeline and the series' three promises (PLAN 4.2, revised to the handwriting budget) ----
+t_trace, t_2017, t_today = t(word('L25', 'trace')), t(word('L25', 'twenty')), t(word('L25', 'today'))
+t_und, t_use, t_live = t(word('L25', 'understanding')), t(word('L25', 'use')), t(word('L25', 'live'))
+LX0, LX1, LY = X0, 730.0, ROW['line']
+line_draw = [[R3(t_trace), 0], [R3(t_trace + 0.6), 1, 'enter']]
+chalk.append({'id': 'timeline', 'type': 'path', 'space': 'world', 'time': [R3(t_trace), END],
+              'points': [[LX0, LY], [R3(LX0 + (LX1 - LX0) * 0.35), LY - 1.2], [R3(LX0 + (LX1 - LX0) * 0.7), LY + 0.8], [LX1, LY]], 'curve': 'smooth',
+              'draw': line_draw, 'brush': {**BRUSH(1100), 'width': R3(5 / ZB)}, 'strokeRole': 'primary', 'z': 10, 'depth': {'d': 1},
+              '_why': 'PLAN 4.2 / P11: a hand-drawn timeline, 5 u on screen (L4), drawn left to right at "trace"'})
+for i in range(5):   # five unlabeled milestone ticks, each dropped as the line passes it
+    f = (i + 0.5) / 5; x = R3(LX0 + (LX1 - LX0) * f); tt = R3(t_trace + 0.6 * f + 0.05)
+    chalk.append({'id': f'tick-{i}', 'type': 'path', 'space': 'world', 'time': [tt, END], 'points': [[x, LY - 6], [x, LY + 6]],
+                  'draw': [[tt, 0], [R3(tt + 0.08), 1, 'linear']], 'brush': {**BRUSH(1200 + i), 'width': R3(4.2 / ZB)}, 'strokeRole': 'secondary', 'z': 10, 'depth': {'d': 1},
+                  '_why': 'milestones, unlabeled: none are spoken (T8, PLAN 4.2); 4.2 u on screen (L4 >= 4)'})
+chalk_write('y2017', '2017', 34, [LX0, ROW['years']], t_2017, 12.0, 'T1', 1300)
+today_x = R3(LX1 - text_width('display', W(34), 'today') * 0.95)
+chalk_write('today', 'today', 34, [today_x, ROW['years']], t_today, 12.0, 'T1', 1400)
+e_und = chalk_write('p-understand', 'understand it', 34, [X0, ROW['promises']], t_und, 9.0, 'T1', 1500)
+assert e_und <= t_use, ('"understand it" must be written before "use"', e_und, t_use)
+e_use = chalk_write('p-use', 'use it', 34, [R3(X0 + 160), ROW['promises']], t_use, 9.0, 'T1', 1700)
+assert e_use <= t_live, (e_use, t_live)
+e_live = chalk_write('p-live', 'live through it', 34, [R3(X0 + 255), ROW['promises']], t_live, 10.0, 'T1', 1800)
+hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [R3(t_2017), R3(t_today + 0.6)], 'z': 12, 'depth': {'d': 1},
+        'at': [LX0, LY], 'radius': R3(4 / ZB), 'fill': 'heroAmber', 'halo': {'radius': R3(10 / ZB), 'color': 'heroAmber'},
+        'tracks': {'x': [[R3(t_2017), 0], [R3(t_today), R3(LX1 - LX0), 'signature']], 'opacity': [[R3(t_2017), 0], [R3(t_2017 + 0.15), 1], [R3(t_today + 0.3), 1], [R3(t_today + 0.6), 0, 'exit']]},
+        '_why': 'PLAN §1 character: the hero runs the line from 2017 to today as the words are said (PLAN 4.2)'}
+nodes += chalk + [hero]
 
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
 audio.append(music_clip(u, -19.5))   # Unit 3's measured gain; Unit 4's own A3/A4 check is the mix item (WORKLOG 17)
@@ -80,4 +111,4 @@ unit = {'id': u.id, 'title': 'Unit 4 · the morning classroom and the board (PLA
         'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
         'scenes': [{'id': 'classroom', 'time': [0, END], 'nodes': nodes}]}
 write(U / 'assets/copy.json', {}); write(U / 'unit.json', unit)
-print(f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (L25 at {t(L25s)})')
+print(f'4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (L25 at {t(L25s)})')
