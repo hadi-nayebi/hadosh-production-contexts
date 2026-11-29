@@ -388,7 +388,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
   - paper unfold, stamp thud, page turn
   - chalk on slate, eraser swipe
 - **No beds:** there are no continuous noise beds (A6). The Unit 3 room tone is gone (P4).
-- **Delivery:** −14 LUFS, true peak ≤ −1 dBTP (A1).
+- **Delivery:** −14 LUFS, true peak ≤ −1 dBTP (A1). Bus ceilings: voice −1.5, agents −3, fx −3 dBFS (recorded chalk's transients clipped the master before the fx ceiling). The master step (`render.mjs master`, used by `mux`) applies the gain to −14 LUFS, then a limiter at 4× oversampling 0.8 dB under −1 dBTP, iterated to within 0.2 LU; one-pass loudnorm missed A1 (−15.3 LUFS on Unit 4). Unit 4 measured after AAC: −14.2 LUFS, −1.3 dBTP.
 - **Measurement:** separation is measured per voice clip against music and effects separately, with `tools/qa.py`.
 
 ---
