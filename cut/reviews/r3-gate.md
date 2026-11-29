@@ -117,3 +117,11 @@ Step 2 (look at the film) and Step 4 (craft) only; Unit 2 skipped (claimed); aud
 | 4h | T2 lines at phone width: "Epoch AI estimate" (28–37 s), "Google alone · by Google's own count" (19–20.5 s) | **answered** (20:05Z): every T2 line passes T2 (≥ 25 u = 48 px at 1080p, the lower-third floor) and T6 by measurement (audit with contrast PASS), and BBC §9.2.2 sets no smaller-phone reduction. Read at 390 px wide (`t2-390px-4h.png`: 19.8 s source line, 112.6 s candidates, 119.0 s block labels): legible without enlarging. "Epoch AI estimate" not on screen at 30.0 s in this build; to read again on the candidate's 390 px pass |
 | 4i | Agent words 2.6–10.3 s each on their own baseline; a line crosses the window jamb. Teacup cut at the right frame edge 99.8–126 s | Teacup **verified** (99.75 s: the top of the white cup at the bottom-right edge, out of focus, reads as a stray bright blob). A falloff grade (−2 stops, the plate's wood measures 4.2 stops under the lit centre there) was tried and rejected: it read as a grey lump. **Fixed** (20:00Z): the cup is removed; every in-frame spot on the lit desk is taken by a prop in some beat, and the pencil carries the near plane (I8). Stills 99.75/106.0/125.75 s; audit 96.3–132 s @ 0.25 s with contrast PASS. Agent words: Unit 1 (items 13/14), to verify |
 
+
+## Final film, 2026-11-29 18:35 ET (commit 1bbd260)
+- preflight --stems: PASSED (no retired units, rejected files, old clips; locks hold; validator 0 errors)
+- audio rules: PASS; -14.1 LUFS, true peak -1.3 dBTP; effects >= 16 dB under narration
+- A10 effects over black: PASS (85 moments)
+- picture: 4633 frames, 154.42 s, 14 chunks joined copy; 1 fps contact sheets read in full
+- feedback: R3E opening locked (sha asserted); L13 "red" retake (preflight); Unit 2 rebuilt to the narration timeline; S7 fx -10 dB; S9 no fx over black
+Verdict: deliver.
