@@ -182,17 +182,26 @@ xs[0] = xs[0][:2]; ys[0] = ys[0][:2]
 eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.05)], 'asset': 'U4-eraser', 'at': [-ERASER_S / 2, -ERASER_S / 2],
           'size': [ERASER_S, ERASER_S], 'z': 14, 'depth': {'d': 1}, 'tracks': {'x': xs, 'y': ys},
           '_why': 'the board\'s own eraser: lifted from the rail on keyed arcs, two passes (a hand wiping a board), put back; 52 u world = 88 u on screen, the plate eraser\'s size (I9 is for meaning-carrying objects; this one acts, the smears carry the idea)'}
-SRCX = 540.0   # the eraser and its base: x 679.7-730.7, y 266.5-282.4 (measured on the plate); the rail top is at y 275.5
-# Two patches, each graded to the spot it covers, measured in linear light on the plate: the clone's slate rows are
-# 1.06 stops brighter than the slate above the eraser, its rail rows 0.42 stops brighter than the rail beside it (the
-# shafts' spill falls off to the right).
-def rail_patch(id_, box, stops):
-    return {'id': id_, 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.02)], 'asset': 'U4-classroom', 'at': box[:2], 'size': box[2:],
-            'crop': [SRCX / 1000, box[1] / 562.5, box[2] / 1000, box[3] / 562.5], 'grade': {'exposure': stops}, 'z': 1, 'depth': {'d': 1},
-            '_why': 'the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail (I1: no fill colour stands in for a surface)'}
-# The compiler's grade is CSS brightness on display (sRGB) values, so a linear ratio r becomes r^(1/2.4) there: slate
-# -1.06 -> -0.44 stops, rail -0.42 -> -0.18 (checked by eye at full size on the rail, hourly run 2026-11-29).
-patches = [rail_patch('rail-patch-slate', [677.0, 265.0, 56.0, 10.5], -0.44), rail_patch('rail-patch-rail', [677.0, 275.5, 56.0, 8.5], -0.18)]
+# While it is lifted, the eraser's spot is covered by the same plate cloned from an empty stretch of the rail (x 535-613,
+# clear of the chalk at 616.7; measured on U4-classroom at 6 px/u). Measured on the plate: the eraser and its base span
+# x 679.2-730.3, y 266.2-283.0, and the rail to its right (x 731.5-745) is 1.58 stops darker than to its left: the
+# eraser's own cast shadow, so the patch covers it too and runs to the frame post (x 748). The plate's light falls off
+# to the right (the slate is 0.29 stops darker right of the eraser than left of it), so each band (slate rows 259-275.5,
+# rail rows 275.5-283.2) is two clones with a feathered seam: the left one graded to the left neighbour, the right one
+# 0.29 stops lower. Grades are log2 of measured sRGB luminance ratios (the compiler's grade is CSS brightness on sRGB).
+# Edges that meet the plate are feathered (image edgeFade on the crop): left 9-11 u, top 6 u; the right edge meets the
+# frame post and the slate/rail seam meets the same rows in the source.
+SRCX, PX0, PX1, PXM = 535.0, 670.0, 748.0, 703.0
+def rail_patch(id_, x0, x1, y0, y1, stops, fade):
+    return {'id': id_, 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.02)], 'asset': 'U4-classroom', 'at': [x0, y0], 'size': [R3(x1 - x0), R3(y1 - y0)],
+            'crop': [R3((SRCX + x0 - PX0) / 1000), R3(y0 / 562.5), R3((x1 - x0) / 1000), R3((y1 - y0) / 562.5)], 'grade': {'exposure': stops}, 'edgeFade': fade,
+            'z': 1, 'depth': {'d': 1},
+            '_why': 'the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail, eraser shadow included (I1: no fill colour stands in for a surface)'}
+SLATE_L, RAIL_L, FALL = -0.30, -0.12, -0.29     # measured: slate src->left neighbour -0.296, rail -0.117; falloff left->right -0.29
+patches = [rail_patch('rail-patch-slate', PX0, PXM + 10, 259.0, 275.5, SLATE_L, {'left': 0.2, 'top': 0.35}),
+           rail_patch('rail-patch-slate-r', PXM, PX1, 259.0, 275.5, R3(SLATE_L + FALL), {'left': 0.25, 'top': 0.35}),
+           rail_patch('rail-patch-rail', PX0, PXM + 10, 275.5, 283.2, RAIL_L, {'left': 0.2}),
+           rail_patch('rail-patch-rail-r', PXM, PX1, 275.5, 283.2, R3(RAIL_L + FALL), {'left': 0.25})]
 smears = [{'id': f'smear-{k}', 'type': 'path', 'space': 'world', 'time': [ta, END], 'points': pts, 'draw': [[ta, 0], [R3(ta + 0.3), 1, 'inout']],
            'brush': {'width': 34, 'color': 'chalk', 'roughness': 0.5, 'grain': 0.85, 'substrokes': 5, 'seed': 2100 + k}, 'tracks': {'opacity': [[ta, 0.09]]},
            'strokeRole': 'texture', 'z': 9, 'depth': {'d': 1}, '_why': 'erased smears stay where the eraser passed (skill §7); texture, not a stroke to read'}

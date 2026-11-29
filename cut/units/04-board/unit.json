@@ -18524,27 +18524,67 @@
      ],
      "asset": "U4-classroom",
      "at": [
-      677.0,
-      265.0
+      670.0,
+      259.0
      ],
      "size": [
-      56.0,
-      10.5
+      43.0,
+      16.5
      ],
      "crop": [
-      0.54,
-      0.4711111111111111,
-      0.056,
-      0.018666666666666668
+      0.535,
+      0.46,
+      0.043,
+      0.029
      ],
      "grade": {
-      "exposure": -0.44
+      "exposure": -0.3
+     },
+     "edgeFade": {
+      "left": 0.2,
+      "top": 0.35
      },
      "z": 1,
      "depth": {
       "d": 1
      },
-     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail (I1: no fill colour stands in for a surface)"
+     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail, eraser shadow included (I1: no fill colour stands in for a surface)"
+    },
+    {
+     "id": "rail-patch-slate-r",
+     "type": "image",
+     "space": "world",
+     "time": [
+      19.99,
+      21.66
+     ],
+     "asset": "U4-classroom",
+     "at": [
+      703.0,
+      259.0
+     ],
+     "size": [
+      45.0,
+      16.5
+     ],
+     "crop": [
+      0.568,
+      0.46,
+      0.045,
+      0.029
+     ],
+     "grade": {
+      "exposure": -0.59
+     },
+     "edgeFade": {
+      "left": 0.25,
+      "top": 0.35
+     },
+     "z": 1,
+     "depth": {
+      "d": 1
+     },
+     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail, eraser shadow included (I1: no fill colour stands in for a surface)"
     },
     {
      "id": "rail-patch-rail",
@@ -18556,27 +18596,65 @@
      ],
      "asset": "U4-classroom",
      "at": [
-      677.0,
+      670.0,
       275.5
      ],
      "size": [
-      56.0,
-      8.5
+      43.0,
+      7.7
      ],
      "crop": [
-      0.54,
-      0.48977777777777776,
-      0.056,
-      0.015111111111111112
+      0.535,
+      0.49,
+      0.043,
+      0.014
      ],
      "grade": {
-      "exposure": -0.18
+      "exposure": -0.12
+     },
+     "edgeFade": {
+      "left": 0.2
      },
      "z": 1,
      "depth": {
       "d": 1
      },
-     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail (I1: no fill colour stands in for a surface)"
+     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail, eraser shadow included (I1: no fill colour stands in for a surface)"
+    },
+    {
+     "id": "rail-patch-rail-r",
+     "type": "image",
+     "space": "world",
+     "time": [
+      19.99,
+      21.66
+     ],
+     "asset": "U4-classroom",
+     "at": [
+      703.0,
+      275.5
+     ],
+     "size": [
+      45.0,
+      7.7
+     ],
+     "crop": [
+      0.568,
+      0.49,
+      0.045,
+      0.014
+     ],
+     "grade": {
+      "exposure": -0.41
+     },
+     "edgeFade": {
+      "left": 0.25
+     },
+     "z": 1,
+     "depth": {
+      "d": 1
+     },
+     "_why": "the empty rail while its eraser is lifted: the same plate cloned from an empty stretch of the rail, eraser shadow included (I1: no fill colour stands in for a surface)"
     },
     {
      "id": "eraser",

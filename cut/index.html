@@ -408,7 +408,7 @@ function drawImageFit(g, n, im, x, y, w, h) {
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore(); }
   // `crop` [sx, sy, sw, sh]: draw only that part of the source, as fractions of its width and height (e.g. a patch of a
   // plate cloned over a nearby spot of the same plate)
-  else if (n.crop) { const [a, b, c, d] = n.crop; g.drawImage(im, a * im.width, b * im.height, c * im.width, d * im.height, x, y, w, h); }
+  else if (n.crop && !im._cropped) { const [a, b, c, d] = n.crop; g.drawImage(im, a * im.width, b * im.height, c * im.width, d * im.height, x, y, w, h); }
   else g.drawImage(im, x, y, w, h); }
 TYPES.image = { draw(g, n, t, ctx) {
   const [x, y] = n.at, [w, h] = n.size;
@@ -429,8 +429,12 @@ TYPES.image = { draw(g, n, t, ctx) {
 // ramps (smoothstep) to 0 at that edge. For plates whose content stops at a hard edge inside the frame (a cloud bank
 // cut off at the plate's bottom): the edge dissolves instead of drawing a line. Computed once per node.
 function fadedImage(n) {
-  if (n._faded) return n._faded; const im = n._u.assets[n.asset]._img, c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
-  const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in';
+  if (n._faded) return n._faded; const src = n._u.assets[n.asset]._img, c = document.createElement('canvas'), x = c.getContext('2d');
+  // with `crop`, the fades apply to the cropped region's edges (a feathered clone patch), and the result is already cropped
+  if (n.crop) { const [a, b, cw, ch] = n.crop; c.width = Math.max(1, Math.round(cw * src.width)); c.height = Math.max(1, Math.round(ch * src.height));
+    x.drawImage(src, a * src.width, b * src.height, cw * src.width, ch * src.height, 0, 0, c.width, c.height); c._cropped = true; }
+  else { c.width = src.width; c.height = src.height; x.drawImage(src, 0, 0); }
+  const im = c; x.globalCompositeOperation = 'destination-in';
   // destination-in keeps only what the source covers, so each edge's mask spans the whole image: transparent at the
   // edge, smoothstep up to opaque at the fade fraction, opaque beyond it.
   const F = n.edgeFade, W_ = im.width, H_ = im.height;
