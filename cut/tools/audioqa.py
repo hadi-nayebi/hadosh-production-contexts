@@ -11,6 +11,9 @@ minus `gateBelowPeak` dB and above `gateFloor`):
   A4 music: reports music's distance from `musicTarget` dB under speech.
   A5 effect onsets: every onset in the fx stem within `effectGap` s of voiced speech must also keep
      `separationMin` dB under that speech.
+  A5 gap effects: in the gaps (farther than `effectGap` s from voiced speech), the fx stem's short-term
+     level (400 ms) stays at least `gapUnder` dB under the loudest short-term level of the nearest
+     voice clip (an effect at speech level competes with the voice even in a gap: Hadi, r3 sound review S1).
   A6 beds: any stretch of `bed.minSeconds` or longer where a non-voice stem's floor (its minimum
      level over a `bed.window` s sliding window) stays above `bed.floor` dBFS: a continuous drone,
      room tone or noise under everything, even with effects on top.
@@ -60,6 +63,22 @@ if 'fx' in lev:
         if fx[k] > -60 and fx[k] - fx[k - 4:k].min() > 10 and near[k]:
             win = slice(max(0, k - 2), min(len(fx), k + 6)); sp = speech[win].max(); sep = sp - fx[win].max()
             if sep < S['separationMin']: fails.append(f"A5 effect onset at {t[k]:.2f} s within {S['effectGap']} s of speech: {sep:.1f} dB under speech")
+# A5 (gap effects, S1): away from speech an effect still stays `gapUnder` dB under the narration's loudest short-term level
+if 'fx' in lev and 'gapUnder' in S:
+    st = lambda L: 10 * np.log10(np.convolve(10 ** (L / 10), np.ones(8) / 8, 'same') + 1e-14)   # 400 ms short-term
+    fxs = st(lev['fx']); refs = []
+    for c in meta['clips']:
+        a, b = c['from'] // HOP, c['to'] // HOP; refs.append(((a + b) / 2, st(lev[c['bus']])[a:b].max(), c['id']))
+    k = 0
+    while k < len(fxs):
+        if near[k] or fxs[k] < -60: k += 1; continue
+        j = k
+        while j < len(fxs) and not near[j]: j += 1
+        m = k + int(np.argmax(fxs[k:j])); ref = min(refs, key=lambda r: abs(r[0] - m))
+        under = ref[1] - fxs[m]
+        notes.append(f"gap {k * 0.05:.2f}–{j * 0.05:.2f} s: loudest effect {under:.1f} dB under {ref[2]}")
+        if under < S['gapUnder']: fails.append(f"A5 gap effect at {m * 0.05:.2f} s: {under:.1f} dB under {ref[2]}'s loudest (minimum {S['gapUnder']})")
+        k = j
 # A6: beds. The stem's floor (minimum over a sliding window) shows a continuous sound even with effects on top.
 B = S['bed']; n = int(B['minSeconds'] / 0.05); win = max(1, int(B['window'] / 0.05))
 for bus, L in lev.items():

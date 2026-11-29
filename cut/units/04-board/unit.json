@@ -103,6 +103,218 @@
    "to": 152.17,
    "gain_dB": -19.5,
    "bus": "music"
+  },
+  {
+   "id": "sfx-chalk-phrase-5@1.45",
+   "asset": "assets/audio/sfx-chalk-phrase-5.wav",
+   "at": 1.45,
+   "gain_dB": 0.475,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"series\" is written",
+   "to": 1.636,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-6@3.27",
+   "asset": "assets/audio/sfx-chalk-phrase-6.wav",
+   "at": 3.27,
+   "gain_dB": -0.22,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"predict\" is written"
+  },
+  {
+   "id": "sfx-chalk-phrase-1@5.56",
+   "asset": "assets/audio/sfx-chalk-phrase-1.wav",
+   "at": 5.56,
+   "gain_dB": 3.522,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"arrow\" is written",
+   "to": 0.58,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-6@6.12",
+   "asset": "assets/audio/sfx-chalk-phrase-6.wav",
+   "at": 6.12,
+   "gain_dB": -0.22,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"example\" is written"
+  },
+  {
+   "id": "sfx-chalk-phrase-6@8.003",
+   "asset": "assets/audio/sfx-chalk-phrase-6.wav",
+   "at": 8.003,
+   "gain_dB": -0.22,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"agents\" is written"
+  },
+  {
+   "id": "sfx-chalk-phrase-2@10.41",
+   "asset": "assets/audio/sfx-chalk-phrase-2.wav",
+   "at": 10.41,
+   "gain_dB": 5.059,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"timeline\" is written",
+   "to": 0.68,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-3@12.24",
+   "asset": "assets/audio/sfx-chalk-phrase-3.wav",
+   "at": 12.24,
+   "gain_dB": 4.687,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"y2017\" is written",
+   "to": 0.413,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-4@13.29",
+   "asset": "assets/audio/sfx-chalk-phrase-4.wav",
+   "at": 13.29,
+   "gain_dB": 4.659,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"today\" is written",
+   "to": 0.497,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-4@15.51",
+   "asset": "assets/audio/sfx-chalk-phrase-4.wav",
+   "at": 15.51,
+   "gain_dB": 4.659,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"p-understand\" is written",
+   "to": 1.524,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-1@17.76",
+   "asset": "assets/audio/sfx-chalk-phrase-1.wav",
+   "at": 17.76,
+   "gain_dB": 4.489,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"p-use\" is written",
+   "to": 0.747,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-5@18.84",
+   "asset": "assets/audio/sfx-chalk-phrase-5.wav",
+   "at": 18.84,
+   "gain_dB": 1.441,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "chalk on slate while \"p-live\" is written",
+   "to": 1.58,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-2@21.09",
+   "asset": "assets/audio/sfx-chalk-phrase-2.wav",
+   "at": 21.09,
+   "gain_dB": 14.092,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A5",
+   "_why": "chalk on slate while \"title-3\" is written",
+   "to": 0.163,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-phrase-6@21.573",
+   "asset": "assets/audio/sfx-chalk-phrase-6.wav",
+   "at": 21.573,
+   "gain_dB": 9.78,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A5",
+   "_why": "chalk on slate while \"title-b\" is written",
+   "to": 1.747,
+   "fadeOut": 0.06
+  },
+  {
+   "id": "sfx-chalk-tap-2@6.06",
+   "asset": "assets/audio/sfx-chalk-tap-2.wav",
+   "at": 6.06,
+   "gain_dB": -1.927,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A3",
+   "_why": "the arrow head lands"
+  },
+  {
+   "id": "sfx-chalk-tap-1@21.523",
+   "asset": "assets/audio/sfx-chalk-tap-1.wav",
+   "at": 21.523,
+   "gain_dB": 5.56,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A5",
+   "_why": "the hero lands as the title's decimal point (4.3)"
+  },
+  {
+   "id": "sfx-eraser@20.39",
+   "asset": "assets/audio/sfx-eraser.wav",
+   "at": 20.39,
+   "gain_dB": 1.621,
+   "bus": "fx",
+   "filter": {
+    "lo": 120
+   },
+   "_rule": "A5",
+   "_why": "the eraser's two passes (4.3), in the gap after L25"
   }
  ],
  "duck": [

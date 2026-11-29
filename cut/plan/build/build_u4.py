@@ -21,6 +21,7 @@ U4_START, END_FILM = R3(L24s - 0.75), R3(json.loads((CUT / 'plan/timeline.json')
 u = Unit('u4-board', U4_START, END_FILM); t = u.t; END = u.duration
 SRC = lambda i: img_src('units/04-board', i)
 ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser']}
+MUSIC_GAIN = -19.5   # measured below with tools/audioqa.py on this unit's mix (A4)
 STROKES = json.loads((U / 'assets/strokes.json').read_text())   # tools/strokes.py on Kalam-Regular (E6)
 
 # ---- the board in the classroom plate (world = the plate at 1000 x 562.5 u), measured on a 5 u grid ----
@@ -51,10 +52,11 @@ nodes = [
 BRUSH = lambda seed: {'width': R3(4.4 / ZB), 'color': 'chalk', 'roughness': 0.35, 'grain': 0.55, 'substrokes': 3, 'seed': seed}   # 4.4 u on screen (L4 >= 4)
 W = lambda eff: R3(eff / ZB)                   # world size for an effective (on-screen) size
 chalk = []
+WRITES = []                                    # (id, start, end) of every handwritten line: the chalk sound follows them
 def chalk_write(id_, s, eff, at, t0, cps, tier, seed):
     ns, e = chalk_text(id_, s, STROKES, W(eff), at, t0, cps=cps, tier=tier, zoom=ZB, time_end=END, brush=BRUSH(seed))
     for k, n in enumerate(ns): n['brush'] = {**n['brush'], 'seed': seed + k}; n['z'] = 10; n['depth'] = {'d': 1}
-    chalk.extend(ns); return e
+    chalk.extend(ns); WRITES.append((id_, R3(t0), e)); return e
 X0 = SLATE[0] + 22
 # board rows (world baselines on the slate, y 53-272): every row clears the next by >= 10 u on screen (I3), and the
 # lowest descender stays on the slate (I11 inset >= 5% of 219 u = 11 u from the frame is not met by the promises row's
@@ -156,7 +158,44 @@ dust = {'id': 'dust', 'type': 'swarm', 'space': 'frame', 'time': [0, END], 'z': 
 nodes.append(dust)
 
 audio = [clip(u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L24', 'L25']]
-audio.append(music_clip(u, -19.5))   # Unit 3's measured gain; Unit 4's own A3/A4 check is the mix item (WORKLOG 17)
+audio.append(music_clip(u, MUSIC_GAIN))
+
+# ---- chalk and eraser sound (PLAN 4.1-4.3 ♪, P5): Codex's recorded chalk-on-slate phrases, taps and eraser ----
+# P5: r2's chalk read as crumpling paper and buried the speech. These files measure as noise (spectral flatness
+# 0.40-0.65, A7) and are placed on the writing they belong to: a phrase starts with a line's first stroke and is
+# trimmed to the line's writing time. Gains come from measured levels (lib.wav_level, lib.clip_level), never by ear:
+#   under speech (any overlap within 0.3 s of a voiced span): 24 dB under that line's loudest short-term level (A3 >= 20; at 22 audioqa measured L24 at 19.8 dB, as its frames compare the effect against quieter words);
+#   in a speech gap: 14 dB under the narration (A5: a gap effect stays >= 10 dB under the narration; margin 4 dB).
+AUD = 'assets/audio'
+NARR = {c: clip_level(c) for c in ['L24', 'L25']}
+SPEECH = [(t(L24s), t(L24e), 'L24'), (t(L25s), t(L25e), 'L25')]
+# The delivered chalk files carry energy no chalk makes: phrases 1-4 hold 48-63% of their power below 100 Hz (rumble),
+# and the taps sit on a DC offset of -0.03 to -0.09 (a thump at onset and release). Every Unit 4 effect is played
+# through a 120 Hz high-pass (clip `filter`), and its gain is set on the filtered level.
+FX_LO = 120
+def fx_gain(name, a, b, under_db=24, gap_db=14):
+    lvl = wav_level(f'units/04-board/{AUD}/{name}.wav', lo=FX_LO)[1]
+    for s0, s1, cid in SPEECH:
+        if a < s1 + 0.3 and b > s0 - 0.3: return R3(NARR[cid] - under_db - lvl), cid
+    return R3(min(NARR.values()) - gap_db - lvl), 'gap'
+PHRASES = sorted((wav_level(f'units/04-board/{AUD}/sfx-chalk-phrase-{k}.wav')[0], f'sfx-chalk-phrase-{k}') for k in range(1, 7))
+FX_LOG = []
+def fx(name, a, dur=None, why=''):
+    full = wav_level(f'units/04-board/{AUD}/{name}.wav')[0]; d = min(full, dur) if dur else full
+    g, where = fx_gain(name, a, a + d)
+    c = {'id': f'{name}@{R3(a)}', 'asset': f'{AUD}/{name}.wav', 'at': R3(a), 'gain_dB': g, 'bus': 'fx', 'filter': {'lo': FX_LO}, '_rule': 'A3' if where != 'gap' else 'A5', '_why': why}
+    if dur and dur < full: c['to'] = R3(d); c['fadeOut'] = 0.06
+    audio.append(c); FX_LOG.append((c['id'], where, g))
+USED = {}
+writes = WRITES + [('arrow', R3(t_another), R3(t_another + 0.5)), ('timeline', R3(t_trace), R3(t_trace + 0.6))]
+for k, (wid, a, b) in enumerate(sorted(writes, key=lambda w: w[1])):
+    d = R3(b - a + 0.08)                       # the last stroke's tail
+    fits = [n for L, n in PHRASES if L >= d] or [PHRASES[-1][1]]
+    pick = min(fits, key=lambda n: (USED.get(n, 0), n)); USED[pick] = USED.get(pick, 0) + 1   # the least-used phrase that covers the line: no audible loop
+    fx(pick, a, d, f'chalk on slate while "{wid}" is written')
+fx('sfx-chalk-tap-2', R3(t_another + 0.5), why='the arrow head lands')
+fx('sfx-chalk-tap-1', t_land, why='the hero lands as the title\'s decimal point (4.3)')
+fx('sfx-eraser', R3(te0 - 0.05), why='the eraser\'s two passes (4.3), in the gap after L25')
 
 unit = {'id': u.id, 'title': 'Unit 4 · the morning classroom and the board (PLAN 4.1-4.3)', 'duration': END, 'copy': 'assets/copy.json',
         'assets': {**ASSETS, 'copy': {'src': 'assets/copy.json', 'kind': 'copy'}},
@@ -164,4 +203,5 @@ unit = {'id': u.id, 'title': 'Unit 4 · the morning classroom and the board (PLA
         'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
         'scenes': [{'id': 'classroom', 'time': [0, END], 'nodes': nodes}]}
 write(U / 'assets/copy.json', {}); write(U / 'unit.json', unit)
+for row in FX_LOG: print('fx', *row)
 print(f'4.3 title done {e_title}, end {END}; 4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (L25 at {t(L25s)})')

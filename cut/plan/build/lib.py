@@ -104,10 +104,11 @@ def img_src(unit_dir, id_):
     assert hits, f'no image file for {id_} in {d}'
     return {'src': f'assets/img/{hits[0].name}', 'kind': 'image'}
 
-def wav_level(path, window=0.4):
+def wav_level(path, window=0.4, lo=None):
     """(duration s, loudest short-term level dBFS): RMS over `window` s after a 100 Hz high-pass, the same
     approximation of short-term loudness tools/audioqa.py uses. Builders set effect gains from measured levels
-    rather than by ear (explainer-audio-mix §1)."""
+    rather than by ear (explainer-audio-mix §1). `lo`: measure the clip as played through a clip `filter`
+    {lo} (tools/mix.py's 24 dB/octave high-pass), so the gain is set on what is heard."""
     import wave, numpy as np
     from pathlib import Path
     p = Path(__file__).resolve().parents[2] / path if not str(path).startswith('/') else Path(path)
@@ -115,6 +116,8 @@ def wav_level(path, window=0.4):
         sr, ch, sw, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes(); raw = w.readframes(n)
     x = np.frombuffer(raw, dtype={2: np.int16, 4: np.int32}[sw]).astype(np.float64) / {2: 32768, 4: 2147483648}[sw]
     if ch > 1: x = x.reshape(-1, ch).mean(1)
+    if lo:
+        X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / sr); x = np.fft.irfft(X / (1 + (lo / np.maximum(f, 1)) ** 4), len(x))
     a = np.exp(-2 * np.pi * 100 / sr); y = np.empty_like(x); prev_x = prev_y = 0.0
     for i, v in enumerate(x): prev_y = a * (prev_y + v - prev_x); prev_x = v; y[i] = prev_y
     L = max(1, int(window * sr)); c = np.concatenate([[0], np.cumsum(y * y)])
@@ -134,6 +137,18 @@ def music_clip(unit, gain_dB, base='../../', **kw):
     c = {'id': 'music', 'asset': base + MUSIC_ASSET, 'at': unit.t(start), 'from': R3(start - MUSIC_SHIFT), 'to': R3(unit.end - MUSIC_SHIFT),
          'gain_dB': gain_dB, 'bus': 'music'}
     c.update(kw); return c
+
+def clip_level(cid):
+    """Loudest short-term level (dBFS, 400 ms) of a narration clip as played: its own file, or its span of the master
+    (the same measure as wav_level, so effect gains set against it compare like with like)."""
+    import wave, tempfile
+    b = BEATS[cid]; path = b['asset'].replace('../../', '')
+    if b.get('from') is None: return wav_level(path)[1]
+    with wave.open(str(CUT / path)) as w:
+        sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth(); w.setpos(int(b['from'] * sr)); raw = w.readframes(int((b['to'] - b['from']) * sr))
+    tmp = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
+    with wave.open(tmp, 'wb') as o: o.setnchannels(ch); o.setsampwidth(sw); o.setframerate(sr); o.writeframes(raw)
+    return wav_level(tmp)[1]
 
 def wav_peak(path):
     """Sample peak of a WAV in dBFS (cut-relative path)."""

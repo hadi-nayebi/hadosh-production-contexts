@@ -32,7 +32,7 @@ def read(path):
 
 def bandpass(x, lo, hi):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
-    X *= 1 / (1 + (lo / np.maximum(f, 1)) ** 4) / (1 + (f / hi) ** 4)
+    X *= (1 / (1 + (lo / np.maximum(f, 1)) ** 4) if lo else 1) * (1 / (1 + (f / hi) ** 4) if hi else 1)   # lo or hi may be omitted (0/None)
     return np.fft.irfft(X, len(x))
 
 
@@ -64,7 +64,7 @@ def main():
             p = (u['_base'] / c['asset']).resolve()
             if p not in cache: cache[p] = read(p)
             x = cache[p]; a = int(c.get('from', 0) * SR); b = int(c['to'] * SR) if 'to' in c else len(x); x = x[a:b].copy()
-            if 'filter' in c: x = bandpass(x, c['filter']['lo'], c['filter']['hi'])
+            if 'filter' in c: x = bandpass(x, c['filter'].get('lo'), c['filter'].get('hi'))
             fi, fo = int(c.get('fadeIn', 0) * SR), int(c.get('fadeOut', 0) * SR)
             if fi: x[:fi] *= np.linspace(0, 1, fi)
             if fo: x[-fo:] *= np.linspace(1, 0, fo)

@@ -1057,7 +1057,8 @@ function startAudio() { stopAudio(); const now = audioCtx.currentTime;
   for (const u of units) { const voiceWins = u.audio.filter(c => c.bus === 'voice').map(c => [u.start + T(u, c.at), u.start + T(u, c.at) + ((c.to ?? c._buf?.duration ?? 0) - (c.from || 0))]);
     for (const c of u.audio) { if (!c._buf) continue; const abs = u.start + T(u, c.at), from = c.from || 0, to = c.to ?? c._buf.duration, len = to - from, skip = Math.max(0, at - abs); if (skip >= len) continue;
       const s = audioCtx.createBufferSource(), gn = audioCtx.createGain(); s.buffer = c._buf; let node = s;
-      if (c.filter) { const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = Math.sqrt(c.filter.lo * c.filter.hi); f.Q.value = Math.sqrt(c.filter.lo * c.filter.hi) / (c.filter.hi - c.filter.lo); node.connect(f); node = f; }
+      if (c.filter) for (const [type, hz] of [['highpass', c.filter.lo], ['highpass', c.filter.lo], ['lowpass', c.filter.hi], ['lowpass', c.filter.hi]]) {   // two Butterworth sections per side: 24 dB/octave, as tools/mix.py's bandpass
+        if (!hz) continue; const f = audioCtx.createBiquadFilter(); f.type = type; f.frequency.value = hz; f.Q.value = Math.SQRT1_2; node.connect(f); node = f; }
       const busG = Math.pow(10, ((video.audioBus[c.bus]?.gain_dB || 0) + c.gain_dB) / 20); gn.gain.setValueAtTime(busG, now);
       const startAt = now + Math.max(0, abs - at);
       if (c.bus === 'music') for (const d of u.duck || []) for (const [a, b] of voiceWins) { const ta = now + (a - at), tb = now + (b - at); if (tb < now) continue; const dk = busG * Math.pow(10, d.depth_dB / 20);
