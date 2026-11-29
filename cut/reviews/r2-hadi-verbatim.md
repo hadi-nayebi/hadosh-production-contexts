@@ -77,3 +77,7 @@ This is the source of truth. `r2-hadi.md` is the working checklist derived from 
 > … I asked you to decrease the audio for the earlier part so that the channel changes, sound effects plus the audios at the beginning, they have to go down in audio at least 50-60% down in volume … → **S2**, A8 (≥ 10 dB under the narrator)
 >
 > … you are not telling me why you are doing this kind of garbage production. → answered in chat: each piece was tuned to pass a level checker one rule at a time; the opening was never designed as one continuous sound, and the effect files were never checked for what they are
+
+## Review of unit1-sound-r3b.m4a (21:54 ET)
+
+> Okay, the Unit 1 sound R3B is better. This is what a radio switching channel looks like. … I would only add just a fraction of a second, a bit more pause before my voice starts … double the pause after the final clearance of the audio channel switch … So seal this or consolidate this so that you don't change this again. → **S5**: pause 0.40 → 0.80 s; locked in `plan/locked/u1-radio.json` (builder and renderer guards). **Approved.**

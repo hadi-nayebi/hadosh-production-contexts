@@ -93,24 +93,55 @@ else: lights.update({'litAsset': 'U2-facade-A-lit'})
 # the facade (d 1.15), so the frame passes out of shot faster than the room grows (I8). The camera follows the optimal
 # zoom-and-pan path (van Wijk & Nuij 2003) so the window stays in view all the way in.
 D_IN = 1.15
-IN_W = W1[2] * 1.9                                       # interior plate width: covers the window with margin at its depth
-IN = [R3(W1[0] + W1[2] / 2 - IN_W / 2), R3(W1[1] + W1[3] / 2 - IN_W * 0.5625 * 0.45), R3(IN_W), R3(IN_W * 0.5625)]
-interior = {'id': 'room-search', 'type': 'image', 'asset': 'U2-window-search', 'space': 'world', 'time': [0, st.duration], 'z': 3.5,
-  'at': IN[:2], 'size': IN[2:], 'depth': {'d': D_IN}, 'through': {'rect': W1, 'd': 1}}
-# laptop screen quad measured on U2-window-search (fractions of the plate): TL .533,.4996  TR .755,.507  BR .741,.7685  BL .513,.744
-SC = [IN[0] + 0.6355 * IN[2], IN[1] + 0.6295 * IN[3]]   # screen centre (world, at the interior's depth)
-SCW, SCH = 0.222 * IN[2], 0.252 * IN[3]
-# final framing: the screen 430 u wide on screen, centred a little above frame centre (camera at the interior's depth)
-Z_IN = 430 / SCW                                          # zoom at the interior's plane
-Z_CAM = 1 + (Z_IN - 1) * D_IN                             # camera zoom that gives Z_IN at depth D_IN (lib.depth_project)
+# Two-stage push (I8). Stage 1 (smooth zoom-and-pan): from the wide street to window W1 filling the frame with a 6%
+# margin, the camera centred on it at the facade's plane: we are at the glass. Stage 2: on into the room, to the laptop
+# screen (SCREEN_W u wide on screen). The interior plate is scaled like a room seen through that window (its width at
+# the end of stage 1 is 1.5 frame widths, centred) and dissolves in over the lit glass during the second half of stage 1.
 REST = (W / 2, H / 2)
-CAM_SCREEN = (R3(REST[0] + (SC[0] - REST[0]) * D_IN), R3(REST[1] + (SC[1] + SCH * 0.08 - REST[1]) * D_IN), R3(Z_CAM))
-TEXT_PX = 34                                              # T1: 34 u effective on screen
+W1c = (W1[0] + W1[2] / 2, W1[1] + W1[3] / 2)
+Z1 = max(W / W1[2], H / W1[3]) * 1.12
+CAM_GLASS = (R3(W1c[0]), R3(W1c[1]), R3(Z1))
+ZI1 = 1 + (Z1 - 1) / D_IN
+IC = (REST[0] + (W1c[0] - REST[0]) / D_IN, REST[1] + (W1c[1] - REST[1]) / D_IN)   # frame centre on the interior plane at the glass
+IN_W = R3(1.5 * W / ZI1)
+SQ = {'tl': (.533, .4996), 'tr': (.755, .507), 'br': (.741, .7685), 'bl': (.513, .744)}   # laptop screen quad on U2-window-search (fractions)
+SCF = (sum(v[0] for v in SQ.values()) / 4, sum(v[1] for v in SQ.values()) / 4)
+SCREEN_W = 460                                             # the screen fills 46% of the frame width at the end (I2: the subject)
+
+def place(k):
+    """Interior placement with the frame centre at the glass on plate fraction lerp(centre, screen, k), and the end camera."""
+    ax, ay = 0.5 + (SCF[0] - 0.5) * k, 0.5 + (SCF[1] - 0.5) * k
+    IN = [R3(IC[0] - ax * IN_W), R3(IC[1] - ay * IN_W * 0.5625), IN_W, R3(IN_W * 0.5625)]
+    SC = [R3(IN[0] + SCF[0] * IN[2]), R3(IN[1] + SCF[1] * IN[3])]; SCW, SCH = 0.222 * IN[2], 0.252 * IN[3]
+    Z_IN = SCREEN_W / SCW
+    CAM = (R3(REST[0] + (SC[0] - REST[0]) * D_IN), R3(REST[1] + (SC[1] + SCH * 0.05 - REST[1]) * D_IN), R3(1 + (Z_IN - 1) * D_IN))
+    return IN, SC, SCW, SCH, Z_IN, CAM
+
+def push_ok(IN, CAM_SCREEN):
+    """Wherever the interior is visible (from 60% of stage 1), the part of window W1 inside the frame is covered by it;
+    in stage 2 the window frame never comes back into shot."""
+    lerp3 = lambda a, b, f: tuple(a[q] + (b[q] - a[q]) * f for q in range(3))
+    for cam_ in [lerp3((500, 266, 1.0), CAM_GLASS, f) for f in (0.6, 0.7, 0.8, 0.9, 1.0)] + [lerp3(CAM_GLASS, CAM_SCREEN, f / 10) for f in range(11)]:
+        (wx, wy), (ww, wh) = depth_project(W1[:2], W1[2:], 1, cam_); (ix, iy), (iw, ih) = depth_project(IN[:2], IN[2:], D_IN, cam_)
+        vx0, vy0, vx1, vy1 = max(wx, 0), max(wy, 0), min(wx + ww, W), min(wy + wh, H)
+        if vx1 > vx0 and vy1 > vy0 and not (ix <= vx0 + 0.5 and iy <= vy0 + 0.5 and ix + iw >= vx1 - 0.5 and iy + ih >= vy1 - 0.5): return False
+        if cam_[2] >= CAM_GLASS[2] - 1e-6 and not (wx <= 0 and wy <= 0 and wx + ww >= W and wy + wh >= H): return False
+    return True
+# solve: the largest k (screen nearest the window centre, so stage 2 is the shortest move) that keeps both conditions
+for k in [x / 20 for x in range(20, -1, -1)]:
+    IN, SC, SCW, SCH, Z_IN, CAM_SCREEN = place(k)
+    if push_ok(IN, CAM_SCREEN): break
+else: raise AssertionError('no interior placement keeps the window covered and its frame out of shot')
+interior = {'id': 'room-search', 'type': 'image', 'asset': 'U2-window-search', 'space': 'world', 'time': [0, st.duration], 'z': 4.5,
+  'at': IN[:2], 'size': IN[2:], 'depth': {'d': D_IN}, 'through': {'rect': W1, 'd': 1}}
+TEXT_PX = 36                                              # T1: 36 u effective on screen (>= 33)
 tz = TEXT_PX / Z_IN                                       # world size at the interior's depth
 
-t_push0, t_push1 = R3(L09s - 0.75), R3(L09s + 0.55)
+t_push0 = R3(L08e + 0.3); t_glass = R3(t_push0 + 1.0); t_push1 = R3(t_glass + 0.8)   # breathe after "work", 1.0 s to the glass, 0.8 s into the room
 t_written = word('L09', 'written')
-screen = {'id': 'screen', 'type': 'group', 'space': 'world', 'time': [s(t_push1 - 0.2), st.duration], 'z': 3.6, 'depth': {'d': D_IN},
+interior['tracks'] = {'opacity': [[s(t_push0), 0], [s(t_push0 + 0.6 * (t_glass - t_push0)), 0], [s(t_glass), 1, 'signature']]}
+interior['_why'] = 'seen only through window W1; the lit glass dissolves into the room behind it in the second half of the approach'
+screen = {'id': 'screen', 'type': 'group', 'space': 'world', 'time': [s(t_push1 - 0.2), st.duration], 'z': 4.6, 'depth': {'d': D_IN},
   'through': {'rect': W1, 'd': 1}, 'origin': SC, 'tracks': {'rotation': [[0, 1.0]], 'skewX': [[0, -8.3]]},
   '_why': 'text laid onto the laptop screen in its own perspective (rotation 1.0, skew -8.3 deg, measured from the quad)',
   'children': [
@@ -134,11 +165,11 @@ screen['children'] += screen_lines('a', ['Turn off the water,', 'then replace', 
 # ---------------- camera ----------------
 CAM_WIDE = (500, 266, 1.0)
 cam = {'zoomSpace': 'log',
-  'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_push1), CAM_SCREEN[0]]],
-  'y': [[0, CAM_WIDE[1]], [s(t_push0), CAM_WIDE[1]], [s(t_push1), CAM_SCREEN[1]]],
-  'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_push1), CAM_SCREEN[2]]],
-  'paths': [{'time': [s(t_push0), s(t_push1)], 'ease': 'signature', '_why': 'smooth zoom-and-pan into the window'}],
-  'focus': [[0, 1], [s(t_push0), 1], [s(t_push1), D_IN, 'signature']],
+  'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_glass), CAM_GLASS[0]], [s(t_push1), CAM_SCREEN[0], 'signature']],
+  'y': [[0, CAM_WIDE[1]], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'signature']],
+  'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_glass), CAM_GLASS[2]], [s(t_push1), CAM_SCREEN[2], 'signature']],
+  'paths': [{'time': [s(t_push0), s(t_glass)], 'ease': 'in', '_why': 'smooth zoom-and-pan to the glass, accelerating (ease in) so it flows into stage 2, which eases out'}],
+  'focus': [[0, 1], [s(t_push0), 1], [s(t_glass), D_IN, 'signature']],
   '_why': 'hold wide while the windows light (calm, Premium); one continuous push into the hero\'s window'}
 
 street_json = {'id': st.id, 'title': 'Unit 2a · the night street (PLAN 2.1-2.3)', 'duration': st.duration, 'copy': 'assets/copy-street.json',
@@ -150,4 +181,4 @@ street_json = {'id': st.id, 'title': 'Unit 2a · the night street (PLAN 2.1-2.3)
   'scenes': [{'id': 'street', 'time': [0, st.duration], 'nodes': plates + [lights, interior, screen, land]}]}
 
 write(U / 'assets/copy-street.json', COPY); write(U / 'street.json', street_json)
-print(f'street {st.duration} s ({st.start}-{st.end}); windows {len(WIN_A)}{" (provisional)" if PROVISIONAL else ""}; screen zoom {Z_IN:.1f}, text world {tz:.2f}')
+print(f'street {st.duration} s ({st.start}-{st.end}); windows {len(WIN_A)}{" (provisional)" if PROVISIONAL else ""}; glass zoom {Z1:.1f}, end zoom {CAM_SCREEN[2]:.1f}, text world {tz:.2f}')

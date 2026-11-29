@@ -124,6 +124,13 @@ for up in units:
     u = json.loads(up.read_text())
     for spec in u.get('audioSynth', []):
         x = KINDS[spec['kind']](spec, up.parent); p = up.parent / spec['out']; p.parent.mkdir(parents=True, exist_ok=True)
+        for lp in (root / 'plan/locked').glob('*.json') if (root / 'plan/locked').exists() else []:
+            L = json.loads(lp.read_text())
+            if L.get('render', {}).get('file') == str((up.parent / spec['out']).relative_to(root)):
+                import hashlib, io
+                buf = io.BytesIO()
+                with wave.open(buf, 'wb') as w: w.setnchannels(1); w.setsampwidth(4); w.setframerate(SR); w.writeframes((x * 2147483647).astype(np.int32).tobytes())
+                assert hashlib.sha256(buf.getvalue()).hexdigest() == L['render']['sha256'], f'{spec["id"]} is locked ({lp.relative_to(root)}): the render no longer matches the approved one'
         pk = np.max(np.abs(x)); assert pk < 1, f"{spec['id']}: clips (peak {20 * np.log10(pk):.1f} dBFS)"
         with wave.open(str(p), 'wb') as w:
             w.setnchannels(1); w.setsampwidth(4); w.setframerate(SR); w.writeframes((x * 2147483647).astype(np.int32).tobytes())

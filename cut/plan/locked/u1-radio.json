@@ -1,0 +1,187 @@
+{
+ "_about": "Unit 1 opening sound, approved by Hadi and locked. Builders assert against this file; hourly runs and later sessions must not change the radio (tuner spec, station timing, the pause before the narrator) unless Hadi explicitly asks. If he does, update this file in the same commit, with his words.",
+ "approved": {
+  "by": "Hadi",
+  "at": "2026-11-28 21:54 ET",
+  "listened_to": "unit1-sound-r3b.m4a",
+  "words": "This is what a radio switching channel looks like. This is much better. ... just make that pause twice as large ... seal this or consolidate this so that you don't change this again.",
+  "change_applied": "pause between the set cutting out and the narrator doubled: 0.40 -> 0.80 s (L01 gap 1.30 -> 1.70 s)"
+ },
+ "gaps": {
+  "A1": 1.4,
+  "A2": 0.85,
+  "A3": 0.85,
+  "A4": 0.85,
+  "L01": 1.7
+ },
+ "l01_after_a4": 1.7,
+ "render": {
+  "file": "units/01-scale/assets/audio/radio-tuner.wav",
+  "sha256": "4487c8b71495e97b9ba2fb843639cc70297d682b837b3faa841d9489cc1d001c"
+ },
+ "measured": {
+  "radio_voices_dB_re_narrator": {
+   "A1": -11.4,
+   "A2": -11.3,
+   "A3": -12.9,
+   "A4": -18.1
+  },
+  "silence_before_narrator_s": 0.8
+ },
+ "spec": {
+  "id": "radio",
+  "kind": "tuner",
+  "out": "assets/audio/radio-tuner.wav",
+  "duration": 11.75,
+  "seed": 1951,
+  "reference": "../../assets/audio/narration/L01.wav",
+  "dial": [
+   [
+    0,
+    0
+   ],
+   [
+    0.45,
+    0
+   ],
+   [
+    1.28,
+    16,
+    "signature"
+   ],
+   [
+    2.91,
+    16
+   ],
+   [
+    3.81,
+    38,
+    "signature"
+   ],
+   [
+    6.09,
+    38
+   ],
+   [
+    6.99,
+    58,
+    "signature"
+   ],
+   [
+    8.0,
+    58
+   ],
+   [
+    8.9,
+    76,
+    "signature"
+   ],
+   [
+    10.21,
+    76
+   ],
+   [
+    11.06,
+    92,
+    "signature"
+   ]
+  ],
+  "stations": [
+   {
+    "asset": "../../assets/audio/agents/A1.wav",
+    "at": 1.11,
+    "id": "A1",
+    "freq": 16
+   },
+   {
+    "asset": "../../assets/audio/agents/A2.wav",
+    "at": 3.71,
+    "from": 0.06,
+    "to": 2.62,
+    "id": "A2",
+    "freq": 38
+   },
+   {
+    "asset": "../../assets/audio/agents/A3.wav",
+    "at": 6.89,
+    "from": 0.06,
+    "to": 1.38,
+    "id": "A3",
+    "freq": 58
+   },
+   {
+    "asset": "../../assets/audio/agents/A4.wav",
+    "at": 8.81,
+    "from": 0.06,
+    "to": 1.7,
+    "id": "A4",
+    "freq": 76
+   }
+  ],
+  "carriers": [
+   6,
+   27,
+   48,
+   67,
+   84,
+   89
+  ],
+  "tuning": {
+   "clear": 1.0,
+   "fade": 5.0
+  },
+  "band": [
+   300,
+   3400
+  ],
+  "muffled": [
+   550,
+   1500
+  ],
+  "speaker": [
+   180,
+   4500
+  ],
+  "static": {
+   "level_dB": -8,
+   "agc_dB": -18,
+   "crackle": 22,
+   "pops": 1.5,
+   "_why": "a faint hiss stays under a station (AGC -18 dB, 26 dB under its voice), so the radio never drops to dead silence between words"
+  },
+  "whistle": {
+   "level_dB": -14,
+   "agc_dB": -30,
+   "hzPerUnit": 480,
+   "span": 4.5,
+   "_why": "whistles only while the dial moves: held down on a station, gone 6 units from a carrier"
+  },
+  "power": {
+   "on": 0.1,
+   "warmup": 0.9,
+   "click_dB": -10,
+   "off": 11.11,
+   "offFade": 0.1
+  },
+  "gain": [
+   [
+    0,
+    -9
+   ],
+   [
+    3.91,
+    -9
+   ],
+   [
+    6.59,
+    -10
+   ],
+   [
+    10.31,
+    -16,
+    "signature"
+   ]
+  ],
+  "_rule": "A2 (effects and the radio under the narrator), P1, P2"
+ }
+}

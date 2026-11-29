@@ -183,11 +183,12 @@ hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 't
 # Levels (A2, P2), measured in the mix (the agents bus adds -3 dB): the radio's voices sit 11 dB under the narrator at A1-A2 (under half as loud), 13 dB at A3 and 18 dB by A4, receding with the
 # pull-back (PLAN 1.4-1.5). Static between stations sits 8 dB under the
 # radio's voices, 18 dB further down under AGC; whistles 14 dB under, and only while the dial moves. The final change sweeps to the end of the dial
-# and the set cuts out (0.1 s) as the camera leaves through the window: 0.40 s of silence, then the narrator, clean.
+# and the set cuts out (0.1 s) as the camera leaves through the window: 0.80 s of silence, then the narrator, clean.
 STATION = lambda cid, f: {**{k: v for k, v in clip(radio_u, cid, 'agents').items() if k in ('asset', 'from', 'to', 'at')}, 'id': cid, 'freq': f}
 CUT_OFF = R3(A4e + FINAL_SWEEP + 0.05)
 RADIO_GAIN = [[0, -9], [radio_u.t(A2s), -9], [radio_u.t(A3s - 0.5), -10], [radio_u.t(A4e), -16, 'signature']]
-radio_synth = {'id': 'radio', 'kind': 'tuner', 'out': 'assets/audio/radio-tuner.wav', 'duration': radio_u.duration, 'seed': 1951,
+RADIO_RENDER = R3(A4e + 1.44)   # the approved render's length (it ends in silence); fixed, so a longer pause before L01 doesn't re-roll the static
+radio_synth = {'id': 'radio', 'kind': 'tuner', 'out': 'assets/audio/radio-tuner.wav', 'duration': RADIO_RENDER, 'seed': 1951,
   'reference': '../../assets/audio/narration/L01.wav', 'dial': dial_track(),
   'stations': [STATION(c, f) for c, f in zip(['A1', 'A2', 'A3', 'A4'], STATIONS)], 'carriers': CARRIERS,
   'tuning': {'clear': 1.0, 'fade': 5.0}, 'band': [300, 3400], 'muffled': [550, 1500], 'speaker': [180, 4500],
@@ -195,6 +196,13 @@ radio_synth = {'id': 'radio', 'kind': 'tuner', 'out': 'assets/audio/radio-tuner.
   'whistle': {'level_dB': -14, 'agc_dB': -30, 'hzPerUnit': 480, 'span': 4.5, '_why': 'whistles only while the dial moves: held down on a station, gone 6 units from a carrier'},
   'power': {'on': 0.10, 'warmup': 0.9, 'click_dB': -10, 'off': CUT_OFF, 'offFade': 0.10},
   'gain': RADIO_GAIN, '_rule': 'A2 (effects and the radio under the narrator), P1, P2'}
+# LOCKED (Hadi, 2026-11-28 21:54 ET: "This is what a radio switching channel looks like ... seal this ... so that you
+# don't change this again"). The tuner spec and its rendered file must match plan/locked/u1-radio.json; changing them
+# needs Hadi's explicit request, after which the lock file is updated in the same commit.
+LOCK = json.loads((CUT / 'plan/locked/u1-radio.json').read_text()) if (CUT / 'plan/locked/u1-radio.json').exists() else None
+if LOCK:
+    assert json.dumps(radio_synth, sort_keys=True) == json.dumps(LOCK['spec'], sort_keys=True), 'Unit 1 radio is locked (plan/locked/u1-radio.json): its spec changed'
+    assert R3(speech('L01')[0] - A4e) == LOCK['l01_after_a4'], 'Unit 1 radio is locked: the pause before the narrator changed'
 radio_audio = [{'id': 'radio', 'asset': 'assets/audio/radio-tuner.wav', 'at': 0, 'gain_dB': 0, 'bus': 'agents',
                 'voiceWindows': [[c, radio_u.t(speech(c)[0]), radio_u.t(speech(c)[1])] for c in ['A1', 'A2', 'A3', 'A4']]}]
 SFX = lambda i, at, g=0: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}

@@ -1,7 +1,7 @@
 {
  "id": "u1-radio",
  "title": "Unit 1a · the radio room (PLAN 1.0-1.6)",
- "duration": 11.75,
+ "duration": 12.15,
  "copy": "assets/copy-radio.json",
  "assets": {
   "U1-room": {
@@ -54,7 +54,7 @@
   "A2": 3.91,
   "A3": 7.09,
   "A4": 9.0,
-  "handoff": 11.75
+  "handoff": 12.15
  },
  "camera": {
   "x": [
@@ -72,7 +72,7 @@
     "signature"
    ],
    [
-    11.75,
+    12.15,
     642,
     "in"
    ]
@@ -92,7 +92,7 @@
     "signature"
    ],
    [
-    11.75,
+    12.15,
     195,
     "in"
    ]
@@ -112,7 +112,7 @@
     "signature"
    ],
    [
-    11.75,
+    12.15,
     3.6,
     "in"
    ]
@@ -127,7 +127,7 @@
     1
    ],
    [
-    11.75,
+    12.15,
     2.5,
     "signature"
    ]
@@ -328,7 +328,7 @@
    "id": "room",
    "time": [
     0,
-    11.75
+    12.15
    ],
    "nodes": [
     {
@@ -337,7 +337,7 @@
      "space": "world",
      "time": [
       0,
-      11.75
+      12.15
      ],
      "asset": "U1-sky-dusk",
      "at": [
@@ -365,7 +365,7 @@
      "space": "world",
      "time": [
       0,
-      11.75
+      12.15
      ],
      "asset": "U1-clouds",
      "at": [
@@ -392,7 +392,7 @@
         0
        ],
        [
-        11.75,
+        12.15,
         -3,
         "linear"
        ]
@@ -411,7 +411,7 @@
      "space": "world",
      "time": [
       0,
-      11.75
+      12.15
      ],
      "asset": "U1-skyline-far",
      "at": [
@@ -435,7 +435,7 @@
      "space": "world",
      "time": [
       0,
-      11.75
+      12.15
      ],
      "asset": "U1-skyline-mid",
      "at": [
@@ -459,7 +459,7 @@
      "space": "world",
      "time": [
       0,
-      11.75
+      12.15
      ],
      "z": 5,
      "depth": {
@@ -1948,7 +1948,7 @@
      "space": "world",
      "time": [
       0,
-      11.75
+      12.15
      ],
      "z": 8,
      "seed": 1207,
@@ -2345,7 +2345,7 @@
        "id": "to-window",
        "time": [
         0,
-        11.75
+        12.15
        ],
        "members": {
         "population": "all"
@@ -2402,7 +2402,7 @@
      "space": "world",
      "time": [
       10.61,
-      11.75
+      12.15
      ],
      "z": 9,
      "depth": {
@@ -2425,7 +2425,7 @@
         0
        ],
        [
-        11.75,
+        12.15,
         46.0,
         "signature"
        ]
@@ -2436,7 +2436,7 @@
         0
        ],
        [
-        11.75,
+        12.15,
         -133.0,
         "signature"
        ]
