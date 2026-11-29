@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // STANDARDS A10 (Hadi S9, 2026-11-29 14:48 ET): no sound effect plays over a black screen. Video-agnostic.
-// Reads the effects stem written by `python3 tools/mix.py out.wav --stems DIR` and, at every --step seconds where the
-// stem is sounding (50 ms RMS above standards.fxBlack.fxFloor dBFS), draws the frame through window.film.frameJPEG(t),
-// scales it to 480 × 270 (R1's review scale) and measures its luma (Rec. 709 weights on sRGB code values). A frame is
-// black when its `percentile` luma is under `blackLuma` (both in video.json standards.fxBlack): nothing in it is lit
-// enough to see, so the effect has no picture. Fails if any such moment exists; prints each run of black-under-effect.
+// Reads the effects stem written by `python3 tools/mix.py out.wav --stems DIR`, finds every 50 ms window where it is
+// sounding (RMS above standards.fxBlack.fxFloor dBFS), and draws EVERY output frame that overlaps a sounding window
+// (integer sample arithmetic: frame f spans samples [f·SR/fps, (f+1)·SR/fps), window k spans [k·HOP, (k+1)·HOP)), at its
+// frame time f/fps, through window.film.frameJPEG(t). Each frame is scaled to 480 × 270 (R1's review scale) and its
+// luma measured (Rec. 709 weights on sRGB code values). A frame is black when its `percentile` luma is under
+// `blackLuma` (both in video.json standards.fxBlack): nothing in it is lit enough to see, so the effect has no picture.
+// Fails if any such frame exists; prints each run of black-under-effect. (Until 2026-11-29 it sampled every --step
+// 0.1 s, which skipped every other 50 ms window: s-codex-043 showed a 50 ms effect over black passing. --step is gone.)
 //
-//   node tools/fx_black.mjs --stems DIR [--video film.json] [--step 0.1] [--from s] [--to s] [--json report.json]
+//   node tools/fx_black.mjs --stems DIR [--video film.json] [--from s] [--to s] [--json report.json]
 // Exit code 1 on any failure.
 import {chromium} from 'playwright';
 import {createServer} from 'node:http';
@@ -28,7 +31,6 @@ const buf = await readFile(path.join(stems, bus + '.wav')); let off = 12, data =
 while (off < buf.length - 8) { const id = buf.toString('ascii', off, off + 4), n = buf.readUInt32LE(off + 4); if (id === 'data') { data = [off + 8, n]; break; } off += 8 + n + (n & 1); }
 const SR = meta.sr, HOP = Math.round(0.05 * SR), N = Math.floor(data[1] / 4 / HOP), lev = new Float64Array(N);
 for (let k = 0; k < N; k++) { let s = 0; for (let i = 0; i < HOP; i++) { const v = buf.readInt32LE(data[0] + 4 * (k * HOP + i)) / 2147483648; s += v * v; } lev[k] = 10 * Math.log10(s / HOP + 1e-14); }
-const sounding = t => { const k = Math.floor(t / 0.05); return k >= 0 && k < N && lev[k] > S.fxFloor; };
 
 const types = {'.html': 'text/html', '.json': 'application/json', '.wav': 'audio/wav', '.otf': 'font/otf', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp'};
 const server = createServer(async (req, res) => {
@@ -43,8 +45,20 @@ page.on('pageerror', e => console.error('page error:', e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render${opt('--video') ? '&video=' + encodeURIComponent(opt('--video')) : ''}`);
 await page.waitForFunction(() => window.film?.ready || window.filmError, null, {timeout: 600000});
 const err = await page.evaluate(() => window.filmError); if (err) { console.error(err); process.exit(1); }
-const duration = await page.evaluate(() => window.film.duration);
-const from = +opt('--from', 0), to = Math.min(+opt('--to', duration), N * 0.05), step = +opt('--step', 0.1);
+const {duration, fps} = await page.evaluate(() => ({duration: window.film.duration, fps: window.film.fps ?? window.film.video?.fps}));
+if (!Number.isInteger(fps) || fps <= 0) { console.error('film has no integer fps'); process.exit(1); }
+if (args.includes('--step')) console.error('note: --step is ignored; every frame overlapping a sounding window is checked');
+const from = +opt('--from', 0), to = Math.min(+opt('--to', duration), N * HOP / SR);
+// every output frame f (time f/fps) that overlaps a sounding 50 ms window k, in integers: f·SR < (k+1)·HOP·fps and (f+1)·SR > k·HOP·fps
+const frames = new Set();
+for (let k = 0; k < N; k++) {
+  if (!(lev[k] > S.fxFloor)) continue;
+  const f0 = Math.floor(k * HOP * fps / SR), f1 = Math.ceil((k + 1) * HOP * fps / SR) - 1;
+  for (let f = f0; f <= f1; f++) if (f * SR < (k + 1) * HOP * fps && (f + 1) * SR > k * HOP * fps) frames.add(f);
+}
+const order = [...frames].filter(f => f / fps >= from - 1e-9 && f / fps < to - 1e-9).sort((a, b) => a - b);
+// loudest sounding window under frame f
+const fxAt = f => { let m = -Infinity; for (let k = Math.floor(f * SR / (HOP * fps)); k * HOP * fps < (f + 1) * SR && k < N; k++) if (k >= 0 && lev[k] > S.fxFloor) m = Math.max(m, lev[k]); return m; };
 
 // luma percentile of the frame at 480 × 270, measured in the page
 const luma = t => page.evaluate(async ([t, q]) => {
@@ -56,17 +70,16 @@ const luma = t => page.evaluate(async ([t, q]) => {
 }, [t, S.percentile]);
 
 const log = [], runs = []; let checked = 0, cur = null;
-for (let t = from; t < to - 1e-9; t += step) {
-  if (!sounding(t)) { if (cur) { runs.push(cur); cur = null; } continue; }
-  const y = await luma(t); checked++; const k = Math.floor(t / 0.05);
-  log.push({t: +t.toFixed(3), fx: +lev[k].toFixed(1), luma: y});
-  if (y < S.blackLuma) { if (cur && t - cur.t1 <= step * 1.5) { cur.t1 = t; cur.fx = Math.max(cur.fx, lev[k]); cur.luma = Math.max(cur.luma, y); } else { if (cur) runs.push(cur); cur = {t0: t, t1: t, fx: lev[k], luma: y}; } }
+for (const f of order) {
+  const t = f / fps, y = await luma(t), fx = fxAt(f); checked++;
+  log.push({frame: f, t: +t.toFixed(4), fx: +fx.toFixed(1), luma: y});
+  if (y < S.blackLuma) { if (cur && f === cur.f1 + 1) { cur.f1 = f; cur.fx = Math.max(cur.fx, fx); cur.luma = Math.max(cur.luma, y); } else { if (cur) runs.push(cur); cur = {f0: f, f1: f, fx, luma: y}; } }
   else if (cur) { runs.push(cur); cur = null; }
 }
 if (cur) runs.push(cur);
 await browser.close(); server.close();
 if (opt('--json')) await writeFile(opt('--json'), JSON.stringify({rule: S._rule, thresholds: S, checked, runs, log}, null, 1));
-console.log(`A10 effects over black: ${checked} sounding moments checked (${from.toFixed(2)}–${to.toFixed(2)} s, step ${step} s; black = ${S.percentile}th-percentile luma < ${S.blackLuma}/255 at 480×270)`);
-for (const r of runs) console.log(`  FAIL ${r.t0.toFixed(2)}–${(r.t1 + step).toFixed(2)} s: effect at ${r.fx.toFixed(1)} dBFS over a black frame (luma ${r.luma}/255)`);
+console.log(`A10 effects over black: ${checked} frames checked, every frame overlapping a sounding 50 ms window (${from.toFixed(2)}–${to.toFixed(2)} s at ${fps} fps; black = ${S.percentile}th-percentile luma < ${S.blackLuma}/255 at 480×270)`);
+for (const r of runs) console.log(`  FAIL frames ${r.f0}–${r.f1} (${(r.f0 / fps).toFixed(3)}–${((r.f1 + 1) / fps).toFixed(3)} s): effect at ${r.fx.toFixed(1)} dBFS over a black frame (luma ${r.luma}/255)`);
 console.log(runs.length ? `FAIL: ${runs.length} stretch(es)` : 'PASS');
 process.exit(runs.length ? 1 : 0);

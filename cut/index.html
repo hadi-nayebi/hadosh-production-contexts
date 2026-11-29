@@ -536,10 +536,11 @@ TYPES.shape = { draw(g, n, t, ctx) {
     n._head = [C[0] + Math.cos(a1) * R, C[1] + Math.sin(a1) * R, d > 0 && d < 1]; }
   else if (S === 'dot') { const at = n.at || [0, 0], m0_ = g.getTransform(), ss = n.screenSize ? Math.hypot(m0_.a, m0_.b) / (g.canvas.width / W) : 1, r = n.radius / ss, hr = (n.halo?.radius || 0) / ss; let sx = 0, sy = 0;   // screenSize: radius and halo are effective frame units whatever the camera and parent scales (STANDARDS I13)
     if (n.streak) { const dt = 1 / 120, m1 = localMatrix(n, t - dt), m0 = localMatrix(n, t); sx = (m0.e - m1.e) / dt; sy = (m0.f - m1.f) / dt; }
-    if (n.halo) drawGlow(g, at[0], at[1], hr, n.halo.color, ctx.opacity * .55);
+    const ga = n.halo?.alpha ?? .55;   // halo.alpha: the glow's peak alpha before the node's opacity (a film's hero look sets it, STANDARDS I13)
+    if (n.halo) drawGlow(g, at[0], at[1], hr, n.halo.color, ctx.opacity * ga);
     if (n.streak) { const L = Math.min(n.streak.max, Math.hypot(sx, sy) * n.streak.factor); if (L > .3) { const k = L / Math.hypot(sx, sy); g.strokeStyle = col(n.fill); g.lineCap = 'round'; g.lineWidth = r * 2; g.globalAlpha = ctx.opacity * .6; g.beginPath(); g.moveTo(at[0], at[1]); g.lineTo(at[0] - sx * k, at[1] - sy * k); g.stroke(); } }
     g.globalAlpha = ctx.opacity; g.fillStyle = col(n.fill); g.beginPath(); g.arc(at[0], at[1], r, 0, Math.PI * 2); g.fill();
-    if (n.role === 'hero') auditHero(g, n.id, r, hr, .55, ctx.opacity, at[0], at[1], n.heroMoment); }
+    if (n.role === 'hero') auditHero(g, n.id, r, hr, ga, ctx.opacity, at[0], at[1], n.heroMoment); }
   else if (S === 'grid') { const [x, y, w, h] = n.rect; g.fillStyle = col(n.fill); g.fillRect(x, y, w, h); g.strokeStyle = rgba(n.line.color, n.line.alpha); g.lineWidth = n.line.width; g.beginPath();
     for (let gx = Math.ceil(x / n.step) * n.step; gx <= x + w; gx += n.step) { g.moveTo(gx, y); g.lineTo(gx, y + h); } for (let gy = Math.ceil(y / n.step) * n.step; gy <= y + h; gy += n.step) { g.moveTo(x, gy); g.lineTo(x + w, gy); } g.stroke(); }
   else throw Error('Unknown shape ' + S);

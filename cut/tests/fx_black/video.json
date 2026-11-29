@@ -1,0 +1,231 @@
+{
+ "title": "A10 checker test (fx_black.mjs)",
+ "_about": "Negative test for tools/fx_black.mjs; not part of the film.",
+ "frame": [
+  1000,
+  562.5
+ ],
+ "fps": 30,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "jpegQuality": 0.93,
+  "motionBlur": {
+   "subframes": 6,
+   "shutter": 0.5
+  },
+  "crf": 16
+ },
+ "background": "black",
+ "palette": {
+  "black": "#000000",
+  "dark0": "#02060D",
+  "dark1": "#071426",
+  "ink": "#EEF4FF",
+  "dim": "#8592AA",
+  "faint": "#4A566C",
+  "cyan": "#5FD4FF",
+  "teal": "#3EE6C1",
+  "blue": "#5B8CFF",
+  "violet": "#A78BFA",
+  "cream": "#F3E6C8",
+  "amber": "#FFB547",
+  "white": "#FFFFFF",
+  "gate": "#BFEFFF",
+  "bp0": "#041019",
+  "bpGrid": "#0D2A3B",
+  "wire": "#2B4F6B",
+  "wireLit": "#5FD4FF",
+  "electron": "#FFB547",
+  "desk": "#3A2618",
+  "sand0": "#D8C3A0",
+  "sand1": "#B89B72",
+  "paper": "#F4EDDF",
+  "inkRed": "#B3262E",
+  "thread": "#C8323A",
+  "dictCloth": "#6E1F24",
+  "board": "#1F2A26",
+  "chalk": "#F2F2EA",
+  "chalkDim": "#9FA8A2"
+ },
+ "ambient": {
+  "camera": {
+   "zoomBreath": 0.006,
+   "breathPeriod": 9.0,
+   "drift": [
+    1.4,
+    0.9
+   ],
+   "driftPeriod": [
+    13.0,
+    17.0
+   ]
+  }
+ },
+ "post": {
+  "vignette": {
+   "amount": 0.35,
+   "radius": 0.8
+  },
+  "grain": {
+   "amount": 0.04,
+   "fps": 24,
+   "tile": 256,
+   "tiles": 8,
+   "seed": 91
+  }
+ },
+ "easings": {
+  "outQuint": [
+   0.22,
+   1,
+   0.36,
+   1
+  ],
+  "outExpo": [
+   0.16,
+   1,
+   0.3,
+   1
+  ],
+  "inOutQuart": [
+   0.76,
+   0,
+   0.24,
+   1
+  ],
+  "signature": [
+   0.4,
+   0,
+   0.2,
+   1
+  ],
+  "enter": [
+   0.05,
+   0.7,
+   0.1,
+   1
+  ],
+  "exit": [
+   0.3,
+   0,
+   1,
+   1
+  ]
+ },
+ "standards": {
+  "_about": "Thresholds from STANDARDS.md, read by tools/audit.mjs. Text sizes and strokes are effective frame units (1000 x 562.5 frame).",
+  "text": {
+   "T1": {
+    "min": 33,
+    "rule": "T1"
+   },
+   "T2": {
+    "min": 25,
+    "rule": "T2"
+   },
+   "T3": {
+    "min": 42,
+    "max": 63,
+    "rule": "T3"
+   }
+  },
+  "defaultTier": "T1",
+  "readableOpacity": 0.5,
+  "titleSafe": [
+   50,
+   28.125,
+   950,
+   534.375
+  ],
+  "stroke": {
+   "floor": 1.05,
+   "primary": 3,
+   "secondary": 2,
+   "defaultRole": "primary"
+  },
+  "lineCoverMax": 0.02,
+  "textOverlapMax": 0.0,
+  "audio": {
+   "_rule": "A1-A6",
+   "separationMin": 20,
+   "musicTarget": 22,
+   "effectGap": 0.3,
+   "gateBelowPeak": 30,
+   "gateFloor": -60,
+   "bed": {
+    "minSeconds": 5,
+    "floor": -60,
+    "window": 1.0,
+    "_note": "a non-voice stem whose 1 s minimum level stays above floor dBFS for minSeconds is a continuous bed (A6) Music is checked by A4 instead, as a designed bed.",
+    "buses": [
+     "fx"
+    ]
+   },
+   "lufs": -14,
+   "lufsTolerance": 1,
+   "truePeakMax": -1
+  },
+  "fxBlack": {
+   "_rule": "A10",
+   "bus": "fx",
+   "fxFloor": -80,
+   "percentile": 99.5,
+   "blackLuma": 24,
+   "_note": "Hadi S9 (14:48 ET): no effect over a black screen. A frame is black when its 99.5th-percentile luma at 480x270 is under 24/255 (fewer than 0.5% of pixels lit: about one hero field). fxFloor -80 dBFS on the pre-master stem: the master adds under 10 dB, so anything quieter stays under -70 dBFS, below a phone speaker's audible floor; measured by tools/fx_black.mjs on the fx stem from mix.py --stems."
+  }
+ },
+ "depth": {
+  "_rule": "I10",
+  "hazeColor": "#0B1B2E",
+  "hazeMax": 0.35,
+  "hazeFar": 6,
+  "contrastMin": 1.0,
+  "blurPerDiopter": 3.0,
+  "blurMax": 3.0,
+  "rest": [
+   500,
+   281.25
+  ]
+ },
+ "fonts": {
+  "display": "../../assets/fonts/InterDisplay-SemiBold.otf",
+  "body": "../../assets/fonts/Inter-Regular.otf",
+  "mono": "../../assets/fonts/DejaVuSansMono-Bold.ttf",
+  "serif": "../../assets/fonts/CrimsonText-Regular.ttf",
+  "serifBold": "../../assets/fonts/CrimsonText-Bold.ttf",
+  "serifItalic": "../../assets/fonts/CrimsonText-Italic.ttf",
+  "type": "../../assets/fonts/AnonymousPro-Regular.ttf",
+  "typeBold": "../../assets/fonts/AnonymousPro-Bold.ttf",
+  "chalk": "../../assets/fonts/Montserrat-VF.ttf"
+ },
+ "audioBus": {
+  "voice": {
+   "gain_dB": 0,
+   "limit_dBTP": -1.5
+  },
+  "agents": {
+   "gain_dB": -3,
+   "limit_dBTP": -3.0
+  },
+  "music": {
+   "gain_dB": 0
+  },
+  "fx": {
+   "gain_dB": 0,
+   "limit_dBTP": -3.0,
+   "_rule": "A1: recorded chalk has a high crest factor; gap effects set from their 400 ms level (A5) peaked at +3 dBFS and clipped the master"
+  },
+  "master": {
+   "target_LUFS": -14,
+   "limit_dBTP": -1.0,
+   "_rule": "A1"
+  }
+ },
+ "units": [
+  {
+   "id": "fx-black-test",
+   "src": "unit.json"
+  }
+ ]
+}

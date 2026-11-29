@@ -19012,7 +19012,8 @@
      "fill": "heroAmber",
      "halo": {
       "radius": 25.0,
-      "color": "heroAmber"
+      "color": "heroAmber",
+      "alpha": 0.58
      },
      "tracks": {
       "x": [
@@ -35314,7 +35315,8 @@
      "fill": "heroAmber",
      "halo": {
       "radius": 25.0,
-      "color": "heroAmber"
+      "color": "heroAmber",
+      "alpha": 0.58
      },
      "streak": {
       "factor": 0.05,

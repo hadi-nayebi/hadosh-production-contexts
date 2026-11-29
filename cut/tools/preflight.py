@@ -67,7 +67,7 @@ if '--stems' in sys.argv:
     if worst > -16: fails.append(f'an effect at {np.argmax(sf) / sr:.2f} s is only {-worst:.1f} dB under the narration (limit 16)')
     # S9 / A10: no effect over a black screen (tools/fx_black.mjs draws the frame wherever the fx stem sounds)
     r = subprocess.run(['node', 'tools/fx_black.mjs', '--stems', str(d.resolve())], cwd=root, capture_output=True, text=True)
-    out = r.stdout.strip().splitlines(); notes.append('fx_black.mjs: ' + (out[-1] if out else (r.stderr.strip().splitlines() or ['no output'])[-1]))
+    out = r.stdout.strip().splitlines(); notes.append('fx_black.mjs: ' + (out[-1] if out else (r.stderr.strip().splitlines() or ['no output'])[-1]) + ''.join(' (' + l.split(': ', 1)[1] + ')' for l in out if l.startswith('A10 ')))
     if r.returncode: fails.append('effects over a black screen (A10): ' + ('; '.join(l.strip() for l in out if 'FAIL ' in l) or r.stderr.strip() or 'fx_black.mjs failed'))
 
 print('\n'.join(notes))

@@ -1,0 +1,67 @@
+{
+ "id": "fx-black-test",
+ "title": "black shot, then a lit shot",
+ "duration": 0.6,
+ "copy": "copy.json",
+ "assets": {},
+ "cues": {},
+ "camera": {
+  "x": [
+   [
+    0,
+    500
+   ]
+  ],
+  "y": [
+   [
+    0,
+    281.25
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "audio": [],
+ "scenes": [
+  {
+   "id": "black",
+   "time": [
+    0,
+    0.3
+   ],
+   "nodes": []
+  },
+  {
+   "id": "lit",
+   "time": [
+    0.3,
+    0.6
+   ],
+   "nodes": [
+    {
+     "id": "grey",
+     "type": "shape",
+     "shape": "rect",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "fill": "#808080",
+     "time": [
+      0.3,
+      0.6
+     ],
+     "role": "texture"
+    }
+   ]
+  }
+ ]
+}

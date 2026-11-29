@@ -281,9 +281,9 @@
    "color": "heroAmber",
    "core": 4.0,
    "glow": 25.0,
-   "glowAlpha": 0.55,
+   "glowAlpha": 0.58,
    "blend": "normal",
-   "_why": "core radius 4 u (I13). Glow radius 25 u drawn at 0.55 alpha with normal blending gives a 33 u amber field (1.32 x the radius). Swarm heroes are drawn the same way (blend, glowAlpha), not additively: additive glow on the dusk sky burned the core to white and doubled the glow at the 12.15 s handoff"
+   "_why": "core radius 4 u (I13). Glow radius 25 u drawn at 0.58 alpha with normal blending gives a 34.0 u amber field at opacity 1 and 33.15 u at the settled-opacity floor 0.95 (audit formula), so every settled draw clears 33 u; 0.55 gave 33.1 u at opacity 1 and failed any settled draw under 0.997 (I13 dip at 143.0 s, 23:08Z run). Hero dots carry it as halo.alpha (lib.hero_dot), swarm heroes as glowAlpha (lib.hero_swarm). Swarm heroes are drawn the same way (blend, glowAlpha), not additively: additive glow on the dusk sky burned the core to white and doubled the glow at the 12.15 s handoff"
   }
  },
  "_about": "Review film for Unit 4 alone; same settings as video.json. Load with ?video=review-u4.json or --video review-u4.json."
