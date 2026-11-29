@@ -51,10 +51,12 @@ def smooth_gate(g, attack, release):
 def main():
     out_path = sys.argv[1]; report = '--report' in sys.argv
     # --video name.json mixes another film file in this folder (for example a review list of some units), as render.mjs does
-    video = json.loads((root / (sys.argv[sys.argv.index('--video') + 1] if '--video' in sys.argv else 'video.json')).read_text())
+    # unit src paths are relative to the film file's own folder, as the compiler resolves them (VBASE)
+    vfile = root / (sys.argv[sys.argv.index('--video') + 1] if '--video' in sys.argv else 'video.json'); vdir = vfile.parent
+    video = json.loads(vfile.read_text())
     units, start = [], 0.0
     for ref in video['units']:
-        u = json.loads((root / ref['src']).read_text()); u['_base'] = (root / ref['src']).parent; u['_start'] = start; start += u['duration']; units.append(u)
+        u = json.loads((vdir / ref['src']).read_text()); u['_base'] = (vdir / ref['src']).resolve().parent; u['_start'] = start; start += u['duration']; units.append(u)
     N = int(start * SR) + SR
     buses = {b: np.zeros(N) for b in video['audioBus'] if b != 'master'}
     cache, voice_windows = {}, []

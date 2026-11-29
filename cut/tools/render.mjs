@@ -73,7 +73,67 @@ else if (mode === 'video') { const out = rest[0], a = +opt('--from', 0), b = Mat
   for (let i = 0; i < n; i++) { const buf = await frame(a + i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t1) / 1000 / (i + 1)).toFixed(2)} s/frame`); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('wrote', out, n, 'frames'); }
+else if (mode === 'chunks' || mode === 'film') await filmChunks();
 else if (mode === 'probe') { // print a JS expression's value at film times: node tools/render.mjs probe "<expr using t>" t1,t2,...
   const [expr, list] = rest; for (const t of list.split(',').map(Number)) console.log(t, JSON.stringify(await page.evaluate(([e, t]) => { window.film.renderAt(t); return eval(e); }, [expr, t]))); }
 else { console.error('unknown mode', mode); process.exitCode = 2; }
 await browser.close(); server.close();
+
+// Full render in per-unit chunks (motion-graphics-explainer §8.4: scenes rendered as separate files with identical
+// settings, joined with the concat demuxer and -c copy, then the audio muxed).
+//   node tools/render.mjs chunks dir [--only id,id]      render each unit's frames to dir/<id>.mp4 (skips current ones)
+//   node tools/render.mjs film out.mp4 [--chunks dir]    render what's stale, join, check seams, mix, master, mux
+// A chunk covers the film's own frame indices i in [ceil(start*fps), ceil(end*fps)), each drawn at t = i/fps, so the
+// joined picture is frame for frame the picture a single pass draws. Each chunk is keyed by a SHA-256 of the
+// compiler, video.json, the unit's JSON and every file they reference (followed through referenced JSON), its frame
+// range and start; a boundary frame whose motion-blur samples reach a neighbouring unit takes that unit's hash too.
+async function filmChunks() {
+  const {createHash} = await import('node:crypto'), {existsSync, statSync} = await import('node:fs');
+  const vfile = path.join(root, opt('--video', 'video.json')), vdir = path.dirname(vfile), video = JSON.parse(await readFile(vfile, 'utf8')), O = video.output, mb = O.motionBlur || {subframes: 1, shutter: 0};
+  const dir = mode === 'chunks' ? rest[0] : opt('--chunks', path.join(path.dirname(path.resolve(rest[0])), 'chunks')); await mkdir(dir, {recursive: true});
+  const ext = /\.(png|jpe?g|webp|svg|json|wav|ttf|otf|woff2?|mp3|m4a)$/i;
+  const refs = async (file, seen) => { if (seen.has(file)) return; seen.add(file); if (!/\.json$/i.test(file)) return;
+    const base = path.dirname(file), walk = async v => { if (typeof v === 'string') { if (!ext.test(v)) return;
+        for (const b of [base, vdir, root]) { const p = path.resolve(b, v); if (p.startsWith(root) && existsSync(p) && statSync(p).isFile()) { await refs(p, seen); break; } } }
+      else if (v && typeof v === 'object') for (const x of Object.values(v)) await walk(x); };
+    await walk(JSON.parse(await readFile(file, 'utf8'))); };
+  const hashOf = async files => { const h = createHash('sha256'); for (const f of [...files].sort()) h.update(path.relative(root, f) + '\0').update(await readFile(f)); return h.digest('hex'); };
+  const gSeen = new Set([path.join(root, 'index.html')]); await refs(vfile, gSeen);
+  const units = await page.evaluate(() => window.film.units), N = Math.round(duration * fps), g = await hashOf(gSeen), half = mb.shutter / 2 / fps;
+  const U = []; for (const [k, [id, start, dur]] of units.entries()) { const seen = new Set(); await refs(path.join(vdir, video.units[k].src), seen);
+    const i0 = k ? Math.ceil(start * fps - 1e-6) : 0; U.push({id, start, dur, i0, own: await hashOf(seen)}); }
+  U.forEach((u, k) => { u.i1 = k + 1 < U.length ? U[k + 1].i0 : N; const h = createHash('sha256').update([g, u.own, u.i0, u.i1, u.start, fps, JSON.stringify(O)].join('|'));
+    if (k > 0 && u.i0 / fps - half < u.start) h.update('prev ' + U[k - 1].own); if (k + 1 < U.length && (u.i1 - 1) / fps + half >= u.start + u.dur) h.update('next ' + U[k + 1].own);
+    u.key = h.digest('hex'); u.file = path.join(dir, u.id + '.mp4'); u.keyFile = path.join(dir, u.id + '.key.json'); });
+  const only = opt('--only') ? opt('--only').split(',') : null, current = async u => { try { return JSON.parse(await readFile(u.keyFile, 'utf8')).key === u.key && existsSync(u.file); } catch { return false; } };
+  for (const u of U) { if (only && !only.includes(u.id)) continue; if (await current(u)) { console.log(`${u.id}: current (${u.key.slice(0, 12)})`); continue; }
+    if (mode === 'film' && opt('--no-render') != null) throw Error(u.id + ' is stale and --no-render was given');
+    const n = u.i1 - u.i0, t1 = Date.now(), ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
+      '-crf', String(O.crf), '-pix_fmt', 'yuv420p', '-video_track_timescale', String(fps * 512), u.file + '.part.mp4'], {stdio: ['pipe', 'inherit', 'inherit']});
+    for (let i = u.i0; i < u.i1; i++) { const buf = await frame(i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+      if ((i - u.i0) % 150 === 0) console.log(`${u.id}: frame ${i - u.i0}/${n}  ${((Date.now() - t1) / 1000 / (i - u.i0 + 1)).toFixed(2)} s/frame`); }
+    ff.stdin.end(); await new Promise((ok, bad) => ff.on('close', c => c ? bad(Error('ffmpeg ' + c)) : ok()));
+    await run('mv', [u.file + '.part.mp4', u.file]); const spf = (Date.now() - t1) / 1000 / n;
+    await writeFile(u.keyFile, JSON.stringify({id: u.id, key: u.key, frames: [u.i0, u.i1], start: u.start, secondsPerFrame: +spf.toFixed(3), at: new Date().toISOString()}, null, 1));
+    console.log(`${u.id}: wrote ${n} frames (${u.i0}-${u.i1 - 1}), ${spf.toFixed(2)} s/frame`); }
+  if (mode !== 'film') return;
+  // Join with the concat demuxer (no re-encode), then check the seams: every chunk holds exactly its frame count, and the
+  // joined stream has N frames whose timestamps step by exactly one frame across every join.
+  const out = path.resolve(rest[0]), stem = out.replace(/\.[^.]+$/, ''), list = stem + '.concat.txt', pic = stem + '.picture.mp4';
+  await writeFile(list, U.map(u => `file '${path.resolve(u.file).replace(/'/g, "'\\''")}'`).join('\n') + '\n');
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', pic]);
+  const probeTs = f => new Promise((ok, bad) => { const p = spawn('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', f]); let s = '';
+    p.stdout.on('data', d => s += d); p.on('close', c => c ? bad(Error('ffprobe ' + c)) : ok(s.trim().split('\n').map(Number).sort((a, b) => a - b))); });
+  const bad = []; for (const u of U) { const n = (await probeTs(u.file)).length; if (n !== u.i1 - u.i0) bad.push(`${u.id} holds ${n} frames, expected ${u.i1 - u.i0}`); }
+  const ts = await probeTs(pic); if (ts.length !== N) bad.push(`joined picture holds ${ts.length} frames, expected ${N}`);
+  for (const u of U.slice(1)) { const a = ts[u.i0 - 1], b = ts[u.i0]; if (!(Math.abs(b - a - 1 / fps) < 0.25 / fps)) bad.push(`seam before ${u.id}: ${a} -> ${b} s`);
+    if (!(Math.abs(b - u.i0 / fps) < 0.5 / fps)) bad.push(`seam before ${u.id}: frame ${u.i0} at ${b} s, expected ${(u.i0 / fps).toFixed(4)}`); }
+  for (let i = 1; i < ts.length; i++) if (Math.abs(ts[i] - ts[i - 1] - 1 / fps) > 0.25 / fps) { bad.push(`timestamp step ${ts[i - 1]} -> ${ts[i]} s at frame ${i}`); break; }
+  console.log(`seams: ${U.length} chunks, ${ts.length}/${N} frames; ` + (bad.length ? 'FAIL\n  ' + bad.join('\n  ') : 'PASS (frame counts and one-frame steps at every join)'));
+  if (bad.length) { process.exitCode = 1; return; }
+  const stems = stem + '.stems', mix = stem + '.mix.wav';
+  await run('python3', [path.join(root, 'tools/mix.py'), mix, '--stems', stems, '--video', path.relative(root, vfile)]);
+  const mastered = stem + '.master.wav'; await master(mix, mastered);
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', pic, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out]);
+  const m = await measure(out); console.log(`wrote ${out}: ${m.I} LUFS, true peak ${m.TP} dBTP after AAC; stems in ${stems} (python3 tools/audioqa.py ${stems} ${out})`);
+}
