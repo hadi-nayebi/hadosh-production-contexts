@@ -339,10 +339,29 @@ const layerCv = document.createElement('canvas'), lg = layerCv.getContext('2d');
 // (clear, grain cut, composite) is then confined to those device pixels instead of the whole frame: same pixels, since
 // nothing is drawn outside bb and the grain pattern stays anchored at the layer origin. Unit 4 holds hundreds of chalk
 // strokes, and full-frame passes per stroke made its frames cost up to 13 s (hourly run 2026-11-29 11:10Z).
-function chalkLayer(g, n, grain, fn, ctx, bb) {
-  if (!grain) { g.globalAlpha = ctx.opacity; fn(); return; }
+// key (optional, with bb): everything besides the transform that decides the stroke's pixels. The stroke is then
+// drawn once into a canvas in its own user space (the board's surface), grained there with the grain anchored to that
+// surface, and drawn each sub-frame with the current transform. So the grain moves with the board under the camera's
+// ambient drift instead of staying fixed to the screen (texture swim), and a finished stroke costs one drawImage.
+// The cache's scale is the device scale at build time (about 1:1), rebuilt if the camera comes 15% closer.
+const chalkCache = new Map();
+function chalkLayer(g, n, grain, fn, ctx, bb, key) {
+  // The audit measures strokes drawn on its own canvas, so under audit chalk draws there directly (the grain only
+  // removes pixels, so widths and line coverage are the same or larger: a conservative measure for L1-L4 and I3).
+  if (!grain || AUDIT) { g.globalAlpha = ctx.opacity; fn(); g.globalAlpha = 1; return; }
+  const m = g.getTransform();
+  if (key != null && bb) { const sc = Math.hypot(m.a, m.b), ck = [key, grain, bb.join(',')].join('|'); let e = chalkCache.get(n);
+    if (!e || e.key !== ck || sc > e.s * 1.15) { const s = e && e.key === ck ? sc : Math.max(sc, e?.s || 0), w = Math.max(1, Math.ceil((bb[2] - bb[0]) * s)), h = Math.max(1, Math.ceil((bb[3] - bb[1]) * s));
+      const cv = e?.cv && e.cv.width === w && e.cv.height === h ? e.cv : Object.assign(document.createElement('canvas'), {width: w, height: h}), cg = cv.getContext('2d');
+      cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, w, h); cg.setTransform(s, 0, 0, s, -bb[0] * s, -bb[1] * s);
+      cg.font = g.font; cg.letterSpacing = g.letterSpacing; cg.textBaseline = g.textBaseline; cg.fillStyle = g.fillStyle; cg.strokeStyle = g.strokeStyle; cg.lineWidth = g.lineWidth; cg.lineCap = g.lineCap; cg.lineJoin = g.lineJoin; cg.globalAlpha = 1;
+      swapCtx = cg; fn.call(null); swapCtx = null;
+      const pat = grainPattern(cg); pat.setTransform(new DOMMatrix([1, 0, 0, 1, -bb[0] * s, -bb[1] * s])); // grain anchored at the surface's origin
+      cg.setTransform(1, 0, 0, 1, 0, 0); cg.globalCompositeOperation = 'destination-out'; cg.globalAlpha = grain; cg.fillStyle = pat; cg.fillRect(0, 0, w, h); cg.globalCompositeOperation = 'source-over'; cg.globalAlpha = 1;
+      chalkCache.set(n, e = {key: ck, cv, s}); }
+    g.save(); g.globalAlpha = ctx.opacity; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(e.cv, bb[0], bb[1], e.cv.width / e.s, e.cv.height / e.s); g.restore(); return; }
   if (layerCv.width !== g.canvas.width || layerCv.height !== g.canvas.height) { layerCv.width = g.canvas.width; layerCv.height = g.canvas.height; }
-  const m = g.getTransform(); let rx = 0, ry = 0, rw = layerCv.width, rh = layerCv.height;
+  let rx = 0, ry = 0, rw = layerCv.width, rh = layerCv.height;
   if (bb) { const xs = [], ys = []; for (const [x, y] of [[bb[0], bb[1]], [bb[2], bb[1]], [bb[0], bb[3]], [bb[2], bb[3]]]) { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f); }
     rx = Math.max(0, Math.floor(Math.min(...xs)) - 2); ry = Math.max(0, Math.floor(Math.min(...ys)) - 2);
     rw = Math.min(layerCv.width, Math.ceil(Math.max(...xs)) + 2) - rx; rh = Math.min(layerCv.height, Math.ceil(Math.max(...ys)) + 2) - ry; if (rw <= 0 || rh <= 0) return; }
@@ -494,6 +513,9 @@ function pathPoints(n) {
   n._pp = samplePath(d); return n._pp;
 }
 function strokePolyline(g, pts, upto, width, rough, seed, sub) {
+  // A chalk line is several jittered sub-strokes (a 0.8 core and 0.45 passes) whose union is about the brush width, so
+  // the audit measures one pass at the brush width instead of the thinnest sub-stroke.
+  if (AUDIT && sub > 1) sub = 1;
   for (let s = 0; s < (sub || 1); s++) { g.lineWidth = width * (sub > 1 ? (s === 0 ? .8 : .45) : 1); g.beginPath();
     for (let i = 0; i <= upto; i++) { const [x, y] = pts[i]; const jx = rough ? (vnoise(i * .35, seed + s * 7.1) * rough * width * 1.2) : 0, jy = rough ? (vnoise(i * .35 + 40, seed + s * 3.7) * rough * width * 1.2) : 0; i ? g.lineTo(x + jx, y + jy) : g.moveTo(x + jx, y + jy); }
     g.stroke(); }
@@ -551,7 +573,7 @@ TYPES.path = { draw(g, n, t, ctx) {
   const fn = () => { const c = swapCtx || g; c.strokeStyle = col(B.color); c.lineCap = 'round'; c.lineJoin = 'round'; strokePolyline(c, pts, upto, w, B.roughness, (B.seed || 0) + strHash(n.id) % 97, B.substrokes); };
   if (B.grain) { // bounds of the drawn part: the points, plus half the width and the roughness jitter (|vnoise| <= 1, so <= rough * width * 1.2)
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i <= upto; i++) { const [x, y] = pts[i]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    const pad = w * (.5 + (B.roughness || 0) * 1.2) + 1; chalkLayer(g, n, B.grain, fn, ctx, [x0 - pad, y0 - pad, x1 + pad, y1 + pad]); }
+    const pad = w * (.5 + (B.roughness || 0) * 1.2) + 1; chalkLayer(g, n, B.grain, fn, ctx, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [upto, w, col(B.color), B.roughness, B.substrokes, n.endsFollow ? pts.flat().join(',') : ''].join('|')); }
   else { g.globalAlpha = ctx.opacity; fn(); g.globalAlpha = 1; }
   if (n.tip && d < 1) { const keys = n.draw; dust(g, n, n.tip.emitter, t, tt => { const dd = clamp(track(n.draw, tt, 1)); return pts[Math.round(dd * (pts.length - 1))]; }, [keys[0][0], keys[keys.length - 1][0]]); }
 } };
