@@ -20,13 +20,15 @@ The voice carries the film. Every other sound is measured against it. Nothing is
 
 **Effects.**
 
-- A transition or emphasis effect goes in a gap of at least 0.3 s between spoken words, and peaks no louder than the speech's short-term loudness.
+- A transition or emphasis effect goes in a gap of at least 0.3 s between spoken words. Its loudest short-term level stays at least 10 dB under the narration's: an effect at speech level competes with the voice even in a gap.
 - Within 0.3 s of speech, an effect counts as background and obeys the 20 dB rule.
 - A sharp effect can mask a single consonant even when the overall levels pass, so check every effect at the word level.
 
 **No continuous noise beds.** Don't put room tone, hiss, static, vinyl crackle or "air" under narration. Room tone exists for editing recorded dialogue. A synthesized narration doesn't need it, and on an explainer it plays as a fault.
 
 **Effects must be identifiable.** Chalk must sound like chalk, a radio tuning like a radio tuning. Synthesized noise rarely passes. Prefer recorded or generated effects, and test with a blind listener ("what is this sound?"). Replace any effect that gets the wrong answer.
+
+**Check what every delivered effect actually is before using it.** Size, length and level say nothing about content. Measure the spectral flatness (0 = a pure tone, 1 = noise) and the dominant pitch over time. A "static", "sweep" or "wind" that measures as a near-pure tone is a tone, and it will be heard as a beep or a horn. Then listen, or send it to the person to listen.
 
 ## 2. Measuring (required before delivery)
 
@@ -51,12 +53,14 @@ Render separate stems: narration, other voices, music, effects. Then:
 
 The values in these recipes are starting points to tune by listening. Record the final values and the reason for them in the plan.
 
-- **Radio channel change.**
-  1. The outgoing voice narrows (its band-pass tightens) and drops in level.
-  2. A tuning sweep plays: filtered noise with a pitched heterodyne whistle gliding across it.
-  3. A clear moment of silence.
-  4. The next voice snaps in.
-  - The final change, into the narrator, is the most obvious one: a longer sweep, a longer silence, then a full-band, clean voice.
+- **A sound source inside the scene (a radio, a TV, a crowd) is one continuous sound.** Build it the way the thing behaves physically. Never build it as voice, gap, effect, gap, voice: separate clips butted together with silences between sound like a random list of noises, however well each one is levelled.
+  - **Radio: a tuner model.** One dial position over time decides what is heard. Use the same keys as the needle on screen.
+    - Each station's voice rises out of the static as the dial reaches it, and sinks back, muffled, as the dial leaves. The last word sinks as the dial starts to move.
+    - Heterodyne whistles glide only while the dial moves: zero-beat on a station, rising in pitch as the dial moves off.
+    - Static (band-limited noise, crackle, slow fading) fills the space between stations, and the set's AGC holds it down on a station.
+    - Add a switch click and a valve warm-up at the start.
+  - **Level.** The whole source sits at least 10 dB under the narrator ("half as loud" is about −10 dB). It recedes with the camera, by about 6 dB per doubling of distance. Measure it in the mix against the narration; don't assume clip gains add up.
+  - **Into the narrator.** The final change, into the narrator, is the most obvious one: the dial sweeps further, the set cuts out, a short silence, then the narrator, full-band and clean.
   - The changes must be audible on a phone speaker.
 - **A source receding from the camera.** Level falls by about 6 dB for each doubling of distance (inverse-square law), and high frequencies roll off as it recedes. Tie both to the camera's zoom.
 - **Silence as an effect.** Before a key line, pull music and effects out completely. Bring them back only after the line has landed.
