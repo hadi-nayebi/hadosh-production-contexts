@@ -78,6 +78,7 @@ if '--status' not in sys.argv:
             p.parent.mkdir(parents=True, exist_ok=True)
             if p.exists() and aid not in man: continue          # a real asset already there
             if p.exists() and man.get(aid, {}).get('sha') != sha(p): continue
+            if any(q != p and sha(q) != man.get(aid, {}).get('sha') for q in p.parent.glob(f'{aid}.*')): continue  # delivered with another extension (an opaque plate as .jpg)
             image_placeholder({**a, 'id': aid}, unit, p); man[aid] = {'path': str(p.relative_to(ROOT)), 'sha': sha(p), 'kind': 'image'}
     for a in REQ['audio']:
         unit = 'U1' if a['id'] in ('sfx-radio-click', 'sfx-radio-static', 'sfx-tuning-sweep', 'sfx-tuning-final', 'sfx-wind-gust') else \
@@ -85,6 +86,7 @@ if '--status' not in sys.argv:
                'U4' if a['id'] in ('sfx-chalk', 'sfx-eraser') else None
         p = ROOT / (UNIT_DIR[unit] + '/assets/audio' if unit else 'assets/audio') / f"{a['id']}.wav"; p.parent.mkdir(parents=True, exist_ok=True)
         if p.exists() and man.get(a['id'], {}).get('sha') != sha(p): continue
+        if man.get(a['id'], {}).get('path', str(p.relative_to(ROOT))) != str(p.relative_to(ROOT)): continue  # delivered as variants or stems (tools/intake.py)
         m = re.search(r'([\d.]+) s', a['request']); silent_wav(p, 1.0 if a['type'] == 'music' else float(m.group(1)) if m else 1.0)  # music: 1 s stand-in, the mix holds its place
         man[a['id']] = {'path': str(p.relative_to(ROOT)), 'sha': sha(p), 'kind': 'audio'}
     MAN.write_text(json.dumps(man, indent=1))

@@ -88,3 +88,51 @@ def chalk_text(id_, text, strokes, size, at, t0, cps=9.0, brush=None, tier='T1',
             nodes.append(n); t += dt + 0.03; k += 1   # a brief lift between strokes
         x += g['adv'] * size; t += 0.02
     return nodes, R3(t)
+
+def img_src(unit_dir, id_):
+    """The image asset entry for an id, at whatever extension it was delivered with (opaque plates may be .jpg;
+    see tools/intake.py). unit_dir is the unit's folder, e.g. 'units/02-work'."""
+    from pathlib import Path
+    d = Path(__file__).resolve().parents[2] / unit_dir / 'assets/img'
+    hits = sorted(d.glob(f'{id_}.*'))
+    assert hits, f'no image file for {id_} in {d}'
+    return {'src': f'assets/img/{hits[0].name}', 'kind': 'image'}
+
+def wav_level(path, window=0.4):
+    """(duration s, loudest short-term level dBFS): RMS over `window` s after a 100 Hz high-pass, the same
+    approximation of short-term loudness tools/audioqa.py uses. Builders set effect gains from measured levels
+    rather than by ear (explainer-audio-mix §1)."""
+    import wave, numpy as np
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[2] / path if not str(path).startswith('/') else Path(path)
+    with wave.open(str(p)) as w:
+        sr, ch, sw, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes(); raw = w.readframes(n)
+    x = np.frombuffer(raw, dtype={2: np.int16, 4: np.int32}[sw]).astype(np.float64) / {2: 32768, 4: 2147483648}[sw]
+    if ch > 1: x = x.reshape(-1, ch).mean(1)
+    a = np.exp(-2 * np.pi * 100 / sr); y = np.empty_like(x); prev_x = prev_y = 0.0
+    for i, v in enumerate(x): prev_y = a * (prev_y + v - prev_x); prev_x = v; y[i] = prev_y
+    L = max(1, int(window * sr)); c = np.concatenate([[0], np.cumsum(y * y)])
+    ms = (c[L:] - c[:-L]) / L if len(y) > L else np.array([np.mean(y * y)])
+    return len(x) / sr, float(10 * np.log10(ms.max() + 1e-12))
+
+# The score (music-r3, Codex) was composed against the timeline where L01's speech started at 9.76 s: its sections
+# (swell into L01, stop at 80.2 s, ...) sit at those film times. Every clip after the cold open moves together, so
+# the score is placed with one offset: music time = film time - MUSIC_SHIFT.
+MUSIC_ASSET, MUSIC_COMPOSED_L01 = 'assets/audio/music-r3.wav', 9.76
+MUSIC_SHIFT = R3(TL['L01']['speechStart'] - MUSIC_COMPOSED_L01)
+
+def music_clip(unit, gain_dB, base='../../', **kw):
+    """The score's span under a unit, aligned to the film (MUSIC_SHIFT). The level comes from audioqa's
+    measurement against the unit's voice clips (A4: 22 dB under speech)."""
+    start = max(unit.start, MUSIC_SHIFT)
+    c = {'id': 'music', 'asset': base + MUSIC_ASSET, 'at': unit.t(start), 'from': R3(start - MUSIC_SHIFT), 'to': R3(unit.end - MUSIC_SHIFT),
+         'gain_dB': gain_dB, 'bus': 'music'}
+    c.update(kw); return c
+
+def wav_peak(path):
+    """Sample peak of a WAV in dBFS (cut-relative path)."""
+    import wave, numpy as np
+    from pathlib import Path
+    with wave.open(str(Path(__file__).resolve().parents[2] / path)) as w:
+        sw = w.getsampwidth(); x = np.frombuffer(w.readframes(w.getnframes()), dtype={2: np.int16, 4: np.int32}[sw]).astype(np.float64) / {2: 32768, 4: 2147483648}[sw]
+    return float(20 * np.log10(np.abs(x).max() + 1e-12))

@@ -16,6 +16,7 @@ from lib import *
 
 U = CUT / 'units/01-scale'
 A1s, A1e = speech('A1'); A2s, A2e = speech('A2'); A3s, A3e = speech('A3'); A4s, A4e = speech('A4'); L01s, L01e = speech('L01')
+MUSIC_GAIN = -15   # measured: at -22 the real score sat 28.0-32.8 dB under L01-L07; +7 dB puts the closest line (L07) at 21 dB (A3 >= 20, A4 22)
 HANDOFF = R3(L01s + 0.14)             # the window fills the frame just after the narrator's first word starts
 radio_u = Unit('u1-radio', 0.0, HANDOFF)
 sky_end = R3(speech('L08')[0] - 0.75)  # Unit 2 opens 0.75 s before L08 (PLAN 2.1)
@@ -60,11 +61,11 @@ RADIO_AT, RADIO_SIZE = [430, 278], [300, 200]          # feet on the sill (sill 
 NEEDLE0 = 0                                             # needle x offset (u) at the left of the dial
 STATIONS = [16, 38, 58, 76]                              # needle offsets for A1..A4; full sweep ends at 92
 def needle_track():
-    k = [[0, NEEDLE0]]
-    for i, (s, e) in enumerate([(A1s, A1e), (A2s, A2e), (A3s, A3e), (A4s, A4e)]):
-        prev_end = [0.30, A1e, A2e, A3e][i]
-        k += [[radio_u.t(prev_end + 0.02), k[-1][1]], [radio_u.t(s - 0.05), STATIONS[i], 'signature']]
-    k += [[radio_u.t(A4e + 0.04), STATIONS[-1]], [radio_u.t(A4e + 0.69), 92, 'signature']]
+    # the needle travels while the tuning sweep sounds (CLEAR = 0.35 s after a voice, for the sweep's 0.35 s) and rests in the silence
+    k = [[0, NEEDLE0], [radio_u.t(0.15), NEEDLE0], [radio_u.t(0.45), STATIONS[0], 'signature']]   # the static as the set warms up
+    for i, e in enumerate([A1e, A2e, A3e]):
+        k += [[radio_u.t(e + 0.35), STATIONS[i]], [radio_u.t(e + 0.70), STATIONS[i + 1], 'signature']]
+    k += [[radio_u.t(A4e + 0.35), STATIONS[-1]], [radio_u.t(A4e + 1.10), 92, 'signature']]
     return k
 radio_set = {'id': 'room-set', 'type': 'group', 'space': 'world', 'time': [0, radio_u.duration], 'z': 5,
   'depth': {'d': 1, '_why': 'focus plane: wall, window and radio share it'}, 'children': [
@@ -149,9 +150,24 @@ AG = lambda cid, hi, g: clip(radio_u, cid, 'agents', gain_dB=g, fadeIn=0.03, fad
 SFX = lambda i, at, g=0: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
 # A3 and A4 recede with the pull-back: -2 dB / 3.6 kHz, then -5 dB / 3.0 kHz (inverse-square law, PLAN 1.4-1.5)
 radio_audio = [AG('A1', 3400, 3), AG('A2', 3400, 3), AG('A3', 3600, 1), AG('A4', 3000, -2)]   # radio sits ~4 dB under the narrator, then recedes 2 and 5 dB
-radio_audio += [SFX('sfx-radio-click', 0.25), SFX('sfx-radio-static', 0.30, -6),
-                SFX('sfx-tuning-sweep', radio_u.t(A1e + 0.02)), SFX('sfx-tuning-sweep', radio_u.t(A2e + 0.02)), SFX('sfx-tuning-sweep', radio_u.t(A3e + 0.02)),
-                SFX('sfx-tuning-final', radio_u.t(A4e + 0.02))]
+# Channel changes (P1; explainer-audio-mix §4): each sweep starts CLEAR = 0.30 s after the outgoing voice and ends
+# >= 0.30 s before the next (STANDARDS A5; the gaps in plan/gaps.json are built for it), so it may peak near speech level:
+# each sweep's loudest short-term level is set 2 dB under its outgoing voice (as played, with that clip's gain), measured
+# from the files (lib.wav_level), so the three sweeps match although Codex's files differ by 10 dB. The final change, into
+# the narrator, is the most obvious: 0.75 s, at the narrator's level minus 4 dB, then 0.45 s of silence.
+CLEAR = 0.35   # 0.30 s (A5) plus one 50 ms analysis frame, so the measured onset clears the rule
+AU = 'units/01-scale/assets/audio/'
+VOICE_PEAK = max(wav_peak(f'assets/audio/agents/{c}.wav') + g for c, g in [('A1', 3), ('A2', 3)])
+def fx_to(name, target_dB):
+    # level: the effect's loudest short-term level lands on target_dB. Peak: a transient (a switch click) never peaks
+    # above the voices' sample peak minus 3 dB, so effects stay under the voice in the hierarchy (A5) and nothing clips.
+    f = AU + name + '.wav'; return R3(min(target_dB - wav_level(f)[1], VOICE_PEAK - 3 - wav_peak(f)))
+VOICE = {c: wav_level(f'assets/audio/agents/{c}.wav')[1] + g for c, g in [('A1', 3), ('A2', 3), ('A3', 1), ('A4', -2)]}
+L01_LEVEL = wav_level('assets/audio/narration/L01.wav')[1]
+SWEEPS = [('sfx-tuning-sweep-1', A1e, 'A1'), ('sfx-tuning-sweep-2', A2e, 'A2'), ('sfx-tuning-sweep-3', A3e, 'A3')]
+radio_audio += [SFX('sfx-radio-click', 0.10, fx_to('sfx-radio-click', VOICE['A1'] - 6)), SFX('sfx-radio-static', 0.15, fx_to('sfx-radio-static', VOICE['A1'] - 6))]
+radio_audio += [SFX(n, radio_u.t(e + CLEAR), fx_to(n, VOICE[c] - 2)) for n, e, c in SWEEPS]
+radio_audio += [SFX('sfx-tuning-final', radio_u.t(A4e + CLEAR), fx_to('sfx-tuning-final', L01_LEVEL - 4))]
 
 radio_json = {'id': radio_u.id, 'title': 'Unit 1a · the radio room (PLAN 1.0-1.6)', 'duration': radio_u.duration, 'copy': 'assets/copy-radio.json',
   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-radio.json', 'kind': 'copy'}},
@@ -275,8 +291,8 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
             'onPass': {'flash': {'gain': 1.8, 'life': 0.18}}}]}
 L01_audio = clip(sky_u, 'L01', 'voice')
 sky_audio = [L01_audio] + [clip(sky_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L02', 'L03', 'L04', 'L05', 'L06', 'L07']] + \
-  [{'id': 'music', 'asset': '../../assets/audio/music-r3.wav', 'at': 0, 'gain_dB': -22, 'bus': 'music', '_todo': 'real track: set level so music is 22 dB under speech (A4), measured by audioqa'},
-   SFX('sfx-wind-gust', s(L07e + 0.15), -3)]
+  [music_clip(sky_u, MUSIC_GAIN, fadeIn=1.2, _why='the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)'),
+   SFX('sfx-wind-gust', s(L07e + CLEAR), fx_to('sfx-wind-gust', L01_LEVEL - 4))]   # in the 2.6 s gap after L07, clear of speech (A5)
 sky_json = {'id': sky_u.id, 'title': 'Unit 1b · the dusk sky over the city (PLAN 1.7-1.14)', 'duration': sky_u.duration, 'copy': 'assets/copy-sky.json',
   'assets': {**ASSETS, 'copy': {'src': 'assets/copy-sky.json', 'kind': 'copy'}},
   'cues': {'L01': s(L01s), 'L02': s(L02s), 'L03': s(L03s), 'L04': s(L04s), 'L05': s(L05s), 'L06': s(L06s), 'L07': s(L07s), 'end': sky_u.duration},

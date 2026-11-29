@@ -34,10 +34,10 @@
  ],
  "gaps": {
   "A1": 0.6,
-  "A2": 0.55,
-  "A3": 0.55,
-  "A4": 0.55,
-  "L01": 1.15,
+  "A2": 1.0,
+  "A3": 1.0,
+  "A4": 1.0,
+  "L01": 1.55,
   "L02": 0.33,
   "L03": 0.44,
   "L04": 0.7,
@@ -93,5 +93,6 @@
   "L23": "3-origin",
   "L24": "4-board",
   "L25": "4-board"
- }
+ },
+ "_why_radio": "A2-A4 1.00 s = 0.35 s clear of the outgoing voice (0.30 s, STANDARDS A5, plus one 50 ms analysis frame so the measured onset clears it) + 0.35 s tuning sweep + 0.30 s silence before the next voice. L01 1.55 s = 0.35 + 0.75 s final sweep + 0.45 s silence before the narrator: the most obvious change (P1; explainer-audio-mix \u00a74)."
 }

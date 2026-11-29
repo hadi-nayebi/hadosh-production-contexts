@@ -187,16 +187,19 @@
   {
    "id": "music",
    "asset": "../../assets/audio/music-r3.wav",
-   "at": 0,
-   "gain_dB": -22,
+   "at": 0.0,
+   "from": 9.9,
+   "to": 44.6,
+   "gain_dB": -15,
    "bus": "music",
-   "_todo": "real track: set level so music is 22 dB under speech (A4), measured by audioqa"
+   "fadeIn": 1.2,
+   "_why": "the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)"
   },
   {
-   "id": "sfx-wind-gust@33.0",
+   "id": "sfx-wind-gust@33.2",
    "asset": "assets/audio/sfx-wind-gust.wav",
-   "at": 33.0,
-   "gain_dB": -3,
+   "at": 33.2,
+   "gain_dB": 7.031,
    "bus": "fx"
   }
  ],
