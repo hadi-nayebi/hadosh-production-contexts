@@ -2749,16 +2749,20 @@
      ],
      "z": 9,
      "depth": {
-      "d": 1
+      "d": 1,
+      "blur": 0,
+      "_why": "the hero is the subject of 1.6: it stays sharp while the focus racks to the skyline it flies into, so it matches the sharp sky hero at the 12.15 s handoff (I13)"
      },
      "at": [
       616.0,
       362.0
      ],
-     "radius": 2.0,
+     "role": "hero",
+     "screenSize": true,
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 5,
+      "radius": 25.0,
       "color": "heroAmber"
      },
      "tracks": {

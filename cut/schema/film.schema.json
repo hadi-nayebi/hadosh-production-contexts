@@ -19,7 +19,8 @@
       "post",
       "qa",
       "standards",
-      "depth"
+      "depth",
+      "character"
     ]
   },
   "unit": {
@@ -249,7 +250,10 @@
         "ticks",
         "tickLength",
         "line",
-        "affects"
+        "affects",
+        "role",
+        "heroMoment",
+        "screenSize"
       ],
       "shapes": [
         "rect",
@@ -259,7 +263,8 @@
         "arc",
         "dot",
         "grid"
-      ]
+      ],
+      "_roles": "role 'hero' marks the recurring character (STANDARDS I13; audit checks core and amber field); heroMoment names a designed moment where it may exceed the scale range"
     },
     "path": {
       "required": [

@@ -42,7 +42,7 @@ The personality is **Premium**, from the LottieFiles archetypes: calm, controlle
 
 ### Character: the hero token
 
-- **Look:** a warm amber ember, `#FFB547`, with a 4 u core and a 10 u glow. It's the only amber point of light in every scene.
+- **Look:** a warm amber ember, `#FFB547`, with a 4 u core radius and a glow whose amber field (≥ 10% opaque) is 33 u across, at effective size in every unit (I13; video.json `character.hero`: glow radius 25 u at 0.55 alpha, normal blending, for the hero dots and the swarm hero alike, so it looks the same on both sides of every handoff; world-space hero dots hold their screen size under camera pushes, `screenSize`). Scale range 1–1.5×; the one declared exception is the Unit 3 ending, where it rises toward the camera and grows 4× into the dawn (`heroMoment`, PLAN 3.6). It's the only amber point of light in every scene. `tools/audit.mjs` measures it on every drawn frame.
 - **Path:**
   - **Unit 1:** it leaves the radio dial at the final channel change, flies with the flock, and lands as the decimal point of "3.2".
   - **Unit 2:** it's the first window to light, then travels the token line overhead.

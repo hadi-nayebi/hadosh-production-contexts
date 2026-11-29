@@ -1524,10 +1524,12 @@
      "hero": {
       "population": "G",
       "index": 0,
-      "size": 3.2,
+      "size": 7.4,
       "coreColor": "heroAmber",
       "haloColor": "heroAmber",
-      "haloRadius": 10,
+      "haloRadius": 25.0,
+      "glowAlpha": 0.55,
+      "blend": "normal",
       "source": {
        "fall": {
         "time": [

@@ -240,6 +240,14 @@
    "lufs": -14,
    "lufsTolerance": 1,
    "truePeakMax": -1
+  },
+  "hero": {
+   "rule": "I13",
+   "coreMin": 4.0,
+   "coreMax": 6.0,
+   "fieldMin": 33.0,
+   "fieldAlpha": 0.1,
+   "_why": "I13: core radius 4 u (8 u across = 3.8 px at R1's 25% scale, 4.9 arcmin on a 390 pt phone at 36.2 cm); scale range 1-1.5x outside a declared heroMoment; amber field (glow >= 10% opaque) >= 33 u across = 20 arcmin on that phone, the field size below which yellow-blue (amber vs white) discrimination fails (small-field tritanopia)"
   }
  },
  "depth": {
@@ -254,6 +262,17 @@
    500,
    281.25
   ]
+ },
+ "character": {
+  "_about": "The recurring character's look (PLAN §1 character, STANDARDS I13). Builders read it; every hero node carries role 'hero' (dot) or is a swarm hero, and tools/audit.mjs checks it.",
+  "hero": {
+   "color": "heroAmber",
+   "core": 4.0,
+   "glow": 25.0,
+   "glowAlpha": 0.55,
+   "blend": "normal",
+   "_why": "core radius 4 u (I13). Glow radius 25 u drawn at 0.55 alpha with normal blending gives a 33 u amber field (1.32 x the radius). Swarm heroes are drawn the same way (blend, glowAlpha), not additively: additive glow on the dusk sky burned the core to white and doubled the glow at the 12.15 s handoff"
+  }
  },
  "_about": "Review composition: Unit 2 street only (not the film). tools/render.mjs --video review-u2.json"
 }

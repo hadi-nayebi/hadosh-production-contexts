@@ -4568,10 +4568,12 @@
       500,
       300
      ],
-     "radius": 2.4,
+     "role": "hero",
+     "screenSize": true,
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 7,
+      "radius": 25.0,
       "color": "heroAmber"
      },
      "streak": {
@@ -5854,12 +5856,14 @@
       500,
       258
      ],
-     "radius": 2.4,
+     "role": "hero",
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 9,
+      "radius": 25.0,
       "color": "heroAmber"
      },
+     "heroMoment": "the last light rises toward the camera and grows 4x into the dawn (PLAN 3.6)",
      "tracks": {
       "scale": [
        [

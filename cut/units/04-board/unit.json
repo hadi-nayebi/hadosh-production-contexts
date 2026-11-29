@@ -19002,10 +19002,12 @@
       290.0,
       192
      ],
-     "radius": 2.364,
+     "role": "hero",
+     "screenSize": true,
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 5.91,
+      "radius": 25.0,
       "color": "heroAmber"
      },
      "tracks": {
@@ -19473,10 +19475,12 @@
       730.0,
       192
      ],
-     "radius": 2.364,
+     "role": "hero",
+     "screenSize": true,
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 5.91,
+      "radius": 25.0,
       "color": "heroAmber"
      },
      "streak": {

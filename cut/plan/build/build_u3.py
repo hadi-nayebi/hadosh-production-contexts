@@ -90,7 +90,7 @@ hero_screen = ((HERO_DESK[0] - DESK_CAM0[0]) * DESK_CAM0[2] + 500, (HERO_DESK[1]
 hero_room_end = (R3(CAM_END[0] + (hero_screen[0] - 500) / CAM_END[2]), R3(CAM_END[1] + (hero_screen[1] - 281.25) / CAM_END[2]))
 hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [r(t_trail - 0.15), room_u.duration], 'z': 11,   # above the push-through dissolve (z 9): the character stays visible across the cut (skill §1.5; gate 3d)
               'depth': {'d': 1},
-             'at': list(WIN), 'radius': 2.4, 'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
+             'at': list(WIN), **hero_dot(screen=True), 'streak': {'factor': 0.05, 'max': 26},
              'tracks': {'x': [[r(t_trail - 0.15), 0], [room_u.duration, hero_room_end[0] - WIN[0], 'signature']],
                         'y': [[r(t_trail - 0.15), 0], [R3(r(t_trail) + 0.2), 50, 'signature'], [room_u.duration, hero_room_end[1] - WIN[1], 'signature']],
                         'opacity': [[r(t_trail - 0.15), 0], [r(t_trail), 1]]},
@@ -348,8 +348,8 @@ for k, (w, (cx, i)) in enumerate(sorted(tiles.items(), key=lambda kv: -abs(kv[1]
                   '_why': f'weight shown as thickness: {width} u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)'})
 
 # ---- hero: lands on the paper, then the blank tile, then rises at the end ----
-hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.2)], 'z': 30, 'depth': {'d': 1}, 'at': list(HERO_DESK), 'radius': 2.4,
-        'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
+hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.2)], 'z': 30, 'depth': {'d': 1}, 'at': list(HERO_DESK),
+        **hero_dot(screen=True), 'streak': {'factor': 0.05, 'max': 26},
         'tracks': {'x': [[0, 0], [0.5, 0, 'out'], [R3(t_paper), 0], [R3(t_paper + 0.6), 300, 'signature'], [R3(t20 - 0.2), 300], [R3(t20 + 0.6), BX - HERO_DESK[0], 'signature']],
                    'y': [[0, 0], [R3(t_paper), 0], [R3(t_paper + 0.6), 90, 'signature'], [R3(t20 - 0.2), 90], [R3(t20 + 0.6), ROW_Y - TILE_H / 2 - 10 - HERO_DESK[1], 'signature']],
                    'opacity': [[0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
@@ -424,8 +424,8 @@ t_dim = R3(END - 1.35)
 ending = [
  {'id': 'dim', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [t_dim, END], 'z': 46, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
   'tracks': {'opacity': [[t_dim, 0], [R3(t_dim + 0.8), 0.6, 'signature']]}, '_why': 'the lamp dims (3.6 ending)'},
- {'id': 'hero-rise', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [R3(t23e - 0.2), END], 'z': 47, 'at': list(CEIL_DESK), 'radius': 2.4, 'fill': 'heroAmber',
-  'halo': {'radius': 9, 'color': 'heroAmber'}, 'tracks': {'scale': [[R3(t23e - 0.2), 1], [END, 4.0, 'in']], 'opacity': [[R3(t23e - 0.2), 0], [R3(t23e + 0.1), 1]]},
+ {'id': 'hero-rise', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [R3(t23e - 0.2), END], 'z': 47, 'at': list(CEIL_DESK), **hero_dot(),
+  'heroMoment': 'the last light rises toward the camera and grows 4x into the dawn (PLAN 3.6)', 'tracks': {'scale': [[R3(t23e - 0.2), 1], [END, 4.0, 'in']], 'opacity': [[R3(t23e - 0.2), 0], [R3(t23e + 0.1), 1]]},
   '_why': 'the hero remains the last light and rises toward the camera'},
  {'id': 'dawn', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(END - 0.75), END], 'z': 48, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',
   'fill': {'radial': {'center': [500, 258], 'stops': [[0, '#FFE2B0'], [1, '#FFB547']]}}, 'tracks': {'opacity': [[R3(END - 0.75), 0], [END, 1, 'in']]},

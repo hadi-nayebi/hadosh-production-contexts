@@ -152,7 +152,7 @@ e_use = chalk_write('p-use', 'use it', 34, [R3(X0 + 160), ROW['promises']], t_us
 assert e_use <= t_live, (e_use, t_live)
 e_live = chalk_write('p-live', 'live through it', 34, [R3(X0 + 255), ROW['promises']], t_live, 10.0, 'T1', 1800)
 hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [R3(t_2017), R3(t_today + 0.6)], 'z': 12, 'depth': {'d': 1},
-        'at': [LX0, LY], 'radius': R3(4 / ZB), 'fill': 'heroAmber', 'halo': {'radius': R3(10 / ZB), 'color': 'heroAmber'},
+        'at': [LX0, LY], **hero_dot(screen=True),
         'tracks': {'x': [[R3(t_2017), 0], [R3(t_today), R3(LX1 - LX0), 'signature']], 'opacity': [[R3(t_2017), 0], [R3(t_2017 + 0.15), 1], [R3(t_today + 0.3), 1], [R3(t_today + 0.6), 0, 'exit']]},
         '_why': 'PLAN §1 character: the hero runs the line from 2017 to today as the words are said (PLAN 4.2)'}
 
@@ -239,7 +239,7 @@ e_3 = chalk_write('title-3', '3', 60, [TX, TY], t3, 12.0, 'T3', 2300)
 DOT = (R3(TX + STROKES['glyphs']['3']['adv'] * TS + 0.115 * TS), R3(TY - 0.066 * TS))
 t_land = R3(e_3 + 0.35)
 hero_end = {'id': 'hero-title', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [R3(e_3 - 0.1), END], 'z': 12, 'depth': {'d': 1},
-            'at': [LX1, LY], 'radius': R3(4 / ZB), 'fill': 'heroAmber', 'halo': {'radius': R3(10 / ZB), 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 20},
+            'at': [LX1, LY], **hero_dot(screen=True), 'streak': {'factor': 0.05, 'max': 20},
             'tracks': {'x': [[R3(e_3 - 0.1), 0], [t_land, R3(DOT[0] - LX1), 'signature']], 'y': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.12), -40, 'signature'], [t_land, R3(DOT[1] - LY), 'signature']],
                        'opacity': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.05), 1]]},
             '_why': 'PLAN §1 / 4.3: the hero leaves "today" on an arc (skill §4) and lands as the decimal point of the title'}

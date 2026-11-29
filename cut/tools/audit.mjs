@@ -11,7 +11,10 @@
 // the figure against the background as seen (with the node's legibility shadow) is checked; the bare figure is
 // reported beside it. --contrast-log file.json writes every measurement (id, t, contrast, bare).
 //
-//   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--contrast] [--json report.json]
+// With a video.json standards "hero" block it also checks I13 on every drawn hero (dot nodes with role "hero", swarm heroes):
+// core radius and amber-field diameter; --hero-log file.json writes every measurement.
+//
+//   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--contrast] [--json report.json] [--hero-log h.json]
 // Exit code 1 if anything fails.
 import {chromium} from 'playwright';
 import {createServer} from 'node:http';
@@ -47,6 +50,7 @@ let samples = 0;
 let dissolveSkips = 0;
 const CONTRAST = args.includes('--contrast'), C = S.contrast, clog = [];
 if (CONTRAST && !C) { console.error('video.json standards has no "contrast" block'); process.exit(1); }
+const HERO = S.hero || null, hlog = []; let heroSamples = 0;
 for (let t = from; t < to; t += step) {
   const a = await page.evaluate(([t, c]) => window.film.audit(t, {contrast: c}), [t, CONTRAST]); samples++;
   const readable = a.texts.filter(x => x.role !== 'texture' && x.opacity >= S.readableOpacity && x.chars > 0);
@@ -65,6 +69,14 @@ for (let t = from; t < to; t += step) {
   for (let i = 0; i < readable.length; i++) for (let j = i + 1; j < readable.length; j++) { const A = readable[i].box, B = readable[j].box;
     const ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
     if (ox > 0 && oy > 0 && readable[i].id !== readable[j].id) add('I3', readable[i].id + '×' + readable[j].id, t, `readable texts overlap (${ox.toFixed(0)}×${oy.toFixed(0)} u)`, null); }
+  // I13: the hero's core radius and its amber field (the disc where its glow is at least `fieldAlpha` opaque), effective units.
+  // The glow profile is the compiler's glow sprite: alpha 1 at the centre, 0.35 at 0.35 r, 0 at r (linear between).
+  if (HERO) for (const h of a.heroes || []) { if (h.opacity < S.readableOpacity) continue; heroSamples++;
+    const fa = HERO.fieldAlpha / h.glowAlpha, x = fa >= 1 ? 0 : fa >= .35 ? .35 * (1 - fa) / .65 : .35 + .65 * (1 - fa / .35), field = 2 * Math.max(h.core, x * h.glow);
+    hlog.push({id: h.id, t: +t.toFixed(2), core: +h.core.toFixed(2), field: +field.toFixed(1), at: h.at.map(v => +v.toFixed(1)), moment: h.moment});
+    if (h.core < HERO.coreMin - .01) add(HERO.rule, h.id, t, `hero core radius ${h.core.toFixed(2)} u, minimum ${HERO.coreMin} u`, h.core);
+    if (!h.moment && h.core > HERO.coreMax + .01) add(HERO.rule, h.id, t, `hero core radius ${h.core.toFixed(2)} u, maximum ${HERO.coreMax} u (outside a declared heroMoment)`, -h.core);
+    if (field < HERO.fieldMin - .05) add(HERO.rule, h.id, t, `hero amber field ${field.toFixed(1)} u across, minimum ${HERO.fieldMin} u`, field); }
   for (const s of a.strokes) { const role = s.role || S.stroke.defaultRole, min = Math.max(S.stroke.floor, S.stroke[role] ?? 0);
     if (s.w < min - 1e-6) add(s.w < S.stroke.floor ? 'L1' : role === 'primary' ? 'L2' : 'L3', s.id, t, `${role} stroke at ${s.w.toFixed(2)} u, minimum ${min} u`, s.w); }
 }
@@ -74,6 +86,8 @@ for (const f of list) console.log(`${f.rule.padEnd(3)} ${f.t0.toFixed(1).padStar
 const byRule = {}; for (const f of list) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
 if (dissolveSkips) console.log(`I3 not applied ${dissolveSkips}× to text already dissolving into its own particles (STANDARDS I3)`);
 console.log(`\n${samples} samples, ${from.toFixed(1)}–${to.toFixed(1)} s every ${step} s. ` + (list.length ? 'FAIL: ' + Object.entries(byRule).map(([r, n]) => `${r} ×${n}`).join(', ') : 'PASS'));
+if (HERO) console.log(`I13 hero checked in ${heroSamples} draws` + (hlog.length ? `: core ${Math.min(...hlog.map(h => h.core)).toFixed(2)}–${Math.max(...hlog.map(h => h.core)).toFixed(2)} u, field ${Math.min(...hlog.map(h => h.field)).toFixed(1)}–${Math.max(...hlog.map(h => h.field)).toFixed(1)} u` : ''));
+if (opt('--hero-log')) await writeFile(opt('--hero-log'), JSON.stringify(hlog));
 if (opt('--contrast-log')) await writeFile(opt('--contrast-log'), JSON.stringify(clog));
 if (opt('--json')) await writeFile(opt('--json'), JSON.stringify({samples, from, to, step, failures: list}, null, 1));
 process.exit(list.length ? 1 : 0);

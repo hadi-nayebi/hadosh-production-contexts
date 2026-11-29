@@ -180,7 +180,7 @@ room_birds = {'id': 'room-birds', 'type': 'swarm', 'space': 'world', 'time': [0,
 # ---------------- hero ember leaves the dial at the final change (1.6) ----------------
 HERO_W0 = [RADIO_AT[0] + 0.62 * RADIO_SIZE[0], RADIO_AT[1] + 0.42 * RADIO_SIZE[1]]
 hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [radio_u.t(A4e + 0.3), radio_u.duration], 'z': 9,
-  'depth': {'d': 1}, 'at': HERO_W0, 'radius': 2.0, 'fill': 'heroAmber', 'halo': {'radius': 5, 'color': 'heroAmber'},
+  'depth': {'d': 1, 'blur': 0, '_why': 'the hero is the subject of 1.6: it stays sharp while the focus racks to the skyline it flies into, so it matches the sharp sky hero at the 12.15 s handoff (I13)'}, 'at': HERO_W0, **hero_dot(screen=True),
   'tracks': {'x': [[radio_u.t(A4e + 0.3), 0], [radio_u.duration, WIN[0] - HERO_W0[0] + 20, 'signature']],
              'y': [[radio_u.t(A4e + 0.3), 0], [radio_u.duration, WIN[1] - HERO_W0[1] - 60, 'signature']],
              'opacity': [[radio_u.t(A4e + 0.3), 0], [radio_u.t(A4e + 0.5), 1]]},
@@ -307,7 +307,7 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
    {'id': 'H', 'count': NH, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite',
     'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 1.0}, '_why': 'people\'s writing: the same birds, lit warm by the sunset so the two flocks stay distinct (1.10). I12: heroAmber at 0.55 landed on the sky\'s own luminance (measured 1.2-1.5:1, gate run 1 "faint"); a light sunlit amber clears 3:1 and stays apart from the dark flock',
     'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
- 'hero': {'population': 'G', 'index': 0, 'size': 3.2, 'coreColor': 'heroAmber', 'haloColor': 'heroAmber', 'haloRadius': 10,
+ 'hero': {'population': 'G', 'index': 0, **hero_swarm(),
           'source': {'fall': {'time': [0, 0.7], 'from': HAND_HERO, 'to': [560, 300], 'ease': 'signature'}}, '_why': 'continues from the room hero; becomes the decimal point (1.7)'},
  'sources': [
    {'id': 'src-G', 'population': 'G', 'range': [1, NG], 'kind': 'edges', 'birth': [0.0, 0.9], 'speed': [120, 180],

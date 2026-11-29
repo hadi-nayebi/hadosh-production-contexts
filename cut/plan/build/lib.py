@@ -12,6 +12,12 @@ BEATS = json.loads((CUT / 'plan/beats.json').read_text())['clips']
 TL = json.loads((CUT / 'plan/timeline.json').read_text())['clips']
 VIDEO = json.loads((CUT / 'video.json').read_text())
 W, H = VIDEO['frame']
+HERO = VIDEO['character']['hero']   # the recurring character's look (STANDARDS I13, PLAN §1 character)
+def hero_dot(zoom=1.0, screen=False):   # a hero dot's look: core and glow in effective units (I13). screen=True holds that size whatever the camera does (a world-space hero under a push)
+    if screen: return {'role': 'hero', 'screenSize': True, 'radius': HERO['core'], 'fill': HERO['color'], 'halo': {'radius': HERO['glow'], 'color': HERO['color']}}
+    return {'role': 'hero', 'radius': round(HERO['core'] / zoom, 3), 'fill': HERO['color'], 'halo': {'radius': round(HERO['glow'] / zoom, 3), 'color': HERO['color']}}
+def hero_swarm():         # a swarm hero's look: the compiler draws its core at size/2 + 0.3 u (I13)
+    return {'size': round(2 * (HERO['core'] - 0.3), 3), 'coreColor': HERO['color'], 'haloColor': HERO['color'], 'haloRadius': HERO['glow'], 'glowAlpha': HERO['glowAlpha'], 'blend': HERO['blend']}
 FONT_FILES = {tok: CUT / f for tok, f in VIDEO['fonts'].items()}
 R3 = lambda x: round(x, 3)
 

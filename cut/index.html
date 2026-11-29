@@ -297,6 +297,10 @@ function drawHalo(g, n, lay, rel, t, ctx) {
     if (h.spread) x.strokeText(L.text[i], L.x0 + L.cx[i], L.y); x.fillText(L.text[i], L.x0 + L.cx[i], L.y); }
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.shadowColor = 'transparent'; g.globalAlpha = ctx.opacity * (h.alpha ?? 1); g.drawImage(haloCv, 0, 0); g.restore();
 }
+// Hero audit (STANDARDS I13): the recurring character's core and glow as drawn, in effective frame units (every scale and the camera).
+function auditHero(g, id, core, glow, glowAlpha, opacity, x, y, moment) { if (!AUDIT || g !== AUDIT_CANVAS || AUDIT_MODE) return;
+  const m = g.getTransform(), k = g.canvas.width / W, sc = Math.hypot(m.a, m.b) / k;
+  AUDIT.heroes.push({id, core: core * sc, glow: glow * sc, glowAlpha, opacity, at: [(m.a * x + m.c * y + m.e) / k, (m.b * x + m.d * y + m.f) / k], moment: moment || null}); }
 const textReleases = new Map(); // node id -> function(charIndexGlobal) -> release time (set by swarm sources)
 const textDissolve = new Map(); // node id -> unit time its own textPixels source starts taking it apart (audit: I3 no longer applies, STANDARDS I3)
 TYPES.text = {
@@ -463,7 +467,7 @@ function tintedSprite(img, color, amount) { const key = img.src + '|' + color + 
   c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
   x.globalCompositeOperation = 'source-atop'; x.globalAlpha = amount; x.fillStyle = col(color); x.fillRect(0, 0, c.width, c.height); tintCache.set(key, c); return c; }
 // Blend modes for light layers (E4): screen/add brighten (lamp cones, glows, window light), multiply darkens.
-const BLEND = {screen: 'screen', add: 'lighter', lighter: 'lighter', multiply: 'multiply', overlay: 'overlay', 'soft-light': 'soft-light', 'color-dodge': 'color-dodge'}; // color-dodge lights glass but keeps dark frames dark
+const BLEND = {normal: 'source-over', screen: 'screen', add: 'lighter', lighter: 'lighter', multiply: 'multiply', overlay: 'overlay', 'soft-light': 'soft-light', 'color-dodge': 'color-dodge'}; // color-dodge lights glass but keeps dark frames dark
 // Image state sequences (E3): `frames` lists asset ids; the `frame` track picks one. A fractional frame
 // crossfades between neighbours, unless frameMode is "step" (hard swap, e.g. a needle at detents). A stepped state is
 // chosen at the output frame's time, not per motion-blur sub-frame, so a swap is a clean cut and never a double exposure.
@@ -526,11 +530,12 @@ TYPES.shape = { draw(g, n, t, ctx) {
     for (let i = 0; i < n.ticks; i++) { const a = a0 + i / n.ticks * Math.PI * 2; if (a > a1 + 1e-6) break; g.beginPath(); g.moveTo(C[0] + Math.cos(a) * (R - n.tickLength / 2), C[1] + Math.sin(a) * (R - n.tickLength / 2)); g.lineTo(C[0] + Math.cos(a) * (R + n.tickLength / 2), C[1] + Math.sin(a) * (R + n.tickLength / 2)); g.stroke(); }
     if (n.head && d < 1) { g.globalAlpha = Math.min(1, ctx.opacity * 3); g.fillStyle = col(n.head.color); g.shadowColor = col(n.head.color); g.shadowBlur = n.head.glow * deviceScale(g); g.beginPath(); g.arc(C[0] + Math.cos(a1) * R, C[1] + Math.sin(a1) * R, n.head.radius, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0; }
     n._head = [C[0] + Math.cos(a1) * R, C[1] + Math.sin(a1) * R, d > 0 && d < 1]; }
-  else if (S === 'dot') { const at = n.at || [0, 0], r = n.radius; let sx = 0, sy = 0;
+  else if (S === 'dot') { const at = n.at || [0, 0], m0_ = g.getTransform(), ss = n.screenSize ? Math.hypot(m0_.a, m0_.b) / (g.canvas.width / W) : 1, r = n.radius / ss, hr = (n.halo?.radius || 0) / ss; let sx = 0, sy = 0;   // screenSize: radius and halo are effective frame units whatever the camera and parent scales (STANDARDS I13)
     if (n.streak) { const dt = 1 / 120, m1 = localMatrix(n, t - dt), m0 = localMatrix(n, t); sx = (m0.e - m1.e) / dt; sy = (m0.f - m1.f) / dt; }
-    if (n.halo) drawGlow(g, at[0], at[1], n.halo.radius, n.halo.color, ctx.opacity * .55);
+    if (n.halo) drawGlow(g, at[0], at[1], hr, n.halo.color, ctx.opacity * .55);
     if (n.streak) { const L = Math.min(n.streak.max, Math.hypot(sx, sy) * n.streak.factor); if (L > .3) { const k = L / Math.hypot(sx, sy); g.strokeStyle = col(n.fill); g.lineCap = 'round'; g.lineWidth = r * 2; g.globalAlpha = ctx.opacity * .6; g.beginPath(); g.moveTo(at[0], at[1]); g.lineTo(at[0] - sx * k, at[1] - sy * k); g.stroke(); } }
-    g.globalAlpha = ctx.opacity; g.fillStyle = col(n.fill); g.beginPath(); g.arc(at[0], at[1], r, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = ctx.opacity; g.fillStyle = col(n.fill); g.beginPath(); g.arc(at[0], at[1], r, 0, Math.PI * 2); g.fill();
+    if (n.role === 'hero') auditHero(g, n.id, r, hr, .55, ctx.opacity, at[0], at[1], n.heroMoment); }
   else if (S === 'grid') { const [x, y, w, h] = n.rect; g.fillStyle = col(n.fill); g.fillRect(x, y, w, h); g.strokeStyle = rgba(n.line.color, n.line.alpha); g.lineWidth = n.line.width; g.beginPath();
     for (let gx = Math.ceil(x / n.step) * n.step; gx <= x + w; gx += n.step) { g.moveTo(gx, y); g.lineTo(gx, y + h); } for (let gy = Math.ceil(y / n.step) * n.step; gy <= y + h; gy += n.step) { g.moveTo(x, gy); g.lineTo(x + w, gy); } g.stroke(); }
   else throw Error('Unknown shape ' + S);
@@ -893,10 +898,11 @@ TYPES.swarm = {
     // hero
     if (S.hero >= 0 && S.alive[S.hero]) { const H = n.hero; let x = S.x[S.hero], y = S.y[S.hero]; const hp = S.phases.filter(P => P.test(S.hero) && t >= P.t0 && t < P.t1).pop();
       const A = hp?.forces.attach; const hidden = A?.hidden && t >= A.hidden[0] && t < A.hidden[1];
-      if (!hidden) { g.save(); g.globalCompositeOperation = 'lighter'; const gl = A?.glow; if (gl) drawGlow(g, x, y, track(gl.radius, t, 10), gl.color, gl.alpha * ctx.opacity);
-        drawGlow(g, x, y, H.haloRadius, H.haloColor, .9 * ctx.opacity); const sp = Math.hypot(S.vx[S.hero], S.vy[S.hero]), L = Math.min(R.maxStreak || 9, sp * (R.streak || .018));
+      // hero `blend` and `glowAlpha` let a film draw its swarm hero exactly like its hero dots (STANDARDS I13)
+      if (!hidden) { g.save(); g.globalCompositeOperation = BLEND[H.blend] || H.blend || 'lighter'; const gl = A?.glow; if (gl) drawGlow(g, x, y, track(gl.radius, t, 10), gl.color, gl.alpha * ctx.opacity);
+        drawGlow(g, x, y, H.haloRadius, H.haloColor, (H.glowAlpha ?? .9) * ctx.opacity); const sp = Math.hypot(S.vx[S.hero], S.vy[S.hero]), L = Math.min(R.maxStreak || 9, sp * (R.streak || .018));
         g.globalAlpha = ctx.opacity; g.fillStyle = g.strokeStyle = col(H.coreColor); if (L > .4) { g.lineWidth = H.size; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x - S.vx[S.hero] / sp * L, y - S.vy[S.hero] / sp * L); g.stroke(); }
-        g.beginPath(); g.arc(x, y, H.size * .5 + .3, 0, TAU); g.fill(); g.restore(); } }
+        g.beginPath(); g.arc(x, y, H.size * .5 + .3, 0, TAU); g.fill(); g.restore(); auditHero(g, n.id + '.hero', H.size * .5 + .3, H.haloRadius, H.glowAlpha ?? .9, ctx.opacity, x, y, H.heroMoment); } }
     // gate labels
     for (const e of S.events) { const age = t - e.t; if (age < 0 || age > e.L.life) continue; g.save(); g.globalAlpha = ctx.opacity * Math.sin(Math.PI * age / e.L.life); g.fillStyle = col(e.L.color);
       g.font = `${e.L.size}px ${FONT(e.L.font)}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.word, e.x + e.L.offset[0], e.y + e.L.offset[1] - age * 14); g.restore(); }
@@ -1109,15 +1115,15 @@ function renderOutput(T_) {
 const auditCv = document.createElement('canvas'), auditG = auditCv.getContext('2d', {willReadFrequently: true});
 function auditAt(T_, opts = {}) {
   auditCv.width = 960; auditCv.height = Math.round(960 * H / W); AUDIT_CANVAS = auditG;
-  AUDIT = {texts: [], strokes: new Map()}; drawFrame(auditG, T_, {post: false});
-  const texts = AUDIT.texts, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
+  AUDIT = {texts: [], strokes: new Map(), heroes: []}; drawFrame(auditG, T_, {post: false});
+  const texts = AUDIT.texts, heroes = AUDIT.heroes, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
   AUDIT_MODE = 'lines'; AUDIT = {texts: [], strokes: new Map()}; drawFrame(auditG, T_, {post: false, clear: true}); AUDIT_MODE = null; AUDIT = null; AUDIT_CANVAS = null;
   const k = auditCv.width / W, img = auditG.getImageData(0, 0, auditCv.width, auditCv.height).data;
   for (const tx of texts) { const [x0, y0, x1, y1] = tx.box.map(v => v * k), X0 = Math.max(0, Math.floor(x0)), Y0 = Math.max(0, Math.floor(y0)), X1 = Math.min(auditCv.width, Math.ceil(x1)), Y1 = Math.min(auditCv.height, Math.ceil(y1));
     let hit = 0, all = 0; for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) { all++; if (img[(y * auditCv.width + x) * 4 + 3] > 80) hit++; }
     tx.lineCover = all ? hit / all : 0; }
   if (opts.contrast) contrastPass(T_, texts, opts);
-  return {t: T_, unit: unitAt(T_).id, texts, strokes};
+  return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes};
 }
 // T6 contrast (STANDARDS R5), at the output resolution, no motion blur. The frame is drawn with and without its text, each
 // with and without post (grade, vignette, grain). Glyph pixels are those the text moved towards its own colour (before
