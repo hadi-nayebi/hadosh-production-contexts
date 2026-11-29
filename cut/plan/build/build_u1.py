@@ -180,7 +180,7 @@ room_birds = {'id': 'room-birds', 'type': 'swarm', 'space': 'world', 'time': [0,
 # ---------------- hero ember leaves the dial at the final change (1.6) ----------------
 HERO_W0 = [RADIO_AT[0] + 0.62 * RADIO_SIZE[0], RADIO_AT[1] + 0.42 * RADIO_SIZE[1]]
 hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [radio_u.t(A4e + 0.3), radio_u.duration], 'z': 9,
-  'depth': {'d': 1}, 'center': HERO_W0, 'radius': 2.0, 'fill': 'heroAmber', 'halo': {'radius': 5, 'color': 'heroAmber'},
+  'depth': {'d': 1}, 'at': HERO_W0, 'radius': 2.0, 'fill': 'heroAmber', 'halo': {'radius': 5, 'color': 'heroAmber'},
   'tracks': {'x': [[radio_u.t(A4e + 0.3), 0], [radio_u.duration, WIN[0] - HERO_W0[0] + 20, 'signature']],
              'y': [[radio_u.t(A4e + 0.3), 0], [radio_u.duration, WIN[1] - HERO_W0[1] - 60, 'signature']],
              'opacity': [[radio_u.t(A4e + 0.3), 0], [radio_u.t(A4e + 0.5), 1]]},

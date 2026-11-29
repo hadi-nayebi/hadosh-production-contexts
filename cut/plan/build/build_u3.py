@@ -63,9 +63,15 @@ def text(id_, key, s, font, size, tier, color, at, t0, t1, ink=False, rot=0, ris
 
 # ======================= room.json: the reading room at night (3.1, first half) =======================
 WIN, DESK_BOOK = (900, 118), (715, 303)          # arched window and the lit open book on the desk, in plate units (frame at rest)
-# the push ends where the room's lamp sits on screen where desk.json's lamp first appears (screen (900, 87), shade ~250 u wide),
-# so the dissolve shares the lamp instead of doubling it (measured on the two plates)
-CAM_END = (665, 275.5, 2.75)
+# The push ends with the room's lamp shade on top of desk.json's first-frame shade, so the dissolve shares one lamp instead of
+# doubling it (gate 3d, s-codex-037). Measured on the plates (largest green blob, closed 3 px): the room shade spans x 767.5-839.9,
+# bottom y 204.9 (plate units = room world); desk.json's shade, through DESK_PLATE and DESK_CAM0, spans screen x 705.0-956.0,
+# bottom y 103.7. Matching width, left edge and bottom gives the end camera. (Was (665, 275.5, 2.75): shade 199 u wide, 77 u right
+# of and 17 u above the desk's, so the two shades doubled.) Upscale of the room plate at the cut: 1.92 * Z / 5.76 = 1.16x, on
+# motion-blurred frames inside the dissolve.
+ROOM_SHADE, DESK_SHADE = (767.5, 839.9, 204.9), (705.0, 956.0, 103.7)
+_Z = (DESK_SHADE[1] - DESK_SHADE[0]) / (ROOM_SHADE[1] - ROOM_SHADE[0])
+CAM_END = (R3(ROOM_SHADE[0] - (DESK_SHADE[0] - 500) / _Z), R3(ROOM_SHADE[2] - (DESK_SHADE[2] - 281.25) / _Z), R3(_Z))
 t_trail = word('L18', 'trail')
 room_cam = {'x': [[0, 500], [r(word('L18', 'The')), 520], [room_u.duration, CAM_END[0], 'in']],
             'y': [[0, 281.25], [r(word('L18', 'The')), 285], [room_u.duration, CAM_END[1], 'in']],
@@ -84,7 +90,7 @@ hero_screen = ((HERO_DESK[0] - DESK_CAM0[0]) * DESK_CAM0[2] + 500, (HERO_DESK[1]
 hero_room_end = (R3(CAM_END[0] + (hero_screen[0] - 500) / CAM_END[2]), R3(CAM_END[1] + (hero_screen[1] - 281.25) / CAM_END[2]))
 hero_room = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [r(t_trail - 0.15), room_u.duration], 'z': 11,   # above the push-through dissolve (z 9): the character stays visible across the cut (skill §1.5; gate 3d)
               'depth': {'d': 1},
-             'center': list(WIN), 'radius': 2.4, 'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
+             'at': list(WIN), 'radius': 2.4, 'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
              'tracks': {'x': [[r(t_trail - 0.15), 0], [room_u.duration, hero_room_end[0] - WIN[0], 'signature']],
                         'y': [[r(t_trail - 0.15), 0], [R3(r(t_trail) + 0.2), 50, 'signature'], [room_u.duration, hero_room_end[1] - WIN[1], 'signature']],
                         'opacity': [[r(t_trail - 0.15), 0], [r(t_trail), 1]]},
@@ -100,8 +106,26 @@ dissolve = []
 # desk, where the room plate has no paper). The paper arrives on the desk side instead, settling as the hero lands on it.
 for k, (a, at, size) in {'desk': ('U3-desk', DESK_PLATE['at'], DESK_PLATE['size'])}.items():
     sa, ss = desk_screen(at, size)
-    dissolve.append({'id': f'xf-{k}', 'type': 'image', 'space': 'frame', 'time': [R3(room_u.duration - 0.35), room_u.duration], 'asset': a, 'at': sa, 'size': ss, 'z': 9 + (k == 'paper'),
+    # placed in the room's world, where the room camera's end state shows it exactly as desk.json's first frame: the incoming desk
+    # rides the same push as the room plate instead of sitting still under a moving room (gate 3d: the lamp swept across the dissolve)
+    wa, ws = [R3(CAM_END[0] + (sa[0] - 500) / CAM_END[2]), R3(CAM_END[1] + (sa[1] - 281.25) / CAM_END[2])], [R3(ss[0] / CAM_END[2]), R3(ss[1] / CAM_END[2])]
+    dissolve.append({'id': f'xf-{k}', 'type': 'image', 'space': 'world', 'depth': {'d': 1}, 'time': [R3(room_u.duration - 0.35), room_u.duration], 'asset': a, 'at': wa, 'size': ws, 'z': 9 + (k == 'paper'),
                      'tracks': {'opacity': [[R3(room_u.duration - 0.35), 0], [room_u.duration, 1, 'signature']]}})
+# The two plates' lamps are different shots of a banker's lamp (the room's seen level, its lit underside showing; the desk's from
+# above), so no camera end makes the shades coincide: matched on width, left edge and green bottom, the room's lit lip still showed
+# 26 u under the desk shade through the dissolve (stills at 3.2 s). The lamp corner of the incoming desk therefore leads: the same
+# plate, cropped to the lamp (desk plate x >= 0.60, y <= 0.50, feathered toward the frame), dissolves in over the first 0.14 s
+# (4 frames, inside the 10-frame dissolve: skill section 4, transition 10-20 frames) so one lamp is seen while the rest dissolves. Shared element: the lamp (skill section 5).
+LAMP_CROP, LAMP_LEAD = (0.60, 0.0, 0.40, 0.50), 0.14
+for k, crop in {'lamp': LAMP_CROP}.items():
+    ca = [DESK_PLATE['at'][0] + crop[0] * DESK_PLATE['size'][0], DESK_PLATE['at'][1] + crop[1] * DESK_PLATE['size'][1]]
+    cs = [crop[2] * DESK_PLATE['size'][0], crop[3] * DESK_PLATE['size'][1]]
+    sa, ss = desk_screen(ca, cs)
+    wa, ws = [R3(CAM_END[0] + (sa[0] - 500) / CAM_END[2]), R3(CAM_END[1] + (sa[1] - 281.25) / CAM_END[2])], [R3(ss[0] / CAM_END[2]), R3(ss[1] / CAM_END[2])]
+    t0 = R3(room_u.duration - 0.35)
+    dissolve.append({'id': f'xf-{k}', 'type': 'image', 'space': 'world', 'depth': {'d': 1}, 'time': [t0, room_u.duration], 'asset': 'U3-desk', 'crop': list(crop),
+                     'at': wa, 'size': ws, 'z': 10, 'edgeFade': {'left': 0.3, 'bottom': 0.35},
+                     'tracks': {'opacity': [[t0, 0], [R3(t0 + LAMP_LEAD), 1, 'signature']]}})
 room_audio = [clip(room_u, 'L18', 'voice', fadeIn=0.01, fadeOut=0.02), music_clip(room_u, MUSIC_GAIN_ROOM, fadeIn=0.4)]
 room_json = {'id': room_u.id, 'title': 'Unit 3a · the library reading room (PLAN 3.1)', 'duration': room_u.duration, 'copy': 'assets/copy-room.json',
              'assets': {**ASSETS, 'copy': {'src': 'assets/copy-room.json', 'kind': 'copy'}}, 'cues': {'L18': r(L18s), 'trail': r(t_trail), 'handoff': room_u.duration},
@@ -324,7 +348,7 @@ for k, (w, (cx, i)) in enumerate(sorted(tiles.items(), key=lambda kv: -abs(kv[1]
                   '_why': f'weight shown as thickness: {width} u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)'})
 
 # ---- hero: lands on the paper, then the blank tile, then rises at the end ----
-hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.2)], 'z': 30, 'depth': {'d': 1}, 'center': list(HERO_DESK), 'radius': 2.4,
+hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.2)], 'z': 30, 'depth': {'d': 1}, 'at': list(HERO_DESK), 'radius': 2.4,
         'fill': 'heroAmber', 'halo': {'radius': 7, 'color': 'heroAmber'}, 'streak': {'factor': 0.05, 'max': 26},
         'tracks': {'x': [[0, 0], [0.5, 0, 'out'], [R3(t_paper), 0], [R3(t_paper + 0.6), 300, 'signature'], [R3(t20 - 0.2), 300], [R3(t20 + 0.6), BX - HERO_DESK[0], 'signature']],
                    'y': [[0, 0], [R3(t_paper), 0], [R3(t_paper + 0.6), 90, 'signature'], [R3(t20 - 0.2), 90], [R3(t20 + 0.6), ROW_Y - TILE_H / 2 - 10 - HERO_DESK[1], 'signature']],

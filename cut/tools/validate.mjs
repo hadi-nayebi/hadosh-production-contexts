@@ -99,7 +99,9 @@ for (const ref of video.units) {
     if (n.type === 'lights') { if (!n.rects === !n.rectsAsset) err(w, 'lights needs exactly one of rects or rectsAsset'); assetRef(n.rectsAsset, w); if (n.rectsAsset && !n.size) err(w, 'lights with rectsAsset needs at and size'); assetRef(n.litAsset, w); if (!n.litAsset && !n.color) err(w, 'lights needs color or litAsset'); }
     if (n.classStyle) for (const [cls, st] of Object.entries(n.classStyle)) for (const k of ['fill', 'stroke']) color(st[k], `${w} .${cls}.${k}`);
     if (n.type === 'shape') { if (!schema.types.shape.shapes.includes(n.shape)) err(w, `unknown shape ${n.shape}`); for (const k of ['stroke']) color(n[k], w);
-      if (typeof n.fill === 'string') color(n.fill, w); }
+      if (typeof n.fill === 'string') color(n.fill, w);
+      // dot and rect are placed by `at`; the compiler ignores `center` on them and draws at the origin (s-codex-037)
+      if (['dot', 'rect'].includes(n.shape) && n.center) err(w, `${n.shape} takes at, not center (center is ignored; it would draw at the parent's origin)`); }
     if (n.type === 'path') { if (n.source) assetRef(n.source.asset, w); else if (!n.points) err(w, 'path needs source or points'); color(n.brush.color, w); }
     if (n.type === 'follow' && n.path.asset) assetRef(n.path.asset, w);
     if (n.type === 'sphere') assetRef(n.mask, w);
