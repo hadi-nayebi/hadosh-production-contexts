@@ -24,7 +24,7 @@ HANDOFF = R3(word('L18', 'trail') + 0.62)                 # the push lands on th
 room_u, desk_u = Unit('u3-room', U3_START, HANDOFF), Unit('u3-desk', HANDOFF, U3_END)
 r, d = room_u.t, desk_u.t
 SRC = lambda i: img_src('units/03-origin', i)
-IDS = ['U3-reading-room', 'U3-desk', 'U3-lamp-cone', 'U3-paper-folded', 'U3-paper-half', 'U3-paper-open', 'U3-dictionary-closed',
+IDS = ['U3-reading-room', 'U3-desk', 'U3-lamp-cone', 'U3-paper-folded', 'U3-paper-half', 'U3-paper-open-clean', 'U3-dictionary-closed',
        'U3-dictionary-open', 'U3-tile', 'U3-tile-glow', 'U3-stamp', 'U3-ink-mark', 'U3-block-1', 'U3-block-2', 'U3-block-3',
        'U3-cup', 'U3-pencil']
 ASSETS = {i: SRC(i) for i in IDS}
@@ -222,9 +222,9 @@ paper_tracks = {'frame': [[0, 0], [R3(t_paper + 0.15), 1, 'hold'], [R3(t_paper +
 nodes.append({'id': 'paper-shadow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, END], 'z': 3, 'depth': {'d': 1}, 'center': [PAPER_C[0] + 18, PAPER_C[1] + 30],
               'radius': [330, 175], 'origin': list(PAPER_C), 'fill': {'radial': {'stops': [[0, '#00000066'], [1, '#00000000']]}},
               'tracks': {k: v for k, v in paper_tracks.items() if k != 'frame'}, '_why': 'contact shadow under the paper (I8)'})
-nodes.append({'id': 'paper', 'type': 'image', 'space': 'world', 'time': [0, END], 'frames': ['U3-paper-folded', 'U3-paper-half', 'U3-paper-open'], 'at': PAPER_AT,
+nodes.append({'id': 'paper', 'type': 'image', 'space': 'world', 'time': [0, END], 'frames': ['U3-paper-folded', 'U3-paper-half', 'U3-paper-open-clean'], 'at': PAPER_AT,
               'size': [PAPER_S, PAPER_S], 'origin': list(PAPER_C), 'z': 4, 'frameMode': 'step', 'depth': {'d': 1}, 'tracks': paper_tracks,
-              '_why': 'the 2017 paper unfolds through its three photographed states at "paper" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state holds 0.3 s (take 02: unreadable texture, accepted e2aa7f1); each state is one exposure (compiler step frames)'})
+              '_why': 'the 2017 paper unfolds through its three photographed states at "paper" (3.1); the open state is U3-paper-open-clean (u3_paper_clean.py: its grey title-block placeholder removed, so the title is not read as type over grey bars, gate 4f); it slides to the upper left for L19 and is stamped in L21. The half-open state holds 0.3 s (take 02: unreadable texture, accepted e2aa7f1); each state is one exposure (compiler step frames)'})
 # the title sits in the right page's blank title band (measured on U3-paper-open: centre (0.638, 0.280) of the image, tilted -8.5 deg)
 BAND = (R3(PAPER_AT[0] + 0.638 * PAPER_S), R3(PAPER_AT[1] + 0.280 * PAPER_S))
 TITLE_W = 26   # world u; at the title camera's zoom 1.75 it is 45.5 u effective (T3 42-63)

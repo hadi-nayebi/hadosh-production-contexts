@@ -294,7 +294,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 ### Unit 3 · Origin (94.38–130.09)
 
 **3.1 L18 "What set this in motion? The trail leads back to a paper from 2017: Attention Is All You Need.", 94.38–101.08**
-- **A:** U3-reading-room, U3-desk, U3-lamp (with a light-cone layer), U3-paper-folded, U3-paper-half, U3-paper-open.
+- **A:** U3-reading-room, U3-desk, U3-lamp (with a light-cone layer), U3-paper-folded, U3-paper-half, U3-paper-open-clean (U3-paper-open without its grey title-block bars, so the title layer sits on blank paper; gate 4f).
 - **M:**
   - The reading room establishes: shelves recede, and the desk sits under the lamp.
   - At "trail" (L18+2.50), the hero flies in from the window, leaving a glowing trail that fades within 0.6 s (no inert dots, P18).

@@ -24,8 +24,8 @@
    "src": "assets/img/U3-paper-half.png",
    "kind": "image"
   },
-  "U3-paper-open": {
-   "src": "assets/img/U3-paper-open.png",
+  "U3-paper-open-clean": {
+   "src": "assets/img/U3-paper-open-clean.png",
    "kind": "image"
   },
   "U3-dictionary-closed": {
@@ -1022,7 +1022,7 @@
      "frames": [
       "U3-paper-folded",
       "U3-paper-half",
-      "U3-paper-open"
+      "U3-paper-open-clean"
      ],
      "at": [
       120.0,
@@ -1129,7 +1129,7 @@
        ]
       ]
      },
-     "_why": "the 2017 paper unfolds through its three photographed states at \"paper\" (3.1); it slides to the upper left for L19 and is stamped in L21. The half-open state holds 0.3 s (take 02: unreadable texture, accepted e2aa7f1); each state is one exposure (compiler step frames)"
+     "_why": "the 2017 paper unfolds through its three photographed states at \"paper\" (3.1); the open state is U3-paper-open-clean (u3_paper_clean.py: its grey title-block placeholder removed, so the title is not read as type over grey bars, gate 4f); it slides to the upper left for L19 and is stamped in L21. The half-open state holds 0.3 s (take 02: unreadable texture, accepted e2aa7f1); each state is one exposure (compiler step frames)"
     },
     {
      "id": "title",
