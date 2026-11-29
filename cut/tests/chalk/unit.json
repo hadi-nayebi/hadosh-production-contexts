@@ -1,0 +1,5080 @@
+{
+ "id": "chalk-test",
+ "title": "chalk test",
+ "duration": 5.5,
+ "copy": "copy.json",
+ "assets": {
+  "U4-board": {
+   "src": "../../units/04-board/assets/img/U4-board.jpg",
+   "kind": "image"
+  }
+ },
+ "cues": {},
+ "audio": [],
+ "camera": {
+  "x": [
+   [
+    0,
+    500
+   ]
+  ],
+  "y": [
+   [
+    0,
+    281.25
+   ]
+  ],
+  "zoom": [
+   [
+    0,
+    1
+   ]
+  ],
+  "_why": "locked off: the camera holds while text is written (skill section 5)"
+ },
+ "scenes": [
+  {
+   "id": "board",
+   "time": [
+    0,
+    5.5
+   ],
+   "nodes": [
+    {
+     "id": "board",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      5.5
+     ],
+     "asset": "U4-board",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 0,
+     "_why": "I1/P22: the photographed slate with its frame and rail, full frame as at the end of the 4.1 dolly"
+    },
+    {
+     "id": "series-s0",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.3,
+      5.5
+     ],
+     "points": [
+      [
+       130.2,
+       117.898
+      ],
+      [
+       130.8,
+       120.6
+      ],
+      [
+       125.098,
+       146.4
+      ]
+     ],
+     "draw": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.361,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4402
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s1",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.378,
+      5.5
+     ],
+     "points": [
+      [
+       140.88,
+       127.8
+      ],
+      [
+       141.48,
+       129.302
+      ],
+      [
+       139.68,
+       141.0
+      ],
+      [
+       140.582,
+       141.302
+      ],
+      [
+       140.88,
+       139.8
+      ],
+      [
+       141.178,
+       140.4
+      ]
+     ],
+     "draw": [
+      [
+       0.378,
+       0
+      ],
+      [
+       0.412,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4403
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s2",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.42,
+      5.5
+     ],
+     "points": [
+      [
+       139.978,
+       141.6
+      ],
+      [
+       138.182,
+       145.8
+      ]
+     ],
+     "draw": [
+      [
+       0.42,
+       0
+      ],
+      [
+       0.43,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4404
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s3",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.438,
+      5.5
+     ],
+     "points": [
+      [
+       140.88,
+       141.302
+      ],
+      [
+       142.982,
+       140.4
+      ],
+      [
+       148.378,
+       131.702
+      ],
+      [
+       151.08,
+       128.698
+      ],
+      [
+       154.68,
+       128.4
+      ],
+      [
+       156.182,
+       131.4
+      ],
+      [
+       155.88,
+       136.2
+      ],
+      [
+       152.88,
+       145.498
+      ],
+      [
+       151.68,
+       147.302
+      ]
+     ],
+     "draw": [
+      [
+       0.438,
+       0
+      ],
+      [
+       0.522,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4405
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s4",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.53,
+      5.5
+     ],
+     "points": [
+      [
+       148.982,
+       130.8
+      ],
+      [
+       149.88,
+       129.898
+      ]
+     ],
+     "draw": [
+      [
+       0.53,
+       0
+      ],
+      [
+       0.533,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4406
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s5",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.558,
+      5.5
+     ],
+     "points": [
+      [
+       178.166,
+       129.302
+      ],
+      [
+       183.264,
+       128.698
+      ],
+      [
+       184.464,
+       127.498
+      ],
+      [
+       185.064,
+       122.698
+      ],
+      [
+       184.464,
+       120.6
+      ]
+     ],
+     "draw": [
+      [
+       0.558,
+       0
+      ],
+      [
+       0.587,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4407
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s6",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.596,
+      5.5
+     ],
+     "points": [
+      [
+       183.562,
+       128.698
+      ],
+      [
+       179.664,
+       143.098
+      ],
+      [
+       179.664,
+       145.2
+      ],
+      [
+       181.464,
+       147.0
+      ],
+      [
+       184.166,
+       147.0
+      ],
+      [
+       189.864,
+       144.298
+      ]
+     ],
+     "draw": [
+      [
+       0.596,
+       0
+      ],
+      [
+       0.655,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4408
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s7",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.663,
+      5.5
+     ],
+     "points": [
+      [
+       184.464,
+       127.8
+      ],
+      [
+       191.664,
+       126.902
+      ]
+     ],
+     "draw": [
+      [
+       0.663,
+       0
+      ],
+      [
+       0.679,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4409
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s8",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.695,
+      5.5
+     ],
+     "points": [
+      [
+       201.84,
+       114.298
+      ],
+      [
+       202.44,
+       116.4
+      ],
+      [
+       202.138,
+       120.0
+      ],
+      [
+       197.942,
+       139.8
+      ],
+      [
+       200.938,
+       141.0
+      ],
+      [
+       205.142,
+       134.102
+      ],
+      [
+       209.04,
+       129.6
+      ],
+      [
+       211.44,
+       128.698
+      ],
+      [
+       213.542,
+       129.0
+      ],
+      [
+       214.742,
+       131.098
+      ],
+      [
+       214.44,
+       136.502
+      ],
+      [
+       210.538,
+       147.6
+      ]
+     ],
+     "draw": [
+      [
+       0.695,
+       0
+      ],
+      [
+       0.836,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4410
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s9",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.844,
+      5.5
+     ],
+     "points": [
+      [
+       196.742,
+       146.102
+      ],
+      [
+       197.942,
+       140.102
+      ]
+     ],
+     "draw": [
+      [
+       0.844,
+       0
+      ],
+      [
+       0.857,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4411
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s10",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.865,
+      5.5
+     ],
+     "points": [
+      [
+       197.942,
+       143.098
+      ],
+      [
+       200.64,
+       141.302
+      ]
+     ],
+     "draw": [
+      [
+       0.865,
+       0
+      ],
+      [
+       0.872,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4412
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s11",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.881,
+      5.5
+     ],
+     "points": [
+      [
+       205.44,
+       134.102
+      ],
+      [
+       206.04,
+       133.498
+      ]
+     ],
+     "draw": [
+      [
+       0.881,
+       0
+      ],
+      [
+       0.882,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4413
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s12",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.899,
+      5.5
+     ],
+     "points": [
+      [
+       228.768,
+       118.502
+      ],
+      [
+       230.266,
+       120.298
+      ]
+     ],
+     "draw": [
+      [
+       0.899,
+       0
+      ],
+      [
+       0.904,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4414
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s13",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.913,
+      5.5
+     ],
+     "points": [
+      [
+       226.666,
+       127.8
+      ],
+      [
+       225.466,
+       135.302
+      ],
+      [
+       222.168,
+       146.698
+      ]
+     ],
+     "draw": [
+      [
+       0.913,
+       0
+      ],
+      [
+       0.953,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4415
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s14",
+     "type": "path",
+     "space": "world",
+     "time": [
+      0.97,
+      5.5
+     ],
+     "points": [
+      [
+       232.694,
+       145.2
+      ],
+      [
+       237.192,
+       147.0
+      ],
+      [
+       241.69,
+       147.0
+      ],
+      [
+       244.09,
+       146.102
+      ],
+      [
+       245.592,
+       144.6
+      ],
+      [
+       245.592,
+       141.898
+      ],
+      [
+       243.192,
+       138.902
+      ],
+      [
+       238.09,
+       135.302
+      ],
+      [
+       237.494,
+       132.6
+      ],
+      [
+       239.894,
+       129.6
+      ],
+      [
+       243.192,
+       127.8
+      ],
+      [
+       247.392,
+       128.102
+      ],
+      [
+       249.192,
+       129.898
+      ]
+     ],
+     "draw": [
+      [
+       0.97,
+       0
+      ],
+      [
+       1.061,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4416
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s15",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.069,
+      5.5
+     ],
+     "points": [
+      [
+       244.392,
+       146.102
+      ],
+      [
+       244.992,
+       145.498
+      ]
+     ],
+     "draw": [
+      [
+       1.069,
+       0
+      ],
+      [
+       1.071,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4417
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s16",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.097,
+      5.5
+     ],
+     "points": [
+      [
+       267.542,
+       145.2
+      ],
+      [
+       272.04,
+       147.0
+      ],
+      [
+       276.538,
+       147.0
+      ],
+      [
+       278.938,
+       146.102
+      ],
+      [
+       280.44,
+       144.6
+      ],
+      [
+       280.44,
+       141.898
+      ],
+      [
+       278.04,
+       138.902
+      ],
+      [
+       272.938,
+       135.302
+      ],
+      [
+       272.342,
+       132.6
+      ],
+      [
+       274.742,
+       129.6
+      ],
+      [
+       278.04,
+       127.8
+      ],
+      [
+       282.24,
+       128.102
+      ],
+      [
+       284.04,
+       129.898
+      ]
+     ],
+     "draw": [
+      [
+       1.097,
+       0
+      ],
+      [
+       1.188,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4418
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s17",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.196,
+      5.5
+     ],
+     "points": [
+      [
+       279.24,
+       146.102
+      ],
+      [
+       279.84,
+       145.498
+      ]
+     ],
+     "draw": [
+      [
+       1.196,
+       0
+      ],
+      [
+       1.198,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4419
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s18",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.215,
+      5.5
+     ],
+     "points": [
+      [
+       302.39,
+       144.902
+      ],
+      [
+       298.79,
+       146.698
+      ],
+      [
+       293.99,
+       147.302
+      ],
+      [
+       290.39,
+       146.102
+      ],
+      [
+       288.586,
+       142.2
+      ],
+      [
+       289.19,
+       137.4
+      ],
+      [
+       290.39,
+       136.2
+      ],
+      [
+       290.688,
+       133.8
+      ],
+      [
+       292.186,
+       131.702
+      ],
+      [
+       296.986,
+       127.498
+      ],
+      [
+       299.088,
+       127.2
+      ],
+      [
+       301.488,
+       128.102
+      ],
+      [
+       303.59,
+       130.2
+      ],
+      [
+       304.186,
+       132.0
+      ],
+      [
+       304.186,
+       134.102
+      ],
+      [
+       302.986,
+       135.898
+      ],
+      [
+       299.088,
+       137.4
+      ],
+      [
+       293.688,
+       137.4
+      ],
+      [
+       290.39,
+       136.502
+      ]
+     ],
+     "draw": [
+      [
+       1.215,
+       0
+      ],
+      [
+       1.343,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4420
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s19",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.351,
+      5.5
+     ],
+     "points": [
+      [
+       292.79,
+       130.8
+      ],
+      [
+       294.888,
+       128.698
+      ]
+     ],
+     "draw": [
+      [
+       1.351,
+       0
+      ],
+      [
+       1.358,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4421
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s20",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.366,
+      5.5
+     ],
+     "points": [
+      [
+       289.786,
+       145.2
+      ],
+      [
+       290.39,
+       145.8
+      ]
+     ],
+     "draw": [
+      [
+       1.366,
+       0
+      ],
+      [
+       1.368,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4422
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s21",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.385,
+      5.5
+     ],
+     "points": [
+      [
+       312.888,
+       127.8
+      ],
+      [
+       313.19,
+       133.2
+      ],
+      [
+       314.088,
+       133.8
+      ],
+      [
+       316.186,
+       132.902
+      ],
+      [
+       320.39,
+       128.102
+      ],
+      [
+       323.688,
+       126.6
+      ]
+     ],
+     "draw": [
+      [
+       1.385,
+       0
+      ],
+      [
+       1.424,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4423
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s22",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.432,
+      5.5
+     ],
+     "points": [
+      [
+       313.786,
+       134.102
+      ],
+      [
+       313.488,
+       137.4
+      ],
+      [
+       310.79,
+       146.4
+      ]
+     ],
+     "draw": [
+      [
+       1.432,
+       0
+      ],
+      [
+       1.459,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4424
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s23",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.467,
+      5.5
+     ],
+     "points": [
+      [
+       317.386,
+       131.4
+      ],
+      [
+       317.99,
+       130.8
+      ]
+     ],
+     "draw": [
+      [
+       1.467,
+       0
+      ],
+      [
+       1.469,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4425
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s24",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.477,
+      5.5
+     ],
+     "points": [
+      [
+       318.288,
+       129.898
+      ],
+      [
+       319.19,
+       129.0
+      ]
+     ],
+     "draw": [
+      [
+       1.477,
+       0
+      ],
+      [
+       1.48,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4426
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s25",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.497,
+      5.5
+     ],
+     "points": [
+      [
+       332.976,
+       118.502
+      ],
+      [
+       334.474,
+       120.298
+      ]
+     ],
+     "draw": [
+      [
+       1.497,
+       0
+      ],
+      [
+       1.502,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4427
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s26",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.51,
+      5.5
+     ],
+     "points": [
+      [
+       330.874,
+       127.8
+      ],
+      [
+       329.674,
+       135.302
+      ],
+      [
+       326.376,
+       146.698
+      ]
+     ],
+     "draw": [
+      [
+       1.51,
+       0
+      ],
+      [
+       1.551,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4428
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s27",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.567,
+      5.5
+     ],
+     "points": [
+      [
+       351.302,
+       144.902
+      ],
+      [
+       347.702,
+       146.698
+      ],
+      [
+       342.902,
+       147.302
+      ],
+      [
+       339.302,
+       146.102
+      ],
+      [
+       337.498,
+       142.2
+      ],
+      [
+       338.102,
+       137.4
+      ],
+      [
+       339.302,
+       136.2
+      ],
+      [
+       339.6,
+       133.8
+      ],
+      [
+       341.098,
+       131.702
+      ],
+      [
+       345.898,
+       127.498
+      ],
+      [
+       348.0,
+       127.2
+      ],
+      [
+       350.4,
+       128.102
+      ],
+      [
+       352.502,
+       130.2
+      ],
+      [
+       353.098,
+       132.0
+      ],
+      [
+       353.098,
+       134.102
+      ],
+      [
+       351.898,
+       135.898
+      ],
+      [
+       348.0,
+       137.4
+      ],
+      [
+       342.6,
+       137.4
+      ],
+      [
+       339.302,
+       136.502
+      ]
+     ],
+     "draw": [
+      [
+       1.567,
+       0
+      ],
+      [
+       1.695,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4429
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s28",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.704,
+      5.5
+     ],
+     "points": [
+      [
+       341.702,
+       130.8
+      ],
+      [
+       343.8,
+       128.698
+      ]
+     ],
+     "draw": [
+      [
+       1.704,
+       0
+      ],
+      [
+       1.71,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4430
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s29",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.719,
+      5.5
+     ],
+     "points": [
+      [
+       338.698,
+       145.2
+      ],
+      [
+       339.302,
+       145.8
+      ]
+     ],
+     "draw": [
+      [
+       1.719,
+       0
+      ],
+      [
+       1.72,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4431
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s30",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.737,
+      5.5
+     ],
+     "points": [
+      [
+       358.502,
+       145.2
+      ],
+      [
+       363.0,
+       147.0
+      ],
+      [
+       367.498,
+       147.0
+      ],
+      [
+       369.898,
+       146.102
+      ],
+      [
+       371.4,
+       144.6
+      ],
+      [
+       371.4,
+       141.898
+      ],
+      [
+       369.0,
+       138.902
+      ],
+      [
+       363.898,
+       135.302
+      ],
+      [
+       363.302,
+       132.6
+      ],
+      [
+       365.702,
+       129.6
+      ],
+      [
+       369.0,
+       127.8
+      ],
+      [
+       373.2,
+       128.102
+      ],
+      [
+       375.0,
+       129.898
+      ]
+     ],
+     "draw": [
+      [
+       1.737,
+       0
+      ],
+      [
+       1.828,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4432
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "series-s31",
+     "type": "path",
+     "space": "world",
+     "time": [
+      1.837,
+      5.5
+     ],
+     "points": [
+      [
+       370.2,
+       146.102
+      ],
+      [
+       370.8,
+       145.498
+      ]
+     ],
+     "draw": [
+      [
+       1.837,
+       0
+      ],
+      [
+       1.839,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4433
+     },
+     "strokeRole": "primary",
+     "_tier": "T3",
+     "z": 2
+    },
+    {
+     "id": "predict-s0",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.256,
+      5.5
+     ],
+     "points": [
+      [
+       123.825,
+       244.061
+      ],
+      [
+       124.675,
+       247.675
+      ],
+      [
+       127.011,
+       246.825
+      ],
+      [
+       129.989,
+       244.275
+      ],
+      [
+       132.75,
+       244.275
+      ],
+      [
+       133.811,
+       245.975
+      ],
+      [
+       133.811,
+       250.225
+      ],
+      [
+       132.325,
+       252.989
+      ],
+      [
+       129.139,
+       256.175
+      ],
+      [
+       126.589,
+       257.45
+      ],
+      [
+       122.125,
+       257.875
+      ],
+      [
+       121.489,
+       258.511
+      ],
+      [
+       120.0,
+       266.375
+      ]
+     ],
+     "draw": [
+      [
+       2.256,
+       0
+      ],
+      [
+       2.352,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4402
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s1",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.359,
+      5.5
+     ],
+     "points": [
+      [
+       124.461,
+       247.675
+      ],
+      [
+       121.911,
+       257.875
+      ]
+     ],
+     "draw": [
+      [
+       2.359,
+       0
+      ],
+      [
+       2.382,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4403
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s2",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.389,
+      5.5
+     ],
+     "points": [
+      [
+       127.225,
+       246.4
+      ],
+      [
+       128.075,
+       245.55
+      ]
+     ],
+     "draw": [
+      [
+       2.389,
+       0
+      ],
+      [
+       2.392,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4404
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s3",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.398,
+      5.5
+     ],
+     "points": [
+      [
+       129.989,
+       255.539
+      ],
+      [
+       132.111,
+       253.411
+      ]
+     ],
+     "draw": [
+      [
+       2.398,
+       0
+      ],
+      [
+       2.405,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4405
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s4",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.419,
+      5.5
+     ],
+     "points": [
+      [
+       140.077,
+       244.275
+      ],
+      [
+       140.291,
+       248.1
+      ],
+      [
+       140.927,
+       248.525
+      ],
+      [
+       142.413,
+       247.889
+      ],
+      [
+       145.391,
+       244.489
+      ],
+      [
+       147.727,
+       243.425
+      ]
+     ],
+     "draw": [
+      [
+       2.419,
+       0
+      ],
+      [
+       2.448,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4406
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s5",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.455,
+      5.5
+     ],
+     "points": [
+      [
+       140.713,
+       248.739
+      ],
+      [
+       140.502,
+       251.075
+      ],
+      [
+       138.591,
+       257.45
+      ]
+     ],
+     "draw": [
+      [
+       2.455,
+       0
+      ],
+      [
+       2.475,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4407
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s6",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.482,
+      5.5
+     ],
+     "points": [
+      [
+       143.263,
+       246.825
+      ],
+      [
+       143.691,
+       246.4
+      ]
+     ],
+     "draw": [
+      [
+       2.482,
+       0
+      ],
+      [
+       2.483,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4408
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s7",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.49,
+      5.5
+     ],
+     "points": [
+      [
+       143.902,
+       245.761
+      ],
+      [
+       144.541,
+       245.125
+      ]
+     ],
+     "draw": [
+      [
+       2.49,
+       0
+      ],
+      [
+       2.492,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4409
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s8",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.505,
+      5.5
+     ],
+     "points": [
+      [
+       159.195,
+       256.389
+      ],
+      [
+       156.645,
+       257.661
+      ],
+      [
+       153.245,
+       258.089
+      ],
+      [
+       150.695,
+       257.239
+      ],
+      [
+       149.417,
+       254.475
+      ],
+      [
+       149.845,
+       251.075
+      ],
+      [
+       150.695,
+       250.225
+      ],
+      [
+       150.906,
+       248.525
+      ],
+      [
+       151.967,
+       247.039
+      ],
+      [
+       155.367,
+       244.061
+      ],
+      [
+       156.856,
+       243.85
+      ],
+      [
+       158.556,
+       244.489
+      ],
+      [
+       160.045,
+       245.975
+      ],
+      [
+       160.467,
+       247.25
+      ],
+      [
+       160.467,
+       248.739
+      ],
+      [
+       159.617,
+       250.011
+      ],
+      [
+       156.856,
+       251.075
+      ],
+      [
+       153.031,
+       251.075
+      ],
+      [
+       150.695,
+       250.439
+      ]
+     ],
+     "draw": [
+      [
+       2.505,
+       0
+      ],
+      [
+       2.603,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4410
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s9",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.61,
+      5.5
+     ],
+     "points": [
+      [
+       152.395,
+       246.4
+      ],
+      [
+       153.881,
+       244.911
+      ]
+     ],
+     "draw": [
+      [
+       2.61,
+       0
+      ],
+      [
+       2.614,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4411
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s10",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.621,
+      5.5
+     ],
+     "points": [
+      [
+       150.267,
+       256.6
+      ],
+      [
+       150.695,
+       257.025
+      ]
+     ],
+     "draw": [
+      [
+       2.621,
+       0
+      ],
+      [
+       2.622,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4412
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s11",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.636,
+      5.5
+     ],
+     "points": [
+      [
+       178.317,
+       234.5
+      ],
+      [
+       178.956,
+       236.2
+      ],
+      [
+       177.895,
+       242.15
+      ],
+      [
+       177.045,
+       245.975
+      ],
+      [
+       176.195,
+       246.825
+      ],
+      [
+       175.767,
+       251.289
+      ],
+      [
+       174.281,
+       254.475
+      ],
+      [
+       174.067,
+       257.239
+      ]
+     ],
+     "draw": [
+      [
+       2.636,
+       0
+      ],
+      [
+       2.689,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4413
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s12",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.695,
+      5.5
+     ],
+     "points": [
+      [
+       176.406,
+       246.4
+      ],
+      [
+       174.917,
+       245.975
+      ],
+      [
+       173.431,
+       244.275
+      ],
+      [
+       170.245,
+       244.489
+      ],
+      [
+       168.331,
+       246.189
+      ],
+      [
+       166.417,
+       248.95
+      ],
+      [
+       165.145,
+       252.139
+      ],
+      [
+       164.931,
+       256.389
+      ],
+      [
+       166.845,
+       257.875
+      ],
+      [
+       169.395,
+       257.45
+      ],
+      [
+       171.945,
+       255.539
+      ],
+      [
+       174.067,
+       254.9
+      ]
+     ],
+     "draw": [
+      [
+       2.695,
+       0
+      ],
+      [
+       2.765,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4414
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s13",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.771,
+      5.5
+     ],
+     "points": [
+      [
+       168.545,
+       246.189
+      ],
+      [
+       168.967,
+       245.761
+      ]
+     ],
+     "draw": [
+      [
+       2.771,
+       0
+      ],
+      [
+       2.773,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4415
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s14",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.779,
+      5.5
+     ],
+     "points": [
+      [
+       165.145,
+       256.811
+      ],
+      [
+       165.781,
+       257.45
+      ]
+     ],
+     "draw": [
+      [
+       2.779,
+       0
+      ],
+      [
+       2.781,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4416
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s15",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.788,
+      5.5
+     ],
+     "points": [
+      [
+       173.856,
+       244.489
+      ],
+      [
+       174.281,
+       244.911
+      ]
+     ],
+     "draw": [
+      [
+       2.788,
+       0
+      ],
+      [
+       2.789,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4417
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s16",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.803,
+      5.5
+     ],
+     "points": [
+      [
+       186.572,
+       237.689
+      ],
+      [
+       187.633,
+       238.961
+      ]
+     ],
+     "draw": [
+      [
+       2.803,
+       0
+      ],
+      [
+       2.806,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4418
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s17",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.813,
+      5.5
+     ],
+     "points": [
+      [
+       185.083,
+       244.275
+      ],
+      [
+       184.233,
+       249.589
+      ],
+      [
+       181.897,
+       257.661
+      ]
+     ],
+     "draw": [
+      [
+       2.813,
+       0
+      ],
+      [
+       2.844,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4419
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s18",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.857,
+      5.5
+     ],
+     "points": [
+      [
+       200.403,
+       245.125
+      ],
+      [
+       199.975,
+       244.489
+      ],
+      [
+       198.489,
+       244.061
+      ],
+      [
+       195.514,
+       245.125
+      ],
+      [
+       192.114,
+       248.95
+      ],
+      [
+       190.414,
+       252.989
+      ],
+      [
+       190.839,
+       256.175
+      ],
+      [
+       192.964,
+       257.661
+      ],
+      [
+       197.214,
+       257.45
+      ],
+      [
+       199.975,
+       256.175
+      ]
+     ],
+     "draw": [
+      [
+       2.857,
+       0
+      ],
+      [
+       2.92,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4420
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s19",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.927,
+      5.5
+     ],
+     "points": [
+      [
+       194.239,
+       246.189
+      ],
+      [
+       194.875,
+       245.55
+      ]
+     ],
+     "draw": [
+      [
+       2.927,
+       0
+      ],
+      [
+       2.929,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4421
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s20",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.942,
+      5.5
+     ],
+     "points": [
+      [
+       205.333,
+       245.339
+      ],
+      [
+       208.944,
+       244.911
+      ],
+      [
+       209.794,
+       244.061
+      ],
+      [
+       210.219,
+       240.661
+      ],
+      [
+       209.794,
+       239.175
+      ]
+     ],
+     "draw": [
+      [
+       2.942,
+       0
+      ],
+      [
+       2.964,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4422
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s21",
+     "type": "path",
+     "space": "world",
+     "time": [
+      2.971,
+      5.5
+     ],
+     "points": [
+      [
+       209.155,
+       244.911
+      ],
+      [
+       206.394,
+       255.111
+      ],
+      [
+       206.394,
+       256.6
+      ],
+      [
+       207.669,
+       257.875
+      ],
+      [
+       209.583,
+       257.875
+      ],
+      [
+       213.619,
+       255.961
+      ]
+     ],
+     "draw": [
+      [
+       2.971,
+       0
+      ],
+      [
+       3.016,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4423
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s22",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.023,
+      5.5
+     ],
+     "points": [
+      [
+       209.794,
+       244.275
+      ],
+      [
+       214.894,
+       243.639
+      ]
+     ],
+     "draw": [
+      [
+       3.023,
+       0
+      ],
+      [
+       3.034,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4424
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s23",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.054,
+      5.5
+     ],
+     "points": [
+      [
+       228.691,
+       245.339
+      ],
+      [
+       232.302,
+       244.911
+      ],
+      [
+       233.152,
+       244.061
+      ],
+      [
+       233.577,
+       240.661
+      ],
+      [
+       233.152,
+       239.175
+      ]
+     ],
+     "draw": [
+      [
+       3.054,
+       0
+      ],
+      [
+       3.076,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4425
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s24",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.083,
+      5.5
+     ],
+     "points": [
+      [
+       232.513,
+       244.911
+      ],
+      [
+       229.752,
+       255.111
+      ],
+      [
+       229.752,
+       256.6
+      ],
+      [
+       231.027,
+       257.875
+      ],
+      [
+       232.941,
+       257.875
+      ],
+      [
+       236.977,
+       255.961
+      ]
+     ],
+     "draw": [
+      [
+       3.083,
+       0
+      ],
+      [
+       3.128,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4426
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s25",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.135,
+      5.5
+     ],
+     "points": [
+      [
+       233.152,
+       244.275
+      ],
+      [
+       238.252,
+       243.639
+      ]
+     ],
+     "draw": [
+      [
+       3.135,
+       0
+      ],
+      [
+       3.146,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4427
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s26",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.16,
+      5.5
+     ],
+     "points": [
+      [
+       245.46,
+       234.711
+      ],
+      [
+       245.885,
+       236.2
+      ],
+      [
+       245.671,
+       238.75
+      ],
+      [
+       242.699,
+       252.775
+      ],
+      [
+       244.821,
+       253.625
+      ],
+      [
+       247.799,
+       248.739
+      ],
+      [
+       250.56,
+       245.55
+      ],
+      [
+       252.26,
+       244.911
+      ],
+      [
+       253.749,
+       245.125
+      ],
+      [
+       254.599,
+       246.611
+      ],
+      [
+       254.385,
+       250.439
+      ],
+      [
+       251.621,
+       258.3
+      ]
+     ],
+     "draw": [
+      [
+       3.16,
+       0
+      ],
+      [
+       3.267,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4428
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s27",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.273,
+      5.5
+     ],
+     "points": [
+      [
+       241.849,
+       257.239
+      ],
+      [
+       242.699,
+       252.989
+      ]
+     ],
+     "draw": [
+      [
+       3.273,
+       0
+      ],
+      [
+       3.283,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4429
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s28",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.29,
+      5.5
+     ],
+     "points": [
+      [
+       242.699,
+       255.111
+      ],
+      [
+       244.61,
+       253.839
+      ]
+     ],
+     "draw": [
+      [
+       3.29,
+       0
+      ],
+      [
+       3.295,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4430
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s29",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.302,
+      5.5
+     ],
+     "points": [
+      [
+       248.01,
+       248.739
+      ],
+      [
+       248.435,
+       248.311
+      ]
+     ],
+     "draw": [
+      [
+       3.302,
+       0
+      ],
+      [
+       3.303,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4431
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s30",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.316,
+      5.5
+     ],
+     "points": [
+      [
+       269.423,
+       256.389
+      ],
+      [
+       266.873,
+       257.661
+      ],
+      [
+       263.473,
+       258.089
+      ],
+      [
+       260.923,
+       257.239
+      ],
+      [
+       259.645,
+       254.475
+      ],
+      [
+       260.073,
+       251.075
+      ],
+      [
+       260.923,
+       250.225
+      ],
+      [
+       261.134,
+       248.525
+      ],
+      [
+       262.195,
+       247.039
+      ],
+      [
+       265.595,
+       244.061
+      ],
+      [
+       267.084,
+       243.85
+      ],
+      [
+       268.784,
+       244.489
+      ],
+      [
+       270.273,
+       245.975
+      ],
+      [
+       270.695,
+       247.25
+      ],
+      [
+       270.695,
+       248.739
+      ],
+      [
+       269.845,
+       250.011
+      ],
+      [
+       267.084,
+       251.075
+      ],
+      [
+       263.259,
+       251.075
+      ],
+      [
+       260.923,
+       250.439
+      ]
+     ],
+     "draw": [
+      [
+       3.316,
+       0
+      ],
+      [
+       3.414,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4432
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s31",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.421,
+      5.5
+     ],
+     "points": [
+      [
+       262.623,
+       246.4
+      ],
+      [
+       264.109,
+       244.911
+      ]
+     ],
+     "draw": [
+      [
+       3.421,
+       0
+      ],
+      [
+       3.425,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4433
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s32",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.432,
+      5.5
+     ],
+     "points": [
+      [
+       260.495,
+       256.6
+      ],
+      [
+       260.923,
+       257.025
+      ]
+     ],
+     "draw": [
+      [
+       3.432,
+       0
+      ],
+      [
+       3.433,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4434
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s33",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.453,
+      5.5
+     ],
+     "points": [
+      [
+       287.484,
+       244.275
+      ],
+      [
+       287.909,
+       245.339
+      ],
+      [
+       286.634,
+       253.625
+      ],
+      [
+       287.273,
+       253.839
+      ],
+      [
+       287.484,
+       252.775
+      ],
+      [
+       287.695,
+       253.2
+      ]
+     ],
+     "draw": [
+      [
+       3.453,
+       0
+      ],
+      [
+       3.48,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4435
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s34",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.486,
+      5.5
+     ],
+     "points": [
+      [
+       286.845,
+       254.05
+      ],
+      [
+       285.573,
+       257.025
+      ]
+     ],
+     "draw": [
+      [
+       3.486,
+       0
+      ],
+      [
+       3.494,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4436
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s35",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.5,
+      5.5
+     ],
+     "points": [
+      [
+       287.484,
+       253.839
+      ],
+      [
+       288.973,
+       253.2
+      ],
+      [
+       292.795,
+       247.039
+      ],
+      [
+       294.709,
+       244.911
+      ],
+      [
+       297.259,
+       244.7
+      ],
+      [
+       298.323,
+       246.825
+      ],
+      [
+       298.109,
+       250.225
+      ],
+      [
+       295.984,
+       256.811
+      ],
+      [
+       295.134,
+       258.089
+      ]
+     ],
+     "draw": [
+      [
+       3.5,
+       0
+      ],
+      [
+       3.564,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4437
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s36",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.571,
+      5.5
+     ],
+     "points": [
+      [
+       293.223,
+       246.4
+      ],
+      [
+       293.859,
+       245.761
+      ]
+     ],
+     "draw": [
+      [
+       3.571,
+       0
+      ],
+      [
+       3.573,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4438
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s37",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.586,
+      5.5
+     ],
+     "points": [
+      [
+       313.045,
+       256.389
+      ],
+      [
+       310.495,
+       257.661
+      ],
+      [
+       307.095,
+       258.089
+      ],
+      [
+       304.545,
+       257.239
+      ],
+      [
+       303.267,
+       254.475
+      ],
+      [
+       303.695,
+       251.075
+      ],
+      [
+       304.545,
+       250.225
+      ],
+      [
+       304.756,
+       248.525
+      ],
+      [
+       305.817,
+       247.039
+      ],
+      [
+       309.217,
+       244.061
+      ],
+      [
+       310.706,
+       243.85
+      ],
+      [
+       312.406,
+       244.489
+      ],
+      [
+       313.895,
+       245.975
+      ],
+      [
+       314.317,
+       247.25
+      ],
+      [
+       314.317,
+       248.739
+      ],
+      [
+       313.467,
+       250.011
+      ],
+      [
+       310.706,
+       251.075
+      ],
+      [
+       306.881,
+       251.075
+      ],
+      [
+       304.545,
+       250.439
+      ]
+     ],
+     "draw": [
+      [
+       3.586,
+       0
+      ],
+      [
+       3.684,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4439
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s38",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.691,
+      5.5
+     ],
+     "points": [
+      [
+       306.245,
+       246.4
+      ],
+      [
+       307.731,
+       244.911
+      ]
+     ],
+     "draw": [
+      [
+       3.691,
+       0
+      ],
+      [
+       3.695,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4440
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s39",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.702,
+      5.5
+     ],
+     "points": [
+      [
+       304.117,
+       256.6
+      ],
+      [
+       304.545,
+       257.025
+      ]
+     ],
+     "draw": [
+      [
+       3.702,
+       0
+      ],
+      [
+       3.703,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4441
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s40",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.717,
+      5.5
+     ],
+     "points": [
+      [
+       319.206,
+       243.639
+      ],
+      [
+       320.267,
+       244.7
+      ],
+      [
+       322.395,
+       249.8
+      ],
+      [
+       323.456,
+       250.65
+      ],
+      [
+       324.945,
+       249.8
+      ],
+      [
+       328.131,
+       245.55
+      ]
+     ],
+     "draw": [
+      [
+       3.717,
+       0
+      ],
+      [
+       3.751,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4442
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s41",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.758,
+      5.5
+     ],
+     "points": [
+      [
+       317.931,
+       257.875
+      ],
+      [
+       323.456,
+       252.35
+      ],
+      [
+       323.456,
+       250.861
+      ]
+     ],
+     "draw": [
+      [
+       3.758,
+       0
+      ],
+      [
+       3.779,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4443
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s42",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.785,
+      5.5
+     ],
+     "points": [
+      [
+       319.631,
+       255.961
+      ],
+      [
+       320.695,
+       254.9
+      ]
+     ],
+     "draw": [
+      [
+       3.785,
+       0
+      ],
+      [
+       3.789,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4444
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s43",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.795,
+      5.5
+     ],
+     "points": [
+      [
+       321.117,
+       254.261
+      ],
+      [
+       322.395,
+       252.989
+      ]
+     ],
+     "draw": [
+      [
+       3.795,
+       0
+      ],
+      [
+       3.799,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4445
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s44",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.806,
+      5.5
+     ],
+     "points": [
+      [
+       323.245,
+       252.775
+      ],
+      [
+       323.667,
+       252.561
+      ],
+      [
+       324.731,
+       253.625
+      ],
+      [
+       327.917,
+       258.3
+      ]
+     ],
+     "draw": [
+      [
+       3.806,
+       0
+      ],
+      [
+       3.823,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4446
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s45",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.836,
+      5.5
+     ],
+     "points": [
+      [
+       333.513,
+       245.339
+      ],
+      [
+       337.124,
+       244.911
+      ],
+      [
+       337.974,
+       244.061
+      ],
+      [
+       338.399,
+       240.661
+      ],
+      [
+       337.974,
+       239.175
+      ]
+     ],
+     "draw": [
+      [
+       3.836,
+       0
+      ],
+      [
+       3.858,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4447
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s46",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.865,
+      5.5
+     ],
+     "points": [
+      [
+       337.335,
+       244.911
+      ],
+      [
+       334.574,
+       255.111
+      ],
+      [
+       334.574,
+       256.6
+      ],
+      [
+       335.849,
+       257.875
+      ],
+      [
+       337.763,
+       257.875
+      ],
+      [
+       341.799,
+       255.961
+      ]
+     ],
+     "draw": [
+      [
+       3.865,
+       0
+      ],
+      [
+       3.91,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4448
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s47",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.917,
+      5.5
+     ],
+     "points": [
+      [
+       337.974,
+       244.275
+      ],
+      [
+       343.074,
+       243.639
+      ]
+     ],
+     "draw": [
+      [
+       3.917,
+       0
+      ],
+      [
+       3.928,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4449
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s48",
+     "type": "path",
+     "space": "world",
+     "time": [
+      3.948,
+      5.5
+     ],
+     "points": [
+      [
+       357.082,
+       244.275
+      ],
+      [
+       357.721,
+       246.4
+      ],
+      [
+       358.357,
+       255.75
+      ],
+      [
+       359.207,
+       257.239
+      ],
+      [
+       360.057,
+       257.239
+      ],
+      [
+       361.121,
+       256.389
+      ],
+      [
+       365.157,
+       246.825
+      ],
+      [
+       366.857,
+       245.55
+      ],
+      [
+       366.857,
+       244.7
+      ]
+     ],
+     "draw": [
+      [
+       3.948,
+       0
+      ],
+      [
+       4.013,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4450
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s49",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.02,
+      5.5
+     ],
+     "points": [
+      [
+       367.071,
+       245.55
+      ],
+      [
+       367.707,
+       246.189
+      ],
+      [
+       367.707,
+       255.539
+      ],
+      [
+       368.132,
+       257.025
+      ],
+      [
+       369.407,
+       257.45
+      ],
+      [
+       371.321,
+       255.75
+      ],
+      [
+       373.871,
+       251.289
+      ],
+      [
+       375.993,
+       243.85
+      ]
+     ],
+     "draw": [
+      [
+       4.02,
+       0
+      ],
+      [
+       4.084,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4451
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s50",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.097,
+      5.5
+     ],
+     "points": [
+      [
+       381.664,
+       247.675
+      ],
+      [
+       384.425,
+       244.489
+      ],
+      [
+       386.125,
+       243.639
+      ],
+      [
+       387.825,
+       243.639
+      ],
+      [
+       389.739,
+       246.4
+      ],
+      [
+       389.739,
+       251.075
+      ],
+      [
+       388.675,
+       253.625
+      ],
+      [
+       385.914,
+       257.025
+      ],
+      [
+       383.789,
+       258.089
+      ],
+      [
+       381.875,
+       258.089
+      ],
+      [
+       380.603,
+       256.811
+      ],
+      [
+       380.175,
+       255.325
+      ],
+      [
+       380.175,
+       251.5
+      ],
+      [
+       381.875,
+       247.675
+      ]
+     ],
+     "draw": [
+      [
+       4.097,
+       0
+      ],
+      [
+       4.183,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4452
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s51",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.19,
+      5.5
+     ],
+     "points": [
+      [
+       381.025,
+       257.45
+      ],
+      [
+       381.453,
+       257.875
+      ]
+     ],
+     "draw": [
+      [
+       4.19,
+       0
+      ],
+      [
+       4.191,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4453
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s52",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.198,
+      5.5
+     ],
+     "points": [
+      [
+       386.975,
+       255.961
+      ],
+      [
+       387.403,
+       255.539
+      ]
+     ],
+     "draw": [
+      [
+       4.198,
+       0
+      ],
+      [
+       4.199,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4454
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s53",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.213,
+      5.5
+     ],
+     "points": [
+      [
+       396.641,
+       244.275
+      ],
+      [
+       396.855,
+       248.1
+      ],
+      [
+       397.491,
+       248.525
+      ],
+      [
+       398.977,
+       247.889
+      ],
+      [
+       401.955,
+       244.489
+      ],
+      [
+       404.291,
+       243.425
+      ]
+     ],
+     "draw": [
+      [
+       4.213,
+       0
+      ],
+      [
+       4.242,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4455
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s54",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.249,
+      5.5
+     ],
+     "points": [
+      [
+       397.277,
+       248.739
+      ],
+      [
+       397.066,
+       251.075
+      ],
+      [
+       395.155,
+       257.45
+      ]
+     ],
+     "draw": [
+      [
+       4.249,
+       0
+      ],
+      [
+       4.269,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4456
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s55",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.276,
+      5.5
+     ],
+     "points": [
+      [
+       399.827,
+       246.825
+      ],
+      [
+       400.255,
+       246.4
+      ]
+     ],
+     "draw": [
+      [
+       4.276,
+       0
+      ],
+      [
+       4.277,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4457
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s56",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.284,
+      5.5
+     ],
+     "points": [
+      [
+       400.466,
+       245.761
+      ],
+      [
+       401.105,
+       245.125
+      ]
+     ],
+     "draw": [
+      [
+       4.284,
+       0
+      ],
+      [
+       4.286,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4458
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s57",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.299,
+      5.5
+     ],
+     "points": [
+      [
+       419.581,
+       234.5
+      ],
+      [
+       420.22,
+       236.2
+      ],
+      [
+       419.159,
+       242.15
+      ],
+      [
+       418.309,
+       245.975
+      ],
+      [
+       417.459,
+       246.825
+      ],
+      [
+       417.031,
+       251.289
+      ],
+      [
+       415.545,
+       254.475
+      ],
+      [
+       415.331,
+       257.239
+      ]
+     ],
+     "draw": [
+      [
+       4.299,
+       0
+      ],
+      [
+       4.352,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4459
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s58",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.359,
+      5.5
+     ],
+     "points": [
+      [
+       417.67,
+       246.4
+      ],
+      [
+       416.181,
+       245.975
+      ],
+      [
+       414.695,
+       244.275
+      ],
+      [
+       411.509,
+       244.489
+      ],
+      [
+       409.595,
+       246.189
+      ],
+      [
+       407.681,
+       248.95
+      ],
+      [
+       406.409,
+       252.139
+      ],
+      [
+       406.195,
+       256.389
+      ],
+      [
+       408.109,
+       257.875
+      ],
+      [
+       410.659,
+       257.45
+      ],
+      [
+       413.209,
+       255.539
+      ],
+      [
+       415.331,
+       254.9
+      ]
+     ],
+     "draw": [
+      [
+       4.359,
+       0
+      ],
+      [
+       4.429,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4460
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s59",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.435,
+      5.5
+     ],
+     "points": [
+      [
+       409.809,
+       246.189
+      ],
+      [
+       410.231,
+       245.761
+      ]
+     ],
+     "draw": [
+      [
+       4.435,
+       0
+      ],
+      [
+       4.437,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4461
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s60",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.443,
+      5.5
+     ],
+     "points": [
+      [
+       406.409,
+       256.811
+      ],
+      [
+       407.045,
+       257.45
+      ]
+     ],
+     "draw": [
+      [
+       4.443,
+       0
+      ],
+      [
+       4.445,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4462
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    },
+    {
+     "id": "predict-s61",
+     "type": "path",
+     "space": "world",
+     "time": [
+      4.452,
+      5.5
+     ],
+     "points": [
+      [
+       415.12,
+       244.489
+      ],
+      [
+       415.545,
+       244.911
+      ]
+     ],
+     "draw": [
+      [
+       4.452,
+       0
+      ],
+      [
+       4.453,
+       1,
+       "linear"
+      ]
+     ],
+     "brush": {
+      "width": 4.2,
+      "color": "chalk",
+      "roughness": 0.35,
+      "grain": 0.55,
+      "substrokes": 3,
+      "seed": 4463
+     },
+     "strokeRole": "primary",
+     "_tier": "T1",
+     "z": 2
+    }
+   ]
+  }
+ ]
+}

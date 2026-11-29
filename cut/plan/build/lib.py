@@ -72,21 +72,26 @@ def chalk_text(id_, text, strokes, size, at, t0, cps=9.0, brush=None, tier='T1',
     must meet the tier's minimum (checked here, since paths aren't measured as text by the audit)."""
     mins = {k: v['min'] for k, v in VIDEO['standards']['text'].items()}
     assert size >= mins[tier], f'{id_}: chalk text {size} u below {tier} minimum {mins[tier]} u'
-    G, x, t, nodes, k = strokes['glyphs'], at[0], t0, [], 0
-    per_char = 1.0 / cps
-    for ch in text:
-        g = G.get(ch) or {'adv': 0.3, 'strokes': []}
-        segs = g['strokes']; total = sum(sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(s, s[1:])) for s in segs) or 1
-        for s in segs:
-            L = sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(s, s[1:]))
-            dt = max(0.05, per_char * L / total)
+    # The whole text takes len(text) / cps seconds, lifts included, so `cps` is the rate the viewer sees (the
+    # narration sets it: PLAN 4.1 writes "predict the next word" between "one" and "another", 2.3 s). Pen-up time
+    # (stroke lifts and letter gaps) is IN_AIR of the total, shared equally; pen-down time is shared by stroke length.
+    # IN_AIR 0.25: handwriting kinematics measure "in-air" (pen-up) time as a sizeable share of writing time
+    # (Rosenblum, Parush & Weiss 2003); 25% is this cut's working value, to be checked by eye at review.
+    G = strokes['glyphs']; seglen = lambda s: sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(s, s[1:]))
+    glyphs = [G.get(ch) or {'adv': 0.3, 'strokes': []} for ch in text]
+    n_str = sum(len(g['strokes']) for g in glyphs); L_all = sum(seglen(s) for g in glyphs for s in g['strokes']) or 1
+    IN_AIR = 0.25; total = len(text) / cps; pen = total * (1 - IN_AIR); lift = total * IN_AIR / (n_str + len(text))
+    x, t, nodes, k = at[0], t0, [], 0
+    for g in glyphs:
+        for s in g['strokes']:
+            dt = pen * seglen(s) / L_all
             pts = [[R3(x + px * size), R3(at[1] + py * size)] for px, py in s]
             n = {'id': f'{id_}-s{k}', 'type': 'path', 'space': 'world', 'time': [R3(t), time_end or R3(t + 600)], 'points': pts,
                  'draw': [[R3(t), 0], [R3(t + dt), 1, 'linear']], 'brush': brush or {'width': 4.2, 'color': 'chalk', 'roughness': 0.35, 'grain': 0.55, 'substrokes': 3, 'seed': 4402 + k},
                  'strokeRole': 'primary', '_tier': tier}
             if tip: n['tip'] = tip
-            nodes.append(n); t += dt + 0.03; k += 1   # a brief lift between strokes
-        x += g['adv'] * size; t += 0.02
+            nodes.append(n); t += dt + lift; k += 1   # pen lifts between strokes
+        x += g['adv'] * size; t += lift
     return nodes, R3(t)
 
 def img_src(unit_dir, id_):
