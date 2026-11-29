@@ -42,13 +42,15 @@
   "sand1": "#B89B72",
   "paper": "#F4EDDF",
   "inkRed": "#B3262E",
+  "stampInk": "#7A141C",
   "thread": "#C8323A",
   "dictCloth": "#6E1F24",
   "board": "#1F2A26",
   "chalk": "#F2F2EA",
   "chalkDim": "#9FA8A2",
   "textWarm": "#F4EFE6",
-  "heroAmber": "#FFB547"
+  "heroAmber": "#FFB547",
+  "sunlitAmber": "#FFE0AE"
  },
  "fonts": {
   "display": "assets/fonts/InterDisplay-SemiBold.otf",
@@ -198,6 +200,16 @@
   },
   "defaultTier": "T1",
   "readableOpacity": 0.5,
+  "contrast": {
+   "min": 4.5,
+   "minTitle": 3,
+   "titleTiers": [
+    "T3"
+   ],
+   "opacity": 0.95,
+   "rule": "T6",
+   "_why": "WCAG 2.2 SC 1.4.3: 4.5:1, 3:1 for large text (T3 titles); measured on the settled label (opacity >= 0.95) by the method in STANDARDS R5"
+  },
   "titleSafe": [
    50,
    28.125,
