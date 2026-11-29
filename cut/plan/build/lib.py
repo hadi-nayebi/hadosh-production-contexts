@@ -89,7 +89,7 @@ def chalk_text(id_, text, strokes, size, at, t0, cps=9.0, brush=None, tier='T1',
             pts = [[R3(x + px * size), R3(at[1] + py * size)] for px, py in s]
             n = {'id': f'{id_}-s{k}', 'type': 'path', 'space': 'world', 'time': [R3(t), time_end or R3(t + 600)], 'points': pts,
                  'draw': [[R3(t), 0], [R3(t + dt), 1, 'linear']], 'brush': brush or {'width': 4.2, 'color': 'chalk', 'roughness': 0.35, 'grain': 0.55, 'substrokes': 3, 'seed': 4402 + k},
-                 'strokeRole': 'primary', '_tier': tier}
+                 'strokeRole': 'primary', 'tier': tier, 'textOf': id_, 'textSize': R3(size)}   # measured as one readable text (T1-T6)
             if tip: n['tip'] = tip
             nodes.append(n); t += dt + lift; k += 1   # pen lifts between strokes
         x += g['adv'] * size; t += lift
