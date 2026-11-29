@@ -1,0 +1,89 @@
+# r3 review gate — run 1 (pipeline render, not a candidate)
+
+**Verdict: don't deliver.** Blockers: Unit 2 is still the r2 vector unit (P3, P4, P6, P12, P14, P15, P17, P19, P20, P21 open, and an unconnected cut into it at 46.87 s); R1 squint-level text in four places (below); the Unit 1 growth label reads "×300", not ">300×" (PLAN 1.9).
+
+- Render: `build/film.mp4` from `quadrillions/claude-cut` at 2c9f8c2 sources (chunks rendered from 619110b; the later commits change only QA metadata), 1920×1080, 30 fps, 4711 frames, 157.04 s. Not committed (pipeline test); no proxy posted.
+- Reviewer: the hourly run that built the tooling, not a fresh agent. The skill asks for a fresh agent; the next gate run on a candidate must use one.
+- Evidence: `reviews/r3-gate-evidence/` (contact sheets at 480×270, 1 fps; cut pairs; title crop). The full set (join, cut, beat and 390 px frames, 108 files) comes from `python3 tools/gate_kit.py build/film.mp4 build/gate --cuts=46.87,100.40,100.70,120.93`.
+
+## Step 1 — measured checks
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| Schema (`validate.mjs`) | 0 errors, 0 warnings | 0 | pass |
+| Picture audit T1–T3, T5, L1–L3, I3 (`audit.mjs --step 0.5`, 315 samples) | 277 failures: 274 inside Unit 2 (r2: T1 labels at 11 u against 33, T5 ×70, L1 strokes to 0.01 u); outside it only I3 at 3.0 s (A1-w0 4.1%, A1-w1 2.9%) and 8.0 s (A3-w2 5.7%): birds crossing the radio words | thresholds in video.json `standards` | **fail** |
+| Frozen stretches (`qa.py`) | none outside the designed stills 35.60–38.02 s (PLAN 1.12) and 83.65–86.15 s (2.9) | 1.5 s | pass |
+| Single-frame pops (`qa.py`, frame unlike both matching neighbours) | none | 0 | pass |
+| Hard cuts (listed for Step 2) | 46.87 (u1-sky → u2-work), 100.40, 100.70, 120.93 (u3-desk stepped frames) | each connected | 46.87 fails (Step 2) |
+| Seams (`render.mjs film`) | 8 chunks, 4711/4711 frames, one-frame steps at every join | exact | pass |
+| A1 loudness (after AAC) | −14.2 LUFS, −1.5 dBTP, LRA 8.1 LU | −14 ± 0.5, ≤ −1 dBTP | pass |
+| A3 speech − music, every clip | 21.4–23.0 dB outside Unit 2; L08–L17 31–38 dB (r2 music at −24) | ≥ 20 (target 22) | pass |
+| A3 speech − fx | L10 17.3, L11 19.5, L13 19.5, L14 19.6, L15 15.3 dB; all others ≥ 20 | ≥ 20 | **fail** (Unit 2, r2 `fx.wav`) |
+| A5 gap effects | 95.35 s: 9.1 dB under L18 ("What set this in motion", the spot Hadi named) | ≥ 10 dB under | **fail** (Unit 2 → 3 gap, r2 effect) |
+| A6 beds | fx floor ≈ −39 dBFS over 47.9–83.2 and 87.3–93.0 s | none | **fail** (Unit 2, r2 hum) |
+| R4 placeholders | 0 remaining (intake log) | 0 | pass |
+
+The I3 hits at 3.0 and 8.0 s are the open note on WORKLOG item 13 (birds leaving a word cross its neighbours).
+
+## Step 2 — look at the film (contact sheets read at 25%)
+
+| Shot (film s) | Smells | Notes |
+|---|---|---|
+| u1-radio 0–12.15 | none | Real room, radio, dusk window; words rise and become birds (sheet-01, 2–11 s). R1: the agent words ("I read what", 9 s) are near squint size at 25%. |
+| u1-sky 12.15–46.85 | none | Murmuration forms "3.2 quadrillion" (14–20 s), 2024/2026 readable (21–24 s), ×10 laps stay in frame (41–45 s). R1: the orange source line "Google alone, by Google's own count" (18–20 s) and "all usable public text… / Epoch AI estimate" (31–37 s) need a squint. The 1/10 human flock (28–37 s) is faint. Label reads "×300" (24 s), PLAN 1.9 says ">300×". |
+| join 46.87 | unconnected cut, no scene | Sky with the dive line → plain dark frame with a dotted line (cut-46.87 pair). |
+| u2-work 46.85–96.25 (r2) | no scene; vector outlines; mostly empty frame; small text and hairlines; repeated icons; unconnected cuts; black gap about 94–96 s (only the hero visible) | The whole r2 unit: cards in ~10% of the frame (1:11), "ELECTRONS → ENERGY" cut off at the left edge (1:12–1:18), the same engine icon and dot web repeated (1:27–1:33). |
+| u3-room 96.25–99.67 | none | Library at night, lamp-lit desk. |
+| u3-desk 99.67–131.96 | none (stepped paper frames at 100.40/100.70 are designed cuts) | Real paper, dictionary, tiles, stamp, blocks; text-birds circle the reading room (2:08–2:11). R1: the probability labels "box 9% … oven 62%" (1:53–1:54) need a squint. |
+| u4-board 131.96–157.04 | none | Photographed board, handwritten chalk at the words, eraser ghosts. R1: "the cat sat on the mat" (T2) and "2017 / today" need a squint at 25%; the title's decimal point is the hero (an amber dot, clear at full size, `title-155.5.jpg`) but at 25% the title reads "3 2 Quadrillion". |
+
+## Step 3 — feedback reconciliation (every sentence of `r2-hadi-verbatim.md`)
+
+| Point | Status | Evidence in this render |
+|---|---|---|
+| P1 channel change into Hadi's voice | resolved | 0–12.0 s, locked tuner (S5 approval) |
+| P2 robot voices recede with the zoom; words become the swarm | resolved | radio −11…−18 dB re narrator (A8); pull-back 5–9 s (sheet-01) |
+| P16 a real flock; spoken words become dots, then the number | resolved | 3–20 s (sheet-01) |
+| P9 2024/2026 too small; every text size from research | resolved for 2024/2026 (21–24 s); **open** for the R1 squint list in Step 2 | sheet-01 |
+| P3 effects compete with narration (incl. "What set this in motion") | **open** | A3 L10–L15, A5 at 95.35 s (Unit 2, r2 fx) |
+| P13 ×10 framing | resolved | 41–45 s, counter in frame (sheet-02) |
+| P8 "Did you know…" | resolved | L01 at 12.0 s |
+| P6 keep "Think about it", cut the pause to 50–60% | **open** | effect kept; the r2 unit still leaves 1.46 s (L16 end 37.94 → L17 39.4 unit s), plan 0.87 s |
+| P7 "read" as past tense | resolved | L13 and A1 takes say "red" (approved by ear) |
+| P14 stream labels centred, in frame | **open** | 1:12–1:18, label cut off at the left (sheet-03) |
+| P12 thicker strokes, incl. Unit 2 example borders | **open** in Unit 2; resolved in Units 1, 3, 4 | sheet-03 |
+| P21 symbols too small | **open** in Unit 2 | 1:12 icons |
+| P17 repeated symbols for physical/cognitive power | **open** | 1:27–1:33 |
+| P18 static dotted lines at Unit 3 start | resolved | 1:36–2:11, none (Unit 2's opening dotted line 0:47–0:50 is r2) |
+| P10 Unit 3 text legibility, low-quality assets | resolved except the probability labels (R1) | sheet-04 |
+| P4 Unit 3 noise bed | resolved in Unit 3 (no bed 96–132 s); **open** film-wide (Unit 2 beds) | audioqa |
+| P19 desk looks like a desk; real image assets | resolved in Units 1, 3, 4; **open** in Unit 2 | sheets |
+| P15 frame use, overlaps | resolved in Units 1, 3, 4; **open** in Unit 2 | 1:11 |
+| P5 Unit 4 effect too loud / paper-like | resolved by measurement (A3 pass); by-ear identification pending Hadi (A7) | L24/L25 |
+| P22 board colour | resolved | photographed board 2:12+ |
+| P11 Unit 4 too small and thin | resolved for boxes/timeline strokes (L4 4.17–4.52 u); **open** for the T2 example row (R1) | sheet-05 |
+| P20 every unit in a scene | resolved in Units 1, 3, 4; **open** in Unit 2 | sheets |
+| I7 assets, skills, depth (2D), hourly run, read/red | answered: skills in repo and used; asset audit `ASSETS-r3-audit.md`; depth via E1; this run | — |
+| Asset transfer protocol (21:06 ET) | answered | Drive-only intake (`tools/intake.py`) |
+| S1–S4 Unit 1 sound | resolved | locked tuner, measured (A5, A7, A8) |
+| S5 approved; double the pause; seal | resolved | 0.80 s, `plan/locked/u1-radio.json` |
+
+## Step 4 — craft scores (0–5)
+
+| Category | Score | Weakest shot |
+|---|---|---|
+| Direction | 3 | u2-work (r2: no single idea per beat) |
+| Motion craft | 3 | u2-work |
+| Visual assets and depth | 2 | u2-work (vector, flat) — **blocks** |
+| Legibility | 2 | R1 squint list; u2-work — **blocks** |
+| Transitions | 2 | 46.87 s cut into Unit 2 — **blocks** |
+| Audio | 3 | Unit 2 fx and beds |
+
+Units 1, 3 and 4 alone would score 4 on assets and transitions; Unit 2 holds the film down.
+
+## To pass
+
+1. Unit 2 r3 (WORKLOG item 14, claimed by a live session since 2026-11-28 23:57Z with no commit since 03:02Z): street scene, real assets, P6/P12/P14/P17/P20/P21, its own fx and music at A3/A5, no beds; a connected join from the dive.
+2. R1 list: enlarge or cut the Unit 1 source lines and Epoch line, the Unit 3 probability labels, the Unit 4 T2 example row; make the title's decimal point read at 25% (larger hero dot or a chalk point under it).
+3. Unit 1 growth label ">300×" (PLAN 1.9), and the I3 hits at 3.0 and 8.0 s (birds over the radio words).
+4. Re-run in a fresh agent on the candidate render.
