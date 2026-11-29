@@ -18,7 +18,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const [mode, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : d; };
+const [mode, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : d; }, flag = k => rest.includes(k); // flag(): a switch with no value (s-codex-034: opt() read the next argument, undefined when trailing)
 const run = (cmd, args) => new Promise((ok, bad) => { const p = spawn(cmd, args, {stdio: ['ignore', 'inherit', 'inherit']}); p.on('close', c => c ? bad(Error(cmd + ' exited ' + c)) : ok()); });
 
 // A1 master: gain to the loudness target, then a true-peak ceiling (a limiter at 4x oversampling, 0.8 dB under the
@@ -121,8 +121,9 @@ async function filmChunks() {
     u.key = h.digest('hex'); u.file = path.join(dir, u.name + '.mp4'); u.keyFile = path.join(dir, u.name + '.key.json'); });
   if (mode === 'keys') { for (const u of U) console.log(`${u.name}\t${u.i0}-${u.i1 - 1}\t${u.key}`); return; }
   const only = opt('--only') ? opt('--only').split(',') : null, current = async u => { try { return JSON.parse(await readFile(u.keyFile, 'utf8')).key === u.key && existsSync(u.file); } catch { return false; } };
+  if (mode === 'film' && flag('--no-render')) { const stale = []; for (const u of U) if (!(only && !only.includes(u.id) && !only.includes(u.name)) && !(await current(u))) stale.push(u.name);
+    if (stale.length) { console.error(`--no-render: stale or missing: ${stale.join(', ')}`); process.exitCode = 2; throw Error('--no-render and ' + stale.length + ' chunk(s) stale'); } }
   for (const u of U) { if (only && !only.includes(u.id) && !only.includes(u.name)) continue; if (await current(u)) { console.log(`${u.name}: current (${u.key.slice(0, 12)})`); continue; }
-    if (mode === 'film' && opt('--no-render') != null) throw Error(u.name + ' is stale and --no-render was given');
     const n = u.i1 - u.i0, t1 = Date.now(), ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
       '-crf', String(O.crf), '-pix_fmt', 'yuv420p', '-video_track_timescale', String(fps * 512), u.file + '.part.mp4'], {stdio: ['pipe', 'inherit', 'inherit']});
     for (let i = u.i0; i < u.i1; i++) { const buf = await frame(i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
