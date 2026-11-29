@@ -26,7 +26,7 @@ r, d = room_u.t, desk_u.t
 SRC = lambda i: img_src('units/03-origin', i)
 IDS = ['U3-reading-room', 'U3-desk', 'U3-lamp-cone', 'U3-paper-folded', 'U3-paper-half', 'U3-paper-open-clean', 'U3-dictionary-closed',
        'U3-dictionary-open', 'U3-tile', 'U3-tile-glow', 'U3-stamp', 'U3-ink-mark', 'U3-block-1', 'U3-block-2', 'U3-block-3',
-       'U3-cup', 'U3-pencil']
+       'U3-pencil']
 ASSETS = {i: SRC(i) for i in IDS}
 ASSETS['U1-starling-sheet'] = {'src': '../01-scale/assets/img/U1-starling-sheet.png', 'kind': 'image'}
 SFX = lambda i, at, g: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
@@ -210,8 +210,10 @@ nodes.append({'id': 'lamp-cone', 'type': 'image', 'space': 'world', 'time': [0, 
               '_why': 'secondary and ambient: the light cone with floating dust over everything on the desk; it flickers faintly and glints at "holy grail" (3.2)'})
 nodes.append({'id': 'pencil', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-pencil', 'at': [-70, 470], 'size': [230, 230], 'z': 25,
               'depth': {'d': 0.7}, '_why': 'foreground layer (I8): near the desk edge, closer than the focus plane, so it blurs and moves faster under pans'})
-nodes.append({'id': 'cup', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-cup', 'at': [930, 470], 'size': [240, 240], 'z': 25,
-              'depth': {'d': 0.7}, '_why': 'foreground layer (I8), opposite corner'})
+# (gate 4i: the teacup that sat here, cut by the right frame edge out of focus, read as a stray bright blob at 99.8-126 s,
+# and every in-frame spot on the lit desk is taken by the paper, dictionary, tiles, candidates or blocks in some beat; a
+# -2 stop falloff grade turned it into a grey lump. Removed: the pencil carries the near plane (I8), with the lamp, the
+# desk and the room's back wall behind it.)
 
 # ---- the paper (3.1, then 3.4) ----
 PAPER_SMALL_C, PAPER_SMALL = (215, 175), 0.45

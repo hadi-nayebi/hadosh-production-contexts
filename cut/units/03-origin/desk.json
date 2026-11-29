@@ -64,10 +64,6 @@
    "src": "assets/img/U3-block-3.png",
    "kind": "image"
   },
-  "U3-cup": {
-   "src": "assets/img/U3-cup.png",
-   "kind": "image"
-  },
   "U3-pencil": {
    "src": "assets/img/U3-pencil.png",
    "kind": "image"
@@ -840,46 +836,6 @@
       "d": 0.7
      },
      "_why": "foreground layer (I8): near the desk edge, closer than the focus plane, so it blurs and moves faster under pans",
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        1
-       ],
-       [
-        26.2,
-        1
-       ],
-       [
-        26.5,
-        0,
-        "enter"
-       ]
-      ]
-     }
-    },
-    {
-     "id": "cup",
-     "type": "image",
-     "space": "world",
-     "time": [
-      0,
-      26.5
-     ],
-     "asset": "U3-cup",
-     "at": [
-      930,
-      470
-     ],
-     "size": [
-      240,
-      240
-     ],
-     "z": 25,
-     "depth": {
-      "d": 0.7
-     },
-     "_why": "foreground layer (I8), opposite corner",
      "tracks": {
       "opacity": [
        [
