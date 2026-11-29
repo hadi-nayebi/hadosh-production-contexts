@@ -339,5 +339,17 @@ unit = {'id': u.id, 'title': 'Unit 4 · the morning classroom and the board (PLA
         'duck': [{'bus': 'music', 'under': 'voice', 'depth_dB': -9, 'attack': 0.05, 'release': 0.4, 'threshold_dB': -40, '_rule': 'A4'}],
         'scenes': [{'id': 'classroom', 'time': [0, END], 'nodes': nodes}]}
 write(U / 'assets/copy.json', {}); write(U / 'unit.json', unit)
+
+# Ending A/B (s-codex-032, s-codex-038): the B side is this same unit with only the score swapped for Codex's t01
+# arrangement of the repeated bar, so the picture, effects, voice and ducking are identical and the score is the only
+# perceptible change for Hadi's choice. Derived here on every build; never edit unit-ending-t01.json by hand.
+B = json.loads(json.dumps(unit))
+main_music = next(c for c in audio if c['id'] == 'music')
+B['title'] = unit['title'] + ' — ending A/B: Codex t01 score (s-codex-032); picture and effects identical to unit.json (s-codex-038)'
+B['audio'] = [{'id': 'music', 'asset': '../../assets/audio/U4-score-ending-t01-mix.wav', 'at': 0.0, 'from': 0.0, 'to': END, 'fadeOut': 1.5,
+               'gain_dB': main_music['gain_dB'], 'bus': 'music', 'gainTrack': main_music['gainTrack'],
+               '_rule': 'A9 (Codex t01 arrangement of the repeated bar, s-codex-032), A4 (level, same gain and offsets as side A)'}] + \
+             [c for c in audio if c.get('bus') != 'music']
+write(U / 'unit-ending-t01.json', B)
 for row in FX_LOG: print('fx', *row)
 print(f'4.3 title done {e_title}, end {END}; 4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (trace at {t(word("L25", "trace"))}); sketch {t_sk}-{e_sk}')

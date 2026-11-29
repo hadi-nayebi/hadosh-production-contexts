@@ -1,6 +1,6 @@
 {
  "id": "u4-board",
- "title": "Unit 4 · the morning classroom and the board (PLAN 4.1-4.3) — ending A/B: Codex U4-score-ending-t01 (s-codex-032)",
+ "title": "Unit 4 · the morning classroom and the board (PLAN 4.1-4.3) — ending A/B: Codex t01 score (s-codex-032); picture and effects identical to unit.json (s-codex-038)",
  "duration": 25.08,
  "copy": "assets/copy.json",
  "assets": {
@@ -22,6 +22,10 @@
   },
   "U4-eraser-plate": {
    "src": "assets/img/U4-eraser-plate.png",
+   "kind": "image"
+  },
+  "U4-slate-shade": {
+   "src": "assets/img/U4-slate-shade.png",
    "kind": "image"
   },
   "copy": {
@@ -86,7 +90,6 @@
    "fadeOut": 1.5,
    "gain_dB": -19.5,
    "bus": "music",
-   "_rule": "A9 (Codex t01 arrangement of the repeated bar, s-codex-032), A4 (level)",
    "gainTrack": [
     [
      0,
@@ -100,7 +103,8 @@
      9.91,
      6.1
     ]
-   ]
+   ],
+   "_rule": "A9 (Codex t01 arrangement of the repeated bar, s-codex-032), A4 (level, same gain and offsets as side A)"
   },
   {
    "id": "L24",
@@ -396,6 +400,36 @@
      "_why": "I6/I1/P22: the photographed classroom with a real slate, frame and chalk rail; the board plane is the focus plane (d 1)"
     },
     {
+     "id": "slate-shade",
+     "type": "image",
+     "space": "world",
+     "time": [
+      0,
+      25.08
+     ],
+     "asset": "U4-slate-shade",
+     "at": [
+      268.0,
+      53.0
+     ],
+     "size": [
+      482.0,
+      218.0
+     ],
+     "depth": {
+      "d": 1
+     },
+     "z": 1,
+     "edgeFade": {
+      "left": 0.03,
+      "right": 0.03,
+      "top": 0.06,
+      "bottom": 0.02
+     },
+     "_rule": "T6 (R5): chalk across the sun shafts measured 1.8-2.9:1; the window light on the slate keeps 25% of its lift here (plan/build/u4_slate_shade.py), under the chalk",
+     "_why": "gate 3e: the same photograph, the shafts weaker on the writing area only (wall, frame and rail untouched); feathered into the plate"
+    },
+    {
      "id": "desks-fg",
      "type": "image",
      "space": "world",
@@ -512,7 +546,9 @@
       "seed": 100
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -586,7 +622,9 @@
       "seed": 101
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -644,7 +682,9 @@
       "seed": 102
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -730,7 +770,9 @@
       "seed": 103
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -800,7 +842,9 @@
       "seed": 104
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -874,7 +918,9 @@
       "seed": 105
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -932,7 +978,9 @@
       "seed": 106
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1030,7 +1078,9 @@
       "seed": 107
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1088,7 +1138,9 @@
       "seed": 108
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1146,7 +1198,9 @@
       "seed": 109
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1204,7 +1258,9 @@
       "seed": 110
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1266,7 +1322,9 @@
       "seed": 111
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1368,7 +1426,9 @@
       "seed": 112
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1470,7 +1530,9 @@
       "seed": 113
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1596,7 +1658,9 @@
       "seed": 114
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1654,7 +1718,9 @@
       "seed": 115
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1728,7 +1794,9 @@
       "seed": 116
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1790,7 +1858,9 @@
       "seed": 117
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1848,7 +1918,9 @@
       "seed": 118
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -1910,7 +1982,9 @@
       "seed": 119
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -2036,7 +2110,9 @@
       "seed": 120
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -2094,7 +2170,9 @@
       "seed": 121
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -2196,7 +2274,9 @@
       "seed": 122
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "series",
+     "textSize": 28.369,
      "z": 10,
      "depth": {
       "d": 1
@@ -2298,7 +2378,9 @@
       "seed": 300
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2356,7 +2438,9 @@
       "seed": 301
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2414,7 +2498,9 @@
       "seed": 302
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2488,7 +2574,9 @@
       "seed": 303
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2550,7 +2638,9 @@
       "seed": 304
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2676,7 +2766,9 @@
       "seed": 305
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2734,7 +2826,9 @@
       "seed": 306
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2816,7 +2910,9 @@
       "seed": 307
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2914,7 +3010,9 @@
       "seed": 308
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -2972,7 +3070,9 @@
       "seed": 309
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3034,7 +3134,9 @@
       "seed": 310
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3124,7 +3226,9 @@
       "seed": 311
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3194,7 +3298,9 @@
       "seed": 312
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3268,7 +3374,9 @@
       "seed": 313
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3326,7 +3434,9 @@
       "seed": 314
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3396,7 +3506,9 @@
       "seed": 315
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3470,7 +3582,9 @@
       "seed": 316
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3528,7 +3642,9 @@
       "seed": 317
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3626,7 +3742,9 @@
       "seed": 318
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3684,7 +3802,9 @@
       "seed": 319
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3742,7 +3862,9 @@
       "seed": 320
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3868,7 +3990,9 @@
       "seed": 321
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -3926,7 +4050,9 @@
       "seed": 322
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4000,7 +4126,9 @@
       "seed": 323
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4058,7 +4186,9 @@
       "seed": 324
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4144,7 +4274,9 @@
       "seed": 325
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4270,7 +4402,9 @@
       "seed": 326
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4328,7 +4462,9 @@
       "seed": 327
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4402,7 +4538,9 @@
       "seed": 328
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4464,7 +4602,9 @@
       "seed": 329
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4530,7 +4670,9 @@
       "seed": 330
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4600,7 +4742,9 @@
       "seed": 331
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4674,7 +4818,9 @@
       "seed": 332
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4732,7 +4878,9 @@
       "seed": 333
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4818,7 +4966,9 @@
       "seed": 334
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -4900,7 +5050,9 @@
       "seed": 335
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -5006,7 +5158,9 @@
       "seed": 336
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -5080,7 +5234,9 @@
       "seed": 337
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -5142,7 +5298,9 @@
       "seed": 338
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -5224,7 +5382,9 @@
       "seed": 339
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -5322,7 +5482,9 @@
       "seed": 340
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "predict",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -5516,7 +5678,9 @@
       "seed": 700
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5576,7 +5740,9 @@
       "seed": 701
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5620,7 +5786,9 @@
       "seed": 702
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5704,7 +5872,9 @@
       "seed": 703
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5748,7 +5918,9 @@
       "seed": 704
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5792,7 +5964,9 @@
       "seed": 705
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5904,7 +6078,9 @@
       "seed": 706
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -5948,7 +6124,9 @@
       "seed": 707
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6024,7 +6202,9 @@
       "seed": 708
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6116,7 +6296,9 @@
       "seed": 709
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6172,7 +6354,9 @@
       "seed": 710
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6232,7 +6416,9 @@
       "seed": 711
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6276,7 +6462,9 @@
       "seed": 712
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6364,7 +6552,9 @@
       "seed": 713
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6456,7 +6646,9 @@
       "seed": 714
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6512,7 +6704,9 @@
       "seed": 715
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6572,7 +6766,9 @@
       "seed": 716
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6616,7 +6812,9 @@
       "seed": 717
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6708,7 +6906,9 @@
       "seed": 718
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6768,7 +6968,9 @@
       "seed": 719
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6812,7 +7014,9 @@
       "seed": 720
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6884,7 +7088,9 @@
       "seed": 721
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -6940,7 +7146,9 @@
       "seed": 722
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7000,7 +7208,9 @@
       "seed": 723
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7044,7 +7254,9 @@
       "seed": 724
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7128,7 +7340,9 @@
       "seed": 725
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7172,7 +7386,9 @@
       "seed": 726
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7216,7 +7432,9 @@
       "seed": 727
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7328,7 +7546,9 @@
       "seed": 728
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7372,7 +7592,9 @@
       "seed": 729
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7480,7 +7702,9 @@
       "seed": 730
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7524,7 +7748,9 @@
       "seed": 731
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7568,7 +7794,9 @@
       "seed": 732
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7612,7 +7840,9 @@
       "seed": 733
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7704,7 +7934,9 @@
       "seed": 734
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7760,7 +7992,9 @@
       "seed": 735
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7820,7 +8054,9 @@
       "seed": 736
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7864,7 +8100,9 @@
       "seed": 737
      },
      "strokeRole": "primary",
-     "_tier": "T2",
+     "tier": "T2",
+     "textOf": "example",
+     "textSize": 15.957,
      "z": 10,
      "depth": {
       "d": 1
@@ -7956,7 +8194,9 @@
       "seed": 900
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8072,7 +8312,9 @@
       "seed": 901
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8184,7 +8426,9 @@
       "seed": 902
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8228,7 +8472,9 @@
       "seed": 903
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8288,7 +8534,9 @@
       "seed": 904
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8332,7 +8580,9 @@
       "seed": 905
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8404,7 +8654,9 @@
       "seed": 906
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8460,7 +8712,9 @@
       "seed": 907
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8520,7 +8774,9 @@
       "seed": 908
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8564,7 +8820,9 @@
       "seed": 909
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8652,7 +8910,9 @@
       "seed": 910
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8720,7 +8980,9 @@
       "seed": 911
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8804,7 +9066,9 @@
       "seed": 912
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8896,7 +9160,9 @@
       "seed": 913
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8940,7 +9206,9 @@
       "seed": 914
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -8988,7 +9256,9 @@
       "seed": 915
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9048,7 +9318,9 @@
       "seed": 916
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9092,7 +9364,9 @@
       "seed": 917
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9164,7 +9438,9 @@
       "seed": 918
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9280,7 +9556,9 @@
       "seed": 919
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9324,7 +9602,9 @@
       "seed": 920
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9372,7 +9652,9 @@
       "seed": 921
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9464,7 +9746,9 @@
       "seed": 922
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9572,7 +9856,9 @@
       "seed": 923
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9620,7 +9906,9 @@
       "seed": 924
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9664,7 +9952,9 @@
       "seed": 925
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -9752,7 +10042,9 @@
       "seed": 926
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "agents",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11193,7 +11485,9 @@
       "seed": 1300
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "y2017",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11289,7 +11583,9 @@
       "seed": 1301
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "y2017",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11333,7 +11629,9 @@
       "seed": 1302
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "y2017",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11385,7 +11683,9 @@
       "seed": 1303
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "y2017",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11445,7 +11745,9 @@
       "seed": 1304
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "y2017",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11501,7 +11803,9 @@
       "seed": 1400
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11561,7 +11865,9 @@
       "seed": 1401
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11605,7 +11911,9 @@
       "seed": 1402
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11697,7 +12005,9 @@
       "seed": 1403
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11765,7 +12075,9 @@
       "seed": 1404
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11849,7 +12161,9 @@
       "seed": 1405
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -11941,7 +12255,9 @@
       "seed": 1406
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12017,7 +12333,9 @@
       "seed": 1407
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12077,7 +12395,9 @@
       "seed": 1408
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12125,7 +12445,9 @@
       "seed": 1409
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "today",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12205,7 +12527,9 @@
       "seed": 1500
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12261,7 +12585,9 @@
       "seed": 1501
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12305,7 +12631,9 @@
       "seed": 1502
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12365,7 +12693,9 @@
       "seed": 1503
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12409,7 +12739,9 @@
       "seed": 1504
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12481,7 +12813,9 @@
       "seed": 1505
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12549,7 +12883,9 @@
       "seed": 1506
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12633,7 +12969,9 @@
       "seed": 1507
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12745,7 +13083,9 @@
       "seed": 1508
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12789,7 +13129,9 @@
       "seed": 1509
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12849,7 +13191,9 @@
       "seed": 1510
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12897,7 +13241,9 @@
       "seed": 1511
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -12985,7 +13331,9 @@
       "seed": 1512
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13041,7 +13389,9 @@
       "seed": 1513
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13101,7 +13451,9 @@
       "seed": 1514
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13145,7 +13497,9 @@
       "seed": 1515
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13237,7 +13591,9 @@
       "seed": 1516
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13297,7 +13653,9 @@
       "seed": 1517
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13341,7 +13699,9 @@
       "seed": 1518
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13413,7 +13773,9 @@
       "seed": 1519
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13481,7 +13843,9 @@
       "seed": 1520
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13565,7 +13929,9 @@
       "seed": 1521
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13609,7 +13975,9 @@
       "seed": 1522
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13657,7 +14025,9 @@
       "seed": 1523
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13713,7 +14083,9 @@
       "seed": 1524
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13773,7 +14145,9 @@
       "seed": 1525
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13817,7 +14191,9 @@
       "seed": 1526
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-understand",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13897,7 +14273,9 @@
       "seed": 1700
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13953,7 +14331,9 @@
       "seed": 1701
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -13997,7 +14377,9 @@
       "seed": 1702
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14085,7 +14467,9 @@
       "seed": 1703
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14197,7 +14581,9 @@
       "seed": 1704
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14241,7 +14627,9 @@
       "seed": 1705
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14285,7 +14673,9 @@
       "seed": 1706
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14333,7 +14723,9 @@
       "seed": 1707
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14389,7 +14781,9 @@
       "seed": 1708
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14449,7 +14843,9 @@
       "seed": 1709
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14493,7 +14889,9 @@
       "seed": 1710
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-use",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14545,7 +14943,9 @@
       "seed": 1800
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14589,7 +14989,9 @@
       "seed": 1801
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14637,7 +15039,9 @@
       "seed": 1802
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14705,7 +15109,9 @@
       "seed": 1803
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14817,7 +15223,9 @@
       "seed": 1804
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14861,7 +15269,9 @@
       "seed": 1805
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14917,7 +15327,9 @@
       "seed": 1806
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -14977,7 +15389,9 @@
       "seed": 1807
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15021,7 +15435,9 @@
       "seed": 1808
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15105,7 +15521,9 @@
       "seed": 1809
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15149,7 +15567,9 @@
       "seed": 1810
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15193,7 +15613,9 @@
       "seed": 1811
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15253,7 +15675,9 @@
       "seed": 1812
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15301,7 +15725,9 @@
       "seed": 1813
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15393,7 +15819,9 @@
       "seed": 1814
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15473,7 +15901,9 @@
       "seed": 1815
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15529,7 +15959,9 @@
       "seed": 1816
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15573,7 +16005,9 @@
       "seed": 1817
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15689,7 +16123,9 @@
       "seed": 1818
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15773,7 +16209,9 @@
       "seed": 1819
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15817,7 +16255,9 @@
       "seed": 1820
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15861,7 +16301,9 @@
       "seed": 1821
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15905,7 +16347,9 @@
       "seed": 1822
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -15953,7 +16397,9 @@
       "seed": 1823
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -16009,7 +16455,9 @@
       "seed": 1824
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -16069,7 +16517,9 @@
       "seed": 1825
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -16113,7 +16563,9 @@
       "seed": 1826
      },
      "strokeRole": "primary",
-     "_tier": "T1",
+     "tier": "T1",
+     "textOf": "p-live",
+     "textSize": 20.095,
      "z": 10,
      "depth": {
       "d": 1
@@ -16189,7 +16641,9 @@
       "seed": 2300
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-3",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16265,7 +16719,9 @@
       "seed": 2301
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-3",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16353,7 +16809,9 @@
       "seed": 2400
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16441,7 +16899,9 @@
       "seed": 2401
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16513,7 +16973,9 @@
       "seed": 2402
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16593,7 +17055,9 @@
       "seed": 2403
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16649,7 +17113,9 @@
       "seed": 2404
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16693,7 +17159,9 @@
       "seed": 2405
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16785,7 +17253,9 @@
       "seed": 2406
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16853,7 +17323,9 @@
       "seed": 2407
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16937,7 +17409,9 @@
       "seed": 2408
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -16997,7 +17471,9 @@
       "seed": 2409
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17045,7 +17521,9 @@
       "seed": 2410
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17089,7 +17567,9 @@
       "seed": 2411
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17137,7 +17617,9 @@
       "seed": 2412
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17189,7 +17671,9 @@
       "seed": 2413
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17241,7 +17725,9 @@
       "seed": 2414
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17285,7 +17771,9 @@
       "seed": 2415
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17333,7 +17821,9 @@
       "seed": 2416
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17425,7 +17915,9 @@
       "seed": 2417
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17485,7 +17977,9 @@
       "seed": 2418
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17529,7 +18023,9 @@
       "seed": 2419
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17601,7 +18097,9 @@
       "seed": 2420
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17649,7 +18147,9 @@
       "seed": 2421
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17701,7 +18201,9 @@
       "seed": 2422
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17793,7 +18295,9 @@
       "seed": 2423
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17865,7 +18369,9 @@
       "seed": 2424
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17917,7 +18423,9 @@
       "seed": 2425
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -17961,7 +18469,9 @@
       "seed": 2426
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18009,7 +18519,9 @@
       "seed": 2427
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18121,7 +18633,9 @@
       "seed": 2428
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18165,7 +18679,9 @@
       "seed": 2429
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18225,7 +18741,9 @@
       "seed": 2430
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18269,7 +18787,9 @@
       "seed": 2431
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18341,7 +18861,9 @@
       "seed": 2432
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18429,7 +18951,9 @@
       "seed": 2433
      },
      "strokeRole": "primary",
-     "_tier": "T3",
+     "tier": "T3",
+     "textOf": "title-b",
+     "textSize": 35.461,
      "z": 10,
      "depth": {
       "d": 1
@@ -18452,10 +18976,12 @@
       290.0,
       192
      ],
-     "radius": 2.364,
+     "role": "hero",
+     "screenSize": true,
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 5.91,
+      "radius": 25.0,
       "color": "heroAmber"
      },
      "tracks": {
@@ -18923,10 +19449,12 @@
       730.0,
       192
      ],
-     "radius": 2.364,
+     "role": "hero",
+     "screenSize": true,
+     "radius": 4.0,
      "fill": "heroAmber",
      "halo": {
-      "radius": 5.91,
+      "radius": 25.0,
       "color": "heroAmber"
      },
      "streak": {
