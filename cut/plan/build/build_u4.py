@@ -186,10 +186,15 @@ RAIL_E = (703.4, 273.8); ERASER_S = 52
 t_lift, t_back = R3(te0 - 0.45), R3(te1 + 0.6)   # lifted while "live through it" is finished (the other hand), put back while the title begins
 def via(a, b, f, lift):                          # an arc key between a and b (skill §4 arcs, 1/3 rule: no single move crosses > 1/3 of the frame)
     return [R3(a[0] + (b[0] - a[0]) * f), R3(a[1] + (b[1] - a[1]) * f - lift)]
-P_start, P_end = (ER[0], P1y), (ER[0], P2y)
+# The passes run between the slate's edges less half the eraser's visible width (62.6/64 of its 52 u box) and 2 u: centred on
+# the slate's edge it hung half over the wooden frame (gate 4e, film 153.0 s), which no hand does; the block still reaches
+# within 2 u of each edge, so the whole erased region is wiped.
+EH = R3(62.6 / 64 * ERASER_S / 2 + 2)
+PASS_X = (R3(ER[0] + EH), R3(ER[2] - EH))
+P_start, P_end = (PASS_X[0], P1y), (PASS_X[0], P2y)
 k_out = [(t_lift, RAIL_E), (R3(t_lift + 0.15), via(RAIL_E, P_start, 0.33, 30)), (R3(t_lift + 0.3), via(RAIL_E, P_start, 0.66, 30)), (te0, P_start)]
 k_back = [(te1, P_end), (R3(te1 + 0.2), via(P_end, RAIL_E, 0.33, 25)), (R3(te1 + 0.4), via(P_end, RAIL_E, 0.66, 25)), (t_back, RAIL_E)]
-xs = [[t_, p_[0], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.3), ER[2], 'inout']] + [[t_, p_[0], 'inout'] for t_, p_ in k_back]
+xs = [[t_, p_[0], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.3), PASS_X[1], 'inout']] + [[t_, p_[0], 'inout'] for t_, p_ in k_back]
 ys = [[t_, p_[1], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.27), P1y], [R3(te0 + 0.33), P2y, 'inout']] + [[t_, p_[1], 'inout'] for t_, p_ in k_back[1:]]
 xs[0] = xs[0][:2]; ys[0] = ys[0][:2]
 eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.05)], 'asset': 'U4-eraser', 'at': [-ERASER_S / 2, -ERASER_S / 2],
