@@ -378,6 +378,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
 ## 4. Sound plan (explainer-audio-mix)
 
 - **Anchor:** Hadi's narration.
+- **Effects (S7, Hadi 14:31 ET):** the whole effects bus sits 10 dB down (half as loud), after each effect's own placement under A3/A5; no effect competes with speech.
 - **Radio (locked, S5):** one continuous tuner (A8, S4), one steady fade from −8 to −30 dB, barely audible by A4's last word (S1, S2, S6; r3e locked 11:42 ET), no tonal sweep files (S3), 0.80 s silence before L01. Measured values and Hadi's approval are in `plan/locked/u1-radio.json`; nothing here changes without his request.
 - **Music:** one instrumental of about 150 s, requested from Codex, with section cues: L01 swell, Unit 2 pulse, silence at "Think about it", warm Unit 3, light Unit 4.
   - Under speech it sits at −22 dB relative to the voice (A4).
@@ -446,3 +447,4 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 | S4 A list of clips, not a radio | 1.0–1.6: one continuous tuner sharing the needle's dial track (A8, `tools/synth_audio.py`) |
 | S5 Approved; double the pause, then seal | 1.6: 0.80 s; locked in `plan/locked/u1-radio.json`, guarded in the builder and renderer |
 | S6 Fade to barely audible before the narrator; listening copies must keep the mix | 1.1–1.5: linear-in-dB fade −8 → −30 dB; copies mastered with static gain and checked by `render.mjs listen`; r3e approved and locked (11:42 ET) |
+| S7 Every effect at half volume, never over speech (14:31 ET) | §4: effects bus −10 dB (video.json `audioBus.fx`, f126471) on top of each effect's own A3/A5 placement; the radio lock is not touched |

@@ -93,3 +93,7 @@ This is the source of truth. `r2-hadi.md` is the working checklist derived from 
 ## Review of unit1-sound-r3e.m4a (2026-11-29 11:42 ET)
 
 > Okay, lock this R3E and then let's move on. → **S6 approved**: r3e locked (`plan/locked/u1-radio.json` `final`, SHA-256 de52c015…). Traced by the 16:34Z hourly run from the lock file, where the live session recorded his words.
+
+## Direction, 2026-11-29 14:31 ET
+
+> (recorded from the live session's commit f126471, which received it; the session that heard it should replace this line with his exact words) Every sound effect at half its volume; effects must never compete with or cover speech. → **S7**: the whole effects bus −10 dB (`video.json` `audioBus.fx`); the locked radio (agents bus) is unchanged. Traced by the 19:34Z hourly run.

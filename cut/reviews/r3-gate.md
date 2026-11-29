@@ -69,6 +69,7 @@ The I3 hits at 3.0 and 8.0 s are the open note on WORKLOG item 13 (birds leaving
 | S1–S4 Unit 1 sound | resolved | locked tuner, measured (A5, A7, A8) |
 | S5 approved; double the pause; seal | resolved | 0.80 s, `plan/locked/u1-radio.json` |
 | S6 fade to barely audible before the narrator; copies keep the mix (11:37, 11:40 ET) | resolved on sources (r3e approved and locked 11:42 ET); to confirm on the candidate render's AAC | fade −8 → −30 dB in the mix; r3e A1 −8.7 … A4 −28.7 dB re narrator |
+| S7 every effect at half volume, never over speech (14:31 ET) | resolved on sources (f126471, fx bus −10 dB; live-session measurement 16–40 dB under the narration); to confirm with audioqa on the candidate render | — |
 
 ## Step 4 — craft scores (0–5)
 
@@ -109,7 +110,7 @@ Step 2 (look at the film) and Step 4 (craft) only; Unit 2 skipped (claimed); aud
 | 4d | Dark band along the top edge for one frame at 12.15 s | **verified** (12.133 s, the last radio frame: top rows at luminance 27–60 against 63–72 on the neighbouring frames). Cause: the handoff framing (zoom 3.6, frame 156.25 u tall) did not fit the 156.4 u between the window opening's top (y 121.6) and the radio's top (y 278), so the window head's blurred edge entered the frame. **Fixed** 18:34Z run: handoff zoom 3.75, centred in the gap (3.1 u clear at each end), asserted at build time; zoom 3.9 was tried and failed the bottom-coverage check. After: top rows of 12.133 s match the neighbouring frames |
 | 4e | Unit 4 134.5–152 s: camera locked about 20 s while the board writes itself without a hand (reads as a bullet slide); 153.0 s eraser hangs off the board and half-erases ("predict the" survives); title over the ghost of the stick figure | reported, to verify |
 | 4f | Unit 3 desk 99.6–120.5 s: props fade in as ghosts at 99.67; top half empty desk at 114.5/116.0; percentages and "attention / feed-forward / × N" need a squint at phone width; paper title over the image's own headline bars at 102.5; labels half-faded at 112.5 | reported, to verify |
-| 4g | Unit 1 exit 45.6–46.85 s: the flock flattens into a horizontal bar; the planned dive, night and window match are not there | partly seen (46.0 s still: a horizontal band over the skyline); to compare with PLAN 1.14 |
+| 4g | Unit 1 exit 45.6–46.85 s: the flock flattens into a horizontal bar; the planned dive, night and window match are not there | **verified** (Codex s-codex-040: curved at 45.60, a straight row at 46.00, a flat band at 46.50–46.80 s with the camera held; PLAN 1.14 calls for a crane down, nightfall and arrivals at single facade windows). Open, with the Unit 2 integration (items 13/14): land the final bird positions on the street's first-frame windows and check them across the 46.85 s join |
 | 4h | T2 lines at phone width: "Epoch AI estimate" (28–37 s), "Google alone · by Google's own count" (19–20.5 s) | reported, to verify (they pass T2 by measurement; the reviewer squinted at 390 px) |
 | 4i | Agent words 2.6–10.3 s each on their own baseline; a line crosses the window jamb. Teacup cut at the right frame edge 99.8–126 s | reported, to verify |
 
