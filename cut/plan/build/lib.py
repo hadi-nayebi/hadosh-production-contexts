@@ -65,13 +65,14 @@ def depth_unproject(screen_at, screen_size, d, cam, rest=(W / 2, H / 2)):
 def write(path, obj):
     Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=1) + '\n')
 
-def chalk_text(id_, text, strokes, size, at, t0, cps=9.0, brush=None, tier='T1', time_end=None, tip=None):
+def chalk_text(id_, text, strokes, size, at, t0, cps=9.0, brush=None, tier='T1', time_end=None, tip=None, zoom=1.0):
     """Handwritten text as chalk `path` nodes (STANDARDS L4): each glyph's pen strokes from tools/strokes.py,
     scaled to `size` (u, font size), drawn one after another at `cps` characters per second, in writing order.
     `strokes` is the loaded strokes JSON. Returns (nodes, end_time). Chalk writing obeys the text tiers: `size`
     must meet the tier's minimum (checked here, since paths aren't measured as text by the audit)."""
     mins = {k: v['min'] for k, v in VIDEO['standards']['text'].items()}
-    assert size >= mins[tier], f'{id_}: chalk text {size} u below {tier} minimum {mins[tier]} u'
+    # `zoom`: the camera zoom while the text is on screen (world-space chalk); the tier applies to size x zoom
+    assert size * zoom >= mins[tier] - 1e-6, f'{id_}: chalk text {size} u x zoom {zoom} below {tier} minimum {mins[tier]} u'
     # The whole text takes len(text) / cps seconds, lifts included, so `cps` is the rate the viewer sees (the
     # narration sets it: PLAN 4.1 writes "predict the next word" between "one" and "another", 2.3 s). Pen-up time
     # (stroke lifts and letter gaps) is IN_AIR of the total, shared equally; pen-down time is shared by stroke length.
