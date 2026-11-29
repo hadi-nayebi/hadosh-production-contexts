@@ -20,7 +20,7 @@ L24s, L24e = speech('L24'); L25s, L25e = speech('L25')
 U4_START, END_FILM = R3(L24s - 0.75), R3(json.loads((CUT / 'plan/timeline.json').read_text())['end'])   # opens 0.75 s before its first line, as Units 2 and 3
 u = Unit('u4-board', U4_START, END_FILM); t = u.t; END = u.duration
 SRC = lambda i: img_src('units/04-board', i)
-ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser', 'U4-eraser-plate', 'U4-slate-shade']}
+ASSETS = {i: SRC(i) for i in ['U4-classroom', 'U4-desks-foreground', 'U4-chalk', 'U4-eraser', 'U4-eraser-plate', 'U4-slate-shade', 'U4-chalk-plate']}
 MUSIC_GAIN = -19.5   # Unit 3's base gain
 # A4 (22 dB under speech, measured with tools/audioqa.py on review-u4): at -19.5 the score sat 27.3 dB under L24 and
 # 28.7 under L25, so it plays +4.5 dB (clip gainTrack). Unit 3's desk score ends its tail at the same +4.5, so the join
@@ -173,11 +173,6 @@ def erase_time(n):
     if not (ER[0] <= cx <= ER[2] and ER[1] <= cy <= ER[3]): return None
     f = (cx - ER[0]) / (ER[2] - ER[0])
     return R3(te0 + 0.3 * f) if cy < (P1y + P2y) / 2 else R3(te0 + 0.3 + 0.3 * (1 - f))
-for n in chalk:
-    te = erase_time(n)
-    if te is not None and n['time'][0] < te0:
-        n['tracks'] = {**n.get('tracks', {}), 'opacity': [[te, 1], [R3(te + 0.08), 0.08, 'linear']]}
-        n['_erased'] = 'ghost left at 8% where the eraser passed (skill §7)'
 # The eraser is the plate's own, on the rail (measured at the final framing: centre world (703.4, 273.8), 50.8 x 17.6 u).
 # It is lifted from the rail, makes its two passes and is put back; while it is off the rail, a patch cloned from an
 # empty stretch of the same rail (world x 540-595, same rows: plain slate and rail, out of the shafts) covers its spot,
@@ -197,6 +192,29 @@ k_back = [(te1, P_end), (R3(te1 + 0.2), via(P_end, RAIL_E, 0.33, 25)), (R3(te1 +
 xs = [[t_, p_[0], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.3), PASS_X[1], 'inout']] + [[t_, p_[0], 'inout'] for t_, p_ in k_back]
 ys = [[t_, p_[1], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.27), P1y], [R3(te0 + 0.33), P2y, 'inout']] + [[t_, p_[1], 'inout'] for t_, p_ in k_back[1:]]
 xs[0] = xs[0][:2]; ys[0] = ys[0][:2]
+# Each stroke is wiped when the eraser's felt reaches it, read from the eraser's own x track (its 'inout' keys), not from a
+# linear sweep: the linear guess left "predict" whole under the felt for 0.1 s (film 150.25 s, T6 3.3:1 against the felt).
+def _inout(v): return 4 * v ** 3 if v < .5 else 1 - (-2 * v + 2) ** 3 / 2      # the compiler's EASE.inout
+def eraser_x(tt):
+    for (a, xa, *_), (b, xb, *e) in zip(xs, xs[1:]):
+        if a <= tt <= b: f = (tt - a) / (b - a); return xa + (xb - xa) * (_inout(f) if e and e[0] == 'inout' else f)
+    return xs[-1][1]
+FELT = R3(62.6 / 64 * ERASER_S / 2)              # half the eraser's visible width
+def erase_time(n):
+    xs_ = [p[0] for p in n['points']]; ys_ = [p[1] for p in n['points']]; cx, cy = sum(xs_) / len(xs_), sum(ys_) / len(ys_)
+    if not (ER[0] <= cx <= ER[2] and ER[1] <= cy <= ER[3]): return None
+    first = cy < (P1y + P2y) / 2; a, b = (te0, R3(te0 + 0.3)) if first else (R3(te0 + 0.3), te1)
+    k = 0
+    while a + k / 240 <= b:
+        tt = a + k / 240; xe = eraser_x(tt)
+        if (first and xe + FELT >= min(xs_)) or (not first and xe - FELT <= max(xs_)): return R3(tt)
+        k += 1
+    return R3(b)
+for n in chalk:
+    te = erase_time(n)
+    if te is not None and n['time'][0] < te0:
+        n['tracks'] = {**n.get('tracks', {}), 'opacity': [[te, 1], [R3(te + 0.08), 0.08, 'linear']]}
+        n['_erased'] = 'ghost left at 8% where the eraser\'s felt passed (skill §7), timed from its x track'
 eraser = {'id': 'eraser', 'type': 'image', 'space': 'world', 'time': [t_lift, R3(t_back + 0.05)], 'asset': 'U4-eraser', 'at': [-ERASER_S / 2, -ERASER_S / 2],
           'size': [ERASER_S, ERASER_S], 'z': 14, 'depth': {'d': 1}, 'tracks': {'x': xs, 'y': ys},
           '_why': 'the board\'s own eraser: lifted from the rail on keyed arcs, two passes (a hand wiping a board), put back; 52 u world = 88 u on screen, the plate eraser\'s size (I9 is for meaning-carrying objects; this one acts, the smears carry the idea)'}
@@ -252,7 +270,83 @@ e_title = chalk_write('title-b', '2 Quadrillion Tokens', 60, [R3(TX + (STROKES['
 fade = {'id': 'fade-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(e_title + 1.5), END], 'z': 40, 'at': [0, 0], 'size': [1000, 562.5], 'fill': '#000000',
         'tracks': {'opacity': [[R3(e_title + 1.5), 0], [END, 1, 'in']]}, '_why': 'PLAN 4.3: hold 1.5 s on the title, then fade'}
 assert END - (e_title + 1.5) >= 0.25, ('gaps.json tail too short for the 4.3 hold and fade', END, e_title)
-nodes += chalk + [hero] + patches + [eraser, eraser_plate, hero_end, fade] + smears
+# ---- the board's chalk writes (gate 4e: the board wrote itself, with no hand and no chalk) ----
+# The left stick on the plate's rail (measured at 11.5 px/u: x 616.9-637.7, y 278.0-282.6) is lifted, rides the tip of
+# every chalk stroke as the renderer draws it, travels between strokes and lines on lifted arcs (skill §4), and is put
+# back on the rail during the title's hold. It leaves and lands as the plate's own stick (U4-chalk-plate, tools/cutout.py
+# on U4-classroom) and turns into Codex's U4-chalk while it moves (0.15 s, as the eraser does); its rail spot is covered
+# meanwhile by the same rail cloned from the empty stretch to its left. The eraser is the other hand's (4.3), so the
+# chalk keeps writing while the eraser works. U4-chalk: the stick runs lower-left (worn end, measured contact pixel
+# 52.6, 453.4 of 512) to upper-right, 561 px long: a right hand's writing angle, so it is drawn unrotated, at the rail
+# stick's real length (21.7 u) -> a 19.8 u box (I1: the real object at the scene's scale).
+CH_S = R3(21.7 * 512 / 561.4); CH_AT = [R3(-52.6 / 512 * CH_S), R3(-453.4 / 512 * CH_S)]
+RAIL_C = (627.3, 280.3)                          # the rail stick's centre; the worn end rests at its left end
+RAIL_TIP = (617.2, 281.0)
+CH_PLATE_BOX = (615.799, 277.083, 22.917, 6.424)  # printed by tools/cutout.py
+FPS = 30
+def bez(x1, y1, x2, y2, x):                       # CSS cubic-bezier, as the compiler's easeFn: solve x(s) = x by bisection, return y(s)
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        m = (lo + hi) / 2; xm = 3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3
+        lo, hi = (m, hi) if xm < x else (lo, m)
+    m = (lo + hi) / 2; return 3 * (1 - m) ** 2 * m * y1 + 3 * (1 - m) * m * m * y2 + m ** 3
+def tip_at(n, tt):                               # where the renderer's line ends at time tt (TYPES.path: pts[round(d*(n-1))])
+    assert len(n['draw']) == 2, n['id']
+    (a, _), (b, _1) = n['draw'][0][:2], n['draw'][-1][:2]; d = min(1, max(0, (tt - a) / (b - a))); P = n['points']
+    ease = n['draw'][-1][2] if len(n['draw'][-1]) > 2 else 'smooth'
+    assert ease in ('linear',) or ease in VIDEO['easings'], (n['id'], ease)   # the draw tracks here are linear or named beziers
+    if ease != 'linear': d = bez(*VIDEO['easings'][ease], d)
+    if n.get('curve') == 'smooth':               # the renderer resamples smooth curves; follow the polyline by arc length
+        L = [0]; [L.append(L[-1] + math.dist(p, q)) for p, q in zip(P, P[1:])]; s = d * L[-1]
+        k = next((i for i in range(1, len(P)) if L[i] >= s), len(P) - 1); f = (s - L[k - 1]) / ((L[k] - L[k - 1]) or 1)
+        return [P[k - 1][0] + (P[k][0] - P[k - 1][0]) * f, P[k - 1][1] + (P[k][1] - P[k - 1][1]) * f]
+    return P[max(1, round(d * (len(P) - 1)))]
+strokes = sorted([n for n in chalk if n.get('draw') and n.get('strokeRole') != 'texture'], key=lambda n: n['draw'][0][0])
+# The stick runs up-right from its tip (15.4 u across, 14.9 u up at 19.8 u), so left resting on a finished letter it lies
+# across it (the "3" at film 150.5 s, T6 1.5:1). In a pen-up pause of REST_GAP or more it is drawn back by REST from the
+# tip: the whole stick then sits below and right of the baseline it just wrote, clear of the letters (I3).
+REST_GAP, REST = 0.25, (12.0, 15.0)
+ck = []                                          # [t, x, y, ease]
+c_lift, c_down = R3(strokes[0]['draw'][0][0] - 0.6), R3(e_title + 0.25)
+c_back = R3(c_down + 0.6); assert c_back <= R3(e_title + 1.5), 'the chalk is back on the rail before the fade (4.3 hold)'
+ck += [[c_lift, *RAIL_TIP, None], [R3(c_lift + 0.2), *via(RAIL_TIP, strokes[0]['points'][0], 0.4, 18), 'inout']]
+busy = -1
+for i, n in enumerate(strokes):
+    a, b = n['draw'][0][0], n['draw'][-1][0]
+    if a < busy - 1e-3: continue                 # drawn while another stroke is (the ticks while the timeline runs): the stick stays on the longer line
+    busy = b
+    if ck[-1][0] < a - 1e-3:                     # pen up: an arc from where it is to the stroke's start (lift grows with distance, 2-14 u)
+        p0 = ck[-1][1:3]; p1 = n['points'][0]; gap = a - ck[-1][0]
+        if gap >= REST_GAP:                      # a real pause: the stick is drawn back off the letters (down-right, the way it points), waits, comes in
+            t_off, t_on = R3(ck[-1][0] + 0.1), R3(a - 0.1)
+            ck.append([t_off, R3(p0[0] + REST[0]), R3(p0[1] + REST[1]), 'out'])
+            if t_on > t_off + 1e-3: ck.append([t_on, R3(p1[0] + REST[0]), R3(p1[1] + REST[1]), 'inout'])
+        elif gap >= 0.12: ck.append([R3(ck[-1][0] + gap / 2), *via(p0, p1, 0.5, min(14, 2 + math.dist(p0, p1) * 0.08)), 'inout'])
+        ck.append([R3(a), *p1, 'inout'])
+    tt = max(a, ck[-1][0])                       # overlapping strokes (the timeline under its labels): one stick follows the later one
+    while tt < b - 1e-6:
+        tt = min(b, R3(tt + 1 / FPS)); ck.append([R3(tt), *tip_at(n, tt), 'linear'])
+ck += [[c_down, *ck[-1][1:3], 'hold'], [R3(c_down + 0.3), *via(ck[-1][1:3], RAIL_TIP, 0.6, 22), 'inout'], [c_back, *RAIL_TIP, 'inout']]
+_ck = [];  [_ck.append(k) for k in ck if not _ck or k[0] > _ck[-1][0] + 1e-4]; ck = _ck   # strictly increasing keys
+trk = lambda j: [[k[0], R3(k[j])] + ([k[3]] if k[3] else []) for k in ck]
+CTURN = 0.15
+chalk_stick = {'id': 'chalk-stick', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.05)], 'asset': 'U4-chalk', 'at': CH_AT, 'size': [CH_S, CH_S],
+               'z': 13, 'depth': {'d': 1}, 'tracks': {'x': trk(1), 'y': trk(2),
+               'opacity': [[c_lift, 0], [R3(c_lift + CTURN), 1, 'inout'], [R3(c_back - CTURN - 0.05), 1], [R3(c_back - 0.05), 0, 'inout']]},
+               '_why': 'gate 4e: the board\'s chalk writes; its worn end is on the tip of every line as it is drawn (I1: the real stick, at the rail stick\'s length)'}
+chalk_plate = {'id': 'chalk-plate', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.05)], 'asset': 'U4-chalk-plate',
+               'at': [R3(CH_PLATE_BOX[0] - RAIL_TIP[0]), R3(CH_PLATE_BOX[1] - RAIL_TIP[1])], 'size': list(CH_PLATE_BOX[2:]), 'z': 13, 'depth': {'d': 1},
+               'tracks': {'x': trk(1), 'y': trk(2), 'opacity': [[c_lift, 1], [R3(c_lift + CTURN), 0, 'inout'], [R3(c_back - CTURN - 0.05), 0], [R3(c_back - 0.05), 1, 'inout']]},
+               '_why': 'the rail\'s own stick, cut from the plate, where it leaves and rejoins the rail: no swap of looks at rest (I1)'}
+assert abs(ck[-1][1] - RAIL_TIP[0]) < 1e-6 and abs(ck[-1][2] - RAIL_TIP[1]) < 1e-6, 'the chalk must land where it was lifted from'
+# The patch is opaque over the whole stick (x 616.9-637.7, y 278.0-282.6) and feathers only outside it: a first try with the
+# feather over the stick's ends left its outline showing through (rail still at film 134.3 s).
+CSRC, CPX, CPY, CPW, CPH = 580.0, 611.0, 275.5, 32.0, 9.5   # source: the empty rail left of the stick (x 580-616 measured clear), same rows
+assert CSRC + CPW <= 616.5 and CPX + CPW * 0.12 <= 616.9 and CPX + CPW * 0.88 >= 637.7 and CPY + CPH * 0.15 <= 278.0 and CPY + CPH * 0.85 >= 282.6
+chalk_patch = {'id': 'rail-patch-chalk', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.02)], 'asset': 'U4-classroom', 'at': [CPX, CPY], 'size': [CPW, CPH],
+               'crop': [R3(CSRC / 1000), R3(CPY / 562.5), R3(CPW / 1000), R3(CPH / 562.5)], 'edgeFade': {'left': 0.12, 'right': 0.12, 'top': 0.15, 'bottom': 0.15},
+               'z': 1, 'depth': {'d': 1}, '_why': 'the empty rail while its chalk is lifted: the same plate cloned from the rail to its left (I1)'}
+nodes += chalk + [hero] + patches + [chalk_patch] + [eraser, eraser_plate, chalk_stick, chalk_plate, hero_end, fade] + smears
 
 # ambient layer (PLAN §1: dust in the sun shafts). The first try (70 faint motes kept left of the board) was invisible at
 # full size, so Unit 4 had only the writing moving (a slideshow smell). Now: motes fill the air of the left half of the
