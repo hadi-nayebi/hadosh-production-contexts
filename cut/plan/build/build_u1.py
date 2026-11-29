@@ -46,7 +46,11 @@ OUT = {  # id: (asset, at, size, depth d, why)
 CAM_START = (540, 340, 2.0)            # radio fills ~71% of frame height (I2), words have the upper third
 CAM_PULL = (600, 320, 1.55)            # pull-back reveals window and city (1.4-1.5)
 WIN = (642, 289)                        # window-opening centre in room world units
-CAM_HAND = (WIN[0], 195, 3.6)           # aim above the radio (radio top y 278): at zoom 3.6 the frame spans y 117-273 and x 503-781, all inside the opening
+OPEN_TOP, RADIO_TOP = 121.6, 278.0     # window opening's top edge (U1-room alpha, measured) and the radio's top, room world units
+HAND_ZOOM = 3.75                        # the handoff frame (150 u tall) sits between them with about 3 u (22 px) to spare at each end. At 3.6
+                                        # (156.25 u for a 156.4 u gap) the frame top was 4.7 u above the opening: the window head's blurred
+                                        # edge showed as a dark band on the last radio frame (fresh-agent gate 4d, 12.133 s). 3.9 breaks cover_check.
+CAM_HAND = (WIN[0], round((OPEN_TOP + RADIO_TOP) / 2, 1), HAND_ZOOM)
 room_cam = {
  'x': [[0, CAM_START[0]], [radio_u.t(A3s - 0.5), CAM_START[0]], [radio_u.t(A4e), CAM_PULL[0], 'signature'], [radio_u.t(HANDOFF), CAM_HAND[0], 'in']],
  'y': [[0, CAM_START[1]], [radio_u.t(A3s - 0.5), CAM_START[1]], [radio_u.t(A4e), CAM_PULL[1], 'signature'], [radio_u.t(HANDOFF), CAM_HAND[1], 'in']],
@@ -71,6 +75,8 @@ def cover_check():
             (mx, my), (mw, mh) = depth_project(wa, ws, d, cam)
             assert my + mh >= ob - 0.5, f'outside plate leaves {ob - my - mh:.1f} u of black under the city at camera {cam}'
 cover_check()
+_ht, _hb_ = CAM_HAND[1] - H / 2 / CAM_HAND[2], CAM_HAND[1] + H / 2 / CAM_HAND[2]
+assert _ht >= OPEN_TOP + 3 and _hb_ <= RADIO_TOP - 3, f'handoff frame y {_ht:.1f}-{_hb_:.1f} must clear the opening top {OPEN_TOP} and the radio top {RADIO_TOP} by 3 u (blur margin; gate 4d)'
 
 # outside plates in the room: back-project the sky composition through the handoff camera
 outside_room = []
@@ -288,7 +294,7 @@ NG, NH = 2600, 260               # H's disk (r 44) is 1/10 of G's disk (r 140) a
 t_three = s(word('L01', 'three')); FORM = R3(t_three - 0.15)
 t3 = s(L03s); t300 = s(word('L03', 'three')); t4 = s(L04s); t_use = s(word('L04', 'usable')); t_tenth = s(word('L05', 'tenth')); t7 = s(L07s)
 t_ten_u, t_again_u, t7e, END = s(t_ten), s(t_again2), s(L07e), sky_u.duration
-HAND_HERO = [572, 403]           # the room hero's screen position at the handoff (room world (662, 229) through the handoff camera)
+HAND_HERO = [round((WIN[0] + 20 - CAM_HAND[0]) * CAM_HAND[2] + W / 2, 1), round((WIN[1] - 60 - CAM_HAND[1]) * CAM_HAND[2] + H / 2, 1)]   # the room hero's end (room world WIN + (20, -60)) through the handoff camera
 # The room hero crosses the handoff falling at about (-130, +676) u/s on screen (audit hero log, 12.05-12.10 s; the camera's push
 # carries it down). A signature-eased straight fall started from rest, so it stopped dead and reversed in 3 frames. The sky's fall
 # now leaves along that velocity on an arc: with the 'outQuint' curve (start slope 1/0.22 = 4.55) over 0.7 s, a quadratic arc's
