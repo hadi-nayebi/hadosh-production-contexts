@@ -35,7 +35,7 @@ Asset intake: Codex uploads only to the shared Google Drive folder `R3 productio
 12. [~] Asset intake (running log in `ASSETS-r3-audit.md`; 13 of 77 delivered and accepted so far): as Codex delivers, check each file (size, alpha, matching light and angle), record it in `ASSETS-r3-audit.md`, and ask for a redo if it fails.
 13. [~] (live session, 23:43Z: flock beats 1.2–1.14) Unit 1 build (against placeholders until assets land), then stills at the busiest moment of each beat at full size, then 25%-scale and phone-width review.
 14. [~] (live session, 23:57Z) Unit 2 build and stills
-15. [ ] Unit 3 build and stills
+15. [~] (hourly run 02:32Z) Unit 3 build and stills
 16. [ ] Unit 4 build and stills
 17. [ ] Mix: music and effects per §4 of `PLAN.md`; measure with `qa.py`.
 18. [ ] Full render (per-unit files, concat with `-c copy`, mux).
