@@ -84,6 +84,7 @@ await browser.close(); server.close();
 //   node tools/render.mjs chunks dir [--only id,id]      render each unit's frames to dir/<id>.mp4 (skips current ones)
 //   node tools/render.mjs film out.mp4 [--chunks dir]    render what's stale, join, check seams, mix, master, mux
 //   node tools/render.mjs keys                           print each chunk's frame range and cache key
+//   --parts id=n (chunks, film, keys)                     split a unit into n frame-range parts (id.pKofN)
 // A chunk covers the film's own frame indices i in [ceil(start*fps), ceil(end*fps)), each drawn at t = i/fps, so the
 // joined picture is frame for frame the picture a single pass draws. Each chunk is keyed by a SHA-256 of the
 // compiler, video.json, the unit's JSON and every file they reference (followed through referenced JSON), its frame
@@ -108,21 +109,28 @@ async function filmChunks() {
   const units = await page.evaluate(() => window.film.units), N = Math.round(duration * fps), g = await hashOf(gSeen), half = mb.shutter / 2 / fps;
   const U = []; for (const [k, [id, start, dur]] of units.entries()) { const seen = new Set(); await refs(path.join(vdir, video.units[k].src), seen);
     const i0 = k ? Math.ceil(start * fps - 1e-6) : 0; U.push({id, start, dur, i0, own: await hashOf(seen)}); }
-  U.forEach((u, k) => { u.i1 = k + 1 < U.length ? U[k + 1].i0 : N; const h = createHash('sha256').update([g, u.own, u.i0, u.i1, u.start, fps, JSON.stringify(O)].join('|'));
-    if (k > 0 && u.i0 / fps - half < u.start) h.update('prev ' + U[k - 1].own); if (k + 1 < U.length && (u.i1 - 1) / fps + half >= u.start + u.dur) h.update('next ' + U[k + 1].own);
-    u.key = h.digest('hex'); u.file = path.join(dir, u.id + '.mp4'); u.keyFile = path.join(dir, u.id + '.key.json'); });
-  if (mode === 'keys') { for (const u of U) console.log(`${u.id}\t${u.i0}-${u.i1 - 1}\t${u.key}`); return; }
+  U.forEach((u, k) => { u.i1 = k + 1 < U.length ? U[k + 1].i0 : N; u.prevOwn = U[k - 1]?.own; u.nextOwn = U[k + 1]?.own; u.name = u.id; });
+  // --parts id=n[,id=n]: split a unit's frames into n equal parts, each its own file and key, so one unit can render on
+  // several processes (`chunks --only id.p2of3`) and across runs. The same --parts must be given to `film`.
+  const parts = Object.fromEntries((opt('--parts') || '').split(',').filter(Boolean).map(x => { const [id, n] = x.split('='); return [id, +n]; }));
+  const P = U.flatMap(u => { const n = parts[u.id] || 1; if (n === 1) return [u];
+    return Array.from({length: n}, (_, j) => ({...u, name: `${u.id}.p${j + 1}of${n}`, i0: u.i0 + Math.round((u.i1 - u.i0) * j / n), i1: u.i0 + Math.round((u.i1 - u.i0) * (j + 1) / n), first: j === 0, last: j === n - 1})); });
+  U.length = 0; U.push(...P);
+  U.forEach(u => { const h = createHash('sha256').update([g, u.own, u.i0, u.i1, u.start, fps, JSON.stringify(O)].join('|'));
+    if (u.prevOwn && u.first !== false && u.i0 / fps - half < u.start) h.update('prev ' + u.prevOwn); if (u.nextOwn && u.last !== false && (u.i1 - 1) / fps + half >= u.start + u.dur) h.update('next ' + u.nextOwn);
+    u.key = h.digest('hex'); u.file = path.join(dir, u.name + '.mp4'); u.keyFile = path.join(dir, u.name + '.key.json'); });
+  if (mode === 'keys') { for (const u of U) console.log(`${u.name}\t${u.i0}-${u.i1 - 1}\t${u.key}`); return; }
   const only = opt('--only') ? opt('--only').split(',') : null, current = async u => { try { return JSON.parse(await readFile(u.keyFile, 'utf8')).key === u.key && existsSync(u.file); } catch { return false; } };
-  for (const u of U) { if (only && !only.includes(u.id)) continue; if (await current(u)) { console.log(`${u.id}: current (${u.key.slice(0, 12)})`); continue; }
-    if (mode === 'film' && opt('--no-render') != null) throw Error(u.id + ' is stale and --no-render was given');
+  for (const u of U) { if (only && !only.includes(u.id) && !only.includes(u.name)) continue; if (await current(u)) { console.log(`${u.name}: current (${u.key.slice(0, 12)})`); continue; }
+    if (mode === 'film' && opt('--no-render') != null) throw Error(u.name + ' is stale and --no-render was given');
     const n = u.i1 - u.i0, t1 = Date.now(), ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
       '-crf', String(O.crf), '-pix_fmt', 'yuv420p', '-video_track_timescale', String(fps * 512), u.file + '.part.mp4'], {stdio: ['pipe', 'inherit', 'inherit']});
     for (let i = u.i0; i < u.i1; i++) { const buf = await frame(i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-      if ((i - u.i0) % 150 === 0) console.log(`${u.id}: frame ${i - u.i0}/${n}  ${((Date.now() - t1) / 1000 / (i - u.i0 + 1)).toFixed(2)} s/frame`); }
+      if ((i - u.i0) % 150 === 0) console.log(`${u.name}: frame ${i - u.i0}/${n}  ${((Date.now() - t1) / 1000 / (i - u.i0 + 1)).toFixed(2)} s/frame`); }
     ff.stdin.end(); await new Promise((ok, bad) => ff.on('close', c => c ? bad(Error('ffmpeg ' + c)) : ok()));
     await run('mv', [u.file + '.part.mp4', u.file]); const spf = (Date.now() - t1) / 1000 / n;
-    await writeFile(u.keyFile, JSON.stringify({id: u.id, key: u.key, frames: [u.i0, u.i1], start: u.start, secondsPerFrame: +spf.toFixed(3), at: new Date().toISOString()}, null, 1));
-    console.log(`${u.id}: wrote ${n} frames (${u.i0}-${u.i1 - 1}), ${spf.toFixed(2)} s/frame`); }
+    await writeFile(u.keyFile, JSON.stringify({id: u.name, key: u.key, frames: [u.i0, u.i1], start: u.start, secondsPerFrame: +spf.toFixed(3), at: new Date().toISOString()}, null, 1));
+    console.log(`${u.name}: wrote ${n} frames (${u.i0}-${u.i1 - 1}), ${spf.toFixed(2)} s/frame`); }
   if (mode !== 'film') return;
   // Join with the concat demuxer (no re-encode), then check the seams: every chunk holds exactly its frame count, and the
   // joined stream has N frames whose timestamps step by exactly one frame across every join.
@@ -131,10 +139,10 @@ async function filmChunks() {
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', pic]);
   const probeTs = f => new Promise((ok, bad) => { const p = spawn('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', f]); let s = '';
     p.stdout.on('data', d => s += d); p.on('close', c => c ? bad(Error('ffprobe ' + c)) : ok(s.trim().split('\n').map(Number).sort((a, b) => a - b))); });
-  const bad = []; for (const u of U) { const n = (await probeTs(u.file)).length; if (n !== u.i1 - u.i0) bad.push(`${u.id} holds ${n} frames, expected ${u.i1 - u.i0}`); }
+  const bad = []; for (const u of U) { const n = (await probeTs(u.file)).length; if (n !== u.i1 - u.i0) bad.push(`${u.name} holds ${n} frames, expected ${u.i1 - u.i0}`); }
   const ts = await probeTs(pic); if (ts.length !== N) bad.push(`joined picture holds ${ts.length} frames, expected ${N}`);
-  for (const u of U.slice(1)) { const a = ts[u.i0 - 1], b = ts[u.i0]; if (!(Math.abs(b - a - 1 / fps) < 0.25 / fps)) bad.push(`seam before ${u.id}: ${a} -> ${b} s`);
-    if (!(Math.abs(b - u.i0 / fps) < 0.5 / fps)) bad.push(`seam before ${u.id}: frame ${u.i0} at ${b} s, expected ${(u.i0 / fps).toFixed(4)}`); }
+  for (const u of U.slice(1)) { const a = ts[u.i0 - 1], b = ts[u.i0]; if (!(Math.abs(b - a - 1 / fps) < 0.25 / fps)) bad.push(`seam before ${u.name}: ${a} -> ${b} s`);
+    if (!(Math.abs(b - u.i0 / fps) < 0.5 / fps)) bad.push(`seam before ${u.name}: frame ${u.i0} at ${b} s, expected ${(u.i0 / fps).toFixed(4)}`); }
   for (let i = 1; i < ts.length; i++) if (Math.abs(ts[i] - ts[i - 1] - 1 / fps) > 0.25 / fps) { bad.push(`timestamp step ${ts[i - 1]} -> ${ts[i]} s at frame ${i}`); break; }
   console.log(`seams: ${U.length} chunks, ${ts.length}/${N} frames; ` + (bad.length ? 'FAIL\n  ' + bad.join('\n  ') : 'PASS (frame counts and one-frame steps at every join)'));
   if (bad.length) { process.exitCode = 1; return; }
