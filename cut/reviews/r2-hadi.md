@@ -47,3 +47,4 @@ Traced to the last two sections of `r2-hadi-verbatim.md`. Resolved in PLAN 1.0�
 25. **S3 Horn-like sound effects.** The delivered tuning sweeps are pure tones; dropped, and every effect's content is measured at intake. (A7)
 26. **S4 A list of clips, not a radio.** The radio is one continuous tuner whose stations rise from and sink into static with the dial. (A8)
 27. **S5 Approved (r3b).** Double the pause before the narrator (0.40 → 0.80 s), then seal it. Locked in `plan/locked/u1-radio.json`.
+28. **S6 The radio must fade until barely audible** before the narrator (11:37 and 11:40 ET; repeats P2 and S2). One steady fade, linear in dB, from A1's first word to A4's last (−8 → −30 dB in the mix); the listening copies had hidden it (one-pass loudnorm), so every copy is now mastered with the film's static gain and checked against the mix (`render.mjs listen`). Approved and locked as r3e (11:42 ET). (A8)

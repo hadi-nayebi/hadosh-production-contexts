@@ -68,6 +68,7 @@ The I3 hits at 3.0 and 8.0 s are the open note on WORKLOG item 13 (birds leaving
 | Asset transfer protocol (21:06 ET) | answered | Drive-only intake (`tools/intake.py`) |
 | S1–S4 Unit 1 sound | resolved | locked tuner, measured (A5, A7, A8) |
 | S5 approved; double the pause; seal | resolved | 0.80 s, `plan/locked/u1-radio.json` |
+| S6 fade to barely audible before the narrator; copies keep the mix (11:37, 11:40 ET) | resolved on sources (r3e approved and locked 11:42 ET); to confirm on the candidate render's AAC | fade −8 → −30 dB in the mix; r3e A1 −8.7 … A4 −28.7 dB re narrator |
 
 ## Step 4 — craft scores (0–5)
 

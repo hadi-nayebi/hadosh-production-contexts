@@ -127,7 +127,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
   - The needle glides to station 1 over 0.30–0.58, ending in a lock click.
   - Each word appears at its measured onset, rising from the speaker grille: rise 24 u and fade over 0.4 s, then a slow drift toward the window at 18 u/s with turbulence.
 - **T:** the spoken words, T1 36 u, InterDisplay SemiBold, warm white `#F4EFE6` with an amber edge glow. They sit at most 24 characters per line, above and beside the radio, and never cross the grille (I3). Contrast is measured against the wall (T6).
-- **♪:** A1 rises out of the static as the dial reaches station 1, band-passed 300–3400 Hz, at −11.4 dB re the narrator (A8, S1, S2: Hadi asked for the radio "at least 50–60% down"). The A1 take says "red" (P7), approved by Hadi.
+- **♪:** A1 rises out of the static as the dial reaches station 1, band-passed 300–3400 Hz, at the start of the radio's one steady fade, linear in dB from A1's first word to A4's last (−8 → −30 dB in the mix; measured A1 −11 → −14 dB re the narrator) (A8, S1, S2, S6: Hadi asked for the radio "at least 50–60% down", then "barely audible with the last sentence of the robotic voice"). The A1 take says "red" (P7), approved by Hadi.
 
 **1.2 Channel change, 3.06–3.91**
 - **M:**
@@ -140,11 +140,11 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 
 **1.4 A3 "Both bids compared.", 7.09–8.15 (change at 6.24–7.09)**
 - **C:** the pull-back begins. Zoom goes 1.00 → 0.80 over 5.2–8.6 (signature easing). The window and the city come into view. The radio, in the foreground, moves out fastest.
-- **♪:** the voices recede with the pull-back (P2, S2, inverse-square law): A2 −11.3, A3 −12.9 dB re the narrator, high frequencies rolling off.
+- **♪:** the voices recede with the pull-back (P2, S2, inverse-square law): the fade continues (S6): A2 −17 → −29, A3 −25 → −31 dB re the narrator, high frequencies rolling off.
 
 **1.5 A4 "I read what comes before.", 9.00–10.31 (change at 8.15–9.00)**
 - **M:** about 600 birds made from the four lines swirl in the room toward the window.
-- **♪:** A4 at −18.1 dB re the narrator, further low-passed, for the greater distance (P2, S2).
+- **♪:** A4 at −30 → −40 dB re the narrator, barely audible, further low-passed, for the greater distance (P2, S2, S6).
 
 **1.6 Final change, 10.31–12.01**
 - **M:**
@@ -377,7 +377,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
 ## 4. Sound plan (explainer-audio-mix)
 
 - **Anchor:** Hadi's narration.
-- **Radio (locked, S5):** one continuous tuner (A8, S4), stations −11 to −18 dB re the narrator and receding (S1, S2), no tonal sweep files (S3), 0.80 s silence before L01. Measured values and Hadi's approval are in `plan/locked/u1-radio.json`; nothing here changes without his request.
+- **Radio (locked, S5):** one continuous tuner (A8, S4), one steady fade from −8 to −30 dB, barely audible by A4's last word (S1, S2, S6; r3e locked 11:42 ET), no tonal sweep files (S3), 0.80 s silence before L01. Measured values and Hadi's approval are in `plan/locked/u1-radio.json`; nothing here changes without his request.
 - **Music:** one instrumental of about 150 s, requested from Codex, with section cues: L01 swell, Unit 2 pulse, silence at "Think about it", warm Unit 3, light Unit 4.
   - Under speech it sits at −22 dB relative to the voice (A4).
   - Ducking: 9 dB, 50 ms attack, 400 ms release.
@@ -440,7 +440,8 @@ The retired r2 node types (drawn SVG props, the flat sphere, the synthesized aud
 | P21 Symbol size | I9; 2.7 (loads ≥ 112 u), 2.10 (machines and windows ≥ 150 u), 1.0 (radio at 62% of height), 3.x (desk objects fill the frame) |
 | P22 Board colour | 4.1: the photographed board plate U4-board; no fill colour anywhere |
 | S1 Opening effects too loud, come and go | 1.0–1.6 and §4: the radio is one tuner render; gap effects ≥ 10 dB under the narration (A5) |
-| S2 Radio must fall 50–60% and recede | 1.1–1.5: −11.4, −11.3, −12.9, −18.1 dB re the narrator, measured in the mix (A8) |
+| S2 Radio must fall 50–60% and recede | 1.1–1.5: superseded by S6, one steady fade (A1 −11 → −14 … A4 −30 → −40 dB re the narrator, measured in the mix; A8) |
 | S3 Horn-like "sweeps" | 1.2 and §4: the tonal sweep files are dropped; intake measures every effect's content (A7) |
 | S4 A list of clips, not a radio | 1.0–1.6: one continuous tuner sharing the needle's dial track (A8, `tools/synth_audio.py`) |
 | S5 Approved; double the pause, then seal | 1.6: 0.80 s; locked in `plan/locked/u1-radio.json`, guarded in the builder and renderer |
+| S6 Fade to barely audible before the narrator; listening copies must keep the mix | 1.1–1.5: linear-in-dB fade −8 → −30 dB; copies mastered with static gain and checked by `render.mjs listen`; r3e approved and locked (11:42 ET) |

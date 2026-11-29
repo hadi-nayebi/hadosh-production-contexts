@@ -89,3 +89,7 @@ This is the source of truth. `r2-hadi.md` is the working checklist derived from 
 ## Direction, 2026-11-29 11:40 ET
 
 > Again, in R3D, you are not lowering the volume. … Why are you resisting my direct request? I want to understand your reasoning … → **S6 cause**: the mix had the fade (A4 −30 dB), but the export's one-pass loudnorm (dynamic mode) raised it back to −12 dB in every copy sent. Fixed: r3e from the film's static-gain master (A4 −28.7 dB in the file); `render.mjs listen` checks every listening copy against the mix. Answered in chat.
+
+## Review of unit1-sound-r3e.m4a (2026-11-29 11:42 ET)
+
+> Okay, lock this R3E and then let's move on. → **S6 approved**: r3e locked (`plan/locked/u1-radio.json` `final`, SHA-256 de52c015…). Traced by the 16:34Z hourly run from the lock file, where the live session recorded his words.
