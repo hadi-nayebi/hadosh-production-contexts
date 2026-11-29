@@ -154,7 +154,15 @@ hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time':
 # ---- 4.3: the eraser clears the upper left, and the chalk title is written there (PLAN 4.3) ----
 ER = (SLATE[0], SLATE[1], SLATE[2], 150.0)    # erased region: the title, both boxes and the arrow, across the board
 te0 = R3(e_live + 0.1); te1 = R3(te0 + 0.6)
-P1y, P2y = 86, 136                            # two passes: left to right along the title row, back along the boxes row
+P1y, P2y = 86, 129                            # two passes: left to right along the title row, back along the boxes row
+# The smear's reach around its pass line: half the widest sub-stroke (0.4 w) plus the per-point jitter (1.2 r w, the
+# compiler's strokePolyline). Measured on the old values (w 34, r 0.5: +-34 u) the second smear ran through the tops of the
+# example row ("the cat sat on the mat", "agents doing jobs", tops at y 153), a texture crossing readable text (I3).
+SMEAR_W, SMEAR_R = 30, 0.25
+SMEAR_REACH = R3((0.4 + 1.2 * SMEAR_R) * SMEAR_W)                       # 21 u
+EXAMPLE_TOP = 153.0                                                       # tallest strokes of the example row (world y)
+assert P2y + SMEAR_REACH <= EXAMPLE_TOP - 2, ('I3: the smear must stop above the example row', P2y + SMEAR_REACH)
+assert abs(P2y - (125 + 139) / 2) <= 4, 'the eraser block (17 u tall) passes over the middle of the predict row (y 125-139)'
 def erase_time(n):
     xs = [p[0] for p in n['points']]; ys = [p[1] for p in n['points']]; cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
     if not (ER[0] <= cx <= ER[2] and ER[1] <= cy <= ER[3]): return None
@@ -216,9 +224,9 @@ patches = [rail_patch('rail-patch-slate', PX0, PXM + 10, 259.0, 275.5, SLATE_L, 
            rail_patch('rail-patch-rail', PX0, PXM + 10, 275.5, 283.2, RAIL_L, {'left': 0.2}),
            rail_patch('rail-patch-rail-r', PXM, PX1, 275.5, 283.2, R3(RAIL_L + FALL), {'left': 0.25})]
 smears = [{'id': f'smear-{k}', 'type': 'path', 'space': 'world', 'time': [ta, END], 'points': pts, 'draw': [[ta, 0], [R3(ta + 0.3), 1, 'inout']],
-           'brush': {'width': 34, 'color': 'chalk', 'roughness': 0.5, 'grain': 0.85, 'substrokes': 5, 'seed': 2100 + k}, 'tracks': {'opacity': [[ta, 0.09]]},
+           'brush': {'width': SMEAR_W, 'color': 'chalk', 'roughness': SMEAR_R, 'grain': 0.85, 'substrokes': 5, 'seed': 2100 + k}, 'tracks': {'opacity': [[ta, 0.09]]},
            'strokeRole': 'texture', 'z': 9, 'depth': {'d': 1}, '_why': 'erased smears stay where the eraser passed (skill §7); texture, not a stroke to read'}
-          for k, (pts, ta) in enumerate([([[ER[0] + 18, P1y], [ER[2] - 18, P1y]], te0), ([[ER[2] - 18, P2y], [ER[0] + 18, P2y]], R3(te0 + 0.3))])]   # inset by half the 34 u brush: the smear stays on the slate (I11)
+          for k, (pts, ta) in enumerate([([[ER[0] + SMEAR_REACH, P1y], [ER[2] - SMEAR_REACH, P1y]], te0), ([[ER[2] - SMEAR_REACH, P2y], [ER[0] + SMEAR_REACH, P2y]], R3(te0 + 0.3))])]   # inset by the smear's reach: it stays on the slate (I11)
 # the title: "3", the hero as the decimal point, then "2 Quadrillion Tokens" (T3 60 u on screen)
 TS, TX, TY = W(60), X0, 118
 t3 = R3(te1 + 0.05)
