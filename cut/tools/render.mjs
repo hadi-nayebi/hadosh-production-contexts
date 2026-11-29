@@ -5,7 +5,8 @@
 //   node tools/render.mjs video out.mp4 [--from s] [--to s]      picture only (H.264)
 //   node tools/render.mjs stills dir t1,t2,...                    JPEG stills
 //   node tools/render.mjs sheet out.jpg --from s --to s --every s [--cols n]   contact sheet
-//   node tools/render.mjs mux picture.mp4 mix.wav out.mp4         add audio (loudness-normalized)
+//   node tools/render.mjs mux picture.mp4 mix.wav out.mp4         add audio (mastered to A1, see master)
+//   node tools/render.mjs master mix.wav out.wav                  A1 master: gain + true-peak limiter, iterated to the target
 //   node tools/render.mjs probe "<js expr using t>" t1,t2,...   print values (debugging: window.film.depth(t, id), ...)
 //
 // Needs Node, the `playwright` package, Chrome/Chromium (CHROME env or /usr/bin/google-chrome), ffmpeg.
@@ -20,11 +21,27 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [mode, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : d; };
 const run = (cmd, args) => new Promise((ok, bad) => { const p = spawn(cmd, args, {stdio: ['ignore', 'inherit', 'inherit']}); p.on('close', c => c ? bad(Error(cmd + ' exited ' + c)) : ok()); });
 
+// A1 master: gain to the loudness target, then a true-peak ceiling (a limiter at 4x oversampling, 0.8 dB under the
+// limit for the AAC encode), repeated until the integrated loudness is within 0.2 LU (limiting lowers it). One-pass
+// loudnorm can't do this: speech peaks sit near the voice bus ceiling, so the gain to -14 LUFS forces its dynamic mode,
+// which measured -15.3 LUFS on Unit 4 (A1 fails).
+const measure = f => new Promise((ok, bad) => { const p = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-']); let e = '';
+  p.stderr.on('data', d => e += d); p.on('close', () => { const I = [...e.matchAll(/^\s+I:\s+(-?[\d.]+) LUFS/gm)].pop(), P = [...e.matchAll(/^\s+Peak:\s+(-?[\d.inf]+) dBFS/gm)].pop();
+    I ? ok({I: +I[1], TP: P ? +P[1] : NaN}) : bad(Error('ebur128: no reading for ' + f)); }); });
+async function master(mix, out) {
+  const video = JSON.parse(await readFile(path.join(root, 'video.json'), 'utf8')), M = video.audioBus.master, ceil = Math.pow(10, (M.limit_dBTP - 0.8) / 20);
+  let g = M.target_LUFS - (await measure(mix)).I, m;
+  for (let k = 0; k < 4; k++) {
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', mix, '-af', `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${ceil.toFixed(4)}:attack=1:release=60:level=false,aresample=48000`, '-c:a', 'pcm_s24le', out]);
+    m = await measure(out); if (Math.abs(m.I - M.target_LUFS) <= 0.2) break; g += M.target_LUFS - m.I; }
+  console.log(`master: gain ${g.toFixed(2)} dB -> ${m.I} LUFS, true peak ${m.TP} dBTP (A1: ${M.target_LUFS} LUFS, <= ${M.limit_dBTP} dBTP)`); return m;
+}
+if (mode === 'master') { await master(rest[0], rest[1]); process.exit(0); }
 if (mode === 'mux') {
-  const [pic, mix, out] = rest; const video = JSON.parse(await readFile(path.join(root, 'video.json'), 'utf8')), M = video.audioBus.master;
-  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', pic, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-    '-af', `loudnorm=I=${M.target_LUFS}:TP=${M.limit_dBTP}:LRA=11,aresample=48000`, '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out]);
-  console.log('wrote', out); process.exit(0);
+  const [pic, mix, out] = rest, mastered = out.replace(/\.[^.]+$/, '') + '.master.wav'; await master(mix, mastered);
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', pic, '-i', mastered, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out]);
+  const m = await measure(out); console.log(`wrote ${out}: ${m.I} LUFS, true peak ${m.TP} dBTP after AAC`); process.exit(0);
 }
 
 const types = {'.html': 'text/html', '.json': 'application/json', '.wav': 'audio/wav', '.otf': 'font/otf', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp'};

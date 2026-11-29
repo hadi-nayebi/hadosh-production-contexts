@@ -74,7 +74,9 @@
       "gain_dB": 0
     },
     "fx": {
-      "gain_dB": 0
+      "gain_dB": 0,
+      "limit_dBTP": -3.0,
+      "_rule": "A1: recorded chalk has a high crest factor; gap effects set from their 400 ms level (A5) peaked at +3 dBFS and clipped the master"
     },
     "master": {
       "target_LUFS": -14,
