@@ -617,57 +617,8 @@
      },
      "reveal": {
       "mode": "type",
-      "cps": 34,
+      "cps": 40,
       "at": 0.73
-     }
-    },
-    {
-     "id": "v2",
-     "type": "text",
-     "copy": "v2",
-     "font": "display",
-     "size": 31.30434782608696,
-     "color": "textWarm",
-     "align": "left",
-     "tier": "T1",
-     "space": "world",
-     "z": 4,
-     "at": [
-      190,
-      233.72282608695653
-     ],
-     "time": [
-      1.083,
-      1.61
-     ],
-     "style": {
-      "filter": "drop-shadow(0px 2px 6px rgba(0,0,0,0.95))"
-     },
-     "tracks": {
-      "opacity": [
-       [
-        1.083,
-        0
-       ],
-       [
-        1.283,
-        1
-       ],
-       [
-        1.36,
-        1
-       ],
-       [
-        1.61,
-        0,
-        "exit"
-       ]
-      ]
-     },
-     "reveal": {
-      "mode": "type",
-      "cps": 34,
-      "at": 1.083
      }
     },
     {

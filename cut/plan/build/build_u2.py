@@ -223,8 +223,9 @@ def tline(id_, key, text, size, tier, at, t0, t1, cps=None, font='display', colo
     if cps: n['reveal'] = {'mode': 'type', 'cps': cps, 'at': w(t0)}
     return n
 TV = 36 / CAM_V[2]                  # T1 36 u on screen
-voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [190, WAVE_Y - TV * 0.7], t_text, T_WHIP2 + 0.1, cps=34),
-              tline('v2', 'v2', 'on the way home', TV, 'T1', [190, WAVE_Y + TV * 0.65], R3(t_text + 12 / 34), T_WHIP2 + 0.1, cps=34)]
+# One short line, typed fast, so it is whole and readable before the whip (r3 render: the two-line note was
+# still typing 'on th' when the camera left).
+voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [190, WAVE_Y - TV * 0.7], t_text, T_WHIP2 + 0.1, cps=40)]
 # the report becomes a summary: the lamp-lit report glows on "long", and a paper card lifts from it on "summary"
 REPORT = (DO[0] + 0.585 * DO[2], DO[1] + 0.62 * DO[3])
 glow = {'id': 'report-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 3, 'time': [w(T_WHIP2), wn.duration], 'blend': 'add',
@@ -329,8 +330,13 @@ def board_lines(keyp, lines, y0, t0, color, cps=None):
         else: n['tracks'] = {'opacity': [[c(t0), 0], [c(t0 + 0.3), 1, 'enter']]}
         out.append(n)
     return out
+# The Spanish types on "another", but must finish and hold >= 1 s before the whip to the power lines
+# (r3 render: it was cut mid-word at 'la'). 34 cps; start no later than end - 1.0 - typing time.
+ES_CPS = 34
+ES_LEN = sum(len(x) for x in ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'])
+T_ES = R3(min(word('L13', 'another'), cu.end - 1.0 - ES_LEN / ES_CPS))
 notice = board_lines('en', ['Shelter', 'entrance:', 'use the side', 'door.'], BD[1] + 12 + 1.6 * TS, T_SH + 0.25, '#1D2430') + \
-         board_lines('es', ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'], BD[1] + 12 + 1.6 * TS + 4 * TS * 1.15 + 9, word('L13', 'another'), '#1F4E9A', cps=30)
+         board_lines('es', ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'], BD[1] + 12 + 1.6 * TS + 4 * TS * 1.15 + 9, T_ES, '#1F4E9A', cps=ES_CPS)
 for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
 CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75); CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
 cam_c = {'zoomSpace': 'log',
@@ -358,7 +364,10 @@ PL = [-700, -10, 2400, 500]                     # the overhead lines plate: wire
 WIRE_Y = lambda x: R3(PL[1] + 0.42 * PL[3] - max(0, x - 560) * 0.08)   # the lowest main wire (measured: 42% down, rising toward the pole)
 LOADS = [('U2-load-bulb', 170), ('U2-load-motor', 390), ('U2-load-heater', 610), ('U2-load-radio', 830)]
 LS = 175                                         # each load 175 u (its subject fills ~75% of the image, so >= 120 u on screen: I9 >= 112)
-DROP = 46                                        # drop cable length above each load
+DROP = 46                                        # drop cable length above each load's image
+# where each object starts down its image's centre line (measured from the alpha, threshold 120): the cable runs to it,
+# so no load floats below a short cable (r3 render: motor, heater and radio hung in the air)
+LOAD_TOP = {'U2-load-bulb': 0.0, 'U2-load-motor': 0.202, 'U2-load-heater': 0.455, 'U2-load-radio': 0.48}
 t_pulse0, t_pulse1 = R3(t_el - 0.1), R3(t_el + 1.5)
 px = lambda x: t_pulse0 + (x + 80) / (1080 + 80) * (t_pulse1 - t_pulse0)    # when the pulse passes x (linear run along the wire)
 energy = [plate('sky', 'U2-sky-night', [-800, -700, 2600, 1462.5], 0, d=6, unit_dur=eu.duration, depth={'d': 6, 'hazeColor': NIGHT_AIR}),
@@ -368,7 +377,7 @@ for i, (a, x) in enumerate(LOADS):
     sway = [[0, 0]] + [[R3(k * 0.9), (1.6 if k % 2 else -1.6), 'smooth'] for k in range(1, int(eu.duration / 0.9) + 1)]
     grp = {'id': f'load-{i}', 'type': 'group', 'space': 'world', 'z': 5, 'depth': {'d': 0.95}, 'time': [0, eu.duration], 'origin': [x, y0],
            'tracks': {'rotation': sway}, '_why': 'hangs from the line on its drop cable and sways (ambient layer)', 'children': [
-        {'id': f'drop-{i}', 'type': 'path', 'points': [[x, y0], [x, R3(y0 + DROP + 8)]], 'draw': [[0, 1]], 'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}, 'strokeRole': 'secondary'},
+        {'id': f'drop-{i}', 'type': 'path', 'points': [[x, y0], [x, R3(y0 + DROP + LOAD_TOP[a] * LS + 4)]], 'draw': [[0, 1]], 'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}, 'strokeRole': 'secondary'},
         {'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'grade': {'exposure': -1.8, 'saturation': 0.6}},
         {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
         {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(y0 + DROP + LS * 0.5)], 'radius': [LS * 0.75, LS * 0.75], 'blend': 'add',
@@ -376,7 +385,7 @@ for i, (a, x) in enumerate(LOADS):
     energy.append(grp)
     energy.append({'id': f'spark-{i}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'depth': {'d': 0.95}, 'time': [e(ta), e(ta + 0.25)], 'blend': 'add',
                    'center': [x, y0], 'radius': [9, 9], 'fill': {'radial': {'stops': [[0, '#E8F4FFFF'], [1, '#9CD0FF00']]}},
-                   'tracks': {'y': [[e(ta), 0], [e(ta + 0.22), DROP, 'in']], 'opacity': [[e(ta), 1], [e(ta + 0.25), 0]]}})
+                   'tracks': {'y': [[e(ta), 0], [e(ta + 0.22), R3(DROP + LOAD_TOP[a] * LS), 'in']], 'opacity': [[e(ta), 1], [e(ta + 0.25), 0]]}})
 # the current: a blue-white pulse runs the line left to right with a short glowing tail
 pulse_x = [[e(t_pulse0), -80], [e(t_pulse1), 1080, 'linear']]
 pulse_y = [[e(t_pulse0), WIRE_Y(-80)]] + [[e(px(x)), WIRE_Y(x), 'linear'] for x in (560, 1080)]
