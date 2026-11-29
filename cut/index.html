@@ -456,7 +456,13 @@ TYPES.lights = { draw(g, n, t, ctx) {
   const L = n._lights ??= (() => { let R = n.rects; if (n.rectsAsset) { const a = n._u.assets[n.rectsAsset]; R = (a._json || []).map(([x, y, w, h]) => [n.at[0] + x * n.size[0], n.at[1] + y * n.size[1], w * n.size[0], h * n.size[1]]); }
     const I = n.ignite || {time: [0, 0]}, r = rng(n.seed || 7), [t0, t1] = [T(n._u, I.time[0]), T(n._u, I.time[1])];
     const key = R.map(([x, y, w, h], i) => I.order === 'random' ? r() : I.order === 'index' ? i / Math.max(1, R.length - 1) : Math.hypot(x + w / 2 - I.from[0], y + h / 2 - I.from[1]));
-    const kmax = Math.max(1e-9, ...key); return R.map((q, i) => ({q, ti: t0 + (t1 - t0) * key[i] / kmax + (I.jitter || 0) * (r() - .5), ph: r() * 100, hz: lerp(...(n.flicker?.hz || [.2, .6]), r()), lvl: lerp(...(n.level || [.75, 1]), r())})); })();
+    const kmax = Math.max(1e-9, ...key), out = R.map((q, i) => ({q, ti: t0 + (t1 - t0) * key[i] / kmax + (I.jitter || 0) * (r() - .5), ph: r() * 100, hz: lerp(...(n.flicker?.hz || [.2, .6]), r()), lvl: lerp(...(n.level || [.75, 1]), r()), cs: r()}));
+    // ignite.swarm: a window lights when a bird of that swarm is consumed inside it (seek target with consumeAt);
+    // windows no bird reaches keep their order time. The swarm and the lights must share a space and depth.
+    if (I.swarm) { const ev = n._u.byId[I.swarm]?._sim?.consumed || [], pad = I.pad ?? 1.5;
+      for (const o of out) { const [x, y, w, h] = o.q; let best = Infinity; for (const [te, ex, ey] of ev) if (ex >= x - pad && ex <= x + w + pad && ey >= y - pad && ey <= y + h + pad && te < best) best = te;
+        if (best < Infinity) o.ti = best + (I.delay || 0); } }
+    return out; })();
   const ramp = n.ignite?.ramp ?? .25, fk = n.flicker?.amount ?? .06, glow = n.glow || 0, c = col(n.color), tt = nodeTime(n, t);
   const lit = n.litAsset ? n._u.assets[n.litAsset]._img : null, sxk = lit ? lit.width / n.size[0] : 0, syk = lit ? lit.height / n.size[1] : 0;
   g.fillStyle = c;
@@ -466,7 +472,24 @@ TYPES.lights = { draw(g, n, t, ctx) {
     if (lit) { g.globalAlpha = a; g.drawImage(lit, (x - n.at[0]) * sxk, (y - n.at[1]) * syk, w * sxk, h * syk, x, y, w, h); continue; } // reveal the lit twin plate's own window
     if (glow) { g.globalAlpha = a * .22; g.fillRect(x - glow, y - glow, w + 2 * glow, h + 2 * glow); g.globalAlpha = a * .35; g.fillRect(x - glow / 2, y - glow / 2, w + glow, h + glow); }
     g.globalAlpha = a; g.fillRect(x, y, w, h); }
+  if (n.content) windowContent(g, n, L, tt, ctx);
   g.globalAlpha = 1; } };
+// Lights `content`: a small animated mark inside lit windows, for "activity in every window" beats. kind
+// 'wave-to-lines': a speech wave across the window that settles into lines of text, left to right. {kind, time:
+// [t0, t1] (starts spread over it), dur, share (fraction of windows), color, alpha, width (stroke, u)}.
+function windowContent(g, n, L, tt, ctx) {
+  const C = n.content, [t0, t1] = [T(n._u, C.time[0]), T(n._u, C.time[1])], dur = C.dur ?? 1.2, sh = C.share ?? 1, lw = C.width ?? 1.2;
+  g.strokeStyle = g.fillStyle = col(C.color || 'white'); g.lineCap = 'round'; g.lineWidth = lw;
+  for (const o of L) { if (o.cs > sh || tt < o.ti) continue; const ts = lerp(t0, t1, (o.cs * 7.31) % 1), p = prog(tt, ts, ts + dur); if (p <= 0) continue;
+    const [x, y, w, h] = o.q, m = Math.min(w, h) * .18, x0 = x + m, x1 = x + w - m, yc = y + h * .5, A = h * .16;
+    if (C.kind !== 'wave-to-lines') throw Error('Unknown window content ' + C.kind);
+    const morph = smooth(prog(p, .35, .85)); g.globalAlpha = (C.alpha ?? .85) * ctx.opacity;
+    if (morph < 1) { g.globalAlpha *= 1 - morph; g.beginPath(); for (let k = 0; k <= 24; k++) { const f = k / 24, xx = lerp(x0, x1, f), env = Math.sin(Math.PI * f);
+        const yy = yc + A * env * Math.sin(TAU * (f * 3 + tt * 2.2 + o.ph)) * (.6 + .4 * Math.sin(TAU * (tt * 1.3 + o.ph))); k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); g.globalAlpha = (C.alpha ?? .85) * ctx.opacity; }
+    for (let r = 0; r < 3; r++) { const f = clamp((morph * 3.2 - r * .6)), len = (x1 - x0) * (r === 2 ? .55 : .9) * f; if (len <= 0) continue;
+      g.fillRect(x0, yc + (r - 1) * h * .17 - lw / 2, len, lw); } }
+  g.globalAlpha = 1;
+}
 
 TYPES.path = { draw(g, n, t, ctx) {
   const sp = pathPoints(n), d = clamp(track(n.draw, t, 1)); if (d <= 0) return; const B = n.brush, w = track(B.width, t, 1);
@@ -577,9 +600,9 @@ TYPES.swarm = {
     S.gates = (n.gates || []).map(gt => ({...gt, t0: T(u, gt.time[0]), t1: T(u, gt.time[1]), test: (() => { const [a, b] = idx(gt.members.population); return j => j >= a && j < b; })(), labelIdx: 0, lastLabel: -1e9}));
     S.dt = n.step; S.t0 = n._time[0];
     // ---- precompute the whole run ----
-    S.snaps = []; S.snapEvery = .25; this.reset(n); let t = S.t0, nextSnap = S.t0;
+    S.snaps = []; S.snapEvery = .25; this.reset(n); let t = S.t0, nextSnap = S.t0; S.consumed = []; S.recording = true; // consumed: [t, x, y, agent] (lights can ignite from it)
     const steps = Math.ceil((n._time[1] - S.t0) / S.dt) + 2;
-    for (let s = 0; s < steps; s++) { if (t >= nextSnap - 1e-9) { S.snaps.push(this.snap(n, t)); nextSnap += S.snapEvery; } this.step(n, t, true); t = S.t0 + (s + 1) * S.dt; }
+    for (let s = 0; s < steps; s++) { if (t >= nextSnap - 1e-9) { S.snaps.push(this.snap(n, t)); nextSnap += S.snapEvery; } this.step(n, t, true); t = S.t0 + (s + 1) * S.dt; } S.recording = false;
   },
   reset(n) { const S = n._sim; S.alive.fill(0); S.dead.fill(Infinity); S.rim.fill(0); S.lastPass.fill(-1e9); for (const p of S.phases) p.ready = false; S.cur = S.t0; },
   snap(n, t) { const S = n._sim; return {t, x: S.x.slice(), y: S.y.slice(), vx: S.vx.slice(), vy: S.vy.slice(), alive: S.alive.slice(), dead: S.dead.slice(), rim: S.rim.slice(), lastPass: S.lastPass.slice(), hd: S.hd.slice()}; },
@@ -603,6 +626,7 @@ TYPES.swarm = {
       else if (tg.line) { const L = tg.line, len = Math.hypot(L.to[0] - L.from[0], L.to[1] - L.from[1]); pts = mem.map((_, i) => { let f = i / Math.max(1, mem.length - 1); if (L.dotted) f = Math.round(f * len / L.dotted) * L.dotted / len;
           return [lerp(L.from[0], L.to[0], f) + (r() - .5) * L.spread, lerp(L.from[1], L.to[1], f) + (r() - .5) * L.spread]; }); }
       else if (tg.point) pts = [tg.point];
+      else if (tg.points) pts = tg.points.map(p => [p[0], p[1]]); // explicit targets (e.g. window centres); fewer points than members share them
       // assignment
       const M = mem.length; let order = mem.map((j, i) => i), tord = pts.map((p, i) => i);
       const cen = a => [a.reduce((s, p) => s + p[0], 0) / a.length, a.reduce((s, p) => s + p[1], 0) / a.length];
@@ -674,7 +698,7 @@ TYPES.swarm = {
     if (F.seek) { const d = P.data.get(j), A = F.seek.arrive; let tx = d.tx, ty = d.ty;
       if (P.rTrack && typeof P.rTrack !== 'number') { const k = track(P.rTrack, t, P.r0) / P.r0, cxp = d.gx, cyp = d.gy; tx = cxp + (tx - cxp) * k; ty = cyp + (ty - cyp) * k; }
       spring = [tx, ty, A.k, A.damping]; maxSp = Math.min(maxSp, A.maxSpeed); const dd = Math.hypot(tx - x, ty - y); if (A.slowRadius && dd < A.slowRadius) maxSp = Math.max(maxSp * dd / A.slowRadius, 30);
-      if (F.seek.consumeAt && dd < F.seek.consumeAt) { S.alive[j] = 0; S.dead[j] = t; return; } }
+      if (F.seek.consumeAt && dd < F.seek.consumeAt) { S.alive[j] = 0; S.dead[j] = t; if (S.recording) S.consumed.push([t, tx, ty, j]); return; } }
     if (F.orbit) { const O = F.orbit, d = P.data.get(j), dir = O.direction || 1; let ang;
       if (O.laps) { const L = O.laps; ang = d.a0 + dir * TAU * L.count * prog(t, L.start, L.end); } else ang = d.a0 + dir * O.omega * (t - P.t0);
       spring = [O.center[0] + Math.cos(ang) * d.r, O.center[1] + Math.sin(ang) * d.r, O.follow.k, O.follow.damping]; }
@@ -888,7 +912,39 @@ function drawDepth(g, n, t, ctx, u, cam, K_) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; if (n.blend) g.globalCompositeOperation = BLEND[n.blend] || 'source-over'; g.imageSmoothingQuality = 'high';
   g.drawImage(depthCv2, 0, 0, w * f, h * f); g.restore();
 }
-function camAt(u, t) { const c = u.camera || {}; let x = track(c.x, t, W / 2), y = track(c.y, t, H / 2), z = track(c.zoom, t, 1), r = track(c.rot, t, 0);
+// camera.zoomSpace 'log': zoom keys interpolate in log space, so a push of many octaves (1 to 40) moves at a constant
+// perceived rate under the easing instead of rushing at the end (a dolly feels exponential in zoom).
+// Camera `paths`: over [t0, t1] the camera follows the optimal zoom-and-pan path between its keys at t0 and t1
+// (van Wijk & Nuij, "Smooth and efficient zooming and panning", InfoVis 2003): the view zooms out while it travels
+// far and in as it arrives, so a push from a wide shot to one window keeps the window in view and arrives centred,
+// instead of independent x/y/zoom tracks swinging the target off-screen. rho (default 1.42, the paper's user-tested
+// value) trades zoom against pan. Views are [cx, cy, w] (w = visible world width); p is the eased path fraction.
+function zoomPan(v0, v1, rho, p) {
+  const [x0, y0, w0] = v0, [x1, y1, w1] = v1, dx = x1 - x0, dy = y1 - y0, d2 = dx * dx + dy * dy, d1 = Math.sqrt(d2), r2 = rho * rho;
+  if (d1 < 1e-6) return [x0, y0, w0 * Math.pow(w1 / w0, p)];
+  const b0 = (w1 * w1 - w0 * w0 + r2 * r2 * d2) / (2 * w0 * r2 * d1), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * d2) / (2 * w1 * r2 * d1);
+  const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1), S = (r1 - r0) / rho, s = p * S;
+  const cr = Math.cosh(r0), uu = w0 / r2 * (cr * Math.tanh(rho * s + r0) - Math.sinh(r0));
+  return [x0 + dx * uu / d1, y0 + dy * uu / d1, w0 * cr / Math.cosh(rho * s + r0)];
+}
+// `through` (top-level world nodes): the node is seen only through an opening in a nearer layer, e.g. a room
+// behind a window. {rect: [x, y, w, h], d, radius?, arch?}: the opening is a world rect on the layer at depth d
+// (the facade), projected through the camera at that depth, so the opening and what is behind it parallax
+// separately (I8): push in and the frame passes out of shot while the room behind grows more slowly.
+// radius rounds the corners (world units); arch: true makes the top a semicircle (an arched window).
+function throughClip(g, th, u, cam, K_, t) {
+  const P = depthOf(u, {depth: th.d ?? 1}, cam, t), [x, y, w, h] = th.rect;
+  g.setTransform(new DOMMatrix([K_, 0, 0, K_, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(P.z, P.z).translateSelf(-P.cx, -P.cy));
+  g.beginPath();
+  if (th.arch) { const r = w / 2; g.moveTo(x, y + h); g.lineTo(x, y + r); g.arc(x + r, y + r, r, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath(); }
+  else if (th.radius) g.roundRect(x, y, w, h, th.radius); else g.rect(x, y, w, h);
+  g.clip();
+}
+function camAt(u, t) { const c = u.camera || {}; let x = track(c.x, t, W / 2), y = track(c.y, t, H / 2), r = track(c.rot, t, 0);
+  let z = c.zoomSpace === 'log' ? Math.pow(10, track(c._logZoom ??= (c.zoom || []).map(k => [k[0], Math.log10(k[1]), ...k.slice(2)]), t, 0)) : track(c.zoom, t, 1);
+  for (const P of c.paths || []) { const a = T(u, P.time[0]), b = T(u, P.time[1]); if (t < a || t > b) continue; // smooth zoom-pan (van Wijk & Nuij 2003)
+    const p = easeFn(P.ease || 'signature')(prog(t, a, b)), v = zoomPan([track(c.x, a, W / 2), track(c.y, a, H / 2), W / track(c.zoom, a, 1)], [track(c.x, b, W / 2), track(c.y, b, H / 2), W / track(c.zoom, b, 1)], P.rho ?? 1.42, p);
+    x = v[0]; y = v[1]; z = W / v[2]; break; }
   const A = video.ambient?.camera; if (A) { let k = 1; for (const [a, b] of c.ambientMute || []) k = Math.min(k, 1 - smooth(prog(t, a - .5, a)) + smooth(prog(t, b, b + .5)));
     z *= 1 + A.zoomBreath * Math.sin(TAU * t / A.breathPeriod) * k; x += A.drift[0] * vnoise(t / A.driftPeriod[0], 3.1) * k; y += A.drift[1] * vnoise(t / A.driftPeriod[1], 7.7) * k; }
   return {x, y, z, r}; }
@@ -902,7 +958,10 @@ function drawFrame(g, T_, opts = {}) {
   const cam = camAt(u, t), frameM = new DOMMatrix([K_, 0, 0, K_, 0, 0]), worldM = new DOMMatrix([K_, 0, 0, K_, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(cam.z, cam.z).translateSelf(-cam.x, -cam.y);
   const ctx = {opacity: 1, cam, frameMatrix: frameM, shadows: true}, cap = capturedAt(u, t), list = [];
   for (const sc of u.scenes) { if (t < sc._time[0] - 1e-9 || t > sc._time[1] + 1e-9) continue; for (const n of sc.nodes) list.push(n); }
-  list.map((n, i) => [n, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).forEach(([n]) => { if (cap.has(n.id)) return; if (n.depth != null && n._space !== 'frame') return drawDepth(g, n, t, ctx, u, cam, K_); g.setTransform(n._space === 'frame' ? frameM : worldM); drawNode(g, n, t, ctx); });
+  list.map((n, i) => [n, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).forEach(([n]) => { if (cap.has(n.id)) return;
+    const th = n.through && live(n, t); if (th) { g.save(); throughClip(g, n.through, u, cam, K_, t); }
+    if (n.depth != null && n._space !== 'frame') drawDepth(g, n, t, ctx, u, cam, K_); else { g.setTransform(n._space === 'frame' ? frameM : worldM); drawNode(g, n, t, ctx); }
+    if (th) g.restore(); });
   if (opts.post !== false) post(g, u, T_);
 }
 let grainTiles = null;

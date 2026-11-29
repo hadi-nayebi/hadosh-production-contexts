@@ -53,6 +53,10 @@ for (const ref of video.units) {
     if (!await exists(path.join(base, c.asset))) err(`${W} audio ${c.id}`, `audio file missing: ${c.asset} (generate with tools/make_audio.py if synthesized)`); }
   for (const d of u.duck || []) fields(d, schema.duck, `${W} duck`);
   for (const k of ['x', 'y', 'zoom', 'rot', 'focus']) checkTrack(u.camera[k], `${W} camera.${k}`);
+  for (const P of u.camera.paths || []) { if (!Array.isArray(P.time) || P.time.length !== 2) err(`${W} camera.paths`, 'time must be [t0, t1]'); if (P.ease && !(P.ease in (video.easings || {})) && !schema.easings.includes(P.ease)) err(`${W} camera.paths`, `unknown easing "${P.ease}"`);
+    for (const k of Object.keys(P)) if (!['time', 'rho', 'ease'].includes(k) && !k.startsWith('_')) err(`${W} camera.paths`, `unknown field "${k}"`); }
+  if (u.camera.zoomSpace != null && !['linear', 'log'].includes(u.camera.zoomSpace)) err(`${W} camera`, `zoomSpace must be linear or log`);
+  if (u.camera.zoomSpace === 'log') for (const k of u.camera.zoom || []) if (!(k[1] > 0)) err(`${W} camera.zoom`, 'log zoom needs zoom > 0');
   for (const D of [video.depth, u.depth]) if (D) { for (const k of Object.keys(D)) if (!schema.depth.fields.includes(k) && !k.startsWith('_')) err(`${W} depth`, `unknown field "${k}"`); color(D.hazeColor, `${W} depth`); }
   // nodes
   const ids = new Set();
@@ -66,6 +70,9 @@ for (const ref of video.units) {
     const spec = schema.types[n.type]; if (!spec) { err(w, `unknown type ${n.type}`); return; }
     fields(n, {required: [...schema.common.required, ...spec.required], optional: [...schema.common.optional, ...spec.optional]}, w);
     const time = n.time || inherited.time, space = n.space || inherited.space;
+    if (n.through != null) { const th = n.through; if (!inherited.top) err(w, 'through is only allowed on top-level scene nodes'); if (space === 'frame') err(w, 'through on a frame-space node');
+      if (!Array.isArray(th.rect) || th.rect.length !== 4 || th.rect.some(v => typeof v !== 'number') || th.rect[2] <= 0 || th.rect[3] <= 0) err(w, 'through.rect must be [x, y, w, h] with w, h > 0');
+      if (th.d != null && !(th.d > 0)) err(w, 'through.d must be > 0'); for (const k of Object.keys(th)) if (!['rect', 'd', 'radius', 'arch'].includes(k) && !k.startsWith('_')) err(w, `unknown through field "${k}"`); }
     if (n.depth != null) { const o = typeof n.depth === 'number' ? {d: n.depth} : n.depth;
       if (!inherited.top) err(w, 'depth is only allowed on top-level scene nodes'); if (space === 'frame') err(w, 'depth on a frame-space node');
       if (!(o.d > 0)) err(w, 'depth.d must be > 0'); for (const k of Object.keys(o)) if (!schema.depth.node.includes(k) && !k.startsWith('_')) err(w, `unknown depth field "${k}"`); color(o.hazeColor, w); }
@@ -107,6 +114,11 @@ for (const ref of video.units) {
   const refsOk = r => ids.has(r);
   for (const s of u.scenes) for (const n of s.nodes) if (n.type === 'zoomstack') { if (!refsOk(n.handoff.node)) err(`${W}/${n.id}`, `handoff node ${n.handoff.node} unknown`);
     for (const l of n.layers) if (l.ref && !refsOk(l.ref)) err(`${W}/${n.id}`, `layer ref ${l.ref} unknown`); }
+  const tops = new Map(); for (const s of u.scenes) for (const n of s.nodes) tops.set(n.id, n);
+  for (const s of u.scenes) for (const n of s.nodes) if (n.type === 'lights') { const w = `${W}/${n.id}`, I = n.ignite || {};
+    if (I.swarm) { const sw = tops.get(I.swarm); if (!sw || sw.type !== 'swarm') err(w, `ignite.swarm ${I.swarm} is not a top-level swarm`);
+      else if (JSON.stringify(sw.depth ?? null) !== JSON.stringify(n.depth ?? null) || (sw.space || 'world') !== (n.space || 'world')) err(w, 'ignite.swarm: the swarm and the lights must share space and depth'); }
+    if (n.content && n.content.kind !== 'wave-to-lines') err(w, `unknown content kind ${n.content.kind}`); }
 }
 for (const w of warnings) console.log('warn ', w);
 for (const e of errors) console.log('ERROR', e);

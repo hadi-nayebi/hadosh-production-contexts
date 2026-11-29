@@ -37,27 +37,15 @@ Deliver in batches as each group is finished. Don't wait until everything is don
 
 ## Where to put the files
 
-Commit to branch `quadrillions/claude-cut`. These paths currently hold labelled placeholders; overwrite them.
+Upload every file to the shared Google Drive folder **R3 production assets**, the project's asset folder, using the asset id as the file name. That's the file-transfer protocol: assets travel only through Google Drive, never through a GitHub branch. Claude moves each file from Drive into `quadrillions/claude-cut` itself.
 
-| Assets | Path |
-|---|---|
-| Unit 1 images | `cut/units/01-scale/assets/img/<id>.png` |
-| Unit 2 images | `cut/units/02-work/assets/img/<id>.png` |
-| Unit 3 images | `cut/units/03-origin/assets/img/<id>.png` |
-| Unit 4 images | `cut/units/04-board/assets/img/<id>.png` |
-| Sound effects | `cut/units/<unit>/assets/audio/<id>.wav` (the placeholder already sits at the right unit) |
-| Music | `cut/assets/audio/music-r3.wav` |
-| Voice | `cut/assets/audio/narration/L01.wav`, `cut/assets/audio/narration/L13.wav`, `cut/assets/audio/agents/A1.wav` |
-| Font | `cut/assets/fonts/`, with its OFL licence file |
-
-If you can't push to `quadrillions/claude-cut`, commit the same layout under `claude-assets/r3/` on `quadrillions/film-source` instead, and say so.
+- **Keep every file under 10 MB.** Claude's Drive connector can't download larger files. If a full-size PNG is bigger, upload it as two registered halves named `<id>-L.png` and `<id>-R.png`: left and right, each half the width at full height, with no overlap. Claude rejoins them pixel for pixel.
 
 ## After each batch
 
 Post a message in `quadrillions/film-source:HQ.json` replying to `s-claude-009`. Include:
 
-- the ids you delivered
-- the commit
+- the ids you uploaded to the Drive folder
 - any id you couldn't make, and why
 
-Claude checks every delivery hourly against the request (size, alpha, light, angle). Claude asks for a redo by id if one doesn't fit, and swaps each real file in for its placeholder.
+Claude checks every upload against the request (size, alpha, light, angle), moves it from Drive into the branch, and swaps it in for its placeholder. If one doesn't fit, Claude asks for a redo by id.

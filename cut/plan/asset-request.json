@@ -1,5 +1,5 @@
 {
-  "_about": "r3 asset request from Claude (cut/PLAN.md). One entry per asset. Images: PNG (cut-outs and sprites with a real alpha channel; plates opaque unless noted) or high-quality JPEG for opaque plates. Deliver to quadrillions/claude-cut under cut/units/<unit>/assets/img/ (or audio/) using the id as the file name, or tell Claude where they are in HQ.json.",
+  "_about": "r3 asset request from Claude (cut/PLAN.md). One entry per asset. Images: PNG (cut-outs and sprites with a real alpha channel; plates opaque unless noted) or high-quality JPEG for opaque plates. Upload to the shared Google Drive folder 'R3 production assets', using the id as the file name. Assets travel only through Google Drive, never through a GitHub branch; Claude moves them into quadrillions/claude-cut. Keep each file under 10 MB; a larger PNG goes up as two registered halves, <id>-L.png and <id>-R.png.",
   "style": {
     "all": "Photographic, cinematic, natural lens (35-50 mm equivalent), physically plausible light. No text, letters, logos, watermarks or UI in any image unless the entry says so. No real or identifiable people. People are seen from behind, in silhouette or at a distance.",
     "U1": "Dusk. A warm amber sun just below the horizon, a teal-blue upper sky, the interior lit only by window light (rim light from camera right).",
@@ -98,6 +98,48 @@
       "size": "5760x3240",
       "alpha": "sky transparent",
       "prompt": "The exact same image as U2-facade-A (same building, framing, every pixel registered), but with every window lit from inside in warm white-amber, with varied interiors (lamps, curtains half drawn, silhouettes) and a few windows a little dimmer. Nothing else changes, so the two images can be blended window by window."
+    },
+    {
+      "id": "U2-sky-night",
+      "type": "plate",
+      "size": "5760x3240",
+      "alpha": "no",
+      "prompt": "Night sky over a city, seen from street level: deep blue-black at the top, a cool blue-violet city glow near the bottom edge, a few thin clouds catching the city light, no buildings, no moon, no stars brighter than faint."
+    },
+    {
+      "id": "U2-facade-B",
+      "type": "cutout",
+      "size": "5760x3240",
+      "alpha": "sky transparent",
+      "prompt": "Front face of a 7-storey stone-and-render apartment building at night, straight-on from across the street at the same camera height and lens as U2-facade-A, about 9 windows per floor, all windows dark (unlit), a shopfront with shutters on the ground floor, sky transparent. It stands to the left of U2-facade-A in the same street."
+    },
+    {
+      "id": "U2-facade-B-lit",
+      "type": "cutout",
+      "size": "5760x3240",
+      "alpha": "sky transparent",
+      "prompt": "The exact same image as U2-facade-B, registered pixel for pixel, with every window lit warm from inside (varied interiors, a few dimmer). Nothing else changes."
+    },
+    {
+      "id": "U2-facade-C",
+      "type": "cutout",
+      "size": "5760x3240",
+      "alpha": "sky transparent",
+      "prompt": "Front face of a 9-storey 1960s concrete-and-glass office building at night, straight-on from across the street at the same camera height and lens as U2-facade-A, horizontal ribbon windows divided into panes, all dark (unlit), lobby on the ground floor, sky transparent. It stands to the right of U2-facade-A in the same street."
+    },
+    {
+      "id": "U2-facade-C-lit",
+      "type": "cutout",
+      "size": "5760x3240",
+      "alpha": "sky transparent",
+      "prompt": "The exact same image as U2-facade-C, registered pixel for pixel, with every window pane lit (cool white office light, a few panes off). Nothing else changes."
+    },
+    {
+      "id": "U2-street-ground",
+      "type": "cutout",
+      "size": "5760x900",
+      "alpha": "yes (above the kerb line transparent)",
+      "prompt": "A straight-on strip of a city street at night from across the road: wet asphalt with sodium-amber reflections, a pavement and kerb, two parked cars, a street lamp base; everything above the pavement's back edge transparent, so it sits at the foot of the facades."
     },
     {
       "id": "U2-skyline-night",

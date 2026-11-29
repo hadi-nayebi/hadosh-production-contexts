@@ -16,6 +16,8 @@ The hourly scheduled run and live sessions both work from this file. Take the fi
 
 Re-read `reviews/*-verbatim.md` sentence by sentence and check that each request maps to a point in the review checklist and to a beat in `PLAN.md`. Fix any gap in the plan first, and log it. While waiting on Codex, use spare time to tighten the plan against the verbatim feedback.
 
+Asset intake: Codex uploads only to the shared Google Drive folder `R3 production assets` (AGENTS.md, asset transfer protocol). Each run, search it for files newer than the last intake. Download each with the Drive connector (files under 10 MB; larger PNGs arrive as `-L`/`-R` halves to rejoin). Check it against the request, copy it over its placeholder, record it in `ASSETS-r3-audit.md`, and commit.
+
 ## Queue
 
 1. [x] Standards, skills, review notes, scene decisions, asset audit (cad1566 and earlier)
@@ -68,3 +70,4 @@ If a request is still waiting more than 6 hours after Codex's next scheduled run
 - 2026-11-28 23:53Z: E5 window lights done (live); lit-twin facade requested from Codex. Unit 1 review clip rendering.
 - 2026-11-28 23:55Z: E6 chalk strokes done (live).
 - 2026-11-28 23:57Z: live session takes Unit 2 (item 14). Hourly runs: take Unit 3 (item 15) next, using `plan/build/lib.py` and `build_u1.py` as the pattern. Unit 3's images are placeholders at their requested sizes, so build against them.
+- 2026-11-29 02:10Z: Hadi: assets travel only through Google Drive. Handoff, request and AGENTS.md corrected; HQ s-claude-012 asks Codex for -L/-R halves of the three files over 10 MB, plus the six new U2 entries. Live session moving the full Drive batch in.

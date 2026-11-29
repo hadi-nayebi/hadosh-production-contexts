@@ -118,11 +118,12 @@
       "step",
       "strokeRole",
       "style",
+      "through",
       "time",
       "tracks",
       "z"
     ],
-    "notes": "time and space are required on top-level scene nodes; children inherit them when omitted. depth (I8) is allowed only on top-level world nodes: a number d or {d, haze, contrast, blur, hazeColor}. blend: screen | add | multiply | overlay | soft-light (E4)."
+    "notes": "time and space are required on top-level scene nodes; children inherit them when omitted. depth (I8) is allowed only on top-level world nodes: a number d or {d, haze, contrast, blur, hazeColor}. blend: screen | add | multiply | overlay | soft-light (E4). through (top-level world nodes): {rect:[x,y,w,h], d, radius?, arch?}: seen only through an opening on the layer at depth d."
   },
   "animatable": [
     "x",
@@ -362,6 +363,8 @@
     "lights": {
       "required": [],
       "optional": [
+        "color",
+        "content",
         "flicker",
         "glow",
         "ignite",
@@ -371,7 +374,7 @@
         "rectsAsset",
         "seed"
       ],
-      "notes": "E5 window lights: rects [[x,y,w,h]] or rectsAsset (a 'data' asset of rects normalised to the node's at/size); ignite {time:[t0,t1], order: wave|random|index, from:[x,y], ramp, jitter}; flicker {amount, hz:[a,b]}; level [min,max]; glow (u). Use blend 'add' for light. litAsset: a lit twin of the plate at the same at/size; each window reveals its pixels (color is then unused)."
+      "notes": "E5 window lights: rects [[x,y,w,h]] or rectsAsset (a 'data' asset of rects normalised to the node's at/size); ignite {time:[t0,t1], order: wave|random|index, from:[x,y], ramp, jitter}; flicker {amount, hz:[a,b]}; level [min,max]; glow (u). Use blend 'add' for light. litAsset: a lit twin of the plate at the same at/size; each window reveals its pixels (color is then unused). ignite.swarm: a swarm id; a window lights when one of its birds is consumed inside it (pad, delay). content: {kind: 'wave-to-lines', time, dur, share, color, alpha, width}."
     }
   },
   "swarm": {
