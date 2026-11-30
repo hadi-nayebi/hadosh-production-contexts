@@ -39,3 +39,18 @@ Apply on the branch at 31fbda6 or later: `git apply cut/plan/proposals/u1-gate-4
 | `head_check()` asserts the sky reaches at least 3 u above the frame top wherever the opening's top is out of frame, over the whole room camera move. A negative test with the head removed trips it. | Gate 4m |
 
 **Verified in the scratch worktree:** `validate.mjs` reports 0 errors. The top rows at 9.5 s now measure 42.6 / 57 / 65.5 / 67 at rows 0/4/8/12 (before: 1.1 / 0.8 / 1.1 / 7.6). Row 0 is under the vignette, the same as on the untouched 12.0 s frame. `audit.mjs --from 0 --to 12.2 --step 0.25 --contrast` passes. The 12.133 s handoff frame is pixel-identical to the branch (max difference 0). Stills at 7.0–12.2 s were read at full size (`reviews/r3-gate-evidence/5-radio_top_4m_after.jpg`: 9.5, 10.0 and 8.5 s, with no seam).
+
+## u1-gate-4i.patch (hourly run, 2026-11-30 03:34Z; apply after u1-gate-4m.patch)
+
+Gate finding 4i: each line of agent words stepped down from left to right ("read." about 20 px under "contract" at 3.0 s, and the same at 6.0 and 10.0 s). Every word drifted (x +5, y −9 u) from its own onset, so earlier words had risen further by the time later ones appeared. The change is picture only: the radio sound, the lock and every word's onset and lifetime are unchanged.
+
+Apply: `git apply cut/plan/proposals/u1-gate-4m.patch`, then `git apply cut/plan/proposals/u1-gate-4i.patch`, then `python3 cut/plan/build/build_u1.py`, which reproduces both `radio.json` and `sky.json` byte for byte (checked in a clean worktree). All three proposals apply together.
+
+| Change | Rule |
+|---|---|
+| One drift per line, from its first word's onset to the line's end; each word keeps only its own 6 u entrance rise on top. Settled words share a baseline at every frame. | 4i; skill §4 (a group moves as one) |
+| `plan/handoff/u1-room-birds.json` re-captured with the command in its `_about` (452 birds). The words' birds are born from slightly different pixels, so their state at 12.133 s changes, and the sky unit's W population reads it. That is why `sky.json` is in the patch. | Gate 4a (birds cross the handoff) |
+
+**Verified:** validate 0 errors. Audit 0–16 s @ 0.25 s with contrast: PASS. Audit 2–12.2 s @ 0.1 s (I3, the swarm `repel` rects): PASS. Stills at 3.0, 6.0 and 10.0 s show one baseline per line (`reviews/r3-gate-evidence/5-radio_baselines_4i_after.jpg`). The 12.133 and 12.2 s frames show the word-birds continuous across the handoff.
+
+**Not in this patch (layout, the owner's call):** the reviewer also noted that every line crosses the window jamb (x ≈ 400–580 px), running from the dark wall onto the sky. Every line passes T6 there (halo). Keeping the lines on one side is a composition change against PLAN 1.1–1.5.
