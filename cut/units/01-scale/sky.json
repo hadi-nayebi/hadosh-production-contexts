@@ -388,7 +388,7 @@
      ],
      "asset": "U1-skyline-mid",
      "at": [
-      -250,
+      -200,
       392
      ],
      "size": [
@@ -398,7 +398,7 @@
      "depth": {
       "d": 2.5,
       "hazeColor": "#547275",
-      "_why": "nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)"
+      "_why": "r4 #28: 50 u right so the left water tower is whole in the sky shots; nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)"
      },
      "z": 3
     },
@@ -1042,8 +1042,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       28.896,
@@ -1085,8 +1085,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       29.302,
@@ -1128,8 +1128,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       29.708,
@@ -1171,8 +1171,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       30.114,
@@ -1214,8 +1214,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       30.52,
@@ -1257,8 +1257,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       30.926,
@@ -1300,8 +1300,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       31.332,
@@ -1343,8 +1343,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       31.738,
@@ -1386,8 +1386,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       32.144,
@@ -1429,8 +1429,8 @@
      "tier": "T3",
      "space": "frame",
      "at": [
-      810,
-      110
+      720,
+      150
      ],
      "time": [
       32.55,
@@ -5567,14 +5567,14 @@
          "targets": {
           "line": {
            "from": [
-            140,
-            470
+            80,
+            700
            ],
            "to": [
-            860,
-            470
+            920,
+            700
            ],
-           "spread": 20
+           "spread": 140
           }
          },
          "assign": "orderX",
@@ -5590,7 +5590,7 @@
           "damping": 7
          }
         },
-        "_why": "the flock dives into the city; each bird will light a window in Unit 2 (1.14)"
+        "_why": "the flock dives down into the city and out of the bottom of frame; Unit 2 opens on the same birds coming down onto the street (1.14). r4 #89: the old target, a line at y 470, flattened the flock into a bar across the skyline"
        }
       },
       {

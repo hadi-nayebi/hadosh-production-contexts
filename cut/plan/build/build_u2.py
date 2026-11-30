@@ -177,7 +177,9 @@ assert q_t0 + 26 / Q_CPS <= t_ans - 0.05, 'question still typing when the answer
 CAM_WIDE = (500, 266, 1.0)
 cam = {'zoomSpace': 'log',
   'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_glass), CAM_GLASS[0]], [s(t_push1), CAM_SCREEN[0], 'signature'], [R3(st.duration - 0.2), CAM_SCREEN[0]], [st.duration, R3(CAM_SCREEN[0] + 2 * W / CAM_SCREEN[2]), 'in']],
-  'y': [[0, CAM_WIDE[1]], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'signature']],
+  # r4 #29: the film cut from the dusk sky to a flat facade with nothing shared. The street now opens on the sky above the
+  # roofs, where the flock is coming down, and tilts down onto the facade as the birds land (the flock carries across).
+  'y': [[0, -40], [0.9, CAM_WIDE[1], 'signature'], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'signature']],
   'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_glass), CAM_GLASS[2]], [s(t_push1), CAM_SCREEN[2], 'signature']],
   'paths': [{'time': [s(t_push0), s(t_glass)], 'ease': 'in', '_why': 'smooth zoom-and-pan to the glass, accelerating (ease in) so it flows into stage 2, which eases out'}],
   'focus': [[0, 1], [s(t_push0), 1], [s(t_glass), D_IN, 'signature']],
@@ -315,11 +317,11 @@ city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.win
 AER = [0, -1500, 1000, 562.5]
 T_UP = R3(L11e + 0.12)
 rng = random.Random(12)
-aer_r = json.loads((U / 'assets/U2-city-aerial.lights.json').read_text()); rng.shuffle(aer_r); aer_r = aer_r[:2600]
+aer_r = json.loads((U / 'assets/U2-city-aerial.lights.json').read_text()); rng.shuffle(aer_r); aer_r = aer_r[:900]   # r4 #40: 2600 fast cyan flickers read as noise sprinkled on the map; 900 slower ones read as activity
 aer_lights = {'id': 'answers', 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': 6, 'depth': {'d': 1}, 'at': AER[:2], 'size': AER[2:],
   'rects': [[R3(AER[0] + x * AER[2]), R3(AER[1] + y * AER[3]), R3(max(w * AER[2], 1.4)), R3(max(h * AER[3], 1.4))] for x, y, w, h in aer_r],
-  'color': '#8FF3FF', 'blend': 'screen', 'glow': 3, 'ignite': {'time': [c(word('L12', 'searches')), c(word('L12', 'words'))], 'order': 'random', 'ramp': 0.15},
-  'flicker': {'amount': 0.55, 'hz': [1.5, 4.0]}, 'level': [0.45, 1.0], '_why': '2.5: billions of searches answered: answer-light flickers in every lit spot of the city'}
+  'color': '#8FF3FF', 'blend': 'screen', 'glow': 4, 'ignite': {'time': [c(word('L12', 'searches')), c(word('L12', 'words'))], 'order': 'random', 'ramp': 0.15},
+  'flicker': {'amount': 0.3, 'hz': [0.6, 1.6]}, 'level': [0.55, 1.0], '_why': '2.5: billions of searches answered: answer-light flickers in every lit spot of the city'}
 # 2.6: whip right to the shelter entrance; the notice on the wall reads in English, then the Spanish writes in beneath
 SH = [1100, -1500, 1000, 562.5]
 BD = [SH[0] + 0.823 * SH[2], SH[1] + 0.242 * SH[3], 0.124 * SH[2], 0.344 * SH[3]]   # the notice board (measured on the plate)
@@ -384,7 +386,7 @@ for i, (a, x) in enumerate(LOADS):
     grp = {'id': f'load-{i}', 'type': 'group', 'space': 'world', 'z': 5, 'depth': {'d': 0.95}, 'time': [0, eu.duration], 'origin': [x, y0],
            'tracks': {'rotation': sway}, '_why': 'hangs from the line on its drop cable and sways (ambient layer)', 'children': [
         {'id': f'drop-{i}', 'type': 'path', 'points': [[x, y0], [x, R3(y0 + DROP + LOAD_TOP[a] * LS + 4)]], 'draw': [[0, 1]], 'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}, 'strokeRole': 'secondary'},
-        {'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'grade': {'exposure': -1.8, 'saturation': 0.6}},
+        {'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'grade': {'exposure': -1.2, 'saturation': 0.6}},   # r4 #56: idle loads darker, not black
         {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
         {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(y0 + DROP + LS * 0.5)], 'radius': [LS * 0.75, LS * 0.75], 'blend': 'add',
          'fill': {'radial': {'stops': [[0, '#FFD9A055' if i != 0 else '#FFE2A088'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]}
@@ -474,14 +476,20 @@ earth = [STARS('stars', ou.duration, [[0, 0], [o(tz_s[0]), 0], [o(tz_s[1]), 1, '
          plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
          plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': [[o(tz[2]), 1], [o(tz[3]), 0, 'smooth']]}, edgeFade={'left': 0.15, 'right': 0.15, 'top': 0.15, 'bottom': 0.15}),
          plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': [[o(tz[0]), 1], [o(tz[1]), 0, 'smooth']]}, edgeFade={'left': 0.12, 'right': 0.12, 'top': 0.12, 'bottom': 0.12})]
-# token arcs between lit cities: 48 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
+# token arcs between lit cities: 30 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
 rng = random.Random(15); vis = [p for p in cities if (p[0] * GE - GC[0]) ** 2 + (p[1] * GE - GC[1]) ** 2 < (0.43 * GE) ** 2]
 t_arc0, t_arc1 = R3(word('L15', 'processing') - 0.2), R3(t_scale + 0.6)
-NARC = 48
+NARC = 30
+mids = []
 for k in range(NARC):
-    while True:   # short and medium hops between lit cities (long chords across the disc read as a ball of yarn)
+    for tries in range(4000):   # short and medium hops between lit cities (long chords across the disc read as a ball of yarn)
         a, b = rng.sample(vis, 2)
-        if 0.06 < math.hypot(a[0] - b[0], a[1] - b[1]) < 0.28: break
+        if not 0.06 < math.hypot(a[0] - b[0], a[1] - b[1]) < 0.22: continue
+        m_ = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        # r4 #54: 48 random hops knotted over Europe and North America. Each hop's midpoint keeps 0.07 of the disc from the others'
+        # (relaxed only if no hop fits), so the arcs spread over the lit land instead of tangling.
+        if all(math.hypot(m_[0] - p_[0], m_[1] - p_[1]) > (0.07 if tries < 3000 else 0.035) for p_ in mids): break
+    mids.append(m_)
     ax, ay, bx, by = a[0] * GE, a[1] * GE, b[0] * GE, b[1] * GE
     mx, my = (ax + bx) / 2, (ay + by) / 2; nx, ny = mx - GC[0], my - GC[1]; nl = math.hypot(nx, ny) or 1; L_ = math.hypot(bx - ax, by - ay)
     cx_, cy_ = mx + nx / nl * L_ * 0.22, my + ny / nl * L_ * 0.22
@@ -561,7 +569,7 @@ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
         {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.55), R3(max(4, wu * 0.07))], 'blend': 'multiply',
          'fill': {'radial': {'stops': [[0, '#000000B0'], [0.6, '#00000060'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
          'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
-        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -2.2, 'saturation': 0.4},
+        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -1.3, 'saturation': 0.45},   # r4 #56: at -2.2 stops the idle machines read as black holes in the quay
          'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
         {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
         {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - hu * 0.45)], 'radius': [R3(wu * 0.6), R3(hu * 0.6)], 'blend': 'add',

@@ -128,3 +128,56 @@ Status: **open** · **fixed vN** (with the change) · **verify** (seen once, nee
 | 83 | all | The hero token changes look: an orange dot, a pill, a capsule; a glow in some units, not others. | Per-unit settings. | One look, one size range (skill §1.5). |
 | 84 | all | Birds are white in some units and dark in others. | Per-unit tint. | One look for the flock. |
 | 85 | all | Captions use three or four type styles (radio caption, Inter labels, serif title, chalk), with no system. | Per-unit choices. | Two styles: Inter for labels, chalk on the board; titles in Inter. |
+
+## Found while fixing (v1)
+
+| # | t (s) | Problem | Cause | Fix |
+|---|---|---|---|---|
+| 86 | 86–88 | A dark border runs round the whole frame on the quay shot. | The quay plate's 6% edge fade, meant for the fall, stayed on once the plate filled the frame. | Hand over to an unfaded copy as the fall lands. |
+| 87 | 85–86 | During the fall the quay, the towers and the library plates show as floating lit rectangles beside the spot. | All three plates were visible from the start of the fall. | Towers and library appear only after the landing; the quay is feathered and fades in late. |
+| 88 | 9–10 | (Hourly gate 4m) a dark strip along the top of the frame during the radio pull-back. | The sky plate's top edge inside the opening. | Re-check under the new radio framing; the 4m patch no longer applies. |
+
+## Change log v1 → v2 (commit 33bf063)
+
+**Radio, Unit 1 (0–12.1 s)**
+- #1 fixed: `U1-radio-front.png` is the photo rectified with a homography (`tools/rectify.py`): front face (40,205)(1810,252)(1810,1250)(40,1151) px mapped to a rectangle. The base, stripes and dial are now level. The dial glow and needle layers get the same warp.
+- #2 fixed: both feet end on image row 1297/1365. The set stands on the middle of the sill's lit top face (y 483 u, measured from the room plate's luminance: 476–488).
+- #3 fixed: the radio is 200 u wide (was 300), about half the 387 u window opening. It's scaled as one group, so the needle keeps its dial offsets and the locked radio sound is unchanged (the lock assertion still passes).
+- #4 fixed: a shadow under each foot, plus a soft occlusion band under the cabinet.
+- #5 fixed: the radio is graded −0.45 stops and 0.9 saturation, with a cool rim from the window on its top.
+- #6 fixed: the opening frame now shows the window and the radio together (camera 640, 379, zoom 2.32); no empty wall.
+- #7 fixed: all four caption lines sit in the window's sky (x 472+, above the radio top), clear of the frame.
+- #8 fixed: no per-word drift, so each line keeps one baseline.
+- #9 fixed: the word-birds are dark starlings, as in the sky.
+- #10 fixed: the radio's birds are clipped to the window opening (`through`). The handoff bird state (`plan/handoff/u1-room-birds.json`) was re-captured, so the sky continues them exactly.
+
+**Sky (12.1–46.85 s)**
+- #13 fixed: the flock streams in from both sides above the roofs, not up through the skyline.
+- #15 fixed: "3.2 quadrillion" is set at 116 u (was 130) and sits inside title-safe.
+- #16 answered: the orange token *is* the decimal point of "3.2" (PLAN 1.7, the character becomes the number). Kept.
+- #17, #22 fixed: secondary labels are 30 u (≈58 px), with 1.2 line spacing for the two source lines.
+- #18 fixed: a thin ring marks the 2024 knot while "2024" is up, and the label sits under the knot.
+- #19 fixed (hourly proposal 4c, applied): "2026" comes in under the disk, clear of the spire; the disk forms inside the frame.
+- #27 answered: the flock is the motion. The camera holds while the numbers are read (I5 / skill §5), and the clouds drift.
+
+**Unit 2 (46.85–93.63 s)**
+- Applied the hourly run's verified patches 4l and 4n(4). These cover #48 (the token label inside title-safe), #57 (machines at one ground-plane scale with contact shadows), #59 and #60 (four people in measured lobby openings), the summary card size (#37) and the glyph widths (#39, #50).
+- #31 fixed: the street birds are warm and lit (sunlit amber 0.8), not grey-white streaks.
+- #35, #36 fixed: the voice wave is drawn outward from the phone across the wall only, and "Pick up milk" appears on the wall where it ends.
+- #45 fixed: the electron pulse is a small fast spark (7 u, was 16 u).
+- #52 fixed: a star plate (`tools/starfield.py`, `U2-starfield.png`) behind the Earth in both the zoom-out and the fall.
+- #55, #87 fixed: the fall from the Earth goes through the region plate, then the city aerial, then the quay (the same nested plates as the zoom-out), each feathered 15%. It's no longer 1.5 s of blown-up orange.
+- #61 fixed: "cognitive power" sits on the dark floor band above the lobby.
+- #86 fixed: no dark border on the quay shot.
+
+**Unit 3 (93.63–129.34 s)**
+- #66 fixed: the translation thread is 6.5 u (was 4.5 u). It still flickers between two drawn variants by design ("never settled").
+- #72 fixed: the attention arcs are smooth (no wobble) and lower, clear of the paper.
+- #73 fixed: the cut-off pencil at the frame edge is removed.
+- #75 fixed: the text flock in the library is paper scraps (cream and warm), not birds flying indoors.
+- #76 fixed: the hero's rise streak is capped at 8 u (was 26) and it grows 2× (was 4×). It no longer becomes a pill.
+- #77 fixed: the dawn into the classroom is a glow from the window, peaking at 0.55; there's no full-frame white-out (Unit 4's flare matches).
+- #65 answered: the dark rim around the open dictionary is its own cover board.
+- #71 answered: the block labels are 26 u effective (≈50 px), within T2.
+
+**Still open after v2:** #11, #12, #14, #20, #21, #23–#26, #28–#30, #32–#34, #38, #40–#44, #46, #47, #49, #51, #53, #54, #56, #58, #62–#64, #67–#70, #74, #78–#85, #88.

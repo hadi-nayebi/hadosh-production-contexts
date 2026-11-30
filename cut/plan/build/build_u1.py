@@ -39,7 +39,7 @@ OUT = {  # id: (asset, at, size, depth d, why)
  'sky':  ('U1-sky-dusk', [-60, -40], [1120, 630], 8, 'farthest plate; the warm band sits low behind the skyline'),
  'clouds': ('U1-clouds', [-420, -30], [1400, 486.1], 6, 'thin clouds drift (ambient layer); the hook-shaped wisp starts out of frame left. Its dense lower band stops at the plate edge (y 456, above the roofs), so the lower 30% fades out (CLOUD_FADE): no hard line across the sky'),
  'skyline-far': ('U1-skyline-far', [-100, 352], [1200, 250], 4, 'far towers at the horizon, hazed by depth; spires stay below y 420 so labels sit in clean sky (I3)'),
- 'skyline-mid': ('U1-skyline-mid', [-250, 392], [1500, 416.6], 2.5, 'nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)'),
+ 'skyline-mid': ('U1-skyline-mid', [-200, 392], [1500, 416.6], 2.5, 'r4 #28: 50 u right so the left water tower is whole in the sky shots; nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)'),
 }
 
 RADIO_AT, RADIO_SIZE = [430, 278], [300, 200]          # the radio's layers in their own (pre-scale) box: needle offsets are in these units
@@ -321,7 +321,8 @@ for k, tl in enumerate(laps, 1):
     t_next = laps[k] if k < 10 else L07e + 1.2
     COPY_SKY[f'lap{k}'] = f'×{k}'
     labels.append({'id': f'l-lap{k}', 'type': 'text', 'copy': f'lap{k}', 'font': 'display', 'size': 52, 'color': 'amber', 'align': 'center', 'tier': 'T3',
-                   'space': 'frame', 'at': [810, 110], 'time': [s(tl), s(t_next) if k == 10 else R3(s(t_next) - 0.017)],   # ends half a frame before the next count (the compiler's interval is closed; I3 caught both on one frame)
+                   'space': 'frame', 'at': [720, 150], 'time': [s(tl),   # r4 #26: beside the ring (x 280-640), not in the corner
+                    s(t_next) if k == 10 else R3(s(t_next) - 0.017)],   # ends half a frame before the next count (the compiler's interval is closed; I3 caught both on one frame)
                    'style': {'filter': 'drop-shadow(0px 2px 6px rgba(4,10,20,0.85))'}, 'halo': halo(52), 'z': LABEL_Z,
                    'tracks': {'scale': [[s(tl), 1.12], [R3(s(tl) + 0.18), 1, 'enter']]} if k < 10 else {'scale': [[s(tl), 1.2], [R3(s(tl) + 0.3), 1, 'enter']], 'opacity': [[R3(s(t_next) - 0.4), 1], [s(t_next), 0, 'exit']]}})
 # ---------------- the sky flock (1.7-1.14): Google's murmuration (G) and people's writing (H) ----------------
@@ -422,8 +423,8 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
                '_why': 'all of people\'s writing passes the gate ten times (1.13)'}},
    {'id': 'hero-gate', 'time': [t7, t7e], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': GATE}, 'arrive': ARR(40, 8, 300)}}},
    {'id': 'dive', 'time': [t7e, END], 'members': {'population': 'all'},
-    'forces': {'seek': {'targets': {'line': {'from': [140, 470], 'to': [860, 470], 'spread': 20}}, 'assign': 'orderX', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(50, 7, 900)},
-               '_why': 'the flock dives into the city; each bird will light a window in Unit 2 (1.14)'}},
+    'forces': {'seek': {'targets': {'line': {'from': [80, 700], 'to': [920, 700], 'spread': 140}}, 'assign': 'orderX', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(50, 7, 900)},
+               '_why': 'the flock dives down into the city and out of the bottom of frame; Unit 2 opens on the same birds coming down onto the street (1.14). r4 #89: the old target, a line at y 470, flattened the flock into a bar across the skyline'}},
    {'id': 'hero-dive', 'time': [t7e, END], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [600, 470]}, 'arrive': ARR(50, 7, 900)}}}],
  'gates': [{'id': 'gate', 'time': [t_ten_u, t_again_u + 0.3], 'at': GATE, 'radius': 16, 'members': {'population': 'H'},
             'onPass': {'flash': {'gain': 1.8, 'life': 0.18}}}]}

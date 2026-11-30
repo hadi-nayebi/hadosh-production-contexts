@@ -435,7 +435,7 @@
      ],
      "asset": "U1-skyline-mid",
      "at": [
-      199.657,
+      223.467,
       301.408
      ],
      "size": [
@@ -445,7 +445,7 @@
      "depth": {
       "d": 2.5,
       "hazeColor": "#547275",
-      "_why": "nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)"
+      "_why": "r4 #28: 50 u right so the left water tower is whole in the sky shots; nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)"
      },
      "z": 3
     },
