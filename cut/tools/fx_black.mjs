@@ -29,8 +29,11 @@ const bus = S.bus || 'fx'; if (!meta.buses.includes(bus)) { console.error(`stems
 // int32 mono WAV (mix.py --stems): find the data chunk, 50 ms RMS in dBFS.
 const buf = await readFile(path.join(stems, bus + '.wav')); let off = 12, data = null;
 while (off < buf.length - 8) { const id = buf.toString('ascii', off, off + 4), n = buf.readUInt32LE(off + 4); if (id === 'data') { data = [off + 8, n]; break; } off += 8 + n + (n & 1); }
-const SR = meta.sr, HOP = Math.round(0.05 * SR), N = Math.floor(data[1] / 4 / HOP), lev = new Float64Array(N);
-for (let k = 0; k < N; k++) { let s = 0; for (let i = 0; i < HOP; i++) { const v = buf.readInt32LE(data[0] + 4 * (k * HOP + i)) / 2147483648; s += v * v; } lev[k] = 10 * Math.log10(s / HOP + 1e-14); }
+// The last window may be partial (the stem need not be a whole number of 50 ms windows): it is kept, and its RMS is taken
+// over the samples it has (s-codex-044: a tone on only the final frame of a stem ending mid-window was dropped and passed).
+const SR = meta.sr, HOP = Math.round(0.05 * SR), NS = Math.floor(data[1] / 4), N = Math.ceil(NS / HOP), lev = new Float64Array(N);
+for (let k = 0; k < N; k++) { const a = k * HOP, b = Math.min(NS, a + HOP); let s = 0; for (let i = a; i < b; i++) { const v = buf.readInt32LE(data[0] + 4 * i) / 2147483648; s += v * v; } lev[k] = 10 * Math.log10(s / (b - a) + 1e-14); }
+const wEnd = k => Math.min(NS, (k + 1) * HOP); // a window's end sample (the partial last window ends at the stem's end)
 
 const types = {'.html': 'text/html', '.json': 'application/json', '.wav': 'audio/wav', '.otf': 'font/otf', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp'};
 const server = createServer(async (req, res) => {
@@ -48,13 +51,13 @@ const err = await page.evaluate(() => window.filmError); if (err) { console.erro
 const {duration, fps} = await page.evaluate(() => ({duration: window.film.duration, fps: window.film.fps ?? window.film.video?.fps}));
 if (!Number.isInteger(fps) || fps <= 0) { console.error('film has no integer fps'); process.exit(1); }
 if (args.includes('--step')) console.error('note: --step is ignored; every frame overlapping a sounding window is checked');
-const from = +opt('--from', 0), to = Math.min(+opt('--to', duration), N * HOP / SR);
-// every output frame f (time f/fps) that overlaps a sounding 50 ms window k, in integers: f·SR < (k+1)·HOP·fps and (f+1)·SR > k·HOP·fps
+const from = +opt('--from', 0), to = Math.min(+opt('--to', duration), NS / SR);
+// every output frame f (time f/fps) that overlaps a sounding 50 ms window k, in integers: f·SR < end(k)·fps and (f+1)·SR > k·HOP·fps
 const frames = new Set();
 for (let k = 0; k < N; k++) {
   if (!(lev[k] > S.fxFloor)) continue;
-  const f0 = Math.floor(k * HOP * fps / SR), f1 = Math.ceil((k + 1) * HOP * fps / SR) - 1;
-  for (let f = f0; f <= f1; f++) if (f * SR < (k + 1) * HOP * fps && (f + 1) * SR > k * HOP * fps) frames.add(f);
+  const f0 = Math.floor(k * HOP * fps / SR), f1 = Math.ceil(wEnd(k) * fps / SR) - 1;
+  for (let f = f0; f <= f1; f++) if (f * SR < wEnd(k) * fps && (f + 1) * SR > k * HOP * fps) frames.add(f);
 }
 const order = [...frames].filter(f => f / fps >= from - 1e-9 && f / fps < to - 1e-9).sort((a, b) => a - b);
 // loudest sounding window under frame f
