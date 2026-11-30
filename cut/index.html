@@ -25,7 +25,7 @@ body.render #ui,body.render #bar{display:none}
 // Reads video.json, each unit.json and the assets they point to, and draws
 // any moment t of the film. It contains no film content: every word, color,
 // position, timing and shape comes from the JSON or the asset files.
-// window.film = {ready, duration, fps, renderAt(t), frameJPEG(t), nodes(t)}
+// window.film = {ready, duration, fps, renderAt(t), frameJPEG(t), nodes(t), textPicks()}
 // ======================================================================
 const cv = document.getElementById('film'), g0 = cv.getContext('2d');
 const ui = document.getElementById('ui'), bar = document.getElementById('bar'), mirror = document.getElementById('mirror');
@@ -319,6 +319,7 @@ function auditHero(g, id, core, glow, glowAlpha, opacity, x, y, moment) { if (!A
   const m = g.getTransform(), k = g.canvas.width / W, sc = Math.hypot(m.a, m.b) / k;
   AUDIT.heroes.push({id, core: core * sc, glow: glow * sc, glowAlpha, opacity, at: [(m.a * x + m.c * y + m.e) / k, (m.b * x + m.d * y + m.f) / k], moment: moment || null}); }
 const textReleases = new Map(); // node id -> function(charIndexGlobal) -> release time (set by swarm sources)
+const TEXT_PICKS = {}; // unit/swarm/source -> {textNodeId: [[localX, localY, charIndex], ...]}: the glyph samples each textPixels source used (tools/capture_picks.mjs)
 const textDissolve = new Map(); // node id -> unit time its own textPixels source starts taking it apart (audit: I3 no longer applies, STANDARDS I3)
 TYPES.text = {
   draw(g, n, t, ctx) {
@@ -711,15 +712,22 @@ TYPES.swarm = {
       const setBirth = (j, t, x, y, sp) => { const ang = r() * TAU, v = sp ?? (src.velocity ? lerp(src.velocity[0], src.velocity[1], r()) : 0); S.birth[j] = t; S.bx[j] = x; S.by[j] = y; S.bvx[j] = Math.cos(ang) * v; S.bvy[j] = Math.sin(ang) * v; };
       if (src.kind === 'textPixels') {
         const nodes = src.textNode ? [u.byId[src.textNode]] : textNodesUnder(u.byId[src.textGroup]); const per = [];
-        for (const tn of nodes) { const smp = glyphSamples(tn, src.sample), Rv = tn.reveal || {}, t0 = T(u, Rv.at ?? tn._time[0]);
+        // `picks` {textNodeId: [[localX, localY, charIndex], ...]} are the glyph samples chosen for each bird, captured once
+        // (tools/capture_picks.mjs). With them, births don't depend on how this browser rasterizes the word: canvas text
+        // antialiasing differs between Chromium builds, which changed every bird's birth pixel (s-codex-053/054). The RNG
+        // stream is consumed exactly as without picks, so a capture reproduces the film it was taken from bit for bit.
+        const rec = src.picks ? null : (TEXT_PICKS[`${u.id}/${n.id}/${src.id}`] = {});
+        for (const tn of nodes) { const pk = src.picks ? src.picks[tn.id] : null; if (src.picks && !pk) throw Error(`swarm ${n.id} source ${src.id}: picks has no entry for ${tn.id}`);
+          const smp = pk || glyphSamples(tn, src.sample), Rv = tn.reveal || {}, t0 = T(u, Rv.at ?? tn._time[0]);
           const rel = src.charDelay === 'typed' ? (ci => t0 + ci / Rv.cps + src.hold) : (() => T(u, src.birth[0]));
           textReleases.set(tn.id, src.charDelay === 'typed' ? rel : (() => T(u, src.birth[0]) + .35));
           textDissolve.set(tn.id, src.charDelay === 'typed' ? rel(0) : T(u, src.birth[0]));
-          per.push({tn, smp, rel}); }
+          if (rec) rec[tn.id] = []; per.push({tn, smp, rel, pk, k: 0}); }
         const total = per.reduce((s, q) => s + q.smp.length, 0), count = b - a; let j = a;
-        per.forEach((q, qi) => { const share = src.quota === 'evenAcrossNodes' ? Math.round(count / per.length) : Math.round(count * q.smp.length / total);
+        if (src.picks && per.reduce((s, q) => s + q.pk.length, 0) !== count) throw Error(`swarm ${n.id} source ${src.id}: picks hold ${total} samples for ${count} birds; re-capture them`);
+        per.forEach((q, qi) => { const share = q.pk ? q.pk.length : src.quota === 'evenAcrossNodes' ? Math.round(count / per.length) : Math.round(count * q.smp.length / total);
           const end = qi === per.length - 1 ? b : Math.min(b, j + share);
-          for (; j < end; j++) { const s = q.smp[Math.floor(r() * q.smp.length)]; let bt = src.charDelay === 'typed' ? q.rel(s[2]) + r() * .15 : lerp(T(u, src.birth[0]), T(u, src.birth[1]), r());
+          for (; j < end; j++) { const ri = Math.floor(r() * q.smp.length), s = q.pk ? q.pk[q.k++] : q.smp[ri]; if (rec) rec[q.tn.id].push(s); let bt = src.charDelay === 'typed' ? q.rel(s[2]) + r() * .15 : lerp(T(u, src.birth[0]), T(u, src.birth[1]), r());
             const [wx, wy] = nodeWorldPoint(q.tn, bt, [s[0], s[1]]); setBirth(j, bt, wx, wy); } });
       } else if (src.kind === 'edges') { for (let j = a; j < b; j++) { const rb = src.ribbons[j % src.ribbons.length], dl = Math.hypot(...rb.dir), dx = rb.dir[0] / dl, dy = rb.dir[1] / dl, off = (r() - .5) * rb.width, back = r() * 40;
           setBirth(j, lerp(T(u, src.birth[0]), T(u, src.birth[1]), r()), rb.from[0] - dy * off - dx * back, rb.from[1] + dx * off - dy * back, 0); const sp = lerp(src.speed[0], src.speed[1], r()); S.bvx[j] = dx * sp; S.bvy[j] = dy * sp; }
@@ -1231,7 +1239,7 @@ async function load() {
   const all = units.flatMap(u => Object.values(u.byId));
   for (const kind of ['flow', 'sphere', 'swarm']) for (const n of all) if (n.type === kind) TYPES[kind].mount(n);
   buildMirror(); layout(); addEventListener('resize', layout);
-  window.film = {ready: true, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
+  window.film = {ready: true, textPicks: () => TEXT_PICKS, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
     frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), standards: video.standards || null};
   renderAt(Q.has('t') ? +Q.get('t') : 0); if (!RENDER) ui.hidden = false;
 }
