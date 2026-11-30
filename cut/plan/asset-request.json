@@ -483,7 +483,8 @@
       "size": "5760x1600",
       "alpha": "transparent above the fascia",
       "added": "2026-11-30 (gate 4n, PLAN 2.7 revision)",
-      "prompt": "The ground floor of U2-facade-B's building at night, straight-on from across the street at the same camera height, lens and sodium-amber street light as U2-facade-B, so it can replace that plate's shuttered ground floor (same stone piers and plinth). Four large shop display bays side by side, shutters rolled up, glass clean, the interiors dark (unlit). In each bay an empty wooden display counter at the lower third and plain back wall, with nothing on the counters. A plain stone fascia band runs above the bays with no signs or lettering. Everything above the fascia is transparent."
+      "prompt": "The ground floor of U2-facade-B's building at night, straight-on from across the street at the same camera height, lens and sodium-amber street light as U2-facade-B, so it can replace that plate's shuttered ground floor (same stone piers and plinth). Four large shop display bays side by side, filling the image width, with the stone piers between them at the same spacing as four window columns of U2-facade-B (the image is four of facade B's columns wide), so the strip sits under facade B's upper floors with the piers continuing; shutters rolled up, glass clean, the interiors dark (unlit). In each bay an empty wooden display counter at the lower third and plain back wall, with nothing on the counters. A plain, flat, evenly lit stone fascia band runs above the bays, about 16% of the image height, with no signs or lettering (a label will be set on it). Everything above the fascia is transparent.",
+      "layout": "From the top: 10% transparent, fascia 16%, display bays 66%, plinth 8%. Used at 1000 x 278 u in a 1000 x 562.5 u frame: fascia 44 u (holds a 36 u label inside it, I11), bays 184 u so each load stands at >= 112 u (I9)."
     },
     {
       "id": "U2-shopfront-B-lit",

@@ -266,13 +266,20 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **Revision for gate 4n (2) (hourly run 2026-11-30 04:34Z; a plan change, for the Unit 2 owner and Codex).** The r3 build has the loads hanging from rods in open sky, tilts away from the power line at "token", and never shows the two labels in one frame. That loses the comparison the line makes (P14, s-codex-042, gate 4n). Building it "in windows" isn't possible with the delivered plates, measured as follows:
   - Apartment windows on U2-facade-A and -B are 0.073 of the plate's width and 0.093 of its height (panes measured from the lit twins). For the 128 u window that a load needs (load subject ≥ 112 u, I9, plus its sill), the facade has to be about 2,450 u wide. The frame then holds only 3.7 columns and 3.3 rows, and both lines, both labels and two window rows don't fit in 562.5 u.
   - The loads are things that stand (a motor, a heater, a radio). Hung from a wire, they read as props.
-  - **New staging (one frame, held, 1.00 → 1.06 push):** street level, straight on to facade B's lower floors.
-    - The ground floor becomes four lit shop display bays, about 160 × 170 u each at a facade width of 2,000 u. Each bay holds one load on its counter (bulb hanging from the bay's ceiling, then motor, heater and radio; subject ≥ 112 u on its longer side, I9).
-    - Above them are two floors of apartment windows (about 146 × 105 u), where the language work shows (`wave-to-lines`, the 2.1 building's examples).
-    - The power line crosses in front at d 0.6, at the shops' fascia height. A service drop runs down to the bays. At "electron" the pulse runs the line and the bays light left to right from their lit twin (E5 `litAsset`), each load switching on as the pulse passes its drop.
-    - The data cable (U2-data-cable, d 0.9) runs along the band above the shops. At "token" it lights amber, motes flow along it and up into the apartment windows, and the windows light in a wave.
-    - Both labels stay on screen together from "token" to the end. "electron stream → energy" sits on the shops' fascia (inside the surface, I11). "token stream → intelligence" sits on the band above the upper windows. Both are T1 36 u, inside title-safe (T5), with T6 measured by R5.
+  - **New staging (one frame, held, 1.00 → 1.06 push):** street level, straight on to facade B's lower floors, with facade B at 2,550 u wide so four of its window columns fill the frame (column pitch 0.098 of the plate = 250 u). Frame layout, top to bottom (y in u):
+    - 32–72: "token stream → intelligence", over the sills of the row above. There is no plain wall band tall enough for a 36 u line: the band between rows is about 29 u. T6 is measured by R5.
+    - about 85: the data cable along the band.
+    - 100–233: one row of four apartment windows (186 × 133 u).
+    - about 255–280: the power line in front.
+    - 262–540: the U2-shopfront-B strip (1000 × 278 u; its piers continue facade B's). It holds the fascia at 290–334 (44 u: a 36 u line's ink, cap to descender about 0.93 em = 33.5 u, fits inside it with I11's 5% inset), the four bays at 334–518 (184 u) and the plinth.
+    - to 562.5: pavement.
+    - Each bay holds one load on its counter. The bulb hangs from the bay's ceiling, then come the motor, the heater and the radio. Each load's subject is ≥ 112 u on its longer side (I9; the longer side is the one judged, as with Apple's 44 × 44 pt target).
+    - The four apartment windows show the language work (`wave-to-lines`, the 2.1 building's examples), so there are four loads below and four thinking windows above.
+    - The power line crosses in front at d 0.6, between the window row and the fascia. A service drop runs down to the bays. At "electron" the pulse runs the line and the bays light left to right from their lit twin (E5 `litAsset`), each load switching on as the pulse passes its drop.
+    - The data cable (U2-data-cable, d 0.9) runs along the band above the window row. At "token" it lights amber, motes flow along it and up into the apartment windows, and the windows light in a wave.
+    - Both labels stay on screen together from "token" to the end. "electron stream → energy" sits on the shops' fascia (inside the surface, I11). "token stream → intelligence" sits at the top, above the window row. Both are T1 36 u, inside title-safe (T5), with T6 measured by R5.
     - No tilt and no cut inside the beat (skill §5: hold while text is read).
+  - **Layout check:** a still mock at 1920 × 1080 from the real U2-facade-B-lit at 2,550 u, with the shop strip drawn as blocks (`reviews/r3-gate-evidence/6-u2_2.7_layout_mock.jpg`). Four columns fill the frame, the window row sits at 100–233, both labels read, and each bay holds a 120 u load box. The builder must align the strip's piers to facade B's measured columns: the window centres sit at about x 55, 260, 490 and 740 u at this offset, so the strip is placed by those columns, not by the frame.
   - **Needs from Codex:** U2-shopfront-B and U2-shopfront-B-lit (asset-request.json, HQ s-claude-030). Until they arrive, the owner can build on `tools/placeholders.py` placeholders (R4).
 
 **2.8 L15 "So humanity, with its machines, is now processing language at this scale.", 77.75–81.93**
