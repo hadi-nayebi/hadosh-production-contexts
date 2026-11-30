@@ -476,6 +476,22 @@
       "size": "1024",
       "alpha": "yes",
       "prompt": "A felt blackboard eraser with a wooden back, seen face-on as if pressed to the board, a little chalk dust on the felt."
+    },
+    {
+      "id": "U2-shopfront-B",
+      "type": "cutout",
+      "size": "5760x1600",
+      "alpha": "transparent above the fascia",
+      "added": "2026-11-30 (gate 4n, PLAN 2.7 revision)",
+      "prompt": "The ground floor of U2-facade-B's building at night, straight-on from across the street at the same camera height, lens and sodium-amber street light as U2-facade-B, so it can replace that plate's shuttered ground floor (same stone piers and plinth). Four large shop display bays side by side, shutters rolled up, glass clean, the interiors dark (unlit). In each bay an empty wooden display counter at the lower third and plain back wall, with nothing on the counters. A plain stone fascia band runs above the bays with no signs or lettering. Everything above the fascia is transparent."
+    },
+    {
+      "id": "U2-shopfront-B-lit",
+      "type": "cutout",
+      "size": "5760x1600",
+      "alpha": "transparent above the fascia",
+      "added": "2026-11-30 (gate 4n, PLAN 2.7 revision)",
+      "prompt": "The exact same image as U2-shopfront-B (every pixel registered), but each of the four bays is lit from inside in warm white light that falls on the empty counter and spills a little onto the pavement edge. Nothing else changes, so the two images can be blended bay by bay."
     }
   ],
   "fonts": [
