@@ -1,5 +1,5 @@
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index cdd614f..e8308d8 100644
+index cdd614f..a10b551 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
 @@ -78,7 +78,7 @@ land = {'id': 'land-birds', 'type': 'swarm', 'space': 'world', 'time': [0, s(t_w
@@ -41,15 +41,16 @@ index cdd614f..e8308d8 100644
 +TD = 40 / CAM_D[2]; CARD = [R3(REPORT[0] - 95), R3(REPORT[1] - 150), 150, 92]
  COPY2['sum'] = 'Summary'; COPY2['sum2'] = '3 key points'
  card = {'id': 'summary-card', 'type': 'group', 'space': 'world', 'z': 4, 'time': [w(t_summ - 0.05), wn.duration], 'origin': [R3(REPORT[0]), R3(REPORT[1])],
-   'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter']], 'scale': [[w(t_summ - 0.05), 0.25], [w(t_summ + 0.6), 1, 'enter']]},
+-  'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter']], 'scale': [[w(t_summ - 0.05), 0.25], [w(t_summ + 0.6), 1, 'enter']]},
++  'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter'], [R3(wn.duration - 0.22), 1], [R3(wn.duration - 0.1), 0, 'exit']], 'scale': [[w(t_summ - 0.05), 0.85], [w(t_summ + 0.35), 1, 'enter']]}, '_rule': 'T1/T2: a lift from 0.85, so its text never draws under tier while it is visible (gate 4l: from 0.25 it drew 25.6 u)',
    '_why': 'the long report folds into one card that lifts off it (2.3); a paper card, no outline (P12)',
    'children': [
      {'id': 'card-paper', 'type': 'shape', 'shape': 'rect', 'at': CARD[:2], 'size': CARD[2:], 'radius': 3, 'fill': 'paper', 'style': {'filter': 'drop-shadow(0px 4px 10px rgba(0,0,0,0.6))'}},
 -    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)]},
 -    {'id': 'card-sub', 'type': 'text', 'copy': 'sum2', 'font': 'body', 'size': R3(26 / CAM_D[2]), 'color': '#3A4250', 'align': 'left', 'tier': 'T2', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 44)]}] +
 -    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 58 + i * 10)], 'size': [[110, 92, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines'} for i in range(3)]}
-+    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)], '_rule': 'T1 with 11% margin for the card still growing as it becomes opaque (gate 4l: 36 u drew 31.6 u at scale 0.88)'},
-+    {'id': 'card-sub', 'type': 'text', 'copy': 'sum2', 'font': 'body', 'size': R3(29 / CAM_D[2]), 'color': '#3A4250', 'align': 'left', 'tier': 'T2', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 48)], '_rule': 'T2, as card-title (gate 4l: 26 u drew 22.8 u)'}] +
++    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)], '_rule': 'T1 34 u at the lift\'s 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)'},
++    {'id': 'card-sub', 'type': 'text', 'copy': 'sum2', 'font': 'body', 'size': R3(30 / CAM_D[2]), 'color': '#3A4250', 'align': 'left', 'tier': 'T2', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 48)], '_rule': 'T2 25.5 u at the lift\'s 0.85 (gate 4l: 26 u drew 22.8 u)'}] +
 +    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 66 + i * 9)], 'size': [[110, 92, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines'} for i in range(3)]}
  plates2 = [{'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
             {'id': 'document-window', 'type': 'image', 'asset': 'U2-window-document', 'at': DO[:2], 'size': DO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]}]
@@ -492,7 +493,7 @@ index d58631e..d43007c 100644
         "fall": {
          "time": [
 diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
-index c2e77e1..d812f33 100644
+index c2e77e1..5c1b7d5 100644
 --- a/cut/units/02-work/windows.json
 +++ b/cut/units/02-work/windows.json
 @@ -584,7 +584,7 @@
@@ -504,7 +505,40 @@ index c2e77e1..d812f33 100644
        191.46195652173913
       ],
       "time": [
-@@ -737,28 +737,30 @@
+@@ -698,20 +698,30 @@
+         2.97,
+         1,
+         "enter"
++       ],
++       [
++        3.33,
++        1
++       ],
++       [
++        3.45,
++        0,
++        "exit"
+        ]
+       ],
+       "scale": [
+        [
+         2.57,
+-        0.25
++        0.85
+        ],
+        [
+-        3.22,
++        2.97,
+         1,
+         "enter"
+        ]
+       ]
+      },
++     "_rule": "T1/T2: a lift from 0.85, so its text never draws under tier while it is visible (gate 4l: from 0.25 it drew 25.6 u)",
+      "_why": "the long report folds into one card that lifts off it (2.3); a paper card, no outline (P12)",
+      "children": [
+       {
+@@ -737,28 +747,30 @@
         "type": "text",
         "copy": "sum",
         "font": "display",
@@ -518,7 +552,7 @@ index c2e77e1..d812f33 100644
          220.75
 -       ]
 +       ],
-+       "_rule": "T1 with 11% margin for the card still growing as it becomes opaque (gate 4l: 36 u drew 31.6 u at scale 0.88)"
++       "_rule": "T1 34 u at the lift's 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)"
        },
        {
         "id": "card-sub",
@@ -526,7 +560,7 @@ index c2e77e1..d812f33 100644
         "copy": "sum2",
         "font": "body",
 -       "size": 16.25,
-+       "size": 18.125,
++       "size": 18.75,
         "color": "#3A4250",
         "align": "left",
         "tier": "T2",
@@ -536,11 +570,11 @@ index c2e77e1..d812f33 100644
 -       ]
 +        246.75
 +       ],
-+       "_rule": "T2, as card-title (gate 4l: 26 u drew 22.8 u)"
++       "_rule": "T2 25.5 u at the lift's 0.85 (gate 4l: 26 u drew 22.8 u)"
        },
        {
         "id": "card-l0",
-@@ -766,7 +768,7 @@
+@@ -766,7 +778,7 @@
         "shape": "rect",
         "at": [
          1502.0,
@@ -549,7 +583,7 @@ index c2e77e1..d812f33 100644
         ],
         "size": [
          110,
-@@ -782,7 +784,7 @@
+@@ -782,7 +794,7 @@
         "shape": "rect",
         "at": [
          1502.0,
@@ -558,7 +592,7 @@ index c2e77e1..d812f33 100644
         ],
         "size": [
          92,
-@@ -798,7 +800,7 @@
+@@ -798,7 +810,7 @@
         "shape": "rect",
         "at": [
          1502.0,
