@@ -1,8 +1,8 @@
 diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
-index 399ff2f..93e7441 100644
+index 399ff2f..d9991f7 100644
 --- a/cut/plan/build/build_u1.py
 +++ b/cut/plan/build/build_u1.py
-@@ -417,9 +417,33 @@ def _frame_to_sky(fx, fy, cx=512, cy=281.25, z=1.06):
+@@ -417,9 +417,37 @@ def _frame_to_sky(fx, fy, cx=512, cy=281.25, z=1.06):
  _x0, _y0 = _frame_to_sky(345, 120); _x1, _y1 = _frame_to_sky(535, 180)
  X300_REPEL = {'strength': 9000, 'margin': 40, 'rects': [{'rect': [round(_x0, 1), round(_y0, 1), round(_x1 - _x0, 1), round(_y1 - _y0, 1)],
                'time': [R3(t_than - 0.2), t4], 'text': 'l-x300'}], '_rule': 'I3 (r4-verify P3)'}
@@ -27,9 +27,13 @@ index 399ff2f..93e7441 100644
 +# already wears, reaching it on the last frame, which is the tint the street's birds have (the same birds, lit from below).
 +DIVE_DELAY, DIVE_SPEED = [0.1, 1.2], 520
 +# I12 (measured on the dive, 14:34Z run): a slow ramp over the last second crossed the falling sky's luminance, flock
-+# 1.08:1 against the sky at 46.4 s. The birds now turn to the light as the river breaks (0.3 s, while the dusk is still
-+# bright: light amber on dusk is the H flock's 3.4:1), and the sky falls after, so the lit flock only gains contrast.
-+G_TINT = [[0, 0], [R3(t7e + 0.2), 0], [R3(t7e + 0.5), 1.0, 'signature']]
++# 1.08:1 against the sky at 46.4 s, so the turn is short (0.4 s, signature).
++# When (Codex s-codex-058): the ×10 counter measures people's writing (H) against Google's month (G), and it reads only
++# while the two flocks wear different colours; turned at 45.2-45.5 s, both were amber while ×10 was still up, and the
++# number looked attached to one ring. The river now keeps its two colours until ×10 leaves, and G catches the shared
++# amber during ×10's own exit (its opacity fade above), as the two become one flock in the dive.
++X10_OUT = [R3(s(L07e + 1.2) - 0.4), s(L07e + 1.2)]   # l-lap10's exit fade
++G_TINT = [[0, 0], [X10_OUT[0], 0], [X10_OUT[1], 1.0, 'signature']]
  sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, END], 'z': 6, 'seed': 4417, 'step': 1 / 60,
   'populations': [
 -   {'id': 'G', 'count': NG, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite', 'sprite': {**SPRITE, 'glide': {'share': 0.3, 'period': 2.4}},
@@ -37,7 +41,7 @@ index 399ff2f..93e7441 100644
      'depthBands': [{'share': 0.2, 'size': 1.35, 'alpha': 0.95, 'parallax': 1.15}, {'share': 0.55, 'size': 1.0, 'alpha': 0.92, 'parallax': 1.0},
                     {'share': 0.25, 'size': 0.65, 'alpha': 0.62, 'parallax': 0.85, '_why': 'far birds smaller and fainter (I8)'}]},
     {'id': 'H', 'count': NH, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite',
-@@ -484,7 +508,8 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
+@@ -484,7 +512,8 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
                 '_why': 'all of people\'s writing passes the gate ten times (1.13)'}},
     {'id': 'hero-gate', 'time': [t7, t7e], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': GATE}, 'arrive': ARR(40, 8, 300)}}},
     {'id': 'dive', 'time': [t7e, END], 'members': {'population': 'all'},
@@ -30834,7 +30838,7 @@ index 0000000..3615cd2
 +}
 \ No newline at end of file
 diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
-index 0301f83..66ad282 100644
+index 0301f83..c9667ed 100644
 --- a/cut/units/01-scale/sky.json
 +++ b/cut/units/01-scale/sky.json
 @@ -402,6 +402,204 @@
@@ -31055,11 +31059,11 @@ index 0301f83..66ad282 100644
 +          0
 +         ],
 +         [
-+          33.05,
++          33.65,
 +          0
 +         ],
 +         [
-+          33.35,
++          34.05,
 +          1.0,
 +          "signature"
 +         ]
