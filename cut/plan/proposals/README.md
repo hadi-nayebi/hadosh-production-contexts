@@ -1,0 +1,26 @@
+# Proposals for claimed work
+
+Patches here change files that another session owns (an item marked `[~]` in `WORKLOG.md`). The hourly run doesn't edit claimed files; it builds and verifies the fix in a scratch worktree and leaves the patch here for the owner or Hadi to apply. Nothing here is in the film until someone applies it.
+
+## u2-gate-4l.patch (hourly run, 2026-11-30 02:34Z)
+
+Gate finding 4l: Unit 2 r3 fails Step 1's measured picture checks. This patch fixes every 4l failure in `plan/build/build_u2.py` and carries the regenerated `units/02-work/*.json`. It changes picture only; no audio, timing or unit duration changes (each unit keeps its start and end).
+
+Apply on the branch at d327cdb or later: `git apply cut/plan/proposals/u2-gate-4l.patch` from the repo root, then `python3 cut/plan/build/build_u2.py` (it reproduces the patched JSON byte for byte).
+
+| 4l failure | Change | Rule |
+|---|---|---|
+| Street hero core 1.9 u, field 16 u (47.1–52.4 s) | `**hero_swarm()` from `lib.py` | I13 |
+| Window glyphs (lights-A/B/C) 1.21 u, windows-A2 1.62 u | glyph width 1.6 → 2.8 u world and `strokeRole: "secondary"` (inner detail of a window): ≥ 2 u at the pull-back's widest zoom 0.75 | L3 |
+| Notice English lines 26.6 u, Spanish 31.6 u (65.8–68.1 s) | the whip lands at zoom 2.15 (was 1.7) and pushes on to 2.4; the English fades in after the landing; same world text size, so the I11 fit is unchanged | T1 |
+| Notice Spanish lines 2.38–2.84:1 | ink #1F4E9A → navy #08183F | T6 |
+| "token stream → intelligence" at the frame top, doubled by the tilt's motion blur (73.8–77.3 s) | appears after the tilt lands (`t_tok + 0.25`); label at world y 600 and the camera lands at y 820 (was 840), so it sits inside title-safe and above the overhead wire (at y 640 the wire ran through it) | T5, I3, skill §5 |
+| q0/q1 29.8 u at 53.6 s | the question types from `t_glass + 0.3` (was + 0.15) at 40 cps (was 30), with an assertion that it finishes before the answer | T1 |
+| v1 "Pick up milk" left edge at 48 u during the 6% push | x 190 → 205 | T5 |
+| card-title 31.6 u, card-sub 22.8 u while the card scales in | 36 → 40 u and 26 → 29 u at end size (fits the card: 110 and 104 u of 130); texture lines moved down to clear the larger sub-line | T1, T2 |
+| lab-e leaves frame on the tilt (73.6–74.1 s) | exits before the tilt starts (`t_tok − 0.55`) | T5 |
+| lab-p top at 28 u (86.8–89.1 s) | y 52 → 62 | T5 |
+
+**Verified in the scratch worktree:** `validate.mjs` 0 errors; `audit.mjs --from 46.85 --to 93.63 --step 0.25 --contrast` PASS (it failed I13, T1 ×11, T2, T5 ×4, L2 ×4, T6 ×4 before); `--step 0.1` on the energy unit (69.65–77.49 s) PASS; the notice's Spanish lines measure 4.60–6.56:1; the hero core 4.01–4.24 u, field 34.0–36.0 u. Full-size stills read at 47.5, 53.9, 57.9, 59.55, 61.5, 68.6, 73.0, 75.0, 77.3 and 87.5 s.
+
+**Left for the owner (not 4l, found while checking):** the summary card is on screen about 0.9 s before the whip to the city (T8 asks 2–6 s for a callout), and the whip carries it in motion blur. Fixing that means moving the whip, which is a timing decision.
