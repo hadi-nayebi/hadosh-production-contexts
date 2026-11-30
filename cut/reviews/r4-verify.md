@@ -69,7 +69,7 @@ full size; pixel measurements with PIL where noted. Evidence in `reviews/r4/veri
 ### For the live session (priority order)
 
 1. V1–V3: three audit failures that block the delivery preflight. A verified fix is ready: `plan/proposals/r4-verify-v1v3.patch` (README). With the patch, the 3.2 u ring at 22.5 s circles the knot's birds clearly, so #18 holds while the ring is up (21.5–23.5 s); the open part is 20.9–21.5 s, when the label has nothing to point at yet.
-2. H1: two needles on the radio dial, in the shot Hadi named.
+2. H1: two needles on the radio dial, in the shot Hadi named (also in v1). Fix ready: `plan/proposals/r4-verify-h1.sh`, which paints the photographed needle out of the plate (README; before and after in `h1-dial-before-after-3s.jpg`).
 3. #88 / 4m: the black strip at 9–10 s.
 4. #76: the capsule hero at 128.8–129.2 s.
 5. #29 / 4g: the dusk-to-night cut at 46.85 s, with no shared element.

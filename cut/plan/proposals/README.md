@@ -100,3 +100,9 @@ The three audit failures that r4 batches 1–2 introduced (`reviews/r4-verify.md
 | V3: the voice wave covers 4.8% of "Pick up milk" at 57.5 s | the line is centred 48 u above the wave's axis (was 0.7 em): its box (±19 u) clears the wave's ±22 u peaks | I3 |
 
 **Verified in a scratch worktree:** audit with contrast 17–24 s @ 0.1 s PASS, 55.5–60.5 s at every frame PASS; stills at 19.0, 22.5, 57.2, 57.5 and 58.0 s read full size (the ring circles the knot's birds; the note types above the fading wave). Whole film with the patch: `audit.mjs --from 0 --to 154.4 --step 0.5 --contrast` PASS (309 samples; on 2baafda without it: FAIL T6, L2, I3).
+
+## r4-verify-h1.sh (hourly run, 2026-11-30 05:56Z)
+
+r4-verify H1: the rectified radio plate `U1-radio-front.png` carries its own photographed needle (red, slightly slanted, mid-dial), so with the animated needle layer the dial shows two needles, one fixed and one moving (v1 had the same double). The script paints the photographed needle out with the new video-agnostic `tools/paint_out.py`. Inside a box it masks the pixels whose red-minus-green stands out from the row's median, and fills each masked run horizontally, so the dial's horizontal scales stay continuous. The script is used instead of a 7.6 MB binary patch. It's deterministic: the plate's SHA-256 starts `9cc95314c66efd9c`. No JSON changes (`build_u1.py` rebuilds byte for byte), and the glow and needle layers are untouched (the glow is a uniform field, with no needle in it).
+
+**Verified in a scratch worktree:** the plate at 2× shows the scales continuous with no red left (a faint dark trace, invisible at film scale, where the radio is drawn about 5× smaller). Film stills at 1.0, 3.0, 6.0, 9.5 and 11.5 s show one needle, the moving one (`reviews/r4/verify-1/h1-dial-before-after-3s.jpg`).
