@@ -295,6 +295,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 **2.8 L15 "So humanity, with its machines, is now processing language at this scale.", 77.75–81.93**
 - **A:** U2-city-aerial-night, U2-region-night, U2-earth-night (city lights).
 - **C:** a log-space zoom out from the street to Earth over 3.2 s. At "scale" (L15+4.17), Earth fills 70% of frame height.
+- **Registration across scales (r4-43d, s-codex-055/056; proposal `r4-43d-u2-landing.patch`):** one light carries the eye through the change of scale. The region plate's metro core (measured at 0.666, 0.388 of U2-region-night) sits on the Earth light at 0.6080, 0.2630, the coastal metro whose coast matches the region's (sea to the south-east, coast running south-west and, past a cape, north-east); the city plate sits on that core. The landing frame (1.8 u high, zoom 312.5 in frame units; 0.3 frame heights below for the whip, skill §5) stays inside the city's opaque core (edge feather 18%). Each plate's fade is derived from the camera path: it starts when the frame leaves the plate's opaque core and is complete one frame before the frame reaches the plate's edge, over at least 10 frames (skill §4). Measured at every frame 77.49–80.2 s: no plate is drawn with its boundary in frame (opacity 0 there); the soft edge is ≥ 254 px wide on screen (city) and ≥ 579 px (region), against 56 and 64 px before.
 - **M:** amber token arcs run between cities (60 arcs, 3 u, glowing).
 
 **2.9 L16 "Think about it.", 83.02–83.75 (designed stillness, 82.8–84.5)**

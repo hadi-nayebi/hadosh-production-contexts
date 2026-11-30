@@ -1,0 +1,219 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 6d71d29..393f177 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -576,24 +576,58 @@ def zoom_times(cam0, cam1, t0, t1, ease, thresholds):
+ # nested plates, all in one world: Earth (a 4096 px square, globe ~93.5% of it), the region inside it, the city inside that
+ GE = 1000.0; EARTH = [0, 0, GE, GE]; GC = (0.496 * GE, 0.4945 * GE); GD = 0.935 * GE
+ cities = json.loads((U / 'assets/U2-earth.cities.json').read_text())
+-anchor = min(cities, key=lambda p: (p[0] - 0.62) ** 2 + (p[1] - 0.30) ** 2)        # a lit region in the northern hemisphere, toward the viewer
+-RG = [R3(anchor[0] * GE - 40), R3(anchor[1] * GE - 22.5), 80, 45]                    # the region plate: 80 u of Earth
+-AE = [R3(RG[0] + 40 - 4), R3(RG[1] + 22.5 - 2.25), 8, 4.5]                           # the city plate inside it
+-CAM_O0 = (AE[0] + 4, AE[1] + 2.25, W / AE[2] * 1.02)                                 # the city fills the frame (continues 2.4's aerial view)
++# r4-43d: the anchor is the Earth light whose coast matches the region plate around its metro: a coastal metro with the sea to
++# the south-east, the coast running south-west and, past a cape, north-east (the Iberian Mediterranean coast's north-east metro,
++# catalogued at 0.6080, 0.2630). The old anchor (0.62, 0.30) was on a coast with the sea to the north, so the region's coastline
++# crossed the Earth's at 79.0-79.1 s.
++anchor = min(cities, key=lambda p: (p[0] - 0.6080) ** 2 + (p[1] - 0.2630) ** 2)
++assert abs(anchor[0] - 0.6080) < 1e-3 and abs(anchor[1] - 0.2630) < 1e-3, 'the matching coastal light is in the catalogue'
++# r4-43d (s-codex-055/056): the three scales are registered on one light cluster. The city plate sat on the region plate's centre,
++# which is dark country with one highway, so the detailed city landed on nothing it matched and its straight edges showed
++# (77.50-78.40 s). The region's metro core, measured on U2-region-night (luminance peak of a 12 px blur at 576 px wide, and the
++# lit-pixel centroid around it: 0.666, 0.388 of the plate), now sits on the Earth's anchor light, and the city plate on that core.
++REG_METRO = (0.666, 0.388)
++RG = [R3(anchor[0] * GE - REG_METRO[0] * 80), R3(anchor[1] * GE - REG_METRO[1] * 45), 80, 45]   # the region plate: 80 u of Earth
++AE = [R3(anchor[0] * GE - 4), R3(anchor[1] * GE - 2.25), 8, 4.5]                     # the city plate, on the region's metro core
++CITY_FADE = 0.18                                                                      # the city's feathered edges (smoothstep, index.html fadedImage)
++# r4-43d: the landing frame stays inside the city's opaque core, so no plate edge is ever in frame while the city is opaque.
++# Core half-height 4.5 * (0.5 - CITY_FADE) = 1.44 u; the frame plus the 0.3 frame-height landing offset needs 0.8 frame heights
++# of it, so the frame is 1.8 u high (zoom 600, 3.2 u wide = 2,304 source px for 1,920: never upscaled, I1).
++LAND_FRAC = 0.3
++CAM_O0 = (AE[0] + 4, AE[1] + 2.25, R3(H * (0.5 + LAND_FRAC) / (AE[3] * (0.5 - CITY_FADE))))
++assert W / CAM_O0[2] / 2 <= AE[2] * (0.5 - CITY_FADE) and H / CAM_O0[2] * (0.5 + LAND_FRAC) <= AE[3] * (0.5 - CITY_FADE) + 1e-6, 'landing frame inside the city core'
++assert (W / CAM_O0[2]) / AE[2] * 5760 >= W, 'the city plate is never upscaled at the landing'
+ CAM_O1 = (GC[0], GC[1], 0.7 * H / GD)                                                # Earth fills 70% of the frame height at "scale"
+-# r4-43c: the unit opens landing 2.7's whip up (0.2 s, easing out, from 0.4 frame heights below), so the zoom out starts after
++# r4-43c: the unit opens landing 2.7's whip up (0.2 s, easing out, from LAND_FRAC frame heights below; 0.4 in r4-43c, 0.3 from r4-43d), so the zoom out starts after
+ # the landing (it began 0.06 s into the unit, at L15 - 0.2 s; now 0.2 s in, still before L15's first word)
+-LAND = 0.2; LAND_OFF = round(0.4 * H / CAM_O0[2], 5)
++LAND = 0.2; LAND_OFF = round(LAND_FRAC * H / CAM_O0[2], 5)
+ t_o0, t_scale = R3(max(L15s - 0.2, ou.start + LAND)), word('L15', 'scale')
+ assert t_o0 < L15s, 'the zoom out starts before L15'
+-tz = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / AE[2] * 0.7, W / AE[2] * 0.35, W / RG[2] * 0.7, W / RG[2] * 0.35])
++# r4-43d (s-codex-055/056): each plate's fade comes from the camera path itself. It starts when the frame first leaves the plate's
++# opaque core and is complete one frame before the frame first reaches the plate's boundary, so a plate is never drawn with
++# its edge in frame (zoom thresholds missed this: the camera sits off the region's centre, on its metro). Each fade lasts at
++# least 10 frames (skill §4: a transition runs 10-20 frames), starting earlier inside the core if needed, so it never pops.
++REG_FADE = 0.22
++def frame_at(t):   # the compiler's camera path (van Wijk, signature ease), as zoom_times uses it: (x0, x1, y0, y1) in world units
++    f = bez(*EASES['signature']); q = min(1, max(0, (t - t_o0) / (t_scale - t_o0)))
++    x, y, w = zoompan((CAM_O0[0], CAM_O0[1], W / CAM_O0[2]), (CAM_O1[0], CAM_O1[1], W / CAM_O1[2]), 1.42, f(q)); h = w * H / W
++    return x - w / 2, x + w / 2, y - h / 2, y + h / 2
++def plate_fade(rect, fade):
++    ts = [t_o0 + i / 600 for i in range(int((t_scale - t_o0) * 600) + 1)]
++    inside = lambda t, m: (lambda a: a[0] >= rect[0] + m * rect[2] and a[1] <= rect[0] + (1 - m) * rect[2] and a[2] >= rect[1] + m * rect[3] and a[3] <= rect[1] + (1 - m) * rect[3])(frame_at(t))
++    t_core = next(t for t in ts if not inside(t, fade)); t_edge = next(t for t in ts if not inside(t, 0)) - 1 / 30
++    t_a = min(t_core, t_edge - 10 / 30)
++    assert t_a >= t_o0, 'the fade starts after the landing'
++    return [[o(R3(t_a)), 1], [o(R3(t_edge)), 0, 'smooth']], t_a, t_edge
++CITY_OP, tc0, tc1 = plate_fade(AE, CITY_FADE); REG_OP, tr0, tr1 = plate_fade(RG, REG_FADE)
++assert tc1 <= tr0, 'the region is fully opaque under the city until the city is gone'
+ tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
+ STARS = lambda id_, unit_dur, op: {'id': id_, 'type': 'image', 'asset': 'U2-starfield', 'space': 'frame', 'at': [0, 0], 'size': [W, H], 'z': 0, 'time': [0, unit_dur],
+     'tracks': {'opacity': op}, '_why': 'r4 #52: space behind the Earth (tools/starfield.py); frame space, so it holds still while the Earth shrinks, as distant stars would'}
+ earth = [STARS('stars', ou.duration, [[0, 0], [o(tz_s[0]), 0], [o(tz_s[1]), 1, 'smooth']]),
+          plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
+-         plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': [[o(tz[2]), 1], [o(tz[3]), 0, 'smooth']]}, edgeFade={'left': 0.15, 'right': 0.15, 'top': 0.15, 'bottom': 0.15}),
+-         plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': [[o(tz[0]), 1], [o(tz[1]), 0, 'smooth']]}, edgeFade={'left': 0.12, 'right': 0.12, 'top': 0.12, 'bottom': 0.12})]
++         plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': REG_OP}, edgeFade={'left': REG_FADE, 'right': REG_FADE, 'top': REG_FADE, 'bottom': REG_FADE}),
++         plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': CITY_OP}, edgeFade={'left': CITY_FADE, 'right': CITY_FADE, 'top': CITY_FADE, 'bottom': CITY_FADE})]
+ # token arcs between lit cities: 30 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
+ rng = random.Random(15); vis = [p for p in cities if (p[0] * GE - GC[0]) ** 2 + (p[1] * GE - GC[1]) ** 2 < (0.43 * GE) ** 2]
+ t_arc0, t_arc1 = R3(word('L15', 'processing') - 0.2), R3(t_scale + 0.6)
+@@ -622,7 +656,7 @@ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_sc
+ write(U / 'assets/copy-earth.json', C5)
+ write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
+       cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15)], earth, {'L15': o(L15s), 'L16': o(L16s)}))
+-print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}')
++print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, region fade {tr0:.3f}-{tr1:.3f}')
+ 
+ # ================= 2.10-2.11 (u2-power) L17: physical power, cognitive power; the library window =================
+ L17s, L17e = speech('L17')
+diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
+index bbb18fb..ff6fffd 100644
+--- a/cut/units/02-work/earth.json
++++ b/cut/units/02-work/earth.json
+@@ -35,11 +35,11 @@
+   "x": [
+    [
+     0,
+-    619.4
++    608.3
+    ],
+    [
+     0.2,
+-    619.4
++    608.3
+    ],
+    [
+     4.17,
+@@ -49,11 +49,11 @@
+   "y": [
+    [
+     0,
+-    302.96471
++    263.54
+    ],
+    [
+     0.2,
+-    301.2,
++    263.0,
+     "out"
+    ],
+    [
+@@ -64,11 +64,11 @@
+   "zoom": [
+    [
+     0,
+-    127.5
++    312.5
+    ],
+    [
+     0.2,
+-    127.5
++    312.5
+    ],
+    [
+     4.17,
+@@ -159,11 +159,11 @@
+         0
+        ],
+        [
+-        2.22,
++        2.316,
+         0
+        ],
+        [
+-        2.464,
++        2.553,
+         1,
+         "smooth"
+        ]
+@@ -199,8 +199,8 @@
+      "asset": "U2-region-night",
+      "space": "world",
+      "at": [
+-      579.4,
+-      278.7
++      555.02,
++      245.54
+      ],
+      "size": [
+       80,
+@@ -217,21 +217,21 @@
+      "tracks": {
+       "opacity": [
+        [
+-        1.537,
++        1.107,
+         1
+        ],
+        [
+-        1.737,
++        1.44,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "edgeFade": {
+-      "left": 0.15,
+-      "right": 0.15,
+-      "top": 0.15,
+-      "bottom": 0.15
++      "left": 0.22,
++      "right": 0.22,
++      "top": 0.22,
++      "bottom": 0.22
+      }
+     },
+     {
+@@ -240,8 +240,8 @@
+      "asset": "U2-city-aerial-night",
+      "space": "world",
+      "at": [
+-      615.4,
+-      298.95
++      604.3,
++      260.75
+      ],
+      "size": [
+       8,
+@@ -258,21 +258,21 @@
+      "tracks": {
+       "opacity": [
+        [
+-        0.794,
++        0.637,
+         1
+        ],
+        [
+-        1.103,
++        0.97,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "edgeFade": {
+-      "left": 0.12,
+-      "right": 0.12,
+-      "top": 0.12,
+-      "bottom": 0.12
++      "left": 0.18,
++      "right": 0.18,
++      "top": 0.18,
++      "bottom": 0.18
+      }
+     },
+     {
