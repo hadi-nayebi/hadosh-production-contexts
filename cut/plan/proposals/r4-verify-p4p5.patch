@@ -1,0 +1,107 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 8f4668c..7a6913b 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -181,6 +181,7 @@ words_nodes += agent_words('A4', [(472, 262, 5)], 22, A4e + 0.30)
+ 
+ # ---------------- words become birds (1.2-1.6, P16): one text-pixel source per word ----------------
+ SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glideFrame': 2, 'glide': {'share': 0.25, 'period': 2.4}}
++DISK_C = [760, 195]   # Google's 2026 disk (radius 140 u). Was (740, 205): held, its lower-left edge lay on the end of "all usable public text people have written" (r4-verify P4, I3 particles). Right edge 900 u, inside action-safe; the hero keeps its place in the disk
+ FLIGHT = {'minSpeed': 55, 'maxSpeed': 190, 'turnRate': 4.0, '_why': 'starlings never hover: speed band and turn-rate limit (skill §6)'}
+ sources, k0 = [], 0
+ for wn in words_nodes:
+@@ -398,21 +399,22 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
+                '_why': 'the rest of the flock leaves frame right, so only 2024\'s knot remains. Gate 4c: it waits just past the frame edge (visible right edge x 984 at zoom 1.06, plus a bird length), not at x 1160-1260, from where the disk took 1.5-2 s to fill and "2026" stood over empty sky'}},
+    {'id': 'hero-2024', 'time': [t3, t300], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [232, 236]}, 'arrive': ARR(30, 8, 300)}}},
+    {'id': 'grow-2026', 'time': [t_than, t4], 'members': {'population': 'G', 'range': [12, NG]},
+-    'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.5], 'arrive': ARR(30, 8, 520)},
++    'forces': {'seek': {'targets': {'cluster': {'center': DISK_C, 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.5], 'arrive': ARR(30, 8, 520)},
+                'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the returning flock fills a disk 300x the knot\'s area, starting at "than" (0.21 s before "three") so the disk is there when "2026" appears (gate 4c)'}},
+    {'id': 'grow-2026-knot', 'time': [t300, t4], 'members': {'population': 'G', 'range': [1, 12]},
+-    'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(30, 8, 520)},
++    'forces': {'seek': {'targets': {'cluster': {'center': DISK_C, 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(30, 8, 520)},
+                'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the 2024 knot streams right into the disk at "three hundred" (1.9)'}},
+-   {'id': 'hero-2026', 'time': [t300, t4], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [700, 262]}, 'arrive': ARR(30, 8, 300)}},
++   {'id': 'hero-2026', 'time': [t300, t4], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [DISK_C[0] - 40, DISK_C[1] + 57]}, 'arrive': ARR(30, 8, 300)}},
+     '_why': 'the hero joins the 2026 disk below the ">300×" label: streaming with the knot it flew through the label (I3, 24.0-24.25 s, once its I13 glow was visible)'},
+    {'id': 'hold-2026', 'time': [t4, t_tenth], 'members': G_ALL,
+-    'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'arrive': ARR(30, 8)},
++    'forces': {'seek': {'targets': {'cluster': {'center': DISK_C, 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'arrive': ARR(30, 8)},
+                'noise': {'scale': 0.012, 'strength': 20, 'drift': 0.3}}},
+    {'id': 'people', 'time': [t_use, t7], 'members': {'population': 'H'},
+     'forces': {'seek': {'targets': {'cluster': {'center': [300, 205], 'radius': 44, 'distribution': 'disk', 'jitter': 0.15}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.6], 'arrive': ARR(40, 8, 320)},
+                'noise': {'scale': 0.02, 'strength': 12, 'drift': 0.3}, '_why': 'all usable public text: a compact warm flock, 1/10 of Google\'s disk (1.10)'}},
+    {'id': 'ten-flocks', 'time': [t_tenth, t7], 'members': G_ALL,
+-    'forces': {'seek': {'targets': {'grid': {'groups': 10, 'cols': 5, 'origin': [520, 120], 'spacing': [95, 105], 'radius': 44, 'distribution': 'disk', 'membersBy': 'index', 'jitter': 0.15}},
++    'forces': {'seek': {'targets': {'grid': {'groups': 10, 'cols': 5, 'origin': [520, 100], 'spacing': [95, 105], 'radius': 44, 'distribution': 'disk', 'membersBy': 'index', 'jitter': 0.15},
++                                      '_origin': 'y 120 -> 100 (r4-verify P5): the second row (y 225 +/- 44) sat on the right end of "~300 trillion tokens" (box top 257); at 205 +/- 44 it clears by 8 u'},
+                'assign': 'nearest', 'arrive': ARR(40, 8)}, 'noise': {'scale': 0.02, 'strength': 12, 'drift': 0.3},
+                '_why': 'Google\'s month divides into ten flocks the size of all human writing (1.11); they hold through "Let me say that again" (1.12)'}},
+    {'id': 'river', 'time': [t7, t7e], 'members': G_ALL,
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index 07b3fe6..dc425e0 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -5228,8 +5228,8 @@
+          "targets": {
+           "cluster": {
+            "center": [
+-            740,
+-            205
++            760,
++            195
+            ],
+            "radius": 140,
+            "distribution": "disk",
+@@ -5275,8 +5275,8 @@
+          "targets": {
+           "cluster": {
+            "center": [
+-            740,
+-            205
++            760,
++            195
+            ],
+            "radius": 140,
+            "distribution": "disk",
+@@ -5317,8 +5317,8 @@
+         "seek": {
+          "targets": {
+           "point": [
+-           700,
+-           262
++           720,
++           252
+           ]
+          },
+          "arrive": {
+@@ -5345,8 +5345,8 @@
+          "targets": {
+           "cluster": {
+            "center": [
+-            740,
+-            205
++            760,
++            195
+            ],
+            "radius": 140,
+            "distribution": "disk",
+@@ -5428,7 +5428,7 @@
+            "cols": 5,
+            "origin": [
+             520,
+-            120
++            100
+            ],
+            "spacing": [
+             95,
+@@ -5438,7 +5438,8 @@
+            "distribution": "disk",
+            "membersBy": "index",
+            "jitter": 0.15
+-          }
++          },
++          "_origin": "y 120 -> 100 (r4-verify P5): the second row (y 225 +/- 44) sat on the right end of \"~300 trillion tokens\" (box top 257); at 205 +/- 44 it clears by 8 u"
+          },
+          "assign": "nearest",
+          "arrive": {

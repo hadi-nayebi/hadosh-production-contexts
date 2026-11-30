@@ -125,3 +125,16 @@ r4-verify check 2: the audit's I3 now measures particles on the glyphs (7dfd079)
 **Verified in a scratch worktree:** the builders reproduce the branch's JSON byte for byte before the change. `audit.mjs --contrast` at every frame (0.033 s) over 89.5–92.5 s and 125.5–129.4 s: PASS (both failed before). Unit 3 whole (93.6–129.5 s @ 0.25 s, with contrast): PASS. Stills read at full size: at 90.7 and 90.9 s the motes rise inside the openings, clear of the label and still visible; at 127.0, 128.0 and 128.6 s the scrap stream passes under the title as one wheeling flock. Applies together with r4-verify-v1v3.patch and r4-88-sky-head.patch (in that order), and the builders then reproduce the patched JSON byte for byte.
 
 P1–P5 are in Unit 1 (`build_u1.py`, radio and sky flocks) and aren't in this patch.
+
+## r4-verify-p4p5.patch (hourly run, 2026-11-30 09:02Z)
+
+r4-verify check 2, P4 and P5: the sky flock's target shapes lay on two Unit 1 labels. Changes `plan/build/build_u1.py` and carries the regenerated `units/01-scale/sky.json`. Picture only.
+
+| Contact | Change | Rule |
+|---|---|---|
+| P4: the held 2026 disk on the end of "all usable public text people have written" (32.5–33.3 s) | disk centre (740, 205) → (760, 195) (`DISK_C`, in its three phases), radius kept at 140 u (the 300× area); the hero's point moves with it. Right edge 900 u, inside action-safe | I3 |
+| P5: the ten-flocks grid's second row on "≈ 300 trillion tokens" (34.5–35.5 s) | grid origin y 120 → 100: the second row spans 205 ± 44, 8 u above the label's box | I3 |
+
+**Verified:** the builder reproduces the branch's `sky.json` byte for byte before the change. On the branch alone: audit with contrast 30–46.85 s @ 0.1 s PASS. Together with r4-verify-v1v3, r4-88-sky-head and r4-verify-p6p7 (all four applied in that order; the builder then reproduces the JSON byte for byte): Unit 1 sky 12.2–46.85 s @ 0.25 s with contrast fails only P3 (">300×" at 24.4 s, the grow-2026 transit, not in this patch). Stills at 32.75 and 35.0 s read at full size against the branch: the disk and the grid clear the labels, and the grid's top row stays inside action-safe at about 36 u.
+
+Still open for the Unit 1 owner: P1 and P2 (radio word-birds on "bids" and "read") and P3.

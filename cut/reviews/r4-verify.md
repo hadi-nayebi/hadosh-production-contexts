@@ -102,3 +102,5 @@ All seven are in builders claimed by the live session (Units 1–3). The fix for
 - P4 (32.5–33.3 s, sky 20.35–21.15): phase `hold-2026`. The disk (centre (740, 205), radius 140 u, jitter 0.12) reaches the end of "all usable public text people have written" (box to x 629, y 299–329).
 - P5 (34.5–35.5 s, sky 22.35–23.35): phase `ten-flocks`. The grid's first column (origin x 520, radius 44, so x 476–564) in its second row (y 225 ± 44, down to 269) sits on the right end of "≈ 300 trillion tokens" (box 168–512 × 257–295). Moving the grid's origin right by about 40 u, or the label's centre left, clears it.
 - P1 and P2 are the radio word-birds (`REPEL` is active). P1 is V4's I3 side. P2's cause isn't measured yet.
+
+**P4 and P5 fixed (hourly run 09:02Z):** `plan/proposals/r4-verify-p4p5.patch` (README). Open in Unit 1: P1, P2 and P3.
