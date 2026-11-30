@@ -20,11 +20,14 @@ full size; pixel measurements with PIL where noted. Evidence in `reviews/r4/veri
 
 ### New failures (each introduced by a batch change)
 
+V1–V3 come from the whole-film audit at 0.5 s; V4 from the 0.25 s audit of Unit 1's radio shot.
+
 | # | t (s) | Finding | Rule | Suggested fix |
 |---|---|---|---|---|
 | V1 | 18.0–20.0 | `l-google` ("Google alone · by Google's own count") at 4.49:1 as seen (bare 2.18:1). It became 30 u in #17, and the halo no longer covers it. | T6 (≥ 4.5:1) | A slightly stronger halo, or darker text, on `l-google`; re-run the audit with `--contrast` over 17–21 s. |
 | V2 | 21.5–23.5 | `knot-ring` (the #18 ring round the 2024 knot) is a 2.2 u stroke. As a mark that points at a subject, it's a primary stroke. | L2 (≥ 3 u) | 3 u or more, or mark it `strokeRole: secondary` with a reason (L3 then requires ≤ 0.7 × a primary beside it). |
 | V3 | 57.5 | `v1` (the voice wave from the phone, #35) covers 4.8% of a text box ("Pick up milk", #36, now placed where the wave ends). | I3 | End the wave short of the note's box, or bring the note in after the wave has drawn and faded. |
+| V4 | 7.3 | `A3-w0` ("Both") is outside title-safe: box top at 11 u while the camera still holds close (CAM_START). The line is at world y 262 since r4 #7, and the 0.5 s whole-film grid missed it; the 0.25 s audit of 0–12.2 s catches it. | T5 | Bring A3's line in after the pull-back has started, or set it lower (about y 276). Then re-capture `plan/handoff/u1-room-birds.json`, because the words' birds start from the text pixels. |
 
 ### Claims checked in the frames
 
@@ -70,7 +73,7 @@ full size; pixel measurements with PIL where noted. Evidence in `reviews/r4/veri
 
 1. V1–V3: three audit failures that block the delivery preflight. A verified fix is ready: `plan/proposals/r4-verify-v1v3.patch` (README). With the patch, the 3.2 u ring at 22.5 s circles the knot's birds clearly, so #18 holds while the ring is up (21.5–23.5 s); the open part is 20.9–21.5 s, when the label has nothing to point at yet.
 2. H1: two needles on the radio dial, in the shot Hadi named (also in v1). Fix ready: `plan/proposals/r4-verify-h1.sh`, which paints the photographed needle out of the plate (README; before and after in `h1-dial-before-after-3s.jpg`).
-3. #88 / 4m: the black strip at 9–10 s.
+3. #88 / 4m: the black strip at 9–10 s. Fix ready: `plan/proposals/r4-88-sky-head.patch` (the 4m approach ported to the r4 camera; the handoff frame is pixel-identical).
 4. #76: the capsule hero at 128.8–129.2 s.
 5. #29 / 4g: the dusk-to-night cut at 46.85 s, with no shared element.
 6. #18 / #19: "2024" appears before its knot does.

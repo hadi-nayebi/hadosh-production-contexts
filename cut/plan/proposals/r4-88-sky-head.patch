@@ -1,0 +1,89 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index a7f1df1..3e8a5e7 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -105,6 +105,31 @@ for k, (a, at, size, d, why) in OUT.items():
+     if k == 'clouds': node['edgeFade'] = CLOUD_FADE
+     if k == 'clouds': node['tracks'] = {'x': [[0, 0], [radio_u.duration, -3, 'linear']], 'opacity': [[0, 0.8]]}
+     outside_room.append(node)
++# r4 #88 (gate 4m, ported to the r4 framing): during the pull-back (about 9-10.5 s) the window opening runs above the
++# frame, and the sky plate's top edge (d 8, back-projected for the handoff) sits inside it, so black shows along the
++# frame top (r4-verify: rows 0-10 at 9.5 s average 2/255). The plate is extended upward in the room only (sky.json
++# and the 12.15 s handoff frame are unchanged): its own top 4.5% (flat night blue; mirrored, so the rows meet without
++# a step), 4 u behind the plate so the two blurred edges leave no seam. Coverage is asserted over the whole room move.
++HEAD_F, HEAD_OVERLAP = 0.045, 4.0
++_sky = outside_room[0]; assert _sky['id'] == 'out-sky'
++_hh = R3(_sky['size'][1] * HEAD_F)
++sky_head = {'id': 'out-sky-head', 'type': 'image', 'space': 'world', 'time': [0, radio_u.duration], 'asset': _sky['asset'],
++            'crop': [0, 0, 1, HEAD_F], 'at': [_sky['at'][0], R3(_sky['at'][1] - _hh + HEAD_OVERLAP)], 'size': [_sky['size'][0], _hh],
++            'tracks': {'scaleY': [[0, -1]]}, 'depth': dict(_sky['depth'], _why='the sky plate extended upward (r4 #88, gate 4m): its own top rows, mirrored'),
++            'grade': SKY_GRADE, 'z': 0}
++outside_room.insert(0, sky_head)
++def head_check():
++    """The sky (plate + head) covers the frame top wherever the window opening does, for the whole room move."""
++    import numpy as np
++    top = sky_head['at'][1]
++    keys = [CAM_START, CAM_PULL, CAM_HAND]
++    for a, b in zip(keys, keys[1:]):
++        for f in np.linspace(0, 1, 41):
++            cam = tuple(a[i] + (b[i] - a[i]) * f for i in range(3))
++            if (OPEN_TOP - cam[1]) * cam[2] + H / 2 >= 0: continue          # the opening's top is in frame: the window head covers above it
++            (sx, sy), _ = depth_project([0, top], [1, 1], 8, cam)
++            assert sy <= -3, f'sky head top at {sy:.1f} u on screen at camera {cam} (needs <= -3 u, blur margin; r4 #88)'
++head_check()
+ 
+ # ---------------- radio, dial, needle, shadow ----------------
+ NEEDLE0 = 0                                             # needle x offset (u) at the left of the dial
+diff --git a/cut/units/01-scale/radio.json b/cut/units/01-scale/radio.json
+index b4b86fb..99289c5 100644
+--- a/cut/units/01-scale/radio.json
++++ b/cut/units/01-scale/radio.json
+@@ -327,6 +327,48 @@
+     12.15
+    ],
+    "nodes": [
++    {
++     "id": "out-sky-head",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "asset": "U1-sky-dusk",
++     "crop": [
++      0,
++      0,
++      1,
++      0.045
++     ],
++     "at": [
++      101.006,
++      14.901
++     ],
++     "size": [
++      833.488,
++      21.098
++     ],
++     "tracks": {
++      "scaleY": [
++       [
++        0,
++        -1
++       ]
++      ]
++     },
++     "depth": {
++      "d": 8,
++      "hazeColor": "#547275",
++      "_why": "the sky plate extended upward (r4 #88, gate 4m): its own top rows, mirrored"
++     },
++     "grade": {
++      "exposure": 0.7,
++      "_why": "T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)"
++     },
++     "z": 0
++    },
+     {
+      "id": "out-sky",
+      "type": "image",
