@@ -96,3 +96,9 @@ Both known contacts now fail: `lab-c` at 90.5–91.1 s (up to 149 px; the 90.47 
 | P7 | 127.5–128.3 | l-transformer | 28 px | paper scraps on the "t" (`i3-particles-128.0s.jpg`) |
 
 All seven are in builders claimed by the live session (Units 1–3). The fix for each is the builder's: a `repel` rect on the label for the swarm (P1–P5, P7: the swarm `repel` the radio and Unit 3 flocks already use, with the label's box plus its halo), and for P6 the motes' path ending below the label (they rise 30 u from 8 u under the lintel, into "cognitive power").
+
+**Fixes (hourly run 2026-11-30 08:55Z).** P6 and P7 are fixed in `plan/proposals/r4-verify-p6p7.patch` (README): every frame over 89.5–92.5 and 125.5–129.4 s passes; Unit 3 passes whole; Unit 2 shows only V3, which the v1v3 patch fixes. The patch applies after r4-verify-v1v3 and r4-88-sky-head. Causes of P3–P5, from `units/01-scale/sky.json` phase times (the sky unit starts at 12.15 s). The fix is the Unit 1 owner's placement call, because the sky flock seeks fixed target shapes and has no `repel`:
+- P3 (24.3–24.5 s, sky 12.15–12.35): phase `grow-2026`. The flock flies from the 2024 knot to the disk at (740, 205) and passes the lower right of ">300×" (box 345–535 × 120–180).
+- P4 (32.5–33.3 s, sky 20.35–21.15): phase `hold-2026`. The disk (centre (740, 205), radius 140 u, jitter 0.12) reaches the end of "all usable public text people have written" (box to x 629, y 299–329).
+- P5 (34.5–35.5 s, sky 22.35–23.35): phase `ten-flocks`. The grid's first column (origin x 520, radius 44, so x 476–564) in its second row (y 225 ± 44, down to 269) sits on the right end of "≈ 300 trillion tokens" (box 168–512 × 257–295). Moving the grid's origin right by about 40 u, or the label's centre left, clears it.
+- P1 and P2 are the radio word-birds (`REPEL` is active). P1 is V4's I3 side. P2's cause isn't measured yet.

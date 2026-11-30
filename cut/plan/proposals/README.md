@@ -112,3 +112,16 @@ r4-verify H1: the rectified radio plate `U1-radio-front.png` carries its own pho
 r4 #88 (gate 4m) under the r4 radio framing. The u1-gate-4m patch no longer applies, because batch 1 rewrote the room camera, so this ports it. During the pull-back the window opening runs above the frame, and the back-projected sky plate (d 8) stops inside it: rows 0–10 of the frame at 9.5 s average 2/255 on 2baafda. The patch extends the plate upward in the room only, using its own top 4.5% mirrored and 4 u behind the plate, and asserts coverage over CAM_START → CAM_PULL → CAM_HAND (`head_check`). It applies alone or after r4-verify-v1v3.
 
 **Verified in a scratch worktree:** `build_u1.py` passes its asserts; rows 0–10 average 54–58/255 at 8.5–11.0 s (vignette only); `r4-88-after-9.5s.jpg` shows no strip or seam; the 12.133 s handoff frame is pixel-identical (max difference 0); sky.json is unchanged. The audit with contrast 0–12.2 s @ 0.25 s fails only T5 on `A3-w0` at 7.3 s, which fails identically on the branch without the patch (r4-verify V4).
+
+## r4-verify-p6p7.patch (hourly run, 2026-11-30 08:50Z)
+
+r4-verify check 2: the audit's I3 now measures particles on the glyphs (7dfd079), and finds seven contacts, each confirmed on the frame. This patch fixes the two outside Unit 1. It changes `plan/build/build_u2.py` and `build_u3.py` and carries the regenerated `units/02-work/power.json` and `units/03-origin/desk.json`. Picture only; no timing changes.
+
+| Contact | Change | Rule |
+|---|---|---|
+| P6: amber motes on "cognitive power" at 90.5–91.1 s (up to 149 px of particle on ink) | the motes start 4 u inside each lobby opening's head instead of 8 u above it on the lintel. Under the 4.2 push the lintel row is the label's row | I3 |
+| P7: paper scraps on the "t" of "the Transformer" at 127.5–128.3 s | the title's `repel` goes from strength 900 and margin 14 u to 1800 and 30 u, and its rect gets 12 u more at each end. The far depth band draws at parallax 0.9, off the simulated position, so one scrap still touched the "t" at 128.2 s with the wider margin alone | I3 |
+
+**Verified in a scratch worktree:** the builders reproduce the branch's JSON byte for byte before the change. `audit.mjs --contrast` at every frame (0.033 s) over 89.5–92.5 s and 125.5–129.4 s: PASS (both failed before). Unit 3 whole (93.6–129.5 s @ 0.25 s, with contrast): PASS. Stills read at full size: at 90.7 and 90.9 s the motes rise inside the openings, clear of the label and still visible; at 127.0, 128.0 and 128.6 s the scrap stream passes under the title as one wheeling flock. Applies together with r4-verify-v1v3.patch and r4-88-sky-head.patch (in that order), and the builders then reproduce the patched JSON byte for byte.
+
+P1–P5 are in Unit 1 (`build_u1.py`, radio and sky flocks) and aren't in this patch.
