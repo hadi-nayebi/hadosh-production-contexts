@@ -61,7 +61,7 @@ V1–V3 come from the whole-film audit at 0.5 s; V4 from the 0.25 s audit of Uni
 | 72 | smooth arcs | **verified** at 120 s | same |
 | 74 | title style | open (not in the log): "the Transformer" is still the serif with a heavy shadow | same |
 | 75 | paper scraps, not birds, indoors | **verified** at 126–129 s; at 128.0 s scraps touch the "t" of "the Transformer" (I3 contact) | `u3-106-129.5s.jpg` |
-| 76 | hero stays a dot | **not verified**: at 128.8 and 129.2 s the rendered hero is still a capsule about 60 × 30 px beside the lamp. The JSON streak cap doesn't cover the renderer's sub-frame motion blur on a fast move. | `hero-128.8-129.2s.jpg` |
+| 76 | hero stays a dot | **not verified**: at 128.8 and 129.2 s the rendered hero is still a capsule about 60 × 30 px beside the lamp. Measured: about 31 × 16 u = the core at 2× scale (16 u across), plus the 8 u streak cap, plus about 7 u of shutter blur (180°, 6 sub-frames). The rise to the window eases 'in' (`hero_back` x/y to END), so it's fastest at the cut. Lowering the cap alone leaves about 23 × 16 u. A dot needs a slower end of the rise ('signature' instead of 'in', which changes the velocity carried into Unit 4's first frame) or no streak during the rise. That's the owner's call, because it touches the unit boundary. | `hero-128.8-129.2s.jpg` |
 | 77 | no white flash into the classroom | **verified**: 129.2 s mean 23, 129.5 s mean 119, p99 232, 0.06% of pixels ≥ 250 | — |
 
 ### Answered items, checked
