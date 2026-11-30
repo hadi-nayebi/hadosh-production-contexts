@@ -1,0 +1,95 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 2b2b5fa..610e801 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -387,6 +387,19 @@ _hb = json.load(open(CUT / 'plan/handoff/u1-room-birds.json'))
+ _dt = HANDOFF - _hb['t']   # from the last radio frame to sky t = 0
+ W_POINTS = [[round(b['at'][0] + b['v'][0] * _dt, 1), round(b['at'][1] + b['v'][1] * _dt, 1), b['v'][0], b['v'][1], b['size']] for b in _hb['birds']]
+ NW = len(W_POINTS)
++# r4-verify P3 (I3, particles): on the grow-2026 transit, birds crossed under the "x" of ">300x" (24.2-24.5 s film,
++# 25 px of particle on ink). The label is in frame space; its measured box (frame 345-535 x 120-180, r4-verify) is taken
++# into the swarm's world through the sky camera at rest (x 512, y 281.25, zoom 1.06; still from L02 on). Unit 3's title
++# values (P7, 1800 / 30 u) only moved the contact from the "x"'s left to its right end (20 px at 24.3-24.5 s): these birds
++# fly at the arrive cap, 520 u/s, and stopping that inside the margin takes v^2 / 2d = 520^2 / 80 = 3,380 u/s^2 on
++# average, about 6,800 at the margin's inner edge with the linear ramp; 9,000 / 40 u, with headroom for the seek spring.
++# 40 u also covers the near depth band (parallax 1.15, about 11 u off its simulated position here).
++# Active from just before "than" to L04, the two grow phases' span.
++def _frame_to_sky(fx, fy, cx=512, cy=281.25, z=1.06):
++    return (cx + (fx - 500) / z, cy + (fy - 281.25) / z)
++_x0, _y0 = _frame_to_sky(345, 120); _x1, _y1 = _frame_to_sky(535, 180)
++X300_REPEL = {'strength': 9000, 'margin': 40, 'rects': [{'rect': [round(_x0, 1), round(_y0, 1), round(_x1 - _x0, 1), round(_y1 - _y0, 1)],
++              'time': [R3(t_than - 0.2), t4], 'text': 'l-x300'}], '_rule': 'I3 (r4-verify P3)'}
+ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, END], 'z': 6, 'seed': 4417, 'step': 1 / 60,
+  'populations': [
+    {'id': 'G', 'count': NG, 'colors': ['black'], 'weights': [1], 'size': [10, 13], 'shape': 'sprite', 'sprite': {**SPRITE, 'glide': {'share': 0.3, 'period': 2.4}},
+@@ -429,10 +442,10 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
+    {'id': 'hero-2024', 'time': [t3, t300], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [232, 236]}, 'arrive': ARR(30, 8, 300)}}},
+    {'id': 'grow-2026', 'time': [t_than, t4], 'members': {'population': 'G', 'range': [12, NG]},
+     'forces': {'seek': {'targets': {'cluster': {'center': DISK_C, 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.5], 'arrive': ARR(30, 8, 520)},
+-               'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the returning flock fills a disk 300x the knot\'s area, starting at "than" (0.21 s before "three") so the disk is there when "2026" appears (gate 4c)'}},
++               'repel': X300_REPEL, 'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the returning flock fills a disk 300x the knot\'s area, starting at "than" (0.21 s before "three") so the disk is there when "2026" appears (gate 4c)'}},
+    {'id': 'grow-2026-knot', 'time': [t300, t4], 'members': {'population': 'G', 'range': [1, 12]},
+     'forces': {'seek': {'targets': {'cluster': {'center': DISK_C, 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(30, 8, 520)},
+-               'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the 2024 knot streams right into the disk at "three hundred" (1.9)'}},
++               'repel': X300_REPEL, 'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the 2024 knot streams right into the disk at "three hundred" (1.9)'}},
+    {'id': 'hero-2026', 'time': [t300, t4], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [DISK_C[0] - 40, DISK_C[1] + 57]}, 'arrive': ARR(30, 8, 300)}},
+     '_why': 'the hero joins the 2026 disk below the ">300×" label: streaming with the knot it flew through the label (I3, 24.0-24.25 s, once its I13 glow was visible)'},
+    {'id': 'hold-2026', 'time': [t4, t_tenth], 'members': G_ALL,
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index da96831..afa3633 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -5249,6 +5249,26 @@
+           "damping": 8
+          }
+         },
++        "repel": {
++         "strength": 9000,
++         "margin": 40,
++         "rects": [
++          {
++           "rect": [
++            365.8,
++            129.1,
++            179.2,
++            56.6
++           ],
++           "time": [
++            10.44,
++            13.18
++           ],
++           "text": "l-x300"
++          }
++         ],
++         "_rule": "I3 (r4-verify P3)"
++        },
+         "noise": {
+          "scale": 0.012,
+          "strength": 18,
+@@ -5296,6 +5316,26 @@
+           "damping": 8
+          }
+         },
++        "repel": {
++         "strength": 9000,
++         "margin": 40,
++         "rects": [
++          {
++           "rect": [
++            365.8,
++            129.1,
++            179.2,
++            56.6
++           ],
++           "time": [
++            10.44,
++            13.18
++           ],
++           "text": "l-x300"
++          }
++         ],
++         "_rule": "I3 (r4-verify P3)"
++        },
+         "noise": {
+          "scale": 0.012,
+          "strength": 18,

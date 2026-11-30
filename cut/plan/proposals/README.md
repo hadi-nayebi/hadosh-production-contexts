@@ -138,3 +138,17 @@ r4-verify check 2, P4 and P5: the sky flock's target shapes lay on two Unit 1 la
 **Verified:** the builder reproduces the branch's `sky.json` byte for byte before the change. On the branch alone: audit with contrast 30–46.85 s @ 0.1 s PASS. Together with r4-verify-v1v3, r4-88-sky-head and r4-verify-p6p7 (all four applied in that order; the builder then reproduces the JSON byte for byte): Unit 1 sky 12.2–46.85 s @ 0.25 s with contrast fails only P3 (">300×" at 24.4 s, the grow-2026 transit, not in this patch). Stills at 32.75 and 35.0 s read at full size against the branch: the disk and the grid clear the labels, and the grid's top row stays inside action-safe at about 36 u.
 
 Still open for the Unit 1 owner: P1 and P2 (radio word-birds on "bids" and "read") and P3.
+
+## r4-verify-p3.patch (hourly run, 2026-11-30 09:50Z)
+
+r4-verify check 2, P3: birds of the grow-2026 transit on ">300×" (24.2–24.5 s, 25 px of particle on the "×"). Changes `plan/build/build_u1.py` and carries the regenerated `units/01-scale/sky.json`. Picture only; no timing or target changes. Apply after r4-verify-v1v3, r4-88-sky-head, r4-verify-p6p7 and r4-verify-p4p5 (in that order).
+
+| Contact | Change | Rule |
+|---|---|---|
+| P3: the 2024 knot and the returning flock pass under the "×" of ">300×" on their way to the 2026 disk | `X300_REPEL` on the phases `grow-2026` and `grow-2026-knot`: the label's measured frame box (345–535 × 120–180) taken into the swarm's world through the sky camera at rest (x 512, y 281.25, zoom 1.06), strength 9,000, margin 40 u, from 0.2 s before "than" to L04. Unit 3's title values (1,800 / 30 u) only moved the contact to the "×"'s right end (20 px): these birds fly at the 520 u/s arrive cap, and stopping that inside 40 u needs about 3,400 u/s² on average (v²/2d), 6,800 at the margin's inner edge | I3 |
+
+**Also in this round, r4-verify-p4p5.patch refreshed:** its `_origin` note sat inside the seek `targets` of `ten-flocks`, so `validate.mjs` failed ("unknown seek target _origin") on any tree with that patch applied. The 09:06Z run verified it with the audit only. The note now lives inside the `grid` target; the picture is unchanged (`_` keys are notes).
+
+**Verified in scratch worktrees:** with all five r4 patches applied in order, `build_u1.py` reproduces the patched `radio.json` and `sky.json` byte for byte; `validate.mjs` 0 errors; audit at every frame (0.033 s) over 23.5–25.5 s PASS (was I3 25 px); audit with contrast over 21–27 s @ 0.1 s and the whole sky unit 12.2–46.85 s @ 0.25 s PASS. Stills at 23.9, 24.2, 24.4 and 24.7 s read at full size: the knot streams under the label into the disk, with no visible kink at the margin. The refreshed p4p5 still applies to the branch alone (`git apply --check`).
+
+Open in Unit 1 for the owner: P1 and P2 (radio word-birds on "bids" and "read").
