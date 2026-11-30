@@ -26,3 +26,16 @@ Apply on the branch at d327cdb or later: `git apply cut/plan/proposals/u2-gate-4
 **Whole film with the patch applied:** `python3 tools/preflight.py --stems DIR --audit` (the delivery check, gate 4l): validate 0/0; loudest effect −21.6 dB re narration; A10 509 frames PASS; picture audit with contrast, 618 samples over 0–154.4 s: PASS; **PREFLIGHT PASSED** (it fails on the branch today, all in Unit 2). 
 
 **Left for the owner (not 4l, found while checking):** the summary card is on screen about 0.9 s before the whip to the city (T8 asks 2–6 s for a callout), and the whip carries it in motion blur. Fixing that means moving the whip, which is a timing decision.
+
+## u1-gate-4m.patch (hourly run, 2026-11-30 03:34Z)
+
+Gate finding 4m: a black strip along the frame top of the radio room, 9.0–10.5 s (rows 0–12 at x 500–1660 px, mean luminance 0.2–1.8). During the pull-back, the window opening runs above the frame. The sky plate (`out-sky`, d 8, back-projected for the handoff) had its top edge 6.2–9.4 u inside the frame from 8.5 to 11.0 s, measured with `render.mjs probe` on `window.film.depth`. It's the same family as 4d. The change is picture only: no audio, timing or lock changes. `sky.json` is untouched.
+
+Apply on the branch at 31fbda6 or later: `git apply cut/plan/proposals/u1-gate-4m.patch` from the repo root, then `python3 cut/plan/build/build_u1.py`, which reproduces the patched `radio.json` byte for byte. It applies independently of `u2-gate-4l.patch`.
+
+| Change | Rule |
+|---|---|
+| `out-sky-head`: the sky plate's own top 4.5% (21 u, flat night blue, green 47–49), cropped, mirrored with `scaleY` −1 and set 4 u behind the plate's top edge, so the two blurred edges leave no seam. It has the same depth, haze and grade as the plate. | Skill §2 (black gaps), I6 |
+| `head_check()` asserts the sky reaches at least 3 u above the frame top wherever the opening's top is out of frame, over the whole room camera move. A negative test with the head removed trips it. | Gate 4m |
+
+**Verified in the scratch worktree:** `validate.mjs` reports 0 errors. The top rows at 9.5 s now measure 42.6 / 57 / 65.5 / 67 at rows 0/4/8/12 (before: 1.1 / 0.8 / 1.1 / 7.6). Row 0 is under the vignette, the same as on the untouched 12.0 s frame. `audit.mjs --from 0 --to 12.2 --step 0.25 --contrast` passes. The 12.133 s handoff frame is pixel-identical to the branch (max difference 0). Stills at 7.0–12.2 s were read at full size (`reviews/r3-gate-evidence/5-radio_top_4m_after.jpg`: 9.5, 10.0 and 8.5 s, with no seam).
