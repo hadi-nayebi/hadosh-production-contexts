@@ -3,6 +3,7 @@
 Nothing is rendered for delivery, and nothing is sent to Hadi, unless this passes (R4).
 
     python3 tools/preflight.py [--stems DIR]     # --stems: also check effect levels against the narration in a mix
+    python3 tools/preflight.py --stems DIR --audit [STEP]   # delivery check: also the whole-film picture audit (R2)
 
 Fails when:
   - a unit in video.json is a retired round-2 file (plan/retired.json);
@@ -13,6 +14,10 @@ Fails when:
   - tools/validate.mjs reports an error;
   - with --stems: any effect rises within 16 dB of the narration (Hadi, 2026-11-29: effects at half volume or less);
   - with --stems: any effect sounds over a black screen (STANDARDS A10, Hadi S9; tools/fx_black.mjs).
+  - with --audit: tools/audit.mjs --contrast fails anywhere in the film (T1-T6, L1-L3, I3, I13; default step 0.25 s).
+    Gate 4l (2026-11-30): a film was declared final with Unit 2 failing T1, T5, L2 and I13, because nothing in the
+    delivery checks ran the picture audit. Only a run with --stems and --audit is a delivery check; without both it
+    says so.
 """
 import hashlib, json, subprocess, sys
 from pathlib import Path
@@ -70,6 +75,17 @@ if '--stems' in sys.argv:
     out = r.stdout.strip().splitlines(); notes.append('fx_black.mjs: ' + (out[-1] if out else (r.stderr.strip().splitlines() or ['no output'])[-1]) + ''.join(' (' + l.split(': ', 1)[1] + ')' for l in out if l.startswith('A10 ')))
     if r.returncode: fails.append('effects over a black screen (A10): ' + ('; '.join(l.strip() for l in out if 'FAIL ' in l) or r.stderr.strip() or 'fx_black.mjs failed'))
 
+if '--audit' in sys.argv:
+    i = sys.argv.index('--audit'); step = sys.argv[i + 1] if i + 1 < len(sys.argv) and not sys.argv[i + 1].startswith('-') else '0.25'
+    r = subprocess.run(['node', 'tools/audit.mjs', '--step', step, '--contrast'], cwd=root, capture_output=True, text=True)
+    out = [l for l in r.stdout.strip().splitlines() if l.strip()]
+    (root / 'build').mkdir(exist_ok=True); (root / 'build/preflight-audit.txt').write_text(r.stdout + r.stderr)   # every finding, for the gate
+    notes.append('audit findings: build/preflight-audit.txt')
+    summ = next((l for l in reversed(out) if 'samples' in l), (out or (r.stderr.strip().splitlines() or ['no output']))[-1])
+    notes.append(f'audit.mjs --step {step} --contrast: {summ.strip()}')
+    if r.returncode: fails.append(f'picture audit (R2): {summ.strip()}; first: ' + '; '.join(' '.join(l.split()) for l in out[:5]))
+delivery = '--stems' in sys.argv and '--audit' in sys.argv
+notes.append('delivery check: ' + ('yes (stems and picture audit)' if delivery else 'NO: a delivery check needs --stems DIR and --audit'))
 print('\n'.join(notes))
 print(('PREFLIGHT FAILED:\n- ' + '\n- '.join(fails)) if fails else 'PREFLIGHT PASSED')
 sys.exit(1 if fails else 0)
