@@ -1,0 +1,25 @@
+I13   47.1–52.4   land-birds.hero: hero core radius 1.90 u, minimum 4 u
+T1    53.6–53.6   q0: T1 text at 29.8 u, minimum 33 u
+T1    53.6–53.6   q1: T1 text at 29.8 u, minimum 33 u
+T5    57.6–58.1   v1: outside title-safe: box 48,177,252,215
+T1    59.4–59.4   card-title: T1 text at 31.6 u, minimum 33 u
+T2    59.4–59.4   card-sub: T2 text at 22.8 u, minimum 25 u
+L2    60.6–62.9   lights-B: primary stroke at 1.21 u, minimum 3 u
+L2    60.6–62.9   lights-C: primary stroke at 1.21 u, minimum 3 u
+L2    60.6–62.9   lights-A: primary stroke at 1.21 u, minimum 3 u
+T1    65.8–68.1   en0: T1 text at 26.6 u, minimum 33 u
+T1    65.8–68.1   en1: T1 text at 26.6 u, minimum 33 u
+T1    65.8–68.1   en2: T1 text at 26.6 u, minimum 33 u
+T1    65.8–68.1   en3: T1 text at 26.6 u, minimum 33 u
+T1    67.6–68.1   es0: T1 text at 31.6 u, minimum 33 u
+T1    67.6–68.1   es1: T1 text at 31.6 u, minimum 33 u
+T1    67.6–68.1   es2: T1 text at 31.6 u, minimum 33 u
+T1    67.6–68.1   es3: T1 text at 31.6 u, minimum 33 u
+T5    73.6–74.1   lab-e: outside title-safe: box 284,-280,716,-243
+T5    74.1–77.3   lab-t: outside title-safe: box 274,11,726,47
+L2    75.1–77.3   windows-A2: primary stroke at 1.62 u, minimum 3 u
+T5    86.8–89.1   lab-p: outside title-safe: box 374,28,625,65
+
+188 samples, 46.9–93.6 s every 0.25 s. FAIL: I13 ×1, T1 ×11, T5 ×4, T2 ×1, L2 ×4
+I13 hero checked in 22 draws (0 fading, field not applied): core 1.90–2.01 u, field 15.9–16.8 u
+exit 1
