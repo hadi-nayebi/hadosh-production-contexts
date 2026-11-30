@@ -88,3 +88,15 @@ Apply: `git apply cut/plan/proposals/u2-gate-4l.patch`, then `git apply cut/plan
 **Verified:** validate reports 0 errors. Audit with contrast, 84.61–93.63 s @ 0.1 s: PASS (before: T1 ×1 at 89.4 s). Stills at 85.9, 87.5, 89.0, 90.7, 91.2 and 91.8 s were read at full size (`reviews/r3-gate-evidence/6-u2_2.10_machines_4n4_before_after.jpg` and `6-u2_2.10_figures_4n4_before_after.jpg`, before on top).
 
 **Left for the owner:** the engine's plinth still meets the quay coping near its front-left corner, so the owner may want to nudge it right by a few units.
+
+## r4-verify-v1v3.patch (hourly run, 2026-11-30 05:49Z)
+
+The three audit failures that r4 batches 1–2 introduced (`reviews/r4-verify.md`, V1–V3), fixed in the builders and regenerated. It changes picture only and keeps every time. Apply on 2baafda or later: `git apply cut/plan/proposals/r4-verify-v1v3.patch`, then `python3 cut/plan/build/build_u1.py` and `build_u2.py`; both rebuild the patched JSON byte for byte.
+
+| Failure | Change | Rule |
+|---|---|---|
+| V1: `l-google` 4.49:1 at 18.0–20.0 s (30 u since r4 #17; halo blur 10) | halo blur 12 (`halo(40)`) on that label only: 4.88–5.38:1 measured at 0.1 s over 17.5–20.6 s | T6, R5 |
+| V2: `knot-ring` 2.2 u at 21.5–23.5 s | 3.2 u (6.1 px); its `_rule` said L1, and a mark that points at a subject is a primary stroke | L2 |
+| V3: the voice wave covers 4.8% of "Pick up milk" at 57.5 s | the line is centred 48 u above the wave's axis (was 0.7 em): its box (±19 u) clears the wave's ±22 u peaks | I3 |
+
+**Verified in a scratch worktree:** audit with contrast 17–24 s @ 0.1 s PASS, 55.5–60.5 s at every frame PASS; stills at 19.0, 22.5, 57.2, 57.5 and 58.0 s read full size (the ring circles the knot's birds; the note types above the fading wave). Whole film with the patch: `audit.mjs --from 0 --to 154.4 --step 0.5 --contrast` PASS (309 samples; on 2baafda without it: FAIL T6, L2, I3).

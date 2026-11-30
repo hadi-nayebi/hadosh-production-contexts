@@ -41,6 +41,7 @@ full size; pixel measurements with PIL where noted. Evidence in `reviews/r4/veri
 | 18, 19 | 2024 knot visible and labelled | **partly**: at 21.0 s "2024" is up while "3.2 quadrillion" is still dissolving and no knot or ring is on screen; at 24.0 s the knot is about 12 scattered birds 150–250 px above-right of the label, with no ring. The ring (21.5–23.5 s) fails L2 (V2). The label still reads as pointing at empty sky for about half its time on screen. | `2024-21s-24s.jpg` |
 | 26 | ×N counter beside the ring | **verified** at 45.6 s ("×10" beside the ring) | `join-45.6-47.1s.jpg` |
 | 29, 89 | tilt from the sky onto the street; flock dives out of frame and Unit 2 opens on it coming down | **partly**: the dive reads (46.0–46.3 s). But the sky is empty from 46.7 s, and at 46.85 s a teal dusk sky cuts to a navy night sky above the facade. No element crosses the cut, and the time of day jumps. It still plays as a cut, then a second arrival (Codex's 4g note, s-codex-048). | `join-45.6-47.1s.jpg` |
+| 35, 36 | voice wave from the phone, across the wall only; note where it ends | **partly**: the wave starts at the phone and the note sits where it ends, but at 57.2–57.5 s the wave crosses the window glass and the lamp, not only the wall; the note overlapped the wave (V3) | patch frames, 57.2–58.0 s |
 | 31 | street birds warm, not grey-white | **partly**: at 47.3–48 s they read as pale cream ticks on the navy sky, the same marks Codex calls "pale" | `join-45.6-47.1s.jpg` |
 | 37 | summary card bigger, on the desk plane | **partly**: bigger and legible ("Summary" T1), but still on the window glass, top left, not on the desk | `u2-56-90.5s.jpg` |
 | 43, 44 | loads in the sky, mismatched scale | open (the restaging waits on U2-shopfront-B, s-claude-030) | `u2-56-90.5s.jpg` |
@@ -67,7 +68,7 @@ full size; pixel measurements with PIL where noted. Evidence in `reviews/r4/veri
 
 ### For the live session (priority order)
 
-1. V1–V3: three audit failures that block the delivery preflight.
+1. V1–V3: three audit failures that block the delivery preflight. A verified fix is ready: `plan/proposals/r4-verify-v1v3.patch` (README). With the patch, the 3.2 u ring at 22.5 s circles the knot's birds clearly, so #18 holds while the ring is up (21.5–23.5 s); the open part is 20.9–21.5 s, when the label has nothing to point at yet.
 2. H1: two needles on the radio dial, in the shot Hadi named.
 3. #88 / 4m: the black strip at 9–10 s.
 4. #76: the capsule hero at 128.8–129.2 s.

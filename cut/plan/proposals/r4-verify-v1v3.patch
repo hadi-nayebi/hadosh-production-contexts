@@ -1,0 +1,82 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 8f4668c..a7f1df1 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -308,10 +308,14 @@ labels = [
+  label('l-300t-sub2', 'trillionSub2', 'Epoch AI estimate', 'body', 30, 'T2', 'textWarm', [340, 350], word('L04', 'three') + 0.3, L06s),
+  label('l-tenth', 'tenth', '1/10', 'display', 48, 'T3', 'amber', [300, 105], word('L05', 'tenth'), L06e + 0.5),
+ ]
++# r4-verify V1: at 30 u (r4 #17) the 10 u halo left "Google alone ..." at 4.49:1 over the peach band (bare 2.18:1, audit
++# --contrast 18.0-20.0 s). A wider halo, as for the T1 labels' 0.3 em, darkens the 0.25 em local background the audit measures.
++for n in labels:
++    if n['id'] == 'l-google': n['halo'] = {**halo(40), '_rule': 'T6, R5: blur 12 (halo(40)) for the 30 u T2 line; halo(30) measured 4.49:1 (r4-verify V1)'}
+ # r4 #18: the 2024 knot is 1/300 of the 2026 disk (about 11 birds at x 150-190, y 245-270 frame u, probed 22.5-23.5 s);
+ # at bird size it is easy to miss, so a thin ring marks it while "2024" is up, and the label sits under it.
+-labels.append({'id': 'knot-ring', 'type': 'shape', 'shape': 'ring', 'space': 'frame', 'center': [172, 258], 'radius': 36, 'stroke': 'textWarm', 'strokeWidth': 2.2,
+-  'time': [s(L03s + 0.6), R3(s(word('L03', 'three')) + 0.75)], 'z': LABEL_Z, '_rule': 'L1: 2.2 u = 4.2 px; marks the 2024 knot until it leaves for the disk (r4 #18)',
++labels.append({'id': 'knot-ring', 'type': 'shape', 'shape': 'ring', 'space': 'frame', 'center': [172, 258], 'radius': 36, 'stroke': 'textWarm', 'strokeWidth': 3.2,
++  'time': [s(L03s + 0.6), R3(s(word('L03', 'three')) + 0.75)], 'z': LABEL_Z, '_rule': 'L2: a mark that points at a subject is a primary stroke, >= 3 u; 3.2 u = 6.1 px (was 2.2 u, audit L2 21.5-23.5 s, r4-verify V2); marks the 2024 knot until it leaves for the disk (r4 #18)',
+   'tracks': {'opacity': [[s(L03s + 0.6), 0], [R3(s(L03s + 0.6) + 0.4), 0.85, 'enter'], [R3(s(word('L03', 'three')) + 0.45), 0.85], [R3(s(word('L03', 'three')) + 0.75), 0, 'exit']],
+              'scale': [[s(L03s + 0.6), 1.4], [R3(s(L03s + 0.6) + 0.4), 1, 'enter']]}})
+ # ×1 ... ×10 counter: 10 laps between "ten" and the second "again" (accelerating)
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index be68d90..52040a8 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -229,7 +229,9 @@ def tline(id_, key, text, size, tier, at, t0, t1, cps=None, font='display', colo
+ TV = 36 / CAM_V[2]                  # T1 36 u on screen
+ # One short line, typed fast, so it is whole and readable before the whip (r3 render: the two-line note was
+ # still typing 'on th' when the camera left).
+-voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [398, WAVE_Y - TV * 0.7], t_text, T_WHIP2 + 0.1, cps=40)]   # r4 #36: on the wall where the wave ends, not on the street
++voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [398, WAVE_Y - 48], t_text, T_WHIP2 + 0.1, cps=40)]   # r4 #36: on the wall where the wave ends, not on the street
++# r4-verify V3 (I3): centred at WAVE_Y - 0.7 em the line's box (middle baseline, about +/-19 u) sat on the wave's +/-22 u peaks while the
++# wave faded (audit 57.5 s, 4.8% of the box). Centred 48 u above the wave's axis, the box clears the peaks with about 4 u to spare.
+ # the report becomes a summary: the lamp-lit report glows on "long", and a paper card lifts from it on "summary"
+ REPORT = (DO[0] + 0.585 * DO[2], DO[1] + 0.62 * DO[3])
+ glow = {'id': 'report-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 3, 'time': [w(T_WHIP2), wn.duration], 'blend': 'add',
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index 07b3fe6..ab2f7f1 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -524,10 +524,10 @@
+      },
+      "halo": {
+       "color": "#040A14",
+-      "blur": 10,
++      "blur": 12,
+       "passes": 8,
+       "alpha": 1,
+-      "_rule": "T6, R5: the halo reaches the 0.25 em local background the audit measures"
++      "_rule": "T6, R5: blur 12 (halo(40)) for the 30 u T2 line; halo(30) measured 4.49:1 (r4-verify V1)"
+      },
+      "z": 7
+     },
+@@ -990,13 +990,13 @@
+      ],
+      "radius": 36,
+      "stroke": "textWarm",
+-     "strokeWidth": 2.2,
++     "strokeWidth": 3.2,
+      "time": [
+       8.98,
+       11.6
+      ],
+      "z": 7,
+-     "_rule": "L1: 2.2 u = 4.2 px; marks the 2024 knot until it leaves for the disk (r4 #18)",
++     "_rule": "L2: a mark that points at a subject is a primary stroke, >= 3 u; 3.2 u = 6.1 px (was 2.2 u, audit L2 21.5-23.5 s, r4-verify V2); marks the 2024 knot until it leaves for the disk (r4 #18)",
+      "tracks": {
+       "opacity": [
+        [
+diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
+index aa0ff47..7dc62ae 100644
+--- a/cut/units/02-work/windows.json
++++ b/cut/units/02-work/windows.json
+@@ -585,7 +585,7 @@
+      "z": 4,
+      "at": [
+       398,
+-      191.46195652173913
++      165.375
+      ],
+      "time": [
+       0.73,
