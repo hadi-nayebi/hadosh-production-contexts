@@ -1,0 +1,566 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 3f7361a..9d5d3c6 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -515,19 +515,39 @@ tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [0.25, 0.6])
+ power = [plate('earth', 'U2-earth-night', EARTH2, 1, unit_dur=pu.duration, tracks={'opacity': [[q(tf[0]), 1], [q(tf[1]), 0, 'smooth']]}),
+          plate('industrial', 'U2-industrial', IND, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[0]), 0], [q(tf[1]), 1, 'smooth']]}, edgeFade={'left': 0.06, 'right': 0.06, 'top': 0.06, 'bottom': 0.06}),
+          plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration), plate('library', 'U2-library-window', LIB, 2, unit_dur=pu.duration)]
+-# four machines on the quay come to life in turn at "physical": each 175 u (I9 >= 150), dark until its turn, then lit and moving
+-MACH = [('U2-steam-engine', 225, 'rock'), ('U2-loom', 430, 'rock'), ('U2-locomotive', 650, 'roll'), ('U2-printing-press', 860, 'rock')]
+-MS, MB = 175, 512
+-for i, (a, x, mode) in enumerate(MACH):
++# four machines on the quay come to life in turn at "physical". Gate 4n (4): one scale and contact shadows. Every machine
++# stands on the ground plane at its real size: k u per metre at the front row, and smaller with distance by the ground's
++# perspective, (foot - HORIZON) / (FRONT - HORIZON), HORIZON measured on U2-industrial where the quay edge and the rails
++# converge (about y 300 u). The locomotive stands on the rails further back, so it reads larger in life and smaller on
++# screen, as it should. Each image is sized from its alpha box (threshold 120) so the subject, not the canvas, has the
++# stated height, and its feet sit on the ground at `foot`. I9: every subject >= 112 u on its longer side.
++HORIZON, FRONT, KM = 300.0, 480.0, 54.0          # KM: u per metre at the front row (the 2.1 m loom stands 112 u tall: I9 on height)
++MACH = [  # asset, x centre, foot y (u), real height (m), alpha box [x0, y0, x1, y1] as fractions of the canvas, motion
++  ('U2-steam-engine', 505, 482, 3.0, (0.078, 0.199, 0.915, 0.815), 'rock'),   # x: left foot on the paving, clear of the quay edge (x 359 u at y 482)
++  ('U2-loom', 705, 478, 2.1, (0.07, 0.168, 0.948, 0.826), 'rock'),
++  ('U2-locomotive', 300, 372, 4.4, (0.042, 0.255, 0.94, 0.74), 'roll'),
++  ('U2-printing-press', 865, 486, 2.2, (0.053, 0.154, 0.938, 0.857), 'rock')]
++for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
++    persp = (foot - HORIZON) / (FRONT - HORIZON)
++    hu = hm * KM * persp                          # subject height on screen
++    MS = R3(hu / (bb[3] - bb[1]))                 # canvas size that gives it
++    ax, ay = R3(x - MS * (bb[0] + bb[2]) / 2), R3(foot - MS * bb[3])
++    wu = MS * (bb[2] - bb[0])
++    assert max(hu, wu) >= 112 and (hu >= 112 or persp < 0.8), f'{a}: subject {hu:.0f} x {wu:.0f} u under I9'
+     ta = t_phys + 0.1 + i * 0.35; osc = [[q(ta), 0]] + [[R3(q(ta) + k * 0.18), (0.6 if k % 2 else -0.6), 'smooth'] for k in range(1, 40) if q(ta) + k * 0.18 < pu.duration]
+-    tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, 60, 'linear']]}
+-    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, MB], 'tracks': tr, 'children': [
+-        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'grade': {'exposure': -2.2, 'saturation': 0.4},
++    tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, R3(25 * persp), 'linear']]}
++    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4 if foot > 400 else 3.5, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, foot], 'tracks': tr,
++      '_rule': f'I9 subject {max(hu, wu):.0f} u; one scale ({hm} m at {KM} u/m x perspective {persp:.2f}); gate 4n (4)', 'children': [
++        {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.55), R3(max(4, wu * 0.07))], 'blend': 'multiply',
++         'fill': {'radial': {'stops': [[0, '#000000B0'], [0.6, '#00000060'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
+          'tracks': {'opacity': [[0, 0], [q(tf[1]), 0], [q(tf[1] + 0.3), 1]]}},
+-        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
+-        {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, MB - MS * 0.45], 'radius': [MS * 0.7, MS * 0.55], 'blend': 'add',
++        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -2.2, 'saturation': 0.4},
++         'tracks': {'opacity': [[0, 0], [q(tf[1]), 0], [q(tf[1] + 0.3), 1]]}},
++        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
++        {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - hu * 0.45)], 'radius': [R3(wu * 0.6), R3(hu * 0.6)], 'blend': 'add',
+          'fill': {'radial': {'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
+-power.append(label('lab-p', 'lp', 'physical power', [500, 62], q(t_phys - 0.1), q(t_era + 0.3), C6))
++    print(f'  {a}: subject {hu:.0f} x {wu:.0f} u, canvas {MS} u, perspective {persp:.2f}')
++power.append(label('lab-p', 'lp', 'physical power', [500, 62], q(t_phys - 0.1), q(t_era), C6))   # gone before the pan: its zoom-and-pan path pulls out to 0.91 mid-move (32.9 u, T1); on screen about 2.5 s (T8)
+ # across the river: the towers; inside the lit lobby four people do four kinds of thinking work (150 u each, I9)
+ LOB = [TOW[0] + 0.62 * TOW[2], TOW[1] + 0.447 * TOW[3], 0.30 * TOW[2], 0.087 * TOW[3]]   # the lit lobby rooms (measured on a render: world y 251-300)
+ COG = ['U2-cog-doctor', 'U2-cog-scientist', 'U2-cog-translator', 'U2-cog-engineer']; CS = 50   # x zoom 4.2 = 210 u; each person ~75% of it, >= 150 u (I9)
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index e5cbfd7..386f7a1 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -346,8 +346,8 @@
+       5.97
+      ],
+      "origin": [
+-      225,
+-      512
++      505,
++      482
+      ],
+      "tracks": {
+       "rotation": [
+@@ -542,18 +542,68 @@
+        ]
+       ]
+      },
++     "_rule": "I9 subject 223 u; one scale (3.0 m at 54.0 u/m x perspective 1.01); gate 4n (4)",
+      "children": [
++      {
++       "id": "m0-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        505,
++        480
++       ],
++       "radius": [
++        122.411,
++        15.58
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000B0"
++          ],
++          [
++           0.6,
++           "#00000060"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          0.787,
++          0
++         ],
++         [
++          1.087,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m0-dim",
+        "type": "image",
+        "asset": "U2-steam-engine",
+        "at": [
+-        137.5,
+-        337
++        372.976,
++        265.284
+        ],
+        "size": [
+-        175,
+-        175
++        265.909,
++        265.909
+        ],
+        "grade": {
+         "exposure": -2.2,
+@@ -581,12 +631,12 @@
+        "type": "image",
+        "asset": "U2-steam-engine",
+        "at": [
+-        137.5,
+-        337
++        372.976,
++        265.284
+        ],
+        "size": [
+-        175,
+-        175
++        265.909,
++        265.909
+        ],
+        "tracks": {
+         "opacity": [
+@@ -607,12 +657,12 @@
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        225,
+-        433.25
++        505,
++        408.29
+        ],
+        "radius": [
+-        122.49999999999999,
+-        96.25000000000001
++        133.539,
++        98.28
+        ],
+        "blend": "add",
+        "fill": {
+@@ -655,8 +705,8 @@
+       5.97
+      ],
+      "origin": [
+-      430,
+-      512
++      705,
++      478
+      ],
+      "tracks": {
+       "rotation": [
+@@ -841,18 +891,68 @@
+        ]
+       ]
+      },
++     "_rule": "I9 subject 150 u; one scale (2.1 m at 54.0 u/m x perspective 0.99); gate 4n (4)",
+      "children": [
++      {
++       "id": "m1-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        705,
++        476
++       ],
++       "radius": [
++        82.299,
++        10.474
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000B0"
++          ],
++          [
++           0.6,
++           "#00000060"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          0.787,
++          0
++         ],
++         [
++          1.087,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m1-dim",
+        "type": "image",
+        "asset": "U2-loom",
+        "at": [
+-        342.5,
+-        337
++        618.253,
++        337.228
+        ],
+        "size": [
+-        175,
+-        175
++        170.426,
++        170.426
+        ],
+        "grade": {
+         "exposure": -2.2,
+@@ -880,12 +980,12 @@
+        "type": "image",
+        "asset": "U2-loom",
+        "at": [
+-        342.5,
+-        337
++        618.253,
++        337.228
+        ],
+        "size": [
+-        175,
+-        175
++        170.426,
++        170.426
+        ],
+        "tracks": {
+         "opacity": [
+@@ -906,12 +1006,12 @@
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        430,
+-        433.25
++        705,
++        427.537
+        ],
+        "radius": [
+-        122.49999999999999,
+-        96.25000000000001
++        89.78,
++        67.284
+        ],
+        "blend": "add",
+        "fill": {
+@@ -948,14 +1048,14 @@
+      "id": "machine-2",
+      "type": "group",
+      "space": "world",
+-     "z": 4,
++     "z": 3.5,
+      "time": [
+       0,
+       5.97
+      ],
+      "origin": [
+-      650,
+-      512
++      300,
++      372
+      ],
+      "tracks": {
+       "x": [
+@@ -965,23 +1065,73 @@
+        ],
+        [
+         9.02,
+-        60,
++        10.0,
+         "linear"
+        ]
+       ]
+      },
++     "_rule": "I9 subject 176 u; one scale (4.4 m at 54.0 u/m x perspective 0.40); gate 4n (4)",
+      "children": [
++      {
++       "id": "m2-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        300,
++        370
++       ],
++       "radius": [
++        96.784,
++        12.318
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000B0"
++          ],
++          [
++           0.6,
++           "#00000060"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          0.787,
++          0
++         ],
++         [
++          1.087,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m2-dim",
+        "type": "image",
+        "asset": "U2-locomotive",
+        "at": [
+-        562.5,
+-        337
++        203.784,
++        226.99
+        ],
+        "size": [
+-        175,
+-        175
++        195.959,
++        195.959
+        ],
+        "grade": {
+         "exposure": -2.2,
+@@ -1009,12 +1159,12 @@
+        "type": "image",
+        "asset": "U2-locomotive",
+        "at": [
+-        562.5,
+-        337
++        203.784,
++        226.99
+        ],
+        "size": [
+-        175,
+-        175
++        195.959,
++        195.959
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1035,12 +1185,12 @@
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        650,
+-        433.25
++        300,
++        329.232
+        ],
+        "radius": [
+-        122.49999999999999,
+-        96.25000000000001
++        105.583,
++        57.024
+        ],
+        "blend": "add",
+        "fill": {
+@@ -1083,8 +1233,8 @@
+       5.97
+      ],
+      "origin": [
+-      860,
+-      512
++      865,
++      486
+      ],
+      "tracks": {
+       "rotation": [
+@@ -1249,18 +1399,68 @@
+        ]
+       ]
+      },
++     "_rule": "I9 subject 155 u; one scale (2.2 m at 54.0 u/m x perspective 1.03); gate 4n (4)",
+      "children": [
++      {
++       "id": "m3-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        865,
++        484
++       ],
++       "radius": [
++        84.998,
++        10.818
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000B0"
++          ],
++          [
++           0.6,
++           "#00000060"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          0.787,
++          0
++         ],
++         [
++          1.087,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m3-dim",
+        "type": "image",
+        "asset": "U2-printing-press",
+        "at": [
+-        772.5,
+-        337
++        778.474,
++        336.348
+        ],
+        "size": [
+-        175,
+-        175
++        174.623,
++        174.623
+        ],
+        "grade": {
+         "exposure": -2.2,
+@@ -1288,12 +1488,12 @@
+        "type": "image",
+        "asset": "U2-printing-press",
+        "at": [
+-        772.5,
+-        337
++        778.474,
++        336.348
+        ],
+        "size": [
+-        175,
+-        175
++        174.623,
++        174.623
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1314,12 +1514,12 @@
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        860,
+-        433.25
++        865,
++        430.758
+        ],
+        "radius": [
+-        122.49999999999999,
+-        96.25000000000001
++        92.725,
++        73.656
+        ],
+        "blend": "add",
+        "fill": {
+@@ -1369,7 +1569,7 @@
+      ],
+      "time": [
+       2.08,
+-      4.87
++      4.57
+      ],
+      "style": {
+       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
+@@ -1386,11 +1586,11 @@
+         "enter"
+        ],
+        [
+-        4.57,
++        4.27,
+         1
+        ],
+        [
+-        4.87,
++        4.57,
+         0,
+         "exit"
+        ]

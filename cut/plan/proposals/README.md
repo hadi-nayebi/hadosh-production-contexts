@@ -69,3 +69,21 @@ Gate finding 4c, the labels part. "2026" came in at "three" (23.0 s) over empty 
 **Verified:** validate 0 errors. Audit 20.5–26 s @ 0.1 s with contrast: PASS. Audit 12.2–46.8 s @ 0.25 s with contrast: PASS. Stills at 23.5, 24.0 and 24.2 s (`reviews/r3-gate-evidence/5-sky_2026_4c_after.jpg`): the disk is inside the frame and under "2026" from 24.0 s (it had only begun entering then). Rebuilt byte for byte from 4m + 4i + 4c in a clean worktree.
 
 **Still open in 4c (not in this patch):** the disk is still coming in through the frame edge during the label's first 0.3 s; a disk that grows out of the knot itself would remove that. The sky also holds one locked frame for 34 s. PLAN 1.7's slow pan was measured at ±5 px, so the parallax layers barely move. Both are the owner's direction calls.
+
+## u2-gate-4n4.patch (hourly run, 2026-11-30 04:34Z; apply after u2-gate-4l.patch)
+
+Gate finding 4n, fix (4), the physical side: the 2.10 machines had no contact shadows and no common scale. All four were drawn on the same 175 u canvas, so the locomotive looked smaller than the loom and the steam engine hung out over the water. This patch changes picture only, in `power.json`. Timing and audio are unchanged.
+
+Apply: `git apply cut/plan/proposals/u2-gate-4l.patch`, then `git apply cut/plan/proposals/u2-gate-4n4.patch`, then `python3 cut/plan/build/build_u2.py`. The rebuild reproduces the patched JSON byte for byte (checked in a clean worktree).
+
+| Change | Rule |
+|---|---|
+| Each machine stands on the quay's ground plane at its real height, 54 u per metre at the front row. With distance it shrinks by the ground's perspective, (foot − horizon) / (front − horizon), with the horizon at about y 300 u where the quay edge and the rails converge on U2-industrial. Each image is sized from its own alpha box, so the subject, not the canvas, has that height, and its feet sit on the ground. Results: steam engine 164 × 223 u (3.0 m), loom 112 × 150 u (2.1 m), printing press 123 × 155 u (2.2 m), all at the front (y 478–486); locomotive 95 × 176 u (4.4 m), on the rails behind at y 372. | One scale (gate 4n); I8 (relative scale, perspective) |
+| Every machine stands on the paving. The engine's left foot is clear of the quay edge (x 359 u at y 482), the press is inside action-safe (right edge 942 u), and none overlap. | I5; skill §2 |
+| A contact shadow under each machine (a multiply ellipse on the paving, which appears with the plate). | I8 (cast and contact shadows) |
+| The builder asserts each front-row subject is ≥ 112 u tall and every subject is ≥ 112 u on its longer side. | I9 |
+| "physical power" leaves at "era" instead of era + 0.3 s. The pan's zoom-and-pan path pulls out to 0.91 mid-move, which drew the label at 32.9 u at 89.4 s (T1; it was in the 4l-patched film too, caught on a 0.1 s grid). It is on screen about 2.5 s (T8). | T1, T8 |
+
+**Verified:** validate reports 0 errors. Audit with contrast, 84.61–93.63 s @ 0.1 s: PASS (before: T1 ×1 at 89.4 s). Stills at 85.9, 87.5 and 89.0 s were read at full size (`reviews/r3-gate-evidence/6-u2_2.10_machines_4n4_before_after.jpg`, before on top).
+
+**Not in this patch:** the cognitive side of 4n (4), where the four figures stand outside the lobby's openings. Also, the engine's plinth still meets the quay coping near its front-left corner, so the owner may want to nudge it right by a few units.
