@@ -54,13 +54,13 @@ V1–V3 come from the whole-film audit at 0.5 s; V4 from the 0.25 s audit of Uni
 | 57 | machines on one ground plane with shadows | **verified** at 87 s | `u2-56-90.5s.jpg` |
 | 58 | "physical power" above the machines' row | not in the change log; still at the frame top over the sky at 87 s | same |
 | 60 | four people in the lobby | **verified** from 91.0 s (one person at 90.5 s, all four by 91.0 s) | `u2-84.4-92s.jpg` |
-| 61 | "cognitive power" on the dark band | **verified**, but three blurred amber motes touch the "c" at 90.5 s (I3 contact; the 0.5 s audit didn't sample it) | `cognitive-90.5s.jpg` |
+| 61 | "cognitive power" on the dark band | **verified**, but three blurred amber motes touch the "c" at 90.5 s (I3 contact). The audit at 1/30 s over 89.8–91.2 s passes: `window.film.audit` measures line-like nodes against text, not swarm particles or motes, so this is a checker gap (I3 names particles) | `cognitive-90.5s.jpg` |
 | 66 | thread ≥ 4 px | width **verified**; at 106 s the drawn thread stops about 100 px short of "puerta" | `u3-106-129.5s.jpg` |
 | 67 | door/puerta clear before the sentence row | **verified** at 110 s | same |
 | 68 | probability list | open (not in the log): "fridge / bag / oven" at the frame's right edge; the "bag" bar is a sliver | same |
 | 72 | smooth arcs | **verified** at 120 s | same |
 | 74 | title style | open (not in the log): "the Transformer" is still the serif with a heavy shadow | same |
-| 75 | paper scraps, not birds, indoors | **verified** at 126–129 s; at 128.0 s scraps touch the "t" of "the Transformer" (I3 contact) | `u3-106-129.5s.jpg` |
+| 75 | paper scraps, not birds, indoors | **verified** at 126–129 s; at 128.0 s scraps touch the "t" of "the Transformer" (I3 contact; the audit at 1/30 s over 127.4–129.3 s passes, the same checker gap) | `u3-106-129.5s.jpg` |
 | 76 | hero stays a dot | **not verified**: at 128.8 and 129.2 s the rendered hero is still a capsule about 60 × 30 px beside the lamp. Measured: about 31 × 16 u = the core at 2× scale (16 u across), plus the 8 u streak cap, plus about 7 u of shutter blur (180°, 6 sub-frames). The rise to the window eases 'in' (`hero_back` x/y to END), so it's fastest at the cut. Lowering the cap alone leaves about 23 × 16 u. A dot needs a slower end of the rise ('signature' instead of 'in', which changes the velocity carried into Unit 4's first frame) or no streak during the rise. That's the owner's call, because it touches the unit boundary. | `hero-128.8-129.2s.jpg` |
 | 77 | no white flash into the classroom | **verified**: 129.2 s mean 23, 129.5 s mean 119, p99 232, 0.06% of pixels ≥ 250 | — |
 
@@ -77,3 +77,4 @@ V1–V3 come from the whole-film audit at 0.5 s; V4 from the 0.25 s audit of Uni
 4. #76: the capsule hero at 128.8–129.2 s.
 5. #29 / 4g: the dusk-to-night cut at 46.85 s, with no shared element.
 6. #18 / #19: "2024" appears before its knot does.
+7. Checker gap, for whoever owns the compiler next: extend the audit's I3 to swarm particles and motes (STANDARDS I3 says "no line, connector or particle crosses readable text"). Two visible contacts pass today: 90.5 s and 128.0 s.
