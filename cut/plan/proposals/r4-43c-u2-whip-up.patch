@@ -1,0 +1,228 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index c2ef32d..6d71d29 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -516,14 +516,27 @@ for k in range(28):
+                    'tracks': {'x': [[e(t0), x0], [e(t0 + 1.0), wx, 'out']], 'y': [[e(t0), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 0.8), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 1.2), 150 + (k % 3) * 15, 'in']],
+                                  'opacity': [[e(t0), 0], [e(t0 + 0.1), 1], [e(t0 + 1.2), 1], [e(t0 + 1.4), 0]]}})
+ # both labels, T1 36 u (I11: the energy line printed inside the fascia; the token line above the cable), on together from "token" on
+-energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 289.1], e(t_el - 0.1), eu.duration, C4))
+-energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 50], e(t_tok + 0.25), eu.duration, C4))
++# r4-43c: both are gone when the whip up starts; their 0.3 s fade starts as L14's speech ends (T8), 0.49 s before the unit
++# ends, so they are gone 0.19 s before it, and the whip never smears them (gate 4l/r4-43b: smeared words drew outside
++# title-safe and under 4.5:1)
++T_LAB1 = R3(max(eu.duration - 0.2, eu.t(L14e) + 0.3))
++assert eu.t(L14e) <= T_LAB1 - 0.3 + 1e-6, 'the labels start leaving before L14 ends (T8)'
++energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 289.1], e(t_el - 0.1), T_LAB1, C4))
++energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 50], e(t_tok + 0.25), T_LAB1, C4))
+ # the push holds the top label's line still on screen (world y 50 stays at frame y 50): a push about the frame centre
+ # carried "token stream → intelligence" to 19 u, outside title-safe (T5, first audit at 74.1-77.3 s)
+ ZE = 1.06; CY1 = R3(50 + (281.25 - 50) / ZE)
+ WHIP_E = R3(0.4 * W)   # r4-43b: lands the shelter's whip left; 0.4 W keeps the first frame on facade B and the strips
+-cam_e = {'x': [[0, 500 + WHIP_E], [0.2, 500, 'out']], 'y': [[0, 281.25], [eu.duration, CY1, 'signature']], 'zoom': [[0, 1.0], [eu.duration, ZE, 'signature']],
+-         '_why': 'one held frame, a 1.00 -> 1.06 push toward the token row (labels never crop, P14; skill §5 hold while read); no tilt, no cut (gate 4n (2))'}
++# r4-43c (gate 4n (3), the join out of 2.7): the frame leaves on a whip up the facade, one frame height in the last 0.2 s,
++# accelerating; the earth unit lands it from below on the city seen from above, as 2.5's whip up from the street does
++# (skill §5: a motion-blurred whip, not a hard cut). One frame height keeps the frame on facade B's opaque rows. It starts as
++# the labels are gone (0.19 s here; the 2.6 -> 2.7 whip is 0.2 s).
++WHIP_UP = R3(H / ZE); T_WU = T_LAB1
++assert eu.duration - T_WU >= 0.15, 'the whip up is too short to read as a move'
++assert CY1 - WHIP_UP - H / ZE / 2 > -781.43 + 0.05 * 1434.38, 'the whip up leaves facade B'
++cam_e = {'x': [[0, 500 + WHIP_E], [0.2, 500, 'out']], 'y': [[0, 281.25], [T_WU, CY1, 'signature'], [eu.duration, R3(CY1 - WHIP_UP), 'in']],
++         'zoom': [[0, 1.0], [T_WU, ZE, 'signature']],
++         '_why': 'one held frame, a 1.00 -> 1.06 push toward the token row (labels never crop, P14; skill §5 hold while read); no cut: a whip up the facade in the last 0.2 s, landed by the earth unit (r4-43c)'}
+ write(U / 'assets/copy-energy.json', C4)
+ write(U / 'energy.json', unit_json(eu, 'Unit 2d · the electron stream and the token stream (PLAN 2.7)', 'copy-energy.json',
+       ['U2-facade-B', 'U2-facade-B-lit', 'U2-shopfront-B', 'U2-shopfront-B-lit', 'U2-street-ground', 'U2-power-lines', 'U2-load-bulb', 'U2-load-motor', 'U2-load-heater', 'U2-load-radio', 'U2-data-cable'],
+@@ -568,7 +581,11 @@ RG = [R3(anchor[0] * GE - 40), R3(anchor[1] * GE - 22.5), 80, 45]
+ AE = [R3(RG[0] + 40 - 4), R3(RG[1] + 22.5 - 2.25), 8, 4.5]                           # the city plate inside it
+ CAM_O0 = (AE[0] + 4, AE[1] + 2.25, W / AE[2] * 1.02)                                 # the city fills the frame (continues 2.4's aerial view)
+ CAM_O1 = (GC[0], GC[1], 0.7 * H / GD)                                                # Earth fills 70% of the frame height at "scale"
+-t_o0, t_scale = R3(L15s - 0.2), word('L15', 'scale')
++# r4-43c: the unit opens landing 2.7's whip up (0.2 s, easing out, from 0.4 frame heights below), so the zoom out starts after
++# the landing (it began 0.06 s into the unit, at L15 - 0.2 s; now 0.2 s in, still before L15's first word)
++LAND = 0.2; LAND_OFF = round(0.4 * H / CAM_O0[2], 5)
++t_o0, t_scale = R3(max(L15s - 0.2, ou.start + LAND)), word('L15', 'scale')
++assert t_o0 < L15s, 'the zoom out starts before L15'
+ tz = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / AE[2] * 0.7, W / AE[2] * 0.35, W / RG[2] * 0.7, W / RG[2] * 0.35])
+ tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
+ STARS = lambda id_, unit_dur, op: {'id': id_, 'type': 'image', 'asset': 'U2-starfield', 'space': 'frame', 'at': [0, 0], 'size': [W, H], 'z': 0, 'time': [0, unit_dur],
+@@ -599,7 +616,7 @@ for k in range(NARC):
+     earth.append({'id': f'arc-{k}', 'type': 'path', 'space': 'world', 'z': 5, 'time': [o(t0), ou.duration], 'points': pts, 'curve': 'smooth',
+                   'draw': [[o(t0), 0], [o(t0 + 0.8), 1, 'out']], 'brush': {'width': R3(3 / CAM_O1[2]), 'color': 'heroAmber', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': k},
+                   'style': {'filter': 'drop-shadow(0px 0px 6px rgba(255,181,71,0.9))'}, 'strokeRole': 'secondary'})
+-cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, CAM_O0[1]], [o(t_o0), CAM_O0[1]], [o(t_scale), CAM_O1[1]]],
++cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, round(CAM_O0[1] + LAND_OFF, 5)], [LAND, CAM_O0[1], 'out']] + ([[o(t_o0), CAM_O0[1]]] if o(t_o0) > LAND + 1e-9 else []) + [[o(t_scale), CAM_O1[1]]],
+          'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
+          '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
+ write(U / 'assets/copy-earth.json', C5)
+diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
+index dd3dcd2..bbb18fb 100644
+--- a/cut/units/02-work/earth.json
++++ b/cut/units/02-work/earth.json
+@@ -38,7 +38,7 @@
+     619.4
+    ],
+    [
+-    0.06,
++    0.2,
+     619.4
+    ],
+    [
+@@ -49,11 +49,12 @@
+   "y": [
+    [
+     0,
+-    301.2
++    302.96471
+    ],
+    [
+-    0.06,
+-    301.2
++    0.2,
++    301.2,
++    "out"
+    ],
+    [
+     4.17,
+@@ -66,7 +67,7 @@
+     127.5
+    ],
+    [
+-    0.06,
++    0.2,
+     127.5
+    ],
+    [
+@@ -77,7 +78,7 @@
+   "paths": [
+    {
+     "time": [
+-     0.06,
++     0.2,
+      4.17
+     ],
+     "ease": "signature"
+@@ -158,11 +159,11 @@
+         0
+        ],
+        [
+-        2.151,
++        2.22,
+         0
+        ],
+        [
+-        2.404,
++        2.464,
+         1,
+         "smooth"
+        ]
+@@ -216,11 +217,11 @@
+      "tracks": {
+       "opacity": [
+        [
+-        1.444,
++        1.537,
+         1
+        ],
+        [
+-        1.651,
++        1.737,
+         0,
+         "smooth"
+        ]
+@@ -257,11 +258,11 @@
+      "tracks": {
+       "opacity": [
+        [
+-        0.675,
++        0.794,
+         1
+        ],
+        [
+-        0.995,
++        1.103,
+         0,
+         "smooth"
+        ]
+diff --git a/cut/units/02-work/energy.json b/cut/units/02-work/energy.json
+index 89b5760..7f12681 100644
+--- a/cut/units/02-work/energy.json
++++ b/cut/units/02-work/energy.json
+@@ -77,9 +77,14 @@
+     281.25
+    ],
+    [
+-    7.84,
++    7.65,
+     268.16,
+     "signature"
++   ],
++   [
++    7.84,
++    -262.5,
++    "in"
+    ]
+   ],
+   "zoom": [
+@@ -88,12 +93,12 @@
+     1.0
+    ],
+    [
+-    7.84,
++    7.65,
+     1.06,
+     "signature"
+    ]
+   ],
+-  "_why": "one held frame, a 1.00 -> 1.06 push toward the token row (labels never crop, P14; skill §5 hold while read); no tilt, no cut (gate 4n (2))"
++  "_why": "one held frame, a 1.00 -> 1.06 push toward the token row (labels never crop, P14; skill §5 hold while read); no cut: a whip up the facade in the last 0.2 s, landed by the earth unit (r4-43c)"
+  },
+  "audio": [
+   {
+@@ -5998,7 +6003,7 @@
+      ],
+      "time": [
+       0.32,
+-      7.84
++      7.65
+      ],
+      "style": {
+       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
+@@ -6015,11 +6020,11 @@
+         "enter"
+        ],
+        [
+-        7.54,
++        7.35,
+         1
+        ],
+        [
+-        7.84,
++        7.65,
+         0,
+         "exit"
+        ]
+@@ -6043,7 +6048,7 @@
+      ],
+      "time": [
+       4.45,
+-      7.84
++      7.65
+      ],
+      "style": {
+       "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
+@@ -6060,11 +6065,11 @@
+         "enter"
+        ],
+        [
+-        7.54,
++        7.35,
+         1
+        ],
+        [
+-        7.84,
++        7.65,
+         0,
+         "exit"
+        ]

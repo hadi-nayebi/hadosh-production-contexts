@@ -245,3 +245,17 @@ Codex measured 21, 5 and 14 px of bird on "Both" (A3-w0) at 7.30/7.35/7.40 s on 
 **Verified:** with picks, the threshold-60 build puts bird 182 at exactly (320.2795…, −96.4345…), the same as the threshold-110 build; without picks it moves (above). The compiler change alone leaves the branch's births unchanged (bird positions at 7.30–7.40 s identical with the old and new compiler). validate 0 errors; audit 0–12.2 s @ 0.25 s with contrast PASS; every frame 6.8–8.0 s PASS. Applies after the seven r4 patches, and 76, 43 and 43b still apply after it; `build_u1.py` reproduces radio.json and sky.json byte for byte.
 
 **Not settled by this:** whether Unit 1's flock behaves the same in another Chromium also depends on the simulation's floating point, which is the same IEEE arithmetic in every V8; Codex can confirm by re-running the 7.30–7.40 s samples with the patch applied (expect bird 182 near (320, −96) and 0 px on "Both").
+
+## r4-43c-u2-whip-up.patch (hourly run, 2026-11-30 12:43Z; gate 4n (3), the join out of 2.7; apply after r4-43b-u2-shelter-whip.patch)
+
+The shopfront → city aerial hard cut at 77.49 s (energy → earth) is now a motion-blurred whip, the convention 2.5 already uses for street → aerial, and that 43b uses for the join into 2.7. Changes `plan/build/build_u2.py` and carries the regenerated `energy.json` and `earth.json`. Picture only; no timing, audio or unit-length change.
+
+| Change | Rule |
+|---|---|
+| The energy camera whips up the facade by one frame height (530.7 u at zoom 1.06) in its last 0.19 s, easing in. An assertion keeps the frame on facade B's opaque rows. | skill §5 (a motion-blurred whip, not a cut) |
+| Both labels start their 0.3 s fade as L14's speech ends (77.00 s) and are gone when the whip starts (77.30 s), so they are never smeared. An assertion ties the fade to L14's end. | T8; T5/T6 (43b and 4l: smeared words drew outside title-safe and under 4.5:1) |
+| The earth unit lands the whip: its camera starts 0.4 frame heights below the city framing and eases up over 0.2 s. The zoom out to the Earth starts at the end of the landing (0.2 s in, it was 0.06 s), still 0.06 s before L15's first word. The plate fades follow, because `zoom_times` derives them from the path. | skill §5; PLAN 2.8 |
+
+**Verified in a scratch worktree** (branch + v1v3, 88-sky-head, p6p7, p4p5, p3, p1p2, v4, s054, 76, 43, 43b + this): validate 0 errors. Audit with contrast at every frame 76.8–78.0 s: PASS. Energy 69.65–77.49 s @ 0.1 s: PASS. Earth 77.49–84.61 s @ 0.25 s: PASS. `build_u2.py` reproduces both JSON files byte for byte. Stills read full size, `reviews/r3-gate-evidence/8-u2_2.7-2.8_whip_up_43c.jpg`: labels at 77.00 s; gone at 77.30 s; vertical blur up the facade at 77.40 and 77.467 s; blurred landing on the aerial at 77.50 and 77.56 s; sharp at 77.63 s. No text is on screen during the whip, so there is nothing to check at 390 px or 25%.
+
+With this, gate 4n (3)'s two hard cuts around 2.7 are both whips (43b in, 43c out).
