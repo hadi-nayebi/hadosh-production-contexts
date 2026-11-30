@@ -317,11 +317,12 @@ c_back = R3(c_down + 0.6); assert c_back <= R3(e_title + 1.5), 'the chalk is bac
 # comes back down onto the tip of the next line (gate 4j option c). The film (mode 'film') keeps the declared 1bbd260 keys.
 U_PER_M, REACH_V, REACH_T, LIFT_T, LIFT_S = 271.0, 1.2, 0.25, 0.10, 1.15
 THIRD_W = R3(1000 / 3 / ZB)
-def stick_keys(mode):
+def stick_keys(mode, S_=None):
+    S_ = S_ or strokes
     ck, leaves = [], []                          # ck: [t, x, y, ease]; leaves: (t_out_start, t_out, t_in, t_in_end)
-    ck += [[c_lift, *RAIL_TIP, None], [R3(c_lift + 0.2), *via(RAIL_TIP, strokes[0]['points'][0], 0.4, 18), 'inout']]
+    ck += [[c_lift, *RAIL_TIP, None], [R3(c_lift + 0.2), *via(RAIL_TIP, S_[0]['points'][0], 0.4, 18), 'inout']]
     busy = -1
-    for i, n in enumerate(strokes):
+    for i, n in enumerate(S_):
         a, b = n['draw'][0][0], n['draw'][-1][0]
         if a < busy - 1e-3: continue             # drawn while another stroke is (the ticks while the timeline runs): the stick stays on the longer line
         busy = b
@@ -356,8 +357,8 @@ def stick_keys(mode):
         else: merged.append(lv)
     return _ck, merged                           # strictly increasing keys
 CTURN = 0.15
-def stick_nodes(mode):
-    ck, leaves = stick_keys(mode)
+def stick_nodes(mode, S_=None):
+    ck, leaves = stick_keys(mode, S_)
     trk = lambda j: [[k[0], R3(k[j])] + ([k[3]] if k[3] else []) for k in ck]
     op = [[c_lift, 0], [R3(c_lift + CTURN), 1, 'inout']]
     sc = []
@@ -493,16 +494,38 @@ for row in FX_LOG: print('fx', *row)
 
 # Gate 4j review variant (option c, for Hadi's direction; the declared film keeps unit.json): only the chalk stick's
 # pen-up moves change. Derived here on every build; never edit unit-stick.json by hand.
-V_stick, V_plate, V_ck, V_leaves = stick_nodes('reach')
-V = json.loads(json.dumps(unit)); V['title'] = unit['title'] + ' — gate 4j variant: the hand leaves the board on reaches it cannot make'
+# 4k (and 4j option b): the timeline is drawn right to left at a hand's speed. It starts where the sketch ended (0.26 m
+# away, reached in REACH_T at <= REACH_V), runs back over the narration's "trace ... back to" until just before "2017" is
+# said, and ends where "2017" is written, so that reach is gone. Drawn this way it is 1.62 m in about 1.4 s (1.2 m/s
+# mean), against 0.60 s (2.7 m/s) in the film. Ticks drop as the tip passes them (one hand: the stick stays on the line).
+TL = next(n for n in chalk if n['id'] == 'timeline')
+tl0 = R3(max(t_trace, e_sk + REACH_T)); tl1 = R3(t_2017 - 0.05)
+assert (LX1 - LX0) / U_PER_M / (tl1 - tl0) <= REACH_V * 1.0 + 1e-3, ('4k: the line is still faster than a hand', (LX1 - LX0) / U_PER_M / (tl1 - tl0))
+TLv = {**json.loads(json.dumps(TL)), 'time': [tl0, END], 'points': TL['points'][::-1], 'draw': [[tl0, 0], [tl1, 1, 'signature']],
+       '_why': 'PLAN 4.2 / P11: a hand-drawn timeline, 5 u on screen (L4); gate 4k variant: drawn right to left from the sketch back to where 2017 is written, at a hand\'s speed'}
+VAR_NODES = {'timeline': TLv}
+for i in range(5):
+    tk = next(n for n in chalk if n['id'] == f'tick-{i}'); x = tk['points'][0][0]
+    k = 0
+    while tip_at(TLv, tl0 + k / 240)[0] > x and tl0 + k / 240 < tl1: k += 1
+    tt = R3(tl0 + k / 240 + 0.03)
+    VAR_NODES[tk['id']] = {**json.loads(json.dumps(tk)), 'time': [tt, END], 'draw': [[tt, 0], [R3(tt + 0.08), 1, 'linear']]}
+strokes_v = sorted([VAR_NODES.get(n['id'], n) for n in strokes], key=lambda n: n['draw'][0][0])
+V_stick, V_plate, V_ck, V_leaves = stick_nodes('reach', strokes_v)
+VAR_NODES.update({'chalk-stick': V_stick, 'chalk-plate': V_plate})
+V = json.loads(json.dumps(unit)); V['title'] = unit['title'] + ' — gate 4j/4k variant: the hand leaves the board on reaches it cannot make; the timeline drawn right to left at a hand\'s speed'
 def _swap(o):
     if isinstance(o, list): return [_swap(x) for x in o]
     if isinstance(o, dict):
-        if o.get('id') == 'chalk-stick': return json.loads(json.dumps(V_stick))
-        if o.get('id') == 'chalk-plate': return json.loads(json.dumps(V_plate))
+        if o.get('id') in VAR_NODES: return json.loads(json.dumps(VAR_NODES[o['id']]))
         return {k: _swap(v) for k, v in o.items()}
     return o
 V = _swap(V); assert json.dumps(V).count('"chalk-stick"') == 1
+# The timeline's chalk sound follows its new draw (A3/A5 levels from the same fx(), placed on the variant's line).
+old = [c for c in V['audio'] if c.get('_why') == 'chalk on slate while "timeline" is written']; assert len(old) == 1
+dv = R3(tl1 - tl0 + 0.08); fitv = [n for L, n in PHRASES if L >= dv] or [PHRASES[-1][1]]
+fx(min(fitv, key=lambda n: (USED.get(n, 0), n)), tl0, dv, 'chalk on slate while "timeline" is written (gate 4k variant: right to left, at a hand\'s speed)')
+V['audio'] = [c for c in V['audio'] if c is not old[0] and c != old[0]] + [audio.pop()]
 write(U / 'unit-stick.json', V)
 def _moves(keys):                                # on-screen speed of every visible key-to-key move (u/s, world x ZB)
     out = []
