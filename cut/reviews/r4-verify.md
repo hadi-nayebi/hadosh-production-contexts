@@ -1,0 +1,75 @@
+# r4 batch check (hourly run, independent of the live session)
+
+The live session owns the fixes and `r4-problems.md`. This file checks each batch's claims against the film as rendered, so a
+"fixed" in the problem log is backed by a frame or a measurement (video-review-gate Step 3: "a plan to fix it doesn't count").
+Nothing here changes the film.
+
+## Check 1: batches 1 and 2 (head f505907 = 33bf063 + ded053d + 74b3011), 2026-11-30 05:34–06:05Z
+
+Method: `node tools/validate.mjs`; `node tools/audit.mjs --from 0 --to 154.4 --step 0.5 --contrast` (309 samples); full-size
+stills from `tools/render.mjs stills` at every claimed problem's timecode plus the transitions (0.5–152 s, 52 frames), read at
+full size; pixel measurements with PIL where noted. Evidence in `reviews/r4/verify-1/`.
+
+### Measured
+
+| Check | Result |
+|---|---|
+| validate | 0 errors, 0 warnings |
+| audit, whole film @ 0.5 s with contrast | **FAIL ×3**, all new in batches 1–2 (see V1–V3) |
+| I13 hero | 160 draws: core 4.00–6.32 u, field 25.3–53.7 u, pass |
+
+### New failures (each introduced by a batch change)
+
+| # | t (s) | Finding | Rule | Suggested fix |
+|---|---|---|---|---|
+| V1 | 18.0–20.0 | `l-google` ("Google alone · by Google's own count") at 4.49:1 as seen (bare 2.18:1). It became 30 u in #17, and the halo no longer covers it. | T6 (≥ 4.5:1) | A slightly stronger halo, or darker text, on `l-google`; re-run the audit with `--contrast` over 17–21 s. |
+| V2 | 21.5–23.5 | `knot-ring` (the #18 ring round the 2024 knot) is a 2.2 u stroke. As a mark that points at a subject, it's a primary stroke. | L2 (≥ 3 u) | 3 u or more, or mark it `strokeRole: secondary` with a reason (L3 then requires ≤ 0.7 × a primary beside it). |
+| V3 | 57.5 | `v1` (the voice wave from the phone, #35) covers 4.8% of a text box ("Pick up milk", #36, now placed where the wave ends). | I3 | End the wave short of the note's box, or bring the note in after the wave has drawn and faded. |
+
+### Claims checked in the frames
+
+| r4 # | Claim | Seen | Evidence |
+|---|---|---|---|
+| 1, 2 | radio rectified, both feet on the sill | **verified**: base, stripes and dial level; both feet on the sill's lit top at 1.0 and 3.0 s | `radio-6-13s.jpg` |
+| 3, 6 | radio about half the opening; window and radio framed together | **verified** | same |
+| 7, 8 | captions inside the window's sky, one baseline per line | **verified** at 3.0, 6.0, 9.5, 10.0 s | same |
+| 9, 10 | dark starlings, clipped to the opening | **verified** | same |
+| — | **new, H1**: the rectified plate has its own painted dial needle (red, slightly slanted, mid-dial), and the animated needle layer draws a second one. At 1.0 and 3.0 s the dial shows two needles about 120 px apart, one moving and one fixed. | **open** | `radio-plate-needle.jpg` (the plate's dial crop) |
+| 88 (4m) | dark strip at the top during the pull-back | **still open**: rows 0–10 of the frame at 9.5 s average luminance 2/255 (sky below them 65); birds fly up into it. Also at 9.0 and 10.0 s (top-12-row mean 9–15). | `top-strip-9.5s.jpg` |
+| 15 | "3.2 quadrillion" inside title-safe | **verified** at 17 and 19 s | `sky-17-35s.jpg` |
+| 17, 22 | secondary labels ≥ 30 u, 1.2 spacing | sizes **verified** (audit passes T2); contrast fails on `l-google` (V1) | audit |
+| 18, 19 | 2024 knot visible and labelled | **partly**: at 21.0 s "2024" is up while "3.2 quadrillion" is still dissolving and no knot or ring is on screen; at 24.0 s the knot is about 12 scattered birds 150–250 px above-right of the label, with no ring. The ring (21.5–23.5 s) fails L2 (V2). The label still reads as pointing at empty sky for about half its time on screen. | `2024-21s-24s.jpg` |
+| 26 | ×N counter beside the ring | **verified** at 45.6 s ("×10" beside the ring) | `join-45.6-47.1s.jpg` |
+| 29, 89 | tilt from the sky onto the street; flock dives out of frame and Unit 2 opens on it coming down | **partly**: the dive reads (46.0–46.3 s). But the sky is empty from 46.7 s, and at 46.85 s a teal dusk sky cuts to a navy night sky above the facade. No element crosses the cut, and the time of day jumps. It still plays as a cut, then a second arrival (Codex's 4g note, s-codex-048). | `join-45.6-47.1s.jpg` |
+| 31 | street birds warm, not grey-white | **partly**: at 47.3–48 s they read as pale cream ticks on the navy sky, the same marks Codex calls "pale" | `join-45.6-47.1s.jpg` |
+| 37 | summary card bigger, on the desk plane | **partly**: bigger and legible ("Summary" T1), but still on the window glass, top left, not on the desk | `u2-56-90.5s.jpg` |
+| 43, 44 | loads in the sky, mismatched scale | open (the restaging waits on U2-shopfront-B, s-claude-030) | `u2-56-90.5s.jpg` |
+| 45 | small spark | **verified** at 70.5 s | same |
+| 52 | starfield behind the Earth | **partly**: the stars are present but very faint; at 84.4 s the Earth is about 40% of frame height, and most of the frame still reads as black (gate 4n (6)) | `u2-56-90.5s.jpg`, `u2-84.4-92s.jpg` |
+| 55, 87 | fall no longer a long smear | **improved**: radial streak at 84.8 s, the city aerial readable by 85.4 s, the quay clean at 85.8 s (about 1 s of streak, was 2 s) | — |
+| 57 | machines on one ground plane with shadows | **verified** at 87 s | `u2-56-90.5s.jpg` |
+| 58 | "physical power" above the machines' row | not in the change log; still at the frame top over the sky at 87 s | same |
+| 60 | four people in the lobby | **verified** from 91.0 s (one person at 90.5 s, all four by 91.0 s) | `u2-84.4-92s.jpg` |
+| 61 | "cognitive power" on the dark band | **verified**, but three blurred amber motes touch the "c" at 90.5 s (I3 contact; the 0.5 s audit didn't sample it) | `cognitive-90.5s.jpg` |
+| 66 | thread ≥ 4 px | width **verified**; at 106 s the drawn thread stops about 100 px short of "puerta" | `u3-106-129.5s.jpg` |
+| 67 | door/puerta clear before the sentence row | **verified** at 110 s | same |
+| 68 | probability list | open (not in the log): "fridge / bag / oven" at the frame's right edge; the "bag" bar is a sliver | same |
+| 72 | smooth arcs | **verified** at 120 s | same |
+| 74 | title style | open (not in the log): "the Transformer" is still the serif with a heavy shadow | same |
+| 75 | paper scraps, not birds, indoors | **verified** at 126–129 s; at 128.0 s scraps touch the "t" of "the Transformer" (I3 contact) | `u3-106-129.5s.jpg` |
+| 76 | hero stays a dot | **not verified**: at 128.8 and 129.2 s the rendered hero is still a capsule about 60 × 30 px beside the lamp. The JSON streak cap doesn't cover the renderer's sub-frame motion blur on a fast move. | `hero-128.8-129.2s.jpg` |
+| 77 | no white flash into the classroom | **verified**: 129.2 s mean 23, 129.5 s mean 119, p99 232, 0.06% of pixels ≥ 250 | — |
+
+### Answered items, checked
+
+- #23 (ten flocks at the right edge): measured at 35.0 s, the right column ends at x 1845 px. That's inside action-safe (1853), so the answer holds; it's outside title-safe, which applies to text only.
+- #12, #14, #16, #20, #24, #25, #27, #65, #71: no measurement contradicts the answer. #27 (34 s with no camera move) is Hadi's call: he named "animation" in r4, and the skill's §5 holds the camera only while text is being read.
+
+### For the live session (priority order)
+
+1. V1–V3: three audit failures that block the delivery preflight.
+2. H1: two needles on the radio dial, in the shot Hadi named.
+3. #88 / 4m: the black strip at 9–10 s.
+4. #76: the capsule hero at 128.8–129.2 s.
+5. #29 / 4g: the dusk-to-night cut at 46.85 s, with no shared element.
+6. #18 / #19: "2024" appears before its knot does.
