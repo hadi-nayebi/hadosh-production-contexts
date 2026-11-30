@@ -139,7 +139,7 @@ r4-verify check 2, P4 and P5: the sky flock's target shapes lay on two Unit 1 la
 
 Still open for the Unit 1 owner: P1 and P2 (radio word-birds on "bids" and "read") and P3.
 
-## r4-verify-p3.patch (hourly run, 2026-11-30 09:50Z)
+## r4-verify-p3.patch (hourly run, 2026-11-30 09:44Z)
 
 r4-verify check 2, P3: birds of the grow-2026 transit on ">300×" (24.2–24.5 s, 25 px of particle on the "×"). Changes `plan/build/build_u1.py` and carries the regenerated `units/01-scale/sky.json`. Picture only; no timing or target changes. Apply after r4-verify-v1v3, r4-88-sky-head, r4-verify-p6p7 and r4-verify-p4p5 (in that order).
 
@@ -152,3 +152,16 @@ r4-verify check 2, P3: birds of the grow-2026 transit on ">300×" (24.2–24.5 s
 **Verified in scratch worktrees:** with all five r4 patches applied in order, `build_u1.py` reproduces the patched `radio.json` and `sky.json` byte for byte; `validate.mjs` 0 errors; audit at every frame (0.033 s) over 23.5–25.5 s PASS (was I3 25 px); audit with contrast over 21–27 s @ 0.1 s and the whole sky unit 12.2–46.85 s @ 0.25 s PASS. Stills at 23.9, 24.2, 24.4 and 24.7 s read at full size: the knot streams under the label into the disk, with no visible kink at the margin. The refreshed p4p5 still applies to the branch alone (`git apply --check`).
 
 Open in Unit 1 for the owner: P1 and P2 (radio word-birds on "bids" and "read").
+
+## r4-verify-p1p2.patch (hourly run, 2026-11-30 09:53Z)
+
+r4-verify check 2, P1 and P2: radio word-birds on readable words. Changes `plan/build/build_u1.py`, regenerates `units/01-scale/radio.json`, re-captures `plan/handoff/u1-room-birds.json` (the command in its `_about`; re-capturing on unchanged sources reproduces the file byte for byte) and regenerates `units/01-scale/sky.json`, whose W population reads it. Picture only. Apply after r4-verify-p3 (the full order: v1v3, 88-sky-head, p6p7, p4p5, p3, p1p2).
+
+| Contact | Change | Rule |
+|---|---|---|
+| P1: A2's birds on "bids compared." (7.4–7.6 s, 30 and 14 px) | the word repel (`REPEL`) goes from 900 / 16 u to 6,000 / 40 u. The flight envelope keeps every bird above 55 u/s and turning at most 4 rad/s, so a bird brakes from the 190 u/s cap and then turns away on a 14 u radius; the margin has to hold both. Measured at every frame: 2,600 / 20 u left 14 px, 4,000 / 32 u left 19 px, 6,000 / 40 u clears both | I3 |
+| P2: a bird on the "d" of "read" (9.5–9.6 s, 9 px) | same change (gone from 2,600 / 20 u up) | I3 |
+
+**Verified in scratch worktrees:** with all six r4 patches applied in order, `build_u1.py` reproduces `radio.json` and `sky.json` byte for byte; `validate.mjs` 0 errors. Audit at every frame over 6.8–12.1 s: only T5 on `A3-w0` at 7.2–7.4 s (V4, unchanged, the owner's timing call). Audit with contrast 0–12.2 s @ 0.25 s: the same T5 only. Audit at every frame over 12.1–16 s (the handoff and the W birds leaving the sky): PASS. Stills at 3.3, 6.6, 7.45, 8.3, 9.5, 10.7, 12.1 and 12.2 s read at full size: every line is clear of birds, the words' own birds still lift out of them, and the flock is continuous across the 12.15 s cut.
+
+With this patch every particle contact r4-verify check 2 found (P1–P7) has a verified fix. Left in Unit 1: V4 (T5 on "Both" at 7.3 s).

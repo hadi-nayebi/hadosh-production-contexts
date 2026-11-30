@@ -105,4 +105,6 @@ All seven are in builders claimed by the live session (Units 1–3). The fix for
 
 **P4 and P5 fixed (hourly run 09:02Z):** `plan/proposals/r4-verify-p4p5.patch` (README). Open in Unit 1: P1, P2 and P3.
 
-**P3 fixed (hourly run 09:50Z):** `plan/proposals/r4-verify-p3.patch` (README): a repel on the label for the two grow phases (9,000 / 40 u; the birds fly at the 520 u/s arrive cap). Every frame 23.5–25.5 s PASS; with all five r4 patches the Unit 1 sky passes whole (12.2–46.85 s @ 0.25 s, with contrast). The refreshed p4p5 patch also fixes a validate error it carried (`_origin` inside the seek targets). Open in Unit 1: P1 and P2.
+**P3 fixed (hourly run 09:44Z):** `plan/proposals/r4-verify-p3.patch` (README): a repel on the label for the two grow phases (9,000 / 40 u; the birds fly at the 520 u/s arrive cap). Every frame 23.5–25.5 s PASS; with all five r4 patches the Unit 1 sky passes whole (12.2–46.85 s @ 0.25 s, with contrast). The refreshed p4p5 patch also fixes a validate error it carried (`_origin` inside the seek targets). Open in Unit 1: P1 and P2.
+
+**P1 and P2 fixed (hourly run 09:53Z):** `plan/proposals/r4-verify-p1p2.patch` (README): the radio word repel 900 / 16 u → 6,000 / 40 u, sized for the flight envelope (birds can't stop: they brake to 55 u/s and turn on a 14 u radius); the room-birds handoff re-captured. Every frame 6.8–12.1 s and 12.1–16 s passes I3. All seven particle contacts (P1–P7) now have verified fixes. Left in Unit 1: V4 (T5, timing).
