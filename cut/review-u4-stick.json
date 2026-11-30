@@ -1,0 +1,290 @@
+{
+ "title": "3.2 Quadrillion Tokens · Claude cut",
+ "branch": "quadrillions/claude-cut",
+ "frame": [
+  1000,
+  562.5
+ ],
+ "fps": 30,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "jpegQuality": 0.93,
+  "motionBlur": {
+   "subframes": 6,
+   "shutter": 0.5
+  },
+  "crf": 16
+ },
+ "background": "black",
+ "palette": {
+  "black": "#000000",
+  "dark0": "#02060D",
+  "dark1": "#071426",
+  "ink": "#EEF4FF",
+  "dim": "#8592AA",
+  "faint": "#4A566C",
+  "cyan": "#5FD4FF",
+  "teal": "#3EE6C1",
+  "blue": "#5B8CFF",
+  "violet": "#A78BFA",
+  "cream": "#F3E6C8",
+  "amber": "#FFB547",
+  "white": "#FFFFFF",
+  "gate": "#BFEFFF",
+  "bp0": "#041019",
+  "bpGrid": "#0D2A3B",
+  "wire": "#2B4F6B",
+  "wireLit": "#5FD4FF",
+  "electron": "#FFB547",
+  "desk": "#3A2618",
+  "sand0": "#D8C3A0",
+  "sand1": "#B89B72",
+  "paper": "#F4EDDF",
+  "inkRed": "#B3262E",
+  "stampInk": "#7A141C",
+  "thread": "#C8323A",
+  "dictCloth": "#6E1F24",
+  "board": "#1F2A26",
+  "chalk": "#F2F2EA",
+  "chalkDim": "#9FA8A2",
+  "textWarm": "#F4EFE6",
+  "heroAmber": "#FFB547",
+  "sunlitAmber": "#FFE0AE"
+ },
+ "fonts": {
+  "display": "assets/fonts/InterDisplay-SemiBold.otf",
+  "body": "assets/fonts/Inter-Regular.otf",
+  "mono": "assets/fonts/DejaVuSansMono-Bold.ttf",
+  "serif": "assets/fonts/CrimsonText-Regular.ttf",
+  "serifBold": "assets/fonts/CrimsonText-Bold.ttf",
+  "serifItalic": "assets/fonts/CrimsonText-Italic.ttf",
+  "type": "assets/fonts/AnonymousPro-Regular.ttf",
+  "typeBold": "assets/fonts/AnonymousPro-Bold.ttf",
+  "chalk": "assets/fonts/Montserrat-VF.ttf"
+ },
+ "audioBus": {
+  "voice": {
+   "gain_dB": 0,
+   "limit_dBTP": -1.5
+  },
+  "agents": {
+   "gain_dB": -3,
+   "limit_dBTP": -3.0
+  },
+  "music": {
+   "gain_dB": 0
+  },
+  "fx": {
+   "gain_dB": -10,
+   "limit_dBTP": -3.0,
+   "_rule": "A1: recorded chalk has a high crest factor; gap effects set from their 400 ms level (A5) peaked at +3 dBFS and clipped the master | Hadi 2026-11-29 14:31 ET: every sound effect at half its volume, never covering speech: the whole effects bus -10 dB (half as loud as perceived)."
+  },
+  "master": {
+   "target_LUFS": -14,
+   "limit_dBTP": -1.0,
+   "_rule": "A1"
+  }
+ },
+ "units": [
+  {
+   "id": "u4-board",
+   "src": "units/04-board/unit-stick.json"
+  }
+ ],
+ "ambient": {
+  "camera": {
+   "zoomBreath": 0.006,
+   "breathPeriod": 9.0,
+   "drift": [
+    1.4,
+    0.9
+   ],
+   "driftPeriod": [
+    13.0,
+    17.0
+   ]
+  }
+ },
+ "post": {
+  "vignette": {
+   "amount": 0.35,
+   "radius": 0.8
+  },
+  "grain": {
+   "amount": 0.04,
+   "fps": 24,
+   "tile": 256,
+   "tiles": 8,
+   "seed": 91
+  }
+ },
+ "easings": {
+  "outQuint": [
+   0.22,
+   1,
+   0.36,
+   1
+  ],
+  "outExpo": [
+   0.16,
+   1,
+   0.3,
+   1
+  ],
+  "inOutQuart": [
+   0.76,
+   0,
+   0.24,
+   1
+  ],
+  "signature": [
+   0.4,
+   0,
+   0.2,
+   1
+  ],
+  "enter": [
+   0.05,
+   0.7,
+   0.1,
+   1
+  ],
+  "exit": [
+   0.3,
+   0,
+   1,
+   1
+  ]
+ },
+ "qa": {
+  "holdMax": 1.5,
+  "allowStill": [
+   [
+    29.6,
+    31.4
+   ],
+   [
+    78.3,
+    80.8
+   ]
+  ],
+  "allowPops": [
+   [
+    90.8,
+    128.2
+   ]
+  ],
+  "_note": "allowStill: the two designed stillnesses ('Let me say that again', 'Think about it'). allowPops: Unit 3 stop-motion, where pose changes land on single frames by design."
+ },
+ "standards": {
+  "_about": "Thresholds from STANDARDS.md, read by tools/audit.mjs. Text sizes and strokes are effective frame units (1000 x 562.5 frame).",
+  "text": {
+   "T1": {
+    "min": 33,
+    "rule": "T1"
+   },
+   "T2": {
+    "min": 25,
+    "rule": "T2"
+   },
+   "T3": {
+    "min": 42,
+    "max": 63,
+    "rule": "T3"
+   }
+  },
+  "defaultTier": "T1",
+  "readableOpacity": 0.5,
+  "contrast": {
+   "min": 4.5,
+   "minTitle": 3,
+   "titleTiers": [
+    "T3"
+   ],
+   "opacity": 0.95,
+   "rule": "T6",
+   "_why": "WCAG 2.2 SC 1.4.3: 4.5:1, 3:1 for large text (T3 titles); measured on the settled label (opacity >= 0.95) by the method in STANDARDS R5",
+   "writeSettle": 0.1,
+   "_writeSettle": "R5: a chalk word is settled 0.1 s (3 frames) after its last stroke ends, while the stick lifts off it (skill §4: follow-through 4-8 frames; the stick leaves in 0.1 s, build_u4.py REST)"
+  },
+  "titleSafe": [
+   50,
+   28.125,
+   950,
+   534.375
+  ],
+  "stroke": {
+   "floor": 1.05,
+   "primary": 3,
+   "secondary": 2,
+   "defaultRole": "primary"
+  },
+  "lineCoverMax": 0.02,
+  "textOverlapMax": 0.0,
+  "audio": {
+   "_rule": "A1-A6",
+   "separationMin": 20,
+   "musicTarget": 22,
+   "effectGap": 0.3,
+   "gapUnder": 10,
+   "gateBelowPeak": 30,
+   "gateFloor": -60,
+   "bed": {
+    "minSeconds": 5,
+    "floor": -60,
+    "window": 1.0,
+    "_note": "a non-voice stem whose 1 s minimum level stays above floor dBFS for minSeconds is a continuous bed (A6) Music is checked by A4 instead, as a designed bed.",
+    "buses": [
+     "fx"
+    ]
+   },
+   "lufs": -14,
+   "lufsTolerance": 1,
+   "truePeakMax": -1
+  },
+  "hero": {
+   "rule": "I13",
+   "coreMin": 4.0,
+   "coreMax": 6.0,
+   "fieldMin": 33.0,
+   "fieldAlpha": 0.1,
+   "settledOpacity": 0.95,
+   "fadeMax": 1.0,
+   "_why": "I13: core radius 4 u (8 u across = 3.8 px at R1's 25% scale, 4.9 arcmin on a 390 pt phone at 36.2 cm); scale range 1-1.5x outside a declared heroMoment; amber field (glow >= 10% opaque) >= 33 u across = 20 arcmin on that phone, the field size below which yellow-blue (amber vs white) discrimination fails (small-field tritanopia). The field is measured as drawn (glowAlpha x node opacity) on the settled hero (opacity >= 0.95, as R5); a fade is an entrance or exit and may last at most 1.0 s (skill 4: transitions 10-20 frames, text reveals 15-25 frames, so 1.0 s covers the longest with margin)"
+  },
+  "fxBlack": {
+   "_rule": "A10",
+   "bus": "fx",
+   "fxFloor": -80,
+   "percentile": 99.5,
+   "blackLuma": 24,
+   "_note": "Hadi S9 (14:48 ET): no effect over a black screen. A frame is black when its 99.5th-percentile luma at 480x270 is under 24/255 (fewer than 0.5% of pixels lit: about one hero field). fxFloor -80 dBFS on the pre-master stem: the master adds under 10 dB, so anything quieter stays under -70 dBFS, below a phone speaker's audible floor; measured by tools/fx_black.mjs on the fx stem from mix.py --stems."
+  }
+ },
+ "depth": {
+  "_rule": "I10",
+  "hazeColor": "#0B1B2E",
+  "hazeMax": 0.35,
+  "hazeFar": 6,
+  "contrastMin": 1.0,
+  "blurPerDiopter": 3.0,
+  "blurMax": 3.0,
+  "rest": [
+   500,
+   281.25
+  ]
+ },
+ "character": {
+  "_about": "The recurring character's look (PLAN §1 character, STANDARDS I13). Builders read it; every hero node carries role 'hero' (dot) or is a swarm hero, and tools/audit.mjs checks it.",
+  "hero": {
+   "color": "heroAmber",
+   "core": 4.0,
+   "glow": 25.0,
+   "glowAlpha": 0.58,
+   "blend": "normal",
+   "_why": "core radius 4 u (I13). Glow radius 25 u drawn at 0.58 alpha with normal blending gives a 34.0 u amber field at opacity 1 and 33.15 u at the settled-opacity floor 0.95 (audit formula), so every settled draw clears 33 u; 0.55 gave 33.1 u at opacity 1 and failed any settled draw under 0.997 (I13 dip at 143.0 s, 23:08Z run). Hero dots carry it as halo.alpha (lib.hero_dot), swarm heroes as glowAlpha (lib.hero_swarm). Swarm heroes are drawn the same way (blend, glowAlpha), not additively: additive glow on the dusk sky burned the core to white and doubled the glow at the 12.15 s handoff"
+  }
+ },
+ "_about": "Review film for gate 4j: Unit 4 with the chalk stick leaving the board on pen-up reaches one hand cannot make (built by plan/build/build_u4.py, mode reach). Everything else identical to review-u4.json. Load with ?video=review-u4-stick.json or --video review-u4-stick.json."
+}

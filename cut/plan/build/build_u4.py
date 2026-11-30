@@ -306,39 +306,78 @@ strokes = sorted([n for n in chalk if n.get('draw') and n.get('strokeRole') != '
 # across it (the "3" at film 150.5 s, T6 1.5:1). In a pen-up pause of REST_GAP or more it is drawn back by REST from the
 # tip: the whole stick then sits below and right of the baseline it just wrote, clear of the letters (I3).
 REST_GAP, REST = 0.25, (12.0, 15.0)
-ck = []                                          # [t, x, y, ease]
 c_lift, c_down = R3(strokes[0]['draw'][0][0] - 0.6), R3(e_title + 0.25)
 c_back = R3(c_down + 0.6); assert c_back <= R3(e_title + 1.5), 'the chalk is back on the rail before the fade (4.3 hold)'
-ck += [[c_lift, *RAIL_TIP, None], [R3(c_lift + 0.2), *via(RAIL_TIP, strokes[0]['points'][0], 0.4, 18), 'inout']]
-busy = -1
-for i, n in enumerate(strokes):
-    a, b = n['draw'][0][0], n['draw'][-1][0]
-    if a < busy - 1e-3: continue                 # drawn while another stroke is (the ticks while the timeline runs): the stick stays on the longer line
-    busy = b
-    if ck[-1][0] < a - 1e-3:                     # pen up: an arc from where it is to the stroke's start (lift grows with distance, 2-14 u)
-        p0 = ck[-1][1:3]; p1 = n['points'][0]; gap = a - ck[-1][0]
-        if gap >= REST_GAP:                      # a real pause: the stick is drawn back off the letters (down-right, the way it points), waits, comes in
-            t_off, t_on = R3(ck[-1][0] + 0.1), R3(a - 0.1)
-            ck.append([t_off, R3(p0[0] + REST[0]), R3(p0[1] + REST[1]), 'out'])
-            if t_on > t_off + 1e-3: ck.append([t_on, R3(p1[0] + REST[0]), R3(p1[1] + REST[1]), 'inout'])
-        elif gap >= 0.12: ck.append([R3(ck[-1][0] + gap / 2), *via(p0, p1, 0.5, min(14, 2 + math.dist(p0, p1) * 0.08)), 'inout'])
-        ck.append([R3(a), *p1, 'inout'])
-    tt = max(a, ck[-1][0])                       # overlapping strokes (the timeline under its labels): one stick follows the later one
-    while tt < b - 1e-6:
-        tt = min(b, R3(tt + 1 / FPS)); ck.append([R3(tt), *tip_at(n, tt), 'linear'])
-ck += [[c_down, *ck[-1][1:3], 'hold'], [R3(c_down + 0.3), *via(ck[-1][1:3], RAIL_TIP, 0.6, 22), 'inout'], [c_back, *RAIL_TIP, 'inout']]
-_ck = [];  [_ck.append(k) for k in ck if not _ck or k[0] > _ck[-1][0] + 1e-4]; ck = _ck   # strictly increasing keys
-trk = lambda j: [[k[0], R3(k[j])] + ([k[3]] if k[3] else []) for k in ck]
+# Gate 4j review variant (mode 'reach'): a pen-up move is made by the stick only when one hand can make it. Plate scale:
+# the rail stick is 21.7 u for an 8 cm stick, so 271 world u per metre. A move is reachable when it has >= REACH_T and a
+# mean speed <= REACH_V (minimum-jerk reaches peak at about 1.9x the mean, Flash & Hogan 1985; 1.2 m/s mean is a brisk
+# arm move). A reachable move travels on a lifted arc with a key at least every third of the frame on screen (skill §4
+# arcs and the 1/3 rule: 333 u on screen = 333 / ZB world u). An unreachable one is the hand leaving the board: the stick
+# lifts towards the camera (scale up, fade) over the end of the line it is finishing, is not drawn while it travels, and
+# comes back down onto the tip of the next line (gate 4j option c). The film (mode 'film') keeps the declared 1bbd260 keys.
+U_PER_M, REACH_V, REACH_T, LIFT_T, LIFT_S = 271.0, 1.2, 0.25, 0.10, 1.15
+THIRD_W = R3(1000 / 3 / ZB)
+def stick_keys(mode):
+    ck, leaves = [], []                          # ck: [t, x, y, ease]; leaves: (t_out_start, t_out, t_in, t_in_end)
+    ck += [[c_lift, *RAIL_TIP, None], [R3(c_lift + 0.2), *via(RAIL_TIP, strokes[0]['points'][0], 0.4, 18), 'inout']]
+    busy = -1
+    for i, n in enumerate(strokes):
+        a, b = n['draw'][0][0], n['draw'][-1][0]
+        if a < busy - 1e-3: continue             # drawn while another stroke is (the ticks while the timeline runs): the stick stays on the longer line
+        busy = b
+        if ck[-1][0] < a - 1e-3:                 # pen up: an arc from where it is to the stroke's start (lift grows with distance, 2-14 u)
+            p0 = ck[-1][1:3]; p1 = n['points'][0]; gap = a - ck[-1][0]; dist = math.dist(p0, p1)
+            reach = gap >= REACH_T and dist / U_PER_M / gap <= REACH_V
+            if mode == 'reach' and i > 0 and not reach and dist > 2 * REST[1]:   # i 0: the keyed arc up from the rail (above)
+                leaves.append((R3(ck[-1][0] - LIFT_T), R3(ck[-1][0]), R3(a), R3(a + LIFT_T)))
+                ck.append([R3(a), *p1, 'hold'])  # not drawn in between: it jumps while off the board
+            elif gap >= REST_GAP:                # a real pause: the stick is drawn back off the letters (down-right, the way it points), waits, comes in
+                t_off, t_on = R3(ck[-1][0] + 0.1), R3(a - 0.1)
+                q0, q1 = [R3(p0[0] + REST[0]), R3(p0[1] + REST[1])], [R3(p1[0] + REST[0]), R3(p1[1] + REST[1])]
+                ck.append([t_off, *q0, 'out'])
+                if t_on > t_off + 1e-3:
+                    if mode == 'reach':          # the long rest-to-rest move gets arc keys, at most a third of the frame apart on screen
+                        m = max(1, math.ceil(math.dist(q0, q1) / THIRD_W))
+                        lift = min(30, 4 + math.dist(q0, q1) * 0.08)
+                        for k in range(1, m):
+                            f = k / m; ck.append([R3(t_off + (t_on - t_off) * f), *via(q0, q1, f, lift * 4 * f * (1 - f)), 'inout'])
+                    ck.append([t_on, *q1, 'inout'])
+            elif gap >= 0.12: ck.append([R3(ck[-1][0] + gap / 2), *via(p0, p1, 0.5, min(14, 2 + dist * 0.08)), 'inout'])
+            ck.append([R3(a), *p1, 'inout'])
+        tt = max(a, ck[-1][0])                   # overlapping strokes (the timeline under its labels): one stick follows the later one
+        while tt < b - 1e-6:
+            tt = min(b, R3(tt + 1 / FPS)); ck.append([R3(tt), *tip_at(n, tt), 'linear'])
+    ck += [[c_down, *ck[-1][1:3], 'hold'], [R3(c_down + 0.3), *via(ck[-1][1:3], RAIL_TIP, 0.6, 22), 'inout'], [c_back, *RAIL_TIP, 'inout']]
+    _ck = [];  [_ck.append(k) for k in ck if not _ck or k[0] > _ck[-1][0] + 1e-4]
+    assert abs(_ck[-1][1] - RAIL_TIP[0]) < 1e-6 and abs(_ck[-1][2] - RAIL_TIP[1]) < 1e-6, 'the chalk must land where it was lifted from'
+    merged = []                                  # a line too short to land on between two leaves (< 2 x LIFT_T): the hand stays off for it
+    for lv in leaves:
+        if merged and lv[0] < merged[-1][3] + 1e-3: merged[-1] = (merged[-1][0], merged[-1][1], lv[2], lv[3])
+        else: merged.append(lv)
+    return _ck, merged                           # strictly increasing keys
 CTURN = 0.15
-chalk_stick = {'id': 'chalk-stick', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.05)], 'asset': 'U4-chalk', 'at': CH_AT, 'size': [CH_S, CH_S],
-               'z': 13, 'depth': {'d': 1}, 'tracks': {'x': trk(1), 'y': trk(2),
-               'opacity': [[c_lift, 0], [R3(c_lift + CTURN), 1, 'inout'], [R3(c_back - CTURN - 0.05), 1], [R3(c_back - 0.05), 0, 'inout']]},
-               '_why': 'gate 4e: the board\'s chalk writes; its worn end is on the tip of every line as it is drawn (I1: the real stick, at the rail stick\'s length)'}
-chalk_plate = {'id': 'chalk-plate', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.05)], 'asset': 'U4-chalk-plate',
-               'at': [R3(CH_PLATE_BOX[0] - RAIL_TIP[0]), R3(CH_PLATE_BOX[1] - RAIL_TIP[1])], 'size': list(CH_PLATE_BOX[2:]), 'z': 13, 'depth': {'d': 1},
-               'tracks': {'x': trk(1), 'y': trk(2), 'opacity': [[c_lift, 1], [R3(c_lift + CTURN), 0, 'inout'], [R3(c_back - CTURN - 0.05), 0], [R3(c_back - 0.05), 1, 'inout']]},
-               '_why': 'the rail\'s own stick, cut from the plate, where it leaves and rejoins the rail: no swap of looks at rest (I1)'}
-assert abs(ck[-1][1] - RAIL_TIP[0]) < 1e-6 and abs(ck[-1][2] - RAIL_TIP[1]) < 1e-6, 'the chalk must land where it was lifted from'
+def stick_nodes(mode):
+    ck, leaves = stick_keys(mode)
+    trk = lambda j: [[k[0], R3(k[j])] + ([k[3]] if k[3] else []) for k in ck]
+    op = [[c_lift, 0], [R3(c_lift + CTURN), 1, 'inout']]
+    sc = []
+    for t0_, t1_, t2_, t3_ in leaves:            # exits ease in, entrances ease out (skill §4)
+        assert t0_ >= op[-1][0] + 1e-3, ('4j: leaves overlap', t0_, op[-1])
+        op += [[t0_, 1], [t1_, 0, 'in'], [t2_, 0], [t3_, 1, 'out']]
+        sc += [[t0_, 1], [t1_, LIFT_S, 'in'], [t2_, LIFT_S], [t3_, 1, 'out']]
+    op += [[R3(c_back - CTURN - 0.05), 1], [R3(c_back - 0.05), 0, 'inout']]
+    st = {'x': trk(1), 'y': trk(2), 'opacity': op}
+    if sc: st['scale'] = [[c_lift, 1]] + sc
+    stick = {'id': 'chalk-stick', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.05)], 'asset': 'U4-chalk', 'at': CH_AT, 'size': [CH_S, CH_S],
+             'z': 13, 'depth': {'d': 1}, 'tracks': st,
+             '_why': 'gate 4e: the board\'s chalk writes; its worn end is on the tip of every line as it is drawn (I1: the real stick, at the rail stick\'s length)'
+                     + ('; gate 4j variant: unreachable pen-up moves are the hand leaving the board (lift, fade, return on the next tip)' if mode == 'reach' else '')}
+    plate = {'id': 'chalk-plate', 'type': 'image', 'space': 'world', 'time': [c_lift, R3(c_back + 0.05)], 'asset': 'U4-chalk-plate',
+             'at': [R3(CH_PLATE_BOX[0] - RAIL_TIP[0]), R3(CH_PLATE_BOX[1] - RAIL_TIP[1])], 'size': list(CH_PLATE_BOX[2:]), 'z': 13, 'depth': {'d': 1},
+             'tracks': {'x': trk(1), 'y': trk(2), 'opacity': [[c_lift, 1], [R3(c_lift + CTURN), 0, 'inout'], [R3(c_back - CTURN - 0.05), 0], [R3(c_back - 0.05), 1, 'inout']]},
+             '_why': 'the rail\'s own stick, cut from the plate, where it leaves and rejoins the rail: no swap of looks at rest (I1)'}
+    return stick, plate, ck, leaves
+chalk_stick, chalk_plate, ck, _ = stick_nodes('film')
 # The patch is opaque over the whole stick (x 616.9-637.7, y 278.0-282.6) and feathers only outside it: a first try with the
 # feather over the stick's ends left its outline showing through (rail still at film 134.3 s).
 CSRC, CPX, CPY, CPW, CPH = 580.0, 611.0, 275.5, 32.0, 9.5   # source: the empty rail left of the stick (x 580-616 measured clear), same rows
@@ -451,4 +490,30 @@ B['audio'] = [{'id': 'music', 'asset': '../../assets/audio/U4-score-ending-t01-m
              [c for c in audio if c.get('bus') != 'music']
 write(U / 'unit-ending-t01.json', B)
 for row in FX_LOG: print('fx', *row)
+
+# Gate 4j review variant (option c, for Hadi's direction; the declared film keeps unit.json): only the chalk stick's
+# pen-up moves change. Derived here on every build; never edit unit-stick.json by hand.
+V_stick, V_plate, V_ck, V_leaves = stick_nodes('reach')
+V = json.loads(json.dumps(unit)); V['title'] = unit['title'] + ' — gate 4j variant: the hand leaves the board on reaches it cannot make'
+def _swap(o):
+    if isinstance(o, list): return [_swap(x) for x in o]
+    if isinstance(o, dict):
+        if o.get('id') == 'chalk-stick': return json.loads(json.dumps(V_stick))
+        if o.get('id') == 'chalk-plate': return json.loads(json.dumps(V_plate))
+        return {k: _swap(v) for k, v in o.items()}
+    return o
+V = _swap(V); assert json.dumps(V).count('"chalk-stick"') == 1
+write(U / 'unit-stick.json', V)
+def _moves(keys):                                # on-screen speed of every visible key-to-key move (u/s, world x ZB)
+    out = []
+    for k0, k1 in zip(keys, keys[1:]):
+        d = math.dist(k0[1:3], k1[1:3]) * ZB; dt = k1[0] - k0[0]
+        if d > 1: out.append((k0[0], k1[0], R3(d), R3(d / dt)))
+    return out
+hidden = lambda t0_, t1_: any(a_ <= t0_ + 1e-3 and t1_ <= d_ + 1e-3 and t0_ >= b_ - 1e-3 and t1_ <= c_ + 1e-3 for a_, b_, c_, d_ in V_leaves)
+for name, keys, lv in (('film', ck, []), ('reach', V_ck, V_leaves)):
+    mv = [m for m in _moves(keys) if not (lv and hidden(m[0], m[1]))]
+    worst = sorted(mv, key=lambda m: -m[3])[:3]; big = [m for m in mv if m[2] > 1000 / 3]
+    print(f'4j {name}: leaves {len(lv)}; visible moves > 1/3 frame in one key: {len(big)}; fastest visible (t0, t1, u, u/s): {worst}')
+print('4j leaves (fade-out start, gone, back, settled):', V_leaves)
 print(f'4.3 title done {e_title}, end {END}; 4.2 promises end {e_live}; ' + f'unit 4 film {U4_START} - {END_FILM} ({END} s); dolly {DOLLY}; zoom {ZB}; writing ends {e4} (trace at {t(word("L25", "trace"))}); sketch {t_sk}-{e_sk}')
