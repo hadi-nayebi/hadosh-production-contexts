@@ -181,6 +181,8 @@ No timing or camera change, so the owner's framing (r4 #6/#7) is kept; the lines
 
 **Whole film with all seven r4 patches (hourly run, 10:10Z):** `audit.mjs --contrast` 0–154.42 s @ 0.25 s, 618 samples: **PASS** (no T, L, I or I13 failure). The branch alone still fails it.
 
+**Delivery check with all seven r4 patches and `r4-verify-h1.sh` (hourly run, 10:34Z):** in a clean scratch worktree at 6fb0a94, `mix.py --stems`, then `preflight.py --stems DIR --audit`: validate 0/0; loudest effect −21.6 dB re narration (limit −16); A10 `fx_black` 509 frames PASS; picture audit with contrast, 618 samples over 0–154.4 s, PASS; **delivery check: yes, PREFLIGHT PASSED**. The branch alone still fails it (the I3 contacts and V1–V4). With `r4-verify-76.patch` added (all eight patches and the H1 script), the same delivery check passes again: validate 0/0, loudest effect −21.6 dB, A10 509 frames, picture audit 618 samples PASS, **PREFLIGHT PASSED**.
+
 ## r4-verify-76.patch (hourly run, 2026-11-30 10:34Z)
 
 r4 #76 / r4-verify #76 and s-codex-051: the hero is still a capsule on its rise to the window (128.4–129.3 s). Changes `plan/build/build_u3.py` and carries the regenerated `units/03-origin/desk.json`. Picture only; no narration, cue or unit-length change. Apply last (v1v3, 88-sky-head, p6p7, p4p5, p3, p1p2, v4, 76). `r4-verify-h1.sh` is independent of it.
