@@ -3,7 +3,7 @@
 // window.film.audit(t), which measures what is actually drawn, and checks the thresholds in
 // video.json "standards":
 //   text size per tier (T1-T3) on effective size, title-safe containment (T5), text overlap and
-//   line-like nodes crossing text (I3), stroke floor and primary/secondary minimums (L1-L3).
+//   line-like nodes crossing text and particles on its glyphs (I3, standards.particles), stroke floor and primary/secondary minimums (L1-L3).
 // Text with role "texture" is exempt from size and safe-area checks. Only moments where a text is
 // at least `readableOpacity` visible are checked.
 //
@@ -69,6 +69,8 @@ for (let t = from; t < to; t += step) {
       if (x.contrast < min - 1e-6) add(C.rule, x.id, t, `contrast ${x.contrast.toFixed(2)}:1 as seen (bare ${x.contrastBare.toFixed(2)}:1), minimum ${min}:1`, x.contrast); }
     if (x.dissolving && x.lineCover > S.lineCoverMax) dissolveSkips++;   // the word is coming apart into its own particles (STANDARDS I3): not readable text any more
     else if (x.lineCover > S.lineCoverMax) add('I3', x.id, t, `line-like nodes cover ${(x.lineCover * 100).toFixed(1)}% of the text box`, -x.lineCover);
+    if (x.dissolving && x.particleContact > (S.particles?.contactMax ?? 1)) dissolveSkips++;
+    else if (S.particles && x.particleContact > S.particles.contactMax) add('I3', x.id, t, `particles on the glyphs: ${x.particleContact} px at (${x.particleAt.map(v => v.toFixed(0)).join(', ')}) u`, -x.particleContact);
   }
   for (let i = 0; i < readable.length; i++) for (let j = i + 1; j < readable.length; j++) { const A = readable[i].box, B = readable[j].box;
     const ox = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), oy = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);

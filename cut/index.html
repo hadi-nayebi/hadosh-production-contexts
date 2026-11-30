@@ -222,6 +222,17 @@ function nodeWorldPoint(n, t, p) { const m = worldMatrix(n, t), q = p || nodeAnc
 function live(n, t) { return t >= n._time[0] - 1e-9 && t <= n._time[1] + 1e-9; }
 
 // ---------- draw dispatch ----------
+// Audit (STANDARDS I3, particles): what counts as a particle. Swarms and flows always; a filled ellipse or dot whose effective
+// radius (every scale and the camera) is at most standards.particles.maxRadius u: motes, sparks, scraps. The hero is checked
+// by I13 and is not a particle here. Groups pass so their children are judged one by one.
+function isParticle(g, n, t) {
+  if (n.type === 'group' || n.type === 'swarm' || n.type === 'flow') return true;
+  if (n.type !== 'shape' || n.role === 'hero' || !(n.shape === 'ellipse' || n.shape === 'dot') || !n.fill) return false;
+  const m = g.getTransform(), sc = Math.hypot(m.a, m.b) / (g.canvas.width / W), tt = nodeTime(n, t);
+  const r = Array.isArray(n.radius) ? Math.max(...n.radius) : n.radius != null ? track(n.radius, tt, 0) : 0;
+  const eff = n.shape === 'dot' && n.screenSize ? r : r * sc;
+  return eff <= (video.standards?.particles?.maxRadius ?? 12);
+}
 function drawNode(g, n, t, ctx) {
   if (!live(n, t)) return;
   const op = nodeOpacity(n, t) * ctx.opacity; if (op <= 0.001) return;
@@ -231,6 +242,8 @@ function drawNode(g, n, t, ctx) {
   if (n.type === 'group') for (const c of n.children) drawNode(g, c, t, c2);
   else if (AUDIT_MODE === 'lines' && (n.textOf || !(LINE_TYPES.has(n.type) || (n.type === 'shape' && !n.fill)))) { /* audit: only line-like nodes (a handwritten word's own strokes are its text, not a line over it) */ }
   else if (AUDIT_MODE === 'notext' && (n.type === 'text' || n.textOf)) { /* audit (T6): the frame as seen, without its text (typed or handwritten) */ }
+  else if (AUDIT_MODE === 'particles' && !isParticle(g, n, t)) { /* audit (I3): only particles (swarms, flows, small filled dots and motes) */ }
+  else if (AUDIT_MODE === 'ink' && !(n.type === 'text' || n.textOf)) { /* audit (I3): only the glyphs (shadows and halos off) */ }
   else { if (AUDIT && g === AUDIT_CANVAS && !AUDIT_MODE && n.textOf) auditHandwriting(g, n, t, c2);
     const prev = AUDIT_NODE; AUDIT_NODE = n; TYPES[n.type].draw(g, n, t, c2); AUDIT_NODE = prev; }
   g.restore();
@@ -1097,7 +1110,7 @@ function drawFrame(g, T_, opts = {}) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   if (opts.clear) g.clearRect(0, 0, g.canvas.width, g.canvas.height); else { g.fillStyle = col(video.background || 'black'); g.fillRect(0, 0, g.canvas.width, g.canvas.height); }
   const cam = camAt(u, t), frameM = new DOMMatrix([K_, 0, 0, K_, 0, 0]), worldM = new DOMMatrix([K_, 0, 0, K_, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(cam.z, cam.z).translateSelf(-cam.x, -cam.y);
-  const ctx = {opacity: 1, cam, frameMatrix: frameM, shadows: true}, cap = capturedAt(u, t), list = [];
+  const ctx = {opacity: 1, cam, frameMatrix: frameM, shadows: opts.shadows !== false}, cap = capturedAt(u, t), list = [];
   for (const sc of u.scenes) { if (t < sc._time[0] - 1e-9 || t > sc._time[1] + 1e-9) continue; for (const n of sc.nodes) list.push(n); }
   list.map((n, i) => [n, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).forEach(([n]) => { if (cap.has(n.id)) return;
     const th = n.through && live(n, t); if (th) { g.save(); throughClip(g, n.through, u, cam, K_, t); }
@@ -1136,6 +1149,7 @@ function auditAt(T_, opts = {}) {
   for (const tx of texts) { const [x0, y0, x1, y1] = tx.box.map(v => v * k), X0 = Math.max(0, Math.floor(x0)), Y0 = Math.max(0, Math.floor(y0)), X1 = Math.min(auditCv.width, Math.ceil(x1)), Y1 = Math.min(auditCv.height, Math.ceil(y1));
     let hit = 0, all = 0; for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) { all++; if (img[(y * auditCv.width + x) * 4 + 3] > 80) hit++; }
     tx.lineCover = all ? hit / all : 0; }
+  particlePass(T_, texts);
   if (opts.contrast) contrastPass(T_, texts, opts);
   return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes, ...(birds ? {birds} : {})};
 }
@@ -1148,6 +1162,22 @@ function auditAt(T_, opts = {}) {
 const lumOf = (r, g, b) => { const f = c => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
 const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
 const conCv = document.createElement('canvas'), conG = conCv.getContext('2d', {willReadFrequently: true});
+// I3 for particles: a box share can't see three motes on one letter (0.45% of a title's box at 128.0 s, 0% at 90.5 s where
+// the motes are filled shapes), so particles are measured against the glyphs' own ink. Two draws at the audit width (960 px):
+// particles only, and glyphs only with shadows and halos off. A text's contact is the count of pixels inside its box where a
+// particle (alpha > 80) lies on its ink (alpha > 128) dilated by 1 px; tx.particleContact is that count, tx.particleAt the
+// contact's centroid in frame units. tools/audit.mjs fails it above standards.particles.contactMax.
+function particlePass(T_, texts) {
+  const w = auditCv.width, h = auditCv.height, k = w / W, grab = mode => { AUDIT_MODE = mode; AUDIT_CANVAS = auditG; AUDIT = {texts: [], strokes: new Map(), writing: new Set()};
+    drawFrame(auditG, T_, {post: false, clear: true, shadows: false}); AUDIT_MODE = null; AUDIT = null; AUDIT_CANVAS = null; return auditG.getImageData(0, 0, w, h).data; };
+  const P = grab('particles'), I = grab('ink');
+  for (const tx of texts) { const X0 = Math.max(0, Math.floor(tx.box[0] * k)), Y0 = Math.max(0, Math.floor(tx.box[1] * k)), X1 = Math.min(w, Math.ceil(tx.box[2] * k)), Y1 = Math.min(h, Math.ceil(tx.box[3] * k));
+    let n = 0, sx = 0, sy = 0;
+    for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) { if (P[(y * w + x) * 4 + 3] <= 80) continue;
+      let ink = false; for (let dy = -1; dy <= 1 && !ink; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, xx = x + dx; if (yy < 0 || yy >= h || xx < 0 || xx >= w) continue; if (I[(yy * w + xx) * 4 + 3] > 128) { ink = true; break; } }
+      if (ink) { n++; sx += x; sy += y; } }
+    tx.particleContact = n; if (n) tx.particleAt = [sx / n / k, sy / n / k]; }
+}
 function contrastPass(T_, texts, opts = {}) {
   conCv.width = video.output.width; conCv.height = video.output.height;   // full output resolution: small glyphs need whole pixels
   const w = conCv.width, h = conCv.height, k = w / W, grab = (o, mode) => { AUDIT_MODE = mode; drawFrame(conG, T_, o); AUDIT_MODE = null; return conG.getImageData(0, 0, w, h).data; };

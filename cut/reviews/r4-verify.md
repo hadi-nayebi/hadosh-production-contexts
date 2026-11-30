@@ -78,3 +78,21 @@ V1–V3 come from the whole-film audit at 0.5 s; V4 from the 0.25 s audit of Uni
 5. #29 / 4g: the dusk-to-night cut at 46.85 s, with no shared element.
 6. #18 / #19: "2024" appears before its knot does.
 7. Checker gap, for whoever owns the compiler next: extend the audit's I3 to swarm particles and motes (STANDARDS I3 says "no line, connector or particle crosses readable text"). Two visible contacts pass today: 90.5 s and 128.0 s.
+
+## Check 2 (hourly run 2026-11-30 08:45Z): I3 now measures particles
+
+The checker gap from check 1 is closed in the compiler (`window.film.audit` → `particlePass`) and `tools/audit.mjs` (STANDARDS I3, change log; video.json `standards.particles`). Swarms, flows and small filled ellipses or dots (effective radius ≤ 12 u, not the hero) are drawn alone and tested against the glyphs' own ink (dilated 1 px), not the text box.
+
+Both known contacts now fail: `lab-c` at 90.5–91.1 s (up to 149 px; the 90.47 s frame and earlier pass) and `l-transformer` at 127.5–128.3 s. Whole film at 0.25 s on 49cf24a sources (`reviews/r4/verify-2/audit-*.txt`). Besides V2, V3 and V4 from check 1, it finds five more contacts, each checked on the frame (`i3-particles-u1.jpg`, crops 480 × 240 px around the contact):
+
+| # | t (s) | Text | Contact | Seen in the frame |
+|---|---|---|---|---|
+| P1 | 7.5 | A3-w1 "bids" | 16 px | a radio word-bird on the "d" (the I3 side of V4) |
+| P2 | 9.5 | A4-w1 "read" | 8 px | a bird on the "d" |
+| P3 | 24.3–24.5 | l-x300 ">300×" | 14 px | birds of the disk flock under the "×", hazed |
+| P4 | 32.5–33.3 | l-300t-sub1 "…people have written" | 10 px | the flock's edge over the end of "written" |
+| P5 | 34.5–35.5 | l-300t "…tokens" | 20 px | the flock over the tops of "tokens" |
+| P6 | 90.5–91.1 | lab-c "cognitive power" | 149 px | amber motes on the "c" and against the "p" (`i3-particles-90.7s.jpg`) |
+| P7 | 127.5–128.3 | l-transformer | 28 px | paper scraps on the "t" (`i3-particles-128.0s.jpg`) |
+
+All seven are in builders claimed by the live session (Units 1–3). The fix for each is the builder's: a `repel` rect on the label for the swarm (P1–P5, P7: the swarm `repel` the radio and Unit 3 flocks already use, with the label's box plus its halo), and for P6 the motes' path ending below the label (they rise 30 u from 8 u under the lintel, into "cognitive power").

@@ -225,6 +225,11 @@
    "defaultRole": "primary"
   },
   "lineCoverMax": 0.02,
+  "particles": {
+   "_rule": "I3 (particles): no particle on a readable glyph. maxRadius: the largest effective radius (u) a filled ellipse or dot counts as a particle (a mote at 2.2 u world under a 4.2 push is 9.2 u). contactMax: audit pixels (960 px wide, 1.04 u each) of particle on dilated ink tolerated, one for antialiasing. STANDARDS I3, R2.",
+   "maxRadius": 12,
+   "contactMax": 1
+  },
   "textOverlapMax": 0.0,
   "audio": {
    "_rule": "A1-A6",
