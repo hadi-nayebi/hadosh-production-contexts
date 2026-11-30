@@ -1,0 +1,6117 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index be68d90..7bb7bfe 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -368,64 +368,156 @@ print(f'city {cu.duration} s ({cu.start}-{cu.end})')
+ L14s, L14e = speech('L14')
+ eu = Unit('u2-energy', TL['L14']['at'], TL['L15']['at']); e = eu.t; C4 = {}
+ t_el, t_tok, t_int = word('L14', 'electron'), word('L14', 'token'), word('L14', 'intelligence')
+-PL = [-700, -10, 2400, 500]                     # the overhead lines plate: wires, pole, low buildings at its foot
+-WIRE_Y = lambda x: R3(PL[1] + 0.42 * PL[3] - max(0, x - 560) * 0.08)   # the lowest main wire (measured: 42% down, rising toward the pole)
+-LOADS = [('U2-load-bulb', 170), ('U2-load-motor', 390), ('U2-load-heater', 610), ('U2-load-radio', 830)]
+-LS = 175                                         # each load 175 u (its subject fills ~75% of the image, so >= 120 u on screen: I9 >= 112)
+-DROP = 46                                        # drop cable length above each load's image
+-# where each object starts down its image's centre line (measured from the alpha, threshold 120): the cable runs to it,
+-# so no load floats below a short cable (r3 render: motor, heater and radio hung in the air)
+-LOAD_TOP = {'U2-load-bulb': 0.0, 'U2-load-motor': 0.202, 'U2-load-heater': 0.455, 'U2-load-radio': 0.48}
++# r4 #43 / gate 4n (2) / PLAN 2.7 revision: one held frame at street level, straight on to facade B's lower floors.
++# Four shop bays (U2-shopfront-B, fitted by plan/build/u2_shopfront_fit.py) hold the four loads on their counters; the
++# power line runs in front between the window row and the fascia and lights the bays one by one; the data cable runs
++# along the lintel above the apartment row and lights those windows. Both lines and both labels share the frame from
++# "token" to the end (P14, s-codex-042); no tilt, no cut (skill §5). Placement numbers are the fit's output (PLAN 2.7).
++FIT_FB = [-731.23, -781.43, 2550.0, 1434.38]      # facade B (fit): four window columns fill the frame (I2)
++STRIP = [25.22, 241.7, 947.84, 263.29]            # shopfront strip (fit, 0.948 of the plan's 1000 u); repeated one period each side
++KS = STRIP[2] / 5760                              # u per strip px
++BAYS_X = [145.8, 381.3, 617.5, 855.5]             # bay centres (fit)
++COUNTER_Y = R3(STRIP[1] + 1195 * KS)              # counter top, measured on the plate's centre columns (luminance edge at row 1195)
++BAY_CEIL = R3(STRIP[1] + 480 * KS)                # the bays' ceiling below the fascia (bays start at plate row 416)
++FOOT_B = R3(STRIP[1] + STRIP[3])                  # the plinth bottom: pavement line
++# the power line: the lowest wire of U2-power-lines, cropped where it runs alone (plate x .19-.40, y .53-.59: no pole,
++# lamp or trees), uniform scale so its photographed thickness stays a photographed wire (I1); nearer than the facade (d 0.9: at 0.6 the depth-of-field blur smeared the 4 u wire into the stone, first still)
++PCROP = [0.19, 0.53, 0.21, 0.06]; PL_W = 1150.0; PL_K = PL_W / (PCROP[2] * 5760); PL_H = R3(PCROP[3] * 1200 * PL_K)
++PL_AT = [-75.0, R3(236 - 0.5 * PL_H)]
++def _wire_curve():
++    """the wire's centre line in world units (measured from the crop's alpha, every 40 px)"""
++    al = np.asarray(_Im.open(U / 'assets/img/U2-power-lines.png'))[..., 3]
++    x0, y0 = int(PCROP[0] * 5760), int(PCROP[1] * 1200); w, h = int(PCROP[2] * 5760), int(PCROP[3] * 1200)
++    pts = []
++    for cx in range(0, w, 40):
++        ys = np.flatnonzero(al[y0:y0 + h, x0 + cx] > 128)
++        if len(ys): pts.append((R3(PL_AT[0] + cx * PL_K), R3(PL_AT[1] + ys.mean() * PL_K)))
++    return pts
++import numpy as np
++WIRE = _wire_curve()
++WIRE_AT = lambda x: R3(float(np.interp(x, [p[0] for p in WIRE], [p[1] for p in WIRE])))
++WIRE_TH = R3(float(np.median([PL_K * 5])))         # the wire's drawn thickness (5 px in the plate)
+ t_pulse0, t_pulse1 = R3(t_el - 0.1), R3(t_el + 1.5)
+-px = lambda x: t_pulse0 + (x + 80) / (1080 + 80) * (t_pulse1 - t_pulse0)    # when the pulse passes x (linear run along the wire)
+-energy = [plate('sky', 'U2-sky-night', [-800, -700, 2600, 1462.5], 0, d=6, unit_dur=eu.duration, depth={'d': 6, 'hazeColor': NIGHT_AIR}),
+-          plate('lines', 'U2-power-lines', PL, 2, unit_dur=eu.duration)]
+-for i, (a, x) in enumerate(LOADS):
+-    y0 = WIRE_Y(x); ta = px(x)
+-    sway = [[0, 0]] + [[R3(k * 0.9), (1.6 if k % 2 else -1.6), 'smooth'] for k in range(1, int(eu.duration / 0.9) + 1)]
+-    grp = {'id': f'load-{i}', 'type': 'group', 'space': 'world', 'z': 5, 'depth': {'d': 0.95}, 'time': [0, eu.duration], 'origin': [x, y0],
+-           'tracks': {'rotation': sway}, '_why': 'hangs from the line on its drop cable and sways (ambient layer)', 'children': [
+-        {'id': f'drop-{i}', 'type': 'path', 'points': [[x, y0], [x, R3(y0 + DROP + LOAD_TOP[a] * LS + 4)]], 'draw': [[0, 1]], 'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}, 'strokeRole': 'secondary'},
+-        {'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'grade': {'exposure': -1.2, 'saturation': 0.6}},   # r4 #56: idle loads darker, not black
+-        {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - LS / 2), R3(y0 + DROP)], 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
+-        {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(y0 + DROP + LS * 0.5)], 'radius': [LS * 0.75, LS * 0.75], 'blend': 'add',
+-         'fill': {'radial': {'stops': [[0, '#FFD9A055' if i != 0 else '#FFE2A088'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]}
+-    energy.append(grp)
+-    energy.append({'id': f'spark-{i}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'depth': {'d': 0.95}, 'time': [e(ta), e(ta + 0.25)], 'blend': 'add',
+-                   'center': [x, y0], 'radius': [9, 9], 'fill': {'radial': {'stops': [[0, '#E8F4FFFF'], [1, '#9CD0FF00']]}},
+-                   'tracks': {'y': [[e(ta), 0], [e(ta + 0.22), R3(DROP + LOAD_TOP[a] * LS), 'in']], 'opacity': [[e(ta), 1], [e(ta + 0.25), 0]]}})
+-# the current: a blue-white pulse runs the line left to right with a short glowing tail
+-pulse_x = [[e(t_pulse0), -80], [e(t_pulse1), 1080, 'linear']]
+-pulse_y = [[e(t_pulse0), WIRE_Y(-80)]] + [[e(px(x)), WIRE_Y(x), 'linear'] for x in (560, 1080)]
+-for k, (r, a) in enumerate([(7, 'FF'), (5, 'AA'), (3.5, '66')]):   # r4 #45: a small fast spark on the wire (16 u read as a UFO)
+-    energy.append({'id': f'pulse-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'time': [e(t_pulse0), e(t_pulse1 + 0.1)], 'blend': 'add',
+-                   'center': [0, 0], 'radius': [r * 2.6, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{a}'], [0.4, f'#7FC4FF{a}'], [1, '#7FC4FF00']]}},
+-                   'tracks': {'x': [[t, v - 14 * k] for t, v, *z in pulse_x], 'y': pulse_y}, 'strokeRole': 'primary'})
+-energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 40], e(t_el - 0.1), e(t_tok - 0.55), C4))   # T5: gone before the tilt carries it out of frame (gate 4l)
+-# the token stream: tilt down past the low roofs to the data cable running along a cornice; tokens flow along it and the
+-# building's windows light, each doing language work (the 2.1 building, seen again)
+-DC = [-500, 600, 2000, 277.8]; FA2 = [80, 760, 840, 472.5]
+-CABLE_Y = R3(DC[1] + 0.33 * DC[3])
+-energy += [plate('cable', 'U2-data-cable', DC, 7, unit_dur=eu.duration),
+-           plate('facade-A2', 'U2-facade-A', FA2, 4, unit_dur=eu.duration),
+-           {'id': 'windows-A2', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 4.5, 'depth': {'d': 1}, 'at': FA2[:2], 'size': FA2[2:], 'rects': grid_rects(FA2, 'U2-facade-A.windows.json'),
+-            'litAsset': 'U2-facade-A-lit', 'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 760], 'ramp': 0.3}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]},
+-            'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 0.7, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
+-            'strokeRole': 'secondary', '_rule': 'L3 (gate 4l: 1.6 u drew 1.62 u)'}]
++px = lambda x: t_pulse0 + (x + 80) / (1080 + 80) * (t_pulse1 - t_pulse0)    # when the pulse passes x (linear run along the wire: constant mechanical motion)
++# loads: (asset, size u, stands or hangs). Each subject's longer side >= 112 u (I9; alpha boxes measured: bulb 0.65 x 1.0,
++# motor 0.98 x 0.65, heater 1.0 x 0.86, radio 0.98 x 0.88 of the image)
++LOADS = [('U2-load-bulb', 118, 'hang'), ('U2-load-motor', 150, 'stand'), ('U2-load-heater', 138, 'stand'), ('U2-load-radio', 128, 'stand')]
++ABOT = {'U2-load-bulb': 0.925, 'U2-load-motor': 0.79, 'U2-load-heater': 0.903, 'U2-load-radio': 0.877}   # alpha bottom at alpha > 128 (measured); the motor's feet end at 0.79 (rows 0.79-0.82 are its opaque floor shadow; 0.725 sank it into the counter)
++ATOP = {'U2-load-bulb': 0.0}
++def _whole_windows():
++    """facade B's window panes, whole, from the lit twin's difference (rows, then columns per row; the method of
++    plan/build/u2_shopfront_fit.py). find_windows' segments split panes at the mullions and missed panes whose curtains
++    match in both twins, which left dark strips in lit windows at this framing (second still, 76.8 s)."""
++    fa = np.asarray(_Im.open(U / 'assets/img/U2-facade-B.png').convert('RGB')).astype(np.int16)
++    fl = np.asarray(_Im.open(U / 'assets/img/U2-facade-B-lit.png').convert('RGB')).astype(np.int16)
++    lit = np.abs(fa - fl).max(2) > 30; H, W = lit.shape
++    def runs(v, th, minlen):
++        on = np.r_[0, (v > th).astype(int), 0]; e_ = np.flatnonzero(np.diff(on))
++        return [(a_, b_) for a_, b_ in zip(e_[::2], e_[1::2]) if b_ - a_ >= minlen]
++    out = []
++    for r0, r1 in runs(lit.mean(1), 0.05, 60):
++        for c0, c1 in runs(lit[r0:r1].mean(0), 0.15, 80):
++            out.append([round(c0 / W, 5), round(r0 / H, 5), round((c1 - c0) / W, 5), round((r1 - r0) / H, 5)])
++    # each window's reveal runs from pier centre to pier centre (the midpoints between neighbouring panes): a pane whose
++    # curtain is alike in both twins is only partly in the difference, and its unrevealed part stayed dark (third still).
++    # The twins match on the stone (difference <= 30), so revealing the piers changes nothing there but the light spill.
++    rows = {}
++    for r in out: rows.setdefault(r[1], []).append(r)
++    res = []
++    for y, R in rows.items():
++        R.sort(key=lambda r: r[0]); c = [r[0] + r[2] / 2 for r in R]
++        for i, r in enumerate(R):
++            x0 = (c[i - 1] + c[i]) / 2 if i else r[0] - 0.012
++            x1 = (c[i] + c[i + 1]) / 2 if i + 1 < len(R) else r[0] + r[2] + 0.012
++            res.append([round(x0, 5), y, round(x1 - x0, 5), r[3]])
++    return res
++_bw = U / 'assets/U2-facade-B.whole-windows.json'; _bw.write_text(json.dumps(_whole_windows()))
++B_PANES = grid_rects(FIT_FB, 'U2-facade-B.whole-windows.json', g=0.04)
++# the language work is drawn inside the glass only: the reveal rects run pier to pier, so the marks use them inset by the
++# piers' half width (0.012 of the plate a side, 31 u; on the full rects the lines ran onto the stone, fifth still)
++B_GLASS = [[R3(x + 0.012 * FIT_FB[2]), y, R3(w - 0.024 * FIT_FB[2]), h] for x, y, w, h in B_PANES]
++energy = [plate('facade-B', 'U2-facade-B', FIT_FB, 1, unit_dur=eu.duration),
++          {'id': 'windows-B', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 1.5, 'depth': {'d': 1}, 'at': FIT_FB[:2], 'size': FIT_FB[2:],
++           'rects': B_PANES, 'litAsset': 'U2-facade-B-lit',
++           'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 90], 'ramp': 0.3}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]},
++           'level': [0.85, 1.0], '_why': 'the token work: the apartment row lights in a wave from the cable and every window does language work (PLAN 2.7: four thinking windows above the four loads; at share 0.7 the four framed windows drew none, fourth still)'},
++          {'id': 'windows-B-work', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 1.6, 'depth': {'d': 1}, 'at': FIT_FB[:2], 'size': FIT_FB[2:],
++           'rects': B_GLASS, 'litAsset': 'U2-facade-B-lit', 'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 90], 'ramp': 0.3},
++           'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 1.0, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
++           'strokeRole': 'secondary', '_rule': 'L3', '_why': 'the language work in every window, inside the glass (PLAN 2.7: four thinking windows above the four loads; at share 0.7 the four framed windows drew none)'},
++          {'id': 'pavement', 'type': 'image', 'asset': 'U2-street-ground', 'space': 'world', 'z': 2, 'depth': {'d': 1}, 'time': [0, eu.duration],
++           'crop': [0, 0.735, 1, 0.265], 'at': [R3(500 - 2550 * 2800 / 840 / 2), R3(FOOT_B - 2)], 'size': [R3(2550 * 2800 / 840), R3(2550 * 2800 / 840 * 0.265 * 437.5 / 2800)],
++           '_why': 'kerb and wet stone under the plinth (its cars and lamp posts are cropped away: they stood over the facade, PLAN 2.7 fit)'}]
++for r in (-1, 0, 1):
++    energy.append(plate(f'shop-{r + 1}', 'U2-shopfront-B', [STRIP[0] + r * STRIP[2], STRIP[1], STRIP[2], STRIP[3]], 3, unit_dur=eu.duration))
++BAY_RECTS = [[R3(x - 0.5 * 1180 * KS), R3(STRIP[1] + 416 * KS), R3(1180 * KS), R3(1056 * KS)] for x in BAYS_X]
++energy.append({'id': 'bays-lit', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 3.5, 'depth': {'d': 1}, 'at': STRIP[:2], 'size': STRIP[2:],
++               'rects': BAY_RECTS, 'litAsset': 'U2-shopfront-B-lit', 'ignite': {'time': [e(px(BAYS_X[0]) + 0.2), e(px(BAYS_X[-1]) + 0.2)], 'order': 'index', 'ramp': 0.25},
++               'flicker': {'amount': 0.03, 'hz': [0.2, 0.6]}, 'level': [0.95, 1.0], '_why': 'each bay switches on as the pulse passes its drop (E5 litAsset; the twins share alpha)'})
++for i, ((a, LS, how), x) in enumerate(zip(LOADS, BAYS_X)):
++    ta = px(x) + 0.2
++    if how == 'hang':
++        top = BAY_CEIL; at = [R3(x - LS / 2), top]
++    else:
++        at = [R3(x - LS / 2), R3(COUNTER_Y + 2 - ABOT[a] * LS)]   # alpha bottom on the counter top (2 u into it: contact)
++    kids = []
++    if how == 'stand':
++        kids.append({'id': f'load-{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(COUNTER_Y + 2)], 'radius': [R3(LS * 0.44), 5], 'blend': 'multiply',
++                     'fill': {'radial': {'stops': [[0, '#000000AA'], [1, '#00000000']]}}, '_why': 'contact shadow on the counter (I8)'})
++    else:
++        kids.append({'id': f'load-{i}-flex', 'type': 'path', 'points': [[x, R3(BAY_CEIL - 4)], [x, R3(BAY_CEIL + 6)]], 'draw': [[0, 1]], 'strokeRole': 'secondary',
++                     'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}})
++    kids += [{'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': at, 'size': [LS, LS], 'grade': {'exposure': -1.2, 'saturation': 0.6}},   # r4 #56: idle = darker, not black
++             {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': at, 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
++             {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(at[1] + LS * 0.5)], 'radius': [LS * 0.7, LS * 0.6], 'blend': 'add',
++              'fill': {'radial': {'stops': [[0, '#FFD9A044' if i != 0 else '#FFE2A077'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]
++    energy.append({'id': f'load-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'depth': {'d': 1}, 'time': [0, eu.duration], 'children': kids})
++    # the service drop: from the line down to the fascia over the bay (the feed goes in behind it), and its spark
++    yw = WIRE_AT(x)
++    energy.append({'id': f'drop-{i}', 'type': 'path', 'space': 'world', 'z': 5.5, 'depth': {'d': 0.9}, 'time': [0, eu.duration], 'points': [[x, yw], [x + 4, R3(STRIP[1] + 200 * KS)]],
++                   'draw': [[0, 1]], 'brush': {'width': 4, 'color': '#120E0B', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}, 'strokeRole': 'secondary', '_rule': 'L2 secondary >= 4 u'})
++    energy.append({'id': f'spark-{i}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'depth': {'d': 0.9}, 'time': [e(px(x)), e(px(x) + 0.25)], 'blend': 'add',
++                   'center': [x, yw], 'radius': [8, 8], 'fill': {'radial': {'stops': [[0, '#E8F4FFFF'], [1, '#9CD0FF00']]}},
++                   'tracks': {'y': [[e(px(x)), 0], [e(px(x) + 0.22), R3(STRIP[1] + 200 * KS - yw), 'in']], 'opacity': [[e(px(x)), 1], [e(px(x) + 0.25), 0]]}})
++energy.append(plate('line', 'U2-power-lines', PL_AT + [PL_W, PL_H], 5, d=0.9, unit_dur=eu.duration, crop=PCROP,
++                    _why='one photographed wire in front of the facade (foreground parallax, I8); its centre line is measured for the pulse'))
++# the photographed wire is 5 px of dark cable on dark stone: at this framing it all but vanished (first still, 70.9 s;
++# r4 #46 'barely visible'). It is traced along its own measured centre line: a 4 u dark core (L2 secondary >= 4 u) and a
++# 2 u warm underside lit by the shop bays below (light falloff, I8)
++WPTS = [[x, y] for x, y in WIRE]
++energy += [{'id': 'line-core', 'type': 'path', 'space': 'world', 'z': 5.1, 'depth': {'d': 0.9}, 'time': [0, eu.duration], 'points': WPTS, 'draw': [[0, 1]], 'strokeRole': 'secondary',
++            'brush': {'width': 4, 'color': '#120E0B', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 3}, '_rule': 'L2, r4 #46'},
++           {'id': 'line-rim', 'type': 'path', 'space': 'world', 'z': 5.2, 'depth': {'d': 0.9}, 'time': [0, eu.duration], 'points': [[x, R3(y + 1.4)] for x, y in WIRE], 'draw': [[0, 1]],
++            'strokeRole': 'secondary', 'brush': {'width': 2, 'color': '#9A7550', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 4}, '_rule': 'L1 (>= 2 u), I8 light from below'}]
++# the current: a blue-white pulse runs the wire left to right with a short glowing tail (r4 #45: small and fast)
++WX = [-80] + [p[0] for p in WIRE if -80 < p[0] < 1080] + [1080]
++pulse_x = [[e(t_pulse0), -80]] + [[e(px(x)), x, 'linear'] for x in WX[1:]]
++pulse_y = [[e(t_pulse0), WIRE_AT(-80)]] + [[e(px(x)), WIRE_AT(x), 'linear'] for x in WX[1:]]
++for k, (r, al) in enumerate([(5, 'FF'), (3.5, 'AA'), (2.5, '66')]):   # r4 #45: on the 4 u wire a 7 u core read as a blob (first still); 5 u
++    energy.append({'id': f'pulse-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'depth': {'d': 0.9}, 'time': [e(t_pulse0), e(t_pulse1 + 0.1)], 'blend': 'add',
++                   'center': [0, 0], 'radius': [r * 2.6, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{al}'], [0.4, f'#7FC4FF{al}'], [1, '#7FC4FF00']]}},
++                   'tracks': {'x': [[t, v - 14 * k] + z for t, v, *z in pulse_x], 'y': pulse_y}, 'strokeRole': 'primary'})
++# the data cable along the lintel above the apartment row (U2-data-cable, three copies abutting: 400 u each, bundle ~36 u)
++DCW = 400.0; DCH = R3(DCW * 800 / 5760); CABLE_Y = 92.0
++for k in range(3):
++    energy.append(plate(f'cable-{k}', 'U2-data-cable', [R3(-100 + k * DCW - 2 * k), R3(CABLE_Y - 0.55 * DCH), DCW + 2, DCH], 6, d=0.9, unit_dur=eu.duration))
+ for k in range(28):
+-    t0 = t_tok + 0.15 + k * 0.07; x0 = -60 if k % 2 else 1060
+-    energy.append({'id': f'token-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 8, 'time': [e(t0), e(t0 + 1.4)], 'blend': 'add', 'center': [0, 0],
++    t0 = t_tok + 0.15 + k * 0.07; x0 = -60 if k % 2 else 1060; wx = [155.1, 369.1, 613.9, 861.9][k % 4] + (k % 3 - 1) * 30
++    energy.append({'id': f'token-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 7, 'depth': {'d': 0.9}, 'time': [e(t0), e(t0 + 1.4)], 'blend': 'add', 'center': [0, 0],
+                    'radius': [5, 5], 'fill': {'radial': {'stops': [[0, '#FFE3A8FF'], [0.45, '#FFB547CC'], [1, '#FFB54700']]}},
+-                   'tracks': {'x': [[e(t0), x0], [e(t0 + 1.2), 500 + (k - 14) * 22, 'out']], 'y': [[e(t0), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 1.2), CABLE_Y + 150 + (k % 4) * 40, 'in']],
++                   'tracks': {'x': [[e(t0), x0], [e(t0 + 1.0), wx, 'out']], 'y': [[e(t0), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 0.8), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 1.2), 150 + (k % 3) * 15, 'in']],
+                                  'opacity': [[e(t0), 0], [e(t0 + 0.1), 1], [e(t0 + 1.2), 1], [e(t0 + 1.4), 0]]}})
+-energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 600], e(t_tok + 0.25), eu.duration, C4))   # T5 inside title-safe, above the overhead wire (I3; at 640 the plate's wire ran through it); skill §5 shown after the tilt lands (gate 4l: y 588 drew at the frame top, doubled by blur)
+-CAM_E = (500, 220, 1.0); CAM_T = (500, 820, 1.0)   # lands 20 u higher than r3's 840 so the label clears the wire inside title-safe (gate 4l)
+-cam_e = {'x': [[0, 500]], 'y': [[0, CAM_E[1]], [e(t_tok - 0.55), CAM_E[1]], [e(t_tok + 0.25), CAM_T[1], 'signature']],
+-         'zoom': [[0, 1.0], [e(t_tok - 0.55), 1.06, 'signature'], [e(t_tok + 0.25), 1.0, 'signature'], [eu.duration, 1.04, 'signature']],
+-         '_why': 'hold on the line while the current runs (1.00 -> 1.06, the labels never crop, P14); a tilt down to the token cable at "token"'}
++# both labels, T1 36 u (I11: the energy line printed inside the fascia; the token line above the cable), on together from "token" on
++energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 289.1], e(t_el - 0.1), eu.duration, C4))
++energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 50], e(t_tok + 0.25), eu.duration, C4))
++# the push holds the top label's line still on screen (world y 50 stays at frame y 50): a push about the frame centre
++# carried "token stream → intelligence" to 19 u, outside title-safe (T5, first audit at 74.1-77.3 s)
++ZE = 1.06; CY1 = R3(50 + (281.25 - 50) / ZE)
++cam_e = {'x': [[0, 500]], 'y': [[0, 281.25], [eu.duration, CY1, 'signature']], 'zoom': [[0, 1.0], [eu.duration, ZE, 'signature']],
++         '_why': 'one held frame, a 1.00 -> 1.06 push toward the token row (labels never crop, P14; skill §5 hold while read); no tilt, no cut (gate 4n (2))'}
+ write(U / 'assets/copy-energy.json', C4)
+ write(U / 'energy.json', unit_json(eu, 'Unit 2d · the electron stream and the token stream (PLAN 2.7)', 'copy-energy.json',
+-      ['U2-sky-night', 'U2-power-lines', 'U2-load-bulb', 'U2-load-motor', 'U2-load-heater', 'U2-load-radio', 'U2-data-cable', 'U2-facade-A', 'U2-facade-A-lit'],
++      ['U2-facade-B', 'U2-facade-B-lit', 'U2-shopfront-B', 'U2-shopfront-B-lit', 'U2-street-ground', 'U2-power-lines', 'U2-load-bulb', 'U2-load-motor', 'U2-load-heater', 'U2-load-radio', 'U2-data-cable'],
+       cam_e, VOICE(eu, 'L14') + [music_clip(eu, -15)], energy, {'L14': e(L14s), 'electron': e(t_el), 'token': e(t_tok)}))
+ print(f'energy {eu.duration} s ({eu.start}-{eu.end})')
+ 
+diff --git a/cut/units/02-work/assets/U2-facade-B.whole-windows.json b/cut/units/02-work/assets/U2-facade-B.whole-windows.json
+new file mode 100644
+index 0000000..3466d1f
+--- /dev/null
++++ b/cut/units/02-work/assets/U2-facade-B.whole-windows.json
+@@ -0,0 +1 @@
++[[0.10935, 0.1179, 0.08492, 0.07562], [0.19427, 0.1179, 0.09957, 0.07562], [0.29384, 0.1179, 0.0921, 0.07562], [0.38594, 0.1179, 0.09384, 0.07562], [0.47978, 0.1179, 0.09657, 0.07562], [0.57635, 0.1179, 0.09536, 0.07562], [0.6717, 0.1179, 0.09427, 0.07562], [0.76597, 0.1179, 0.08082, 0.07562], [0.84679, 0.1179, 0.06018, 0.07562], [0.11074, 0.23858, 0.08375, 0.07932], [0.19449, 0.23858, 0.10278, 0.07932], [0.29726, 0.23858, 0.09224, 0.07932], [0.3895, 0.23858, 0.08698, 0.07932], [0.47648, 0.23858, 0.09644, 0.07932], [0.57292, 0.23858, 0.09866, 0.07932], [0.67157, 0.23858, 0.0944, 0.07932], [0.76598, 0.23858, 0.08095, 0.07932], [0.84692, 0.23858, 0.06005, 0.07932], [0.11074, 0.36358, 0.04451, 0.07438], [0.15525, 0.36358, 0.05256, 0.07438], [0.20782, 0.36358, 0.08941, 0.07438], [0.29722, 0.36358, 0.09232, 0.07438], [0.38954, 0.36358, 0.09019, 0.07438], [0.47973, 0.36358, 0.09657, 0.07438], [0.57631, 0.36358, 0.09774, 0.07438], [0.67405, 0.36358, 0.09427, 0.07438], [0.76832, 0.36358, 0.0786, 0.07438], [0.84692, 0.36358, 0.06005, 0.07438], [0.11074, 0.48889, 0.08357, 0.07531], [0.19431, 0.48889, 0.10295, 0.07531], [0.29726, 0.48889, 0.09249, 0.07531], [0.38976, 0.48889, 0.08694, 0.07531], [0.47669, 0.48889, 0.09301, 0.07531], [0.5697, 0.48889, 0.10117, 0.07531], [0.67088, 0.48889, 0.09765, 0.07531], [0.76853, 0.48889, 0.07856, 0.07531], [0.84709, 0.48889, 0.05987, 0.07531], [0.11057, 0.61451, 0.084, 0.07623], [0.19458, 0.61451, 0.10282, 0.07623], [0.29739, 0.61451, 0.09215, 0.07623], [0.38954, 0.61451, 0.08998, 0.07623], [0.47952, 0.61451, 0.09661, 0.07623], [0.57613, 0.61451, 0.09544, 0.07623], [0.67157, 0.61451, 0.09419, 0.07623], [0.76576, 0.61451, 0.08112, 0.07623], [0.84688, 0.61451, 0.06009, 0.07623], [0.11092, 0.73827, 0.08101, 0.07901], [0.19192, 0.73827, 0.10278, 0.07901], [0.2947, 0.73827, 0.09484, 0.07901], [0.38954, 0.73827, 0.09028, 0.07901], [0.47982, 0.73827, 0.09657, 0.07901], [0.57639, 0.73827, 0.09518, 0.07901], [0.67157, 0.73827, 0.09753, 0.07901], [0.7691, 0.73827, 0.08112, 0.07901], [0.85022, 0.73827, 0.05675, 0.07901]]
+\ No newline at end of file
+diff --git a/cut/units/02-work/energy.json b/cut/units/02-work/energy.json
+index da03237..45ad259 100644
+--- a/cut/units/02-work/energy.json
++++ b/cut/units/02-work/energy.json
+@@ -4,8 +4,24 @@
+  "duration": 7.84,
+  "copy": "assets/copy-energy.json",
+  "assets": {
+-  "U2-sky-night": {
+-   "src": "assets/img/U2-sky-night.jpg",
++  "U2-facade-B": {
++   "src": "assets/img/U2-facade-B.png",
++   "kind": "image"
++  },
++  "U2-facade-B-lit": {
++   "src": "assets/img/U2-facade-B-lit.png",
++   "kind": "image"
++  },
++  "U2-shopfront-B": {
++   "src": "assets/img/U2-shopfront-B.png",
++   "kind": "image"
++  },
++  "U2-shopfront-B-lit": {
++   "src": "assets/img/U2-shopfront-B-lit.png",
++   "kind": "image"
++  },
++  "U2-street-ground": {
++   "src": "assets/img/U2-street-ground.png",
+    "kind": "image"
+   },
+   "U2-power-lines": {
+@@ -32,14 +48,6 @@
+    "src": "assets/img/U2-data-cable.png",
+    "kind": "image"
+   },
+-  "U2-facade-A": {
+-   "src": "assets/img/U2-facade-A.png",
+-   "kind": "image"
+-  },
+-  "U2-facade-A-lit": {
+-   "src": "assets/img/U2-facade-A-lit.png",
+-   "kind": "image"
+-  },
+   "copy": {
+    "src": "assets/copy-energy.json",
+    "kind": "copy"
+@@ -61,15 +69,11 @@
+   "y": [
+    [
+     0,
+-    220
++    281.25
+    ],
+    [
+-    3.65,
+-    220
+-   ],
+-   [
+-    4.45,
+-    820,
++    7.84,
++    268.16,
+     "signature"
+    ]
+   ],
+@@ -78,23 +82,13 @@
+     0,
+     1.0
+    ],
+-   [
+-    3.65,
+-    1.06,
+-    "signature"
+-   ],
+-   [
+-    4.45,
+-    1.0,
+-    "signature"
+-   ],
+    [
+     7.84,
+-    1.04,
++    1.06,
+     "signature"
+    ]
+   ],
+-  "_why": "hold on the line while the current runs (1.00 -> 1.06, the labels never crop, P14); a tilt down to the token cable at \"token\""
++  "_why": "one held frame, a 1.00 -> 1.06 push toward the token row (labels never crop, P14; skill §5 hold while read); no tilt, no cut (gate 4n (2))"
+  },
+  "audio": [
+   {
+@@ -136,22 +130,21 @@
+    ],
+    "nodes": [
+     {
+-     "id": "sky",
++     "id": "facade-B",
+      "type": "image",
+-     "asset": "U2-sky-night",
++     "asset": "U2-facade-B",
+      "space": "world",
+      "at": [
+-      -800,
+-      -700
++      -731.23,
++      -781.43
+      ],
+      "size": [
+-      2600,
+-      1462.5
++      2550.0,
++      1434.38
+      ],
+-     "z": 0,
++     "z": 1,
+      "depth": {
+-      "d": 6,
+-      "hazeColor": "#16233A"
++      "d": 1
+      },
+      "time": [
+       0,
+@@ -159,159 +152,1237 @@
+      ]
+     },
+     {
+-     "id": "lines",
+-     "type": "image",
+-     "asset": "U2-power-lines",
++     "id": "windows-B",
++     "type": "lights",
+      "space": "world",
++     "time": [
++      0,
++      7.84
++     ],
++     "z": 1.5,
++     "depth": {
++      "d": 1
++     },
+      "at": [
+-      -700,
+-      -10
++      -731.23,
++      -781.43
+      ],
+      "size": [
+-      2400,
+-      500
++      2550.0,
++      1434.38
+      ],
+-     "z": 2,
+-     "depth": {
+-      "d": 1
++     "rects": [
++      [
++       -461.049,
++       -616.655,
++       233.87,
++       117.145
++      ],
++      [
++       -245.998,
++       -616.655,
++       274.216,
++       117.145
++      ],
++      [
++       8.668,
++       -616.655,
++       253.643,
++       117.145
++      ],
++      [
++       243.345,
++       -616.655,
++       258.435,
++       117.145
++      ],
++      [
++       482.359,
++       -616.655,
++       265.954,
++       117.145
++      ],
++      [
++       728.736,
++       -616.655,
++       262.621,
++       117.145
++      ],
++      [
++       971.989,
++       -616.655,
++       259.62,
++       117.145
++      ],
++      [
++       1213.75,
++       -616.655,
++       222.578,
++       117.145
++      ],
++      [
++       1421.946,
++       -616.655,
++       165.736,
++       117.145
++      ],
++      [
++       -457.386,
++       -443.767,
++       230.648,
++       122.877
++      ],
++      [
++       -245.764,
++       -443.767,
++       283.056,
++       122.877
++      ],
++      [
++       17.375,
++       -443.767,
++       254.029,
++       122.877
++      ],
++      [
++       253.123,
++       -443.767,
++       239.543,
++       122.877
++      ],
++      [
++       473.957,
++       -443.767,
++       265.596,
++       122.877
++      ],
++      [
++       719.653,
++       -443.767,
++       271.71,
++       122.877
++      ],
++      [
++       971.645,
++       -443.767,
++       259.978,
++       122.877
++      ],
++      [
++       1213.762,
++       -443.767,
++       222.936,
++       122.877
++      ],
++      [
++       1422.291,
++       -443.767,
++       165.378,
++       122.877
++      ],
++      [
++       -453.383,
++       -264.186,
++       122.581,
++       115.224
++      ],
++      [
++       -340.704,
++       -264.186,
++       144.75,
++       115.224
++      ],
++      [
++       -210.409,
++       -264.186,
++       246.235,
++       115.224
++      ],
++      [
++       17.264,
++       -264.186,
++       254.249,
++       115.224
++      ],
++      [
++       252.898,
++       -264.186,
++       248.383,
++       115.224
++      ],
++      [
++       482.231,
++       -264.186,
++       265.954,
++       115.224
++      ],
++      [
++       728.391,
++       -264.186,
++       269.176,
++       115.224
++      ],
++      [
++       977.982,
++       -264.186,
++       259.62,
++       115.224
++      ],
++      [
++       1219.969,
++       -264.186,
++       216.464,
++       115.224
++      ],
++      [
++       1422.291,
++       -264.186,
++       165.378,
++       115.224
++      ],
++      [
++       -457.367,
++       -84.497,
++       230.152,
++       116.665
++      ],
++      [
++       -246.24,
++       -84.497,
++       283.524,
++       116.665
++      ],
++      [
++       17.349,
++       -84.497,
++       254.717,
++       116.665
++      ],
++      [
++       253.79,
++       -84.497,
++       239.433,
++       116.665
++      ],
++      [
++       474.842,
++       -84.497,
++       256.15,
++       116.665
++      ],
++      [
++       711.186,
++       -84.497,
++       278.622,
++       116.665
++      ],
++      [
++       969.554,
++       -84.497,
++       268.928,
++       116.665
++      ],
++      [
++       1220.508,
++       -84.497,
++       216.354,
++       116.665
++      ],
++      [
++       1422.743,
++       -84.497,
++       164.882,
++       116.665
++      ],
++      [
++       -457.845,
++       95.637,
++       231.336,
++       118.09
++      ],
++      [
++       -245.539,
++       95.637,
++       283.166,
++       118.09
++      ],
++      [
++       17.715,
++       95.637,
++       253.781,
++       118.09
++      ],
++      [
++       252.919,
++       95.637,
++       247.805,
++       118.09
++      ],
++      [
++       481.692,
++       95.637,
++       266.064,
++       118.09
++      ],
++      [
++       728.167,
++       95.637,
++       262.842,
++       118.09
++      ],
++      [
++       971.666,
++       95.637,
++       259.399,
++       118.09
++      ],
++      [
++       1213.184,
++       95.637,
++       223.404,
++       118.09
++      ],
++      [
++       1422.185,
++       95.637,
++       165.488,
++       118.09
++      ],
++      [
++       -456.647,
++       272.997,
++       223.102,
++       122.397
++      ],
++      [
++       -252.318,
++       272.997,
++       283.056,
++       122.397
++      ],
++      [
++       10.581,
++       272.997,
++       261.189,
++       122.397
++      ],
++      [
++       252.888,
++       272.997,
++       248.631,
++       122.397
++      ],
++      [
++       482.461,
++       272.997,
++       265.954,
++       122.397
++      ],
++      [
++       728.856,
++       272.997,
++       262.126,
++       122.397
++      ],
++      [
++       971.325,
++       272.997,
++       268.598,
++       122.397
++      ],
++      [
++       1221.701,
++       272.997,
++       223.404,
++       122.397
++      ],
++      [
++       1431.043,
++       272.997,
++       156.29,
++       122.397
++      ]
++     ],
++     "litAsset": "U2-facade-B-lit",
++     "ignite": {
++      "time": [
++       4.7,
++       7.09
++      ],
++      "order": "wave",
++      "from": [
++       500,
++       90
++      ],
++      "ramp": 0.3
+      },
+-     "time": [
+-      0,
+-      7.84
+-     ]
++     "flicker": {
++      "amount": 0.05,
++      "hz": [
++       0.15,
++       0.5
++      ]
++     },
++     "level": [
++      0.85,
++      1.0
++     ],
++     "_why": "the token work: the apartment row lights in a wave from the cable and every window does language work (PLAN 2.7: four thinking windows above the four loads; at share 0.7 the four framed windows drew none, fourth still)"
+     },
+     {
+-     "id": "load-0",
+-     "type": "group",
++     "id": "windows-B-work",
++     "type": "lights",
+      "space": "world",
+-     "z": 5,
+-     "depth": {
+-      "d": 0.95
+-     },
+      "time": [
+       0,
+       7.84
+      ],
+-     "origin": [
+-      170,
+-      200.0
+-     ],
+-     "tracks": {
+-      "rotation": [
+-       [
+-        0,
+-        0
+-       ],
+-       [
+-        0.9,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        1.8,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        2.7,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        3.6,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        4.5,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        5.4,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        6.3,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        7.2,
+-        -1.6,
+-        "smooth"
+-       ]
+-      ]
++     "z": 1.6,
++     "depth": {
++      "d": 1
+      },
+-     "_why": "hangs from the line on its drop cable and sways (ambient layer)",
+-     "children": [
+-      {
+-       "id": "drop-0",
+-       "type": "path",
+-       "points": [
+-        [
+-         170,
+-         200.0
+-        ],
+-        [
+-         170,
+-         250.0
+-        ]
+-       ],
+-       "draw": [
+-        [
+-         0,
+-         1
+-        ]
+-       ],
+-       "brush": {
+-        "width": 3,
+-        "color": "#141414",
+-        "roughness": 0,
+-        "grain": 0,
+-        "substrokes": 1,
+-        "seed": 1
+-       },
+-       "strokeRole": "secondary"
+-      },
+-      {
+-       "id": "load-0-dim",
+-       "type": "image",
+-       "asset": "U2-load-bulb",
+-       "at": [
+-        82.5,
+-        246.0
+-       ],
+-       "size": [
+-        175,
+-        175
+-       ],
+-       "grade": {
+-        "exposure": -1.2,
+-        "saturation": 0.6
+-       }
+-      },
+-      {
+-       "id": "load-0-lit",
+-       "type": "image",
+-       "asset": "U2-load-bulb",
+-       "at": [
+-        82.5,
+-        246.0
+-       ],
+-       "size": [
+-        175,
+-        175
+-       ],
+-       "tracks": {
+-        "opacity": [
+-         [
+-          0.665,
+-          0
+-         ],
++     "at": [
++      -731.23,
++      -781.43
++     ],
++     "size": [
++      2550.0,
++      1434.38
++     ],
++     "rects": [
++      [
++       -430.449,
++       -616.655,
++       172.67,
++       117.145
++      ],
++      [
++       -215.398,
++       -616.655,
++       213.016,
++       117.145
++      ],
++      [
++       39.268,
++       -616.655,
++       192.443,
++       117.145
++      ],
++      [
++       273.945,
++       -616.655,
++       197.235,
++       117.145
++      ],
++      [
++       512.959,
++       -616.655,
++       204.754,
++       117.145
++      ],
++      [
++       759.336,
++       -616.655,
++       201.421,
++       117.145
++      ],
++      [
++       1002.589,
++       -616.655,
++       198.42,
++       117.145
++      ],
++      [
++       1244.35,
++       -616.655,
++       161.378,
++       117.145
++      ],
++      [
++       1452.546,
++       -616.655,
++       104.536,
++       117.145
++      ],
++      [
++       -426.786,
++       -443.767,
++       169.448,
++       122.877
++      ],
++      [
++       -215.164,
++       -443.767,
++       221.856,
++       122.877
++      ],
++      [
++       47.975,
++       -443.767,
++       192.829,
++       122.877
++      ],
++      [
++       283.723,
++       -443.767,
++       178.343,
++       122.877
++      ],
++      [
++       504.557,
++       -443.767,
++       204.396,
++       122.877
++      ],
++      [
++       750.253,
++       -443.767,
++       210.51,
++       122.877
++      ],
++      [
++       1002.245,
++       -443.767,
++       198.778,
++       122.877
++      ],
++      [
++       1244.362,
++       -443.767,
++       161.736,
++       122.877
++      ],
++      [
++       1452.891,
++       -443.767,
++       104.178,
++       122.877
++      ],
++      [
++       -422.783,
++       -264.186,
++       61.381,
++       115.224
++      ],
++      [
++       -310.104,
++       -264.186,
++       83.55,
++       115.224
++      ],
++      [
++       -179.809,
++       -264.186,
++       185.035,
++       115.224
++      ],
++      [
++       47.864,
++       -264.186,
++       193.049,
++       115.224
++      ],
++      [
++       283.498,
++       -264.186,
++       187.183,
++       115.224
++      ],
++      [
++       512.831,
++       -264.186,
++       204.754,
++       115.224
++      ],
++      [
++       758.991,
++       -264.186,
++       207.976,
++       115.224
++      ],
++      [
++       1008.582,
++       -264.186,
++       198.42,
++       115.224
++      ],
++      [
++       1250.569,
++       -264.186,
++       155.264,
++       115.224
++      ],
++      [
++       1452.891,
++       -264.186,
++       104.178,
++       115.224
++      ],
++      [
++       -426.767,
++       -84.497,
++       168.952,
++       116.665
++      ],
++      [
++       -215.64,
++       -84.497,
++       222.324,
++       116.665
++      ],
++      [
++       47.949,
++       -84.497,
++       193.517,
++       116.665
++      ],
++      [
++       284.39,
++       -84.497,
++       178.233,
++       116.665
++      ],
++      [
++       505.442,
++       -84.497,
++       194.95,
++       116.665
++      ],
++      [
++       741.786,
++       -84.497,
++       217.422,
++       116.665
++      ],
++      [
++       1000.154,
++       -84.497,
++       207.728,
++       116.665
++      ],
++      [
++       1251.108,
++       -84.497,
++       155.154,
++       116.665
++      ],
++      [
++       1453.343,
++       -84.497,
++       103.682,
++       116.665
++      ],
++      [
++       -427.245,
++       95.637,
++       170.136,
++       118.09
++      ],
++      [
++       -214.939,
++       95.637,
++       221.966,
++       118.09
++      ],
++      [
++       48.315,
++       95.637,
++       192.581,
++       118.09
++      ],
++      [
++       283.519,
++       95.637,
++       186.605,
++       118.09
++      ],
++      [
++       512.292,
++       95.637,
++       204.864,
++       118.09
++      ],
++      [
++       758.767,
++       95.637,
++       201.642,
++       118.09
++      ],
++      [
++       1002.266,
++       95.637,
++       198.199,
++       118.09
++      ],
++      [
++       1243.784,
++       95.637,
++       162.204,
++       118.09
++      ],
++      [
++       1452.785,
++       95.637,
++       104.288,
++       118.09
++      ],
++      [
++       -426.047,
++       272.997,
++       161.902,
++       122.397
++      ],
++      [
++       -221.718,
++       272.997,
++       221.856,
++       122.397
++      ],
++      [
++       41.181,
++       272.997,
++       199.989,
++       122.397
++      ],
++      [
++       283.488,
++       272.997,
++       187.431,
++       122.397
++      ],
++      [
++       513.061,
++       272.997,
++       204.754,
++       122.397
++      ],
++      [
++       759.456,
++       272.997,
++       200.926,
++       122.397
++      ],
++      [
++       1001.925,
++       272.997,
++       207.398,
++       122.397
++      ],
++      [
++       1252.301,
++       272.997,
++       162.204,
++       122.397
++      ],
++      [
++       1461.643,
++       272.997,
++       95.09,
++       122.397
++      ]
++     ],
++     "litAsset": "U2-facade-B-lit",
++     "ignite": {
++      "time": [
++       4.7,
++       7.09
++      ],
++      "order": "wave",
++      "from": [
++       500,
++       90
++      ],
++      "ramp": 0.3
++     },
++     "level": [
++      0.85,
++      1.0
++     ],
++     "content": {
++      "kind": "wave-to-lines",
++      "time": [
++       4.9,
++       7.35
++      ],
++      "dur": 1.2,
++      "share": 1.0,
++      "color": "white",
++      "alpha": 0.85,
++      "width": 2.8
++     },
++     "strokeRole": "secondary",
++     "_rule": "L3",
++     "_why": "the language work in every window, inside the glass (PLAN 2.7: four thinking windows above the four loads; at share 0.7 the four framed windows drew none)"
++    },
++    {
++     "id": "pavement",
++     "type": "image",
++     "asset": "U2-street-ground",
++     "space": "world",
++     "z": 2,
++     "depth": {
++      "d": 1
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "crop": [
++      0,
++      0.735,
++      1,
++      0.265
++     ],
++     "at": [
++      -3750.0,
++      502.99
++     ],
++     "size": [
++      8500.0,
++      351.953
++     ],
++     "_why": "kerb and wet stone under the plinth (its cars and lamp posts are cropped away: they stood over the facade, PLAN 2.7 fit)"
++    },
++    {
++     "id": "shop-0",
++     "type": "image",
++     "asset": "U2-shopfront-B",
++     "space": "world",
++     "at": [
++      -922.62,
++      241.7
++     ],
++     "size": [
++      947.84,
++      263.29
++     ],
++     "z": 3,
++     "depth": {
++      "d": 1
++     },
++     "time": [
++      0,
++      7.84
++     ]
++    },
++    {
++     "id": "shop-1",
++     "type": "image",
++     "asset": "U2-shopfront-B",
++     "space": "world",
++     "at": [
++      25.22,
++      241.7
++     ],
++     "size": [
++      947.84,
++      263.29
++     ],
++     "z": 3,
++     "depth": {
++      "d": 1
++     },
++     "time": [
++      0,
++      7.84
++     ]
++    },
++    {
++     "id": "shop-2",
++     "type": "image",
++     "asset": "U2-shopfront-B",
++     "space": "world",
++     "at": [
++      973.06,
++      241.7
++     ],
++     "size": [
++      947.84,
++      263.29
++     ],
++     "z": 3,
++     "depth": {
++      "d": 1
++     },
++     "time": [
++      0,
++      7.84
++     ]
++    },
++    {
++     "id": "bays-lit",
++     "type": "lights",
++     "space": "world",
++     "time": [
++      0,
++      7.84
++     ],
++     "z": 3.5,
++     "depth": {
++      "d": 1
++     },
++     "at": [
++      25.22,
++      241.7
++     ],
++     "size": [
++      947.84,
++      263.29
++     ],
++     "rects": [
++      [
++       48.712,
++       310.155,
++       194.176,
++       173.771
++      ],
++      [
++       284.212,
++       310.155,
++       194.176,
++       173.771
++      ],
++      [
++       520.412,
++       310.155,
++       194.176,
++       173.771
++      ],
++      [
++       758.412,
++       310.155,
++       194.176,
++       173.771
++      ]
++     ],
++     "litAsset": "U2-shopfront-B-lit",
++     "ignite": {
++      "time": [
++       0.831,
++       1.81
++      ],
++      "order": "index",
++      "ramp": 0.25
++     },
++     "flicker": {
++      "amount": 0.03,
++      "hz": [
++       0.2,
++       0.6
++      ]
++     },
++     "level": [
++      0.95,
++      1.0
++     ],
++     "_why": "each bay switches on as the pulse passes its drop (E5 litAsset; the twins share alpha)"
++    },
++    {
++     "id": "load-0",
++     "type": "group",
++     "space": "world",
++     "z": 4,
++     "depth": {
++      "d": 1
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "children": [
++      {
++       "id": "load-0-flex",
++       "type": "path",
++       "points": [
++        [
++         145.8,
++         316.687
++        ],
++        [
++         145.8,
++         326.687
++        ]
++       ],
++       "draw": [
++        [
++         0,
++         1
++        ]
++       ],
++       "strokeRole": "secondary",
++       "brush": {
++        "width": 3,
++        "color": "#141414",
++        "roughness": 0,
++        "grain": 0,
++        "substrokes": 1,
++        "seed": 1
++       }
++      },
++      {
++       "id": "load-0-dim",
++       "type": "image",
++       "asset": "U2-load-bulb",
++       "at": [
++        86.8,
++        320.687
++       ],
++       "size": [
++        118,
++        118
++       ],
++       "grade": {
++        "exposure": -1.2,
++        "saturation": 0.6
++       }
++      },
++      {
++       "id": "load-0-lit",
++       "type": "image",
++       "asset": "U2-load-bulb",
++       "at": [
++        86.8,
++        320.687
++       ],
++       "size": [
++        118,
++        118
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          0.831,
++          0
++         ],
++         [
++          1.081,
++          1,
++          "enter"
++         ]
++        ]
++       }
++      },
++      {
++       "id": "load-0-glow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        145.8,
++        379.687
++       ],
++       "radius": [
++        82.6,
++        70.8
++       ],
++       "blend": "add",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#FFE2A077"
++          ],
++          [
++           1,
++           "#FFD9A000"
++          ]
++         ]
++        }
++       },
++       "tracks": {
++        "opacity": [
++         [
++          0.831,
++          0
++         ],
++         [
++          1.131,
++          1,
++          "enter"
++         ]
++        ]
++       }
++      }
++     ]
++    },
++    {
++     "id": "drop-0",
++     "type": "path",
++     "space": "world",
++     "z": 5.5,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "points": [
++      [
++       145.8,
++       242.471
++      ],
++      [
++       149.8,
++       274.611
++      ]
++     ],
++     "draw": [
++      [
++       0,
++       1
++      ]
++     ],
++     "brush": {
++      "width": 4,
++      "color": "#120E0B",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 1
++     },
++     "strokeRole": "secondary",
++     "_rule": "L2 secondary >= 4 u"
++    },
++    {
++     "id": "spark-0",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "z": 6,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0.631,
++      0.881
++     ],
++     "blend": "add",
++     "center": [
++      145.8,
++      242.471
++     ],
++     "radius": [
++      8,
++      8
++     ],
++     "fill": {
++      "radial": {
++       "stops": [
++        [
++         0,
++         "#E8F4FFFF"
++        ],
++        [
++         1,
++         "#9CD0FF00"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "y": [
++       [
++        0.631,
++        0
++       ],
++       [
++        0.851,
++        32.14,
++        "in"
++       ]
++      ],
++      "opacity": [
++       [
++        0.631,
++        1
++       ],
++       [
++        0.881,
++        0
++       ]
++      ]
++     }
++    },
++    {
++     "id": "load-1",
++     "type": "group",
++     "space": "world",
++     "z": 4,
++     "depth": {
++      "d": 1
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "children": [
++      {
++       "id": "load-1-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        381.3,
++        440.344
++       ],
++       "radius": [
++        66.0,
++        5
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000AA"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "contact shadow on the counter (I8)"
++      },
++      {
++       "id": "load-1-dim",
++       "type": "image",
++       "asset": "U2-load-motor",
++       "at": [
++        306.3,
++        321.844
++       ],
++       "size": [
++        150,
++        150
++       ],
++       "grade": {
++        "exposure": -1.2,
++        "saturation": 0.6
++       }
++      },
++      {
++       "id": "load-1-lit",
++       "type": "image",
++       "asset": "U2-load-motor",
++       "at": [
++        306.3,
++        321.844
++       ],
++       "size": [
++        150,
++        150
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          1.156,
++          0
++         ],
+          [
+-          0.915,
++          1.406,
+           1,
+           "enter"
+          ]
+@@ -319,16 +1390,16 @@
+        }
+       },
+       {
+-       "id": "load-0-glow",
++       "id": "load-1-glow",
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        170,
+-        333.5
++        381.3,
++        396.844
+        ],
+        "radius": [
+-        131.25,
+-        131.25
++        105.0,
++        90.0
+        ],
+        "blend": "add",
+        "fill": {
+@@ -336,7 +1407,7 @@
+          "stops": [
+           [
+            0,
+-           "#FFE2A088"
++           "#FFD9A044"
+           ],
+           [
+            1,
+@@ -348,11 +1419,11 @@
+        "tracks": {
+         "opacity": [
+          [
+-          0.665,
++          1.156,
+           0
+          ],
+          [
+-          0.965,
++          1.456,
+           1,
+           "enter"
+          ]
+@@ -362,26 +1433,65 @@
+      ]
+     },
+     {
+-     "id": "spark-0",
++     "id": "drop-1",
++     "type": "path",
++     "space": "world",
++     "z": 5.5,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "points": [
++      [
++       381.3,
++       244.558
++      ],
++      [
++       385.3,
++       274.611
++      ]
++     ],
++     "draw": [
++      [
++       0,
++       1
++      ]
++     ],
++     "brush": {
++      "width": 4,
++      "color": "#120E0B",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 1
++     },
++     "strokeRole": "secondary",
++     "_rule": "L2 secondary >= 4 u"
++    },
++    {
++     "id": "spark-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+      "z": 6,
+      "depth": {
+-      "d": 0.95
++      "d": 0.9
+      },
+      "time": [
+-      0.665,
+-      0.915
++      0.956,
++      1.206
+      ],
+      "blend": "add",
+      "center": [
+-      170,
+-      200.0
++      381.3,
++      244.558
+      ],
+      "radius": [
+-      9,
+-      9
++      8,
++      8
+      ],
+      "fill": {
+       "radial": {
+@@ -400,133 +1510,80 @@
+      "tracks": {
+       "y": [
+        [
+-        0.665,
++        0.956,
+         0
+        ],
+        [
+-        0.885,
+-        46.0,
++        1.176,
++        30.053,
+         "in"
+        ]
+       ],
+       "opacity": [
+        [
+-        0.665,
++        0.956,
+         1
+        ],
+        [
+-        0.915,
++        1.206,
+         0
+        ]
+       ]
+      }
+     },
+     {
+-     "id": "load-1",
++     "id": "load-2",
+      "type": "group",
+      "space": "world",
+-     "z": 5,
++     "z": 4,
+      "depth": {
+-      "d": 0.95
++      "d": 1
+      },
+      "time": [
+       0,
+       7.84
+      ],
+-     "origin": [
+-      390,
+-      200.0
+-     ],
+-     "tracks": {
+-      "rotation": [
+-       [
+-        0,
+-        0
+-       ],
+-       [
+-        0.9,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        1.8,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        2.7,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        3.6,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        4.5,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        5.4,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        6.3,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        7.2,
+-        -1.6,
+-        "smooth"
+-       ]
+-      ]
+-     },
+-     "_why": "hangs from the line on its drop cable and sways (ambient layer)",
+      "children": [
+       {
+-       "id": "drop-1",
+-       "type": "path",
+-       "points": [
+-        [
+-         390,
+-         200.0
+-        ],
+-        [
+-         390,
+-         285.35
+-        ]
++       "id": "load-2-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        617.5,
++        440.344
+        ],
+-       "draw": [
+-        [
+-         0,
+-         1
+-        ]
++       "radius": [
++        60.72,
++        5
+        ],
+-       "brush": {
+-        "width": 3,
+-        "color": "#141414",
+-        "roughness": 0,
+-        "grain": 0,
+-        "substrokes": 1,
+-        "seed": 1
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000AA"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
+        },
+-       "strokeRole": "secondary"
++       "_why": "contact shadow on the counter (I8)"
+       },
+       {
+-       "id": "load-1-dim",
++       "id": "load-2-dim",
+        "type": "image",
+-       "asset": "U2-load-motor",
++       "asset": "U2-load-heater",
+        "at": [
+-        302.5,
+-        246.0
++        548.5,
++        315.73
+        ],
+        "size": [
+-        175,
+-        175
++        138,
++        138
+        ],
+        "grade": {
+         "exposure": -1.2,
+@@ -534,25 +1591,25 @@
+        }
+       },
+       {
+-       "id": "load-1-lit",
++       "id": "load-2-lit",
+        "type": "image",
+-       "asset": "U2-load-motor",
++       "asset": "U2-load-heater",
+        "at": [
+-        302.5,
+-        246.0
++        548.5,
++        315.73
+        ],
+        "size": [
+-        175,
+-        175
++        138,
++        138
+        ],
+        "tracks": {
+         "opacity": [
+          [
+-          0.968,
++          1.482,
+           0
+          ],
+          [
+-          1.218,
++          1.732,
+           1,
+           "enter"
+          ]
+@@ -560,16 +1617,16 @@
+        }
+       },
+       {
+-       "id": "load-1-glow",
++       "id": "load-2-glow",
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        390,
+-        333.5
++        617.5,
++        384.73
+        ],
+        "radius": [
+-        131.25,
+-        131.25
++        96.6,
++        82.8
+        ],
+        "blend": "add",
+        "fill": {
+@@ -577,7 +1634,7 @@
+          "stops": [
+           [
+            0,
+-           "#FFD9A055"
++           "#FFD9A044"
+           ],
+           [
+            1,
+@@ -589,11 +1646,11 @@
+        "tracks": {
+         "opacity": [
+          [
+-          0.968,
++          1.482,
+           0
+          ],
+          [
+-          1.268,
++          1.782,
+           1,
+           "enter"
+          ]
+@@ -603,26 +1660,65 @@
+      ]
+     },
+     {
+-     "id": "spark-1",
++     "id": "drop-2",
++     "type": "path",
++     "space": "world",
++     "z": 5.5,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "points": [
++      [
++       617.5,
++       239.604
++      ],
++      [
++       621.5,
++       274.611
++      ]
++     ],
++     "draw": [
++      [
++       0,
++       1
++      ]
++     ],
++     "brush": {
++      "width": 4,
++      "color": "#120E0B",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 1
++     },
++     "strokeRole": "secondary",
++     "_rule": "L2 secondary >= 4 u"
++    },
++    {
++     "id": "spark-2",
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+      "z": 6,
+      "depth": {
+-      "d": 0.95
++      "d": 0.9
+      },
+      "time": [
+-      0.968,
+-      1.218
++      1.282,
++      1.532
+      ],
+      "blend": "add",
+      "center": [
+-      390,
+-      200.0
++      617.5,
++      239.604
+      ],
+      "radius": [
+-      9,
+-      9
++      8,
++      8
+      ],
+      "fill": {
+       "radial": {
+@@ -641,133 +1737,80 @@
+      "tracks": {
+       "y": [
+        [
+-        0.968,
++        1.282,
+         0
+        ],
+        [
+-        1.188,
+-        81.35,
++        1.502,
++        35.007,
+         "in"
+        ]
+       ],
+       "opacity": [
+        [
+-        0.968,
++        1.282,
+         1
+        ],
+        [
+-        1.218,
++        1.532,
+         0
+        ]
+       ]
+      }
+     },
+     {
+-     "id": "load-2",
++     "id": "load-3",
+      "type": "group",
+      "space": "world",
+-     "z": 5,
++     "z": 4,
+      "depth": {
+-      "d": 0.95
++      "d": 1
+      },
+      "time": [
+       0,
+       7.84
+      ],
+-     "origin": [
+-      610,
+-      196.0
+-     ],
+-     "tracks": {
+-      "rotation": [
+-       [
+-        0,
+-        0
+-       ],
+-       [
+-        0.9,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        1.8,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        2.7,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        3.6,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        4.5,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        5.4,
+-        -1.6,
+-        "smooth"
+-       ],
+-       [
+-        6.3,
+-        1.6,
+-        "smooth"
+-       ],
+-       [
+-        7.2,
+-        -1.6,
+-        "smooth"
+-       ]
+-      ]
+-     },
+-     "_why": "hangs from the line on its drop cable and sways (ambient layer)",
+      "children": [
+       {
+-       "id": "drop-2",
+-       "type": "path",
+-       "points": [
+-        [
+-         610,
+-         196.0
+-        ],
+-        [
+-         610,
+-         325.625
+-        ]
++       "id": "load-3-shadow",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        855.5,
++        440.344
+        ],
+-       "draw": [
+-        [
+-         0,
+-         1
+-        ]
++       "radius": [
++        56.32,
++        5
+        ],
+-       "brush": {
+-        "width": 3,
+-        "color": "#141414",
+-        "roughness": 0,
+-        "grain": 0,
+-        "substrokes": 1,
+-        "seed": 1
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "stops": [
++          [
++           0,
++           "#000000AA"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
+        },
+-       "strokeRole": "secondary"
++       "_why": "contact shadow on the counter (I8)"
+       },
+       {
+-       "id": "load-2-dim",
++       "id": "load-3-dim",
+        "type": "image",
+-       "asset": "U2-load-heater",
++       "asset": "U2-load-radio",
+        "at": [
+-        522.5,
+-        242.0
++        791.5,
++        328.088
+        ],
+        "size": [
+-        175,
+-        175
++        128,
++        128
+        ],
+        "grade": {
+         "exposure": -1.2,
+@@ -775,25 +1818,25 @@
+        }
+       },
+       {
+-       "id": "load-2-lit",
++       "id": "load-3-lit",
+        "type": "image",
+-       "asset": "U2-load-heater",
++       "asset": "U2-load-radio",
+        "at": [
+-        522.5,
+-        242.0
++        791.5,
++        328.088
+        ],
+        "size": [
+-        175,
+-        175
++        128,
++        128
+        ],
+        "tracks": {
+         "opacity": [
+          [
+-          1.272,
++          1.81,
+           0
+          ],
+          [
+-          1.522,
++          2.06,
+           1,
+           "enter"
+          ]
+@@ -801,16 +1844,16 @@
+        }
+       },
+       {
+-       "id": "load-2-glow",
++       "id": "load-3-glow",
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+-        610,
+-        329.5
++        855.5,
++        392.088
+        ],
+        "radius": [
+-        131.25,
+-        131.25
++        89.6,
++        76.8
+        ],
+        "blend": "add",
+        "fill": {
+@@ -818,7 +1861,7 @@
+          "stops": [
+           [
+            0,
+-           "#FFD9A055"
++           "#FFD9A044"
+           ],
+           [
+            1,
+@@ -830,11 +1873,11 @@
+        "tracks": {
+         "opacity": [
+          [
+-          1.272,
++          1.81,
+           0
+          ],
+          [
+-          1.572,
++          2.11,
+           1,
+           "enter"
+          ]
+@@ -844,26 +1887,464 @@
+      ]
+     },
+     {
+-     "id": "spark-2",
++     "id": "drop-3",
++     "type": "path",
++     "space": "world",
++     "z": 5.5,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "points": [
++      [
++       855.5,
++       228.961
++      ],
++      [
++       859.5,
++       274.611
++      ]
++     ],
++     "draw": [
++      [
++       0,
++       1
++      ]
++     ],
++     "brush": {
++      "width": 4,
++      "color": "#120E0B",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 1
++     },
++     "strokeRole": "secondary",
++     "_rule": "L2 secondary >= 4 u"
++    },
++    {
++     "id": "spark-3",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "z": 6,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      1.61,
++      1.86
++     ],
++     "blend": "add",
++     "center": [
++      855.5,
++      228.961
++     ],
++     "radius": [
++      8,
++      8
++     ],
++     "fill": {
++      "radial": {
++       "stops": [
++        [
++         0,
++         "#E8F4FFFF"
++        ],
++        [
++         1,
++         "#9CD0FF00"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "y": [
++       [
++        1.61,
++        0
++       ],
++       [
++        1.83,
++        45.65,
++        "in"
++       ]
++      ],
++      "opacity": [
++       [
++        1.61,
++        1
++       ],
++       [
++        1.86,
++        0
++       ]
++      ]
++     }
++    },
++    {
++     "id": "line",
++     "type": "image",
++     "asset": "U2-power-lines",
++     "space": "world",
++     "at": [
++      -75.0,
++      201.774
++     ],
++     "size": [
++      1150.0,
++      68.452
++     ],
++     "z": 5,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "crop": [
++      0.19,
++      0.53,
++      0.21,
++      0.06
++     ],
++     "_why": "one photographed wire in front of the facade (foreground parallax, I8); its centre line is measured for the pulse"
++    },
++    {
++     "id": "line-core",
++     "type": "path",
++     "space": "world",
++     "z": 5.1,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "points": [
++      [
++       -75.0,
++       233.623
++      ],
++      [
++       -36.971,
++       235.525
++      ],
++      [
++       1.058,
++       237.426
++      ],
++      [
++       39.087,
++       238.852
++      ],
++      [
++       77.116,
++       240.278
++      ],
++      [
++       115.146,
++       241.705
++      ],
++      [
++       153.175,
++       242.655
++      ],
++      [
++       191.204,
++       243.606
++      ],
++      [
++       229.233,
++       244.557
++      ],
++      [
++       267.262,
++       244.557
++      ],
++      [
++       305.291,
++       245.032
++      ],
++      [
++       343.32,
++       245.032
++      ],
++      [
++       381.349,
++       244.557
++      ],
++      [
++       419.378,
++       244.081
++      ],
++      [
++       457.407,
++       243.131
++      ],
++      [
++       495.437,
++       242.655
++      ],
++      [
++       533.466,
++       241.705
++      ],
++      [
++       571.495,
++       240.754
++      ],
++      [
++       609.524,
++       239.803
++      ],
++      [
++       647.553,
++       238.852
++      ],
++      [
++       685.582,
++       236.951
++      ],
++      [
++       723.611,
++       236.0
++      ],
++      [
++       761.64,
++       234.099
++      ],
++      [
++       799.669,
++       232.197
++      ],
++      [
++       837.698,
++       230.296
++      ],
++      [
++       875.728,
++       227.444
++      ],
++      [
++       913.757,
++       225.542
++      ],
++      [
++       951.786,
++       223.641
++      ],
++      [
++       989.815,
++       221.264
++      ],
++      [
++       1027.844,
++       218.887
++      ],
++      [
++       1065.873,
++       216.035
++      ]
++     ],
++     "draw": [
++      [
++       0,
++       1
++      ]
++     ],
++     "strokeRole": "secondary",
++     "brush": {
++      "width": 4,
++      "color": "#120E0B",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 3
++     },
++     "_rule": "L2, r4 #46"
++    },
++    {
++     "id": "line-rim",
++     "type": "path",
++     "space": "world",
++     "z": 5.2,
++     "depth": {
++      "d": 0.9
++     },
++     "time": [
++      0,
++      7.84
++     ],
++     "points": [
++      [
++       -75.0,
++       235.023
++      ],
++      [
++       -36.971,
++       236.925
++      ],
++      [
++       1.058,
++       238.826
++      ],
++      [
++       39.087,
++       240.252
++      ],
++      [
++       77.116,
++       241.678
++      ],
++      [
++       115.146,
++       243.105
++      ],
++      [
++       153.175,
++       244.055
++      ],
++      [
++       191.204,
++       245.006
++      ],
++      [
++       229.233,
++       245.957
++      ],
++      [
++       267.262,
++       245.957
++      ],
++      [
++       305.291,
++       246.432
++      ],
++      [
++       343.32,
++       246.432
++      ],
++      [
++       381.349,
++       245.957
++      ],
++      [
++       419.378,
++       245.481
++      ],
++      [
++       457.407,
++       244.531
++      ],
++      [
++       495.437,
++       244.055
++      ],
++      [
++       533.466,
++       243.105
++      ],
++      [
++       571.495,
++       242.154
++      ],
++      [
++       609.524,
++       241.203
++      ],
++      [
++       647.553,
++       240.252
++      ],
++      [
++       685.582,
++       238.351
++      ],
++      [
++       723.611,
++       237.4
++      ],
++      [
++       761.64,
++       235.499
++      ],
++      [
++       799.669,
++       233.597
++      ],
++      [
++       837.698,
++       231.696
++      ],
++      [
++       875.728,
++       228.844
++      ],
++      [
++       913.757,
++       226.942
++      ],
++      [
++       951.786,
++       225.041
++      ],
++      [
++       989.815,
++       222.664
++      ],
++      [
++       1027.844,
++       220.287
++      ],
++      [
++       1065.873,
++       217.435
++      ]
++     ],
++     "draw": [
++      [
++       0,
++       1
++      ]
++     ],
++     "strokeRole": "secondary",
++     "brush": {
++      "width": 2,
++      "color": "#9A7550",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 4
++     },
++     "_rule": "L1 (>= 2 u), I8 light from below"
++    },
++    {
++     "id": "pulse-0",
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+      "z": 6,
+      "depth": {
+-      "d": 0.95
++      "d": 0.9
+      },
+      "time": [
+-      1.272,
+-      1.522
++      0.32,
++      2.02
+      ],
+      "blend": "add",
+      "center": [
+-      610,
+-      196.0
++      0,
++      0
+      ],
+      "radius": [
+-      9,
+-      9
++      13.0,
++      5
+      ],
+      "fill": {
+       "radial": {
+@@ -872,284 +2353,362 @@
+          0,
+          "#E8F4FFFF"
+         ],
++        [
++         0.4,
++         "#7FC4FFFF"
++        ],
+         [
+          1,
+-         "#9CD0FF00"
++         "#7FC4FF00"
+         ]
+        ]
+       }
+      },
+      "tracks": {
+-      "y": [
++      "x": [
+        [
+-        1.272,
+-        0
++        0.32,
++        -80
+        ],
+        [
+-        1.492,
+-        125.625,
+-        "in"
++        0.327,
++        -75.0,
++        "linear"
++       ],
++       [
++        0.379,
++        -36.971,
++        "linear"
++       ],
++       [
++        0.432,
++        1.058,
++        "linear"
++       ],
++       [
++        0.484,
++        39.087,
++        "linear"
++       ],
++       [
++        0.537,
++        77.116,
++        "linear"
++       ],
++       [
++        0.589,
++        115.146,
++        "linear"
++       ],
++       [
++        0.642,
++        153.175,
++        "linear"
++       ],
++       [
++        0.694,
++        191.204,
++        "linear"
++       ],
++       [
++        0.747,
++        229.233,
++        "linear"
++       ],
++       [
++        0.799,
++        267.262,
++        "linear"
++       ],
++       [
++        0.851,
++        305.291,
++        "linear"
++       ],
++       [
++        0.904,
++        343.32,
++        "linear"
++       ],
++       [
++        0.956,
++        381.349,
++        "linear"
++       ],
++       [
++        1.009,
++        419.378,
++        "linear"
++       ],
++       [
++        1.061,
++        457.407,
++        "linear"
++       ],
++       [
++        1.114,
++        495.437,
++        "linear"
++       ],
++       [
++        1.166,
++        533.466,
++        "linear"
++       ],
++       [
++        1.219,
++        571.495,
++        "linear"
++       ],
++       [
++        1.271,
++        609.524,
++        "linear"
++       ],
++       [
++        1.324,
++        647.553,
++        "linear"
++       ],
++       [
++        1.376,
++        685.582,
++        "linear"
++       ],
++       [
++        1.428,
++        723.611,
++        "linear"
++       ],
++       [
++        1.481,
++        761.64,
++        "linear"
++       ],
++       [
++        1.533,
++        799.669,
++        "linear"
++       ],
++       [
++        1.586,
++        837.698,
++        "linear"
++       ],
++       [
++        1.638,
++        875.728,
++        "linear"
++       ],
++       [
++        1.691,
++        913.757,
++        "linear"
++       ],
++       [
++        1.743,
++        951.786,
++        "linear"
++       ],
++       [
++        1.796,
++        989.815,
++        "linear"
++       ],
++       [
++        1.848,
++        1027.844,
++        "linear"
++       ],
++       [
++        1.901,
++        1065.873,
++        "linear"
++       ],
++       [
++        1.92,
++        1080,
++        "linear"
+        ]
+       ],
+-      "opacity": [
++      "y": [
+        [
+-        1.272,
+-        1
++        0.32,
++        233.623
+        ],
+        [
+-        1.522,
+-        0
+-       ]
+-      ]
+-     }
+-    },
+-    {
+-     "id": "load-3",
+-     "type": "group",
+-     "space": "world",
+-     "z": 5,
+-     "depth": {
+-      "d": 0.95
+-     },
+-     "time": [
+-      0,
+-      7.84
+-     ],
+-     "origin": [
+-      830,
+-      178.4
+-     ],
+-     "tracks": {
+-      "rotation": [
++        0.327,
++        233.623,
++        "linear"
++       ],
+        [
+-        0,
+-        0
++        0.379,
++        235.525,
++        "linear"
+        ],
+        [
+-        0.9,
+-        1.6,
+-        "smooth"
++        0.432,
++        237.426,
++        "linear"
+        ],
+        [
+-        1.8,
+-        -1.6,
+-        "smooth"
++        0.484,
++        238.852,
++        "linear"
+        ],
+        [
+-        2.7,
+-        1.6,
+-        "smooth"
++        0.537,
++        240.278,
++        "linear"
+        ],
+        [
+-        3.6,
+-        -1.6,
+-        "smooth"
++        0.589,
++        241.705,
++        "linear"
+        ],
+        [
+-        4.5,
+-        1.6,
+-        "smooth"
++        0.642,
++        242.655,
++        "linear"
+        ],
+        [
+-        5.4,
+-        -1.6,
+-        "smooth"
++        0.694,
++        243.606,
++        "linear"
+        ],
+        [
+-        6.3,
+-        1.6,
+-        "smooth"
++        0.747,
++        244.557,
++        "linear"
+        ],
+        [
+-        7.2,
+-        -1.6,
+-        "smooth"
+-       ]
+-      ]
+-     },
+-     "_why": "hangs from the line on its drop cable and sways (ambient layer)",
+-     "children": [
+-      {
+-       "id": "drop-3",
+-       "type": "path",
+-       "points": [
+-        [
+-         830,
+-         178.4
+-        ],
+-        [
+-         830,
+-         312.4
+-        ]
++        0.799,
++        244.557,
++        "linear"
+        ],
+-       "draw": [
+-        [
+-         0,
+-         1
+-        ]
++       [
++        0.851,
++        245.032,
++        "linear"
+        ],
+-       "brush": {
+-        "width": 3,
+-        "color": "#141414",
+-        "roughness": 0,
+-        "grain": 0,
+-        "substrokes": 1,
+-        "seed": 1
+-       },
+-       "strokeRole": "secondary"
+-      },
+-      {
+-       "id": "load-3-dim",
+-       "type": "image",
+-       "asset": "U2-load-radio",
+-       "at": [
+-        742.5,
+-        224.4
++       [
++        0.904,
++        245.032,
++        "linear"
+        ],
+-       "size": [
+-        175,
+-        175
++       [
++        0.956,
++        244.557,
++        "linear"
+        ],
+-       "grade": {
+-        "exposure": -1.2,
+-        "saturation": 0.6
+-       }
+-      },
+-      {
+-       "id": "load-3-lit",
+-       "type": "image",
+-       "asset": "U2-load-radio",
+-       "at": [
+-        742.5,
+-        224.4
++       [
++        1.009,
++        244.081,
++        "linear"
+        ],
+-       "size": [
+-        175,
+-        175
++       [
++        1.061,
++        243.131,
++        "linear"
+        ],
+-       "tracks": {
+-        "opacity": [
+-         [
+-          1.575,
+-          0
+-         ],
+-         [
+-          1.825,
+-          1,
+-          "enter"
+-         ]
+-        ]
+-       }
+-      },
+-      {
+-       "id": "load-3-glow",
+-       "type": "shape",
+-       "shape": "ellipse",
+-       "center": [
+-        830,
+-        311.9
++       [
++        1.114,
++        242.655,
++        "linear"
++       ],
++       [
++        1.166,
++        241.705,
++        "linear"
++       ],
++       [
++        1.219,
++        240.754,
++        "linear"
++       ],
++       [
++        1.271,
++        239.803,
++        "linear"
++       ],
++       [
++        1.324,
++        238.852,
++        "linear"
++       ],
++       [
++        1.376,
++        236.951,
++        "linear"
++       ],
++       [
++        1.428,
++        236.0,
++        "linear"
++       ],
++       [
++        1.481,
++        234.099,
++        "linear"
++       ],
++       [
++        1.533,
++        232.197,
++        "linear"
+        ],
+-       "radius": [
+-        131.25,
+-        131.25
++       [
++        1.586,
++        230.296,
++        "linear"
+        ],
+-       "blend": "add",
+-       "fill": {
+-        "radial": {
+-         "stops": [
+-          [
+-           0,
+-           "#FFD9A055"
+-          ],
+-          [
+-           1,
+-           "#FFD9A000"
+-          ]
+-         ]
+-        }
+-       },
+-       "tracks": {
+-        "opacity": [
+-         [
+-          1.575,
+-          0
+-         ],
+-         [
+-          1.875,
+-          1,
+-          "enter"
+-         ]
+-        ]
+-       }
+-      }
+-     ]
+-    },
+-    {
+-     "id": "spark-3",
+-     "type": "shape",
+-     "shape": "ellipse",
+-     "space": "world",
+-     "z": 6,
+-     "depth": {
+-      "d": 0.95
+-     },
+-     "time": [
+-      1.575,
+-      1.825
+-     ],
+-     "blend": "add",
+-     "center": [
+-      830,
+-      178.4
+-     ],
+-     "radius": [
+-      9,
+-      9
+-     ],
+-     "fill": {
+-      "radial": {
+-       "stops": [
+-        [
+-         0,
+-         "#E8F4FFFF"
+-        ],
+-        [
+-         1,
+-         "#9CD0FF00"
+-        ]
+-       ]
+-      }
+-     },
+-     "tracks": {
+-      "y": [
+        [
+-        1.575,
+-        0
++        1.638,
++        227.444,
++        "linear"
+        ],
+        [
+-        1.795,
+-        130.0,
+-        "in"
+-       ]
+-      ],
+-      "opacity": [
++        1.691,
++        225.542,
++        "linear"
++       ],
+        [
+-        1.575,
+-        1
++        1.743,
++        223.641,
++        "linear"
+        ],
+        [
+-        1.825,
+-        0
++        1.796,
++        221.264,
++        "linear"
++       ],
++       [
++        1.848,
++        218.887,
++        "linear"
++       ],
++       [
++        1.901,
++        216.035,
++        "linear"
++       ],
++       [
++        1.92,
++        216.035,
++        "linear"
+        ]
+       ]
+-     }
++     },
++     "strokeRole": "primary"
+     },
+     {
+-     "id": "pulse-0",
++     "id": "pulse-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+      "z": 6,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       0.32,
+       2.02
+@@ -1160,19 +2719,19 @@
+       0
+      ],
+      "radius": [
+-      18.2,
+-      7
++      9.1,
++      3.5
+      ],
+      "fill": {
+       "radial": {
+        "stops": [
+         [
+          0,
+-         "#E8F4FFFF"
++         "#E8F4FFAA"
+         ],
+         [
+          0.4,
+-         "#7FC4FFFF"
++         "#7FC4FFAA"
+         ],
+         [
+          1,
+@@ -1184,94 +2743,333 @@
+      "tracks": {
+       "x": [
+        [
+-        0.32,
+-        -80
++        0.32,
++        -94
++       ],
++       [
++        0.327,
++        -89.0,
++        "linear"
++       ],
++       [
++        0.379,
++        -50.971,
++        "linear"
++       ],
++       [
++        0.432,
++        -12.942,
++        "linear"
++       ],
++       [
++        0.484,
++        25.087000000000003,
++        "linear"
++       ],
++       [
++        0.537,
++        63.116,
++        "linear"
++       ],
++       [
++        0.589,
++        101.146,
++        "linear"
++       ],
++       [
++        0.642,
++        139.175,
++        "linear"
++       ],
++       [
++        0.694,
++        177.204,
++        "linear"
++       ],
++       [
++        0.747,
++        215.233,
++        "linear"
++       ],
++       [
++        0.799,
++        253.262,
++        "linear"
++       ],
++       [
++        0.851,
++        291.291,
++        "linear"
++       ],
++       [
++        0.904,
++        329.32,
++        "linear"
++       ],
++       [
++        0.956,
++        367.349,
++        "linear"
++       ],
++       [
++        1.009,
++        405.378,
++        "linear"
++       ],
++       [
++        1.061,
++        443.407,
++        "linear"
++       ],
++       [
++        1.114,
++        481.437,
++        "linear"
++       ],
++       [
++        1.166,
++        519.466,
++        "linear"
++       ],
++       [
++        1.219,
++        557.495,
++        "linear"
++       ],
++       [
++        1.271,
++        595.524,
++        "linear"
++       ],
++       [
++        1.324,
++        633.553,
++        "linear"
++       ],
++       [
++        1.376,
++        671.582,
++        "linear"
++       ],
++       [
++        1.428,
++        709.611,
++        "linear"
++       ],
++       [
++        1.481,
++        747.64,
++        "linear"
++       ],
++       [
++        1.533,
++        785.669,
++        "linear"
++       ],
++       [
++        1.586,
++        823.698,
++        "linear"
++       ],
++       [
++        1.638,
++        861.728,
++        "linear"
++       ],
++       [
++        1.691,
++        899.757,
++        "linear"
++       ],
++       [
++        1.743,
++        937.786,
++        "linear"
++       ],
++       [
++        1.796,
++        975.815,
++        "linear"
++       ],
++       [
++        1.848,
++        1013.844,
++        "linear"
++       ],
++       [
++        1.901,
++        1051.873,
++        "linear"
++       ],
++       [
++        1.92,
++        1066,
++        "linear"
++       ]
++      ],
++      "y": [
++       [
++        0.32,
++        233.623
++       ],
++       [
++        0.327,
++        233.623,
++        "linear"
++       ],
++       [
++        0.379,
++        235.525,
++        "linear"
++       ],
++       [
++        0.432,
++        237.426,
++        "linear"
++       ],
++       [
++        0.484,
++        238.852,
++        "linear"
++       ],
++       [
++        0.537,
++        240.278,
++        "linear"
++       ],
++       [
++        0.589,
++        241.705,
++        "linear"
++       ],
++       [
++        0.642,
++        242.655,
++        "linear"
++       ],
++       [
++        0.694,
++        243.606,
++        "linear"
++       ],
++       [
++        0.747,
++        244.557,
++        "linear"
++       ],
++       [
++        0.799,
++        244.557,
++        "linear"
++       ],
++       [
++        0.851,
++        245.032,
++        "linear"
++       ],
++       [
++        0.904,
++        245.032,
++        "linear"
++       ],
++       [
++        0.956,
++        244.557,
++        "linear"
++       ],
++       [
++        1.009,
++        244.081,
++        "linear"
++       ],
++       [
++        1.061,
++        243.131,
++        "linear"
++       ],
++       [
++        1.114,
++        242.655,
++        "linear"
++       ],
++       [
++        1.166,
++        241.705,
++        "linear"
++       ],
++       [
++        1.219,
++        240.754,
++        "linear"
++       ],
++       [
++        1.271,
++        239.803,
++        "linear"
+        ],
+        [
+-        1.92,
+-        1080
+-       ]
+-      ],
+-      "y": [
++        1.324,
++        238.852,
++        "linear"
++       ],
+        [
+-        0.32,
+-        200.0
++        1.376,
++        236.951,
++        "linear"
+        ],
+        [
+-        1.203,
+-        200.0,
++        1.428,
++        236.0,
+         "linear"
+        ],
+        [
+-        1.92,
+-        158.4,
++        1.481,
++        234.099,
+         "linear"
+-       ]
+-      ]
+-     },
+-     "strokeRole": "primary"
+-    },
+-    {
+-     "id": "pulse-1",
+-     "type": "shape",
+-     "shape": "ellipse",
+-     "space": "world",
+-     "z": 6,
+-     "time": [
+-      0.32,
+-      2.02
+-     ],
+-     "blend": "add",
+-     "center": [
+-      0,
+-      0
+-     ],
+-     "radius": [
+-      13.0,
+-      5
+-     ],
+-     "fill": {
+-      "radial": {
+-       "stops": [
+-        [
+-         0,
+-         "#E8F4FFAA"
+-        ],
+-        [
+-         0.4,
+-         "#7FC4FFAA"
+-        ],
+-        [
+-         1,
+-         "#7FC4FF00"
+-        ]
+-       ]
+-      }
+-     },
+-     "tracks": {
+-      "x": [
++       ],
+        [
+-        0.32,
+-        -94
++        1.533,
++        232.197,
++        "linear"
+        ],
+        [
+-        1.92,
+-        1066
+-       ]
+-      ],
+-      "y": [
++        1.586,
++        230.296,
++        "linear"
++       ],
+        [
+-        0.32,
+-        200.0
++        1.638,
++        227.444,
++        "linear"
++       ],
++       [
++        1.691,
++        225.542,
++        "linear"
++       ],
++       [
++        1.743,
++        223.641,
++        "linear"
++       ],
++       [
++        1.796,
++        221.264,
++        "linear"
++       ],
++       [
++        1.848,
++        218.887,
++        "linear"
+        ],
+        [
+-        1.203,
+-        200.0,
++        1.901,
++        216.035,
+         "linear"
+        ],
+        [
+         1.92,
+-        158.4,
++        216.035,
+         "linear"
+        ]
+       ]
+@@ -1284,6 +3082,9 @@
+      "shape": "ellipse",
+      "space": "world",
+      "z": 6,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       0.32,
+       2.02
+@@ -1294,8 +3095,8 @@
+       0
+      ],
+      "radius": [
+-      9.1,
+-      3.5
++      6.5,
++      2.5
+      ],
+      "fill": {
+       "radial": {
+@@ -1321,91 +3122,352 @@
+         0.32,
+         -108
+        ],
++       [
++        0.327,
++        -103.0,
++        "linear"
++       ],
++       [
++        0.379,
++        -64.971,
++        "linear"
++       ],
++       [
++        0.432,
++        -26.942,
++        "linear"
++       ],
++       [
++        0.484,
++        11.087000000000003,
++        "linear"
++       ],
++       [
++        0.537,
++        49.116,
++        "linear"
++       ],
++       [
++        0.589,
++        87.146,
++        "linear"
++       ],
++       [
++        0.642,
++        125.17500000000001,
++        "linear"
++       ],
++       [
++        0.694,
++        163.204,
++        "linear"
++       ],
++       [
++        0.747,
++        201.233,
++        "linear"
++       ],
++       [
++        0.799,
++        239.262,
++        "linear"
++       ],
++       [
++        0.851,
++        277.291,
++        "linear"
++       ],
++       [
++        0.904,
++        315.32,
++        "linear"
++       ],
++       [
++        0.956,
++        353.349,
++        "linear"
++       ],
++       [
++        1.009,
++        391.378,
++        "linear"
++       ],
++       [
++        1.061,
++        429.407,
++        "linear"
++       ],
++       [
++        1.114,
++        467.437,
++        "linear"
++       ],
++       [
++        1.166,
++        505.466,
++        "linear"
++       ],
++       [
++        1.219,
++        543.495,
++        "linear"
++       ],
++       [
++        1.271,
++        581.524,
++        "linear"
++       ],
++       [
++        1.324,
++        619.553,
++        "linear"
++       ],
++       [
++        1.376,
++        657.582,
++        "linear"
++       ],
++       [
++        1.428,
++        695.611,
++        "linear"
++       ],
++       [
++        1.481,
++        733.64,
++        "linear"
++       ],
++       [
++        1.533,
++        771.669,
++        "linear"
++       ],
++       [
++        1.586,
++        809.698,
++        "linear"
++       ],
++       [
++        1.638,
++        847.728,
++        "linear"
++       ],
++       [
++        1.691,
++        885.757,
++        "linear"
++       ],
++       [
++        1.743,
++        923.786,
++        "linear"
++       ],
++       [
++        1.796,
++        961.815,
++        "linear"
++       ],
++       [
++        1.848,
++        999.844,
++        "linear"
++       ],
++       [
++        1.901,
++        1037.873,
++        "linear"
++       ],
+        [
+         1.92,
+-        1052
++        1052,
++        "linear"
+        ]
+       ],
+       "y": [
+        [
+         0.32,
+-        200.0
++        233.623
++       ],
++       [
++        0.327,
++        233.623,
++        "linear"
++       ],
++       [
++        0.379,
++        235.525,
++        "linear"
++       ],
++       [
++        0.432,
++        237.426,
++        "linear"
++       ],
++       [
++        0.484,
++        238.852,
++        "linear"
++       ],
++       [
++        0.537,
++        240.278,
++        "linear"
++       ],
++       [
++        0.589,
++        241.705,
++        "linear"
++       ],
++       [
++        0.642,
++        242.655,
++        "linear"
++       ],
++       [
++        0.694,
++        243.606,
++        "linear"
++       ],
++       [
++        0.747,
++        244.557,
++        "linear"
++       ],
++       [
++        0.799,
++        244.557,
++        "linear"
++       ],
++       [
++        0.851,
++        245.032,
++        "linear"
++       ],
++       [
++        0.904,
++        245.032,
++        "linear"
++       ],
++       [
++        0.956,
++        244.557,
++        "linear"
++       ],
++       [
++        1.009,
++        244.081,
++        "linear"
++       ],
++       [
++        1.061,
++        243.131,
++        "linear"
++       ],
++       [
++        1.114,
++        242.655,
++        "linear"
++       ],
++       [
++        1.166,
++        241.705,
++        "linear"
++       ],
++       [
++        1.219,
++        240.754,
++        "linear"
++       ],
++       [
++        1.271,
++        239.803,
++        "linear"
++       ],
++       [
++        1.324,
++        238.852,
++        "linear"
++       ],
++       [
++        1.376,
++        236.951,
++        "linear"
++       ],
++       [
++        1.428,
++        236.0,
++        "linear"
++       ],
++       [
++        1.481,
++        234.099,
++        "linear"
++       ],
++       [
++        1.533,
++        232.197,
++        "linear"
++       ],
++       [
++        1.586,
++        230.296,
++        "linear"
++       ],
++       [
++        1.638,
++        227.444,
++        "linear"
+        ],
+        [
+-        1.203,
+-        200.0,
++        1.691,
++        225.542,
+         "linear"
+        ],
+        [
+-        1.92,
+-        158.4,
++        1.743,
++        223.641,
+         "linear"
+-       ]
+-      ]
+-     },
+-     "strokeRole": "primary"
+-    },
+-    {
+-     "id": "lab-e",
+-     "type": "text",
+-     "copy": "le",
+-     "font": "display",
+-     "size": 36,
+-     "color": "textWarm",
+-     "align": "center",
+-     "tier": "T1",
+-     "space": "world",
+-     "z": 12,
+-     "at": [
+-      500,
+-      40
+-     ],
+-     "time": [
+-      0.32,
+-      3.65
+-     ],
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
+-     },
+-     "tracks": {
+-      "opacity": [
++       ],
+        [
+-        0.32,
+-        0
++        1.796,
++        221.264,
++        "linear"
+        ],
+        [
+-        0.72,
+-        1,
+-        "enter"
++        1.848,
++        218.887,
++        "linear"
+        ],
+        [
+-        3.35,
+-        1
++        1.901,
++        216.035,
++        "linear"
+        ],
+        [
+-        3.65,
+-        0,
+-        "exit"
++        1.92,
++        216.035,
++        "linear"
+        ]
+       ]
+-     }
++     },
++     "strokeRole": "primary"
+     },
+     {
+-     "id": "cable",
++     "id": "cable-0",
+      "type": "image",
+      "asset": "U2-data-cable",
+      "space": "world",
+      "at": [
+-      -500,
+-      600
++      -100.0,
++      61.444
+      ],
+      "size": [
+-      2000,
+-      277.8
++      402.0,
++      55.556
+      ],
+-     "z": 7,
++     "z": 6,
+      "depth": {
+-      "d": 1
++      "d": 0.9
+      },
+      "time": [
+       0,
+@@ -1413,586 +3475,58 @@
+      ]
+     },
+     {
+-     "id": "facade-A2",
++     "id": "cable-1",
+      "type": "image",
+-     "asset": "U2-facade-A",
++     "asset": "U2-data-cable",
+      "space": "world",
+      "at": [
+-      80,
+-      760
++      298.0,
++      61.444
+      ],
+      "size": [
+-      840,
+-      472.5
++      402.0,
++      55.556
+      ],
+-     "z": 4,
++     "z": 6,
+      "depth": {
+-      "d": 1
++      "d": 0.9
+      },
+      "time": [
+       0,
+       7.84
+-     ]
+-    },
+-    {
+-     "id": "windows-A2",
+-     "type": "lights",
+-     "space": "world",
+-     "time": [
+-      0,
+-      7.84
+-     ],
+-     "z": 4.5,
+-     "depth": {
+-      "d": 1
+-     },
+-     "at": [
+-      80,
+-      760
+-     ],
+-     "size": [
+-      840,
+-      472.5
+-     ],
+-     "rects": [
+-      [
+-       160.62,
+-       811.566,
+-       40.603,
+-       30.452
+-      ],
+-      [
+-       218.997,
+-       811.566,
+-       39.921,
+-       30.452
+-      ],
+-      [
+-       276.7,
+-       811.566,
+-       40.603,
+-       30.452
+-      ],
+-      [
+-       335.123,
+-       811.566,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       392.779,
+-       811.566,
+-       40.603,
+-       30.452
+-      ],
+-      [
+-       452.024,
+-       811.566,
+-       35.868,
+-       30.452
+-      ],
+-      [
+-       510.082,
+-       811.566,
+-       39.921,
+-       30.452
+-      ],
+-      [
+-       567.925,
+-       811.566,
+-       38.567,
+-       30.452
+-      ],
+-      [
+-       626.796,
+-       811.566,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       685.779,
+-       811.566,
+-       29.778,
+-       30.452
+-      ],
+-      [
+-       742.876,
+-       811.566,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       800.046,
+-       811.566,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       160.62,
+-       863.039,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       218.997,
+-       863.039,
+-       39.921,
+-       28.419
+-      ],
+-      [
+-       276.7,
+-       863.039,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       392.779,
+-       863.039,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       452.024,
+-       863.039,
+-       35.868,
+-       28.419
+-      ],
+-      [
+-       510.082,
+-       863.039,
+-       39.921,
+-       28.419
+-      ],
+-      [
+-       567.925,
+-       863.039,
+-       38.567,
+-       28.419
+-      ],
+-      [
+-       685.779,
+-       863.039,
+-       29.778,
+-       28.419
+-      ],
+-      [
+-       742.876,
+-       863.039,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       800.046,
+-       863.039,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       160.62,
+-       914.957,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       218.997,
+-       914.957,
+-       39.921,
+-       28.419
+-      ],
+-      [
+-       276.7,
+-       914.957,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       335.123,
+-       914.957,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       392.779,
+-       914.957,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       452.024,
+-       914.957,
+-       35.868,
+-       28.419
+-      ],
+-      [
+-       567.925,
+-       914.957,
+-       38.567,
+-       28.419
+-      ],
+-      [
+-       626.796,
+-       914.957,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       685.779,
+-       914.957,
+-       29.778,
+-       28.419
+-      ],
+-      [
+-       742.876,
+-       914.957,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       800.046,
+-       914.957,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       160.62,
+-       966.876,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       218.997,
+-       966.876,
+-       39.921,
+-       28.419
+-      ],
+-      [
+-       276.7,
+-       966.876,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       335.123,
+-       966.876,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       392.779,
+-       966.876,
+-       40.603,
+-       28.419
+-      ],
+-      [
+-       510.082,
+-       966.876,
+-       39.921,
+-       28.419
+-      ],
+-      [
+-       567.925,
+-       966.876,
+-       38.567,
+-       28.419
+-      ],
+-      [
+-       626.796,
+-       966.876,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       685.779,
+-       966.876,
+-       29.778,
+-       28.419
+-      ],
+-      [
+-       742.876,
+-       966.876,
+-       39.249,
+-       28.419
+-      ],
+-      [
+-       218.997,
+-       1018.068,
+-       39.921,
+-       30.452
+-      ],
+-      [
+-       335.123,
+-       1018.068,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       392.779,
+-       1018.068,
+-       40.603,
+-       30.452
+-      ],
+-      [
+-       510.082,
+-       1018.068,
+-       39.921,
+-       30.452
+-      ],
+-      [
+-       567.925,
+-       1018.068,
+-       38.567,
+-       30.452
+-      ],
+-      [
+-       626.796,
+-       1018.068,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       685.779,
+-       1018.068,
+-       29.778,
+-       30.452
+-      ],
+-      [
+-       742.876,
+-       1018.068,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       800.046,
+-       1018.068,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       160.62,
+-       1069.981,
+-       40.603,
+-       30.452
+-      ],
+-      [
+-       276.7,
+-       1069.981,
+-       40.603,
+-       30.452
+-      ],
+-      [
+-       335.123,
+-       1069.981,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       452.024,
+-       1069.981,
+-       35.868,
+-       30.452
+-      ],
+-      [
+-       510.082,
+-       1069.981,
+-       39.921,
+-       30.452
+-      ],
+-      [
+-       567.925,
+-       1069.981,
+-       38.567,
+-       30.452
+-      ],
+-      [
+-       626.796,
+-       1069.981,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       685.779,
+-       1069.981,
+-       29.778,
+-       30.452
+-      ],
+-      [
+-       742.876,
+-       1069.981,
+-       39.249,
+-       30.452
+-      ],
+-      [
+-       160.62,
+-       1123.114,
+-       40.603,
+-       29.773
+-      ],
+-      [
+-       276.7,
+-       1123.114,
+-       40.603,
+-       29.773
+-      ],
+-      [
+-       335.123,
+-       1123.114,
+-       39.249,
+-       29.773
+-      ],
+-      [
+-       392.779,
+-       1123.114,
+-       40.603,
+-       29.773
+-      ],
+-      [
+-       452.024,
+-       1123.114,
+-       35.868,
+-       29.773
+-      ],
+-      [
+-       510.082,
+-       1123.114,
+-       39.921,
+-       29.773
+-      ],
+-      [
+-       567.925,
+-       1123.114,
+-       38.567,
+-       29.773
+-      ],
+-      [
+-       626.796,
+-       1123.114,
+-       39.249,
+-       29.773
+-      ],
+-      [
+-       742.876,
+-       1123.114,
+-       39.249,
+-       29.773
+-      ],
+-      [
+-       800.046,
+-       1123.114,
+-       39.249,
+-       29.773
+-      ],
+-      [
+-       160.62,
+-       1176.245,
+-       40.603,
+-       29.099
+-      ],
+-      [
+-       218.997,
+-       1176.245,
+-       39.921,
+-       29.099
+-      ],
+-      [
+-       276.7,
+-       1176.245,
+-       40.603,
+-       29.099
+-      ],
+-      [
+-       335.123,
+-       1176.245,
+-       39.249,
+-       29.099
+-      ],
+-      [
+-       392.779,
+-       1176.245,
+-       40.603,
+-       29.099
+-      ],
+-      [
+-       452.024,
+-       1176.245,
+-       35.868,
+-       29.099
+-      ],
+-      [
+-       510.082,
+-       1176.245,
+-       39.921,
+-       29.099
+-      ],
+-      [
+-       567.925,
+-       1176.245,
+-       38.567,
+-       29.099
+-      ],
+-      [
+-       626.796,
+-       1176.245,
+-       39.249,
+-       29.099
+-      ],
+-      [
+-       685.779,
+-       1176.245,
+-       29.778,
+-       29.099
+-      ],
+-      [
+-       742.876,
+-       1176.245,
+-       39.249,
+-       29.099
+-      ]
+-     ],
+-     "litAsset": "U2-facade-A-lit",
+-     "ignite": {
+-      "time": [
+-       4.7,
+-       7.09
+-      ],
+-      "order": "wave",
+-      "from": [
+-       500,
+-       760
+-      ],
+-      "ramp": 0.3
+-     },
+-     "flicker": {
+-      "amount": 0.05,
+-      "hz": [
+-       0.15,
+-       0.5
+-      ]
+-     },
+-     "level": [
+-      0.85,
+-      1.0
++     ]
++    },
++    {
++     "id": "cable-2",
++     "type": "image",
++     "asset": "U2-data-cable",
++     "space": "world",
++     "at": [
++      696.0,
++      61.444
+      ],
+-     "content": {
+-      "kind": "wave-to-lines",
+-      "time": [
+-       4.9,
+-       7.35
+-      ],
+-      "dur": 1.2,
+-      "share": 0.7,
+-      "color": "white",
+-      "alpha": 0.85,
+-      "width": 2.8
++     "size": [
++      402.0,
++      55.556
++     ],
++     "z": 6,
++     "depth": {
++      "d": 0.9
+      },
+-     "strokeRole": "secondary",
+-     "_rule": "L3 (gate 4l: 1.6 u drew 1.62 u)"
++     "time": [
++      0,
++      7.84
++     ]
+     },
+     {
+      "id": "token-0",
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.35,
+       5.75
+@@ -2031,19 +3565,23 @@
+         1060
+        ],
+        [
+-        5.55,
+-        192,
++        5.35,
++        125.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.35,
+-        685.674
++        86.0
++       ],
++       [
++        5.15,
++        86.0
+        ],
+        [
+         5.55,
+-        841.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -2072,7 +3610,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.42,
+       5.82
+@@ -2111,19 +3652,23 @@
+         -60
+        ],
+        [
+-        5.62,
+-        214,
++        5.42,
++        369.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.42,
+-        688.674
++        89.0
++       ],
++       [
++        5.22,
++        89.0
+        ],
+        [
+         5.62,
+-        881.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -2152,7 +3697,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.49,
+       5.89
+@@ -2191,19 +3739,23 @@
+         1060
+        ],
+        [
+-        5.69,
+-        236,
++        5.49,
++        643.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.49,
+-        691.674
++        92.0
++       ],
++       [
++        5.29,
++        92.0
+        ],
+        [
+         5.69,
+-        921.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -2232,7 +3784,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.56,
+       5.96
+@@ -2271,19 +3826,23 @@
+         -60
+        ],
+        [
+-        5.76,
+-        258,
++        5.56,
++        831.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.56,
+-        694.674
++        95.0
++       ],
++       [
++        5.36,
++        95.0
+        ],
+        [
+         5.76,
+-        961.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -2312,7 +3871,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.63,
+       6.03
+@@ -2351,19 +3913,23 @@
+         1060
+        ],
+        [
+-        5.83,
+-        280,
++        5.63,
++        155.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.63,
+-        697.674
++        98.0
++       ],
++       [
++        5.43,
++        98.0
+        ],
+        [
+         5.83,
+-        841.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -2392,7 +3958,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.7,
+       6.1
+@@ -2431,19 +4000,23 @@
+         -60
+        ],
+        [
+-        5.9,
+-        302,
++        5.7,
++        399.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.7,
+-        685.674
++        86.0
++       ],
++       [
++        5.5,
++        86.0
+        ],
+        [
+         5.9,
+-        881.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -2472,7 +4045,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.77,
+       6.17
+@@ -2511,19 +4087,23 @@
+         1060
+        ],
+        [
+-        5.97,
+-        324,
++        5.77,
++        583.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.77,
+-        688.674
++        89.0
++       ],
++       [
++        5.57,
++        89.0
+        ],
+        [
+         5.97,
+-        921.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -2552,7 +4132,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.84,
+       6.24
+@@ -2591,19 +4174,23 @@
+         -60
+        ],
+        [
+-        6.04,
+-        346,
++        5.84,
++        861.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.84,
+-        691.674
++        92.0
++       ],
++       [
++        5.64,
++        92.0
+        ],
+        [
+         6.04,
+-        961.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -2632,7 +4219,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.91,
+       6.31
+@@ -2671,19 +4261,23 @@
+         1060
+        ],
+        [
+-        6.11,
+-        368,
++        5.91,
++        185.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.91,
+-        694.674
++        95.0
++       ],
++       [
++        5.71,
++        95.0
+        ],
+        [
+         6.11,
+-        841.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -2712,7 +4306,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       4.98,
+       6.38
+@@ -2751,19 +4348,23 @@
+         -60
+        ],
+        [
+-        6.18,
+-        390,
++        5.98,
++        339.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         4.98,
+-        697.674
++        98.0
++       ],
++       [
++        5.78,
++        98.0
+        ],
+        [
+         6.18,
+-        881.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -2792,7 +4393,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.05,
+       6.45
+@@ -2831,19 +4435,23 @@
+         1060
+        ],
+        [
+-        6.25,
+-        412,
++        6.05,
++        613.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.05,
+-        685.674
++        86.0
++       ],
++       [
++        5.85,
++        86.0
+        ],
+        [
+         6.25,
+-        921.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -2872,7 +4480,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.12,
+       6.52
+@@ -2911,19 +4522,23 @@
+         -60
+        ],
+        [
+-        6.32,
+-        434,
++        6.12,
++        891.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.12,
+-        688.674
++        89.0
++       ],
++       [
++        5.92,
++        89.0
+        ],
+        [
+         6.32,
+-        961.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -2952,7 +4567,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.19,
+       6.59
+@@ -2991,19 +4609,23 @@
+         1060
+        ],
+        [
+-        6.39,
+-        456,
++        6.19,
++        125.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.19,
+-        691.674
++        92.0
++       ],
++       [
++        5.99,
++        92.0
+        ],
+        [
+         6.39,
+-        841.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -3032,7 +4654,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.26,
+       6.66
+@@ -3071,19 +4696,23 @@
+         -60
+        ],
+        [
+-        6.46,
+-        478,
++        6.26,
++        369.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.26,
+-        694.674
++        95.0
++       ],
++       [
++        6.06,
++        95.0
+        ],
+        [
+         6.46,
+-        881.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -3112,7 +4741,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.33,
+       6.73
+@@ -3151,19 +4783,23 @@
+         1060
+        ],
+        [
+-        6.53,
+-        500,
++        6.33,
++        643.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.33,
+-        697.674
++        98.0
++       ],
++       [
++        6.13,
++        98.0
+        ],
+        [
+         6.53,
+-        921.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -3192,7 +4828,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.4,
+       6.8
+@@ -3231,19 +4870,23 @@
+         -60
+        ],
+        [
+-        6.6,
+-        522,
++        6.4,
++        831.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.4,
+-        685.674
++        86.0
++       ],
++       [
++        6.2,
++        86.0
+        ],
+        [
+         6.6,
+-        961.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -3272,7 +4915,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.47,
+       6.87
+@@ -3311,19 +4957,23 @@
+         1060
+        ],
+        [
+-        6.67,
+-        544,
++        6.47,
++        155.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.47,
+-        688.674
++        89.0
++       ],
++       [
++        6.27,
++        89.0
+        ],
+        [
+         6.67,
+-        841.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -3352,7 +5002,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.54,
+       6.94
+@@ -3391,19 +5044,23 @@
+         -60
+        ],
+        [
+-        6.74,
+-        566,
++        6.54,
++        399.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.54,
+-        691.674
++        92.0
++       ],
++       [
++        6.34,
++        92.0
+        ],
+        [
+         6.74,
+-        881.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -3432,7 +5089,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.61,
+       7.01
+@@ -3471,19 +5131,23 @@
+         1060
+        ],
+        [
+-        6.81,
+-        588,
++        6.61,
++        583.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.61,
+-        694.674
++        95.0
++       ],
++       [
++        6.41,
++        95.0
+        ],
+        [
+         6.81,
+-        921.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -3512,7 +5176,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.68,
+       7.08
+@@ -3551,19 +5218,23 @@
+         -60
+        ],
+        [
+-        6.88,
+-        610,
++        6.68,
++        861.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.68,
+-        697.674
++        98.0
++       ],
++       [
++        6.48,
++        98.0
+        ],
+        [
+         6.88,
+-        961.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -3592,7 +5263,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.75,
+       7.15
+@@ -3631,19 +5305,23 @@
+         1060
+        ],
+        [
+-        6.95,
+-        632,
++        6.75,
++        185.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.75,
+-        685.674
++        86.0
++       ],
++       [
++        6.55,
++        86.0
+        ],
+        [
+         6.95,
+-        841.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -3672,7 +5350,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.82,
+       7.22
+@@ -3711,19 +5392,23 @@
+         -60
+        ],
+        [
+-        7.02,
+-        654,
++        6.82,
++        339.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.82,
+-        688.674
++        89.0
++       ],
++       [
++        6.62,
++        89.0
+        ],
+        [
+         7.02,
+-        881.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -3752,7 +5437,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.89,
+       7.29
+@@ -3791,19 +5479,23 @@
+         1060
+        ],
+        [
+-        7.09,
+-        676,
++        6.89,
++        613.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.89,
+-        691.674
++        92.0
++       ],
++       [
++        6.69,
++        92.0
+        ],
+        [
+         7.09,
+-        921.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -3832,7 +5524,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       5.96,
+       7.36
+@@ -3871,19 +5566,23 @@
+         -60
+        ],
+        [
+-        7.16,
+-        698,
++        6.96,
++        891.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         5.96,
+-        694.674
++        95.0
++       ],
++       [
++        6.76,
++        95.0
+        ],
+        [
+         7.16,
+-        961.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -3912,7 +5611,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       6.03,
+       7.43
+@@ -3951,19 +5653,23 @@
+         1060
+        ],
+        [
+-        7.23,
+-        720,
++        7.03,
++        125.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         6.03,
+-        697.674
++        98.0
++       ],
++       [
++        6.83,
++        98.0
+        ],
+        [
+         7.23,
+-        841.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -3992,7 +5698,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       6.1,
+       7.5
+@@ -4031,19 +5740,23 @@
+         -60
+        ],
+        [
+-        7.3,
+-        742,
++        7.1,
++        369.1,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         6.1,
+-        685.674
++        86.0
++       ],
++       [
++        6.9,
++        86.0
+        ],
+        [
+         7.3,
+-        881.674,
++        165,
+         "in"
+        ]
+       ],
+@@ -4072,7 +5785,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       6.17,
+       7.57
+@@ -4111,19 +5827,23 @@
+         1060
+        ],
+        [
+-        7.37,
+-        764,
++        7.17,
++        643.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         6.17,
+-        688.674
++        89.0
++       ],
++       [
++        6.97,
++        89.0
+        ],
+        [
+         7.37,
+-        921.674,
++        180,
+         "in"
+        ]
+       ],
+@@ -4152,7 +5872,10 @@
+      "type": "shape",
+      "shape": "ellipse",
+      "space": "world",
+-     "z": 8,
++     "z": 7,
++     "depth": {
++      "d": 0.9
++     },
+      "time": [
+       6.24,
+       7.64
+@@ -4191,19 +5914,23 @@
+         -60
+        ],
+        [
+-        7.44,
+-        786,
++        7.24,
++        831.9,
+         "out"
+        ]
+       ],
+       "y": [
+        [
+         6.24,
+-        691.674
++        92.0
++       ],
++       [
++        7.04,
++        92.0
+        ],
+        [
+         7.44,
+-        961.674,
++        150,
+         "in"
+        ]
+       ],
+@@ -4227,6 +5954,51 @@
+       ]
+      }
+     },
++    {
++     "id": "lab-e",
++     "type": "text",
++     "copy": "le",
++     "font": "display",
++     "size": 36,
++     "color": "textWarm",
++     "align": "center",
++     "tier": "T1",
++     "space": "world",
++     "z": 12,
++     "at": [
++      500,
++      289.1
++     ],
++     "time": [
++      0.32,
++      7.84
++     ],
++     "style": {
++      "filter": "drop-shadow(0px 2px 8px rgba(4,10,20,0.95))"
++     },
++     "tracks": {
++      "opacity": [
++       [
++        0.32,
++        0
++       ],
++       [
++        0.72,
++        1,
++        "enter"
++       ],
++       [
++        7.54,
++        1
++       ],
++       [
++        7.84,
++        0,
++        "exit"
++       ]
++      ]
++     }
++    },
+     {
+      "id": "lab-t",
+      "type": "text",
+@@ -4240,7 +6012,7 @@
+      "z": 12,
+      "at": [
+       500,
+-      600
++      50
+      ],
+      "time": [
+       4.45,

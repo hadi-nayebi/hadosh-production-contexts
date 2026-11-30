@@ -203,3 +203,25 @@ r4 #76 / r4-verify #76 and s-codex-051: the hero is still a capsule on its rise 
 If the owner wants a pure dot throughout, drop `streak` from `hero-back` (third row); the patch keeps 3 u so the hero has the same look as on its other moves.
 
 **Verified in scratch worktrees:** the patch applies after the seven (`git apply --check`) and reverses cleanly; `build_u3.py` rebuilds the patched `desk.json` byte for byte; `validate.mjs` 0 errors; audit with contrast at every frame (1/30 s) over 126.5–129.34 s PASS (I13 core 4.00–8.00 u, field 34.0–68.0 u); Unit 3 whole (93.63–129.34 s @ 0.25 s) with contrast PASS. Stills read at full size at 127.8, 128.2, 128.6, 129.0 and 129.3 s against the branch and the no-streak reference: `reviews/r4/verify-3/hero-76-rise.jpg`. At 129.0 s the core is round and settled inside the arched window as the dawn glow rises. At phone width (390 px) at 128.2–129.3 s the branch's hero reads as a streak at 129.3 s; with the patch it reads as a round dot in the window.
+
+## r4-43-u2-2.7.patch (hourly run, 2026-11-30 11:34Z; r4 #43, gate 4n (2), PLAN 2.7 revision)
+
+PLAN 2.7 built as the revision planned at 04:34Z, on the delivered U2-shopfront-B/-lit take 01 (s-codex-050) with the measured placement from `plan/build/u2_shopfront_fit.py`. It replaces the r3/r4 energy unit (loads hanging from rods in open sky, a tilt away from the power line at "token", the two labels never in one frame). Picture only: unit timing, voice and music clips are unchanged, and no other unit's JSON changes.
+
+Apply on the branch at e9bd0ea or later (alone, or after the nine r4 patches listed in WORKLOG; checked both ways): `git apply cut/plan/proposals/r4-43-u2-2.7.patch`, then `python3 cut/plan/build/build_u2.py`, which reproduces `units/02-work/energy.json` and `assets/U2-facade-B.whole-windows.json` byte for byte.
+
+| Change | Rule |
+|---|---|
+| One held frame at street level, straight on to facade B (fit: x −731.2, y −781.4, 2,550 u): four apartment windows above, four shop bays below; a 1.00 → 1.06 push toward the token row that keeps world y 50 at frame y 50. No tilt, no cut inside the beat. | PLAN 2.7, P14, skill §5, T5 |
+| U2-shopfront-B at the fit (x 25.2, y 241.7, 947.8 × 263.3 u), repeated one period each side; pavement from U2-street-ground's rows below 73.5% under the plinth | PLAN 2.7 fit, I6 |
+| The four loads on their counters (counter top measured on the plate, row 1195): bulb 118 u hanging from the bay ceiling, motor 150, heater 138, radio 128 u, each standing on its measured alpha bottom with a contact shadow. Idle loads −1.2 stops (r4 #56); each switches on as the pulse passes its drop. | I9 (≥ 112 u), I8, r4 #43/#44 |
+| The bays light one by one from the lit twin (`lights` with `litAsset`, order index, 0.2 s after the pulse passes each drop) | E5, PLAN 2.7 |
+| The power line: one photographed wire cropped from U2-power-lines (x .19–.40, y .53–.59: no pole, lamp or trees), at d 0.9, traced along its own measured centre line with a 4 u core and a 2 u warm underside; four 4 u service drops to the fascia. At d 0.6 the depth blur smeared it into the stone (first still). | I1, L1/L2, r4 #46 |
+| The electron pulse runs the traced wire (5 u core; 7 u read as a blob on a 4 u wire) | r4 #45, skill §4 (linear for mechanical motion) |
+| The data cable (U2-data-cable, three abutting copies at 400 u, d 0.9) along the lintel above the apartment row; tokens run along it and drop into the four windows | PLAN 2.7 |
+| Facade B windows light in a wave from the cable at "token", from the lit twin; reveal rects are whole panes taken from the twins' difference and widened pier to pier (find_windows' segments left dark strips in lit windows). The language work (`wave-to-lines`) is drawn in every window, inside the glass (rects inset 31 u a side). | E5, L3, I3 |
+| "electron stream → energy" printed on the fascia (T1 36 u, from "electron" to the end); "token stream → intelligence" above the cable (T1 36 u, from "token" to the end): both labels share the frame for the second half of the line | P14, I11, T1, T5, T6 |
+
+**Verified in a scratch worktree:** validate 0 errors; `audit.mjs --from 69.65 --to 77.49 --step 0.1 --contrast` PASS (79 samples; the first try failed T5 on the top label at 74.1–77.3 s under a centre push, fixed by the anchored push); the rebuild is byte-identical; stills read at full size, at 25% (`reviews/r3-gate-evidence/8-u2_2.7_restaged_sheet_25pct.jpg`) and at 390 px. Evidence: `8-u2_2.7_restaged_71.0_electron.jpg`, `8-u2_2.7_restaged_76.6_both_labels.jpg`.
+
+**Still open for the owner (not changed here):** both joins are hard cuts, as before (notice → shopfront at 69.65 s; shopfront → city aerial at 77.49 s, `8-u2_2.7_restaged_joins.jpg`): gate 4n (3), push-throughs. The data cable's three copies repeat its junction box every 400 u; a single wider cable plate from Codex would remove the repeat. The bulb hangs on a 10 u flex from the bay ceiling.
