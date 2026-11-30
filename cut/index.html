@@ -481,6 +481,10 @@ TYPES.svg = { draw(g, n, t, ctx) { const svg = svgAsset(n); if (n.parts) for (co
 // Tinted copy of a sprite strip (cached): the sprite's own shading, pulled toward `color` by `amount` (0-1).
 // Used to tell populations apart (e.g. a flock catching warm light) without a second asset.
 const tintCache = new Map();
+// sprite `tintAmount`: a number, or a track of [t, amount] keys in the swarm's time (birds catching a light as they fly
+// into it). A track is quantised to 1/40 so the tinted sheets stay a small cache (a step of 0.025 is under the eye's
+// lightness threshold on a 1.6 % bird: Weber fraction about 2 %).
+function tintAt(Sp, t) { const a = Sp.tintAmount; if (a == null) return 1; if (typeof a === 'number') return a; return Math.round(clamp(track(a, t, 1), 0, 1) * 40) / 40; }
 function tintedSprite(img, color, amount) { const key = img.src + '|' + color + '|' + amount; let c = tintCache.get(key); if (c) return c;
   c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
   x.globalCompositeOperation = 'source-atop'; x.globalAlpha = amount; x.fillStyle = col(color); x.fillRect(0, 0, c.width, c.height); tintCache.set(key, c); return c; }
@@ -919,7 +923,7 @@ TYPES.swarm = {
           let fi = Math.floor((S.rnd[j] * 7.31 + t * hz) * nf) % nf;
           if (Sp.glide && Math.sin(TAU * (t / Sp.glide.period + S.rnd[j] * 3.7)) > 1 - 2 * Sp.glide.share) fi = Sp.glideFrame ?? 0;
           const h = S.hd[j], w = sz, hh = sz * fh / fw; g.globalAlpha = Math.min(1, a); g.save(); g.translate(x, y); g.rotate(h); if (Math.cos(h) < 0) g.scale(1, -1);
-          g.drawImage(Sp.tint ? tintedSprite(img, Sp.tint, Sp.tintAmount ?? 1) : img, fi * fw, 0, fw, fh, -w / 2, -hh / 2, w, hh); g.restore(); continue; }
+          g.drawImage(Sp.tint ? tintedSprite(img, Sp.tint, tintAt(Sp, t)) : img, fi * fw, 0, fw, fh, -w / 2, -hh / 2, w, hh); g.restore(); continue; }
         if (p.shape === 'grain') { const rot = S.rnd[j] * 3; g.globalAlpha = Math.min(1, a) * (p.shadow ? p.shadow.alpha : 0); if (p.shadow) { g.fillStyle = '#000'; g.fillRect(x + p.shadow.offset[0] - sz / 2, y + p.shadow.offset[1] - sz / 2, sz, sz * .8); }
           g.globalAlpha = Math.min(1, a); g.fillStyle = c; g.save(); g.translate(x, y); g.rotate(rot); g.fillRect(-sz / 2, -sz * .4, sz, sz * .8); g.restore(); continue; }
         if (p.halo) drawGlow(g, x, y, p.halo.radius * band.size, c, Math.min(1, a * p.halo.alpha * 1.6));
