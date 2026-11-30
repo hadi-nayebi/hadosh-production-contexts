@@ -1,8 +1,8 @@
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index 3f7361a..9d5d3c6 100644
+index 3f7361a..56735b9 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
-@@ -515,19 +515,39 @@ tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [0.25, 0.6])
+@@ -515,31 +515,61 @@ tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [0.25, 0.6])
  power = [plate('earth', 'U2-earth-night', EARTH2, 1, unit_dur=pu.duration, tracks={'opacity': [[q(tf[0]), 1], [q(tf[1]), 0, 'smooth']]}),
           plate('industrial', 'U2-industrial', IND, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[0]), 0], [q(tf[1]), 1, 'smooth']]}, edgeFade={'left': 0.06, 'right': 0.06, 'top': 0.06, 'bottom': 0.06}),
           plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration), plate('library', 'U2-library-window', LIB, 2, unit_dur=pu.duration)]
@@ -52,8 +52,35 @@ index 3f7361a..9d5d3c6 100644
  # across the river: the towers; inside the lit lobby four people do four kinds of thinking work (150 u each, I9)
  LOB = [TOW[0] + 0.62 * TOW[2], TOW[1] + 0.447 * TOW[3], 0.30 * TOW[2], 0.087 * TOW[3]]   # the lit lobby rooms (measured on a render: world y 251-300)
  COG = ['U2-cog-doctor', 'U2-cog-scientist', 'U2-cog-translator', 'U2-cog-engineer']; CS = 50   # x zoom 4.2 = 210 u; each person ~75% of it, >= 150 u (I9)
++# Gate 4n (4), the cognitive side: each person stands in their own lit opening of the lobby, feet on its floor line,
++# clipped by that opening (`through`), never across the mullions. The openings were measured on a full-size frame at
++# 91.2 s (camera on CAM_LOB, zoom 4.25: world = centre + (px / 1.92 - frame centre) / zoom), in world units.
++OPEN = [(1669.5, 253.8, 1707.5, 297.4), (1713.0, 250.2, 1754.7, 294.9), (1763.9, 246.5, 1809.5, 291.6), (1817.2, 245.3, 1853.3, 290.0)]
++COG_BB = {'U2-cog-doctor': (0.297, 0.115, 0.709, 0.88), 'U2-cog-scientist': (0.181, 0.187, 0.832, 0.833),
++          'U2-cog-translator': (0.016, 0.175, 0.986, 0.833), 'U2-cog-engineer': (0.169, 0.173, 0.861, 0.83)}   # alpha boxes (threshold 120)
+ for i, a in enumerate(COG):
+-    x = LOB[0] + LOB[2] / 2 + (i - 1.5) * 57; ta = T_LOB - 0.1 + i * 0.3
+-    power.append(plate(f'cog-{i}', a, [R3(x - CS / 2), R3(LOB[1] + LOB[3] - CS), CS, CS], 3, unit_dur=pu.duration, through={'rect': [R3(v) for v in LOB], 'd': 1},
+-                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}))
++    ox0, oy0, ox1, oy1 = OPEN[i]; bb = COG_BB[a]; ta = T_LOB - 0.1 + i * 0.3
++    CSi = R3(min(35 / (bb[3] - bb[1]), 0.92 * (ox1 - ox0) / (bb[2] - bb[0])))   # subject 35 u world tall (149 u at zoom 4.25), or as wide as the opening allows
++    x = (ox0 + ox1) / 2; foot = oy1 - 1.0
++    assert (bb[3] - bb[1]) * CSi * 4.2 >= 112, f'{a} under I9'
++    power.append(plate(f'cog-{i}', a, [R3(x - CSi * (bb[0] + bb[2]) / 2), R3(foot - CSi * bb[3]), CSi, CSi], 3, unit_dur=pu.duration,
++                       through={'rect': [R3(ox0 + 0.5), R3(oy0 + 0.5), R3(ox1 - ox0 - 1), R3(oy1 - oy0 - 1)], 'd': 1},
++                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}, _rule=f'I9 {(bb[3] - bb[1]) * CSi * 4.2:.0f} u at zoom 4.2; inside its own opening (gate 4n (4))'))
+     for m in range(5):
+         tm = ta - 0.5 + m * 0.08
+-        power.append({'id': f'cog-{i}-mote-{m}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 5, 'time': [q(tm), q(tm + 0.6)], 'blend': 'add', 'center': [R3(x + (m - 2) * 4), R3(LOB[1] - 60)],
++        power.append({'id': f'cog-{i}-mote-{m}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 5, 'time': [q(tm), q(tm + 0.6)], 'blend': 'add', 'center': [R3(x + (m - 2) * 4), R3(oy0 - 8)],   # starts on the lintel, below "cognitive power" (I3, T6)
+                       'radius': [2.2, 2.2], 'fill': {'radial': {'stops': [[0, '#FFE3A8FF'], [1, '#FFB54700']]}},
+-                      'tracks': {'y': [[q(tm), 0], [q(tm + 0.55), 75, 'in']], 'opacity': [[q(tm), 0], [q(tm + 0.1), 1], [q(tm + 0.6), 0]]}})
++                      'tracks': {'y': [[q(tm), 0], [q(tm + 0.55), 30, 'in']], 'opacity': [[q(tm), 0], [q(tm + 0.1), 1], [q(tm + 0.6), 0]]}})
+ power.append(label('lab-c', 'lc', 'cognitive power', [500, 52], q(T_LOB - 0.1), q(t_lib + 0.15), C6, space='frame'))
+ power[-1]['_why'] = 'frame space while the camera is pushed in on the lobby (T1 36 u effective)'
+ # 2.11: a whip right finds the library's tall lit window; push through its glass (Unit 3 opens inside)
 diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
-index e5cbfd7..386f7a1 100644
+index e5cbfd7..5e7c743 100644
 --- a/cut/units/02-work/power.json
 +++ b/cut/units/02-work/power.json
 @@ -346,8 +346,8 @@
@@ -564,3 +591,571 @@ index e5cbfd7..386f7a1 100644
          0,
          "exit"
         ]
+@@ -1403,12 +1603,12 @@
+      "asset": "U2-cog-doctor",
+      "space": "world",
+      "at": [
+-      1659.5,
+-      250.375
++      1665.487,
++      256.138
+      ],
+      "size": [
+-      50,
+-      50
++      45.752,
++      45.752
+      ],
+      "z": 3,
+      "depth": {
+@@ -1420,10 +1620,10 @@
+      ],
+      "through": {
+       "rect": [
+-       1620.0,
+-       251.438,
+-       300.0,
+-       48.938
++       1670.0,
++       254.3,
++       37.0,
++       42.6
+       ],
+       "d": 1
+      },
+@@ -1439,7 +1639,8 @@
+         "enter"
+        ]
+       ]
+-     }
++     },
++     "_rule": "I9 147 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+      "id": "cog-0-mote-0",
+@@ -1453,8 +1654,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1676.5,
+-      191.438
++      1680.5,
++      245.8
+      ],
+      "radius": [
+       2.2,
+@@ -1482,7 +1683,7 @@
+        ],
+        [
+         5.82,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1514,8 +1715,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1680.5,
+-      191.438
++      1684.5,
++      245.8
+      ],
+      "radius": [
+       2.2,
+@@ -1543,7 +1744,7 @@
+        ],
+        [
+         5.9,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1575,8 +1776,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1684.5,
+-      191.438
++      1688.5,
++      245.8
+      ],
+      "radius": [
+       2.2,
+@@ -1604,7 +1805,7 @@
+        ],
+        [
+         5.98,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1636,8 +1837,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1688.5,
+-      191.438
++      1692.5,
++      245.8
+      ],
+      "radius": [
+       2.2,
+@@ -1665,7 +1866,7 @@
+        ],
+        [
+         6.06,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1697,8 +1898,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1692.5,
+-      191.438
++      1696.5,
++      245.8
+      ],
+      "radius": [
+       2.2,
+@@ -1726,7 +1927,7 @@
+        ],
+        [
+         6.14,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1752,12 +1953,12 @@
+      "asset": "U2-cog-scientist",
+      "space": "world",
+      "at": [
+-      1716.5,
+-      250.375
++      1706.408,
++      248.768
+      ],
+      "size": [
+-      50,
+-      50
++      54.18,
++      54.18
+      ],
+      "z": 3,
+      "depth": {
+@@ -1769,10 +1970,10 @@
+      ],
+      "through": {
+       "rect": [
+-       1620.0,
+-       251.438,
+-       300.0,
+-       48.938
++       1713.5,
++       250.7,
++       40.7,
++       43.7
+       ],
+       "d": 1
+      },
+@@ -1788,7 +1989,8 @@
+         "enter"
+        ]
+       ]
+-     }
++     },
++     "_rule": "I9 147 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+      "id": "cog-1-mote-0",
+@@ -1802,8 +2004,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1733.5,
+-      191.438
++      1725.85,
++      242.2
+      ],
+      "radius": [
+       2.2,
+@@ -1831,7 +2033,7 @@
+        ],
+        [
+         6.12,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1863,8 +2065,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1737.5,
+-      191.438
++      1729.85,
++      242.2
+      ],
+      "radius": [
+       2.2,
+@@ -1892,7 +2094,7 @@
+        ],
+        [
+         6.2,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1924,8 +2126,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1741.5,
+-      191.438
++      1733.85,
++      242.2
+      ],
+      "radius": [
+       2.2,
+@@ -1953,7 +2155,7 @@
+        ],
+        [
+         6.28,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -1985,8 +2187,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1745.5,
+-      191.438
++      1737.85,
++      242.2
+      ],
+      "radius": [
+       2.2,
+@@ -2014,7 +2216,7 @@
+        ],
+        [
+         6.36,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2046,8 +2248,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1749.5,
+-      191.438
++      1741.85,
++      242.2
+      ],
+      "radius": [
+       2.2,
+@@ -2075,7 +2277,7 @@
+        ],
+        [
+         6.44,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2101,12 +2303,12 @@
+      "asset": "U2-cog-translator",
+      "space": "world",
+      "at": [
+-      1773.5,
+-      250.375
++      1765.032,
++      254.574
+      ],
+      "size": [
+-      50,
+-      50
++      43.249,
++      43.249
+      ],
+      "z": 3,
+      "depth": {
+@@ -2118,10 +2320,10 @@
+      ],
+      "through": {
+       "rect": [
+-       1620.0,
+-       251.438,
+-       300.0,
+-       48.938
++       1764.4,
++       247.0,
++       44.6,
++       44.1
+       ],
+       "d": 1
+      },
+@@ -2137,7 +2339,8 @@
+         "enter"
+        ]
+       ]
+-     }
++     },
++     "_rule": "I9 120 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+      "id": "cog-2-mote-0",
+@@ -2151,8 +2354,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1790.5,
+-      191.438
++      1778.7,
++      238.5
+      ],
+      "radius": [
+       2.2,
+@@ -2180,7 +2383,7 @@
+        ],
+        [
+         6.42,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2212,8 +2415,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1794.5,
+-      191.438
++      1782.7,
++      238.5
+      ],
+      "radius": [
+       2.2,
+@@ -2241,7 +2444,7 @@
+        ],
+        [
+         6.5,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2273,8 +2476,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1798.5,
+-      191.438
++      1786.7,
++      238.5
+      ],
+      "radius": [
+       2.2,
+@@ -2302,7 +2505,7 @@
+        ],
+        [
+         6.58,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2334,8 +2537,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1802.5,
+-      191.438
++      1790.7,
++      238.5
+      ],
+      "radius": [
+       2.2,
+@@ -2363,7 +2566,7 @@
+        ],
+        [
+         6.66,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2395,8 +2598,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1806.5,
+-      191.438
++      1794.7,
++      238.5
+      ],
+      "radius": [
+       2.2,
+@@ -2424,7 +2627,7 @@
+        ],
+        [
+         6.74,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2450,12 +2653,12 @@
+      "asset": "U2-cog-engineer",
+      "space": "world",
+      "at": [
+-      1830.5,
+-      250.375
++      1810.533,
++      249.165
+      ],
+      "size": [
+-      50,
+-      50
++      47.994,
++      47.994
+      ],
+      "z": 3,
+      "depth": {
+@@ -2467,10 +2670,10 @@
+      ],
+      "through": {
+       "rect": [
+-       1620.0,
+-       251.438,
+-       300.0,
+-       48.938
++       1817.7,
++       245.8,
++       35.1,
++       43.7
+       ],
+       "d": 1
+      },
+@@ -2486,7 +2689,8 @@
+         "enter"
+        ]
+       ]
+-     }
++     },
++     "_rule": "I9 132 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+      "id": "cog-3-mote-0",
+@@ -2500,8 +2704,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1847.5,
+-      191.438
++      1827.25,
++      237.3
+      ],
+      "radius": [
+       2.2,
+@@ -2529,7 +2733,7 @@
+        ],
+        [
+         6.72,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2561,8 +2765,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1851.5,
+-      191.438
++      1831.25,
++      237.3
+      ],
+      "radius": [
+       2.2,
+@@ -2590,7 +2794,7 @@
+        ],
+        [
+         6.8,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2622,8 +2826,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1855.5,
+-      191.438
++      1835.25,
++      237.3
+      ],
+      "radius": [
+       2.2,
+@@ -2651,7 +2855,7 @@
+        ],
+        [
+         6.88,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2683,8 +2887,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1859.5,
+-      191.438
++      1839.25,
++      237.3
+      ],
+      "radius": [
+       2.2,
+@@ -2712,7 +2916,7 @@
+        ],
+        [
+         6.96,
+-        75,
++        30,
+         "in"
+        ]
+       ],
+@@ -2744,8 +2948,8 @@
+      ],
+      "blend": "add",
+      "center": [
+-      1863.5,
+-      191.438
++      1843.25,
++      237.3
+      ],
+      "radius": [
+       2.2,
+@@ -2773,7 +2977,7 @@
+        ],
+        [
+         7.04,
+-        75,
++        30,
+         "in"
+        ]
+       ],
