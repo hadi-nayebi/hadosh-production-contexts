@@ -321,15 +321,19 @@ def stick_keys(mode, S_=None):
     S_ = S_ or strokes
     ck, leaves = [], []                          # ck: [t, x, y, ease]; leaves: (t_out_start, t_out, t_in, t_in_end)
     ck += [[c_lift, *RAIL_TIP, None], [R3(c_lift + 0.2), *via(RAIL_TIP, S_[0]['points'][0], 0.4, 18), 'inout']]
-    busy = -1
+    busy, prev = -1, None
+    grp = lambda m: m['id'].rsplit('-s', 1)[0] if m is not None else None   # the word or drawing a stroke belongs to
     for i, n in enumerate(S_):
         a, b = n['draw'][0][0], n['draw'][-1][0]
         if a < busy - 1e-3: continue             # drawn while another stroke is (the ticks while the timeline runs): the stick stays on the longer line
-        busy = b
+        busy, same, prev = b, grp(prev) == grp(n), n
         if ck[-1][0] < a - 1e-3:                 # pen up: an arc from where it is to the stroke's start (lift grows with distance, 2-14 u)
             p0 = ck[-1][1:3]; p1 = n['points'][0]; gap = a - ck[-1][0]; dist = math.dist(p0, p1)
             reach = gap >= REACH_T and dist / U_PER_M / gap <= REACH_V
-            if mode == 'reach' and i > 0 and not reach and dist > 2 * REST[1]:   # i 0: the keyed arc up from the rail (above)
+            # s-codex-045: inside one word or drawing the hand stays on the board (a hop there is at most 90 u on screen,
+            # under the 1/3 rule's 333 u); leaving between two strokes of the figure read as the chalk blinking at 9.4-9.8 s.
+            # The hand leaves only between lines or drawings.
+            if mode == 'reach' and i > 0 and not reach and not same and dist > 2 * REST[1]:   # i 0: the keyed arc up from the rail (above)
                 leaves.append((R3(ck[-1][0] - LIFT_T), R3(ck[-1][0]), R3(a), R3(a + LIFT_T)))
                 ck.append([R3(a), *p1, 'hold'])  # not drawn in between: it jumps while off the board
             elif gap >= REST_GAP:                # a real pause: the stick is drawn back off the letters (down-right, the way it points), waits, comes in
