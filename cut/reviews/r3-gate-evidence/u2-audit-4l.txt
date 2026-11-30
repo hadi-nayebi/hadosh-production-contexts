@@ -12,14 +12,18 @@ T1    65.8–68.1   en1: T1 text at 26.6 u, minimum 33 u
 T1    65.8–68.1   en2: T1 text at 26.6 u, minimum 33 u
 T1    65.8–68.1   en3: T1 text at 26.6 u, minimum 33 u
 T1    67.6–68.1   es0: T1 text at 31.6 u, minimum 33 u
+T6    67.6–69.6   es0: contrast 2.79:1 as seen (bare 2.79:1), minimum 4.5:1
 T1    67.6–68.1   es1: T1 text at 31.6 u, minimum 33 u
 T1    67.6–68.1   es2: T1 text at 31.6 u, minimum 33 u
 T1    67.6–68.1   es3: T1 text at 31.6 u, minimum 33 u
+T6    67.8–69.6   es1: contrast 2.84:1 as seen (bare 2.84:1), minimum 4.5:1
+T6    68.1–69.6   es2: contrast 2.38:1 as seen (bare 2.38:1), minimum 4.5:1
+T6    68.6–69.6   es3: contrast 2.83:1 as seen (bare 2.83:1), minimum 4.5:1
 T5    73.6–74.1   lab-e: outside title-safe: box 284,-280,716,-243
 T5    74.1–77.3   lab-t: outside title-safe: box 274,11,726,47
 L2    75.1–77.3   windows-A2: primary stroke at 1.62 u, minimum 3 u
 T5    86.8–89.1   lab-p: outside title-safe: box 374,28,625,65
 
-188 samples, 46.9–93.6 s every 0.25 s. FAIL: I13 ×1, T1 ×11, T5 ×4, T2 ×1, L2 ×4
+188 samples, 46.9–93.6 s every 0.25 s. FAIL: I13 ×1, T1 ×11, T5 ×4, T2 ×1, L2 ×4, T6 ×4
 I13 hero checked in 22 draws (0 fading, field not applied): core 1.90–2.01 u, field 15.9–16.8 u
 exit 1
