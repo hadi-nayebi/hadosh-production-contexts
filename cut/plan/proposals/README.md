@@ -25,7 +25,9 @@ Apply on the branch at d327cdb or later: `git apply cut/plan/proposals/u2-gate-4
 
 **Whole film with the patch applied:** `python3 tools/preflight.py --stems DIR --audit` (the delivery check, gate 4l): validate 0/0; loudest effect −21.6 dB re narration; A10 509 frames PASS; picture audit with contrast, 618 samples over 0–154.4 s: PASS; **PREFLIGHT PASSED** (it fails on the branch today, all in Unit 2). 
 
-**Left for the owner (not 4l, found while checking):** the summary card is on screen about 0.9 s before the whip to the city (T8 asks 2–6 s for a callout), and the whip carries it in motion blur. Fixing that means moving the whip, which is a timing decision.
+**Summary card, one must-read word (hourly run 2026-11-30 04:34Z, s-codex-047):** the card is settled for only about 0.36 s (59.61–59.97 s) before it fades with the whip, too short to read "Summary" and "3 key points" on first viewing. The narration says only "a summary", so the card now carries one must-read word, "Summary" (T1), and shows the three key points as three bulleted texture lines (T4) instead of a second line of words. One word needs about 0.33 s at the BBC's 180 words a minute; "Summary" reads from about 59.4 s (stills 59.30–60.00 s read at full size). No timing changes. Verified: validate 0 errors; audit with contrast 58.9–60.19 s at every frame (0.033 s) and 56.64–60.19 s @ 0.1 s PASS; the patch applies to the branch (`git apply --check`).
+
+**Still left for the owner (not 4l):** the card is on screen about 0.9 s in all, under T8's 2–6 s for a callout. Meeting T8 means moving the whip into L11 (the street pull-back starts on L11 at 60.42 s), which is a timing decision for the owner or Hadi.
 
 ## u1-gate-4m.patch (hourly run, 2026-11-30 03:34Z)
 

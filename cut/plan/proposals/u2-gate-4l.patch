@@ -1,5 +1,5 @@
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index cdd614f..a10b551 100644
+index cdd614f..3f7361a 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
 @@ -78,7 +78,7 @@ land = {'id': 'land-birds', 'type': 'swarm', 'space': 'world', 'time': [0, s(t_w
@@ -26,7 +26,7 @@ index cdd614f..a10b551 100644
  
  # ---------------- camera ----------------
  CAM_WIDE = (500, 266, 1.0)
-@@ -225,22 +227,22 @@ def tline(id_, key, text, size, tier, at, t0, t1, cps=None, font='display', colo
+@@ -225,22 +227,24 @@ def tline(id_, key, text, size, tier, at, t0, t1, cps=None, font='display', colo
  TV = 36 / CAM_V[2]                  # T1 36 u on screen
  # One short line, typed fast, so it is whole and readable before the whip (r3 render: the two-line note was
  # still typing 'on th' when the camera left).
@@ -38,8 +38,11 @@ index cdd614f..a10b551 100644
    'center': [R3(REPORT[0]), R3(REPORT[1])], 'radius': [44, 18], 'fill': {'radial': {'stops': [[0, '#FFD9A066'], [1, '#FFD9A000']]}},
    'tracks': {'opacity': [[w(t_long), 0], [w(t_long + 0.3), 1], [w(t_summ), 1], [w(t_summ + 0.4), 0.4]]}}
 -TD = 36 / CAM_D[2]; CARD = [R3(REPORT[0] - 95), R3(REPORT[1] - 150), 150, 92]
+-COPY2['sum'] = 'Summary'; COPY2['sum2'] = '3 key points'
 +TD = 40 / CAM_D[2]; CARD = [R3(REPORT[0] - 95), R3(REPORT[1] - 150), 150, 92]
- COPY2['sum'] = 'Summary'; COPY2['sum2'] = '3 key points'
++# one must-read word, the word the narration says (s-codex-047: the card is settled about 0.36 s before the whip, too short to read a
++# second line on first viewing; the three key points are shown as three bulleted texture lines instead of words)
++COPY2['sum'] = 'Summary'
  card = {'id': 'summary-card', 'type': 'group', 'space': 'world', 'z': 4, 'time': [w(t_summ - 0.05), wn.duration], 'origin': [R3(REPORT[0]), R3(REPORT[1])],
 -  'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter']], 'scale': [[w(t_summ - 0.05), 0.25], [w(t_summ + 0.6), 1, 'enter']]},
 +  'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter'], [R3(wn.duration - 0.22), 1], [R3(wn.duration - 0.1), 0, 'exit']], 'scale': [[w(t_summ - 0.05), 0.85], [w(t_summ + 0.35), 1, 'enter']]}, '_rule': 'T1/T2: a lift from 0.85, so its text never draws under tier while it is visible (gate 4l: from 0.25 it drew 25.6 u)',
@@ -49,13 +52,13 @@ index cdd614f..a10b551 100644
 -    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)]},
 -    {'id': 'card-sub', 'type': 'text', 'copy': 'sum2', 'font': 'body', 'size': R3(26 / CAM_D[2]), 'color': '#3A4250', 'align': 'left', 'tier': 'T2', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 44)]}] +
 -    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 58 + i * 10)], 'size': [[110, 92, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines'} for i in range(3)]}
-+    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)], '_rule': 'T1 34 u at the lift\'s 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)'},
-+    {'id': 'card-sub', 'type': 'text', 'copy': 'sum2', 'font': 'body', 'size': R3(30 / CAM_D[2]), 'color': '#3A4250', 'align': 'left', 'tier': 'T2', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 48)], '_rule': 'T2 25.5 u at the lift\'s 0.85 (gate 4l: 26 u drew 22.8 u)'}] +
-+    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 66 + i * 9)], 'size': [[110, 92, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines'} for i in range(3)]}
++    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)], '_rule': 'T1 34 u at the lift\'s 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)'}] +
++    [{'id': f'card-b{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 46 + i * 14)], 'size': [4.4, 4.4], 'radius': 2.2, 'fill': '#5A6270', '_role': 'texture (T4): the bullet of one key point'} for i in range(3)] +
++    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 22), R3(CARD[1] + 46.6 + i * 14)], 'size': [[108, 90, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines, three bullets = the key points'} for i in range(3)]}
  plates2 = [{'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
             {'id': 'document-window', 'type': 'image', 'asset': 'U2-window-document', 'at': DO[:2], 'size': DO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]}]
  ARRIVE = 0.3
-@@ -295,10 +297,12 @@ street = [copy.deepcopy(p) for p in plates]
+@@ -295,10 +299,12 @@ street = [copy.deepcopy(p) for p in plates]
  for p in street:
      p['time'] = [0, cu.duration]
      if p['id'] == 'sky': p.update({'at': [-700, -420], 'size': [2400, 1350]})
@@ -69,7 +72,7 @@ index cdd614f..a10b551 100644
              '_why': '2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)'}
  ASSETS.update({i: IMGU2(i) for i in ['U2-facade-B-lit', 'U2-facade-C-lit']})
  city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.windows.json', 4, 0),
-@@ -318,8 +322,8 @@ aer_lights = {'id': 'answers', 'type': 'lights', 'space': 'world', 'time': [0, c
+@@ -318,8 +324,8 @@ aer_lights = {'id': 'answers', 'type': 'lights', 'space': 'world', 'time': [0, c
  SH = [1100, -1500, 1000, 562.5]
  BD = [SH[0] + 0.823 * SH[2], SH[1] + 0.242 * SH[3], 0.124 * SH[2], 0.344 * SH[3]]   # the notice board (measured on the plate)
  T_SH = R3(L12e + 0.15)
@@ -80,7 +83,7 @@ index cdd614f..a10b551 100644
  def board_lines(keyp, lines, y0, t0, color, cps=None):
      out = []
      for i, ln in enumerate(lines):
-@@ -335,8 +339,8 @@ def board_lines(keyp, lines, y0, t0, color, cps=None):
+@@ -335,8 +341,8 @@ def board_lines(keyp, lines, y0, t0, color, cps=None):
  ES_CPS = 34
  ES_LEN = sum(len(x) for x in ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'])
  T_ES = R3(min(word('L13', 'another'), cu.end - 1.0 - ES_LEN / ES_CPS))
@@ -91,7 +94,7 @@ index cdd614f..a10b551 100644
  for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
  CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75); CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
  cam_c = {'zoomSpace': 'log',
-@@ -393,7 +397,7 @@ for k, (r, a) in enumerate([(16, 'FF'), (11, 'AA'), (8, '66')]):
+@@ -393,7 +399,7 @@ for k, (r, a) in enumerate([(16, 'FF'), (11, 'AA'), (8, '66')]):
      energy.append({'id': f'pulse-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'time': [e(t_pulse0), e(t_pulse1 + 0.1)], 'blend': 'add',
                     'center': [0, 0], 'radius': [r * 1.8, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{a}'], [0.4, f'#7FC4FF{a}'], [1, '#7FC4FF00']]}},
                     'tracks': {'x': [[t, v - 14 * k] for t, v, *z in pulse_x], 'y': pulse_y}, 'strokeRole': 'primary'})
@@ -100,7 +103,7 @@ index cdd614f..a10b551 100644
  # the token stream: tilt down past the low roofs to the data cable running along a cornice; tokens flow along it and the
  # building's windows light, each doing language work (the 2.1 building, seen again)
  DC = [-500, 600, 2000, 277.8]; FA2 = [80, 760, 840, 472.5]
-@@ -402,15 +406,16 @@ energy += [plate('cable', 'U2-data-cable', DC, 7, unit_dur=eu.duration),
+@@ -402,15 +408,16 @@ energy += [plate('cable', 'U2-data-cable', DC, 7, unit_dur=eu.duration),
             plate('facade-A2', 'U2-facade-A', FA2, 4, unit_dur=eu.duration),
             {'id': 'windows-A2', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 4.5, 'depth': {'d': 1}, 'at': FA2[:2], 'size': FA2[2:], 'rects': grid_rects(FA2, 'U2-facade-A.windows.json'),
              'litAsset': 'U2-facade-A-lit', 'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 760], 'ramp': 0.3}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]},
@@ -120,7 +123,7 @@ index cdd614f..a10b551 100644
  cam_e = {'x': [[0, 500]], 'y': [[0, CAM_E[1]], [e(t_tok - 0.55), CAM_E[1]], [e(t_tok + 0.25), CAM_T[1], 'signature']],
           'zoom': [[0, 1.0], [e(t_tok - 0.55), 1.06, 'signature'], [e(t_tok + 0.25), 1.0, 'signature'], [eu.duration, 1.04, 'signature']],
           '_why': 'hold on the line while the current runs (1.00 -> 1.06, the labels never crop, P14); a tilt down to the token cable at "token"'}
-@@ -520,7 +525,7 @@ for i, (a, x, mode) in enumerate(MACH):
+@@ -520,7 +527,7 @@ for i, (a, x, mode) in enumerate(MACH):
          {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
          {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, MB - MS * 0.45], 'radius': [MS * 0.7, MS * 0.55], 'blend': 'add',
           'fill': {'radial': {'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
@@ -129,6 +132,17 @@ index cdd614f..a10b551 100644
  # across the river: the towers; inside the lit lobby four people do four kinds of thinking work (150 u each, I9)
  LOB = [TOW[0] + 0.62 * TOW[2], TOW[1] + 0.447 * TOW[3], 0.30 * TOW[2], 0.087 * TOW[3]]   # the lit lobby rooms (measured on a render: world y 251-300)
  COG = ['U2-cog-doctor', 'U2-cog-scientist', 'U2-cog-translator', 'U2-cog-engineer']; CS = 50   # x zoom 4.2 = 210 u; each person ~75% of it, >= 150 u (I9)
+diff --git a/cut/units/02-work/assets/copy-windows.json b/cut/units/02-work/assets/copy-windows.json
+index fbefafe..31ed190 100644
+--- a/cut/units/02-work/assets/copy-windows.json
++++ b/cut/units/02-work/assets/copy-windows.json
+@@ -1,5 +1,4 @@
+ {
+  "v1": "Pick up milk",
+- "sum": "Summary",
+- "sum2": "3 key points"
++ "sum": "Summary"
+ }
 diff --git a/cut/units/02-work/city.json b/cut/units/02-work/city.json
 index 178ed85..63a0279 100644
 --- a/cut/units/02-work/city.json
@@ -493,7 +507,7 @@ index d58631e..d43007c 100644
         "fall": {
          "time": [
 diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
-index c2e77e1..5c1b7d5 100644
+index c2e77e1..b8de517 100644
 --- a/cut/units/02-work/windows.json
 +++ b/cut/units/02-work/windows.json
 @@ -584,7 +584,7 @@
@@ -538,7 +552,7 @@ index c2e77e1..5c1b7d5 100644
       "_why": "the long report folds into one card that lifts off it (2.3); a paper card, no outline (P12)",
       "children": [
        {
-@@ -737,28 +747,30 @@
+@@ -737,68 +747,103 @@
         "type": "text",
         "copy": "sum",
         "font": "display",
@@ -555,49 +569,122 @@ index c2e77e1..5c1b7d5 100644
 +       "_rule": "T1 34 u at the lift's 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)"
        },
        {
-        "id": "card-sub",
-        "type": "text",
-        "copy": "sum2",
-        "font": "body",
+-       "id": "card-sub",
+-       "type": "text",
+-       "copy": "sum2",
+-       "font": "body",
 -       "size": 16.25,
-+       "size": 18.75,
-        "color": "#3A4250",
-        "align": "left",
-        "tier": "T2",
+-       "color": "#3A4250",
+-       "align": "left",
+-       "tier": "T2",
++       "id": "card-b0",
++       "type": "shape",
++       "shape": "rect",
         "at": [
-         1500.0,
+-        1500.0,
 -        242.75
 -       ]
-+        246.75
++        1502.0,
++        244.75
 +       ],
-+       "_rule": "T2 25.5 u at the lift's 0.85 (gate 4l: 26 u drew 22.8 u)"
++       "size": [
++        4.4,
++        4.4
++       ],
++       "radius": 2.2,
++       "fill": "#5A6270",
++       "_role": "texture (T4): the bullet of one key point"
        },
        {
-        "id": "card-l0",
-@@ -766,7 +778,7 @@
+-       "id": "card-l0",
++       "id": "card-b1",
+        "type": "shape",
         "shape": "rect",
         "at": [
          1502.0,
 -        256.75
-+        264.75
++        258.75
         ],
         "size": [
-         110,
-@@ -782,7 +794,7 @@
+-        110,
++        4.4,
++        4.4
++       ],
++       "radius": 2.2,
++       "fill": "#5A6270",
++       "_role": "texture (T4): the bullet of one key point"
++      },
++      {
++       "id": "card-b2",
++       "type": "shape",
++       "shape": "rect",
++       "at": [
++        1502.0,
++        272.75
++       ],
++       "size": [
++        4.4,
++        4.4
++       ],
++       "radius": 2.2,
++       "fill": "#5A6270",
++       "_role": "texture (T4): the bullet of one key point"
++      },
++      {
++       "id": "card-l0",
++       "type": "shape",
++       "shape": "rect",
++       "at": [
++        1512.0,
++        245.35
++       ],
++       "size": [
++        108,
+         3.2
+        ],
+        "radius": 1.6,
+        "fill": "#9AA1AB",
+-       "_role": "texture (T4): unreadable summary lines"
++       "_role": "texture (T4): unreadable summary lines, three bullets = the key points"
+       },
+       {
+        "id": "card-l1",
+        "type": "shape",
         "shape": "rect",
         "at": [
-         1502.0,
+-        1502.0,
 -        266.75
-+        273.75
++        1512.0,
++        259.35
         ],
         "size": [
-         92,
-@@ -798,7 +810,7 @@
+-        92,
++        90,
+         3.2
+        ],
+        "radius": 1.6,
+        "fill": "#9AA1AB",
+-       "_role": "texture (T4): unreadable summary lines"
++       "_role": "texture (T4): unreadable summary lines, three bullets = the key points"
+       },
+       {
+        "id": "card-l2",
+        "type": "shape",
         "shape": "rect",
         "at": [
-         1502.0,
+-        1502.0,
 -        276.75
-+        282.75
++        1512.0,
++        273.35
         ],
         "size": [
          70,
+@@ -806,7 +851,7 @@
+        ],
+        "radius": 1.6,
+        "fill": "#9AA1AB",
+-       "_role": "texture (T4): unreadable summary lines"
++       "_role": "texture (T4): unreadable summary lines, three bullets = the key points"
+       }
+      ]
+     }
