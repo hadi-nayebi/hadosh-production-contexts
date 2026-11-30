@@ -1,0 +1,75 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 385d76d..8426536 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -466,16 +466,17 @@ _hs = desk_screen(H_DESK, (0, 0), CAM_E)[0]
+ H_ROOM = (CAM_END[0] + (desk_screen(H_DESK, (0, 0))[0][0] - 500) / CAM_END[2], CAM_END[1] + (desk_screen(H_DESK, (0, 0))[0][1] - 281.25) / CAM_END[2])
+ BOOK, WINDOW = (722, 300), (905, 120)                                           # the lit open book and the arched window, room plate units
+ t_dim = R3(END - 1.35); t_rise = R3(t23e - 0.2)
++t_arr = R3(END - 0.4)   # r4 #76 (s-codex-051): the rise eases into the window and the round core settles 0.4 s before the board handoff (Unit 4's hero enters at its 12.24 s, so no velocity carries across the cut)
+ _hk = []
+ for tt in PULL_KEYS:             # rides the pull at H_ROOM, gliding to the book over the pull's second half
+     f = SIG(min(1, max(0, (tt - (_tp0 + _tp1) / 2) / ((_tp1 - _tp0) / 2))))
+     _hk.append((tt, room_screen((H_ROOM[0] + (BOOK[0] - H_ROOM[0]) * f, H_ROOM[1] + (BOOK[1] - H_ROOM[1]) * f), tt)))
+ hero_back = {'id': 'hero-back', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [_tp0, END], 'z': 47, 'at': [0, 0], **hero_dot(),
+-             'streak': {'factor': 0.05, 'max': 8},   # r4 #76: a 26 u streak on the fast rise read as a yellow pill
++             'streak': {'factor': 0.05, 'max': 3},   # r4 #76: a 26 u streak on the fast rise read as a yellow pill; at 8 u it was still a capsule (r4-verify #76: aspect 1.6-2.1 at 128.4-129.3 s; 1.1-1.2 with no streak, so the streak, not the shutter, made it). 3 u keeps a hint of travel (aspect <= 1.43 mid-rise)
+              'heroMoment': 'the last light rises to the window and grows 4x into the dawn (PLAN 3.6)',
+-             'tracks': {'x': [[k, R3(p[0])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[0]], [END, WINDOW[0], 'in']],
+-                        'y': [[k, R3(p[1])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[1]], [R3(t_rise + 0.25), BOOK[1] + 6, 'out'], [END, WINDOW[1], 'in']],
+-                        'scale': [[t_rise, 1], [END, 2.0, 'in']]},
++             'tracks': {'x': [[k, R3(p[0])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[0]], [t_arr, WINDOW[0], 'signature']],
++                        'y': [[k, R3(p[1])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[1]], [R3(t_rise + 0.25), BOOK[1] + 6, 'out'], [t_arr, WINDOW[1], 'signature']],
++                        'scale': [[t_rise, 1], [t_arr, 2.0, 'signature']]},
+              '_why': 'the character stays in shot through the pull (skill §1.5), rests on the book under the lamp, then rises to the reading-room window (PLAN 3.6 ending; a 6 u dip before the rise is its anticipation, skill §4)'}
+ assert abs(_hk[0][1][0] - _hs[0]) < 0.5 and abs(_hk[0][1][1] - _hs[1]) < 0.5, ('hero jumps at the pull start', _hk[0], _hs)
+ ending = [
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index f02cf46..73e6be6 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -6574,7 +6574,7 @@
+      },
+      "streak": {
+       "factor": 0.05,
+-      "max": 8
++      "max": 3
+      },
+      "heroMoment": "the last light rises to the window and grows 4x into the dawn (PLAN 3.6)",
+      "tracks": {
+@@ -7068,9 +7068,9 @@
+         722
+        ],
+        [
+-        32.29,
++        31.89,
+         905,
+-        "in"
++        "signature"
+        ]
+       ],
+       "y": [
+@@ -7568,9 +7568,9 @@
+         "out"
+        ],
+        [
+-        32.29,
++        31.89,
+         120,
+-        "in"
++        "signature"
+        ]
+       ],
+       "scale": [
+@@ -7579,9 +7579,9 @@
+         1
+        ],
+        [
+-        32.29,
++        31.89,
+         2.0,
+-        "in"
++        "signature"
+        ]
+       ]
+      },

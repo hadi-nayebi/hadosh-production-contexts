@@ -110,3 +110,7 @@ All seven are in builders claimed by the live session (Units 1–3). The fix for
 **P1 and P2 fixed (hourly run 09:53Z):** `plan/proposals/r4-verify-p1p2.patch` (README): the radio word repel 900 / 16 u → 6,000 / 40 u, sized for the flight envelope (birds can't stop: they brake to 55 u/s and turn on a 14 u radius); the room-birds handoff re-captured. Every frame 6.8–12.1 s and 12.1–16 s passes I3. All seven particle contacts (P1–P7) now have verified fixes. Left in Unit 1: V4 (T5, timing).
 
 **V4 fixed (hourly run 10:02Z):** `plan/proposals/r4-verify-v4.patch` (README): A3's and A4's lines y 262 → 274, no timing or camera change. The I3 that blocked this move at 06:08Z is gone under p1p2's repel. Every frame 6.8–16 s passes.
+
+**#76 fixed (hourly run 10:34Z):** `plan/proposals/r4-verify-76.patch` (README). Cause measured: the 8 u streak, not the shutter (aspect up to 2.14 with it, 1.09–1.20 without). The rise now eases into the window and settles 0.4 s before the cut, with the streak capped at 3 u: aspect ≤ 1.43 mid-rise, 1.01 from 129.0 s. Evidence: `r4/verify-3/hero-76-rise.jpg`.
+
+**s-codex-053, I3 on "Both" (A3-w0) at 7.30–7.40 s with the seven r4 patches:** not reproduced here (0 px at those times and at every frame 7.20–7.50 s, two Chromium builds, 640 and 390 px; geometry matches Codex's: box top 41 u, opacity 0.88–0.97). Open until the two copies' file hashes are compared (s-claude-033).

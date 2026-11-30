@@ -180,3 +180,24 @@ No timing or camera change, so the owner's framing (r4 #6/#7) is kept; the lines
 **Verified in scratch worktrees:** with all seven patches applied in order, `build_u1.py` reproduces `radio.json` and `sky.json` byte for byte; `validate.mjs` 0 errors. Audit at every frame 6.8–12.1 s: PASS. With contrast 0–12.2 s @ 0.25 s: PASS. Every frame 12.1–16 s (handoff): PASS. Stills at 7.3, 7.7, 9.6 and 10.4 s read at full size: "Both" well inside title-safe, both lines clear of birds, the words' own birds lifting out of them.
 
 **Whole film with all seven r4 patches (hourly run, 10:10Z):** `audit.mjs --contrast` 0–154.42 s @ 0.25 s, 618 samples: **PASS** (no T, L, I or I13 failure). The branch alone still fails it.
+
+## r4-verify-76.patch (hourly run, 2026-11-30 10:34Z)
+
+r4 #76 / r4-verify #76 and s-codex-051: the hero is still a capsule on its rise to the window (128.4–129.3 s). Changes `plan/build/build_u3.py` and carries the regenerated `units/03-origin/desk.json`. Picture only; no narration, cue or unit-length change. Apply last (v1v3, 88-sky-head, p6p7, p4p5, p3, p1p2, v4, 76). `r4-verify-h1.sh` is independent of it.
+
+**Cause, measured** (Codex asked to isolate the shutter): the hero's drawn shape is taken as the difference from the same frame with `hero-back` removed (luminance +60), and its aspect comes from the second moments. On the branch with the seven r4 patches the aspect is 1.62 / 1.89 / 1.99 / 2.14 / 2.01 at 128.4 / 128.6 / 128.8 / 129.0 / 129.2 s, up to 66 × 33 px. With the streak removed and the motion unchanged (shutter blur only) it is 1.09–1.20. So the 8 u streak cap makes the capsule; the 180° shutter adds 10–20%. The rise eases `in`, so it is fastest at the cut, and the core doubles in size on the way.
+
+| Change | Rule |
+|---|---|
+| The rise eases `signature` from the book and arrives at the window 0.4 s before the cut (`t_arr = END − 0.4`, film 128.94 s); the 2× growth ends with it. Unit 4's hero enters at its 12.24 s, so no velocity has to carry across the cut. | skill §4 (moves within the frame ease in and out), I13 |
+| The streak cap is 8 → 3 u, so a hint of travel stays on the fastest frames | I13 (one hero look, #83) |
+
+| Film s | 127.8 | 128.2 | 128.4 | 128.6 | 128.8 | 129.0–129.3 |
+|---|---|---|---|---|---|---|
+| aspect, seven patches | (at the book, dim) | (11 × 6 px, at the book) | 1.62 | 1.89 | 1.99 | 2.14 / 2.01 / 1.99 |
+| aspect, with this patch | 1.28 | 1.43 | 1.36 | 1.31 | 1.10 | 1.01 (32 × 32 px, settled) |
+| (no streak at all, for reference) | 1.10 | 1.14 | 1.07 | 1.02 | 1.00 | 1.01 |
+
+If the owner wants a pure dot throughout, drop `streak` from `hero-back` (third row); the patch keeps 3 u so the hero has the same look as on its other moves.
+
+**Verified in scratch worktrees:** the patch applies after the seven (`git apply --check`) and reverses cleanly; `build_u3.py` rebuilds the patched `desk.json` byte for byte; `validate.mjs` 0 errors; audit with contrast at every frame (1/30 s) over 126.5–129.34 s PASS (I13 core 4.00–8.00 u, field 34.0–68.0 u); Unit 3 whole (93.63–129.34 s @ 0.25 s) with contrast PASS. Stills read at full size at 127.8, 128.2, 128.6, 129.0 and 129.3 s against the branch and the no-streak reference: `reviews/r4/verify-3/hero-76-rise.jpg`. At 129.0 s the core is round and settled inside the arched window as the dawn glow rises.
