@@ -54,3 +54,16 @@ Apply: `git apply cut/plan/proposals/u1-gate-4m.patch`, then `git apply cut/plan
 **Verified:** validate 0 errors. Audit 0–16 s @ 0.25 s with contrast: PASS. Audit 2–12.2 s @ 0.1 s (I3, the swarm `repel` rects): PASS. Stills at 3.0, 6.0 and 10.0 s show one baseline per line (`reviews/r3-gate-evidence/5-radio_baselines_4i_after.jpg`). The 12.133 and 12.2 s frames show the word-birds continuous across the handoff.
 
 **Not in this patch (layout, the owner's call):** the reviewer also noted that every line crosses the window jamb (x ≈ 400–580 px), running from the dark wall onto the sky. Every line passes T6 there (halo). Keeping the lines on one side is a composition change against PLAN 1.1–1.5.
+
+## u1-gate-4c.patch (hourly run, 2026-11-30 03:34Z; apply after u1-gate-4m.patch and u1-gate-4i.patch)
+
+Gate finding 4c, the labels part. "2026" came in at "three" (23.0 s) over empty sky, on the spire's tip. The flock that becomes the disk was parked at x 1160–1260, well past the frame, so the disk took 1.5–2 s to fill and was still entering through the right edge at 24.2 s. The 2024 knot is unchanged. The change is picture only, and `radio.json` is unchanged by this patch.
+
+| Change | Rule |
+|---|---|
+| The leaving flock parks just past the frame edge (line x 1045–1085; the visible right edge is x 984 at zoom 1.06) and starts back at "than" (22.79 s, 0.21 s before "three"), with a 0.5 s stagger (was 0.8). The 2024 knot still streams into the disk at "three hundred" (its own phase, `grow-2026-knot`), as PLAN 1.9 says. | 4c; I5 |
+| "2026" comes in at "hundred" (23.2 s), on screen 2.03 s, at x 660, clear of the spire and still under the disk (x 600–880). | T8, I3 |
+
+**Verified:** validate 0 errors. Audit 20.5–26 s @ 0.1 s with contrast: PASS. Audit 12.2–46.8 s @ 0.25 s with contrast: PASS. Stills at 23.5, 24.0 and 24.2 s (`reviews/r3-gate-evidence/5-sky_2026_4c_after.jpg`): the disk is inside the frame and under "2026" from 24.0 s (it had only begun entering then). Rebuilt byte for byte from 4m + 4i + 4c in a clean worktree.
+
+**Still open in 4c (not in this patch):** the disk is still coming in through the frame edge during the label's first 0.3 s; a disk that grows out of the knot itself would remove that. The sky also holds one locked frame for 34 s. PLAN 1.7's slow pan was measured at ±5 px, so the parallax layers barely move. Both are the owner's direction calls.

@@ -1,0 +1,201 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 7b4e55a..4d71efe 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -303,7 +303,8 @@ labels = [
+  label('l-tokens', 'tokens', 'tokens processed every month', 'display', 36, 'T1', 'textWarm', [500, 318], word('L01', 'tokens'), L03s + 0.2),
+  label('l-google', 'google', "Google alone · by Google's own count", 'body', 27, 'T2', 'textWarm', [500, 362], word('L02', 'Google'), L03s + 0.2),
+  label('l-2024', 'y2024', '2024', 'display', 42, 'T1', 'textWarm', [205, 318], L03s + 0.4, L04s - 0.1),
+- label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [740, 385], word('L03', 'three'), L04s - 0.1),
++ label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [660, 385],   # gate 4c: centred at 740 it sat on the spire's tip; 660 keeps it under the disk (x 600-880), clear of the spire
++  word('L03', 'hundred'), L04s - 0.1),   # gate 4c: at "three" the disk was still entering; "hundred" leaves 2.03 s on screen (T8 >= 2 s)
+  label('l-x300', 'x300', '>300×', 'display', 60, 'T3', 'amber', [440, 150], word('L03', 'times'), L04s - 0.1),
+  label('l-300t', 'trillion', '≈ 300 trillion tokens', 'display', 38, 'T1', 'textWarm', [340, 276], word('L04', 'three'), L06s),
+  label('l-300t-sub1', 'trillionSub1', 'all usable public text people have written', 'body', 26, 'T2', 'textWarm', [340, 312], word('L04', 'three') + 0.3, L06s),
+@@ -323,7 +324,7 @@ for k, tl in enumerate(laps, 1):
+ # ---------------- the sky flock (1.7-1.14): Google's murmuration (G) and people's writing (H) ----------------
+ NG, NH = 2600, 260               # H's disk (r 44) is 1/10 of G's disk (r 140) at the same bird density (1.10-1.11)
+ t_three = s(word('L01', 'three')); FORM = R3(t_three - 0.15)
+-t3 = s(L03s); t300 = s(word('L03', 'three')); t4 = s(L04s); t_use = s(word('L04', 'usable')); t_tenth = s(word('L05', 'tenth')); t7 = s(L07s)
++t3 = s(L03s); t300 = s(word('L03', 'three')); t_than = s(word('L03', 'than')); t4 = s(L04s); t_use = s(word('L04', 'usable')); t_tenth = s(word('L05', 'tenth')); t7 = s(L07s)
+ t_ten_u, t_again_u, t7e, END = s(t_ten), s(t_again2), s(L07e), sky_u.duration
+ HAND_HERO = [round((WIN[0] + 20 - CAM_HAND[0]) * CAM_HAND[2] + W / 2, 1), round((WIN[1] - 60 - CAM_HAND[1]) * CAM_HAND[2] + H / 2, 1)]   # the room hero's end (room world WIN + (20, -60)) through the handoff camera
+ # The room hero crosses the handoff falling at about (-130, +676) u/s on screen (audit hero log, 12.05-12.10 s; the camera's push
+@@ -386,14 +387,17 @@ sky_birds = {'id': 'sky-birds', 'type': 'swarm', 'space': 'world', 'time': [0, E
+    {'id': 'knot-2024', 'time': [t3, t300], 'members': {'population': 'G', 'range': [1, 12]},
+     'forces': {'orbit': {'center': [205, 250], 'radius': [12, 22], 'omega': 1.3, 'direction': 1, 'follow': {'k': 18, 'damping': 6}}, 'maxSpeed': 400,
+                '_why': '2024: 11 birds (1/300 of the flock) (1.9)'}},
+-   {'id': 'leave', 'time': [t3, t300], 'members': {'population': 'G', 'range': [12, NG]},
++   {'id': 'leave', 'time': [t3, t_than], 'members': {'population': 'G', 'range': [12, NG]},
+     'forces': {'impulse': {'at': R3(t3 + 0.02), 'from': [500, 160], 'speed': [90, 170], 'mode': 'tangent', 'direction': 1, 'outward': 0.3},
+-               'seek': {'targets': {'line': {'from': [1160, 90], 'to': [1260, 330], 'spread': 30}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.6], 'arrive': ARR(30, 7, 520)},
+-               '_why': 'the rest of the flock leaves frame right, so only 2024\'s knot remains'}},
++               'seek': {'targets': {'line': {'from': [1045, 110], 'to': [1085, 310], 'spread': 20}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.6], 'arrive': ARR(30, 7, 520)},
++               '_why': 'the rest of the flock leaves frame right, so only 2024\'s knot remains. Gate 4c: it waits just past the frame edge (visible right edge x 984 at zoom 1.06, plus a bird length), not at x 1160-1260, from where the disk took 1.5-2 s to fill and "2026" stood over empty sky'}},
+    {'id': 'hero-2024', 'time': [t3, t300], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [232, 236]}, 'arrive': ARR(30, 8, 300)}}},
+-   {'id': 'grow-2026', 'time': [t300, t4], 'members': G_ALL,
++   {'id': 'grow-2026', 'time': [t_than, t4], 'members': {'population': 'G', 'range': [12, NG]},
++    'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.5], 'arrive': ARR(30, 8, 520)},
++               'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the returning flock fills a disk 300x the knot\'s area, starting at "than" (0.21 s before "three") so the disk is there when "2026" appears (gate 4c)'}},
++   {'id': 'grow-2026-knot', 'time': [t300, t4], 'members': {'population': 'G', 'range': [1, 12]},
+     'forces': {'seek': {'targets': {'cluster': {'center': [740, 205], 'radius': 140, 'distribution': 'disk', 'jitter': 0.12}}, 'assign': 'nearest', 'delayBy': 'distance', 'delayRange': [0, 0.8], 'arrive': ARR(30, 8, 520)},
+-               'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the knot streams right and the returning flock fills a disk 300x its area (1.9)'}},
++               'noise': {'scale': 0.012, 'strength': 18, 'drift': 0.3}, '_why': 'the 2024 knot streams right into the disk at "three hundred" (1.9)'}},
+    {'id': 'hero-2026', 'time': [t300, t4], 'members': {'hero': True}, 'forces': {'seek': {'targets': {'point': [700, 262]}, 'arrive': ARR(30, 8, 300)}},
+     '_why': 'the hero joins the 2026 disk below the ">300×" label: streaming with the knot it flew through the label (I3, 24.0-24.25 s, once its I13 glow was visible)'},
+    {'id': 'hold-2026', 'time': [t4, t_tenth], 'members': G_ALL,
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index a869d60..5218708 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -606,32 +606,32 @@
+      "tier": "T1",
+      "space": "frame",
+      "at": [
+-      740,
++      660,
+       385
+      ],
+      "time": [
+-      10.85,
++      11.05,
+       13.08
+      ],
+      "tracks": {
+       "y": [
+        [
+-        10.85,
++        11.05,
+         8
+        ],
+        [
+-        11.45,
++        11.65,
+         0,
+         "enter"
+        ]
+       ],
+       "opacity": [
+        [
+-        10.85,
++        11.05,
+         0
+        ],
+        [
+-        11.45,
++        11.65,
+         1,
+         "enter"
+        ],
+@@ -5078,7 +5078,7 @@
+        "id": "leave",
+        "time": [
+         8.38,
+-        10.85
++        10.64
+        ],
+        "members": {
+         "population": "G",
+@@ -5106,14 +5106,14 @@
+          "targets": {
+           "line": {
+            "from": [
+-            1160,
+-            90
++            1045,
++            110
+            ],
+            "to": [
+-            1260,
+-            330
++            1085,
++            310
+            ],
+-           "spread": 30
++           "spread": 20
+           }
+          },
+          "assign": "nearest",
+@@ -5129,7 +5129,7 @@
+           "damping": 7
+          }
+         },
+-        "_why": "the rest of the flock leaves frame right, so only 2024's knot remains"
++        "_why": "the rest of the flock leaves frame right, so only 2024's knot remains. Gate 4c: it waits just past the frame edge (visible right edge x 984 at zoom 1.06, plus a bird length), not at x 1160-1260, from where the disk took 1.5-2 s to fill and \"2026\" stood over empty sky"
+        }
+       },
+       {
+@@ -5160,12 +5160,63 @@
+       },
+       {
+        "id": "grow-2026",
++       "time": [
++        10.64,
++        13.18
++       ],
++       "members": {
++        "population": "G",
++        "range": [
++         12,
++         2600
++        ]
++       },
++       "forces": {
++        "seek": {
++         "targets": {
++          "cluster": {
++           "center": [
++            740,
++            205
++           ],
++           "radius": 140,
++           "distribution": "disk",
++           "jitter": 0.12
++          }
++         },
++         "assign": "nearest",
++         "delayBy": "distance",
++         "delayRange": [
++          0,
++          0.5
++         ],
++         "arrive": {
++          "maxSpeed": 520,
++          "slowRadius": 45,
++          "k": 30,
++          "damping": 8
++         }
++        },
++        "noise": {
++         "scale": 0.012,
++         "strength": 18,
++         "drift": 0.3
++        },
++        "_why": "the returning flock fills a disk 300x the knot's area, starting at \"than\" (0.21 s before \"three\") so the disk is there when \"2026\" appears (gate 4c)"
++       }
++      },
++      {
++       "id": "grow-2026-knot",
+        "time": [
+         10.85,
+         13.18
+        ],
+        "members": {
+-        "population": "G"
++        "population": "G",
++        "range": [
++         1,
++         12
++        ]
+        },
+        "forces": {
+         "seek": {
+@@ -5198,7 +5249,7 @@
+          "strength": 18,
+          "drift": 0.3
+         },
+-        "_why": "the knot streams right and the returning flock fills a disk 300x its area (1.9)"
++        "_why": "the 2024 knot streams right into the disk at \"three hundred\" (1.9)"
+        }
+       },
+       {
