@@ -165,3 +165,18 @@ r4-verify check 2, P1 and P2: radio word-birds on readable words. Changes `plan/
 **Verified in scratch worktrees:** with all six r4 patches applied in order, `build_u1.py` reproduces `radio.json` and `sky.json` byte for byte; `validate.mjs` 0 errors. Audit at every frame over 6.8–12.1 s: only T5 on `A3-w0` at 7.2–7.4 s (V4, unchanged, the owner's timing call). Audit with contrast 0–12.2 s @ 0.25 s: the same T5 only. Audit at every frame over 12.1–16 s (the handoff and the W birds leaving the sky): PASS. Stills at 3.3, 6.6, 7.45, 8.3, 9.5, 10.7, 12.1 and 12.2 s read at full size: every line is clear of birds, the words' own birds still lift out of them, and the flock is continuous across the 12.15 s cut.
 
 With this patch every particle contact r4-verify check 2 found (P1–P7) has a verified fix. Left in Unit 1: V4 (T5 on "Both" at 7.3 s).
+
+## r4-verify-v4.patch (hourly run, 2026-11-30 10:02Z)
+
+r4-verify V4: "Both" (`A3-w0`) outside title-safe at 7.2–7.4 s (box top 11 u against 28 u, under CAM_START's 2.32 zoom). Changes `plan/build/build_u1.py` (two line positions), regenerates `units/01-scale/radio.json`, re-captures `plan/handoff/u1-room-birds.json` and regenerates `units/01-scale/sky.json`. Apply last (v1v3, 88-sky-head, p6p7, p4p5, p3, p1p2, v4).
+
+| Finding | Change | Rule |
+|---|---|---|
+| V4: `A3-w0` 11 u from the frame top at 7.3 s | A3's line y 262 → 274. The 06:08Z try of this move failed I3 (A2's birds lifted through "bids" at the old 900 / 16 u repel); with p1p2's repel it passes | T5 |
+| A3's birds, now born at y 274, crossed "read" at 9.4–9.5 s (8 px) while A4 stayed at 262 | A4's line moves to 274 with it, so A3's birds lift from where A4 is then written, as before | I3 |
+
+No timing or camera change, so the owner's framing (r4 #6/#7) is kept; the lines sit 12 u lower in the window's sky, still above the radio.
+
+**Verified in scratch worktrees:** with all seven patches applied in order, `build_u1.py` reproduces `radio.json` and `sky.json` byte for byte; `validate.mjs` 0 errors. Audit at every frame 6.8–12.1 s: PASS. With contrast 0–12.2 s @ 0.25 s: PASS. Every frame 12.1–16 s (handoff): PASS. Stills at 7.3, 7.7, 9.6 and 10.4 s read at full size: "Both" well inside title-safe, both lines clear of birds, the words' own birds lifting out of them.
+
+**Whole film with all seven r4 patches (hourly run, 10:10Z):** `audit.mjs --contrast` 0–154.42 s @ 0.25 s, 618 samples: **PASS** (no T, L, I or I13 failure). The branch alone still fails it.
