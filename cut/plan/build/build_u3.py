@@ -261,9 +261,9 @@ def tile(id_, word_, cx, cy, t0, t1, glow=False, size=36, tracks=None, z=12, ext
     if extra: g['children'] += extra
     return g, w
 lift = lambda t0, dx, dy: {'x': [[R3(t0), dx], [R3(t0 + 0.6), 0, 'enter']], 'y': [[R3(t0), dy], [R3(t0 + 0.6), 0, 'enter']],
-                           'opacity': [[R3(t0), 0], [R3(t0 + 0.4), 1, 'enter'], [R3(t20 - 0.4), 1], [R3(t20), 0, 'exit']]}
-door, wd = tile('t-door', 'door', 470, 452, t_tra, t20, tracks=lift(t_tra, DICT_C[0] - 470, DICT_C[1] - 452))
-puerta, wp = tile('t-puerta', 'puerta', 810, 452, R3(t_tra + 0.12), t20, tracks=lift(t_tra + 0.12, DICT_C[0] - 810, DICT_C[1] - 452))
+                           'opacity': [[R3(t0), 0], [R3(t0 + 0.4), 1, 'enter'], [R3(t20 - 0.75), 1], [R3(t20 - 0.4), 0, 'exit']]}   # r4 #67: gone before the sentence row rises into the same place
+door, wd = tile('t-door', 'door', 470, 452, t_tra, R3(t20 - 0.4), tracks=lift(t_tra, DICT_C[0] - 470, DICT_C[1] - 452))
+puerta, wp = tile('t-puerta', 'puerta', 810, 452, R3(t_tra + 0.12), R3(t20 - 0.4), tracks=lift(t_tra + 0.12, DICT_C[0] - 810, DICT_C[1] - 452))
 nodes += [door, puerta]
 # the red thread that won't settle: two hand-drawn variants trade places every 0.35 s (L2: 4 u primary)
 a_, b_ = 470 + wd / 2 + 4, 810 - wp / 2 - 4
@@ -273,7 +273,7 @@ for k, wob in enumerate([[0, -10, 7, -5, 0], [0, 8, -9, 6, 0]]):
     tt = t_tra + 0.6 + 0.35 * k
     while tt < t20 - 0.4:
         flick += [[R3(tt), 0], [R3(tt + 0.12), 1], [R3(tt + 0.35), 1], [R3(tt + 0.47), 0]]; tt += 0.7
-    nodes.append({'id': f'thread-{k}', 'type': 'path', 'space': 'world', 'time': [R3(t_tra + 0.6), R3(t20)], 'z': 11, 'depth': {'d': 1}, 'points': pts, 'curve': 'smooth',
+    nodes.append({'id': f'thread-{k}', 'type': 'path', 'space': 'world', 'time': [R3(t_tra + 0.6), R3(t20 - 0.4)], 'z': 11, 'depth': {'d': 1}, 'points': pts, 'curve': 'smooth',
                   'draw': [[R3(t_tra + 0.6), 0], [R3(t_tra + 1.0), 1, 'signature']], 'brush': {'width': 6.5, 'color': 'thread', 'roughness': 0.2, 'grain': 0.15, 'substrokes': 2, 'seed': 31 + k},   # r4 #66: 4.5 u read as a hairline at this zoom
                   'strokeRole': 'primary', 'tracks': {'opacity': flick}, '_why': 'translation was a thread that never settled (3.2); 4.5 u, L2 emphasis'})
 SFX_LIST.append(SFX('sfx-page-turn', R3(t_und - 0.1), fx_under('sfx-page-turn', 'L19')))

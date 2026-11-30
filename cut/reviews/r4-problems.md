@@ -137,7 +137,7 @@ Status: **open** · **fixed vN** (with the change) · **verify** (seen once, nee
 | 87 | 85–86 | During the fall the quay, the towers and the library plates show as floating lit rectangles beside the spot. | All three plates were visible from the start of the fall. | Towers and library appear only after the landing; the quay is feathered and fades in late. |
 | 88 | 9–10 | (Hourly gate 4m) a dark strip along the top of the frame during the radio pull-back. | The sky plate's top edge inside the opening. | Re-check under the new radio framing; the 4m patch no longer applies. |
 
-## Change log v1 → v2 (commit 33bf063)
+## Change log v1 → v2 (commits 33bf063, ded053d and the Unit 3 tile fix)
 
 **Radio, Unit 1 (0–12.1 s)**
 - #1 fixed: `U1-radio-front.png` is the photo rectified with a homography (`tools/rectify.py`): front face (40,205)(1810,252)(1810,1250)(40,1151) px mapped to a rectangle. The base, stripes and dial are now level. The dial glow and needle layers get the same warp.
@@ -180,4 +180,42 @@ Status: **open** · **fixed vN** (with the change) · **verify** (seen once, nee
 - #65 answered: the dark rim around the open dictionary is its own cover board.
 - #71 answered: the block labels are 26 u effective (≈50 px), within T2.
 
-**Still open after v2:** #11, #12, #14, #20, #21, #23–#26, #28–#30, #32–#34, #38, #40–#44, #46, #47, #49, #51, #53, #54, #56, #58, #62–#64, #67–#70, #74, #78–#85, #88.
+
+**Batch 2 (also in v2)**
+- #26 fixed: the ×N lap counter sits beside the ring (x 720), not in the top-right corner.
+- #28 fixed: the near skyline is 50 u further right, so the left water tower is whole throughout the sky unit.
+- #29 fixed: Unit 2 opens on the night sky above the roofs and tilts down onto the facade in 0.9 s as the flock comes down. It was a hard cut from the dusk sky to a flat wall.
+- #89 (new) fixed: the flock's dive at the end of the sky flattened into a horizontal bar across the skyline (target line y 470). It now dives down and out of the bottom of the frame (y 700, spread 140), and Unit 2 opens on the birds coming down.
+- #40 fixed: the aerial answer-lights are 900 slow flickers (were 2600 fast ones that read as noise).
+- #54 fixed: 30 arcs between lit cities with spread-out midpoints (were 48 knotted over Europe and America).
+- #56 fixed: idle machines and loads are −1.3/−1.2 stops (were −2.2 and −1.8: black holes).
+- #67 fixed: "door"/"puerta" and their thread are gone 0.4 s before the sentence row rises into the same place.
+
+**Answered (kept, with the reason)**
+- #12: the radio and the window frame are the same room plate depth; the rack focus to the city softens both equally.
+- #14: the bird number was measured at ≥ 3:1 against the sky (T6, audit); all letters are formed by the hold.
+- #20: the cream flock is people's writing, lit by the sunset, so the two flocks stay distinct (PLAN 1.10).
+- #23: the flocks are graphics, inside action-safe (93%); title-safe applies to text.
+- #24: the narration says "a tenth of Google's monthly volume"; the label matches it.
+- #25: the river forms from the ten flocks in about 0.9 s, staggered by index (checked at 36.8–38.6 s).
+- #33: the 180° shutter (skill §4); the blur lasts only the fastest part of the push.
+- #34: the answer is on the screen's plane (skewX −8.3°, rotation 1°).
+- #41: a motion-blurred whip is one of the connected transitions (skill §5).
+- #44: the four loads are an equal-weight row; the restaging below replaces it.
+- #46: the overhead lines are part of the photographed plate.
+- #53: the Earth holds still through "Think about it" (PLAN 2.9); the stars add depth.
+- #58: the label sits in the clean sky above the factory roofs, the one place with contrast.
+- #63: the paper's lines are texture text (unreadable by design, I10).
+- #64: the soft light over the old book is the lamp cone's dust layer.
+- #68: the probability list sits right above the blank tile it predicts; the bar lengths are the data.
+- #69, #70: the camera is moving to the paper for the stamp (L21).
+- #74: the serif links "the Transformer" to the paper's title.
+- #78: the first 1.4 s are the dolly onto the board.
+- #79, #80: within T2 at 1.69 zoom (45 u, ≈ 88 px); the figure is about 100 px.
+- #81: the desks are the foreground plane, cropped like any foreground.
+- #83, #84, #85: one hero size (I13); flock look by setting (dark against dusk, lit at night, paper indoors); type by role (labels in Inter, the paper's serif for its title, chalk on the board).
+
+**In progress**
+- #43: the loads restaging (four loads in lit ground-floor shop bays under facade B, with the token work in the apartment windows above) waits on U2-shopfront-B, already requested from Codex (s-claude-030).
+
+**To check in the v2 render:** #11, #21, #30, #32, #38, #47, #49, #51, #62, #82, #88.
