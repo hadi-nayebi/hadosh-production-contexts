@@ -55,7 +55,7 @@ nodes = [
  {'id': 'desks-fg', 'type': 'image', 'space': 'world', 'time': [0, R3(DOLLY[1] + 0.1)], 'asset': 'U4-desks-foreground', 'at': [0, 330], 'size': [1000, 243.1], 'depth': {'d': 0.6}, 'z': 5,
   '_why': 'I8 foreground plane: a nearer row of desks, d 0.6, so it grows and slides out of the bottom of frame fastest during the dolly (parallax, relative scale)'},
  {'id': 'flare-out', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [0, 0.6], 'z': 30, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',
-  'fill': {'radial': {'center': [500, 258], 'stops': [[0, '#FFE2B0'], [1, '#FFB547']]}}, 'tracks': {'opacity': [[0, 1], [0.6, 0, 'exit']]},
+  'fill': {'radial': {'center': [500, 258], 'stops': [[0, '#FFE2B0'], [0.55, '#FFB54799'], [1, '#FFB54700']]}}, 'tracks': {'opacity': [[0, 0.55], [0.6, 0, 'exit']]},   # r4 #77: matches Unit 3's softened dawn
   '_why': 'the dawn flare that ended Unit 3 resolves into the morning classroom (PLAN §1 handover)'},
 ]
 

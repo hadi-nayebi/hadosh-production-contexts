@@ -12,16 +12,16 @@
    "src": "assets/img/U1-window-frame.png",
    "kind": "image"
   },
-  "U1-radio": {
-   "src": "assets/img/U1-radio.png",
+  "U1-radio-front": {
+   "src": "assets/img/U1-radio-front.png",
    "kind": "image"
   },
-  "U1-radio-dial-glow": {
-   "src": "assets/img/U1-radio-dial-glow.png",
+  "U1-radio-front-dial-glow": {
+   "src": "assets/img/U1-radio-front-dial-glow.png",
    "kind": "image"
   },
-  "U1-radio-needle": {
-   "src": "assets/img/U1-radio-needle.png",
+  "U1-radio-front-needle": {
+   "src": "assets/img/U1-radio-front-needle.png",
    "kind": "image"
   },
   "U1-sky-dusk": {
@@ -60,11 +60,11 @@
   "x": [
    [
     0,
-    540
+    640
    ],
    [
     6.59,
-    540
+    640
    ],
    [
     10.31,
@@ -80,11 +80,11 @@
   "y": [
    [
     0,
-    340
+    379
    ],
    [
     6.59,
-    340
+    379
    ],
    [
     10.31,
@@ -100,11 +100,11 @@
   "zoom": [
    [
     0,
-    2.0
+    2.32
    ],
    [
     6.59,
-    2.0
+    2.32
    ],
    [
     10.31,
@@ -477,240 +477,361 @@
        ]
       },
       {
-       "id": "radio-shadow",
-       "type": "shape",
-       "shape": "ellipse",
-       "center": [
-        583,
-        478
-       ],
-       "radius": [
-        158,
-        9
-       ],
-       "fill": {
-        "radial": {
-         "stops": [
-          [
-           0,
-           "#000000B3"
-          ],
-          [
-           1,
-           "#00000000"
-          ]
-         ]
-        }
-       },
-       "_why": "contact shadow on the sill (I8)"
-      },
-      {
-       "id": "radio",
-       "type": "image",
-       "asset": "U1-radio",
-       "at": [
-        430,
-        278
-       ],
-       "size": [
-        300,
-        200
-       ]
-      },
-      {
-       "id": "radio-glow",
-       "type": "image",
-       "asset": "U1-radio-dial-glow",
-       "at": [
-        430,
-        278
-       ],
-       "size": [
-        300,
-        200
-       ],
-       "blend": "add",
-       "tracks": {
-        "opacity": [
-         [
-          0,
-          0
-         ],
-         [
-          0.3,
-          0
-         ],
-         [
-          0.42,
-          0.85
-         ],
-         [
-          0.46,
-          0.4
-         ],
-         [
-          0.52,
-          1
-         ],
-         [
-          10.91,
-          1
-         ],
-         [
-          11.31,
-          0.15,
-          "exit"
-         ]
-        ]
-       },
-       "_why": "the dial lamp warms up with a two-frame flicker (1.0) and dims at the final change (1.6)"
-      },
-      {
-       "id": "radio-needle",
-       "type": "image",
-       "asset": "U1-radio-needle",
-       "at": [
-        430,
-        278
-       ],
-       "size": [
-        300,
-        200
+       "id": "radio-set",
+       "type": "group",
+       "origin": [
+        580.0,
+        468.0
        ],
        "tracks": {
         "x": [
          [
           0,
-          0
-         ],
-         [
-          0.45,
-          0
-         ],
-         [
-          1.28,
-          16,
-          "signature"
-         ],
-         [
-          2.91,
-          16
-         ],
-         [
-          3.81,
-          38,
-          "signature"
-         ],
-         [
-          6.09,
-          38
-         ],
-         [
-          6.99,
-          58,
-          "signature"
-         ],
-         [
-          8.0,
-          58
-         ],
-         [
-          8.9,
-          76,
-          "signature"
-         ],
-         [
-          10.21,
-          76
-         ],
-         [
-          11.06,
-          92,
-          "signature"
-         ]
-        ]
-       }
-      },
-      {
-       "id": "radio-needle-glow",
-       "type": "image",
-       "asset": "U1-radio-needle",
-       "at": [
-        430,
-        278
-       ],
-       "size": [
-        300,
-        200
-       ],
-       "blend": "add",
-       "tracks": {
-        "x": [
-         [
-          0,
-          0
-         ],
-         [
-          0.45,
-          0
-         ],
-         [
-          1.28,
-          16,
-          "signature"
-         ],
-         [
-          2.91,
-          16
-         ],
-         [
-          3.81,
-          38,
-          "signature"
-         ],
-         [
-          6.09,
-          38
-         ],
-         [
-          6.99,
-          58,
-          "signature"
-         ],
-         [
-          8.0,
-          58
-         ],
-         [
-          8.9,
-          76,
-          "signature"
-         ],
-         [
-          10.21,
-          76
-         ],
-         [
-          11.06,
-          92,
-          "signature"
+          35.0
          ]
         ],
-        "opacity": [
+        "y": [
          [
           0,
-          0
-         ],
+          15.0
+         ]
+        ],
+        "scale": [
          [
-          0.5,
-          0.8
+          0,
+          0.667
          ]
         ]
        },
-       "style": {
-        "filter": "drop-shadow(0px 0px 3px rgba(255,170,90,0.9))"
-       },
-       "_why": "the thin needle gets a glow so it reads at phone size (ASSETS intake note, I9)"
+       "_why": "r4 #1-#4: the rectified radio, half the window wide, feet on the sill top face; the needle keeps its offsets in the layers' own units",
+       "children": [
+        {
+         "id": "radio-occlusion",
+         "type": "shape",
+         "shape": "ellipse",
+         "center": [
+          580.0,
+          466.0
+         ],
+         "radius": [
+          140,
+          7
+         ],
+         "fill": {
+          "radial": {
+           "stops": [
+            [
+             0,
+             "#00000099"
+            ],
+            [
+             1,
+             "#00000000"
+            ]
+           ]
+          }
+         },
+         "_why": "r4 #4: soft occlusion under the cabinet base (I8)"
+        },
+        {
+         "id": "radio-foot-l",
+         "type": "shape",
+         "shape": "ellipse",
+         "center": [
+          468.4,
+          469.0
+         ],
+         "radius": [
+          24,
+          4
+         ],
+         "fill": {
+          "radial": {
+           "stops": [
+            [
+             0,
+             "#000000E6"
+            ],
+            [
+             1,
+             "#00000000"
+            ]
+           ]
+          }
+         },
+         "_why": "r4 #4: contact shadow under each foot"
+        },
+        {
+         "id": "radio-foot-r",
+         "type": "shape",
+         "shape": "ellipse",
+         "center": [
+          664.0,
+          469.0
+         ],
+         "radius": [
+          24,
+          4
+         ],
+         "fill": {
+          "radial": {
+           "stops": [
+            [
+             0,
+             "#000000E6"
+            ],
+            [
+             1,
+             "#00000000"
+            ]
+           ]
+          }
+         }
+        },
+        {
+         "id": "radio",
+         "type": "image",
+         "asset": "U1-radio-front",
+         "at": [
+          430,
+          278
+         ],
+         "size": [
+          300,
+          200
+         ],
+         "grade": {
+          "exposure": -0.45,
+          "saturation": 0.9
+         },
+         "_why": "r4 #5: the studio-lit photo graded down to the dusk room it stands in"
+        },
+        {
+         "id": "radio-rim",
+         "type": "image",
+         "asset": "U1-radio-front",
+         "at": [
+          430,
+          278
+         ],
+         "size": [
+          300,
+          200
+         ],
+         "blend": "screen",
+         "grade": {
+          "exposure": -1.2,
+          "saturation": 0.2
+         },
+         "edgeFade": {
+          "bottom": 0.85
+         },
+         "tracks": {
+          "opacity": [
+           [
+            0,
+            0.35
+           ]
+          ]
+         },
+         "_why": "r4 #5: cool sky light from the window on the cabinet top (the light behind it)"
+        },
+        {
+         "id": "radio-glow",
+         "type": "image",
+         "asset": "U1-radio-front-dial-glow",
+         "at": [
+          430,
+          278
+         ],
+         "size": [
+          300,
+          200
+         ],
+         "blend": "add",
+         "tracks": {
+          "opacity": [
+           [
+            0,
+            0
+           ],
+           [
+            0.3,
+            0
+           ],
+           [
+            0.42,
+            0.85
+           ],
+           [
+            0.46,
+            0.4
+           ],
+           [
+            0.52,
+            1
+           ],
+           [
+            10.91,
+            1
+           ],
+           [
+            11.31,
+            0.15,
+            "exit"
+           ]
+          ]
+         },
+         "_why": "the dial lamp warms up with a two-frame flicker (1.0) and dims at the final change (1.6)"
+        },
+        {
+         "id": "radio-needle",
+         "type": "image",
+         "asset": "U1-radio-front-needle",
+         "at": [
+          430,
+          278
+         ],
+         "size": [
+          300,
+          200
+         ],
+         "tracks": {
+          "x": [
+           [
+            0,
+            0
+           ],
+           [
+            0.45,
+            0
+           ],
+           [
+            1.28,
+            16,
+            "signature"
+           ],
+           [
+            2.91,
+            16
+           ],
+           [
+            3.81,
+            38,
+            "signature"
+           ],
+           [
+            6.09,
+            38
+           ],
+           [
+            6.99,
+            58,
+            "signature"
+           ],
+           [
+            8.0,
+            58
+           ],
+           [
+            8.9,
+            76,
+            "signature"
+           ],
+           [
+            10.21,
+            76
+           ],
+           [
+            11.06,
+            92,
+            "signature"
+           ]
+          ]
+         }
+        },
+        {
+         "id": "radio-needle-glow",
+         "type": "image",
+         "asset": "U1-radio-front-needle",
+         "at": [
+          430,
+          278
+         ],
+         "size": [
+          300,
+          200
+         ],
+         "blend": "add",
+         "tracks": {
+          "x": [
+           [
+            0,
+            0
+           ],
+           [
+            0.45,
+            0
+           ],
+           [
+            1.28,
+            16,
+            "signature"
+           ],
+           [
+            2.91,
+            16
+           ],
+           [
+            3.81,
+            38,
+            "signature"
+           ],
+           [
+            6.09,
+            38
+           ],
+           [
+            6.99,
+            58,
+            "signature"
+           ],
+           [
+            8.0,
+            58
+           ],
+           [
+            8.9,
+            76,
+            "signature"
+           ],
+           [
+            10.21,
+            76
+           ],
+           [
+            11.06,
+            92,
+            "signature"
+           ]
+          ],
+          "opacity": [
+           [
+            0,
+            0
+           ],
+           [
+            0.5,
+            0.8
+           ]
+          ]
+         },
+         "style": {
+          "filter": "drop-shadow(0px 0px 3px rgba(255,170,90,0.9))"
+         },
+         "_why": "the thin needle gets a glow so it reads at phone size (ASSETS intake note, I9)"
+        }
+       ]
       }
      ]
     },
@@ -719,15 +840,15 @@
      "type": "text",
      "copy": "A1.w0",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      330,
-      252
+      472,
+      300
      ],
      "time": [
       1.53,
@@ -753,22 +874,6 @@
         1.93,
         0,
         "enter"
-       ],
-       [
-        3.31,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        1.53,
-        0
-       ],
-       [
-        3.31,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -798,15 +903,15 @@
      "type": "text",
      "copy": "A1.w1",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      426.27,
-      252
+      557.57,
+      300
      ],
      "time": [
       2.21,
@@ -832,22 +937,6 @@
         2.61,
         0,
         "enter"
-       ],
-       [
-        3.31,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        2.21,
-        0
-       ],
-       [
-        3.31,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -877,15 +966,15 @@
      "type": "text",
      "copy": "A1.w2",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      499.06,
-      252
+      622.28,
+      300
      ],
      "time": [
       2.77,
@@ -911,22 +1000,6 @@
         3.17,
         0,
         "enter"
-       ],
-       [
-        3.67,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        2.77,
-        0
-       ],
-       [
-        3.67,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -956,15 +1029,15 @@
      "type": "text",
      "copy": "A2.w0",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      330,
-      240
+      472,
+      288
      ],
      "time": [
       3.95,
@@ -990,22 +1063,6 @@
         4.35,
         0,
         "enter"
-       ],
-       [
-        6.49,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        3.95,
-        0
-       ],
-       [
-        6.49,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1035,15 +1092,15 @@
      "type": "text",
      "copy": "A2.w1",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      424.56,
-      240
+      556.06,
+      288
      ],
      "time": [
       4.68,
@@ -1069,22 +1126,6 @@
         5.08,
         0,
         "enter"
-       ],
-       [
-        6.49,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        4.68,
-        0
-       ],
-       [
-        6.49,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1114,15 +1155,15 @@
      "type": "text",
      "copy": "A2.w2",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      455.19,
-      240
+      583.28,
+      288
      ],
      "time": [
       5.12,
@@ -1148,22 +1189,6 @@
         5.52,
         0,
         "enter"
-       ],
-       [
-        6.49,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        5.12,
-        0
-       ],
-       [
-        6.49,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1193,15 +1218,15 @@
      "type": "text",
      "copy": "A2.w3",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      330,
-      264
+      472,
+      311
      ],
      "time": [
       5.39,
@@ -1227,22 +1252,6 @@
         5.79,
         0,
         "enter"
-       ],
-       [
-        6.49,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        5.39,
-        0
-       ],
-       [
-        6.49,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1272,15 +1281,15 @@
      "type": "text",
      "copy": "A2.w4",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      384.87,
-      264
+      520.77,
+      311
      ],
      "time": [
       5.61,
@@ -1306,22 +1315,6 @@
         6.01,
         0,
         "enter"
-       ],
-       [
-        6.51,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        5.61,
-        0
-       ],
-       [
-        6.51,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1351,15 +1344,15 @@
      "type": "text",
      "copy": "A2.w5",
      "font": "display",
-     "size": 18,
+     "size": 16,
      "color": "textWarm",
      "align": "left",
      "tier": "T1",
      "space": "world",
      "z": 8,
      "at": [
-      419.84,
-      264
+      551.86,
+      311
      ],
      "time": [
       5.84,
@@ -1385,22 +1378,6 @@
         6.24,
         0,
         "enter"
-       ],
-       [
-        6.74,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        5.84,
-        0
-       ],
-       [
-        6.74,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1437,8 +1414,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      352,
-      236
+      472,
+      262
      ],
      "time": [
       7.17,
@@ -1464,22 +1441,6 @@
         7.57,
         0,
         "enter"
-       ],
-       [
-        8.4,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        7.17,
-        0
-       ],
-       [
-        8.4,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1516,8 +1477,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      403.94,
-      236
+      523.94,
+      262
      ],
      "time": [
       7.37,
@@ -1543,22 +1504,6 @@
         7.77,
         0,
         "enter"
-       ],
-       [
-        8.4,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        7.37,
-        0
-       ],
-       [
-        8.4,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1595,8 +1540,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      450.96,
-      236
+      570.96,
+      262
      ],
      "time": [
       7.52,
@@ -1622,22 +1567,6 @@
         7.92,
         0,
         "enter"
-       ],
-       [
-        8.42,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        7.52,
-        0
-       ],
-       [
-        8.42,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1674,8 +1603,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      372,
-      238
+      472,
+      262
      ],
      "time": [
       9.0,
@@ -1701,22 +1630,6 @@
         9.4,
         0,
         "enter"
-       ],
-       [
-        10.61,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        9.0,
-        0
-       ],
-       [
-        10.61,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1753,8 +1666,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      382.47,
-      238
+      482.47,
+      262
      ],
      "time": [
       9.18,
@@ -1780,22 +1693,6 @@
         9.58,
         0,
         "enter"
-       ],
-       [
-        10.61,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        9.18,
-        0
-       ],
-       [
-        10.61,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1832,8 +1729,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      432.28,
-      238
+      532.28,
+      262
      ],
      "time": [
       9.41,
@@ -1859,22 +1756,6 @@
         9.81,
         0,
         "enter"
-       ],
-       [
-        10.61,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        9.41,
-        0
-       ],
-       [
-        10.61,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1911,8 +1792,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      486.97,
-      238
+      586.97,
+      262
      ],
      "time": [
       9.58,
@@ -1938,22 +1819,6 @@
         9.98,
         0,
         "enter"
-       ],
-       [
-        10.61,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        9.58,
-        0
-       ],
-       [
-        10.61,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -1990,8 +1855,8 @@
      "space": "world",
      "z": 8,
      "at": [
-      558.84,
-      238
+      658.84,
+      262
      ],
      "time": [
       10.0,
@@ -2017,22 +1882,6 @@
         10.4,
         0,
         "enter"
-       ],
-       [
-        10.9,
-        -9,
-        "linear"
-       ]
-      ],
-      "x": [
-       [
-        10.0,
-        0
-       ],
-       [
-        10.9,
-        5,
-        "linear"
        ]
       ],
       "opacity": [
@@ -2066,6 +1915,16 @@
       12.15
      ],
      "z": 8,
+     "through": {
+      "rect": [
+       446.9,
+       121.6,
+       387.5,
+       247.13
+      ],
+      "d": 1,
+      "_why": "r4 #10: birds are outside, seen only through the window opening (measured), never over the wall or in front of the radio"
+     },
      "seed": 1207,
      "step": 0.016666666666666666,
      "populations": [
@@ -2096,9 +1955,9 @@
          "period": 2.4
         },
         "tint": "textWarm",
-        "tintAmount": 0.85
+        "tintAmount": 0.0
        },
-       "_why": "birds made of the words keep the words' warm light, so they read against the dark wall and the sky",
+       "_why": "r4 #9/#84: dark starlings, the same look as every flock against the dusk sky (the warm tint read as white scratches)",
        "depthBands": [
         {
          "share": 1.0,
@@ -2507,10 +2366,10 @@
          "rects": [
           {
            "rect": [
-            326,
-            230.0,
-            105.201,
-            35
+            468,
+            279.0,
+            94.956,
+            33
            ],
            "time": [
             1.03,
@@ -2520,10 +2379,10 @@
           },
           {
            "rect": [
-            422.27,
-            230.0,
-            81.722,
-            35
+            553.57,
+            279.0,
+            74.086,
+            33
            ],
            "time": [
             1.71,
@@ -2533,10 +2392,10 @@
           },
           {
            "rect": [
-            495.06,
-            230.0,
-            53.932,
-            35
+            618.28,
+            279.0,
+            49.384,
+            33
            ],
            "time": [
             2.27,
@@ -2546,10 +2405,10 @@
           },
           {
            "rect": [
-            326,
-            218.0,
-            103.492,
-            35
+            468,
+            267.0,
+            93.438,
+            33
            ],
            "time": [
             3.45,
@@ -2559,10 +2418,10 @@
           },
           {
            "rect": [
-            420.56,
-            218.0,
-            39.56,
-            35
+            552.06,
+            267.0,
+            36.609,
+            33
            ],
            "time": [
             4.18,
@@ -2572,10 +2431,10 @@
           },
           {
            "rect": [
-            451.19,
-            218.0,
-            69.145,
-            35
+            579.28,
+            267.0,
+            62.906,
+            33
            ],
            "time": [
             4.62,
@@ -2585,10 +2444,10 @@
           },
           {
            "rect": [
-            326,
-            242.0,
-            63.801,
-            35
+            468,
+            290.0,
+            58.156,
+            33
            ],
            "time": [
             4.89,
@@ -2598,10 +2457,10 @@
           },
           {
            "rect": [
-            380.87,
-            242.0,
-            43.902,
-            35
+            516.77,
+            290.0,
+            40.469,
+            33
            ],
            "time": [
             5.11,
@@ -2611,10 +2470,10 @@
           },
           {
            "rect": [
-            415.84,
-            242.0,
-            83.086,
-            35
+            547.86,
+            290.0,
+            75.299,
+            33
            ],
            "time": [
             5.34,
@@ -2624,8 +2483,8 @@
           },
           {
            "rect": [
-            348,
-            212.0,
+            468,
+            238.0,
             59.965,
             39
            ],
@@ -2637,8 +2496,8 @@
           },
           {
            "rect": [
-            399.94,
-            212.0,
+            519.94,
+            238.0,
             55.047,
             39
            ],
@@ -2650,8 +2509,8 @@
           },
           {
            "rect": [
-            446.96,
-            212.0,
+            566.96,
+            238.0,
             119.566,
             39
            ],
@@ -2663,8 +2522,8 @@
           },
           {
            "rect": [
-            368,
-            214.0,
+            468,
+            238.0,
             18.5,
             39
            ],
@@ -2676,8 +2535,8 @@
           },
           {
            "rect": [
-            378.47,
-            214.0,
+            478.47,
+            238.0,
             57.828,
             39
            ],
@@ -2689,8 +2548,8 @@
           },
           {
            "rect": [
-            428.28,
-            214.0,
+            528.28,
+            238.0,
             62.715,
             39
            ],
@@ -2702,8 +2561,8 @@
           },
           {
            "rect": [
-            482.97,
-            214.0,
+            582.97,
+            238.0,
             79.904,
             39
            ],
@@ -2715,8 +2574,8 @@
           },
           {
            "rect": [
-            554.84,
-            214.0,
+            654.84,
+            238.0,
             83.147,
             39
            ],
@@ -2754,8 +2613,8 @@
       "_why": "the hero is the subject of 1.6: it stays sharp while the focus racks to the skyline it flies into, so it matches the sharp sky hero at the 12.15 s handoff (I13)"
      },
      "at": [
-      616.0,
-      362.0
+      639.0,
+      412.33
      ],
      "role": "hero",
      "screenSize": true,
@@ -2774,7 +2633,7 @@
        ],
        [
         12.15,
-        46.0,
+        23.0,
         "signature"
        ]
       ],
@@ -2785,7 +2644,7 @@
        ],
        [
         12.15,
-        -133.0,
+        -183.32999999999998,
         "signature"
        ]
       ],

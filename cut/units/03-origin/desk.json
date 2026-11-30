@@ -64,10 +64,6 @@
    "src": "assets/img/U3-block-3.png",
    "kind": "image"
   },
-  "U3-pencil": {
-   "src": "assets/img/U3-pencil.png",
-   "kind": "image"
-  },
   "U1-starling-sheet": {
    "src": "../01-scale/assets/img/U1-starling-sheet.png",
    "kind": "image"
@@ -842,46 +838,6 @@
      "_why": "secondary and ambient: the light cone with floating dust over everything on the desk; it flickers faintly and glints at \"holy grail\" (3.2)"
     },
     {
-     "id": "pencil",
-     "type": "image",
-     "space": "world",
-     "time": [
-      0,
-      26.5
-     ],
-     "asset": "U3-pencil",
-     "at": [
-      -70,
-      470
-     ],
-     "size": [
-      230,
-      230
-     ],
-     "z": 25,
-     "depth": {
-      "d": 0.7
-     },
-     "_why": "foreground layer (I8): near the desk edge, closer than the focus plane, so it blurs and moves faster under pans",
-     "tracks": {
-      "opacity": [
-       [
-        0,
-        1
-       ],
-       [
-        26.2,
-        1
-       ],
-       [
-        26.5,
-        0,
-        "enter"
-       ]
-      ]
-     }
-    },
-    {
      "id": "paper-shadow",
      "type": "shape",
      "shape": "ellipse",
@@ -1576,7 +1532,7 @@
       ]
      ],
      "brush": {
-      "width": 4.5,
+      "width": 6.5,
       "color": "thread",
       "roughness": 0.2,
       "grain": 0.15,
@@ -1721,7 +1677,7 @@
       ]
      ],
      "brush": {
-      "width": 4.5,
+      "width": 6.5,
       "color": "thread",
       "roughness": 0.2,
       "grain": 0.15,
@@ -3956,39 +3912,39 @@
       ],
       [
        799.636,
-       320.834
+       346.367
       ],
       [
        723.479,
-       249.927
+       295.319
       ],
       [
        647.322,
-       199.279
+       258.856
       ],
       [
        571.165,
-       168.89
+       236.979
       ],
       [
        495.008,
-       158.76
+       229.686
       ],
       [
        418.851,
-       168.89
+       236.979
       ],
       [
        342.694,
-       199.279
+       258.856
       ],
       [
        266.537,
-       249.927
+       295.319
       ],
       [
        190.38,
-       320.834
+       346.367
       ],
       [
        114.223,
@@ -4010,9 +3966,9 @@
      "brush": {
       "width": 3.2,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 70
      },
      "strokeRole": "primary",
@@ -4053,39 +4009,39 @@
       ],
       [
        811.138,
-       332.427
+       354.648
       ],
       [
        746.482,
-       270.538
+       310.041
       ],
       [
        681.827,
-       226.33
+       278.179
       ],
       [
        617.171,
-       199.806
+       259.062
       ],
       [
        552.516,
-       190.965
+       252.689
       ],
       [
        487.861,
-       199.806
+       259.062
       ],
       [
        423.205,
-       226.33
+       278.179
       ],
       [
        358.55,
-       270.538
+       310.041
       ],
       [
        293.894,
-       332.427
+       354.648
       ],
       [
        229.239,
@@ -4107,9 +4063,9 @@
      "brush": {
       "width": 5,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 71
      },
      "strokeRole": "primary",
@@ -4150,39 +4106,39 @@
       ],
       [
        822.146,
-       343.524
+       362.574
       ],
       [
        768.499,
-       290.265
+       324.132
       ],
       [
        714.852,
-       252.222
+       296.673
       ],
       [
        661.205,
-       229.397
+       280.198
       ],
       [
        607.558,
-       221.788
+       274.706
       ],
       [
        553.911,
-       229.397
+       280.198
       ],
       [
        500.264,
-       252.222
+       296.673
       ],
       [
        446.617,
-       290.265
+       324.132
       ],
       [
        392.97,
-       343.524
+       362.574
       ],
       [
        339.323,
@@ -4204,9 +4160,9 @@
      "brush": {
       "width": 3.2,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 72
      },
      "strokeRole": "primary",
@@ -4247,39 +4203,39 @@
       ],
       [
        834.116,
-       355.59
+       371.193
       ],
       [
        792.44,
-       311.715
+       339.454
       ],
       [
        750.763,
-       280.376
+       316.783
       ],
       [
        709.086,
-       261.573
+       303.181
       ],
       [
        667.409,
-       255.305
+       298.647
       ],
       [
        625.733,
-       261.573
+       303.181
       ],
       [
        584.056,
-       280.376
+       316.783
       ],
       [
        542.379,
-       311.715
+       339.454
       ],
       [
        500.703,
-       355.59
+       371.193
       ],
       [
        459.026,
@@ -4301,9 +4257,9 @@
      "brush": {
       "width": 8,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 73
      },
      "strokeRole": "primary",
@@ -4344,39 +4300,39 @@
       ],
       [
        846.115,
-       367.684
+       379.832
       ],
       [
        816.437,
-       333.217
+       354.812
       ],
       [
        786.758,
-       308.597
+       336.941
       ],
       [
        757.08,
-       293.825
+       326.218
       ],
       [
        727.402,
-       288.901
+       322.644
       ],
       [
        697.724,
-       293.825
+       326.218
       ],
       [
        668.046,
-       308.597
+       336.941
       ],
       [
        638.367,
-       333.217
+       354.812
       ],
       [
        608.689,
-       367.684
+       379.832
       ],
       [
        579.011,
@@ -4398,9 +4354,9 @@
      "brush": {
       "width": 3.2,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 74
      },
      "strokeRole": "primary",
@@ -4441,39 +4397,39 @@
       ],
       [
        855.214,
-       376.856
+       386.383
       ],
       [
        834.635,
-       349.522
+       366.459
       ],
       [
        814.055,
-       329.998
+       352.227
       ],
       [
        793.476,
-       318.283
+       343.688
       ],
       [
        772.897,
-       314.378
+       340.842
       ],
       [
        752.318,
-       318.283
+       343.688
       ],
       [
        731.739,
-       329.998
+       352.227
       ],
       [
        711.159,
-       349.522
+       366.459
       ],
       [
        690.58,
-       376.856
+       386.383
       ],
       [
        670.001,
@@ -4495,9 +4451,9 @@
      "brush": {
       "width": 3.2,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 75
      },
      "strokeRole": "primary",
@@ -4538,39 +4494,39 @@
       ],
       [
        864.284,
-       385.999
+       392.914
       ],
       [
        852.776,
-       365.777
+       378.069
       ],
       [
        841.268,
-       351.332
+       367.466
       ],
       [
        829.759,
-       342.665
+       361.104
       ],
       [
        818.25,
-       339.776
+       358.983
       ],
       [
        806.742,
-       342.665
+       361.104
       ],
       [
        795.234,
-       351.332
+       367.466
       ],
       [
        783.725,
-       365.777
+       378.069
       ],
       [
        772.216,
-       385.999
+       392.914
       ],
       [
        760.708,
@@ -4592,9 +4548,9 @@
      "brush": {
       "width": 3.2,
       "color": "thread",
-      "roughness": 0.12,
-      "grain": 0.1,
-      "substrokes": 2,
+      "roughness": 0,
+      "grain": 0.05,
+      "substrokes": 1,
       "seed": 76
      },
      "strokeRole": "primary",
@@ -6334,31 +6290,19 @@
        "id": "T",
        "count": 520,
        "colors": [
-        "black"
+        "cream",
+        "textWarm"
        ],
        "weights": [
-        1
+        0.7,
+        0.3
        ],
        "size": [
-        17,
-        21
+        4.5,
+        6.5
        ],
-       "shape": "sprite",
-       "sprite": {
-        "asset": "U1-starling-sheet",
-        "frames": 8,
-        "flapHz": [
-         2.6,
-         3.4
-        ],
-        "glideFrame": 2,
-        "glide": {
-         "share": 0.3,
-         "period": 2.4
-        },
-        "tint": "cream",
-        "tintAmount": 0.92
-       },
+       "shape": "grain",
+       "_why": "r4 #75: scraps of paper lifting off the shelves (birds flying indoors read as a mistake)",
        "depthBands": [
         {
          "share": 0.6,
@@ -6445,8 +6389,8 @@
         "flock": {
          "topo": 7,
          "sep": [
-          4,
-          0.5
+          10,
+          0.6
          ],
          "ali": [
           0,
@@ -6629,7 +6573,7 @@
      },
      "streak": {
       "factor": 0.05,
-      "max": 26
+      "max": 8
      },
      "heroMoment": "the last light rises to the window and grows 4x into the dawn (PLAN 3.6)",
      "tracks": {
@@ -7635,7 +7579,7 @@
        ],
        [
         32.29,
-        4.0,
+        2.0,
         "in"
        ]
       ]
@@ -7673,8 +7617,12 @@
          "#FFE2B0"
         ],
         [
+         0.55,
+         "#FFB54799"
+        ],
+        [
          1,
-         "#FFB547"
+         "#FFB54700"
         ]
        ]
       }
@@ -7687,7 +7635,7 @@
        ],
        [
         32.29,
-        1,
+        0.55,
         "in"
        ]
       ]

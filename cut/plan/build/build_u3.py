@@ -26,7 +26,7 @@ r, d = room_u.t, desk_u.t
 SRC = lambda i: img_src('units/03-origin', i)
 IDS = ['U3-reading-room', 'U3-desk', 'U3-lamp-cone', 'U3-paper-folded', 'U3-paper-half', 'U3-paper-open-clean', 'U3-dictionary-closed',
        'U3-dictionary-open', 'U3-tile', 'U3-tile-glow', 'U3-stamp', 'U3-ink-mark', 'U3-block-1', 'U3-block-2', 'U3-block-3',
-       'U3-pencil']
+       ]
 ASSETS = {i: SRC(i) for i in IDS}
 ASSETS['U1-starling-sheet'] = {'src': '../01-scale/assets/img/U1-starling-sheet.png', 'kind': 'image'}
 SFX = lambda i, at, g: {'id': f'{i}@{at}', 'asset': f'assets/audio/{i}.wav', 'at': R3(at), 'gain_dB': g, 'bus': 'fx'}
@@ -213,8 +213,8 @@ nodes.append({'id': 'lamp-cone', 'type': 'image', 'space': 'world', 'time': [0, 
               'depth': {'d': 1}, 'tracks': {'opacity': [[0, 0.55], [2.0, 0.62, 'linear'], [2.4, 0.5, 'linear'], [4.0, 0.6, 'linear'], [R3(t_holy - 0.1), 0.58, 'linear'],
                                                          [R3(t_holy + 0.25), 0.95, 'enter'], [R3(t_holy + 1.0), 0.6, 'exit'], [R3(t23 + 2.0), 0.6, 'linear']]},
               '_why': 'secondary and ambient: the light cone with floating dust over everything on the desk; it flickers faintly and glints at "holy grail" (3.2)'})
-nodes.append({'id': 'pencil', 'type': 'image', 'space': 'world', 'time': [0, END], 'asset': 'U3-pencil', 'at': [-70, 470], 'size': [230, 230], 'z': 25,
-              'depth': {'d': 0.7}, '_why': 'foreground layer (I8): near the desk edge, closer than the focus plane, so it blurs and moves faster under pans'})
+# r4 #73: the pencil, cut by the frame's left edge and out of focus, did nothing but clutter the corner; removed. The lamp
+# and the desk's near edge carry the near plane (I8).
 # (gate 4i: the teacup that sat here, cut by the right frame edge out of focus, read as a stray bright blob at 99.8-126 s,
 # and every in-frame spot on the lit desk is taken by the paper, dictionary, tiles, candidates or blocks in some beat; a
 # -2 stop falloff grade turned it into a grey lump. Removed: the pencil carries the near plane (I8), with the lamp, the
@@ -274,7 +274,7 @@ for k, wob in enumerate([[0, -10, 7, -5, 0], [0, 8, -9, 6, 0]]):
     while tt < t20 - 0.4:
         flick += [[R3(tt), 0], [R3(tt + 0.12), 1], [R3(tt + 0.35), 1], [R3(tt + 0.47), 0]]; tt += 0.7
     nodes.append({'id': f'thread-{k}', 'type': 'path', 'space': 'world', 'time': [R3(t_tra + 0.6), R3(t20)], 'z': 11, 'depth': {'d': 1}, 'points': pts, 'curve': 'smooth',
-                  'draw': [[R3(t_tra + 0.6), 0], [R3(t_tra + 1.0), 1, 'signature']], 'brush': {'width': 4.5, 'color': 'thread', 'roughness': 0.2, 'grain': 0.15, 'substrokes': 2, 'seed': 31 + k},
+                  'draw': [[R3(t_tra + 0.6), 0], [R3(t_tra + 1.0), 1, 'signature']], 'brush': {'width': 6.5, 'color': 'thread', 'roughness': 0.2, 'grain': 0.15, 'substrokes': 2, 'seed': 31 + k},   # r4 #66: 4.5 u read as a hairline at this zoom
                   'strokeRole': 'primary', 'tracks': {'opacity': flick}, '_why': 'translation was a thread that never settled (3.2); 4.5 u, L2 emphasis'})
 SFX_LIST.append(SFX('sfx-page-turn', R3(t_und - 0.1), fx_under('sfx-page-turn', 'L19')))
 
@@ -368,11 +368,11 @@ nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 
 # ---- attention threads from the blank to earlier words, arcing above the row (3.5, I3) ----
 TOP = ROW_Y - TILE_H / 2 - 4
 for k, (w, (cx, i)) in enumerate(sorted(tiles.items(), key=lambda kv: -abs(kv[1][0] - BX))):
-    width = WEIGHT.get(w, 3.2); h = 40 + 0.28 * abs(BX - cx)
+    width = WEIGHT.get(w, 3.2); h = 30 + 0.2 * abs(BX - cx)   # r4 #72: lower arcs, clear of the paper on the desk
     pts = [[R3(BX + (cx - BX) * f), R3(TOP - h * 4 * f * (1 - f))] for f in [i_ / 10 for i_ in range(11)]]   # a parabola over the row
     t0 = R3(t22 + 0.35 + 0.08 * k)
     nodes.append({'id': f'att-{i}', 'type': 'path', 'space': 'world', 'time': [t0, R3(t23 + 0.2)], 'z': 13, 'depth': {'d': 1}, 'points': pts, 'curve': 'smooth',
-                  'draw': [[t0, 0], [R3(t0 + 0.5), 1, 'signature']], 'brush': {'width': width, 'color': 'thread', 'roughness': 0.12, 'grain': 0.1, 'substrokes': 2, 'seed': 70 + i},
+                  'draw': [[t0, 0], [R3(t0 + 0.5), 1, 'signature']], 'brush': {'width': width, 'color': 'thread', 'roughness': 0, 'grain': 0.05, 'substrokes': 1, 'seed': 70 + i},   # r4 #72: smooth arcs (the wobble read as scribbles)
                   'strokeRole': 'primary', 'tracks': {'opacity': [[t0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
                   '_why': f'weight shown as thickness: {width} u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)'})
 
@@ -445,13 +445,14 @@ SPRITE = {'asset': 'U1-starling-sheet', 'frames': 8, 'flapHz': [2.6, 3.4], 'glid
 NB = 520
 ORBIT_C = (520, 360)
 flock = {'id': 'text-flock', 'type': 'swarm', 'space': 'frame', 'time': [R3(t_coll - 0.2), END], 'z': 47, 'seed': 3323, 'step': 1 / 60,   # z 47: above the lamp dim (46), so the text stays lit as the room darkens
-         'populations': [{'id': 'T', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [17, 21], 'shape': 'sprite', 'sprite': SPRITE,
+         'populations': [{'id': 'T', 'count': NB, 'colors': ['cream', 'textWarm'], 'weights': [0.7, 0.3], 'size': [4.5, 6.5], 'shape': 'grain',
+                          '_why': 'r4 #75: scraps of paper lifting off the shelves (birds flying indoors read as a mistake)',
                           'depthBands': [{'share': 0.6, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}, {'share': 0.4, 'size': 0.7, 'alpha': 0.7, 'parallax': 0.9}]}],
          'sources': [{'id': 'src-shelves', 'population': 'T', 'range': [0, NB], 'kind': 'rects', 'rects': SHELVES, 'birth': [R3(t_coll - 0.2), R3(t_coll + 0.9)], 'velocity': [10, 30],
                       '_why': 'the birds are born on the reading room\'s bookcases (left wall and back wall, measured on U3-reading-room), so the text visibly lifts out of the books (P18)'}],
          'render': {'headingRate': 7, 'headingMinSpeed': 25},
          'phases': [{'id': 'wheel', 'time': [R3(t_coll - 0.2), END], 'members': {'population': 'all'},
-                     'forces': {'flock': {'topo': 7, 'sep': [4, 0.5], 'ali': [0, 2.4], 'coh': [0, 1.6]}, 'noise': {'scale': 0.01, 'strength': 16, 'drift': 0.25},
+                     'forces': {'flock': {'topo': 7, 'sep': [10, 0.6], 'ali': [0, 2.4], 'coh': [0, 1.6]}, 'noise': {'scale': 0.01, 'strength': 16, 'drift': 0.25},
                                 'orbit': {'center': list(ORBIT_C), 'radius': [110, 175], 'omega': 1.1, 'direction': 1, 'follow': {'k': 6, 'damping': 4}},
                                 'repel': {'strength': 900, 'margin': 14, 'rects': [{'rect': TITLE_BOX, 'time': [R3(t_coll - 0.2), END]}], '_rule': 'I3'},
                                 'minSpeed': 55, 'maxSpeed': 220, 'turnRate': 4.0,
@@ -470,11 +471,11 @@ for tt in PULL_KEYS:             # rides the pull at H_ROOM, gliding to the book
     f = SIG(min(1, max(0, (tt - (_tp0 + _tp1) / 2) / ((_tp1 - _tp0) / 2))))
     _hk.append((tt, room_screen((H_ROOM[0] + (BOOK[0] - H_ROOM[0]) * f, H_ROOM[1] + (BOOK[1] - H_ROOM[1]) * f), tt)))
 hero_back = {'id': 'hero-back', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [_tp0, END], 'z': 47, 'at': [0, 0], **hero_dot(),
-             'streak': {'factor': 0.05, 'max': 26},
+             'streak': {'factor': 0.05, 'max': 8},   # r4 #76: a 26 u streak on the fast rise read as a yellow pill
              'heroMoment': 'the last light rises to the window and grows 4x into the dawn (PLAN 3.6)',
              'tracks': {'x': [[k, R3(p[0])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[0]], [END, WINDOW[0], 'in']],
                         'y': [[k, R3(p[1])] + (['linear'] if i else []) for i, (k, p) in enumerate(_hk)] + [[t_rise, BOOK[1]], [R3(t_rise + 0.25), BOOK[1] + 6, 'out'], [END, WINDOW[1], 'in']],
-                        'scale': [[t_rise, 1], [END, 4.0, 'in']]},
+                        'scale': [[t_rise, 1], [END, 2.0, 'in']]},
              '_why': 'the character stays in shot through the pull (skill §1.5), rests on the book under the lamp, then rises to the reading-room window (PLAN 3.6 ending; a 6 u dip before the rise is its anticipation, skill §4)'}
 assert abs(_hk[0][1][0] - _hs[0]) < 0.5 and abs(_hk[0][1][1] - _hs[1]) < 0.5, ('hero jumps at the pull start', _hk[0], _hs)
 ending = [
@@ -482,7 +483,7 @@ ending = [
   'tracks': {'opacity': [[t_dim, 0], [R3(t_dim + 0.8), 0.6, 'signature']]}, '_why': 'the lamp dims (3.6 ending)'},
  hero_back,
  {'id': 'dawn', 'type': 'shape', 'shape': 'rect', 'space': 'frame', 'time': [R3(END - 0.75), END], 'z': 48, 'at': [0, 0], 'size': [1000, 562.5], 'blend': 'add',
-  'fill': {'radial': {'center': list(WINDOW), 'stops': [[0, '#FFE2B0'], [1, '#FFB547']]}}, 'tracks': {'opacity': [[R3(END - 0.75), 0], [END, 1, 'in']]},
+  'fill': {'radial': {'center': list(WINDOW), 'stops': [[0, '#FFE2B0'], [0.55, '#FFB54799'], [1, '#FFB54700']]}}, 'tracks': {'opacity': [[R3(END - 0.75), 0], [END, 0.55, 'in']]},   # r4 #77: a glow from the window, not a full-frame white-out
   '_why': 'dawn floods in through the arched window the hero rose to: the transition into the classroom (Unit 4 resolves out of the flare)'},
 ]
 desk_audio = [clip(desk_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L19', 'L20', 'L21', 'L22', 'L23']]

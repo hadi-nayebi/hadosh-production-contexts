@@ -75,10 +75,10 @@ centres = [[R3(x + w / 2), R3(y + h / 2)] for x, y, w, h in WIN_A]
 NB = len(centres) + 1
 land = {'id': 'land-birds', 'type': 'swarm', 'space': 'world', 'time': [0, s(t_work + 0.6)], 'z': 8, 'seed': 2208, 'step': 1 / 60,
   'depth': {'d': 1},
-  'populations': [{'id': 'B', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [15, 19], 'shape': 'sprite', 'sprite': {**SPRITE, 'tint': 'textWarm', 'tintAmount': 0.35},
+  'populations': [{'id': 'B', 'count': NB, 'colors': ['black'], 'weights': [1], 'size': [15, 19], 'shape': 'sprite', 'sprite': {**SPRITE, 'tint': 'sunlitAmber', 'tintAmount': 0.8},   # r4 #31: warm, lit birds at night (a 0.35 grey tint read as white scratches)
                    '_why': 'at night the birds are lit from below by the street, as the room birds were lit by the dial: dark birds vanish against a night sky',
                    'depthBands': [{'share': 1.0, 'size': 1.0, 'alpha': 0.95, 'parallax': 1.0}]}],
-  'hero': {'population': 'B', 'index': 0, 'size': 3.2, 'coreColor': 'heroAmber', 'haloColor': 'heroAmber', 'haloRadius': 10,
+  'hero': {'population': 'B', 'index': 0, **hero_swarm(), '_rule': 'I13 (gate 4l: was size 3.2, haloRadius 10: core 1.9 u, field 16 u)',
            'source': {'fall': {'time': [0, s(t_every)], 'from': [600, -40], 'to': [W1[0] + W1[2] / 2, W1[1] + W1[3] / 2], 'ease': 'signature'}},
            '_why': 'the hero token continues the dive from Unit 1 (x 600) and is the first window to light (PLAN character)'},
   'sources': [{'id': 'dive', 'population': 'B', 'range': [1, NB], 'kind': 'edges', 'birth': [0, 0.8], 'speed': [260, 340],
@@ -166,10 +166,12 @@ def screen_lines(key_base, lines, t0, t1, cps=None, top=None):
         out.append(n)
     return out
 # the question types as the room comes into focus; the answer arrives on "back" and holds to the whip (>= 2 s, T8)
-q_t0 = R3(t_glass + 0.15); t_ans = R3(max(word('L09', 'back'), t_push1 + 0.25))
-screen['children'] += screen_lines('q', ['how do I fix a', 'leaking tap?'], q_t0, R3(t_ans - 0.05), cps=30)
+q_t0 = R3(t_glass + 0.3); Q_CPS = 40   # T1: types once the push has the screen near its end zoom, a little faster (gate 4l: from +0.15 at 30 cps it drew 29.8 u)
+t_ans = R3(max(word('L09', 'back'), t_push1 + 0.25))
+screen['children'] += screen_lines('q', ['how do I fix a', 'leaking tap?'], q_t0, R3(t_ans - 0.05), cps=Q_CPS)
 screen['children'] += screen_lines('a', ['Turn off the water,', 'then replace', 'the washer.'], t_ans, st.end)
 assert st.end - t_ans >= 2.0, 'answer on screen < 2 s (T8)'
+assert q_t0 + 26 / Q_CPS <= t_ans - 0.05, 'question still typing when the answer arrives'
 
 # ---------------- camera ----------------
 CAM_WIDE = (500, 266, 1.0)
@@ -208,7 +210,7 @@ def wave_points(x0, x1, y, amp, cycles, n=90):
     return [[R3(x0 + (x1 - x0) * i / n), R3(y + amp * math.sin(i / n * cycles * 2 * math.pi) * math.sin(math.pi * i / n))] for i in range(n + 1)]
 WAVE_Y = PHONE[1] - 6
 wave = {'id': 'voice-wave', 'type': 'path', 'space': 'world', 'z': 3, 'time': [w(word('L10', 'voice')), w(t_text + 0.45)],
-  'points': wave_points(PHONE[0] - 18, 330, WAVE_Y, 22, 7)[::-1], 'curve': 'smooth',
+  'points': wave_points(PHONE[0] - 18, 400, WAVE_Y, 22, 6), 'curve': 'smooth',   # r4 #35: drawn from the phone outward, and only across the wall (x 375-590), not over the street view
   'draw': [[w(word('L10', 'voice')), 0], [w(t_text), 1, 'out']], 'tip': None,
   'brush': {'width': 4.0, 'color': 'textWarm', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 7},
   'tracks': {'opacity': [[w(t_text), 1], [w(t_text + 0.45), 0, 'exit']]}, 'strokeRole': 'primary',
@@ -225,22 +227,24 @@ def tline(id_, key, text, size, tier, at, t0, t1, cps=None, font='display', colo
 TV = 36 / CAM_V[2]                  # T1 36 u on screen
 # One short line, typed fast, so it is whole and readable before the whip (r3 render: the two-line note was
 # still typing 'on th' when the camera left).
-voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [190, WAVE_Y - TV * 0.7], t_text, T_WHIP2 + 0.1, cps=40)]
+voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [398, WAVE_Y - TV * 0.7], t_text, T_WHIP2 + 0.1, cps=40)]   # r4 #36: on the wall where the wave ends, not on the street
 # the report becomes a summary: the lamp-lit report glows on "long", and a paper card lifts from it on "summary"
 REPORT = (DO[0] + 0.585 * DO[2], DO[1] + 0.62 * DO[3])
 glow = {'id': 'report-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 3, 'time': [w(T_WHIP2), wn.duration], 'blend': 'add',
   'center': [R3(REPORT[0]), R3(REPORT[1])], 'radius': [44, 18], 'fill': {'radial': {'stops': [[0, '#FFD9A066'], [1, '#FFD9A000']]}},
   'tracks': {'opacity': [[w(t_long), 0], [w(t_long + 0.3), 1], [w(t_summ), 1], [w(t_summ + 0.4), 0.4]]}}
-TD = 36 / CAM_D[2]; CARD = [R3(REPORT[0] - 95), R3(REPORT[1] - 150), 150, 92]
-COPY2['sum'] = 'Summary'; COPY2['sum2'] = '3 key points'
+TD = 40 / CAM_D[2]; CARD = [R3(REPORT[0] - 95), R3(REPORT[1] - 150), 150, 92]
+# one must-read word, the word the narration says (s-codex-047: the card is settled about 0.36 s before the whip, too short to read a
+# second line on first viewing; the three key points are shown as three bulleted texture lines instead of words)
+COPY2['sum'] = 'Summary'
 card = {'id': 'summary-card', 'type': 'group', 'space': 'world', 'z': 4, 'time': [w(t_summ - 0.05), wn.duration], 'origin': [R3(REPORT[0]), R3(REPORT[1])],
-  'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter']], 'scale': [[w(t_summ - 0.05), 0.25], [w(t_summ + 0.6), 1, 'enter']]},
+  'tracks': {'opacity': [[w(t_summ - 0.05), 0], [w(t_summ + 0.35), 1, 'enter'], [R3(wn.duration - 0.22), 1], [R3(wn.duration - 0.1), 0, 'exit']], 'scale': [[w(t_summ - 0.05), 0.85], [w(t_summ + 0.35), 1, 'enter']]}, '_rule': 'T1/T2: a lift from 0.85, so its text never draws under tier while it is visible (gate 4l: from 0.25 it drew 25.6 u)',
   '_why': 'the long report folds into one card that lifts off it (2.3); a paper card, no outline (P12)',
   'children': [
     {'id': 'card-paper', 'type': 'shape', 'shape': 'rect', 'at': CARD[:2], 'size': CARD[2:], 'radius': 3, 'fill': 'paper', 'style': {'filter': 'drop-shadow(0px 4px 10px rgba(0,0,0,0.6))'}},
-    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)]},
-    {'id': 'card-sub', 'type': 'text', 'copy': 'sum2', 'font': 'body', 'size': R3(26 / CAM_D[2]), 'color': '#3A4250', 'align': 'left', 'tier': 'T2', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 44)]}] +
-    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 58 + i * 10)], 'size': [[110, 92, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines'} for i in range(3)]}
+    {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)], '_rule': 'T1 34 u at the lift\'s 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)'}] +
+    [{'id': f'card-b{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 46 + i * 14)], 'size': [4.4, 4.4], 'radius': 2.2, 'fill': '#5A6270', '_role': 'texture (T4): the bullet of one key point'} for i in range(3)] +
+    [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 22), R3(CARD[1] + 46.6 + i * 14)], 'size': [[108, 90, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines, three bullets = the key points'} for i in range(3)]}
 plates2 = [{'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
            {'id': 'document-window', 'type': 'image', 'asset': 'U2-window-document', 'at': DO[:2], 'size': DO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]}]
 ARRIVE = 0.3
@@ -295,10 +299,12 @@ street = [copy.deepcopy(p) for p in plates]
 for p in street:
     p['time'] = [0, cu.duration]
     if p['id'] == 'sky': p.update({'at': [-700, -420], 'size': [2400, 1350]})
+GLYPH_W = 2.8   # L3: 2 u at the city pull-back's widest zoom 0.75 is 2.67 u world, plus 5%
 def facade_lights(id_, F, lit, f, z, t_on):
     return {'id': id_, 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': z, 'depth': {'d': 1}, 'at': F[:2], 'size': F[2:], 'rects': grid_rects(F, f),
             'litAsset': lit, 'ignite': {'time': [t_on, R3(t_on + 0.5)], 'order': 'random', 'ramp': 0.25}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]}, 'level': [0.8, 1.0],
-            'content': {'kind': 'wave-to-lines', 'time': [c(L11s), c(L11e - 0.6)], 'dur': 1.3, 'share': 0.6, 'color': 'white', 'alpha': 0.85, 'width': 1.6},
+            'content': {'kind': 'wave-to-lines', 'time': [c(L11s), c(L11e - 0.6)], 'dur': 1.3, 'share': 0.6, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
+            'strokeRole': 'secondary', '_rule': 'L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)',
             '_why': '2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)'}
 ASSETS.update({i: IMGU2(i) for i in ['U2-facade-B-lit', 'U2-facade-C-lit']})
 city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.windows.json', 4, 0),
@@ -318,8 +324,8 @@ aer_lights = {'id': 'answers', 'type': 'lights', 'space': 'world', 'time': [0, c
 SH = [1100, -1500, 1000, 562.5]
 BD = [SH[0] + 0.823 * SH[2], SH[1] + 0.242 * SH[3], 0.124 * SH[2], 0.344 * SH[3]]   # the notice board (measured on the plate)
 T_SH = R3(L12e + 0.15)
-CAM_SH0, CAM_SH1 = (SH[0] + 1000 - 500 / 1.7, BD[1] + BD[3] / 2, 1.7), (SH[0] + 1000 - 500 / 2.15, BD[1] + BD[3] / 2, 2.15)
-TS = R3(34 / CAM_SH1[2])
+CAM_SH0, CAM_SH1 = (SH[0] + 1000 - 500 / 2.15, BD[1] + BD[3] / 2, 2.15), (SH[0] + 1000 - 500 / 2.4, BD[1] + BD[3] / 2, 2.4)   # T1 from the landing (gate 4l: 1.7 drew 26.6 u)
+TS = R3(34 / CAM_SH0[2])   # T1: 34 u at the landing zoom, larger as the push goes on
 def board_lines(keyp, lines, y0, t0, color, cps=None):
     out = []
     for i, ln in enumerate(lines):
@@ -335,8 +341,8 @@ def board_lines(keyp, lines, y0, t0, color, cps=None):
 ES_CPS = 34
 ES_LEN = sum(len(x) for x in ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'])
 T_ES = R3(min(word('L13', 'another'), cu.end - 1.0 - ES_LEN / ES_CPS))
-notice = board_lines('en', ['Shelter', 'entrance:', 'use the side', 'door.'], BD[1] + 12 + 1.6 * TS, T_SH + 0.25, '#1D2430') + \
-         board_lines('es', ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'], BD[1] + 12 + 1.6 * TS + 4 * TS * 1.15 + 9, T_ES, '#1F4E9A', cps=ES_CPS)
+notice = board_lines('en', ['Shelter', 'entrance:', 'use the side', 'door.'], BD[1] + 12 + 1.6 * TS, T_SH + 0.4, '#1D2430') + \
+         board_lines('es', ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'], BD[1] + 12 + 1.6 * TS + 4 * TS * 1.15 + 9, T_ES, '#08183F', cps=ES_CPS)   # T6: navy ink, relative luminance 0.011 (gate 4l: #1F4E9A measured 2.38:1 on the sign)
 for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
 CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75); CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
 cam_c = {'zoomSpace': 'log',
@@ -389,11 +395,11 @@ for i, (a, x) in enumerate(LOADS):
 # the current: a blue-white pulse runs the line left to right with a short glowing tail
 pulse_x = [[e(t_pulse0), -80], [e(t_pulse1), 1080, 'linear']]
 pulse_y = [[e(t_pulse0), WIRE_Y(-80)]] + [[e(px(x)), WIRE_Y(x), 'linear'] for x in (560, 1080)]
-for k, (r, a) in enumerate([(16, 'FF'), (11, 'AA'), (8, '66')]):
+for k, (r, a) in enumerate([(7, 'FF'), (5, 'AA'), (3.5, '66')]):   # r4 #45: a small fast spark on the wire (16 u read as a UFO)
     energy.append({'id': f'pulse-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'time': [e(t_pulse0), e(t_pulse1 + 0.1)], 'blend': 'add',
-                   'center': [0, 0], 'radius': [r * 1.8, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{a}'], [0.4, f'#7FC4FF{a}'], [1, '#7FC4FF00']]}},
+                   'center': [0, 0], 'radius': [r * 2.6, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{a}'], [0.4, f'#7FC4FF{a}'], [1, '#7FC4FF00']]}},
                    'tracks': {'x': [[t, v - 14 * k] for t, v, *z in pulse_x], 'y': pulse_y}, 'strokeRole': 'primary'})
-energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 40], e(t_el - 0.1), e(t_tok + 0.6), C4))
+energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 40], e(t_el - 0.1), e(t_tok - 0.55), C4))   # T5: gone before the tilt carries it out of frame (gate 4l)
 # the token stream: tilt down past the low roofs to the data cable running along a cornice; tokens flow along it and the
 # building's windows light, each doing language work (the 2.1 building, seen again)
 DC = [-500, 600, 2000, 277.8]; FA2 = [80, 760, 840, 472.5]
@@ -402,15 +408,16 @@ energy += [plate('cable', 'U2-data-cable', DC, 7, unit_dur=eu.duration),
            plate('facade-A2', 'U2-facade-A', FA2, 4, unit_dur=eu.duration),
            {'id': 'windows-A2', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 4.5, 'depth': {'d': 1}, 'at': FA2[:2], 'size': FA2[2:], 'rects': grid_rects(FA2, 'U2-facade-A.windows.json'),
             'litAsset': 'U2-facade-A-lit', 'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 760], 'ramp': 0.3}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]},
-            'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 0.7, 'color': 'white', 'alpha': 0.85, 'width': 1.6}}]
+            'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 0.7, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
+            'strokeRole': 'secondary', '_rule': 'L3 (gate 4l: 1.6 u drew 1.62 u)'}]
 for k in range(28):
     t0 = t_tok + 0.15 + k * 0.07; x0 = -60 if k % 2 else 1060
     energy.append({'id': f'token-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 8, 'time': [e(t0), e(t0 + 1.4)], 'blend': 'add', 'center': [0, 0],
                    'radius': [5, 5], 'fill': {'radial': {'stops': [[0, '#FFE3A8FF'], [0.45, '#FFB547CC'], [1, '#FFB54700']]}},
                    'tracks': {'x': [[e(t0), x0], [e(t0 + 1.2), 500 + (k - 14) * 22, 'out']], 'y': [[e(t0), CABLE_Y + (k % 5 - 2) * 3], [e(t0 + 1.2), CABLE_Y + 150 + (k % 4) * 40, 'in']],
                                  'opacity': [[e(t0), 0], [e(t0 + 0.1), 1], [e(t0 + 1.2), 1], [e(t0 + 1.4), 0]]}})
-energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 588], e(t_tok - 0.1), eu.duration, C4))
-CAM_E = (500, 220, 1.0); CAM_T = (500, 840, 1.0)
+energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 600], e(t_tok + 0.25), eu.duration, C4))   # T5 inside title-safe, above the overhead wire (I3; at 640 the plate's wire ran through it); skill §5 shown after the tilt lands (gate 4l: y 588 drew at the frame top, doubled by blur)
+CAM_E = (500, 220, 1.0); CAM_T = (500, 820, 1.0)   # lands 20 u higher than r3's 840 so the label clears the wire inside title-safe (gate 4l)
 cam_e = {'x': [[0, 500]], 'y': [[0, CAM_E[1]], [e(t_tok - 0.55), CAM_E[1]], [e(t_tok + 0.25), CAM_T[1], 'signature']],
          'zoom': [[0, 1.0], [e(t_tok - 0.55), 1.06, 'signature'], [e(t_tok + 0.25), 1.0, 'signature'], [eu.duration, 1.04, 'signature']],
          '_why': 'hold on the line while the current runs (1.00 -> 1.06, the labels never crop, P14); a tilt down to the token cable at "token"'}
@@ -460,7 +467,11 @@ CAM_O0 = (AE[0] + 4, AE[1] + 2.25, W / AE[2] * 1.02)                            
 CAM_O1 = (GC[0], GC[1], 0.7 * H / GD)                                                # Earth fills 70% of the frame height at "scale"
 t_o0, t_scale = R3(L15s - 0.2), word('L15', 'scale')
 tz = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / AE[2] * 0.7, W / AE[2] * 0.35, W / RG[2] * 0.7, W / RG[2] * 0.35])
-earth = [plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
+tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
+STARS = lambda id_, unit_dur, op: {'id': id_, 'type': 'image', 'asset': 'U2-starfield', 'space': 'frame', 'at': [0, 0], 'size': [W, H], 'z': 0, 'time': [0, unit_dur],
+    'tracks': {'opacity': op}, '_why': 'r4 #52: space behind the Earth (tools/starfield.py); frame space, so it holds still while the Earth shrinks, as distant stars would'}
+earth = [STARS('stars', ou.duration, [[0, 0], [o(tz_s[0]), 0], [o(tz_s[1]), 1, 'smooth']]),
+         plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
          plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': [[o(tz[2]), 1], [o(tz[3]), 0, 'smooth']]}, edgeFade={'left': 0.15, 'right': 0.15, 'top': 0.15, 'bottom': 0.15}),
          plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': [[o(tz[0]), 1], [o(tz[1]), 0, 'smooth']]}, edgeFade={'left': 0.12, 'right': 0.12, 'top': 0.12, 'bottom': 0.12})]
 # token arcs between lit cities: 48 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
@@ -483,7 +494,7 @@ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_sc
          'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
          '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
 write(U / 'assets/copy-earth.json', C5)
-write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
+write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
       cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15)], earth, {'L15': o(L15s), 'L16': o(L16s)}))
 print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}')
 
@@ -504,36 +515,83 @@ EARTH2 = [R3(500 - SPOT[0] * side), R3(281.25 - SPOT[1] * side), side, side]
 GD2 = 0.935 * side; GC2 = (EARTH2[0] + 0.496 * side, EARTH2[1] + 0.4945 * side)
 CAM_P0 = (GC2[0], GC2[1], 0.7 * H / GD2); CAM_P1 = (500, 281.25, 1.0)
 t_fall0, t_fall1 = pu.start, R3(pu.start + min(1.2, q(t_phys) - 0.4))   # film times
-tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [0.25, 0.6])
-power = [plate('earth', 'U2-earth-night', EARTH2, 1, unit_dur=pu.duration, tracks={'opacity': [[q(tf[0]), 1], [q(tf[1]), 0, 'smooth']]}),
-         plate('industrial', 'U2-industrial', IND, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[0]), 0], [q(tf[1]), 1, 'smooth']]}, edgeFade={'left': 0.06, 'right': 0.06, 'top': 0.06, 'bottom': 0.06}),
-         plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration), plate('library', 'U2-library-window', LIB, 2, unit_dur=pu.duration)]
-# four machines on the quay come to life in turn at "physical": each 175 u (I9 >= 150), dark until its turn, then lit and moving
-MACH = [('U2-steam-engine', 225, 'rock'), ('U2-loom', 430, 'rock'), ('U2-locomotive', 650, 'roll'), ('U2-printing-press', 860, 'rock')]
-MS, MB = 175, 512
-for i, (a, x, mode) in enumerate(MACH):
+# r4 #55/#87: the fall went straight from the whole Earth to the quay, so the Earth plate was blown up ~100x past its
+# resolution (1-2 s of orange mush) and the quay came in as a floating rectangle. It now falls through the same nested
+# plates the zoom out used (2.8): a region plate, 8% of the Earth, then the city aerial at 0.8% (1280 u, just larger
+# than the quay plate), then the quay. Each comes in between 35% and 70% of filling the frame, feathered 15%.
+RG2 = [R3(500 - 0.04 * side), R3(281.25 - 0.0225 * side), R3(0.08 * side), R3(0.045 * side)]
+AE2 = [R3(500 - 0.004 * side), R3(281.25 - 0.00225 * side), R3(0.008 * side), R3(0.0045 * side)]
+tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [W / RG2[2] * 0.35, W / RG2[2] * 0.7, W / AE2[2] * 0.35, W / AE2[2] * 0.7, 0.75, 0.97])
+FEATHER = {'left': 0.15, 'right': 0.15, 'top': 0.15, 'bottom': 0.15}
+tp_s = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [W / GD2 * 0.9, W / GD2 * 1.3])
+power = [STARS('stars', pu.duration, [[0, 1], [q(tp_s[0]), 1], [q(tp_s[1]), 0, 'smooth']]),
+         plate('earth', 'U2-earth-night', EARTH2, 1, unit_dur=pu.duration, tracks={'opacity': [[q(tf[1]), 1], [R3(q(tf[1]) + 0.05), 0]]}),
+         plate('region', 'U2-region-night', RG2, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[0]), 0], [q(tf[1]), 1, 'smooth'], [q(tf[5]), 1], [R3(q(tf[5]) + 0.05), 0]]}, edgeFade=FEATHER),   # held under the city plate's feathered edges until the quay is full (r4 #55)
+         plate('city2', 'U2-city-aerial-night', AE2, 3, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[2]), 0], [q(tf[3]), 1, 'smooth'], [q(tf[5]), 1], [R3(q(tf[5]) + 0.05), 0]]}, edgeFade=FEATHER),
+         plate('industrial', 'U2-industrial', IND, 4, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[4]), 0], [q(tf[5]), 1, 'smooth']]}, edgeFade=FEATHER),
+         # r4 #86: the 6% edge fade softens the plate as it comes out of the Earth, but once the camera lands at zoom 1 it left a
+         # dark border round the frame. An unfaded copy takes over as the fall lands (same picture, so only the edges change).
+         plate('industrial-solid', 'U2-industrial', IND, 4, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1, 'smooth']]}),
+         # r4 #87: the towers plate sat beside the quay plate as a second rectangle during the fall; it appears after the landing
+         plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]}),
+         plate('library', 'U2-library-window', LIB, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]})]   # r4 #87: it showed as a lit rectangle beside the spot during the fall
+# four machines on the quay come to life in turn at "physical". Gate 4n (4): one scale and contact shadows. Every machine
+# stands on the ground plane at its real size: k u per metre at the front row, and smaller with distance by the ground's
+# perspective, (foot - HORIZON) / (FRONT - HORIZON), HORIZON measured on U2-industrial where the quay edge and the rails
+# converge (about y 300 u). The locomotive stands on the rails further back, so it reads larger in life and smaller on
+# screen, as it should. Each image is sized from its alpha box (threshold 120) so the subject, not the canvas, has the
+# stated height, and its feet sit on the ground at `foot`. I9: every subject >= 112 u on its longer side.
+HORIZON, FRONT, KM = 300.0, 480.0, 54.0          # KM: u per metre at the front row (the 2.1 m loom stands 112 u tall: I9 on height)
+MACH = [  # asset, x centre, foot y (u), real height (m), alpha box [x0, y0, x1, y1] as fractions of the canvas, motion
+  ('U2-steam-engine', 505, 482, 3.0, (0.078, 0.199, 0.915, 0.815), 'rock'),   # x: left foot on the paving, clear of the quay edge (x 359 u at y 482)
+  ('U2-loom', 705, 478, 2.1, (0.07, 0.168, 0.948, 0.826), 'rock'),
+  ('U2-locomotive', 300, 372, 4.4, (0.042, 0.255, 0.94, 0.74), 'roll'),
+  ('U2-printing-press', 865, 486, 2.2, (0.053, 0.154, 0.938, 0.857), 'rock')]
+for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+    persp = (foot - HORIZON) / (FRONT - HORIZON)
+    hu = hm * KM * persp                          # subject height on screen
+    MS = R3(hu / (bb[3] - bb[1]))                 # canvas size that gives it
+    ax, ay = R3(x - MS * (bb[0] + bb[2]) / 2), R3(foot - MS * bb[3])
+    wu = MS * (bb[2] - bb[0])
+    assert max(hu, wu) >= 112 and (hu >= 112 or persp < 0.8), f'{a}: subject {hu:.0f} x {wu:.0f} u under I9'
     ta = t_phys + 0.1 + i * 0.35; osc = [[q(ta), 0]] + [[R3(q(ta) + k * 0.18), (0.6 if k % 2 else -0.6), 'smooth'] for k in range(1, 40) if q(ta) + k * 0.18 < pu.duration]
-    tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, 60, 'linear']]}
-    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, MB], 'tracks': tr, 'children': [
-        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'grade': {'exposure': -2.2, 'saturation': 0.4},
-         'tracks': {'opacity': [[0, 0], [q(tf[1]), 0], [q(tf[1] + 0.3), 1]]}},
-        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [R3(x - MS / 2), MB - MS], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
-        {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, MB - MS * 0.45], 'radius': [MS * 0.7, MS * 0.55], 'blend': 'add',
+    tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, R3(25 * persp), 'linear']]}
+    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4 if foot > 400 else 3.5, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, foot], 'tracks': tr,
+      '_rule': f'I9 subject {max(hu, wu):.0f} u; one scale ({hm} m at {KM} u/m x perspective {persp:.2f}); gate 4n (4)', 'children': [
+        {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.55), R3(max(4, wu * 0.07))], 'blend': 'multiply',
+         'fill': {'radial': {'stops': [[0, '#000000B0'], [0.6, '#00000060'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
+         'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
+        {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -2.2, 'saturation': 0.4},
+         'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
+        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
+        {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - hu * 0.45)], 'radius': [R3(wu * 0.6), R3(hu * 0.6)], 'blend': 'add',
          'fill': {'radial': {'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
-power.append(label('lab-p', 'lp', 'physical power', [500, 52], q(t_phys - 0.1), q(t_era + 0.3), C6))
+    print(f'  {a}: subject {hu:.0f} x {wu:.0f} u, canvas {MS} u, perspective {persp:.2f}')
+power.append(label('lab-p', 'lp', 'physical power', [500, 62], q(t_phys - 0.1), q(t_era), C6))   # gone before the pan: its zoom-and-pan path pulls out to 0.91 mid-move (32.9 u, T1); on screen about 2.5 s (T8)
 # across the river: the towers; inside the lit lobby four people do four kinds of thinking work (150 u each, I9)
 LOB = [TOW[0] + 0.62 * TOW[2], TOW[1] + 0.447 * TOW[3], 0.30 * TOW[2], 0.087 * TOW[3]]   # the lit lobby rooms (measured on a render: world y 251-300)
 COG = ['U2-cog-doctor', 'U2-cog-scientist', 'U2-cog-translator', 'U2-cog-engineer']; CS = 50   # x zoom 4.2 = 210 u; each person ~75% of it, >= 150 u (I9)
+# Gate 4n (4), the cognitive side: each person stands in their own lit opening of the lobby, feet on its floor line,
+# clipped by that opening (`through`), never across the mullions. The openings were measured on a full-size frame at
+# 91.2 s (camera on CAM_LOB, zoom 4.25: world = centre + (px / 1.92 - frame centre) / zoom), in world units.
+OPEN = [(1669.5, 253.8, 1707.5, 297.4), (1713.0, 250.2, 1754.7, 294.9), (1763.9, 246.5, 1809.5, 291.6), (1817.2, 245.3, 1853.3, 290.0)]
+COG_BB = {'U2-cog-doctor': (0.297, 0.115, 0.709, 0.88), 'U2-cog-scientist': (0.181, 0.187, 0.832, 0.833),
+          'U2-cog-translator': (0.016, 0.175, 0.986, 0.833), 'U2-cog-engineer': (0.169, 0.173, 0.861, 0.83)}   # alpha boxes (threshold 120)
 for i, a in enumerate(COG):
-    x = LOB[0] + LOB[2] / 2 + (i - 1.5) * 57; ta = T_LOB - 0.1 + i * 0.3
-    power.append(plate(f'cog-{i}', a, [R3(x - CS / 2), R3(LOB[1] + LOB[3] - CS), CS, CS], 3, unit_dur=pu.duration, through={'rect': [R3(v) for v in LOB], 'd': 1},
-                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}))
+    ox0, oy0, ox1, oy1 = OPEN[i]; bb = COG_BB[a]; ta = T_LOB - 0.1 + i * 0.3
+    CSi = R3(min(35 / (bb[3] - bb[1]), 0.92 * (ox1 - ox0) / (bb[2] - bb[0])))   # subject 35 u world tall (149 u at zoom 4.25), or as wide as the opening allows
+    x = (ox0 + ox1) / 2; foot = oy1 - 1.0
+    assert (bb[3] - bb[1]) * CSi * 4.2 >= 112, f'{a} under I9'
+    power.append(plate(f'cog-{i}', a, [R3(x - CSi * (bb[0] + bb[2]) / 2), R3(foot - CSi * bb[3]), CSi, CSi], 3, unit_dur=pu.duration,
+                       through={'rect': [R3(ox0 + 0.5), R3(oy0 + 0.5), R3(ox1 - ox0 - 1), R3(oy1 - oy0 - 1)], 'd': 1},
+                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}, _rule=f'I9 {(bb[3] - bb[1]) * CSi * 4.2:.0f} u at zoom 4.2; inside its own opening (gate 4n (4))'))
     for m in range(5):
         tm = ta - 0.5 + m * 0.08
-        power.append({'id': f'cog-{i}-mote-{m}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 5, 'time': [q(tm), q(tm + 0.6)], 'blend': 'add', 'center': [R3(x + (m - 2) * 4), R3(LOB[1] - 60)],
+        power.append({'id': f'cog-{i}-mote-{m}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 5, 'time': [q(tm), q(tm + 0.6)], 'blend': 'add', 'center': [R3(x + (m - 2) * 4), R3(oy0 - 8)],   # starts on the lintel, below "cognitive power" (I3, T6)
                       'radius': [2.2, 2.2], 'fill': {'radial': {'stops': [[0, '#FFE3A8FF'], [1, '#FFB54700']]}},
-                      'tracks': {'y': [[q(tm), 0], [q(tm + 0.55), 75, 'in']], 'opacity': [[q(tm), 0], [q(tm + 0.1), 1], [q(tm + 0.6), 0]]}})
-power.append(label('lab-c', 'lc', 'cognitive power', [500, 52], q(T_LOB - 0.1), q(t_lib + 0.15), C6, space='frame'))
+                      'tracks': {'y': [[q(tm), 0], [q(tm + 0.55), 30, 'in']], 'opacity': [[q(tm), 0], [q(tm + 0.1), 1], [q(tm + 0.6), 0]]}})
+power.append(label('lab-c', 'lc', 'cognitive power', [500, 141],   # r4 #61: on the dark floor band above the lobby, not over the lit windows
+                    q(T_LOB - 0.1), q(t_lib + 0.15), C6, space='frame'))
 power[-1]['_why'] = 'frame space while the camera is pushed in on the lobby (T1 36 u effective)'
 # 2.11: a whip right finds the library's tall lit window; push through its glass (Unit 3 opens inside)
 WIN = (LIB[0] + 0.522 * LIB[2], LIB[1] + 0.43 * LIB[3]); ZW = 1000 / (0.175 * LIB[2]) * 1.1
@@ -546,6 +604,6 @@ cam_p = {'zoomSpace': 'log',
   '_why': 'fall to the waterfront; a single-axis pan across the river at "era"; a push in on the lit lobby at "cognitive"; a whip to the library window and a push through its glass'}
 write(U / 'assets/copy-power.json', C6)
 write(U / 'power.json', unit_json(pu, 'Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)', 'copy-power.json',
-      ['U2-earth-night', 'U2-industrial', 'U2-towers', 'U2-library-window'] + [m[0] for m in MACH] + COG,
+      ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night', 'U2-industrial', 'U2-towers', 'U2-library-window'] + [m[0] for m in MACH] + COG,
       cam_p, VOICE(pu, 'L17') + [music_clip(pu, -15)], [n for n in power if n], {'L17': q(L17s), 'physical': q(t_phys), 'era': q(t_era), 'cognitive': q(t_cog)}))
 print(f'power {pu.duration} s ({pu.start}-{pu.end}); Earth side {side:.0f} u, fall zoom {CAM_P0[2]:.5f}')

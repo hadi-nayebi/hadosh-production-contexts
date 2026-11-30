@@ -1058,17 +1058,17 @@
         253.224
        ],
        "time": [
-        6.64,
+        6.79,
         7.49
        ],
        "tracks": {
         "opacity": [
          [
-          6.64,
+          6.79,
           0
          ],
          [
-          6.79,
+          6.94,
           1
          ],
          [
@@ -1084,8 +1084,8 @@
        },
        "reveal": {
         "mode": "type",
-        "cps": 30,
-        "at": 6.64
+        "cps": 40,
+        "at": 6.79
        }
       },
       {
@@ -1102,17 +1102,17 @@
         254.53
        ],
        "time": [
-        6.64,
+        6.79,
         7.49
        ],
        "tracks": {
         "opacity": [
          [
-          6.64,
+          6.79,
           0
          ],
          [
-          6.79,
+          6.94,
           1
          ],
          [
@@ -1128,8 +1128,8 @@
        },
        "reveal": {
         "mode": "type",
-        "cps": 30,
-        "at": 7.107
+        "cps": 40,
+        "at": 7.14
        }
       },
       {
@@ -1292,8 +1292,8 @@
          "share": 0.25,
          "period": 2.4
         },
-        "tint": "textWarm",
-        "tintAmount": 0.35
+        "tint": "sunlitAmber",
+        "tintAmount": 0.8
        },
        "_why": "at night the birds are lit from below by the street, as the room birds were lit by the dial: dark birds vanish against a night sky",
        "depthBands": [
@@ -1309,10 +1309,13 @@
      "hero": {
       "population": "B",
       "index": 0,
-      "size": 3.2,
+      "size": 7.4,
       "coreColor": "heroAmber",
       "haloColor": "heroAmber",
-      "haloRadius": 10,
+      "haloRadius": 25.0,
+      "glowAlpha": 0.58,
+      "blend": "normal",
+      "_rule": "I13 (gate 4l: was size 3.2, haloRadius 10: core 1.9 u, field 16 u)",
       "source": {
        "fall": {
         "time": [

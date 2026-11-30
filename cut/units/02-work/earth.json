@@ -4,6 +4,10 @@
  "duration": 7.12,
  "copy": "assets/copy-earth.json",
  "assets": {
+  "U2-starfield": {
+   "src": "assets/img/U2-starfield.png",
+   "kind": "image"
+  },
   "U2-earth-night": {
    "src": "assets/img/U2-earth-night.png",
    "kind": "image"
@@ -129,6 +133,43 @@
     7.12
    ],
    "nodes": [
+    {
+     "id": "stars",
+     "type": "image",
+     "asset": "U2-starfield",
+     "space": "frame",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1000,
+      562.5
+     ],
+     "z": 0,
+     "time": [
+      0,
+      7.12
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        2.151,
+        0
+       ],
+       [
+        2.404,
+        1,
+        "smooth"
+       ]
+      ]
+     },
+     "_why": "r4 #52: space behind the Earth (tools/starfield.py); frame space, so it holds still while the Earth shrinks, as distant stars would"
+    },
     {
      "id": "earth",
      "type": "image",

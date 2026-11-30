@@ -94,12 +94,12 @@
    ],
    [
     5.72,
-    1805.882,
+    1867.442,
     "signature"
    ],
    [
     9.46,
-    1867.442,
+    1891.667,
     "signature"
    ]
   ],
@@ -157,12 +157,12 @@
    ],
    [
     5.72,
-    1.7,
+    2.15,
     "signature"
    ],
    [
     9.46,
-    2.15,
+    2.4,
     "signature"
    ]
   ],
@@ -930,8 +930,10 @@
       "share": 0.6,
       "color": "white",
       "alpha": 0.85,
-      "width": 1.6
+      "width": 2.8
      },
+     "strokeRole": "secondary",
+     "_rule": "L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)",
      "_why": "2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)"
     },
     {
@@ -1418,8 +1420,10 @@
       "share": 0.6,
       "color": "white",
       "alpha": 0.85,
-      "width": 1.6
+      "width": 2.8
      },
+     "strokeRole": "secondary",
+     "_rule": "L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)",
      "_why": "2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)"
     },
     {
@@ -2656,8 +2660,10 @@
       "share": 0.6,
       "color": "white",
       "alpha": 0.85,
-      "width": 1.6
+      "width": 2.8
      },
+     "strokeRole": "secondary",
+     "_rule": "L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)",
      "_why": "2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)"
     },
     {
@@ -18366,17 +18372,17 @@
       -1326.573
      ],
      "time": [
-      5.62,
+      5.77,
       9.46
      ],
      "tracks": {
       "opacity": [
        [
-        5.62,
+        5.77,
         0
        ],
        [
-        5.92,
+        6.07,
         1,
         "enter"
        ]
@@ -18399,17 +18405,17 @@
       -1308.387
      ],
      "time": [
-      5.62,
+      5.77,
       9.46
      ],
      "tracks": {
       "opacity": [
        [
-        5.62,
+        5.77,
         0
        ],
        [
-        5.92,
+        6.07,
         1,
         "enter"
        ]
@@ -18432,17 +18438,17 @@
       -1290.2
      ],
      "time": [
-      5.62,
+      5.77,
       9.46
      ],
      "tracks": {
       "opacity": [
        [
-        5.62,
+        5.77,
         0
        ],
        [
-        5.92,
+        6.07,
         1,
         "enter"
        ]
@@ -18465,17 +18471,17 @@
       -1272.014
      ],
      "time": [
-      5.62,
+      5.77,
       9.46
      ],
      "tracks": {
       "opacity": [
        [
-        5.62,
+        5.77,
         0
        ],
        [
-        5.92,
+        6.07,
         1,
         "enter"
        ]
@@ -18488,7 +18494,7 @@
      "copy": "es0",
      "font": "body",
      "size": 15.814,
-     "color": "#1F4E9A",
+     "color": "#08183F",
      "align": "left",
      "tier": "T1",
      "space": "world",
@@ -18513,7 +18519,7 @@
      "copy": "es1",
      "font": "body",
      "size": 15.814,
-     "color": "#1F4E9A",
+     "color": "#08183F",
      "align": "left",
      "tier": "T1",
      "space": "world",
@@ -18538,7 +18544,7 @@
      "copy": "es2",
      "font": "body",
      "size": 15.814,
-     "color": "#1F4E9A",
+     "color": "#08183F",
      "align": "left",
      "tier": "T1",
      "space": "world",
@@ -18563,7 +18569,7 @@
      "copy": "es3",
      "font": "body",
      "size": 15.814,
-     "color": "#1F4E9A",
+     "color": "#08183F",
      "align": "left",
      "tier": "T1",
      "space": "world",
