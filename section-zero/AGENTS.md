@@ -30,3 +30,7 @@ Hadi locks each approved beat by exact artifact revision. Produce one self-conta
 ## Editable direction
 
 Keep the compiler generic. Give each new moving prop a named placement group with its contact shadow, a separate pose and motion track, and replaceable artwork in the asset registry. Prefer one swappable pose sheet when a motion uses several pre-rendered angles. Document the exact JSON path, units, source file and reload or export step for ordinary edits. Test at least one placement edit and one asset substitution in the actual player, checking that they affect the intended prop and preserve the locked prefix. Choose new visual metaphors from the spoken idea; use a literal example when the narration reaches it.
+
+## Sentence-level direction and narration
+
+Every narrated beat carries one full sentence and one talking point, preferably five to ten seconds. Keep gestures and spoken clauses inside the beat. For each current or future voice take, write a sentence-specific performance intention, direct focal stress, phrasing and pacing, and preserve the approved speaker reference. In Chatterbox, vary exaggeration and CFG by dramatic purpose. Verify wording, stressed syllables, natural pauses, word-to-picture sync and intelligibility in the music mix. Regenerate any flattened, rushed or mispronounced take. Re-anchor the motion to actual word timing. Document the recipe, take and cue sheet in the beat PDF.
