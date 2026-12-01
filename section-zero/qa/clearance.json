@@ -1,5 +1,5 @@
 {
-  "checks": 54199,
+  "checks": 53734,
   "frames": 3827,
   "minGap": 4.6015625,
   "failures": {},
@@ -9,11 +9,8 @@
     "canoe-engraving / canoe-photograph": 3483,
     "idea-discover / canoe-photograph": 80,
     "idea-discover / canoe-engraving": 80,
-    "idea-begin / canoe-photograph": 30,
-    "idea-begin / canoe-engraving": 30,
     "yacht-engraving / canoe-photograph": 3330,
     "yacht-engraving / canoe-engraving": 3330,
-    "idea-begin / yacht-engraving": 3,
     "yacht-photograph / canoe-photograph": 3272,
     "yacht-photograph / canoe-engraving": 3272,
     "yacht-engraving / yacht-photograph": 3272,
@@ -38,12 +35,6 @@
     "idea-transformer / yacht-engraving": 90,
     "idea-transformer / galleon-photograph": 90,
     "idea-transformer / galleon-engraving": 90,
-    "idea-tools / canoe-photograph": 67,
-    "idea-tools / canoe-engraving": 67,
-    "idea-tools / yacht-photograph": 67,
-    "idea-tools / yacht-engraving": 67,
-    "idea-tools / galleon-photograph": 67,
-    "idea-tools / galleon-engraving": 67,
     "idea-one-number / canoe-photograph": 44,
     "idea-one-number / canoe-engraving": 44,
     "idea-one-number / yacht-photograph": 44,
@@ -111,87 +102,5 @@
     "idea-one-job / galleon-photograph": 100,
     "idea-one-job / galleon-engraving": 100
   },
-  "railFailures": {},
-  "viewport": [
-    1280,
-    720
-  ],
-  "test": "Visible axis-aligned DOM rectangles checked on every 30 fps export frame. All pair combinations among the three engravings, three vessel prints, and 18 independent concept words.",
-  "baseline": {
-    "canoe-engraving / canoe-photograph": {
-      "first": 276,
-      "last": 1297,
-      "n": 1022
-    },
-    "yacht-engraving / yacht-photograph": {
-      "first": 502,
-      "last": 1339,
-      "n": 838
-    },
-    "yacht-photograph / canoe-photograph": {
-      "first": 531,
-      "last": 2603,
-      "n": 53
-    },
-    "yacht-engraving / canoe-engraving": {
-      "first": 531,
-      "last": 2074,
-      "n": 30
-    },
-    "yacht-engraving / canoe-photograph": {
-      "first": 532,
-      "last": 556,
-      "n": 25
-    },
-    "yacht-photograph / canoe-engraving": {
-      "first": 545,
-      "last": 2604,
-      "n": 56
-    },
-    "galleon-engraving / galleon-photograph": {
-      "first": 597,
-      "last": 1386,
-      "n": 790
-    },
-    "galleon-photograph / canoe-photograph": {
-      "first": 616,
-      "last": 634,
-      "n": 19
-    },
-    "galleon-engraving / canoe-engraving": {
-      "first": 617,
-      "last": 634,
-      "n": 18
-    },
-    "galleon-engraving / canoe-photograph": {
-      "first": 618,
-      "last": 634,
-      "n": 17
-    },
-    "galleon-photograph / yacht-photograph": {
-      "first": 632,
-      "last": 2601,
-      "n": 49
-    },
-    "galleon-engraving / yacht-photograph": {
-      "first": 633,
-      "last": 650,
-      "n": 18
-    },
-    "galleon-engraving / yacht-engraving": {
-      "first": 633,
-      "last": 2117,
-      "n": 18
-    },
-    "galleon-photograph / canoe-engraving": {
-      "first": 634,
-      "last": 2597,
-      "n": 2
-    },
-    "galleon-photograph / yacht-engraving": {
-      "first": 634,
-      "last": 2600,
-      "n": 69
-    }
-  }
+  "railFailures": {}
 }

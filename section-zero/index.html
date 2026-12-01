@@ -573,7 +573,18 @@ async function buildNode(u, n, parent) {
   }, styles);
   const tr = Object.fromEntries(Object.entries(n.tracks || {}).map(([key, v]) => [key, track(v, u)]));
   let extra = null;
-  if (n.type === 'image' || n.type === 'sequence') {
+  if (n.type === 'atlas') {
+    const [columns, rows] = n.grid;
+    const sheet = await acquire(u, n.asset);
+    el.style.backgroundImage = 'url("' + sheet.src + '")';
+    el.style.backgroundSize = columns * 100 + '% ' + rows * 100 + '%';
+    el.style.backgroundRepeat = 'no-repeat';
+    extra = t => {
+      const pose = Math.min(columns * rows - 1, Math.max(0, Math.round(curve(tr.pose, t))));
+      lastStyle(el, 'backgroundPosition', (pose % columns) * 100 / Math.max(1, columns - 1) + '% ' +
+        Math.floor(pose / columns) * 100 / Math.max(1, rows - 1) + '%');
+    };
+  } else if (n.type === 'image' || n.type === 'sequence') {
     const imgs = n.frames || [[0, n.asset]];
     const frames = await Promise.all(imgs.map(async ([when, id]) => [clock(when, u), (await acquire(u, id)).src]));
     const im = document.createElement('img');

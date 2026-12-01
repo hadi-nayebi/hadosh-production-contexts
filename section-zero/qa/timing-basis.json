@@ -5381,7 +5381,7 @@
       }
     }
   ],
-  "revision": "Revision 09 camera poses follow the opening numbers, the end of the one-thing request, the invitation to begin and the galleon arrival. Word props use measured cue onsets and ends. The wide-to-overhead move takes 22.27 s. Boat routes stage vertical separation before horizontal crossings. See qa/word-cues.json and qa/clearance.json.",
+  "revision": "Revision 10 tracks preserve the recorded narration clock. Each ceramic word contacts on its measured spoken end. Relative width and placement follow the still-open tray area.",
   "finalNodeTiming": [
     {
       "id": "workshop",
@@ -13628,24 +13628,32 @@
         "x": [
           1.6333333333333333,
           2.4,
-          3.7666666666666666,
+          4.239999999999999,
           4.6
         ],
         "y": [
           1.6333333333333333,
           2.4,
-          3.7666666666666666,
+          2.4899999999999998,
+          2.6,
+          4.239999999999999,
+          4.6
+        ],
+        "pose": [
+          1.6333333333333333,
+          2.4,
+          4.239999999999999,
           4.6
         ],
         "opacity": [
           1.6333333333333333,
-          2.0,
-          3.7666666666666666,
+          1.7533333333333334,
+          4.4128,
           4.6
         ],
-        "angle": [
+        "stretchY": [
           1.6333333333333333,
-          2.4
+          4.6
         ]
       }
     },
@@ -13658,29 +13666,33 @@
       "tracks": {
         "x": [
           6.733333333333333,
-          7.233333333333333,
-          8.4,
+          7.24,
+          8.773333333333333,
           9.133333333333333
         ],
         "y": [
           6.733333333333333,
-          7.233333333333333,
-          8.4,
+          7.24,
+          7.33,
+          7.44,
+          8.773333333333333,
+          9.133333333333333
+        ],
+        "pose": [
+          6.733333333333333,
+          7.24,
+          8.773333333333333,
           9.133333333333333
         ],
         "opacity": [
           6.733333333333333,
-          6.933333333333334,
-          8.4,
+          6.8533333333333335,
+          8.946133333333334,
           9.133333333333333
         ],
-        "angle": [
+        "stretchY": [
           6.733333333333333,
-          7.233333333333333
-        ],
-        "turn": [
-          6.733333333333333,
-          7.233333333333333
+          9.133333333333333
         ]
       }
     },
@@ -13694,59 +13706,28 @@
         "x": [
           12.366666666666667,
           13.0,
-          14.266666666666667,
+          14.706666666666667,
           15.066666666666666
         ],
         "y": [
           12.366666666666667,
           13.0,
-          14.266666666666667,
+          13.09,
+          13.2,
+          14.706666666666667,
+          15.066666666666666
+        ],
+        "pose": [
+          12.366666666666667,
+          13.0,
+          14.706666666666667,
           15.066666666666666
         ],
         "opacity": [
           12.366666666666667,
-          12.633333333333333,
-          14.266666666666667,
+          12.486666666666666,
+          14.879466666666668,
           15.066666666666666
-        ],
-        "angle": [
-          12.366666666666667,
-          13.0
-        ],
-        "turn": [
-          12.366666666666667,
-          13.0
-        ]
-      }
-    },
-    {
-      "id": "idea-begin",
-      "time": [
-        15.633333333333333,
-        16.666666666666668
-      ],
-      "tracks": {
-        "x": [
-          15.633333333333333,
-          16.1,
-          16.433333333333334,
-          16.666666666666668
-        ],
-        "y": [
-          15.633333333333333,
-          16.1,
-          16.433333333333334,
-          16.666666666666668
-        ],
-        "opacity": [
-          15.633333333333333,
-          15.766666666666667,
-          16.433333333333334,
-          16.666666666666668
-        ],
-        "angle": [
-          15.633333333333333,
-          16.1
         ]
       }
     },
@@ -13760,24 +13741,28 @@
         "x": [
           24.066666666666666,
           24.7,
-          25.8,
+          26.106666666666666,
           26.466666666666665
         ],
         "y": [
           24.066666666666666,
           24.7,
-          25.8,
+          24.79,
+          24.9,
+          26.106666666666666,
+          26.466666666666665
+        ],
+        "pose": [
+          24.066666666666666,
+          24.7,
+          26.106666666666666,
           26.466666666666665
         ],
         "opacity": [
           24.066666666666666,
-          24.233333333333334,
-          25.8,
+          24.186666666666667,
+          26.279466666666664,
           26.466666666666665
-        ],
-        "angle": [
-          24.066666666666666,
-          24.7
         ]
       }
     },
@@ -13790,60 +13775,29 @@
       "tracks": {
         "x": [
           31.5,
-          32.166666666666664,
-          33.63333333333333,
+          32.18,
+          34.17333333333333,
           34.53333333333333
         ],
         "y": [
           31.5,
-          32.166666666666664,
-          33.63333333333333,
+          32.18,
+          32.27,
+          32.38,
+          34.17333333333333,
+          34.53333333333333
+        ],
+        "pose": [
+          31.5,
+          32.18,
+          34.17333333333333,
           34.53333333333333
         ],
         "opacity": [
           31.5,
-          31.666666666666668,
-          33.63333333333333,
+          31.62,
+          34.346133333333334,
           34.53333333333333
-        ],
-        "angle": [
-          31.5,
-          32.166666666666664
-        ],
-        "turn": [
-          31.5,
-          32.166666666666664
-        ]
-      }
-    },
-    {
-      "id": "idea-tools",
-      "time": [
-        36.8,
-        39.06666666666667
-      ],
-      "tracks": {
-        "x": [
-          36.8,
-          37.233333333333334,
-          38.36666666666667,
-          39.06666666666667
-        ],
-        "y": [
-          36.8,
-          37.233333333333334,
-          38.36666666666667,
-          39.06666666666667
-        ],
-        "opacity": [
-          36.8,
-          36.93333333333333,
-          38.36666666666667,
-          39.06666666666667
-        ],
-        "angle": [
-          36.8,
-          37.233333333333334
         ]
       }
     },
@@ -13856,25 +13810,29 @@
       "tracks": {
         "x": [
           41.233333333333334,
-          41.63333333333333,
-          42.3,
+          41.64,
+          42.373333333333335,
           42.733333333333334
         ],
         "y": [
           41.233333333333334,
-          41.63333333333333,
-          42.3,
+          41.64,
+          41.730000000000004,
+          41.84,
+          42.373333333333335,
+          42.733333333333334
+        ],
+        "pose": [
+          41.233333333333334,
+          41.64,
+          42.373333333333335,
           42.733333333333334
         ],
         "opacity": [
           41.233333333333334,
-          41.266666666666666,
-          42.3,
+          41.26,
+          42.54613333333334,
           42.733333333333334
-        ],
-        "angle": [
-          41.233333333333334,
-          41.63333333333333
         ]
       }
     },
@@ -13887,29 +13845,29 @@
       "tracks": {
         "x": [
           54.4,
-          54.93333333333333,
-          55.266666666666666,
+          54.94,
+          55.275999999999996,
           55.5
         ],
         "y": [
           54.4,
-          54.93333333333333,
-          55.266666666666666,
+          54.94,
+          55.03,
+          55.14,
+          55.275999999999996,
+          55.5
+        ],
+        "pose": [
+          54.4,
+          54.94,
+          55.275999999999996,
           55.5
         ],
         "opacity": [
           54.4,
-          54.53333333333333,
-          55.266666666666666,
+          54.519999999999996,
+          55.38352,
           55.5
-        ],
-        "angle": [
-          54.4,
-          54.93333333333333
-        ],
-        "turn": [
-          54.4,
-          54.93333333333333
         ]
       }
     },
@@ -13923,24 +13881,28 @@
         "x": [
           62.333333333333336,
           62.9,
-          63.4,
+          63.38,
           63.7
         ],
         "y": [
           62.333333333333336,
           62.9,
-          63.4,
+          62.99,
+          63.1,
+          63.38,
+          63.7
+        ],
+        "pose": [
+          62.333333333333336,
+          62.9,
+          63.38,
           63.7
         ],
         "opacity": [
           62.333333333333336,
-          62.63333333333333,
-          63.4,
+          62.45333333333333,
+          63.5336,
           63.7
-        ],
-        "angle": [
-          62.333333333333336,
-          62.9
         ]
       }
     },
@@ -13953,25 +13915,29 @@
       "tracks": {
         "x": [
           68.43333333333334,
-          68.83333333333333,
-          69.46666666666667,
+          68.82,
+          69.50666666666666,
           69.86666666666666
         ],
         "y": [
           68.43333333333334,
-          68.83333333333333,
-          69.46666666666667,
+          68.82,
+          68.91,
+          69.02,
+          69.50666666666666,
+          69.86666666666666
+        ],
+        "pose": [
+          68.43333333333334,
+          68.82,
+          69.50666666666666,
           69.86666666666666
         ],
         "opacity": [
           68.43333333333334,
-          68.56666666666666,
-          69.46666666666667,
+          68.55333333333334,
+          69.67946666666666,
           69.86666666666666
-        ],
-        "angle": [
-          68.43333333333334,
-          68.83333333333333
         ]
       }
     },
@@ -13984,29 +13950,29 @@
       "tracks": {
         "x": [
           78.2,
-          79.46666666666667,
-          81.23333333333333,
+          79.48,
+          81.94,
           82.3
         ],
         "y": [
           78.2,
-          79.46666666666667,
-          81.23333333333333,
+          79.48,
+          79.57000000000001,
+          79.68,
+          81.94,
+          82.3
+        ],
+        "pose": [
+          78.2,
+          79.48,
+          81.94,
           82.3
         ],
         "opacity": [
           78.2,
-          78.5,
-          81.23333333333333,
+          78.32000000000001,
+          82.1128,
           82.3
-        ],
-        "angle": [
-          78.2,
-          79.46666666666667
-        ],
-        "turn": [
-          78.2,
-          79.46666666666667
         ]
       }
     },
@@ -14020,24 +13986,28 @@
         "x": [
           86.66666666666667,
           87.3,
-          87.63333333333334,
+          87.64,
           87.86666666666666
         ],
         "y": [
           86.66666666666667,
           87.3,
-          87.63333333333334,
+          87.39,
+          87.5,
+          87.64,
+          87.86666666666666
+        ],
+        "pose": [
+          86.66666666666667,
+          87.3,
+          87.64,
           87.86666666666666
         ],
         "opacity": [
           86.66666666666667,
-          86.96666666666667,
-          87.63333333333334,
+          86.78666666666668,
+          87.7488,
           87.86666666666666
-        ],
-        "angle": [
-          86.66666666666667,
-          87.3
         ]
       }
     },
@@ -14050,29 +14020,29 @@
       "tracks": {
         "x": [
           92.66666666666667,
-          93.36666666666666,
-          93.73333333333333,
+          93.38,
+          93.712,
           93.93333333333334
         ],
         "y": [
           92.66666666666667,
-          93.36666666666666,
-          93.73333333333333,
+          93.38,
+          93.47,
+          93.58,
+          93.712,
+          93.93333333333334
+        ],
+        "pose": [
+          92.66666666666667,
+          93.38,
+          93.712,
           93.93333333333334
         ],
         "opacity": [
           92.66666666666667,
-          93.03333333333333,
-          93.73333333333333,
+          92.78666666666668,
+          93.81824,
           93.93333333333334
-        ],
-        "angle": [
-          92.66666666666667,
-          93.36666666666666
-        ],
-        "turn": [
-          92.66666666666667,
-          93.36666666666666
         ]
       }
     },
@@ -14085,25 +14055,29 @@
       "tracks": {
         "x": [
           98.03333333333333,
-          98.63333333333334,
-          98.96666666666667,
+          98.64,
+          98.976,
           99.2
         ],
         "y": [
           98.03333333333333,
-          98.63333333333334,
-          98.96666666666667,
+          98.64,
+          98.73,
+          98.84,
+          98.976,
+          99.2
+        ],
+        "pose": [
+          98.03333333333333,
+          98.64,
+          98.976,
           99.2
         ],
         "opacity": [
           98.03333333333333,
-          98.3,
-          98.96666666666667,
+          98.15333333333334,
+          99.08352000000001,
           99.2
-        ],
-        "angle": [
-          98.03333333333333,
-          98.63333333333334
         ]
       }
     },
@@ -14117,24 +14091,28 @@
         "x": [
           100.2,
           100.7,
-          101.03333333333333,
+          101.04,
           101.26666666666667
         ],
         "y": [
           100.2,
           100.7,
-          101.03333333333333,
+          100.79,
+          100.9,
+          101.04,
+          101.26666666666667
+        ],
+        "pose": [
+          100.2,
+          100.7,
+          101.04,
           101.26666666666667
         ],
         "opacity": [
           100.2,
-          100.43333333333334,
-          101.03333333333333,
+          100.32000000000001,
+          101.14880000000001,
           101.26666666666667
-        ],
-        "angle": [
-          100.2,
-          100.7
         ]
       }
     },
@@ -14148,28 +14126,28 @@
         "x": [
           114.56666666666666,
           115.4,
-          116.7,
+          117.14,
           117.5
         ],
         "y": [
           114.56666666666666,
           115.4,
-          116.7,
+          115.49000000000001,
+          115.60000000000001,
+          117.14,
+          117.5
+        ],
+        "pose": [
+          114.56666666666666,
+          115.4,
+          117.14,
           117.5
         ],
         "opacity": [
           114.56666666666666,
-          114.73333333333333,
-          116.7,
+          114.68666666666667,
+          117.3128,
           117.5
-        ],
-        "angle": [
-          114.56666666666666,
-          115.4
-        ],
-        "turn": [
-          114.56666666666666,
-          115.4
         ]
       }
     },
@@ -14182,25 +14160,29 @@
       "tracks": {
         "x": [
           121.96666666666667,
-          122.76666666666667,
-          124.36666666666666,
+          122.76,
+          124.97333333333333,
           125.33333333333333
         ],
         "y": [
           121.96666666666667,
-          122.76666666666667,
-          124.36666666666666,
+          122.76,
+          122.85000000000001,
+          122.96000000000001,
+          124.97333333333333,
+          125.33333333333333
+        ],
+        "pose": [
+          121.96666666666667,
+          122.76,
+          124.97333333333333,
           125.33333333333333
         ],
         "opacity": [
           121.96666666666667,
-          122.16666666666667,
-          124.36666666666666,
+          122.08666666666667,
+          125.14613333333332,
           125.33333333333333
-        ],
-        "angle": [
-          121.96666666666667,
-          122.76666666666667
         ]
       }
     }
@@ -14352,7 +14334,7 @@
     },
     {
       "id": "cue10-1-measure",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.3,
       "arrival": 39.6,
@@ -14360,7 +14342,7 @@
     },
     {
       "id": "cue10-1-start-cap",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.3,
       "arrival": 39.46666666666667,
@@ -14368,7 +14350,7 @@
     },
     {
       "id": "cue10-1-end-cap",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.46666666666667,
       "arrival": 39.6,
@@ -14376,7 +14358,7 @@
     },
     {
       "id": "cue10-1-runner",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.3,
       "arrival": 39.6,
@@ -14384,7 +14366,7 @@
     },
     {
       "id": "cue10-2-measure",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.6,
       "arrival": 39.96666666666667,
@@ -14392,7 +14374,7 @@
     },
     {
       "id": "cue10-2-start-cap",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.6,
       "arrival": 39.766666666666666,
@@ -14400,7 +14382,7 @@
     },
     {
       "id": "cue10-2-end-cap",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.766666666666666,
       "arrival": 39.96666666666667,
@@ -14408,7 +14390,7 @@
     },
     {
       "id": "cue10-2-runner",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.6,
       "arrival": 39.96666666666667,
@@ -14416,7 +14398,7 @@
     },
     {
       "id": "cue10-3-measure",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.96666666666667,
       "arrival": 40.7,
@@ -14424,7 +14406,7 @@
     },
     {
       "id": "cue10-3-start-cap",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.96666666666667,
       "arrival": 40.333333333333336,
@@ -14432,7 +14414,7 @@
     },
     {
       "id": "cue10-3-end-cap",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 40.333333333333336,
       "arrival": 40.7,
@@ -14440,7 +14422,7 @@
     },
     {
       "id": "cue10-3-runner",
-      "prose": "Let’s try the simplest thing.",
+      "prose": "Let\u2019s try the simplest thing.",
       "family": "ruler",
       "start": 39.96666666666667,
       "arrival": 40.7,
@@ -15880,7 +15862,7 @@
     },
     {
       "id": "cue30-1-measure",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 96.76666666666667,
       "arrival": 97.03333333333333,
@@ -15888,7 +15870,7 @@
     },
     {
       "id": "cue30-1-start-cap",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 96.76666666666667,
       "arrival": 96.86666666666666,
@@ -15896,7 +15878,7 @@
     },
     {
       "id": "cue30-1-end-cap",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 96.86666666666666,
       "arrival": 97.03333333333333,
@@ -15904,7 +15886,7 @@
     },
     {
       "id": "cue30-1-runner",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 96.76666666666667,
       "arrival": 97.03333333333333,
@@ -15912,7 +15894,7 @@
     },
     {
       "id": "cue30-2-measure",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.03333333333333,
       "arrival": 97.83333333333333,
@@ -15920,7 +15902,7 @@
     },
     {
       "id": "cue30-2-start-cap",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.03333333333333,
       "arrival": 97.63333333333334,
@@ -15928,7 +15910,7 @@
     },
     {
       "id": "cue30-2-end-cap",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.63333333333334,
       "arrival": 97.83333333333333,
@@ -15936,7 +15918,7 @@
     },
     {
       "id": "cue30-2-runner",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.03333333333333,
       "arrival": 97.83333333333333,
@@ -15944,7 +15926,7 @@
     },
     {
       "id": "cue30-3-measure",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.83333333333333,
       "arrival": 98.63333333333334,
@@ -15952,7 +15934,7 @@
     },
     {
       "id": "cue30-3-start-cap",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.83333333333333,
       "arrival": 98.03333333333333,
@@ -15960,7 +15942,7 @@
     },
     {
       "id": "cue30-3-end-cap",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 98.03333333333333,
       "arrival": 98.63333333333334,
@@ -15968,7 +15950,7 @@
     },
     {
       "id": "cue30-3-runner",
-      "prose": "Move it left and you’re saying it’s smaller.",
+      "prose": "Move it left and you\u2019re saying it\u2019s smaller.",
       "family": "trial",
       "start": 97.83333333333333,
       "arrival": 98.63333333333334,
@@ -15976,7 +15958,7 @@
     },
     {
       "id": "cue31-1-measure",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 98.96666666666667,
       "arrival": 99.33333333333333,
@@ -15984,7 +15966,7 @@
     },
     {
       "id": "cue31-1-start-cap",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 98.96666666666667,
       "arrival": 99.13333333333334,
@@ -15992,7 +15974,7 @@
     },
     {
       "id": "cue31-1-end-cap",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 99.13333333333334,
       "arrival": 99.33333333333333,
@@ -16000,7 +15982,7 @@
     },
     {
       "id": "cue31-1-runner",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 98.96666666666667,
       "arrival": 99.33333333333333,
@@ -16008,7 +15990,7 @@
     },
     {
       "id": "cue31-2-measure",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 99.33333333333333,
       "arrival": 100.0,
@@ -16016,7 +15998,7 @@
     },
     {
       "id": "cue31-2-start-cap",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 99.33333333333333,
       "arrival": 99.83333333333333,
@@ -16024,7 +16006,7 @@
     },
     {
       "id": "cue31-2-end-cap",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 99.83333333333333,
       "arrival": 100.0,
@@ -16032,7 +16014,7 @@
     },
     {
       "id": "cue31-2-runner",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 99.33333333333333,
       "arrival": 100.0,
@@ -16040,7 +16022,7 @@
     },
     {
       "id": "cue31-3-measure",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 100.0,
       "arrival": 100.7,
@@ -16048,7 +16030,7 @@
     },
     {
       "id": "cue31-3-start-cap",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 100.0,
       "arrival": 100.2,
@@ -16056,7 +16038,7 @@
     },
     {
       "id": "cue31-3-end-cap",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 100.2,
       "arrival": 100.7,
@@ -16064,7 +16046,7 @@
     },
     {
       "id": "cue31-3-runner",
-      "prose": "Move it right and you’re saying it’s bigger.",
+      "prose": "Move it right and you\u2019re saying it\u2019s bigger.",
       "family": "trial",
       "start": 100.0,
       "arrival": 100.7,
@@ -16072,7 +16054,7 @@
     },
     {
       "id": "cue32-1-measure",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 101.2,
       "arrival": 102.66666666666667,
@@ -16080,7 +16062,7 @@
     },
     {
       "id": "cue32-1-start-cap",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 101.2,
       "arrival": 102.0,
@@ -16088,7 +16070,7 @@
     },
     {
       "id": "cue32-1-end-cap",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 102.0,
       "arrival": 102.66666666666667,
@@ -16096,7 +16078,7 @@
     },
     {
       "id": "cue32-1-runner",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 101.2,
       "arrival": 102.66666666666667,
@@ -16104,7 +16086,7 @@
     },
     {
       "id": "cue32-2-measure",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 102.66666666666667,
       "arrival": 104.13333333333334,
@@ -16112,7 +16094,7 @@
     },
     {
       "id": "cue32-2-start-cap",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 102.66666666666667,
       "arrival": 103.2,
@@ -16120,7 +16102,7 @@
     },
     {
       "id": "cue32-2-end-cap",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 103.2,
       "arrival": 104.13333333333334,
@@ -16128,7 +16110,7 @@
     },
     {
       "id": "cue32-2-runner",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 102.66666666666667,
       "arrival": 104.13333333333334,
@@ -16136,7 +16118,7 @@
     },
     {
       "id": "cue32-3-measure",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 104.13333333333334,
       "arrival": 105.63333333333334,
@@ -16144,7 +16126,7 @@
     },
     {
       "id": "cue32-3-start-cap",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 104.13333333333334,
       "arrival": 104.83333333333333,
@@ -16152,7 +16134,7 @@
     },
     {
       "id": "cue32-3-end-cap",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 104.83333333333333,
       "arrival": 105.63333333333334,
@@ -16160,7 +16142,7 @@
     },
     {
       "id": "cue32-3-runner",
-      "prose": "Either way, you’ve changed what you said about its size just to say something about its era.",
+      "prose": "Either way, you\u2019ve changed what you said about its size just to say something about its era.",
       "family": "trial",
       "start": 104.13333333333334,
       "arrival": 105.63333333333334,
@@ -16312,7 +16294,7 @@
     },
     {
       "id": "cue35-1-measure",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 112.7,
       "arrival": 114.03333333333333,
@@ -16320,7 +16302,7 @@
     },
     {
       "id": "cue35-1-start-cap",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 112.7,
       "arrival": 113.33333333333333,
@@ -16328,7 +16310,7 @@
     },
     {
       "id": "cue35-1-end-cap",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 113.33333333333333,
       "arrival": 114.03333333333333,
@@ -16336,7 +16318,7 @@
     },
     {
       "id": "cue35-1-runner",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 112.7,
       "arrival": 114.03333333333333,
@@ -16344,7 +16326,7 @@
     },
     {
       "id": "cue35-2-measure",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 114.03333333333333,
       "arrival": 115.4,
@@ -16352,7 +16334,7 @@
     },
     {
       "id": "cue35-2-start-cap",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 114.03333333333333,
       "arrival": 114.73333333333333,
@@ -16360,7 +16342,7 @@
     },
     {
       "id": "cue35-2-end-cap",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 114.73333333333333,
       "arrival": 115.4,
@@ -16368,7 +16350,7 @@
     },
     {
       "id": "cue35-2-runner",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 114.03333333333333,
       "arrival": 115.4,
@@ -16376,7 +16358,7 @@
     },
     {
       "id": "cue35-3-measure",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 115.4,
       "arrival": 117.0,
@@ -16384,7 +16366,7 @@
     },
     {
       "id": "cue35-3-start-cap",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 115.4,
       "arrival": 116.03333333333333,
@@ -16392,7 +16374,7 @@
     },
     {
       "id": "cue35-3-end-cap",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 116.03333333333333,
       "arrival": 117.0,
@@ -16400,7 +16382,7 @@
     },
     {
       "id": "cue35-3-runner",
-      "prose": "But we can’t use that single number for the map of meaning we want to build for all words.",
+      "prose": "But we can\u2019t use that single number for the map of meaning we want to build for all words.",
       "family": "trial",
       "start": 115.4,
       "arrival": 117.0,

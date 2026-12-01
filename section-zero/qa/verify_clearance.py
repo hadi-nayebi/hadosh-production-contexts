@@ -6,7 +6,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROME_BIN','chromium'),args=['--no-sandbox']);pg=b.new_page(viewport={'width':1280,'height':720});pg.goto(f'http://127.0.0.1:{s.server_port}');pg.wait_for_function('window.filmPlayer?.ready',timeout=10000)
  result=pg.evaluate("""() => {
  const nodes=[...document.querySelectorAll('[data-item$="-engraving"],[data-item$="-photograph"],[data-item^="idea-"]')];
- if(nodes.length!==24)throw Error(nodes.length);
+ if(nodes.length!==22)throw Error(nodes.length);
  const rail=[...document.querySelectorAll('[data-item=rail],[data-item^=tick-],[data-item^=number-]')];const railFailures={}; const failures={},counts={};let minGap=Infinity,checks=0;
  for(let frame=0;frame<3827;frame++){
  filmPlayer.seek(frame/30);
@@ -19,4 +19,4 @@ with sync_playwright() as p:
  if(dx<0&&dy<0){let f=failures[name]||{first:frame,last:frame,n:0};f.last=frame;f.n++;failures[name]=f;}
  }}
  return {checks,frames:3827,minGap,failures,counts,railFailures};
- }""");print(json.dumps(result));b.close();assert not result['failures'] and not result['railFailures'],result
+ }""");print(json.dumps(result));(Path(__file__).parent/'clearance.json').write_text(json.dumps(result,indent=2));b.close();assert not result['failures'] and not result['railFailures'],result

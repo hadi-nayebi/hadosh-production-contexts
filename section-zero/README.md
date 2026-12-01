@@ -12,3 +12,11 @@ Revision 08 retains the accepted hook. All body narration runs at its original s
 The current opening mounts an independent leather dictionary on the workbench. The camera approaches it as the spread and leaves open and the engraved names travel to the tray. See motion-plan.json for the prose-by-prose visual decisions and qa/motion-count.json for the counting rule. The selected book sprite assets are inside assets/.
 
 Revision 09 preserves the three approved sound stems. The camera finishes its approach at 22.27 seconds and 18 transcript concepts have dedicated ceramic props. The complete frame clearance result is in qa/clearance.json. Per-word asset names, motion direction, teaching use and speech timings appear in qa/word-cues.json.
+
+Revision 10 replaces the transcript word stones with 16 beveled ceramic letter meshes. The HTML player selects poses from transparent atlases using each object's JSON track. Widths, placements and entrances appear in qa/word-cues.json. The source atlas pipeline uses Blender, NumPy, SciPy, Pillow, gcc and URW Bookman Demi. From the section-zero folder run the following commands to rebuild the transparent artwork.
+
+    blender -b -P tools/make_letter_meshes.py
+    gcc -O3 -shared -fPIC tools/raster.c -lm -o mesh/raster.so
+    python tools/render_letter_atlases.py
+
+For word-to-scene collision evidence use qa/ceramic-clearance.json. The verified background protection rectangle bounds the painted stack of books in the workshop image. The mechanical test excludes lighting effects and underlying surfaces.
