@@ -7,4 +7,6 @@ The review scope ends on the question before the second dimension. The standalon
 
 The export script requires Python with Playwright, a Chromium binary and ffmpeg on PATH. From this directory run `CHROME_BIN=/path/to/chrome python render.py output.mp4`. The exporter paints each frame with the same browser compiler and reads the three authored stem mounts from the unit. See qa/revisions.json for incremental adjustments.
 
-Revision 07 opens on a single standalone question. The phrase clock drives the camera, word tiles, size trials, and revised rhythmic score. See qa/pace.json for measured rates and per-phrase tempo factors. The archived twenty visual revisions describe the preceding baseline.
+Revision 08 retains the accepted hook. All body narration runs at its original sample rate. See qa/timing-basis.json for animation timestamps and sources, qa/native-samples.json for the edit ledger, and qa/pace.json for waveform measurements.
+
+The current opening mounts an independent leather dictionary on the workbench. The camera approaches it as the spread and leaves open and the engraved names travel to the tray. See motion-plan.json for the prose-by-prose visual decisions and qa/motion-count.json for the counting rule. The selected book sprite assets are inside assets/.

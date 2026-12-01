@@ -7,5 +7,8 @@ index.html is the generic Quadrillion player. Author frame dimensions, sounds, t
 
 Rebuild the MP4 from the browser scene at its declared frame rate, mux the configured audio gains and verify decodability, duration, narration coverage, motion and relative levels. Inspect representative frames at full size and phone scale. Check a qualitative box only when the finished film supplies the evidence. Store concrete revisions and unresolved observations alongside the score. Approval for work beyond 1D belongs to Hadi.
 
-## Narration pacing
-Measure overall WPM and phrase-only WPM separately against the last reviewed cut. Measure space between phrases. When the film feels slow, identify how much delay comes from the voice and how much comes from the animation schedule. Preserve natural pitch and protect discovery time. This cut uses about 165 WPM including pauses and 176 WPM inside phrase windows. Review new delivery by ear before treating the voice gate as approved.
+## Native delivery and timing
+Preserve Hadi’s approved hook. From “Suppose” onward, mount original voice takes at 1.000×. Never slow a take to fit a target WPM, a storyboard slot, or a camera animation. If a generated performance needs new delivery, obtain a new performance. Fit the picture to the words. Inspect waveform gaps inside recordings and across joins, and report the measured maxima including the end hold. Trace each scene timing key to a cue or the approved opening in qa/timing-basis.json. Record the source passage, sample rate, source sample intervals and checksums for retained speech in qa/native-samples.json.
+
+## Workshop motion
+Write the scene and animation specification in the review PDF before implementing a new visual treatment. Compile from its matching motion-plan.json. Keep a comparison rule for authored movement, then inspect the rendered film for teaching value. The open dictionary, cover, loose leaves, bookmark, engraved words and print layers have independent identities. Once introduced, named vessels stay visible through the arithmetic comparison. Use the rail for number-only reasoning. Preserve open human-review gates in the rendered storyboard.
