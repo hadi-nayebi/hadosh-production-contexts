@@ -10,3 +10,5 @@ The export script requires Python with Playwright, a Chromium binary and ffmpeg 
 Revision 08 retains the accepted hook. All body narration runs at its original sample rate. See qa/timing-basis.json for animation timestamps and sources, qa/native-samples.json for the edit ledger, and qa/pace.json for waveform measurements.
 
 The current opening mounts an independent leather dictionary on the workbench. The camera approaches it as the spread and leaves open and the engraved names travel to the tray. See motion-plan.json for the prose-by-prose visual decisions and qa/motion-count.json for the counting rule. The selected book sprite assets are inside assets/.
+
+Revision 09 preserves the three approved sound stems. The camera finishes its approach at 22.27 seconds and 18 transcript concepts have dedicated ceramic props. The complete frame clearance result is in qa/clearance.json. Per-word asset names, motion direction, teaching use and speech timings appear in qa/word-cues.json.

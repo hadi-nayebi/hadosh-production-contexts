@@ -1,0 +1,197 @@
+{
+  "checks": 54199,
+  "frames": 3827,
+  "minGap": 4.6015625,
+  "failures": {},
+  "counts": {
+    "idea-numbers / canoe-engraving": 88,
+    "idea-english / canoe-engraving": 71,
+    "canoe-engraving / canoe-photograph": 3483,
+    "idea-discover / canoe-photograph": 80,
+    "idea-discover / canoe-engraving": 80,
+    "idea-begin / canoe-photograph": 30,
+    "idea-begin / canoe-engraving": 30,
+    "yacht-engraving / canoe-photograph": 3330,
+    "yacht-engraving / canoe-engraving": 3330,
+    "idea-begin / yacht-engraving": 3,
+    "yacht-photograph / canoe-photograph": 3272,
+    "yacht-photograph / canoe-engraving": 3272,
+    "yacht-engraving / yacht-photograph": 3272,
+    "galleon-engraving / canoe-photograph": 3239,
+    "galleon-engraving / canoe-engraving": 3239,
+    "galleon-engraving / yacht-photograph": 3239,
+    "galleon-engraving / yacht-engraving": 3239,
+    "galleon-photograph / canoe-photograph": 3182,
+    "galleon-photograph / canoe-engraving": 3182,
+    "galleon-photograph / yacht-photograph": 3182,
+    "galleon-photograph / yacht-engraving": 3182,
+    "galleon-engraving / galleon-photograph": 3182,
+    "idea-next-move / canoe-photograph": 71,
+    "idea-next-move / canoe-engraving": 71,
+    "idea-next-move / yacht-photograph": 71,
+    "idea-next-move / yacht-engraving": 71,
+    "idea-next-move / galleon-photograph": 71,
+    "idea-next-move / galleon-engraving": 71,
+    "idea-transformer / canoe-photograph": 90,
+    "idea-transformer / canoe-engraving": 90,
+    "idea-transformer / yacht-photograph": 90,
+    "idea-transformer / yacht-engraving": 90,
+    "idea-transformer / galleon-photograph": 90,
+    "idea-transformer / galleon-engraving": 90,
+    "idea-tools / canoe-photograph": 67,
+    "idea-tools / canoe-engraving": 67,
+    "idea-tools / yacht-photograph": 67,
+    "idea-tools / yacht-engraving": 67,
+    "idea-tools / galleon-photograph": 67,
+    "idea-tools / galleon-engraving": 67,
+    "idea-one-number / canoe-photograph": 44,
+    "idea-one-number / canoe-engraving": 44,
+    "idea-one-number / yacht-photograph": 44,
+    "idea-one-number / yacht-engraving": 44,
+    "idea-one-number / galleon-photograph": 44,
+    "idea-one-number / galleon-engraving": 44,
+    "idea-name-tag / canoe-photograph": 32,
+    "idea-name-tag / canoe-engraving": 32,
+    "idea-name-tag / yacht-photograph": 32,
+    "idea-name-tag / yacht-engraving": 32,
+    "idea-name-tag / galleon-photograph": 32,
+    "idea-name-tag / galleon-engraving": 32,
+    "idea-twice / canoe-photograph": 40,
+    "idea-twice / canoe-engraving": 40,
+    "idea-twice / yacht-photograph": 40,
+    "idea-twice / yacht-engraving": 40,
+    "idea-twice / galleon-photograph": 40,
+    "idea-twice / galleon-engraving": 40,
+    "idea-trade / canoe-photograph": 42,
+    "idea-trade / canoe-engraving": 42,
+    "idea-trade / yacht-photograph": 42,
+    "idea-trade / yacht-engraving": 42,
+    "idea-trade / galleon-photograph": 42,
+    "idea-trade / galleon-engraving": 42,
+    "idea-arithmetic-relationship / canoe-photograph": 122,
+    "idea-arithmetic-relationship / canoe-engraving": 122,
+    "idea-arithmetic-relationship / yacht-photograph": 122,
+    "idea-arithmetic-relationship / yacht-engraving": 122,
+    "idea-arithmetic-relationship / galleon-photograph": 122,
+    "idea-arithmetic-relationship / galleon-engraving": 122,
+    "idea-size / canoe-photograph": 35,
+    "idea-size / canoe-engraving": 35,
+    "idea-size / yacht-photograph": 35,
+    "idea-size / yacht-engraving": 35,
+    "idea-size / galleon-photograph": 35,
+    "idea-size / galleon-engraving": 35,
+    "idea-era / canoe-photograph": 37,
+    "idea-era / canoe-engraving": 37,
+    "idea-era / yacht-photograph": 37,
+    "idea-era / yacht-engraving": 37,
+    "idea-era / galleon-photograph": 37,
+    "idea-era / galleon-engraving": 37,
+    "idea-smaller / canoe-photograph": 34,
+    "idea-smaller / canoe-engraving": 34,
+    "idea-smaller / yacht-photograph": 34,
+    "idea-smaller / yacht-engraving": 34,
+    "idea-smaller / galleon-photograph": 34,
+    "idea-smaller / galleon-engraving": 34,
+    "idea-bigger / canoe-photograph": 31,
+    "idea-bigger / canoe-engraving": 31,
+    "idea-bigger / yacht-photograph": 31,
+    "idea-bigger / yacht-engraving": 31,
+    "idea-bigger / galleon-photograph": 31,
+    "idea-bigger / galleon-engraving": 31,
+    "idea-map-of-meaning / canoe-photograph": 87,
+    "idea-map-of-meaning / canoe-engraving": 87,
+    "idea-map-of-meaning / yacht-photograph": 87,
+    "idea-map-of-meaning / yacht-engraving": 87,
+    "idea-map-of-meaning / galleon-photograph": 87,
+    "idea-map-of-meaning / galleon-engraving": 87,
+    "idea-one-job / canoe-photograph": 100,
+    "idea-one-job / canoe-engraving": 100,
+    "idea-one-job / yacht-photograph": 100,
+    "idea-one-job / yacht-engraving": 100,
+    "idea-one-job / galleon-photograph": 100,
+    "idea-one-job / galleon-engraving": 100
+  },
+  "railFailures": {},
+  "viewport": [
+    1280,
+    720
+  ],
+  "test": "Visible axis-aligned DOM rectangles checked on every 30 fps export frame. All pair combinations among the three engravings, three vessel prints, and 18 independent concept words.",
+  "baseline": {
+    "canoe-engraving / canoe-photograph": {
+      "first": 276,
+      "last": 1297,
+      "n": 1022
+    },
+    "yacht-engraving / yacht-photograph": {
+      "first": 502,
+      "last": 1339,
+      "n": 838
+    },
+    "yacht-photograph / canoe-photograph": {
+      "first": 531,
+      "last": 2603,
+      "n": 53
+    },
+    "yacht-engraving / canoe-engraving": {
+      "first": 531,
+      "last": 2074,
+      "n": 30
+    },
+    "yacht-engraving / canoe-photograph": {
+      "first": 532,
+      "last": 556,
+      "n": 25
+    },
+    "yacht-photograph / canoe-engraving": {
+      "first": 545,
+      "last": 2604,
+      "n": 56
+    },
+    "galleon-engraving / galleon-photograph": {
+      "first": 597,
+      "last": 1386,
+      "n": 790
+    },
+    "galleon-photograph / canoe-photograph": {
+      "first": 616,
+      "last": 634,
+      "n": 19
+    },
+    "galleon-engraving / canoe-engraving": {
+      "first": 617,
+      "last": 634,
+      "n": 18
+    },
+    "galleon-engraving / canoe-photograph": {
+      "first": 618,
+      "last": 634,
+      "n": 17
+    },
+    "galleon-photograph / yacht-photograph": {
+      "first": 632,
+      "last": 2601,
+      "n": 49
+    },
+    "galleon-engraving / yacht-photograph": {
+      "first": 633,
+      "last": 650,
+      "n": 18
+    },
+    "galleon-engraving / yacht-engraving": {
+      "first": 633,
+      "last": 2117,
+      "n": 18
+    },
+    "galleon-photograph / canoe-engraving": {
+      "first": 634,
+      "last": 2597,
+      "n": 2
+    },
+    "galleon-photograph / yacht-engraving": {
+      "first": 634,
+      "last": 2600,
+      "n": 69
+    }
+  }
+}

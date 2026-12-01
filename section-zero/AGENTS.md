@@ -12,3 +12,8 @@ Preserve Hadi’s approved hook. From “Suppose” onward, mount original voice
 
 ## Workshop motion
 Write the scene and animation specification in the review PDF before implementing a new visual treatment. Compile from its matching motion-plan.json. Keep a comparison rule for authored movement, then inspect the rendered film for teaching value. The open dictionary, cover, loose leaves, bookmark, engraved words and print layers have independent identities. Once introduced, named vessels stay visible through the arithmetic comparison. Use the rail for number-only reasoning. Preserve open human-review gates in the rendered storyboard.
+
+## Collision and timing gate
+On every export frame compare the visible rectangles of all vessel prints, engravings and independent concept word props pairwise, including entry, return and each swap. Fail on any intersection. Give the prints clearance above their labels and stage fast crossings in separate lanes. Put the measurable clearance gate on each relevant storyboard page. Test before rendering and inspect encoded swap frames after rendering. Keep the signed-off native audio clock. Use selected transcript words as independently movable workshop objects, with a cue and teaching purpose in the motion plan.
+
+Every PDF page starts with a visible checked GARBAGE / REJECT THIS PAGE field. Keep it checked until page-specific rendered evidence and audiovisual review resolve every finding. Check the field state after PDF assembly. Mechanical clearance alone cannot establish pacing or readability.
