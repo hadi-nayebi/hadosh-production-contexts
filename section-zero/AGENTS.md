@@ -34,3 +34,5 @@ Keep the compiler generic. Give each new moving prop a named placement group wit
 ## Sentence-level direction and narration
 
 Every narrated beat carries one full sentence and one talking point, preferably five to ten seconds. Keep gestures and spoken clauses inside the beat. For each current or future voice take, write a sentence-specific performance intention, direct focal stress, phrasing and pacing, and preserve the approved speaker reference. In Chatterbox, vary exaggeration and CFG by dramatic purpose. Verify wording, stressed syllables, natural pauses, word-to-picture sync and intelligibility in the music mix. Regenerate any flattened, rushed or mispronounced take. Re-anchor the motion to actual word timing. Document the recipe, take and cue sheet in the beat PDF.
+
+For cloned workshop narration, keep the spoken text in ordinary case by default. Record the semantic reason for each uppercase cue. When replacing audio, measure all speech-to-speech pauses on the final narration stem, including leading and trailing silence. Give short questions their natural length, synchronize visual cues to the selected take, and report the longest actual join.
