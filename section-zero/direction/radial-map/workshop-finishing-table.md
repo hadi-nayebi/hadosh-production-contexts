@@ -1,6 +1,12 @@
 # Section Zero • finishing table through the computer entry
 Review baseline: 4:54.567, 8,837 frames at 30 fps. All times refer to this cut. Proposed ending: one centered point in a dark space with perceptible depth. The map grows from that point in the next part. This is an edit list. The reviewed film is still the baseline.
 
+## Completed pacing batch
+
+Current review cut: 4:51.167 (8,735 frames). The original timecodes below remain indexed to the 4:54.567 baseline. Two edits were made and checked in order. The settled hold at original 4:26.30 went from 3.48 to 1.68 seconds. The search pause at original 4:32.36 went from 3.34 to 1.74 seconds. Its new onset is 4:30.56. Both measurements use the same low-speech-energy threshold on the encoded mix. Remaining rows are open or protected as described. Next visual revision: confine brightening to the windowpanes through the camera move and held view.
+
+[Review clip](https://drive.google.com/file/d/1qKQnQeU4Y8f18oY6P5IhgP3GfpUlBjMv/view?usp=drivesdk) · [Full cut](https://drive.google.com/file/d/1IlcZE8-dJjBy_BHAD2R03xjoEyogyf93/view?usp=drivesdk)
+
 ## From the opening to the screen
 
 | Passage | Current state | Edit or acceptance check |
@@ -31,7 +37,7 @@ The following are low-speech-energy spans measured in the music mix. Times are a
 | 1:37, 2:03 | 2.42 and 2.20 s | Keep one thinking beat at the dimensional change. Start by testing 1.3–1.6 s after the question is complete and the picture is readable. |
 | 2:19, 2:27, 2:52, 3:00 | 1.98, 1.26, 1.96, 1.70 s | Shorten stationary tails first. Retain time needed to follow the galleon or compare two endpoints. |
 | 3:17, 3:39, 3:59 | 1.48, 1.30, 1.80 s | Review reveal, return and approach to the lift separately. Protect the snapshot’s intentional breath and the continuous camera move. |
-| 4:26, 4:32 | 3.48 and 3.34 s | First timing batch. Test one 1.5–1.8 s active search of the radial pattern. Bring the named pair forward once the viewer can see it. |
+| 4:26, 4:32 | 3.48 and 3.34 s | Completed. Two trims verified individually. See the completed pacing batch above. |
 | 4:37, 4:44–4:46, 4:51–end | 1.68 s, adjacent 1.26/1.56 s spans, and 3.48 s at the tail | Time the purpose question and camera move with the revised read. Replace the old exterior hold with screen entry and a brief centered-dot hold. |
 
 ## Proposed bridge for a voice read
@@ -46,7 +52,7 @@ Begin the rightward sweep on the invitation. Let the screen crossing and the fin
 
 ## Batch order
 
-1. Audition and tighten the two long holds around 4:26 and 4:32 in context. Then use the accepted pace to work backward through the measured candidates.
+1. The first two holds have been tightened. Use the reviewed pace for the earlier candidates.
 2. Isolate the window light and check the same matte during camera movement and in the held angle.
 3. Add object emphasis in pairs, beginning with four/yacht and eight/four. Retime after each audio trim.
 4. Complete the spatial snapshot and the cutter introduction.
