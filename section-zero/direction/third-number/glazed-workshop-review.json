@@ -1,0 +1,54 @@
+{
+  "status": "editorial review",
+  "fps": 30,
+  "frames": 7298,
+  "end_beat": 37,
+  "comparison": "They’re similar in size and history. But the speedboat is faster. Where could we show that difference on this map?",
+  "comparison_take_frame": 6249,
+  "camera": {
+    "trial_end_exclusive": 6652,
+    "travel_start": 6652,
+    "travel_end": 6795,
+    "grid_lift_after": 6819,
+    "yaw_degrees": [
+      0,
+      49.27
+    ],
+    "downward_pitch_degrees": [
+      61,
+      5
+    ]
+  },
+  "type": {
+    "family": "Noto Sans",
+    "stone_name_px": 37,
+    "vessel_tag_px": 32,
+    "axis_px": 28
+  },
+  "verified": {
+    "encoded_take_correlation": 0.9999076754941643,
+    "flat_rim_sample_mean_error_max": 0.006255144032921811,
+    "master_sha256": "745710e4bc19eb5b689d79fc2037b0e1e7611881d41b212f33152df7d7c466d0"
+  },
+  "delivery": [
+    {
+      "file": "Flat-to-Spatial.mp4",
+      "md5": "aec172949c2704a974732aa8232f5cd7"
+    },
+    {
+      "file": "Section-Zero-Glazed-Workshop.mp4",
+      "md5": "cd92d8cc592280fe27ad3069710c38c9"
+    },
+    {
+      "file": "Workshop-glaze-source.zip",
+      "md5": "318489de616bb0122581529fba76f187"
+    }
+  ],
+  "production_rules": [
+    "Hold the original flat camera on both vessels and every lateral trial. Separate the trial clock from the camera clock. Finish the return to the registered pin before starting the single descent to the spatial view. Review intermediate poses, forward progress, projected tray size and edge clearance. Start the grid lift after camera settlement.",
+    "Keep the existing speed question and give the viewer the explicit comparison. The two examples share size and history in this teaching map. They differ in speed. Brighten the pair while the voice names the comparison.",
+    "Render the two vessels as glazed ceramics. Register hull, shadow, pin, arrowhead, tag and guide separately. Use curved porcelain surfaces, rounded edges and strip-light reflections. Review the top, side and intervening views at phone scale.",
+    "Use Noto Sans for vessel names and axis labels. At 1280 × 720, use regular 37 px for the early engraved names, regular 32 px on vessel tags, and bold 28 px in sentence case on dark axis plaques. Keep names singular and lower case. Keep the current 2D label offsets as part of the composition. Verify name-to-pin leaders and legibility throughout later flowers. Physical opening letter props and numeric engravings have separate functions.",
+    "The spatial grid uses a level, expanding cyan lattice. A wave of light runs across it. Signed height above or below the reference plane encodes speed. Keep the effects behind vessels, names and teaching marks.\n"
+  ]
+}
