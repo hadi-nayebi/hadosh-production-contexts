@@ -1,0 +1,53 @@
+{
+  "status": "rendered for Hadi review",
+  "fps": 30,
+  "total_frames": 8333,
+  "next_beat": 42,
+  "beats": [
+    {
+      "beat": 40,
+      "frames": 219,
+      "vo_at": 0.1,
+      "score_at": 54,
+      "narration": "These two are close in size, history, and speed. But which one would you choose to live on?",
+      "purpose": "The audience infers a difference in purpose while the three measured features remain close.",
+      "frame_range": [
+        7859,
+        8078
+      ],
+      "voice_gain": 1.0002179145812988,
+      "encoded_voice_correlation": 0.9989749903193781,
+      "historical_audio_correlation": 0.999431171647527,
+      "historical_video_packets_verified": 7859
+    },
+    {
+      "beat": 41,
+      "frames": 255,
+      "vo_at": 0.1,
+      "score_at": 61.3,
+      "narration": "The houseboat. It’s designed to be a home. Which of our three numbers tells you that?",
+      "purpose": "Distinguish a vessel’s purpose from its measured size, history and speed. Carry the unresolved question to the familiar computer.",
+      "frame_range": [
+        8078,
+        8333
+      ],
+      "voice_gain": 0.9951513409614563,
+      "encoded_voice_correlation": 0.9987069110399642,
+      "historical_audio_correlation": 0.9996243556547381,
+      "historical_video_packets_verified": 8078
+    }
+  ],
+  "drive": {
+    "preview40": "1pUYV0xLunSvS7ttiFaJ4eUlJGgm4NuIN",
+    "preview41": "1pwhSu6pJMtHdi2-zDlP9zdDWHRWwAsHZ",
+    "through40": "12vkBhH4jmmhHfzwF_t25roGz-rODJ7EN",
+    "through41": "1pwc5e5-cC4wxYKMuG5Q74kH2Bf7sazal",
+    "editable": "1aVgrAfeBkJJUNy_psDbChfEDld198Qrh"
+  },
+  "md5": {
+    "through41": "96e3ab0b9f182b6ef54a0b956f4ef900",
+    "editable": "9017d5e5811efb9911d2c5d7baad830a"
+  },
+  "verified": "Cumulative recovery byte-for-byte. Every decoded preview frame matches the cumulative cut. Frame 0 duplicates the preceding beat's last picture. Both joins use the same track timebase and regular presentation timestamps.",
+  "next": "Begin inside the computer with the question about houseboat purpose. House plus boat belongs in the next unit."
+}
