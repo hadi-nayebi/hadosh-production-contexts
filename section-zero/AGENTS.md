@@ -36,3 +36,11 @@ Keep the compiler generic. Give each new moving prop a named placement group wit
 Every narrated beat carries one full sentence and one talking point, preferably five to ten seconds. Keep gestures and spoken clauses inside the beat. For each current or future voice take, write a sentence-specific performance intention, direct focal stress, phrasing and pacing, and preserve the approved speaker reference. In Chatterbox, vary exaggeration and CFG by dramatic purpose. Verify wording, stressed syllables, natural pauses, word-to-picture sync and intelligibility in the music mix. Regenerate any flattened, rushed or mispronounced take. Re-anchor the motion to actual word timing. Document the recipe, take and cue sheet in the beat PDF.
 
 For cloned workshop narration, keep the spoken text in ordinary case by default. Record the semantic reason for each uppercase cue. When replacing audio, measure all speech-to-speech pauses on the final narration stem, including leading and trailing silence. Give short questions their natural length, synchronize visual cues to the selected take, and report the longest actual join.
+
+## Reading the workshop scene
+
+A spoken word cues a visible event within a complete gesture. Give each moving object its own anticipation, travel, contact and settling time. Review the entire action at normal playback speed and inspect both ends of any replacement for missing poses, a repeated rebound or a flash. For the dictionary, turn each articulated leaf through its full arc and time ENGLISH on a separate track. Hold LLM on the CRT behind passing props until the fork takes over the display.
+
+Boat names are thin glazed stoneware pieces with a narrow lit upper edge and a soft contact shadow. Register the name independently of its vessel, leader and data point. Tray axes and area labels use the surrounding glaze as their color and texture reference. Keep the lettering readable and the label face visually quiet. Review the flat view, camera turn, lifted grid and selected pair together at phone size.
+
+Adjust music gain on the music stem and record the multiplier relative to the preceding mix. Preserve the voice and prop-sound gains when Hadi requests a music-level change.
