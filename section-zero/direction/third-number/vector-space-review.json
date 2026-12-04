@@ -1,0 +1,46 @@
+{
+  "status": "rendered for review",
+  "parent_frames": 6686,
+  "parent_sha256": "9dcdb704d403bdcc7a30121a43b62bafd113b62339ef86f9a6c45ce8bf6741e0",
+  "fps": 30,
+  "frame_count": 7165,
+  "beats": [
+    {
+      "beat": 36,
+      "frames": [
+        6686,
+        6886
+      ],
+      "take": "reference.wav",
+      "speech": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+      "motion": "Hold the side view. The level reference plane rises above the fixed tray, then the two vessel tips separate about its origin.",
+      "encoded_take_correlation": 0.999985
+    },
+    {
+      "beat": 37,
+      "frames": [
+        6886,
+        7165
+      ],
+      "take": "rise.wav",
+      "speech": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+      "motion": "Raise only the speedboat over the same ground pin. Illuminate its guide and footprint, then indicate each right angle in turn.",
+      "encoded_take_correlation": 0.999762
+    }
+  ],
+  "all_parent_picture_packets_match": true,
+  "files": [
+    [
+      "Section-Zero-through-37.mp4",
+      "dd794aa51a9a248f8aa658a761cb7def"
+    ],
+    [
+      "Third-axis-preview.mp4",
+      "ce51d918b094723f128c9e3955ec00b1"
+    ],
+    [
+      "Vector-space-editable.zip",
+      "e0d00c884f0ed70272f8dc7967ff07ce"
+    ]
+  ]
+}
