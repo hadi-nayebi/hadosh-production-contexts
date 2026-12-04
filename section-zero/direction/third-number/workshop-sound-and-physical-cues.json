@@ -1,0 +1,36 @@
+{
+  "through_beat": 39,
+  "first_unfilmed_beat": 40,
+  "frames": 7859,
+  "fps": 30,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "master_drive_id": "1ZFAAm3wMnuPcCgXYQEPOAKiULQbSL0dG",
+  "preview_drive_id": "1FFouDLI-7KBaGBIm1AZgeItz_-YwX0j9",
+  "package_drive_id": "1DJBGc9hGz7IosFOT5S7nU9yc1rR3jwPc",
+  "parent_drive_id": "1OH2hew5ry16XU-ISST-QwOJvygDe_s6Q",
+  "master_md5": "b3546262f865cb6124f2d1926ecac31f",
+  "source_md5": "9b6d4c95fdb33a334a75f19fdc317118",
+  "cue_frames": {
+    "words_touch": 69,
+    "numbers_touch": 89,
+    "every_pages": 185,
+    "english_touch": 210,
+    "reasoning_bulb_warmup_start": 840,
+    "reasoning_bulb_cleared": 935
+  },
+  "continuation_rules": [
+    "Place the modeled light bulb on the CRT casing, check socket contact, hot filament, reflections and clearance against the background on the encoded phone-size shot. Turn it on at the reasoning passage and hold through Google.",
+    "Synchronize individual prop contacts and contact sounds to the actual spoken words. Tie CRT glare and LLM to the language-model cue.",
+    "Use a continuous subdued instrumental behind narration. Store voice, foley and score separately and verify intelligibility at the mixed level.",
+    "Drive slider size from rail position. Keep axis decals on the ceramic surface through the camera turn and lift."
+  ],
+  "verification": {
+    "byte_identical_package_reassembly": true,
+    "matching_drive_checksums": 3,
+    "matching_picture_samples": 40,
+    "audio": "48 kHz stereo; -17.0 LUFS integrated; -1.2 dBTP"
+  }
+}
