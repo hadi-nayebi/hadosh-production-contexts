@@ -1,0 +1,61 @@
+{
+  "beats": [
+    {
+      "beat": 38,
+      "frame_interval": [
+        7298,
+        7517
+      ],
+      "fps": 30,
+      "speech": "What would our map look like if we gave every vessel a number for speed?",
+      "picture_prefix_packets_verified": 7298,
+      "encoded_take_correlations": [
+        0.9997149059856096
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 39,
+      "frame_interval": [
+        7517,
+        7790
+      ],
+      "fps": 30,
+      "speech": "Which two arrows still point almost the same way? Look at the houseboat and the cutter.",
+      "picture_prefix_packets_verified": 7517,
+      "encoded_take_correlations": [
+        0.9998966875613087,
+        0.9997075717049373
+      ],
+      "status": "review"
+    }
+  ],
+  "asset_checksums": [
+    [
+      "Beat-38-preview.mp4",
+      "095c44efa9fe5f44a4994a65d030831d"
+    ],
+    [
+      "Section-Zero-through-38.mp4",
+      "57a15caaea6c5b5b069bdc97dd1a07ce"
+    ],
+    [
+      "Beat-39-preview.mp4",
+      "c1dcd506faad44a3e0f2cc865984f73c"
+    ],
+    [
+      "Section-Zero-through-39.mp4",
+      "fc41dad4c55caa79f38d16fbeceb4c69"
+    ],
+    [
+      "Workshop-3D-flower-editable.zip",
+      "ff5f2a7d430bbabe706de67dafe39d00"
+    ]
+  ],
+  "flower": {
+    "restored_vessels": 12,
+    "added": "cutter",
+    "pair_angle_degrees": 2.2032,
+    "coordinate_basis": "Illustrative speed offsets on the registered size and history map"
+  }
+}
