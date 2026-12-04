@@ -2,7 +2,7 @@
 
 Current review cut is 5:04.567, 9,137 frames. The workshop finishes inside the computer. The next teaching beat begins from one centered point.
 
-[Full film](https://drive.google.com/file/d/1fnSDoRizJJyS5iy9cxzJZQcc9dQBcrG3/view?usp=drivesdk) · [Last passage](https://drive.google.com/file/d/1yuzJbpxknWcHUJHqdk3l0I7VPhuWrmOj/view?usp=drivesdk) · [Early timing review](https://drive.google.com/file/d/1FLnoT7g9hBcJ5dh2mWHaXgdxCgIDmQIB/view?usp=drivesdk) · [Beat pages](https://drive.google.com/file/d/1vl9qns3iqstyrNhiq2lPB9SeELR4s8er/view?usp=drivesdk) · [Editable source](https://drive.google.com/file/d/1lUrL7cHElLCxdhxoPLnhAGPHacrAuvn5/view?usp=drivesdk) · [Next-session handoff](https://docs.google.com/document/d/1w0XBASzIfwwU7E90PVzvHoI1DkFPT_Lw/edit?usp=drivesdk&ouid=115774170728640226646&rtpof=true&sd=true)
+[Watch the new camera approach](https://drive.google.com/file/d/1J8M76j6GZLnFp3IrXqIr1z2SgNE80oXE/view?usp=drivesdk) · [Full film](https://drive.google.com/file/d/1WyYDMxRIhOb_9WX8GjoP64hZvgUsBE6T/view?usp=drivesdk) · [Editable source](https://drive.google.com/file/d/1SsW0QcO7J6Ny91BEqNsDRLxdvI125APK/view?usp=drivesdk)
 
 | Passage | Change or disposition in the delivered cut |
 |---|---|
@@ -15,7 +15,7 @@ Current review cut is 5:04.567, 9,137 frames. The workshop finishes inside the c
 | Workshop materials | The source window image carries the grade; the wall below the sill retains its brown tone. The softly fading grid, tapered solid arrows, ceramic boats, raised vessel nameplates and flat tray markings remain. An unboxed SPEED appears briefly on the axis. The full radial pattern shows only vessel names. |
 | 3D snapshot and search | A real shutter and flash capture the full 3D pattern; the second photo settles beside the first. A spoken search gives the viewer time to spot the neighboring arrows before both names are highlighted. |
 | Cutter and houseboat | The cutter patrols the coast. The houseboat is designed as a home. Three separate spoken invitations give the viewer time to see the plotted arrow move in size, history and speed, then return each time. |
-| Fourth number and screen entry | The feature list expands by one slot as the narrator introduces a fourth number. The three workshop directions reappear as the fourth perpendicular direction is considered. The camera turns right, approaches the CRT, passes through the glass and comes to rest on one point. |
+| Fourth number and screen entry | The feature list expands by one slot as the narrator introduces a fourth number. The three workshop directions reappear as the fourth perpendicular direction is considered. The camera turns toward the original upright workshop desktop, advances to its glass, and comes to rest on one point. The keyboard and chassis share a fixed position on the work surface facing the tray. |
 | Next unit | Begin on the final dot. The map regrowth, return to the two photos, and projected boat/house vector example belong inside the computer. |
 
 The editable package contains exact timing envelopes, source audio, frame checks, assembly instructions, and the next-session handoff. Original source timestamps in timing/design.py refer to the previous 4:50.167 master. Use the cumulative times in HANDOFF.md for review and continuation.
