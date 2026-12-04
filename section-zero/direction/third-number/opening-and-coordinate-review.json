@@ -1,0 +1,46 @@
+{
+  "fps": 30,
+  "frame_count": 7859,
+  "end_beat": 39,
+  "master_md5": "55d794528a463242dd68a1dc0325b218",
+  "timeline_shift": {
+    "insert_before_parent_frame": 3774,
+    "added_frames": 69
+  },
+  "beat18": "Both moves change what the line says about size.",
+  "beat21": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+  "visuals": {
+    "galleon": "[8] to [8, 0] at the size rail, then [8, 4] as the vessel moves toward longer history.",
+    "speedboat": "[6, -2] to [6, -2, 3] as positive height develops. Values are rounded instructional coordinates, not vessel measurements.",
+    "opening": "First WORDS advance up to 7 frames, NUMBERS up to 15, numeric example up to 24. Curved arrow starts on Turn at frame 280. Bulb illuminates at frame 557 at idea and fades out by 606."
+  },
+  "production_rule": "For each dimension transition attach one expanding coordinate list to the featured example. Hold earlier entries fixed while the new entry responds to its axis. Check the encoded typography and synchronize prop legibility to the recorded word onset.",
+  "job": 397,
+  "files": [
+    {
+      "name": "Section-Zero-through-39-review.mp4",
+      "url": "https://drive.google.com/file/d/16BKoPczGafYDKmsOz7Tz4dp-u9QN7Eru/view?usp=drivesdk",
+      "md5": "55d794528a463242dd68a1dc0325b218"
+    },
+    {
+      "name": "Opening-word-cues.mp4",
+      "url": "https://drive.google.com/file/d/1gZKiEowzcbnDeK3NR4UAkoU0q-Pwn0ww/view?usp=drivesdk",
+      "md5": "a34b9516f29bb6fac0ea96531980f592"
+    },
+    {
+      "name": "Galleon-coordinate.mp4",
+      "url": "https://drive.google.com/file/d/1emclIdwcftgvOkb8zYnmCffXo3pQyW1G/view?usp=drivesdk",
+      "md5": "c2db1c2f2d863db4ffbab71b0c7f43ca"
+    },
+    {
+      "name": "Speedboat-coordinate.mp4",
+      "url": "https://drive.google.com/file/d/1aIOn1E0q7OlDmf5P43YfANkL-F2aoRNt/view?usp=drivesdk",
+      "md5": "c81224d3a852693aa03d5354dd5d10a9"
+    },
+    {
+      "name": "Section-Zero-review-source.zip",
+      "url": "https://drive.google.com/file/d/1FXvuOUO35aFS_YVh-w8pEfsS9cZ5hn7m/view?usp=drivesdk",
+      "md5": "8cd45e6666ccbdc7bbd306515ac165a9"
+    }
+  ]
+}
