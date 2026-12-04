@@ -1,9 +1,15 @@
 # Section Zero • finishing table through the computer entry
 Review baseline: 4:54.567, 8,837 frames at 30 fps. All times refer to this cut. Proposed ending: one centered point in a dark space with perceptible depth. The map grows from that point in the next part. This is an edit list. The reviewed film is still the baseline.
 
-## Completed pacing batch
+## Current review • window and canoe
 
-Current review cut: 4:51.167 (8,735 frames). The original timecodes below remain indexed to the 4:54.567 baseline. Two edits were made and checked in order. The settled hold at original 4:26.30 went from 3.48 to 1.68 seconds. The search pause at original 4:32.36 went from 3.34 to 1.74 seconds. Its new onset is 4:30.56. Both measurements use the same low-speech-energy threshold on the encoded mix. Remaining rows are open or protected as described. Next visual revision: confine brightening to the windowpanes through the camera move and held view.
+Runtime 4:50.167 (8,705 frames). First revision: replaced the pale window wash with a graded source image. Preserve daylight texture and the original brown wall below the sill. Second revision: trimmed 30 frames from the settled hold following the canoe label swap. Measured quiet interval at 1:12.06 changed from 2.10 to 1.10 seconds. Earlier original timecodes remain useful as source references. Next suggested cues: four to yacht, then eight and four during their comparison. Other open work includes remaining pauses, spatial capture, cutter bridge and continuous screen entry.
+
+[Workshop-window.mp4](https://drive.google.com/file/d/1ok6t8TdaFC94cgm4AokoDfaGPX0Z7Owg/view?usp=drivesdk) · [Canoe-pause.mp4](https://drive.google.com/file/d/1D03iw6uqtkpanRHtJqB490GII7lvto54/view?usp=drivesdk) · [Section-Zero-window-and-canoe.mp4](https://drive.google.com/file/d/1GwT7tDpoF4hNW_lya-2BJku4rwTOpGUs/view?usp=drivesdk) · [Window-and-canoe-editable.zip](https://drive.google.com/file/d/1JOHTuM4IvFRaoooqYr-66tIqPAIso42D/view?usp=drivesdk)
+
+## Earlier pacing batch
+
+Prior review cut: 4:51.167 (8,735 frames). The original timecodes below remain indexed to the 4:54.567 baseline. Two edits were made and checked in order. The settled hold at original 4:26.30 went from 3.48 to 1.68 seconds. The search pause at original 4:32.36 went from 3.34 to 1.74 seconds. Its new onset is 4:30.56. Both measurements use the same low-speech-energy threshold on the encoded mix. Remaining rows are open or protected as described. Next visual revision: confine brightening to the windowpanes through the camera move and held view.
 
 [Review clip](https://drive.google.com/file/d/1qKQnQeU4Y8f18oY6P5IhgP3GfpUlBjMv/view?usp=drivesdk) · [Full cut](https://drive.google.com/file/d/1IlcZE8-dJjBy_BHAD2R03xjoEyogyf93/view?usp=drivesdk)
 
@@ -19,7 +25,7 @@ Current review cut: 4:51.167 (8,735 frames). The original timecodes below remain
 | Two numbers give a direction | Ceramic boats, yacht pulse and named map locations in place. | Retain the yacht pulse. Test a small runabout cue on its first comparison. Trace canoe and kayak in spoken order from the same origin. Keep both endpoints visible long enough to compare. |
 | 2D radial snapshot | Revised aside, real shutter, flash and corner photo. The obsolete pre-aside green sweep has been removed. | Preserve the reveal → observation → capture → return → question order. Preserve the measured 0.91 s before the capture phrase and 1.24 s before returning. Check all 90 pre-aside frames after any timing edit. |
 | From plane to space | Houseboat and speedboat are compared on a fixed camera before the single lowering move. | Keep the similarity in size and history explicit. Let speed separate the boats. During the lift, give only the new coordinate a small emphasis in the bracket. Preserve the two established map points. |
-| Independent speed | Solid tapered arrows, soft grid and lighter workshop background are in the cut. Window light spills onto the wall. | Track the actual pane openings through the lowering move and the held angle. Preserve the sill, wall, tray and ceramics outside the mask. Keep the grid fading at both ends. Briefly show a single fixed footprint while height changes, then name perpendicularity. Check the intermediate angles at phone size. |
+| Independent speed | Solid tapered arrows, soft grid and lighter workshop background are in the cut. The source image now carries the window grade. | Window grade complete. Maintain this appearance in future spatial camera edits. Preserve the sill, wall, tray and ceramics outside the mask. Keep the grid fading at both ends. Briefly show a single fixed footprint while height changes, then name perpendicularity. Check the intermediate angles at phone size. |
 | Full spatial radial pattern | Spatial arrows and cutter comparison exist. The matching 3D capture still needs its own beat. | Let the full pattern settle. Take a second photo with the established shutter/flash language, park it beside the first and allow one short visual breath. Then choose the two neighboring arrows. |
 | Houseboat and cutter | Both are in the current comparison. The “which would you live on?” question leaves room for two answers. | Introduce the cutter as a Coast Guard patrol vessel. Compare the vessels as plotted in this example. Name the distinction as designed purpose. Move one coordinate at a time, briefly, to show that none of the three records purpose. |
 | Fourth number and workshop limit | The current lines end by asking which of the three numbers tells us “home.” The bridge is open. | Invite the fourth number once. Add a fourth slot to one bracket. Keep any real arrows in three dimensions. Explain that the workshop has no fourth direction perpendicular to all three, and that the computer lets us choose another view. |
@@ -33,7 +39,7 @@ The following are low-speech-energy spans measured in the music mix. Times are a
 | Current position | Measured spans | Proposed treatment |
 |---|---|---|
 | 0:00–0:55 | No continuous span over 1.25 s in the screening pass. | Preserve the opening cadence and animation time. |
-| 0:56, 1:04, 1:07, 1:12 | 1.70, 1.60, 1.50, 2.10 s | Check the repeated arithmetic and label questions as a sequence. Keep one opportunity to predict. Try roughly 0.8–1.1 s for subsequent confirmations. |
+| 0:56, 1:04, 1:07, 1:12 | 1.70, 1.60, 1.50, 2.10 s | The 1:12 hold now measures 1.10 s. Review the three earlier candidates as a sequence. Keep one opportunity to predict. Try roughly 0.8–1.1 s for subsequent confirmations. |
 | 1:37, 2:03 | 2.42 and 2.20 s | Keep one thinking beat at the dimensional change. Start by testing 1.3–1.6 s after the question is complete and the picture is readable. |
 | 2:19, 2:27, 2:52, 3:00 | 1.98, 1.26, 1.96, 1.70 s | Shorten stationary tails first. Retain time needed to follow the galleon or compare two endpoints. |
 | 3:17, 3:39, 3:59 | 1.48, 1.30, 1.80 s | Review reveal, return and approach to the lift separately. Protect the snapshot’s intentional breath and the continuous camera move. |
@@ -53,7 +59,7 @@ Begin the rightward sweep on the invitation. Let the screen crossing and the fin
 ## Batch order
 
 1. The first two holds have been tightened. Use the reviewed pace for the earlier candidates.
-2. Isolate the window light and check the same matte during camera movement and in the held angle.
+2. Window source correction and phone-size inspection complete.
 3. Add object emphasis in pairs, beginning with four/yacht and eight/four. Retime after each audio trim.
 4. Complete the spatial snapshot and the cutter introduction.
 5. Record the missing-purpose and fourth-number bridge, then choreograph the continuous CRT entry to the approved read.
