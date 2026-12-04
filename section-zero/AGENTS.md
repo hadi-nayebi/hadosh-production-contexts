@@ -1,4 +1,6 @@
 # Section Zero • Direction
+Hadi approved the workshop picture and sound through frame 9136. Start Direction part four with the [editorial handoff](direction/radial-map/Direction-inside-the-computer.md). The next session reviews the first one or two beats before recording or animation.
+
 For the cumulative workshop, use [the inside-computer checkpoint](direction/radial-map/inside-computer-checkpoint.json) and [the finishing record](direction/radial-map/workshop-finishing-table.md). It ends at frame 9136 with one centered point in the void. The next picture is frame 9137. The standalone-hook notes below describe an earlier deliverable.
 
 The standalone review cut covers the standalone hook through “What would be the next natural step?” Read cues.json and direction.json before editing. The next unit starts on Hadi’s approval. For the combined workshop the approved entry is page two.
