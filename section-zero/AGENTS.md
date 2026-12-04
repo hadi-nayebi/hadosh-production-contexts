@@ -1,5 +1,7 @@
 # Section Zero • Direction
-The current review cut covers the standalone hook through “What would be the next natural step?” Read cues.json and direction.json before editing. The next unit starts on Hadi’s approval. For the combined workshop the approved entry is page two.
+For the cumulative workshop, use [the inside-computer checkpoint](direction/radial-map/inside-computer-checkpoint.json) and [the finishing record](direction/radial-map/workshop-finishing-table.md). It ends at frame 9136 with one centered point in the void. The next picture is frame 9137. The standalone-hook notes below describe an earlier deliverable.
+
+The standalone review cut covers the standalone hook through “What would be the next natural step?” Read cues.json and direction.json before editing. The next unit starts on Hadi’s approval. For the combined workshop the approved entry is page two.
 
 Deliver every PDF, the MP4 and the portable source package to the Section Zero Google Drive folder. Verify the provider file ID after each upload. Retain the approved rectangular tray, stone engravings and original vessel miniatures. Use one fixed overhead registration through 1D. Flat photographic prints and word tiles are independent assets. Keep the camera in the workshop at entry and leave the final discovery question overhead.
 
@@ -44,3 +46,7 @@ A spoken word cues a visible event within a complete gesture. Give each moving o
 Boat names are thin glazed stoneware pieces with a narrow lit upper edge and a soft contact shadow. Register the name independently of its vessel, leader and data point. Tray axes and area labels use the surrounding glaze as their color and texture reference. Keep the lettering readable and the label face visually quiet. Review the flat view, camera turn, lifted grid and selected pair together at phone size.
 
 Adjust music gain on the music stem and record the multiplier relative to the preceding mix. Preserve the voice and prop-sound gains when Hadi requests a music-level change.
+
+## Timing visible effects in the assembled workshop
+
+Use a waveform-aligned spoken cue from the current cumulative master. Verify when the viewer can recognize the effect, when it reaches its useful size or contrast, and where it settles. Rebuild from the clean actor or source effect when retiming. A start time or an isolated final pose alone cannot test this. Check actual contact sounds as well as picture. Seven emphasis cues in this cut run about 0.7–1.3 seconds; match duration to the action. Give a coordinated list of movements separate spoken invitations when the viewer needs time to follow each one. Keep an entire coordinate badge and its brackets on one fade. Verify the final screen crossing and centered point in the decoded video.
