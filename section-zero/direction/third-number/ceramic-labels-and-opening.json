@@ -1,0 +1,58 @@
+{
+  "through_beat": 39,
+  "first_unfilmed_beat": 40,
+  "frames": 7859,
+  "fps": 30,
+  "parent_drive_id": "1ZFAAm3wMnuPcCgXYQEPOAKiULQbSL0dG",
+  "files": {
+    "ceramic-master": {
+      "drive_id": "1XsQtVKSQVNZKIHORwOOFthQXC17Jr7TB",
+      "md5": "be030b3bc4ddf2565c671272716723ed"
+    },
+    "newpreview": {
+      "drive_id": "1meofxb_xCT4JHt5iMSf2f183fQeAbAWR",
+      "md5": "3a7d0b74d07af02b5a100f040d32507d"
+    },
+    "ceramic-still": {
+      "drive_id": "16Uj9KmnG0RLzYq2yrgj5umCRoH_gzFOl",
+      "md5": "4b7416f324e7e150ece9c111ffc20e41"
+    },
+    "ceramic-source": {
+      "drive_id": "18Dk_tzwYEortkuGcRrTIENUxc5wz62zA",
+      "md5": "a27d55fa1deaa7e9e1d45c147576944a"
+    }
+  },
+  "picture": {
+    "labels": "Thin ivory stoneware names with a short lower-right shadow. Tray legend face is a 20% warm mineral wash exposing tray texture. Speed and reference use softly frosted taupe, with dark warm-gray lettering.",
+    "book": {
+      "turns": [
+        [
+          170,
+          203
+        ],
+        [
+          185,
+          216
+        ]
+      ],
+      "english_contact": 210,
+      "settled_repeat_motion_px": 0.04
+    },
+    "screen": {
+      "reveal": "original language-model glare",
+      "fork_handoff": 675
+    }
+  },
+  "sound": {
+    "music_gain_relative_to_parent": 0.5,
+    "music_delta_db": -6.0206,
+    "voice_and_contacts_gain": 1
+  },
+  "verification": {
+    "frame_join_samples_exact": 25,
+    "recovered_byte_identical": true,
+    "flower_tag_count": 13,
+    "overlapping_flower_plaques": 0
+  },
+  "instructions_commit": "4c26ef433f23cc5f01c5d8eeff189e4ae8e95cae"
+}
