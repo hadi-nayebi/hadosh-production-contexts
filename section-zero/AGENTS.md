@@ -50,3 +50,7 @@ Adjust music gain on the music stem and record the multiplier relative to the pr
 ## Timing visible effects in the assembled workshop
 
 Use a waveform-aligned spoken cue from the current cumulative master. Verify when the viewer can recognize the effect, when it reaches its useful size or contrast, and where it settles. Rebuild from the clean actor or source effect when retiming. A start time or an isolated final pose alone cannot test this. Check actual contact sounds as well as picture. Seven emphasis cues in this cut run about 0.7–1.3 seconds; match duration to the action. Give a coordinated list of movements separate spoken invitations when the viewer needs time to follow each one. Keep an entire coordinate badge and its brackets on one fade. Verify the final screen crossing and centered point in the decoded video.
+
+## Camera approach to the workshop computer
+
+Use the original three-dimensional desktop assembly for the screen entry. Register the chassis and keyboard on the table with the screen facing the tray. Hold their world transforms fixed throughout the shot. Animate a level camera toward the glass and let the model’s visible faces change with the viewpoint. Check the encoded film at first reveal, while the base and keyboard share the frame, close to the bezel, and after crossing the glass. A frame showing only the centered dot cannot establish that the approach is grounded.
