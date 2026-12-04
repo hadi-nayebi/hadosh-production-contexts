@@ -1,7 +1,13 @@
 # Section Zero • finishing table through the computer entry
 Review baseline: 4:54.567, 8,837 frames at 30 fps. All times refer to this cut. Proposed ending: one centered point in a dark space with perceptible depth. The map grows from that point in the next part. This is an edit list. The reviewed film is still the baseline.
 
-## Current review • window and canoe
+## Current review • axis and numeral cues
+
+Three edits completed individually. The radial map now carries vessel plaques alone. The vertical axis has one unboxed SPEED inscription during its introduction and the grid carries the reference without a separate caption. For future map edits keep axis lettering tied to its geometry and fade it once the vessel comparison begins. The number-line association cues four and the yacht hull separately. Eight and four swell in order on the arithmetic line. Runtime 4:50.167 and the prior audio packets are preserved. A separate defect seen around 4:11: the speedboat coordinate box loses its right edge during its exit. Repair the fade of the whole box and inspect adjacent frames in the next batch. The 3D snapshot and cutter introduction also remain open.
+
+[Speed-axis-to-radial-map.mp4](https://drive.google.com/file/d/1e06FYj_nmWM22H7TGkD5lwf0Iuvds18t/view?usp=drivesdk) · [Four-to-yacht.mp4](https://drive.google.com/file/d/1VAaIs_mSFwJuGD5nTnbeMsXbkjxz28AH/view?usp=drivesdk) · [Eight-is-twice-four.mp4](https://drive.google.com/file/d/1WrZ-gNC2miBy9WLutzZXXjQ6D_bvUImL/view?usp=drivesdk) · [Section-Zero-axis-and-number-cues.mp4](https://drive.google.com/file/d/1a5aTwf6FMvmHtxa9CmozS8OgxXEanJAl/view?usp=drivesdk) · [Axis-and-number-cues-editable.zip](https://drive.google.com/file/d/1lLMDhWsgQ3VHVaqisVL4_7w5TC7tnYRI/view?usp=drivesdk)
+
+## Prior review • window and canoe
 
 Runtime 4:50.167 (8,705 frames). First revision: replaced the pale window wash with a graded source image. Preserve daylight texture and the original brown wall below the sill. Second revision: trimmed 30 frames from the settled hold following the canoe label swap. Measured quiet interval at 1:12.06 changed from 2.10 to 1.10 seconds. Earlier original timecodes remain useful as source references. Next suggested cues: four to yacht, then eight and four during their comparison. Other open work includes remaining pauses, spatial capture, cutter bridge and continuous screen entry.
 
@@ -19,7 +25,7 @@ Prior review cut: 4:51.167 (8,735 frames). The original timecodes below remain i
 |---|---|---|
 | Opening workshop | Word and number launches, the curved turn arrow, page turns, English landing, LLM screen reveal and later reasoning bulb have prior revisions. | Keep their distinct word cues. Where a prop already arrives, its landing is the emphasis. On a repeated “numbers,” test a small swell of the entire prop, including all digits. Check adjacent frames for orphaned fragments. Hold LLM until the fork needs the screen. |
 | Tray entry | The smaller tray and camera push-in are established. | Preserve the book and computer positions on the table and the final framing. Track their positions relative to the table edge during the push. |
-| One number identifies a word | Number line and ceramic boats in place. | When four identifies yacht, cue the numeral first and the yacht second. For “eight is twice four,” emphasize the two numerals in spoken order. During the label exchange, let the moving plaque carry the emphasis. Keep tick marks fixed. |
+| One number identifies a word | Number line and ceramic boats in place. | Completed both the four/yacht cue and the spoken eight/four cue. During the label exchange, let the moving plaque carry the emphasis. Keep tick marks fixed. |
 | Size line and the galleon | Prior slider revision and “both moves” wording. | Use the slider arrow’s existing grow-right/shrink-left motion. When the galleon brings the past to mind, a brief emphasis on its era marker gives the viewer somewhere to look before the next question. |
 | One number becomes two | Galleon’s bracket expands. | Let the new history value catch the eye once as it appears. The first value and the size pin stay fixed. Give the audience time to see the galleon move along history before describing the result. |
 | Two numbers give a direction | Ceramic boats, yacht pulse and named map locations in place. | Retain the yacht pulse. Test a small runabout cue on its first comparison. Trace canoe and kayak in spoken order from the same origin. Keep both endpoints visible long enough to compare. |
@@ -60,7 +66,7 @@ Begin the rightward sweep on the invitation. Let the screen crossing and the fin
 
 1. The first two holds have been tightened. Use the reviewed pace for the earlier candidates.
 2. Window source correction and phone-size inspection complete.
-3. Add object emphasis in pairs, beginning with four/yacht and eight/four. Retime after each audio trim.
+3. Four/yacht and eight/four complete. Remaining emphasis candidates include the era marker and runabout. Retime after each audio trim.
 4. Complete the spatial snapshot and the cutter introduction.
 5. Record the missing-purpose and fourth-number bridge, then choreograph the continuous CRT entry to the approved read.
 6. Review the cumulative encode at phone size, with audio and on mute. Mark each row complete only after its acceptance check passes.
