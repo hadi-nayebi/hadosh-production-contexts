@@ -1,0 +1,57 @@
+{
+  "status": "review",
+  "parent_master_sha256": "109512f2941e0697d1bb74bf1b566a51845c102fd75c2c78e58be0a79eec43eb",
+  "prefix_frames": 6350,
+  "fps": 30,
+  "beats": [
+    {
+      "id": 34,
+      "interval": [
+        6350,
+        6519
+      ],
+      "speech": "Slide the speedboat across the tray. Its size or its history changes.",
+      "take": "test.wav",
+      "source_seconds": [
+        0,
+        4.12
+      ],
+      "motion": "Two brief tabletop excursions and return of the original speedboat. Houseboat pin stays still."
+    },
+    {
+      "id": 35,
+      "interval": [
+        6519,
+        6686
+      ],
+      "speech": "You guessed it. We need a third number. And its direction? Straight up from the tray.",
+      "take": "up.wav",
+      "motion": "Camera lowers, then third direction grows at straight up."
+    }
+  ],
+  "continuation": [
+    "Keep the two shortened question holds in the inherited prefix. Do not append the earlier faster/slower explanation after the reveal in this review.",
+    "Later: use cutter as the proposed single-word vessel. Choose a specific illustrative match to houseboat in size, speed and historical association. Show fixed footprints briefly before naming perpendicularity."
+  ],
+  "verification": {
+    "frames": 6686,
+    "encoded_audio_correlation": [
+      0.999972,
+      0.999978
+    ],
+    "delivery": [
+      {
+        "filename": "Section-Zero-Straight-Up.mp4",
+        "md5": "061d80624f492a4f78fcace95889ac77"
+      },
+      {
+        "filename": "Tray-to-Third-Dimension.mp4",
+        "md5": "6c2693a1d18d7db731c02e4decb6d90e"
+      },
+      {
+        "filename": "Straight-Up-editable.zip",
+        "md5": "db5a7682dd46dbe510133b1d1a2b94a0"
+      }
+    ]
+  }
+}
