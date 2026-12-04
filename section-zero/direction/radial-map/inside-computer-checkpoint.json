@@ -1,0 +1,83 @@
+{
+  "total_frames": 9137,
+  "runtime": 304.56666666666666,
+  "max_frame_clock_error": 3.3e-7,
+  "new_scene_mix_correlation": 0.9997553524200259,
+  "voice_correlations": {
+    "snapshot": 0.99765,
+    "search": 0.99968,
+    "pair": 0.99956,
+    "cutter": 0.99968,
+    "home": 0.99973,
+    "moves": 0.99938,
+    "fourth": 0.99949,
+    "perpendicular": 0.99981,
+    "entry": 0.99943
+  },
+  "shutter_deviation_ms": -2.04,
+  "shutter_lead_before_picture": 0.13,
+  "flash_luminance_change": 122.1,
+  "final_bright_points": 1,
+  "final_point_center": [
+    640,
+    360
+  ],
+  "last_part_timeline": {
+    "snapshot": 261.51,
+    "search": 264.3,
+    "pair": 268.483,
+    "cutter": 270.713,
+    "home": 277.58,
+    "moves": 281.793,
+    "fourth": 288.26,
+    "perpendicular": 292.063,
+    "entry": 297.55
+  },
+  "camera_starts": 297.65999999999997,
+  "dot_hold": 0.9,
+  "film_md5": "100585152b2207ce3c81ea6b59504b45",
+  "rebuild_md5": "100585152b2207ce3c81ea6b59504b45",
+  "next_frame": 9137,
+  "delivery": [
+    {
+      "title": "Section-Zero-through-screen-entry.mp4",
+      "id": "1fnSDoRizJJyS5iy9cxzJZQcc9dQBcrG3",
+      "md5": "100585152b2207ce3c81ea6b59504b45"
+    },
+    {
+      "title": "Radial-snapshot-through-computer.mp4",
+      "id": "1yuzJbpxknWcHUJHqdk3l0I7VPhuWrmOj",
+      "md5": "2fa75a96463d77da049548ba0ca4ad2d"
+    },
+    {
+      "title": "Speed-and-independence.mp4",
+      "id": "1XYNmSdHcn2t_CgfQjN6WQxo76qZRXmNe",
+      "md5": "033163052ef91ec4feb673782c3749a4"
+    },
+    {
+      "title": "Section-Zero-screen-entry-editable.zip",
+      "id": "1lUrL7cHElLCxdhxoPLnhAGPHacrAuvn5",
+      "md5": "9cbf812199263ec38f4ee0fdb33fb67b"
+    },
+    {
+      "title": "First-and-second-unit-cue-review.mp4",
+      "id": "1FLnoT7g9hBcJ5dh2mWHaXgdxCgIDmQIB",
+      "md5": "b65fdedb744ff332d0307515a84916fd"
+    },
+    {
+      "title": "Section Zero — Start inside the computer.md",
+      "id": "1w0XBASzIfwwU7E90PVzvHoI1DkFPT_Lw",
+      "md5": "54d317471a53bc3fb517ecb977fa4255"
+    },
+    {
+      "title": "Section-Zero-final-workshop-beats.pdf",
+      "id": "1vl9qns3iqstyrNhiq2lPB9SeELR4s8er",
+      "md5": "cd9944fb332fc13d3de3aad749cd7376"
+    },
+    {
+      "title": "finishing-status.md",
+      "id": "1otNAWWTQeZsoruLgSgEklgh6Wm7QM5u1",
+      "md5": "a414aeb31215d01b6dc98dd8dbbec2a5"
+    }
+  ]
+}
