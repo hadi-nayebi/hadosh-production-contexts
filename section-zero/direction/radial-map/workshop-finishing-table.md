@@ -1,6 +1,6 @@
 # Section Zero • finishing decisions through the computer entry
 
-Current review cut is 5:04.567, 9,137 frames. The workshop finishes inside the computer. The next teaching beat begins from one centered point.
+Hadi approved the 5:04.567 workshop cut of 9,137 frames on December 4. The workshop finishes inside the computer. The next teaching beat begins from one centered point. [Start the next session inside the computer](Direction-inside-the-computer.md).
 
 [Watch the new camera approach](https://drive.google.com/file/d/1J8M76j6GZLnFp3IrXqIr1z2SgNE80oXE/view?usp=drivesdk) · [Full film](https://drive.google.com/file/d/1WyYDMxRIhOb_9WX8GjoP64hZvgUsBE6T/view?usp=drivesdk) · [Editable source](https://drive.google.com/file/d/1SsW0QcO7J6Ny91BEqNsDRLxdvI125APK/view?usp=drivesdk)
 
