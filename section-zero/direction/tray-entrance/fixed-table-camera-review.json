@@ -1,0 +1,35 @@
+{
+  "job": 397,
+  "frames": 7859,
+  "fps": 30,
+  "end_beat": 39,
+  "rule": "After landing, fix all four tray corners to the table and the CRT base at its table coordinate. Use one camera transform for desk, tray and computer. Check a keyboard detail against the wood through the motion. No per-prop push or shrink interpolation.",
+  "decision": "Reduce landed tray width 10 percent relative to previous wide review to reach the existing overhead framing with the keyboard outside the camera gate.",
+  "verification": "All 31 frames with a complete keyboard key-pattern witness place it at the same decoded rectified pixel. Audio packets match the parent throughout. Packaged recovery reproduces master byte-for-byte.",
+  "files": [
+    {
+      "name": "Fixed-table-camera-preview.mp4",
+      "id": "1ydl2D2yVP0jD6I3_IONDJJOxWOdwryPf",
+      "url": "https://drive.google.com/file/d/1ydl2D2yVP0jD6I3_IONDJJOxWOdwryPf/view?usp=drivesdk",
+      "md5": "11afc686e57b47d22c6730ca6f76465b"
+    },
+    {
+      "name": "Fixed-table-camera-frames.jpg",
+      "id": "1OuCKEglQRGcOa7Q6xGi6zJXOaCiynz7-",
+      "url": "https://drive.google.com/file/d/1OuCKEglQRGcOa7Q6xGi6zJXOaCiynz7-/view?usp=drivesdk",
+      "md5": "7e1795effa6901643c410ef6a05146d4"
+    },
+    {
+      "name": "Section-Zero-through-39-fixed-table.mp4",
+      "id": "1OH2hew5ry16XU-ISST-QwOJvygDe_s6Q",
+      "url": "https://drive.google.com/file/d/1OH2hew5ry16XU-ISST-QwOJvygDe_s6Q/view?usp=drivesdk",
+      "md5": "6d17b0fede1f493e5b1376d1b4fabf88"
+    },
+    {
+      "name": "Fixed-table-source.zip",
+      "id": "1ywNfqEIOYXZdf2jX5yrp1JWQjXBIpgXh",
+      "url": "https://drive.google.com/file/d/1ywNfqEIOYXZdf2jX5yrp1JWQjXBIpgXh/view?usp=drivesdk",
+      "md5": "657d01d6e87c9d633bee1a7ac5c0f179"
+    }
+  ]
+}
