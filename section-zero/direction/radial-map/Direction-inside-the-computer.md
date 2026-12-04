@@ -1,0 +1,47 @@
+# Section Zero | Starting inside the computer
+
+## The approved cut
+
+Hadi approved the workshop through 5:04.567 on December 4. Use this cut as the picture and sound baseline. Frame 9136 is the last displayed frame at 30 fps. It contains one point at (640, 360) in the dark volume. Frame 9137 is the first new frame. The next session starts with editorial work on Direction, part four, before voice or animation.
+
+[Approved film](https://drive.google.com/open?id=1WyYDMxRIhOb_9WX8GjoP64hZvgUsBE6T) · [Last 11 seconds with sound](https://drive.google.com/open?id=1J8M76j6GZLnFp3IrXqIr1z2SgNE80oXE) · [Editable package, photographs and final frame](https://drive.google.com/open?id=1SsW0QcO7J6Ny91BEqNsDRLxdvI125APK) · [Production checkpoint](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/27f2b5a9d97305008ea6ab5b8184ca5688b45ec9) · [Departments job 397](https://github.com/hadi-nayebi/hadosh_academy_departments/pull/397)
+
+## Finishing-list disposition
+
+The original 4:54.567 edit list describes the cut before the finishing passes. The delivered table in the current editable package records the resulting decisions. All workshop passages have a disposition. The work carried forward is the chapter after the dot.
+
+- **Opening and tray.** Words and numbers have distinct landings. Page turns lead into English. The screen glare reveals LLM through to the fork, and the bulb belongs to the reasoning passage. The turn arrow and grouped numeral cue read with the narration. The small tray fits beside the computer, and the camera supplies the enlargement.
+- **One and two coordinates.** The slider changes size with its motion, the narration says “both moves,” and numerals, yacht, era and runabout receive their spoken cues. The galleon adds a signed history value. Canoe and kayak retain distinct endpoints. The first radial photograph has an entrance, shutter, flash, pause and return to the comparison.
+- **Into three dimensions.** Houseboat and speedboat first share the flat view. One camera move reveals speed above and below the reference plane. The fixed footprint precedes the right angles. The grid fades into depth, the source window carries the grade, and the vessel nameplates and temporary axis marks have distinct treatments.
+- **From the second photograph to the dot.** The audience sees the spatial radial pattern, captures it, then searches for the neighboring arrows. The cutter patrols the coast. The houseboat serves as a home. Three movements test the three available coordinates. A fourth slot opens and the invitation carries the camera continuously through the original tray-facing CRT.
+- **Pacing and continuity.** Nine stationary trims shortened the prefix by 145 frames. Keep the earned search, shutter recovery and demonstration holds. The grounded-CRT revision retained the previous cut’s audio exactly. The verification files record frame continuity, word alignment, the shutter, stationary bases, camera roll and the final centered point.
+
+## The next audience discovery
+
+Place the distinction about purpose on the computer side. The workshop already asks where “designed to be a home” appears and why the three existing moves cannot express it. Inside, give the audience a new question. Speed has a unit. What would a speedometer for “being a home” measure? It is easy to recognize that purpose even though there is no natural unit for it. A learned pattern across numerical coordinates can carry that distinction. This is the editorial premise for the first read. Choose its final wording with Hadi.
+
+## Build the explanation in this order
+
+1. Start with the exact dot. Let the remembered vessel map grow from it. Keep the first new line short enough to let the viewer recognize the return. The houseboat and cutter supply the reason to look again.
+2. In the unlabeled void, draw the vessel arrows from a common origin. Give their average its own color. From the side, most of each arrow runs along the same direction. Their tips separate slightly. Give that shared direction a name once the audience has seen what it captures: **boatness**.
+3. Travel around the cluster until the camera looks from the average arrow’s tip back along its shaft. The common length disappears in that view. Slight sideways differences now spread around the center. Recall the real 2D photograph at that moment. Then restore depth and recall the real 3D photograph, showing what the additional speed coordinate contributed. Use Radial-map-snapshot.png and Radial-3D-snapshot.png from the editable package. Register the projected average with the center of the recalled pattern; show a deliberate rescaling if the tiny deviations need magnification. A camera sees a flat image; the spatial fan requires a change of view, a depth reveal or an inset. Make its status as a selected view legible. The old maps used hand-chosen features. Their exact angles need not be reproduced by an embedding.
+4. Turn back far enough to recover the shared boat arrow. Introduce a second direction for **house**. Keep a copy at the common origin and slide a matching copy, parallel to itself, to the tip of boat. Draw the resultant from the origin. Let it land near **houseboat** while **cutter** remains nearby on the earlier three-feature map. The displacement gives the designed-as-a-home distinction a visible consequence. Moving a copy tip-to-tail is vector addition. Looking at the cluster from a chosen angle is projection. Give each action its own beat.
+5. If it earns its screen time, look along the house direction in turn. A small family of house-related words can fan around its tip. This gives the audience a chance to predict the picture. Small angular deviations and the houseboat landing are choices in the teaching model. A measured angle or nearest-word claim requires a named embedding, vocabulary and measurement.
+6. Carry one visual symbol into language: a small sphere containing an arrow, initially under each familiar word. Reveal token boundaries on one example and attach one sphere per token. Keep the same token’s starting arrow consistent and make the angles distinguishable. Show directions combining through a compound, phrase and sentence, then condense the idea into a paragraph or book summary arrow. The arrow for a whole text is a chosen summary representation. Context and word order matter. The animation can make the calculator metaphor concrete by showing a component’s contribution change with its neighbors.
+7. Land **text calculator** once the viewer has seen what gets calculated. A combination gives a new direction in an existing space. Adding an independent coordinate enlarges the space. The workshop’s fourth-number question concerns purpose. The mean boat direction organizes the known family, and the house direction helps locate houseboat within it. Keep those three ideas distinct. If a scale example helps, the 175-billion-parameter GPT-3 had a model width of 12,288. This number names the width of that model’s representations. [Brown et al., Table 2.1](https://arxiv.org/pdf/2005.14165#page=8)
+
+## Where Direction hands off
+
+Direction is the first of three main segments. Part four inside the computer finishes it. Attention follows with the two earlier lines: “After paddling for an hour, I pulled my canoe onto the bank.” Then: “With a check to deposit, I walked to the bank.” Keep the starting token in view while the preceding words alter its contextual representation. Prediction reuses the scene: “After paddling for an hour, I pulled my canoe onto the muddy…” Invite a continuation such as “bank” or “shore” before revealing how a model assigns different probabilities. Save those demonstrations for their own segments. [Earlier narration and silent visual notes](https://docs.google.com/document/d/1mn3B70SVAGU2JwxlP1l7u9O0y_8JIdqigLXqMoPIIuo/edit) · [Earlier boatness storyboard](https://drive.google.com/open?id=1Hdoid753VieQmwaNsMJ4McLiXV_Hpb16)
+
+## Lessons for production
+
+Let the viewer see a relationship before naming it. Compare the ending of the approved audio with any new read and remove repeated discoveries. In the planning table keep spoken prose, silent camera action and the audience’s inference in separate columns.
+
+Time a cue by the spoken accent, its visible peak, its hold and its release. A landing, movement or shutter can carry emphasis by itself. Give an aside space on both sides. Start revisions from clean layers, remove the previous cue in its entirety, and inspect frames before and after the edit for duplicate flashes. Test at playback speed with narration and at phone size.
+
+Keep each hull, nameplate, endpoint, leader, shadow and camera independently editable. Use the original solid asset when the viewpoint changes. Test intermediate angles, contact with the table and the background edges throughout the move. Color, line thickness and depth cues should make the mathematical change visible. Carry the established visual grammar into the void.
+
+## First action in the next session
+
+Watch the linked approach with sound. Read the actual closing lines in HANDOFF.md inside the current editable package. Bring Hadi a listenable draft for the first one or two new beats, their silent visual cues and the discovery each earns. Start with the dot, the purpose question and the return of the boats. Settle that passage together before recording or animating. Preserve the approved workshop master in Drive and keep production decisions on the existing GitHub branch.
