@@ -9,7 +9,7 @@ Follow the arrows out from the center. A canoe and a kayak sit close together, b
 (The tile, labels and film stock dissolve. The origin and arrow tips stay registered. Identify the canoe and kayak briefly. Let the bare pattern stand.)
 ### 47 | The second exposure | 8 seconds
 We took a second photograph when we added speed. From the side, you could see the arrows rise above the grid or dip below it.
-(Dissolve to the separately framed speed photograph. Hold the full exposure so the eye can find the common origin and follow one arrow above and another below it.)
+(Keep the arrow tails pinned to the center as the plane tilts and the tips acquire their speed offsets. Let the new pose settle, then fade in the second photograph with its photographed junction pinned to the same pixel. Hold the full exposure so the eye can find the common origin and follow one arrow above and another below it.)
 ### 48 | Two almost matching directions | 7.5 seconds
 Find the houseboat and the cutter. Even with speed included, their arrows point almost exactly the same way.
 (Dissolve the second exposure in place. Briefly identify both tips, then hold the bare 3D arrangement. This is the saved local view for the return.)

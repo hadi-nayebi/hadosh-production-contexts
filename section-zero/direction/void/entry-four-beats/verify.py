@@ -4,7 +4,7 @@ from hashlib import sha256
 import numpy as np
 D=Path(__file__).resolve().parent
 master=Path(sys.argv[1]).resolve()
-full=D/'Section-Zero-through-Beat-48-continuous-entry.mp4'
+full=D/'Section-Zero-through-Beat-48-shared-origin.mp4'
 def packet_rows(p,stream):
  raw=sp.check_output(['ffprobe','-v','error','-select_streams',stream,'-show_packets','-show_data_hash','sha256','-show_entries','packet=pts,dts,data_hash','-of','json',str(p)])
  return [(q['pts'],q['dts'],q['data_hash']) for q in json.loads(raw)['packets']]
@@ -16,7 +16,7 @@ for typ,n in [('v',9069),('a',14172)]:
  assert old[:n]==new[:n] and len(new)>n
  if typ=='v':
   assert len(new)==10052 and all(q[0]==i*512 for i,q in enumerate(new))
-review=D/'Computer-entry-continuous.mp4'
+review=D/'Computer-entry-shared-origin.mp4'
 def stream_sizes(path):
  info=sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,duration,nb_frames','-of','json',str(path)])
  return json.loads(info)['streams']

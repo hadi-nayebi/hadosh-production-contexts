@@ -48,7 +48,7 @@ def film(name):
 cell2=film('Radial-map-snapshot.png');cell3=film('Radial-3D-snapshot.png')
 # Source pivot coordinates measured in each actual exposure.
 p2=np.array([339.,192.])*1132/640;p3=np.array([498.,239.])
-s2=.84;s3=.70
+s2=.84;s3=.64
 def layer(im,cell,pivot,origin,matrix,opacity):
  if opacity<.0001:return im
  M=np.column_stack((matrix,origin-matrix@(pivot+[28,55])))
@@ -65,7 +65,7 @@ def layer(im,cell,pivot,origin,matrix,opacity):
  return im
 names=['canoe','kayak','galleon','yacht','runabout','coracle','longship','carrack','trireme','speedboat','houseboat','hovercraft','cutter']
 ends2=np.array([(256,137),(206,138),(465,113),(483,219),(215,216),(185,110),(337,104),(430,86),(366,103),(377,236),(381,239),(472,249),(386,239)],float)
-ends3=np.array([(225,173),(211,138),(425,162),(344,111),(150,49),(216,193),(326,97),(407,138),(397,86),(239,32),(242,222),(280,49),(248,219)],float)
+ends3=np.array([(232,160),(215,139),(407,138),(320,101),(149,48),(226,174),(345,106),(425,162),(385,89),(239,32),(242,222),(280,49),(248,219)],float)
 flat=(ends2-[339,192])*1132/640*s2
 side=(ends3-[249,119.5])*2*s3
 world=json.loads((D/'world.json').read_text());coords=np.array([world['points'][n] for n in names]);depth=(coords[:,:2]-world['origin'][:2])@np.array(world['view'][:2])
@@ -84,19 +84,37 @@ flat[0]=(np.array([238,141])-[339,192])*1132/640*s2
 flat[3]=(np.array([481,217])-[339,192])*1132/640*s2
 flat[10]=(np.array([393,237])-[339,192])*1132/640*s2
 flat[11]=(np.array([470,251])-[339,192])*1132/640*s2
-O3=np.array([550.,282.])
-def plot(origin,offsets,volumetric):
+O3=C
+def turning_offsets(progress):
+ # Recover a height for each ray under the oblique end view. The saved
+ # artwork supplies both screen projections, including its small perspective offsets.
+ x, y = flat.T
+ yaw = math.atan2(world['right'][1], world['right'][0])
+ tilt = math.radians(85)
+ def camera_plane(k):
+  return np.column_stack((x*np.cos(k*yaw)-y*np.sin(k*yaw),
+       (x*np.sin(k*yaw)+y*np.cos(k*yaw))*np.cos(k*tilt)))
+ residual=side-camera_plane(1)
+ return camera_plane(progress)+residual*np.sin(progress*tilt)/np.sin(tilt)
+
+def plot(progress):
  im=void.copy()
+ offsets=turning_offsets(progress)
  for idx,n in enumerate(names):
-  if n=='cutter' and not volumetric:continue
-  color=(165,142,84) if volumetric else (147,174,164)
-  if volumetric and n=='speedboat':color=(65,145,212)
-  if volumetric and n in ('cutter','houseboat'):color=(119,183,129)
-  arrow(im,origin,origin+offsets[idx],color,5 if volumetric else 3.6)
- circle(im,origin,3.6,(171,189,177))
+  if n=='cutter' and progress==0:continue
+  tip=offsets[idx]
+  if n=='cutter':
+   # First seen in the speed photograph. Reveal it beside its close neighbor.
+   tip=blend(offsets[names.index('houseboat')],tip,progress)
+  final_color=(165,142,84)
+  if n=='speedboat':final_color=(65,145,212)
+  if n in ('cutter','houseboat'):final_color=(119,183,129)
+  color=blend(np.array((147,174,164)),np.array(final_color),progress)
+  arrow(im,C,C+tip,color,3.6+1.4*progress)
+ circle(im,C,3.6,(171,189,177))
  return im
-im2=plot(C,flat,False)
-im3=plot(O3,side,True)
+im2=plot(0)
+im3=plot(1)
 def labels(im,origin,offsets,pair,level):
  if level<=0:return im
  overlay=im.copy()
@@ -118,11 +136,11 @@ def frame(i):
   return labels(im,C,flat,[('canoe',(8,-32)),('kayak',(-51,28))],ease(u,2.1,3.4)*(1-ease(u,5.7,6.6)))
  if t<23:
   u=t-15
-  photo=void.copy()
-  layer(photo,cell3,p3,O3,np.eye(2)*s3,1)
-  # Exposures remain separate photographs. No interpolation of arrow angles.
-  k=ease(u,.42,1.95)
-  return cv.addWeighted(im2,1-k,photo,k,0)
+  progress=ease(u,.25,3.45)
+  im=plot(progress) if 0<progress<1 else (im2 if progress==0 else im3).copy()
+  # The photographed plot can appear only once the live pose is stationary.
+  layer(im,cell3,p3,C,np.eye(2)*s3,ease(u,3.75,5.25))
+  return im
  u=t-23
  im=im3.copy()
  layer(im,cell3,p3,O3,np.eye(2)*s3,1-ease(u,0,3.65))
