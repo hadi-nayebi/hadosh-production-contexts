@@ -6,7 +6,7 @@ def rot_y(a):
     a=math.radians(a)
     return np.array([[math.cos(a),0,-math.sin(a)],[0,1,0],[math.sin(a),0,math.cos(a)]])
 def scene(t,api):
-    C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,colors,boat_origin,mean_ink=api
+    C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,colors,boat_origin,mean_ink,measurement_axes=api
     # Example uses assigned for these workshop instances: living, patrol,
     # recreation, and transport. Each boat keeps its original index.
     groups=['sport','sport','transport','sport','sport','transport','patrol','transport','patrol','sport','home','transport','patrol']
@@ -67,13 +67,7 @@ def scene(t,api):
     for n,g,tip in zip(names,groups,bpoints):
         arrow(im,tail,tip,blend(np.array(colors[n]),np.array(group_colors[g]),group),4.4)
     circle(im,tail,3.6,(171,189,177))
-    measure=ease(u,0,.8)*(1-ease(u,8.7,9.65))
-    if measure:
-        ref=im.copy()
-        for name,shift in [('size',[270,28]),('history',[-217,42]),('speed',[0,-194])]:
-            dest=C+shift;line(im,C,dest,(74,85,81),1)
-            text_at(name,dest+[0,-13],(148,161,154),1)
-        im[:]=blend(ref,im,measure).astype('uint8')
+    im=measurement_axes(im,t)
     for n,off in [('houseboat',(-80,40)),('cutter',(80,39))]:
         visible=1-ease(u,8.65,9.65)
         if n=='houseboat':
