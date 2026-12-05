@@ -6,7 +6,7 @@ def rot_y(a):
     a=math.radians(a)
     return np.array([[math.cos(a),0,-math.sin(a)],[0,1,0],[math.sin(a),0,math.cos(a)]])
 def scene(t,api):
-    C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,colors=api
+    C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,colors,boat_origin,mean_ink=api
     # Example uses assigned for these workshop instances: living, patrol,
     # recreation, and transport. Each boat keeps its original index.
     groups=['sport','sport','transport','sport','sport','transport','patrol','transport','patrol','sport','home','transport','patrol']
@@ -85,7 +85,7 @@ def scene(t,api):
         offset={'home':[35,-36],'patrol':[-50,-39],'sport':[-64,30],'transport':[40,46]}[groupname]
         text_at(caption,center+offset,group_colors[groupname],ease(u,13.36,13.85)*(1-ease(u,15.0,15.56)))
     if wide:
-        arrow(im,tail,bmean,(221,142,220),5.8)
+        arrow(im,tail,bmean,mean_ink,5.8)
         text_at('boatness',(tail+bmean)*.5+[0,-28],(221,160,224),ease(u,22.28,22.95)*(1-ease(u,43.6,44.5)))
     end=bpoints[names.index('houseboat')]
     diff=ease(u,22.4,24.05)
@@ -96,6 +96,7 @@ def scene(t,api):
         actual=end-bmean
         expanded=project(house,280)-tail
         arrow(im,start,start+blend(actual,expanded,transfer),(116,210,249),6.3)
+    boat_origin(im,bmean)
     if visit:
         im[:]=blend(im,void,ease(visit,.30,.85)).astype('uint8')
     reveal=ease(u,34.6,38.6)
