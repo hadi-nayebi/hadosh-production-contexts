@@ -52,7 +52,7 @@ beats=[
     (
         'Inside the computer, we can choose different directions for our map. Let’s arrange these same boats by what they were built to do.',
         [80, 84],
-        'Fade the old measurement labels, regroup by purpose with the camera locked, then inspect the completed grouping with a local turn.',
+        'Fade the old measurement labels, regroup by purpose with the camera locked, then hold all thirteen boat names beside their four purpose categories. Dissolve the names and categories before the local turn.',
     ),
     (
         'Start at the tip of boatness and look toward the houseboat. What does that little step tell us?',
@@ -72,7 +72,7 @@ beats=[
     (
         'Look along the house direction. Just as we found different boats at the tip of boatness, we find different homes here.',
         [115, 120.7],
-        'Only now approach house and turn to look down its mean into the local spread.',
+        'Carry the distant-origin halo to the house focus as the camera turns down its mean. It expands into the new local-origin halo at arrival.',
     ),
 ]
 if __name__=='__main__':
