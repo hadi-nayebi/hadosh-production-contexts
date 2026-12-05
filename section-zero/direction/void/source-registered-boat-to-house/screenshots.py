@@ -45,7 +45,7 @@ def measured_radius(at):
  rings=np.rint(np.hypot(xx,yy)).astype(int)
  delta=pic[240:481,520:761,1].astype(float)-background[240:481,520:761,1]
  levels=[np.median(delta[rings==r]) for r in range(7,100)]
- return 7+int(np.argmin(abs(np.array(levels)-74.5)))
+ return 7+int(np.argmin(abs(np.array(levels)-41.5)))
 near,far=measured_radius(36.2),measured_radius(41.5)
 assert 4.4<near/far<5.7,(near,far)
 print('Decoded halo half-intensity radii:',near,far)
