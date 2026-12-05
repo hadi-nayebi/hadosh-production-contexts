@@ -23,6 +23,16 @@ def stream_sizes(path):
 for path,frames in [(review,4431),(full,13358),(D/'Purpose-passage.mp4',4289)]:
  video,audio=stream_sizes(path)
  assert int(video['nb_frames'])==frames and abs(float(audio['duration'])-frames/30)<.04
-a=samples(review,7,140.6);b=samples(full,9137/30,140.6)
-corr=np.corrcoef(a,b)[0,1];assert corr>.98,corr
-print('Verified 9069 locked video packets, 14278 audio packets, presentation timestamps, and review audio correlation',corr)
+# Compare the HQ review to its PCM source, and verify every cumulative AAC
+# access unit against a fresh independent encoding at that copy's bitrate.
+a=samples(review,7,140.6);b=samples(D/'mix.wav',0,140.6)
+corr=np.corrcoef(a,b)[0,1];assert corr>.99,corr
+ref=sp.check_output(['ffmpeg','-v','error','-i',str(D/'mix.wav'),'-af','atrim=start_sample=448','-c:a','aac','-b:a','40k','-f','adts','-'])
+hashes=[];start=0
+while start<len(ref):
+ header=ref[start:start+7];size=((header[3]&3)<<11)+(header[4]<<3)+(header[5]>>5)
+ assert size>=7
+ hashes.append('SHA256:'+sha256(ref[start+7:start+size]).hexdigest());start+=size
+suffix=[row[2] for row in packet_rows(full,'a')[14278:]]
+assert suffix==hashes[1:],(len(suffix),len(hashes))
+print('Verified original 9069 video and 14278 audio packets, frame timing, all new cumulative audio packets and HQ review PCM correlation',corr)
