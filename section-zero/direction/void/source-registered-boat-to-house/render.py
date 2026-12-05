@@ -33,6 +33,10 @@ def arrow(im,a,b,col,w):
  face([a+n*w*.27,neck+n*w*.45,neck-n*w*.45,a-n*w*.27],col*.82)
  face([a,neck,neck-n*w*.45,a-n*w*.27],col*1.11)
  face([b,neck+n*w,neck-n*w],col*1.05);face([b,neck,neck+n*w],col*.76)
+MEAN_INK=(248,218,255)
+def boat_origin(im,at,radius=5.5):
+ if radius>0:circle(im,at,radius,MEAN_INK)
+
 def rotate(deg):
  a=math.radians(deg);return np.array([[math.cos(a),-math.sin(a)],[math.sin(a),math.cos(a)]])
 # Separate physical film cells. Sprockets are transparency cut through the stock.
@@ -120,7 +124,7 @@ def frame(i):
  
  if t>=68.8:
   from identities import sticker
-  return purpose_scene(t,(C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color))
+  return purpose_scene(t,(C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK))
  if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)
@@ -152,6 +156,7 @@ def frame(i):
  if u>=32.3:
   p=ease(u,32.6,35.2)
   im=plot(p)
+  boat_origin(im,C)
   alpha=ease(u,35.3,36.25)
   return labels(im,C,side,[('houseboat',(-82,36)),('cutter',(81,38))],alpha)
  origin,tips,retreat=pose(u,flat[:-1],ease)
@@ -165,13 +170,14 @@ def frame(i):
  circle(im,origin,3.6-1.25*retreat,(171,189,177))
  stream(im,u)
  mean_growth=ease(u,14.55,16.65)
- mean_visibility=1-ease(u,26.5,28.1)
  mid=tips.mean(axis=0)
- if mean_growth and mean_visibility:
-  mean_layer=im.copy()
-  arrow(mean_layer,origin,blend(origin,mid,mean_growth),(248,218,255),11.0)
-  im=cv.addWeighted(mean_layer,mean_visibility,im,1-mean_visibility,0)
+ if mean_growth:
+  # Aim down the mean and register its end-on tip at the workshop pivot.
+  landing=ease(u,24.7,28.10)
+  head=blend(origin,blend(mid,C,landing),mean_growth)
+  arrow(im,origin,head,MEAN_INK,11.0)
   circle(im,origin,2.4,(192,189,190))
+  boat_origin(im,head,5.5*landing)
  word=ease(u,20.35,21.15)*(1-ease(u,23.7,24.65))
  if word:
   label_layer=Image.fromarray(im[:,:,::-1])
