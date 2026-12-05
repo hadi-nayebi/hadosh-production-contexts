@@ -63,7 +63,7 @@ def scene(t,api):
         z=ends[:,0]*.28-ends[:,1]*.35
         ends[:,0]=ends[:,0]*math.cos(rock)+z*math.sin(rock)
     bpoints=[project(boat+offset*local_zoom,85*wide) for offset in ends]
-    if 17<=u<=23:glow(im,tail,100*(1-.8*retreat),ease(u,17,17.3)*(1-ease(u,22.1,23)))
+    if u<23:glow(im,tail,124*(1-.8*retreat),1-ease(u,22.1,23))
     for n,g,tip in zip(names,groups,bpoints):
         arrow(im,tail,tip,blend(np.array(colors[n]),np.array(group_colors[g]),group),4.4)
     circle(im,tail,3.6,(171,189,177))
