@@ -85,7 +85,7 @@ def geometry(t):
  o=blend(C,np.array([548.,285.]),to3)+np.array([32.,22.])*orbit
  pts=o+blend(pflat,pside,to3)
  return o,pts,to3,orbit,m2
-def frame(i):
+def frame(i, depth_factor=3.):
  t=i/30
  if i==0:return base.copy()
  o,pts,k,orbit,m2=geometry(t)
@@ -97,7 +97,7 @@ def frame(i):
  live=ease(t,4.45,6.3)*(1-.99*cell_3)
  if live<=.0001:return im
  grid_vis=ease(t,6,7.6)*(1-ease(t,28.4,30.8))*(1-cell_3)
- axes_vis=ease(t,6,7.4)*(1-ease(t,30.9,32.3))*(1-cell_3)
+ axes_vis=ease(t,6,7.4)*(1-cell_3) if t<30.4 else 0
  axes_im=im.copy()
  def gridp(x,y,z=0):
   a=m2@np.array([x,-y]);sidep=np.array([.65*x+.76*y,.065*x-.057*y-z])
@@ -109,33 +109,58 @@ def frame(i):
   im=cv.addWeighted(g,grid_vis,im,1-grid_vis,0)
  if axes_vis:
   axes_im=im.copy()
+  near_offset=np.array([-12.,6.])*orbit
   for label,vec in [('X',gridp(370,0)),('Y',gridp(0,235)),('Z',gridp(0,0,170))]:
    if label=='Z' and k<.55:continue
-   line(axes_im,o,vec,(79,94,87),1);cv.putText(axes_im,label,tuple((vec+[5,-5]).astype(int)),cv.FONT_HERSHEY_SIMPLEX,.55,(126,139,133),1,cv.LINE_AA)
+   vec=vec+near_offset
+   line(axes_im,o+near_offset,vec,(79,94,87),1);cv.putText(axes_im,label,tuple((vec+[5,-5]).astype(int)),cv.FONT_HERSHEY_SIMPLEX,.55,(126,139,133),1,cv.LINE_AA)
   im=cv.addWeighted(axes_im,axes_vis,im,1-axes_vis,0)
  # Once depth is introduced, all projections come from one fixed set of 3D vectors.
  # Normalized residual coordinates lie on the tip plane. A receding tail adds
  # a common orthogonal component. Looking down the true mean uses its unit vector.
  avg=None
  if t>=30.4:
-  back=1540*ease(t,32.35,36.45)
-  angle=math.radians(4*ease(t,32.8,36.5)+66*ease(t,37,41.35))
-  return_view=ease(t,52.6,57.4)
+  travel=ease(t,32.35,36.85)
+  back=1540*depth_factor*travel
+  # Fixed tip plane, moving origin. Swing off-axis before widening the shot.
+  # Perspective diminishes the XYZ reference attached to the tail.
+  yaw=math.radians(10*ease(t,32.55,36.75)+58*ease(t,37,41.7))
+  pitch=math.radians(6*ease(t,32.6,36.75)+9*ease(t,37,41.7))
+  home_view=ease(t,52.6,57.65)
   points=np.column_stack((flat[:,0],-flat[:,1],np.zeros(len(names))))
   tail=np.array([0.,0.,-back]);mean=points.mean(0)
-  # Camera goes from face-on to the side, then aligns with the actual mean.
-  look=np.array([-math.sin(angle),0.,math.cos(angle)])
-  if return_view:look=blend(look,(mean-tail)/np.linalg.norm(mean-tail),return_view);look/=np.linalg.norm(look)
+  look=np.array([-math.sin(yaw)*math.cos(pitch),math.sin(pitch),math.cos(yaw)*math.cos(pitch)])
+  if home_view:
+   look=blend(look,(mean-tail)/np.linalg.norm(mean-tail),home_view)
+   look/=np.linalg.norm(look)
   right=np.cross([0.,1.,0.],look);right/=np.linalg.norm(right);up=np.cross(look,right)
-  def proj(p):return np.stack((p@right,-(p@up)),axis=-1)
-  left=proj(tail);endpoints=proj(points)
-  extent=np.max(np.abs(endpoints[:,0]-left[0]))
-  scale=min(1,925/max(1,extent))
-  # Pan while orbiting, so the origin and the furthest tip remain in frame.
-  pan=-left*.48*scale*ease(t,37,39.2)
-  o=C+left*scale+pan;pts=C+endpoints*scale+pan
-  avg=pts.mean(0)
+  # The first move is seen from the tips. Only the second move pulls the eye
+  # back to show the complete span and the old map's scale within it.
+  wide=ease(t,36.8,41.9)*(1-home_view)
+  target=blend(tail*.50*wide,mean,home_view)
+  focal=1100.
+  distance=focal+wide*back*.92
+  def proj(p):
+   v=p-target
+   factor=focal/(distance-v@look)
+   xy=np.stack((v@right,-(v@up)),axis=-1)
+   return C+home_view*np.array([mean[0],-mean[1]])+xy*np.expand_dims(factor,-1)
+  o=proj(tail);pts=proj(points);avg=proj(mean)
   if back<80:avg=None
+  axes_im=im.copy()
+  for letter,delta in [('X',[370,0,0]),('Y',[0,235,0]),('Z',[0,0,235])]:
+   edge=proj(tail+delta)
+   if np.linalg.norm(edge-o)<8:continue
+   # Two-sided reference lines make the retreating origin legible even at phone size.
+   negative=proj(tail-np.array(delta)*.38*travel)
+   line(axes_im,negative,edge,blend(np.array([79,94,87]),np.array([144,162,151]),travel),1)
+   if travel>.04:
+    circle(axes_im,edge,1.45*travel,(128,146,136))
+   label_strength=(1-.14*travel)*(1-home_view)
+   if label_strength>.05:
+    cv.putText(axes_im,letter,tuple((edge+[5,-5]).astype(int)),cv.FONT_HERSHEY_SIMPLEX,.55-.12*travel,ink(np.array([126,139,133])*label_strength),1,cv.LINE_AA)
+  axis_opacity=(1-.10*travel)*(1-ease(t,52.75,56.5))
+  im=cv.addWeighted(axes_im,axis_opacity,im,1-axis_opacity,0)
  graph=im.copy();pair=ease(t,16,17.3)*(1-ease(t,23,24.2))
  for idx,n in enumerate(names):
   col=np.array([159,132,70]) if n not in ('speedboat','houseboat','cutter') else np.array([71,151,215]) if n=='speedboat' else np.array([97,176,122])
@@ -157,6 +182,8 @@ def frame(i):
 durations=[8,8,6.6,7.8,6.6,7.5,8.1,8]
 N=round(sum(durations)*30)
 if __name__=='__main__':
- enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1280x720','-r','30','-i','-','-c:v','libx264','-threads','4','-preset','veryfast','-crf','14','-bf','0','-g','60','-pix_fmt','yuv420p','-video_track_timescale','15360',str(D/'picture.mp4')],stdin=sp.PIPE)
+ enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1280x720','-r','30','-i','-','-c:v','libx264','-threads','4','-preset','veryfast','-crf','14','-bf','0','-g','60','-pix_fmt','yuv420p','-video_track_timescale','15360',str(D/'picture-render.mp4')],stdin=sp.PIPE)
  for i in range(N):enc.stdin.write(frame(i).tobytes())
  enc.stdin.close();assert enc.wait()==0
+
+ (D/'picture-render.mp4').replace(D/'picture.mp4')
