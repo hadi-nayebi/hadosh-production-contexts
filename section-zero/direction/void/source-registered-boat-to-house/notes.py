@@ -37,12 +37,12 @@ beats=[
     (
         'Look back along boatness. Those little differences at the tips give us the pattern we saw in our first photograph.',
         [55.3, 59.9],
-        'Follow the fully visible average through the return turn. Its shaft foreshortens into its bright tip at the registered radial junction. Keep that tip as the local origin through the next turn.',
+        'Follow the fully visible average through the return turn. The camera reframes the cluster as a unit, and the shaft foreshortens to the arithmetic center of its projected tips. Keep that tip as the local origin through the next turn.',
     ),
     (
         'Here’s where our workshop map reached its limit. The houseboat and the cutter came close on size, age, and speed.',
         [64.7, 68.3],
-        'Recover the workshop speed view. Identify the original photographed houseboat and cutter at their neighboring tips. End before purpose regrouping.',
+        'Recover the workshop speed view. Identify houseboat and cutter at their neighboring tips. Reveal size, age and speed in sequence on the recorded words. End before purpose regrouping.',
     ),
     (
         'One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?',
