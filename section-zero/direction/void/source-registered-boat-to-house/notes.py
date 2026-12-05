@@ -7,7 +7,7 @@ beats=[
     (
         'Remember this photograph? We gave each boat two numbers, one for size and one for history. Together, they gave its arrow a direction.',
         [5.1, 9.4],
-        'The dot grows steadily into the first photograph. The photographed names take their identity colors. They dissolve with the tile, leaving the colored arrows.',
+        'The dot grows steadily into the first photograph. The photographed names take their identity colors. They dissolve with the tile, revealing the colored arrows and a diffuse halo at their origin.',
     ),
     (
         'Then we added a third number for speed. From the side, we could see the arrows rise above the plane or dip below it.',
@@ -22,7 +22,7 @@ beats=[
     (
         'Seen head-on, we can only see how the boats differ. Imagine their shared starting point much farther back.',
         [29.25, 34.7],
-        'The front view shows local differences. Hold a broad, soft halo before its radius shrinks continuously from 124 to 24.8 pixels at the retreating origin. Hold the small halo before turning.',
+        'The front view shows local differences. Keep the local halo visible as its radius shrinks continuously from 124 to 24.8 pixels at the retreating origin. Hold the small halo before turning.',
     ),
     (
         'From the side, we see how far they travel together. Their tips spread apart by only a little.',
