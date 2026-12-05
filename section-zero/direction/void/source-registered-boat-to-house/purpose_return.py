@@ -18,7 +18,8 @@ def scene(t,api):
     im=void.copy()
     def mark(n,tip,offset,alpha):
         if alpha<=0:return
-        overlay=im.copy();chip=sticker(n);h,w=chip.shape[:2]
+        from identities import popped_sticker
+        overlay=im.copy();chip=popped_sticker(n,alpha);h,w=chip.shape[:2]
         pos=np.rint(tip+offset).astype(int)
         pos=np.clip(pos,[w//2+2,h//2+2],[1278-w//2,718-h//2])
         x,y=pos-[w//2,h//2]
@@ -57,7 +58,7 @@ def scene(t,api):
     tail=project(origin)
     bmean=project(boat,85*wide)
     ends=blend(side,pts,group)
-    rock=math.radians(17)*math.sin(math.pi*ease(u,13.55,16.8))
+    rock=math.radians(17)*math.sin(math.pi*ease(u,15.6,16.8))
     if rock:
         z=ends[:,0]*.28-ends[:,1]*.35
         ends[:,0]=ends[:,0]*math.cos(rock)+z*math.sin(rock)
@@ -74,17 +75,18 @@ def scene(t,api):
             text_at(name,dest+[0,-13],(148,161,154),1)
         im[:]=blend(ref,im,measure).astype('uint8')
     for n,off in [('houseboat',(-80,40)),('cutter',(80,39))]:
-        # Before adding purpose, name the original pair; keep labels attached during regroup.
-        if u>25 and n=='cutter':continue
-        mark(n,bpoints[names.index(n)],off,1-ease(u,39.5,42))
+        visible=1-ease(u,8.65,9.65)
+        if n=='houseboat':
+            visible+=ease(u,22.3,22.95)*(1-ease(u,26.2,27.2))
+        mark(n,bpoints[names.index(n)],off,visible)
     for caption,groupname in [('living aboard','home'),('patrol','patrol'),('sport','sport'),('transport','transport')]:
         idx=[i for i,g in enumerate(groups) if g==groupname]
         center=np.mean(np.array(bpoints)[idx],axis=0)
         offset={'home':[35,-36],'patrol':[-50,-39],'sport':[-64,30],'transport':[40,46]}[groupname]
-        text_at(caption,center+offset,group_colors[groupname],ease(u,12.3,13.6)*(1-ease(u,15.25,16.4)))
+        text_at(caption,center+offset,group_colors[groupname],ease(u,13.36,13.85)*(1-ease(u,15.0,15.56)))
     if wide:
         arrow(im,tail,bmean,(221,142,220),5.8)
-        text_at('boatness',(tail+bmean)*.5+[0,-28],(221,160,224),wide*(1-visit))
+        text_at('boatness',(tail+bmean)*.5+[0,-28],(221,160,224),ease(u,22.28,22.95)*(1-ease(u,43.6,44.5)))
     end=bpoints[names.index('houseboat')]
     diff=ease(u,22.4,24.05)
     if diff:arrow(im,bmean,blend(bmean,end,diff),(116,210,249),6.4)
@@ -103,7 +105,7 @@ def scene(t,api):
             arrow(im,tail,blend(project(house,280),target,reveal),(134,185,216),3.6)
         center=project(house,280)
         arrow(im,tail,center,(116,210,249),5.5)
-        text_at('house',center+[0,-42],(160,221,249),reveal)
+        text_at('house',center+[0,-42],(160,221,249),reveal*(1-ease(u,43.6,44.5))+ease(u,50.62,51.25))
         # At the end-on view the shared tail and mean project to the same point.
         if visit>.99:circle(im,center,3.4,(182,190,176))
     return im
