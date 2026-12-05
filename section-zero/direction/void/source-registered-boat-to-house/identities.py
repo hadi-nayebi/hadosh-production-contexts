@@ -18,16 +18,7 @@ def sticker(n):
 def cleaned_speed_photo(cell):
  pic=cell[55:-55,28:-28,:3].copy()
  mask=np.zeros(pic.shape[:2],np.uint8)
- for (x,y),w in zip(side_labels,width3):
-  cv.rectangle(mask,(round(2*x-w-4),round(2*y-22)),(round(2*x+w+5),round(2*y+23)),255,-1)
  cleaned=pic.copy()
- # Tint the photographed nameplates in place, preserving their lettering and texture.
- for (x,y),w,n in zip(side_labels,width3,palette):
-  cx,cy=round(2*x),round(2*y)
-  patch=cleaned[cy-15:cy+15,cx-w+3:cx+w-3]
-  brightness=cv.cvtColor(patch,cv.COLOR_BGR2GRAY).astype(float)
-  strength=np.clip((brightness-95)/98,0,1)[:,:,None]*.92
-  patch[:]=patch*(1-strength)+np.array(color[n])*strength
  # Suppress the old baked speed colors within the shaft silhouettes.
  from workshop_geometry import origin3,offsets
  origin=tuple(np.rint(origin3).astype(int));rays=np.zeros_like(mask)
@@ -36,7 +27,10 @@ def cleaned_speed_photo(cell):
   cv.line(rays,origin,tuple(np.rint(point).astype(int)),255,21)
  neutral=cv.cvtColor(cv.cvtColor(cleaned,cv.COLOR_BGR2GRAY),cv.COLOR_GRAY2BGR)
  alpha=cv.GaussianBlur(rays,(9,9),2).astype(float)[:,:,None]/255
- cell[55:-55,28:-28,:3]=cleaned*(1-alpha)+neutral*alpha
+ cleaned=np.uint8(cleaned*(1-alpha)+neutral*alpha)
+ for name,face in photographed_faces(pic,True):
+  color_face(cleaned,pic,name,face)
+ cell[55:-55,28:-28,:3]=cleaned
  return cell
 def draw_ids(im,names,tips,progress,center,amount,cutter_alpha,spread=1.34):
  if amount<=0:return im
@@ -68,24 +62,59 @@ def draw_ids(im,names,tips,progress,center,amount,cutter_alpha,spread=1.34):
   roi[:]=roi*(1-v)+pix*v
  return cv.addWeighted(overlay,amount,im,1-amount,0)
 
-def tint_flat_nameplates(cell, pivot, scale):
-    # Rectangles bounded inside the original photographed ceramic stickers.
-    boxes = {
-        'coracle': (322,214,411,241), 'kayak': (356,255,433,281),
-        'canoe': (478,249,552,276), 'longship': (536,197,644,222),
-        'trireme': (665,198,746,226), 'carrack': (732,166,826,194),
-        'galleon': (828,210,917,238), 'runabout': (342,387,448,413),
-        'speedboat': (534,394,654,422), 'houseboat': (691,436,811,460),
-        'hovercraft': (850,423,970,447), 'yacht': (867,387,935,411),
-    }
+# Centers identify the existing objects; the mask follows their actual ceramic outline.
+FLAT_CENTERS={'canoe':(450,224),'kayak':(307,231),'galleon':(877,178),
+ 'yacht':(910,384),'runabout':(312,386),'coracle':(275,181),'longship':(537,159),
+ 'carrack':(765,126),'trireme':(680,163),'speedboat':(547,398),
+ 'houseboat':(737,439),'hovercraft':(921,430)}
+SPEED_CENTERS={'speedboat':(344,34),'houseboat':(371,478),'cutter':(583,494),
+ 'canoe':(338,329),'galleon':(1041,350),'yacht':(574,153),'kayak':(322,259),
+ 'runabout':(187,104),'coracle':(359,387),'longship':(690,106),'carrack':(930,390),
+ 'trireme':(832,131),'hovercraft':(707,49)}
+
+def photographed_faces(pic,speed):
+    if speed:
+        # Original workshop art.py plaque geometry and stage_render.py placements.
+        original_font=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf',84)
+        for name,(cx,cy) in SPEED_CENTERS.items():
+            w=round(original_font.getlength(name)/3)+18
+            x=round(cx-9-w/2)+9;y=round(cy-26.5)+9
+            poly=np.array([(3,1),(w-5,0),(w-2,2),(w,31),(w-3,34),(1,35),(-1,33),(1,4)])+[x,y]
+            face=np.zeros(pic.shape[:2],np.uint8)
+            for lift in (3,2,1,0):
+                cv.fillConvexPoly(face,np.rint((poly+[lift*.2,lift])*16).astype('int32'),255,cv.LINE_AA,4)
+            yield name,face
+    else:
+        gray=cv.cvtColor(pic,cv.COLOR_BGR2GRAY)
+        _,components,stats,_=cv.connectedComponentsWithStats(np.uint8(gray>205))
+        for name,(x,y) in FLAT_CENTERS.items():
+            nearby=components[y-8:y+8,x-15:x+15]
+            obj=np.bincount(nearby[nearby>0]).argmax()
+            assert 28<=stats[obj,cv.CC_STAT_HEIGHT]<=39,name
+            ys,xs=np.where(components==obj)
+            outline=cv.convexHull(np.column_stack([xs,ys]).astype('int32'))
+            face=np.zeros_like(gray)
+            for shift in (2,1,0):
+                cv.fillConvexPoly(face,outline+[0,shift],255,cv.LINE_AA)
+            yield name,cv.dilate(face,np.ones((3,3),np.uint8))
+
+def color_face(dest,original,name,face):
+    x,y,w,h=cv.boundingRect(face)
+    # Replace the ceramic pigment through its bevel. Keep the inscription,
+    # cast shadow and photographed light response in their native positions.
+    roi=original[y:y+h,x:x+w]
+    lum=cv.cvtColor(roi,cv.COLOR_BGR2GRAY).astype(float)
+    tone=np.clip((lum-28)/197,.085,1.09)[:,:,None]*np.array(color[name])
+    a=face[y:y+h,x:x+w,None].astype(float)/255
+    dr=dest[y:y+h,x:x+w]
+    dr[:]=np.clip(dr*(1-a)+tone*a,0,255)
+
+def tint_flat_nameplates(cell,pivot,scale):
     tinted=cell.copy()
-    for name,(x,y,r,b) in boxes.items():
-        corners=np.rint((np.array([[x,y],[r,b]])-[640,360])/scale+pivot+[28,55]).astype(int)
-        (left,top),(right,bottom)=corners
-        patch=tinted[top:bottom,left:right,:3]
-        shade=cv.cvtColor(patch,cv.COLOR_BGR2GRAY).astype(float)/255
-        tone=np.array(color[name])*shade[:,:,None]
-        patch[:]=.18*patch+.82*tone
+    src=cell[55:-55,28:-28,:3].copy()
+    dest=src.copy()
+    for name,face in photographed_faces(src,False):color_face(dest,src,name,face)
+    tinted[55:-55,28:-28,:3]=dest
     return tinted
 
 def popped_sticker(name, amount):

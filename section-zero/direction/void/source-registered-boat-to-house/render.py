@@ -84,7 +84,8 @@ def nameplate(im,name,end,offset,level):
  from identities import sticker
  pix=popped_sticker(name,level);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
  line(im,end,at,(111,138,125));im[y:y+h,x:x+w]=pix
-durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0,8.6,8.4,9.6,8.3,9.0,8.7]
+durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0,8.6,6.6,9.8,9.6,8.3,9.0,8.7,7.8,8.4,7.7,8.6,8.1,9.5,8.0]
+beat_ids=[*range(45,55),"54a",*range(55,66)]
 N=round(sum(durations)*30)
 O3=C
 def turning_offsets(progress):
@@ -148,7 +149,12 @@ def frame(i):
  
  if t>=68.8:
   from identities import sticker
-  return purpose_scene(t,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes))
+  spoken=t-84.0
+  # Hold the settled diagram while the voice names its categories.
+  if 0<spoken<6.45:visual_time=84.
+  elif 6.45<=spoken<9.8:visual_time=84.+(spoken-6.45)*1.8/3.35
+  else:visual_time=t-8.0 if spoken>=9.8 else t
+  return purpose_scene(visual_time,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes),spoken)
  if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)
