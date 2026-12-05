@@ -104,12 +104,12 @@ def labels(im,origin,offsets,pair,level):
  return cv.addWeighted(overlay,level,im,1-level,0)
 def frame(i):
  t=i/30
- if i==0:return base.copy()
+ 
  if t<durations[0]:
-  scale=min(1,.009+t/4.95)
+  scale=min(1,.008+(i+68)*.992/215)
   im=void.copy()
   layer(im,cell2,p2,C,np.eye(2)*s2*scale,1)
-  if t<.24:im=cv.addWeighted(base,1-t/.24,im,t/.24,0)
+  if i==-68:circle(im,C,2.6,(166,178,173))
   return im
  if t<15:
   u=t-7.3
@@ -129,5 +129,5 @@ def frame(i):
  return labels(im,O3,side,[('houseboat',(-78,40)),('cutter',(75,38))],ease(u,2.5,3.45)*(1-ease(u,5.1,5.9)))
 if __name__=='__main__':
  enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1280x720','-r','30','-i','-','-c:v','libx264','-threads','4','-preset','veryfast','-crf','15','-bf','0','-g','60','-pix_fmt','yuv420p',str(D/'picture.mp4')],stdin=sp.PIPE)
- for i in range(N):enc.stdin.write(frame(i).tobytes())
+ for i in range(-68,N):enc.stdin.write(frame(i).tobytes())
  enc.stdin.close();assert enc.wait()==0

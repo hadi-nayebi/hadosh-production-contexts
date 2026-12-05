@@ -1,9 +1,9 @@
 # Direction | From photographs to purpose
 ## The four filmed beats
-The review starts seven seconds before the approved cut. New picture and narration begin at frame 9137, counting from zero at 30 frames per second.
+The review starts seven seconds before the approved cut. The photograph starts growing at the first fully dark computer view, frame 9069 (5:02.300). Narration retains its timing from the previous cut. Frames count from zero at 30 fps.
 ### 45 | The first exposure | 7.3 seconds
 Remember the first photograph we took? Each arrow on that tile gave a boat its direction in size and history.
-(The centered dot grows at a nearly constant rate into a single frame of perforated film. Hold the full tile for recognition.)
+(The centered dot grows at a constant screen-width increment per frame into a single frame of perforated film. Hold the full tile for recognition.)
 ### 46 | The directions survive | 7.7 seconds
 Follow the arrows out from the center. A canoe and a kayak sit close together, but each has its own direction.
 (The tile, labels and film stock dissolve. The origin and arrow tips stay registered. Identify the canoe and kayak briefly. Let the bare pattern stand.)
