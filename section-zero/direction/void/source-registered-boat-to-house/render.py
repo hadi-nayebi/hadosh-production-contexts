@@ -99,13 +99,19 @@ def turning_offsets(progress):
  residual=side-camera_plane(1)
  return camera_plane(progress)+residual*np.sin(progress*tilt)/np.sin(tilt)
 
-def plot(progress):
- im=void.copy()
+def local_offsets(progress):
+ # The returning map uses the visible vessels as its local coordinate frame.
  offsets=turning_offsets(progress)
+ offsets[-1]=blend(offsets[:-1].mean(axis=0),offsets[-1],progress)
+ return offsets-offsets.mean(axis=0)
+
+def plot(progress,local=False):
+ im=void.copy()
+ offsets=local_offsets(progress) if local else turning_offsets(progress)
  for idx,n in enumerate(names):
   if n=='cutter' and progress==0:continue
   tip=offsets[idx]
-  if n=='cutter':
+  if n=='cutter' and not local:
    # First seen in the speed photograph. Reveal it beside its close neighbor.
    tip=blend(offsets[names.index('houseboat')],tip,progress)
   arrow(im,C,C+tip,color[n],3.6+1.4*progress)
@@ -119,12 +125,29 @@ def labels(im,origin,offsets,pair,level):
  for n,shift in pair:nameplate(overlay,n,origin+offsets[names.index(n)],shift,level)
  return cv.addWeighted(overlay,level,im,1-level,0)
 WORD_FONT=ImageFont.truetype('/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.ttf',48)
+# Beat 52 take: measured word onsets including the opening fricatives.
+AXIS_CUES=[('size',5.60,(270,28)),('age',6.18,(-217,42)),('speed',6.80,(0,-194))]
+def measurement_axes(im,t):
+ elapsed=t-sum(durations[:7])-.14
+ for name,onset,shift in AXIS_CUES:
+  alpha=ease(elapsed,onset-.067,onset+.10)*(1-ease(t,77.5,78.45))
+  if alpha<=0:continue
+  overlay=im.copy()
+  end=C+shift
+  line(overlay,C,end,(113,128,121),1)
+  font=cv.FONT_HERSHEY_DUPLEX
+  (w,h),_=cv.getTextSize(name,font,.65,1)
+  xy=tuple(np.rint(end+[-w/2,h/2-13]).astype(int))
+  cv.putText(overlay,name,xy,font,.65,(183,196,188),1,cv.LINE_AA)
+  im=cv.addWeighted(overlay,alpha,im,1-alpha,0)
+ return im
+
 def frame(i):
  t=i/30
  
  if t>=68.8:
   from identities import sticker
-  return purpose_scene(t,(C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK))
+  return purpose_scene(t,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes))
  if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)
@@ -155,11 +178,15 @@ def frame(i):
  u=t-28.5
  if u>=32.3:
   p=ease(u,32.6,35.2)
-  im=plot(p)
+  im=plot(p,local=True)
+  im=measurement_axes(im,t)
   boat_origin(im,C)
   alpha=ease(u,35.3,36.25)
-  return labels(im,C,side,[('houseboat',(-82,36)),('cutter',(81,38))],alpha)
+  return labels(im,C,local_offsets(p),[('houseboat',(-82,36)),('cutter',(81,38))],alpha)
  origin,tips,retreat=pose(u,flat[:-1],ease)
+ landing=ease(u,24.7,28.10)
+ # Reframe all endpoints together so the projected mean stays among them.
+ tips=tips+landing*(C-tips.mean(axis=0))
  im=void.copy()
  glow(im,origin,124*(1-.8*retreat),1-ease(u,30.65,32.15))
  focus=ease(u,14.15,15.45)*(1-ease(u,24.7,28.1))
@@ -173,8 +200,7 @@ def frame(i):
  mid=tips.mean(axis=0)
  if mean_growth:
   # Aim down the mean and register its end-on tip at the workshop pivot.
-  landing=ease(u,24.7,28.10)
-  head=blend(origin,blend(mid,C,landing),mean_growth)
+  head=blend(origin,mid,mean_growth)
   arrow(im,origin,head,MEAN_INK,11.0)
   circle(im,origin,2.4,(192,189,190))
   boat_origin(im,head,5.5*landing)
