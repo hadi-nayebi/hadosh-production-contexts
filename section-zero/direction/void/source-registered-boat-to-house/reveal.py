@@ -35,7 +35,8 @@ def glow(im,origin,radius,amount):
     w=math.ceil(radius)
     yy,xx=np.ogrid[-w:w+1,-w:w+1]
     normalized=np.minimum(1.,np.hypot(xx,yy)/radius)
-    # Finite radial falloff with zero slope at the outer edge.
-    g=(1-normalized**2)**3*amount
+    # A narrow luminous core and a broad Gaussian skirt fade into the void.
+    g=(.42*np.exp(-12*normalized**2)+.58*np.exp(-4*normalized**2))
+    g*=amount*(1-normalized**6)**2
     roi=im[y-w:y+w+1,x-w:x+w+1]
-    roi[:]=np.clip(roi+g[:,:,None]*np.array([100,149,127]),0,255)
+    roi[:]=np.clip(roi+g[:,:,None]*np.array([62,83,75]),0,255)
