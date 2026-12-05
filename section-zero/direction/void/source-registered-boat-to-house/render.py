@@ -105,8 +105,9 @@ def local_offsets(progress):
  offsets[-1]=blend(offsets[:-1].mean(axis=0),offsets[-1],progress)
  return offsets-offsets.mean(axis=0)
 
-def plot(progress,local=False):
+def plot(progress,local=False,halo=False):
  im=void.copy()
+ if halo:glow(im,C,124,1)
  offsets=local_offsets(progress) if local else turning_offsets(progress)
  for idx,n in enumerate(names):
   if n=='cutter' and progress==0:continue
@@ -151,7 +152,7 @@ def frame(i):
  if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)
-  im=im2.copy() if extraction else void.copy()
+  im=plot(0,halo=True) if extraction else void.copy()
   cell=cv.addWeighted(cell2,1-ease(t,4.95,5.6),tinted_flat,ease(t,4.95,5.6),0) if 4.95<t<5.6 else (tinted_flat if t>=5.6 else cell2)
   layer(im,cell,p2,C,np.eye(2)*s2*scale,1-extraction)
   if i==-68:circle(im,C,2.6,(166,178,173))
@@ -159,26 +160,21 @@ def frame(i):
  if t<19.5:
   u=t-9.7
   progress=ease(u,.3,3.5)
-  im=plot(progress) if 0<progress<1 else (im2 if progress==0 else im3).copy()
+  im=plot(progress,halo=True)
   opacity=ease(u,3.7,4.95)*(1-ease(u,7.1,9.4))
   layer(im,cell3,p3,C,np.eye(2)*s3,opacity)
   if opacity:
+   glow(im,C,124,opacity)
    for j,tip in enumerate(side):arrow(im,C,C+tip,color[names[j]],5)
    circle(im,C,3.6,(171,189,177))
   return im
  if t<28.5:
   progress=1-ease(t,19.85,22.95)
-  im=im2.copy() if progress==0 else plot(progress)
-  # Establish the full-size near halo before any depth change.
-  if t>26.65:
-   glow(im,C,124,ease(t,26.65,27.5))
-   for n,tip in zip(names,flat[:-1]):arrow(im,C,C+tip,color[n],3.6)
-   circle(im,C,3.6,(171,189,177))
-  return im
+  return plot(progress,halo=True)
  u=t-28.5
  if u>=32.3:
   p=ease(u,32.6,35.2)
-  im=plot(p,local=True)
+  im=plot(p,local=True,halo=True)
   im=measurement_axes(im,t)
   boat_origin(im,C)
   alpha=ease(u,35.3,36.25)
@@ -188,7 +184,7 @@ def frame(i):
  # Reframe all endpoints together so the projected mean stays among them.
  tips=tips+landing*(C-tips.mean(axis=0))
  im=void.copy()
- glow(im,origin,124*(1-.8*retreat),1-ease(u,30.65,32.15))
+ glow(im,origin,124*(1-.8*retreat),1)
  focus=ease(u,14.15,15.45)*(1-ease(u,24.7,28.1))
  shaft_opacity=1-.40*focus
  shaft_layer=im.copy() if focus else im
