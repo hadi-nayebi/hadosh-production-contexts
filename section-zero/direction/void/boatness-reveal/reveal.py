@@ -21,8 +21,8 @@ def stream(im,t):
         roi[:]=roi*(1-alpha)+part[:,:,:3]*alpha
 
 def pose(t,flat,ease):
-    retreat=ease(t,.45,5.62)
-    turn=ease(t,6.75,12.9)
+    retreat=ease(t,1.15,5.65)*(1-ease(t,28.6,30.45))
+    turn=ease(t,7.2,13.35)*(1-ease(t,24.7,28.10))
     angle=math.radians(73)*turn
     depth=3600*retreat
     scale=1/(1+3.0*turn)
@@ -31,8 +31,11 @@ def pose(t,flat,ease):
     tips=origin+np.column_stack((span+flat[:,0]*math.cos(angle)*scale,flat[:,1]*scale))
     return origin,tips,retreat
 def glow(im,origin,radius,amount):
-    x,y=np.rint(origin).astype(int);w=math.ceil(radius*3)
-    roi=im[y-w:y+w+1,x-w:x+w+1]
+    x,y=np.rint(origin).astype(int)
+    w=math.ceil(radius)
     yy,xx=np.ogrid[-w:w+1,-w:w+1]
-    g=np.exp(-(xx**2+yy**2)/(2*radius**2))*amount
-    roi[:]=np.clip(roi+g[:,:,None]*np.array([89,136,114]),0,255)
+    normalized=np.minimum(1.,np.hypot(xx,yy)/radius)
+    # Finite radial falloff with zero slope at the outer edge.
+    g=(1-normalized**2)**3*amount
+    roi=im[y-w:y+w+1,x-w:x+w+1]
+    roi[:]=np.clip(roi+g[:,:,None]*np.array([100,149,127]),0,255)

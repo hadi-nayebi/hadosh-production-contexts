@@ -78,7 +78,7 @@ def plate(word):
 def nameplate(im,name,end,offset):
  pix=plate(name);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
  line(im,end,at,(111,138,125));im[y:y+h,x:x+w]=pix
-durations=[9.7,9.8,9.0,6.6,7.5,9.8]
+durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0]
 N=round(sum(durations)*30)
 # Calibration uses the two actual exposures, measured before applying film borders.
 # Each setup is immutable. Later shots must return to these tip and origin coordinates.
@@ -142,20 +142,34 @@ def frame(i):
   return im
  if t<28.5:
   progress=1-ease(t,19.85,22.95)
-  return im2.copy() if progress==0 else plot(progress)
+  im=im2.copy() if progress==0 else plot(progress)
+  # Establish the full-size near halo before any depth change.
+  if t>26.65:
+   glow(im,C,124,ease(t,26.65,27.5))
+   for tip in flat[:-1]:arrow(im,C,C+tip,(147,174,164),3.6)
+   circle(im,C,3.6,(171,189,177))
+  return im
  u=t-28.5
+ if u>=32.3:
+  p=ease(u,32.6,35.2)
+  im=plot(p)
+  alpha=ease(u,35.3,36.25)
+  return labels(im,C,side,[('houseboat',(-82,36)),('cutter',(81,38))],alpha)
  origin,tips,retreat=pose(u,flat[:-1],ease)
  im=void.copy()
- glow(im,origin,19/(1+5*retreat),ease(u,0,.45))
+ glow(im,origin,124*(1-.8*retreat),1-ease(u,30.65,32.15))
  for tip in tips:arrow(im,origin,tip,(147,174,164),3.6)
  circle(im,origin,3.6-1.25*retreat,(171,189,177))
  stream(im,u)
- mean_growth=ease(u,14.3,16.6)
+ mean_growth=ease(u,14.55,16.65)
+ mean_visibility=1-ease(u,26.5,28.1)
  mid=tips.mean(axis=0)
- if mean_growth:
-  arrow(im,origin,blend(origin,mid,mean_growth),(221,142,220),6.6)
+ if mean_growth and mean_visibility:
+  mean_layer=im.copy()
+  arrow(mean_layer,origin,blend(origin,mid,mean_growth),(221,142,220),6.6)
+  im=cv.addWeighted(mean_layer,mean_visibility,im,1-mean_visibility,0)
   circle(im,origin,2.4,(192,189,190))
- word=ease(u,20,20.8)
+ word=ease(u,20.35,21.15)*(1-ease(u,24.4,25.4))
  if word:
   label_layer=Image.fromarray(im[:,:,::-1])
   draw=ImageDraw.Draw(label_layer)

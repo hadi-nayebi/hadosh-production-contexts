@@ -6,10 +6,10 @@ import cv2 as cv
 import numpy as np
 from reveal import pose,fleet_order
 from render import flat,ease
-review=Path('Direction-through-boatness.mp4')
+review=Path('Direction-return-to-workshop-map.mp4')
 capture=cv.VideoCapture(str(review))
-shots=[(5.7,'Entering the computer'),(12.4,'The first photograph'),(16.3,'The extracted radial pattern'),(18.5,'Turning into the speed view'),(23,'The second photograph'),(32,'The radial view returns'),(36.1,'The near origin'),(41.3,'The distant origin'),(44.6,'Turning to see depth'),(49.3,'The complete shafts'),(53.5,'The average direction'),(59.2,'Boatness')]
-pdf=canvas.Canvas('Boatness-review-screenshots.pdf',pagesize=(960,640))
+shots=[(5.7,'Entering the computer'),(12.4,'The first photograph'),(16.3,'The extracted radial pattern'),(18.5,'Turning into the speed view'),(23,'The second photograph'),(32,'The radial view returns'),(36.2,'Near halo at full size'),(41.5,'Distant halo at one fifth'),(44.6,'Turning to see depth'),(49.3,'The complete shafts'),(53.5,'The average direction'),(59.2,'Boatness'),(62.0,'Looking along the mean'),(66.5,'The radial pattern recovered'),(70.7,'The workshop speed view'),(75.4,'Houseboat and cutter')]
+pdf=canvas.Canvas('Return-to-workshop-screenshots.pdf',pagesize=(960,640))
 for i,(t,title) in enumerate(shots):
  capture.set(cv.CAP_PROP_POS_FRAMES,round(t*30))
  ok,pic=capture.read();assert ok
@@ -24,7 +24,20 @@ pdf.save()
 capture.set(cv.CAP_PROP_POS_FRAMES,round(42.4*30))
 for _ in range(round((59.4-42.4)*30)):
  ok,frame=capture.read();assert ok and (frame[76:181].max(axis=2)>65).sum()>40
-orig,tips,retreat=pose(13.3,flat[:-1],ease)
+orig,tips,retreat=pose(13.5,flat[:-1],ease)
 assert retreat==1 and orig[0]>20 and tips[:,0].max()<1260
 assert np.linalg.norm(tips.mean(0)-orig)>800
 assert len(set(fleet_order))==15
+# Recover the half-brightness radius from the encoded halo in a ray-free sector.
+from render import void
+def measured_radius(at):
+ capture.set(cv.CAP_PROP_POS_FRAMES, round(at*30))
+ ok,pic=capture.read();assert ok
+ rs=np.arange(7,121)
+ xs=np.rint(640+rs*np.cos(1.9)).astype(int)
+ ys=np.rint(360+rs*np.sin(1.9)).astype(int)
+ gains=pic[ys,xs,1].astype(float)-void[ys,xs,1]
+ return rs[np.argmin(abs(gains-74.5))]
+near,far=measured_radius(36.2),measured_radius(41.5)
+assert 4.4<near/far<5.7,(near,far)
+print('Decoded halo half-intensity radii:',near,far)

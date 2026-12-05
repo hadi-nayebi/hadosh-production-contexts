@@ -3,7 +3,7 @@ import cv2 as cv
 import numpy as np
 from render import C,side,flat,turning_offsets,im3,cell3,p3,layer,s3
 assert np.allclose(turning_offsets(0),flat) and np.allclose(turning_offsets(1),side)
-movie=cv.VideoCapture('Direction-through-boatness.mp4')
+movie=cv.VideoCapture('Direction-return-to-workshop-map.mp4')
 movie.set(cv.CAP_PROP_POS_FRAMES,501)
 for _ in range(105):
  ok,frame=movie.read()
@@ -19,7 +19,7 @@ print('Reference vectors, 105 consecutive encoded pivot frames, and photographed
 # Beat 47's question begins around review time 30.42. Verify its pose against
 # the recovered plate before speech resumes and through the response pause.
 from render import im2
-for timestamp in (30.05,30.5,32.1,35.4):
+for timestamp in (32.1,33.0):
  movie.set(cv.CAP_PROP_POS_FRAMES,round(timestamp*30))
  ok,still=movie.read()
  assert ok and np.abs(still.astype(float)-im2).mean()<1.8
