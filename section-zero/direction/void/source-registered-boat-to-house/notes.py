@@ -32,12 +32,12 @@ beats=[
     (
         'This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We’ll call it boatness.',
         [46.1, 51.8],
-        'Draw the arithmetic mean from the common origin. The same procession continues above the complete shafts as the word boatness appears.',
+        'Ease the individual shafts to 60% opacity as the thicker, pale average grows from the common origin. The same procession continues above the complete shafts as the word boatness appears.',
     ),
     (
         'Look back along boatness. Those little differences at the tips give us the pattern we saw in our first photograph.',
         [55.3, 59.9],
-        'Orbit back with the distant origin fixed. Once aligned, restore the near origin and the original radial snapshot. Hold the registered pose.',
+        'Follow the fully visible average through the return turn. Its shaft foreshortens into its bright tip at the registered radial junction. Keep that tip as the local origin through the next turn.',
     ),
     (
         'Here’s where our workshop map reached its limit. The houseboat and the cutter came close on size, age, and speed.',
