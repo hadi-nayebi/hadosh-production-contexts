@@ -46,18 +46,18 @@ wavfile.write(D/'mix.wav',48000,bed)
 ff('-i',master,'-map','0:v','-frames:v',9069,'-c','copy','prefix.mp4')
 # Keep the locked packets intact in the full-length copy. The separate review
 # retains the high-bitrate picture. Two-pass encoding distributes remaining bytes.
-compact=['-i','picture.mp4','-an','-c:v','libx264','-threads','4','-preset','medium','-b:v','260k','-bf','0','-g','240','-pix_fmt','yuv420p','-video_track_timescale','15360']
+compact=['-i','picture.mp4','-an','-c:v','libx264','-threads','4','-preset','medium','-b:v','128k','-bf','0','-g','240','-pix_fmt','yuv420p','-video_track_timescale','15360']
 ff(*compact,'-pass','1','-f','mp4','/dev/null')
 ff(*compact,'-pass','2','compact.mp4')
 (D/'video-list.txt').write_text("file 'prefix.mp4'\nduration 302.300000000\nfile 'compact.mp4'\n")
 ff('-f','concat','-safe',0,'-i','video-list.txt','-c:v','copy','joined.mp4')
 ff('-i',master,'-map','0:a','-frames:a',14172,'-c','copy','-f','adts','prefix.aac')
-ff('-i','mix.wav','-af','atrim=start_sample=704','-c:a','aac','-b:a','112k','-f','adts','new.aac')
+ff('-i','mix.wav','-af','atrim=start_sample=704','-c:a','aac','-b:a','72k','-f','adts','new.aac')
 b=(D/'new.aac').read_bytes();n=((b[3]&3)<<11)+(b[4]<<3)+(b[5]>>5)
 (D/'joined.aac').write_bytes((D/'prefix.aac').read_bytes()+b[n:])
 samples=(9137+N)*1600
 rule=f'setts=time_base=1/48000:pts=(N-1)*1024:dts=(N-1)*1024:duration=min(1024\\,{samples}-(N-1)*1024)'
-full='Section-Zero-through-Beat-48-shared-origin.mp4'
+full='Section-Zero-through-Beat-53-two-three-numbers.mp4'
 ff('-i','joined.mp4','-f','aac','-i','joined.aac','-map','0:v','-map','1:a','-c','copy','-bsf:a','aac_adtstoasc,'+rule,'-movflags','+faststart',full)
 lead=9137/30-7
-ff('-ss',lead,'-t',7,'-i',master,'-i','picture.mp4','-i','mix.wav','-filter_complex','[0:v]trim=end_frame=142,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,fps=30[v];[0:a]atrim=end_sample=227200,asetpts=PTS-STARTPTS[lead];[lead][2:a]concat=n=2:v=0:a=1[sound]','-map','[v]','-map','[sound]','-t',7+N/30,'-c:v','libx264','-threads','4','-crf','16','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','Computer-entry-shared-origin.mp4')
+ff('-ss',lead,'-t',7,'-i',master,'-i','picture.mp4','-i','mix.wav','-filter_complex','[0:v]trim=end_frame=142,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,fps=30[v];[0:a]atrim=end_sample=227200,asetpts=PTS-STARTPTS[lead];[lead][2:a]concat=n=2:v=0:a=1[sound]','-map','[v]','-map','[sound]','-t',7+N/30,'-c:v','libx264','-threads','4','-crf','16','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','Computer-entry-two-three-numbers.mp4')

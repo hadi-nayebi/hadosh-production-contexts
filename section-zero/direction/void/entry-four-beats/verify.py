@@ -4,7 +4,7 @@ from hashlib import sha256
 import numpy as np
 D=Path(__file__).resolve().parent
 master=Path(sys.argv[1]).resolve()
-full=D/'Section-Zero-through-Beat-48-shared-origin.mp4'
+full=D/'Section-Zero-through-Beat-53-two-three-numbers.mp4'
 def packet_rows(p,stream):
  raw=sp.check_output(['ffprobe','-v','error','-select_streams',stream,'-show_packets','-show_data_hash','sha256','-show_entries','packet=pts,dts,data_hash','-of','json',str(p)])
  return [(q['pts'],q['dts'],q['data_hash']) for q in json.loads(raw)['packets']]
@@ -15,19 +15,19 @@ for typ,n in [('v',9069),('a',14172)]:
  old=packet_rows(master,typ);new=packet_rows(full,typ)
  assert old[:n]==new[:n] and len(new)>n
  if typ=='v':
-  assert len(new)==10052 and all(q[0]==i*512 for i,q in enumerate(new))
-review=D/'Computer-entry-shared-origin.mp4'
+  assert len(new)==11342 and all(q[0]==i*512 for i,q in enumerate(new))
+review=D/'Computer-entry-two-three-numbers.mp4'
 def stream_sizes(path):
  info=sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,duration,nb_frames','-of','json',str(path)])
  return json.loads(info)['streams']
-for path,frames in [(review,1125),(full,10052)]:
+for path,frames in [(review,2415),(full,11342)]:
  video,audio=stream_sizes(path)
  assert int(video['nb_frames'])==frames and abs(float(audio['duration'])-frames/30)<.04
 # Compare the HQ review to its PCM source, and verify every cumulative AAC
 # access unit against a fresh independent encoding at that copy's bitrate.
-a=samples(review,142/30,32.6);b=samples(D/'mix.wav',0,32.6)
+a=samples(review,142/30,75.6);b=samples(D/'mix.wav',0,75.6)
 corr=np.corrcoef(a,b)[0,1];assert corr>.99,corr
-ref=sp.check_output(['ffmpeg','-v','error','-i',str(D/'mix.wav'),'-af','atrim=start_sample=704','-c:a','aac','-b:a','112k','-f','adts','-'])
+ref=sp.check_output(['ffmpeg','-v','error','-i',str(D/'mix.wav'),'-af','atrim=start_sample=704','-c:a','aac','-b:a','72k','-f','adts','-'])
 hashes=[];start=0
 while start<len(ref):
  header=ref[start:start+7];size=((header[3]&3)<<11)+(header[4]<<3)+(header[5]>>5)

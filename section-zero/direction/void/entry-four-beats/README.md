@@ -1,7 +1,9 @@
-Section Zero computer entry | Beat 48 review
+Section Zero computer entry | Beat 53 review
 
 The workshop picture is copied through frame 9068. Starting at frame 9069, photograph width increases by the same amount every frame until full size. Beat timing after that growth is inherited from the four-beat edit. The entry uses the same original music recording, aligned by stereo correlation before the old end fade. A one-second overlap restores its level as the old master starts to fade.
 
 With the approved 5:04.567 master available, run render.py, assemble.py /path/to/master.mp4, verify.py /path/to/master.mp4 and verify_entry.py in this directory. The scripts use Python, OpenCV, Pillow, SciPy, Open Sans, NumPy and FFmpeg.
 
 The two photographs register to their arrow junctions at output (640, 360). The second exposure is scaled to show the complete film border with that pivot fixed. Beat 47 tilts the existing arrows, settles the speed view, then reveals the photograph. Run verify_origin.py on the exported review before delivering a changed transition.
+
+The narration reference for beats 45–48 is Filmstrip-Beats-45-52-notes.pdf in the earlier filmstrip package. Beats 45 and 46 clarify the coordinate counts. Beat 47 introduces the requested passenger catamaran as a separate teaching example. Beats 48–52 use their original recordings. Beat 53 groups the examples by purpose. notes.py contains the delivered spoken lines. For a visual correction preserve the voice files and compare the delivered transcript with the reference before export. A new example requires an editorial request.

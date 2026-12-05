@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,math,subprocess as sp
 from functools import lru_cache
+from perspective import geometry,halo
 import cv2 as cv
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -76,7 +77,7 @@ def plate(word):
 def nameplate(im,name,end,offset):
  pix=plate(name);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
  line(im,end,at,(111,138,125));im[y:y+h,x:x+w]=pix
-durations=[7.3,7.7,8.0,7.5]
+durations=[9.7,9.8,7.5,7.8,6.6,7.5,8.1,8.0,8.5]
 N=round(sum(durations)*30)
 # Calibration uses the two actual exposures, measured before applying film borders.
 # Each setup is immutable. Later shots must return to these tip and origin coordinates.
@@ -123,28 +124,69 @@ def labels(im,origin,offsets,pair,level):
 def frame(i):
  t=i/30
  
- if t<durations[0]:
+ if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
-  im=void.copy()
-  layer(im,cell2,p2,C,np.eye(2)*s2*scale,1)
+  extraction=ease(t,5.65,8.75)
+  im=im2.copy() if extraction else void.copy()
+  layer(im,cell2,p2,C,np.eye(2)*s2*scale,1-extraction)
   if i==-68:circle(im,C,2.6,(166,178,173))
   return im
- if t<15:
-  u=t-7.3
-  im=im2.copy()
-  layer(im,cell2,p2,C,np.eye(2)*s2,1-ease(u,0,3.8))
-  return labels(im,C,flat,[('canoe',(8,-32)),('kayak',(-51,28))],ease(u,2.1,3.4)*(1-ease(u,5.7,6.6)))
- if t<23:
-  u=t-15
-  progress=ease(u,.25,3.45)
+ if t<19.5:
+  u=t-9.7
+  progress=ease(u,.3,3.5)
   im=plot(progress) if 0<progress<1 else (im2 if progress==0 else im3).copy()
-  # The photographed plot can appear only once the live pose is stationary.
-  layer(im,cell3,p3,C,np.eye(2)*s3,ease(u,3.75,5.25))
+  opacity=ease(u,3.7,4.95)*(1-ease(u,7.1,9.4))
+  layer(im,cell3,p3,C,np.eye(2)*s3,opacity)
   return im
- u=t-23
- im=im3.copy()
- layer(im,cell3,p3,O3,np.eye(2)*s3,1-ease(u,0,3.65))
- return labels(im,O3,side,[('houseboat',(-78,40)),('cutter',(75,38))],ease(u,2.5,3.45)*(1-ease(u,5.1,5.9)))
+ cat_side=side[names.index('houseboat')]+[17,-4]
+ cat_flat=flat[names.index('houseboat')]+[8,-5]
+ if t<34.8:
+  u=t-19.5
+  k=1-ease(t,30.5,33.55)
+  im=plot(k)
+  end=C+blend(cat_flat,cat_side,k)
+  reveal=ease(u,.1,1.4)
+  overlay=im.copy()
+  arrow(overlay,C,end,(195,156,92),4.8)
+  im=cv.addWeighted(overlay,reveal,im,1-reveal,0)
+  amount=ease(u,.2,1.25)*(1-ease(u,7.1,8.6))
+  if amount:
+   overlay=im.copy()
+   nameplate(overlay,'houseboat',C+side[names.index('houseboat')],(-80,37))
+   nameplate(overlay,'catamaran',end,(82,37))
+   im=cv.addWeighted(overlay,amount,im,1-amount,0)
+  return im
+ u=t-34.8
+ local=np.vstack((flat[:-1],cat_flat))
+ origin,tips,retreat=geometry(u,local,ease)
+ grouping=ease(u,31.05,35.6)
+ # Only regroup from the exact recorded front view, after the local origin returns.
+ if grouping:
+  assert retreat==0 and np.allclose(tips,C+local)
+  targets=np.array([[-143,76],[-164,93],[158,-60],[-164,-65],[-139,62],[140,-38],[181,-43],[164,-29],[150,-82],[-183,-72],[-90,-128],[-148,-41],[186,-56]])
+  tips=blend(tips,C+targets,grouping)
+ im=void.copy()
+ halo(im,origin,16-13*retreat,ease(u,0,.55))
+ for j,end in enumerate(tips):
+  color=np.array([147,174,164]) if j<12 else np.array([195,156,92])
+  if grouping:
+   key=(120,194,131) if j==10 else (203,155,77) if (end-C)[0]>0 else (183,135,179) if (end-C)[1]<0 else (122,173,198)
+   color=blend(color,np.array(key),grouping)
+  arrow(im,origin,end,color,3.6)
+ mean=ease(u,14.4,16.6)*(1-ease(u,23.9,25.8))
+ if mean:
+  mid=tips.mean(0)
+  arrow(im,origin,blend(origin,mid,mean),(213,142,227),5.8)
+  label=im.copy();nameplate(label,'boatness',mid,(-12,-52))
+  im=cv.addWeighted(label,mean,im,1-mean,0)
+ circle(im,origin,3.6-1.5*retreat,(171,189,177))
+ label=ease(u,29.9,30.9)
+ if label:
+  layer_im=im.copy()
+  nameplate(layer_im,'houseboat',tips[10],(-82,32))
+  nameplate(layer_im,'catamaran',tips[-1],(81,40))
+  im=cv.addWeighted(layer_im,label,im,1-label,0)
+ return im
 if __name__=='__main__':
  enc=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1280x720','-r','30','-i','-','-c:v','libx264','-threads','4','-preset','veryfast','-crf','15','-bf','0','-g','60','-pix_fmt','yuv420p',str(D/'picture.mp4')],stdin=sp.PIPE)
  for i in range(-68,N):enc.stdin.write(frame(i).tobytes())
