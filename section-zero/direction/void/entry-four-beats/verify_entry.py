@@ -1,7 +1,7 @@
 """Measure the delivered film cell against the actual dark background, including its first frames."""
 import cv2 as cv,numpy as np
 from render import void
-cap=cv.VideoCapture('Computer-entry-two-three-numbers.mp4')
+cap=cv.VideoCapture('Computer-entry-houseboat-cutter.mp4')
 cap.set(cv.CAP_PROP_POS_FRAMES,142)
 widths=[]
 for i in range(216):

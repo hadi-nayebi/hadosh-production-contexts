@@ -57,7 +57,7 @@ b=(D/'new.aac').read_bytes();n=((b[3]&3)<<11)+(b[4]<<3)+(b[5]>>5)
 (D/'joined.aac').write_bytes((D/'prefix.aac').read_bytes()+b[n:])
 samples=(9137+N)*1600
 rule=f'setts=time_base=1/48000:pts=(N-1)*1024:dts=(N-1)*1024:duration=min(1024\\,{samples}-(N-1)*1024)'
-full='Section-Zero-through-Beat-53-two-three-numbers.mp4'
+full='Section-Zero-through-Beat-53-houseboat-cutter.mp4'
 ff('-i','joined.mp4','-f','aac','-i','joined.aac','-map','0:v','-map','1:a','-c','copy','-bsf:a','aac_adtstoasc,'+rule,'-movflags','+faststart',full)
 lead=9137/30-7
-ff('-ss',lead,'-t',7,'-i',master,'-i','picture.mp4','-i','mix.wav','-filter_complex','[0:v]trim=end_frame=142,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,fps=30[v];[0:a]atrim=end_sample=227200,asetpts=PTS-STARTPTS[lead];[lead][2:a]concat=n=2:v=0:a=1[sound]','-map','[v]','-map','[sound]','-t',7+N/30,'-c:v','libx264','-threads','4','-crf','16','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','Computer-entry-two-three-numbers.mp4')
+ff('-ss',lead,'-t',7,'-i',master,'-i','picture.mp4','-i','mix.wav','-filter_complex','[0:v]trim=end_frame=142,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,fps=30[v];[0:a]atrim=end_sample=227200,asetpts=PTS-STARTPTS[lead];[lead][2:a]concat=n=2:v=0:a=1[sound]','-map','[v]','-map','[sound]','-t',7+N/30,'-c:v','libx264','-threads','4','-crf','16','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','Computer-entry-houseboat-cutter.mp4')

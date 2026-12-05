@@ -138,26 +138,19 @@ def frame(i):
   opacity=ease(u,3.7,4.95)*(1-ease(u,7.1,9.4))
   layer(im,cell3,p3,C,np.eye(2)*s3,opacity)
   return im
- cat_side=side[names.index('houseboat')]+[17,-4]
- cat_flat=flat[names.index('houseboat')]+[8,-5]
  if t<34.8:
   u=t-19.5
   k=1-ease(t,30.5,33.55)
   im=plot(k)
-  end=C+blend(cat_flat,cat_side,k)
-  reveal=ease(u,.1,1.4)
-  overlay=im.copy()
-  arrow(overlay,C,end,(195,156,92),4.8)
-  im=cv.addWeighted(overlay,reveal,im,1-reveal,0)
   amount=ease(u,.2,1.25)*(1-ease(u,7.1,8.6))
   if amount:
    overlay=im.copy()
    nameplate(overlay,'houseboat',C+side[names.index('houseboat')],(-80,37))
-   nameplate(overlay,'catamaran',end,(82,37))
+   nameplate(overlay,'cutter',C+side[names.index('cutter')],(82,37))
    im=cv.addWeighted(overlay,amount,im,1-amount,0)
   return im
  u=t-34.8
- local=np.vstack((flat[:-1],cat_flat))
+ local=flat
  origin,tips,retreat=geometry(u,local,ease)
  grouping=ease(u,31.05,35.6)
  # Only regroup from the exact recorded front view, after the local origin returns.
@@ -184,7 +177,7 @@ def frame(i):
  if label:
   layer_im=im.copy()
   nameplate(layer_im,'houseboat',tips[10],(-82,32))
-  nameplate(layer_im,'catamaran',tips[-1],(81,40))
+  nameplate(layer_im,'cutter',tips[names.index('cutter')],(81,40))
   im=cv.addWeighted(layer_im,label,im,1-label,0)
  return im
 if __name__=='__main__':

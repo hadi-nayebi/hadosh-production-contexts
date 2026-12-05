@@ -8,8 +8,8 @@ Remember the first photograph we took? We gave each boat two numbers, one for si
 We took a second photograph when we added a third number for speed. From the side, you could see the arrows rise above the grid or dip below it.
 (The boat tips move into the speed view around a single fixed origin. The registered second photograph appears, holds and dissolves to the same three-dimensional arrows.)
 ### Beat 47 | 7.5 seconds
-Place a passenger catamaran beside our houseboat. In this example, they’re close in size, age, and speed.
-(After the saved photo dissolves, add a separate passenger catamaran near the houseboat. The proximity is a choice in this teaching model.)
+The houseboat and the cutter came close on all three measures. Yet one was designed to be a home.
+(Identify the two original neighboring tips from the speed photograph: houseboat and cutter.)
 ### Beat 48 | 7.8 seconds
 We measure speed in knots. What would we measure for purpose? Look again at what all these boats have in common.
 (Let the question land. Ease back to the radial view and hold it before the distant-origin beat.)
@@ -26,7 +26,7 @@ This middle arrow is their average. In our map, its direction stands for what th
 Look back along that arrow. The boats still differ, and those small differences give us the pattern in our first photograph.
 (Turn back with the tips fixed. Restore the near origin only after the camera settles. Hold the registered radial pattern.)
 ### Beat 53 | 8.5 seconds
-Now group the boats by purpose. Our houseboat was designed to be a home. This catamaran was built to carry passengers.
+Now group the boats by purpose. Our houseboat was designed to be a home. This cutter was built to patrol.
 (Hold the camera still. Follow both named tips from their previous positions into distinct purpose groups. End here before adding directions from other concepts.)
 
-Next discovery: keep the house cluster distant. A scaled parallel copy of its direction joins the boat mean tip-to-tail. Passenger transport supplies the analogous direction for this passenger catamaran.
+Next discovery: keep the house cluster distant. A scaled parallel copy of its direction joins the boat mean tip-to-tail. Patrol supplies the corresponding direction for this cutter.

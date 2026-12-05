@@ -3,7 +3,7 @@ import cv2 as cv
 import numpy as np
 from render import C,side,flat,turning_offsets,im3,cell3,p3,layer,s3
 assert np.allclose(turning_offsets(0),flat) and np.allclose(turning_offsets(1),side)
-movie=cv.VideoCapture('Computer-entry-two-three-numbers.mp4')
+movie=cv.VideoCapture('Computer-entry-houseboat-cutter.mp4')
 movie.set(cv.CAP_PROP_POS_FRAMES,501)
 for _ in range(105):
  ok,frame=movie.read()
