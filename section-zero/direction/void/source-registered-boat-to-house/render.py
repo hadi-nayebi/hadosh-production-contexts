@@ -1,7 +1,7 @@
 from pathlib import Path
 from workshop_geometry import origin2,origin3,offsets
 from purpose_return import scene as purpose_scene
-from identities import color,draw_ids,cleaned_speed_photo
+from identities import color,tint_flat_nameplates,popped_sticker,cleaned_speed_photo
 from reveal import pose,stream,glow
 import json,math,subprocess as sp
 from functools import lru_cache
@@ -54,6 +54,7 @@ cell2=film('Radial-map-snapshot.png');cell3=cleaned_speed_photo(film('Radial-3D-
 # Source pivot coordinates measured in each actual exposure.
 p2=origin2;p3=origin3
 s2=.84;s3=.64
+tinted_flat=tint_flat_nameplates(cell2,p2,s2)
 def layer(im,cell,pivot,origin,matrix,opacity):
  if opacity<.0001:return im
  M=np.column_stack((matrix,origin-matrix@(pivot+[28,55])))
@@ -75,9 +76,9 @@ FONT=ImageFont.truetype('/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.t
 @lru_cache(None)
 def plate(word):
  w=int(FONT.getlength(word))+20;i=Image.new('RGB',(w,35),(205,211,191));ImageDraw.Draw(i).text((w/2,17),word,font=FONT,anchor='mm',fill=(37,55,48));return np.array(i)[:,:,::-1]
-def nameplate(im,name,end,offset):
+def nameplate(im,name,end,offset,level):
  from identities import sticker
- pix=sticker(name);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
+ pix=popped_sticker(name,level);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
  line(im,end,at,(111,138,125));im[y:y+h,x:x+w]=pix
 durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0,8.6,8.4,9.6,8.3,9.0,8.7]
 N=round(sum(durations)*30)
@@ -111,7 +112,7 @@ im3=plot(1)
 def labels(im,origin,offsets,pair,level):
  if level<=0:return im
  overlay=im.copy()
- for n,shift in pair:nameplate(overlay,n,origin+offsets[names.index(n)],shift)
+ for n,shift in pair:nameplate(overlay,n,origin+offsets[names.index(n)],shift,level)
  return cv.addWeighted(overlay,level,im,1-level,0)
 WORD_FONT=ImageFont.truetype('/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.ttf',48)
 def frame(i):
@@ -124,9 +125,8 @@ def frame(i):
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)
   im=im2.copy() if extraction else void.copy()
-  layer(im,cell2,p2,C,np.eye(2)*s2*scale,1-extraction)
-  if extraction:
-   im=draw_ids(im,names,C+flat,0,C,ease(extraction,.86,1),0,1.34)
+  cell=cv.addWeighted(cell2,1-ease(t,4.95,5.6),tinted_flat,ease(t,4.95,5.6),0) if 4.95<t<5.6 else (tinted_flat if t>=5.6 else cell2)
+  layer(im,cell,p2,C,np.eye(2)*s2*scale,1-extraction)
   if i==-68:circle(im,C,2.6,(166,178,173))
   return im
  if t<19.5:
@@ -138,7 +138,7 @@ def frame(i):
   if opacity:
    for j,tip in enumerate(side):arrow(im,C,C+tip,color[names[j]],5)
    circle(im,C,3.6,(171,189,177))
-  return draw_ids(im,names,C+turning_offsets(progress),progress,C,1-ease(opacity,0,.14),ease(progress,0,.45),1+.34*(1-opacity))
+  return im
  if t<28.5:
   progress=1-ease(t,19.85,22.95)
   im=im2.copy() if progress==0 else plot(progress)
@@ -147,7 +147,7 @@ def frame(i):
    glow(im,C,124,ease(t,26.65,27.5))
    for n,tip in zip(names,flat[:-1]):arrow(im,C,C+tip,color[n],3.6)
    circle(im,C,3.6,(171,189,177))
-  return draw_ids(im,names,C+turning_offsets(progress),progress,C,1,ease(progress,0,.45))
+  return im
  u=t-28.5
  if u>=32.3:
   p=ease(u,32.6,35.2)
@@ -158,7 +158,6 @@ def frame(i):
  im=void.copy()
  glow(im,origin,124*(1-.8*retreat),1-ease(u,30.65,32.15))
  for n,tip in zip(names,tips):arrow(im,origin,tip,color[n],3.6)
- if u<7.2:im=draw_ids(im,names,tips,0,C,1-ease(u,5.7,7.15),0)
  circle(im,origin,3.6-1.25*retreat,(171,189,177))
  stream(im,u)
  mean_growth=ease(u,14.55,16.65)
@@ -169,7 +168,7 @@ def frame(i):
   arrow(mean_layer,origin,blend(origin,mid,mean_growth),(221,142,220),6.6)
   im=cv.addWeighted(mean_layer,mean_visibility,im,1-mean_visibility,0)
   circle(im,origin,2.4,(192,189,190))
- word=ease(u,20.35,21.15)*(1-ease(u,24.4,25.4))
+ word=ease(u,20.35,21.15)*(1-ease(u,23.7,24.65))
  if word:
   label_layer=Image.fromarray(im[:,:,::-1])
   draw=ImageDraw.Draw(label_layer)
