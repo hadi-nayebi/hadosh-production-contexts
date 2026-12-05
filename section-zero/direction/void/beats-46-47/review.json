@@ -1,0 +1,93 @@
+{
+  "status": "Rendered and verified for Hadi's editorial review",
+  "deliverables": [
+    {
+      "name": "Beat-46-preview.mp4",
+      "id": "19DKBDMr-bnVbVneueqL0_e9SAjB0-qe3",
+      "url": "https://drive.google.com/file/d/19DKBDMr-bnVbVneueqL0_e9SAjB0-qe3/view?usp=drivesdk",
+      "md5": "d51fa408e07a070defe9625fe6534af6"
+    },
+    {
+      "name": "Beat-47-preview.mp4",
+      "id": "1_FqcoMuz9G8itZoByFxoViJaWBpQxsSl",
+      "url": "https://drive.google.com/file/d/1_FqcoMuz9G8itZoByFxoViJaWBpQxsSl/view?usp=drivesdk",
+      "md5": "833846ecbf1e946aff6e27cbcf938986"
+    },
+    {
+      "name": "Beats-45-46-47-review.mp4",
+      "id": "1yflLsr6MZQTKAOyiSUWfq1Iu0NpgKGpv",
+      "url": "https://drive.google.com/file/d/1yflLsr6MZQTKAOyiSUWfq1Iu0NpgKGpv/view?usp=drivesdk",
+      "md5": "32fc5a0f05d3d418c2d1d64a78732bb2"
+    },
+    {
+      "name": "Beat-46-production.pdf",
+      "id": "1fwncO369t1zmaxiLPNRj9EgUQ7AM5t_f",
+      "url": "https://drive.google.com/file/d/1fwncO369t1zmaxiLPNRj9EgUQ7AM5t_f/view?usp=drivesdk",
+      "md5": "13657d91b51603473d081e9a1bddc728"
+    },
+    {
+      "name": "Beat-47-production.pdf",
+      "id": "1yfoBwM8khRNj1PQYRO07c6RLK2Dsg7Dx",
+      "url": "https://drive.google.com/file/d/1yfoBwM8khRNj1PQYRO07c6RLK2Dsg7Dx/view?usp=drivesdk",
+      "md5": "0ada35bce881577988cb0159ed5d716b"
+    },
+    {
+      "name": "Section-Zero-through-Beat-46.mp4",
+      "id": "16cKsrDKJ7bhEsGLPpcGuihOhE2_-NWmY",
+      "url": "https://drive.google.com/file/d/16cKsrDKJ7bhEsGLPpcGuihOhE2_-NWmY/view?usp=drivesdk",
+      "md5": "a4e7858399a38a635fdb74670c041b99"
+    },
+    {
+      "name": "Section-Zero-through-Beat-47.mp4",
+      "id": "1EfEUPidYvpOBoZWvq-JBGjCMB71OKBFZ",
+      "url": "https://drive.google.com/file/d/1EfEUPidYvpOBoZWvq-JBGjCMB71OKBFZ/view?usp=drivesdk",
+      "md5": "9bcc7b19ddd236567d57acc78b0a1ed0"
+    },
+    {
+      "name": "Beats-46-47-editable.zip",
+      "id": "1Ed7ZmRU4h-wvHd0zadKQTVk3VlhVAlUI",
+      "url": "https://drive.google.com/file/d/1Ed7ZmRU4h-wvHd0zadKQTVk3VlhVAlUI/view?usp=drivesdk",
+      "md5": "e8cefd43abf45b93d4cc222797ee395b"
+    }
+  ],
+  "checks": {
+    "46": {
+      "new_frames": 237,
+      "duration_seconds": 7.9,
+      "first_frame": 9299,
+      "next_frame": 9536,
+      "old_decoded_frames_identical": 9299,
+      "old_audio_packets_and_timestamps_identical": 14531,
+      "new_audio_correlation": 0.9995375417987893,
+      "mix_peak": 0.8867737054824829,
+      "max_clock_error": 3.333333467026023e-7,
+      "master": {
+        "name": "Section-Zero-through-Beat-46.mp4",
+        "md5": "a4e7858399a38a635fdb74670c041b99"
+      },
+      "preview": {
+        "name": "Beat-46-preview.mp4",
+        "md5": "d51fa408e07a070defe9625fe6534af6"
+      }
+    },
+    "47": {
+      "new_frames": 258,
+      "duration_seconds": 8.6,
+      "first_frame": 9536,
+      "next_frame": 9794,
+      "old_decoded_frames_identical": 9536,
+      "old_audio_packets_and_timestamps_identical": 14901,
+      "new_audio_correlation": 0.9999999999999999,
+      "mix_peak": 0.837441086769104,
+      "max_clock_error": 3.333333467026023e-7,
+      "master": {
+        "name": "Section-Zero-through-Beat-47.mp4",
+        "md5": "9bcc7b19ddd236567d57acc78b0a1ed0"
+      },
+      "preview": {
+        "name": "Beat-47-preview.mp4",
+        "md5": "833846ecbf1e946aff6e27cbcf938986"
+      }
+    }
+  }
+}
