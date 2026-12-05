@@ -7,12 +7,12 @@ beats=[
     (
         'Remember this photograph? We gave each boat two numbers, one for size and one for history. Together, they gave its arrow a direction.',
         [5.1, 9.4],
-        'The dot grows steadily into the first photograph. The tile dissolves, leaving each colored nameplate beside its matching arrow.',
+        'The dot grows steadily into the first photograph. The photographed names take their identity colors. They dissolve with the tile, leaving the colored arrows.',
     ),
     (
         'Then we added a third number for speed. From the side, we could see the arrows rise above the plane or dip below it.',
         [12.4, 16.0],
-        'The same colored arrows and their stickers turn at one fixed junction. Hold the registered speed photograph, then dissolve its background.',
+        'The colored arrows turn around the fixed junction with their names hidden. Hold the registered speed photograph, then dissolve its background.',
     ),
     (
         'In our local boat space, some arrows point in opposite directions. If similar things point the same way, what makes these all boats?',
