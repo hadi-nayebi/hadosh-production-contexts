@@ -33,11 +33,19 @@ from render import void
 def measured_radius(at):
  capture.set(cv.CAP_PROP_POS_FRAMES, round(at*30))
  ok,pic=capture.read();assert ok
- rs=np.arange(7,121)
- xs=np.rint(640+rs*np.cos(1.9)).astype(int)
- ys=np.rint(360+rs*np.sin(1.9)).astype(int)
- gains=pic[ys,xs,1].astype(float)-void[ys,xs,1]
- return rs[np.argmin(abs(gains-74.5))]
+ from render import frame as render_frame
+ import render
+ saved=render.glow
+ try:
+  render.glow=lambda *args: None
+  background=render_frame(round(at*30)-210)
+ finally:
+  render.glow=saved
+ yy,xx=np.ogrid[-120:121,-120:121]
+ rings=np.rint(np.hypot(xx,yy)).astype(int)
+ delta=pic[240:481,520:761,1].astype(float)-background[240:481,520:761,1]
+ levels=[np.median(delta[rings==r]) for r in range(7,100)]
+ return 7+int(np.argmin(abs(np.array(levels)-74.5)))
 near,far=measured_radius(36.2),measured_radius(41.5)
 assert 4.4<near/far<5.7,(near,far)
 print('Decoded halo half-intensity radii:',near,far)

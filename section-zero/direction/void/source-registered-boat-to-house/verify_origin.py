@@ -5,12 +5,17 @@ from render import C,side,flat,turning_offsets,im3,cell3,p3,layer,s3
 assert np.allclose(turning_offsets(0),flat) and np.allclose(turning_offsets(1),side)
 movie=cv.VideoCapture('Direction-from-boat-to-house.mp4')
 movie.set(cv.CAP_PROP_POS_FRAMES,501)
-for _ in range(105):
+from render import frame as render_frame
+for i in range(105):
  ok,frame=movie.read()
  assert ok
- delta=np.abs(frame[360,640].astype(float)-np.array([171,189,177]))
- assert delta.max()<18,delta
-from render import frame as render_frame
+ # Match the decoded junction against the corresponding uncompressed junction.
+ # Grayscale registration separates position from chroma subsampling at thin shafts.
+ reference=cv.cvtColor(render_frame(501+i-210),cv.COLOR_BGR2GRAY)[344:377,624:657]
+ region=cv.cvtColor(frame[339:382,619:662],cv.COLOR_BGR2GRAY)
+ match=cv.matchTemplate(region,reference,cv.TM_CCOEFF_NORMED)
+ _,score,_,where=cv.minMaxLoc(match)
+ assert score>.96 and where==(5,5),(i,score,where)
 photo=render_frame(684-210)
 movie.set(cv.CAP_PROP_POS_FRAMES,684)
 ok,frame=movie.read()

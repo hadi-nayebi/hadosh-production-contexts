@@ -126,7 +126,7 @@ def frame(i):
   im=im2.copy() if extraction else void.copy()
   layer(im,cell2,p2,C,np.eye(2)*s2*scale,1-extraction)
   if extraction:
-   im=draw_ids(im,names,C+flat,0,C,extraction,0,1+.34*extraction)
+   im=draw_ids(im,names,C+flat,0,C,ease(extraction,.86,1),0,1.34)
   if i==-68:circle(im,C,2.6,(166,178,173))
   return im
  if t<19.5:
@@ -138,7 +138,7 @@ def frame(i):
   if opacity:
    for j,tip in enumerate(side):arrow(im,C,C+tip,color[names[j]],5)
    circle(im,C,3.6,(171,189,177))
-  return draw_ids(im,names,C+turning_offsets(progress),progress,C,1-opacity,ease(progress,0,.45),1+.34*(1-opacity))
+  return draw_ids(im,names,C+turning_offsets(progress),progress,C,1-ease(opacity,0,.14),ease(progress,0,.45),1+.34*(1-opacity))
  if t<28.5:
   progress=1-ease(t,19.85,22.95)
   im=im2.copy() if progress==0 else plot(progress)
