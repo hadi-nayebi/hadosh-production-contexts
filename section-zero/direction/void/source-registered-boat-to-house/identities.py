@@ -67,3 +67,28 @@ def draw_ids(im,names,tips,progress,center,amount,cutter_alpha,spread=1.34):
   v=cutter_alpha if n=='cutter' else 1.
   roi[:]=roi*(1-v)+pix*v
  return cv.addWeighted(overlay,amount,im,1-amount,0)
+
+def tint_flat_nameplates(cell, pivot, scale):
+    # Rectangles bounded inside the original photographed ceramic stickers.
+    boxes = {
+        'coracle': (322,214,411,241), 'kayak': (356,255,433,281),
+        'canoe': (478,249,552,276), 'longship': (536,197,644,222),
+        'trireme': (665,198,746,226), 'carrack': (732,166,826,194),
+        'galleon': (828,210,917,238), 'runabout': (342,387,448,413),
+        'speedboat': (534,394,654,422), 'houseboat': (691,436,811,460),
+        'hovercraft': (850,423,970,447), 'yacht': (867,387,935,411),
+    }
+    tinted=cell.copy()
+    for name,(x,y,r,b) in boxes.items():
+        corners=np.rint((np.array([[x,y],[r,b]])-[640,360])/scale+pivot+[28,55]).astype(int)
+        (left,top),(right,bottom)=corners
+        patch=tinted[top:bottom,left:right,:3]
+        shade=cv.cvtColor(patch,cv.COLOR_BGR2GRAY).astype(float)/255
+        tone=np.array(color[name])*shade[:,:,None]
+        patch[:]=.18*patch+.82*tone
+    return tinted
+
+def popped_sticker(name, amount):
+    chip=sticker(name)
+    scale=.91+.09*amount
+    return cv.resize(chip,None,fx=scale,fy=scale,interpolation=cv.INTER_AREA) if amount<1 else chip
