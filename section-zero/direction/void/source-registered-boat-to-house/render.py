@@ -157,7 +157,11 @@ def frame(i):
  origin,tips,retreat=pose(u,flat[:-1],ease)
  im=void.copy()
  glow(im,origin,124*(1-.8*retreat),1-ease(u,30.65,32.15))
- for n,tip in zip(names,tips):arrow(im,origin,tip,color[n],3.6)
+ focus=ease(u,14.15,15.45)*(1-ease(u,24.7,28.1))
+ shaft_opacity=1-.40*focus
+ shaft_layer=im.copy() if focus else im
+ for n,tip in zip(names,tips):arrow(shaft_layer,origin,tip,color[n],3.6)
+ if focus:im=cv.addWeighted(shaft_layer,shaft_opacity,im,1-shaft_opacity,0)
  circle(im,origin,3.6-1.25*retreat,(171,189,177))
  stream(im,u)
  mean_growth=ease(u,14.55,16.65)
@@ -165,7 +169,7 @@ def frame(i):
  mid=tips.mean(axis=0)
  if mean_growth and mean_visibility:
   mean_layer=im.copy()
-  arrow(mean_layer,origin,blend(origin,mid,mean_growth),(221,142,220),6.6)
+  arrow(mean_layer,origin,blend(origin,mid,mean_growth),(248,218,255),11.0)
   im=cv.addWeighted(mean_layer,mean_visibility,im,1-mean_visibility,0)
   circle(im,origin,2.4,(192,189,190))
  word=ease(u,20.35,21.15)*(1-ease(u,23.7,24.65))
