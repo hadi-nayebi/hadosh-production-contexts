@@ -543,3 +543,18 @@ Gate row 4ao (found by `tools/cover.mjs`, I15): 79.57–80.03 s, up to 26% of th
 | `qa.allowBare` from the first frame the globe's limb enters the frame (the builder finds it on the camera path, `frame_at`, on a 1/600 s grid, one frame early for the shutter) to the end of the starfield's fade-in, with the reason | I15 (designed dark declared) |
 
 **Verified:** builders byte-identical; validate 0/0; `cover.mjs --from 77.49 --to 84.61` PASS (96 samples skipped as declared, 79.52–80.04 s; nothing bare outside it).
+
+## r4-4ak-aerial-overscan.patch (hourly run, 2026-12-06 22:33Z; after r4-4ao-space-allow, step 45)
+
+Gate rows 4ak/4aq in `u2-city` (2.5, the whip up to the city from above). The aerial plate was exactly one frame (1000 × 562.5 u) and the whip lands at zoom 1.0, so while the whip's zoom was under 1 (0.75 → 1.0) the map dropped in as a card: navy sky at both sides (about 35 px) and a hard bottom edge with sky under it (62.73–62.88 s, `25-cand44_4ak_before_62.60-63.00.jpg`). Changes `plan/build/build_u2.py` and the regenerated `units/02-work/city.json`; plate geometry only, no camera, timing, text or audio change.
+
+| Change | Rule |
+|---|---|
+| The aerial plate scaled 1.25× about the same centre (−125, −1570.3, 1250 × 703.1 u). Measured on the camera path at every 1/180 s of the whip: whenever the plate is in view, the view is narrower than a plate of 1.2× (1.1× still shows its sides at 62.73–62.74 s); 1.25 adds the ambient camera's drift | I15, I6 (no card floating on a plain background), skill §5 (the whip connects two places) |
+| Its bottom edge, the one the whip comes up through, is feathered (`edgeFade.bottom` 0.078, 55 u), inside the 70 u between the plate's bottom and the landing frame's bottom (asserted in the builder) | I6; skill §2 (depth: the map dissolves into the sky instead of a line) |
+| The shelter plate moves with it so they still abut (x 1000 → 1125; gate 4ar); the shelter camera keys follow from its position as before | I15 |
+| The answer lights are placed on the plate's fractions, so they scale with it | PLAN 2.5 |
+
+Effect on the landed frame: at zoom 1.0 it shows the plate's central 80%, so the map reads 1.25× closer (streets and the river larger; the answer lights the same share of the frame).
+
+**Verified** on the 45-step chain (compiler 47c2ffd): builders byte-identical; validate 0/0; `cover.mjs --from 60.19 --to 69.65` PASS, worst bare 0.000%; `audit.mjs --from 60.19 --to 69.65 --step 0.1 --contrast` PASS; contact sheet 62.60–63.00 s every frame and stills at 62.80, 63.40, 65.40, 65.70 s read at full size (`25-4ak-aerial-overscan_after_*.jpg`): the map comes down full-width with its lower edge soft into the sky, the landing and the push are full-frame map, the shelter whip unchanged.
