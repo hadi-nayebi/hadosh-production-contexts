@@ -14,7 +14,8 @@ Fails when:
   - tools/validate.mjs reports an error;
   - with --stems: any effect rises within 16 dB of the narration (Hadi, 2026-11-29: effects at half volume or less);
   - with --stems: any effect sounds over a black screen (STANDARDS A10, Hadi S9; tools/fx_black.mjs).
-  - with --audit: tools/audit.mjs --contrast fails anywhere in the film (T1-T6, L1-L3, I3, I13; default step 0.25 s).
+  - with --audit: tools/audit.mjs --contrast fails anywhere in the film (T1-T6, L1-L3, I3, I13; default step 0.25 s), or
+    tools/cut_colour.py fails a same-light unit join (I14, video.json qa.sameLightJoins).
     Gate 4l (2026-11-30): a film was declared final with Unit 2 failing T1, T5, L2 and I13, because nothing in the
     delivery checks ran the picture audit. Only a run with --stems and --audit is a delivery check; without both it
     says so.
@@ -84,6 +85,11 @@ if '--audit' in sys.argv:
     summ = next((l for l in reversed(out) if 'samples' in l), (out or (r.stderr.strip().splitlines() or ['no output']))[-1])
     notes.append(f'audit.mjs --step {step} --contrast: {summ.strip()}')
     if r.returncode: fails.append(f'picture audit (R2): {summ.strip()}; first: ' + '; '.join(' '.join(l.split()) for l in out[:5]))
+    # I14: the colour step across every same-light unit join (video.json qa.sameLightJoins; tools/cut_colour.py)
+    r = subprocess.run([sys.executable, 'tools/cut_colour.py', '--out', str(root / 'build/cut-colour')], cwd=root, capture_output=True, text=True)
+    out = r.stdout.strip().splitlines(); (root / 'build/preflight-cut-colour.txt').write_text(r.stdout + r.stderr)
+    notes.append('cut_colour.py: ' + (out[-1] if out else 'no output') + ' (build/preflight-cut-colour.txt)')
+    if r.returncode: fails.append('colour step across a same-light join (I14): ' + ('; '.join(' '.join(l.split()) for l in out if (l.rstrip().endswith('FAIL') and not l.startswith('I14')) or l.startswith('not a join')) or r.stderr.strip()[-300:]))
 delivery = '--stems' in sys.argv and '--audit' in sys.argv
 notes.append('delivery check: ' + ('yes (stems and picture audit)' if delivery else 'NO: a delivery check needs --stems DIR and --audit'))
 print('\n'.join(notes))
