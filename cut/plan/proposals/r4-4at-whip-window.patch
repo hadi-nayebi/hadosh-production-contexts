@@ -1,0 +1,103 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 69dbe41..d44420d 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -61,6 +61,16 @@ def sources_A():
+     assert len(S) == len(WIN_A) and S[WIN_A.index(W1)] is None and d['report']['same_interior_neighbours_after'] == 0, 'rerun tools/window_variety.py (r4 #32)'
+     return S
+ SRC_A = sources_A()
++# gate 4at (hourly run 2026-12-06 23:32Z): the street's whip pans two frame widths right from the search window W1 and
++# ends inside its right-hand neighbour, which tools/find_windows.py --lit missed (its lit room is dim: mean luma gain 1.1
++# against 13+ for the windows it found, though its warmth gain, R - B, is 34). That window never lit, so the whip's last
++# frame (56.633 s) was its navy curtain smeared over the frame (p99.5 28/255) between the brick and the lit facade the
++# windows unit lands from. It is added to the lights only, not to the birds' targets (the street's flock and handoff stay
++# as they are); it lights in the wave, without a bird, as every window no bird reaches does. It shows its own room: its
++# distance to each neighbour's shown room is 0.52-0.88, over window_variety.py's 0.35 (r4 #32).
++_RIGHT = [r for r in WIN_A if r[0] > W1[0] + W1[2] and abs(r[0] - min(q[0] for q in WIN_A if q[0] > W1[0] + W1[2])) < 1]
++LEAD_WIN_A = [_RIGHT[0][0], W1[1], _RIGHT[0][2], W1[3]]   # the next column right of W1, in W1's row
++assert not any(abs(r[0] - LEAD_WIN_A[0]) < 1 and abs(r[1] - LEAD_WIN_A[1]) < 1 for r in WIN_A), 'gate 4at: the whip window is in WIN_A already'
+ 
+ plates = [
+   {'id': 'sky', 'type': 'image', 'asset': 'U2-sky-night', 'at': [-400, -160], 'size': [1800, 1012.5], 'depth': {'d': 6, 'hazeColor': NIGHT_AIR}, 'z': 0},
+@@ -123,11 +133,11 @@ land = {'id': 'land-birds', 'type': 'swarm', 'space': 'world', 'time': [0, s(t_w
+                                   'arrive': {'maxSpeed': 380, 'slowRadius': 30, 'k': 48, 'damping': 9}, 'consumeAt': 2.5},
+                          '_why': 'each bird flies into one window and is gone; the first land as L08 starts and the last at "work" (2.1), so the windows light as a wave while the narrator speaks'}}]}
+ lights = {'id': 'windows-A', 'type': 'lights', 'space': 'world', 'time': [0, st.duration], 'z': 4, 'depth': {'d': 1},
+-  'at': FA[:2], 'size': FA[2:], 'rects': WIN_A,
++  'at': FA[:2], 'size': FA[2:], 'rects': WIN_A + [LEAD_WIN_A],   # gate 4at: + the window the whip ends in
+   'ignite': {'time': [s(L08s), s(t_work)], 'order': 'wave', 'from': [FA[0], FA[1]], 'ramp': 0.3, 'swarm': 'land-birds', 'pad': 3, '_why': 'a window lights where its bird lands'},
+   'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]}, 'level': [0.8, 1.0]}
+ if PROVISIONAL: lights.update({'color': '#FFCF8A', 'blend': 'screen', '_provisional': 'placeholder facade: colour fills on a provisional grid until U2-facade-A(-lit) arrive'})
+-else: lights.update({'litAsset': 'U2-facade-A-lit', 'sources': SRC_A, '_sources': 'r4 #32: no two neighbouring windows show the same room (tools/window_variety.py)'})
++else: lights.update({'litAsset': 'U2-facade-A-lit', 'sources': SRC_A + [None], '_sources': 'r4 #32: no two neighbouring windows show the same room (tools/window_variety.py)'})
+ 
+ # ---------------- 2.2 L09: push through the hero's window to the search (P13 example in a real window) ----------------
+ # The interior (U2-window-search) sits behind window W1 and is seen only through it (`through`), slightly deeper than
+@@ -360,14 +370,14 @@ for p in street:
+     p['time'] = [0, cu.duration]
+     if p['id'] == 'sky': p.update({'at': [-700, -420], 'size': [2400, 1350]})
+ GLYPH_W = 2.8   # L3: 2 u at the city pull-back's widest zoom 0.75 is 2.67 u world, plus 5%
+-def facade_lights(id_, F, lit, f, z, t_on, sources=None):
+-    return {**({'sources': sources} if sources else {}), 'id': id_, 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': z, 'depth': {'d': 1}, 'at': F[:2], 'size': F[2:], 'rects': grid_rects(F, f),
++def facade_lights(id_, F, lit, f, z, t_on, sources=None, extra=()):   # extra: windows the detection missed (gate 4at), appended
++    return {**({'sources': sources + [None] * len(extra)} if sources else {}), 'id': id_, 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': z, 'depth': {'d': 1}, 'at': F[:2], 'size': F[2:], 'rects': grid_rects(F, f) + list(extra),
+             'litAsset': lit, 'ignite': {'time': [t_on, R3(t_on + 0.5)], 'order': 'random', 'ramp': 0.25}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]}, 'level': [0.8, 1.0],
+             'content': {'kind': 'wave-to-lines', 'time': [c(L11s), c(L11e - 0.6)], 'dur': 1.3, 'share': 0.6, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
+             'strokeRole': 'secondary', '_rule': 'L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)',
+             '_why': '2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)'}
+ ASSETS.update({i: IMGU2(i) for i in ['U2-facade-B-lit', 'U2-facade-C-lit']})
+-city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.windows.json', 4, 0, SRC_A),
++city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.windows.json', 4, 0, SRC_A, [LEAD_WIN_A]),   # gate 4at: lit here too, as in the street
+                facade_lights('lights-B', FB, 'U2-facade-B-lit', 'U2-facade-B.windows.json', 2.5, 0),
+                facade_lights('lights-C', FC, 'U2-facade-C-lit', 'U2-facade-C.windows.json', 2.6, 0)]
+ # 2.5: a vertical whip up from the street lands on the city seen from above (U2-city-aerial-night), placed above the
+diff --git a/cut/units/02-work/city.json b/cut/units/02-work/city.json
+index 8ba0c31..4dbfa4b 100644
+--- a/cut/units/02-work/city.json
++++ b/cut/units/02-work/city.json
+@@ -597,6 +597,7 @@
+        30,
+        0
+       ],
++      null,
+       null
+      ],
+      "id": "lights-A",
+@@ -1110,6 +1111,12 @@
+        446.245,
+        39.249,
+        29.099
++      ],
++      [
++       800.046,
++       236.876,
++       39.249,
++       28.419
+       ]
+      ],
+      "litAsset": "U2-facade-A-lit",
+diff --git a/cut/units/02-work/street.json b/cut/units/02-work/street.json
+index 91fa777..144864f 100644
+--- a/cut/units/02-work/street.json
++++ b/cut/units/02-work/street.json
+@@ -985,6 +985,12 @@
+        446.245,
+        39.249,
+        29.099
++      ],
++      [
++       800.046,
++       236.876,
++       39.249,
++       28.419
+       ]
+      ],
+      "ignite": {
+@@ -1219,6 +1225,7 @@
+        30,
+        0
+       ],
++      null,
+       null
+      ],
+      "_sources": "r4 #32: no two neighbouring windows show the same room (tools/window_variety.py)"

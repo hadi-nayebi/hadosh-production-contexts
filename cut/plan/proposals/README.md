@@ -581,3 +581,16 @@ Gate row 4am: the "ghost eraser" over "agents doing jobs" at 150.50–150.53 s i
 | It climbs first at "today" (x 730: the halo's left edge 705 clears the row's end at 693 with the brush) to y 110, the erased title band, empty there until the title is written after it lands; x leaves 0.12 s after y and runs left along the band: one arc, eased (signature) | I3 (nothing crosses readable text), skill §4 (arcs, 1/3 rule: two legs of 207/209 u) |
 
 **Verified** on the 47-step chain: builders byte-identical; validate 0/0; `audit.mjs --from 147 --to 154.42 --step 0.1 --contrast` PASS; hero position probed every 1/240 s over 150.40–150.90 s: nearest approach to the row's chalk 37.2 u (halo 25 u), was through it; stills at 150.50, 150.567, 150.633, 150.90 s read at full size (`25-4am-hero-climb_after_150.50-150.90.jpg`; before `25-cand46_4am_before_150.47-150.57.jpg`): "agents doing jobs" untouched, the dot lands as before.
+
+## r4-4at-whip-window.patch (hourly run, 2026-12-06 23:32Z; after r4-4am-hero-climb, step 48)
+
+Gate row 4at: with the shutter clamped to its own unit (compiler 296e6ac, gate 4al), the street's last frame (56.633 s) is the whip's own end: a navy smear (p99.5 28/255 at 480 × 270) between the brick (56.60 s) and the lit facade the windows unit lands from (56.667 s). The whip pans two frame widths right from the search window W1 and ends inside its right-hand neighbour (world 800–839 × 237–265), which `tools/find_windows.py --lit` missed: its lit room is dim (twin − plate mean luma 1.1, against 13+ for every window it found), though it is lit (warmth gain R − B 34). So it never lit, and the frame showed the plate's navy curtain. Changes `plan/build/build_u2.py` and the regenerated `units/02-work/street.json` and `city.json`.
+
+| Change | Rule |
+|---|---|
+| `LEAD_WIN_A`: the next window right of W1, in W1's row (from WIN_A's geometry, asserted absent from WIN_A), appended to the street's `windows-A` rects and the city's `lights-A` (so it is lit in both units: continuity), sources `null` (its own room: distance to each neighbour's shown room 0.52–0.88, over window_variety.py's 0.35) | skill §5 (a whip connects two shots through what they share, no dark gap); r4 #32 (no neighbouring copies) |
+| Not added to the birds' targets: the street flock, the sky handoff and every other window's ignition are unchanged (appended last: the wave's farthest key and every earlier window's random draws stay the same); it lights in the wave without a bird, as every window no bird reaches does | I3/A10 context: nothing else moves |
+
+The other 13 windows the detection missed (all lit in the twin, warmth gain 32–55) stay dark: they read as unlit flats in the 2.4 pull-back, and adding them to the birds' targets would re-run the flock and the handoff. Noted for the owner.
+
+**Verified** on the 48-step chain: builders byte-identical but for street.json and city.json (7 lines each); validate 0/0; `audit.mjs --contrast` 52.0–56.64 s and 60.19–64.0 s every 0.1 s PASS; `cover.mjs` 56.3–56.7 s and 60.19–62.0 s PASS (0.000%); frames 56.567–56.667 s and 61.5 s read at full size (`26-4at_56.60-56.67_after.jpg`: 56.633 s is now the lit room smeared, p99.5 62/255, between the brick and the lit facade); render chunk keys change only for u2-street and u2-city.
