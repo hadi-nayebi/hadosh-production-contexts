@@ -1,18 +1,17 @@
 diff --git a/cut/plan/build/build_u4.py b/cut/plan/build/build_u4.py
-index d490857..03c418b 100644
+index 3fc7d24..293f225 100644
 --- a/cut/plan/build/build_u4.py
 +++ b/cut/plan/build/build_u4.py
-@@ -81,7 +81,8 @@ X0 = SLATE[0] + 22
- ROW = {'title': 92, 'boxes': 140, 'example': 172, 'line': 192, 'years': 218, 'promises': 255}
- # gate 4ad: the example row 168 -> 172 with the example at T1 34 u: at 168 its ascenders rose into the eraser's pass over
+@@ -83,6 +83,8 @@ ROW = {'title': 92, 'boxes': 140, 'example': 175, 'line': 192, 'years': 218, 'pr
  # the predict row (150.6 s, "the" under the eraser, T6 4.44:1); it has no descenders, and "agents doing jobs" opposite
--# keeps 4 u world (7 u on screen) between its descenders and the timeline's stroke
-+# keeps 4 u world (7 u on screen) between its descenders and the timeline's stroke. Not lower: at 175 the eraser's flight
-+# out to the first pass (149.5 s) crossed "agents" (T6 4.02:1); its flights cross the rows either way (gate 4ah, open)
+ # keeps about 9 u world (15 u on screen) between its descenders and the timeline's stroke; at 172 the eraser's felt still
+ # touched the ascenders of the second "the" at 150.6 s (full-size still), so 175 leaves about 3 u world
++# gate 4ah: at 175 the eraser's old diagonal flight out to the first pass (149.5 s) crossed "agents" (T6 4.02:1); the
++# flights below now go round the writing, so the row stays at 175 for the passes
  e1 = chalk_write('series', 'In this series', 48, [X0, ROW['title']], t_series, 9.0, 'T3', 100)                     # PLAN 4.1: T3 48 u, top left, at "series"
  e2 = chalk_write('predict', 'predict the next word', 34, [X0, ROW['boxes']], t_one, 9.5, 'T1', 300)               # T1 34 u, at "one"
  assert e2 <= t_another + 0.05, ('the left box must be written before "another"', e2, t_another)
-@@ -190,7 +191,7 @@ def erase_time(n):
+@@ -191,7 +193,7 @@ def erase_time(n):
  # empty stretch of the same rail (world x 540-595, same rows: plain slate and rail, out of the shafts) covers its spot,
  # so there are never two erasers. U4-eraser's visible part is 62.6 x 20.6 u at a 64 u box, so a 52 u box matches it.
  RAIL_E = (703.4, 273.8); ERASER_S = 52
@@ -21,7 +20,7 @@ index d490857..03c418b 100644
  def via(a, b, f, lift):                          # an arc key between a and b (skill §4 arcs, 1/3 rule: no single move crosses > 1/3 of the frame)
      return [R3(a[0] + (b[0] - a[0]) * f), R3(a[1] + (b[1] - a[1]) * f - lift)]
  # The passes run between the slate's edges less half the eraser's visible width (62.6/64 of its 52 u box) and 2 u: centred on
-@@ -199,8 +200,19 @@ def via(a, b, f, lift):                          # an arc key between a and b (s
+@@ -200,8 +202,19 @@ def via(a, b, f, lift):                          # an arc key between a and b (s
  EH = R3(62.6 / 64 * ERASER_S / 2 + 2)
  PASS_X = (R3(ER[0] + EH), R3(ER[2] - EH))
  P_start, P_end = (PASS_X[0], P1y), (PASS_X[0], P2y)
@@ -43,11 +42,11 @@ index d490857..03c418b 100644
  xs = [[t_, p_[0], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.3), PASS_X[1], 'inout']] + [[t_, p_[0], 'inout'] for t_, p_ in k_back]
  ys = [[t_, p_[1], 'inout'] for t_, p_ in k_out] + [[R3(te0 + 0.27), P1y], [R3(te0 + 0.33), P2y, 'inout']] + [[t_, p_[1], 'inout'] for t_, p_ in k_back[1:]]
  xs[0] = xs[0][:2]; ys[0] = ys[0][:2]
-diff --git a/cut/units/04-board/unit.json b/cut/units/04-board/unit.json
-index a102ac0..38f6e4e 100644
---- a/cut/units/04-board/unit.json
-+++ b/cut/units/04-board/unit.json
-@@ -19094,8 +19094,8 @@
+diff --git a/cut/units/04-board/unit-ending-t01.json b/cut/units/04-board/unit-ending-t01.json
+index ecbb3c5..345e51e 100644
+--- a/cut/units/04-board/unit-ending-t01.json
++++ b/cut/units/04-board/unit-ending-t01.json
+@@ -19068,8 +19068,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -58,7 +57,7 @@ index a102ac0..38f6e4e 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19130,8 +19130,8 @@
+@@ -19104,8 +19104,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -69,7 +68,7 @@ index a102ac0..38f6e4e 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19166,8 +19166,8 @@
+@@ -19140,8 +19140,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -80,7 +79,7 @@ index a102ac0..38f6e4e 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19201,8 +19201,8 @@
+@@ -19175,8 +19175,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -91,7 +90,7 @@ index a102ac0..38f6e4e 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19271,8 +19271,8 @@
+@@ -19245,8 +19245,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -102,7 +101,7 @@ index a102ac0..38f6e4e 100644
       ],
       "asset": "U4-eraser",
       "at": [
-@@ -19290,17 +19290,27 @@
+@@ -19264,17 +19264,27 @@
       "tracks": {
        "x": [
         [
@@ -135,7 +134,7 @@ index a102ac0..38f6e4e 100644
          "inout"
         ],
         [
-@@ -19319,34 +19329,54 @@
+@@ -19293,34 +19303,54 @@
          "inout"
         ],
         [
@@ -200,7 +199,7 @@ index a102ac0..38f6e4e 100644
          "inout"
         ],
         [
-@@ -19364,37 +19394,47 @@
+@@ -19338,37 +19368,47 @@
          "inout"
         ],
         [
@@ -257,7 +256,7 @@ index a102ac0..38f6e4e 100644
          0,
          "inout"
         ]
-@@ -19407,8 +19447,8 @@
+@@ -19381,8 +19421,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -268,7 +267,7 @@ index a102ac0..38f6e4e 100644
       ],
       "asset": "U4-eraser-plate",
       "at": [
-@@ -19426,17 +19466,27 @@
+@@ -19400,17 +19440,27 @@
       "tracks": {
        "x": [
         [
@@ -301,7 +300,7 @@ index a102ac0..38f6e4e 100644
          "inout"
         ],
         [
-@@ -19455,34 +19505,54 @@
+@@ -19429,34 +19479,54 @@
          "inout"
         ],
         [
@@ -366,7 +365,7 @@ index a102ac0..38f6e4e 100644
          "inout"
         ],
         [
-@@ -19500,37 +19570,47 @@
+@@ -19474,37 +19544,47 @@
          "inout"
         ],
         [
@@ -424,7 +423,7 @@ index a102ac0..38f6e4e 100644
          "inout"
         ]
 diff --git a/cut/units/04-board/unit-stick.json b/cut/units/04-board/unit-stick.json
-index 1ac1761..7e7ad9b 100644
+index b2794ae..04c65eb 100644
 --- a/cut/units/04-board/unit-stick.json
 +++ b/cut/units/04-board/unit-stick.json
 @@ -19092,8 +19092,8 @@
@@ -803,11 +802,11 @@ index 1ac1761..7e7ad9b 100644
          1,
          "inout"
         ]
-diff --git a/cut/units/04-board/unit-ending-t01.json b/cut/units/04-board/unit-ending-t01.json
-index 58a4fd0..631a486 100644
---- a/cut/units/04-board/unit-ending-t01.json
-+++ b/cut/units/04-board/unit-ending-t01.json
-@@ -19068,8 +19068,8 @@
+diff --git a/cut/units/04-board/unit.json b/cut/units/04-board/unit.json
+index 53b228c..7a798e4 100644
+--- a/cut/units/04-board/unit.json
++++ b/cut/units/04-board/unit.json
+@@ -19094,8 +19094,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -818,7 +817,7 @@ index 58a4fd0..631a486 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19104,8 +19104,8 @@
+@@ -19130,8 +19130,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -829,7 +828,7 @@ index 58a4fd0..631a486 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19140,8 +19140,8 @@
+@@ -19166,8 +19166,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -840,7 +839,7 @@ index 58a4fd0..631a486 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19175,8 +19175,8 @@
+@@ -19201,8 +19201,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -851,7 +850,7 @@ index 58a4fd0..631a486 100644
       ],
       "asset": "U4-classroom",
       "at": [
-@@ -19245,8 +19245,8 @@
+@@ -19271,8 +19271,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -862,7 +861,7 @@ index 58a4fd0..631a486 100644
       ],
       "asset": "U4-eraser",
       "at": [
-@@ -19264,17 +19264,27 @@
+@@ -19290,17 +19290,27 @@
       "tracks": {
        "x": [
         [
@@ -895,7 +894,7 @@ index 58a4fd0..631a486 100644
          "inout"
         ],
         [
-@@ -19293,34 +19303,54 @@
+@@ -19319,34 +19329,54 @@
          "inout"
         ],
         [
@@ -960,7 +959,7 @@ index 58a4fd0..631a486 100644
          "inout"
         ],
         [
-@@ -19338,37 +19368,47 @@
+@@ -19364,37 +19394,47 @@
          "inout"
         ],
         [
@@ -1017,7 +1016,7 @@ index 58a4fd0..631a486 100644
          0,
          "inout"
         ]
-@@ -19381,8 +19421,8 @@
+@@ -19407,8 +19447,8 @@
       "type": "image",
       "space": "world",
       "time": [
@@ -1028,7 +1027,7 @@ index 58a4fd0..631a486 100644
       ],
       "asset": "U4-eraser-plate",
       "at": [
-@@ -19400,17 +19440,27 @@
+@@ -19426,17 +19466,27 @@
       "tracks": {
        "x": [
         [
@@ -1061,7 +1060,7 @@ index 58a4fd0..631a486 100644
          "inout"
         ],
         [
-@@ -19429,34 +19479,54 @@
+@@ -19455,34 +19505,54 @@
          "inout"
         ],
         [
@@ -1126,7 +1125,7 @@ index 58a4fd0..631a486 100644
          "inout"
         ],
         [
-@@ -19474,37 +19544,47 @@
+@@ -19500,37 +19570,47 @@
          "inout"
         ],
         [
