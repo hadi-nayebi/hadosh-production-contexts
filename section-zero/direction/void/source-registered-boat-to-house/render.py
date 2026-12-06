@@ -207,6 +207,8 @@ def frame(i):
  im=void.copy()
  glow(im,origin,124*(1-.8*retreat),1)
  focus=ease(u,14.15,15.45)*(1-ease(u,24.7,28.1))
+ from local_surface import surface
+ surface(im,origin,tips.mean(axis=0),tips,(156,159,172),ease(u,5.5,13)*(1-ease(u,24.2,27)))
  shaft_opacity=1-.40*focus
  shaft_layer=im.copy() if focus else im
  for n,tip in zip(names,tips):arrow(shaft_layer,origin,tip,color[n],5.-1.4*ease(u,5.7,13.4))

@@ -17,7 +17,8 @@ PAGES = [
  ('Tracing the other differences', [('65',.66,'Cutter and the patrol direction'),('65a',.58,'Sport and transport'),('66',.60,'The two home examples recur'),('66a',.74,'Material directions emerge')]),
  ('Local property windows', [('67a',.09,'Two local charts within the map'),('67a',.37,'Boat grouping changes to purpose'),('67a',.75,'House grouping changes to location'),('68',.48,'Local fans begin to resolve')]),
  ('Concept regions', [('68',.31,'Natural materials'),('68',.81,'Things built and properties'),('69',.62,'Activities join'),('69',.95,'Four visible regions')]),
- ('Language space', [('70',.80,'English direction'),('71',.95,'Twelve local maps'),('72',.88,'Spanish boat direction'),('73',.98,'Settled language map')])
+ ('Language space', [('70',.80,'English direction'),('71',.95,'Twelve local maps'),('72',.88,'Spanish boat direction'),('73',.98,'Settled language map')]),
+ ('Relationships and translation', [('74',.40,'First offset'),('74',.88,'Two parallel offsets'),('75',.72,'Translation examples'),('75',.99,'Language overview')])
 ]
 
 def build(movie, output):

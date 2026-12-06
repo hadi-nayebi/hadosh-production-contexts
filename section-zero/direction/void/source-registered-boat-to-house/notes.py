@@ -69,6 +69,10 @@ shot_notes.update({
  '71':'Pull back from the English tip and reveal twelve named language charts around their shared origin.',
  '72':'Approach English boat, travel to the matching Spanish direction, and settle on barco.',
  '73':'Pull back from Spanish and hold all twelve language maps together.'})
+shot_notes["74"]="Follow the two parallel illustrative word offsets in the English local map."
+shot_notes["75"]="Recall the 2017 translation experiments. Return to the full language map and pulse the three languages." 
+shot_notes["49"] += " Shade the taper and join the actual local endpoints as the imagined fourth axis is introduced."
+shot_notes["67a"] += " The faceted surfaces change with the local samples." 
 rows=json.loads(Path(__file__).with_name("review-word-timing.json").read_text())
 beats=[(r["line"],[],shot_notes[r["beat"]]) for r in rows if r["beat"]!="entry"]
 if __name__=='__main__':

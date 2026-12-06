@@ -3,6 +3,7 @@ import math
 import numpy as np
 import cv2 as cv
 import home_space as homes
+from local_surface import surface
 from language_space import regroup,family_labels
 from direction_details import feed,key,member_offsets
 from teaching_props import prop,window
@@ -113,6 +114,8 @@ def expanded(im,phase,base,old_origin,api,boat_views):
             featured=name in ('boatness','house')
             radius=(15+40*inspect if featured else 13+7*inspect)*bloom
             if name=='house':radius+=78*visit*bloom
+            surface(im,origin,tip,tip+radius*offsets,color,bloom)
+            arrow(im,origin,tip,color,3.2)
             for idx,d in enumerate(offsets):
                 end=tip+radius*d
                 if name=='house' and visit>.01:

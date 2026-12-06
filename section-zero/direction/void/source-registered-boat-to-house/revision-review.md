@@ -29,3 +29,13 @@ For the next session, begin from the settled twelve-concept map in the latest se
 ## Language-space ending
 
 Beat 68 now turns the means to group natural materials, things built, and properties as the narrator names them. Beat 69 brings the activity directions together. After the regions settle, the camera reveals their common English direction and then widens to twelve named language maps. The local color pattern remains legible at the tips. The close move connects English boat with Spanish barco. The camera returns to the complete map, ready for the later word equations. The layout illustrates semantic correspondence. Language positions and local offsets are authored teaching geometry.
+
+## Local surfaces and language relationships
+
+Connect angular neighbors at the actual projected tips before drawing individual arrows. Vary category reach, preserve each group, and carry the faceted surfaces into the language charts. The descriptive language coordinates are assigned for readability, with three Romance languages together, English near German, and Hindi near Bengali. Coordinates do not measure linguistic similarity. Mandarin and Japanese have separate origins; no common family is asserted. The colored local directions stay registered while the larger camera changes.
+
+Beat 49 introduces an imagined fourth perpendicular axis. Separate local origins in a 2D projection make nested variation visible. Beat 74 illustrates approximately parallel semantic differences with man, woman, king and queen. The illustrative offsets in the diagram use the same displacement. Beat 75 recalls the original Transformer translation tasks, English to German and to French. For the next revision verify that the example pairs remain clear on mobile and that local surface edges are drawn from the same endpoints used for the arrows.
+
+Scientific references: Mikolov, Yih and Zweig (2013), https://aclanthology.org/N13-1090/ ; Vaswani and colleagues (2017), https://arxiv.org/abs/1706.03762 .
+
+The two narration pickups around the first shaft reveal name the workshop tile and the second workshop photograph. Both describe a visible change: the apparent spread of the tips and the way the original pattern returns as the shafts line up. Use these physical anchors for future recalls.
