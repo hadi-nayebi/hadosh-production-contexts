@@ -37,7 +37,7 @@ def expanded(im,phase,base,old_origin,api,boat_views):
     yaw=math.radians(25)*rotation
     pitch=math.radians(-12)*rotation
     origin=blend(old_origin,C,open_map)
-    glow(im,origin,25+24*open_map,1)
+
     def endpoint(name):
         a,z,_=LAYOUT[name];r=math.radians(a)
         x=319*math.cos(r);y=222*math.sin(r)
@@ -47,6 +47,22 @@ def expanded(im,phase,base,old_origin,api,boat_views):
         if name in base:return blend(base[name],target,open_map)
         return target
     destinations={name:endpoint(name) for name in LAYOUT}
+    # Revisit the home examples briefly while keeping the common origin in view.
+    visit=ease(phase,.018,.11)*(1-ease(phase,.62,1.0))
+    focus=destinations['house'].copy()
+    def camera(point):
+        return point + visit*(np.array([730.,276.])-focus+.22*(point-focus))
+    origin=camera(origin)
+    destinations={name:camera(tip) for name,tip in destinations.items()}
+    glow(im,origin,25+24*open_map,1)
+    material_codes=np.repeat([1.,0.,-1.],4)
+    home_offsets=np.column_stack((homes.area_age[:,0],homes.area_age[:,1]*.68+material_codes*90))
+    home_offsets-=home_offsets.mean(0)
+    home_offsets/=np.linalg.norm(home_offsets,axis=1).max()
+    home_bloom=ease(phase,.01,.075)
+    home_radius=(15+40*inspect+78*visit)*home_bloom*(1-collapse)
+    sources={m:destinations['house']+home_radius*home_offsets[4*i:4*i+4].mean(0)
+             for i,m in enumerate(homes.MATERIALS)}
     queue=[]
     wood_view=ease(phase,2.23,2.34)
     boat_view=ease(phase,2.04,2.17)
@@ -62,11 +78,12 @@ def expanded(im,phase,base,old_origin,api,boat_views):
             progress=ease(phase,on,on+duration)
             if phase<=on:continue
             parent='boatness' if name=='speed' else 'house'
-            tail=blend(destinations[parent],origin,progress)
+            source=sources.get(name,destinations[parent])
+            tail=blend(source,origin,progress)
             displacement=tip-origin
             head=tail+displacement*(.085+.915*progress)*ease(phase,on,on+.09)
             difference(im,tail,head,progress,line,arrow,color)
-            feed(im,destinations[parent],origin,displacement,3.45*(phase-on),
+            feed(im,source,origin,displacement,3.45*(phase-on),
                  ease(phase,on+.08,on+.23)*(1-ease(phase,on+.90,on+1.16)),line,color)
             spread=math.sin(math.pi*ease(phase,on+.31,on+.85))
             for dx,dy in [(-8,-7),(-4,9),(7,-5),(5,3)]:
@@ -74,7 +91,7 @@ def expanded(im,phase,base,old_origin,api,boat_views):
         # Each visible cluster has a shared origin in the wide map, plus its
         # own local center at the mean tip. Retain the tip data until the collapse.
         visible=ease(phase,.025,.18) if name in base else ease(progress,.81,1.)
-        bloom=visible*(1-collapse)
+        bloom=(home_bloom if name=='house' else visible)*(1-collapse)
         if bloom>.002:
             if name=='boatness':
                 first,second,_=boat_views
@@ -94,8 +111,13 @@ def expanded(im,phase,base,old_origin,api,boat_views):
             offsets=offsets/max(1,np.linalg.norm(offsets,axis=1).max())
             featured=name in ('boatness','house')
             radius=(15+40*inspect if featured else 13+7*inspect)*bloom
-            for d in offsets:
+            if name=='house':radius+=78*visit*bloom
+            for idx,d in enumerate(offsets):
                 end=tip+radius*d
+                if name=='house' and visit>.01:
+                    mat=homes.HOMES[idx][3]
+                    pigment=blend(np.array(color),np.array(homes.INK[mat]),visit)
+                    arrow(im,tip,end,pigment*visit,2.8)
                 root=blend(origin,tip,.64+.17*inspect)
                 line(im,root,end,np.array(color)*(.30 if featured else .32)*bloom,1)
                 if featured:

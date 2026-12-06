@@ -98,9 +98,9 @@ def scene(t,api,category_clock,map_phase=None):
             i=names.index(vessel)
             base[word]=project(origin+pts[i]*factor,purpose_depth[i]*factor*wide)
         next_view=expanded(im,map_phase,base,tail,(C,arrow,line,ease,blend,glow),(side,pts,groups))
-        if map_phase<.16:
+        if map_phase<.018:
             previous=scene(t,api,category_clock)
-            return blend(previous,next_view,ease(map_phase,0,.16)).astype('uint8')
+            return blend(previous,next_view,ease(map_phase,0,.018)).astype('uint8')
         return next_view
     # Follow the active coordinate origin in world space. When the camera
     # visits house, its focus and the halo travel to the same local point.

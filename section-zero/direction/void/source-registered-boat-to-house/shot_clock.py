@@ -13,7 +13,7 @@ starts=np.r_[0,np.cumsum(durations)]
 poses={'45':0,'46':9.7,'47':19.5,'48':28.5,'49':35.5,'49a':39.95,'50':43,
        '51':52.8,'52':60.8,'53':68.8,'53a':77.4,'54':77.4,'54a':84,
        '55':85.8,'56':94.6,'56a':99.85,'57':103.55,'58':111.4,'59':121.4,
-       '60':129.2,'61':137.6,'62':145.3,'63':153.9,'63a':157.55,
+       '60':129.2,'60b':131.95,'61':137.6,'62':145.3,'63':153.9,'63a':157.55,
        '64':159.95,'65':162.,'65a':167.6,'66':176.8,'66a':176.8,
        '67':176.8,'67a':176.8,'68':176.8,'69':176.8}
 timing=json.loads((ROOT/'review-word-timing.json').read_text())
@@ -27,7 +27,7 @@ def add(k,seconds,value):
 # Freeze the purpose map during category narration, including the ceramic comparison.
 add('54a',durations[ids.index('54a')]-.85,84)
 # Register the cues that depend on geometry to the actual word, across each retake.
-for k,word,q in [('59','size',3.1),('59','age',3.7),('60','wooden',12.1),
+for k,word,q in [('59','floor',3.1),('59','age',3.7),('60b','wooden',12.1),
                  ('61','brick',16.3),('61','stone',16.92)]:
     # Beat 59 says size twice. Select its first occurrence.
     row=next(r for r in timing if r['beat']==k)

@@ -59,6 +59,9 @@ shot_notes = {'45': 'The dot grows steadily into the first photograph. The photo
  '67a': 'Open the boat and house tips. The boat view scrolls from size, history and speed to purpose. Then '
         'the house view switches material to location while retaining floor area and age. Keep the rest of '
         'the map in place.'}
+shot_notes["60b"]="The wood tier rises on the spoken example after the viewer has considered the question."
+shot_notes["60"]="Hold on the homes while the narrator asks which property to add. Leave time for an answer."
+shot_notes["66"]="Approach the house tip and recover its twelve local examples before drawing material directions outward."
 rows=json.loads(Path(__file__).with_name("review-word-timing.json").read_text())
 beats=[(r["line"],[],shot_notes[r["beat"]]) for r in rows if r["beat"]!="entry"]
 if __name__=='__main__':
