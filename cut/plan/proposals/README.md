@@ -571,3 +571,13 @@ The last I15 failures on the whole film once the compiler's measurement fix (47c
 | 56.67–56.83 s, a vertical seam in the whip, 0.9% | the lead facade (gate 4af) butted the voice window at x 0, and its crop reached the cut-out's last columns (alpha 2–245); the lit twin's interior alpha is 240–252 in places with nothing behind it | the lead runs 4 u under the window, its crop's right edge 0.93 → 0.92, and the street's base plate U2-facade-A sits under it (the street's own pairing) | I15 |
 
 **Verified** on the 46-step chain (compiler 47c2ffd): builders byte-identical; validate 0/0; `cover.mjs --from 0 --to 12.15` PASS (worst 0.004%), `--from 56.64 --to 60.19` PASS (0.000%); `audit.mjs --contrast --step 0.1` PASS on 0–12.15 s and 56.64–60.19 s; render stills at 2.0, 6.0 and 12.1 s identical to the chain without it, at 57.2 s identical; before/after at 11.54, 11.80 and 56.70 s read at full size (`25-r4-cover-seams_*.jpg`): the sky runs on to the frame's right edge in the push, the rooftops' base continues, the whip passes one continuous facade.
+
+## r4-4am-hero-climb.patch (hourly run, 2026-12-06 22:33Z; after r4-cover-seams, step 47)
+
+Gate row 4am: the "ghost eraser" over "agents doing jobs" at 150.50–150.53 s is the hero (`hero-title`) on its way from "today" to the title's decimal point: x and y set off together, so the dot (halo 25 u) and its motion blur ran left across the tops of the row (chalk x 547–690, y 160–179). Changes `plan/build/build_u4.py` and the regenerated `units/04-board/unit.json` (and the two review variants that share the builder). Timing of the flight and its landing unchanged (e_3 − 0.1 → t_land).
+
+| Change | Rule |
+|---|---|
+| It climbs first at "today" (x 730: the halo's left edge 705 clears the row's end at 693 with the brush) to y 110, the erased title band, empty there until the title is written after it lands; x leaves 0.12 s after y and runs left along the band: one arc, eased (signature) | I3 (nothing crosses readable text), skill §4 (arcs, 1/3 rule: two legs of 207/209 u) |
+
+**Verified** on the 47-step chain: builders byte-identical; validate 0/0; `audit.mjs --from 147 --to 154.42 --step 0.1 --contrast` PASS; hero position probed every 1/240 s over 150.40–150.90 s: nearest approach to the row's chalk 37.2 u (halo 25 u), was through it; stills at 150.50, 150.567, 150.633, 150.90 s read at full size (`25-4am-hero-climb_after_150.50-150.90.jpg`; before `25-cand46_4am_before_150.47-150.57.jpg`): "agents doing jobs" untouched, the dot lands as before.

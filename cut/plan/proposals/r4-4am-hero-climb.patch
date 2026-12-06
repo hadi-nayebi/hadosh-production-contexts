@@ -1,0 +1,95 @@
+diff --git a/cut/plan/build/build_u4.py b/cut/plan/build/build_u4.py
+index 293f225..4f9b3c2 100644
+--- a/cut/plan/build/build_u4.py
++++ b/cut/plan/build/build_u4.py
+@@ -289,7 +289,11 @@ DOT = (R3(TX + STROKES['glyphs']['3']['adv'] * TS + 0.115 * TS), R3(TY - 0.066 *
+ t_land = R3(e_3 + 0.35)
+ hero_end = {'id': 'hero-title', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [R3(e_3 - 0.1), END], 'z': 12, 'depth': {'d': 1},
+             'at': [LX1, LY], **hero_dot(screen=True), 'streak': {'factor': 0.05, 'max': 20},
+-            'tracks': {'x': [[R3(e_3 - 0.1), 0], [t_land, R3(DOT[0] - LX1), 'signature']], 'y': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.12), -40, 'signature'], [t_land, R3(DOT[1] - LY), 'signature']],
++            # gate 4am (hourly run 2026-12-06 22:33Z): x and y set off together, so the hero (halo 25 u) and its motion blur crossed the
++            # tops of "agents doing jobs" (chalk x 547-690, y 160-179) at 150.47-150.57 s, read as a ghost. It now climbs at "today"
++            # (x 730: the halo's left edge 705 clears the row's end) into the erased title band (y 110, empty there until the title
++            # is written after it lands), and only then turns left along it to the decimal point: an arc, x leaving 0.12 s after y.
++            'tracks': {'x': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.02), 0], [t_land, R3(DOT[0] - LX1), 'signature']], 'y': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.14), R3(110 - LY), 'signature'], [t_land, R3(DOT[1] - LY), 'signature']],
+                        'opacity': [[R3(e_3 - 0.1), 0], [R3(e_3 + 0.05), 1]]},
+             '_why': 'PLAN §1 / 4.3: the hero leaves "today" on an arc (skill §4) and lands as the decimal point of the title'}
+ e_title = chalk_write('title-b', '2 Quadrillion Tokens', 60, [R3(TX + (STROKES['glyphs']['3']['adv'] + STROKES['glyphs']['.']['adv']) * TS), TY], R3(t_land + 0.05), 12.0, 'T3', 2400)
+diff --git a/cut/units/04-board/unit-ending-t01.json b/cut/units/04-board/unit-ending-t01.json
+index 345e51e..c9baf86 100644
+--- a/cut/units/04-board/unit-ending-t01.json
++++ b/cut/units/04-board/unit-ending-t01.json
+@@ -35422,6 +35422,10 @@
+         21.073,
+         0
+        ],
++       [
++        21.193,
++        0
++       ],
+        [
+         21.523,
+         -415.674,
+@@ -35434,8 +35438,8 @@
+         0
+        ],
+        [
+-        21.293,
+-        -40,
++        21.313,
++        -82,
+         "signature"
+        ],
+        [
+diff --git a/cut/units/04-board/unit-stick.json b/cut/units/04-board/unit-stick.json
+index 04c65eb..65f4fa1 100644
+--- a/cut/units/04-board/unit-stick.json
++++ b/cut/units/04-board/unit-stick.json
+@@ -36068,6 +36068,10 @@
+         21.073,
+         0
+        ],
++       [
++        21.193,
++        0
++       ],
+        [
+         21.523,
+         -415.674,
+@@ -36080,8 +36084,8 @@
+         0
+        ],
+        [
+-        21.293,
+-        -40,
++        21.313,
++        -82,
+         "signature"
+        ],
+        [
+diff --git a/cut/units/04-board/unit.json b/cut/units/04-board/unit.json
+index 7a798e4..35d61d7 100644
+--- a/cut/units/04-board/unit.json
++++ b/cut/units/04-board/unit.json
+@@ -35448,6 +35448,10 @@
+         21.073,
+         0
+        ],
++       [
++        21.193,
++        0
++       ],
+        [
+         21.523,
+         -415.674,
+@@ -35460,8 +35464,8 @@
+         0
+        ],
+        [
+-        21.293,
+-        -40,
++        21.313,
++        -82,
+         "signature"
+        ],
+        [
