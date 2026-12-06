@@ -206,7 +206,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 **1.14 Transition, 45.00–47.60**
 - **M:**
   - The river breaks, and the flock dives toward the city in one sweep.
-  - Dusk turns to night inside the move.
+  - Dusk turns to night inside the move. The light changes colour as well as level: the sky's dusk-fall twins stop down 1.8 stops and take the night's white balance (R 0.45, G 0.2, B 1 in linear light), so the slate-teal dusk reaches the street's navy over the dive and the sky across the 46.85 s cut steps by ΔE*ab 1.1 (I14, gate 4q; proposal `r4-4q-sky-night-balance.patch`). The horizon glow stays warm.
   - Each bird lands in a window of a building face, which lights up. Birds become lit windows: a match transition.
 - **C:** a crane down (tilt, 1.0 s, signature easing).
 - **♪:** a recorded wind gust or whoosh in the gap. The music transitions.
@@ -293,7 +293,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
   - **Joins (gate 4n (3)), as proposals:** in: `r4-43b-u2-shelter-whip.patch`, a whip left along the shelter wall lands on facade B at 69.65 s. Out: `r4-43c-u2-whip-up.patch`, the labels leave as L14 ends (fade 77.00–77.30 s, T8), then a whip up the facade (one frame height, 77.30–77.49 s), which the earth unit lands on the city aerial from below over 0.2 s before the zoom out (2.8). Skill §5.
 
 **2.8 L15 "So humanity, with its machines, is now processing language at this scale.", 77.75–81.93**
-- **A:** U2-city-aerial-night, U2-region-night, U2-earth-night (city lights).
+- **A:** U2-city-aerial-night, U2-region-night, U2-earth-night (city lights). Gate 4r: two registered detail plates between them, `U2-region-metro-detail` (30 u) and `U2-earth-westmed-detail` (300 u), requested 2026-12-06 (s-claude-042/043), so no plate is shown far above its resolution as it hands over (I1; draft `r4-4r-detail-plates.draft.patch`, hand-over table in `reviews/r4-verify.md`). The ease for this one move is chosen with the real plates: the signature ease puts the hand-overs at its peak speed (4.5 nat/s), a sine in-out keeps the worst under 3×; a change is a stated exception to the motion identity (skill §1).
 - **C:** a log-space zoom out from the street to Earth over 3.2 s. At "scale" (L15+4.17), Earth fills 70% of frame height.
 - **Registration across scales (r4-43d, s-codex-055/056; proposal `r4-43d-u2-landing.patch`):** one light carries the eye through the change of scale. The region plate's metro core (measured at 0.666, 0.388 of U2-region-night) sits on the Earth light at 0.6080, 0.2630, the coastal metro whose coast matches the region's (sea to the south-east, coast running south-west and, past a cape, north-east); the city plate sits on that core. The landing frame (1.8 u high, zoom 312.5 in frame units; 0.3 frame heights below for the whip, skill §5) stays inside the city's opaque core (edge feather 18%). Each plate's fade is derived from the camera path: it starts when the frame leaves the plate's opaque core and is complete one frame before the frame reaches the plate's edge, over at least 10 frames (skill §4). Measured at every frame 77.49–80.2 s: no plate is drawn with its boundary in frame (opacity 0 there); the soft edge is ≥ 254 px wide on screen (city) and ≥ 579 px (region), against 56 and 64 px before.
 - **M:** amber token arcs run between cities (60 arcs, 3 u, glowing).
