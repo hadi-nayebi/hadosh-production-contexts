@@ -1,0 +1,42 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index a6d1267..6dc1d52 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -679,9 +679,17 @@ for k in range(NARC):
+ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, round(CAM_O0[1] + LAND_OFF, 5)], [LAND, CAM_O0[1], 'out']] + ([[o(t_o0), CAM_O0[1]]] if o(t_o0) > LAND + 1e-9 else []) + [[o(t_scale), CAM_O1[1]]],
+          'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
+          '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
++# 2.9 "Think about it" (Hadi P6: "silence everything with a good sound effect ... Don't change it"): r2's hit, rendered
++# from its measured parameters by tools/synth_think_hit.py (correlation 1.0000 with r2's), lands as the score has cut to
++# silence (music-r3 is gone by film 82.45 s), 0.05 s after, as r2's hit followed its cut by 0.10 s. It sits in the
++# speech gap: 0.56 s after L15's voiced end, decayed by 18 dB when L16 starts (A5). Clip gain -14 dB (r2's was -12) on
++# the fx bus that S7 holds 10 dB down: at r2's -12 it measured -16.1 dB re narration in preflight, 0.1 dB inside S7's
++# -16 limit; -14 leaves 2 dB of margin (-18.1).
++THINK_HIT = {'id': 'think-hit', 'asset': 'assets/audio/sfx-think-hit.wav', 'at': o(82.50), 'gain_dB': -14, 'bus': 'fx',
++             '_rule': 'P6, A5 (gap effect), S7 (fx bus, preflight -16 dB limit)'}
+ write(U / 'assets/copy-earth.json', C5)
+ write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
+-      cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15)], earth, {'L15': o(L15s), 'L16': o(L16s)}))
++      cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15), THINK_HIT], earth, {'L15': o(L15s), 'L16': o(L16s)}))
+ print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, region fade {tr0:.3f}-{tr1:.3f}')
+ 
+ # ================= 2.10-2.11 (u2-power) L17: physical power, cognitive power; the library window =================
+diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
+index ff6fffd..85eacc2 100644
+--- a/cut/units/02-work/earth.json
++++ b/cut/units/02-work/earth.json
+@@ -113,6 +113,14 @@
+    "to": 82.36,
+    "gain_dB": -15,
+    "bus": "music"
++  },
++  {
++   "id": "think-hit",
++   "asset": "assets/audio/sfx-think-hit.wav",
++   "at": 5.01,
++   "gain_dB": -14,
++   "bus": "fx",
++   "_rule": "P6, A5 (gap effect), S7 (fx bus, preflight -16 dB limit)"
+   }
+  ],
+  "duck": [

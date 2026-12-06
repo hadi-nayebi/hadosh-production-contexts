@@ -1,5 +1,5 @@
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index a6d1267..94bfcbb 100644
+index 6dc1d52..48b4736 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
 @@ -634,8 +634,9 @@ assert t_o0 < L15s, 'the zoom out starts before L15'
@@ -59,24 +59,29 @@ index a6d1267..94bfcbb 100644
           plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': CITY_OP}, edgeFade={'left': CITY_FADE, 'right': CITY_FADE, 'top': CITY_FADE, 'bottom': CITY_FADE})]
  # token arcs between lit cities: 30 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
  rng = random.Random(15); vis = [p for p in cities if (p[0] * GE - GC[0]) ** 2 + (p[1] * GE - GC[1]) ** 2 < (0.43 * GE) ** 2]
-@@ -677,12 +706,12 @@ for k in range(NARC):
+@@ -677,7 +706,7 @@ for k in range(NARC):
                    'draw': [[o(t0), 0], [o(t0 + 0.8), 1, 'out']], 'brush': {'width': R3(3 / CAM_O1[2]), 'color': 'heroAmber', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': k},
                    'style': {'filter': 'drop-shadow(0px 0px 6px rgba(255,181,71,0.9))'}, 'strokeRole': 'secondary'})
  cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, round(CAM_O0[1] + LAND_OFF, 5)], [LAND, CAM_O0[1], 'out']] + ([[o(t_o0), CAM_O0[1]]] if o(t_o0) > LAND + 1e-9 else []) + [[o(t_scale), CAM_O1[1]]],
 -         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
 +         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': ZOOM_EASE}],
           '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
+ # 2.9 "Think about it" (Hadi P6: "silence everything with a good sound effect ... Don't change it"): r2's hit, rendered
+ # from its measured parameters by tools/synth_think_hit.py (correlation 1.0000 with r2's), lands as the score has cut to
+@@ -688,9 +717,9 @@ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_sc
+ THINK_HIT = {'id': 'think-hit', 'asset': 'assets/audio/sfx-think-hit.wav', 'at': o(82.50), 'gain_dB': -14, 'bus': 'fx',
+              '_rule': 'P6, A5 (gap effect), S7 (fx bus, preflight -16 dB limit)'}
  write(U / 'assets/copy-earth.json', C5)
 -write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
 +write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-earth-westmed-detail', 'U2-region-night', 'U2-region-metro-detail', 'U2-city-aerial-night'],
-       cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15)], earth, {'L15': o(L15s), 'L16': o(L16s)}))
+       cam_o, VOICE(ou, 'L15', 'L16') + [music_clip(ou, -15), THINK_HIT], earth, {'L15': o(L15s), 'L16': o(L16s)}))
 -print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, region fade {tr0:.3f}-{tr1:.3f}')
 +print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, metro {tm0:.3f}-{tm1:.3f}, region fade {tr0:.3f}-{tr1:.3f}, West-Med {tw0:.3f}-{tw1:.3f}; magnification ' + ', '.join(f'{k} {v:.2f}x' for k, v in MAGS.items()) + f'; fade overlaps {FADE_OVERLAP}')
  
  # ================= 2.10-2.11 (u2-power) L17: physical power, cognitive power; the library window =================
  L17s, L17e = speech('L17')
 diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
-index ff6fffd..98b4841 100644
+index 85eacc2..af5ca3a 100644
 --- a/cut/units/02-work/earth.json
 +++ b/cut/units/02-work/earth.json
 @@ -12,10 +12,18 @@
@@ -107,7 +112,7 @@ index ff6fffd..98b4841 100644
     }
    ],
    "_why": "one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through \"Think about it\" (2.9: everything holds)"
-@@ -159,11 +167,11 @@
+@@ -167,11 +175,11 @@
          0
         ],
         [
@@ -121,7 +126,7 @@ index ff6fffd..98b4841 100644
          1,
          "smooth"
         ]
-@@ -193,6 +201,47 @@
+@@ -201,6 +209,47 @@
        7.12
       ]
      },
@@ -169,7 +174,7 @@ index ff6fffd..98b4841 100644
      {
       "id": "region",
       "type": "image",
-@@ -217,11 +266,52 @@
+@@ -225,11 +274,52 @@
       "tracks": {
        "opacity": [
         [
@@ -224,7 +229,7 @@ index ff6fffd..98b4841 100644
          0,
          "smooth"
         ]
-@@ -258,11 +348,11 @@
+@@ -266,11 +356,11 @@
       "tracks": {
        "opacity": [
         [
@@ -239,7 +244,7 @@ index ff6fffd..98b4841 100644
          "smooth"
         ]
 diff --git a/cut/video.json b/cut/video.json
-index 83664f0..a11f4af 100644
+index 5b96606..eb3c27a 100644
 --- a/cut/video.json
 +++ b/cut/video.json
 @@ -201,6 +201,12 @@
