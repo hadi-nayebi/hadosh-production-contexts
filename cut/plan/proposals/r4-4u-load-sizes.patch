@@ -1,0 +1,242 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 6dc1d52..6e9da89 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -435,7 +435,11 @@ t_pulse0, t_pulse1 = R3(t_el - 0.1), R3(t_el + 1.5)
+ px = lambda x: t_pulse0 + (x + 80) / (1080 + 80) * (t_pulse1 - t_pulse0)    # when the pulse passes x (linear run along the wire: constant mechanical motion)
+ # loads: (asset, size u, stands or hangs). Each subject's longer side >= 112 u (I9; alpha boxes measured: bulb 0.65 x 1.0,
+ # motor 0.98 x 0.65, heater 1.0 x 0.86, radio 0.98 x 0.88 of the image)
+-LOADS = [('U2-load-bulb', 118, 'hang'), ('U2-load-motor', 150, 'stand'), ('U2-load-heater', 138, 'stand'), ('U2-load-radio', 128, 'stand')]
++# I9 (gate run 2 row 4u): each load's subject (alpha > 128 bounding box, measured on the 1024 px images: bulb 0.32 x 0.93,
++# motor 0.73 x 0.62, heater 0.90 x 0.46, radio 0.58 x 0.59) is 120 u on its longer side at zoom 1.00, when "electron
++# stream -> energy" is spoken; the image size follows from it. Was 118/150/138/128 u: subjects 109/109/124/75 u.
++LOAD_SUBJ = {'U2-load-bulb': 0.93, 'U2-load-motor': 0.73, 'U2-load-heater': 0.90, 'U2-load-radio': 0.59}
++LOADS = [(a, R3(120 / LOAD_SUBJ[a]), how) for a, how in (('U2-load-bulb', 'hang'), ('U2-load-motor', 'stand'), ('U2-load-heater', 'stand'), ('U2-load-radio', 'stand'))]
+ ABOT = {'U2-load-bulb': 0.925, 'U2-load-motor': 0.79, 'U2-load-heater': 0.903, 'U2-load-radio': 0.877}   # alpha bottom at alpha > 128 (measured); the motor's feet end at 0.79 (rows 0.79-0.82 are its opaque floor shadow; 0.725 sank it into the counter)
+ ATOP = {'U2-load-bulb': 0.0}
+ def _whole_windows():
+diff --git a/cut/units/02-work/energy.json b/cut/units/02-work/energy.json
+index afdbdaf..c401e42 100644
+--- a/cut/units/02-work/energy.json
++++ b/cut/units/02-work/energy.json
+@@ -1134,12 +1134,12 @@
+        "type": "image",
+        "asset": "U2-load-bulb",
+        "at": [
+-        86.8,
++        81.284,
+         320.687
+        ],
+        "size": [
+-        118,
+-        118
++        129.032,
++        129.032
+        ],
+        "grade": {
+         "exposure": -1.2,
+@@ -1151,12 +1151,12 @@
+        "type": "image",
+        "asset": "U2-load-bulb",
+        "at": [
+-        86.8,
++        81.284,
+         320.687
+        ],
+        "size": [
+-        118,
+-        118
++        129.032,
++        129.032
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1178,11 +1178,11 @@
+        "shape": "ellipse",
+        "center": [
+         145.8,
+-        379.687
++        385.203
+        ],
+        "radius": [
+-        82.6,
+-        70.8
++        90.3224,
++        77.4192
+        ],
+        "blend": "add",
+        "fill": {
+@@ -1336,7 +1336,7 @@
+         440.344
+        ],
+        "radius": [
+-        66.0,
++        72.329,
+         5
+        ],
+        "blend": "multiply",
+@@ -1361,12 +1361,12 @@
+        "type": "image",
+        "asset": "U2-load-motor",
+        "at": [
+-        306.3,
+-        321.844
++        299.108,
++        310.481
+        ],
+        "size": [
+-        150,
+-        150
++        164.384,
++        164.384
+        ],
+        "grade": {
+         "exposure": -1.2,
+@@ -1378,12 +1378,12 @@
+        "type": "image",
+        "asset": "U2-load-motor",
+        "at": [
+-        306.3,
+-        321.844
++        299.108,
++        310.481
+        ],
+        "size": [
+-        150,
+-        150
++        164.384,
++        164.384
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1405,11 +1405,11 @@
+        "shape": "ellipse",
+        "center": [
+         381.3,
+-        396.844
++        392.673
+        ],
+        "radius": [
+-        105.0,
+-        90.0
++        115.06879999999998,
++        98.6304
+        ],
+        "blend": "add",
+        "fill": {
+@@ -1563,7 +1563,7 @@
+         440.344
+        ],
+        "radius": [
+-        60.72,
++        58.667,
+         5
+        ],
+        "blend": "multiply",
+@@ -1588,12 +1588,12 @@
+        "type": "image",
+        "asset": "U2-load-heater",
+        "at": [
+-        548.5,
+-        315.73
++        550.833,
++        319.944
+        ],
+        "size": [
+-        138,
+-        138
++        133.333,
++        133.333
+        ],
+        "grade": {
+         "exposure": -1.2,
+@@ -1605,12 +1605,12 @@
+        "type": "image",
+        "asset": "U2-load-heater",
+        "at": [
+-        548.5,
+-        315.73
++        550.833,
++        319.944
+        ],
+        "size": [
+-        138,
+-        138
++        133.333,
++        133.333
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1632,11 +1632,11 @@
+        "shape": "ellipse",
+        "center": [
+         617.5,
+-        384.73
++        386.611
+        ],
+        "radius": [
+-        96.6,
+-        82.8
++        93.33309999999999,
++        79.9998
+        ],
+        "blend": "add",
+        "fill": {
+@@ -1790,7 +1790,7 @@
+         440.344
+        ],
+        "radius": [
+-        56.32,
++        89.492,
+         5
+        ],
+        "blend": "multiply",
+@@ -1815,12 +1815,12 @@
+        "type": "image",
+        "asset": "U2-load-radio",
+        "at": [
+-        791.5,
+-        328.088
++        753.805,
++        261.971
+        ],
+        "size": [
+-        128,
+-        128
++        203.39,
++        203.39
+        ],
+        "grade": {
+         "exposure": -1.2,
+@@ -1832,12 +1832,12 @@
+        "type": "image",
+        "asset": "U2-load-radio",
+        "at": [
+-        791.5,
+-        328.088
++        753.805,
++        261.971
+        ],
+        "size": [
+-        128,
+-        128
++        203.39,
++        203.39
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1859,11 +1859,11 @@
+        "shape": "ellipse",
+        "center": [
+         855.5,
+-        392.088
++        363.666
+        ],
+        "radius": [
+-        89.6,
+-        76.8
++        142.373,
++        122.03399999999999
+        ],
+        "blend": "add",
+        "fill": {
