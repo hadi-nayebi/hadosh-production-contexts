@@ -523,3 +523,13 @@ Gate row 4ar (found by `tools/cover.mjs`, I15) in `u2-city`, the shelter notice 
 | a bare band on the left, 65.60–65.73 s, as the whip lands | the shelter plate stood 100 u right of the aerial | the plates abut (x 1000); the notice, the board and the camera are all derived from the plate, so they move with it | I15, skill §5 |
 
 **Verified** on the 41-step chain: builders byte-identical (checked by candidate.sh); validate 0/0; `cover.mjs --from 60.19 --to 69.65`: the 65.6–68.9 s runs are gone (left: 60.20–60.37 s at the unit's first frames, and 60.83–62.97 s, 4ak/4aq); `audit.mjs --from 60.19 --to 69.65 --step 0.1 --contrast` PASS; stills at 65.70, 66.39, 68.80, 69.55 s read at full size (evidence `24-4ar-shelter-cover_after_65.70-69.55.jpg`): the notice framed with wall to its right, the whip carries the city's lights in on the left.
+
+## r4-4ap-through-glass.patch (hourly run, 2026-12-06 21:33Z; after r4-4ar-shelter-cover, step 43)
+
+Gate row 4ap (found by `tools/cover.mjs`, I15): Unit 3's room faded up from black over 0.6 s, so Unit 2's push through the library glass landed on black (93.63–94.03 s, the whole frame bare). Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/room.json` (and `desk.json`, which shares the asset table: one asset entry, unused there). No timing, text or audio change.
+
+| Change | Rule |
+|---|---|
+| Under the room, in frame space, lies u2-power's last view: the library window's glass as the push ends. The builder reads it from `power.json` (the camera's last key on the `library` plate as placed), so it follows r4-4ai-whip-cover's plate move, and asserts the crop lies on the plate. The room fades up over it as before: the cut dissolves through the window the camera just went through. | I15; skill §5 (a push-through) |
+
+**Verified** on the 42-step chain: builders byte-identical (candidate.sh); validate 0/0; `cover.mjs --from 93.0 --to 94.5` PASS, worst bare 0.000% (was 100% for 0.4 s); stills 93.567–94.233 s read at full size (`24-4ap-through-glass_after_93.57-94.23.jpg`): the glass and its glazing bars, then the reading room appearing through them, then the room alone. For the eye: the push's last frame (93.567 s) is a little wider than the glass view the room dissolves over, a small scale step at the join.

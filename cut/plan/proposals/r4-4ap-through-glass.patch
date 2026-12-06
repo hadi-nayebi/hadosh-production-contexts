@@ -1,0 +1,97 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index c288ccf..89e0a36 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -79,6 +79,19 @@ room_cam = {'x': [[0, 500], [r(word('L18', 'The')), 520], [room_u.duration, CAM_
+             '_why': 'a slow settle while the question is asked (camera still for the line, R: hold while read), then a single push to the desk that accelerates into the cut; desk.json eases it out'}
+ room_plate = {'id': 'room', 'type': 'image', 'space': 'world', 'time': [0, room_u.duration], 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5],
+               'depth': {'d': 1}, 'z': 0, 'tracks': {'opacity': [[0, 0], [0.6, 1, 'enter']]}, '_why': 'I6: the library reading room at night (fades up from Unit 2\'s push through the library window)'}
++# gate 4ap (tools/cover.mjs, I15): the room faded up from black, so the push through the library glass landed on 0.4 s of
++# black (93.63-94.03 s, the whole frame bare). Under the room, in frame space, lies the last view of u2-power: the library
++# window's glass at the push's end (its camera's last key, on the plate as placed in power.json), so the room dissolves in
++# through the glass the camera just went through (skill §5, a push-through).
++_pw = json.loads((CUT / 'units/02-work/power.json').read_text()); _pc = _pw['camera']
++_lib = next(n for n in _pw['scenes'][0]['nodes'] if n['id'] == 'library')
++_zx, _zy, _zz = _pc['x'][-1][1], _pc['y'][-1][1], _pc['zoom'][-1][1]
++_vw, _vh = 1000 / _zz, 562.5 / _zz
++GLASS_CROP = [R3((_zx - _vw / 2 - _lib['at'][0]) / _lib['size'][0]), R3((_zy - _vh / 2 - _lib['at'][1]) / _lib['size'][1]), R3(_vw / _lib['size'][0]), R3(_vh / _lib['size'][1])]
++assert GLASS_CROP[0] >= 0 and GLASS_CROP[1] >= 0 and GLASS_CROP[0] + GLASS_CROP[2] <= 1 and GLASS_CROP[1] + GLASS_CROP[3] <= 1, 'the glass view lies on the library plate'
++ASSETS['U2-library-window'] = {'src': '../02-work/assets/img/U2-library-window.jpg', 'kind': 'image'}
++glass = {'id': 'through-glass', 'type': 'image', 'space': 'frame', 'time': [0, 0.6], 'asset': 'U2-library-window', 'crop': GLASS_CROP, 'at': [0, 0], 'size': [1000, 562.5], 'z': -1,
++         '_rule': 'I15 (gate 4ap); skill §5 push-through', '_why': 'u2-power\'s last view, the library glass, under the room as it fades up: the cut dissolves through the window, not through black'}
+ # Gate note (95 s, "the lamp cone has a hard edge"): the compiler drew a radial fill as a circle of radius max(rx, ry), so
+ # every flat glow or shadow here was cut off along its short axis with a visible rim. radial.fit 'ellipse' stretches it.
+ lamp_glow = {'id': 'lamp-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, room_u.duration], 'z': 1, 'depth': {'d': 1},
+@@ -132,7 +145,7 @@ room_audio = [clip(room_u, 'L18', 'voice', fadeIn=0.01, fadeOut=0.02), music_cli
+ room_json = {'id': room_u.id, 'title': 'Unit 3a · the library reading room (PLAN 3.1)', 'duration': room_u.duration, 'copy': 'assets/copy-room.json',
+              'assets': {**ASSETS, 'copy': {'src': 'assets/copy-room.json', 'kind': 'copy'}}, 'cues': {'L18': r(L18s), 'trail': r(t_trail), 'handoff': room_u.duration},
+              'camera': room_cam, 'audio': room_audio, 'duck': DUCK,
+-             'scenes': [{'id': 'room', 'time': [0, room_u.duration], 'nodes': [room_plate, lamp_glow, hero_room] + dissolve}]}
++             'scenes': [{'id': 'room', 'time': [0, room_u.duration], 'nodes': [glass, room_plate, lamp_glow, hero_room] + dissolve}]}
+ 
+ # ======================= desk.json: the desk under the lamp (3.1-3.6) =======================
+ t_paper, t_att, t_17 = d(word('L18', 'paper')), d(word('L18', 'Attention')), d(word('L18', 'twenty'))
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index caf5f4a..9b4a988 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -68,6 +68,10 @@
+    "src": "../01-scale/assets/img/U1-starling-sheet.png",
+    "kind": "image"
+   },
++  "U2-library-window": {
++   "src": "../02-work/assets/img/U2-library-window.jpg",
++   "kind": "image"
++  },
+   "copy": {
+    "src": "assets/copy-desk.json",
+    "kind": "copy"
+diff --git a/cut/units/03-origin/room.json b/cut/units/03-origin/room.json
+index 7af2f9e..d536b7f 100644
+--- a/cut/units/03-origin/room.json
++++ b/cut/units/03-origin/room.json
+@@ -68,6 +68,10 @@
+    "src": "../01-scale/assets/img/U1-starling-sheet.png",
+    "kind": "image"
+   },
++  "U2-library-window": {
++   "src": "../02-work/assets/img/U2-library-window.jpg",
++   "kind": "image"
++  },
+   "copy": {
+    "src": "assets/copy-room.json",
+    "kind": "copy"
+@@ -179,6 +183,33 @@
+     3.42
+    ],
+    "nodes": [
++    {
++     "id": "through-glass",
++     "type": "image",
++     "space": "frame",
++     "time": [
++      0,
++      0.6
++     ],
++     "asset": "U2-library-window",
++     "crop": [
++      0.442,
++      0.35,
++      0.159,
++      0.159
++     ],
++     "at": [
++      0,
++      0
++     ],
++     "size": [
++      1000,
++      562.5
++     ],
++     "z": -1,
++     "_rule": "I15 (gate 4ap); skill §5 push-through",
++     "_why": "u2-power's last view, the library glass, under the room as it fades up: the cut dissolves through the window, not through black"
++    },
+     {
+      "id": "room",
+      "type": "image",
