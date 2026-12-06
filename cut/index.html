@@ -1282,6 +1282,19 @@ function renderOutput(T_) {
   FRAME_T = null; ag.globalAlpha = 1; post(ag, unitAt(T_), T_); return acc;
 }
 
+// Frame coverage of one moment (STANDARDS I15, gate 4ai/4aj): the frame drawn on a transparent canvas, without post,
+// at R1's review scale (480 x 270 by default). A pixel is bare where the drawn alpha is under `alpha` (0-255): nothing in
+// the scene covers it, so the film's background (black) shows. Returns the bare share of the frame and, from each edge,
+// the depth of the bare band (the largest run of fully bare rows or columns from that edge), in reference units (W x H).
+const coverCv = document.createElement('canvas'), coverG = coverCv.getContext('2d', {willReadFrequently: true});
+function coverAt(T_, opts = {}) {
+  const w = opts.width || 480, h = Math.round(w * H / W), a = opts.alpha ?? 250; if (coverCv.width !== w) { coverCv.width = w; coverCv.height = h; }
+  drawFrame(coverG, T_, {post: false, clear: true}); const d = coverG.getImageData(0, 0, w, h).data, rowBare = new Uint32Array(h), colBare = new Uint32Array(w); let bare = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] < a) { bare++; rowBare[y]++; colBare[x]++; }
+  const run = (arr, n, full, rev) => { let k = 0; while (k < n && arr[rev ? n - 1 - k : k] >= full) k++; return k; }, k = W / w;
+  return {bare: bare / (w * h), edges: {top: run(rowBare, h, w, false) * k, bottom: run(rowBare, h, w, true) * k, left: run(colBare, w, h, false) * k, right: run(colBare, w, h, true) * k}};
+}
+
 // Audit of one moment (no motion blur): texts with effective size and frame box, thinnest stroke per node,
 // and for each text the share of its box covered by line-like nodes (paths, flows, swarms, outline shapes).
 const auditCv = document.createElement('canvas'), auditG = auditCv.getContext('2d', {willReadFrequently: true});
@@ -1380,7 +1393,7 @@ async function load() {
   for (const kind of ['flow', 'sphere', 'swarm']) for (const n of all) if (n.type === kind) TYPES[kind].mount(n);
   buildMirror(); layout(); addEventListener('resize', layout);
   window.film = {ready: true, textPicks: () => TEXT_PICKS, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
-    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), standards: video.standards || null};
+    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), cover: (t, o) => coverAt(t, o), standards: video.standards || null};
   renderAt(Q.has('t') ? +Q.get('t') : 0); if (!RENDER) ui.hidden = false;
 }
 function layout() { if (RENDER) { cv.width = video.output.width; cv.height = video.output.height; cv.style.width = '100%'; cv.style.height = '100%'; return; }
