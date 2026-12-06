@@ -1,3 +1,13 @@
+# Section Zero · Direction continuity recut
+
+[Computer cut · 7:19.833](https://drive.google.com/file/d/1x539Ub1Aa1wnIiY0yAIbXv9Cw93-OUHT/view?usp=drivesdk) · [Continuity guide](https://drive.google.com/file/d/1fhCtUu8rVqT5XHEJaNyEBgMD9KiWnu7D/view?usp=drivesdk) · [Spoken transcript](https://drive.google.com/file/d/1QlnvPrhEPixLSTQZP0FklitJ0Hrc-MTx/view?usp=drivesdk) · [Editable package](https://drive.google.com/file/d/1tb8fIuI_5-D6HsAuDEw4IHBIzuzTEmFz/view?usp=drivesdk)
+
+Hadi rejected the unified review for introducing new chart designs before the earlier house-to-English and English-to-language turns had paid off. Restore the grounded version through full-film **9:32.200**. Carry the English tip into the dictionary, keep the original crossing and calculator plot, and pull back from that plot to the same concept chart after the book. Wood borrowing enters at **11:34.833** during the two-neighborhood comparison. The GPT-3 width follows at **11:52.367** and stays attached to the CRT through the uninterrupted workshop-and-river camera path. The bank question ends the file at **12:24.400** full-film time.
+
+See [placement and build notes](refinement/continuity/README.md) and [export verification](refinement/continuity/verification.json). The kept opening of the computer section matches 8,029 decoded frames. Three later spans also match their grounded originals. The narration around the new wood and exit sequence matches its source audio at the planned cue positions. Hadi's editorial review and a perceptual listening pass remain open.
+
+## Unified review, retained for comparison
+
 # Section Zero · Direction through the open window
 
 [Computer cut · 6:23.233](https://drive.google.com/file/d/1b3eLOGLUHm49E6j98LUM978IwMB9-T0_/view?usp=drivesdk) · [102-change visual review](https://drive.google.com/file/d/1Zais7Ihn--TzyAY8CQuGxzvTIvaPJmKX/view?usp=drivesdk) · [Spoken narration](https://drive.google.com/file/d/14PcIHiE1QWIZccMeKor9ImhMcaH6jKWD/view?usp=drivesdk) · [Editable package](https://drive.google.com/file/d/1E5yakFwEYxD0qgVSg9o2lGjlSWDcMeeY/view?usp=drivesdk)

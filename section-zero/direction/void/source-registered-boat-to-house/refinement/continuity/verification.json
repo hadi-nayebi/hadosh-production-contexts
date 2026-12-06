@@ -1,0 +1,80 @@
+{
+  "decode": "passed",
+  "computer_seconds": 439.8333333333333,
+  "full_film_end": 744.4,
+  "prefix_pixel_identical_frames": 8029,
+  "additional_copied_spans": {
+    "76": 1486,
+    "84": 540,
+    "88": 246
+  },
+  "prefix_identical_aac_packets": 18287,
+  "audio_seams": {
+    "original_to_recut": {
+      "peak": 0.01736,
+      "rms": 0.0043
+    },
+    "wood_insert": {
+      "peak": 0.00885,
+      "rms": 0.00292
+    },
+    "crt": {
+      "peak": 0.01667,
+      "rms": 0.00586
+    },
+    "room": {
+      "peak": 0.01543,
+      "rms": 0.00454
+    }
+  },
+  "full_clock": {
+    "74": 572.2,
+    "75": 579.867,
+    "76": 586.667,
+    "77": 593.867,
+    "78": 603.367,
+    "79": 611.667,
+    "80": 619.467,
+    "81": 628.5,
+    "82": 636.2,
+    "83": 643.933,
+    "84": 651.533,
+    "85": 660.833,
+    "86": 669.533,
+    "87": 678.467,
+    "88": 686.633,
+    "188": 694.833,
+    "89": 703.6,
+    "90": 712.367,
+    "91": 721.067,
+    "92": 728.6,
+    "93": 736.0
+  },
+  "sha256": "17a314cd06bd7baf6392e7f04cfb98b7ef904fe874aa712aa56cd8a19b1f20bc",
+  "encoded_voice_checks": {
+    "188": {
+      "native_match": 0.999,
+      "offset_seconds": 0.0
+    },
+    "89": {
+      "native_match": 0.999,
+      "offset_seconds": 0.0
+    },
+    "90": {
+      "native_match": 0.999,
+      "offset_seconds": 0.0
+    },
+    "91": {
+      "native_match": 0.999,
+      "offset_seconds": 0.0
+    },
+    "92": {
+      "native_match": 0.998,
+      "offset_seconds": 0.0
+    },
+    "93": {
+      "native_match": 0.999,
+      "offset_seconds": 0.0
+    }
+  }
+}
