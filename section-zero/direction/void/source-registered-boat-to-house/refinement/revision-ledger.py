@@ -13,7 +13,7 @@ FIXES={
 ("The whole phrase appeared without a direction glyph for each word.","Place seven registered wire spheres under the seven definition words."),
 ("The question ended without a visual place to wait.","Hold on the unanswered endpoint with a restrained pulse.")],
 79:[
-("The narration did not clearly return from the definition to the original phrase.","Name the original phrase in the spoken transition and keep that prose outside the animation notes."),
+("The narration did not clearly return from the definition to the original phrase.","Name the original phrase in the spoken transition and preserve the full release on “direction.”"),
 ("The map was repeated as a second floating image.","Settle into the same registered boatness ray on the right of the working diagram."),
 ("The input symbols were too quiet at phone size.","Scale the four original symbols up and align them to separate word glyphs."),
 ("The initial direction idea could be read as a line of decoration.","Sweep the light across the existing symbols on the wire-sphere explanation.")],
@@ -78,7 +78,7 @@ FIXES={
 ("The summary omitted the composite word and chapter scales.","Show seven named scales with independent input symbols and seven results."),
 ("The first review packed four long labels into the same row.","Use two rows so Sentence, Paragraph and Chapter have room."),
 ("The summary directions could look like one automatic sum.","Give each scale a color-matched transfer, visible sphere and its own result angle."),
-("The story needed a settled conclusion before turning toward model width.","Hold the full seven-scale comparison before recalling the tray.")],
+("The story needed a settled conclusion before turning toward model width.","Let “together” finish cleanly, then hold the full seven-scale comparison before recalling the tray.")],
 92:[
 ("The physical workshop axes were not recalled at the dimensionality reveal.","Bring back the verified second workshop photograph."),
 ("A different local origin could be understood as a new dimension.","Move from an old origin marker to a new viewing origin while keeping the same three directions."),

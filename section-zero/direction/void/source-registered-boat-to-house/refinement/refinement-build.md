@@ -6,7 +6,9 @@ Review the workshop and computer as separate sections. The workshop starts at th
 
 The selected computer reference gives each discovery a readable starting pose, an explicit comparison, a registered camera move, and a hold on the result. The original speed photo's axis survives the turn. Boatness stays attached to the mean as the origin changes. Closely timed house directions retain their identities through the projection. The revision carries those decisions over to the calculator. It keeps the reference ray while distinct pieces move, ties each direction glyph to its source text, and resolves the initial definition question only after the viewer has a way to read the picture. Read the [selected Direction review](https://drive.google.com/file/d/1j5vsoF-X8mVqkSUo_J-Phqkla0WVXeXg/view) with the original production branch revision notes for those precedents.
 
-The applied change register is generated from the actual cue tables and scene-specific revisions. Use media timestamps from that register. The computer-boundary and rendered-media checks accompany the files. The speaking script is the plain narration file. Directions, cues, side notes and camera descriptions live in the production guide, scene source and alignment files.
+The retained training seed was checked in the computer export. In the encoded cut the callback ends at approximately 3:45.440 and the next concept-map line starts at 3:47.100. The calculator returns to the same idea at 6:09.533.
+
+The applied change register is generated from the actual cue tables and scene-specific revisions. Use media timestamps from that register. The computer-boundary and rendered-media checks accompany the files. Check the encoded file after trimming a take. Compare any ambiguous final word against the dry recording so the fade retains its release and excludes any real follow-on speech. The speaking script is the plain narration file. Directions, cues, side notes and camera descriptions live in the production guide, scene source and alignment files.
 
 ## Models and geometry
 
