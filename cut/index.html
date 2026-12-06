@@ -1278,12 +1278,20 @@ function post(g, u, T_) {
         for (let i = 0; i < d.data.length; i += 4) { const v = Math.round(r() * 255); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); grainTiles.push(c); } }
     const tile = grainTiles[Math.floor(T_ * G.fps) % G.tiles]; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'overlay'; g.globalAlpha = G.amount; g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
 }
+// The moments one output frame's shutter sees: `subframes` samples spread over `shutter` frames about T, clamped to the
+// frame's own unit (gate 4al): a shutter open across a unit join would blend the next (or previous) shot into this frame,
+// a different camera and scene at 1/n weight, so the samples past the join repeat the unit's own edge instead.
+function shutterTimes(T_) {
+  const mb = video.output.motionBlur || {subframes: 1, shutter: 0}, n = mb.subframes || 1, u = unitAt(T_);
+  const lo = Math.max(0, u.start), hi = Math.min(duration, u.start + u.duration) - 1e-6;
+  return Array.from({length: n}, (_, j) => Math.max(lo, Math.min(hi, n === 1 ? T_ : T_ + ((j + .5) / n - .5) * mb.shutter / video.fps)));
+}
 // Motion-blurred output frame: average of sub-frames across the shutter, then post.
 const acc = document.createElement('canvas'), ag = acc.getContext('2d'), work = document.createElement('canvas'), wg = work.getContext('2d');
 function renderOutput(T_) {
-  const O = video.output, mb = O.motionBlur || {subframes: 1, shutter: 0}; for (const c of [acc, work, cv]) if (c.width !== O.width) { c.width = O.width; c.height = O.height; }
-  const n = mb.subframes; FRAME_T = T_;
-  for (let j = 0; j < n; j++) { const ts = n === 1 ? T_ : T_ + ((j + .5) / n - .5) * mb.shutter / video.fps; drawFrame(wg, Math.max(0, Math.min(duration - 1e-6, ts)), {post: false});
+  const O = video.output; for (const c of [acc, work, cv]) if (c.width !== O.width) { c.width = O.width; c.height = O.height; }
+  const ts = shutterTimes(T_); FRAME_T = T_;
+  for (let j = 0; j < ts.length; j++) { drawFrame(wg, ts[j], {post: false});
     ag.globalAlpha = 1 / (j + 1); ag.drawImage(work, 0, 0); }
   FRAME_T = null; ag.globalAlpha = 1; post(ag, unitAt(T_), T_); return acc;
 }
@@ -1399,7 +1407,7 @@ async function load() {
   for (const kind of ['flow', 'sphere', 'swarm']) for (const n of all) if (n.type === kind) TYPES[kind].mount(n);
   buildMirror(); layout(); addEventListener('resize', layout);
   window.film = {ready: true, textPicks: () => TEXT_PICKS, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
-    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), cover: (t, o) => coverAt(t, o), standards: video.standards || null};
+    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), cover: (t, o) => coverAt(t, o), shutter: t => shutterTimes(t), standards: video.standards || null};
   renderAt(Q.has('t') ? +Q.get('t') : 0); if (!RENDER) ui.hidden = false;
 }
 function layout() { if (RENDER) { cv.width = video.output.width; cv.height = video.output.height; cv.style.width = '100%'; cv.style.height = '100%'; return; }

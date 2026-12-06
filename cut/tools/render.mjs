@@ -121,13 +121,14 @@ async function filmChunks() {
   // The shared hash covers the compiler, video.json and what video.json references, but not the unit JSON trees: a
   // unit's own key adds its tree, so editing one unit leaves every other chunk current (s-codex-033). drawFrame draws
   // one unit per instant, node RNGs are seeded per node and grain is keyed on film time, so a chunk's pixels depend
-  // only on the shared inputs, its own tree, its frame range and start, and a neighbour sampled at a blurred boundary.
+  // only on the shared inputs, its own tree, its frame range and start. The compiler clamps each frame's shutter to its
+  // own unit (gate 4al), so no chunk samples a neighbour any more.
   const unitSrcs = new Set(video.units.map(r => path.resolve(vdir, r.src)));
   const gSeen = new Set([path.join(root, 'index.html')]); await refs(vfile, gSeen, unitSrcs);
-  const units = await page.evaluate(() => window.film.units), N = Math.round(duration * fps), g = await hashOf(gSeen), half = mb.shutter / 2 / fps;
+  const units = await page.evaluate(() => window.film.units), N = Math.round(duration * fps), g = await hashOf(gSeen);
   const U = []; for (const [k, [id, start, dur]] of units.entries()) { const seen = new Set(); await refs(path.join(vdir, video.units[k].src), seen);
     const i0 = k ? Math.ceil(start * fps - 1e-6) : 0; U.push({id, start, dur, i0, own: await hashOf(seen)}); }
-  U.forEach((u, k) => { u.i1 = k + 1 < U.length ? U[k + 1].i0 : N; u.prevOwn = U[k - 1]?.own; u.nextOwn = U[k + 1]?.own; u.name = u.id; });
+  U.forEach((u, k) => { u.i1 = k + 1 < U.length ? U[k + 1].i0 : N; u.name = u.id; });
   // --parts id=n[,id=n]: split a unit's frames into n equal parts, each its own file and key, so one unit can render on
   // several processes (`chunks --only id.p2of3`) and across runs. The same --parts must be given to `film`.
   const parts = Object.fromEntries((opt('--parts') || '').split(',').filter(Boolean).map(x => { const [id, n] = x.split('='); return [id, +n]; }));
@@ -135,7 +136,6 @@ async function filmChunks() {
     return Array.from({length: n}, (_, j) => ({...u, name: `${u.id}.p${j + 1}of${n}`, i0: u.i0 + Math.round((u.i1 - u.i0) * j / n), i1: u.i0 + Math.round((u.i1 - u.i0) * (j + 1) / n), first: j === 0, last: j === n - 1})); });
   U.length = 0; U.push(...P);
   U.forEach(u => { const h = createHash('sha256').update([g, u.own, u.i0, u.i1, u.start, fps, JSON.stringify(O)].join('|'));
-    if (u.prevOwn && u.first !== false && u.i0 / fps - half < u.start) h.update('prev ' + u.prevOwn); if (u.nextOwn && u.last !== false && (u.i1 - 1) / fps + half >= u.start + u.dur) h.update('next ' + u.nextOwn);
     u.key = h.digest('hex'); u.file = path.join(dir, u.name + '.mp4'); u.keyFile = path.join(dir, u.name + '.key.json'); });
   if (mode === 'keys') { for (const u of U) console.log(`${u.name}\t${u.i0}-${u.i1 - 1}\t${u.key}`); return; }
   const only = opt('--only') ? opt('--only').split(',') : null, current = async u => { try { return JSON.parse(await readFile(u.keyFile, 'utf8')).key === u.key && existsSync(u.file); } catch { return false; } };

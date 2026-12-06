@@ -42,8 +42,10 @@ const {duration, fps} = await page.evaluate(() => ({duration: window.film.durati
 const mb = video.output.motionBlur || {subframes: 1, shutter: 0}, n = args.includes('--frames') ? 1 : mb.subframes;
 const from = +opt('--from', 0), to = +opt('--to', duration), width = +opt('--width', 480);
 const times = [];
-for (let f = Math.ceil(from * fps - 1e-9); f / fps < to - 1e-9; f++) for (let j = 0; j < n; j++) {
-  const ts = n === 1 ? f / fps : f / fps + ((j + .5) / n - .5) * mb.shutter / fps; times.push([f, Math.max(0, Math.min(duration - 1e-6, ts))]); }
+// The compiler's own shutter samples (window.film.shutter: clamped to the frame's unit, gate 4al), so this checks what is drawn.
+const frames = []; for (let f = Math.ceil(from * fps - 1e-9); f / fps < to - 1e-9; f++) frames.push(f);
+const shut = n === 1 ? frames.map(f => [f / fps]) : await page.evaluate(([fs, fps]) => fs.map(f => window.film.shutter(f / fps)), [frames, fps]);
+frames.forEach((f, k) => { for (const t of shut[k]) times.push([f, n === 1 ? Math.max(0, Math.min(duration - 1e-6, t)) : t]); });
 const fails = [], skipped = new Map(); let worst = 0;
 for (let i = 0; i < times.length; i += 200) {
   const batch = times.slice(i, i + 200);
