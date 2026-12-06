@@ -1137,17 +1137,80 @@ function drawDepth(g, n, t, ctx, u, cam, K_) {
   const fx = g !== AUDIT_CANVAS && (P.haze > .002 || Math.abs(P.contrast - 1) > .002 || bpx > .25);
   const M = f => new DOMMatrix([K_ / f, 0, 0, K_ / f, 0, 0]).translateSelf(W / 2, H / 2).rotateSelf(cam.r * 180 / Math.PI).scaleSelf(P.z, P.z).translateSelf(-P.cx, -P.cy);
   if (!fx) { g.setTransform(M(1)); drawNode(g, n, t, ctx); return; } // the audit measures geometry only
+  if (!live(n, t) || nodeOpacity(n, t) * ctx.opacity <= 0.001) return; // nothing to draw: skip the full-frame filter (same pixels)
+  if (FRAME_T != null && DEPTH_REUSE && bpx >= .75 && n.type === 'image' && !n.frames && drawDepthReused(g, n, t, ctx, P, bpx, M, K_)) return;
   // A blurred layer is drawn and blurred at 1/f resolution (f up to 4 while sigma stays >= 1.5 px), then scaled up:
   // the result is the same soft image at a fraction of the cost of a full-resolution blur.
   const f = bpx >= 3 ? Math.min(4, Math.floor(bpx / 1.5)) : 1, w = Math.ceil(g.canvas.width / f), h = Math.ceil(g.canvas.height / f);
   for (const c of [depthCv, depthCv2]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-  dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalAlpha = 1; dg.globalCompositeOperation = 'source-over'; dg.filter = 'none'; dg.clearRect(0, 0, w, h);
-  dg.setTransform(M(f)); drawNode(dg, n, t, ctx);
-  if (P.haze > .002) { dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-atop'; dg.globalAlpha = P.haze; dg.fillStyle = col(P.color); dg.fillRect(0, 0, w, h); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = 1; }
+  // Render speed: a node with known bounds (a glow, a token) is filtered and composited only inside its device box,
+  // padded by the blur's reach (3 sigma + 3 px). Outside that box the layer is empty, so the pixels are the same; a
+  // full-frame filter per small node cost 25 ms each and made 72-77 s take 5 s a frame (hourly run 2026-12-06 16:32Z).
+  const nb = nodeBounds(n, t); let r = [0, 0, w, h];
+  if (nb) { const m = M(f).multiply(localMatrix(n, t)), pad = Math.ceil(3 * bpx / f) + 3; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of [[nb[0], nb[1]], [nb[2], nb[1]], [nb[0], nb[3]], [nb[2], nb[3]]]) { const q = m.transformPoint(new DOMPoint(x, y)); x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }
+    x0 = Math.max(0, Math.floor(x0) - pad); y0 = Math.max(0, Math.floor(y0) - pad); x1 = Math.min(w, Math.ceil(x1) + pad); y1 = Math.min(h, Math.ceil(y1) + pad);
+    if (x1 <= x0 || y1 <= y0) return; r = [x0, y0, x1 - x0, y1 - y0]; }
+  dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalAlpha = 1; dg.globalCompositeOperation = 'source-over'; dg.filter = 'none'; dg.clearRect(...r);
+  dg.save(); dg.beginPath(); dg.rect(...r); dg.clip(); dg.setTransform(M(f)); drawNode(dg, n, t, ctx); dg.restore();
+  if (P.haze > .002) { dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-atop'; dg.globalAlpha = P.haze; dg.fillStyle = col(P.color); dg.fillRect(...r); dg.globalCompositeOperation = 'source-over'; dg.globalAlpha = 1; }
   const fl = []; if (Math.abs(P.contrast - 1) > .002) fl.push(`contrast(${P.contrast.toFixed(3)})`); if (bpx > .25) fl.push(`blur(${(bpx / f).toFixed(2)}px)`);
-  dg2.setTransform(1, 0, 0, 1, 0, 0); dg2.globalAlpha = 1; dg2.clearRect(0, 0, w, h); dg2.filter = fl.join(' ') || 'none'; dg2.drawImage(depthCv, 0, 0); dg2.filter = 'none';
+  dg2.setTransform(1, 0, 0, 1, 0, 0); dg2.globalAlpha = 1; dg2.clearRect(...r); dg2.filter = fl.join(' ') || 'none'; dg2.drawImage(depthCv, ...r, ...r); dg2.filter = 'none';
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; if (n.blend) g.globalCompositeOperation = BLEND[n.blend] || 'source-over'; g.imageSmoothingQuality = 'high';
-  g.drawImage(depthCv2, 0, 0, w * f, h * f); g.restore();
+  g.drawImage(depthCv2, ...r, r[0] * f, r[1] * f, r[2] * f, r[3] * f); g.restore();
+}
+// Conservative bounds [x0, y0, x1, y1] of what a node draws, in its own space before its local matrix, or null when
+// unknown (the caller then works on the whole frame). Only simple nodes: an ellipse (centre ± radius + stroke),
+// a rect, a brush path (its points ± half its width and roughness), a group of such nodes, an image without frames; never one with a drop shadow (`style.filter`), which draws beyond its shape.
+function nodeBounds(n, t) {
+  if (n._filter || n.through) return null; const tt = nodeTime(n, t);
+  if (n.type === 'shape' && n.shape === 'ellipse' && n.center) { const C = Array.isArray(n.center[0]) ? track(n.center, tt) : n.center;
+    const R = Array.isArray(n.radius) ? n.radius : [n.radius != null ? track(n.radius, tt, 0) : 0, n.radius != null ? track(n.radius, tt, 0) : 0], s = (n.strokeWidth || 0) + 1;
+    return [C[0] - R[0] - s, C[1] - R[1] - s, C[0] + R[0] + s, C[1] + R[1] + s]; }
+  if (n.type === 'shape' && n.shape === 'rect' && n.at && n.size) { const s = (n.strokeWidth || 0) + 1; return [n.at[0] - s, n.at[1] - s, n.at[0] + n.size[0] + s, n.at[1] + n.size[1] + s]; }
+  if (n.type === 'path' && !n.endsFollow && !n.tip && n.brush) { const pts = pathPoints(n).pts, B = n.brush, pad = track(B.width, t, 1) * (.5 + (B.roughness || 0) * 1.2) + 2; // as TYPES.path's own grain bounds
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const [x, y] of pts) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return pts.length ? [x0 - pad, y0 - pad, x1 + pad, y1 + pad] : null; }
+  if (n.type === 'group' && n.children?.length) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; // the children's bounds through their own matrices
+    for (const c of n.children) { if (!live(c, t)) continue; const cb = nodeBounds(c, t); if (!cb) return null; const m = localMatrix(c, t);
+      for (const [x, y] of [[cb[0], cb[1]], [cb[2], cb[1]], [cb[0], cb[3]], [cb[2], cb[3]]]) { const q = m.transformPoint(new DOMPoint(x, y)); x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); } }
+    return x0 <= x1 ? [x0, y0, x1, y1] : [0, 0, 0, 0]; }
+  if (n.type === 'image' && !n.frames && n.at && n.size) return [n.at[0] - 1, n.at[1] - 1, n.at[0] + n.size[0] + 1, n.at[1] + n.size[1] + 1];
+  return null;
+}
+// Render speed: a hazed or blurred image plate is filtered once per output frame, not once per motion-blur sub-frame.
+// Within one shutter (half a frame at 30 fps) a plate only moves by its camera and local transforms, and a Gaussian
+// blur, the haze fill and contrast are all linear on premultiplied pixels, so filtering commutes with a small move and
+// with opacity: each later sub-frame draws the cached filtered plate moved by A_j A_c^-1 (A = depth matrix × local
+// matrix, in output pixels) at op_j. The cache is drawn into a padded canvas; it is rebuilt (exactly as drawDepth
+// does) whenever the move would expose its edge, or the blur, haze or contrast changed (more than 0.1 px / 0.004).
+// Only for blurs of 0.75 px or more: the sub-pixel resample adds about 0.3 px of softness, hidden inside such a blur
+// but visible on a sharp plate's highlights (up to 24/255 at 72.5 s).
+// `?depthreuse=0` turns it off for comparison (tools/render_speed.mjs measures the difference and the gain).
+const DEPTH_REUSE = Q.get('depthreuse') !== '0', depthReuse = new Map(), DEPTH_PAD = 96;
+function drawDepthReused(g, n, t, ctx, P, bpx, M, K_) {
+  if (!live(n, t)) return true;
+  const no = nodeOpacity(n, t), op = no * ctx.opacity; if (op <= 0.001) return true;
+  const A = M(1).multiply(localMatrix(n, t)), Wc = g.canvas.width, Hc = g.canvas.height;
+  let e = depthReuse.get(n), R = null;
+  const fits = e && e.T === FRAME_T && e.Wc === Wc && e.Hc === Hc && Math.abs(e.bpx - bpx) <= .1 && Math.abs(e.haze - P.haze) <= .004 && Math.abs(e.contrast - P.contrast) <= .004;
+  if (fits) { R = A.multiply(e.Ainv); const Ri = R.inverse(); // every corner of the output must come from inside the cache
+    for (const [x, y] of [[0, 0], [Wc, 0], [0, Hc], [Wc, Hc]]) { const q = Ri.transformPoint(new DOMPoint(x, y)), qx = q.x / e.f + e.pad, qy = q.y / e.f + e.pad;
+      if (!(qx >= 0 && qy >= 0 && qx <= e.cv.width && qy <= e.cv.height)) { R = null; break; } } }
+  if (!R) { // build: the drawDepth filter chain at full opacity, on a canvas padded by DEPTH_PAD output pixels
+    const f = bpx >= 3 ? Math.min(4, Math.floor(bpx / 1.5)) : 1, pad = Math.ceil(DEPTH_PAD / f), w = Math.ceil(Wc / f) + 2 * pad, h = Math.ceil(Hc / f) + 2 * pad;
+    if (!e) { e = {cv: document.createElement('canvas'), tmp: document.createElement('canvas')}; depthReuse.set(n, e); }
+    for (const c of [e.cv, e.tmp]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const x = e.tmp.getContext('2d'), y = e.cv.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, w, h);
+    x.setTransform(new DOMMatrix().translateSelf(pad, pad).multiply(M(f))); drawNode(x, n, t, {...ctx, opacity: 1 / no});
+    if (P.haze > .002) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = P.haze; x.fillStyle = col(P.color); x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }
+    const fl = []; if (Math.abs(P.contrast - 1) > .002) fl.push(`contrast(${P.contrast.toFixed(3)})`); if (bpx > .25) fl.push(`blur(${(bpx / f).toFixed(2)}px)`);
+    y.setTransform(1, 0, 0, 1, 0, 0); y.globalAlpha = 1; y.clearRect(0, 0, w, h); y.filter = fl.join(' ') || 'none'; y.drawImage(e.tmp, 0, 0); y.filter = 'none';
+    Object.assign(e, {T: FRAME_T, Wc, Hc, bpx, haze: P.haze, contrast: P.contrast, f, pad, Ainv: A.inverse()}); R = new DOMMatrix(); }
+  g.save(); g.setTransform(R.multiply(new DOMMatrix().scaleSelf(e.f, e.f).translateSelf(-e.pad, -e.pad))); g.globalAlpha = Math.min(1, op);
+  if (n.blend) g.globalCompositeOperation = BLEND[n.blend] || 'source-over'; g.imageSmoothingQuality = e.f > 1 ? 'high' : 'low'; g.drawImage(e.cv, 0, 0); g.restore(); // at f 1 the move is sub-pixel: bilinear
+  return true;
 }
 // camera.zoomSpace 'log': zoom keys interpolate in log space, so a push of many octaves (1 to 40) moves at a constant
 // perceived rate under the easing instead of rushing at the end (a dolly feels exponential in zoom).
