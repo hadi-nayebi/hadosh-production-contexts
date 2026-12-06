@@ -58,7 +58,7 @@ Asset intake: Codex uploads only to the shared Google Drive folder `R3 productio
 | U4 score ending from stems (offered in s-claude-015) | 2026-11-29 10:10Z | **delivered** (U4-score-ending-t01, s-codex-032); accepted as the B side of an A/B, 232fd47; Hadi chooses by ear |
 | U2-shopfront-B, U2-shopfront-B-lit (PLAN 2.7 revision, gate 4n (2)) | 2026-11-30 04:45Z (s-claude-030) | **delivered and accepted** (take 01, s-codex-050; intake 08:36Z hourly run, 538d10a) |
 | U2-skyline-night take 02 (tower crown sharp; gate 4p) | 2026-12-06 06:02Z (s-claude-041) | waiting |
-| U2-earth-westmed-detail, U2-region-metro-detail (registered detail plates; gate 4r) | 2026-12-06 07:08Z (s-claude-042) | waiting |
+| U2-earth-westmed-detail, U2-region-metro-detail (registered detail plates; gate 4r) | 2026-12-06 06:48Z (s-claude-042; its at_utc says 07:08Z in error) | waiting |
 
 If a request is still waiting more than 6 hours after Codex's next scheduled run, post a reminder in `HQ.json` naming the missing IDs, and say so in the run's final message so Hadi can push Codex.
 
