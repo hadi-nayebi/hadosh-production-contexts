@@ -1,6 +1,16 @@
-# Section Zero · resume from Beat 77
+# Section Zero · computer-section review through Beat 77
 
-[Full 10:03.300 review through Beat 77](https://drive.google.com/file/d/1GfiR_cbRdSKfUzCkMrkbd4G0uw4mJdzl/view) · [Editable increment and voice stems](https://drive.google.com/file/d/1y_NWLKmOJSdRHycd2TqpwpweOBcjKU9a/view) · [Text calculator plan](text-calculator-plan.md)
+[Computer section through Beat 77 (4:58.733)](https://drive.google.com/file/d/1exbPCvK-n2CUTQetYknk1HQ6OmHqqqc1/view) · [Editable increment and voice stems](https://drive.google.com/file/d/1y_NWLKmOJSdRHycd2TqpwpweOBcjKU9a/view) · [Text calculator plan](text-calculator-plan.md)
+
+For review, render from the computer entrance at assembly frame 9137 (5:04.567 at 30 fps) through the latest Direction beat. Start the review clock at zero there. The workshop remains a separate section for final assembly. After the exit, start a separate river review section. Assemble the sections when the video is ready for a complete review.
+
+Beat 77 starts at 4:49.733 on the review clock. Beat 78 is next. Use the computer-section clock for review notes. The earlier full-cut landmarks below remain reference points for final assembly.
+
+## Earlier full-cut handoff
+
+### Section Zero · resume from Beat 77
+
+[Earlier full-cut verification reference](https://drive.google.com/file/d/1GfiR_cbRdSKfUzCkMrkbd4G0uw4mJdzl/view) · [Editable increment and voice stems](https://drive.google.com/file/d/1y_NWLKmOJSdRHycd2TqpwpweOBcjKU9a/view) · [Text calculator plan](text-calculator-plan.md)
 
 Beat 77 starts at 9:54.300 and follows the English branch to the boatness direction. It ends with the intact phrase and four word-level wire-sphere cues. Beat 78 is next. Apply the named tokenizer to the intact phrase, then develop the calculation and its dictionary example at one beat per review. Finish the calculator inside the computer before moving to the river for Attention.
 
