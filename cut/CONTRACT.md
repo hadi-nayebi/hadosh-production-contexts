@@ -217,7 +217,7 @@ Each component is generic code in the compiler. Its specific use is JSON plus as
 - `arc`: `center`, `radius`, `from` / `to` in radians.
 - `dot`: `radius`, `halo`, `streak` from its own velocity, `grain`.
 - `grid`: `rect`, `step`, `fill`, `line`.
-- `fill` may be `{radial: {center, r0, r1, stops}}`.
+- `fill` may be `{radial: {center, r0, r1, stops}}`. On an ellipse, `radial.fit: "ellipse"` stretches the gradient to the ellipse, so its last stop lies on the whole rim (center, r0 and r1 are then in the unit circle's units, scaled by max(rx, ry)); without it the gradient is a circle of radius max(rx, ry) and a flat ellipse is cut off along its short axis, with a visible rim.
 
 **Paths.**
 - `source {asset, element}` or `points` + `curve` (`linear` / `quadratic`).

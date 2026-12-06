@@ -605,7 +605,12 @@ TYPES.shape = { draw(g, n, t, ctx) {
   if (S === 'rect') { const [x, y] = n.at, [w, h] = n.size; g.beginPath(); n.radius ? g.roundRect(x, y, w, h, n.radius) : g.rect(x, y, w, h);
     if (n.fill) { if (n._filter && ctx.shadows) { n._p2d ??= (() => { const p = new Path2D(); n.radius ? p.roundRect(x, y, w, h, n.radius) : p.rect(x, y, w, h); return p; })(); shadowSprite(g, n, n.id + '|rect', n._p2d, [x, y, w, h], 1, ctx); }
       g.fillStyle = fillOf(g, n.fill, [x, y, w, h]); g.fill(); } if (n.stroke) { g.strokeStyle = col(n.stroke); g.lineWidth = n.strokeWidth; g.stroke(); } }
-  else if (S === 'ellipse') { const [rx, ry] = Array.isArray(n.radius) ? n.radius : [R, R]; g.beginPath(); g.ellipse(C[0], C[1], rx, ry, 0, 0, Math.PI * 2); g.fillStyle = fillOf(g, n.fill, [C[0] - rx, C[1] - ry, 2 * rx, 2 * ry]); g.fill(); }
+  else if (S === 'ellipse') { const [rx, ry] = Array.isArray(n.radius) ? n.radius : [R, R];
+    // radial.fit 'ellipse': the gradient is stretched to the ellipse, so it reaches its last stop on the whole rim. By default a
+    // radial gradient is a circle of radius max(rx, ry) and is cut off along the short axis: a flat ellipse showed a hard rim.
+    if (n.fill?.radial?.fit === 'ellipse' && rx !== ry && rx > 0 && ry > 0) { const m = Math.max(rx, ry); g.save(); g.translate(C[0], C[1]); g.scale(rx / m, ry / m);
+      g.beginPath(); g.arc(0, 0, m, 0, Math.PI * 2); g.fillStyle = fillOf(g, n.fill, [-m, -m, 2 * m, 2 * m]); g.fill(); g.restore(); }
+    else { g.beginPath(); g.ellipse(C[0], C[1], rx, ry, 0, 0, Math.PI * 2); g.fillStyle = fillOf(g, n.fill, [C[0] - rx, C[1] - ry, 2 * rx, 2 * ry]); g.fill(); } }
   else if (S === 'ring') { g.beginPath(); g.arc(C[0], C[1], R, 0, Math.PI * 2); g.strokeStyle = col(n.stroke); g.lineWidth = n.strokeWidth; g.stroke(); }
   else if (S === 'arc') { g.beginPath(); g.arc(C[0], C[1], R, n.from, n.to); g.strokeStyle = col(n.stroke); g.lineWidth = n.strokeWidth; g.lineCap = 'round';
     if (n.glow) { g.shadowColor = col(n.stroke); g.shadowBlur = n.glow * deviceScale(g); } g.stroke(); g.shadowBlur = 0; }

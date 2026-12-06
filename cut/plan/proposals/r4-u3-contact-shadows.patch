@@ -1,0 +1,315 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index bf10ad7..d665b89 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -79,8 +79,10 @@ room_cam = {'x': [[0, 500], [r(word('L18', 'The')), 520], [room_u.duration, CAM_
+             '_why': 'a slow settle while the question is asked (camera still for the line, R: hold while read), then a single push to the desk that accelerates into the cut; desk.json eases it out'}
+ room_plate = {'id': 'room', 'type': 'image', 'space': 'world', 'time': [0, room_u.duration], 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5],
+               'depth': {'d': 1}, 'z': 0, 'tracks': {'opacity': [[0, 0], [0.6, 1, 'enter']]}, '_why': 'I6: the library reading room at night (fades up from Unit 2\'s push through the library window)'}
++# Gate note (95 s, "the lamp cone has a hard edge"): the compiler drew a radial fill as a circle of radius max(rx, ry), so
++# every flat glow or shadow here was cut off along its short axis with a visible rim. radial.fit 'ellipse' stretches it.
+ lamp_glow = {'id': 'lamp-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, room_u.duration], 'z': 1, 'depth': {'d': 1},
+-             'center': [790, 270], 'radius': [120, 70], 'blend': 'add', 'fill': {'radial': {'stops': [[0, '#FFB54755'], [1, '#FFB54700']]}},
++             'center': [790, 270], 'radius': [120, 70], 'blend': 'add', 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB54755'], [1, '#FFB54700']]}},
+              'tracks': {'opacity': [[0, 0.8], [0.9, 1.0, 'linear'], [1.3, 0.85, 'linear'], [2.2, 1.0, 'linear'], [2.6, 0.9, 'linear'], [room_u.duration, 1.0, 'linear']]},
+              '_why': 'ambient layer: the lamp pool breathes with a faint flicker (PLAN §1 ambient, Unit 3)'}
+ # the hero comes in through the window at "trail" and lands where the paper will be (screen point matched to desk.json)
+@@ -227,7 +229,7 @@ paper_tracks = {'frame': [[0, 0], [R3(t_paper + 0.15), 1, 'hold'], [R3(t_paper +
+                 'y': [[0, 0], [R3(t19 + 0.1), 0], [R3(t19 + 0.9), PAPER_SMALL_C[1] - PAPER_C[1], 'signature']],
+                 'scale': [[0, 1], [R3(t19 + 0.1), 1], [R3(t19 + 0.9), PAPER_SMALL, 'signature']]}
+ nodes.append({'id': 'paper-shadow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, END], 'z': 3, 'depth': {'d': 1}, 'center': [PAPER_C[0] + 18, PAPER_C[1] + 30],
+-              'radius': [330, 175], 'origin': list(PAPER_C), 'fill': {'radial': {'stops': [[0, '#00000066'], [1, '#00000000']]}},
++              'radius': [330, 175], 'origin': list(PAPER_C), 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#00000066'], [1, '#00000000']]}},
+               'tracks': {k: v for k, v in paper_tracks.items() if k != 'frame'}, '_why': 'contact shadow under the paper (I8)'})
+ nodes.append({'id': 'paper', 'type': 'image', 'space': 'world', 'time': [0, END], 'frames': ['U3-paper-folded', 'U3-paper-half', 'U3-paper-open-clean'], 'at': PAPER_AT,
+               'size': [PAPER_S, PAPER_S], 'origin': list(PAPER_C), 'z': 4, 'frameMode': 'step', 'depth': {'d': 1}, 'tracks': paper_tracks,
+@@ -246,7 +248,7 @@ DICT_C, DICT_S = (640, 255), 470
+ dict_tracks = {'x': [[R3(t19 + 0.2), 520], [R3(t19 + 1.0), 0, 'enter'], [R3(t20 - 0.6), 0], [R3(t20 + 0.1), 560, 'exit']],
+                'frame': [[0, 0], [R3(t_und - 0.1), 0], [R3(t_und + 0.35), 1, 'signature']]}
+ nodes.append({'id': 'dict-shadow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t19 + 0.2), R3(t20 + 0.1)], 'z': 6, 'depth': {'d': 1},
+-              'center': [DICT_C[0] + 14, DICT_C[1] + 40], 'radius': [250, 150], 'fill': {'radial': {'stops': [[0, '#00000080'], [1, '#00000000']]}}, 'tracks': {'x': dict_tracks['x']}})
++              'center': [DICT_C[0] + 14, DICT_C[1] + 40], 'radius': [250, 150], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#00000080'], [1, '#00000000']]}}, 'tracks': {'x': dict_tracks['x']}})
+ nodes.append({'id': 'dictionary', 'type': 'image', 'space': 'world', 'time': [R3(t19 + 0.2), R3(t20 + 0.1)], 'frames': ['U3-dictionary-closed', 'U3-dictionary-open'],
+               'at': [DICT_C[0] - DICT_S / 2, DICT_C[1] - DICT_S / 2], 'size': [DICT_S, DICT_S], 'z': 7, 'depth': {'d': 1}, 'tracks': dict_tracks,
+               '_why': 'slides in on the desk and opens at "understand" (3.2); its open pages are take 02 (unreadable texture, accepted e2aa7f1) and stay behind the tiles'})
+@@ -365,8 +367,26 @@ for k, (a, lab, s) in enumerate(BLK):
+     else: sz, tier, why = 15.5, 'T2', '15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)'
+     nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', sz, tier, 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
+                       _why=why))
++# Gate note (fresh-agent read, 2026-12-06 11:33Z; hourly run 14:33Z): "the blocks stand ... with no contact shadow (116-118 s)":
++# the stack floated over the desk and each block over the next (I6: nothing floats; I8: cast and contact shadows). Each block
++# now has a contact shadow where it rests: the bottom one on the desk, the others on the block below (z between the two).
++# The footprint is measured from the block PNGs' alpha: the bottom vertex at 0.81-0.82 of the box, the side vertices at
++# 0.23/0.77, so the base diamond centres at about 0.67 of the box with a half-width of 0.27. The lamp is up and to the right
++# of the desk (lamp cone: desk plate x >= 0.60, y <= 0.50), so the shadow leans down-left. While a block drops in (its y
++# track), its shadow starts wide and faint and tightens and darkens as it lands (contact shadows sharpen with contact).
++BLK_SHADOW = '#140A03'
++for k, (a, lab, s) in enumerate(BLK):
++    t0 = R3(t_arch + 0.12 * (2 - k)); y = ys[k]; top = y - s / 2 - 4
++    on_desk = k == len(BLK) - 1
++    cx, cy = R3(BLK_X - s * (0.05 if on_desk else 0.02)), R3(top + s * (0.69 if on_desk else 0.68))   # the cuboid's bottom vertex sits at 0.41-0.51 of its box
++    rx, ry = R3(s * (0.34 if on_desk else 0.21)), R3(s * (0.12 if on_desk else 0.085))   # on a block: inside its top face (x 0.23-0.77 of the box)
++    nodes.append({'id': f'block-shadow-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [t0, R3(t22 + 0.5)],
++                  'z': R3(17 - k - 0.5), 'depth': {'d': 1}, 'center': [cx, cy], 'radius': [rx, ry],
++                  'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, BLK_SHADOW + ('C8' if on_desk else 'D8')], [0.55, BLK_SHADOW + ('70' if on_desk else '78')], [1, BLK_SHADOW + '00']]}},
++                  'tracks': {'opacity': [[t0, 0], [R3(t0 + 0.45), 1, 'enter']], 'scale': [[t0, 1.35], [R3(t0 + 0.45), 1, 'enter']]},
++                  '_why': ('contact shadow on the desk' if on_desk else 'contact shadow on the block below') + ' (I6, I8): lamp up-right, so it leans down-left; tightens as the block lands'})
+ nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t_attn21 - 0.1), R3(t22 + 0.5)], 'z': 18, 'depth': {'d': 1}, 'blend': 'add',
+-              'center': [BLK_X, ys[0]], 'radius': [70, 55], 'fill': {'radial': {'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},
++              'center': [BLK_X, ys[0]], 'radius': [70, 55], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},
+               'tracks': {'opacity': [[R3(t_attn21 - 0.1), 0], [R3(t_attn21 + 0.4), 1, 'signature'], [R3(t22 + 0.2), 1], [R3(t22 + 0.5), 0]]}, '_why': 'the attention block glows (3.4)'})
+ 
+ # ---- attention threads from the blank to earlier words, arcing above the row (3.5, I3) ----
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index aad9742..57712bb 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -864,6 +864,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
+@@ -1213,6 +1214,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
+@@ -3855,6 +3857,204 @@
+      "z": 21,
+      "_why": "15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)"
+     },
++    {
++     "id": "block-shadow-0",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "time": [
++      18.17,
++      21.23
++     ],
++     "z": 16.5,
++     "depth": {
++      "d": 1
++     },
++     "center": [
++      417.6,
++      189.6
++     ],
++     "radius": [
++      25.2,
++      10.2
++     ],
++     "fill": {
++      "radial": {
++       "fit": "ellipse",
++       "stops": [
++        [
++         0,
++         "#140A03D8"
++        ],
++        [
++         0.55,
++         "#140A0378"
++        ],
++        [
++         1,
++         "#140A0300"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "opacity": [
++       [
++        18.17,
++        0
++       ],
++       [
++        18.62,
++        1,
++        "enter"
++       ]
++      ],
++      "scale": [
++       [
++        18.17,
++        1.35
++       ],
++       [
++        18.62,
++        1,
++        "enter"
++       ]
++      ]
++     },
++     "_why": "contact shadow on the block below (I6, I8): lamp up-right, so it leans down-left; tightens as the block lands"
++    },
++    {
++     "id": "block-shadow-1",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "time": [
++      18.05,
++      21.23
++     ],
++     "z": 15.5,
++     "depth": {
++      "d": 1
++     },
++     "center": [
++      417.6,
++      249.6
++     ],
++     "radius": [
++      25.2,
++      10.2
++     ],
++     "fill": {
++      "radial": {
++       "fit": "ellipse",
++       "stops": [
++        [
++         0,
++         "#140A03D8"
++        ],
++        [
++         0.55,
++         "#140A0378"
++        ],
++        [
++         1,
++         "#140A0300"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "opacity": [
++       [
++        18.05,
++        0
++       ],
++       [
++        18.5,
++        1,
++        "enter"
++       ]
++      ],
++      "scale": [
++       [
++        18.05,
++        1.35
++       ],
++       [
++        18.5,
++        1,
++        "enter"
++       ]
++      ]
++     },
++     "_why": "contact shadow on the block below (I6, I8): lamp up-right, so it leans down-left; tightens as the block lands"
++    },
++    {
++     "id": "block-shadow-2",
++     "type": "shape",
++     "shape": "ellipse",
++     "space": "world",
++     "time": [
++      17.93,
++      21.23
++     ],
++     "z": 14.5,
++     "depth": {
++      "d": 1
++     },
++     "center": [
++      414.0,
++      310.8
++     ],
++     "radius": [
++      40.8,
++      14.4
++     ],
++     "fill": {
++      "radial": {
++       "fit": "ellipse",
++       "stops": [
++        [
++         0,
++         "#140A03C8"
++        ],
++        [
++         0.55,
++         "#140A0370"
++        ],
++        [
++         1,
++         "#140A0300"
++        ]
++       ]
++      }
++     },
++     "tracks": {
++      "opacity": [
++       [
++        17.93,
++        0
++       ],
++       [
++        18.38,
++        1,
++        "enter"
++       ]
++      ],
++      "scale": [
++       [
++        17.93,
++        1.35
++       ],
++       [
++        18.38,
++        1,
++        "enter"
++       ]
++      ]
++     },
++     "_why": "contact shadow on the desk (I6, I8): lamp up-right, so it leans down-left; tightens as the block lands"
++    },
+     {
+      "id": "block-glow",
+      "type": "shape",
+@@ -3879,6 +4079,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
+@@ -6201,6 +6402,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+diff --git a/cut/units/03-origin/room.json b/cut/units/03-origin/room.json
+index 5522119..7af2f9e 100644
+--- a/cut/units/03-origin/room.json
++++ b/cut/units/03-origin/room.json
+@@ -239,6 +239,7 @@
+      "blend": "add",
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
