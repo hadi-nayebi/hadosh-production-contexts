@@ -1,0 +1,50 @@
+{
+  "78": {
+    "line": "A model splits the phrase into tokens. In the last word, the first token is boat. The second is the four letters that follow.",
+    "seconds": 8.8
+  },
+  "79": {
+    "line": "Each token has a starting direction. The order of the tokens matters when the model puts them together.",
+    "seconds": 8.5,
+    "trim_words": 1,
+    "tail": 0.028
+  },
+  "80": {
+    "line": "Taken together, these pieces point toward an idea we already know. On our map, that idea is boatness.",
+    "seconds": 9
+  },
+  "81": {
+    "line": "A definition can take us to the same place. A vessel made to travel on water points toward boatness, too.",
+    "seconds": 8.6
+  },
+  "82": {
+    "line": "The small vessel carried us across the lake. This sentence gives us the vessel and the trip it made.",
+    "seconds": 9.5,
+    "voice_start": 0.66
+  },
+  "83": {
+    "line": "A paragraph can bring several sentences together. This one follows the same boat from the dock to the far shore.",
+    "seconds": 9.3
+  },
+  "84": {
+    "line": "A book has many passages. The journeys start and end in different places. Together they can point toward the same idea.",
+    "seconds": 9.3,
+    "trim_words": 2,
+    "tail": 0.025
+  },
+  "85": {
+    "line": "This is the text calculator. It builds a picture of what the pieces say together using the direction of each piece.",
+    "seconds": 9.1,
+    "voice_start": 0.58
+  },
+  "86": {
+    "line": "The words around a token can change its direction. To see how, let’s go out through the workshop.",
+    "seconds": 9.1,
+    "tail": 0.48
+  },
+  "87": {
+    "line": "The river gives us one way to read bank. Keep that word in mind as we look at what its neighbors can do.",
+    "seconds": 9.5,
+    "voice_start": 2.95
+  }
+}

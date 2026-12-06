@@ -1,5 +1,7 @@
 # Direction · Text calculator
 
+**Rendered through Beat 87.** The [finished beat map](text-calculator-finished.md) and [current handoff](next-session.md) supersede the beat proposals below.
+
 The calculator is the final passage inside the computer. It recalls the boat direction from the workshop and turns that direction into something the viewer can recognize across different pieces of text. The river begins Attention.
 
 ## Review renders

@@ -1,0 +1,50 @@
+{
+  "78": {
+    "request_id": "01a24a07-da9b-74f2-ae63-059cf7d2ab77",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "79": {
+    "request_id": "01a249fe-91ca-75b1-8309-dacc1e164f29",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "80": {
+    "request_id": "01a249fb-1245-7fd1-8b89-b8f1e551e977",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "81": {
+    "request_id": "01a249fb-1360-7111-b8d2-4a0bf0faf0f8",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "82": {
+    "request_id": "01a24a06-f2fa-77e1-8954-ca84152d967d",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "83": {
+    "request_id": "01a249fb-1290-75d2-9b59-47488f9a786a",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "84": {
+    "request_id": "01a24a06-f296-7ee3-903f-6009ec5eb249",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "85": {
+    "request_id": "01a249fe-9278-7800-8057-a93029241687",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "86": {
+    "request_id": "01a24a06-f2b6-76d1-83b7-be3ca4ea8a5e",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "87": {
+    "request_id": "01a24a06-f2f9-7a82-aa4e-8227e24eb812",
+    "model": "fal-ai/chatterbox/text-to-speech"
+  },
+  "river_exterior": {
+    "request_id": "01a249fb-2f3d-7851-a0f5-c52575cd5fd4",
+    "model": "google/nano-banana-2.1"
+  },
+  "river_ambience": {
+    "request_id": "01a24a03-c3ff-7793-9849-e47af1f37069",
+    "model": "elevenlabs/sound-effects/v3"
+  }
+}

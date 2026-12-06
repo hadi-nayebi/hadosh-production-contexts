@@ -1,4 +1,14 @@
-# Section Zero · computer-section review through Beat 77
+# Section Zero · resume at the river
+
+[Computer section through Beat 87 · 6:29.433](https://drive.google.com/file/d/1Q6Hsfh6ACdOnGe-Edff4O4ze30lH8feA/view) · [Ten-beat review guide](https://drive.google.com/file/d/1_v1FpVoKm8t6BLbWDEthnPZH0xDdTH9T/view) · [Editable source and assets](https://drive.google.com/file/d/1lb6PI6w3ZY5NQQXnkTcIGO-gfdaL7w8v/view)
+
+Direction is ready for Hadi's grouped review. The new beats start at **4:58.733**. The text calculator is named and demonstrated at **6:01.733**. The camera returns through the CRT at **6:10.833** and travels through the window at **6:19.933**. End outside on the canoe and riverbank. Continue from that view for the bank comparison in Attention once Hadi has reviewed this section. Keep the workshop opening and this computer review separate during production.
+
+See [the finished beat map](text-calculator-finished.md), [build instructions](calculator-build.md) and [encoded verification](verification.json). The previous computer-section video and AAC packets agree byte for byte through Beat 77. All ten edit joins and playback decode passed. The take checks used automated speech alignment on the encoded mix. A personal listening pass remains open.
+
+## Previous checkpoint
+
+### Section Zero · computer-section review through Beat 77
 
 [Computer section through Beat 77 (4:58.733)](https://drive.google.com/file/d/1exbPCvK-n2CUTQetYknk1HQ6OmHqqqc1/view) · [Editable increment and voice stems](https://drive.google.com/file/d/1y_NWLKmOJSdRHycd2TqpwpweOBcjKU9a/view) · [Text calculator plan](text-calculator-plan.md)
 
