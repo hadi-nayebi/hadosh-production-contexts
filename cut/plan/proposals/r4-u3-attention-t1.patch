@@ -1,0 +1,63 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 50a78fd..bf10ad7 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -359,8 +359,12 @@ for k, (a, lab, s) in enumerate(BLK):
+     if lab == 'attention': tr['brightness'] = [[R3(t_attn21 - 0.1), 1], [R3(t_attn21 + 0.4), 1.35, 'signature']]
+     nodes.append({'id': f'block-{k}', 'type': 'image', 'space': 'world', 'time': [t0, R3(t22 + 0.5)], 'asset': a, 'at': [R3(BLK_X - s / 2), R3(y - s / 2 - 4)], 'size': [s, s],
+                   'z': 17 - k, 'depth': {'d': 1}, 'tracks': tr, 'symbol': {'during': [R3(t0 + 0.2), R3(t22 - 0.3)], '_rule': 'I9 while its label is on screen'}, '_why': 'the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)'})
+-    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', 15.5, 'T2', 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
+-                      _why='15.5 u x 1.7 = 26 u effective (T2)'))
++    # r4 gate run 2 (fresh-agent Step 2, 2026-12-06): "attention" is spoken while its label shows (L21+3.62), so it is a word
++    # the narration points at: T1, not T2. The other two labels are never spoken and stay T2 (>= 0.6 x the T1 beside them).
++    if lab == 'attention': sz, tier, why = 20, 'T1', '20 u x 1.7 = 34 u effective (T1 >= 33: the narration says "attention" while it shows)'
++    else: sz, tier, why = 15.5, 'T2', '15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)'
++    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', sz, tier, 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
++                      _why=why))
+ nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t_attn21 - 0.1), R3(t22 + 0.5)], 'z': 18, 'depth': {'d': 1}, 'blend': 'add',
+               'center': [BLK_X, ys[0]], 'radius': [70, 55], 'fill': {'radial': {'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},
+               'tracks': {'opacity': [[R3(t_attn21 - 0.1), 0], [R3(t_attn21 + 0.4), 1, 'signature'], [R3(t22 + 0.2), 1], [R3(t22 + 0.5), 0]]}, '_why': 'the attention block glows (3.4)'})
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 689682b..aad9742 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -3556,10 +3556,10 @@
+      "type": "text",
+      "copy": "block.0",
+      "font": "display",
+-     "size": 15.5,
++     "size": 20,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+       462,
+       172.0
+@@ -3615,7 +3615,7 @@
+      },
+      "space": "world",
+      "z": 21,
+-     "_why": "15.5 u x 1.7 = 26 u effective (T2)"
++     "_why": "20 u x 1.7 = 34 u effective (T1 >= 33: the narration says \"attention\" while it shows)"
+     },
+     {
+      "id": "block-1",
+@@ -3734,7 +3734,7 @@
+      },
+      "space": "world",
+      "z": 21,
+-     "_why": "15.5 u x 1.7 = 26 u effective (T2)"
++     "_why": "15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)"
+     },
+     {
+      "id": "block-2",
+@@ -3853,7 +3853,7 @@
+      },
+      "space": "world",
+      "z": 21,
+-     "_why": "15.5 u x 1.7 = 26 u effective (T2)"
++     "_why": "15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)"
+     },
+     {
+      "id": "block-glow",
