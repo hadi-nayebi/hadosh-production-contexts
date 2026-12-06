@@ -1,0 +1,157 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 1f248ce..c288ccf 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -351,7 +351,14 @@ nodes.append({'id': 'ink', 'type': 'group', 'space': 'world', 'time': [stamp_dow
+                 '_why': '16.5 u x 2.2 = 36 u effective at the stamp (camera P), 28 u from "architecture" (x 1.7, camera D) (T2 >= 25); stampInk, not inkRed: inkRed under the lamp measured 3.5:1 on the paper (T6, R5)'}]})
+ SFX_LIST.append(SFX('sfx-stamp', stamp_down, fx_under('sfx-stamp', 'L21')))
+ BLK = [('U3-block-3', 'attention', 120), ('U3-block-1', 'feed-forward', 120), ('U3-block-2', '× N', 120)]   # top to bottom
+-BLK_X, base_y = 420, 322
++# gate 4ad (Gate run 3, fresh R1 read): "feed-forward" and "× N" at T2 26 u squinted at 390 px. Hadi P9: the words the film
++# uses must be easily legible, not "a little bit smaller than what needs to be"; the block names are what the stack shows,
++# so all three are T1 (20 u x 1.7 = 34 u). At 34 u "feed-forward" is about 205 u wide, which from x 776 ran past
++# title-safe (950, T5), so the stack moves 10 u left (17 u on screen; further, the middle block met the paper's corner) and the labels sit
++# 32 u from the blocks' centre (was 42); "× N" 6 u further, clear of the bottom block's lit face (I3: readable text
++# never overlaps another element).
++BLK_X, base_y = 410, 322
++BLK_LX = 32
+ ys = []
+ for k, (a, lab, s) in enumerate(reversed(BLK)):   # build from the bottom up: each block visible ~61% of its box tall
+     h = s * 0.5; ys.append(R3(base_y - h * (k + 0.5)))   # 0.5 of the box: each block sits on the one below (isometric top face hidden)
+@@ -365,8 +372,8 @@ for k, (a, lab, s) in enumerate(BLK):
+     # r4 gate run 2 (fresh-agent Step 2, 2026-12-06): "attention" is spoken while its label shows (L21+3.62), so it is a word
+     # the narration points at: T1, not T2. The other two labels are never spoken and stay T2 (>= 0.6 x the T1 beside them).
+     if lab == 'attention': sz, tier, why = 20, 'T1', '20 u x 1.7 = 34 u effective (T1 >= 33: the narration says "attention" while it shows)'
+-    else: sz, tier, why = 15.5, 'T2', '15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)'
+-    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', sz, tier, 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
++    else: sz, tier, why = 20, 'T1', '20 u x 1.7 = 34 u effective (T1 >= 33; gate 4ad: at T2 26 u it squinted at 390 px, P9)'
++    nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', sz, tier, 'textWarm', [R3(BLK_X + BLK_LX + (6 if k == len(BLK) - 1 else 0)), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
+                       _why=why))
+ # Gate note (fresh-agent read, 2026-12-06 11:33Z; hourly run 14:33Z): "the blocks stand ... with no contact shadow (116-118 s)":
+ # the stack floated over the desk and each block over the next (I6: nothing floats; I8: cast and contact shadows). Each block
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 6ae8e9f..caf5f4a 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -3503,7 +3503,7 @@
+      ],
+      "asset": "U3-block-3",
+      "at": [
+-      360.0,
++      350.0,
+       108.0
+      ],
+      "size": [
+@@ -3567,7 +3567,7 @@
+      "align": "left",
+      "tier": "T1",
+      "at": [
+-      462,
++      442,
+       172.0
+      ],
+      "time": [
+@@ -3633,7 +3633,7 @@
+      ],
+      "asset": "U3-block-1",
+      "at": [
+-      360.0,
++      350.0,
+       168.0
+      ],
+      "size": [
+@@ -3681,12 +3681,12 @@
+      "type": "text",
+      "copy": "block.1",
+      "font": "display",
+-     "size": 15.5,
++     "size": 20,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+-      462,
++      442,
+       232.0
+      ],
+      "time": [
+@@ -3740,7 +3740,7 @@
+      },
+      "space": "world",
+      "z": 21,
+-     "_why": "15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)"
++     "_why": "20 u x 1.7 = 34 u effective (T1 >= 33; gate 4ad: at T2 26 u it squinted at 390 px, P9)"
+     },
+     {
+      "id": "block-2",
+@@ -3752,7 +3752,7 @@
+      ],
+      "asset": "U3-block-2",
+      "at": [
+-      360.0,
++      350.0,
+       228.0
+      ],
+      "size": [
+@@ -3800,12 +3800,12 @@
+      "type": "text",
+      "copy": "block.2",
+      "font": "display",
+-     "size": 15.5,
++     "size": 20,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+-      462,
++      448,
+       292.0
+      ],
+      "time": [
+@@ -3859,7 +3859,7 @@
+      },
+      "space": "world",
+      "z": 21,
+-     "_why": "15.5 u x 1.7 = 26 u effective (T2 >= 25 and >= 0.6 x the 34 u T1 label above)"
++     "_why": "20 u x 1.7 = 34 u effective (T1 >= 33; gate 4ad: at T2 26 u it squinted at 390 px, P9)"
+     },
+     {
+      "id": "block-shadow-0",
+@@ -3875,7 +3875,7 @@
+       "d": 1
+      },
+      "center": [
+-      417.6,
++      407.6,
+       189.6
+      ],
+      "radius": [
+@@ -3941,7 +3941,7 @@
+       "d": 1
+      },
+      "center": [
+-      417.6,
++      407.6,
+       249.6
+      ],
+      "radius": [
+@@ -4007,7 +4007,7 @@
+       "d": 1
+      },
+      "center": [
+-      414.0,
++      404.0,
+       310.8
+      ],
+      "radius": [
+@@ -4074,7 +4074,7 @@
+      },
+      "blend": "add",
+      "center": [
+-      420,
++      410,
+       172.0
+      ],
+      "radius": [

@@ -1,0 +1,92 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 197bc04..18b69e7 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -235,6 +235,7 @@ write(U / 'assets/copy-street.json', COPY); write(U / 'street.json', street_json
+ # Two real windows on the same street, joined by whip pans (motion-blurred; the cut hides inside the blur). Each
+ # plate fills the frame (I2): the voice window, then the document window to its right in world space.
+ w = wn.t; COPY2 = {}
++ARRIVE = 0.3
+ VO, DO = [0, 0, 1000, 562.5], [1000, 0, 1000, 562.5]
+ t_text, t_long, t_summ = word('L10', 'text'), word('L10', 'long'), word('L10', 'summary')
+ T_WHIP2 = R3(t_long - 0.12)
+@@ -284,15 +285,27 @@ card = {'id': 'summary-card', 'type': 'group', 'space': 'world', 'z': 4, 'time':
+     {'id': 'card-title', 'type': 'text', 'copy': 'sum', 'font': 'display', 'size': R3(TD), 'color': '#1D2430', 'align': 'left', 'tier': 'T1', 'at': [R3(CARD[0] + 10), R3(CARD[1] + 22)], '_rule': 'T1 34 u at the lift\'s 0.85 (gate 4l: 36 u drew 31.6 u at scale 0.88)'}] +
+     [{'id': f'card-b{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 12), R3(CARD[1] + 46 + i * 14)], 'size': [4.4, 4.4], 'radius': 2.2, 'fill': '#5A6270', '_role': 'texture (T4): the bullet of one key point'} for i in range(3)] +
+     [{'id': f'card-l{i}', 'type': 'shape', 'shape': 'rect', 'at': [R3(CARD[0] + 22), R3(CARD[1] + 46.6 + i * 14)], 'size': [[108, 90, 70][i], 3.2], 'radius': 1.6, 'fill': '#9AA1AB', '_role': 'texture (T4): unreadable summary lines, three bullets = the key points'} for i in range(3)]}
+-plates2 = [{'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
++# gate 4af: the whip from the search window lands from two frame widths left of the voice window, where nothing was drawn,
++# so the first frames of this unit were black (mean luma 0.0 and 2.7 at 56.667 and 56.700 s; skill §5: a whip connects two
++# shots through what they share, and passes no black gap). The street runs on to the left: the hero's own lit facade
++# (U2-facade-A-lit, its window rows cropped, opaque), the building the camera just left, carries the whip in. Straight on,
++# at the voice window's plane (d 1, I10), abutting the plate's left edge; seen only in the whip's motion blur.
++LEAD_CROP = [0.07, 0.10, 0.86, 0.86]                 # plate fractions inside the facade's opaque box (346-5415 x 31-3204 px of 5760 x 3240)
++LEAD_H = 960.0; LEAD_W = R3(LEAD_H * LEAD_CROP[2] * 5760 / (LEAD_CROP[3] * 3240))
++LEAD = [R3(VO[0] - LEAD_W), R3(VO[1] + VO[3] / 2 - LEAD_H / 2), LEAD_W, LEAD_H]
++_f0 = CAM_V[0] - 2 * W / CAM_V[2] - W / 2 / CAM_V[2]   # the frame's left edge at the unit's first frame
++assert LEAD[0] <= _f0 - 0.05 * W and LEAD[1] <= CAM_V[1] - H / 2 / CAM_V[2] and LEAD[1] + LEAD[3] >= CAM_V[1] + H / 2 / CAM_V[2], 'the whip leaves the lit facade (gate 4af)'
++plates2 = [{'id': 'street-lead', 'type': 'image', 'asset': 'U2-facade-A-lit', 'crop': LEAD_CROP, 'at': LEAD[:2], 'size': LEAD[2:], 'space': 'world', 'z': 1,
++            'time': [0, R3(ARRIVE + 0.05)], '_rule': 'gate 4af; skill §5 (no black in a whip); I6',
++            '_why': 'the street runs on left of the voice window: the whip passes along the lit facade the camera just left, not black'},
++           {'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
+            {'id': 'document-window', 'type': 'image', 'asset': 'U2-window-document', 'at': DO[:2], 'size': DO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]}]
+-ARRIVE = 0.3
+ cam2 = {'zoomSpace': 'log',
+   'x': [[0, R3(CAM_V[0] - 2 * W / CAM_V[2])], [ARRIVE, CAM_V[0], 'out'], [w(T_WHIP2), CAM_V[0]], [w(T_WHIP2 + 0.35), CAM_D[0], 'signature']],
+   'y': [[0, CAM_V[1]], [w(T_WHIP2), CAM_V[1]], [w(T_WHIP2 + 0.35), CAM_D[1], 'signature']],
+   'zoom': [[0, CAM_V[2]], [w(T_WHIP2), R3(CAM_V[2] * 1.06)], [w(T_WHIP2 + 0.35), CAM_D[2], 'signature'], [wn.duration, R3(CAM_D[2] * 1.05)]],
+   '_why': 'lands the whip from the search window (eases out), a slow 6% push while she speaks, a whip right to the report, a slow push to the end'}
+-ASSETS2 = {i: IMGU2(i) for i in ['U2-window-voice', 'U2-window-document']}
++ASSETS2 = {i: IMGU2(i) for i in ['U2-window-voice', 'U2-window-document', 'U2-facade-A-lit']}
+ windows_json = {'id': wn.id, 'title': 'Unit 2b · two windows on the street (PLAN 2.3)', 'duration': wn.duration, 'copy': 'assets/copy-windows.json',
+   'assets': {**ASSETS2, 'copy': {'src': 'assets/copy-windows.json', 'kind': 'copy'}},
+   'cues': {'voice': 0, 'long': w(t_long), 'summary': w(t_summ), 'end': wn.duration}, 'camera': cam2,
+diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
+index 7e99550..e7e984f 100644
+--- a/cut/units/02-work/windows.json
++++ b/cut/units/02-work/windows.json
+@@ -12,6 +12,10 @@
+    "src": "assets/img/U2-window-document.jpg",
+    "kind": "image"
+   },
++  "U2-facade-A-lit": {
++   "src": "assets/img/U2-facade-A-lit.png",
++   "kind": "image"
++  },
+   "copy": {
+    "src": "assets/copy-windows.json",
+    "kind": "copy"
+@@ -120,6 +124,33 @@
+     3.55
+    ],
+    "nodes": [
++    {
++     "id": "street-lead",
++     "type": "image",
++     "asset": "U2-facade-A-lit",
++     "crop": [
++      0.07,
++      0.1,
++      0.86,
++      0.86
++     ],
++     "at": [
++      -1706.667,
++      -198.75
++     ],
++     "size": [
++      1706.667,
++      960.0
++     ],
++     "space": "world",
++     "z": 1,
++     "time": [
++      0,
++      0.35
++     ],
++     "_rule": "gate 4af; skill §5 (no black in a whip); I6",
++     "_why": "the street runs on left of the voice window: the whip passes along the lit facade the camera just left, not black"
++    },
+     {
+      "id": "voice-window",
+      "type": "image",

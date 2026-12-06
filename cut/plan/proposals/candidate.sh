@@ -10,14 +10,14 @@ P=cut/plan/proposals
 CHAIN="r4-verify-v1v3 h1 r4-88-sky-head r4-verify-p6p7 r4-verify-p4p5 r4-verify-p3 r4-verify-p1p2 r4-verify-v4
 r4-verify-s054 r4-verify-76 r4-43-u2-2.7 r4-43b-u2-shelter-whip r4-43c-u2-whip-up r4-43d-u2-landing
 r4-29-u1u2-dive-handoff r4-29b-u1u2-crane r4-4o-music-seams r4-4s-lab-e-reveal r4-4q-sky-night-balance
-r4-4t-think-hit r4-4u-load-sizes r4-i9-symbols r4-i9-locomotive r4-32-window-variety r4-u3-attention-t1 r4-4z-title-weight r4-4y-sky-fill r4-27-sky-track r4-27b-sky-push r4-4aa-2026-label r4-u3-contact-shadows r4-shadow-fit r4-4ab-think-hold r4-4ac-sub-lines r4-4ad-u3-shares"
+r4-4t-think-hit r4-4u-load-sizes r4-i9-symbols r4-i9-locomotive r4-32-window-variety r4-u3-attention-t1 r4-4z-title-weight r4-4y-sky-fill r4-27-sky-track r4-27b-sky-push r4-4aa-2026-label r4-u3-contact-shadows r4-shadow-fit r4-4ab-think-hold r4-4ac-sub-lines r4-4ad-u3-shares r4-4af-whip-lead r4-4ad-u3-blocks r4-4ad-u4-example"
 git diff --quiet || { echo "worktree not clean"; exit 1; }
 for p in $CHAIN; do
   if [ "$p" = h1 ]; then (cd cut && sh plan/proposals/r4-verify-h1.sh >/dev/null); echo "applied r4-verify-h1.sh"
   else git apply "$P/$p.patch"; echo "applied $p"; fi
 done
 git add -A cut/units cut/video.json cut/plan/handoff
-(cd cut && for b in plan/build/build_u1.py plan/build/build_u2.py plan/build/build_u3.py; do python3 "$b" >/dev/null; done)
+(cd cut && for b in plan/build/build_u1.py plan/build/build_u2.py plan/build/build_u3.py plan/build/build_u4.py; do python3 "$b" >/dev/null; done)
 if git diff --quiet -- cut/units cut/video.json cut/plan/handoff; then echo "builders reproduce the patched JSON byte for byte"
 else echo "builders do NOT reproduce the patched JSON:"; git diff --stat -- cut/units cut/video.json cut/plan/handoff; exit 1; fi
 git reset -q

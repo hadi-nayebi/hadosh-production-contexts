@@ -447,3 +447,39 @@ The next-word shares (62%, 17%, 12%, 9%; 110–112 s) were T2 at 26 u beside 34 
 Still open from 4ad: the two unspoken block labels (15.5 u × 1.7 = 26 u, 116–118 s) and Unit 4's chalk sub-lines (138–154 s), for a later run.
 
 **Verified:** builders reproduce the patched JSON byte for byte (desk.json changes); validate 0/0; audit with contrast 106–118 s @ 0.1 s (see the WORKLOG line); still at 111 s full size and at 390 px. Evidence `21-cand_111.0_shares_t1.jpg`, `21-cand_111.0_390px.jpg`.
+
+## r4-4af-whip-lead.patch (gate 4af, hourly run 2026-12-06 19:33Z)
+
+Gate 4af: the whip from the search room (laptop) to the voice window (PLAN 2.3) passed through black. The windows unit lands the whip from two frame widths left of the voice-window plate (camera x −1174 at zoom 1.15, frame x −1609 to −739), where nothing was drawn, so its first frames were black: mean luma at 160 × 90 **0.0 at 56.667 s and 2.7 at 56.700 s** (36-step chain; the gate's render read 2.9 and 4.9). Skill §5: a whip connects two shots through what they share and leaves no black gap; I6 (everything plays in the scene).
+
+| Change | Rule |
+|---|---|
+| `street-lead`: the street runs on to the left of the voice window. The hero's own lit facade (U2-facade-A-lit, already in Unit 2; window rows cropped inside its opaque box, 0.07/0.10/0.86/0.86), the building the camera has just left, abuts the plate's left edge at the voice window's plane (d 1), 1706.7 × 960 u, visible only for the landing (0–0.35 s of the unit), seen in the whip's motion blur. An assert in `build_u2.py` checks it covers the frame at the unit's first frame with a 5% margin. | Skill §5, I6, I10 (d 1, same plane) |
+
+Picture only; no audio, timing or other unit changes. The search room's exit whip (the street unit's last 0.2 s) is unchanged: it runs onto facade A's wall beside the window, navy, mean luma 21.3 at its last frame (p99.5 28, above A10's 24).
+
+**Verified:** applies after r4-4ad-u3-shares; `build_u2.py` reproduces `windows.json` byte for byte (only that unit changes); validate 0/0; audit with contrast 56.4–60.3 s at every frame (0.033 s) PASS; whole-film audit @ 0.2 s PASS. Mean luma per frame through the whip is now 76.6, 39.8, 21.3, **38.4, 37.2**, 35.1, 33.9, 35.5 (56.567–56.80 s); stills read full size. The other whips the agent named were scanned the same way (every 2 frames, ±0.4 s): 60.19, 63.0 (the whip up to the city reads sky and towers, min mean 20.3 at 62.73 s with p99.5 80), 65.5, 69.65, 77.49 and 91.5 s: no frame is black (lowest mean 20.3; the 93.7 s library interior is a lit dark room, p99.5 105–153). Evidence `22-cand36_56.40-56.90_whip_black_4af_before.jpg`, `22-cand37_56.57-57.00_whip_lead_4af_after.jpg`, `22-cand37_whips_62.7-93.7_4af_scan.jpg`.
+
+## r4-4ad-u3-blocks.patch (gate 4ad, hourly run 2026-12-06 19:33Z; apply after r4-4af-whip-lead)
+
+Gate 4ad's Unit 3 half: the block labels "feed-forward" and "× N" (116–118 s) were T2 at 15.5 u × zoom 1.7 = 26 u and failed the fresh R1 read at 390 px. Hadi P9 asks for the words the film uses to be easily legible, not "a little bit smaller than what needs to be"; the block names are what the stack shows, so all three are T1 at 20 u × 1.7 = 34 u (STANDARDS T1).
+
+| Change | Rule |
+|---|---|
+| "feed-forward" and "× N" 15.5 → 20 u (T1, 34 u effective), as "attention" | T1, P9 |
+| At 34 u "feed-forward" is about 205 u wide and from x 776 ran past title-safe, so the stack moves 10 u left (`BLK_X` 420 → 410; 17 u on screen; at 18 u the middle block met the paper's corner) and the labels sit 32 u from the blocks' centre (was 42). Shadows and the glow follow `BLK_X`. | T5, I6 (the blocks stand on the desk, not the paper) |
+| "× N" 6 u further right, clear of the bottom block's lit face | I3 |
+
+**Verified:** applies after r4-4af-whip-lead; `build_u3.py` reproduces `desk.json` byte for byte (only that unit changes); validate 0/0; audit with contrast 106–118.6 s @ 0.1 s PASS (T1, T5, T6, I3; I9 blocks ≥ 124.5 u). Still at 116.5 s read full size, at 25% and at 390 px: all three names read (`22-cand38_116.5_blocks_t1.jpg`, `22-cand38_116.5_blocks_t1_25pct_390px.jpg`). Still open from 4ad: Unit 4's chalk sub-lines (138–154 s).
+
+## r4-4ad-u4-example.patch (gate 4ad, hourly run 2026-12-06 19:33Z; apply after r4-4ad-u3-blocks)
+
+Gate 4ad's Unit 4 half: the chalk example "the cat sat on the mat" (138–154 s) was the board's only T2 line (27 u) and failed the fresh R1 read at 390 px. It is the example the left box shows (what "predict the next word" means), not a qualifier, and Hadi P9 asks for every word the film uses to be easily legible, so it is T1 34 u, as "predict the next word" above it and "agents doing jobs" opposite.
+
+| Change | Rule |
+|---|---|
+| `example` 27 u T2 → 34 u T1 (chalk strokes keep the stick's 4.4 u, 0.13 em, heavier than Regular, T7) | T1, P9 |
+| The example row's baseline 168 → 172 (world). At 168 the larger ascenders rose into the eraser's pass over the predict row (150.6 s: "the" under the eraser, T6 4.44:1 in the audit). The example has no descenders; "agents doing jobs" opposite keeps 4 u world (7 u on screen) between its descenders and the timeline. | I3, T6 |
+| `candidate.sh` now also rebuilds `build_u4.py` and checks Unit 4's JSON byte for byte (it reproduced the chain's Unit 4 before this patch). | R2 |
+
+Picture only: Unit 4's audio (the chalk sound follows each line's write times, unchanged) is identical. **Verified:** a clean worktree runs the 39-step chain and the builders (now u1–u4) reproduce the JSON byte for byte; validate 0/0; audit with contrast 129.4–154.4 s @ 0.1 s PASS (it failed T6 once at 150.6 s before the row moved). Stills at 145, 150.6 and 154 s read full size, at 25% and at 390 px (`22-cand39_145_154_example_t1_25pct_390px.jpg`, `22-cand39_150.6_example_clears_eraser.jpg`).

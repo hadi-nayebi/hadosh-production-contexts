@@ -240,6 +240,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 
 **2.3 L10 "A voice becomes text; a long document, a summary.", 56.61–59.77**
 - **C:** pull back and pan right (single axis, 0.5 s) to the next window.
+  - The whip travels along the street: left of the voice window the street runs on as the hero's lit facade (U2-facade-A-lit, d 1), so the blurred frames pass lit windows, never black (gate 4af, skill §5; proposal `r4-4af-whip-lead`).
 - **M:**
   - **U2-window-voice:** a person speaks to their phone. At "text" (L10+0.96), the visible voice wave becomes "Pick up milk on the way home" in T1 34 u on the phone.
   - **At "long" (L10+1.86):** pan to U2-window-document. A person holds a thick printed report, which collapses into one card, "Summary · 3 key points", at T1 34 u.
@@ -360,7 +361,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **M:**
   - The camera pans back to the paper and frames it alone for the stamp (camera P: centred on the small paper at zoom 2.2, the paper 75% of frame width, I2); at "architecture" it eases out to D, where the blocks land (a move to the thing being named, skill §5). Gate 4f: at D the right half of the frame had been empty desk for the ~1.9 s before the blocks.
   - The stamp comes down in the phrase gap before "Google" (L21+1.3), leaving "GOOGLE · 2017" in deep red stamp ink (`stampInk` #7A141C; the mark image graded −0.6 stops to match), T2 28 u. inkRed under the lamp measured 3.5:1 on the paper (T6). The impression lies wholly on the small paper, tilted with it (−8°), at least 14 u inside its edge (I11; it ran onto the desk before, s-codex-027).
-  - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", T2 26 u. Labels above the lamp cone with the same halo (T6).
+  - At "architecture" (L21+2.17), wooden blocks stack beside the paper: "attention", "feed-forward" and "× N", all T1 34 u (gate 4ad, P9: at T2 26 u the unspoken two squinted at 390 px; proposal `r4-4ad-u3-blocks` moves the stack 10 u left so "feed-forward" stays inside title-safe, T5). Labels above the lamp cone with the same halo (T6).
   - At "attention" (L21+3.62), the top block glows.
   - **Contact (hourly run 2026-12-06 14:33Z, `plan/proposals/r4-u3-contact-shadows.patch`; I6, I8):** each block rests on a soft contact shadow: the bottom one on the desk, the others on the block below. The footprint comes from the block PNGs' alpha (base diamond centred at 0.67–0.69 of the box); the lamp is up and to the right, so each shadow leans down-left, and it starts wide and faint and tightens as its block lands. The glows and shadows in Unit 3 (lamp pool, paper, dictionary, block glow) use `radial.fit: "ellipse"`, so none shows a hard rim (gate note at 95 s).
 
@@ -389,7 +390,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **M:**
   - The hero becomes the chalk's touch point.
   - At "series" (L24+0.71), "In this series" is handwritten in strokes, top left, at T3 48 u. The strokes are ≥ 4 u wide, with grain and a wobbling baseline (L4).
-  - At "one" (L24+2.53), a left sketch box: "predict the next word" at T1 34 u, with "the cat sat on the → mat" at T2 27 u.
+  - At "one" (L24+2.53), a left sketch box: "predict the next word" at T1 34 u, with "the cat sat on the → mat" at T1 34 u on the example row (world baseline 172), below the eraser's pass (gate 4ad, P9; proposal `r4-4ad-u4-example`; was T2 27 u).
   - At "another" (L24+4.82), an arrow is drawn (5 u).
   - At "agentic" (L24+6.98), the right box (revised 2026-11-29 hourly run): "agents doing jobs" at T1 34 u, written at 12 cps on the example row opposite "the cat sat on the mat", then, as "jobs" lands and through the breath before L25, a chalk sketch of an agent at work in the top-right of the slate: a figure raising a wrench beside a ticked checklist, figure and checklist each ≥ 112 u on screen (I9: placed beside the label on the boxes row it could only be ~90 u). Strokes 4.4 u, ticks and list lines 4.2 u (L4); 15 strokes in 1.1 s, drawn as a hand draws (skill §7). The timeline in 4.2 starts once the sketch is done, 0.16 s after the onset of "trace" (one hand).
   - Ambient: dust in the window light. Motes fill the air of the left half and are lit only inside the sun shafts measured on the plate (bands 28° below horizontal), come up as the push settles, and are hidden around every handwritten line (I3).
