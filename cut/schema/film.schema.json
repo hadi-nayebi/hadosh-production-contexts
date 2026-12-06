@@ -390,9 +390,10 @@
         "litAsset",
         "rects",
         "rectsAsset",
-        "seed"
+        "seed",
+        "sources"
       ],
-      "notes": "E5 window lights: rects [[x,y,w,h]] or rectsAsset (a 'data' asset of rects normalised to the node's at/size); ignite {time:[t0,t1], order: wave|random|index, from:[x,y], ramp, jitter}; flicker {amount, hz:[a,b]}; level [min,max]; glow (u). Use blend 'add' for light. litAsset: a lit twin of the plate at the same at/size; each window reveals its pixels (color is then unused). ignite.swarm: a swarm id; a window lights when one of its birds is consumed inside it (pad, delay). content: {kind: 'wave-to-lines', time, dur, share, color, alpha, width}."
+      "notes": "E5 window lights: rects [[x,y,w,h]] or rectsAsset (a 'data' asset of rects normalised to the node's at/size); ignite {time:[t0,t1], order: wave|random|index, from:[x,y], ramp, jitter}; flicker {amount, hz:[a,b]}; level [min,max]; glow (u). Use blend 'add' for light. litAsset: a lit twin of the plate at the same at/size; each window reveals its pixels (color is then unused). ignite.swarm: a swarm id; a window lights when one of its birds is consumed inside it (pad, delay). content: {kind: 'wave-to-lines', time, dur, share, color, alpha, width}. sources (with litAsset and rects): one entry per rect, null or [j, mirror]: window i reveals window j's lit pixels, mirrored left-right when mirror is 1 (tools/window_variety.py)."
     }
   },
   "swarm": {

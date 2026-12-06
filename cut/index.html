@@ -650,13 +650,15 @@ function strokePolyline(g, pts, upto, width, rough, seed, sub) {
 // Window lights (E5): rectangles (e.g. windows found on a facade plate by tools/find_windows.py) that switch on
 // in order and then live with a slow flicker. Positions come from `rects` ([x, y, w, h] in the node's units) or a
 // JSON asset (`rectsAsset`, rects normalised 0-1 to the node's `size`). With `litAsset` (a lit twin of the plate,
-// registered to the same at/size) each window reveals the twin's real pixels; otherwise it is filled with `color`. Ignition: `wave` from a point, `random`, or
+// registered to the same at/size) each window reveals the twin's real pixels; otherwise it is filled with `color`.
+// `sources` (with litAsset): one [j, mirror] per window, or null for its own: window i shows window j's lit pixels,
+// mirrored left-right when mirror is 1, so a twin with few distinct interiors needn't repeat one beside itself. Ignition: `wave` from a point, `random`, or
 // `index`, spread over ignite.time; each light ramps up over ignite.ramp s with a small flicker on catch.
 TYPES.lights = { draw(g, n, t, ctx) {
   const L = n._lights ??= (() => { let R = n.rects; if (n.rectsAsset) { const a = n._u.assets[n.rectsAsset]; R = (a._json || []).map(([x, y, w, h]) => [n.at[0] + x * n.size[0], n.at[1] + y * n.size[1], w * n.size[0], h * n.size[1]]); }
     const I = n.ignite || {time: [0, 0]}, r = rng(n.seed || 7), [t0, t1] = [T(n._u, I.time[0]), T(n._u, I.time[1])];
     const key = R.map(([x, y, w, h], i) => I.order === 'random' ? r() : I.order === 'index' ? i / Math.max(1, R.length - 1) : Math.hypot(x + w / 2 - I.from[0], y + h / 2 - I.from[1]));
-    const kmax = Math.max(1e-9, ...key), out = R.map((q, i) => ({q, ti: t0 + (t1 - t0) * key[i] / kmax + (I.jitter || 0) * (r() - .5), ph: r() * 100, hz: lerp(...(n.flicker?.hz || [.2, .6]), r()), lvl: lerp(...(n.level || [.75, 1]), r()), cs: r()}));
+    const kmax = Math.max(1e-9, ...key), out = R.map((q, i) => ({q, ti: t0 + (t1 - t0) * key[i] / kmax + (I.jitter || 0) * (r() - .5), ph: r() * 100, hz: lerp(...(n.flicker?.hz || [.2, .6]), r()), lvl: lerp(...(n.level || [.75, 1]), r()), cs: r(), i}));
     // ignite.swarm: a window lights when a bird of that swarm is consumed inside it (seek target with consumeAt);
     // windows no bird reaches keep their order time. The swarm and the lights must share a space and depth.
     if (I.swarm) { const ev = n._u.byId[I.swarm]?._sim?.consumed || [], pad = I.pad ?? 1.5;
@@ -669,7 +671,9 @@ TYPES.lights = { draw(g, n, t, ctx) {
   for (const o of L) { if (tt < o.ti) continue; const p = prog(tt, o.ti, o.ti + ramp); let a = o.lvl * (p < 1 ? (p < .4 ? p / .4 : p < .55 ? .55 : smooth((p - .55) / .45)) : 1);
     a *= 1 + fk * Math.sin(TAU * (tt * o.hz + o.ph)); a = clamp(a) * ctx.opacity; if (a <= .002) continue;
     const [x, y, w, h] = o.q;
-    if (lit) { g.globalAlpha = a; g.drawImage(lit, (x - n.at[0]) * sxk, (y - n.at[1]) * syk, w * sxk, h * syk, x, y, w, h); continue; } // reveal the lit twin plate's own window
+    if (lit) { g.globalAlpha = a; const S = n.sources?.[o.i], [sx, sy, sw, sh] = S ? L[S[0]].q : o.q; // reveal the lit twin plate's window (its own, or `sources[i]`'s)
+      if (S?.[1]) { g.save(); g.translate(2 * x + w, 0); g.scale(-1, 1); } // mirrored: draw at x reflected about the window's centre
+      g.drawImage(lit, (sx - n.at[0]) * sxk, (sy - n.at[1]) * syk, sw * sxk, sh * syk, x, y, w, h); if (S?.[1]) g.restore(); continue; }
     if (glow) { g.globalAlpha = a * .22; g.fillRect(x - glow, y - glow, w + 2 * glow, h + 2 * glow); g.globalAlpha = a * .35; g.fillRect(x - glow / 2, y - glow / 2, w + glow, h + glow); }
     g.globalAlpha = a; g.fillRect(x, y, w, h); }
   if (n.content) windowContent(g, n, L, tt, ctx);
