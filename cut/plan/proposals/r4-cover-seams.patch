@@ -1,0 +1,362 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 719963d..ba79e30 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -111,7 +111,11 @@ for k, (a, at, size, d, why) in OUT.items():
+ # frame top (r4-verify: rows 0-10 at 9.5 s average 2/255). The plate is extended upward in the room only (sky.json
+ # and the 12.15 s handoff frame are unchanged): its own top 4.5% (flat night blue; mirrored, so the rows meet without
+ # a step), 4 u behind the plate so the two blurred edges leave no seam. Coverage is asserted over the whole room move.
+-HEAD_F, HEAD_OVERLAP = 0.045, 4.0
++# I15 (hourly run 2026-12-06 22:33Z, tools/cover.mjs): a 4 u overlap is under the two blurred edges' reach (the room's
++# outside plates are blurred up to 2.63 u, 3 sigma about 7.2 u on the d 8 plate), so the seam at the frame top stayed
++# partly transparent, 0.4-0.5% of the frame bare at 8.07-10.87 s (alpha under 250). Overlap 16 u (two reaches) and the
++# head 7.5% of the plate (its top no lower than before); the rows are the plate's flat night blue (RGB 3-5, 47-52, 68-74).
++HEAD_F, HEAD_OVERLAP = 0.075, 16.0
+ _sky = outside_room[0]; assert _sky['id'] == 'out-sky'
+ _hh = R3(_sky['size'][1] * HEAD_F)
+ sky_head = {'id': 'out-sky-head', 'type': 'image', 'space': 'world', 'time': [0, radio_u.duration], 'asset': _sky['asset'],
+@@ -119,6 +123,31 @@ sky_head = {'id': 'out-sky-head', 'type': 'image', 'space': 'world', 'time': [0,
+             'tracks': {'scaleY': [[0, -1]]}, 'depth': dict(_sky['depth'], _why='the sky plate extended upward (r4 #88, gate 4m): its own top rows, mirrored'),
+             'grade': SKY_GRADE, 'z': 0}
+ outside_room.insert(0, sky_head)
++# I15 (hourly run 2026-12-06 22:33Z, tools/cover.mjs): in the push through the window (11.2-11.83 s) the opening fills the
++# frame and the frame runs 45-980 u across the sky plate's own space (probed every 1/60 s from 10 s), past the plate's
++# sides (101-934.5): its right edge showed as a bare strip down the frame's right side, 1.28% at 11.535 s. Wings of its
++# own side columns, mirrored, 16 u behind the plate (as the head), reach 1018 u right and 17 u left. They sit behind the
++# plate, so they show only past its blurred edges; the 12.15 s handoff frame is unchanged.
++WING_F, WING_OVERLAP = 0.12, 16.0
++_ww = R3(_sky['size'][0] * WING_F)
++for side, cx0, x_at in (('left', 0, R3(_sky['at'][0] - _ww + WING_OVERLAP)), ('right', 1 - WING_F, R3(_sky['at'][0] + _sky['size'][0] - WING_OVERLAP))):
++    outside_room.insert(0, {'id': f'out-sky-{side}', 'type': 'image', 'space': 'world', 'time': [0, radio_u.duration], 'asset': _sky['asset'],
++        'crop': [cx0, 0, WING_F, 1], 'at': [x_at, _sky['at'][1]], 'size': [_ww, _sky['size'][1]], 'tracks': {'scaleX': [[0, -1]]},
++        'depth': dict(_sky['depth'], _why=f'the sky plate extended {side}ward for the push through the window (I15): its own side columns, mirrored'),
++        'grade': SKY_GRADE, 'z': 0})
++# I15 (same run): at the push's bottom edge (11.23-11.30 s, 11.80 s) the frame runs just past the skyline-mid plate's
++# blurred base and, through the gaps between its buildings, past the sky plate's base: 0.11-0.18% bare in the last rows.
++# Each gets a foot of its own bottom rows, mirrored, 16 u behind it (as the head), inserted just under its plate.
++def _foot(plate, frac, overlap=16.0):
++    hh = R3(plate['size'][1] * frac)
++    return {'id': plate['id'] + '-foot', 'type': 'image', 'space': 'world', 'time': plate['time'], 'asset': plate['asset'],
++            'crop': [0, 1 - frac, 1, frac], 'at': [plate['at'][0], R3(plate['at'][1] + plate['size'][1] - overlap)], 'size': [plate['size'][0], hh],
++            'tracks': {'scaleY': [[0, -1]]}, **({'grade': plate['grade']} if 'grade' in plate else {}),
++            'depth': dict(plate['depth'], _why='the plate extended downward for the push through the window (I15): its own bottom rows, mirrored'), 'z': plate['z']}
++for _pid, _fr in (('out-sky', 0.06), ('out-skyline-mid', 0.12)):
++    _i = next(i for i, n in enumerate(outside_room) if n['id'] == _pid); outside_room.insert(_i, _foot(outside_room[_i], _fr))
++_wr, _wl = outside_room[0], outside_room[1]; assert _wr['id'] == 'out-sky-right' and _wl['id'] == 'out-sky-left'
++assert _wr['at'][0] + _wr['size'][0] >= 980 + 8 and _wl['at'][0] <= 45 - 8, 'wings cover the push (probed 45-980 u) with the blur reach'
+ def head_check():
+     """The sky (plate + head) covers the frame top wherever the window opening does, for the whole room move."""
+     import numpy as np
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index b3dce87..69dbe41 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -290,12 +290,20 @@ card = {'id': 'summary-card', 'type': 'group', 'space': 'world', 'z': 4, 'time':
+ # shots through what they share, and passes no black gap). The street runs on to the left: the hero's own lit facade
+ # (U2-facade-A-lit, its window rows cropped, opaque), the building the camera just left, carries the whip in. Straight on,
+ # at the voice window's plane (d 1, I10), abutting the plate's left edge; seen only in the whip's motion blur.
+-LEAD_CROP = [0.07, 0.10, 0.86, 0.86]                 # plate fractions inside the facade's opaque box (346-5415 x 31-3204 px of 5760 x 3240)
++LEAD_CROP = [0.07, 0.10, 0.85, 0.86]                 # plate fractions inside the facade's opaque box (346-5415 x 31-3204 px of 5760 x 3240); I15: right edge 0.93 -> 0.92, the cut-out's last columns measure alpha 2-245 (0.9275-0.93), 251 from 0.925 in
+ LEAD_H = 960.0; LEAD_W = R3(LEAD_H * LEAD_CROP[2] * 5760 / (LEAD_CROP[3] * 3240))
+-LEAD = [R3(VO[0] - LEAD_W), R3(VO[1] + VO[3] / 2 - LEAD_H / 2), LEAD_W, LEAD_H]
++# I15 (hourly run 2026-12-06 22:33Z, tools/cover.mjs): butted exactly at x 0, the two plates' anti-aliased edges left a
++# partly transparent seam down the frame (0.9% bare at 56.696 s); the lead runs 4 u under the voice window (drawn after it)
++LEAD_OVERLAP = 4.0
++LEAD = [R3(VO[0] - LEAD_W + LEAD_OVERLAP), R3(VO[1] + VO[3] / 2 - LEAD_H / 2), LEAD_W, LEAD_H]
+ _f0 = CAM_V[0] - 2 * W / CAM_V[2] - W / 2 / CAM_V[2]   # the frame's left edge at the unit's first frame
+ assert LEAD[0] <= _f0 - 0.05 * W and LEAD[1] <= CAM_V[1] - H / 2 / CAM_V[2] and LEAD[1] + LEAD[3] >= CAM_V[1] + H / 2 / CAM_V[2], 'the whip leaves the lit facade (gate 4af)'
+-plates2 = [{'id': 'street-lead', 'type': 'image', 'asset': 'U2-facade-A-lit', 'crop': LEAD_CROP, 'at': LEAD[:2], 'size': LEAD[2:], 'space': 'world', 'z': 1,
++# I15 (hourly run 2026-12-06 22:33Z): the lit twin is a cut-out whose interior alpha is 240-252 in places (0.09% of the crop
++# under 250), and nothing was behind it, so the whip's first sub-frames measured 0.13% bare. The street's own base plate
++# (U2-facade-A, same crop) sits under it, as the twin sits over it on the street: together they are opaque.
++plates2 = [{'id': 'street-lead-base', 'type': 'image', 'asset': 'U2-facade-A', 'crop': LEAD_CROP, 'at': LEAD[:2], 'size': LEAD[2:], 'space': 'world', 'z': 1,
++            'time': [0, R3(ARRIVE + 0.05)], '_rule': 'I15', '_why': 'the base facade under its lit twin (the street\'s own pairing)'},
++           {'id': 'street-lead', 'type': 'image', 'asset': 'U2-facade-A-lit', 'crop': LEAD_CROP, 'at': LEAD[:2], 'size': LEAD[2:], 'space': 'world', 'z': 1,
+             'time': [0, R3(ARRIVE + 0.05)], '_rule': 'gate 4af; skill §5 (no black in a whip); I6',
+             '_why': 'the street runs on left of the voice window: the whip passes along the lit facade the camera just left, not black'},
+            {'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
+@@ -305,7 +313,7 @@ cam2 = {'zoomSpace': 'log',
+   'y': [[0, CAM_V[1]], [w(T_WHIP2), CAM_V[1]], [w(T_WHIP2 + 0.35), CAM_D[1], 'signature']],
+   'zoom': [[0, CAM_V[2]], [w(T_WHIP2), R3(CAM_V[2] * 1.06)], [w(T_WHIP2 + 0.35), CAM_D[2], 'signature'], [wn.duration, R3(CAM_D[2] * 1.05)]],
+   '_why': 'lands the whip from the search window (eases out), a slow 6% push while she speaks, a whip right to the report, a slow push to the end'}
+-ASSETS2 = {i: IMGU2(i) for i in ['U2-window-voice', 'U2-window-document', 'U2-facade-A-lit']}
++ASSETS2 = {i: IMGU2(i) for i in ['U2-window-voice', 'U2-window-document', 'U2-facade-A', 'U2-facade-A-lit']}
+ windows_json = {'id': wn.id, 'title': 'Unit 2b · two windows on the street (PLAN 2.3)', 'duration': wn.duration, 'copy': 'assets/copy-windows.json',
+   'assets': {**ASSETS2, 'copy': {'src': 'assets/copy-windows.json', 'kind': 'copy'}},
+   'cues': {'voice': 0, 'long': w(t_long), 'summary': w(t_summ), 'end': wn.duration}, 'camera': cam2,
+diff --git a/cut/units/01-scale/radio.json b/cut/units/01-scale/radio.json
+index 17e31f8..35d0d74 100644
+--- a/cut/units/01-scale/radio.json
++++ b/cut/units/01-scale/radio.json
+@@ -327,6 +327,90 @@
+     12.15
+    ],
+    "nodes": [
++    {
++     "id": "out-sky-right",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "asset": "U1-sky-dusk",
++     "crop": [
++      0.88,
++      0,
++      0.12,
++      1
++     ],
++     "at": [
++      918.494,
++      31.999
++     ],
++     "size": [
++      100.019,
++      468.837
++     ],
++     "tracks": {
++      "scaleX": [
++       [
++        0,
++        -1
++       ]
++      ]
++     },
++     "depth": {
++      "d": 8,
++      "hazeColor": "#547275",
++      "_why": "the sky plate extended rightward for the push through the window (I15): its own side columns, mirrored"
++     },
++     "grade": {
++      "exposure": 0.7,
++      "_why": "T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)"
++     },
++     "z": 0
++    },
++    {
++     "id": "out-sky-left",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "asset": "U1-sky-dusk",
++     "crop": [
++      0,
++      0,
++      0.12,
++      1
++     ],
++     "at": [
++      16.987,
++      31.999
++     ],
++     "size": [
++      100.019,
++      468.837
++     ],
++     "tracks": {
++      "scaleX": [
++       [
++        0,
++        -1
++       ]
++      ]
++     },
++     "depth": {
++      "d": 8,
++      "hazeColor": "#547275",
++      "_why": "the sky plate extended leftward for the push through the window (I15): its own side columns, mirrored"
++     },
++     "grade": {
++      "exposure": 0.7,
++      "_why": "T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)"
++     },
++     "z": 0
++    },
+     {
+      "id": "out-sky-head",
+      "type": "image",
+@@ -340,15 +424,15 @@
+       0,
+       0,
+       1,
+-      0.045
++      0.075
+      ],
+      "at": [
+       101.006,
+-      14.901
++      12.836
+      ],
+      "size": [
+       833.488,
+-      21.098
++      35.163
+      ],
+      "tracks": {
+       "scaleY": [
+@@ -369,6 +453,48 @@
+      },
+      "z": 0
+     },
++    {
++     "id": "out-sky-foot",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "asset": "U1-sky-dusk",
++     "crop": [
++      0,
++      0.94,
++      1,
++      0.06
++     ],
++     "at": [
++      101.006,
++      484.836
++     ],
++     "size": [
++      833.488,
++      28.13
++     ],
++     "tracks": {
++      "scaleY": [
++       [
++        0,
++        -1
++       ]
++      ]
++     },
++     "grade": {
++      "exposure": 0.7,
++      "_why": "T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)"
++     },
++     "depth": {
++      "d": 8,
++      "hazeColor": "#547275",
++      "_why": "the plate extended downward for the push through the window (I15): its own bottom rows, mirrored"
++     },
++     "z": 0
++    },
+     {
+      "id": "out-sky",
+      "type": "image",
+@@ -467,6 +593,44 @@
+      },
+      "z": 2
+     },
++    {
++     "id": "out-skyline-mid-foot",
++     "type": "image",
++     "space": "world",
++     "time": [
++      0,
++      12.15
++     ],
++     "asset": "U1-skyline-mid",
++     "crop": [
++      0,
++      0.88,
++      1,
++      0.12
++     ],
++     "at": [
++      223.467,
++      483.789
++     ],
++     "size": [
++      714.286,
++      23.806
++     ],
++     "tracks": {
++      "scaleY": [
++       [
++        0,
++        -1
++       ]
++      ]
++     },
++     "depth": {
++      "d": 2.5,
++      "hazeColor": "#547275",
++      "_why": "the plate extended downward for the push through the window (I15): its own bottom rows, mirrored"
++     },
++     "z": 3
++    },
+     {
+      "id": "out-skyline-mid",
+      "type": "image",
+diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
+index e7e984f..2ef48e7 100644
+--- a/cut/units/02-work/windows.json
++++ b/cut/units/02-work/windows.json
+@@ -12,6 +12,10 @@
+    "src": "assets/img/U2-window-document.jpg",
+    "kind": "image"
+   },
++  "U2-facade-A": {
++   "src": "assets/img/U2-facade-A.png",
++   "kind": "image"
++  },
+   "U2-facade-A-lit": {
+    "src": "assets/img/U2-facade-A-lit.png",
+    "kind": "image"
+@@ -124,6 +128,33 @@
+     3.55
+    ],
+    "nodes": [
++    {
++     "id": "street-lead-base",
++     "type": "image",
++     "asset": "U2-facade-A",
++     "crop": [
++      0.07,
++      0.1,
++      0.85,
++      0.86
++     ],
++     "at": [
++      -1682.822,
++      -198.75
++     ],
++     "size": [
++      1686.822,
++      960.0
++     ],
++     "space": "world",
++     "z": 1,
++     "time": [
++      0,
++      0.35
++     ],
++     "_rule": "I15",
++     "_why": "the base facade under its lit twin (the street's own pairing)"
++    },
+     {
+      "id": "street-lead",
+      "type": "image",
+@@ -131,15 +162,15 @@
+      "crop": [
+       0.07,
+       0.1,
+-      0.86,
++      0.85,
+       0.86
+      ],
+      "at": [
+-      -1706.667,
++      -1682.822,
+       -198.75
+      ],
+      "size": [
+-      1706.667,
++      1686.822,
+       960.0
+      ],
+      "space": "world",

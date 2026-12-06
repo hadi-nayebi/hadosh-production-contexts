@@ -558,3 +558,16 @@ Gate rows 4ak/4aq in `u2-city` (2.5, the whip up to the city from above). The ae
 Effect on the landed frame: at zoom 1.0 it shows the plate's central 80%, so the map reads 1.25× closer (streets and the river larger; the answer lights the same share of the frame).
 
 **Verified** on the 45-step chain (compiler 47c2ffd): builders byte-identical; validate 0/0; `cover.mjs --from 60.19 --to 69.65` PASS, worst bare 0.000%; `audit.mjs --from 60.19 --to 69.65 --step 0.1 --contrast` PASS; contact sheet 62.60–63.00 s every frame and stills at 62.80, 63.40, 65.40, 65.70 s read at full size (`25-4ak-aerial-overscan_after_*.jpg`): the map comes down full-width with its lower edge soft into the sky, the landing and the push are full-frame map, the shelter whip unchanged.
+
+## r4-cover-seams.patch (hourly run, 2026-12-06 22:33Z; after r4-4ak-aerial-overscan, step 46)
+
+The last I15 failures on the whole film once the compiler's measurement fix (47c2ffd) removed the false edge bands: `cover.mjs` on the 45-step chain left 8.07–11.83 s (u1-radio) and 56.67–56.83 s (u2-windows). Changes `plan/build/build_u1.py`, `plan/build/build_u2.py` and the regenerated `units/01-scale/radio.json` and `units/02-work/windows.json`. No camera, timing, text or audio change; sky.json and the 12.15 s handoff frame are unchanged (still identical).
+
+| Where | Cause (measured) | Change | Rule |
+|---|---|---|---|
+| 8.07–10.87 s, frame top in the window opening, 0.4–0.5% | the sky head (r4 #88) overlapped the sky plate by 4 u, under the two blurred edges' reach (blur up to 2.63 u, 3σ ≈ 7.2 u on the d 8 plate): the seam stayed partly transparent | overlap 16 u, head 7.5% of the plate (its top no lower than before; flat night blue rows) | I15 |
+| 11.47–11.73 s, right side, 1.28% — **visible in the render as a black bar down the right edge at 11.54 s** | in the push the opening fills the frame and the frame runs 45–980 u across the sky plate's space (probed every 1/60 s), past its sides (101–934.5) | side wings of the plate's own columns, mirrored, 16 u behind it (reach 17–1018.5 u; asserted) | I15, I6 |
+| 11.23–11.30 s, 11.80 s, last rows, 0.11–0.29% (a dark base line at 11.80 s) | the frame runs past the skyline-mid plate's blurred base, and through the gaps between its buildings past the sky plate's base | each gets a foot of its own bottom rows, mirrored, 16 u behind it | I15 |
+| 56.67–56.83 s, a vertical seam in the whip, 0.9% | the lead facade (gate 4af) butted the voice window at x 0, and its crop reached the cut-out's last columns (alpha 2–245); the lit twin's interior alpha is 240–252 in places with nothing behind it | the lead runs 4 u under the window, its crop's right edge 0.93 → 0.92, and the street's base plate U2-facade-A sits under it (the street's own pairing) | I15 |
+
+**Verified** on the 46-step chain (compiler 47c2ffd): builders byte-identical; validate 0/0; `cover.mjs --from 0 --to 12.15` PASS (worst 0.004%), `--from 56.64 --to 60.19` PASS (0.000%); `audit.mjs --contrast --step 0.1` PASS on 0–12.15 s and 56.64–60.19 s; render stills at 2.0, 6.0 and 12.1 s identical to the chain without it, at 57.2 s identical; before/after at 11.54, 11.80 and 56.70 s read at full size (`25-r4-cover-seams_*.jpg`): the sky runs on to the frame's right edge in the push, the rooftops' base continues, the whip passes one continuous facade.
