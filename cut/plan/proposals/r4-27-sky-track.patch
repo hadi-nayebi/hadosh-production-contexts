@@ -1,0 +1,998 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 35e84d2..4bfe257 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -10,6 +10,7 @@ show the same sky.
+ Flock (E2) beats are marked TODO(E2): until the bird agents exist, words fade instead of becoming
+ birds, and the number isn't formed.
+ """
++import math
+ import sys, json
+ sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
+ from lib import *
+@@ -325,6 +326,26 @@ for k, (a, at, size, d, why) in OUT.items():
+     if k == 'clouds': n['edgeFade'] = CLOUD_FADE
+     if k == 'clouds': n['tracks'] = {'x': [[0, -3], [sky_u.duration, -50, 'linear']], 'opacity': [[0, 0.8]]}
+     sky_plates.append(n)
++# r4 #27 / gate 4c (Hadi, r4: "34 s on one static framing of the skyline: a slideshow (no camera move) ... add a slow push and
++# a slight pan with parallax between the skyline plates"; PLAN 1.7 C: "a slow pan on parallax layers"). The camera follows
++# the murmuration: a slow track right of TRACK_DX world units, which leaves the flock, the number and every frame-space label
++# exactly where they were (the birds travel with the camera, parallax 1), so nothing that is read moves (skill section 5)
++# and no label-to-flock anchor or I3 repel changes, while each plate slides left by TRACK_DX / d (depthOf: parallax 1/d,
++# STANDARDS I8): skyline-mid 40 u, skyline-far 25, clouds 17 (plus their own drift), sky 12.5. It starts from rest after
++# the push-through settles (sky t 0.9 s, so the radio handoff frame is unchanged) and runs under the whole sky in one
++# signature ease (skill section 4: one single-axis move with a clear focus, the flock).
++TRACK_DX, TRACK_T0 = 100, 0.9
++def _track_off(t, d):
++    u = min(max((t - TRACK_T0) / (sky_u.duration - TRACK_T0), 0), 1)
++    return -TRACK_DX / d * (0.5 - 0.5 * math.cos(math.pi * u))
++for n in sky_plates:
++    d = n['depth']['d']
++    if n['id'] == 'clouds':   # their own linear drift (-3 -> -50) plus the track, sampled every 0.5 s
++        n['tracks']['x'] = [[R3(t), R3(-3 - 47 * t / sky_u.duration + _track_off(t, d))] + ([] if i == 0 else ['linear'])
++                            for i, t in enumerate([k * 0.5 for k in range(int(sky_u.duration / 0.5) + 1)] + ([sky_u.duration] if sky_u.duration % 0.5 else []))]
++    else:
++        n.setdefault('tracks', {})['x'] = [[0, 0], [TRACK_T0, 0], [sky_u.duration, R3(-TRACK_DX / d), 'signature']]
++    n['_track'] = 'r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)'
+ 
+ def label(id_, copy_key, text, font, size, tier, color, center, t_in, t_out, shadow=True):
+     COPY_SKY[copy_key] = text
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index 3da7b9e..4b5883a 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -320,7 +320,25 @@
+      "grade": {
+       "exposure": 0.7,
+       "_why": "T6: dark birds >= 3:1 against the sky behind the number (measured by tools/contrast.py)"
+-     }
++     },
++     "tracks": {
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.9,
++        0
++       ],
++       [
++        34.7,
++        -12.5,
++        "signature"
++       ]
++      ]
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)"
+     },
+     {
+      "id": "clouds",
+@@ -351,12 +369,357 @@
+      "tracks": {
+       "x": [
+        [
+-        0,
+-        -3
++        0.0,
++        -3.0
++       ],
++       [
++        0.5,
++        -3.677,
++        "linear"
++       ],
++       [
++        1.0,
++        -4.355,
++        "linear"
++       ],
++       [
++        1.5,
++        -5.045,
++        "linear"
++       ],
++       [
++        2.0,
++        -5.752,
++        "linear"
++       ],
++       [
++        2.5,
++        -6.478,
++        "linear"
++       ],
++       [
++        3.0,
++        -7.222,
++        "linear"
++       ],
++       [
++        3.5,
++        -7.983,
++        "linear"
++       ],
++       [
++        4.0,
++        -8.761,
++        "linear"
++       ],
++       [
++        4.5,
++        -9.557,
++        "linear"
++       ],
++       [
++        5.0,
++        -10.37,
++        "linear"
++       ],
++       [
++        5.5,
++        -11.2,
++        "linear"
++       ],
++       [
++        6.0,
++        -12.046,
++        "linear"
++       ],
++       [
++        6.5,
++        -12.908,
++        "linear"
++       ],
++       [
++        7.0,
++        -13.785,
++        "linear"
++       ],
++       [
++        7.5,
++        -14.678,
++        "linear"
++       ],
++       [
++        8.0,
++        -15.585,
++        "linear"
++       ],
++       [
++        8.5,
++        -16.507,
++        "linear"
++       ],
++       [
++        9.0,
++        -17.442,
++        "linear"
++       ],
++       [
++        9.5,
++        -18.391,
++        "linear"
++       ],
++       [
++        10.0,
++        -19.352,
++        "linear"
++       ],
++       [
++        10.5,
++        -20.325,
++        "linear"
++       ],
++       [
++        11.0,
++        -21.309,
++        "linear"
++       ],
++       [
++        11.5,
++        -22.304,
++        "linear"
++       ],
++       [
++        12.0,
++        -23.309,
++        "linear"
++       ],
++       [
++        12.5,
++        -24.323,
++        "linear"
++       ],
++       [
++        13.0,
++        -25.346,
++        "linear"
++       ],
++       [
++        13.5,
++        -26.376,
++        "linear"
++       ],
++       [
++        14.0,
++        -27.413,
++        "linear"
++       ],
++       [
++        14.5,
++        -28.457,
++        "linear"
++       ],
++       [
++        15.0,
++        -29.506,
++        "linear"
++       ],
++       [
++        15.5,
++        -30.56,
++        "linear"
++       ],
++       [
++        16.0,
++        -31.617,
++        "linear"
++       ],
++       [
++        16.5,
++        -32.678,
++        "linear"
++       ],
++       [
++        17.0,
++        -33.74,
++        "linear"
++       ],
++       [
++        17.5,
++        -34.804,
++        "linear"
++       ],
++       [
++        18.0,
++        -35.869,
++        "linear"
++       ],
++       [
++        18.5,
++        -36.933,
++        "linear"
++       ],
++       [
++        19.0,
++        -37.996,
++        "linear"
++       ],
++       [
++        19.5,
++        -39.057,
++        "linear"
++       ],
++       [
++        20.0,
++        -40.115,
++        "linear"
++       ],
++       [
++        20.5,
++        -41.169,
++        "linear"
++       ],
++       [
++        21.0,
++        -42.219,
++        "linear"
++       ],
++       [
++        21.5,
++        -43.264,
++        "linear"
++       ],
++       [
++        22.0,
++        -44.303,
++        "linear"
++       ],
++       [
++        22.5,
++        -45.335,
++        "linear"
++       ],
++       [
++        23.0,
++        -46.359,
++        "linear"
++       ],
++       [
++        23.5,
++        -47.375,
++        "linear"
++       ],
++       [
++        24.0,
++        -48.381,
++        "linear"
++       ],
++       [
++        24.5,
++        -49.378,
++        "linear"
++       ],
++       [
++        25.0,
++        -50.365,
++        "linear"
++       ],
++       [
++        25.5,
++        -51.34,
++        "linear"
++       ],
++       [
++        26.0,
++        -52.304,
++        "linear"
++       ],
++       [
++        26.5,
++        -53.255,
++        "linear"
++       ],
++       [
++        27.0,
++        -54.193,
++        "linear"
++       ],
++       [
++        27.5,
++        -55.117,
++        "linear"
++       ],
++       [
++        28.0,
++        -56.027,
++        "linear"
++       ],
++       [
++        28.5,
++        -56.923,
++        "linear"
++       ],
++       [
++        29.0,
++        -57.804,
++        "linear"
++       ],
++       [
++        29.5,
++        -58.669,
++        "linear"
++       ],
++       [
++        30.0,
++        -59.518,
++        "linear"
++       ],
++       [
++        30.5,
++        -60.351,
++        "linear"
++       ],
++       [
++        31.0,
++        -61.167,
++        "linear"
++       ],
++       [
++        31.5,
++        -61.966,
++        "linear"
++       ],
++       [
++        32.0,
++        -62.749,
++        "linear"
++       ],
++       [
++        32.5,
++        -63.513,
++        "linear"
++       ],
++       [
++        33.0,
++        -64.26,
++        "linear"
++       ],
++       [
++        33.5,
++        -64.99,
++        "linear"
++       ],
++       [
++        34.0,
++        -65.701,
++        "linear"
++       ],
++       [
++        34.5,
++        -66.394,
++        "linear"
+        ],
+        [
+         34.7,
+-        -50,
++        -66.667,
+         "linear"
+        ]
+       ],
+@@ -366,7 +729,8 @@
+         0.8
+        ]
+       ]
+-     }
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)"
+     },
+     {
+      "id": "skyline-far",
+@@ -390,7 +754,25 @@
+       "hazeColor": "#547275",
+       "_why": "far towers at the horizon, hazed by depth; spires stay below y 420 so labels sit in clean sky (I3)"
+      },
+-     "z": 2
++     "z": 2,
++     "tracks": {
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.9,
++        0
++       ],
++       [
++        34.7,
++        -25.0,
++        "signature"
++       ]
++      ]
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)"
+     },
+     {
+      "id": "skyline-mid",
+@@ -414,7 +796,25 @@
+       "hazeColor": "#547275",
+       "_why": "r4 #28: 50 u right so the left water tower is whole in the sky shots; nearer roofs, water towers and spire along the bottom fifth; 1.25x the plate width so its lower floors still fill the window opening below the sill line during the pull-back and push (coverage checked by cover_check() below)"
+      },
+-     "z": 3
++     "z": 3,
++     "tracks": {
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.9,
++        0
++       ],
++       [
++        34.7,
++        -40.0,
++        "signature"
++       ]
++      ]
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)"
+     },
+     {
+      "id": "sky-dusk-fall",
+@@ -451,6 +851,21 @@
+       "_why": "gate 4g: dusk falls over the dive"
+      },
+      "tracks": {
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.9,
++        0
++       ],
++       [
++        34.7,
++        -12.5,
++        "signature"
++       ]
++      ],
+       "opacity": [
+        [
+         0,
+@@ -465,7 +880,8 @@
+         1.0
+        ]
+       ]
+-     }
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)"
+     },
+     {
+      "id": "clouds-dusk-fall",
+@@ -497,12 +913,357 @@
+      "tracks": {
+       "x": [
+        [
+-        0,
+-        -3
++        0.0,
++        -3.0
++       ],
++       [
++        0.5,
++        -3.677,
++        "linear"
++       ],
++       [
++        1.0,
++        -4.355,
++        "linear"
++       ],
++       [
++        1.5,
++        -5.045,
++        "linear"
++       ],
++       [
++        2.0,
++        -5.752,
++        "linear"
++       ],
++       [
++        2.5,
++        -6.478,
++        "linear"
++       ],
++       [
++        3.0,
++        -7.222,
++        "linear"
++       ],
++       [
++        3.5,
++        -7.983,
++        "linear"
++       ],
++       [
++        4.0,
++        -8.761,
++        "linear"
++       ],
++       [
++        4.5,
++        -9.557,
++        "linear"
++       ],
++       [
++        5.0,
++        -10.37,
++        "linear"
++       ],
++       [
++        5.5,
++        -11.2,
++        "linear"
++       ],
++       [
++        6.0,
++        -12.046,
++        "linear"
++       ],
++       [
++        6.5,
++        -12.908,
++        "linear"
++       ],
++       [
++        7.0,
++        -13.785,
++        "linear"
++       ],
++       [
++        7.5,
++        -14.678,
++        "linear"
++       ],
++       [
++        8.0,
++        -15.585,
++        "linear"
++       ],
++       [
++        8.5,
++        -16.507,
++        "linear"
++       ],
++       [
++        9.0,
++        -17.442,
++        "linear"
++       ],
++       [
++        9.5,
++        -18.391,
++        "linear"
++       ],
++       [
++        10.0,
++        -19.352,
++        "linear"
++       ],
++       [
++        10.5,
++        -20.325,
++        "linear"
++       ],
++       [
++        11.0,
++        -21.309,
++        "linear"
++       ],
++       [
++        11.5,
++        -22.304,
++        "linear"
++       ],
++       [
++        12.0,
++        -23.309,
++        "linear"
++       ],
++       [
++        12.5,
++        -24.323,
++        "linear"
++       ],
++       [
++        13.0,
++        -25.346,
++        "linear"
++       ],
++       [
++        13.5,
++        -26.376,
++        "linear"
++       ],
++       [
++        14.0,
++        -27.413,
++        "linear"
++       ],
++       [
++        14.5,
++        -28.457,
++        "linear"
++       ],
++       [
++        15.0,
++        -29.506,
++        "linear"
++       ],
++       [
++        15.5,
++        -30.56,
++        "linear"
++       ],
++       [
++        16.0,
++        -31.617,
++        "linear"
++       ],
++       [
++        16.5,
++        -32.678,
++        "linear"
++       ],
++       [
++        17.0,
++        -33.74,
++        "linear"
++       ],
++       [
++        17.5,
++        -34.804,
++        "linear"
++       ],
++       [
++        18.0,
++        -35.869,
++        "linear"
++       ],
++       [
++        18.5,
++        -36.933,
++        "linear"
++       ],
++       [
++        19.0,
++        -37.996,
++        "linear"
++       ],
++       [
++        19.5,
++        -39.057,
++        "linear"
++       ],
++       [
++        20.0,
++        -40.115,
++        "linear"
++       ],
++       [
++        20.5,
++        -41.169,
++        "linear"
++       ],
++       [
++        21.0,
++        -42.219,
++        "linear"
++       ],
++       [
++        21.5,
++        -43.264,
++        "linear"
++       ],
++       [
++        22.0,
++        -44.303,
++        "linear"
++       ],
++       [
++        22.5,
++        -45.335,
++        "linear"
++       ],
++       [
++        23.0,
++        -46.359,
++        "linear"
++       ],
++       [
++        23.5,
++        -47.375,
++        "linear"
++       ],
++       [
++        24.0,
++        -48.381,
++        "linear"
++       ],
++       [
++        24.5,
++        -49.378,
++        "linear"
++       ],
++       [
++        25.0,
++        -50.365,
++        "linear"
++       ],
++       [
++        25.5,
++        -51.34,
++        "linear"
++       ],
++       [
++        26.0,
++        -52.304,
++        "linear"
++       ],
++       [
++        26.5,
++        -53.255,
++        "linear"
++       ],
++       [
++        27.0,
++        -54.193,
++        "linear"
++       ],
++       [
++        27.5,
++        -55.117,
++        "linear"
++       ],
++       [
++        28.0,
++        -56.027,
++        "linear"
++       ],
++       [
++        28.5,
++        -56.923,
++        "linear"
++       ],
++       [
++        29.0,
++        -57.804,
++        "linear"
++       ],
++       [
++        29.5,
++        -58.669,
++        "linear"
++       ],
++       [
++        30.0,
++        -59.518,
++        "linear"
++       ],
++       [
++        30.5,
++        -60.351,
++        "linear"
++       ],
++       [
++        31.0,
++        -61.167,
++        "linear"
++       ],
++       [
++        31.5,
++        -61.966,
++        "linear"
++       ],
++       [
++        32.0,
++        -62.749,
++        "linear"
++       ],
++       [
++        32.5,
++        -63.513,
++        "linear"
++       ],
++       [
++        33.0,
++        -64.26,
++        "linear"
++       ],
++       [
++        33.5,
++        -64.99,
++        "linear"
++       ],
++       [
++        34.0,
++        -65.701,
++        "linear"
++       ],
++       [
++        34.5,
++        -66.394,
++        "linear"
+        ],
+        [
+         34.7,
+-        -50,
++        -66.667,
+         "linear"
+        ]
+       ],
+@@ -521,6 +1282,7 @@
+        ]
+       ]
+      },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)",
+      "grade": {
+       "exposure": -1.8,
+       "saturation": 1.0,
+@@ -556,17 +1318,22 @@
+       "_haze": "the airlight falls with the light: haze is added after the grade, so a dusk airlight kept the twin at 40/255 however far it was stopped down"
+      },
+      "z": 2.5,
+-     "grade": {
+-      "exposure": -1.8,
+-      "saturation": 1.0,
+-      "balance": [
+-       0.45,
+-       0.2,
+-       1.0
+-      ],
+-      "_why": "gate 4g: dusk falls over the dive"
+-     },
+      "tracks": {
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.9,
++        0
++       ],
++       [
++        34.7,
++        -25.0,
++        "signature"
++       ]
++      ],
+       "opacity": [
+        [
+         0,
+@@ -581,6 +1348,17 @@
+         1.0
+        ]
+       ]
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)",
++     "grade": {
++      "exposure": -1.8,
++      "saturation": 1.0,
++      "balance": [
++       0.45,
++       0.2,
++       1.0
++      ],
++      "_why": "gate 4g: dusk falls over the dive"
+      }
+     },
+     {
+@@ -607,17 +1385,22 @@
+       "_haze": "the airlight falls with the light: haze is added after the grade, so a dusk airlight kept the twin at 40/255 however far it was stopped down"
+      },
+      "z": 3.5,
+-     "grade": {
+-      "exposure": -1.8,
+-      "saturation": 1.0,
+-      "balance": [
+-       0.45,
+-       0.2,
+-       1.0
+-      ],
+-      "_why": "gate 4g: dusk falls over the dive"
+-     },
+      "tracks": {
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.9,
++        0
++       ],
++       [
++        34.7,
++        -40.0,
++        "signature"
++       ]
++      ],
+       "opacity": [
+        [
+         0,
+@@ -632,6 +1415,17 @@
+         1.0
+        ]
+       ]
++     },
++     "_track": "r4 #27: the camera tracks the flock; the plate slides TRACK_DX / d (I8 parallax)",
++     "grade": {
++      "exposure": -1.8,
++      "saturation": 1.0,
++      "balance": [
++       0.45,
++       0.2,
++       1.0
++      ],
++      "_why": "gate 4g: dusk falls over the dive"
+      }
+     },
+     {

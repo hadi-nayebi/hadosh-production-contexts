@@ -10,7 +10,7 @@ P=cut/plan/proposals
 CHAIN="r4-verify-v1v3 h1 r4-88-sky-head r4-verify-p6p7 r4-verify-p4p5 r4-verify-p3 r4-verify-p1p2 r4-verify-v4
 r4-verify-s054 r4-verify-76 r4-43-u2-2.7 r4-43b-u2-shelter-whip r4-43c-u2-whip-up r4-43d-u2-landing
 r4-29-u1u2-dive-handoff r4-29b-u1u2-crane r4-4o-music-seams r4-4s-lab-e-reveal r4-4q-sky-night-balance
-r4-4t-think-hit r4-4u-load-sizes r4-i9-symbols r4-i9-locomotive r4-32-window-variety r4-u3-attention-t1 r4-4z-title-weight r4-4y-sky-fill"
+r4-4t-think-hit r4-4u-load-sizes r4-i9-symbols r4-i9-locomotive r4-32-window-variety r4-u3-attention-t1 r4-4z-title-weight r4-4y-sky-fill r4-27-sky-track"
 git diff --quiet || { echo "worktree not clean"; exit 1; }
 for p in $CHAIN; do
   if [ "$p" = h1 ]; then (cd cut && sh plan/proposals/r4-verify-h1.sh >/dev/null); echo "applied r4-verify-h1.sh"
