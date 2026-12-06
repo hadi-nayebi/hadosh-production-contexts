@@ -220,6 +220,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **S:** the facade, filling 80% of the frame.
 - **M:**
   - Windows light in a cascade from top-left across about 120 windows, over 2.0 s as a wave.
+  - No window shows the same room as any of the eight around it (r4 #32): the lit twin holds 12 rooms for 82 windows, so `tools/window_variety.py` assigns each window a room (lights `sources`, some mirrored), keeping the search window's own; proposal `r4-32-window-variety.patch`.
   - At "work" every window is lit.
   - Silhouettes move inside (ambient), and car light streaks pass at street level.
 - **T:** none; the picture carries the line.
