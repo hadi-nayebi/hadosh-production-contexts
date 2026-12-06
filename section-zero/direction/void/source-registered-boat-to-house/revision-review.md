@@ -1,5 +1,9 @@
 # Computer entry through the twelve-concept map
 
+## Quality reference selected by Hadi
+
+Hadi selected this cut as the Section Zero quality standard. Use the [4:00.233 computer-entry review](https://drive.google.com/file/d/1j5vsoF-X8mVqkSUo_J-Phqkla0WVXeXg/view) and production commit `5d8a6e24ecf0f6f676340f763e8d962578df6263` as the reference. Give each discovery a recognizable starting pose, time to read what changes, and a complete spoken thought. Preserve the geometry across views, keep labels clear of moving shafts, and cue the words to the movement they explain. Return to the first half for a polish pass at this level later. The next editorial work starts from the settled twelve-concept map.
+
 Use the existing section review, with the seven-second approach to the computer. The section render can be reviewed on its own. The approved master remains a separate input. Wait for Hadi’s approval to assemble the cumulative film; frame 9137 is the first available new frame for that assembly.
 
 The first large-scale reveal stays in the registered speed pose. Keep the signed projection of every speed vector when turning, including the cutter. Let origin size carry the early depth cue. Regulate the length of the shaft in screen space so a tiny camera movement cannot suddenly reveal the entire bundle. At the end of the return, the projected mean becomes the local starting point.
