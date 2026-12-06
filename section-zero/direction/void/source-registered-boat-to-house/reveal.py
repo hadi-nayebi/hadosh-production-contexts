@@ -16,19 +16,25 @@ def stream(im,t):
         a=max(0,x);b=min(im.shape[1],x+sprite.shape[1])
         if a>=b:continue
         part=sprite[:,a-x:b-x]
-        alpha=np.minimum(1,part[:,:,3:4].astype(float)/205)
+        edge=np.minimum(np.clip(np.arange(a,b)/64,0,1),np.clip((1280-np.arange(a,b))/64,0,1))
+        alpha=np.minimum(1,part[:,:,3:4].astype(float)/205)*edge[None,:,None]
         roi=im[76:181,a:b]
         roi[:]=roi*(1-alpha)+part[:,:,:3]*alpha
 
-def pose(t,flat,ease):
-    retreat=ease(t,1.15,5.65)*(1-ease(t,28.6,30.45))
-    turn=ease(t,7.2,13.35)*(1-ease(t,24.7,28.10))
-    angle=math.radians(73)*turn
-    depth=3600*retreat
-    scale=1/(1+3.0*turn)
-    span=depth*math.sin(angle)*scale
-    origin=np.array([640-span*.5,360+60*turn])
-    tips=origin+np.column_stack((span+flat[:,0]*math.cos(angle)*scale,flat[:,1]*scale))
+def pose(t,local,ease,local_depth=None):
+    retreat=ease(t,.65,6.4)*(1-ease(t,28.6,30.45))
+    travel=ease(t,6.15,13.85)
+    # Control projected shaft length directly. A long shaft otherwise jumps
+    # hundreds of pixels as soon as the camera turns by a few degrees.
+    travel=travel*travel*(3-2*travel)
+    travel*=1-ease(t,24.7,28.10)
+    scale=1/(1+3.0*travel)
+    angle=math.asin(np.clip(math.sin(math.radians(73))*travel/(4*scale),0,1))
+    span=3600*retreat*math.sin(angle)*scale
+    origin=np.array([640-span*.5,360+51*travel])
+    horizontal=local[:,0]*math.cos(angle)
+    if local_depth is not None:horizontal=horizontal+local_depth*36*math.sin(angle)
+    tips=origin+np.column_stack((span+horizontal*scale,local[:,1]*scale))
     return origin,tips,retreat
 def glow(im,origin,radius,amount):
     x,y=np.rint(origin).astype(int)

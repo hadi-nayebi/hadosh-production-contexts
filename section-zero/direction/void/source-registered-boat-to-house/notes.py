@@ -3,92 +3,64 @@ from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader,simpleSplit
 from render import frame,durations,beat_ids
-beats=[
-    (
-        'Remember this photograph? We gave each boat two numbers, one for size and one for history. Together, they gave its arrow a direction.',
-        [5.1, 9.4],
-        'The dot grows steadily into the first photograph. The photographed names take their identity colors. They dissolve with the tile, revealing the colored arrows and a diffuse halo at their origin.',
-    ),
-    (
-        'Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.',
-        [12.4, 16.0],
-        'The colored arrows turn around the fixed junction with their names hidden. Hold the registered speed photograph, then dissolve its background.',
-    ),
-    (
-        'In our local boat space, some arrows point in opposite directions. If similar things point the same way, what makes these all boats?',
-        [21.8, 26.6],
-        'Return to the original radial view. Give the viewer time to look for the common direction. Hold the bare pattern before the origin retreats.',
-    ),
-    (
-        'Seen head-on, we can only see how the boats differ. Imagine their shared starting point much farther back.',
-        [29.25, 34.7],
-        'The front view shows local differences. Keep the local halo visible as its radius shrinks continuously from 124 to 24.8 pixels at the retreating origin. Hold the small halo before turning.',
-    ),
-    (
-        'As we pierce the plane of the local boat map, a higher dimension comes into view. The arrows travel almost together.',
-        [38.4, 41.8],
-        'Turn around the distant origin. Hold the entire shaft in frame. The independent wireframe hulls move right to left in a single procession.',
-    ),
-    (
-        'This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We’ll call it boatness.',
-        [46.1, 51.8],
-        'Ease the individual shafts to 60% opacity as the thicker, pale average grows from the common origin. The same procession continues above the complete shafts as the word boatness appears.',
-    ),
-    (
-        'Look back along boatness. Those little differences at the tips give us the pattern we saw in our first photograph.',
-        [55.3, 59.9],
-        'Follow the fully visible average through the return turn. The camera reframes the cluster as a unit, and the shaft foreshortens to the arithmetic center of its projected tips. Keep that tip as the local origin through the next turn.',
-    ),
-    (
-        'Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.',
-        [64.7, 68.3],
-        'Recover the workshop speed view. Identify houseboat and cutter at their neighboring tips. Reveal size, age and speed in sequence on the recorded words. End before purpose regrouping.',
-    ),
-    (
-        'One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?',
-        [70, 76],
-        'Hold the photographed houseboat and cutter and show the measurement references.',
-    ),
-    ('A boat has many more properties. We chose three because we can picture three dimensions at once.', [78,83], "Keep the three measured axes visible while the voice establishes the limit of this view."),
-    (
-        'Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.',
-        [80, 84],
-        'Fade the old measurement labels, regroup by purpose with the camera locked, then hold the fourteen boat names beside their four purpose categories. Dissolve the names and categories before the local turn.',
-    ),
-    ("Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.", [85,90], "Hold the purpose arrangement and cue each category as it is spoken."),
-    (
-        'Here’s the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?',
-        [89, 93],
-        'After the local orientation is restored, retreat and turn. Draw the displacement from the boat mean to the houseboat tip.',
-    ),
-    (
-        'Let’s take a copy of that step back to the common origin. As it grows, keep an eye on which way it points.',
-        [97, 102],
-        'Keep the original step visible. Translate and lengthen a parallel copy as it moves back to the shared origin.',
-    ),
-    (
-        'That direction represents the concept of a house. In our map, boatness borrows a little of it to give us houseboat.',
-        [106, 110],
-        'Land on the house direction. Begin the approach before resolving its neighboring shafts.',
-    ),
-    (
-        'As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.',
-        [115, 120.7],
-        'Carry the distant-origin halo to the house focus as the camera turns down its mean. It expands into the new local-origin halo at arrival.',
-    ),
-    ("Just as we did with boats, we can spread these homes out by size and age. Here, floor area measures size.", [123, 126], "Show example homes by floor area and age."),
-    ("For the third value, let’s use the main building material. Watch the wooden homes rise to the same level.", [130, 135], "Tilt the plane. Raise the four wood examples to the wood level."),
-    ("Brick and stone each get a level of their own. The height tells us which material, not how much.", [139, 143], "Reveal the brick and stone levels and their example homes."),
-    ("We could record location or the number of rooms, too. We’re choosing three properties at a time so we can see them.", [148, 152], "Hold the three selected properties; suggest rooms and location."),
-    ("Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.", [156, 161], "Restore the house snapshot orientation, recede along the house shafts, and reveal their shared mean."),
-    ("Follow the boats into their local map again. The step toward the houseboat led us to homes. Where does the cutter’s step lead?", [164, 170], "Return from the common space to the local boats before the cutter question."),
-    ("The cutter leads us toward patrol. Other boats point us toward sport and transport. Each small step opens into another cluster.", [174, 176], "Overlapping offsets lead from three boats to their purpose clusters."),
-
-    ('Homes give us directions too. Follow the differences between their materials, and we find wood, brick, and stone.', [], 'Offset copies leave the house direction for the three materials.'),
-    ('A home can also be described by its size or its age. For a boat, we measured speed as well.', [], 'Separate size, age, location and speed as directions in the same map.'),
-    ('Now each cluster leaves one arrow behind. Wood and stone sit alongside things we build, activities, and even ideas like speed.', [], 'All twelve averages settle around one pivot.'),
-    ('Turn this map and its depth comes into view. Each direction we can see once filled a whole map of its own.', [], 'Orbit the twelve concept directions with genuine depth parallax.'),
-]
+# Spoken text comes from the same alignment file as the review captions.
+import json
+shot_notes = {'45': 'The dot grows steadily into the first photograph. The photographed names take their identity colors. '
+       'They dissolve with the tile, revealing the colored arrows and a diffuse halo at their origin.',
+ '46': 'The colored arrows turn around the fixed junction with their names hidden. Hold the registered speed '
+       'photograph, then dissolve its background.',
+ '47': 'Keep the complete speed photograph projection. Orbit gently in depth and settle into its registered '
+       'pose.',
+ '48': 'Hold the same thirteen tips while the halo recedes.',
+ '49': 'Let the halo finish its retreat. Start the turn almost imperceptibly, then reveal all thirteen long '
+       'shafts from the speed view. Carry the wireframe boats across the top in one continuous procession.',
+ '50': 'Ease the individual shafts to 60% opacity as the thicker, pale average grows from the common origin. '
+       'The same procession continues above the complete shafts as the word boatness appears.',
+ '51': 'Return to the registered speed projection around the arithmetic mean.',
+ '52': 'Recover the workshop speed view. Identify houseboat and cutter at their neighboring tips. Reveal '
+       'size, age and speed in sequence on the recorded words. End before purpose regrouping.',
+ '53': 'Hold the photographed houseboat and cutter and show the measurement references.',
+ '53a': 'Keep the three measured axes visible while the voice establishes the limit of this view.',
+ '54': 'Fade the old measurement labels, regroup by purpose with the camera locked, then hold the fourteen '
+       'boat names beside their four purpose categories. Dissolve the names and categories before the local '
+       'turn.',
+ '54a': 'Keep the purpose map settled. Show the cruise ship, then the houseboat, with the two ceramic '
+        'examples next to their shared category. Fade the pair before the next turn.',
+ '55': 'Draw the short dashed step from the mean tip to the houseboat. Let the viewer see both endpoints in '
+       'the local pose before beginning the larger turn.',
+ '56': 'Keep the original step visible. Translate and lengthen a parallel copy as it moves back to the '
+       'shared origin.',
+ '57': 'Land on the house direction. Begin the approach before resolving its neighboring shafts.',
+ '58': 'Carry the distant-origin halo to the house focus as the camera turns down its mean. It expands into '
+       'the new local-origin halo at arrival.',
+ '59': 'Show example homes by floor area and age.',
+ '60': 'Tilt the plane. Raise the four wood examples to the wood level.',
+ '61': 'Reveal the brick and stone levels and their example homes.',
+ '62': 'Hold the three selected properties; suggest rooms and location.',
+ '63': 'Restore the house snapshot orientation, recede along the house shafts, and reveal their shared mean.',
+ '64': 'Return from the common space to the local boats before the cutter question.',
+ '65': 'Overlapping offsets lead from three boats to their purpose clusters.',
+ '66': 'Recall the cabin and the manor beside the wide map. Their shared house direction stays visible '
+       'before the material differences are traced.',
+ '67': 'Separate size, age, location and speed as directions in the same map.',
+ '68': 'Let the property keys close and let the clusters resolve into twelve means. The naturally occurring '
+       'materials, manufactured examples and descriptive properties have distinct colors.',
+ '69': 'Rotate the map after the twelve means have resolved. Fade the names during the turn, restore them in '
+       'the settled view and leave the next discovery open.',
+ '49a': 'Let the viewer compare the small spread at the tips with the shared distance traveled.',
+ '56a': 'Hold the original dashed step at the boat. The parallel copy travels toward the common origin while '
+        'the camera turns and the copy lengthens.',
+ '63a': 'Withdraw along the house direction after restoring the local pose. The home fan contracts. House '
+        'and boatness can be read from the common origin before approaching boats.',
+ '65a': 'Keep the patrol path in view as sport and transport develop. Smaller, paler copies follow their own '
+        'measured displacements.',
+ '66a': 'Stagger wood, brick and stone transfers from the house cluster. Several stages of the journey are '
+        'visible at once.',
+ '67a': 'Open the boat and house tips. The boat view scrolls from size, history and speed to purpose. Then '
+        'the house view switches material to location while retaining floor area and age. Keep the rest of '
+        'the map in place.'}
+rows=json.loads(Path(__file__).with_name("review-word-timing.json").read_text())
+beats=[(r["line"],[],shot_notes[r["beat"]]) for r in rows if r["beat"]!="entry"]
 if __name__=='__main__':
  c=canvas.Canvas('Direction-from-boat-to-house.pdf',pagesize=(640,750))
  for index,(words,times,note) in enumerate(beats):

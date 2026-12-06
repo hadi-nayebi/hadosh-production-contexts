@@ -21,10 +21,11 @@ movie.set(cv.CAP_PROP_POS_FRAMES,684)
 ok,frame=movie.read()
 assert ok and np.abs(frame[344:377,624:657].astype(float)-photo[344:377,624:657]).mean()<8
 print('Reference vectors, 105 consecutive encoded pivot frames, and photographed junction verified.')
-# Beat 47's question begins around review time 30.42. Verify its pose against
-# the recovered plate before speech resumes and through the response pause.
-from render import im2,frame as render_frame
-for timestamp in (32.1,33.0):
+# Sample the registered start and end of the local speed orbit on the current clock.
+from render import starts,ids
+start=starts[ids.index('47')]+7
+stop=starts[ids.index('48')]+7
+for timestamp in (start+.10,stop-.10):
  movie.set(cv.CAP_PROP_POS_FRAMES,round(timestamp*30))
  ok,still=movie.read()
  assert ok and np.abs(still.astype(float)-render_frame(round((timestamp-7)*30))).mean()<2.5

@@ -45,20 +45,9 @@ def check_plates():
     print('Photographed pigment checked across the perimeter of all 25 sticker faces.')
 
 def proof():
-    cap=cv.VideoCapture('Direction-from-boat-to-house.mp4')
-    assert int(cap.get(cv.CAP_PROP_FRAME_COUNT))==render.N+210
-    pages=[(12.6,'Two coordinates'),(23,'Speed added'),(72.8,'Workshop limit'),(103,'Similar purposes'),
-           (111,'The dashed local difference'),(120,'Copy growing through the turn'),(130,'The house mean'),
-           (154,'The nominal material levels'),(170,'Leaving the houses'),(178,'Restoring local boats'),
-           (185,'Overlapping purpose differences'),(192,'Material displacements'),
-           (199,'Property directions'),(205,'The twelve concepts'),(210,'Depth during the turn'),(213.7,'The settled concept map')]
-    pdf=Canvas('Direction-frame-review.pdf',pagesize=(960,580))
-    for t,title in pages:
-        cap.set(cv.CAP_PROP_POS_FRAMES,round(t*30));ok,im=cap.read();assert ok,(t,title)
-        pdf.setFont('Helvetica',13);pdf.drawString(15,557,f'{int(t)//60}:{int(t)%60:02d}   {title}')
-        pdf.drawImage(ImageReader(Image.fromarray(im[:,:,::-1])),0,0,960,540)
-        pdf.showPage()
-    pdf.save()
+    from frame_review import build
+    from pathlib import Path
+    build(Path('Direction-local-to-concept-review.mp4'), Path('Direction-local-to-concept-frames.pdf'))
 if __name__=='__main__':
     check_plates()
     if '--frames' in sys.argv:proof()

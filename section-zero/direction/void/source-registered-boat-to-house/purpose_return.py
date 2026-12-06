@@ -2,6 +2,8 @@
 import math
 import numpy as np
 import home_space as homes
+from teaching_props import prop,window
+from direction_details import feed
 from concept_map import difference,expanded
 
 def rot_y(a):
@@ -46,7 +48,7 @@ def scene(t,api,category_clock,map_phase=None):
     group=ease(u,9.75,12.35)
     # One outward camera move spans the local displacement and its growing copy.
     # Retrace to the boat pivot before opening out for the other purposes.
-    local_return=ease(q,35.6,39.6)*(1-ease(q,40.0,55.4))
+    local_return=ease(q,38.46,40.0)*(1-ease(q,40.0,55.4))
     wide=ease(u,16.9,34.75)*(1-local_return)
     # At the registered local pose the retreat precedes the side turn.
     retreat=ease(u,16.65,23.5)*(1-local_return)
@@ -58,10 +60,11 @@ def scene(t,api,category_clock,map_phase=None):
     purpose_depth-=purpose_depth.mean()
     house=origin+delta*1.85
     house_z=purpose_depth[names.index('houseboat')]*1.85*wide
-    visit=ease(u,34.75,50.6)*(1-ease(q,34.6,39.5))
+    visit=ease(u,34.75,50.6)*(1-ease(q,35.22,38.34))
     boat_close=0.
     panorama=ease(q,40.0,55.4)
-    yaw=math.radians(60)*wide-math.radians(18)*panorama
+    orbit=ease(u,22.55,35.05)*(1-local_return)
+    yaw=math.radians(60)*orbit-math.radians(18)*panorama
     outward=np.array([-math.sin(yaw),0,math.cos(yaw)])
     world_house=np.array([*(house-origin),house_z])
     forward=world_house/np.linalg.norm(world_house)
@@ -94,7 +97,7 @@ def scene(t,api,category_clock,map_phase=None):
         for word,vessel,factor in [('patrol','cutter',2.),('sport','speedboat',2.3),('transport','galleon',2.15)]:
             i=names.index(vessel)
             base[word]=project(origin+pts[i]*factor,purpose_depth[i]*factor*wide)
-        next_view=expanded(im,map_phase,base,tail,(C,arrow,line,ease,blend,glow))
+        next_view=expanded(im,map_phase,base,tail,(C,arrow,line,ease,blend,glow),(side,pts,groups))
         if map_phase<.16:
             previous=scene(t,api,category_clock)
             return blend(previous,next_view,ease(map_phase,0,.16)).astype('uint8')
@@ -140,7 +143,7 @@ def scene(t,api,category_clock,map_phase=None):
             sign=1 if left else -1
             bracket=285 if left else 995
             rows=cy+(np.arange(len(indices))-(len(indices)-1)/2)*26
-            category_x=195 if left else 1100
+            category_x=176 if left else 1125
             pulse=ease(category_clock,cue[0],cue[0]+.26)*(1-ease(category_clock,cue[1]-.28,cue[1]))
             text_at(caption,np.array([category_x,cy]),col,1,26+8*pulse)
             # One fine connector per category keeps the individual tips legible.
@@ -156,21 +159,25 @@ def scene(t,api,category_clock,map_phase=None):
                 cv.putText(im,label,(int(x),round(y+h/2)),cv.FONT_HERSHEY_DUPLEX,.61,
                            (230,238,239) if idx==featured else (190,201,204),1,cv.LINE_AA)
         im=cv.addWeighted(im,label_opacity,bare,1-label_opacity,0)
+        # Match the two named vessels to their shared onboard accommodation.
+        pair=window(category_clock,3.84,8.15,ease,.52)
+        prop(im,'cruise-ship',(873,83),171,pair*.94)
+        prop(im,'houseboat',(1073,83),147,pair*ease(category_clock,4.72,5.20)*.94)
     if wide:
         arrow(im,tail,bmean,blend(np.array(mean_ink),np.array([237,208,155]),concept_only),5.8)
         pending.append(('boatness',blend(tail,bmean,.65),[(830,572),(992,610)],mean_ink,ease(u,17.12,17.65)*(1-ease(u,34.8,36.5))))
     end=bpoints[names.index('houseboat')]
     diff=ease(u,17.95,20.45)
-    if diff and q<35:difference(im,bmean,blend(bmean,end,diff),0.,line,arrow,(235,245,244))
+    if diff and q<34.4:difference(im,bmean,blend(bmean,end,diff),0.,line,arrow,(235,245,244))
     transfer=ease(u,25.8,34.75)
-    if transfer>0 and q<35:
+    if transfer>0 and q<34.4:
         start=blend(bmean,tail,transfer)
         actual=end-bmean
         expanded_vector=project(house,house_z)-tail
         difference(im,start,start+blend(actual,expanded_vector,transfer),transfer,line,arrow,blend(np.array([235,245,244]),np.array([116,210,249]),transfer))
     boat_origin(im,bmean)
     if visit:
-        im[:]=blend(im,house_background,ease(visit,.30,.85)).astype('uint8')
+        im[:]=blend(im,house_background,ease(visit,.10,.63)).astype('uint8')
     reveal=ease(u,40.1,47.3)
     if u>=34.5:
         center=project(house,house_z)
@@ -180,13 +187,17 @@ def scene(t,api,category_clock,map_phase=None):
             for x,y in homes.house_plane:
                 offset=house_right*x+house_up*y
                 target=project(house+offset[:2],house_z+offset[2])
-                arrow(im,tail,blend(center,target,reveal*(1-ease(q,36.4,39.4))),(134,185,216),4.0)
-        house_visibility=1-ease(q,36.8,39.5)+ease(q,45.8,52)
+                arrow(im,tail,blend(center,target,reveal*(1-ease(q,36.35,37.95))),(134,185,216),4.0)
+        house_visibility=1-ease(q,38.32,39.72)+ease(q,45.8,52)
         if house_visibility:
             arrow(im,tail,blend(tail,center,house_visibility),blend(np.array([116,210,249]),np.array([237,208,155]),concept_only),5.5)
         show=ease(u,34.5,35.4)*(1-ease(u,42.7,43.8))
         local_title=ease(u,50.62,51.25)*(1-ease(q,.1,1.0))
         pending.append(('house',center,[(263,110),(268,76)] if not local_title else [(345,145),(260,128)],(160,221,249),show+local_title))
+        depart=ease(q,36.62,37.15)*(1-ease(q,38.65,39.25))
+        if depart:pending.append(('house',center,[(280,90),(455,74),(180,145),(700,75)],(168,218,240),depart))
+        back=ease(q,38.12,38.39)*(1-ease(q,38.70,39.16))
+        if back:pending.append(('boatness',bmean,[(1015,635),(1055,101),(1160,280),(705,86)],mean_ink,back))
         if visit>.99:circle(im,center,3.4,(182,190,176))
     if q>=38.0:
         pending.append(('cutter',bpoints[names.index('cutter')],[(887,246),(940,185)],group_colors['patrol'],ease(q,39.82,40.2)*(1-ease(q,42.25,42.75))))
@@ -206,6 +217,8 @@ def scene(t,api,category_clock,map_phase=None):
             vector=blend(bpoints[idx]-bmean,mean-tail,amount)
             mean_color=blend(np.array(group_colors[g]),np.array([151,204,237]),concept_only)
             arrow(im,startpoint,startpoint+vector*growth,mean_color,5.4)
+            feed(im,bmean,tail,mean-tail,(q-start)*.55,
+                 ease(q,start+.35,start+1.35)*(1-ease(q,start+duration+1,start+duration+3.8)),line,group_colors[g])
             opened=ease(q,start+duration-.4,start+duration+1.15)
             if opened:
                 for sx,sy in homes.house_plane[::2]-homes.house_plane[::2].mean(0):

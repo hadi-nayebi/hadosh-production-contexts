@@ -84,13 +84,8 @@ def nameplate(im,name,end,offset,level):
  from identities import sticker
  pix=popped_sticker(name,level);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
  line(im,end,at,(111,138,125));im[y:y+h,x:x+w]=pix
-legacy_durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0,8.6,6.2,6.6,9.8,9.6,8.3,9.0,8.7,7.8,8.4,7.7,8.6,8.1,9.5,8.0]
-beat_ids=[*range(45,54),"53a",54,"54a",*range(55,66)]
-clock=json.loads((D/'review-clock.json').read_text())
-beat_ids=[int(n) if n.isdigit() else n for n,_ in clock]
-durations=[d for _,d in clock]
-starts=np.r_[0,np.cumsum(durations)]
-legacy_starts=np.r_[0,np.cumsum(legacy_durations)]
+from shot_clock import ids, durations, starts, pose_time, map_clock, spoken
+beat_ids=[int(n) if n.isdigit() else n for n in ids]
 N=round(sum(durations)*30)
 O3=C
 def turning_offsets(progress):
@@ -135,9 +130,10 @@ WORD_FONT=ImageFont.truetype('/usr/share/fonts/truetype/open-sans/OpenSans-Semib
 # Beat 52 take: measured word onsets including the opening fricatives.
 AXIS_CUES=[('size',3.76,(270,28)),('age',4.32,(-217,42)),('speed',4.83,(0,-194))]
 def measurement_axes(im,t):
- elapsed=t-sum(durations[:7])-.14
- for name,onset,shift in AXIS_CUES:
-  alpha=ease(elapsed,onset-.067,onset+.10)*(1-ease(t,77.5,78.45))
+ elapsed=t
+ for name,_,shift in AXIS_CUES:
+  onset=pose_time(spoken('52',name))
+  alpha=ease(elapsed,onset-.06,onset+.12)*(1-ease(t,77.5,78.45))
   if alpha<=0:continue
   overlay=im.copy()
   end=C+shift
@@ -157,24 +153,12 @@ def frame(i):
  index=min(len(durations)-1,max(0,np.searchsorted(starts,real,side="right")-1))
  beat=beat_ids[index]
  fraction=(real-starts[index])/durations[index]
- t=legacy_starts[min(index,19)]+fraction*legacy_durations[min(index,19)]
- 
+ t=pose_time(real)
  if t>=68.8:
   from identities import sticker
-  t-=min(6.2,max(0.,t-77.4))
-  spoken=t-84.0
-  # Hold the settled diagram while the voice names its categories.
-  if 0<spoken<7.85:visual_time=84.
-  elif 7.85<=spoken<9.8:visual_time=84.+(spoken-7.85)*1.8/1.95
-  else:visual_time=t-8.0 if spoken>=9.8 else t
-  map_phase=None
-  if isinstance(beat,int) and beat>=63:
-   if beat<66:
-    bounds={63:(32.5,38.8),64:(38.8,40.8),65:(40.8,55.4)}
-    low,high=bounds[beat];visual_time=121.4+low+(high-low)*fraction
-   else:
-    visual_time=121.4+55.4;map_phase=beat-66+fraction
-  return purpose_scene(visual_time,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes),spoken,map_phase)
+  spoken_clock=real-starts[ids.index('54a')]
+  phase=float(map_clock(real)) if real>=starts[ids.index('66')] else None
+  return purpose_scene(t,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes),spoken_clock,phase)
  if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)
@@ -195,17 +179,24 @@ def frame(i):
    circle(im,C,3.6,(171,189,177))
   return im
  if t<28.5:
-  progress=1-ease(t,19.85,22.95)
-  return plot(progress,halo=True)
+  # A shallow orbit retains the independent speed coordinate and the cutter.
+  oscillation=math.sin(math.pi*ease(t,19.72,28.1))**2
+  im=void.copy();glow(im,C,124,1)
+  for j,offset in enumerate(side):
+   a=.14*oscillation
+   tip=C+np.array([offset[0]*math.cos(a)+depth[j]*36*math.sin(a),offset[1]])
+   arrow(im,C,tip,color[names[j]],5)
+  circle(im,C,3.6,(171,189,177))
+  return im
  u=t-28.5
  if u>=32.3:
-  p=ease(u,32.6,35.2)
+  p=1.
   im=plot(p,local=True,halo=True)
   im=measurement_axes(im,t)
   boat_origin(im,C)
   alpha=ease(u,35.3,36.25)
   return labels(im,C,local_offsets(p),[('houseboat',(-82,36)),('cutter',(81,38))],alpha)
- origin,tips,retreat=pose(u,flat[:-1],ease)
+ origin,tips,retreat=pose(u,side,ease,depth)
  landing=ease(u,24.7,28.10)
  # Reframe all endpoints together so the projected mean stays among them.
  tips=tips+landing*(C-tips.mean(axis=0))
@@ -214,10 +205,10 @@ def frame(i):
  focus=ease(u,14.15,15.45)*(1-ease(u,24.7,28.1))
  shaft_opacity=1-.40*focus
  shaft_layer=im.copy() if focus else im
- for n,tip in zip(names,tips):arrow(shaft_layer,origin,tip,color[n],3.6)
+ for n,tip in zip(names,tips):arrow(shaft_layer,origin,tip,color[n],5.-1.4*ease(u,5.7,13.4))
  if focus:im=cv.addWeighted(shaft_layer,shaft_opacity,im,1-shaft_opacity,0)
  circle(im,origin,3.6-1.25*retreat,(171,189,177))
- stream(im,u)
+ stream(im,real-starts[ids.index("49")]+3.5)
  mean_growth=ease(u,14.55,16.65)
  mid=tips.mean(axis=0)
  if mean_growth:

@@ -1,15 +1,17 @@
-# Direction review cut — computer entry to the concept map
+# Computer entry through the twelve-concept map
 
-| Review time | Correction | Delivered treatment |
-|---|---|---|
-| 1:08 | The workshop-limit opening sounded like “head east”. | Replace the onset with “Our workshop map had a limit.” Cue the three measurement labels to the recorded words. |
-| 1:24 | The new voice take rushed the three-property explanation. | Use a shorter line in the established voice, measure the spoken interval, and adjust tempo while preserving pitch. |
-| 1:47 | The local houseboat difference blended into the yellow boat shaft. | Use a light dashed difference with a separate arrowhead. Shorten the gaps as the parallel copy travels, grows and takes on the house color. |
-| 2:46 | Boat narration started while the camera still occupied the home map. | Narrate the return from homes, reveal their shared shaft and then invite the viewer back to boats. Allow the cutter question once the local boat arrangement is visible. |
-| 3:00 | The previous ending stopped at three uses. | Overlap the patrol, sport and transport transfers. Follow material differences from the house direction for wood, brick and stone. |
-| 3:14 | Measurements had only appeared as axes. | Add directions for size, age, location and speed in the illustrative concept map. Location is recalled from the house-property beat. |
-| 3:20–3:35 | The five-arrow ending gave little sense of a new local space. | Resolve twelve directions around one origin and rotate them in depth. The next distant-origin reveal remains a subsequent discovery. |
+Use the existing section review, with the seven-second approach to the computer. The section render can be reviewed on its own. The approved master remains a separate input. Wait for Hadi’s approval to assemble the cumulative film; frame 9137 is the first available new frame for that assembly.
 
-The geometry is an illustrative model. Staying aboard is one shared feature of a houseboat and a cruise ship. A material tier encodes membership in a category without ranking the materials. Keep all workshop measurements and pin identities in the registered source files.
+The first large-scale reveal stays in the registered speed pose. Keep the signed projection of every speed vector when turning, including the cutter. Let origin size carry the early depth cue. Regulate the length of the shaft in screen space so a tiny camera movement cannot suddenly reveal the entire bundle. At the end of the return, the projected mean becomes the local starting point.
 
-Before delivery check photographed plaque edges, the house centroid, and label clearance using review_homes.py. Generate review captions from review-word-timing.json. After any narration change, align the revised take again, regenerate the SRT, and compare caption text with notes.py. Inspect frames during the moving transfer as well as its endpoints.
+Houseboat’s displacement is measured from boatness toward houseboat. The local dashed step remains while a parallel copy recedes and grows. Return along the house direction to the wider map before talking about individual boats. The main transfers can overlap and have subdued secondary copies. Relative timings refer to the aligned spoken words.
+
+At the wider map, keep the clusters visible until both tip projections have been read. Hold the viewpoint while one property list changes at a time, then contract the clusters, then rotate, then settle the twelve directions. The camera represents selected projections of a teaching model. House material and location are illustrative categories. Local lists may share properties, so counting their entries is not a count of independent coordinates in a language model. Reserve the next nesting level, token symbols, text calculator, Attention, and Prediction.
+
+Use polish-ledger.txt for the time-ordered account of edits. The frame-review contact sheets are drawn from the review MP4. The printable beat book and caption track take their words from the same alignment. The review file includes visible captions for Drive mobile and the editable package contains a separate SRT.
+
+## Playback reference
+
+The section review runs 4:00.233 with 7,207 picture frames at 30 fps. The previous section review was 3:34.967. The revised closing recording measures about 205 words per minute. Keep the phrase break around the retained angle, and the short thinking pause after “Look at the tips again.” The source archive contains the separate caption track, a timestamped narration text, the four ceramic cutouts, the individual voice takes and the original photographs.
+
+When reviewing a camera change, check labels throughout the path. In the house return, a nominally clear boatness label could intersect the rising boat shafts before the camera settled. Introduce this label after the boat tip moves into frame, with clear space below the rays. verify_section.py also compares the projected angle of each traveling house copy against its fixed local displacement. verify_mix.py measures the actual encoded sound against every individual recording.
