@@ -1,3 +1,15 @@
+# Section Zero · Direction through the open window
+
+[Computer cut · 6:23.233](https://drive.google.com/file/d/1b3eLOGLUHm49E6j98LUM978IwMB9-T0_/view?usp=drivesdk) · [102-change visual review](https://drive.google.com/file/d/1Zais7Ihn--TzyAY8CQuGxzvTIvaPJmKX/view?usp=drivesdk) · [Spoken narration](https://drive.google.com/file/d/14PcIHiE1QWIZccMeKor9ImhMcaH6jKWD/view?usp=drivesdk) · [Editable package](https://drive.google.com/file/d/1E5yakFwEYxD0qgVSg9o2lGjlSWDcMeeY/view?usp=drivesdk)
+
+The continuous computer review begins at full-film 5:04.567 and ends at 11:27.800 outside the workshop. Revisions start at full-film 8:30.200, after 6,169 pixel-identical computer-prefix frames. The joined movie is still a future deliverable.
+
+At 8:30.200 a wooden boat borrows a portion of the wood direction. At 8:48.800 the published 12,288 width follows a count of the partial sketch. At 9:13.467 the spatial reveal goes from English and Spanish to twelve neighborhoods. At 9:36.867 the word splits into two illustrated tokens. At 10:05.400 the narrator introduces the text calculator after the viewer sees a dictionary definition reach boatness and a competing definition point to container. One crossing carries the viewer from two phrases to a sentence, paragraph, chapter and physical book at 10:54.933. The width map returns as the actual screen at 11:12.600. After the camera moves through the 3D window opening, the ending leaves the second meaning of bank as a question by the river.
+
+Read the [rebuild instructions](refinement/unified/README.md), [decision ledger](refinement/unified/changes.tsv) and [verification](refinement/unified/verification.json). FFmpeg decoded the complete export and reproduced the preserved picture prefix exactly. The audio check includes matching prefix packets, comparing encoded speech with the approved script and measuring the final bed. A human listening pass remains open. Resume with Hadi's review of this Direction ending. Save the mechanism that adjusts word directions for Attention and the training objective for Prediction.
+
+## Earlier checkpoint
+
 # Section Zero · Direction with the original workshop return
 
 [Computer review · 7:11.067](https://drive.google.com/file/d/1u41zj7PNSXGXSEKEI6ghQXUHA6CdkH_9/view) · [Audit and comparison guide](https://drive.google.com/file/d/1kG7XB2FfR7mxpS_4Vear5e3lhxqJqDkh/view) · [Spoken transcript](https://drive.google.com/file/d/191obcqDQLZzdnIfkj4dHs4FWw95KBLDW/view) · [Editable source](https://drive.google.com/file/d/1t5NQjyQmMQOZ2IKyVQrvlhtjT1uJe9Jw/view)

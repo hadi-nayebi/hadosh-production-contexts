@@ -1,0 +1,117 @@
+{
+  "computer_seconds": 383.23333333333335,
+  "full_clock_origin": 304.56666666666666,
+  "full_clock_end": 687.8,
+  "first_revised_frame": 6169,
+  "decode": "passed",
+  "video": {
+    "prefix_identical_h264_packets": 6144,
+    "prefix_exact_decoded_frames": 6169,
+    "continuous_30fps_picture_packets": 11497
+  },
+  "audio": {
+    "prefix_identical_aac_packets": 9634,
+    "new_mix_peak_dbfs": -2.26,
+    "final_pause_bed_rms_dbfs": -46.8
+  },
+  "camera": {
+    "sill_crossing_s": 13.033,
+    "sill_camera_xyz": [
+      -0.34,
+      5.282,
+      2.524
+    ],
+    "end_camera_xyz": [
+      -0.16,
+      7.719,
+      2.14
+    ]
+  },
+  "speech": {
+    "67": {
+      "ordered_word_match": 1.0,
+      "recognized": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions."
+    },
+    "68": {
+      "ordered_word_match": 0.962,
+      "recognized": "Our map shows four neighborhoods. Give each one three local directions and use three more to place the neighborhoods. That's 15 directions in this little sketch."
+    },
+    "69": {
+      "ordered_word_match": 0.88,
+      "recognized": "The largest version of GPT -3 had more than 12 ,000 dimensions. We're seeing a tiny fraction. Many features can contribute to a single direction."
+    },
+    "70": {
+      "ordered_word_match": 1.0,
+      "recognized": "Everything we've named so far is in English. If someone says barco in Spanish, what do you think they're talking about?"
+    },
+    "71": {
+      "ordered_word_match": 1.0,
+      "recognized": "It's a boat. The word changed and the idea carried across. Where would that arrow land if we drew a separate map for Spanish?"
+    },
+    "72": {
+      "ordered_word_match": 1.0,
+      "recognized": "Give each language its own neighborhood, then step back. English and Spanish are just two. The same idea connects them."
+    },
+    "73": {
+      "ordered_word_match": 1.0,
+      "recognized": "We can do the same thing in English, hide the word and leave just its definition, see if you can name it."
+    },
+    "74": {
+      "ordered_word_match": 1.0,
+      "recognized": "A vessel made to travel on water. Most people think of a boat. Several words have pointed us toward a familiar meaning."
+    },
+    "75": {
+      "ordered_word_match": 1.0,
+      "recognized": "The model begins with tokens. A token is a piece of text. Here, Boatness has two pieces. The first is Boat. The second is its ending."
+    },
+    "76": {
+      "ordered_word_match": 0.96,
+      "recognized": "The first piece names the vessel. The ending turns it into an idea we can talk about. Together, they give the whole word a direction."
+    },
+    "77": {
+      "ordered_word_match": 1.0,
+      "recognized": "The definition points near boatness. Now change one thing, a vessel made to store water points toward a container."
+    },
+    "78": {
+      "ordered_word_match": 1.0,
+      "recognized": "I think of this as a text calculator. It combines pieces of text into a direction. Change the pieces and the result can point somewhere else."
+    },
+    "79": {
+      "ordered_word_match": 1.0,
+      "recognized": "We have two phrases. One names the boat, the other tells us what it did."
+    },
+    "80": {
+      "ordered_word_match": 1.0,
+      "recognized": "The small boat crossed the lake. That's one sentence. It says what happened to the boat and where it happened."
+    },
+    "81": {
+      "ordered_word_match": 1.0,
+      "recognized": "A lantern glowed on the far shore. The small boat crossed the lake before dawn. The keeper followed the light and found home."
+    },
+    "82": {
+      "ordered_word_match": 1.0,
+      "recognized": "Each sentence carries a different part of the trip. Together they make a paragraph that tells us how the keeper found the landing."
+    },
+    "83": {
+      "ordered_word_match": 0.952,
+      "recognized": "The keeper's promise begins the chapter. The late crossing comes next. We end at the dock where a neighbor is waiting."
+    },
+    "84": {
+      "ordered_word_match": 0.963,
+      "recognized": "With that chapter alongside two more journeys, one follows the coast, the other comes up a river. Together they make a book about finding our way home."
+    },
+    "85": {
+      "ordered_word_match": 1.0,
+      "recognized": "From a piece of a word to a whole book, what we add can change where the result points. Can the same word point two ways?"
+    },
+    "86": {
+      "ordered_word_match": 1.0,
+      "recognized": "Take the word bank. You might picture a place where you keep your money."
+    },
+    "87": {
+      "ordered_word_match": 1.0,
+      "recognized": "Meet me at the bank. If you heard that here by the river, where would you go?"
+    }
+  },
+  "sha256": "13ccdc96f9361c7f43abea1dce1917a3af9b078d6038265d9726d4069b601e6c"
+}
