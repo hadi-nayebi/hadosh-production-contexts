@@ -227,3 +227,26 @@ Full render on this machine: 1.3 s per frame (radio) to 3.0 s per frame (sky flo
 | 4x | Title over legible ghosts (151–153 s), read independently a third time | **open (direction, Hadi)** |
 
 Steps 3 and 4 stand as in Gate run 2 for every row it resolved in the candidate; they are not re-scored until 4ab–4ah are closed. Joins the agent passed: 12.15, 46.85, 60.19, 77.49, 84.61, 93.63, 97.05, 129.34 s.
+
+## Gate run 4 (hourly run 2026-12-06 20:32Z): full render of the 40-step chain, fresh-agent re-read of 4ac–4ah
+
+**Render:** candidate.sh, all 40 steps (r4-4ah-eraser-flight rebased this run: as committed in eb7e48d it didn't apply after r4-4ad-u4-example's row 175), builders u1–u4 byte-identical, validate 0/0. 13 chunks on two processes (20:37–21:07Z), joined with `film --no-render`: **seams 4633/4633 PASS**; master −14.1 LUFS, −1.3 dBTP after AAC (A1 PASS); **qa.py PASS**; **audioqa PASS**. SHA-256 d749c8cff93c55c1a74a313922ab2f0fd153a76b78cdc9a39da4e7f04e2a32f5 (not delivered; the container doesn't keep it).
+
+**Fresh agent** (told not to read this file, the WORKLOG, the proposals README or commit messages), working on the chunk files at full size, 480 × 270 and 390 px:
+
+| Row | Result in this render | Evidence |
+|---|---|---|
+| 4ac | **resolved**: 17–20 s "Google alone · by Google's own count" cap ≈ 44 px, stem 6–7 px; 31–37 s Epoch line cap 42 px, stem 5–6 px; read without squinting at 480 and 390 px | agent frames r1_t17–t37 |
+| 4ad | **resolved**: U3 shares 48 px digits (110–112 s); "× N" cap 47 px, "feed-forward" ascender 47 px (115–117 s); "the cat sat on the mat" ascender 54 px, x-height 33 px; all read at 390 px | agent frames r2_* |
+| 4af | **resolved** for black: 56.4–57.1 s every frame, lowest p99.5 42/255 (f1699), none under A10's 24; every other whip scanned frame by frame, none black | `23-cand40_56.63_seam_frame_4al.jpg` |
+| 4ah | **resolved** for the eraser: its flights (f4472–4491) run off the board over the wall and its passes touch only the writing being wiped. New detail → 4am | `23-cand40-rebased_*` |
+| 4ag | **answered** (PLAN 2.8): the place is space (photographed night-lights Earth over a starfield plate), no black (p99.5 ≥ 159); at "scale" (81.93 s) Earth is 755 px = **69.9% of frame height** (PLAN: 70%; method: max RGB > 40 bounding box, checked by a circle fit to the limb), 77.8% at 81.0 s, off frame at 80.0 s. Still open in it: the arcs read as flat, even 8 px strokes without glow, taper or travel, some ending mid-ocean ("clip-art vector lines more than data"), and 81.93–84.6 s changes 1.3–2.6% of pixels (the designed "Think about it" stillness, P6, but the agent read it as static) | `23-cand40_81.93_earth_70pct_4ag.jpg` |
+| 4ai | **new, fail (I6, skill §5)**: 89.33–89.80 s, the quay → offices whip: the plate shrinks inside the frame, black bars to 175 px top and bottom and 164 px right (peak 89.53 s), with stepped multi-sample blur. Confirmed by the builder at full size | `23-cand40_89.3-89.7_black_bars_4ai.jpg` |
+| 4aj | **new, fail (I6)**: 92.33–92.90 s the library plate doesn't cover the frame after the whip: black 76 px at the top and 40–44 px on the right for about 17 frames. Confirmed | `23-cand40_92.4_library_plate_short_4aj.jpg` |
+| 4ak | **new**: 62.73–62.87 s, the aerial map plate's hard edges show over the navy sky (about 35 px side margins, bottom edge y ≈ 705 px): reads as a card dropping in | `23-cand40_62.8_aerial_plate_edges_4ak.jpg` |
+| 4al | **to check**: 56.633 s (f1699, last frame of u2-street) reads sharp and dim between motion-blurred frames; f1806 (first of u2-city) changes look abruptly. Seams PASS on counts and steps, so this is a blur-sample question at the chunk boundary, not a missing frame | `23-cand40_56.63_seam_frame_4al.jpg` |
+| 4am | **new, small (I3)**: 150.50–150.53 s (f4515–4516) a faint translucent second image of the eraser crosses the top of "agents doing jobs" (38–39 px at 960 wide); per-frame T6 passed (lowest 5.52:1), so it is an overlap, not a contrast failure | `23-cand40_150.53_ghost_eraser_agents_4am.jpg` |
+
+Whips with no shared element (the agent): 56.6 (laptop → facade, motion and warm light only), 65.5, 69.65, 92.1 s (offices → library). These are 4af's second half and stand as in Gate run 3.
+
+**Verdict: don't deliver.** Blockers: 4ai, 4aj (black frame edges inside whips), 4ak, 4am; 4al to check; 4ag's arcs; 4p and 4r (Codex assets); 4x (direction, Hadi).
