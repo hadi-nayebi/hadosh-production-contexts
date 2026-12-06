@@ -149,22 +149,21 @@ def language_scene(im,beat,fraction,layout,colors,api):
                 line(im,end,end+[20,-22],np.array([191,199,201])*show,1)
                 label(im,['boat','barco'][i],end+[44,-29],(233,218,163),show,.84)
     if beat in (74,75):
-        opacity=ease(t,.04,.21) if beat==74 else 1-ease(t,.01,.18)
+        opacity=ease(t,.29,.39) if beat==74 else 1-ease(t,.01,.16)
         if opacity:
-            # A magnified local comparison with readable endpoints, anchored to English.
+            # The upper-right negative space stays clear during the English close-up.
             pane=im.copy()
-            cv.rectangle(pane,(110,306),(567,594),(15,24,27),-1)
-            cv.line(pane,(567,359),tuple(np.rint(project(tips[0])).astype(int)),(91,110,110),1,cv.LINE_AA)
-            label(pane,'English word relationships',[340,351],(203,219,216),1,.74)
+            label(pane,'English word relationships',[1046,60],(218,225,220),1,.82)
+            line(pane,np.array([878.,80.]),np.array([1214.,80.]),(83,100,101),1)
             for j,(left,right) in enumerate([('man','woman'),('king','queen')]):
-                y=449+86*j
-                start=np.array([227.,y]);end=start+[155,-39]
+                y=145+69*j
+                start=np.array([986.,y]);end=start+[116,-29]
                 progress=ease(t,(.33,.63)[j],(.43,.76)[j]) if beat==74 else 1
                 if progress:
-                    circle(pane,start,4,(187,212,226))
-                    arrow(pane,start,blend(start,end,progress),(170,207,234),5)
-                    label(pane,left,start+[-46,8],(214,222,221),progress,.74)
-                    label(pane,right,end+[53,4],(214,222,221),ease(progress,.88,1),.74)
+                    circle(pane,start,3,(215,218,211))
+                    arrow(pane,start,blend(start,end,progress),(162,217,238),4)
+                    label(pane,left,start+[-46,8],(225,226,214),progress,.78)
+                    label(pane,right,end+[53,4],(225,226,214),ease(progress,.88,1),.78)
             cv.addWeighted(pane,opacity,im,1-opacity,0,dst=im)
     if beat in (75,76) and panel>.01:
         overlay=im.copy()

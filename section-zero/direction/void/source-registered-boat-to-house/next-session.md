@@ -9,3 +9,5 @@ At 3:19 the concept map expands. Boat and house show faceted surfaces made from 
 Continue in hadi-nayebi/hadosh-production-contexts on section-zero/opening-1d under section-zero/direction/void/source-registered-boat-to-house/. Keep media in the existing Drive folder. Use the source-registered vectors, 30 fps, established FAL voice, and selectable review captions. Preserve all approved material while reviewing the new cut.
 
 When a view returns, anchor its first spoken reference to the physical workshop. Beat 49a recalls the workshop tile. Beat 51 recalls the second workshop photograph. Describe the property or camera angle only when it helps the viewer identify the image.
+
+The parallel word pairs appear in the upper-right open space with the same typography, rule, and arrow style used in the translation key. For future callouts, inspect the empty region throughout the camera move before placing labels.
