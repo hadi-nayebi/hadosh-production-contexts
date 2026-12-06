@@ -317,3 +317,9 @@ Gate 4o, the two music-stem clicks that `tools/mix.py`'s rounding fix (89192d7) 
 - **93.63 s:** `build_u3.py`'s room music no longer fades in from silence (0.4 s). The score continues from u2-power's −15 dB and settles to the room's −19.5 dB in 0.25 s (`gainTrack` +4.5 → 0 dB), before L18 at 0.3 s.
 
 **Verified** in a scratch worktree after `candidate.sh`: the builders reproduce the patched `sky.json` and `room.json` byte for byte (sources hash `8ef36bbb058a…`); validate 0/0; with the rounded `mix.py`, the music stem has no 10 ms high-passed (6 kHz) peak ≥ 25 dB over its 1 s median anywhere in the film (before: 46.85, 77.49, 84.61 and 93.63 s; now 46.85 and 93.63 measure −95 and −98 dBFS). `audioqa.py` PASS, L07 22.5 dB and L18 26.6 dB under speech (unchanged). Audio only; no picture change.
+
+## r4-4s-lab-e-reveal.patch (hourly run, 2026-12-06 06:10Z; gate 4s; apply after r4-4o-music-seams.patch; last in candidate.sh)
+
+Gate 4s: "electron stream → energy" (`lab-e`, PLAN 2.7) faded in over 0.4 s (12 frames) with the `enter` ease's steep start, just after the whip lands, so it read as a pop at 70.00 s. `build_u2.py`'s `label()` takes `fade_in` (default 0.4, so every other label is unchanged), and `lab-e` uses 0.6 s (18 frames, inside motion-graphics-explainer §4's 15–25). Only `lab-e`'s second opacity key changes in `energy.json` (0.72 → 0.92 s).
+
+**Verified** after `candidate.sh` (with 4o): the builder reproduces `energy.json` byte for byte; validate 0/0; audit with contrast at every frame 69.6–71.0 s (43 samples) PASS. Stills 69.9–70.6 s were read at full size (`reviews/r3-gate-evidence/9-cand_4s_lab-e_0.6s_69.9-70.6.jpg`).

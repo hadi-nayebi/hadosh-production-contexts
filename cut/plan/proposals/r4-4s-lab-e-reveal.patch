@@ -1,0 +1,40 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 69f0253..a6d1267 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -305,11 +305,11 @@ def plate(id_, asset, rect, z, d=1, unit_dur=None, **kw):
+ def grid_rects(F, f, g=0.08):
+     R = json.loads((U / 'assets' / f).read_text())
+     return [[R3(F[0] + (x - g * w) * F[2]), R3(F[1] + (y - g * h) * F[3]), R3(w * (1 + 2 * g) * F[2]), R3(h * (1 + 2 * g) * F[3])] for x, y, w, h in R]
+-def label(id_, key, text, at, t0, t1, copyd, size=36, tier='T1', space='world', z=12):
++def label(id_, key, text, at, t0, t1, copyd, size=36, tier='T1', space='world', z=12, fade_in=0.4):
+     copyd[key] = text
+     return {'id': id_, 'type': 'text', 'copy': key, 'font': 'display', 'size': size, 'color': 'textWarm', 'align': 'center', 'tier': tier, 'space': space, 'z': z,
+             'at': at, 'time': [t0, t1], 'style': {'filter': 'drop-shadow(0px 2px 8px rgba(4,10,20,0.95))'},
+-            'tracks': {'opacity': [[t0, 0], [R3(t0 + 0.4), 1, 'enter'], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}}
++            'tracks': {'opacity': [[t0, 0], [R3(t0 + fade_in), 1, 'enter'], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}}
+ def unit_json(u, title, copyf, assets, cam, audio, nodes, cues=None):
+     return {'id': u.id, 'title': title, 'duration': u.duration, 'copy': f'assets/{copyf}',
+             'assets': {**{i: IMGU2(i) for i in assets}, 'copy': {'src': f'assets/{copyf}', 'kind': 'copy'}},
+@@ -547,7 +547,7 @@ for k in range(28):
+ # title-safe and under 4.5:1)
+ T_LAB1 = R3(max(eu.duration - 0.2, eu.t(L14e) + 0.3))
+ assert eu.t(L14e) <= T_LAB1 - 0.3 + 1e-6, 'the labels start leaving before L14 ends (T8)'
+-energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 289.1], e(t_el - 0.1), T_LAB1, C4))
++energy.append(label('lab-e', 'le', 'electron stream → energy', [500, 289.1], e(t_el - 0.1), T_LAB1, C4, fade_in=0.6))   # gate 4s: a text reveal runs 15-25 frames (motion-graphics-explainer §4); 0.4 s read as a pop just after the whip lands
+ energy.append(label('lab-t', 'lt', 'token stream → intelligence', [500, 50], e(t_tok + 0.25), T_LAB1, C4))
+ # the push holds the top label's line still on screen (world y 50 stays at frame y 50): a push about the frame centre
+ # carried "token stream → intelligence" to 19 u, outside title-safe (T5, first audit at 74.1-77.3 s)
+diff --git a/cut/units/02-work/energy.json b/cut/units/02-work/energy.json
+index 7f12681..afdbdaf 100644
+--- a/cut/units/02-work/energy.json
++++ b/cut/units/02-work/energy.json
+@@ -6015,7 +6015,7 @@
+         0
+        ],
+        [
+-        0.72,
++        0.92,
+         1,
+         "enter"
+        ],
