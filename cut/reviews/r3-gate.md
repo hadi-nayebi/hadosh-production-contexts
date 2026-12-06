@@ -196,3 +196,34 @@ Next: the owner integrates the chain (or Hadi releases the claim; 4o, 4q and 4s 
 Full render on this machine: 1.3 s per frame (radio) to 3.0 s per frame (sky flock) on two cores, so about 80 min for 4,633 frames. That doesn't fit in an hourly run, and the next run starts in a new container, so chunks aren't carried over. The whole-film render and the gate need a live session (or a longer run).
 
 **Render speed (hourly run 2026-12-06 16:32Z, 52cc2bf):** the compiler now skips the depth filter on layers that draw nothing at t (Unit 2's 72–77 s had dozens of idle tokens, each blurred over the whole frame: 5.2 s a frame), filters simple nodes only inside their padded device box, and filters a blurred plate once per output frame instead of once per motion-blur sub-frame. Single-process estimate (`tools/render_speed.mjs scan`, the 33-step candidate): 83.4 → 39.0 min, so about 20 min on two processes plus encoding. Against the old compiler, 21 frames across the film differ by an interior mean ≤ 1.0 and max ≤ 6 on 0–255; the padded cache also removes a dark 3 px rim the old per-sub-frame blur drew along the frame edge on every blurred plate (`19-cand_14.0_blur_edge_before_after.jpg`). The full candidate render now fits in an hourly run.
+
+## Gate run 3: the whole 33-step candidate render (hourly run 2026-12-06 17:32Z; fresh-agent Step 2)
+
+**Verdict: don't deliver.** Blockers: 4ab (qa.py frozen picture 82.70–84.60 s), 4p and 4r (Codex assets), 4x (direction call for Hadi), and the fresh-agent rows 4ac–4ah below until each is measured and resolved or answered.
+
+- Render: `candidate.sh` (33 steps, builders byte-identical, validate 0/0) on 5ce9c92 in a scratch worktree; 13 chunks on two processes plus a third for u2-windows/u2-city, about 32 min; `render.mjs film --no-render`. 1920×1080, 30 fps, 4633 frames, 154.42 s. SHA-256 be5277d50d9fb2c559007fc88def5768a0f194a2b6486e22f73c62eddda427f7. Not committed, no proxy (gate fails); the container doesn't keep it.
+- Reviewer: Step 1 by this run; Step 2 by a fresh agent that built none of it and was told not to read this file (gate kit: 6 sheets at 480×270, 24 beat frames, 22 join/cut pairs, phone frames; its extra frames 82.5–84.8, 56–57, 60–62, 65–67, 69–70, 91–93, 150 s).
+
+**Step 1 (measured on this render):**
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| `preflight.py --stems DIR --audit` | validate 0/0; loudest effect −18.1 dB re narration; A10 527 frames PASS; picture audit with contrast 618 samples 0–154.4 s PASS; I14 PASS | delivery check | **PREFLIGHT PASSED** |
+| Seams | 13 chunks, 4633/4633 frames | exact | pass |
+| A1 after AAC | −14.1 LUFS, −1.3 dBTP, LRA 5.4 LU | −14, ≤ −1 | pass |
+| A3/A5/A6 (`audioqa.py` on the film stems) | music 21.4–23.0 dB under every line; gap effects 24.3–42.6 dB under; no beds | ≥ 20; ≥ 10 in gaps | pass |
+| Frozen / pops (`qa.py`) | **frozen 82.70–84.60 s (1.90 s)**; no pops | 1.5 s unless declared | **fail (4ab)** |
+| Hard cuts listed | 100.40, 100.70, 120.93 (u3-desk stepped paper frames) | each connected | the agent saw no visible change (pre = post): designed stepped frames, pass |
+
+| # | Point (time) | Status |
+|---|---|---|
+| 4ab | 82.70–84.60 s, "Think about it" and the silence after it: the Earth's drift eases out and the picture nearly stops (agent: 1.7k changed pixels 84.0→84.5, mean diff 0.34) on a small Earth in black (`20-cand_82.5-84.8_freeze_4ab.jpg`). qa.py fails it; Unit 2's earth JSON declares no `allowStill`. P6 keeps the silence, not a frozen frame (skill §2 ambient layer) | **open**: give the Earth a slow continuous rotation/drift through the silence (ambient layer) rather than declaring a still; next run, as a proposal |
+| 4ac | Sub-lines "Google alone · by Google's own count" (17–20 s) and the Epoch line (31–37 s) fail at 25% and 390 px by eye; the agent estimated 35–40 px | **measured, open**: the audit passes them at T2 (font ≥ 25 u = 48 px, video.json `standards.text.T2`); a 48 px font has a cap height of about 34 px, which is what the agent measured. So they sit at T2's floor and a fresh R1 read still squints at 25% and 390 px, against Hadi's P9 ("either too small or a little bit smaller than what needs to be easily readable"). Next run: lift these sub-lines toward 0.8 × T1 (≥ 27 u) as a proposal, and add the R1-read result to STANDARDS T2's note |
+| 4ad | Unit 3 percentages (110–112 s), "feed-forward"/"×N" (115–116 s); Unit 4 chalk sub-lines (138–154 s) fail at 390 px | **open**, same cause as 4ac (T2 floor or chalk sub-lines at the T2 floor): next run measures each against T2 and lifts those the R1 read fails |
+| 4ae | 46.9–48 s and 61–62 s: a smeared white tower top-centre | = **4p** (U2-skyline-night take 02, Codex) |
+| 4af | 56.5–56.6 s: the laptop → window whip dips to near-black navy for ~0.2 s; 63 and 65.5 s and 69.65 s whips share nothing but blur; ~91.5 s offices → library also | **to check** against PLAN 2.4–2.11's transition list (designed whips are allowed by skill §5 when motion-blurred; "share nothing" is the reviewer's read) |
+| 4ag | Unit 2 earth 77.49–84.61 s: black space, Earth 20–25% of width from 80 s, vector trade arcs | **to check** against PLAN 2.8 (space is the scene; I2 subject size while discussed) together with 4r |
+| 4ah | U1 2–3 s: birds cross "contract"/"read." (I3); 53–56 s laptop screen plain white with typed text; 59–60 s "Summary" card small, hairline lines; 105 s "puerta" over the fading book; 148–150 s orange bar under "agents doing jobs" during the erase | **to check** each (the audit's I3 passes at 0.25 s steps; the card lines may be texture, I3 skip rules) |
+| 4x | Title over legible ghosts (151–153 s), read independently a third time | **open (direction, Hadi)** |
+
+Steps 3 and 4 stand as in Gate run 2 for every row it resolved in the candidate; they are not re-scored until 4ab–4ah are closed. Joins the agent passed: 12.15, 46.85, 60.19, 77.49, 84.61, 93.63, 97.05, 129.34 s.
