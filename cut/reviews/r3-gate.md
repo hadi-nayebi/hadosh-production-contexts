@@ -250,3 +250,17 @@ Steps 3 and 4 stand as in Gate run 2 for every row it resolved in the candidate;
 Whips with no shared element (the agent): 56.6 (laptop → facade, motion and warm light only), 65.5, 69.65, 92.1 s (offices → library). These are 4af's second half and stand as in Gate run 3.
 
 **Verdict: don't deliver.** Blockers: 4ai, 4aj (black frame edges inside whips), 4ak, 4am; 4al to check; 4ag's arcs; 4p and 4r (Codex assets); 4x (direction, Hadi).
+
+### After gate run 4: proposals and the coverage check (hourly run 2026-12-06 21:33Z)
+
+New measured check **I15** (`tools/cover.mjs`, `window.film.cover(t)`): at every motion-blur sub-frame, the share of the frame no node covers (the black background showing). On the 40-step candidate it reproduces 4ai and 4aj exactly and finds more. Not a re-render: proposals are verified per unit and need the next full render and fresh-agent read.
+
+| Row | Status | Evidence |
+|---|---|---|
+| 4ai | **fixed in proposal r4-4ai-whip-cover** (861cae1): the quay → lobby path's rho 1.42 → 0.97 (the largest that stays on the plates); cover 84.61–93.63 s PASS, worst bare 0.000% (was 31.9% at 89.53 s) | `24-cand40_4ai_4aj_before_89.4-92.85.jpg`, `24-4ai-whip-cover_after_79.95-93.65.jpg` |
+| 4aj | **fixed in the same proposal**: the library plate abuts the towers (the whip crossed a black 100 u gap at 92.10–92.30 s, 31% bare) and the whip lands at zoom 1.198 inside the plate (was 1.0, past its top and right edge) | same |
+| 4an | **new (cover), fixed in the same proposal**: the fall's feathered plates lay over black (85.06–85.13 s 54% bare, a dark ring round the region; 85.70–86.10 s 49%, a black border round the quay); an outer plate now stays until the inner one's opaque core covers the frame. For the eye: at 85.8 s the city's lights show through the quay's feather for about 0.4 s | `24-cand40_85.80_quay_feather_border_4an_before.jpg`, `24-4ai-whip-cover_85.80_quay_after.jpg` |
+| 4ao | **new (cover), to decide**: 79.57–80.03 s up to 26% bare: the starfield fading in behind the Earth as it zooms out. The bare part is space and reads as space; either the starfield is opaque from the start of the zoom out, or earth.json declares `qa.allowBare` with the reason | cover run 21:40Z |
+| 4ap | **new (cover), to check**: 93.63–94.03 s 100% bare: Unit 3's room fades up from black for 0.4 s after the push through the library glass (93.65 s still: the room at low opacity). A 0.4 s dip at a join is under skill §5's 0.5 s, but the push-through should land in the room, not in black | `24-4ai-whip-cover_after_79.95-93.65.jpg` (last frame) |
+| 4aq | 4ak measured by cover: 60.83–62.97 s, up to 2.2% bare (the aerial plate's edges) | cover run 21:40Z |
+| 4ar | **fixed in proposal r4-4ar-shelter-cover** (the notice framing keeps the ambient camera's margin; the shelter plate abuts the aerial; cover 65.6–68.9 s clean). Found as **new (cover), small**: one-row (4 u) bands at the frame edge at 0–11.8, 46.9–53.2, 56.7, 60.2–60.4 and 65.6–68.9 s. At full size only 66.39 s shows one: a 6 px dark band at the left and right edges (column luma 5–13 against 34–61 inside); the rest sit under the vignette (no step at the edge) | `t0066.39` measured 21:51Z |

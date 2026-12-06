@@ -512,3 +512,14 @@ Gate run 4 rows 4ai and 4aj, and 4an found by the new coverage check: in Unit 2'
 **Verified** in a clean worktree on the 40-step chain: the builders reproduce the patched JSON byte for byte; validate 0/0; `tools/cover.mjs --from 84.61 --to 93.63` at all 6 sub-frames per frame: **PASS, worst bare 0.000%** (before: 4 failing runs); `audit.mjs --from 84.61 --to 93.63 --step 0.1 --contrast` PASS (I9 smallest 140.3 u). Stills at full size (85.07, 85.80, 89.53, 92.13, 92.45, 92.90 s; evidence 24-*): no black in either whip; the landing frames the window with stone on all sides. For the eye: at 85.80 s the city aerial's lights show through the quay's feather for about 0.4 s as the fall lands (it was black), a nested-zoom ring rather than a border.
 
 **Found elsewhere by the same check (not in this patch; gate rows 4ao–4ar):** 79.57–80.03 s up to 26% bare (the starfield fading in behind the Earth: space, so likely a declared `allowBare`); 93.63–94.03 s 100% bare (Unit 3's room fades up from black after the push through the glass: a 0.4 s dip at the join, to check against skill §5); 60.83–62.97 s 2.2% (4ak, the aerial plate's edges); 1–4 u bands at the frame edge in 0–11.8 s, 46.9–53.2 s, 56.7 s, 60.2–60.4 s and 65.6–68.9 s (one row at 480 px: to check at full size).
+
+## r4-4ar-shelter-cover.patch (hourly run, 2026-12-06 21:33Z; after r4-4ai-whip-cover, step 42)
+
+Gate row 4ar (found by `tools/cover.mjs`, I15) in `u2-city`, the shelter notice (2.6). Changes `plan/build/build_u2.py` and the regenerated `units/02-work/city.json`; camera and plate position only, no timing, text or audio change.
+
+| Finding | Cause | Change | Rule |
+|---|---|---|---|
+| a bare band 1–2 px down the right edge, 65.90–68.87 s (a 6 px dark band at full size, 66.39 s) | the push framed the plate's right edge exactly, and the film's ambient camera (drift 1.4 u, breath 0.6%) carried the frame past it | the notice framing keeps a margin of the ambient drift plus the breath's widening plus 1 u (read from video.json `ambient`); the builder asserts the board keeps room to its right | I15 |
+| a bare band on the left, 65.60–65.73 s, as the whip lands | the shelter plate stood 100 u right of the aerial | the plates abut (x 1000); the notice, the board and the camera are all derived from the plate, so they move with it | I15, skill §5 |
+
+**Verified** on the 41-step chain: builders byte-identical (checked by candidate.sh); validate 0/0; `cover.mjs --from 60.19 --to 69.65`: the 65.6–68.9 s runs are gone (left: 60.20–60.37 s at the unit's first frames, and 60.83–62.97 s, 4ak/4aq); `audit.mjs --from 60.19 --to 69.65 --step 0.1 --contrast` PASS; stills at 65.70, 66.39, 68.80, 69.55 s read at full size (evidence `24-4ar-shelter-cover_after_65.70-69.55.jpg`): the notice framed with wall to its right, the whip carries the city's lights in on the left.

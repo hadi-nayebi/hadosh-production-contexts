@@ -1,0 +1,139 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 338be2b..008f22a 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -373,10 +373,17 @@ aer_lights = {'id': 'answers', 'type': 'lights', 'space': 'world', 'time': [0, c
+   'color': '#8FF3FF', 'blend': 'screen', 'glow': 4, 'ignite': {'time': [c(word('L12', 'searches')), c(word('L12', 'words'))], 'order': 'random', 'ramp': 0.15},
+   'flicker': {'amount': 0.3, 'hz': [0.6, 1.6]}, 'level': [0.55, 1.0], '_why': '2.5: billions of searches answered: answer-light flickers in every lit spot of the city'}
+ # 2.6: whip right to the shelter entrance; the notice on the wall reads in English, then the Spanish writes in beneath
+-SH = [1100, -1500, 1000, 562.5]
++# gate 4ar: the shelter stood 100 u right of the aerial, so the whip's landing showed a bare left band (65.60-65.73 s); they abut (I15)
++SH = [1000, -1500, 1000, 562.5]
+ BD = [SH[0] + 0.823 * SH[2], SH[1] + 0.242 * SH[3], 0.124 * SH[2], 0.344 * SH[3]]   # the notice board (measured on the plate)
+ T_SH = R3(L12e + 0.15)
+-CAM_SH0, CAM_SH1 = (SH[0] + 1000 - 500 / 2.15, BD[1] + BD[3] / 2, 2.15), (SH[0] + 1000 - 500 / 2.4, BD[1] + BD[3] / 2, 2.4)   # T1 from the landing (gate 4l: 1.7 drew 26.6 u)
++# gate 4ar (tools/cover.mjs, I15): the push framed the plate's right edge exactly, so the film's ambient camera (video.json
++# ambient: drift 1.4 u, zoom breath 0.6%) carried the frame 1-2 px past it, a dark band down the right edge (65.6-68.9 s).
++# The frame keeps a margin of the ambient drift plus the breath's widening, plus 1 u.
++_AMB = json.loads((CUT / 'video.json').read_text())['ambient']['camera']
++_sh_x = lambda z: SH[0] + SH[2] - (W / 2 / z) * (1 + _AMB['zoomBreath']) - _AMB['drift'][0] - 1
++CAM_SH0, CAM_SH1 = (R3(_sh_x(2.15)), BD[1] + BD[3] / 2, 2.15), (R3(_sh_x(2.4)), BD[1] + BD[3] / 2, 2.4)
++assert CAM_SH0[0] + W / 2 / 2.15 > BD[0] + BD[2] + 10, 'the notice board stays in frame with room to its right'   # T1 from the landing (gate 4l: 1.7 drew 26.6 u)
+ TS = R3(34 / CAM_SH0[2])   # T1: 34 u at the landing zoom, larger as the push goes on
+ def board_lines(keyp, lines, y0, t0, color, cps=None):
+     out = []
+@@ -400,7 +407,7 @@ for n in notice:   # r4-43b: the words fade as the whip starts (smeared, they dr
+     op = n.setdefault('tracks', {}).get('opacity')
+     n['tracks']['opacity'] = [k for k in (op or [[n['time'][0], 1]]) if k[0] < t0n] + [[t0n, 1], [t1n, 0, 'exit']]
+ for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
+-WHIP_SH = R3(1.4 * W / 2.4)   # the shelter whip: 1.4 frame widths at zoom 2.4 keeps the frame on the plate (its left edge 1100)
++WHIP_SH = R3(1.4 * W / 2.4)   # the shelter whip: 1.4 frame widths at zoom 2.4 keeps the frame on the plate (its left edge SH[0])
+ CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75); CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
+ cam_c = {'zoomSpace': 'log',
+   'x': [[0, R3(CAM_CW[0] + 2 * W / CAM_CW[2])], [0.2, CAM_CW[0], 'out'], [max(0.21, c(L11s)), CAM_CW[0]], [c(T_UP), CAM_CP[0], 'signature'], [c(T_UP + 0.35), CAM_AER[0]],
+diff --git a/cut/units/02-work/city.json b/cut/units/02-work/city.json
+index 5037dd8..546e253 100644
+--- a/cut/units/02-work/city.json
++++ b/cut/units/02-work/city.json
+@@ -94,17 +94,17 @@
+    ],
+    [
+     5.72,
+-    1867.442,
++    1763.647,
+     "signature"
+    ],
+    [
+     9.26,
+-    1891.667,
++    1788.017,
+     "signature"
+    ],
+    [
+     9.46,
+-    1308.334,
++    1204.684,
+     "in"
+    ]
+   ],
+@@ -8352,7 +8352,7 @@
+      "asset": "U2-window-shelter",
+      "space": "world",
+      "at": [
+-      1100,
++      1000,
+       -1500
+      ],
+      "size": [
+@@ -8380,7 +8380,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1326.573
+      ],
+      "time": [
+@@ -8422,7 +8422,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1308.387
+      ],
+      "time": [
+@@ -8464,7 +8464,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1290.2
+      ],
+      "time": [
+@@ -8506,7 +8506,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1272.014
+      ],
+      "time": [
+@@ -8548,7 +8548,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1244.828
+      ],
+      "time": [
+@@ -8590,7 +8590,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1226.642
+      ],
+      "time": [
+@@ -8632,7 +8632,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1208.456
+      ],
+      "time": [
+@@ -8674,7 +8674,7 @@
+      "space": "world",
+      "z": 8,
+      "at": [
+-      1931.0,
++      1831.0,
+       -1190.27
+      ],
+      "time": [
