@@ -483,3 +483,15 @@ Gate 4ad's Unit 4 half: the chalk example "the cat sat on the mat" (138–154 s)
 | `candidate.sh` now also rebuilds `build_u4.py` and checks Unit 4's JSON byte for byte (it reproduced the chain's Unit 4 before this patch). | R2 |
 
 Picture only: Unit 4's audio (the chalk sound follows each line's write times, unchanged) is identical. **Verified:** a clean worktree runs the 39-step chain and the builders (now u1–u4) reproduce the JSON byte for byte; validate 0/0; audit with contrast 129.4–154.4 s @ 0.1 s PASS (it failed T6 once at 150.6 s before the row moved). Stills at 145, 150.6 and 154 s read full size, at 25% and at 390 px (`22-cand39_145_154_example_t1_25pct_390px.jpg`, `22-cand39_150.6_example_clears_eraser.jpg`).
+
+## r4-4ah-eraser-flight.patch (gate 4ah, hourly run 2026-12-06 19:33Z; apply after r4-4ad-u4-example)
+
+Gate 4ah's "148–150 s orange bar under 'agents doing jobs' during the erase" is the board's eraser in motion-blurred flight. Its flights from the rail to the first pass and back crossed the board diagonally over the lines that stay: measured per frame on the 39-step chain, "the cat sat on the mat" at 150.7 s drew 3.35:1 under the eraser (T6; the 0.1 s audit grid missed it), and with the example row 3 u lower (a trial) "agents" drew 4.02:1 at 149.5 s (`22-cand39_150.2-150.87_eraser_over_example_4ah_before.jpg`, `22-trial-row175_149.5_eraser_over_agents_4ah.jpg`).
+
+| Change | Rule |
+|---|---|
+| The flights go round the writing, as a hand keeps clear of what it isn't wiping. Out: rail → up past the board's right edge over the frame (x 772) → along above the slate's top (y 43) → down onto the first pass. Back: from the end of the second pass, right along the band between the new title and the example row (y 135) → down past the right edge → the rail. Every run is split so no key crosses more than 1/3 of the frame (asserted). | I3, T6, skill §4 (arcs, 1/3 rule) |
+| Lift 0.35 s earlier and put back 0.15 s later (`t_lift` te0 − 0.8, `t_back` te1 + 0.75) for the longer path; the rail patch follows them. The passes, the wipe timing and every sound are unchanged (the eraser's sound sits on the passes). | — |
+| The u4-example comment at the row: why 172 and not lower. | — |
+
+Picture only (Unit 4's audio identical). **Verified:** a clean worktree runs the 40-step chain, builders u1–u4 reproduce the JSON byte for byte; validate 0/0; audit with contrast 148.9–151.3 s at every frame (0.033 s) PASS (it failed T6 at 150.7 s before) and 129.4–154.4 s @ 0.1 s PASS; 17 stills through both flights read (`22-cand40_148.98-151.11_eraser_flight_4ah.jpg`).
