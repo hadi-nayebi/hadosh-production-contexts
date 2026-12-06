@@ -59,7 +59,8 @@ for (const ref of video.units) {
   // qa: designed exceptions for tools/qa.py, in unit time (number | cue | [cue, offset]), inside the unit
   const ut = v => typeof v === 'number' ? v : typeof v === 'string' ? (v in u.cues ? ut(u.cues[v]) : NaN) : Array.isArray(v) && v.length === 2 ? ut(v[0]) + v[1] : NaN;
   for (const [k, ws] of Object.entries(u.qa || {})) { if (k.startsWith('_')) continue;
-    if (!['allowStill', 'allowPops'].includes(k)) { err(`${W} qa`, `unknown field "${k}"`); continue; }
+    if (!['allowStill', 'allowPops', 'allowBare'].includes(k)) { err(`${W} qa`, `unknown field "${k}"`); continue; }
+    if (k === 'allowBare') for (const w of ws) if (typeof w?.[2] !== 'string' || !w[2].trim()) err(`${W} qa.allowBare`, `window ${JSON.stringify(w)} needs its reason as a third element (STANDARDS I15)`);
     for (const w of ws) { const [a, b] = (w || []).map(ut); if (!(a >= 0 && b > a && b <= u.duration + 1e-6)) err(`${W} qa.${k}`, `bad window ${JSON.stringify(w)} -> [${a}, ${b}] (unit 0-${u.duration})`); } }
   for (const k of ['x', 'y', 'zoom', 'rot', 'focus']) checkTrack(u.camera[k], `${W} camera.${k}`);
   for (const P of u.camera.paths || []) { if (!Array.isArray(P.time) || P.time.length !== 2) err(`${W} camera.paths`, 'time must be [t0, t1]'); if (P.ease && !(P.ease in (video.easings || {})) && !schema.easings.includes(P.ease)) err(`${W} camera.paths`, `unknown easing "${P.ease}"`);

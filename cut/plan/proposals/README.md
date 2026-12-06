@@ -533,3 +533,13 @@ Gate row 4ap (found by `tools/cover.mjs`, I15): Unit 3's room faded up from blac
 | Under the room, in frame space, lies u2-power's last view: the library window's glass as the push ends. The builder reads it from `power.json` (the camera's last key on the `library` plate as placed), so it follows r4-4ai-whip-cover's plate move, and asserts the crop lies on the plate. The room fades up over it as before: the cut dissolves through the window the camera just went through. | I15; skill §5 (a push-through) |
 
 **Verified** on the 42-step chain: builders byte-identical (candidate.sh); validate 0/0; `cover.mjs --from 93.0 --to 94.5` PASS, worst bare 0.000% (was 100% for 0.4 s); stills 93.567–94.233 s read at full size (`24-4ap-through-glass_after_93.57-94.23.jpg`): the glass and its glazing bars, then the reading room appearing through them, then the room alone. For the eye: the push's last frame (93.567 s) is a little wider than the glass view the room dissolves over, a small scale step at the join.
+
+## r4-4ao-space-allow.patch (hourly run, 2026-12-06 21:33Z; after r4-4ap-through-glass, step 44)
+
+Gate row 4ao (found by `tools/cover.mjs`, I15): 79.57–80.03 s, up to 26% of the frame bare as the camera pulls out to the whole Earth. The bare part is the space round the globe: the background's black, first alone and then under the starfield as it fades in (PLAN 2.8). Nothing is missing there, so the unit declares it, as `qa.allowStill` declares 2.9's designed stillness. `earth.json` changes only in `qa` (no picture change). `validate.mjs` now accepts `qa.allowBare` and requires its reason; `cover.mjs` reads cue times there (both on the branch).
+
+| Change | Rule |
+|---|---|
+| `qa.allowBare` from the first frame the globe's limb enters the frame (the builder finds it on the camera path, `frame_at`, on a 1/600 s grid, one frame early for the shutter) to the end of the starfield's fade-in, with the reason | I15 (designed dark declared) |
+
+**Verified:** builders byte-identical; validate 0/0; `cover.mjs --from 77.49 --to 84.61` PASS (96 samples skipped as declared, 79.52–80.04 s; nothing bare outside it).

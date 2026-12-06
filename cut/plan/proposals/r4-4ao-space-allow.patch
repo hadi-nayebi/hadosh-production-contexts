@@ -1,0 +1,44 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 008f22a..28e68f5 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -690,6 +690,11 @@ assert tc1 <= tr0, 'the region is fully opaque under the city until the city is
+ tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
+ STARS = lambda id_, unit_dur, op: {'id': id_, 'type': 'image', 'asset': 'U2-starfield', 'space': 'frame', 'at': [0, 0], 'size': [W, H], 'z': 0, 'time': [0, unit_dur],
+     'tracks': {'opacity': op}, '_why': 'r4 #52: space behind the Earth (tools/starfield.py); frame space, so it holds still while the Earth shrinks, as distant stars would'}
++# gate 4ao: the first frame (on a 1/600 s grid) where a frame corner lies outside the globe's disc: from here space shows
++_gr = GD / 2
++t_limb = next(t for t in (t_o0 + i / 600 for i in range(int((t_scale - t_o0) * 600) + 1))
++              if any(math.hypot(cx - GC[0], cy - GC[1]) > _gr for cx in frame_at(t)[:2] for cy in frame_at(t)[2:]))
++t_limb = R3(t_limb - 1 / 30)   # a frame early: the shutter's sub-frames reach half a frame ahead
+ earth = [STARS('stars', ou.duration, [[0, 0], [o(tz_s[0]), 0], [o(tz_s[1]), 1, 'smooth']]),
+          plate('earth', 'U2-earth-night', EARTH, 1, unit_dur=ou.duration),
+          plate('region', 'U2-region-night', RG, 2, unit_dur=ou.duration, tracks={'opacity': REG_OP}, edgeFade={'left': REG_FADE, 'right': REG_FADE, 'top': REG_FADE, 'bottom': REG_FADE}),
+@@ -734,6 +739,9 @@ write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about i
+       # P6: "That part is very nice. Don't change it."), but this unit never declared it, so qa.py failed 82.70-84.60 s. Declared
+       # from the last arc's end (t_arc1, the picture's last change) to the unit's end, relative to L16 so it follows retiming.
+       qa={'allowStill': [[['L16', R3(t_arc1 - L16s)], 'end']],
++          # gate 4ao (tools/cover.mjs, I15): while the starfield fades in behind the Earth, the space round the globe is the
++          # background's black under stars at part opacity: space, designed dark, nothing missing. Declared for the fade only.
++          'allowBare': [[o(t_limb), o(tz_s[1]), 'space round the Earth from the moment its limb enters the frame until the starfield is in (PLAN 2.8; gate 4ao)']],
+           '_note': "PLAN 2.9 designed stillness (gate 4ab): the last arc is drawn by t_arc1, then everything holds in silence through 'Think about it' until the descent (2.10); P6 keeps it as r2 had it"}))
+ print(f'earth {ou.duration} s ({ou.start}-{ou.end}); zoom {CAM_O0[2]:.0f} -> {CAM_O1[2]:.2f}; city fade {tc0:.3f}-{tc1:.3f}, region fade {tr0:.3f}-{tr1:.3f}')
+ 
+diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
+index b2d737e..39e70ca 100644
+--- a/cut/units/02-work/earth.json
++++ b/cut/units/02-work/earth.json
+@@ -9,6 +9,13 @@
+     "end"
+    ]
+   ],
++  "allowBare": [
++   [
++    2.027,
++    2.553,
++    "space round the Earth from the moment its limb enters the frame until the starfield is in (PLAN 2.8; gate 4ao)"
++   ]
++  ],
+   "_note": "PLAN 2.9 designed stillness (gate 4ab): the last arc is drawn by t_arc1, then everything holds in silence through 'Think about it' until the descent (2.10); P6 keeps it as r2 had it"
+  },
+  "id": "u2-earth",

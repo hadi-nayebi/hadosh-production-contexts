@@ -5,7 +5,7 @@
 // pixels no node covers (alpha under standards.cover.alpha). Those pixels show the film's background, black: a plate that
 // doesn't reach the frame edge, or a gap between plates, seen inside a whip as a black bar. A sub-frame fails when its bare
 // share exceeds standards.cover.maxBare. Spans a unit declares on purpose (unit qa.allowBare: [[t0, t1, why], ...] in unit
-// seconds, e.g. a beat that is about darkness) are skipped and listed. Prints each failing run with its worst sub-frame,
+// time, number | cue | [cue, offset] as in qa.allowStill; e.g. a beat that is about darkness) are skipped and listed. Prints each failing run with its worst sub-frame,
 // its bare share and the bare band from each edge in reference units (x 1920/W for output pixels).
 //
 //   node tools/cover.mjs [--video film.json] [--from s] [--to s] [--frames] [--width px] [--json report.json]
@@ -30,7 +30,8 @@ const S = video.standards?.cover; if (!S) { console.error('video.json standards 
 // declared bare spans, in film seconds
 const allow = []; let t0u = 0;
 for (const e of video.units) { const u = JSON.parse(await readFile(path.resolve(path.dirname(vfile), e.src), 'utf8'));
-  for (const [a, b, why] of u.qa?.allowBare || []) allow.push([t0u + a, t0u + b, e.id, why]); t0u += u.duration; }
+  const ut = v => typeof v === 'number' ? v : typeof v === 'string' ? (v in (u.cues || {}) ? ut(u.cues[v]) : NaN) : Array.isArray(v) && v.length === 2 ? ut(v[0]) + v[1] : NaN; // as validate.mjs: number | cue | [cue, offset]
+  for (const [a, b, why] of u.qa?.allowBare || []) allow.push([t0u + ut(a), t0u + ut(b), e.id, why]); t0u += u.duration; }
 const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--force-color-profile=srgb', '--js-flags=--max-old-space-size=8192']});
 const page = await browser.newPage({viewport: {width: 640, height: 360}});
 page.on('pageerror', e => console.error('page error:', e.message));
