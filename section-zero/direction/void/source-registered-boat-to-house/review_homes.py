@@ -16,7 +16,7 @@ def check_callouts():
     def record(name,box,pixels):
         assert pixels==0,(frame_index,name,box,pixels)
         counts[name]=counts.get(name,0)+1
-    def checked(*args):return original(*args,log=record)
+    def checked(*args,**kw):return original(*args,log=record,**kw)
     with patch.object(homes,'callout',checked):
         for frame_index in range(round((68.8+16)*30),render.N):
             render.frame(frame_index)
@@ -47,9 +47,10 @@ def check_plates():
 def proof():
     cap=cv.VideoCapture('Direction-from-boat-to-house.mp4')
     assert int(cap.get(cv.CAP_PROP_FRAME_COUNT))==render.N+210
-    pages=[(12.63,'First workshop photograph'),(23,'Speed photograph'),(94,'Purpose categories'),
-           (108,'The houseboat difference'),(124,'Two clusters viewed from the side'),(142,'Floor area and age'),
-           (156,'Material categories'),(175,'Returning to boats'),(193,'Concept directions')]
+    pages=[(12.63,'First workshop photograph'),(23,'Speed photograph'),(48,'Leaving the local boat space'),
+           (102,'Similar purposes'),(111,'The local difference'),(120.5,'The moving parallel copy'),
+           (128,'The house direction'),(140,'Resolving the house cluster'),(147,'Floor area and age'),
+           (164,'Material categories'),(184,'Returning to boats'),(189,'Overlapping transfers'),(199,'Five concept averages')]
     pdf=Canvas('Direction-frame-review.pdf',pagesize=(960,580))
     for t,title in pages:
         cap.set(cv.CAP_PROP_POS_FRAMES,round(t*30));ok,im=cap.read();assert ok,(t,title)

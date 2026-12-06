@@ -10,7 +10,7 @@ beats=[
         'The dot grows steadily into the first photograph. The photographed names take their identity colors. They dissolve with the tile, revealing the colored arrows and a diffuse halo at their origin.',
     ),
     (
-        'Then we added a third number for speed. From the side, we could see the arrows rise above the plane or dip below it.',
+        'Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.',
         [12.4, 16.0],
         'The colored arrows turn around the fixed junction with their names hidden. Hold the registered speed photograph, then dissolve its background.',
     ),
@@ -25,7 +25,7 @@ beats=[
         'The front view shows local differences. Keep the local halo visible as its radius shrinks continuously from 124 to 24.8 pixels at the retreating origin. Hold the small halo before turning.',
     ),
     (
-        'From the side, we see how far they travel together. Their tips spread apart by only a little.',
+        'As we pierce the plane of the local boat map, a higher dimension comes into view. The arrows travel almost together.',
         [38.4, 41.8],
         'Turn around the distant origin. Hold the entire shaft in frame. The independent wireframe hulls move right to left in a single procession.',
     ),
@@ -49,12 +49,13 @@ beats=[
         [70, 76],
         'Hold the photographed houseboat and cutter and show the measurement references.',
     ),
+    ('Describing either boat takes far more than three properties. Three is just how many we can draw at once.', [78,83], "Keep the three measured axes visible while the voice establishes the limit of this view."),
     (
-        'Inside the computer, we can choose different directions for our map. Let’s arrange these same boats by what they were built to do.',
+        'Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.',
         [80, 84],
-        'Fade the old measurement labels, regroup by purpose with the camera locked, then hold all thirteen boat names beside their four purpose categories. Dissolve the names and categories before the local turn.',
+        'Fade the old measurement labels, regroup by purpose with the camera locked, then hold the fourteen boat names beside their four purpose categories. Dissolve the names and categories before the local turn.',
     ),
-    ("Some boats carry goods. Others are built for sport, for patrol, or, like the houseboat, for living aboard.", [85,90], "Hold the purpose arrangement and cue each category as it is spoken."),
+    ("Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.", [85,90], "Hold the purpose arrangement and cue each category as it is spoken."),
     (
         'Here’s the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?',
         [89, 93],
@@ -66,16 +67,16 @@ beats=[
         'Keep the original step visible. Translate and lengthen a parallel copy as it moves back to the shared origin.',
     ),
     (
-        'It lines up with the house direction. In our map, boatness borrows a little of that direction to give us houseboat.',
+        'That direction represents the concept of a house. In our map, boatness borrows a little of it to give us houseboat.',
         [106, 110],
-        'Reveal the house vectors around that direction and name their mean. Hold both clusters in the wide view.',
+        'Land on the house direction. Begin the approach before resolving its neighboring shafts.',
     ),
     (
-        'Look along that direction. At its tip is another cluster of arrows, one for each kind of home in our map.',
+        'As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.',
         [115, 120.7],
         'Carry the distant-origin halo to the house focus as the camera turns down its mean. It expands into the new local-origin halo at arrival.',
     ),
-    ("Here in the house cluster, we can give each home two numbers again: its floor area and its age.", [123, 126], "Show example homes by floor area and age."),
+    ("Just as we did with boats, we can spread these homes out by size and age. Here, floor area measures size.", [123, 126], "Show example homes by floor area and age."),
     ("For the third value, let’s use the main building material. Watch the wooden homes rise to the same level.", [130, 135], "Tilt the plane. Raise the four wood examples to the wood level."),
     ("Brick and stone each get a level of their own. The height tells us which material, not how much.", [139, 143], "Reveal the brick and stone levels and their example homes."),
     ("We could record location or the number of rooms, too. We’re choosing three properties at a time so we can see them.", [148, 152], "Hold the three selected properties; suggest rooms and location."),
@@ -91,7 +92,8 @@ if __name__=='__main__':
   for msg,y in [(words,670),(note,98)]:
    c.setFont('Helvetica',15)
    for line in simpleSplit(msg,'Helvetica',15,570):c.drawString(32,y,line);y-=20
-  for j,t in enumerate(times):
-   im=Image.fromarray(frame(round(30*(t+(8 if index>=11 else 0))))[:,:,::-1]);c.drawImage(ImageReader(im),32,390-j*246,width=421,height=237)
+  start=sum(durations[:index])
+  for j,t in enumerate([start+durations[index]*.24,start+durations[index]*.75]):
+   im=Image.fromarray(frame(round(30*t))[:,:,::-1]);c.drawImage(ImageReader(im),32,390-j*246,width=421,height=237)
   c.showPage()
  c.save()

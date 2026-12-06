@@ -23,9 +23,9 @@ def glyph(word,size):
  (w,h),base=cv.getTextSize(word,cv.FONT_HERSHEY_DUPLEX,scale,1)
  return scale,w,h,base
 
-def callout(im,word,anchor,places,color,opacity,line,log=None):
+def callout(im,word,anchor,places,color,opacity,line,log=None,size=25):
  if opacity<=0:return
- scale,w,h,base=glyph(word,25)
+ scale,w,h,base=glyph(word,round(size,1))
  # Test the actual composited frame, including all shafts, before placing ink.
  def box(loc):
   x,y=np.rint(loc).astype(int)
@@ -69,15 +69,16 @@ def local_house(im,q,api,labels):
  for k,m in enumerate(MATERIALS):
   z=levels[m]
   opacity=planes*(ease(q,10.8,13.9) if k==0 else ease(q,16.5,19.4))
-  if opacity:
-   corners=np.array([[-220,-110],[220,-110],[220,110],[-220,110]])
-   quad=np.rint(C+project(corners,z)).astype(np.int32)
-   sheet=im.copy();cv.fillConvexPoly(sheet,quad,INK[m]);cv.addWeighted(sheet,.043*opacity,im,1-.043*opacity,0,dst=im)
-   cv.polylines(im,[quad],True,tuple(int(c*.34*opacity) for c in INK[m]),1,cv.LINE_AA)
-   labels.append((m,quad[1],[(1015,210+k*126),(1090,205+k*127)],INK[m],opacity))
+  corners=np.array([[-220,-110],[220,-110],[220,110],[-220,110]])
+  quad=np.rint(C+project(corners,z)).astype(np.int32)
+  sheet=im.copy();cv.fillConvexPoly(sheet,quad,INK[m]);cv.addWeighted(sheet,.043*opacity,im,1-.043*opacity,0,dst=im)
+  cv.polylines(im,[quad],True,tuple(int(c*.34*opacity) for c in INK[m]),1,cv.LINE_AA)
+  onset=[11.9,16.26,16.88][k]
+  label_op=ease(q,onset,onset+.28)*(1-ease(q,32.6,34.1))
+  labels.append((m,quad[1],[(1015,210+k*126),(1090,205+k*127)],INK[m],label_op))
  axis=ease(q,.35,1.1)*(1-ease(q,7.0,7.7))
  if axis:
-  for word,delta,place,delay in [('floor area (sq m)',[240,0],(1010,400),2.9),('age (years)',[0,-155],(525,125),4.2)]:
+  for word,delta,place,delay in [('floor area (sq m)',[240,0],(1010,400),3.05),('age (years)',[0,-155],(525,125),3.65)]:
    op=axis*ease(q,delay,delay+.35)
    if op:
     line(im,C,C+delta,np.array([102,120,116])*op,1)
