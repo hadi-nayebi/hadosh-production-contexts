@@ -419,7 +419,7 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
 - **Effects:** all recorded or generated (A7), placed in speech gaps where possible (A5), and otherwise ≥ 20 dB under the voice (A3):
   - radio click and valve warm-up (inside the tuner render; the delivered tuning-sweep files are not used, S3)
   - wind whoosh at 45.1
-  - push-through whooshes at 52.1 and 91.9 (delivered as `sfx-push-whoosh-1/2`, accepted; **not mounted** in the r3 Unit 2 units: gate run 2 found Unit 2's fx stem silent apart from 4t's hit; to place on the r3 pushes, in gaps, A5/S7)
+  - push-through whooshes at 52.1 and 91.9: **none for now.** The delivered `sfx-push-whoosh-1/2` measure as tonal glides (spectral flatness 0.000 at the peak, 420 → 516 Hz), the S3 horn failure, so they are rejected (`plan/rejected.json`, A7); r3's Unit 2 pushes and whips play under the score alone. Recorded air whooshes asked of Codex (s-claude-045), optional; mounted in gaps at A5/S7 if delivered
   - the "Think about it" hit at 82.50 (2.9, P6; r4-4t)
   - paper unfold, stamp thud, page turn
   - chalk on slate, eraser swipe

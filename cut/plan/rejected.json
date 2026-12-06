@@ -35,6 +35,16 @@
    "name": "sfx-radio-static.wav",
    "sha256": "71a508b79d6a66c7346c4e7e0c598dc76f2141950b584c7e87be56ed21d89621",
    "why": "tonal glides heard as a horn; replaced by the tuner (Hadi r3 sound review S3)"
+  },
+  {
+   "name": "sfx-push-whoosh-1.wav",
+   "sha256": "93548abebbf2855f3d02b53c1f791bc0f9daf9009cca22bd71a03b80f12baf06",
+   "why": "tonal glide, not air: spectral flatness 0.000 over the 200 ms at its peak, pitch 420 -> 516 Hz (A7; the same failure as the tuning sweeps, Hadi S3). Measured 2026-12-06 07:32Z hourly run, before mounting it on the r3 Unit 2 pushes"
+  },
+  {
+   "name": "sfx-push-whoosh-2.wav",
+   "sha256": "06df6cd92407671ad0f03b04655fccdcccd824678cac23c5f591410df225723a",
+   "why": "tonal glide, not air: spectral flatness 0.000 over the 200 ms at its peak, pitch 420 -> 516 Hz (A7; the same failure as the tuning sweeps, Hadi S3). Measured 2026-12-06 07:32Z hourly run, before mounting it on the r3 Unit 2 pushes"
   }
  ]
 }
