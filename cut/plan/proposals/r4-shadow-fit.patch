@@ -1,0 +1,832 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 96c9152..7677f5a 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -150,12 +150,13 @@ radio_set = {'id': 'room-set', 'type': 'group', 'space': 'world', 'time': [0, ra
+    {'id': 'room', 'type': 'image', 'asset': 'U1-room', 'at': [0, 0], 'size': [1000, 562.5]},
+    {'id': 'radio-set', 'type': 'group', 'origin': FEET_LOCAL, 'tracks': {'x': [[0, R3(RADIO_DX)]], 'y': [[0, R3(RADIO_DY)]], 'scale': [[0, R3(RADIO_S)]]},
+     '_why': 'r4 #1-#4: the rectified radio, half the window wide, feet on the sill top face; the needle keeps its offsets in the layers\' own units', 'children': [
+-    {'id': 'radio-occlusion', 'type': 'shape', 'shape': 'ellipse', 'center': [FEET_LOCAL[0], R3(FEET_LOCAL[1] - 2)], 'radius': [140, 7],
+-     'fill': {'radial': {'stops': [[0, '#00000099'], [1, '#00000000']]}}, '_why': 'r4 #4: soft occlusion under the cabinet base (I8)'},
++    {'id': 'radio-occlusion', 'type': 'shape', 'shape': 'ellipse', 'center': [FEET_LOCAL[0], R3(FEET_LOCAL[1] - 6)], 'radius': [150, 12],
++     'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#000000A8'], [0.5, '#00000078'], [0.85, '#00000028'], [1, '#00000000']]}},
++     '_why': 'r4 #4: soft occlusion under the cabinet base (I8); fitted to the ellipse with a plateau, since a circle cut at 7 u read as a flat band across the sill (r4-shadow-fit)'},
+     {'id': 'radio-foot-l', 'type': 'shape', 'shape': 'ellipse', 'center': [R3(RADIO_AT[0] + 0.128 * RADIO_SIZE[0]), R3(FEET_LOCAL[1] + 1)], 'radius': [24, 4],
+-     'fill': {'radial': {'stops': [[0, '#000000E6'], [1, '#00000000']]}}, '_why': 'r4 #4: contact shadow under each foot'},
++     'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#000000E6'], [1, '#00000000']]}}, '_why': 'r4 #4: contact shadow under each foot'},
+     {'id': 'radio-foot-r', 'type': 'shape', 'shape': 'ellipse', 'center': [R3(RADIO_AT[0] + 0.78 * RADIO_SIZE[0]), R3(FEET_LOCAL[1] + 1)], 'radius': [24, 4],
+-     'fill': {'radial': {'stops': [[0, '#000000E6'], [1, '#00000000']]}}},
++     'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#000000E6'], [1, '#00000000']]}}},
+     {'id': 'radio', 'type': 'image', 'asset': 'U1-radio-front', 'at': RADIO_AT, 'size': RADIO_SIZE, 'grade': {'exposure': -0.45, 'saturation': 0.9},
+      'symbol': {'during': [radio_u.t(A1s), radio_u.t(A4e)], '_rule': 'I9 while the agents speak from it (audit.mjs measures the subject as drawn)'},
+      '_why': 'r4 #5: the studio-lit photo graded down to the dusk room it stands in'},
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index adef43e..3bce1b2 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -270,7 +270,7 @@ voice_text = [tline('v1', 'v1', 'Pick up milk', TV, 'T1', [398, WAVE_Y - 48], t_
+ # the report becomes a summary: the lamp-lit report glows on "long", and a paper card lifts from it on "summary"
+ REPORT = (DO[0] + 0.585 * DO[2], DO[1] + 0.62 * DO[3])
+ glow = {'id': 'report-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 3, 'time': [w(T_WHIP2), wn.duration], 'blend': 'add',
+-  'center': [R3(REPORT[0]), R3(REPORT[1])], 'radius': [44, 18], 'fill': {'radial': {'stops': [[0, '#FFD9A066'], [1, '#FFD9A000']]}},
++  'center': [R3(REPORT[0]), R3(REPORT[1])], 'radius': [44, 18], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFD9A066'], [1, '#FFD9A000']]}},
+   'tracks': {'opacity': [[w(t_long), 0], [w(t_long + 0.3), 1], [w(t_summ), 1], [w(t_summ + 0.4), 0.4]]}}
+ TD = 40 / CAM_D[2]; CARD = [R3(REPORT[0] - 95), R3(REPORT[1] - 150), 150, 92]
+ # one must-read word, the word the narration says (s-codex-047: the card is settled about 0.36 s before the whip, too short to read a
+@@ -509,8 +509,14 @@ for i, ((a, LS, how), x) in enumerate(zip(LOADS, BAYS_X)):
+         at = [R3(x - LS / 2), R3(COUNTER_Y + 2 - ABOT[a] * LS)]   # alpha bottom on the counter top (2 u into it: contact)
+     kids = []
+     if how == 'stand':
+-        kids.append({'id': f'load-{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(COUNTER_Y + 2)], 'radius': [R3(LS * 0.44), 5], 'blend': 'multiply',
+-                     'fill': {'radial': {'stops': [[0, '#000000AA'], [1, '#00000000']]}}, '_why': 'contact shadow on the counter (I8)'})
++        # Gate note (74 s, the heater's band): the radial was a circle of radius max(rx, ry) cut off at the 5 u half-height, a flat
++        # grey slab with hard top and bottom edges. radial.fit 'ellipse' with a plateau profile: the counter top is about 5 u deep
++        # on screen, so the shadow stays that shallow and is made dark in its core instead (occlusion under the feet), with a
++        # wider, lighter ambient-occlusion pool behind it so the load sits in the bay's light (I6, I8 contact shadows)
++        kids.append({'id': f'load-{i}-ao', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(COUNTER_Y + 1)], 'radius': [R3(LS * 0.56), 6], 'blend': 'multiply',
++                     'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#00000070'], [0.6, '#00000038'], [1, '#00000000']]}}, '_why': 'ambient occlusion on the counter (I8)'})
++        kids.append({'id': f'load-{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(COUNTER_Y + 1.5)], 'radius': [R3(LS * 0.42), 4], 'blend': 'multiply',
++                     'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#000000E0'], [0.5, '#000000B0'], [0.85, '#00000040'], [1, '#00000000']]}}, '_why': 'contact shadow on the counter (I8)'})
+     else:
+         kids.append({'id': f'load-{i}-flex', 'type': 'path', 'points': [[x, R3(BAY_CEIL - 4)], [x, R3(BAY_CEIL + 6)]], 'draw': [[0, 1]], 'strokeRole': 'secondary',
+                      'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}})
+@@ -518,7 +524,7 @@ for i, ((a, LS, how), x) in enumerate(zip(LOADS, BAYS_X)):
+               'symbol': {'during': [e(t_el - 0.1), e(t_tok)], '_rule': 'I9 while "electron stream -> energy" is spoken (audit.mjs measures the subject as drawn)'}},   # r4 #56: idle = darker, not black
+              {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': at, 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
+              {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(at[1] + LS * 0.5)], 'radius': [LS * 0.7, LS * 0.6], 'blend': 'add',
+-              'fill': {'radial': {'stops': [[0, '#FFD9A044' if i != 0 else '#FFE2A077'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]
++              'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFD9A044' if i != 0 else '#FFE2A077'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]
+     energy.append({'id': f'load-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'depth': {'d': 1}, 'time': [0, eu.duration], 'children': kids})
+     # the service drop: from the line down to the fascia over the bay (the feed goes in behind it), and its spark
+     yw = WIRE_AT(x)
+@@ -543,7 +549,7 @@ pulse_x = [[e(t_pulse0), -80]] + [[e(px(x)), x, 'linear'] for x in WX[1:]]
+ pulse_y = [[e(t_pulse0), WIRE_AT(-80)]] + [[e(px(x)), WIRE_AT(x), 'linear'] for x in WX[1:]]
+ for k, (r, al) in enumerate([(5, 'FF'), (3.5, 'AA'), (2.5, '66')]):   # r4 #45: on the 4 u wire a 7 u core read as a blob (first still); 5 u
+     energy.append({'id': f'pulse-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 6, 'depth': {'d': 0.9}, 'time': [e(t_pulse0), e(t_pulse1 + 0.1)], 'blend': 'add',
+-                   'center': [0, 0], 'radius': [r * 2.6, r], 'fill': {'radial': {'stops': [[0, f'#E8F4FF{al}'], [0.4, f'#7FC4FF{al}'], [1, '#7FC4FF00']]}},
++                   'center': [0, 0], 'radius': [r * 2.6, r], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, f'#E8F4FF{al}'], [0.4, f'#7FC4FF{al}'], [1, '#7FC4FF00']]}},
+                    'tracks': {'x': [[t, v - 14 * k] + z for t, v, *z in pulse_x], 'y': pulse_y}, 'strokeRole': 'primary'})
+ # the data cable along the lintel above the apartment row (U2-data-cable, three copies abutting: 400 u each, bundle ~36 u)
+ DCW = 400.0; DCH = R3(DCW * 800 / 5760); CABLE_Y = 92.0
+@@ -769,15 +775,22 @@ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+     # the front machines by distance (scale, haze) and doesn't overlap them on screen (x 197-383 u vs 387+ u)
+     power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, foot], 'tracks': tr,
+       '_rule': f'I9 subject {max(hu, wu):.0f} u; one scale ({hm} m at {KM} u/m x perspective {persp:.2f}); gate 4n (4)', 'children': [
+-        {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.55), R3(max(4, wu * 0.07))], 'blend': 'multiply',
+-         'fill': {'radial': {'stops': [[0, '#000000B0'], [0.6, '#00000060'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
++        # Gate note (89 s, the locomotive's dark slab): the same circle-cut-by-ellipse rim as Unit 3's (radial.fit). Fitted, a
++        # shadow max(4, 0.07 wu) tall faded to nothing, so it is two layers: a wide soft occlusion pool on the paving and a
++        # tight dark core under the base, each in the paving's foreshortening (ry/rx grows with perspective: a nearer ground
++        # plane is seen more steeply)
++        {'id': f'm{i}-ao', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 1)], 'radius': [R3(wu * 0.62), R3(max(6, wu * (0.06 + 0.08 * persp)))], 'blend': 'multiply',
++         'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#00000090'], [0.55, '#00000050'], [1, '#00000000']]}}, '_why': 'ambient occlusion on the paving (I8; gate 4n (4))',
++         'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
++        {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.5), R3(max(4, wu * (0.03 + 0.04 * persp)))], 'blend': 'multiply',
++         'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#000000E0'], [0.5, '#000000B0'], [0.85, '#00000040'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
+          'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
+         {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -1.3, 'saturation': 0.45},   # r4 #56: at -2.2 stops the idle machines read as black holes in the quay
+          'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
+         {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]},
+          'symbol': {'during': [q(ta), q(t_era)], '_rule': 'I9 from its lighting until "era" ("physical power" on screen)'}},
+         {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - hu * 0.45)], 'radius': [R3(wu * 0.6), R3(hu * 0.6)], 'blend': 'add',
+-         'fill': {'radial': {'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
++         'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
+     print(f'  {a}: subject {hu:.0f} x {wu:.0f} u, canvas {MS} u, perspective {persp:.2f}')
+ power.append(label('lab-p', 'lp', 'physical power', [500, 62], q(t_phys - 0.1), q(t_era), C6))   # gone before the pan: its zoom-and-pan path pulls out to 0.91 mid-move (32.9 u, T1); on screen about 2.5 s (T8)
+ # across the river: the towers; inside the lit lobby four people do four kinds of thinking work (150 u each, I9)
+diff --git a/cut/units/01-scale/radio.json b/cut/units/01-scale/radio.json
+index 9ca27f5..17e31f8 100644
+--- a/cut/units/01-scale/radio.json
++++ b/cut/units/01-scale/radio.json
+@@ -553,18 +553,27 @@
+          "shape": "ellipse",
+          "center": [
+           580.0,
+-          466.0
++          462.0
+          ],
+          "radius": [
+-          140,
+-          7
++          150,
++          12
+          ],
+          "fill": {
+           "radial": {
++           "fit": "ellipse",
+            "stops": [
+             [
+              0,
+-             "#00000099"
++             "#000000A8"
++            ],
++            [
++             0.5,
++             "#00000078"
++            ],
++            [
++             0.85,
++             "#00000028"
+             ],
+             [
+              1,
+@@ -573,7 +582,7 @@
+            ]
+           }
+          },
+-         "_why": "r4 #4: soft occlusion under the cabinet base (I8)"
++         "_why": "r4 #4: soft occlusion under the cabinet base (I8); fitted to the ellipse with a plateau, since a circle cut at 7 u read as a flat band across the sill (r4-shadow-fit)"
+         },
+         {
+          "id": "radio-foot-l",
+@@ -589,6 +598,7 @@
+          ],
+          "fill": {
+           "radial": {
++           "fit": "ellipse",
+            "stops": [
+             [
+              0,
+@@ -617,6 +627,7 @@
+          ],
+          "fill": {
+           "radial": {
++           "fit": "ellipse",
+            "stops": [
+             [
+              0,
+diff --git a/cut/units/02-work/energy.json b/cut/units/02-work/energy.json
+index 2c2c366..5b177dc 100644
+--- a/cut/units/02-work/energy.json
++++ b/cut/units/02-work/energy.json
+@@ -1194,6 +1194,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -1334,25 +1335,68 @@
+       7.84
+      ],
+      "children": [
++      {
++       "id": "load-1-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        381.3,
++        439.344
++       ],
++       "radius": [
++        92.055,
++        6
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000070"
++          ],
++          [
++           0.6,
++           "#00000038"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the counter (I8)"
++      },
+       {
+        "id": "load-1-shadow",
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+         381.3,
+-        440.344
++        439.844
+        ],
+        "radius": [
+-        72.329,
+-        5
++        69.041,
++        4
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+-           "#000000AA"
++           "#000000E0"
++          ],
++          [
++           0.5,
++           "#000000B0"
++          ],
++          [
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -1428,6 +1472,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -1568,25 +1613,68 @@
+       7.84
+      ],
+      "children": [
++      {
++       "id": "load-2-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        617.5,
++        439.344
++       ],
++       "radius": [
++        74.666,
++        6
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000070"
++          ],
++          [
++           0.6,
++           "#00000038"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the counter (I8)"
++      },
+       {
+        "id": "load-2-shadow",
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+         617.5,
+-        440.344
++        439.844
+        ],
+        "radius": [
+-        58.667,
+-        5
++        56.0,
++        4
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+-           "#000000AA"
++           "#000000E0"
++          ],
++          [
++           0.5,
++           "#000000B0"
++          ],
++          [
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -1662,6 +1750,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -1802,25 +1891,68 @@
+       7.84
+      ],
+      "children": [
++      {
++       "id": "load-3-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        855.5,
++        439.344
++       ],
++       "radius": [
++        113.898,
++        6
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000070"
++          ],
++          [
++           0.6,
++           "#00000038"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the counter (I8)"
++      },
+       {
+        "id": "load-3-shadow",
+        "type": "shape",
+        "shape": "ellipse",
+        "center": [
+         855.5,
+-        440.344
++        439.844
+        ],
+        "radius": [
+-        89.492,
+-        5
++        85.424,
++        4
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+-           "#000000AA"
++           "#000000E0"
++          ],
++          [
++           0.5,
++           "#000000B0"
++          ],
++          [
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -1896,6 +2028,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -2386,6 +2519,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
+@@ -2762,6 +2896,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
+@@ -3138,6 +3273,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index a28e161..53d5a62 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -769,6 +769,56 @@
+      },
+      "_rule": "I9 subject 223 u; one scale (3.0 m at 54.0 u/m x perspective 1.01); gate 4n (4)",
+      "children": [
++      {
++       "id": "m0-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        505,
++        481
++       ],
++       "radius": [
++        137.991,
++        31.357
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000090"
++          ],
++          [
++           0.55,
++           "#00000050"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the paving (I8; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          1.086,
++          0
++         ],
++         [
++          1.386,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m0-shadow",
+        "type": "shape",
+@@ -778,20 +828,25 @@
+         480
+        ],
+        "radius": [
+-        122.411,
+-        15.58
++        111.283,
++        15.679
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
++           "#000000E0"
++          ],
++          [
++           0.5,
+            "#000000B0"
+           ],
+           [
+-           0.6,
+-           "#00000060"
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -899,6 +954,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -1125,6 +1181,56 @@
+      },
+      "_rule": "I9 subject 150 u; one scale (2.1 m at 54.0 u/m x perspective 0.99); gate 4n (4)",
+      "children": [
++      {
++       "id": "m1-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        705,
++        477
++       ],
++       "radius": [
++        92.773,
++        20.816
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000090"
++          ],
++          [
++           0.55,
++           "#00000050"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the paving (I8; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          1.086,
++          0
++         ],
++         [
++          1.386,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m1-shadow",
+        "type": "shape",
+@@ -1134,20 +1240,25 @@
+         476
+        ],
+        "radius": [
+-        82.299,
+-        10.474
++        74.817,
++        10.408
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
++           "#000000E0"
++          ],
++          [
++           0.5,
+            "#000000B0"
+           ],
+           [
+-           0.6,
+-           "#00000060"
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -1255,6 +1366,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -1311,6 +1423,56 @@
+      },
+      "_rule": "I9 subject 176 u; one scale (4.4 m at 54.0 u/m x perspective 0.40); gate 4n (4)",
+      "children": [
++      {
++       "id": "m2-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        300,
++        371
++       ],
++       "radius": [
++        109.102,
++        16.189
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000090"
++          ],
++          [
++           0.55,
++           "#00000050"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the paving (I8; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          1.086,
++          0
++         ],
++         [
++          1.386,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m2-shadow",
+        "type": "shape",
+@@ -1320,20 +1482,25 @@
+         370
+        ],
+        "radius": [
+-        96.784,
+-        12.318
++        87.986,
++        8.095
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
++           "#000000E0"
++          ],
++          [
++           0.5,
+            "#000000B0"
+           ],
+           [
+-           0.6,
+-           "#00000060"
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -1441,6 +1608,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+@@ -1647,6 +1815,56 @@
+      },
+      "_rule": "I9 subject 155 u; one scale (2.2 m at 54.0 u/m x perspective 1.03); gate 4n (4)",
+      "children": [
++      {
++       "id": "m3-ao",
++       "type": "shape",
++       "shape": "ellipse",
++       "center": [
++        865,
++        485
++       ],
++       "radius": [
++        95.816,
++        22.048
++       ],
++       "blend": "multiply",
++       "fill": {
++        "radial": {
++         "fit": "ellipse",
++         "stops": [
++          [
++           0,
++           "#00000090"
++          ],
++          [
++           0.55,
++           "#00000050"
++          ],
++          [
++           1,
++           "#00000000"
++          ]
++         ]
++        }
++       },
++       "_why": "ambient occlusion on the paving (I8; gate 4n (4))",
++       "tracks": {
++        "opacity": [
++         [
++          0,
++          0
++         ],
++         [
++          1.086,
++          0
++         ],
++         [
++          1.386,
++          1
++         ]
++        ]
++       }
++      },
+       {
+        "id": "m3-shadow",
+        "type": "shape",
+@@ -1656,20 +1874,25 @@
+         484
+        ],
+        "radius": [
+-        84.998,
+-        10.818
++        77.271,
++        11.024
+        ],
+        "blend": "multiply",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
++           "#000000E0"
++          ],
++          [
++           0.5,
+            "#000000B0"
+           ],
+           [
+-           0.6,
+-           "#00000060"
++           0.85,
++           "#00000040"
+           ],
+           [
+            1,
+@@ -1777,6 +2000,7 @@
+        "blend": "add",
+        "fill": {
+         "radial": {
++         "fit": "ellipse",
+          "stops": [
+           [
+            0,
+diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
+index 7dc62ae..7e99550 100644
+--- a/cut/units/02-work/windows.json
++++ b/cut/units/02-work/windows.json
+@@ -642,6 +642,7 @@
+      ],
+      "fill": {
+       "radial": {
++       "fit": "ellipse",
+        "stops": [
+         [
+          0,
