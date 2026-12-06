@@ -1,29 +1,37 @@
-"""Tapered shafts and triangulated faces built from the projected sample tips."""
+"""Project an exponentially tapered envelope around the existing mean shaft."""
 import cv2 as cv
 import numpy as np
+
+STATIONS=np.linspace(0,1,27)
+# Radius is normalized at both ends; cross-sectional area follows its square.
+RADIUS=np.expm1(3.4*STATIONS)/np.expm1(3.4)
 
 def surface(im,origin,center,ends,color,strength=1.):
     ends=np.asarray(ends,float)
     if len(ends)<3 or strength<.02:return
-    vectors=ends-center
-    if np.max(np.linalg.norm(vectors,axis=1))<3:return
-    order=np.argsort(np.arctan2(vectors[:,1],vectors[:,0]))
-    rim=np.int32(np.rint(ends[order]))
+    offsets=ends-center
+    if np.max(np.linalg.norm(offsets,axis=1))<3:return
+    axis=center-origin
+    side=np.array([-axis[1],axis[0]])
+    support=offsets@side
+    extremes=offsets[[np.argmin(support),np.argmax(support)]]
+    spine=origin+STATIONS[:,None]*axis
+    left,right=(spine+RADIUS[:,None]*v for v in extremes)
     shade=np.asarray(color,float)
-    def ink(level):return tuple(int(v) for v in np.clip(shade*level*strength+[4,8,9],0,255))
-    # A softly stepped density gradient makes the narrow end recede into the void.
-    polygon=cv.convexHull(np.vstack([rim,np.int32([origin])]))
-    cv.fillConvexPoly(im,polygon,ink(.065),cv.LINE_AA)
-    for fraction in np.linspace(.12,.94,9):
-        level=.065+.17*fraction**1.3
-        ring=origin+(rim-origin)*fraction
-        hull=cv.convexHull(np.int32(np.rint(np.vstack([ring,rim]))))
-        cv.fillConvexPoly(im,hull,ink(level),cv.LINE_AA)
-    # Connect the actual neighboring sample tips. Their unequal radii form the ragged edge.
-    hub=np.int32(np.rint(center))
+    def ink(value):return tuple(map(int,shade*(value*strength)+[4,8,9]))
+    cv.fillPoly(im,[np.rint(np.vstack((left,right[::-1]))).astype('int32')],ink(.12),cv.LINE_AA)
+    # Cross-section shading shares the curved outer profile; no straight hull or bands.
+    ridge=spine+.22*(left-spine)
+    cv.fillPoly(im,[np.rint(np.vstack((ridge,right[::-1]))).astype('int32')],ink(.18),cv.LINE_AA)
+    cv.polylines(im,[np.rint(left[9:]).astype('int32')],False,ink(.30),1,cv.LINE_AA)
+    cv.polylines(im,[np.rint(right[13:]).astype('int32')],False,ink(.23),1,cv.LINE_AA)
+    order=np.argsort(np.arctan2(offsets[:,1],offsets[:,0]))
+    rim=np.rint(ends[order]).astype('int32')
+    hub=np.rint(center).astype('int32')
     for i,p in enumerate(rim):
         q=rim[(i+1)%len(rim)]
-        light=.27+.16*(1+np.sin(i*2.31))/2
-        cv.fillConvexPoly(im,np.array([hub,p,q]),ink(light),cv.LINE_AA)
-        cv.line(im,p,q,ink(.58),1,cv.LINE_AA)
-        cv.line(im,hub,p,ink(.40),1,cv.LINE_AA)
+        normal=q-p
+        lighting=.28+.12*normal[0]/max(1,np.linalg.norm(normal))
+        cv.fillConvexPoly(im,np.array([hub,p,q]),ink(lighting),cv.LINE_AA)
+        cv.line(im,p,q,ink(.55),1,cv.LINE_AA)
+        cv.line(im,hub,p,ink(.34),1,cv.LINE_AA)

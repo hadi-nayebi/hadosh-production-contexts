@@ -77,7 +77,7 @@ def language_scene(im,beat,fraction,layout,colors,api):
         line(im,common,english,np.array([200,184,160])*turn,2)
         label(im,'English',english+[0,-64],(226,222,212),ease(fraction,.72,.95))
         return im
-    widening=1 if beat>71 else ease(fraction,0,.8)
+    widening=1 if beat>71 else ease(fraction,.25,.92)
     common=blend(np.array([332.,404.]),C,widening)
     tips=[np.array(MAP[name][0],float) for name in LANGUAGES]
     tips[0]=blend(np.array([942.,326.]),tips[0],widening)
@@ -85,55 +85,71 @@ def language_scene(im,beat,fraction,layout,colors,api):
     zoom=1.
     focus=C.copy()
     if beat==72:
-        inward=ease(t,0,.185)
-        move=ease(t,.238,.528)
-        zoom=1+1.95*inward
-        focus=blend(C,blend(tips[0],tips[1],move),inward)
+        inward=ease(t,0,.31)
+        move=ease(t,.19,.64)
+        zoom=1+1.05*inward
+        focus=blend(C,blend(tips[0],tips[1],.60*move),inward)
     if beat==73:
-        inward=1-ease(t,.10,.82)
-        zoom=1+1.95*inward
-        focus=blend(C,tips[1],inward)
+        inward=1-ease(t,.12,.92)
+        zoom=1+1.05*inward
+        focus=blend(C,blend(tips[0],tips[1],.60),inward)
     if beat==74:
-        inward=ease(t,0,.23)
-        zoom=1+1.5*inward
+        inward=ease(t,0,.45)
+        zoom=1+.55*inward
         focus=blend(C,tips[0],inward)
     if beat==75:
-        inward=1-ease(t,0,.51)
-        zoom=1+1.5*inward
+        inward=1-ease(t,.06,.57)
+        zoom=1+.55*inward
         focus=blend(C,tips[0],inward)
-    def project(v):return C+(v-focus)*zoom
+    # Keep the language map and its translation key visible in a single composition.
+    panel=ease(t,.32,.63) if beat==75 else (1-ease(t,.72,.96) if beat==76 else 0)
+    zoom*=1-.25*panel
+    map_center=C+np.array([-188.,0.])*panel
+    def project(v):return map_center+(v-focus)*zoom
     root=project(common)
     if 40<root[0]<1240 and 40<root[1]<680:glow(im,root,12,1)
     for i,(name,tip) in enumerate(zip(LANGUAGES,tips)):
-        visible=1. if beat>71 or i==0 else ease(t,.055+.043*i,.19+.043*i)
+        visible=1. if beat>71 or i==0 else ease(t,.34+.028*i,.48+.028*i)
         if visible<=0:continue
+        arrived=1. if beat!=71 or i==0 else ease(t,.48+.028*i,.58+.028*i)
         anchor=blend(common,tip,visible)
         center=project(anchor)
         pigment=np.array([164,163,144])*(.63+.37*(i==0))
         def local_tip(n):
             varied=1 if i==0 or n=='boatness' else 1+.18*math.sin(2*i+list(local).index(n))
-            return center+.13*visible*zoom*varied*local[n]
-        surface(im,root,center,[local_tip(n) for n in local],(184,172,146),visible)
-        arrow(im,root,center,pigment,3.0)
+            return center+.13*arrived*zoom*varied*local[n]
+        active=(1 if name in ('English','Spanish') else .41) if beat==72 else 1.
+        if beat==73:active=1 if name in ('English','Spanish') else .41+.59*ease(t,.10,.74)
+        if beat==72:active=1+(active-1)*ease(t,0,.22)
+        surface(im,root,center,[local_tip(n) for n in local],(184,172,146),arrived*active)
+        arrow(im,root,center,pigment*active,2.6)
         for n,d in local.items():
             col=np.array(colors[layout[n][2]])
             end=local_tip(n)
             if i==0 and beat==71 and widening<1:
                 line(im,root,end,col*.18*(1-widening),1)
-            arrow(im,center,end,col*(.64 if n!='boatness' else 1.),max(1.6,zoom*1.32))
-        circle(im,center,2.2*min(zoom,2),[215,218,211])
+            weight=1. if n=='boatness' else .64
+            if beat==72 and i in (0,1) and n!='boatness':weight*=1-.40*ease(t,.06,.33)
+            arrow(im,center,end,col*weight*active,max(1.6,zoom*(2.0 if beat==72 and n=='boatness' else 1.32)))
+        if arrived>.02:circle(im,center,2.2*min(zoom,2),np.array([215,218,211])*arrived*active)
         pos=center+np.array(MAP[name][1])*min(zoom,2.6)
+        if i==0 and beat in (72,73):
+            lift=ease(t,0,.24) if beat==72 else 1-ease(t,.12,.72)
+            pos=pos+lift*np.array([-120.,39.])
         if i==0 and beat==71:pos=blend(center+[0,-64],pos,widening)
-        label(im,name,pos,(225,226,214),visible,.78)
+        identity=arrived*(1-panel if name not in ('English','German','French') else 1)
+        label(im,name,pos,np.array([225,226,214])*active,identity,.78-.11*panel)
         if i in (0,1) and beat in (72,73):
-            show=ease(zoom,1.8,2.65)*ease(np.linalg.norm(center-C),270,90)
+            if beat==72:
+                show=ease(t,.035,.12) if i==0 else ease(t,.40,.50)
+            else:show=1-ease(t,.12,.54)
             end=center+.13*zoom*local['boatness']
             if show>0:
-                circle(im,end,3.7,(244,232,186))
-                line(im,end,end+[20,-22],(191,199,201),1)
+                circle(im,end,3.7,np.array([244,232,186])*show)
+                line(im,end,end+[20,-22],np.array([191,199,201])*show,1)
                 label(im,['boat','barco'][i],end+[44,-29],(233,218,163),show,.84)
     if beat in (74,75):
-        opacity=ease(t,.14,.27) if beat==74 else 1-ease(t,0,.22)
+        opacity=ease(t,.04,.21) if beat==74 else 1-ease(t,.01,.18)
         if opacity:
             # A magnified local comparison with readable endpoints, anchored to English.
             pane=im.copy()
@@ -143,17 +159,35 @@ def language_scene(im,beat,fraction,layout,colors,api):
             for j,(left,right) in enumerate([('man','woman'),('king','queen')]):
                 y=449+86*j
                 start=np.array([227.,y]);end=start+[155,-39]
-                progress=ease(t,.27+.17*j,.47+.17*j) if beat==74 else 1
+                progress=ease(t,(.33,.63)[j],(.43,.76)[j]) if beat==74 else 1
                 if progress:
                     circle(pane,start,4,(187,212,226))
                     arrow(pane,start,blend(start,end,progress),(170,207,234),5)
                     label(pane,left,start+[-46,8],(214,222,221),progress,.74)
-                    label(pane,right,end+[53,4],(214,222,221),progress,.74)
+                    label(pane,right,end+[53,4],(214,222,221),ease(progress,.88,1),.74)
             cv.addWeighted(pane,opacity,im,1-opacity,0,dst=im)
-    if beat==75:
-        for name in ('English','German','French'):
-            strength=ease(t,.44,.70)*(1-ease(t,.86,.99))
-            if strength:
-                target=project(tips[LANGUAGES.index(name)])
-                cv.circle(im,tuple(np.rint(target).astype(int)),round(40+8*strength),(int(115*strength),int(148*strength),int(160*strength)),1,cv.LINE_AA)
+    if beat in (75,76) and panel>.01:
+        overlay=im.copy()
+        label(overlay,'Translation',[1034,176],(218,225,220),1,.95)
+        cv.line(overlay,(870,195),(1212,195),(83,100,101),1,cv.LINE_AA)
+        if beat==76:
+            from teaching_props import prop
+            prop(overlay,'houseboat',(1040,558),190,ease(t,0,.16)*.90)
+        for j,(name,word,cue) in enumerate([('English','boat',5.46),('German','Boot',6.05),('French','bateau',6.67)]):
+            shown=ease(t*8,cue-.20,cue+.09) if beat==75 else 1
+            if not shown:continue
+            y=265+98*j
+            anchor=project(tips[LANGUAGES.index(name)])
+            index=LANGUAGES.index(name)
+            boat_tip=anchor+.13*zoom*local['boatness']
+            pigment=np.array([153,202,227])*shown
+            arrow(overlay,anchor,boat_tip,pigment,4)
+            circle(overlay,boat_tip,3.0,pigment)
+            label(overlay,name,[943,y],(186,206,209),shown,.72)
+            reveal=ease(t,.035+.043*j,.12+.043*j) if beat==76 else 0
+            if reveal:
+                start=np.array([1028.,y+4]);end=start+local['boatness']*.135
+                arrow(overlay,start,blend(start,end,reveal),(162,217,238),3.2)
+                label(overlay,word,[1143,y],(227,239,241),reveal,.9)
+        cv.addWeighted(overlay,panel,im,1-panel,0,dst=im)
     return im

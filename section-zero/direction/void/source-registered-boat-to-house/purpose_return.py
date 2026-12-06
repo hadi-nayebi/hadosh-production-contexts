@@ -179,7 +179,7 @@ def scene(t,api,category_clock,map_phase=None):
     if visit:
         im[:]=blend(im,house_background,ease(visit,.10,.63)).astype('uint8')
     reveal=ease(u,40.1,47.3)
-    if u>=34.5:
+    if u>=34.75:
         center=project(house,house_z)
         if 0<=q<=35.25:
             homes.local_house(im,q,(C,arrow,line,ease,blend),pending)
@@ -191,7 +191,7 @@ def scene(t,api,category_clock,map_phase=None):
         house_visibility=1-ease(q,38.32,39.72)+ease(q,45.8,52)
         if house_visibility:
             arrow(im,tail,blend(tail,center,house_visibility),blend(np.array([116,210,249]),np.array([237,208,155]),concept_only),5.5)
-        show=ease(u,34.5,35.4)*(1-ease(u,42.7,43.8))
+        show=ease(u,34.82,35.65)*(1-ease(u,42.7,43.8))
         local_title=ease(u,50.62,51.25)*(1-ease(q,.1,1.0))
         pending.append(('house',center,[(263,110),(268,76)] if not local_title else [(345,145),(260,128)],(160,221,249),show+local_title))
         depart=ease(q,36.62,37.15)*(1-ease(q,38.65,39.25))
@@ -219,13 +219,13 @@ def scene(t,api,category_clock,map_phase=None):
             arrow(im,startpoint,startpoint+vector*growth,mean_color,5.4)
             feed(im,bmean,tail,mean-tail,(q-start)*.55,
                  ease(q,start+.35,start+1.35)*(1-ease(q,start+duration+1,start+duration+3.8)),line,group_colors[g])
-            opened=ease(q,start+duration-.4,start+duration+1.15)
+            opened=ease(q,start+duration,start+duration+1.35)
             if opened:
                 for sx,sy in homes.house_plane[::2]-homes.house_plane[::2].mean(0):
                     tip=project(origin+factor*offset[:2]+np.array([sx,sy])*.65,factor*offset[2]*wide+.28*sx)
                     spread=opened*(1-ease(q,start+duration+1.2,start+duration+4.1))
                     if spread>0:arrow(im,tail,blend(mean,tip,spread),np.array(group_colors[g])*.76,2.4)
-                arrow(im,tail,mean,mean_color,5)
+                # The traveling arrow itself is the mean upon arrival.
                 steady=ease(q,start+duration,start+duration+.75)
                 pending.append((g,mean,[place, (place[0]+75,place[1]-45)],mean_color,steady))
         final=ease(q,52.3,53.3)

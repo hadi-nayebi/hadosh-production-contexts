@@ -87,12 +87,12 @@ def expanded(im,phase,base,old_origin,api,boat_views):
             difference(im,tail,head,progress,line,arrow,color)
             feed(im,source,origin,displacement,3.45*(phase-on),
                  ease(phase,on+.08,on+.23)*(1-ease(phase,on+.90,on+1.16)),line,color)
-            spread=math.sin(math.pi*ease(phase,on+.31,on+.85))
+            spread=math.sin(math.pi*ease(phase,on+duration,on+duration+.45))
             for dx,dy in [(-8,-7),(-4,9),(7,-5),(5,3)]:
                 if spread>.01:arrow(im,tail,head+np.array([dx,dy])*spread,np.array(color)*.64,2)
         # Each visible cluster has a shared origin in the wide map, plus its
         # own local center at the mean tip. Retain the tip data until the collapse.
-        visible=ease(phase,.025,.18) if name in base else ease(progress,.81,1.)
+        visible=ease(phase,.025,.18) if name in base else ease(phase,on+duration,on+duration+.105)
         bloom=(home_bloom if name=='house' else visible)*(1-collapse)
         if bloom>.002:
             if name=='boatness':
@@ -123,7 +123,7 @@ def expanded(im,phase,base,old_origin,api,boat_views):
                     pigment=blend(np.array(color),np.array(homes.INK[mat]),visit)
                     arrow(im,tip,end,pigment*visit,2.8)
                 root=blend(origin,tip,.64+.17*inspect)
-                line(im,root,end,np.array(color)*(.30 if featured else .32)*bloom,1)
+                line(im,tip+.44*(end-tip),end,np.array(color)*.39*bloom,1)
                 if featured:
                     line(im,tip,end,np.array(color)*(.57+.29*inspect)*bloom,1)
                 elif inspect>.1:
@@ -131,7 +131,7 @@ def expanded(im,phase,base,old_origin,api,boat_views):
             if featured:
                 cvcolor=tuple(int(c*.85*bloom) for c in color)
                 cv.circle(im,tuple(np.rint(tip).astype(int)),max(1,round(3*bloom)),cvcolor,-1,cv.LINE_AA)
-        alpha=ease(phase,.02,.2) if name in base else ease(progress,.72,.99)
+        alpha=ease(phase,.02,.2) if name in base else ease(phase,on+duration+.045,on+duration+.17)
         alpha*=1-ease(phase,2.46,2.55)
         if name in ('boatness','house'):alpha*=1-key_alpha
         if alpha:
