@@ -1,0 +1,26 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 9d36e06..96c9152 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -393,7 +393,7 @@ labels = [
+  label('l-tokens', 'tokens', 'tokens processed every month', 'display', 36, 'T1', 'textWarm', [500, 318], word('L01', 'tokens'), L03s + 0.2),
+  label('l-google', 'google', "Google alone · by Google's own count", 'body', 30, 'T2', 'textWarm', [500, 362], word('L02', 'Google'), L03s + 0.2),
+  label('l-2024', 'y2024', '2024', 'display', 42, 'T1', 'textWarm', [172, 318], L03s + 0.4, L04s - 0.1),
+- label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [660, 385],   # gate 4c: centred at 740 it sat on the spire's tip; 660 keeps it under the disk (x 600-880), clear of the spire
++ label('l-2026', 'y2026', '2026', 'display', 42, 'T1', 'textWarm', [690, 385],   # gate 4c: centred at 740 it sat on the spire's tip; 660 kept it under the disk (x 600-880). Gate 4aa: r4 #27's track slides the far plate left, so at 23.2-25.2 s the spire (frame x 604-608 u) touched the "2" (glyphs from x 612 u); at 690 the glyphs start at x 642 u, 34 u clear, still under the disk
+   word('L03', 'hundred'), L04s - 0.1),   # gate 4c: at "three" the disk was still entering; "hundred" leaves 2.03 s on screen (T8 >= 2 s)
+  label('l-x300', 'x300', '>300×', 'display', 60, 'T3', 'amber', [440, 150], word('L03', 'times'), L04s - 0.1),
+  label('l-300t', 'trillion', '≈ 300 trillion tokens', 'display', 38, 'T1', 'textWarm', [340, 276], word('L04', 'three'), L06s),
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index 69f9127..5f92954 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -6558,7 +6558,7 @@
+      "tier": "T1",
+      "space": "frame",
+      "at": [
+-      660,
++      690,
+       385
+      ],
+      "time": [
