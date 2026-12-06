@@ -154,3 +154,5 @@ Two causes, both needed for a fix: the plates' resolution gaps (10× and 17.6×)
 | 88 | Black strip along the top, 9–10 s | 9.5 s on the candidate: no strip (r4-88-sky-head in the chain) | resolved |
 
 Seen on the way (for the gate's eye, not measured): a faint lighter horizontal line in facade A's brick between the 4th and 5th floors, visible at 61 s when the facade is large.
+
+**#27 (34 s on one static framing of the skyline), hourly run 2026-12-06 13:33Z:** measured on the candidate, near roofs 8 px and far towers 6 px over 13.1–41.0 s. Fixed as `plan/proposals/r4-27-sky-track.patch` (the camera tracks the flock 100 u; plates parallax 100/d: 86 px and 53 px; birds and labels hold), gate row "4c / r4 #27". The push half is left for Hadi's eye.
