@@ -25,6 +25,7 @@ done
 python render_revision.py COMPUTER_BEAT_77.mp4 --master WORKSHOP_ORIGINAL.mp4 --output COMPUTER_STORY_REVIEW.mp4
 python verify_story.py COMPUTER_BEAT_77.mp4 COMPUTER_STORY_REVIEW.mp4 Section-Zero-Computer-Story-Narration.txt
 python voice_report.py COMPUTER_STORY_REVIEW.timing.json
+python audit_mix.py COMPUTER_STORY_REVIEW.mp4 WORKSHOP_ORIGINAL.mp4
 ```
 
 Rerender the successor when a changed beat leaves any visible actor on the last frame. Check retained audio and video packets independently. Verify the word at both sides of each trim and confirm no stray TTS tail entered the release. Then read the encoded narration as one continuous passage. Each new sentence must pick up something the audience has already seen or answer a question it has a reason to ask. Mark the editorial review open whenever a human listening pass remains pending.
