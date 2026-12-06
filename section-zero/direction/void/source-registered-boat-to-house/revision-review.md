@@ -1,17 +1,14 @@
 # Direction review cut — computer entry to the concept map
 
-| Review time | Issue in the previous cut | Change to review |
+| Review time | Correction | Delivered treatment |
 |---|---|---|
-| 0:00–0:35 | The snapshots and boat identities must survive the recap. | Keep the workshop lead-in, registered 12-arrow size/history photo and 13-arrow speed photo. The additional cruise ship enters later. |
-| 0:35–1:08 | Calling the reveal a side view understated the discovery. | The narration names the higher dimension as the common origin recedes. The viewer sees the shared direction before hearing the name boatness. |
-| 1:08–1:31 | Three measured properties sounded exhaustive. | Recall size, age and speed on their spoken cues. Give the three-at-a-time explanation its own beat before changing the layout. |
-| 1:31–1:47 | Purpose had no clear rule and the houseboat was alone. | At the restored local orientation, group by similar use. Cruise ship joins houseboat in “Staying aboard”. Pulse each group on its spoken example. |
-| 1:47–2:05 | The rotation finished before the difference moved. | Show the local step first. The pullback and turn continue while a parallel copy lengthens toward the common origin. |
-| 2:05–2:23 | The house cluster appeared before the audience had identified its mean. | First name the concept of house. Advance along that direction as twelve house shafts resolve around its average. |
-| 2:23–2:55 | The house lesson felt like a restart. | Recall the boat method. Compare floor area and age, then show material at three levels. Each material label appears with its spoken cue. Mention rooms and location as other possible properties. |
-| 2:55–3:13 | Other purposes arrived in disconnected shots. | Return to the local boat arrangement. Stagger the cutter, speedboat and galleon offsets so one can open into a cluster while the next is still moving. |
-| 3:13–end | A busy final view obscured the change of scale. | Thin the clusters down to five means. Objects and activities share two color families. End on the map before teaching the next grouping. |
-| Throughout | The spoken text was hard to review and glare was easy to miss. | Supply word-aligned SRT, visible review-only captions below the frame, and distinct scale pulses on the category and material names. The clean assembly contains no caption pixels. |
+| 1:08 | The workshop-limit opening sounded like “head east”. | Replace the onset with “Our workshop map had a limit.” Cue the three measurement labels to the recorded words. |
+| 1:24 | The new voice take rushed the three-property explanation. | Use a shorter line in the established voice, measure the spoken interval, and adjust tempo while preserving pitch. |
+| 1:47 | The local houseboat difference blended into the yellow boat shaft. | Use a light dashed difference with a separate arrowhead. Shorten the gaps as the parallel copy travels, grows and takes on the house color. |
+| 2:46 | Boat narration started while the camera still occupied the home map. | Narrate the return from homes, reveal their shared shaft and then invite the viewer back to boats. Allow the cutter question once the local boat arrangement is visible. |
+| 3:00 | The previous ending stopped at three uses. | Overlap the patrol, sport and transport transfers. Follow material differences from the house direction for wood, brick and stone. |
+| 3:14 | Measurements had only appeared as axes. | Add directions for size, age, location and speed in the illustrative concept map. Location is recalled from the house-property beat. |
+| 3:20–3:35 | The five-arrow ending gave little sense of a new local space. | Resolve twelve directions around one origin and rotate them in depth. The next distant-origin reveal remains a subsequent discovery. |
 
 The geometry is an illustrative model. Staying aboard is one shared feature of a houseboat and a cruise ship. A material tier encodes membership in a category without ranking the materials. Keep all workshop measurements and pin identities in the registered source files.
 

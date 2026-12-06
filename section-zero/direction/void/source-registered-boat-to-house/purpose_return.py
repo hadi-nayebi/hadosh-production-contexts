@@ -2,11 +2,12 @@
 import math
 import numpy as np
 import home_space as homes
+from concept_map import difference,expanded
 
 def rot_y(a):
     a=math.radians(a)
     return np.array([[math.cos(a),0,-math.sin(a)],[0,1,0],[math.sin(a),0,math.cos(a)]])
-def scene(t,api,category_clock):
+def scene(t,api,category_clock,map_phase=None):
     C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,colors,boat_origin,mean_ink,measurement_axes=api
     # Example uses assigned for these workshop instances: living, patrol,
     # recreation, and transport. Each boat keeps its original index.
@@ -88,6 +89,16 @@ def scene(t,api,category_clock):
     ends=blend(side,pts,group)
     bpoints=[project(boat+offset*local_zoom,boat_depth+dz*local_zoom*wide) for offset,dz in zip(ends,purpose_depth)]
     bmean=np.mean(bpoints,axis=0)
+    if map_phase is not None:
+        base={'house':project(house,house_z),'boatness':bmean}
+        for word,vessel,factor in [('patrol','cutter',2.),('sport','speedboat',2.3),('transport','galleon',2.15)]:
+            i=names.index(vessel)
+            base[word]=project(origin+pts[i]*factor,purpose_depth[i]*factor*wide)
+        next_view=expanded(im,map_phase,base,tail,(C,arrow,line,ease,blend,glow))
+        if map_phase<.16:
+            previous=scene(t,api,category_clock)
+            return blend(previous,next_view,ease(map_phase,0,.16)).astype('uint8')
+        return next_view
     # Follow the active coordinate origin in world space. When the camera
     # visits house, its focus and the halo travel to the same local point.
     halo_at=blend(project(blend(origin,house,visit),house_z*visit),bmean,boat_close)
@@ -150,13 +161,13 @@ def scene(t,api,category_clock):
         pending.append(('boatness',blend(tail,bmean,.65),[(830,572),(992,610)],mean_ink,ease(u,17.12,17.65)*(1-ease(u,34.8,36.5))))
     end=bpoints[names.index('houseboat')]
     diff=ease(u,17.95,20.45)
-    if diff and q<35:arrow(im,bmean,blend(bmean,end,diff),(116,210,249),6.4)
+    if diff and q<35:difference(im,bmean,blend(bmean,end,diff),0.,line,arrow,(235,245,244))
     transfer=ease(u,25.8,34.75)
     if transfer>0 and q<35:
         start=blend(bmean,tail,transfer)
         actual=end-bmean
-        expanded=project(house,house_z)-tail
-        arrow(im,start,start+blend(actual,expanded,transfer),(116,210,249),6.3)
+        expanded_vector=project(house,house_z)-tail
+        difference(im,start,start+blend(actual,expanded_vector,transfer),transfer,line,arrow,blend(np.array([235,245,244]),np.array([116,210,249]),transfer))
     boat_origin(im,bmean)
     if visit:
         im[:]=blend(im,house_background,ease(visit,.30,.85)).astype('uint8')

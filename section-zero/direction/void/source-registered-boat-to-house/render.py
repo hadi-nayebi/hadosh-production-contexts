@@ -84,8 +84,13 @@ def nameplate(im,name,end,offset,level):
  from identities import sticker
  pix=popped_sticker(name,level);h,w=pix.shape[:2];at=end+offset;x,y=np.rint(at-[w/2,h/2]).astype(int)
  line(im,end,at,(111,138,125));im[y:y+h,x:x+w]=pix
-durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0,8.6,6.2,6.6,9.8,9.6,8.3,9.0,8.7,7.8,8.4,7.7,8.6,8.1,9.5,8.0]
+legacy_durations=[9.7,9.8,9.0,7.0,7.5,9.8,8.0,8.0,8.6,6.2,6.6,9.8,9.6,8.3,9.0,8.7,7.8,8.4,7.7,8.6,8.1,9.5,8.0]
 beat_ids=[*range(45,54),"53a",54,"54a",*range(55,66)]
+clock=json.loads((D/'review-clock.json').read_text())
+beat_ids=[int(n) if n.isdigit() else n for n,_ in clock]
+durations=[d for _,d in clock]
+starts=np.r_[0,np.cumsum(durations)]
+legacy_starts=np.r_[0,np.cumsum(legacy_durations)]
 N=round(sum(durations)*30)
 O3=C
 def turning_offsets(progress):
@@ -128,7 +133,7 @@ def labels(im,origin,offsets,pair,level):
  return cv.addWeighted(overlay,level,im,1-level,0)
 WORD_FONT=ImageFont.truetype('/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.ttf',48)
 # Beat 52 take: measured word onsets including the opening fricatives.
-AXIS_CUES=[('size',5.60,(270,28)),('age',6.18,(-217,42)),('speed',6.80,(0,-194))]
+AXIS_CUES=[('size',3.76,(270,28)),('age',4.32,(-217,42)),('speed',4.83,(0,-194))]
 def measurement_axes(im,t):
  elapsed=t-sum(durations[:7])-.14
  for name,onset,shift in AXIS_CUES:
@@ -148,7 +153,11 @@ def measurement_axes(im,t):
  return im
 
 def frame(i):
- t=i/30
+ real=i/30
+ index=min(len(durations)-1,max(0,np.searchsorted(starts,real,side="right")-1))
+ beat=beat_ids[index]
+ fraction=(real-starts[index])/durations[index]
+ t=legacy_starts[min(index,19)]+fraction*legacy_durations[min(index,19)]
  
  if t>=68.8:
   from identities import sticker
@@ -158,7 +167,14 @@ def frame(i):
   if 0<spoken<7.85:visual_time=84.
   elif 7.85<=spoken<9.8:visual_time=84.+(spoken-7.85)*1.8/1.95
   else:visual_time=t-8.0 if spoken>=9.8 else t
-  return purpose_scene(visual_time,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes),spoken)
+  map_phase=None
+  if isinstance(beat,int) and beat>=63:
+   if beat<66:
+    bounds={63:(32.5,38.8),64:(38.8,40.8),65:(40.8,55.4)}
+    low,high=bounds[beat];visual_time=121.4+low+(high-low)*fraction
+   else:
+    visual_time=121.4+55.4;map_phase=beat-66+fraction
+  return purpose_scene(visual_time,(C,local_offsets(1),names,void,arrow,circle,labels,ease,blend,glow,line,sticker,color,boat_origin,MEAN_INK,measurement_axes),spoken,map_phase)
  if t<9.7:
   scale=min(1,.008+(i+68)*.992/215)
   extraction=ease(t,5.65,8.75)

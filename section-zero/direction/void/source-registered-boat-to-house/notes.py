@@ -40,7 +40,7 @@ beats=[
         'Follow the fully visible average through the return turn. The camera reframes the cluster as a unit, and the shaft foreshortens to the arithmetic center of its projected tips. Keep that tip as the local origin through the next turn.',
     ),
     (
-        'Here’s where our workshop map reached its limit. The houseboat and the cutter came close on size, age, and speed.',
+        'Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.',
         [64.7, 68.3],
         'Recover the workshop speed view. Identify houseboat and cutter at their neighboring tips. Reveal size, age and speed in sequence on the recorded words. End before purpose regrouping.',
     ),
@@ -49,7 +49,7 @@ beats=[
         [70, 76],
         'Hold the photographed houseboat and cutter and show the measurement references.',
     ),
-    ('Describing either boat takes far more than three properties. Three is just how many we can draw at once.', [78,83], "Keep the three measured axes visible while the voice establishes the limit of this view."),
+    ('A boat has many more properties. We chose three because we can picture three dimensions at once.', [78,83], "Keep the three measured axes visible while the voice establishes the limit of this view."),
     (
         'Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.',
         [80, 84],
@@ -80,10 +80,14 @@ beats=[
     ("For the third value, let’s use the main building material. Watch the wooden homes rise to the same level.", [130, 135], "Tilt the plane. Raise the four wood examples to the wood level."),
     ("Brick and stone each get a level of their own. The height tells us which material, not how much.", [139, 143], "Reveal the brick and stone levels and their example homes."),
     ("We could record location or the number of rooms, too. We’re choosing three properties at a time so we can see them.", [148, 152], "Hold the three selected properties; suggest rooms and location."),
-    ("Now look back at the boats. The step toward the houseboat led us to homes. Where does the cutter’s step lead?", [156, 161], "Restore the house snapshot orientation, then return to the boat cluster."),
-    ("It points toward patrol. Follow the other steps and we find clusters for sport and transport, each with its own average direction.", [164, 170], "Trace the purpose differences toward their corresponding clusters."),
-    ("From farther back, those averages form a map of concepts. Each direction leads to another cluster we can look inside.", [174, 176], "Pull out to the concept means and hold their labels in open space."),
+    ("Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.", [156, 161], "Restore the house snapshot orientation, recede along the house shafts, and reveal their shared mean."),
+    ("Follow the boats into their local map again. The step toward the houseboat led us to homes. Where does the cutter’s step lead?", [164, 170], "Return from the common space to the local boats before the cutter question."),
+    ("The cutter leads us toward patrol. Other boats point us toward sport and transport. Each small step opens into another cluster.", [174, 176], "Overlapping offsets lead from three boats to their purpose clusters."),
 
+    ('Homes give us directions too. Follow the differences between their materials, and we find wood, brick, and stone.', [], 'Offset copies leave the house direction for the three materials.'),
+    ('A home can also be described by its size or its age. For a boat, we measured speed as well.', [], 'Separate size, age, location and speed as directions in the same map.'),
+    ('Now each cluster leaves one arrow behind. Wood and stone sit alongside things we build, activities, and even ideas like speed.', [], 'All twelve averages settle around one pivot.'),
+    ('Turn this map and its depth comes into view. Each direction we can see once filled a whole map of its own.', [], 'Orbit the twelve concept directions with genuine depth parallax.'),
 ]
 if __name__=='__main__':
  c=canvas.Canvas('Direction-from-boat-to-house.pdf',pagesize=(640,750))

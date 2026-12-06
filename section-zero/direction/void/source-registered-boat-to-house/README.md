@@ -13,3 +13,7 @@ The archive Section-Zero-31-and-31A-editable.zip (Drive ID 1TyzApsObzAcljeWbzw-T
 Use the whole photographed plaque face, including its bevel. For the flat snapshot, extract its connected ceramic face and fill the inscription holes. For speed, use the production plaque outline and recorded placements. Inspect decoded frames of both photographs at full size. The purpose callouts sit outside the diagram with leaders. Run review_homes.py for label clearance and review_homes.py --frames against the finished video for the visual review.
 
 For this revision, review-word-timing.json contains the word-aligned captions for the complete computer entry review including its seven-second lead-in. Run python review_captions.py --export after assembly for a captioned review copy. Captions occupy a dedicated gutter and can be omitted by using the clean assembly directly. See revision-review.md for the time-indexed decisions and review checks. The added cruise-ship endpoint belongs only to the illustrative purpose space.
+
+## Twelve-direction review
+
+The current cut ends with beat 69. review-clock.json controls the actual beat durations. render.py maps the shortened narration intervals to the established poses. concept_map.py draws the dashed-to-solid transfer and the twelve-direction map. The workshop reference arrays remain the original twelve and thirteen vessels. A new take requires measuring its voiced interval against adjacent takes, updating the word alignment, retiming the corresponding cues, and checking picture and audio together at the scene boundary.

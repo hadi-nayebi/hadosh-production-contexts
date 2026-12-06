@@ -20,7 +20,7 @@ def check_callouts():
     with patch.object(homes,'callout',checked):
         for frame_index in range(round((68.8+16)*30),render.N):
             render.frame(frame_index)
-    assert {'wood','brick','stone','house','boatness','patrol','sport','transport'}<=counts.keys()
+    assert {'wood','brick','stone','house','boatness','patrol','sport','transport','location','size','speed','age'}<=counts.keys()
     assert len(homes.HOMES)==12
     for q in np.arange(0,35.25,1/30):
         _,points,_=homes.local_geometry(q,render.ease)
@@ -47,10 +47,11 @@ def check_plates():
 def proof():
     cap=cv.VideoCapture('Direction-from-boat-to-house.mp4')
     assert int(cap.get(cv.CAP_PROP_FRAME_COUNT))==render.N+210
-    pages=[(12.63,'First workshop photograph'),(23,'Speed photograph'),(48,'Leaving the local boat space'),
-           (102,'Similar purposes'),(111,'The local difference'),(120.5,'The moving parallel copy'),
-           (128,'The house direction'),(140,'Resolving the house cluster'),(147,'Floor area and age'),
-           (164,'Material categories'),(184,'Returning to boats'),(189,'Overlapping transfers'),(199,'Five concept averages')]
+    pages=[(12.6,'Two coordinates'),(23,'Speed added'),(72.8,'Workshop limit'),(103,'Similar purposes'),
+           (111,'The dashed local difference'),(120,'Copy growing through the turn'),(130,'The house mean'),
+           (154,'The nominal material levels'),(170,'Leaving the houses'),(178,'Restoring local boats'),
+           (185,'Overlapping purpose differences'),(192,'Material displacements'),
+           (199,'Property directions'),(205,'The twelve concepts'),(210,'Depth during the turn'),(213.7,'The settled concept map')]
     pdf=Canvas('Direction-frame-review.pdf',pagesize=(960,580))
     for t,title in pages:
         cap.set(cv.CAP_PROP_POS_FRAMES,round(t*30));ok,im=cap.read();assert ok,(t,title)
