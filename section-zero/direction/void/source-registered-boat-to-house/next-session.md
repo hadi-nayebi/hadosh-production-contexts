@@ -1,3 +1,11 @@
+# Section Zero · Five Direction revisions
+
+[Revised computer cut · 7:19.833](https://drive.google.com/file/d/1L3GV76O_VNaxpEMQ1nAPazjkUN1zBP-6/view?usp=drivesdk) · [Narration](https://drive.google.com/file/d/1Or_N7cCqqVx7uWVWXNkoBZF5m9wcCtCD/view?usp=drivesdk) · [Editable package](https://drive.google.com/file/d/1OBvDh8a6Zy7QhGRtOeRBb7PALdldiRsB/view?usp=drivesdk)
+
+The review applies Hadi’s requested decisions for 053, 090, 092, 098 and 103 while keeping the cut clock and the approved workshop. The recap map travels through the existing CRT move. See the [placement notes](refinement/five-beats/README.md), [verification](refinement/five-beats/verification.json) and [beat review](https://docs.google.com/document/d/1R4kEHMTSWb3mlEJ3_0LIwbmCt_YrkMTJOGH6EqW2yL0/edit). Beat 105 remains open for editorial review.
+
+## Continuity cut before this revision
+
 # Section Zero · Direction continuity recut
 
 [Computer cut · 7:19.833](https://drive.google.com/file/d/1x539Ub1Aa1wnIiY0yAIbXv9Cw93-OUHT/view?usp=drivesdk) · [Continuity guide](https://drive.google.com/file/d/1fhCtUu8rVqT5XHEJaNyEBgMD9KiWnu7D/view?usp=drivesdk) · [Spoken transcript](https://drive.google.com/file/d/1QlnvPrhEPixLSTQZP0FklitJ0Hrc-MTx/view?usp=drivesdk) · [Editable package](https://drive.google.com/file/d/1tb8fIuI_5-D6HsAuDEw4IHBIzuzTEmFz/view?usp=drivesdk)

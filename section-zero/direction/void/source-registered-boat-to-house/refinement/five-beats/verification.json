@@ -1,0 +1,59 @@
+{
+  "decoded": true,
+  "section_seconds": 439.8333333333333,
+  "unchanged_picture_frames": 10172,
+  "unchanged_audio_packets": 18598,
+  "patches": {
+    "053": {
+      "packet_start": 1459,
+      "packet_end_exclusive": 1859,
+      "score_stereo_correlation": 0.9252,
+      "score_alignment_shift_seconds": 0.0,
+      "peak": 0.760087782389952,
+      "source_voice_level": 0.21423710882663727,
+      "voice_correlation": 0.9989,
+      "voice_offset_seconds": 0.0
+    },
+    "090": {
+      "packet_start": 13559,
+      "packet_end_exclusive": 14002,
+      "score_stereo_correlation": 0.9494,
+      "score_alignment_shift_seconds": 0.0,
+      "peak": 0.7638436294191726,
+      "source_voice_level": 0.21106001734733582,
+      "voice_correlation": 0.9994,
+      "voice_offset_seconds": 0.0
+    },
+    "092": {
+      "packet_start": 14394,
+      "packet_end_exclusive": 14757,
+      "score_stereo_correlation": 0.9762,
+      "score_alignment_shift_seconds": 0.0,
+      "peak": 0.7668701184626577,
+      "source_voice_level": 0.22094756364822388,
+      "voice_correlation": 0.9994,
+      "voice_offset_seconds": 0.0
+    },
+    "098": {
+      "packet_start": 16698,
+      "packet_end_exclusive": 17104,
+      "score_stereo_correlation": 0.9842,
+      "score_alignment_shift_seconds": 0.0,
+      "peak": 0.7598577949200462,
+      "source_voice_level": 0.21456694602966309,
+      "voice_correlation": 0.9992,
+      "voice_offset_seconds": 0.0
+    },
+    "103": {
+      "packet_start": 18703,
+      "packet_end_exclusive": 19112,
+      "score_stereo_correlation": 0.9611,
+      "score_alignment_shift_seconds": 0.0,
+      "peak": 0.7580616099414376,
+      "source_voice_level": 0.2104566991329193,
+      "voice_correlation": 0.9993,
+      "voice_offset_seconds": 0.0
+    }
+  },
+  "sha256": "9758fbef0991363dc0ef9213b4f735bf839c4ce38eba56785eb6d70768cf74ed"
+}
