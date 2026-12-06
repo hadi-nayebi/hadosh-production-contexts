@@ -290,6 +290,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
     - The power line runs in the band between the window row and the fascia, at about 220–260 u (moved up from 255–280, which now crosses the fascia).
     - Lighting: mount U2-shopfront-B-lit with the same transform and reveal it per bay (four rect masks on the bays, E5 `lights` with `litAsset`), each on its own pulse. The twins share their alpha pixel for pixel, and every lit difference is inside a bay or its pavement spill.
   - **Built as a proposal for the Unit 2 owner (hourly run 2026-11-30 11:34Z):** `plan/proposals/r4-43-u2-2.7.patch` (r4 #43, gate 4n (2)). Measured on the build: counter top at plate row 1195; the power line is one photographed wire cropped from U2-power-lines and traced along its measured centre line (4 u core, 2 u warm underside, d 0.9), four 4 u service drops; the data cable is three 400 u copies along the lintel; the push is anchored at world y 50 so the top label stays in title-safe (T5). Both labels share the frame from "token" to the end. Audit with contrast 69.65–77.49 s @ 0.1 s PASS; stills `reviews/r3-gate-evidence/8-u2_2.7_restaged_*.jpg`. Still open: both joins are hard cuts (4n (3)).
+  - **Load sizes (I9, gate 4u, 2026-12-06):** each load's image is sized from its measured subject (alpha box) so the subject is 120 u on its longer side at zoom 1.00 while "electron stream → energy" is spoken; the old whole-image sizes left the radio at 75 u. Proposal `plan/proposals/r4-4u-load-sizes.patch`.
   - **Joins (gate 4n (3)), as proposals:** in: `r4-43b-u2-shelter-whip.patch`, a whip left along the shelter wall lands on facade B at 69.65 s. Out: `r4-43c-u2-whip-up.patch`, the labels leave as L14 ends (fade 77.00–77.30 s, T8), then a whip up the facade (one frame height, 77.30–77.49 s), which the earth unit lands on the city aerial from below over 0.2 s before the zoom out (2.8). Skill §5.
 
 **2.8 L15 "So humanity, with its machines, is now processing language at this scale.", 77.75–81.93**
@@ -301,6 +302,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 **2.9 L16 "Think about it.", 83.02–83.75 (designed stillness, 82.8–84.5)**
 - **M:** the arcs freeze.
 - **♪:** a hard cut to silence at 82.8, keeping r2's effect, which Hadi kept. The gap after it is shortened to 0.87 s (P6).
+  - r2's effect was the cut **and** a low hit (a 55 → 40 Hz kick, 0.6 s). r3's score keeps the cut (silent 82.45–84.1 s); the hit is rendered from r2's measured parameters (`tools/synth_think_hit.py`, correlation 1.0000) and lands at 82.50 s in the gap, −14 dB on the fx bus (S7: −18.1 dB re narration; A5). Proposal `plan/proposals/r4-4t-think-hit.patch` (gate 4t, 2026-12-06).
 
 **2.10 L17 "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.", 84.62–91.88**
 - **C:** a fast descent (reverse zoom, 84.5–85.7) to the city's old industrial waterfront (U2-industrial). At "era" (L17+4.57), a pan across the river (single axis, 1.0 s) to U2-towers.
@@ -417,7 +419,8 @@ Revised 2026-11-29 (hourly run) against the handwriting time budget. Everything 
 - **Effects:** all recorded or generated (A7), placed in speech gaps where possible (A5), and otherwise ≥ 20 dB under the voice (A3):
   - radio click and valve warm-up (inside the tuner render; the delivered tuning-sweep files are not used, S3)
   - wind whoosh at 45.1
-  - push-through whooshes at 52.1 and 91.9
+  - push-through whooshes at 52.1 and 91.9 (delivered as `sfx-push-whoosh-1/2`, accepted; **not mounted** in the r3 Unit 2 units: gate run 2 found Unit 2's fx stem silent apart from 4t's hit; to place on the r3 pushes, in gaps, A5/S7)
+  - the "Think about it" hit at 82.50 (2.9, P6; r4-4t)
   - paper unfold, stamp thud, page turn
   - chalk on slate, eraser swipe
 - **Never over black (S9, A10):** no effect sounds while the picture is black; `tools/fx_black.mjs` measures every sounding moment.
