@@ -48,6 +48,9 @@ def smooth_gate(g, attack, release):
     return out
 
 
+# Sample positions are rounded, not truncated (2026-12-06): with int(), a score split into butted clips at unit joins
+# (from = the previous clip's to, at = the unit start) landed one sample apart where the float sum of unit durations
+# fell just under a sample, leaving a one-sample hole (77.49 s) or a doubled sample (84.61 s): a click in the music stem.
 def main():
     out_path = sys.argv[1]; report = '--report' in sys.argv
     # --video name.json mixes another film file in this folder (for example a review list of some units), as render.mjs does
@@ -66,7 +69,7 @@ def main():
         for c in u['audio']:
             p = (u['_base'] / c['asset']).resolve()
             if p not in cache: cache[p] = read(p)
-            x = cache[p]; a = int(c.get('from', 0) * SR); b = int(c['to'] * SR) if 'to' in c else len(x); x = x[a:b].copy()
+            x = cache[p]; a = round(c.get('from', 0) * SR); b = round(c['to'] * SR) if 'to' in c else len(x); x = x[a:b].copy()
             if 'filter' in c: x = bandpass(x, c['filter'].get('lo'), c['filter'].get('hi'))
             fi, fo = int(c.get('fadeIn', 0) * SR), int(c.get('fadeOut', 0) * SR)
             if fi: x[:fi] *= np.linspace(0, 1, fi)
@@ -74,7 +77,7 @@ def main():
             x *= 10 ** ((c['gain_dB'] + video['audioBus'][c['bus']].get('gain_dB', 0)) / 20)
             if c.get('gainTrack'):   # [[t, dB], ...] in clip seconds from `at`, added to gain_dB, linear in dB between keys, held outside them
                 k = np.array(c['gainTrack'], float); x *= 10 ** (np.interp(np.arange(len(x)) / SR, k[:, 0], k[:, 1]) / 20)
-            i = int((u['_start'] + c['at']) * SR); j = min(N, i + len(x)); unit_bus[c['bus']][i:j] += x[:j - i]
+            i = round((u['_start'] + c['at']) * SR); j = min(N, i + len(x)); unit_bus[c['bus']][i:j] += x[:j - i]
             if c.get('voiceWindows'):   # a rendered source holding several voices (a radio): its speech spans, by id, for audioqa
                 for vid, a0, a1 in c['voiceWindows']: voice_windows.append((int((u['_start'] + a0) * SR), int((u['_start'] + a1) * SR), vid, c['bus']))
             elif c['bus'] in ('voice', 'agents'): voice_windows.append((i, j, c['id'], c['bus']))
