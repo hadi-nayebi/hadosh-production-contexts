@@ -181,9 +181,10 @@
         "fit",
         "frameMode",
         "frames",
-        "grade"
+        "grade",
+        "symbol"
       ],
-      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step'). edgeFade: {top, bottom, left, right} fractions of the image over which alpha ramps to 0 at that edge. grade: {exposure (stops), saturation, balance ([r, g, b] white-balance gains in linear light)}."
+      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step'). edgeFade: {top, bottom, left, right} fractions of the image over which alpha ramps to 0 at that edge. grade: {exposure (stops), saturation, balance ([r, g, b] white-balance gains in linear light)}. symbol: {during: [t0, t1]} marks a meaning-carrying object (STANDARDS I9); the audit measures its subject (alpha box) as drawn while its line (during, or whenever drawn) plays."
     },
     "svg": {
       "required": [

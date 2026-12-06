@@ -33,7 +33,7 @@ let video, units = [], duration = 0, W = 0, H = 0, K = 1, playing = false, clock
 const assets = new Map();          // url -> loaded asset
 // Audit (STANDARDS R2): when AUDIT is set, drawing records what is actually drawn: each text node's effective
 // size and frame-space box, and each node's thinnest stroke in frame units. AUDIT_MODE 'lines' draws only line-like nodes.
-let AUDIT = null, AUDIT_NODE = null, AUDIT_MODE = null, AUDIT_CANVAS = null;
+let AUDIT = null, AUDIT_NODE = null, AUDIT_MODE = null, AUDIT_CANVAS = null, SYMBOL_ALPHA = 128;
 const LINE_TYPES = new Set(['path', 'follow', 'flow', 'swarm', 'swarmDensity']);
 { const orig = CanvasRenderingContext2D.prototype.stroke;
   CanvasRenderingContext2D.prototype.stroke = function (...a) {
@@ -192,6 +192,7 @@ function fontStr(n) { return `${n.weight || ''} ${n.size}px ${FONT(n.font)}`.tri
 function prepareNode(u, n, parent, inh) {
   n._u = u; n._parent = parent; u.byId[n.id] = n;
   n._time = n.time ? [T(u, n.time[0]), T(u, n.time[1])] : inh.time;
+  if (n.symbol) n._symDuring = n.symbol.during ? [T(u, n.symbol.during[0]), T(u, n.symbol.during[1])] : null; // I9 audit window (its line)
   n._space = n.space || inh.space || 'world';
   n._step = n.step || inh.step || null;
   n._filter = n.style?.filter ? parseShadow(n.style.filter) : inh.filter || null;
@@ -511,6 +512,7 @@ TYPES.image = { draw(g, n, t, ctx) {
     const A = n._u.assets[n.frames[i]]._img, B = n._u.assets[n.frames[Math.min(i + 1, n.frames.length - 1)]]._img;
     // first half: B fades in over A; second half: A fades out under B (no density dip on opaque areas)
     const aA = B === A ? 1 : 1 - Math.max(0, 2 * k - 1), aB = B === A ? 0 : Math.min(1, 2 * k);
+    if (n.symbol) auditSymbol(g, n, aA >= .5 ? A : B, x, y, w, h, ctx.opacity, t);
     if (aA > 0) { g.globalAlpha = ctx.opacity * aA; drawImageFit(g, n, A, x, y, w, h); }
     if (aB > 0) { g.globalAlpha = ctx.opacity * aB; drawImageFit(g, n, B, x, y, w, h); }
     g.globalAlpha = 1; return; }
@@ -521,7 +523,33 @@ TYPES.image = { draw(g, n, t, ctx) {
   // balance: per-channel gains in linear light (an SVG feColorMatrix, linearRGB), the way a change of light colour acts
   // on a photograph: blues stay blue and a warm glow stays warm while the whole plate cools (STANDARDS I14).
   const gr = n.grade, pf = g.filter; if (gr) g.filter = (gr.balance ? `url(#${balanceFilter(gr.balance)}) ` : '') + `brightness(${Math.pow(2, gr.exposure || 0).toFixed(3)}) saturate(${gr.saturation ?? 1})`;
+  if (n.symbol) auditSymbol(g, n, n._u.assets[n.asset]._img, x, y, w, h, ctx.opacity, t);
   drawImageFit(g, n, im, x, y, w, h); if (gr) g.filter = pf; g.globalAlpha = 1; } };
+// I9 (STANDARDS): an image node with `symbol` ({during: [t0, t1]}, the line that names it; omitted = whenever it is drawn)
+// is a meaning-carrying object. Under audit its subject is measured as drawn: the image's alpha bounding box (alpha above
+// standards.symbol.alpha, computed once per image on its own pixels; a baked contact shadow is usually under it), mapped
+// through fit/crop, the node box, every parent scale, depth projection and the camera, to effective frame units. Reported:
+// the subject's two sides (lengths of the transformed box edges, so rotation does not inflate them) and whether the
+// moment falls inside its line. tools/audit.mjs fails the longer side under standards.symbol.min.
+function alphaBox(im, thr) { const key = '_abox' + thr; if (im[key]) return im[key];
+  const s = Math.min(1, 512 / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * s)), h = Math.max(1, Math.round(im.height * s));
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > thr) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+  return im[key] = x1 < 0 ? null : [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h]; }
+function auditSymbol(g, n, im, x, y, w, h, opacity, t) {
+  if (!AUDIT || g !== AUDIT_CANVAS || AUDIT_MODE || !AUDIT.symbols || !im) return;
+  const thr = SYMBOL_ALPHA, b = alphaBox(im, thr); if (!b) return;
+  let fx = x, fy = y, fw = w, fh = h, [u0, v0, u1, v1] = b;      // the drawn rectangle of the whole image, in node units
+  if (n.fit === 'contain' || n.fit === 'cover') { const s = (n.fit === 'cover' ? Math.max : Math.min)(w / im.width, h / im.height); fw = im.width * s; fh = im.height * s; fx = x + (w - fw) / 2; fy = y + (h - fh) / 2; }
+  else if (n.crop) { const [a, c, e, f] = n.crop; u0 = (u0 - a) / e; u1 = (u1 - a) / e; v0 = (v0 - c) / f; v1 = (v1 - c) / f; }
+  const X0 = fx + Math.max(0, u0) * fw, X1 = fx + Math.min(1, u1) * fw, Y0 = fy + Math.max(0, v0) * fh, Y1 = fy + Math.min(1, v1) * fh;
+  if (X1 <= X0 || Y1 <= Y0) return;
+  const m = g.getTransform(), k = g.canvas.width / W, P = (px, py) => [(m.a * px + m.c * py + m.e) / k, (m.b * px + m.d * py + m.f) / k];
+  const p0 = P(X0, Y0), p1 = P(X1, Y0), p2 = P(X0, Y1), p3 = P(X1, Y1), sw = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), sh = Math.hypot(p2[0] - p0[0], p2[1] - p0[1]);
+  const xs = [p0[0], p1[0], p2[0], p3[0]], ys = [p0[1], p1[1], p2[1], p3[1]], d = n._symDuring;
+  AUDIT.symbols.push({id: n.id, asset: n.asset || null, w: sw, h: sh, size: Math.max(sw, sh), opacity, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
+    spoken: d ? t >= d[0] - 1e-9 && t < d[1] : true, during: d}); }
 // image `edgeFade`: {top, bottom, left, right}, each a fraction of the image's height or width over which its alpha
 // ramps (smoothstep) to 0 at that edge. For plates whose content stops at a hard edge inside the frame (a cloud bank
 // cut off at the plate's bottom): the edge dissolves instead of drawing a line. Computed once per node.
@@ -1160,9 +1188,10 @@ function renderOutput(T_) {
 const auditCv = document.createElement('canvas'), auditG = auditCv.getContext('2d', {willReadFrequently: true});
 function auditAt(T_, opts = {}) {
   auditCv.width = 960; auditCv.height = Math.round(960 * H / W); AUDIT_CANVAS = auditG;
-  AUDIT = {texts: [], strokes: new Map(), heroes: [], birds: opts.birds ? [] : null, writing: new Set()}; drawFrame(auditG, T_, {post: false});
+  SYMBOL_ALPHA = video.standards?.symbol?.alpha ?? 128;
+  AUDIT = {texts: [], strokes: new Map(), heroes: [], symbols: [], birds: opts.birds ? [] : null, writing: new Set()}; drawFrame(auditG, T_, {post: false});
   for (const x of AUDIT.texts) if (x.handwritten && AUDIT.writing.has(x.id)) x.writing = true;
-  const texts = AUDIT.texts, heroes = AUDIT.heroes, birds = AUDIT.birds, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
+  const texts = AUDIT.texts, heroes = AUDIT.heroes, symbols = AUDIT.symbols, birds = AUDIT.birds, strokes = [...AUDIT.strokes].map(([id, r]) => ({id, ...r}));
   AUDIT_MODE = 'lines'; AUDIT = {texts: [], strokes: new Map(), writing: new Set()}; drawFrame(auditG, T_, {post: false, clear: true}); AUDIT_MODE = null; AUDIT = null; AUDIT_CANVAS = null;
   const k = auditCv.width / W, img = auditG.getImageData(0, 0, auditCv.width, auditCv.height).data;
   for (const tx of texts) { const [x0, y0, x1, y1] = tx.box.map(v => v * k), X0 = Math.max(0, Math.floor(x0)), Y0 = Math.max(0, Math.floor(y0)), X1 = Math.min(auditCv.width, Math.ceil(x1)), Y1 = Math.min(auditCv.height, Math.ceil(y1));
@@ -1170,7 +1199,7 @@ function auditAt(T_, opts = {}) {
     tx.lineCover = all ? hit / all : 0; }
   particlePass(T_, texts);
   if (opts.contrast) contrastPass(T_, texts, opts);
-  return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes, ...(birds ? {birds} : {})};
+  return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes, symbols, ...(birds ? {birds} : {})};
 }
 // T6 contrast (STANDARDS R5), at the output resolution, no motion blur. The frame is drawn with and without its text, each
 // with and without post (grade, vignette, grain). Glyph pixels are those the text moved towards its own colour (before

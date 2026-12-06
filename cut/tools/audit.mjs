@@ -16,6 +16,11 @@
 // settled hero (opacity ≥ standards.hero.settledOpacity); a draw while the hero fades in or out is logged as fading, and a
 // hero held below settled opacity for longer than standards.hero.fadeMax seconds fails. --hero-log file.json writes every measurement.
 //
+// With a video.json standards "symbol" block it also checks I9 on every image node marked `symbol`: the subject's alpha box
+// (alpha > symbol.alpha) as drawn, in effective frame units, on its longer side, at least symbol.min while its line is spoken
+// (`symbol.during`; the whole time it is drawn if none) and it is at least `readableOpacity` visible. --symbol-log file.json
+// writes every measurement.
+//
 //   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--contrast] [--json report.json] [--hero-log h.json]
 // Exit code 1 if anything fails.
 import {chromium} from 'playwright';
@@ -52,6 +57,7 @@ let samples = 0;
 let dissolveSkips = 0;
 const CONTRAST = args.includes('--contrast'), C = S.contrast, clog = [];
 if (CONTRAST && !C) { console.error('video.json standards has no "contrast" block'); process.exit(1); }
+const SYM = S.symbol || null, slog = []; let symSamples = 0;
 const HERO = S.hero || null, hlog = [], heroFade = new Map(); let heroSamples = 0, heroFading = 0;
 // A fade is an entrance or exit, not a look: a hero held under settled opacity longer than fadeMax fails I13.
 function checkHeroFade(id, r) { const d = r.last - r.first + step; if (d > HERO.fadeMax + 1e-6) add(HERO.rule, id, r.first, `hero below settled opacity for ${d.toFixed(2)} s (${r.first.toFixed(2)}–${(r.last + step).toFixed(2)} s), maximum ${HERO.fadeMax} s`, -d); }
@@ -87,6 +93,10 @@ for (let t = from; t < to; t += step) {
     if (h.core < HERO.coreMin - .01) add(HERO.rule, h.id, t, `hero core radius ${h.core.toFixed(2)} u, minimum ${HERO.coreMin} u`, h.core);
     if (!h.moment && h.core > HERO.coreMax + .01) add(HERO.rule, h.id, t, `hero core radius ${h.core.toFixed(2)} u, maximum ${HERO.coreMax} u (outside a declared heroMoment)`, -h.core);
     if (!fading && field < HERO.fieldMin - .05) add(HERO.rule, h.id, t, `hero amber field ${field.toFixed(1)} u across as drawn, minimum ${HERO.fieldMin} u`, field); }
+  // I9: a meaning-carrying object's subject, as drawn, while its line is spoken (STANDARDS I9).
+  if (SYM) for (const y of a.symbols || []) { if (!y.spoken || y.opacity < S.readableOpacity) continue; symSamples++;
+    slog.push({id: y.id, t: +t.toFixed(2), w: +y.w.toFixed(1), h: +y.h.toFixed(1), size: +y.size.toFixed(1), opacity: +y.opacity.toFixed(3), box: y.box.map(v => +v.toFixed(0))});
+    if (y.size < SYM.min - 1e-6) add(SYM.rule, y.id, t, `symbol subject ${y.w.toFixed(0)} × ${y.h.toFixed(0)} u as drawn (longer side ${y.size.toFixed(1)} u), minimum ${SYM.min} u while its line is spoken`, y.size); }
   for (const s of a.strokes) { const role = s.role || S.stroke.defaultRole, min = Math.max(S.stroke.floor, S.stroke[role] ?? 0);
     if (s.w < min - 1e-6) add(s.w < S.stroke.floor ? 'L1' : role === 'primary' ? 'L2' : 'L3', s.id, t, `${role} stroke at ${s.w.toFixed(2)} u, minimum ${min} u`, s.w); }
 }
@@ -98,6 +108,8 @@ const byRule = {}; for (const f of list) byRule[f.rule] = (byRule[f.rule] || 0) 
 if (dissolveSkips) console.log(`I3 not applied ${dissolveSkips}× to text already dissolving into its own particles (STANDARDS I3)`);
 console.log(`\n${samples} samples, ${from.toFixed(1)}–${to.toFixed(1)} s every ${step} s. ` + (list.length ? 'FAIL: ' + Object.entries(byRule).map(([r, n]) => `${r} ×${n}`).join(', ') : 'PASS'));
 if (HERO) console.log(`I13 hero checked in ${heroSamples} draws (${heroFading} fading, field not applied)` + (hlog.length ? `: core ${Math.min(...hlog.map(h => h.core)).toFixed(2)}–${Math.max(...hlog.map(h => h.core)).toFixed(2)} u, field ${Math.min(...hlog.map(h => h.field)).toFixed(1)}–${Math.max(...hlog.map(h => h.field)).toFixed(1)} u` : ''));
+if (SYM) { const ids = [...new Set(slog.map(y => y.id))]; console.log(`I9 symbols checked in ${symSamples} draws (${ids.length} nodes)` + (slog.length ? `: smallest ${Math.min(...slog.map(y => y.size)).toFixed(1)} u (${slog.reduce((a, b) => b.size < a.size ? b : a).id})` : '')); }
+if (opt('--symbol-log')) await writeFile(opt('--symbol-log'), JSON.stringify(slog));
 if (opt('--hero-log')) await writeFile(opt('--hero-log'), JSON.stringify(hlog));
 if (opt('--contrast-log')) await writeFile(opt('--contrast-log'), JSON.stringify(clog));
 if (opt('--json')) await writeFile(opt('--json'), JSON.stringify({samples, from, to, step, failures: list}, null, 1));

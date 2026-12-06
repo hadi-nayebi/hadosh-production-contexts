@@ -80,6 +80,9 @@ for (const ref of video.units) {
     fields(n, {required: [...schema.common.required, ...spec.required], optional: [...schema.common.optional, ...spec.optional]}, w);
     const time = n.time || inherited.time, space = n.space || inherited.space;
     if (n.grade != null) { if (n.type !== 'image') err(w, 'grade is for image nodes'); for (const k of Object.keys(n.grade)) if (!['exposure', 'saturation', 'balance', '_why'].includes(k)) err(w, `unknown grade field ${k}`); if (n.grade.balance != null && !(Array.isArray(n.grade.balance) && n.grade.balance.length === 3 && n.grade.balance.every(v => typeof v === 'number' && v >= 0))) err(w, 'grade.balance is [r, g, b] gains >= 0'); }
+    if (n.symbol != null) { if (n.type !== 'image') err(w, 'symbol is for image nodes (I9 measures the image\'s alpha box)'); if (typeof n.symbol !== 'object') err(w, 'symbol must be an object');
+      else { for (const k of Object.keys(n.symbol)) if (k !== 'during' && !k.startsWith('_')) err(w, `unknown symbol field "${k}"`);
+        if (n.symbol.during != null && !(Array.isArray(n.symbol.during) && n.symbol.during.length === 2)) err(w, 'symbol.during must be [start, end] (unit seconds or cues)'); } }
     if (n.edgeFade != null) { if (n.type !== 'image') err(w, 'edgeFade is for image nodes'); for (const [k, v] of Object.entries(n.edgeFade)) if (!['top', 'bottom', 'left', 'right'].includes(k) || !(v > 0 && v <= 1)) err(w, `edgeFade.${k} must be a fraction in (0, 1]`); }
     if (n.through != null) { const th = n.through; if (!inherited.top) err(w, 'through is only allowed on top-level scene nodes'); if (space === 'frame') err(w, 'through on a frame-space node');
       if (!Array.isArray(th.rect) || th.rect.length !== 4 || th.rect.some(v => typeof v !== 'number') || th.rect[2] <= 0 || th.rect[3] <= 0) err(w, 'through.rect must be [x, y, w, h] with w, h > 0');
