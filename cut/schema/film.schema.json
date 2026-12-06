@@ -183,7 +183,7 @@
         "frames",
         "grade"
       ],
-      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step'). edgeFade: {top, bottom, left, right} fractions of the image over which alpha ramps to 0 at that edge. grade: {exposure (stops), saturation}."
+      "notes": "Exactly one of asset or frames. frames: list of asset ids, chosen by the 'frame' track (fractional crossfades unless frameMode is 'step'). edgeFade: {top, bottom, left, right} fractions of the image over which alpha ramps to 0 at that edge. grade: {exposure (stops), saturation, balance ([r, g, b] white-balance gains in linear light)}."
     },
     "svg": {
       "required": [

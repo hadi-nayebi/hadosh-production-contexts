@@ -1,0 +1,91 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 2821cbc..02c79e0 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -423,12 +423,16 @@ X300_REPEL = {'strength': 9000, 'margin': 40, 'rects': [{'rect': [round(_x0, 1),
+ # that fades up over the dive, so the city darkens while the flock sinks into it; the street opens on its night sky lifted
+ # by the same amount and lets it settle as the camera cranes down (build_u2.py), so the two meet across the cut.
+ # Measured on the frames either side of the cut (reviews/r4-verify.md, #29).
+-NIGHT_FALL = {'exposure': -1.6, 'saturation': 0.6}
++# Gate 4q (STANDARDS I14): stopping down alone kept the dusk's slate-teal, so the sky stepped to the street's navy in one
++# frame (top band ΔE*ab 10.3). The twin also takes the night's light colour: a white balance in linear light (R 0.45,
++# G 0.2, B 1), which cools the blue without turning the warm horizon glow green (a hue rotation did). Measured top band
++# on the frames either side of the cut: (8.7, 17.2, 39.1) | (9.9, 15.2, 38.1), ΔE*ab 1.1 (I14 limit 2.3).
++NIGHT_FALL = {'exposure': -1.8, 'saturation': 1.0, 'balance': [0.45, 0.2, 1.0]}
+ NIGHT_AIR_U2 = '#16233A'   # build_u2.py NIGHT_AIR: the street's night airlight, sampled from its sky
+ NIGHT_UP = [[0, 0], [R3(t7e + 0.5), 0], [END, 1.0, 'in']]
+ for n in list(sky_plates):
+     tw = json.loads(json.dumps(n)); tw['id'] = n['id'] + '-dusk-fall'; tw['z'] = n['z'] + 0.5
+-    tw['grade'] = {'exposure': R3((n.get('grade') or {}).get('exposure', 0) + NIGHT_FALL['exposure']), 'saturation': NIGHT_FALL['saturation'], '_why': 'gate 4g: dusk falls over the dive'}
++    tw['grade'] = {'exposure': R3((n.get('grade') or {}).get('exposure', 0) + NIGHT_FALL['exposure']), 'saturation': NIGHT_FALL['saturation'], 'balance': NIGHT_FALL['balance'], '_why': 'gate 4g: dusk falls over the dive'}
+     tw['depth'] = {**tw['depth'], 'hazeColor': NIGHT_AIR_U2, '_haze': 'the airlight falls with the light: haze is added after the grade, so a dusk airlight kept the twin at 40/255 however far it was stopped down'}
+     peak = (n.get('tracks') or {}).get('opacity', [[0, 1]])[0][1]
+     tw.setdefault('tracks', {})['opacity'] = [[t, R3(v * peak)] + k[2:] for t, v, *k in [list(x) for x in NIGHT_UP]]
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index d0b2851..84b9a08 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -441,8 +441,13 @@
+      },
+      "z": 0.5,
+      "grade": {
+-      "exposure": -0.9,
+-      "saturation": 0.6,
++      "exposure": -1.1,
++      "saturation": 1.0,
++      "balance": [
++       0.45,
++       0.2,
++       1.0
++      ],
+       "_why": "gate 4g: dusk falls over the dive"
+      },
+      "tracks": {
+@@ -517,8 +522,13 @@
+       ]
+      },
+      "grade": {
+-      "exposure": -1.6,
+-      "saturation": 0.6,
++      "exposure": -1.8,
++      "saturation": 1.0,
++      "balance": [
++       0.45,
++       0.2,
++       1.0
++      ],
+       "_why": "gate 4g: dusk falls over the dive"
+      }
+     },
+@@ -547,8 +557,13 @@
+      },
+      "z": 2.5,
+      "grade": {
+-      "exposure": -1.6,
+-      "saturation": 0.6,
++      "exposure": -1.8,
++      "saturation": 1.0,
++      "balance": [
++       0.45,
++       0.2,
++       1.0
++      ],
+       "_why": "gate 4g: dusk falls over the dive"
+      },
+      "tracks": {
+@@ -593,8 +608,13 @@
+      },
+      "z": 3.5,
+      "grade": {
+-      "exposure": -1.6,
+-      "saturation": 0.6,
++      "exposure": -1.8,
++      "saturation": 1.0,
++      "balance": [
++       0.45,
++       0.2,
++       1.0
++      ],
+       "_why": "gate 4g: dusk falls over the dive"
+      },
+      "tracks": {

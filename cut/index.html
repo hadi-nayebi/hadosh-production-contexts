@@ -141,6 +141,11 @@ async function exists(url) { try { const r = await fetch(url, {method: 'HEAD'});
 
 // SVG asset -> drawable tree (element geometry, classes, ids; style comes from the node's classStyle)
 const svgHost = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svgHost.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden'; document.body.appendChild(svgHost);
+const balanceIds = new Map();   // image grade `balance` -> id of its SVG colour-matrix filter, made once per gain triple
+function balanceFilter(b) { const key = b.join(','); let id = balanceIds.get(key); if (id) return id; id = 'bal' + balanceIds.size;
+  const NS = 'http://www.w3.org/2000/svg', f = document.createElementNS(NS, 'filter'), m = document.createElementNS(NS, 'feColorMatrix');
+  f.setAttribute('id', id); f.setAttribute('color-interpolation-filters', 'linearRGB'); m.setAttribute('type', 'matrix');
+  m.setAttribute('values', `${b[0]} 0 0 0 0  0 ${b[1]} 0 0 0  0 0 ${b[2]} 0 0  0 0 0 1 0`); f.appendChild(m); svgHost.appendChild(f); balanceIds.set(key, id); return id; }
 function parseSVG(text) {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml'), root = doc.documentElement;
   const vb = (root.getAttribute('viewBox') || '0 0 100 100').split(/[\s,]+/).map(Number);
@@ -512,8 +517,10 @@ TYPES.image = { draw(g, n, t, ctx) {
   const im = n.edgeFade ? fadedImage(n) : n._u.assets[n.asset]._img; g.globalAlpha = ctx.opacity;
   // `grade`: {exposure: stops, saturation}: a photographic grade of a plate (exposure as a linear-light gain of
   // 2^stops approximated by CSS brightness; saturation multiplies chroma). For matching a plate to the scene's light,
-  // e.g. lifting a dusk sky so dark birds read against it (T6), never for decoration.
-  const gr = n.grade, pf = g.filter; if (gr) g.filter = `brightness(${Math.pow(2, gr.exposure || 0).toFixed(3)}) saturate(${gr.saturation ?? 1})`;
+  // e.g. lifting a dusk sky so dark birds read against it (T6), never for decoration. `balance` [r, g, b] is a white
+  // balance: per-channel gains in linear light (an SVG feColorMatrix, linearRGB), the way a change of light colour acts
+  // on a photograph: blues stay blue and a warm glow stays warm while the whole plate cools (STANDARDS I14).
+  const gr = n.grade, pf = g.filter; if (gr) g.filter = (gr.balance ? `url(#${balanceFilter(gr.balance)}) ` : '') + `brightness(${Math.pow(2, gr.exposure || 0).toFixed(3)}) saturate(${gr.saturation ?? 1})`;
   drawImageFit(g, n, im, x, y, w, h); if (gr) g.filter = pf; g.globalAlpha = 1; } };
 // image `edgeFade`: {top, bottom, left, right}, each a fraction of the image's height or width over which its alpha
 // ramps (smoothstep) to 0 at that edge. For plates whose content stops at a hard edge inside the frame (a cloud bank
