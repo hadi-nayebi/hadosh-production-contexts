@@ -1,0 +1,298 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 02c79e0..a98edce 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -156,6 +156,7 @@ radio_set = {'id': 'room-set', 'type': 'group', 'space': 'world', 'time': [0, ra
+     {'id': 'radio-foot-r', 'type': 'shape', 'shape': 'ellipse', 'center': [R3(RADIO_AT[0] + 0.78 * RADIO_SIZE[0]), R3(FEET_LOCAL[1] + 1)], 'radius': [24, 4],
+      'fill': {'radial': {'stops': [[0, '#000000E6'], [1, '#00000000']]}}},
+     {'id': 'radio', 'type': 'image', 'asset': 'U1-radio-front', 'at': RADIO_AT, 'size': RADIO_SIZE, 'grade': {'exposure': -0.45, 'saturation': 0.9},
++     'symbol': {'during': [radio_u.t(A1s), radio_u.t(A4e)], '_rule': 'I9 while the agents speak from it (audit.mjs measures the subject as drawn)'},
+      '_why': 'r4 #5: the studio-lit photo graded down to the dusk room it stands in'},
+     {'id': 'radio-rim', 'type': 'image', 'asset': 'U1-radio-front', 'at': RADIO_AT, 'size': RADIO_SIZE, 'blend': 'screen', 'grade': {'exposure': -1.2, 'saturation': 0.2},
+      'edgeFade': {'bottom': 0.85}, 'tracks': {'opacity': [[0, 0.35]]},
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 6e9da89..f428b6f 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -505,7 +505,8 @@ for i, ((a, LS, how), x) in enumerate(zip(LOADS, BAYS_X)):
+     else:
+         kids.append({'id': f'load-{i}-flex', 'type': 'path', 'points': [[x, R3(BAY_CEIL - 4)], [x, R3(BAY_CEIL + 6)]], 'draw': [[0, 1]], 'strokeRole': 'secondary',
+                      'brush': {'width': 3, 'color': '#141414', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 1}})
+-    kids += [{'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': at, 'size': [LS, LS], 'grade': {'exposure': -1.2, 'saturation': 0.6}},   # r4 #56: idle = darker, not black
++    kids += [{'id': f'load-{i}-dim', 'type': 'image', 'asset': a, 'at': at, 'size': [LS, LS], 'grade': {'exposure': -1.2, 'saturation': 0.6},
++              'symbol': {'during': [e(t_el - 0.1), e(t_tok)], '_rule': 'I9 while "electron stream -> energy" is spoken (audit.mjs measures the subject as drawn)'}},   # r4 #56: idle = darker, not black
+              {'id': f'load-{i}-lit', 'type': 'image', 'asset': a, 'at': at, 'size': [LS, LS], 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.25), 1, 'enter']]}},
+              {'id': f'load-{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(at[1] + LS * 0.5)], 'radius': [LS * 0.7, LS * 0.6], 'blend': 'add',
+               'fill': {'radial': {'stops': [[0, '#FFD9A044' if i != 0 else '#FFE2A077'], [1, '#FFD9A000']]}}, 'tracks': {'opacity': [[e(ta), 0], [e(ta + 0.3), 1, 'enter']]}}]
+@@ -761,7 +762,8 @@ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+          'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
+         {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -1.3, 'saturation': 0.45},   # r4 #56: at -2.2 stops the idle machines read as black holes in the quay
+          'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
+-        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}},
++        {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]},
++         'symbol': {'during': [q(ta), q(t_era)], '_rule': 'I9 from its lighting until "era" ("physical power" on screen)'}},
+         {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - hu * 0.45)], 'radius': [R3(wu * 0.6), R3(hu * 0.6)], 'blend': 'add',
+          'fill': {'radial': {'stops': [[0, '#FFB86A44'], [1, '#FFB86A00']]}}, 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]}}]})
+     print(f'  {a}: subject {hu:.0f} x {wu:.0f} u, canvas {MS} u, perspective {persp:.2f}')
+@@ -782,7 +784,7 @@ for i, a in enumerate(COG):
+     assert (bb[3] - bb[1]) * CSi * 4.2 >= 112, f'{a} under I9'
+     power.append(plate(f'cog-{i}', a, [R3(x - CSi * (bb[0] + bb[2]) / 2), R3(foot - CSi * bb[3]), CSi, CSi], 3, unit_dur=pu.duration,
+                        through={'rect': [R3(ox0 + 0.5), R3(oy0 + 0.5), R3(ox1 - ox0 - 1), R3(oy1 - oy0 - 1)], 'd': 1},
+-                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}, _rule=f'I9 {(bb[3] - bb[1]) * CSi * 4.2:.0f} u at zoom 4.2; inside its own opening (gate 4n (4))'))
++                       tracks={'opacity': [[q(ta), 0], [q(ta + 0.35), 1, 'enter']]}, symbol={'during': [q(ta), q(t_lib)], '_rule': 'I9 while "cognitive power" is on screen'}, _rule=f'I9 {(bb[3] - bb[1]) * CSi * 4.2:.0f} u at zoom 4.2; inside its own opening (gate 4n (4))'))
+     for m in range(5):
+         tm = ta - 0.5 + m * 0.08
+         power.append({'id': f'cog-{i}-mote-{m}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'z': 5, 'time': [q(tm), q(tm + 0.6)], 'blend': 'add', 'center': [R3(x + (m - 2) * 4), R3(oy0 + 4)],   # starts just inside the opening's head: from the lintel (oy0 - 8) its glow sat on "cognitive power" under the 4.2 push (r4-verify P6, I3 particles)
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 25b7318..50a78fd 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -358,7 +358,7 @@ for k, (a, lab, s) in enumerate(BLK):
+     tr = {'y': [[t0, -60], [R3(t0 + 0.45), 0, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.2), 1]]}
+     if lab == 'attention': tr['brightness'] = [[R3(t_attn21 - 0.1), 1], [R3(t_attn21 + 0.4), 1.35, 'signature']]
+     nodes.append({'id': f'block-{k}', 'type': 'image', 'space': 'world', 'time': [t0, R3(t22 + 0.5)], 'asset': a, 'at': [R3(BLK_X - s / 2), R3(y - s / 2 - 4)], 'size': [s, s],
+-                  'z': 17 - k, 'depth': {'d': 1}, 'tracks': tr, '_why': 'the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)'})
++                  'z': 17 - k, 'depth': {'d': 1}, 'tracks': tr, 'symbol': {'during': [R3(t0 + 0.2), R3(t22 - 0.3)], '_rule': 'I9 while its label is on screen'}, '_why': 'the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)'})
+     nodes.append(text(f'block-l{k}', f'block.{k}', lab, 'display', 15.5, 'T2', 'textWarm', [R3(BLK_X + 42), y], R3(t0 + 0.2), R3(t22 - 0.3), align='left', space='world', z=LABEL_Z,
+                       _why='15.5 u x 1.7 = 26 u effective (T2)'))
+ nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t_attn21 - 0.1), R3(t22 + 0.5)], 'z': 18, 'depth': {'d': 1}, 'blend': 'add',
+diff --git a/cut/units/01-scale/radio.json b/cut/units/01-scale/radio.json
+index ec9f95b..9ca27f5 100644
+--- a/cut/units/01-scale/radio.json
++++ b/cut/units/01-scale/radio.json
+@@ -646,6 +646,13 @@
+           "exposure": -0.45,
+           "saturation": 0.9
+          },
++         "symbol": {
++          "during": [
++           1.4,
++           10.31
++          ],
++          "_rule": "I9 while the agents speak from it (audit.mjs measures the subject as drawn)"
++         },
+          "_why": "r4 #5: the studio-lit photo graded down to the dusk room it stands in"
+         },
+         {
+diff --git a/cut/units/02-work/energy.json b/cut/units/02-work/energy.json
+index c401e42..2c2c366 100644
+--- a/cut/units/02-work/energy.json
++++ b/cut/units/02-work/energy.json
+@@ -1144,6 +1144,13 @@
+        "grade": {
+         "exposure": -1.2,
+         "saturation": 0.6
++       },
++       "symbol": {
++        "during": [
++         0.32,
++         4.2
++        ],
++        "_rule": "I9 while \"electron stream -> energy\" is spoken (audit.mjs measures the subject as drawn)"
+        }
+       },
+       {
+@@ -1371,6 +1378,13 @@
+        "grade": {
+         "exposure": -1.2,
+         "saturation": 0.6
++       },
++       "symbol": {
++        "during": [
++         0.32,
++         4.2
++        ],
++        "_rule": "I9 while \"electron stream -> energy\" is spoken (audit.mjs measures the subject as drawn)"
+        }
+       },
+       {
+@@ -1598,6 +1612,13 @@
+        "grade": {
+         "exposure": -1.2,
+         "saturation": 0.6
++       },
++       "symbol": {
++        "during": [
++         0.32,
++         4.2
++        ],
++        "_rule": "I9 while \"electron stream -> energy\" is spoken (audit.mjs measures the subject as drawn)"
+        }
+       },
+       {
+@@ -1825,6 +1846,13 @@
+        "grade": {
+         "exposure": -1.2,
+         "saturation": 0.6
++       },
++       "symbol": {
++        "during": [
++         0.32,
++         4.2
++        ],
++        "_rule": "I9 while \"electron stream -> energy\" is spoken (audit.mjs measures the subject as drawn)"
+        }
+       },
+       {
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index 6e87bce..908fba8 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -875,6 +875,13 @@
+           "enter"
+          ]
+         ]
++       },
++       "symbol": {
++        "during": [
++         2.28,
++         4.57
++        ],
++        "_rule": "I9 from its lighting until \"era\" (\"physical power\" on screen)"
+        }
+       },
+       {
+@@ -1224,6 +1231,13 @@
+           "enter"
+          ]
+         ]
++       },
++       "symbol": {
++        "during": [
++         2.63,
++         4.57
++        ],
++        "_rule": "I9 from its lighting until \"era\" (\"physical power\" on screen)"
+        }
+       },
+       {
+@@ -1403,6 +1417,13 @@
+           "enter"
+          ]
+         ]
++       },
++       "symbol": {
++        "during": [
++         2.98,
++         4.57
++        ],
++        "_rule": "I9 from its lighting until \"era\" (\"physical power\" on screen)"
+        }
+       },
+       {
+@@ -1732,6 +1753,13 @@
+           "enter"
+          ]
+         ]
++       },
++       "symbol": {
++        "during": [
++         3.33,
++         4.57
++        ],
++        "_rule": "I9 from its lighting until \"era\" (\"physical power\" on screen)"
+        }
+       },
+       {
+@@ -1865,6 +1893,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       5.77,
++       7.42
++      ],
++      "_rule": "I9 while \"cognitive power\" is on screen"
++     },
+      "_rule": "I9 147 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+@@ -2215,6 +2250,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       6.07,
++       7.42
++      ],
++      "_rule": "I9 while \"cognitive power\" is on screen"
++     },
+      "_rule": "I9 147 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+@@ -2565,6 +2607,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       6.37,
++       7.42
++      ],
++      "_rule": "I9 while \"cognitive power\" is on screen"
++     },
+      "_rule": "I9 120 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+@@ -2915,6 +2964,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       6.67,
++       7.42
++      ],
++      "_rule": "I9 while \"cognitive power\" is on screen"
++     },
+      "_rule": "I9 132 u at zoom 4.2; inside its own opening (gate 4n (4))"
+     },
+     {
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 73e6be6..689682b 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -3542,6 +3542,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       18.37,
++       20.43
++      ],
++      "_rule": "I9 while its label is on screen"
++     },
+      "_why": "the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)"
+     },
+     {
+@@ -3654,6 +3661,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       18.25,
++       20.43
++      ],
++      "_rule": "I9 while its label is on screen"
++     },
+      "_why": "the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)"
+     },
+     {
+@@ -3766,6 +3780,13 @@
+        ]
+       ]
+      },
++     "symbol": {
++      "during": [
++       18.13,
++       20.43
++      ],
++      "_rule": "I9 while its label is on screen"
++     },
+      "_why": "the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)"
+     },
+     {
