@@ -419,3 +419,31 @@ Every remaining flat radial fill in the film without `radial.fit: "ellipse"` (fo
 - **0–12 s, the Unit 1 radio**: the cabinet's occlusion ([140, 7]) was a flat band across the sill between the feet, with a step from luma 52 to 120 at its lower edge (column 820–860 px, 3 s). It's now [150, 12] centred 4 u higher, fitted, with the plateau profile, so the gap under the cabinet darkens smoothly from the body (luma 17) to the sill (52). The feet's contact shadows are fitted. The radio's sound (`plan/locked/u1-radio.json`) is untouched.
 
 **Verified** in a clean worktree on the 33-step chain: builders reproduce the patched JSON byte for byte (radio.json, energy.json, power.json and windows.json change); validate 0/0; audit with contrast 0–12.1 s and 56–93.63 s at 0.25 s PASS; stills at 3, 59, 70.6, 74 and 89 s read at full size against the chain without it, 74 and 89 s at 390 px. Evidence `18-cand_03.0_radio_occlusion_fit_before_after.jpg`, `18-cand_59.0_report_glow_fit_before_after.jpg`, `18-cand_70.6_wire_pulse_fit_before_after.jpg`, `18-cand_74.0_load_shadows_fit_before_after.jpg`, `18-cand_89.0_machine_shadows_glows_fit_before_after.jpg` (before left, after right), `18-cand_74.0_loads_390px.jpg`, `18-cand_89.0_machines_390px.jpg`. A side effect to judge by eye: the fitted machine glows light a smaller area, so the loom and the press read a little darker at 89 s.
+
+## r4-4ab-think-hold.patch (gate 4ab, hourly run 2026-12-06 18:32Z)
+
+Gate run 3's qa.py failed a frozen picture at 82.70–84.60 s: "Think about it" and the silence after it. The hold is designed: PLAN 2.9 ("designed stillness, 82.8–84.5", "the arcs freeze"), build_u2.py's camera note ("then stillness through 'Think about it'"), and r2's frozen moment, which Hadi kept in his verbatim review (P6: "You have a nice sound effect where you say think about it, which silence everything with a good sound effect. That part is very nice. Don't change it."). Unit 1's designed hold already declares its window; this unit never did. `unit_json` gains a `qa` argument and earth.json declares `qa.allowStill` from the last arc's end (`t_arc1`, the picture's last change, L16 − 0.76 s) to the unit's end, in L16-relative time so it follows any retiming. Picture and sound are unchanged (only the `qa` key is added).
+
+The fresh reviewer read the hold as "static after a move" (skill §0). That reading is answered, not fixed: an ambient layer (a slow push, twinkle) would change the moment Hadi asked to keep. If he wants life in it, the alternative is a 4% push in through the silence that the descent (2.10) continues, which needs CAM_P0 matched.
+
+**Verified:** builders reproduce the patched JSON byte for byte (only earth.json changes); validate 0/0; `qa.py` reads `allowStill [(35.6, 38.02), (82.26, 84.61)]` on the chain, which covers 82.70–84.60 s.
+
+## r4-4ac-sub-lines.patch (gate 4ac, hourly run 2026-12-06 18:32Z)
+
+Gate run 3's fresh read squinted at the T2 sub-lines at 25% and at 390 px: "Google alone · by Google's own count" (17–20 s) and the Epoch pair (31–37 s), against Hadi's P9 ("either too small or … a little bit smaller than what needs to be easily readable"). Measured cause: they were 30 u (not T2's 25 u floor, as the gate row first said) but set in Inter Regular, whose 0.088 em stem is about 5 px at 1080p and about 1 px at phone width.
+
+- The three T2 lines use Inter Medium (new font token `bodyMedium`, `assets/fonts/Inter-Medium.woff`, OFL; stem 0.106 em; STANDARDS T7 note).
+- The 1.4 pair grows: "tokens processed every month" 36 → 42 u (T1) at y 310, "Google alone …" 30 → 33 u (T2, 79% of its T1) at y 360, clear of the tower tip; its halo scales with it (halo(44)).
+- The 300t pair keeps 30 u (79% of its 38 u line): any wider and the 585 u sub-line leaves title-safe or reaches the 2026 disk. Medium is wider, so the group moves 340 → 346 (left edge x 53.7, T5).
+
+Review films (`review-*.json`) are not in this patch; run `python3 tools/sync_reviews.py` after applying (they were already out of step on `standards` on the branch).
+
+**Verified:** builders reproduce the patched JSON byte for byte (sky.json changes); validate 0/0; audit with contrast 12.1–46.9 s @ 0.25 s (see the WORKLOG line for the result); stills at 16.5, 18.8, 20.4, 23.5 and 33.5 s read full size and at 390 px. Evidence `21-cand_18.8_google_line_before_after.jpg`, `21-cand_33.5_epoch_lines_before_after.jpg` (before left), `21-cand_18.8_390px.jpg`, `21-cand_33.5_390px.jpg`.
+
+## r4-4ad-u3-shares.patch (gate 4ad, hourly run 2026-12-06 18:32Z)
+
+The next-word shares (62%, 17%, 12%, 9%; 110–112 s) were T2 at 26 u beside 34 u words and failed the fresh read at 390 px. They are what the beat shows (the model's probabilities), not a qualifier, so they're T1 (STANDARDS T1: "numbers, labels that carry meaning") at 34 u, as the words beside them (the camera here is at zoom 0.994, so 33 u drew 32.8 u and failed the audit). The widest row ("62%", 71 u) ends at world x 941, inside title-safe (T5).
+
+Still open from 4ad: the two unspoken block labels (15.5 u × 1.7 = 26 u, 116–118 s) and Unit 4's chalk sub-lines (138–154 s), for a later run.
+
+**Verified:** builders reproduce the patched JSON byte for byte (desk.json changes); validate 0/0; audit with contrast 106–118 s @ 0.1 s (see the WORKLOG line); still at 111 s full size and at 390 px. Evidence `21-cand_111.0_shares_t1.jpg`, `21-cand_111.0_390px.jpg`.

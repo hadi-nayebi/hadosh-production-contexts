@@ -12,7 +12,7 @@
 - All music, the radio-dial cold open and the sound effects are synthesized in this branch by `tools/make_audio.py` from each unit's `audio-spec.json`. No third-party audio.
 
 ## Type
-- Inter and Inter Display, © The Inter Project Authors, SIL Open Font License 1.1.
+- Inter and Inter Display, © The Inter Project Authors, SIL Open Font License 1.1 (`assets/fonts/OFL-Inter.txt`). Inter Medium (`Inter-Medium.woff`) is from the inter-ui 3.19.3 npm package, unmodified.
 - Montserrat, © The Montserrat Project Authors, SIL OFL 1.1.
 - Crimson Text, © The Crimson Text Project Authors, SIL OFL 1.1.
 - Anonymous Pro, © Mark Simonson, SIL OFL 1.1.

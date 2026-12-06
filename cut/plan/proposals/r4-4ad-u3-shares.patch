@@ -1,0 +1,150 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index d665b89..1f248ce 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -310,9 +310,9 @@ blank, _ = tile('t-blank', None, BX, ROW_Y, R3(t20 - 0.35), COVERED, glow=True,
+                         'at': [BX, ROW_Y - 2], 'time': [R3(flip_t + 0.32), COVERED]}])
+ blank['_why'] = 'the glowing blank waits for the next word; at "next" in L22 it flips to "oven" (3.5)'
+ nodes.append(blank)
+-# candidates rise above the blank at "next" (3.3): word (T1 33 u), bar (amber), share (T2 26 u)
++# candidates rise above the blank at "next" (3.3): word (T1 34 u), bar (amber), share (T1 34 u, gate 4ad)
+ LABEL_Z = 21     # readable labels sit above the lamp cone (z 20, screen blend), which washed them to 1.8:1 (T6, measured by R5)
+-CAND_BAR = 800   # bar start; the longest row (62 u bar + '62%' at 26 u) ends at x ~925, inside title-safe (T5)
++CAND_BAR = 800   # bar start; the longest row (62 u bar + '62%' at 34 u, 71 u wide) ends at world x 941, inside title-safe (T5, audited)
+ CANDS = [('oven', 62), ('bag', 17), ('fridge', 12), ('box', 9)]
+ for k, (w, p) in enumerate(CANDS):
+     y = R3(ROW_Y - 80 - 44 * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
+@@ -320,7 +320,8 @@ for k, (w, p) in enumerate(CANDS):
+     nodes.append({'id': f'c-bar-{w}', 'type': 'shape', 'shape': 'rect', 'space': 'world', 'time': [t0, t1], 'z': LABEL_Z, 'depth': {'d': 1},
+                   'at': [CAND_BAR, R3(y - 9)], 'size': [R3(1.0 * p), 18], 'fill': 'amber', 'origin': [CAND_BAR, y],
+                   'tracks': {'scaleX': [[t0, 0], [R3(t0 + 0.5), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
+-    nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 26, 'T2', 'textWarm', [R3(CAND_BAR + p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=LABEL_Z))
++    nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 34, 'T1', 'textWarm', [R3(CAND_BAR + p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=LABEL_Z,
++                      _why='gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)'))
+ 
+ # ---- the stamp and the blocks (3.4) ----
+ # The impression sits wholly on the small paper, tilted with it (its lower edge measures -9.9 deg; -8 leaves a hand-pressed
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 57712bb..6ae8e9f 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -2703,10 +2703,10 @@
+      "type": "text",
+      "copy": "cand.p.oven",
+      "font": "display",
+-     "size": 26,
++     "size": 34,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+       870,
+       372
+@@ -2755,13 +2755,14 @@
+      "halo": {
+       "color": "#0A0602",
+       "spread": 0.08,
+-      "blur": 8,
++      "blur": 10,
+       "passes": 3,
+       "alpha": 1,
+       "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+      },
+      "space": "world",
+-     "z": 21
++     "z": 21,
++     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
+     },
+     {
+      "id": "c-bag",
+@@ -2892,10 +2893,10 @@
+      "type": "text",
+      "copy": "cand.p.bag",
+      "font": "display",
+-     "size": 26,
++     "size": 34,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+       825,
+       328
+@@ -2944,13 +2945,14 @@
+      "halo": {
+       "color": "#0A0602",
+       "spread": 0.08,
+-      "blur": 8,
++      "blur": 10,
+       "passes": 3,
+       "alpha": 1,
+       "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+      },
+      "space": "world",
+-     "z": 21
++     "z": 21,
++     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
+     },
+     {
+      "id": "c-fridge",
+@@ -3081,10 +3083,10 @@
+      "type": "text",
+      "copy": "cand.p.fridge",
+      "font": "display",
+-     "size": 26,
++     "size": 34,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+       820,
+       284
+@@ -3133,13 +3135,14 @@
+      "halo": {
+       "color": "#0A0602",
+       "spread": 0.08,
+-      "blur": 8,
++      "blur": 10,
+       "passes": 3,
+       "alpha": 1,
+       "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+      },
+      "space": "world",
+-     "z": 21
++     "z": 21,
++     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
+     },
+     {
+      "id": "c-box",
+@@ -3270,10 +3273,10 @@
+      "type": "text",
+      "copy": "cand.p.box",
+      "font": "display",
+-     "size": 26,
++     "size": 34,
+      "color": "textWarm",
+      "align": "left",
+-     "tier": "T2",
++     "tier": "T1",
+      "at": [
+       817,
+       240
+@@ -3322,13 +3325,14 @@
+      "halo": {
+       "color": "#0A0602",
+       "spread": 0.08,
+-      "blur": 8,
++      "blur": 10,
+       "passes": 3,
+       "alpha": 1,
+       "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+      },
+      "space": "world",
+-     "z": 21
++     "z": 21,
++     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
+     },
+     {
+      "id": "stamp",
