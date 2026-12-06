@@ -1,13 +1,25 @@
 diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
-index a6d1267..7afa5b2 100644
+index a6d1267..94bfcbb 100644
 --- a/cut/plan/build/build_u2.py
 +++ b/cut/plan/build/build_u2.py
-@@ -645,14 +645,42 @@ def plate_fade(rect, fade):
+@@ -634,8 +634,9 @@ assert t_o0 < L15s, 'the zoom out starts before L15'
+ # its edge in frame (zoom thresholds missed this: the camera sits off the region's centre, on its metro). Each fade lasts at
+ # least 10 frames (skill §4: a transition runs 10-20 frames), starting earlier inside the core if needed, so it never pops.
+ REG_FADE = 0.22
++ZOOM_EASE = 'scaleZoom'   # gate 4r: the ease of the city -> Earth zoom, one name for the camera path, the fades and the stars (r4-verify 4r table: 'scaleZoom' keeps the hand-overs under 3x)
+ def frame_at(t):   # the compiler's camera path (van Wijk, signature ease), as zoom_times uses it: (x0, x1, y0, y1) in world units
+-    f = bez(*EASES['signature']); q = min(1, max(0, (t - t_o0) / (t_scale - t_o0)))
++    f = bez(*EASES[ZOOM_EASE]); q = min(1, max(0, (t - t_o0) / (t_scale - t_o0)))
+     x, y, w = zoompan((CAM_O0[0], CAM_O0[1], W / CAM_O0[2]), (CAM_O1[0], CAM_O1[1], W / CAM_O1[2]), 1.42, f(q)); h = w * H / W
+     return x - w / 2, x + w / 2, y - h / 2, y + h / 2
+ def plate_fade(rect, fade):
+@@ -645,14 +646,42 @@ def plate_fade(rect, fade):
      t_a = min(t_core, t_edge - 10 / 30)
      assert t_a >= t_o0, 'the fade starts after the landing'
      return [[o(R3(t_a)), 1], [o(R3(t_edge)), 0, 'smooth']], t_a, t_edge
 -CITY_OP, tc0, tc1 = plate_fade(AE, CITY_FADE); REG_OP, tr0, tr1 = plate_fade(RG, REG_FADE)
 -assert tc1 <= tr0, 'the region is fully opaque under the city until the city is gone'
+-tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
 +# Gate 4r (s-claude-042): the three plates were 10x and 17.6x apart in resolution, so each incoming plate arrived magnified
 +# (the region 3.5x through the city's fade, the Earth 22x through the region's: the grey wash and the yellow smear at
 +# 78.1-78.9 s). Two registered detail plates sit between them, each a detail pass on a crop of its parent centred on the
@@ -36,7 +48,7 @@ index a6d1267..7afa5b2 100644
 +    x0, x1, _, _ = frame_at(t); return W / ((x1 - x0) * px_per_u)
 +MAGS = {'metro at the city fade': magnification(tc0, 5760 / MET[2]), 'region at the metro fade': magnification(tm0, 5760 / RG[2]),
 +        'West-Med at the region fade': magnification(tr0, 5760 / WM[2]), 'Earth at the West-Med fade': magnification(tw0, 4096 / GE)}
- tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, 'signature', [W / GD * 1.3, W / GD * 0.9])
++tz_s = zoom_times(CAM_O0, CAM_O1, t_o0, t_scale, ZOOM_EASE, [W / GD * 1.3, W / GD * 0.9])
  STARS = lambda id_, unit_dur, op: {'id': id_, 'type': 'image', 'asset': 'U2-starfield', 'space': 'frame', 'at': [0, 0], 'size': [W, H], 'z': 0, 'time': [0, unit_dur],
      'tracks': {'opacity': op}, '_why': 'r4 #52: space behind the Earth (tools/starfield.py); frame space, so it holds still while the Earth shrinks, as distant stars would'}
  earth = [STARS('stars', ou.duration, [[0, 0], [o(tz_s[0]), 0], [o(tz_s[1]), 1, 'smooth']]),
@@ -47,8 +59,12 @@ index a6d1267..7afa5b2 100644
           plate('city', 'U2-city-aerial-night', AE, 3, unit_dur=ou.duration, tracks={'opacity': CITY_OP}, edgeFade={'left': CITY_FADE, 'right': CITY_FADE, 'top': CITY_FADE, 'bottom': CITY_FADE})]
  # token arcs between lit cities: 30 short hops, drawn in a wave as the Earth comes into view, then holding still ("Think about it")
  rng = random.Random(15); vis = [p for p in cities if (p[0] * GE - GC[0]) ** 2 + (p[1] * GE - GC[1]) ** 2 < (0.43 * GE) ** 2]
-@@ -680,9 +708,9 @@ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_sc
-          'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
+@@ -677,12 +706,12 @@ for k in range(NARC):
+                   'draw': [[o(t0), 0], [o(t0 + 0.8), 1, 'out']], 'brush': {'width': R3(3 / CAM_O1[2]), 'color': 'heroAmber', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': k},
+                   'style': {'filter': 'drop-shadow(0px 0px 6px rgba(255,181,71,0.9))'}, 'strokeRole': 'secondary'})
+ cam_o = {'zoomSpace': 'log', 'x': [[0, CAM_O0[0]], [o(t_o0), CAM_O0[0]], [o(t_scale), CAM_O1[0]]], 'y': [[0, round(CAM_O0[1] + LAND_OFF, 5)], [LAND, CAM_O0[1], 'out']] + ([[o(t_o0), CAM_O0[1]]] if o(t_o0) > LAND + 1e-9 else []) + [[o(t_scale), CAM_O1[1]]],
+-         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': 'signature'}],
++         'zoom': [[0, R3(CAM_O0[2])], [o(t_o0), R3(CAM_O0[2])], [o(t_scale), R3(CAM_O1[2])]], 'paths': [{'time': [o(t_o0), o(t_scale)], 'ease': ZOOM_EASE}],
           '_why': 'one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through "Think about it" (2.9: everything holds)'}
  write(U / 'assets/copy-earth.json', C5)
 -write(U / 'earth.json', unit_json(ou, 'Unit 2e · the whole Earth; Think about it (PLAN 2.8-2.9)', 'copy-earth.json', ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night'],
@@ -60,7 +76,7 @@ index a6d1267..7afa5b2 100644
  # ================= 2.10-2.11 (u2-power) L17: physical power, cognitive power; the library window =================
  L17s, L17e = speech('L17')
 diff --git a/cut/units/02-work/earth.json b/cut/units/02-work/earth.json
-index ff6fffd..096a84d 100644
+index ff6fffd..98b4841 100644
 --- a/cut/units/02-work/earth.json
 +++ b/cut/units/02-work/earth.json
 @@ -12,10 +12,18 @@
@@ -82,6 +98,29 @@ index ff6fffd..096a84d 100644
    "U2-city-aerial-night": {
     "src": "assets/img/U2-city-aerial-night.jpg",
     "kind": "image"
+@@ -81,7 +89,7 @@
+      0.2,
+      4.17
+     ],
+-    "ease": "signature"
++    "ease": "scaleZoom"
+    }
+   ],
+   "_why": "one log-space zoom out from the city to the whole Earth (van Wijk path), then stillness through \"Think about it\" (2.9: everything holds)"
+@@ -159,11 +167,11 @@
+         0
+        ],
+        [
+-        2.316,
++        3.037,
+         0
+        ],
+        [
+-        2.553,
++        3.232,
+         1,
+         "smooth"
+        ]
 @@ -193,6 +201,47 @@
        7.12
       ]
@@ -110,11 +149,11 @@ index ff6fffd..096a84d 100644
 +     "tracks": {
 +      "opacity": [
 +       [
-+        1.555,
++        2.27,
 +        1
 +       ],
 +       [
-+        1.888,
++        2.603,
 +        0,
 +        "smooth"
 +       ]
@@ -130,10 +169,28 @@ index ff6fffd..096a84d 100644
      {
       "id": "region",
       "type": "image",
-@@ -234,6 +283,47 @@
-       "bottom": 0.22
-      }
-     },
+@@ -217,11 +266,52 @@
+      "tracks": {
+       "opacity": [
+        [
+-        1.107,
++        1.627,
++        1
++       ],
++       [
++        1.96,
++        0,
++        "smooth"
++       ]
++      ]
++     },
++     "edgeFade": {
++      "left": 0.22,
++      "right": 0.22,
++      "top": 0.22,
++      "bottom": 0.22
++     }
++    },
 +    {
 +     "id": "metro",
 +     "type": "image",
@@ -158,23 +215,43 @@ index ff6fffd..096a84d 100644
 +     "tracks": {
 +      "opacity": [
 +       [
-+        0.978,
-+        1
-+       ],
-+       [
-+        1.312,
-+        0,
-+        "smooth"
-+       ]
-+      ]
-+     },
-+     "edgeFade": {
-+      "left": 0.22,
-+      "right": 0.22,
-+      "top": 0.22,
-+      "bottom": 0.22
-+     }
-+    },
-     {
-      "id": "city",
-      "type": "image",
++        1.4,
+         1
+        ],
+        [
+-        1.44,
++        1.733,
+         0,
+         "smooth"
+        ]
+@@ -258,11 +348,11 @@
+      "tracks": {
+       "opacity": [
+        [
+-        0.637,
++        0.8,
+         1
+        ],
+        [
+-        0.97,
++        1.133,
+         0,
+         "smooth"
+        ]
+diff --git a/cut/video.json b/cut/video.json
+index 83664f0..a11f4af 100644
+--- a/cut/video.json
++++ b/cut/video.json
+@@ -201,6 +201,12 @@
+       0,
+       1,
+       1
++    ],
++    "scaleZoom": [
++      0.37,
++      0,
++      0.63,
++      1
+     ]
+   },
+   "qa": {
