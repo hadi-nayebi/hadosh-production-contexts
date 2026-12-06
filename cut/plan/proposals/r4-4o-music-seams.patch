@@ -1,0 +1,69 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index 2f69b59..2821cbc 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -540,6 +540,9 @@ for _cid in ['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07']:
+     assert _cid == 'L01' or _b - _a >= 0.1, ('A4: no gap to move the score in before', _cid, _a, _b)
+     SKY_MUSIC_TRACK += [[R3(_a), _prev_off], [R3(_b), SKY_LINE_OFFSET[_cid]]]
+     _prev_end, _prev_off = _s1, SKY_LINE_OFFSET[_cid]
++# Gate 4o (2026-12-06): the score runs on into u2-street at the unit gain, so after L07 the offset returns to 0 dB in the gap
++# (music may rise between lines, explainer-audio-mix §1): a gain step at the 46.85 s join was a click in the music stem.
++SKY_MUSIC_TRACK += [[R3(_prev_end + 0.2), _prev_off], [R3(sky_u.duration - 0.2), 0.0]]
+ sky_audio = [L01_audio] + [clip(sky_u, c, 'voice', fadeIn=0.01, fadeOut=0.02) for c in ['L02', 'L03', 'L04', 'L05', 'L06', 'L07']] + \
+   [music_clip(sky_u, MUSIC_GAIN, fadeIn=1.2, gainTrack=SKY_MUSIC_TRACK, _why='the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)'),
+    SFX('sfx-wind-gust', s(L07e + CLEAR), fx_to('sfx-wind-gust', L01_LEVEL - 14))]   # the flock's rush in the gap after L07: an effect stays well under the voice (A2), 14 dB down
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 8426536..25b7318 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -126,7 +126,7 @@ for k, crop in {'lamp': LAMP_CROP}.items():
+     dissolve.append({'id': f'xf-{k}', 'type': 'image', 'space': 'world', 'depth': {'d': 1}, 'time': [t0, room_u.duration], 'asset': 'U3-desk', 'crop': list(crop),
+                      'at': wa, 'size': ws, 'z': 10, 'edgeFade': {'left': 0.3, 'bottom': 0.35},
+                      'tracks': {'opacity': [[t0, 0], [R3(t0 + LAMP_LEAD), 1, 'signature']]}})
+-room_audio = [clip(room_u, 'L18', 'voice', fadeIn=0.01, fadeOut=0.02), music_clip(room_u, MUSIC_GAIN_ROOM, fadeIn=0.4)]
++room_audio = [clip(room_u, 'L18', 'voice', fadeIn=0.01, fadeOut=0.02), music_clip(room_u, MUSIC_GAIN_ROOM, gainTrack=[[0, 4.5], [0.25, 0.0]], _why='gate 4o: the score continues from u2-power at -15 dB and settles to -19.5 before L18 (0.3 s); a fade from silence here was a step to zero, a click at 93.63 s')]
+ room_json = {'id': room_u.id, 'title': 'Unit 3a · the library reading room (PLAN 3.1)', 'duration': room_u.duration, 'copy': 'assets/copy-room.json',
+              'assets': {**ASSETS, 'copy': {'src': 'assets/copy-room.json', 'kind': 'copy'}}, 'cues': {'L18': r(L18s), 'trail': r(t_trail), 'handoff': room_u.duration},
+              'camera': room_cam, 'audio': room_audio, 'duck': DUCK,
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index 11d4c4e..d0b2851 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -255,6 +255,14 @@
+     [
+      25.82,
+      -1.7
++    ],
++    [
++     33.05,
++     -1.7
++    ],
++    [
++     34.5,
++     0.0
+     ]
+    ],
+    "_why": "the score enters with the narrator after the silent final channel change (explainer-audio-mix §4); MUSIC_GAIN from audioqa: 22 dB under speech, never under 20 (A3, A4)"
+diff --git a/cut/units/03-origin/room.json b/cut/units/03-origin/room.json
+index dc8890e..5522119 100644
+--- a/cut/units/03-origin/room.json
++++ b/cut/units/03-origin/room.json
+@@ -147,7 +147,17 @@
+    "to": 94.8,
+    "gain_dB": -19.5,
+    "bus": "music",
+-   "fadeIn": 0.4
++   "gainTrack": [
++    [
++     0,
++     4.5
++    ],
++    [
++     0.25,
++     0.0
++    ]
++   ],
++   "_why": "gate 4o: the score continues from u2-power at -15 dB and settles to -19.5 before L18 (0.3 s); a fade from silence here was a step to zero, a click at 93.63 s"
+   }
+  ],
+  "duck": [
