@@ -250,6 +250,8 @@ function drawNode(g, n, t, ctx) {
   else if (AUDIT_MODE === 'notext' && (n.type === 'text' || n.textOf)) { /* audit (T6): the frame as seen, without its text (typed or handwritten) */ }
   else if (AUDIT_MODE === 'particles' && !isParticle(g, n, t)) { /* audit (I3): only particles (swarms, flows, small filled dots and motes) */ }
   else if (AUDIT_MODE === 'ink' && !(n.type === 'text' || n.textOf)) { /* audit (I3): only the glyphs (shadows and halos off) */ }
+  else if (AUDIT_MODE === 'symonly' && n.type !== 'image') { /* audit (I9): only the symbols' masks */ }
+  else if (AUDIT_MODE === 'symkey' && n.blend && n.blend !== 'normal' && !SYMKEY.has(n.id)) { /* audit (I9): light layers (add, screen, multiply) don't hide an object */ }
   else { if (AUDIT && g === AUDIT_CANVAS && !AUDIT_MODE && n.textOf) auditHandwriting(g, n, t, c2);
     const prev = AUDIT_NODE; AUDIT_NODE = n; TYPES[n.type].draw(g, n, t, c2); AUDIT_NODE = prev; }
   g.restore();
@@ -508,6 +510,8 @@ function drawImageFit(g, n, im, x, y, w, h) {
   else g.drawImage(im, x, y, w, h); }
 TYPES.image = { draw(g, n, t, ctx) {
   const [x, y] = n.at, [w, h] = n.size;
+  if (AUDIT_MODE === 'symonly' || AUDIT_MODE === 'symkey') { const key = SYMKEY.get(n.id); if (key) { const im = n.frames ? n._u.assets[n.frames[0]]._img : n._u.assets[n.asset]._img;
+      g.globalAlpha = 1; drawImageFit(g, n, symbolMask(im, SYMBOL_ALPHA, key), x, y, w, h); return; } if (AUDIT_MODE === 'symonly') return; }
   if (n.frames) { const f = clamp(track(n.tracks?.frame, n.frameMode === 'step' ? stepTime(n, t) : nodeTime(n, t), 0), 0, n.frames.length - 1), i = Math.floor(f), k = n.frameMode === 'step' ? 0 : f - i;
     const A = n._u.assets[n.frames[i]]._img, B = n._u.assets[n.frames[Math.min(i + 1, n.frames.length - 1)]]._img;
     // first half: B fades in over A; second half: A fades out under B (no density dip on opaque areas)
@@ -537,6 +541,29 @@ function alphaBox(im, thr) { const key = '_abox' + thr; if (im[key]) return im[k
   const d = x.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > thr) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
   return im[key] = x1 < 0 ? null : [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h]; }
+// I9 visibility: an object hidden behind a plate is not shown at any size (the locomotive at 87-89 s sat under the quay
+// plate, z 3.5 < 4, while the size check passed). Each symbol drawn in the frame gets a key colour; its alpha mask
+// (alpha > standards.symbol.alpha) is drawn in that colour (1) alone and (2) in the frame as composed, where every
+// normal-blend node above it still covers it (light layers with add/screen/multiply blends don't hide an object). Its
+// image twins (same asset, place and size: an idle/lit pair) carry the same key, so a lit twin over the idle one is the
+// object, not an occluder. visible = key pixels in (2) / key pixels in (1). Edge pixels blended by antialiasing don't
+// match the key exactly in either pass, so the ratio is over interior pixels.
+const SYMKEY = new Map(), maskCache = new Map();
+function symbolMask(im, thr, key) { const k = im.src + '|' + thr + '|' + key; let c = maskCache.get(k); if (c) return c;
+  c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
+  const D = x.getImageData(0, 0, c.width, c.height), d = D.data; for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] > thr; d[i] = key[0]; d[i + 1] = key[1]; d[i + 2] = key[2]; d[i + 3] = on ? 255 : 0; }
+  x.putImageData(D, 0, 0); maskCache.set(k, c); return c; }
+const KEYS = [[255, 0, 255], [0, 255, 255], [255, 255, 0], [0, 0, 255], [255, 0, 0], [0, 255, 0], [255, 0, 128], [128, 0, 255]];
+function symbolVisibility(T_, symbols) {
+  const live = [...new Set(symbols.map(y => y.id))].slice(0, KEYS.length); if (!live.length) return; const u = unitAt(T_);
+  SYMKEY.clear(); live.forEach((id, i) => SYMKEY.set(id, KEYS[i]));
+  for (const id of live) { const s = u.byId[id]; for (const n of Object.values(u.byId)) if (n !== s && n.type === 'image' && n.asset && n.asset === s.asset && String(n.at) === String(s.at) && String(n.size) === String(s.size)) SYMKEY.set(n.id, SYMKEY.get(id)); }
+  const w = auditCv.width, h = auditCv.height, grab = mode => { AUDIT_MODE = mode; AUDIT_CANVAS = auditG; AUDIT = {texts: [], strokes: new Map(), writing: new Set()};
+    drawFrame(auditG, T_, {post: false, clear: true, shadows: false}); AUDIT_MODE = null; AUDIT = null; AUDIT_CANVAS = null; return auditG.getImageData(0, 0, w, h).data; };
+  const count = d => { const c = new Array(live.length).fill(0); for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 250) continue;
+      for (let j = 0; j < live.length; j++) { const K = KEYS[j]; if (Math.abs(d[i] - K[0]) <= 2 && Math.abs(d[i + 1] - K[1]) <= 2 && Math.abs(d[i + 2] - K[2]) <= 2) { c[j]++; break; } } } return c; };
+  const alone = count(grab('symonly')), seen = count(grab('symkey')); SYMKEY.clear();
+  for (const y of symbols) { const j = live.indexOf(y.id); if (j < 0) continue; y.maskPx = alone[j]; y.visible = alone[j] ? Math.min(1, seen[j] / alone[j]) : 0; } }
 function auditSymbol(g, n, im, x, y, w, h, opacity, t) {
   if (!AUDIT || g !== AUDIT_CANVAS || AUDIT_MODE || !AUDIT.symbols || !im) return;
   const thr = SYMBOL_ALPHA, b = alphaBox(im, thr); if (!b) return;
@@ -1198,6 +1225,7 @@ function auditAt(T_, opts = {}) {
     let hit = 0, all = 0; for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) { all++; if (img[(y * auditCv.width + x) * 4 + 3] > 80) hit++; }
     tx.lineCover = all ? hit / all : 0; }
   particlePass(T_, texts);
+  if (symbols.length) symbolVisibility(T_, symbols);
   if (opts.contrast) contrastPass(T_, texts, opts);
   return {t: T_, unit: unitAt(T_).id, texts, strokes, heroes, symbols, ...(birds ? {birds} : {})};
 }

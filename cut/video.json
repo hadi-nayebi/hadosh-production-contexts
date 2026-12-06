@@ -290,7 +290,8 @@
       "rule": "I9",
       "min": 112,
       "alpha": 128,
-      "_why": "I9: a meaning-carrying object (image node marked `symbol`) is at least 20% of frame height (112 u of 562.5) on its subject's longer side while its line is spoken; the subject is the image's alpha > 128 box (the measure gate run 2 row 4u used: soft baked shadows and glow edges stay under it), as drawn with every scale, depth projection and the camera"
+      "visibleMin": 0.75,
+      "_why": "I9: a meaning-carrying object (image node marked `symbol`) is at least 20% of frame height (112 u of 562.5) on its subject's longer side while its line is spoken; the subject is the image's alpha > 128 box (the measure gate run 2 row 4u used: soft baked shadows and glow edges stay under it), as drawn with every scale, depth projection and the camera; and at least 75% of that mask not hidden by nodes drawn over it (visibleMin: I8 lets a foreground partly occlude an object, but an object mostly hidden is not shown; measured on the candidate every symbol is 99.4-100% visible except the locomotive at 0%)"
     },
     "fxBlack": {
       "_rule": "A10",

@@ -1,0 +1,29 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index f428b6f..621e440 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -755,7 +755,10 @@ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+     assert max(hu, wu) >= 112 and (hu >= 112 or persp < 0.8), f'{a}: subject {hu:.0f} x {wu:.0f} u under I9'
+     ta = t_phys + 0.1 + i * 0.35; osc = [[q(ta), 0]] + [[R3(q(ta) + k * 0.18), (0.6 if k % 2 else -0.6), 'smooth'] for k in range(1, 40) if q(ta) + k * 0.18 < pu.duration]
+     tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, R3(25 * persp), 'linear']]}
+-    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4 if foot > 400 else 3.5, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, foot], 'tracks': tr,
++    # z 4 for all four, above the quay plate (z 4, earlier sibling): the locomotive at z 3.5 was drawn under the opaque
++    # industrial plate and never seen while "physical power" played (I9 visibility, 0% at 87.75-89.0 s); it stays behind
++    # the front machines by distance (scale, haze) and doesn't overlap them on screen (x 197-383 u vs 387+ u)
++    power.append({'id': f'machine-{i}', 'type': 'group', 'space': 'world', 'z': 4, 'time': [0, R3(q(t_era) + 1.4)], 'origin': [x, foot], 'tracks': tr,
+       '_rule': f'I9 subject {max(hu, wu):.0f} u; one scale ({hm} m at {KM} u/m x perspective {persp:.2f}); gate 4n (4)', 'children': [
+         {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.55), R3(max(4, wu * 0.07))], 'blend': 'multiply',
+          'fill': {'radial': {'stops': [[0, '#000000B0'], [0.6, '#00000060'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index 908fba8..a28e161 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -1287,7 +1287,7 @@
+      "id": "machine-2",
+      "type": "group",
+      "space": "world",
+-     "z": 3.5,
++     "z": 4,
+      "time": [
+       0,
+       5.97

@@ -18,7 +18,8 @@
 //
 // With a video.json standards "symbol" block it also checks I9 on every image node marked `symbol`: the subject's alpha box
 // (alpha > symbol.alpha) as drawn, in effective frame units, on its longer side, at least symbol.min while its line is spoken
-// (`symbol.during`; the whole time it is drawn if none) and it is at least `readableOpacity` visible. --symbol-log file.json
+// (`symbol.during`; the whole time it is drawn if none) and it is at least `readableOpacity` visible; and, with
+// symbol.visibleMin, that share of its subject's mask is not hidden by nodes drawn over it (light layers excepted). --symbol-log file.json
 // writes every measurement.
 //
 //   node tools/audit.mjs [--from s] [--to s] [--step 0.2] [--contrast] [--json report.json] [--hero-log h.json]
@@ -95,7 +96,8 @@ for (let t = from; t < to; t += step) {
     if (!fading && field < HERO.fieldMin - .05) add(HERO.rule, h.id, t, `hero amber field ${field.toFixed(1)} u across as drawn, minimum ${HERO.fieldMin} u`, field); }
   // I9: a meaning-carrying object's subject, as drawn, while its line is spoken (STANDARDS I9).
   if (SYM) for (const y of a.symbols || []) { if (!y.spoken || y.opacity < S.readableOpacity) continue; symSamples++;
-    slog.push({id: y.id, t: +t.toFixed(2), w: +y.w.toFixed(1), h: +y.h.toFixed(1), size: +y.size.toFixed(1), opacity: +y.opacity.toFixed(3), box: y.box.map(v => +v.toFixed(0))});
+    slog.push({id: y.id, t: +t.toFixed(2), w: +y.w.toFixed(1), h: +y.h.toFixed(1), size: +y.size.toFixed(1), visible: y.visible != null ? +y.visible.toFixed(3) : null, opacity: +y.opacity.toFixed(3), box: y.box.map(v => +v.toFixed(0))});
+    if (SYM.visibleMin != null && y.visible != null && y.visible < SYM.visibleMin - 1e-6) add(SYM.rule, y.id + ' (hidden)', t, `symbol subject ${(y.visible * 100).toFixed(0)}% visible in the frame as composed (${y.maskPx} px mask at 960 px), minimum ${(SYM.visibleMin * 100).toFixed(0)}%`, y.visible);
     if (y.size < SYM.min - 1e-6) add(SYM.rule, y.id, t, `symbol subject ${y.w.toFixed(0)} × ${y.h.toFixed(0)} u as drawn (longer side ${y.size.toFixed(1)} u), minimum ${SYM.min} u while its line is spoken`, y.size); }
   for (const s of a.strokes) { const role = s.role || S.stroke.defaultRole, min = Math.max(S.stroke.floor, S.stroke[role] ?? 0);
     if (s.w < min - 1e-6) add(s.w < S.stroke.floor ? 'L1' : role === 'primary' ? 'L2' : 'L3', s.id, t, `${role} stroke at ${s.w.toFixed(2)} u, minimum ${min} u`, s.w); }
