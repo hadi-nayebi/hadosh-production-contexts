@@ -62,6 +62,13 @@ shot_notes = {'45': 'The dot grows steadily into the first photograph. The photo
 shot_notes["60b"]="The wood tier rises on the spoken example after the viewer has considered the question."
 shot_notes["60"]="Hold on the homes while the narrator asks which property to add. Leave time for an answer."
 shot_notes["66"]="Approach the house tip and recover its twelve local examples before drawing material directions outward."
+shot_notes.update({
+ '68':'Rotate the individual means into natural materials, things built, and property regions in narration order.',
+ '69':'Group patrol, sport and transport. Hold all four color regions before moving the origin.',
+ '70':'Let the local halo recede. Reveal the long shared English direction while preserving its local chart.',
+ '71':'Pull back from the English tip and reveal twelve named language charts around their shared origin.',
+ '72':'Approach English boat, travel to the matching Spanish direction, and settle on barco.',
+ '73':'Pull back from Spanish and hold all twelve language maps together.'})
 rows=json.loads(Path(__file__).with_name("review-word-timing.json").read_text())
 beats=[(r["line"],[],shot_notes[r["beat"]]) for r in rows if r["beat"]!="entry"]
 if __name__=='__main__':

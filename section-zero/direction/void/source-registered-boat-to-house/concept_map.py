@@ -3,6 +3,7 @@ import math
 import numpy as np
 import cv2 as cv
 import home_space as homes
+from language_space import regroup,family_labels
 from direction_details import feed,key,member_offsets
 from teaching_props import prop,window
 
@@ -43,7 +44,7 @@ def expanded(im,phase,base,old_origin,api,boat_views):
         x=319*math.cos(r);y=222*math.sin(r)
         u=x*math.cos(yaw)-z*math.sin(yaw);depth=x*math.sin(yaw)+z*math.cos(yaw)
         v=y*math.cos(pitch)-depth*math.sin(pitch)
-        target=origin+np.array([u,v])
+        target=origin+(regroup(a,name,LAYOUT[name][2],phase,ease) if phase>=2.5 else np.array([u,v]))
         if name in base:return blend(base[name],target,open_map)
         return target
     destinations={name:endpoint(name) for name in LAYOUT}
@@ -128,7 +129,7 @@ def expanded(im,phase,base,old_origin,api,boat_views):
                 cvcolor=tuple(int(c*.85*bloom) for c in color)
                 cv.circle(im,tuple(np.rint(tip).astype(int)),max(1,round(3*bloom)),cvcolor,-1,cv.LINE_AA)
         alpha=ease(phase,.02,.2) if name in base else ease(progress,.72,.99)
-        alpha*=1-ease(phase,2.87,3.01)+ease(phase,3.76,3.9)
+        alpha*=1-ease(phase,2.46,2.55)
         if name in ('boatness','house'):alpha*=1-key_alpha
         if alpha:
             ray=tip-origin;ray=ray/max(1,np.linalg.norm(ray))
@@ -142,4 +143,5 @@ def expanded(im,phase,base,old_origin,api,boat_views):
     prop(im,'timber-cabin',(160,320),117,pair*.89)
     prop(im,'stone-manor',(160,446),108,pair*.89)
     for item in queue:homes.callout(im,*item,line,size=24)
+    if phase>=2.5:family_labels(im,phase,COLORS,ease)
     return im

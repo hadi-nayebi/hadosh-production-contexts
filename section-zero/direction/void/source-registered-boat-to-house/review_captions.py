@@ -85,3 +85,6 @@ Path('Direction-review.ass').write_text('\n'.join(ass)+'\n')
 assert ' '.join(w['word'] for g in groups for w in g)==' '.join(row['line'] for row in rows)
 if '--export' in sys.argv:
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i','Direction-from-boat-to-house.mp4','-vf','pad=1280:810:0:0:color=0x071016,ass=Direction-review.ass','-c:v','libx264','-threads','4','-crf','17','-preset','fast','-c:a','copy','-movflags','+faststart','Direction-local-to-concept-review.mp4'],check=True)
+
+if '--selectable' in sys.argv:
+    subprocess.run(['ffmpeg','-v','error','-y','-i','Direction-from-boat-to-house.mp4','-i','Direction-review.srt','-map','0','-map','1','-c','copy','-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','default','-movflags','+faststart','Direction-language-review.mp4'],check=True)

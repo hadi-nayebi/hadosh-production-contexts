@@ -16,6 +16,7 @@ poses={'45':0,'46':9.7,'47':19.5,'48':28.5,'49':35.5,'49a':39.95,'50':43,
        '60':129.2,'60b':131.95,'61':137.6,'62':145.3,'63':153.9,'63a':157.55,
        '64':159.95,'65':162.,'65a':167.6,'66':176.8,'66a':176.8,
        '67':176.8,'67a':176.8,'68':176.8,'69':176.8}
+poses.update({str(i):176.8 for i in range(70,74)})
 timing=json.loads((ROOT/'review-word-timing.json').read_text())
 words={row['beat']:{w['word'].strip('.,?!').lower():w['start']-7 for w in row['words']} for row in timing}
 def spoken(k,word):
@@ -37,7 +38,7 @@ x,y=zip(*sorted(knots.items()))
 assert min(np.diff(y))>=0
 camera=PchipInterpolator(x,y)
 map_ids=['66','66a','67','67a','68','69']
-abscissa=[starts[ids.index(k)] for k in map_ids]+[starts[-1]]
+abscissa=[starts[ids.index(k)] for k in map_ids]+[starts[ids.index("70")]]
 map_clock=PchipInterpolator(abscissa,[0,.14,1,1.97,2.5,3,4])
 def pose_time(real):
     return float(camera(max(0,real))) if real>=0 else real

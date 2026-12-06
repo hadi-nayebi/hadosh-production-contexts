@@ -16,7 +16,8 @@ PAGES = [
  ('Back from the homes', [('61',.64,'Brick and stone tiers'),('63',.50,'Leaving the home examples'),('63a',.60,'Tracing the common origin'),('64',.72,'Boat arrangement recovered')]),
  ('Tracing the other differences', [('65',.66,'Cutter and the patrol direction'),('65a',.58,'Sport and transport'),('66',.60,'The two home examples recur'),('66a',.74,'Material directions emerge')]),
  ('Local property windows', [('67a',.09,'Two local charts within the map'),('67a',.37,'Boat grouping changes to purpose'),('67a',.75,'House grouping changes to location'),('68',.48,'Local fans begin to resolve')]),
- ('The settled map', [('68',.76,'Means remain'),('69',.21,'Depth turn begins'),('69',.66,'Camera settles'),('69',.95,'Twelve common directions')])
+ ('Concept regions', [('68',.31,'Natural materials'),('68',.81,'Things built and properties'),('69',.62,'Activities join'),('69',.95,'Four visible regions')]),
+ ('Language space', [('70',.80,'English direction'),('71',.95,'Twelve local maps'),('72',.88,'Spanish boat direction'),('73',.98,'Settled language map')])
 ]
 
 def build(movie, output):
@@ -41,7 +42,7 @@ def build(movie, output):
             assert ok,(beat,frame)
             picture=Image.fromarray(cv.cvtColor(img,cv.COLOR_BGR2RGB))
             x=27+(idx%2)*533;y=404-(idx//2)*360
-            pdf.drawImage(ImageReader(picture),x,y,width=510,height=510*810/1280)
+            pdf.drawImage(ImageReader(picture),x,y,width=510,height=510*img.shape[0]/img.shape[1])
             pdf.setFillColorRGB(.94,.94,.92);pdf.setFont('Helvetica',14)
             secs=frame/30
             pdf.drawString(x,y-20,f'{int(secs)//60}:{secs%60:04.1f}   {label}')

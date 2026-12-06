@@ -153,6 +153,10 @@ def frame(i):
  index=min(len(durations)-1,max(0,np.searchsorted(starts,real,side="right")-1))
  beat=beat_ids[index]
  fraction=(real-starts[index])/durations[index]
+ if int(str(beat).rstrip("ab"))>=70:
+  from language_space import language_scene
+  from concept_map import LAYOUT,COLORS
+  return language_scene(void.copy(),int(beat),fraction,LAYOUT,COLORS,(arrow,line,circle,glow,ease,blend))
  t=pose_time(real)
  if t>=68.8:
   from identities import sticker

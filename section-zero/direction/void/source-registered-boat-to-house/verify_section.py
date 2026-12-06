@@ -17,7 +17,7 @@ streams=ffjson(['ffprobe','-v','error','-show_streams','-of','json',str(movie)])
 video=next(s for s in streams if s['codec_type']=='video')
 audio=next(s for s in streams if s['codec_type']=='audio')
 assert int(video['nb_frames'])==210+N
-assert video['avg_frame_rate']=='30/1' and video['width']==1280 and video['height']==810
+assert video['avg_frame_rate']=='30/1' and video['width']==1280 and video['height'] in (720,810)
 assert abs(float(audio['duration'])-(210+N)/30)<.04
 assert all(5<=d<=10 for d in durations)
 rows=json.loads(Path('review-word-timing.json').read_text())
