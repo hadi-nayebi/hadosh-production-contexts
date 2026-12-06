@@ -19,7 +19,7 @@ scenes=(
  ('The definition lands near it',84,5.2,355.6),
  ('The existing card changes purpose',85,7.05,365.7),
  ('The name follows the result',86,4.88,415.8),
- ('There is a reason to cross',89,7.83,392.0),
+ ('There is a reason to cross',89,-.27,401.7),
  ('The same crossing belongs to a book',91,5.8,419.6),
  ('Room for the book',93,5.75,438.0),
  ('The open window supplies context',96,4.5,462.4),
@@ -35,7 +35,9 @@ def stamp(seconds):
 old=cv.VideoCapture(str(args.before))
 new=cv.VideoCapture(str(args.current))
 for j,(title,beat,local,previous) in enumerate(scenes,1):
-    now=8029/30+clock[str(beat)]['offset']+local
+    row=clock[str(beat)]
+    when=local if local>=0 else row['seconds']+local
+    now=8029/30+row['offset']+when
     for width in (360,640):
         a,b=picture(old,previous,width),picture(new,now,width)
         for take,pic in (('previous',a),('current',b)):
