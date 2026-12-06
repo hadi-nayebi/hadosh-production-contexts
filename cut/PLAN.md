@@ -159,6 +159,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
   - At "three point two", the murmuration sweeps into the shape "3.2 quadrillion": 130 u glyph height, about 820 u wide, filling the frame (I2), dark birds against the bright dusk band.
   - Arrival is staggered by distance with damped springs. After arrival the birds keep a 1.5 u living jitter.
   - The hero lands as the decimal point.
+  - **Before the shape (gate 4y, hourly run 2026-12-06 12:33Z, `plan/proposals/r4-4y-sky-fill.patch`):** the sky is never empty between the window and the number. While the radio's word-birds lift away over the top, the murmuration pours in just outside the top and both side edges within the first 0.6 s, inside the flight envelope (max 190 u/s; skill §6). Measured on the candidate at 12.7–13.3 s: 1,153–2,593 birds in frame across 16–21 of 32 cells, up from 207–1,010 birds in 5–13 cells. Entering from x −60/1060 over 0.9 s, the flock couldn't reach the frame at its flight speed before the word-birds had gone (I2).
 - **T:** at "tokens", the line "tokens processed every month" writes in below, T1 36 u with a soft shadow for contrast against the sky (T6), at y 400–440.
 - **C:** a wide over the skyline, with a slow pan of 20 u on parallax layers.
 - **♪:** a clean, full-band narrator, the first time the voice isn't filtered. Music enters at −22 dB relative to the voice (A4).
