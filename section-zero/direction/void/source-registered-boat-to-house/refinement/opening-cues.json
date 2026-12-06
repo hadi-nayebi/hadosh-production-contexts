@@ -1,0 +1,1028 @@
+[
+  {
+    "id": "W01",
+    "name": "opening-book-read",
+    "peak": 2.7,
+    "center": [
+      431,
+      438
+    ],
+    "radius": [
+      100,
+      64
+    ],
+    "treatment": "lift",
+    "intensity": 5.0,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W02",
+    "name": "first-words-block",
+    "peak": 3.45,
+    "center": [
+      366,
+      510
+    ],
+    "radius": [
+      114,
+      51
+    ],
+    "treatment": "definition",
+    "intensity": 5.3,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W03",
+    "name": "first-number-block",
+    "peak": 4.19,
+    "center": [
+      671,
+      423
+    ],
+    "radius": [
+      119,
+      42
+    ],
+    "treatment": "definition",
+    "intensity": 4.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W04",
+    "name": "english-page-turn",
+    "peak": 6.51,
+    "center": [
+      438,
+      398
+    ],
+    "radius": [
+      114,
+      66
+    ],
+    "treatment": "lift",
+    "intensity": 5.4,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W05",
+    "name": "english-ceramic-letters",
+    "peak": 7.44,
+    "center": [
+      631,
+      514
+    ],
+    "radius": [
+      117,
+      43
+    ],
+    "treatment": "definition",
+    "intensity": 5.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W06",
+    "name": "numbers-contact",
+    "peak": 10.52,
+    "center": [
+      685,
+      422
+    ],
+    "radius": [
+      132,
+      38
+    ],
+    "treatment": "definition",
+    "intensity": 6.1,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W07",
+    "name": "turn-arrow-settles",
+    "peak": 11.2,
+    "center": [
+      566,
+      494
+    ],
+    "radius": [
+      111,
+      60
+    ],
+    "treatment": "lift",
+    "intensity": 5.2,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W08",
+    "name": "repeated-numerals-hold",
+    "peak": 12.63,
+    "center": [
+      676,
+      423
+    ],
+    "radius": [
+      121,
+      39
+    ],
+    "treatment": "definition",
+    "intensity": 5.1,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W09",
+    "name": "computer-meaning-cue",
+    "peak": 13.3,
+    "center": [
+      951,
+      371
+    ],
+    "radius": [
+      106,
+      58
+    ],
+    "treatment": "warm",
+    "intensity": 5.4,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W10",
+    "name": "fork-before-next-move",
+    "peak": 21.56,
+    "center": [
+      818,
+      573
+    ],
+    "radius": [
+      169,
+      55
+    ],
+    "treatment": "quiet",
+    "intensity": 4.4,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.51
+  },
+  {
+    "id": "W11",
+    "name": "fork-stroke",
+    "peak": 22.55,
+    "center": [
+      804,
+      574
+    ],
+    "radius": [
+      158,
+      52
+    ],
+    "treatment": "definition",
+    "intensity": 5.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W12",
+    "name": "transformer-title-read",
+    "peak": 28.91,
+    "center": [
+      651,
+      220
+    ],
+    "radius": [
+      183,
+      43
+    ],
+    "treatment": "definition",
+    "intensity": 4.7,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W13",
+    "name": "google-plate",
+    "peak": 31.05,
+    "center": [
+      957,
+      381
+    ],
+    "radius": [
+      111,
+      55
+    ],
+    "treatment": "definition",
+    "intensity": 4.7,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W14",
+    "name": "tray-cut-in",
+    "peak": 38.13,
+    "center": [
+      659,
+      462
+    ],
+    "radius": [
+      281,
+      98
+    ],
+    "treatment": "lift",
+    "intensity": 4.8,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W15",
+    "name": "canoe-label-two",
+    "peak": 40.68,
+    "center": [
+      492,
+      477
+    ],
+    "radius": [
+      86,
+      82
+    ],
+    "treatment": "definition",
+    "intensity": 5.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W16",
+    "name": "yacht-label-four",
+    "peak": 41.58,
+    "center": [
+      660,
+      481
+    ],
+    "radius": [
+      80,
+      83
+    ],
+    "treatment": "definition",
+    "intensity": 5.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W17",
+    "name": "galleon-label-eight",
+    "peak": 42.88,
+    "center": [
+      993,
+      473
+    ],
+    "radius": [
+      97,
+      88
+    ],
+    "treatment": "definition",
+    "intensity": 5.4,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W18",
+    "name": "four-answer-token",
+    "peak": 45.56,
+    "center": [
+      833,
+      580
+    ],
+    "radius": [
+      219,
+      53
+    ],
+    "treatment": "definition",
+    "intensity": 4.4,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W19",
+    "name": "eight-and-four-left",
+    "peak": 57.65,
+    "center": [
+      658,
+      505
+    ],
+    "radius": [
+      86,
+      72
+    ],
+    "treatment": "definition",
+    "intensity": 4.5,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W20",
+    "name": "eight-and-four-right",
+    "peak": 58.17,
+    "center": [
+      983,
+      505
+    ],
+    "radius": [
+      89,
+      72
+    ],
+    "treatment": "definition",
+    "intensity": 5.1,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W21",
+    "name": "twice-ruler-contact",
+    "peak": 59.37,
+    "center": [
+      762,
+      489
+    ],
+    "radius": [
+      209,
+      67
+    ],
+    "treatment": "lift",
+    "intensity": 5.2,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W22",
+    "name": "name-tag-swapping-reveal",
+    "peak": 67.06,
+    "center": [
+      893,
+      390
+    ],
+    "radius": [
+      175,
+      107
+    ],
+    "treatment": "definition",
+    "intensity": 4.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W23",
+    "name": "anything-on-the-line",
+    "peak": 75.83,
+    "center": [
+      976,
+      478
+    ],
+    "radius": [
+      101,
+      101
+    ],
+    "treatment": "definition",
+    "intensity": 5.2,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W24",
+    "name": "size-rail-release",
+    "peak": 87.81,
+    "center": [
+      692,
+      517
+    ],
+    "radius": [
+      297,
+      64
+    ],
+    "treatment": "lift",
+    "intensity": 4.8,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W25",
+    "name": "galleon-era-mark",
+    "peak": 91.65,
+    "center": [
+      735,
+      128
+    ],
+    "radius": [
+      152,
+      48
+    ],
+    "treatment": "definition",
+    "intensity": 5.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W26",
+    "name": "move-left-independent",
+    "peak": 95.32,
+    "center": [
+      656,
+      511
+    ],
+    "radius": [
+      236,
+      73
+    ],
+    "treatment": "definition",
+    "intensity": 4.4,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W27",
+    "name": "move-right-independent",
+    "peak": 99.02,
+    "center": [
+      789,
+      513
+    ],
+    "radius": [
+      229,
+      72
+    ],
+    "treatment": "definition",
+    "intensity": 4.3,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W28",
+    "name": "names-versus-sizes",
+    "peak": 108.89,
+    "center": [
+      681,
+      487
+    ],
+    "radius": [
+      299,
+      86
+    ],
+    "treatment": "lift",
+    "intensity": 4.0,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W29",
+    "name": "independence-at-1d-handoff",
+    "peak": 117.56,
+    "center": [
+      971,
+      500
+    ],
+    "radius": [
+      117,
+      75
+    ],
+    "treatment": "definition",
+    "intensity": 5.3,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W30",
+    "name": "single-eight-bracket",
+    "peak": 121.24,
+    "center": [
+      971,
+      627
+    ],
+    "radius": [
+      118,
+      50
+    ],
+    "treatment": "definition",
+    "intensity": 5.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W31",
+    "name": "signed-history-coordinate",
+    "peak": 126.96,
+    "center": [
+      1011,
+      557
+    ],
+    "radius": [
+      136,
+      57
+    ],
+    "treatment": "definition",
+    "intensity": 6.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W32",
+    "name": "size-axis-in-plane",
+    "peak": 132.3,
+    "center": [
+      1031,
+      555
+    ],
+    "radius": [
+      130,
+      80
+    ],
+    "treatment": "definition",
+    "intensity": 4.7,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W33",
+    "name": "long-history-area",
+    "peak": 138.2,
+    "center": [
+      397,
+      382
+    ],
+    "radius": [
+      173,
+      48
+    ],
+    "treatment": "definition",
+    "intensity": 4.9,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W34",
+    "name": "recent-designs-area",
+    "peak": 143.9,
+    "center": [
+      397,
+      593
+    ],
+    "radius": [
+      189,
+      58
+    ],
+    "treatment": "definition",
+    "intensity": 4.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W35",
+    "name": "modern-yacht-comparison",
+    "peak": 147.56,
+    "center": [
+      995,
+      549
+    ],
+    "radius": [
+      87,
+      64
+    ],
+    "treatment": "lift",
+    "intensity": 5.0,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W36",
+    "name": "runabout-small-motorboat",
+    "peak": 153.96,
+    "center": [
+      690,
+      564
+    ],
+    "radius": [
+      110,
+      58
+    ],
+    "treatment": "definition",
+    "intensity": 4.7,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W37",
+    "name": "center-before-rays",
+    "peak": 166.55,
+    "center": [
+      699,
+      508
+    ],
+    "radius": [
+      89,
+      62
+    ],
+    "treatment": "warm",
+    "intensity": 5.4,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W38",
+    "name": "canoe-in-neighbor-pair",
+    "peak": 170.08,
+    "center": [
+      504,
+      458
+    ],
+    "radius": [
+      93,
+      62
+    ],
+    "treatment": "definition",
+    "intensity": 5.2,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W39",
+    "name": "kayak-in-neighbor-pair",
+    "peak": 170.75,
+    "center": [
+      365,
+      464
+    ],
+    "radius": [
+      91,
+      52
+    ],
+    "treatment": "definition",
+    "intensity": 5.1,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W40",
+    "name": "yacht-larger-direction",
+    "peak": 179.81,
+    "center": [
+      992,
+      562
+    ],
+    "radius": [
+      105,
+      58
+    ],
+    "treatment": "definition",
+    "intensity": 4.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W41",
+    "name": "full-plane-fan",
+    "peak": 190.28,
+    "center": [
+      698,
+      506
+    ],
+    "radius": [
+      294,
+      145
+    ],
+    "treatment": "lift",
+    "intensity": 3.7,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W42",
+    "name": "hovercraft-contrast",
+    "peak": 201.7,
+    "center": [
+      1017,
+      601
+    ],
+    "radius": [
+      94,
+      61
+    ],
+    "treatment": "definition",
+    "intensity": 5.6,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W43",
+    "name": "saved-plane-snapshot",
+    "peak": 209.12,
+    "center": [
+      124,
+      51
+    ],
+    "radius": [
+      129,
+      52
+    ],
+    "treatment": "definition",
+    "intensity": 4.7,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W44",
+    "name": "houseboat-pair-name",
+    "peak": 214.03,
+    "center": [
+      824,
+      593
+    ],
+    "radius": [
+      118,
+      45
+    ],
+    "treatment": "definition",
+    "intensity": 5.4,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W45",
+    "name": "speedboat-pair-name",
+    "peak": 215.25,
+    "center": [
+      657,
+      540
+    ],
+    "radius": [
+      112,
+      57
+    ],
+    "treatment": "definition",
+    "intensity": 5.3,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W46",
+    "name": "speed-difference-hold",
+    "peak": 224.45,
+    "center": [
+      695,
+      554
+    ],
+    "radius": [
+      202,
+      77
+    ],
+    "treatment": "lift",
+    "intensity": 4.5,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W47",
+    "name": "third-slot-coordinate",
+    "peak": 240.51,
+    "center": [
+      316,
+      632
+    ],
+    "radius": [
+      130,
+      53
+    ],
+    "treatment": "definition",
+    "intensity": 5.9,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W48",
+    "name": "speedboat-lift",
+    "peak": 246.06,
+    "center": [
+      289,
+      279
+    ],
+    "radius": [
+      118,
+      88
+    ],
+    "treatment": "definition",
+    "intensity": 4.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W49",
+    "name": "independent-floor-mark",
+    "peak": 249.91,
+    "center": [
+      483,
+      607
+    ],
+    "radius": [
+      71,
+      42
+    ],
+    "treatment": "definition",
+    "intensity": 6.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W50",
+    "name": "right-angle-local",
+    "peak": 254.83,
+    "center": [
+      522,
+      436
+    ],
+    "radius": [
+      95,
+      84
+    ],
+    "treatment": "definition",
+    "intensity": 5.4,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W51",
+    "name": "search-after-second-picture",
+    "peak": 265.61,
+    "center": [
+      495,
+      357
+    ],
+    "radius": [
+      164,
+      81
+    ],
+    "treatment": "lift",
+    "intensity": 4.5,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W52",
+    "name": "cutter-name-answer",
+    "peak": 269.7,
+    "center": [
+      571,
+      509
+    ],
+    "radius": [
+      93,
+      48
+    ],
+    "treatment": "definition",
+    "intensity": 5.0,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W53",
+    "name": "houseboat-cabin-purpose",
+    "peak": 278.94,
+    "center": [
+      349,
+      499
+    ],
+    "radius": [
+      126,
+      98
+    ],
+    "treatment": "warm",
+    "intensity": 6.8,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W54",
+    "name": "three-tested-axes-card",
+    "peak": 285.44,
+    "center": [
+      198,
+      621
+    ],
+    "radius": [
+      199,
+      52
+    ],
+    "treatment": "definition",
+    "intensity": 4.8,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W55",
+    "name": "purpose-fourth-slot-card",
+    "peak": 289.59,
+    "center": [
+      206,
+      621
+    ],
+    "radius": [
+      207,
+      56
+    ],
+    "treatment": "definition",
+    "intensity": 5.9,
+    "rise": 0.32,
+    "hold": 0.24,
+    "release": 0.51
+  },
+  {
+    "id": "W56",
+    "name": "fourth-axis-hold",
+    "peak": 294.08,
+    "center": [
+      486,
+      373
+    ],
+    "radius": [
+      115,
+      137
+    ],
+    "treatment": "lift",
+    "intensity": 3.8,
+    "rise": 0.46,
+    "hold": 0.34,
+    "release": 0.63
+  },
+  {
+    "id": "W57",
+    "name": "crt-boundary-reflection",
+    "peak": 300.62,
+    "center": [
+      968,
+      486
+    ],
+    "radius": [
+      168,
+      111
+    ],
+    "treatment": "screen",
+    "intensity": 6.3,
+    "rise": 0.32,
+    "hold": 0.34,
+    "release": 0.51
+  }
+]

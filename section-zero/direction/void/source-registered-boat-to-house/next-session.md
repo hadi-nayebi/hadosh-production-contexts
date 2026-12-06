@@ -1,4 +1,19 @@
-# Section Zero · resume at the river
+# Section Zero · Direction review through Beat 96
+
+- [Workshop review · 5:04.567](https://drive.google.com/file/d/1l0MiThA55gu-K1jBfBHrh1i3benwazSX/view)
+- [Computer review · 7:46.933](https://drive.google.com/file/d/1Ib8svMIVMsA_On_UP8kB4e66_zKXiPy1/view)
+- [Beat review guide](https://drive.google.com/file/d/1BJyTRlWhiKyw0pgbp-DPWLxK0IJ7nUUO/view)
+- [Applied change register · 163 entries](https://drive.google.com/file/d/11E1kLD64wpckfg5AxKFJ8njjv_3kaV_f/view)
+- [Spoken narration for Beats 78–96](https://drive.google.com/file/d/1sva5G96Yfvl8Czltk4PLzCw2CNW4ASwJ/view)
+- [Editable source and assets](https://drive.google.com/file/d/1CvWu4PDA09qijh3a811zHnfNgn9bSVp6/view)
+
+The workshop keeps the original sequence and 9,137-frame boundary. See the register for 71 applied visual, camera and mix changes. The computer review keeps the delivered first 8,962 picture packets and 14,005 audio packets through Beat 77. A further 92 changes cover the computer passage.
+
+Use the computer-review clock. New beats start at **4:58.733** with the definition question. At **5:51.433** the definition and phrase resolve as neighbors. At **6:00.033** the container comparison tests that idea, and at **6:09.533** the training bridge explains why related meanings can land near each other. The build from token through book resolves into the text calculator at **6:52.333**. The largest GPT-3's **12,288** dimensions enter at **7:10.633**. The registered exit begins at **7:28.933**, crosses the open workshop aperture and settles at the river at **7:46.933**.
+
+The next review starts at the river with the seed word “bank.” Attention and Prediction remain subsequent sections. The build files document the separate media and narration sources. Keep animation and camera directions in production files and regenerate the plain narration from the spoken fields.
+
+## Earlier computer review through Beat 87
 
 [Computer section through Beat 87 · 6:29.433](https://drive.google.com/file/d/1Q6Hsfh6ACdOnGe-Edff4O4ze30lH8feA/view) · [Ten-beat review guide](https://drive.google.com/file/d/1_v1FpVoKm8t6BLbWDEthnPZH0xDdTH9T/view) · [Editable source and assets](https://drive.google.com/file/d/1lb6PI6w3ZY5NQQXnkTcIGO-gfdaL7w8v/view)
 
