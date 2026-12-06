@@ -95,6 +95,8 @@ The times in the findings below refer to the previous **computer-only** cut. The
 | D84 | Draft cutter audio | The first replacement left an ambiguous extra-sounding fragment after “coast.” | Record a direct ending about patrol and the reason for the difference. |
 | D85 | Draft window handoff | The question and the start of the push left another long gap while the original table was already visible. | Shorten the end of the pullback and bring the next spoken line into the approach. |
 
+| D86 | Final CRT screen proof | A direct connector could cross an existing label from the earlier concept map. | Bend both connectors through the open gutters around the inherited type. |
+
 ## What the dimensionality picture means
 
 The houseboat connects traits that are easy to notice in two different nearby groups. Speed can help describe the vessel. Floor area can help describe the living space. Age can be relevant to both. The local insets show selected directions in a shared representational space. Their labels are teaching examples. The 12,288 figure is the representation width of the largest GPT-3, not a total calculated by adding those particular axes. Source: Brown et al., *Language Models are Few-Shot Learners*, Table 2.1.

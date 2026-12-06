@@ -347,11 +347,17 @@ class Film(prev.Film):
             a=ease(reframe,.40,.97)
             ep_b=scale*np.array((953.,337.))+pan
             ep_h=scale*np.array((801.,173.))+pan
-            for ep,target,col,strong in (
-                (ep_h,(901.,251.),MINT,focus_house),
-                (ep_b,(900.,520.),AQUA,focus_boat),
+            for ep,climb,turn,target,col,strong in (
+                (ep_h,(682.,333.),(837.,266.),(901.,251.),MINT,focus_house),
+                (ep_b,(746.,424.),(851.,482.),(900.,520.),AQUA,focus_boat),
             ):
-                arrow(room,ep,blend(ep,target,a),col*a*(.34+.55*strong),2.15)
+                points=[ep,*[blend(ep,q,a) for q in (climb,turn,target)]]
+                tint=col*a*(.31+.55*strong)
+                for i,(left,right) in enumerate(zip(points,points[1:])):
+                    if i==2:
+                        arrow(room,left,right,tint,2.15)
+                    else:
+                        line(room,left,right,tint,2)
                 glow(room,ep,34,col,.21*strong*a)
             self.house_rays(room,.66+.34*focus_boat,.64+.36*focus_house,a,focus_boat,focus_house)
             if together>.004:

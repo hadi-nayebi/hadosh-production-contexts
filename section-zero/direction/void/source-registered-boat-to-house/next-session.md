@@ -4,7 +4,7 @@
 
 Hadi identified gaps between the text examples, spoken animation directions, an ending that discarded the local spaces at the dimensionality reveal, a differently staged workshop and an overpowering river effect. The passage now carries the same crossing into a paragraph and chapter. The concept-map frame at the end recalls the original house and boat spaces, shares selected traits through the houseboat and stays on the original CRT during reverse entry. The window is opened in the registered workshop plate. The river sound target is 10.93 dB below the preceding mix and enters late.
 
-The audit contains 85 applied findings and reviews all 38 earlier computer beats. Five earlier lines were replaced in three bounded audio windows. The existing 8,029 picture packets are byte-identical. The map-wide model size beat starts at **6:39.033** on this computer clock (**11:43.600** full film). The reverse camera begins at **6:55.267** (**11:59.833** full film). Human editorial and listening review remain open. Attention begins after this review boundary.
+The audit contains 86 applied findings and reviews all 38 earlier computer beats. Five earlier lines were replaced in three bounded audio windows. The existing 8,029 picture packets are byte-identical. The map-wide model size beat starts at **6:39.033** on this computer clock (**11:43.600** full film). The reverse camera begins at **6:55.267** (**11:59.833** full film). Human editorial and listening review remain open. Attention begins after this review boundary.
 
 See the [editorial audit](refinement/grounded/audit.md), [early beat review](refinement/grounded/early-review.md), [build instructions](refinement/grounded/build.md), and [verification results](refinement/grounded/grounded-media.json).
 
