@@ -39,3 +39,6 @@ Beat 49 introduces an imagined fourth perpendicular axis. Separate local origins
 Scientific references: Mikolov, Yih and Zweig (2013), https://aclanthology.org/N13-1090/ ; Vaswani and colleagues (2017), https://arxiv.org/abs/1706.03762 .
 
 The two narration pickups around the first shaft reveal name the workshop tile and the second workshop photograph. Both describe a visible change: the apparent spread of the tips and the way the original pattern returns as the shafts line up. Use these physical anchors for future recalls.
+
+## Training-text callback
+Hold the settled local concept map for a short narration beat before regrouping. The examples cue a broader English concept space. Introduce learning from patterns in training text here and defer the mechanism.

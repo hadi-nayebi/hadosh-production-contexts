@@ -74,6 +74,7 @@ shot_notes["75"]="Recall the 2017 translation experiments. Return to the full la
 shot_notes["49"] += " Shade the taper and join the actual local endpoints as the imagined fourth axis is introduced."
 shot_notes["67a"] += " The faceted surfaces change with the local samples." 
 shot_notes["76"]="Show the boat word in English, German and French beside the three matching directions. Hold, then recover the full map." 
+shot_notes["67b"]="Hold the English concept map as the narration connects these illustrative directions to learning from text. Let the local property labels settle before regrouping."
 rows=json.loads(Path(__file__).with_name("review-word-timing.json").read_text())
 beats=[(r["line"],[],shot_notes[r["beat"]]) for r in rows if r["beat"]!="entry"]
 if __name__=='__main__':
