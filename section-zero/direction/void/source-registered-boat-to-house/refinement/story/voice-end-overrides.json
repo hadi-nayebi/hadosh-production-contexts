@@ -1,0 +1,26 @@
+{
+  "79": {
+    "end": 7.51,
+    "reason": "Keep the release of one to its return to the noise floor."
+  },
+  "82": {
+    "end": 6.67,
+    "reason": "Keep the release of over and stop before the low-level tail."
+  },
+  "85": {
+    "end": 7.42,
+    "reason": "Measured end of container and its release before the dry take returns to its noise floor."
+  },
+  "93": {
+    "end": 7.14,
+    "reason": "Measured end of position and its release before the dry take returns to its noise floor."
+  },
+  "94": {
+    "end": 9.64,
+    "reason": "Measured end of surroundings and its release before the dry take returns to its noise floor."
+  },
+  "96": {
+    "end": 4.64,
+    "reason": "Measured end of now and its release before the dry take returns to its noise floor."
+  }
+}

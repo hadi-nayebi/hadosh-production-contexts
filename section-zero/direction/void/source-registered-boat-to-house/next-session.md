@@ -1,4 +1,14 @@
-# Section Zero · Direction review through Beat 96
+# Section Zero · Computer story review through the river
+
+[Computer review · 7:43.600](https://drive.google.com/file/d/1fc61i0a7HK-N_-5b6k2TF-17R5j7NKXx/view) · [Editorial guide · 53 findings](https://drive.google.com/file/d/1sDBgiqhWx8gN8wtu9P98DoRDetfWoQHX/view) · [Spoken narration](https://drive.google.com/file/d/1zF2c9jrG9wyisCkA6M681opbOL7k6VEb/view) · [Editable source and assets](https://drive.google.com/file/d/1Q4nYc-nzxuOaGFwwOmRmy5VfIVK5Clwx/view)
+
+Hadi identified a break in the teaching story, a disconnected king-and-queen reference, and a definition of the text calculator that sounded like a repeated introduction. The new review starts its changes at computer frame 8,029 after the settled twelve-language overview (4:27.633 on this cut, 9:32.200 on the full-film clock). It carries the same boat meaning through the dictionary puzzle, a counterexample about storing water, and a lake crossing that grows into a paragraph, chapter and book. The term “text calculator” first appears at the result of the dictionary test. The question about what the book can say earns the model-width reveal and the callback to learned directions.
+
+The word “bank” arrives before the camera crosses the open window. The film ends at the river at 7:43.600 on the computer clock, or 12:48.167 after the workshop. Attention and Prediction are subsequent sections. The workshop deliverable stays separate.
+
+Use the [editorial findings](refinement/story/story-review.md), [scene purposes](refinement/story/beat-purpose.json), and [rebuild guide](refinement/story/story-build.md). The review kept 8,029 earlier picture packets and 12,539 audio packets. I checked the decoded joins and encoded narration. Hadi’s editorial review and a human listen-through remain open.
+
+## Prior Direction review through Beat 96
 
 - [Workshop review · 5:04.567](https://drive.google.com/file/d/1l0MiThA55gu-K1jBfBHrh1i3benwazSX/view)
 - [Computer review · 7:46.933](https://drive.google.com/file/d/1Ib8svMIVMsA_On_UP8kB4e66_zKXiPy1/view)

@@ -1,0 +1,192 @@
+{
+  "seconds": 463.6,
+  "frames": 13908,
+  "sha256": "7902689cd1dddf9871f5c5b3ebb93b9afd6d857a3efb7e9277338c2ffb22d11a",
+  "unchanged_prefix": {
+    "video_packets": 8029,
+    "audio_packets": 12539,
+    "sound_handoff": 267.46666666666664
+  },
+  "new_spoken_beats": 23,
+  "timing": {
+    "74": {
+      "computer": 267.6333333333333,
+      "full_film": 572.2
+    },
+    "75": {
+      "computer": 275.23333333333335,
+      "full_film": 579.8
+    },
+    "76": {
+      "computer": 283.96666666666664,
+      "full_film": 588.5333333333333
+    },
+    "77": {
+      "computer": 292.06666666666666,
+      "full_film": 596.6333333333333
+    },
+    "78": {
+      "computer": 299.3666666666667,
+      "full_film": 603.9333333333333
+    },
+    "79": {
+      "computer": 306.6666666666667,
+      "full_film": 611.2333333333333
+    },
+    "80": {
+      "computer": 315.3,
+      "full_film": 619.8666666666667
+    },
+    "81": {
+      "computer": 324.3666666666667,
+      "full_film": 628.9333333333333
+    },
+    "82": {
+      "computer": 331.76666666666665,
+      "full_film": 636.3333333333334
+    },
+    "83": {
+      "computer": 339.56666666666666,
+      "full_film": 644.1333333333333
+    },
+    "84": {
+      "computer": 347.26666666666665,
+      "full_film": 651.8333333333334
+    },
+    "85": {
+      "computer": 354.76666666666665,
+      "full_film": 659.3333333333334
+    },
+    "86": {
+      "computer": 364.06666666666666,
+      "full_film": 668.6333333333333
+    },
+    "87": {
+      "computer": 372.06666666666666,
+      "full_film": 676.6333333333333
+    },
+    "88": {
+      "computer": 381.2,
+      "full_film": 685.7666666666667
+    },
+    "89": {
+      "computer": 390.7,
+      "full_film": 695.2666666666667
+    },
+    "90": {
+      "computer": 400.1,
+      "full_film": 704.6666666666666
+    },
+    "91": {
+      "computer": 409.3666666666667,
+      "full_film": 713.9333333333333
+    },
+    "92": {
+      "computer": 417.8,
+      "full_film": 722.3666666666667
+    },
+    "93": {
+      "computer": 426.6,
+      "full_film": 731.1666666666666
+    },
+    "94": {
+      "computer": 435.9,
+      "full_film": 740.4666666666667
+    },
+    "95": {
+      "computer": 446.8,
+      "full_film": 751.3666666666667
+    },
+    "96": {
+      "computer": 454.9,
+      "full_film": 759.4666666666667
+    }
+  },
+  "join_mean_pixel_difference": {
+    "74": 0.01185,
+    "75": 0.01788,
+    "76": 0.00779,
+    "77": 0.0097,
+    "78": 0.0078,
+    "79": 0.00982,
+    "80": 0.01107,
+    "81": 0.00966,
+    "82": 0.01042,
+    "83": 0.01513,
+    "84": 0.01148,
+    "85": 0.01137,
+    "86": 0.01786,
+    "87": 0.00278,
+    "88": 0.00473,
+    "89": 0.0048,
+    "90": 0.00377,
+    "91": 0.00202,
+    "92": 0.00528,
+    "93": 0.00582,
+    "94": 0.00343,
+    "95": 0.02525,
+    "96": 0.31802
+  },
+  "speech": {
+    "74": {
+      "speech": "In Spanish, Barco took us to a meaning we already knew. Could someone get us there in English without using the word boat at all?",
+      "unconfirmed": []
+    },
+    "75": {
+      "speech": "Translation was one of the first tests for the transformer. Let's try a smaller puzzle in English. Imagine a dictionary entry with its headword covered.",
+      "unconfirmed": []
+    },
+    "76": {
+      "speech": "A vessel made to travel on water. Take a second. What word would you put at the top of that entry?",
+      "unconfirmed": []
+    },
+    "77": {
+      "speech": "Boat, you found it from the rest of the words. Could we get there by following their arrows?",
+      "unconfirmed": []
+    },
+    "84": {
+      "speech": "There it is, right beside our phrase. Those were different words, but together they took us close to the meaning we expected.",
+      "unconfirmed": []
+    },
+    "85": {
+      "speech": "Change the card to a vessel for storing water. Vessel and water are still there. See how the arrow turns toward a container.",
+      "unconfirmed": []
+    },
+    "86": {
+      "speech": "We can call this picture a text calculator. Put words in and out comes the direction that carries some of what those words say.",
+      "unconfirmed": []
+    },
+    "87": {
+      "speech": "Let's give it something the dictionary entry never said. The small vessel carried us across the lake. Now we have a direction for a particular crossing.",
+      "unconfirmed": []
+    },
+    "89": {
+      "speech": "Someone told us the island dock was abandoned, but there's a person waiting when we get there, now the crossing has a reason and an ending. That's our chapter.",
+      "unconfirmed": []
+    },
+    "90": {
+      "speech": "Keep that crossing beside two other chapters. One follows the coast. Another goes down a river. Can you feel what kind of book this is becoming?",
+      "unconfirmed": []
+    },
+    "91": {
+      "speech": "Ask what the book is about and you might say journeys by boat. We can still recognize boatness in that direction with a lot more to say.",
+      "unconfirmed": []
+    },
+    "93": {
+      "speech": "The largest GPT -3 used 12 ,288 dimensions. That's the number of coordinates available to represent each position.",
+      "unconfirmed": []
+    },
+    "94": {
+      "speech": "We chose the workshops coordinates ourselves. A language model learns directions from patterns it finds in text. What happens when the same word turns up in different surroundings?",
+      "unconfirmed": []
+    },
+    "95": {
+      "speech": "Take the word bank. What do you picture if that's all I give you? Hold on to that picture.",
+      "unconfirmed": []
+    },
+    "96": {
+      "speech": "Look out through the window. We're heading down to the river. Where does that word point now?",
+      "unconfirmed": []
+    }
+  }
+}
