@@ -1,6 +1,14 @@
-# Section Zero · review the full film before extending Direction
+# Section Zero · resume from Beat 77
 
-[Play the full 9:54.300 film](https://drive.google.com/file/d/1qJOvYEoWjAQILa3dY5_oyqJnb5C98u07/view). Start at the opening workshop and finish on the settled twelve-language map. This is the current review cut. Hadi wants another iteration next session. Gather his feedback against this full timeline before recording or animating new beats. Give him a single cumulative review when returning film changes.
+[Full 10:03.300 review through Beat 77](https://drive.google.com/file/d/1GfiR_cbRdSKfUzCkMrkbd4G0uw4mJdzl/view) · [Editable increment and voice stems](https://drive.google.com/file/d/1y_NWLKmOJSdRHycd2TqpwpweOBcjKU9a/view) · [Text calculator plan](text-calculator-plan.md)
+
+Beat 77 starts at 9:54.300 and follows the English branch to the boatness direction. It ends with the intact phrase and four word-level wire-sphere cues. Beat 78 is next. Apply the named tokenizer to the intact phrase, then develop the calculation and its dictionary example at one beat per review. Finish the calculator inside the computer before moving to the river for Attention.
+
+The current edit revoices the fourth-direction explanation, the training callback and the widening from concepts to languages. The callback has about 1.9 seconds before the grouping resumes. The 17,829 previous picture packets retain their timestamps and contents. The approved workshop audio has identical packets, and narration after the lock was checked with waveform measurements and automated transcription. Personal listening review remains open.
+
+## Previous review checkpoint
+
+[Play the full 9:54.300 film](https://drive.google.com/file/d/1qJOvYEoWjAQILa3dY5_oyqJnb5C98u07/view). Start at the opening workshop and finish on the settled twelve-language map. This is the 9:54.300 baseline for the Beat 77 increment. Hadi wants another iteration next session. Gather his feedback against this full timeline before recording or animating new beats. Give him a single cumulative review when returning film changes.
 
 ## Full-film landmarks
 

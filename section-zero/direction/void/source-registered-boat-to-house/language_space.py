@@ -104,7 +104,12 @@ def language_scene(im,beat,fraction,layout,colors,api):
     # Keep the language map and its translation key visible in a single composition.
     panel=ease(t,.32,.63) if beat==75 else (1-ease(t,.72,.96) if beat==76 else 0)
     zoom*=1-.25*panel
+    returning=ease(t,.06,.43) if beat==77 else 0.
+    if beat==77:
+        zoom=1+2.55*returning
+        focus=blend(C,tips[0],returning)
     map_center=C+np.array([-188.,0.])*panel
+    map_center=blend(map_center,np.array([600.,315.]),returning)
     def project(v):return map_center+(v-focus)*zoom
     root=project(common)
     if 40<root[0]<1240 and 40<root[1]<680:glow(im,root,12,1)
@@ -121,6 +126,9 @@ def language_scene(im,beat,fraction,layout,colors,api):
         active=(1 if name in ('English','Spanish') else .41) if beat==72 else 1.
         if beat==73:active=1 if name in ('English','Spanish') else .41+.59*ease(t,.10,.74)
         if beat==72:active=1+(active-1)*ease(t,0,.22)
+        if beat==77 and i!=0:
+            active=1-ease(t,.18,.44)
+            if active<=.002:continue
         surface(im,root,center,[local_tip(n) for n in local],(184,172,146),arrived*active)
         arrow(im,root,center,pigment*active,2.6)
         for n,d in local.items():
@@ -130,6 +138,7 @@ def language_scene(im,beat,fraction,layout,colors,api):
                 line(im,root,end,col*.18*(1-widening),1)
             weight=1. if n=='boatness' else .64
             if beat==72 and i in (0,1) and n!='boatness':weight*=1-.40*ease(t,.06,.33)
+            if i==0 and beat==77 and n!='boatness':weight*=1-.48*returning
             arrow(im,center,end,col*weight*active,max(1.6,zoom*(2.0 if beat==72 and n=='boatness' else 1.32)))
         if arrived>.02:circle(im,center,2.2*min(zoom,2),np.array([215,218,211])*arrived*active)
         pos=center+np.array(MAP[name][1])*min(zoom,2.6)
@@ -137,6 +146,7 @@ def language_scene(im,beat,fraction,layout,colors,api):
             lift=ease(t,0,.24) if beat==72 else 1-ease(t,.12,.72)
             pos=pos+lift*np.array([-120.,39.])
         if i==0 and beat==71:pos=blend(center+[0,-64],pos,widening)
+        if i==0 and beat==77:pos=blend(pos,center+[-107,-128],returning)
         identity=arrived*(1-panel if name not in ('English','German','French') else 1)
         label(im,name,pos,np.array([225,226,214])*active,identity,.78-.11*panel)
         if i in (0,1) and beat in (72,73):
@@ -148,6 +158,14 @@ def language_scene(im,beat,fraction,layout,colors,api):
                 circle(im,end,3.7,np.array([244,232,186])*show)
                 line(im,end,end+[20,-22],np.array([191,199,201])*show,1)
                 label(im,['boat','barco'][i],end+[44,-29],(233,218,163),show,.84)
+    if beat==77:
+        show=ease(t,.40,.53)
+        if show:
+            start=project(tips[0])
+            tip=start+.13*zoom*local['boatness']
+            arrow(im,start,tip,np.array([165,218,239])*show,5.4)
+            circle(im,tip,3.6,np.array([218,230,225])*show)
+            label(im,'boatness',tip+[90,-7],(228,232,221),show,.86)
     if beat in (74,75):
         opacity=ease(t,.29,.39) if beat==74 else 1-ease(t,.01,.16)
         if opacity:
