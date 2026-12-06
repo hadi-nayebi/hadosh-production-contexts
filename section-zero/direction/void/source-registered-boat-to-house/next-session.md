@@ -1,6 +1,31 @@
-# Section Zero · resume from the language map
+# Section Zero · review the full film before extending Direction
 
-Watch the 4:56.733 computer-entry review with audio. The first 5:04.567 of the master remains locked. At 0:38 the narrator introduces an imagined fourth axis. The distant origin is the drawing convention that lets the viewer see shared travel and local variation together. Moving an origin does not create a mathematical dimension or make semantic directions perpendicular.
+[Play the full 9:54.300 film](https://drive.google.com/file/d/1qJOvYEoWjAQILa3dY5_oyqJnb5C98u07/view). Start at the opening workshop and finish on the settled twelve-language map. This is the current review cut. Hadi wants another iteration next session. Gather his feedback against this full timeline before recording or animating new beats. Give him a single cumulative review when returning film changes.
+
+## Full-film landmarks
+
+- 0:00–5:04.567. Approved workshop opening, through frame 9136. Size, history and speed give the workshop arrows their measured directions. Cutter and houseboat expose the missing purpose distinction.
+- 5:04.567. Frame 9137 starts the new passage. The dot grows continuously into the first workshop photograph. The separate computer review had seven seconds of preroll, including early photographic growth. The cumulative edit starts that growth at the lock and reaches full size on the established narration cue.
+- 5:36. The distant origin reveals the common boat direction. By 6:14 the cutter and houseboat lead into purpose.
+- 6:58. The houseboat displacement reaches the house direction. A closer view reveals the local homes.
+- 8:43. The English concept map holds for the training-text line. “Later, we’ll see how” is the callback for Attention and Prediction.
+- 9:06. The camera leaves the English local map and reveals twelve language maps.
+- 9:32. The parallel English word pairs sit in the open upper-right corner.
+- 9:46–9:54. English boat, German Boot, and French bateau share a direction in the teaching diagram. End on the settled overview.
+
+## Where to resume
+
+After the review, return to the English boat direction and the whole phrase “the concept of boatness.” Plan its tokenization, the sphere-and-arrow symbol and the text calculator in complete 5–10-second beats with Hadi. Reserve the two bank examples for Attention and “muddy…” for Prediction. The river transition is still open.
+
+## Production
+
+The owning repository is hadi-nayebi/hadosh-production-contexts, branch section-zero/opening-1d, directory section-zero/direction/void/source-registered-boat-to-house. The current [editable computer passage](https://drive.google.com/file/d/1zk5O3uMqicmELlXWhKzVHZHH4N9HS9LD/view) contains the narration stems and registered geometry. Use the approved workshop master with MD5 254356ea5b1c7d638f3928c2df88569d. See full_review.py for the cumulative splice. The 1280×720, 30 fps Drive review is a compressed viewing copy. Use the original sources for future builds.
+
+## Earlier computer-review notes
+
+Times below are relative to the separate computer review. Use the full-film landmarks above for feedback on this delivery.
+
+The first 5:04.567 of the master remains locked. At 0:38 the narrator introduces an imagined fourth axis. The distant origin is the drawing convention that lets the viewer see shared travel and local variation together. Moving an origin does not create a mathematical dimension or make semantic directions perpendicular.
 
 At 3:19 the concept map expands. Boat and house show faceted surfaces made from their local tips. At 3:54 the concepts rotate into four regions. At 4:08 English resolves into one local chart. At 4:21 follow boat to barco. At 4:35 the English close-up shows the two analogous word offsets. At 4:41 the 2017 Transformer callback returns to the full language map and identifies English, German and French. At 4:49 the three words for boat share the frame with one familiar vessel. The comparison dissolves and the twelve-language overview settles. See ending-revision.md for the 34 edits. The language positions and aligned offsets are schematic. Read relative proximity as a teaching choice, not a measured similarity score.
 
