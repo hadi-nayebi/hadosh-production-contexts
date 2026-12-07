@@ -354,3 +354,11 @@ Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba (to re-rea
 
 Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba, 4bc (to re-read), 4ag (still visible), 4az (whip comb), 4bb (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
 
+### Hourly run 2026-12-07 03:33Z (continued): 4az, the adaptive shutter's cap
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4az | **fixed in the compiler settings, to re-read** (video.json `output.motionBlur.adaptive.maxSubframes` 32 → 128, STANDARDS I16): at the cap the fastest whips still spaced samples several px apart. Column-spectrum peak (rows' FFT, periods 2.5–20 px) in a 600 × 400 crop at 1:1: 89.467 s 2.98× median at 3.8 px → 1.95×; 56.700 s 7.88× → 1.69×; the crops read as a continuous smear. 261 frames needed more than 32 samples on the 56-step chain, 38 still need more than 128; cost +20% samples over the film (42.1k → 50.6k), frames under 32 samples unchanged. Stratified jitter of capped samples tried (compiler, scratch only): it broke the 3.8 px period but left coarser irregular stripes (crop peak 4.25× at 9.8 px), not adopted | 56.65–56.72, 65.62–65.75, 89.45 | `34-4az_cap32_vs_cap128_89.467_56.700_crop1to1.jpg` (left cap 32, right cap 128) |
+
+Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba, 4bc, 4az (to re-read on the next full render), 4ag (still visible), 4bb (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi). Note for the full render: the higher cap adds about 20% to its samples.
+
