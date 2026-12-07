@@ -402,3 +402,22 @@ Verdict unchanged: **don't deliver**. Blockers: 4bb, 4bd, 4be, 4bc, 4az (to re-r
 
 Verdict unchanged: **don't deliver**. Blockers: 4ag, 4bb, 4bd, 4be, 4bc, 4az (to re-read on a full render of the 60-step chain), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
 
+### Gate run 8 (partial, fresh agent) on the 60-step chain's U2 street, windows, earth, power and u3-room chunks (hourly run 2026-12-07 06:32Z)
+
+Chunks rendered 06:48–07:01Z from a clean worktree of candidate.sh (60 steps, through r4-4ag-pulses); picture only. Reviewer: a fresh agent that did not build the film, briefed with the rows' original complaints only.
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4ag | **resolved**: routes thin and faint, the pulses are short tapered comets that visibly travel between frames, nothing reads as a tube; a few thin routes overlap over North America (busy, not a tangle); after 82.50 s frame difference about 0.07 to the end: a clean designed hold | 79.5–84.6 | `38-cand60_earth-81.5to83.1-strip-every4f.jpg` |
+| 4bb | **partly**: no crossfade, the map streaks down and the quay comes in from the top; but the feathered quay's edges show blurred gold map lights on top, sides and bottom 85.6–86.0 s, still after the motion stops (85.83 s), gone by 86.1 s; reads as dirt on the lens, also at 390 px. Now row **4bf** | 85.6–86.1 | `38-cand60_power-85.9.jpg`, `38-cand60_power-85.9vs86.1-topright-1to1.jpg` |
+| 4bd | **resolved**: the room blurs with the facade in the whip, moves against the bars in the push (parallax), the lamp moves smoothly and eases out 93.50–93.70 s, no pop; mean colour either side of the cut RGB 23.7/11.4/4.6 against 24.3/11.6/4.7 | 91.9–94.3 | `38-cand60_cut93.633-frames93.433to93.8-12consec.jpg` |
+| 4be | **resolved**: a bar moves +40, +55, +50 px per frame before the cut and +60, +65 after; no slowdown | 93.5–93.73 | `38-cand60_bars-1to1-93.5to93.733-8consec.jpg` |
+| 4bc | **resolved**: framing continuous; the only change bump is the laptop screen's 6-frame ramp (53.40–53.57 s) | 52.8–54.4 | `38-cand60_street-53.2to53.57-12consec.jpg` |
+| 4az | **resolved**: blur streaks smooth at 1:1, no stepped copies | 56.5–56.8, 89.6 | `38-cand60_whip-56.7-crop1to1.jpg`, `38-cand60_whip-89.633-crop1to1.jpg` |
+| 4bf (new) | **open**: the map behind the quay shows through the quay plate's 15% feather (the `industrial` copy) from the landing until `industrial-solid` is in (t_solid = landing + 0.3 s); on a stopped picture it reads as dirt. Lead (build_u2.py, as a proposal): the solid copy comes in with the tilt (opaque from T_TILT0, like QUAY_OP) with a feather on its top edge only, sized so the feathered band is above the frame top at the landing (asserted on the fall's path), and the feathered copy dropped; check the plate's top edge against the map during the tilt (I15) with cover.mjs | 85.6–86.1 | as 4bb |
+| minor | "Summary" card at about 59.8 s: three grey lines unreadable at 480 px; read as an icon (texture), not blocked | 59.8 | reviewer's overview sheet (not committed) |
+
+No black or empty frames, plate edges, crossfades between unrelated shots, or still stretches of 8+ frames other than the 82.5–84.6 s hold in these spans.
+
+Verdict unchanged: **don't deliver**. Blockers: 4bf (new); u2-city, u2-energy and Units 1, 3 (desk), 4 not re-read on this chain, and the whole-film render with audio (seams, A1, qa.py, audioqa) of the 60-step chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
