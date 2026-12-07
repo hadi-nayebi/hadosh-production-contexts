@@ -345,3 +345,12 @@ Verdict: **don't deliver**. Blockers: 4ag (still visible), 4aw/4ba (landing room
 For the eye at the re-read: (a) the window now reads as a dimmer night interior than the old photograph (mean luma about 41 through the glass at the landing, was about 90); (b) the room holds still behind the window (frame space) while the window slides over it in the whip: check that it reads as depth, not as a backdrop; (c) the plate's second window, at the right edge before the push, still shows the photograph's own lit shelves.
 
 Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba (to re-read), 4ag (still visible), 4az (whip comb), 4bb, 4bc (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
+### Hourly run 2026-12-07 03:33Z (continued): 4bc as proposal r4-4bc-push-through-glass (step 56)
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4bc | **fixed in proposal r4-4bc-push-through-glass, to re-read**: cause: the street push ran its path to the glass with ease `in` (arriving at about 3x its mean speed) and went on into the room with `signature`, which leaves from rest, so the zoom stopped dead at the glass (53.30-53.37 s: 18.8, 26.3, 28.4, 28.5), and the screen woke with `enter` (60% in the first frame). Now the path eases in and arrives still moving (`pushGlass`, end slope 0.4) and stage 2 leaves at the same log-zoom speed (`pushRoom`, start slope 3.52): 1.43 e-folds/s on both sides, asserted from the path's geometry in build_u2.py; zoom per frame 53.27-53.47 s: 24.8, 26.6, 28.1, 29.5, 31.0, 32.3, 33.4 (no stop). The screen wakes in-out over 9 frames: largest frame-to-frame mean-luma step 53.20-53.80 s is 7.8 (was 12). cover 52.3-54.6 s PASS, audit with contrast 52.8-54.4 s @ 0.033 s and 46.85-56.62 s @ 0.1 s PASS | 53.17-53.60 | `33-cand56_4bc_push_53.20-53.80.jpg` |
+
+Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba, 4bc (to re-read), 4ag (still visible), 4az (whip comb), 4bb (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+

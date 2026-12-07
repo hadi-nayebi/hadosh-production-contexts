@@ -681,3 +681,16 @@ Gate row 4ba: the push through the library glass (r4-4aw-through-pane) showed, t
 | u3-room's through-glass layer uses the glazed plate, so the panes show u3-room's own room plate as the glass sweeps out | I17; skill §5 |
 
 **Verified** on the 55-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 91.9–94.6 s PASS (0.000% bare); `audit.mjs --contrast` 91.9–95.5 s every 0.033 s and 84.61–93.63 s every 0.1 s PASS; 16 stills 92.04–94.10 s read at full size (`reviews/r3-gate-evidence/32-*`).
+
+## r4-4bc-push-through-glass.patch (hourly run, 2026-12-07 03:33Z; after r4-4ba-glass-room, step 56)
+
+Gate row 4bc: the push into the hero's window stopped dead at the glass for one frame (53.33 s) and the screen lit in one frame. Changes `plan/build/build_u2.py`, `video.json` (two named easings) and the regenerated `units/02-work/street.json`. No timing, text or audio change.
+
+| Change | Rule |
+|---|---|
+| The path to the glass eases in and still moves at the glass: `pushGlass` [0.4, 0, 0.6, 0.84] (leaves from rest like signature, end slope 0.4) instead of `in` | skill §4 (moves ease in and out; no stop mid-move) |
+| Stage 2 (x, y, zoom into the room) leaves at that speed and settles like signature: `pushRoom` [0.12, 0.422, 0.2, 1]; build_u2.py asserts the log-zoom speeds on both sides of the glass agree within 3% (1.43 e-folds/s each), from the van Wijk path's d ln w / dp at p = 1 | skill §4; gate 4bc |
+| `screen-on` brightens with `signature` over its 0.3 s (was `enter`) | T6 unchanged (lit by the first word); gate 4bc |
+
+**Verified** on the 56-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 52.3-54.6 s PASS; `audit.mjs --contrast` 52.8-54.4 s every 0.033 s and 46.85-56.62 s every 0.1 s PASS; 15 stills 53.20-53.80 s read at full size (`reviews/r3-gate-evidence/33-cand56_4bc_push_53.20-53.80.jpg`), largest frame-to-frame mean-luma step 7.8.
+
