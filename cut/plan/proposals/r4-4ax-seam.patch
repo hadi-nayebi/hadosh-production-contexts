@@ -1,0 +1,113 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 49b0a9f..6096eb9 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -230,7 +230,9 @@ CAM_WIDE = (500, 266, 1.0)
+ # interior for the lit facade A it is part of, and ends at the facade scale u2-windows opens at: the lead there is facade A
+ # at 0.4233 street u per windows u (LEAD_CROP[2] x FA width / LEAD_W), so zoom 1.15 / 0.4233 = 2.72, on the plate row its
+ # first frame shows (y 272). Log zoom ('zoomSpace'), so 'in' accelerates the pull-out evenly in scale.
+-WHIP_END = (WHIP_X, 272.0, 2.72)
++# gate 4ax rest (hourly run 2026-12-07 02:32Z): the lead is now taller (LEAD_H 1040, below), 0.3907 street u per windows u,
++# so the pull-out ends at 1.15 / 0.3907 = 2.94 (asserted against LEAD_W where the lead is built).
++WHIP_END = (WHIP_X, 272.0, 2.94)
+ # The pull-out starts 0.06 s after the pan (the last 0.14 s), so the answer on the laptop smears and fades inside the pan at
+ # its own size and is gone before the pull-out shrinks it (T1).
+ WHIP_OUT = 0.14
+@@ -317,13 +319,20 @@ card = {'id': 'summary-card', 'type': 'group', 'space': 'world', 'z': 4, 'time':
+ # (U2-facade-A-lit, its window rows cropped, opaque), the building the camera just left, carries the whip in. Straight on,
+ # at the voice window's plane (d 1, I10), abutting the plate's left edge; seen only in the whip's motion blur.
+ LEAD_CROP = [0.07, 0.10, 0.85, 0.86]                 # plate fractions inside the facade's opaque box (346-5415 x 31-3204 px of 5760 x 3240); I15: right edge 0.93 -> 0.92, the cut-out's last columns measure alpha 2-245 (0.9275-0.93), 251 from 0.925 in
+-LEAD_H = 960.0; LEAD_W = R3(LEAD_H * LEAD_CROP[2] * 5760 / (LEAD_CROP[3] * 3240))
++# gate 4ax rest (hourly run 2026-12-07 02:32Z): at 56.70-56.73 s the voice-window photograph's left edge crossed the frame as
++# a hard vertical line over the lead (two photographs butted). Its left VO_FADE of width now feathers (edgeFade, smoothstep)
++# onto the lead, which runs that far under it; the lead is taller (960 -> 1040 u, so 140 u wider) to keep its left edge
++# outside the whip's first frame by the 4af margin. The feather is outside the settled view (x >= 130) before the lead ends.
++VO_FADE = 0.10
++LEAD_H = 1040.0; LEAD_W = R3(LEAD_H * LEAD_CROP[2] * 5760 / (LEAD_CROP[3] * 3240))
+ # I15 (hourly run 2026-12-06 22:33Z, tools/cover.mjs): butted exactly at x 0, the two plates' anti-aliased edges left a
+ # partly transparent seam down the frame (0.9% bare at 56.696 s); the lead runs 4 u under the voice window (drawn after it)
+-LEAD_OVERLAP = 4.0
++LEAD_OVERLAP = R3(4.0 + VO_FADE * 1000)
+ LEAD = [R3(VO[0] - LEAD_W + LEAD_OVERLAP), R3(VO[1] + VO[3] / 2 - LEAD_H / 2), LEAD_W, LEAD_H]
+ _f0 = CAM_V[0] - 2 * W / CAM_V[2] - W / 2 / CAM_V[2]   # the frame's left edge at the unit's first frame
+ assert LEAD[0] <= _f0 - 0.05 * W and LEAD[1] <= CAM_V[1] - H / 2 / CAM_V[2] and LEAD[1] + LEAD[3] >= CAM_V[1] + H / 2 / CAM_V[2], 'the whip leaves the lit facade (gate 4af)'
++assert abs(WHIP_END[2] - CAM_V[2] / (LEAD_CROP[2] * FA[2] / LEAD_W)) < 0.01, 'the street pull-out ends at the lead\'s scale (gate 4ax)'
++assert CAM_V[0] - W / 2 / CAM_V[2] >= VO[0] + VO_FADE * VO[2], 'the voice window\'s feather is out of the settled view (gate 4ax)'
+ # I15 (hourly run 2026-12-06 22:33Z): the lit twin is a cut-out whose interior alpha is 240-252 in places (0.09% of the crop
+ # under 250), and nothing was behind it, so the whip's first sub-frames measured 0.13% bare. The street's own base plate
+ # (U2-facade-A, same crop) sits under it, as the twin sits over it on the street: together they are opaque.
+@@ -332,7 +341,8 @@ plates2 = [{'id': 'street-lead-base', 'type': 'image', 'asset': 'U2-facade-A', '
+            {'id': 'street-lead', 'type': 'image', 'asset': 'U2-facade-A-lit', 'crop': LEAD_CROP, 'at': LEAD[:2], 'size': LEAD[2:], 'space': 'world', 'z': 1,
+             'time': [0, R3(ARRIVE + 0.05)], '_rule': 'gate 4af; skill §5 (no black in a whip); I6',
+             '_why': 'the street runs on left of the voice window: the whip passes along the lit facade the camera just left, not black'},
+-           {'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]},
++           {'id': 'voice-window', 'type': 'image', 'asset': 'U2-window-voice', 'at': VO[:2], 'size': VO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration],
++            'edgeFade': {'left': VO_FADE}, '_rule': 'gate 4ax; I15', '_why': 'its left edge feathers onto the lead facade under it, so the whip shows no hard join'},
+            {'id': 'document-window', 'type': 'image', 'asset': 'U2-window-document', 'at': DO[:2], 'size': DO[2:], 'space': 'world', 'z': 1, 'time': [0, wn.duration]}]
+ cam2 = {'zoomSpace': 'log',
+   'x': [[0, R3(CAM_V[0] - 2 * W / CAM_V[2])], [ARRIVE, CAM_V[0], 'out'], [w(T_WHIP2), CAM_V[0]], [w(T_WHIP2 + 0.35), CAM_D[0], 'signature']],
+diff --git a/cut/units/02-work/street.json b/cut/units/02-work/street.json
+index 0aa2b16..635fb49 100644
+--- a/cut/units/02-work/street.json
++++ b/cut/units/02-work/street.json
+@@ -155,7 +155,7 @@
+    ],
+    [
+     9.79,
+-    2.72,
++    2.94,
+     "in"
+    ]
+   ],
+diff --git a/cut/units/02-work/windows.json b/cut/units/02-work/windows.json
+index 2ef48e7..7726eb3 100644
+--- a/cut/units/02-work/windows.json
++++ b/cut/units/02-work/windows.json
+@@ -139,12 +139,12 @@
+       0.86
+      ],
+      "at": [
+-      -1682.822,
+-      -198.75
++      -1723.39,
++      -238.75
+      ],
+      "size": [
+-      1686.822,
+-      960.0
++      1827.39,
++      1040.0
+      ],
+      "space": "world",
+      "z": 1,
+@@ -166,12 +166,12 @@
+       0.86
+      ],
+      "at": [
+-      -1682.822,
+-      -198.75
++      -1723.39,
++      -238.75
+      ],
+      "size": [
+-      1686.822,
+-      960.0
++      1827.39,
++      1040.0
+      ],
+      "space": "world",
+      "z": 1,
+@@ -199,7 +199,12 @@
+      "time": [
+       0,
+       3.55
+-     ]
++     ],
++     "edgeFade": {
++      "left": 0.1
++     },
++     "_rule": "gate 4ax; I15",
++     "_why": "its left edge feathers onto the lead facade under it, so the whip shows no hard join"
+     },
+     {
+      "id": "document-window",

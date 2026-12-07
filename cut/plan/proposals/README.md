@@ -656,3 +656,15 @@ Gate row 4ay (Gate run 5): the whip up from the street to the city seen from abo
 | The shelter keeps its height relation to the aerial (`SH[1] = AER_C[1] − 281.25`, as −1500 against −1218.75 before), so the whip right to it and its notice framing are unchanged (it still abuts the aerial's right edge, I15) | I15 |
 
 **Verified** on the 53-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0), with the 4au compiler: mean luma 62.57–62.90 s 42, 41, 37, **32, 34**, 39, 41, 42, 42 (was 42 … 24, 21 …); `cover.mjs` 60.19–69.70 s PASS (0.000%); `audit.mjs --contrast` 60.19–69.65 s every 0.1 s and 62.4–63.2 s every 0.033 s PASS; stills read at full size, including the landing (63.5 s) and the shelter notice (66.0, 69.0 s) (`reviews/r3-gate-evidence/29-cand53_4ay_aerial_closer_62.57-69.0.jpg`). For the eye at the re-read: the map still enters from the top of the frame, as a tilt up past the skyline would show it, with the towers under its feathered edge for about 3 frames.
+
+## r4-4ax-seam.patch (hourly run, 2026-12-07 02:32Z; after r4-4ay-aerial-closer, step 54)
+
+Gate row 4ax, the part left open by r4-4ax-whip-out: at 56.70–56.73 s the street → windows whip crossed a hard vertical line where the voice-window photograph's left edge sat over the lead facade (two photographs butted, I15 seam; skill §5, a whip passes as one move). Changes `plan/build/build_u2.py` and the regenerated `units/02-work/street.json` and `units/02-work/windows.json`; plate geometry, one image fade and the street pull-out's end zoom; no timing, text or audio change.
+
+| Change | Rule |
+|---|---|
+| The voice window's left 10% (`VO_FADE`, 100 u) feathers onto the lead (image `edgeFade.left`, smoothstep), and the lead runs that far under it (`LEAD_OVERLAP` 4 → 104 u); the feather is outside the settled view (x ≥ 130) before the lead ends (asserted) | I15; skill §5 |
+| The lead is taller (`LEAD_H` 960 → 1040 u, 140 u wider), so its left edge stays outside the whip's first frame by the 4af margin with the larger overlap (64 u spare, asserted) | gate 4af |
+| The street's pull-out ends at the lead's new scale: 0.3907 street u per windows u, zoom 1.15 / 0.3907 = 2.94 (was 2.72; asserted against `LEAD_W`) | gate 4ax (scale match across the cut) |
+
+**Verified** on the 54-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 55.5–60.19 s PASS (0.000% bare); `audit.mjs --contrast` 55.5–57.5 s every 0.033 s and 46.85–60.19 s every 0.1 s PASS; mean luma (stills) 56.60–56.83 s 42, 42, 40, 40, 38, 37, 38, 37 (no dip). Full-size stills 56.567–56.833 s read: at 56.733 s the facade rows now dissolve over about 200 px into the window photograph instead of stopping on a vertical edge (`reviews/r3-gate-evidence/30-cand54_4ax_seam_56.733_before_after.jpg`, before above, after below; `30-cand54_4ax_seam_56.57-56.83.jpg`). The 56.83 s line at x ≈ 740 px is inside the voice-window photograph itself (its pilaster against the dome view), not a join, and is left as the photograph's content.
