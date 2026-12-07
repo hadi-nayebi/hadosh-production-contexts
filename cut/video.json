@@ -13,7 +13,7 @@
     "motionBlur": {
       "subframes": 6,
       "shutter": 0.5,
-      "adaptive": {"maxStepPx": 2, "maxSubframes": 32, "_rule": "I16 (gate 4au): samples at most 2 px apart on screen, so a fast move is a smear, not a comb; capped at 32 per frame"}
+      "adaptive": {"maxStepPx": 2, "maxSubframes": 128, "_rule": "I16 (gates 4au, 4az): samples at most 2 px apart on screen, so a fast move is a smear, not a comb; capped at 128 per frame (32 left a fine comb in the fastest whips)"}
     },
     "crf": 16
   },
