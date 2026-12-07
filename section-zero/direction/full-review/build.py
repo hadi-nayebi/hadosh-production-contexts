@@ -29,9 +29,21 @@ class Read:
             self.cap.set(cv.CAP_PROP_POS_FRAMES,i)
             self.at=i-1
         while self.at<i:
+            previous=getattr(self,"value",None)
             ok,self.value=self.cap.read()
             self.at+=1
-            if not ok:raise ValueError((self.name,i,self.at))
+            if not ok:
+                if self.name=='prior' and i==13194 and self.at==i:
+                    # This source's final declared presentation frame can be
+                    # omitted by the OpenCV decoder. Read it through FFmpeg.
+                    got=sp.check_output(['ffmpeg','-v','error','-ss','439.800000',
+                        '-i',str(D/'in/prior.mp4'),'-frames:v','1','-pix_fmt','bgr24','-f','rawvideo','-'])
+                    if len(got)==720*1280*3:
+                        self.value=np.frombuffer(got,np.uint8).reshape(FRAME_SIZE)
+                    else:
+                        self.value=previous
+                    continue
+                raise ValueError((self.name,i,self.at))
         return self.value
     def close(self):self.cap.release()
 
