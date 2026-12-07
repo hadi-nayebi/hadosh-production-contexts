@@ -385,3 +385,11 @@ Verdict unchanged: **don't deliver**. Blockers: 4bd (new), 4bc and 4az (to re-re
 | 4be | **new (minor, found while checking 4bd; already in the 56-step chain)**: the glass's bars slow to about half speed across the cut (55–70 px a frame before 93.633 s, about 30 after): build_u3.py read u2-power's log-space push with the linear formula (2.03/s against 4.15/s). **Fixed as proposal r4-4be-glass-rate** (step 58): log-zoom steps per frame 0.127, 0.134 \| 0.138 (was 0.072); cover and audit PASS 93.5–94.3 s; to re-read on the moving render | 93.60–93.67 | `35-cand57_4bd_cut_93.57-93.67_before_after.jpg` (both rows: before the fix) |
 
 Verdict unchanged: **don't deliver**. Blockers: 4bd, 4be (to re-read), 4bc and 4az (to re-read on a full render), 4ag (still visible), 4bb (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
+### Gate 4bb as a proposal (hourly run, 2026-12-07 04:33Z)
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4bb | fixed as proposal **r4-4bb-tilt-landing** (step 59, e8ee920): the dive ends in a tilt up (the map slides down out of frame, the quay comes down in from above, opaque, motion-blurred); cover and audit PASS 84.6–86.6 s; to re-read on the moving render (also the map lights in the quay's feathered corners 85.70–86.10 s, unchanged by this patch) | 85.37–85.81 | `36-cand59_4bb_tilt_85.30-86.40.jpg` |
+
+Verdict unchanged: **don't deliver**. Blockers: 4bb, 4bd, 4be, 4bc, 4az (to re-read on a full render of the 59-step chain), 4ag (still visible), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).

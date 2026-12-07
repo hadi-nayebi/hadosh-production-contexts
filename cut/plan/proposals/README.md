@@ -719,3 +719,14 @@ Gate row 4be (found while checking 4bd; already in the 56-step chain): across th
 | `GLASS_RATE` uses the log-space formula when the source camera's `zoomSpace` is `log` | skill §4 (no stop mid-move), §5 push-through; gate 4be |
 
 **Verified** on the 58-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): log-zoom step per frame 93.567→93.600 0.127, 93.600→93.633 0.134 (u2-power's camera), 93.633→93.667 0.138 (the glass; was 0.072); `cover.mjs` 93.5–94.3 s PASS; `audit.mjs --contrast` 93.5–94.3 s every 0.033 s PASS; stills 93.50–93.80 s every frame read at full size.
+
+## r4-4bb-tilt-landing.patch (hourly run, 2026-12-07 04:33Z; after r4-4be-glass-rate, step 59)
+
+Gate row 4bb (Gate run 6, fresh agent): the Earth dive ended as a crossfade from the aerial city map into the street-level quay (85.40–85.60 s), the zoom's momentum the only link. Changes `plan/build/build_u2.py` and the regenerated `units/02-work/power.json`. No timing, text or audio change.
+
+| Change | Rule |
+|---|---|
+| From tf[3] (the city map fills the frame, 85.37 s) to the landing (85.81 s) the fall ends in a tilt up: `region` and `city2` slide down by TILT_Y = 802.8 u and leave through the bottom edge (asserted on the fall's van Wijk path); `industrial`, `industrial-solid` and the four machine groups ride the same TILT_Y down from just above the frame's top edge (8 u margin, measured on the path at tf[3]); signature ease; motion blur from the shutter | skill §5 (a move connects the shots), §4; I16 |
+| The quay is opaque from the tilt's start (`hold`), while still above the frame: no crossfade; the region map, larger than the frame, stays under it all the way | gate 4bb; I15 |
+
+**Verified** on the 59-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 84.6–86.6 s PASS (0.000% bare); `audit.mjs --contrast` 84.6–86.6 s every 0.033 s PASS; 12 stills 85.30–86.40 s read at full size (`reviews/r3-gate-evidence/36-cand59_4bb_tilt_85.30-86.40.jpg`): the map streaks down out of frame (85.43–85.50 s), the quay comes down in from the top (85.57–85.70 s), lands sharp at 85.83 s. The map's lights still show in the quay's feathered corners until the solid copy is in (85.70–86.10 s), as before this patch: to judge on the moving render.
