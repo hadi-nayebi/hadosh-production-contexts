@@ -1,0 +1,806 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index b8c70a1..aa26a98 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -997,17 +997,100 @@ cam_p = {'zoomSpace': 'log',
+ # The room is dark (mean luma 17 against the old interior's 90), so through the glass it is first seen lit, ROOM_EV stops
+ # brighter, and settles to its own exposure as the push nears the glass, an eye adjusting as it comes in from the street:
+ # one picture at two exposures, so no second room is ever seen, and the cut lands on the unbrightened room (u3-room).
+-ROOM_EV = 1.25                  # 2.4x: the room's mean luma 17 -> about 41, a lit window at night without clipping the lamp
+-assert 0 < ROOM_EV <= 1.5, 'the room through the glass stays a night interior (I17)'
+-ROOM_Z = 1.5                    # under every plate of the street (towers, library: z 2), so it shows only through the clear panes (first try at z 2 drew it over the lobby)
++# gate 4bd (Gate run 7, fresh agent): in frame space the room read as a flat backdrop: it held its screen place and size
++# while only the facade grew past it, stayed sharp inside the motion-blurred facade in the whip, the lamp seen at the first
++# glimpse left the panes for about 1 s and popped back at the right jamb (93.47 s), and the +1.25-stop copy read as a warmer,
++# different picture. The room is now a depth layer (I8, I10) placed so that at the cut it is exactly u3-room's first frame:
++#  * depth D_ROOM: it grows under the push more slowly than the facade (parallax and dolly scale), and its growth rate at the
++#    cut equals the rate u3-room's own camera starts with (enter from 1.00 to 1.03 in 0.5 s), so the push carries on across
++#    the cut instead of starting or stopping there (D_ROOM solved from the two rates, asserted below);
++#  * no haze (an interior, not distance through air: haze 0); depth-of-field blur from a focus pull: the camera's focus
++#    stays on the facade (d 1) through the whip, so the room is soft behind the glass, and racks to D_ROOM as the push nears
++#    the glass, so the room is sharp, and the facade soft, at the cut (u3-room's first frame is sharp);
++#  * the lamp hold: the room slides inside the window so that its lamp stays in the panes from the first glimpse (REL_HOLD
++#    of the way from the window's centre to its right jamb), then lets go (smoothly, zero slope at both ends) to the place the
++#    room has at the cut, before the jamb could reach it; keys every 1/30 s, linear between, from the camera keys;
++#  * a backing copy, K_BACK larger about the room's centre, under it: the room is smaller than the frame until the cut, but
++#    from about 93.2 s the panes are taller than the frame, so it covers the bands of pane the room leaves bare (I15); at the
++#    cut the room covers the frame, so the backing is never seen there;
++#  * the lit copy: ROOM_EV at most 0.6 stop (gate 4bd: +1.25 read as another picture), fading out as before.
++ROOM_EV = 0.6
++assert 0 < ROOM_EV <= 0.6, 'the room through the glass is the same picture, a little brighter (I17, gate 4bd)'
++ROOM_Z = 1.5                    # under every plate of the street (towers, library: z 2), so it shows only through the clear panes
+ t_room = q(t_lib)               # the whip starts: before it the camera never shows the library plate (gate 4ai's rho keeps the pan on IND + TOW)
++_SIG = bez(*EASES['signature'])
++_ta, _tb = q(t_lib), q(t_lib + 0.4)
++def cam_power(t):               # u2-power's camera from the whip on (the keys above: signature to the landing, then 'in' in log zoom)
++    if t <= _ta: return (R3(CAM_LOB[0]), R3(CAM_LOB[1]), 4.3)
++    if t <= _tb:
++        e = _SIG((t - _ta) / (_tb - _ta))
++        return (R3(CAM_LOB[0]) + (R3(WIN[0]) - R3(CAM_LOB[0])) * e, R3(CAM_LOB[1]) + (R3(WIN[1]) - R3(CAM_LOB[1])) * e, math.exp(math.log(4.3) + (math.log(Z_LAND) - math.log(4.3)) * e))
++    pp = (t - _tb) / (pu.duration - _tb)
++    return (R3(WIN[0]), R3(WIN[1]), math.exp(math.log(Z_LAND) + (math.log(R3(ZW)) - math.log(Z_LAND)) * pp ** 3))
++CAM_CUT = cam_power(pu.duration)
++# u3-room's camera starts with zoom 1.00 -> 1.03 over 0.5 s on 'enter' (bezier [0.05, 0.7, 0.1, 1]: start slope 0.7 / 0.05)
++_en = EASES['enter']; R_U3 = math.log(1.03) * (_en[1] / _en[0]) / 0.5          # its log-zoom rate at the cut, 1/s
++_zp = CAM_CUT[2] * (math.log(R3(ZW)) - math.log(Z_LAND)) * 3 / (pu.duration - _tb)   # d zoom / dt at the cut ('in' = p^3: end slope 3)
++D_ROOM = round(_zp / R_U3 - (CAM_CUT[2] - 1))                             # room's log rate z' / (d + z - 1) = R_U3
++assert 8 <= D_ROOM <= 40, f'room depth {D_ROOM}'
++_rr = _zp / (D_ROOM + CAM_CUT[2] - 1); assert abs(_rr / R_U3 - 1) < 0.05, f'room rate at the cut {_rr:.3f}/s vs u3-room {R_U3:.3f}/s'
++REST = (500, 281.25)
++def _P(c, d=D_ROOM): return 1 + (c[2] - 1) / d, REST[0] + (c[0] - REST[0]) / d, REST[1] + (c[1] - REST[1]) / d
++ROOM_AT, ROOM_SIZE = depth_unproject([0, 0], [1000, 562.5], D_ROOM, CAM_CUT, rest=REST)   # u3-room's first frame at the cut
++# the window's clear panes (the glazed plate's alpha), in world units
++_ga = np.array(_Im.open(U / 'assets/img/U2-library-glazed.webp').convert('RGBA'))[..., 3] < 128
++_ys, _xs = np.nonzero(_ga); _k = _ga.shape[1] / LIB[2]
++PANE = (LIB[0] + _xs.min() / _k, LIB[1] + _ys.min() / _k, LIB[0] + (_xs.max() + 1) / _k, LIB[1] + (_ys.max() + 1) / _k)
++LAMP = (795.0, 194.0)           # the lamp's shade in u3-room's first frame (green pixels' median on U3-reading-room), frame units
++_LW = (ROOM_AT[0] + LAMP[0] / 1000 * ROOM_SIZE[0], ROOM_AT[1] + LAMP[1] / 562.5 * ROOM_SIZE[1])
++REL_HOLD = (0.3, 0.75)          # the lamp's place in the window while held, from the window's centre (0) to its right jamb (1):
++                                # 0.3 at the landing, drifting out to 0.75 (as an approach from slightly left of the window would)
++def _geo(t):
++    c = cam_power(t); Pz, cx, cy = _P(c)
++    return c, Pz, cx, cy, (_LW[0] - cx) * Pz + 500, (PANE[0] - c[0]) * c[2] + 500, (PANE[2] - c[0]) * c[2] + 500
++_ts = [R3(min(pu.duration, t_room + i / 30)) for i in range(int(round((pu.duration - t_room) * 30)) + 1)]
++# the hold lets go where the push has opened the window past the lamp's own place: the lamp is the smooth minimum (15 u
++# softness) of its held place and the place the depth layer alone gives it, so the hand-over has no kink
++def _smooth(v): v = min(1, max(0, v)); return v * v * (3 - 2 * v)
++_tin = next(t for t in _ts if t >= _tb and all(_geo(t2)[4] <= _geo(t2)[6] - 60 for t2 in _ts if t2 >= t))   # the base lamp is 60 u inside the jamb from here on
++hold, _chk = [], []
++for i, t in enumerate(_ts):
++    c, Pz, cx, cy, base, pl, pr = _geo(t)
++    rel = REL_HOLD[0] + (REL_HOLD[1] - REL_HOLD[0]) * _smooth((t - _tb) / (_tin - _tb))
++    held = (pl + pr) / 2 + rel * (pr - pl) / 2
++    m = min(held, base); target = m - 15 * math.log(math.exp((m - held) / 15) + math.exp((m - base) / 15))
++    hx = 0 if i == len(_ts) - 1 else R3((target - base) / Pz)
++    hold.append([t, hx] + ([] if i == 0 else ['linear']))
++    _chk.append((t, c, Pz, cx, cy, target, pl, pr))
++T_LET0 = next(t for t, hx, *_r in hold if t >= _tb and abs(hx) < 1)
++assert abs(_chk[-1][5] - _geo(pu.duration)[4]) < 0.5, 'the hold has let go at the cut (under 0.5 u)'
++for t, c, Pz, cx, cy, lx, pl, pr in _chk:   # the lamp stays in the panes whenever the window is on screen and the panes span the lamp
++    if pr > 0 and pl < 1000 and t >= _tb: assert pl + 40 <= lx <= pr - 40, f'lamp at {lx:.0f} u outside the panes [{pl:.0f}, {pr:.0f}] at {t}'
++# the backing: smallest K_BACK (0.05 steps) whose copy covers every visible pane box (clipped to the frame) at every key
++def _covers(k):
++    for (t, c, Pz, cx, cy, lx, pl, pr), (_, hx, *_r) in zip(_chk, hold):
++        pt, pb = (PANE[1] - c[1]) * c[2] + 281.25, (PANE[3] - c[1]) * c[2] + 281.25
++        bx0, bx1, by0, by1 = max(0, pl), min(1000, pr), max(0, pt), min(562.5, pb)
++        if bx0 >= bx1 or by0 >= by1: continue
++        mx, my = ROOM_AT[0] + ROOM_SIZE[0] / 2 + hx, ROOM_AT[1] + ROOM_SIZE[1] / 2
++        sx0, sx1 = (mx - k * ROOM_SIZE[0] / 2 - cx) * Pz + 500, (mx + k * ROOM_SIZE[0] / 2 - cx) * Pz + 500
++        sy0, sy1 = (my - k * ROOM_SIZE[1] / 2 - cy) * Pz + 281.25, (my + k * ROOM_SIZE[1] / 2 - cy) * Pz + 281.25
++        if sx0 > bx0 + 0.5 or sx1 < bx1 - 0.5 or sy0 > by0 + 0.5 or sy1 < by1 - 0.5: return False
++    return True
++K_BACK = next(round(1 + 0.05 * i, 2) for i in range(1, 30) if _covers(1 + 0.05 * i))
++FOCUS = [[0, 1], [_tb, 1], [R3(pu.duration - 0.05), D_ROOM, 'signature']]   # focus pull: facade until the landing, the room by the cut
++def _room(id_, k, why):
++    w_, h_ = ROOM_SIZE[0] * k, ROOM_SIZE[1] * k; at = [R3(ROOM_AT[0] + ROOM_SIZE[0] / 2 - w_ / 2), R3(ROOM_AT[1] + ROOM_SIZE[1] / 2 - h_ / 2)]
++    return {'id': id_, 'type': 'group', 'space': 'world', 'z': ROOM_Z, 'depth': {'d': D_ROOM, 'haze': 0}, 'time': [t_room, pu.duration],
++            'tracks': {'x': hold}, '_rule': 'I8, I10, I15, I17 (gate 4bd)', '_why': why, 'children': [
++        {'id': id_ + '-img', 'type': 'image', 'asset': 'U3-reading-room', 'at': at, 'size': [R3(w_), R3(h_)]},
++        {'id': id_ + '-lit', 'type': 'image', 'asset': 'U3-reading-room', 'at': at, 'size': [R3(w_), R3(h_)], 'grade': {'exposure': ROOM_EV},
++         'tracks': {'opacity': [[t_room, 1], [_tb, 1], [R3(pu.duration - 0.1), 0, 'smooth']]}}]}
+ power.insert(next(i for i, n in enumerate(power) if n and n['id'] == 'library'), [
+-    {'id': 'library-room', 'type': 'image', 'space': 'frame', 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5], 'z': ROOM_Z,
+-     'time': [t_room, pu.duration], '_rule': 'I17, I8 (gate 4ba)', '_why': 'the reading room behind the library glass, exactly as u3-room\'s first frame shows it'},
+-    {'id': 'library-room-lit', 'type': 'image', 'space': 'frame', 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5], 'z': ROOM_Z,
+-     'time': [t_room, pu.duration], 'grade': {'exposure': ROOM_EV},
+-     'tracks': {'opacity': [[t_room, 1], [q(t_lib + 0.4), 1], [R3(pu.duration - 0.1), 0, 'smooth']]},
+-     '_rule': 'I17 (gate 4ba)', '_why': 'the same room seen lit from the street, settling to its own exposure under the push (gone 0.1 s before the cut)'}])
++    _room('library-room-back', K_BACK, f'the room again, {K_BACK}x about its centre, under it: covers the bands of pane the room leaves bare before the cut (I15)'),
++    _room('library-room', 1, f'the reading room behind the library glass at depth {D_ROOM}: exactly u3-room\'s first frame at the cut')])
++cam_p['focus'] = FOCUS
++print(f'  library room: depth {D_ROOM} (rate at the cut {_rr:.3f}/s, u3-room {R_U3:.3f}/s), backing {K_BACK}x, lamp hold under 1 u from {T_LET0} s, lit +{ROOM_EV} EV')
+ power = [m for n in power for m in (n if isinstance(n, list) else [n])]
+ write(U / 'assets/copy-power.json', C6)
+ power_json = unit_json(pu, 'Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)', 'copy-power.json',
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index 829b3ec..d111fe0 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -189,7 +189,22 @@
+     "_why": "across the river and up into the lit lobby in one move"
+    }
+   ],
+-  "_why": "fall to the waterfront; a single-axis pan across the river at \"era\"; a push in on the lit lobby at \"cognitive\"; a whip to the library window and a push through its glass"
++  "_why": "fall to the waterfront; a single-axis pan across the river at \"era\"; a push in on the lit lobby at \"cognitive\"; a whip to the library window and a push through its glass",
++  "focus": [
++   [
++    0,
++    1
++   ],
++   [
++    7.82,
++    1
++   ],
++   [
++    8.97,
++    26,
++    "signature"
++   ]
++  ]
+  },
+  "audio": [
+   {
+@@ -530,66 +545,628 @@
+      }
+     },
+     {
+-     "id": "library-room",
+-     "type": "image",
+-     "space": "frame",
+-     "asset": "U3-reading-room",
+-     "at": [
+-      0,
+-      0
+-     ],
+-     "size": [
+-      1000,
+-      562.5
+-     ],
++     "id": "library-room-back",
++     "type": "group",
++     "space": "world",
+      "z": 1.5,
++     "depth": {
++      "d": 26,
++      "haze": 0
++     },
+      "time": [
+       7.42,
+       9.02
+      ],
+-     "_rule": "I17, I8 (gate 4ba)",
+-     "_why": "the reading room behind the library glass, exactly as u3-room's first frame shows it"
++     "tracks": {
++      "x": [
++       [
++        7.42,
++        0.0
++       ],
++       [
++        7.453,
++        0.0,
++        "linear"
++       ],
++       [
++        7.487,
++        0.0,
++        "linear"
++       ],
++       [
++        7.52,
++        0.0,
++        "linear"
++       ],
++       [
++        7.553,
++        0.0,
++        "linear"
++       ],
++       [
++        7.587,
++        -0.0,
++        "linear"
++       ],
++       [
++        7.62,
++        -0.389,
++        "linear"
++       ],
++       [
++        7.653,
++        -65.721,
++        "linear"
++       ],
++       [
++        7.687,
++        -135.269,
++        "linear"
++       ],
++       [
++        7.72,
++        -175.052,
++        "linear"
++       ],
++       [
++        7.753,
++        -198.13,
++        "linear"
++       ],
++       [
++        7.787,
++        -210.21,
++        "linear"
++       ],
++       [
++        7.82,
++        -213.648,
++        "linear"
++       ],
++       [
++        7.853,
++        -213.528,
++        "linear"
++       ],
++       [
++        7.887,
++        -213.159,
++        "linear"
++       ],
++       [
++        7.92,
++        -212.571,
++        "linear"
++       ],
++       [
++        7.953,
++        -211.764,
++        "linear"
++       ],
++       [
++        7.987,
++        -210.709,
++        "linear"
++       ],
++       [
++        8.02,
++        -209.471,
++        "linear"
++       ],
++       [
++        8.053,
++        -208.026,
++        "linear"
++       ],
++       [
++        8.087,
++        -206.32,
++        "linear"
++       ],
++       [
++        8.12,
++        -204.451,
++        "linear"
++       ],
++       [
++        8.153,
++        -202.366,
++        "linear"
++       ],
++       [
++        8.187,
++        -199.984,
++        "linear"
++       ],
++       [
++        8.22,
++        -197.432,
++        "linear"
++       ],
++       [
++        8.253,
++        -194.629,
++        "linear"
++       ],
++       [
++        8.287,
++        -191.458,
++        "linear"
++       ],
++       [
++        8.32,
++        -188.081,
++        "linear"
++       ],
++       [
++        8.353,
++        -184.381,
++        "linear"
++       ],
++       [
++        8.387,
++        -180.194,
++        "linear"
++       ],
++       [
++        8.42,
++        -175.726,
++        "linear"
++       ],
++       [
++        8.453,
++        -170.811,
++        "linear"
++       ],
++       [
++        8.487,
++        -165.223,
++        "linear"
++       ],
++       [
++        8.52,
++        -159.226,
++        "linear"
++       ],
++       [
++        8.553,
++        -152.588,
++        "linear"
++       ],
++       [
++        8.587,
++        -144.991,
++        "linear"
++       ],
++       [
++        8.62,
++        -136.783,
++        "linear"
++       ],
++       [
++        8.653,
++        -127.64,
++        "linear"
++       ],
++       [
++        8.687,
++        -117.111,
++        "linear"
++       ],
++       [
++        8.72,
++        -105.669,
++        "linear"
++       ],
++       [
++        8.753,
++        -92.867,
++        "linear"
++       ],
++       [
++        8.787,
++        -78.081,
++        "linear"
++       ],
++       [
++        8.82,
++        -62.032,
++        "linear"
++       ],
++       [
++        8.853,
++        -44.314,
++        "linear"
++       ],
++       [
++        8.887,
++        -25.118,
++        "linear"
++       ],
++       [
++        8.92,
++        -9.259,
++        "linear"
++       ],
++       [
++        8.953,
++        -1.707,
++        "linear"
++       ],
++       [
++        8.987,
++        -0.154,
++        "linear"
++       ],
++       [
++        9.02,
++        0,
++        "linear"
++       ]
++      ]
++     },
++     "_rule": "I8, I10, I15, I17 (gate 4bd)",
++     "_why": "the room again, 1.2x about its centre, under it: covers the bands of pane the room leaves bare before the cut (I15)",
++     "children": [
++      {
++       "id": "library-room-back-img",
++       "type": "image",
++       "asset": "U3-reading-room",
++       "at": [
++        79.144,
++        -0.741
++       ],
++       "size": [
++        997.252,
++        560.953
++       ]
++      },
++      {
++       "id": "library-room-back-lit",
++       "type": "image",
++       "asset": "U3-reading-room",
++       "at": [
++        79.144,
++        -0.741
++       ],
++       "size": [
++        997.252,
++        560.953
++       ],
++       "grade": {
++        "exposure": 0.6
++       },
++       "tracks": {
++        "opacity": [
++         [
++          7.42,
++          1
++         ],
++         [
++          7.82,
++          1
++         ],
++         [
++          8.92,
++          0,
++          "smooth"
++         ]
++        ]
++       }
++      }
++     ]
+     },
+     {
+-     "id": "library-room-lit",
+-     "type": "image",
+-     "space": "frame",
+-     "asset": "U3-reading-room",
+-     "at": [
+-      0,
+-      0
+-     ],
+-     "size": [
+-      1000,
+-      562.5
+-     ],
++     "id": "library-room",
++     "type": "group",
++     "space": "world",
+      "z": 1.5,
++     "depth": {
++      "d": 26,
++      "haze": 0
++     },
+      "time": [
+       7.42,
+       9.02
+      ],
+-     "grade": {
+-      "exposure": 1.25
+-     },
+      "tracks": {
+-      "opacity": [
++      "x": [
+        [
+         7.42,
+-        1
++        0.0
++       ],
++       [
++        7.453,
++        0.0,
++        "linear"
++       ],
++       [
++        7.487,
++        0.0,
++        "linear"
++       ],
++       [
++        7.52,
++        0.0,
++        "linear"
++       ],
++       [
++        7.553,
++        0.0,
++        "linear"
++       ],
++       [
++        7.587,
++        -0.0,
++        "linear"
++       ],
++       [
++        7.62,
++        -0.389,
++        "linear"
++       ],
++       [
++        7.653,
++        -65.721,
++        "linear"
++       ],
++       [
++        7.687,
++        -135.269,
++        "linear"
++       ],
++       [
++        7.72,
++        -175.052,
++        "linear"
++       ],
++       [
++        7.753,
++        -198.13,
++        "linear"
++       ],
++       [
++        7.787,
++        -210.21,
++        "linear"
+        ],
+        [
+         7.82,
+-        1
++        -213.648,
++        "linear"
++       ],
++       [
++        7.853,
++        -213.528,
++        "linear"
++       ],
++       [
++        7.887,
++        -213.159,
++        "linear"
++       ],
++       [
++        7.92,
++        -212.571,
++        "linear"
++       ],
++       [
++        7.953,
++        -211.764,
++        "linear"
++       ],
++       [
++        7.987,
++        -210.709,
++        "linear"
++       ],
++       [
++        8.02,
++        -209.471,
++        "linear"
++       ],
++       [
++        8.053,
++        -208.026,
++        "linear"
++       ],
++       [
++        8.087,
++        -206.32,
++        "linear"
++       ],
++       [
++        8.12,
++        -204.451,
++        "linear"
++       ],
++       [
++        8.153,
++        -202.366,
++        "linear"
++       ],
++       [
++        8.187,
++        -199.984,
++        "linear"
++       ],
++       [
++        8.22,
++        -197.432,
++        "linear"
++       ],
++       [
++        8.253,
++        -194.629,
++        "linear"
++       ],
++       [
++        8.287,
++        -191.458,
++        "linear"
++       ],
++       [
++        8.32,
++        -188.081,
++        "linear"
++       ],
++       [
++        8.353,
++        -184.381,
++        "linear"
++       ],
++       [
++        8.387,
++        -180.194,
++        "linear"
++       ],
++       [
++        8.42,
++        -175.726,
++        "linear"
++       ],
++       [
++        8.453,
++        -170.811,
++        "linear"
++       ],
++       [
++        8.487,
++        -165.223,
++        "linear"
++       ],
++       [
++        8.52,
++        -159.226,
++        "linear"
++       ],
++       [
++        8.553,
++        -152.588,
++        "linear"
++       ],
++       [
++        8.587,
++        -144.991,
++        "linear"
++       ],
++       [
++        8.62,
++        -136.783,
++        "linear"
++       ],
++       [
++        8.653,
++        -127.64,
++        "linear"
++       ],
++       [
++        8.687,
++        -117.111,
++        "linear"
++       ],
++       [
++        8.72,
++        -105.669,
++        "linear"
++       ],
++       [
++        8.753,
++        -92.867,
++        "linear"
++       ],
++       [
++        8.787,
++        -78.081,
++        "linear"
++       ],
++       [
++        8.82,
++        -62.032,
++        "linear"
++       ],
++       [
++        8.853,
++        -44.314,
++        "linear"
++       ],
++       [
++        8.887,
++        -25.118,
++        "linear"
+        ],
+        [
+         8.92,
++        -9.259,
++        "linear"
++       ],
++       [
++        8.953,
++        -1.707,
++        "linear"
++       ],
++       [
++        8.987,
++        -0.154,
++        "linear"
++       ],
++       [
++        9.02,
+         0,
+-        "smooth"
++        "linear"
+        ]
+       ]
+      },
+-     "_rule": "I17 (gate 4ba)",
+-     "_why": "the same room seen lit from the street, settling to its own exposure under the push (gone 0.1 s before the cut)"
++     "_rule": "I8, I10, I15, I17 (gate 4bd)",
++     "_why": "the reading room behind the library glass at depth 26: exactly u3-room's first frame at the cut",
++     "children": [
++      {
++       "id": "library-room-img",
++       "type": "image",
++       "asset": "U3-reading-room",
++       "at": [
++        162.248,
++        46.005
++       ],
++       "size": [
++        831.043,
++        467.461
++       ]
++      },
++      {
++       "id": "library-room-lit",
++       "type": "image",
++       "asset": "U3-reading-room",
++       "at": [
++        162.248,
++        46.005
++       ],
++       "size": [
++        831.043,
++        467.461
++       ],
++       "grade": {
++        "exposure": 0.6
++       },
++       "tracks": {
++        "opacity": [
++         [
++          7.42,
++          1
++         ],
++         [
++          7.82,
++          1
++         ],
++         [
++          8.92,
++          0,
++          "smooth"
++         ]
++        ]
++       }
++      }
++     ]
+     },
+     {
+      "id": "library",
