@@ -1,0 +1,224 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 6096eb9..5a9e479 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -869,7 +869,8 @@ power = [STARS('stars', pu.duration, [[0, 1], [q(tp_s[0]), 1], [q(tp_s[1]), 0, '
+          plate('industrial-solid', 'U2-industrial', IND, 4, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [q(t_solid), 1, 'smooth']]}),
+          # r4 #87: the towers plate sat beside the quay plate as a second rectangle during the fall; it appears after the landing
+          plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]}),
+-         plate('library', 'U2-library-window', LIB, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]})]   # r4 #87: it showed as a lit rectangle beside the spot during the fall
++         plate('library', 'U2-library-glazed', LIB, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]},
++               _rule='I17 (gate 4ba)', _why='the library window with its panes clear (tools/glaze.py): the glass shows the reading room behind it, the room Unit 3 opens in')]   # r4 #87: it showed as a lit rectangle beside the spot during the fall
+ # four machines on the quay come to life in turn at "physical". Gate 4n (4): one scale and contact shadows. Every machine
+ # stands on the ground plane at its real size: k u per metre at the front row, and smaller with distance by the ground's
+ # perspective, (foot - HORIZON) / (FRONT - HORIZON), HORIZON measured on U2-industrial where the quay edge and the rails
+@@ -970,8 +971,33 @@ cam_p = {'zoomSpace': 'log',
+   'zoom': [[0, round(CAM_P0[2], 7)], [q(t_fall1), 1.0], [q(t_era), 1.05, 'signature'], [q(T_LOB), 4.2], [q(t_lib), 4.3, 'linear'], [q(t_lib + 0.4), Z_LAND, 'signature'], [pu.duration, R3(ZW), 'in']],
+   'paths': [{'time': [0, q(t_fall1)], 'ease': 'signature'}, {'time': [q(t_era), q(T_LOB)], 'ease': 'signature', 'rho': RHO_LOB, '_rule': 'I15 (gate 4ai): the largest rho whose frames stay on the plates', '_why': 'across the river and up into the lit lobby in one move'}],
+   '_why': 'fall to the waterfront; a single-axis pan across the river at "era"; a push in on the lit lobby at "cognitive"; a whip to the library window and a push through its glass'}
++# gate 4ba: the window photograph showed its own interior (a pale arched hall under a chandelier) and the push through it
++# landed by dissolve in a different room, Unit 3's reading room (dark stacks, green lamp). The glass now shows that room
++# itself (STANDARDS I17): the panes are clear (U2-library-glazed) and the reading room lies behind them in frame space, the
++# same picture, size and place as u3-room's first frame (its plate at zoom 1 fills the frame), so the room the push lands
++# in is the room the glass has shown since the whip found the window. Frame space makes the room the far layer of the
++# limiting case of I8 parallax (d -> infinity): the window, near, slides and grows over it while it holds still, and it
++# covers every pane at every frame (a depth layer at d 4-40 left up to 184 u of a pane bare in the whip and the
++# push, since the 1.7x-tall window outgrows a room that is still smaller than the frame; measured on the camera keys).
++# The room is dark (mean luma 17 against the old interior's 90), so through the glass it is first seen lit, ROOM_EV stops
++# brighter, and settles to its own exposure as the push nears the glass, an eye adjusting as it comes in from the street:
++# one picture at two exposures, so no second room is ever seen, and the cut lands on the unbrightened room (u3-room).
++ROOM_EV = 1.25                  # 2.4x: the room's mean luma 17 -> about 41, a lit window at night without clipping the lamp
++assert 0 < ROOM_EV <= 1.5, 'the room through the glass stays a night interior (I17)'
++ROOM_Z = 1.5                    # under every plate of the street (towers, library: z 2), so it shows only through the clear panes (first try at z 2 drew it over the lobby)
++t_room = q(t_lib)               # the whip starts: before it the camera never shows the library plate (gate 4ai's rho keeps the pan on IND + TOW)
++power.insert(next(i for i, n in enumerate(power) if n and n['id'] == 'library'), [
++    {'id': 'library-room', 'type': 'image', 'space': 'frame', 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5], 'z': ROOM_Z,
++     'time': [t_room, pu.duration], '_rule': 'I17, I8 (gate 4ba)', '_why': 'the reading room behind the library glass, exactly as u3-room\'s first frame shows it'},
++    {'id': 'library-room-lit', 'type': 'image', 'space': 'frame', 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5], 'z': ROOM_Z,
++     'time': [t_room, pu.duration], 'grade': {'exposure': ROOM_EV},
++     'tracks': {'opacity': [[t_room, 1], [q(t_lib + 0.4), 1], [R3(pu.duration - 0.1), 0, 'smooth']]},
++     '_rule': 'I17 (gate 4ba)', '_why': 'the same room seen lit from the street, settling to its own exposure under the push (gone 0.1 s before the cut)'}])
++power = [m for n in power for m in (n if isinstance(n, list) else [n])]
+ write(U / 'assets/copy-power.json', C6)
+-write(U / 'power.json', unit_json(pu, 'Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)', 'copy-power.json',
+-      ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night', 'U2-industrial', 'U2-towers', 'U2-library-window'] + [m[0] for m in MACH] + COG,
+-      cam_p, VOICE(pu, 'L17') + [music_clip(pu, -15)], [n for n in power if n], {'L17': q(L17s), 'physical': q(t_phys), 'era': q(t_era), 'cognitive': q(t_cog)}))
++power_json = unit_json(pu, 'Unit 2f · physical power, cognitive power; the library window (PLAN 2.10-2.11)', 'copy-power.json',
++      ['U2-starfield', 'U2-earth-night', 'U2-region-night', 'U2-city-aerial-night', 'U2-industrial', 'U2-towers', 'U2-library-glazed'] + [m[0] for m in MACH] + COG,
++      cam_p, VOICE(pu, 'L17') + [music_clip(pu, -15)], [n for n in power if n], {'L17': q(L17s), 'physical': q(t_phys), 'era': q(t_era), 'cognitive': q(t_cog)})
++power_json['assets']['U3-reading-room'] = {'src': '../03-origin/' + img_src('units/03-origin', 'U3-reading-room')['src'], 'kind': 'image'}
++write(U / 'power.json', power_json)
+ print(f'power {pu.duration} s ({pu.start}-{pu.end}); Earth side {side:.0f} u, fall zoom {CAM_P0[2]:.5f}; lobby path rho {RHO_LOB} (lobby in the middle 80% from {_lob_in:.2f} of the path), library landing zoom {Z_LAND}')
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 1628f64..2cca2f1 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -93,7 +93,8 @@ _zx, _zy, _zz = _pc['x'][-1][1], _pc['y'][-1][1], _pc['zoom'][-1][1]
+ _vw, _vh = 1000 / _zz, 562.5 / _zz
+ GLASS_CROP = [R3((_zx - _vw / 2 - _lib['at'][0]) / _lib['size'][0]), R3((_zy - _vh / 2 - _lib['at'][1]) / _lib['size'][1]), R3(_vw / _lib['size'][0]), R3(_vh / _lib['size'][1])]
+ assert GLASS_CROP[0] >= 0 and GLASS_CROP[1] >= 0 and GLASS_CROP[0] + GLASS_CROP[2] <= 1 and GLASS_CROP[1] + GLASS_CROP[3] <= 1, 'the glass view lies on the library plate'
+-ASSETS['U2-library-window'] = {'src': '../02-work/assets/img/U2-library-window.jpg', 'kind': 'image'}
++# gate 4ba: the glass is the glazed plate (clear panes), so through it the room under it, this room, is seen from the first frame
++ASSETS['U2-library-glazed'] = {'src': '../02-work/assets/img/U2-library-glazed.webp', 'kind': 'image'}
+ # gate 4aw: the room faded up over a still glass, so the push stopped at the cut and read as a dissolve. The glass now lies OVER
+ # the room and carries u2-power's push on: it keeps scaling about the frame centre (the push's target) at the push's own
+ # zoom rate at the cut, read from power.json's last segment (z = z0 + (z1 - z0) v^3, so the log-rate at the end is
+@@ -116,7 +117,7 @@ def _gw(t): v = min(1.0, t / 0.3); return v * v * (3 - 2 * v)    # steer: smooth
+ # then fades over what is left (at least 3 frames): what fades is clear glass, not bars over the room.
+ GLASS_CLEAR = R3(next(i / 600 for i in range(1, 600) if _gw(i / 600) == 1 and GLASS_HALF[0] * _gs(i / 600) > 530 and GLASS_HALF[1] * _gs(i / 600) > 311.25))
+ assert GLASS_T - GLASS_CLEAR >= 0.1, 'the glass fades over at least 3 frames'
+-glass = {'id': 'through-glass', 'type': 'image', 'space': 'frame', 'time': [0, GLASS_T], 'asset': 'U2-library-window', 'crop': GLASS_CROP, 'at': [0, 0], 'size': [1000, 562.5], 'z': 2,
++glass = {'id': 'through-glass', 'type': 'image', 'space': 'frame', 'time': [0, GLASS_T], 'asset': 'U2-library-glazed', 'crop': GLASS_CROP, 'at': [0, 0], 'size': [1000, 562.5], 'z': 2,
+          'origin': [500, 281.25],
+          'tracks': {'scale': [[0, 1]] + [[t, R3(_gs(t)), 'linear'] for t in _gk[1:]],
+                     'x': [[0, 0]] + [[t, R3(-_gw(t) * _gs(t) * (GLASS_PANE[0] - 500)), 'linear'] for t in _gk[1:]],
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index 0694419..829b3ec 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -28,8 +28,8 @@
+    "src": "assets/img/U2-towers.jpg",
+    "kind": "image"
+   },
+-  "U2-library-window": {
+-   "src": "assets/img/U2-library-window.jpg",
++  "U2-library-glazed": {
++   "src": "assets/img/U2-library-glazed.webp",
+    "kind": "image"
+   },
+   "U2-steam-engine": {
+@@ -67,6 +67,10 @@
+   "copy": {
+    "src": "assets/copy-power.json",
+    "kind": "copy"
++  },
++  "U3-reading-room": {
++   "src": "../03-origin/assets/img/U3-reading-room.jpg",
++   "kind": "image"
+   }
+  },
+  "cues": {
+@@ -525,10 +529,72 @@
+       ]
+      }
+     },
++    {
++     "id": "library-room",
++     "type": "image",
++     "space": "frame",
++     "asset": "U3-reading-room",
++     "at": [
++      0,
++      0
++     ],
++     "size": [
++      1000,
++      562.5
++     ],
++     "z": 1.5,
++     "time": [
++      7.42,
++      9.02
++     ],
++     "_rule": "I17, I8 (gate 4ba)",
++     "_why": "the reading room behind the library glass, exactly as u3-room's first frame shows it"
++    },
++    {
++     "id": "library-room-lit",
++     "type": "image",
++     "space": "frame",
++     "asset": "U3-reading-room",
++     "at": [
++      0,
++      0
++     ],
++     "size": [
++      1000,
++      562.5
++     ],
++     "z": 1.5,
++     "time": [
++      7.42,
++      9.02
++     ],
++     "grade": {
++      "exposure": 1.25
++     },
++     "tracks": {
++      "opacity": [
++       [
++        7.42,
++        1
++       ],
++       [
++        7.82,
++        1
++       ],
++       [
++        8.92,
++        0,
++        "smooth"
++       ]
++      ]
++     },
++     "_rule": "I17 (gate 4ba)",
++     "_why": "the same room seen lit from the street, settling to its own exposure under the push (gone 0.1 s before the cut)"
++    },
+     {
+      "id": "library",
+      "type": "image",
+-     "asset": "U2-library-window",
++     "asset": "U2-library-glazed",
+      "space": "world",
+      "at": [
+       2000,
+@@ -561,7 +627,9 @@
+         1
+        ]
+       ]
+-     }
++     },
++     "_rule": "I17 (gate 4ba)",
++     "_why": "the library window with its panes clear (tools/glaze.py): the glass shows the reading room behind it, the room Unit 3 opens in"
+     },
+     {
+      "id": "machine-0",
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 9b4a988..8cf7931 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -68,8 +68,8 @@
+    "src": "../01-scale/assets/img/U1-starling-sheet.png",
+    "kind": "image"
+   },
+-  "U2-library-window": {
+-   "src": "../02-work/assets/img/U2-library-window.jpg",
++  "U2-library-glazed": {
++   "src": "../02-work/assets/img/U2-library-glazed.webp",
+    "kind": "image"
+   },
+   "copy": {
+diff --git a/cut/units/03-origin/room.json b/cut/units/03-origin/room.json
+index b2280f1..b64eaea 100644
+--- a/cut/units/03-origin/room.json
++++ b/cut/units/03-origin/room.json
+@@ -68,8 +68,8 @@
+    "src": "../01-scale/assets/img/U1-starling-sheet.png",
+    "kind": "image"
+   },
+-  "U2-library-window": {
+-   "src": "../02-work/assets/img/U2-library-window.jpg",
++  "U2-library-glazed": {
++   "src": "../02-work/assets/img/U2-library-glazed.webp",
+    "kind": "image"
+   },
+   "copy": {
+@@ -196,7 +196,7 @@
+       0,
+       0.5
+      ],
+-     "asset": "U2-library-window",
++     "asset": "U2-library-glazed",
+      "crop": [
+       0.442,
+       0.35,
