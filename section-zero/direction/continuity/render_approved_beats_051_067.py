@@ -1,4 +1,12 @@
-"""Render the corrected Direction review over the released computer cut."""
+"""Render the corrected Direction review over the released computer cut.
+
+Use the existing Direction Continuity source directory on PYTHONPATH:
+    PYTHONPATH=source python render_approved_beats_051_067.py baseline.mp4 review.mp4
+
+Baseline is Five Direction Revisions (Drive 1L3GV76O_VNaxpEMQ1nAPazjkUN1zBP-6).
+The source interval is 05:04.567–07:36.267. The output is 151.300 s.
+Beat 057 uses the baseline comparison without projection guides.
+"""
 import argparse
 from functools import lru_cache
 from pathlib import Path
