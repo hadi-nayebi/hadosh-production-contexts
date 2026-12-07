@@ -899,3 +899,14 @@ Gate row 4bg, last part (Gate run 9, fresh agent; Hadi P16): for L07 (PLAN 1.13)
 | **The counter stays clear** (`X10_REPEL`, from "ten" to ×10's exit, in `river` and `dive`): the ×N box (frame 620–800 × 100–195, wider than the glyphs for the near band's 1.15 parallax) taken into the sky's world at rest repels the flock, 14000 / 40 u. Without it the audit found birds on "×10" while it fades during the dive (45.6 s, 5 px; at 9000 with the bare box, 19 px at 45.9 s) | I3 |
 
 Unchanged: people's flock (H) still runs its ten counted laps past the hero gate (`laps`, orbit with spring), and the dive. Verified (in a scratch worktree of the 71-step chain): validate 0/0; `audit.mjs --contrast` 37.5–47.2 s every 0.1 s PASS (hero core 4.00–4.27 u, field 34.0–36.2 u); `cover.mjs` 37.5–47.2 s PASS (worst bare 0.000%); stills read full size and as sheets (`50-4bg_river_*`, `50-4bg_river-dive-cut_*`): the take-off from the held sub-flocks, the river at ×2–×10, the dive and the 46.85 s cut (the same arch of birds either side). For the fresh read: the river's dive keeps the loop's arch as it falls ("the river breaks … in one sweep"); judge at speed whether it reads as breaking.
+
+## r4-4bp-wood-bars.patch (hourly run, 2026-12-07 12:32Z; after r4-4bg-river, step 73)
+
+Gate row 4bp, the rest (Gate run 9, fresh agent): the next-word shares (3.3, "oven 62% / bag 17% / fridge 12% / box 9%") were flat amber rects at 1 u per percent, 18 u thick: box's 9% bar was a 9 u speck, and a flat fill stands in for an object (skill §0). Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`; no compiler change (it uses the image `crop` the compiler already has).
+
+| Change | Rule |
+|---|---|
+| **Wooden bars**: each share is a strip of the tiles' own maple (U3-tile), 22 u thick, three-sliced: the photo's bevelled ends (180 px each, past its 24 px perspective slant) keep their own scale and only the middle stretches, along the grain; the tile's soft contact shadow comes with it. A first try stretched the whole tile, which put a 15 u slanted inset at the long bar's start (`51-4bp_bars-first-try_110.4.jpg`) | I1 (objects are images); skill §0 (no flat fill posing as a surface); I6 |
+| **Length 2.5 u per percent** (box 22.5 u, fridge 30, bag 42.5, oven 155), the row moved 95 u left (bar start x 705) so "62%" still ends at x 939, inside title-safe | 4bp ("the 9% and 12% bars are tiny"); T5 |
+
+Unchanged: the words and shares (T1 34 u), their times and halos (T6 needs them on the lamp-lit wood: the bars' maple is lighter than the desk, the text sits beside it, not on it). Verified (scratch worktree of the 72-step chain): validate 0/0; `audit.mjs --contrast` 108.0–112.5 s every 0.05 s PASS; `cover.mjs` PASS; stills read full size (`51-4bp_wood-bars_110.4.jpg`, `51-4bp_wood-bars-grow_109.5-110.1.jpg`: the bars grow from the words as before, fading in). Still open in 4bp for the fresh read: the label halos (kept: T6).
