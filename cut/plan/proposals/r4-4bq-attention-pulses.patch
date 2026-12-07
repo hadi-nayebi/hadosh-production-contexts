@@ -1,0 +1,2261 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index d86e57d..d6e1f99 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -463,6 +463,18 @@ for k, (w, (cx, i)) in enumerate(sorted(tiles.items(), key=lambda kv: -abs(kv[1]
+                   'draw': [[t0, 0], [R3(t0 + 0.5), 1, 'signature']], 'brush': {'width': width, 'color': 'thread', 'roughness': 0, 'grain': 0.05, 'substrokes': 1, 'seed': 70 + i},   # r4 #72: smooth arcs (the wobble read as scribbles)
+                   'strokeRole': 'primary', 'tracks': {'opacity': [[t0, 1], [R3(t23 - 0.1), 1], [R3(t23 + 0.2), 0]]},
+                   '_why': f'weight shown as thickness: {width} u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)'})
++    # gate 4bq (finished arcs, 120.6-121.7 s: only motes moved once the threads were drawn): while the blank waits, warm
++    # pulses run down each thread from its word into the blank (attention gathering what each word contributes; the
++    # recurring token look of 2.8's pulses, compiler `trail`), heavier threads more often; they stop before the threads go.
++    rev = list(reversed(pts)); t_full = R3(t0 + 0.5); t_stop = R3(t23 - 0.25); per = 1.1 if width >= 5 else 1.6
++    for j in range(8):
++        a0 = R3(t_full + 0.15 + 0.23 * k + per * j); a1 = R3(a0 + 0.55)
++        if a1 > t_stop: break
++        nodes.append({'id': f'att-pulse-{i}-{j}', 'type': 'path', 'space': 'world', 'time': [a0, R3(a1 + 0.2)], 'z': 13.5, 'depth': {'d': 1}, 'points': rev, 'curve': 'smooth',
++                      'draw': [[a0, 0], [a1, 1.3, 'linear']], 'trail': {'length': 0.3},
++                      'brush': {'width': R3(max(4.2, width * 1.25)), 'color': 'heroAmber', 'roughness': 0, 'grain': 0, 'substrokes': 1, 'seed': 0, 'profile': [[0, 0.75], [1, 1, 'smooth']]},
++                      'strokeRole': 'primary', '_rule': 'L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u',
++                      '_why': 'gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)'})
+ 
+ # ---- hero: lands on the paper, then the blank tile, then rises at the end ----
+ hero = {'id': 'hero', 'type': 'shape', 'shape': 'dot', 'space': 'world', 'time': [0, R3(t23 + 0.1)], 'z': 30, 'depth': {'d': 1}, 'at': list(HERO_DESK),
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 03a92af..7c0419a 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -4245,6 +4245,294 @@
+      },
+      "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+     },
++    {
++     "id": "att-pulse-0-0",
++     "type": "path",
++     "space": "world",
++     "time": [
++      21.73,
++      22.48
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       114.223,
++       412.0
++      ],
++      [
++       190.38,
++       346.367
++      ],
++      [
++       266.537,
++       295.319
++      ],
++      [
++       342.694,
++       258.856
++      ],
++      [
++       418.851,
++       236.979
++      ],
++      [
++       495.008,
++       229.686
++      ],
++      [
++       571.165,
++       236.979
++      ],
++      [
++       647.322,
++       258.856
++      ],
++      [
++       723.479,
++       295.319
++      ],
++      [
++       799.636,
++       346.367
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       21.73,
++       0
++      ],
++      [
++       22.28,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-0-1",
++     "type": "path",
++     "space": "world",
++     "time": [
++      23.33,
++      24.08
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       114.223,
++       412.0
++      ],
++      [
++       190.38,
++       346.367
++      ],
++      [
++       266.537,
++       295.319
++      ],
++      [
++       342.694,
++       258.856
++      ],
++      [
++       418.851,
++       236.979
++      ],
++      [
++       495.008,
++       229.686
++      ],
++      [
++       571.165,
++       236.979
++      ],
++      [
++       647.322,
++       258.856
++      ],
++      [
++       723.479,
++       295.319
++      ],
++      [
++       799.636,
++       346.367
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       23.33,
++       0
++      ],
++      [
++       23.88,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-0-2",
++     "type": "path",
++     "space": "world",
++     "time": [
++      24.93,
++      25.68
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       114.223,
++       412.0
++      ],
++      [
++       190.38,
++       346.367
++      ],
++      [
++       266.537,
++       295.319
++      ],
++      [
++       342.694,
++       258.856
++      ],
++      [
++       418.851,
++       236.979
++      ],
++      [
++       495.008,
++       229.686
++      ],
++      [
++       571.165,
++       236.979
++      ],
++      [
++       647.322,
++       258.856
++      ],
++      [
++       723.479,
++       295.319
++      ],
++      [
++       799.636,
++       346.367
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       24.93,
++       0
++      ],
++      [
++       25.48,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
+     {
+      "id": "att-1",
+      "type": "path",
+@@ -4343,37 +4631,325 @@
+      "_why": "weight shown as thickness: 5 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+     },
+     {
+-     "id": "att-2",
++     "id": "att-pulse-1-0",
+      "type": "path",
+      "space": "world",
+      "time": [
+-      21.24,
+-      26.3
++      22.04,
++      22.79
+      ],
+-     "z": 13,
++     "z": 13.5,
+      "depth": {
+       "d": 1
+      },
+      "points": [
+       [
+-       875.793,
++       229.239,
+        412.0
+       ],
+       [
+-       822.146,
+-       362.574
++       293.894,
++       354.648
+       ],
+       [
+-       768.499,
+-       324.132
++       358.55,
++       310.041
+       ],
+       [
+-       714.852,
+-       296.673
++       423.205,
++       278.179
+       ],
+       [
+-       661.205,
+-       280.198
++       487.861,
++       259.062
++      ],
++      [
++       552.516,
++       252.689
++      ],
++      [
++       617.171,
++       259.062
++      ],
++      [
++       681.827,
++       278.179
++      ],
++      [
++       746.482,
++       310.041
++      ],
++      [
++       811.138,
++       354.648
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       22.04,
++       0
++      ],
++      [
++       22.59,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 6.25,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-1-1",
++     "type": "path",
++     "space": "world",
++     "time": [
++      23.14,
++      23.89
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       229.239,
++       412.0
++      ],
++      [
++       293.894,
++       354.648
++      ],
++      [
++       358.55,
++       310.041
++      ],
++      [
++       423.205,
++       278.179
++      ],
++      [
++       487.861,
++       259.062
++      ],
++      [
++       552.516,
++       252.689
++      ],
++      [
++       617.171,
++       259.062
++      ],
++      [
++       681.827,
++       278.179
++      ],
++      [
++       746.482,
++       310.041
++      ],
++      [
++       811.138,
++       354.648
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       23.14,
++       0
++      ],
++      [
++       23.69,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 6.25,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-1-2",
++     "type": "path",
++     "space": "world",
++     "time": [
++      24.24,
++      24.99
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       229.239,
++       412.0
++      ],
++      [
++       293.894,
++       354.648
++      ],
++      [
++       358.55,
++       310.041
++      ],
++      [
++       423.205,
++       278.179
++      ],
++      [
++       487.861,
++       259.062
++      ],
++      [
++       552.516,
++       252.689
++      ],
++      [
++       617.171,
++       259.062
++      ],
++      [
++       681.827,
++       278.179
++      ],
++      [
++       746.482,
++       310.041
++      ],
++      [
++       811.138,
++       354.648
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       24.24,
++       0
++      ],
++      [
++       24.79,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 6.25,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-2",
++     "type": "path",
++     "space": "world",
++     "time": [
++      21.24,
++      26.3
++     ],
++     "z": 13,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       875.793,
++       412.0
++      ],
++      [
++       822.146,
++       362.574
++      ],
++      [
++       768.499,
++       324.132
++      ],
++      [
++       714.852,
++       296.673
++      ],
++      [
++       661.205,
++       280.198
+       ],
+       [
+        607.558,
+@@ -4428,120 +5004,1178 @@
+         1
+        ],
+        [
+-        26.0,
+-        1
++        26.0,
++        1
++       ],
++       [
++        26.3,
++        0
++       ]
++      ]
++     },
++     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++    },
++    {
++     "id": "att-pulse-2-0",
++     "type": "path",
++     "space": "world",
++     "time": [
++      22.35,
++      23.1
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       339.323,
++       412.0
++      ],
++      [
++       392.97,
++       362.574
++      ],
++      [
++       446.617,
++       324.132
++      ],
++      [
++       500.264,
++       296.673
++      ],
++      [
++       553.911,
++       280.198
++      ],
++      [
++       607.558,
++       274.706
++      ],
++      [
++       661.205,
++       280.198
++      ],
++      [
++       714.852,
++       296.673
++      ],
++      [
++       768.499,
++       324.132
++      ],
++      [
++       822.146,
++       362.574
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       22.35,
++       0
++      ],
++      [
++       22.9,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-2-1",
++     "type": "path",
++     "space": "world",
++     "time": [
++      23.95,
++      24.7
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       339.323,
++       412.0
++      ],
++      [
++       392.97,
++       362.574
++      ],
++      [
++       446.617,
++       324.132
++      ],
++      [
++       500.264,
++       296.673
++      ],
++      [
++       553.911,
++       280.198
++      ],
++      [
++       607.558,
++       274.706
++      ],
++      [
++       661.205,
++       280.198
++      ],
++      [
++       714.852,
++       296.673
++      ],
++      [
++       768.499,
++       324.132
++      ],
++      [
++       822.146,
++       362.574
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       23.95,
++       0
++      ],
++      [
++       24.5,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-3",
++     "type": "path",
++     "space": "world",
++     "time": [
++      21.32,
++      26.3
++     ],
++     "z": 13,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       875.793,
++       412.0
++      ],
++      [
++       834.116,
++       371.193
++      ],
++      [
++       792.44,
++       339.454
++      ],
++      [
++       750.763,
++       316.783
++      ],
++      [
++       709.086,
++       303.181
++      ],
++      [
++       667.409,
++       298.647
++      ],
++      [
++       625.733,
++       303.181
++      ],
++      [
++       584.056,
++       316.783
++      ],
++      [
++       542.379,
++       339.454
++      ],
++      [
++       500.703,
++       371.193
++      ],
++      [
++       459.026,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       21.32,
++       0
++      ],
++      [
++       21.82,
++       1,
++       "signature"
++      ]
++     ],
++     "brush": {
++      "width": 8,
++      "color": "thread",
++      "roughness": 0,
++      "grain": 0.05,
++      "substrokes": 1,
++      "seed": 73
++     },
++     "strokeRole": "primary",
++     "tracks": {
++      "opacity": [
++       [
++        21.32,
++        1
++       ],
++       [
++        26.0,
++        1
++       ],
++       [
++        26.3,
++        0
++       ]
++      ]
++     },
++     "_why": "weight shown as thickness: 8 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++    },
++    {
++     "id": "att-pulse-3-0",
++     "type": "path",
++     "space": "world",
++     "time": [
++      22.66,
++      23.41
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       459.026,
++       412.0
++      ],
++      [
++       500.703,
++       371.193
++      ],
++      [
++       542.379,
++       339.454
++      ],
++      [
++       584.056,
++       316.783
++      ],
++      [
++       625.733,
++       303.181
++      ],
++      [
++       667.409,
++       298.647
++      ],
++      [
++       709.086,
++       303.181
++      ],
++      [
++       750.763,
++       316.783
++      ],
++      [
++       792.44,
++       339.454
++      ],
++      [
++       834.116,
++       371.193
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       22.66,
++       0
++      ],
++      [
++       23.21,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 10.0,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-3-1",
++     "type": "path",
++     "space": "world",
++     "time": [
++      23.76,
++      24.51
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       459.026,
++       412.0
++      ],
++      [
++       500.703,
++       371.193
++      ],
++      [
++       542.379,
++       339.454
++      ],
++      [
++       584.056,
++       316.783
++      ],
++      [
++       625.733,
++       303.181
++      ],
++      [
++       667.409,
++       298.647
++      ],
++      [
++       709.086,
++       303.181
++      ],
++      [
++       750.763,
++       316.783
++      ],
++      [
++       792.44,
++       339.454
++      ],
++      [
++       834.116,
++       371.193
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       23.76,
++       0
++      ],
++      [
++       24.31,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 10.0,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-3-2",
++     "type": "path",
++     "space": "world",
++     "time": [
++      24.86,
++      25.61
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       459.026,
++       412.0
++      ],
++      [
++       500.703,
++       371.193
++      ],
++      [
++       542.379,
++       339.454
++      ],
++      [
++       584.056,
++       316.783
++      ],
++      [
++       625.733,
++       303.181
++      ],
++      [
++       667.409,
++       298.647
++      ],
++      [
++       709.086,
++       303.181
++      ],
++      [
++       750.763,
++       316.783
++      ],
++      [
++       792.44,
++       339.454
++      ],
++      [
++       834.116,
++       371.193
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       24.86,
++       0
++      ],
++      [
++       25.41,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 10.0,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-4",
++     "type": "path",
++     "space": "world",
++     "time": [
++      21.4,
++      26.3
++     ],
++     "z": 13,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       875.793,
++       412.0
++      ],
++      [
++       846.115,
++       379.832
++      ],
++      [
++       816.437,
++       354.812
++      ],
++      [
++       786.758,
++       336.941
++      ],
++      [
++       757.08,
++       326.218
++      ],
++      [
++       727.402,
++       322.644
++      ],
++      [
++       697.724,
++       326.218
++      ],
++      [
++       668.046,
++       336.941
++      ],
++      [
++       638.367,
++       354.812
++      ],
++      [
++       608.689,
++       379.832
++      ],
++      [
++       579.011,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       21.4,
++       0
++      ],
++      [
++       21.9,
++       1,
++       "signature"
++      ]
++     ],
++     "brush": {
++      "width": 3.2,
++      "color": "thread",
++      "roughness": 0,
++      "grain": 0.05,
++      "substrokes": 1,
++      "seed": 74
++     },
++     "strokeRole": "primary",
++     "tracks": {
++      "opacity": [
++       [
++        21.4,
++        1
++       ],
++       [
++        26.0,
++        1
++       ],
++       [
++        26.3,
++        0
++       ]
++      ]
++     },
++     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++    },
++    {
++     "id": "att-pulse-4-0",
++     "type": "path",
++     "space": "world",
++     "time": [
++      22.97,
++      23.72
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       579.011,
++       412.0
++      ],
++      [
++       608.689,
++       379.832
++      ],
++      [
++       638.367,
++       354.812
++      ],
++      [
++       668.046,
++       336.941
++      ],
++      [
++       697.724,
++       326.218
++      ],
++      [
++       727.402,
++       322.644
++      ],
++      [
++       757.08,
++       326.218
++      ],
++      [
++       786.758,
++       336.941
++      ],
++      [
++       816.437,
++       354.812
++      ],
++      [
++       846.115,
++       379.832
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       22.97,
++       0
++      ],
++      [
++       23.52,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-pulse-4-1",
++     "type": "path",
++     "space": "world",
++     "time": [
++      24.57,
++      25.32
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       579.011,
++       412.0
++      ],
++      [
++       608.689,
++       379.832
++      ],
++      [
++       638.367,
++       354.812
++      ],
++      [
++       668.046,
++       336.941
++      ],
++      [
++       697.724,
++       326.218
++      ],
++      [
++       727.402,
++       322.644
++      ],
++      [
++       757.08,
++       326.218
++      ],
++      [
++       786.758,
++       336.941
++      ],
++      [
++       816.437,
++       354.812
++      ],
++      [
++       846.115,
++       379.832
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       24.57,
++       0
++      ],
++      [
++       25.12,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
++       ],
++       [
++        1,
++        1,
++        "smooth"
++       ]
++      ]
++     },
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
++    },
++    {
++     "id": "att-5",
++     "type": "path",
++     "space": "world",
++     "time": [
++      21.48,
++      26.3
++     ],
++     "z": 13,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       875.793,
++       412.0
++      ],
++      [
++       855.214,
++       386.383
++      ],
++      [
++       834.635,
++       366.459
++      ],
++      [
++       814.055,
++       352.227
++      ],
++      [
++       793.476,
++       343.688
++      ],
++      [
++       772.897,
++       340.842
++      ],
++      [
++       752.318,
++       343.688
++      ],
++      [
++       731.739,
++       352.227
++      ],
++      [
++       711.159,
++       366.459
++      ],
++      [
++       690.58,
++       386.383
++      ],
++      [
++       670.001,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       21.48,
++       0
++      ],
++      [
++       21.98,
++       1,
++       "signature"
++      ]
++     ],
++     "brush": {
++      "width": 3.2,
++      "color": "thread",
++      "roughness": 0,
++      "grain": 0.05,
++      "substrokes": 1,
++      "seed": 75
++     },
++     "strokeRole": "primary",
++     "tracks": {
++      "opacity": [
++       [
++        21.48,
++        1
++       ],
++       [
++        26.0,
++        1
++       ],
++       [
++        26.3,
++        0
++       ]
++      ]
++     },
++     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++    },
++    {
++     "id": "att-pulse-5-0",
++     "type": "path",
++     "space": "world",
++     "time": [
++      23.28,
++      24.03
++     ],
++     "z": 13.5,
++     "depth": {
++      "d": 1
++     },
++     "points": [
++      [
++       670.001,
++       412.0
++      ],
++      [
++       690.58,
++       386.383
++      ],
++      [
++       711.159,
++       366.459
++      ],
++      [
++       731.739,
++       352.227
++      ],
++      [
++       752.318,
++       343.688
++      ],
++      [
++       772.897,
++       340.842
++      ],
++      [
++       793.476,
++       343.688
++      ],
++      [
++       814.055,
++       352.227
++      ],
++      [
++       834.635,
++       366.459
++      ],
++      [
++       855.214,
++       386.383
++      ],
++      [
++       875.793,
++       412.0
++      ]
++     ],
++     "curve": "smooth",
++     "draw": [
++      [
++       23.28,
++       0
++      ],
++      [
++       23.83,
++       1.3,
++       "linear"
++      ]
++     ],
++     "trail": {
++      "length": 0.3
++     },
++     "brush": {
++      "width": 4.2,
++      "color": "heroAmber",
++      "roughness": 0,
++      "grain": 0,
++      "substrokes": 1,
++      "seed": 0,
++      "profile": [
++       [
++        0,
++        0.75
+        ],
+        [
+-        26.3,
+-        0
++        1,
++        1,
++        "smooth"
+        ]
+       ]
+      },
+-     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
+     },
+     {
+-     "id": "att-3",
++     "id": "att-pulse-5-1",
+      "type": "path",
+      "space": "world",
+      "time": [
+-      21.32,
+-      26.3
++      24.88,
++      25.63
+      ],
+-     "z": 13,
++     "z": 13.5,
+      "depth": {
+       "d": 1
+      },
+      "points": [
+       [
+-       875.793,
++       670.001,
+        412.0
+       ],
+       [
+-       834.116,
+-       371.193
++       690.58,
++       386.383
+       ],
+       [
+-       792.44,
+-       339.454
++       711.159,
++       366.459
+       ],
+       [
+-       750.763,
+-       316.783
++       731.739,
++       352.227
+       ],
+       [
+-       709.086,
+-       303.181
++       752.318,
++       343.688
+       ],
+       [
+-       667.409,
+-       298.647
++       772.897,
++       340.842
+       ],
+       [
+-       625.733,
+-       303.181
++       793.476,
++       343.688
+       ],
+       [
+-       584.056,
+-       316.783
++       814.055,
++       352.227
+       ],
+       [
+-       542.379,
+-       339.454
++       834.635,
++       366.459
+       ],
+       [
+-       500.703,
+-       371.193
++       855.214,
++       386.383
+       ],
+       [
+-       459.026,
++       875.793,
+        412.0
+       ]
+      ],
+      "curve": "smooth",
+      "draw": [
+       [
+-       21.32,
++       24.88,
+        0
+       ],
+       [
+-       21.82,
+-       1,
+-       "signature"
++       25.43,
++       1.3,
++       "linear"
+       ]
+      ],
++     "trail": {
++      "length": 0.3
++     },
+      "brush": {
+-      "width": 8,
+-      "color": "thread",
++      "width": 4.2,
++      "color": "heroAmber",
+       "roughness": 0,
+-      "grain": 0.05,
++      "grain": 0,
+       "substrokes": 1,
+-      "seed": 73
+-     },
+-     "strokeRole": "primary",
+-     "tracks": {
+-      "opacity": [
+-       [
+-        21.32,
+-        1
+-       ],
++      "seed": 0,
++      "profile": [
+        [
+-        26.0,
+-        1
++        0,
++        0.75
+        ],
+        [
+-        26.3,
+-        0
++        1,
++        1,
++        "smooth"
+        ]
+       ]
+      },
+-     "_why": "weight shown as thickness: 8 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
+     },
+     {
+-     "id": "att-4",
++     "id": "att-6",
+      "type": "path",
+      "space": "world",
+      "time": [
+-      21.4,
++      21.56,
+       26.3
+      ],
+      "z": 13,
+@@ -4554,54 +6188,54 @@
+        412.0
+       ],
+       [
+-       846.115,
+-       379.832
++       864.284,
++       392.914
+       ],
+       [
+-       816.437,
+-       354.812
++       852.776,
++       378.069
+       ],
+       [
+-       786.758,
+-       336.941
++       841.268,
++       367.466
+       ],
+       [
+-       757.08,
+-       326.218
++       829.759,
++       361.104
+       ],
+       [
+-       727.402,
+-       322.644
++       818.25,
++       358.983
+       ],
+       [
+-       697.724,
+-       326.218
++       806.742,
++       361.104
+       ],
+       [
+-       668.046,
+-       336.941
++       795.234,
++       367.466
+       ],
+       [
+-       638.367,
+-       354.812
++       783.725,
++       378.069
+       ],
+       [
+-       608.689,
+-       379.832
++       772.216,
++       392.914
+       ],
+       [
+-       579.011,
++       760.708,
+        412.0
+       ]
+      ],
+      "curve": "smooth",
+      "draw": [
+       [
+-       21.4,
++       21.56,
+        0
+       ],
+       [
+-       21.9,
++       22.06,
+        1,
+        "signature"
+       ]
+@@ -4612,13 +6246,13 @@
+       "roughness": 0,
+       "grain": 0.05,
+       "substrokes": 1,
+-      "seed": 74
++      "seed": 76
+      },
+      "strokeRole": "primary",
+      "tracks": {
+       "opacity": [
+        [
+-        21.4,
++        21.56,
+         1
+        ],
+        [
+@@ -4634,133 +6268,132 @@
+      "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
+     },
+     {
+-     "id": "att-5",
++     "id": "att-pulse-6-0",
+      "type": "path",
+      "space": "world",
+      "time": [
+-      21.48,
+-      26.3
++      23.59,
++      24.34
+      ],
+-     "z": 13,
++     "z": 13.5,
+      "depth": {
+       "d": 1
+      },
+      "points": [
+       [
+-       875.793,
++       760.708,
+        412.0
+       ],
+       [
+-       855.214,
+-       386.383
++       772.216,
++       392.914
+       ],
+       [
+-       834.635,
+-       366.459
++       783.725,
++       378.069
+       ],
+       [
+-       814.055,
+-       352.227
++       795.234,
++       367.466
+       ],
+       [
+-       793.476,
+-       343.688
++       806.742,
++       361.104
+       ],
+       [
+-       772.897,
+-       340.842
++       818.25,
++       358.983
+       ],
+       [
+-       752.318,
+-       343.688
++       829.759,
++       361.104
+       ],
+       [
+-       731.739,
+-       352.227
++       841.268,
++       367.466
+       ],
+       [
+-       711.159,
+-       366.459
++       852.776,
++       378.069
+       ],
+       [
+-       690.58,
+-       386.383
++       864.284,
++       392.914
+       ],
+       [
+-       670.001,
++       875.793,
+        412.0
+       ]
+      ],
+      "curve": "smooth",
+      "draw": [
+       [
+-       21.48,
++       23.59,
+        0
+       ],
+       [
+-       21.98,
+-       1,
+-       "signature"
++       24.14,
++       1.3,
++       "linear"
+       ]
+      ],
++     "trail": {
++      "length": 0.3
++     },
+      "brush": {
+-      "width": 3.2,
+-      "color": "thread",
++      "width": 4.2,
++      "color": "heroAmber",
+       "roughness": 0,
+-      "grain": 0.05,
++      "grain": 0,
+       "substrokes": 1,
+-      "seed": 75
+-     },
+-     "strokeRole": "primary",
+-     "tracks": {
+-      "opacity": [
++      "seed": 0,
++      "profile": [
+        [
+-        21.48,
+-        1
+-       ],
+-       [
+-        26.0,
+-        1
++        0,
++        0.75
+        ],
+        [
+-        26.3,
+-        0
++        1,
++        1,
++        "smooth"
+        ]
+       ]
+      },
+-     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
+     },
+     {
+-     "id": "att-6",
++     "id": "att-pulse-6-1",
+      "type": "path",
+      "space": "world",
+      "time": [
+-      21.56,
+-      26.3
++      25.19,
++      25.94
+      ],
+-     "z": 13,
++     "z": 13.5,
+      "depth": {
+       "d": 1
+      },
+      "points": [
+       [
+-       875.793,
++       760.708,
+        412.0
+       ],
+       [
+-       864.284,
++       772.216,
+        392.914
+       ],
+       [
+-       852.776,
++       783.725,
+        378.069
+       ],
+       [
+-       841.268,
++       795.234,
+        367.466
+       ],
+       [
+-       829.759,
++       806.742,
+        361.104
+       ],
+       [
+@@ -4768,64 +6401,63 @@
+        358.983
+       ],
+       [
+-       806.742,
++       829.759,
+        361.104
+       ],
+       [
+-       795.234,
++       841.268,
+        367.466
+       ],
+       [
+-       783.725,
++       852.776,
+        378.069
+       ],
+       [
+-       772.216,
++       864.284,
+        392.914
+       ],
+       [
+-       760.708,
++       875.793,
+        412.0
+       ]
+      ],
+      "curve": "smooth",
+      "draw": [
+       [
+-       21.56,
++       25.19,
+        0
+       ],
+       [
+-       22.06,
+-       1,
+-       "signature"
++       25.74,
++       1.3,
++       "linear"
+       ]
+      ],
++     "trail": {
++      "length": 0.3
++     },
+      "brush": {
+-      "width": 3.2,
+-      "color": "thread",
++      "width": 4.2,
++      "color": "heroAmber",
+       "roughness": 0,
+-      "grain": 0.05,
++      "grain": 0,
+       "substrokes": 1,
+-      "seed": 76
+-     },
+-     "strokeRole": "primary",
+-     "tracks": {
+-      "opacity": [
+-       [
+-        21.56,
+-        1
+-       ],
++      "seed": 0,
++      "profile": [
+        [
+-        26.0,
+-        1
++        0,
++        0.75
+        ],
+        [
+-        26.3,
+-        0
++        1,
++        1,
++        "smooth"
+        ]
+       ]
+      },
+-     "_why": "weight shown as thickness: 3.2 u (L2 >= 3 u); arcs stay above the tiles so no line crosses a word (I3)"
++     "strokeRole": "primary",
++     "_rule": "L2: the tail 0.75 x >= 4.2 u = 3.15 u >= 3 u at zoom 1; the head >= 4.2 u",
++     "_why": "gate 4bq: a pulse from the word into the blank while it waits (3.5, secondary motion); constant speed along the thread (linear, a conveyor-like flow, skill §4)"
+     },
+     {
+      "id": "hero",

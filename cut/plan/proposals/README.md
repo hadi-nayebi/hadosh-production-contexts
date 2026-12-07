@@ -808,3 +808,14 @@ Gate row 4bq, first part (Gate run 9, fresh agent): the closed dictionary sat de
 | The camera pushes slowly towards it, CAM_B (500, 281.25, 1.0) → CAM_B2 (515, 285.25, 1.035), inOutQuart, from the move's end to 0.1 s before "translate", then holds through the tiles' words | skill §5 (still while text is read); I15 (frame on the desk plate: x 32–998, y 13–557 u) |
 
 **Verified** on the 64-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 101.5–113.5 s every 0.05 s PASS; `cover.mjs` 101.5–113.5 s PASS; stills 102.6–108.0 s read (`reviews/r3-gate-evidence/44-4bq_102.6-108.0.jpg`); mean frame change 103.0 → 103.7 → 104.3 s: 7.6 and 10.2 /255.
+
+## r4-4bq-attention-pulses.patch (hourly run, 2026-12-07 08:33Z; after r4-4bq-dictionary-push, step 66)
+
+Gate row 4bq, second part: once the attention threads were drawn, the frame held with only motes moving until the blank filled (120.6–121.7 s). Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`.
+
+| Change | Rule |
+|---|---|
+| Warm pulses (heroAmber, compiler `trail` length 0.3, tapered 0.75 → 1) run down each thread from its word into the blank at constant speed (0.55 s a run), staggered 0.23 s per thread, every 1.1 s on the heavier threads (width ≥ 5 u) and 1.6 s on the rest; none starts after t23 − 0.8 s | skill §0 (static after a fade), §2 (secondary layer); PLAN 3.5 |
+| Width max(4.2, 1.25 × the thread's): 3.15 u at the tail at zoom 1 | L2 |
+
+**Verified** on the 65-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 118.5–123.5 s every 0.033 s PASS; `cover.mjs` PASS; stills 120.6–121.5 s read (`reviews/r3-gate-evidence/44-4bq_arcs_120.6-121.5.jpg`).

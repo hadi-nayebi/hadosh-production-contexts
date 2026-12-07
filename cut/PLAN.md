@@ -376,6 +376,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
   - From the blank tile, red threads arc **above** the tiles to earlier words, never crossing text (I3). Thickness follows weight: "bread" 8 u, "took" 5 u, the others 3 u (L2).
   - At "mattered" (L22+1.6), the weighted tiles lift 8 u, catching lamp light, and their shadows grow (secondary).
   - At "next" (L22+4.32), the blank flips to "oven".
+- **Gate 4bq (proposal `r4-4bq-attention-pulses`):** once the threads are drawn, warm pulses (the token look of 2.8's pulses) run down each thread from its word into the blank while it waits, heavier threads more often (every 1.1 s against 1.6 s), stopping before the threads leave.
 
 **3.6 L23 "The Transformer was born: a model of language built from vast collections of text.", 123.15–127.49**
 - **A:** U3-reading-room (the establishing plate of 3.1) and U3-desk. One place: the pull-out returns to the room the unit opened in (gate 4b, 2026-11-29: the r3 pull ran through U3-room-mezzanine and U3-room-ceiling, three unrelated libraries with a double exposure; both plates are retired, ASSETS-r3-audit.md).
