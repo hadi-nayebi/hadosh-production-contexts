@@ -694,3 +694,28 @@ Gate row 4bc: the push into the hero's window stopped dead at the glass for one 
 
 **Verified** on the 56-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 52.3-54.6 s PASS; `audit.mjs --contrast` 52.8-54.4 s every 0.033 s and 46.85-56.62 s every 0.1 s PASS; 15 stills 53.20-53.80 s read at full size (`reviews/r3-gate-evidence/33-cand56_4bc_push_53.20-53.80.jpg`), largest frame-to-frame mean-luma step 7.8.
 
+
+## r4-4bd-room-depth.patch (hourly run, 2026-12-07 04:33Z; after r4-4bc-push-through-glass, step 57)
+
+Gate row 4bd (Gate run 7, fresh agent): the reading room behind the library glass read as a flat backdrop: in frame space it held its screen place and size while only the facade grew past it, stayed sharp inside the motion-blurred facade in the whip, the lamp seen at the first glimpse left the panes for about 1 s and popped back at the right jamb (93.47 s), and the +1.25-stop copy read as a different picture. Changes `plan/build/build_u2.py` and the regenerated `units/02-work/power.json` (u2-power only). No timing, text or audio change; u3-room unchanged.
+
+| Change | Rule |
+|---|---|
+| The room (`library-room`, a group of the plate and its lit copy) is a world-space depth layer at d 26, haze 0, placed with `depth_unproject` so that at the cut it is exactly u3-room's first frame | I8, I10, I17 |
+| d is solved, not chosen: the room's log-growth rate at the cut, z' / (d + z − 1) with the camera's 'in' push to zoom 6.29, equals u3-room's opening rate (enter 1.00 → 1.03 in 0.5 s: 0.828/s); measured 0.833/s (asserted within 5%) | skill §4 (no stop mid-move); gate 4bd |
+| Focus pull on u2-power's camera: focus 1 (the facade) until the landing, then `signature` to 26 by 0.05 s before the cut: the room is soft behind the glass in the whip (σ 2.9 u) and sharp at the cut; the facade goes soft as the glass sweeps past | I8 depth of field, I10 |
+| Lamp hold: the room slides inside the window (x keys every 1/30 s, linear, from the camera keys) so the lamp stays in the panes from the first glimpse: 30% of the way from the window's centre to its right jamb at the landing, drifting to 75%; released as a smooth minimum (15 u) with the place the depth layer alone gives it, under 1 u from 8.987 s (unit time), exactly 0 at the cut; asserted ≥ 40 u inside both jambs whenever the window is on screen | gate 4bd (the lamp's pop) |
+| Backing copy (`library-room-back`), 1.2× about the room's centre, the smallest 0.05 step that covers every visible pane box at every key (asserted): from about 93.2 s the panes are taller than the frame while the room is not | I15 |
+| Lit copy +0.6 EV (was +1.25), same fade | I17 (amended) |
+
+**Verified** on the 57-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 91.9–94.6 s PASS (0.000% bare, 1551 sub-frames); `audit.mjs --contrast` 91.9–95.5 s every 0.033 s and 84.61–93.63 s every 0.1 s PASS (and the whole film every 0.2 s PASS); 16 stills 92.10–93.70 s and 14 frame-by-frame stills 93.23–93.67 s read at full size (`reviews/r3-gate-evidence/35-*`). Lamp shade centroid per frame 93.23–93.60 s: 614, 624, 635, 648, 664, 681, 700, 723, 746, 766, 780, 788 u (no jump; it decelerates into the cut), visible in every frame from the first glimpse (92.21 s). At the cut the room matches the 56-step chain's last and first frames (before/after crop `35-cand57_4bd_cut_93.57-93.67_before_after.jpg`). Seen while checking, already in the 56-step chain: the window bars jump about 35 u right across the cut (u2-power's facade at 93.600 s against u3-room's through-glass layer at 93.633 s), new gate row 4be.
+
+## r4-4be-glass-rate.patch (hourly run, 2026-12-07 04:33Z; after r4-4bd-room-depth, step 58)
+
+Gate row 4be (found while checking 4bd; already in the 56-step chain): across the cut into u3-room the library glass's bars slowed to about half speed (55–70 px a frame before the cut, about 30 after). Cause: build_u3.py read u2-power's end push rate with the linear-zoom formula 3 (z1 − z0) / (z1 dt) = 2.03/s, but u2-power's camera interpolates zoom in log space (`zoomSpace: "log"`), whose end rate is 3 ln(z1 / z0) / dt = 4.15/s. Changes `plan/build/build_u3.py` (four lines) and the regenerated `units/03-origin/room.json` (the `through-glass` keys; the glass is past the frame edges at 0.358 s instead of 0.395 s, then fades as before).
+
+| Change | Rule |
+|---|---|
+| `GLASS_RATE` uses the log-space formula when the source camera's `zoomSpace` is `log` | skill §4 (no stop mid-move), §5 push-through; gate 4be |
+
+**Verified** on the 58-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): log-zoom step per frame 93.567→93.600 0.127, 93.600→93.633 0.134 (u2-power's camera), 93.633→93.667 0.138 (the glass; was 0.072); `cover.mjs` 93.5–94.3 s PASS; `audit.mjs --contrast` 93.5–94.3 s every 0.033 s PASS; stills 93.50–93.80 s every frame read at full size.

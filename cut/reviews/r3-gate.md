@@ -374,3 +374,14 @@ Rendered with the 128-sample cap (u2-power 270 frames, 1.44 s/frame; u3-room 103
 
 Verdict unchanged: **don't deliver**. Blockers: 4bd (new), 4bc and 4az (to re-read on a full render), 4ag (still visible), 4bb (minor; lead: replace the aerial → quay crossfade with a tilt, the aerial sliding down out of frame as the quay enters from the top, motion-blurred), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
 
+
+### Gate 4bd as a proposal (hourly run, 2026-12-07 04:33Z)
+
+`plan/proposals/r4-4bd-room-depth.patch` (step 57; README entry): the room behind the glass is a depth layer (d 26, solved so its growth rate at the cut matches u3-room's opening push: 0.833 against 0.828/s), with a focus pull from the facade to the room, the lamp held in the panes from the first glimpse and released smoothly before the cut, a 1.2× backing copy for the pane bands, and the lit copy at +0.6 EV. Verified: cover and audit with contrast PASS on 91.9–95.5 s; stills `35-*`.
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4bd | fixed as a proposal; to re-read by a fresh agent on the moving render | 92.10–93.70 | `35-cand57_4bd_room_depth_92.10-93.70.jpg`, `35-cand57_4bd_93.47_full.jpg` |
+| 4be | **new (minor, found while checking 4bd; already in the 56-step chain)**: the glass's bars slow to about half speed across the cut (55–70 px a frame before 93.633 s, about 30 after): build_u3.py read u2-power's log-space push with the linear formula (2.03/s against 4.15/s). **Fixed as proposal r4-4be-glass-rate** (step 58): log-zoom steps per frame 0.127, 0.134 \| 0.138 (was 0.072); cover and audit PASS 93.5–94.3 s; to re-read on the moving render | 93.60–93.67 | `35-cand57_4bd_cut_93.57-93.67_before_after.jpg` (both rows: before the fix) |
+
+Verdict unchanged: **don't deliver**. Blockers: 4bd, 4be (to re-read), 4bc and 4az (to re-read on a full render), 4ag (still visible), 4bb (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
