@@ -1,0 +1,183 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 242e58f..82f8bf8 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -199,13 +199,13 @@ screen = {'id': 'screen', 'type': 'group', 'space': 'world', 'time': [s(t_glass)
+     {'id': 'screen-on', 'type': 'shape', 'shape': 'rect', 'at': [R3(SC[0] - SCW / 2), R3(SC[1] - SCH / 2)], 'size': [R3(SCW), R3(SCH)], 'fill': '#EEF1F5',
+      'tracks': {'opacity': [[s(t_glass), 0], [s(t_glass + 0.3), 1, 'enter']]}, '_why': 'the screen wakes: dark text on a lit screen gives T6 contrast'},
+   ]}
+-def screen_lines(key_base, lines, t0, t1, cps=None, top=None):
++def screen_lines(key_base, lines, t0, t1, cps=None, top=None, fade_out=None):
+     out = []; lh = tz * 1.25; y0 = SC[1] - SCH / 2 + tz * 1.1 if top is None else top
+     for i, ln in enumerate(lines):
+         k = f'{key_base}{i}'; COPY[k] = ln
+         n = {'id': f'{key_base}{i}', 'type': 'text', 'copy': k, 'font': 'body', 'size': R3(tz), 'color': '#1D2430', 'align': 'left', 'tier': 'T1',
+              'at': [R3(SC[0] - SCW / 2 + tz * 0.7), R3(y0 + i * lh)], 'time': [s(t0), s(t1)],
+-             'tracks': {'opacity': [[s(t0), 0], [s(t0 + 0.15), 1], [s(t1 - 0.25), 1], [s(t1), 0, 'exit']]}}
++             'tracks': {'opacity': [[s(t0), 0], [s(t0 + 0.15), 1], [s(t1 - 0.25), 1], [s(t1), 0, 'exit']] if fade_out is None else [[s(t0), 0], [s(t0 + 0.15), 1], [s(t1 - fade_out[0]), 1], [s(t1), 0, fade_out[1]]]}}
+         if cps: n['reveal'] = {'mode': 'type', 'cps': cps, 'at': s(t0 + sum(len(x) for x in lines[:i]) / cps)}
+         out.append(n)
+     return out
+@@ -213,18 +213,34 @@ def screen_lines(key_base, lines, t0, t1, cps=None, top=None):
+ q_t0 = R3(t_glass + 0.3); Q_CPS = 40   # T1: types once the push has the screen near its end zoom, a little faster (gate 4l: from +0.15 at 30 cps it drew 29.8 u)
+ t_ans = R3(max(word('L09', 'back'), t_push1 + 0.25))
+ screen['children'] += screen_lines('q', ['how do I fix a', 'leaking tap?'], q_t0, R3(t_ans - 0.05), cps=Q_CPS)
+-screen['children'] += screen_lines('a', ['Turn off the water,', 'then replace', 'the washer.'], t_ans, st.end)
+-assert st.end - t_ans >= 2.0, 'answer on screen < 2 s (T8)'
++# gate 4ax: the whip now pulls out of the window, so the answer would shrink under T1 in it (29.8 u at 56.5 s): it holds until
++# the pan starts and fades over the pan's first 0.1 s on the fast-start curve, as the summary card does (gate 4l), gone before
++# the pull-out (WHIP_OUT) begins to shrink it.
++T_ANS_END = R3(st.end - 0.1)
++screen['children'] += screen_lines('a', ['Turn off the water,', 'then replace', 'the washer.'], t_ans, T_ANS_END, fade_out=(0.1, "enter"))
++assert T_ANS_END - t_ans >= 2.0, 'answer on screen < 2 s (T8)'
+ assert q_t0 + 26 / Q_CPS <= t_ans - 0.05, 'question still typing when the answer arrives'
+ 
+ # ---------------- camera ----------------
++WHIP_X = 800.0   # end view x 616-984: facade A (to x 920) and the edge of C; still right of where the whip started (765)
+ CAM_WIDE = (500, 266, 1.0)
++# gate 4ax: the whip panned two frame widths right at zoom 39.5, inside the laptop room and on into the dim room next door,
++# and the cut put it straight onto the whole lit facade at u2-windows' scale: three unrelated images in five frames, one of
++# them dark (56.633 s mean luma 24 against 37-40 after). The whip now pulls out of the window as it pans, so it leaves the
++# interior for the lit facade A it is part of, and ends at the facade scale u2-windows opens at: the lead there is facade A
++# at 0.4233 street u per windows u (LEAD_CROP[2] x FA width / LEAD_W), so zoom 1.15 / 0.4233 = 2.72, on the plate row its
++# first frame shows (y 272). Log zoom ('zoomSpace'), so 'in' accelerates the pull-out evenly in scale.
++WHIP_END = (WHIP_X, 272.0, 2.72)
++# The pull-out starts 0.06 s after the pan (the last 0.14 s), so the answer on the laptop smears and fades inside the pan at
++# its own size and is gone before the pull-out shrinks it (T1).
++WHIP_OUT = 0.14
++assert T_ANS_END <= st.end - WHIP_OUT + 0.045, 'the answer is gone before the pull-out shrinks it under T1 (33/36 of the zoom: 0.32 of the pull-out, cubic)'
+ cam = {'zoomSpace': 'log',
+-  'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_glass), CAM_GLASS[0]], [s(t_push1), CAM_SCREEN[0], 'signature'], [R3(st.duration - 0.2), CAM_SCREEN[0]], [st.duration, R3(CAM_SCREEN[0] + 2 * W / CAM_SCREEN[2]), 'in']],
++  'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_glass), CAM_GLASS[0]], [s(t_push1), CAM_SCREEN[0], 'signature'], [R3(st.duration - 0.2), CAM_SCREEN[0]], [st.duration, WHIP_END[0], 'in']],
+   # r4 #29: the film cut from the dusk sky to a flat facade with nothing shared. The street now opens on the sky above the
+   # roofs, where the flock is coming down, and tilts down onto the facade as the birds land (the flock carries across).
+-  'y': [[0, -40], [0.9, CAM_WIDE[1], 'craneOn'], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'signature']],
+-  'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_glass), CAM_GLASS[2]], [s(t_push1), CAM_SCREEN[2], 'signature']],
++  'y': [[0, -40], [0.9, CAM_WIDE[1], 'craneOn'], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'signature'], [R3(st.duration - 0.2), CAM_SCREEN[1]], [st.duration, WHIP_END[1], 'in']],
++  'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_glass), CAM_GLASS[2]], [s(t_push1), CAM_SCREEN[2], 'signature'], [R3(st.duration - WHIP_OUT), CAM_SCREEN[2]], [st.duration, WHIP_END[2], 'in']],
+   'paths': [{'time': [s(t_push0), s(t_glass)], 'ease': 'in', '_why': 'smooth zoom-and-pan to the glass, accelerating (ease in) so it flows into stage 2, which eases out'}],
+   'focus': [[0, 1], [s(t_push0), 1], [s(t_glass), D_IN, 'signature']],
+   '_crane': 'r4 #29 / gate 4g: the crane leaves at the speed the sky camera handed over (343 u/s, build_u1.py CRANE_DY) and settles on the facade (video.json craneOn: initial slope 1.01, settling like signature)',
+diff --git a/cut/units/02-work/street.json b/cut/units/02-work/street.json
+index 144864f..0aa2b16 100644
+--- a/cut/units/02-work/street.json
++++ b/cut/units/02-work/street.json
+@@ -93,7 +93,7 @@
+    ],
+    [
+     9.79,
+-    815.976,
++    800.0,
+     "in"
+    ]
+   ],
+@@ -119,6 +119,15 @@
+     7.29,
+     253.09,
+     "signature"
++   ],
++   [
++    9.59,
++    253.09
++   ],
++   [
++    9.79,
++    272.0,
++    "in"
+    ]
+   ],
+   "zoom": [
+@@ -139,6 +148,15 @@
+     7.29,
+     39.476,
+     "signature"
++   ],
++   [
++    9.65,
++    39.476
++   ],
++   [
++    9.79,
++    2.72,
++    "in"
+    ]
+   ],
+   "paths": [
+@@ -1451,7 +1469,7 @@
+        ],
+        "time": [
+         7.54,
+-        9.79
++        9.69
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1464,13 +1482,13 @@
+           1
+          ],
+          [
+-          9.54,
++          9.59,
+           1
+          ],
+          [
+-          9.79,
++          9.69,
+           0,
+-          "exit"
++          "enter"
+          ]
+         ]
+        }
+@@ -1490,7 +1508,7 @@
+        ],
+        "time": [
+         7.54,
+-        9.79
++        9.69
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1503,13 +1521,13 @@
+           1
+          ],
+          [
+-          9.54,
++          9.59,
+           1
+          ],
+          [
+-          9.79,
++          9.69,
+           0,
+-          "exit"
++          "enter"
+          ]
+         ]
+        }
+@@ -1529,7 +1547,7 @@
+        ],
+        "time": [
+         7.54,
+-        9.79
++        9.69
+        ],
+        "tracks": {
+         "opacity": [
+@@ -1542,13 +1560,13 @@
+           1
+          ],
+          [
+-          9.54,
++          9.59,
+           1
+          ],
+          [
+-          9.79,
++          9.69,
+           0,
+-          "exit"
++          "enter"
+          ]
+         ]
+        }
