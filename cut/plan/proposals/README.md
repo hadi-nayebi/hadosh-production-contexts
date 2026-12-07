@@ -974,3 +974,13 @@ Gate row 4bt, the rest (Gate run 10 partial): on the facade the street-lit flock
 First try drew each shadow just before its bird: later shadows painted over earlier birds and the dense stream turned into a dark smudge (`56-4bt_facade-shadows_before-after_47.6.jpg` is the fixed version: left the 77-step chain, right this patch).
 
 Verified (scratch worktree of the 77-step chain): validate 0/0; `audit.mjs` 46.9–52.0 s every 0.1 s PASS; `cover.mjs` 46.9–52.0 s PASS; stills read full size at 47.1, 47.6 and 48.3 s (`56-4bt_facade-shadows_48.3.jpg`, `56-4bt_facade-shadows_before-after_48.3.jpg`). Motion blur at 47.1 s (the crane) softens the shadows as it does the birds. Left for the fresh read: whether 0.5 is enough to read at 25%.
+
+## r4-4by-thread-landings.patch (hourly run, 2026-12-07 14:32Z; after r4-4bt-facade-shadows, step 79)
+
+Gate row 4by (Gate run 11 partial, fresh agent on stills): all seven attention threads landed on one point of the blank tile's top edge, so near the blank they merged into one solid red bundle (130 px tall at x 1350 px) and no thread could be followed into it at 25% or 390 px. Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`.
+
+| Change | Rule |
+|---|---|
+| Each thread lands on its own point along the blank's top edge, spread over 70% of its width (84 u, 14 u = 27 px apart), **nested like a rainbow**: the farthest word's arc, the highest, lands rightmost. The pulses follow their threads, so they land apart too. The first try ordered them the other way (leftmost word leftmost), which crossed every arc at the blank (121.0 s still) | I3 (no line crosses another or a word); 4by; PLAN 3.5 |
+
+Verified (scratch worktree of the 78-step chain): validate 0/0; `audit.mjs --contrast` 117–125 s every 0.1 s PASS; `cover.mjs` 117–125 s PASS; still read full size (`58-4by_thread-landings_121.0.jpg`).
