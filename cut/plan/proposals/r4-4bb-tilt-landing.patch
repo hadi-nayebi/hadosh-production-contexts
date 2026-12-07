@@ -1,0 +1,422 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index aa26a98..98eefcf 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -901,7 +901,28 @@ MACH = [  # asset, x centre, foot y (u), real height (m), alpha box [x0, y0, x1,
+ # gate 4av (fresh-agent re-read 2026-12-07): the idle machines and their shadows faded in over 0.3 s after the quay plate
+ # was already opaque (85.70-86.00 s), so they stood on it as translucent ghosts. They belong to the quay: they take its
+ # plate's opacity keys and arrive with it, inside the fall (I6: objects are part of the place; skill §0 no fade-on-a-set).
+-QUAY_OP = [[0, 0], [q(tf[4]), 0], [q(tf[5]), 1, 'smooth']]
++# gate 4bb (fresh agent, Gate run 6): the dive ended as a crossfade from the aerial city map into the street-level quay, the
++# zoom's momentum the only link. The fall now ends in a tilt up: from tf[3] (the city map fills the frame) to the landing the
++# map slides down out of frame and the quay, eye level, comes down in from above it (skill §5: a move that connects the
++# shots; the camera looks down at the map and up at the horizon). The quay starts just above the frame's top edge
++# (measured on the fall's own van Wijk path at tf[3]) and rides TILT_Y down to its place; every aerial plate moves by the
++# same TILT_Y, so the city map leaves through the bottom edge with the wider region map following it (I15: the region
++# covers the frame throughout). Signature ease, motion-blurred by the shutter (I16).
++def _fall_frame(t):
++    f = bez(*EASES['signature']); v = min(1, max(0, (t - t_fall0) / (t_fall1 - t_fall0)))
++    x, y, w = zoompan((CAM_P0[0], CAM_P0[1], W / CAM_P0[2]), (CAM_P1[0], CAM_P1[1], W / CAM_P1[2]), 1.42, f(v)); h = w * H / W
++    return x - w / 2, x + w / 2, y - h / 2, y + h / 2
++T_TILT0, T_TILT1 = tf[3], t_fall1
++TILT_Y = R3(IND[3] - (_fall_frame(T_TILT0)[2] - 8))          # quay bottom 8 u above the frame top at the tilt's start
++assert AE2[1] + TILT_Y > _fall_frame(T_TILT1)[3], 'the city map has left through the bottom edge by the landing'
++YA = [[0, 0], [q(T_TILT0), 0], [q(T_TILT1), TILT_Y, 'signature']]           # the aerial plates
++YQ = [[0, -TILT_Y], [q(T_TILT0), -TILT_Y], [q(T_TILT1), 0, 'signature']]   # the quay and what stands on it
++QUAY_OP = [[0, 0], [q(T_TILT0), 1, 'hold']]   # opaque from the tilt's start, when it is still above the frame (no crossfade)
++for n in power:
++    if n and n['id'] in ('region', 'city2'): n['tracks']['y'] = YA
++    if n and n['id'] in ('industrial', 'industrial-solid'): n['tracks']['y'] = YQ
++for n in power:
++    if n and n['id'] == 'industrial': n['tracks']['opacity'] = QUAY_OP
+ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+     persp = (foot - HORIZON) / (FRONT - HORIZON)
+     hu = hm * KM * persp                          # subject height on screen
+@@ -911,6 +932,7 @@ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+     assert max(hu, wu) >= 112 and (hu >= 112 or persp < 0.8), f'{a}: subject {hu:.0f} x {wu:.0f} u under I9'
+     ta = t_phys + 0.1 + i * 0.35; osc = [[q(ta), 0]] + [[R3(q(ta) + k * 0.18), (0.6 if k % 2 else -0.6), 'smooth'] for k in range(1, 40) if q(ta) + k * 0.18 < pu.duration]
+     tr = {'rotation': osc} if mode == 'rock' else {'x': [[q(ta), 0], [pu.duration, R3(25 * persp), 'linear']]}
++    tr['y'] = YQ   # gate 4bb: the machines ride the quay's tilt
+     # z 4 for all four, above the quay plate (z 4, earlier sibling): the locomotive at z 3.5 was drawn under the opaque
+     # industrial plate and never seen while "physical power" played (I9 visibility, 0% at 87.75-89.0 s); it stays behind
+     # the front machines by distance (scale, haze) and doesn't overlap them on screen (x 197-383 u vs 387+ u)
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index d111fe0..5c02fae 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -360,6 +360,21 @@
+         1.55,
+         0
+        ]
++      ],
++      "y": [
++       [
++        0,
++        0
++       ],
++       [
++        0.758,
++        0
++       ],
++       [
++        1.2,
++        802.83,
++        "signature"
++       ]
+       ]
+      },
+      "edgeFade": {
+@@ -413,6 +428,21 @@
+         1.55,
+         0
+        ]
++      ],
++      "y": [
++       [
++        0,
++        0
++       ],
++       [
++        0.758,
++        0
++       ],
++       [
++        1.2,
++        802.83,
++        "signature"
++       ]
+       ]
+      },
+      "edgeFade": {
+@@ -450,13 +480,24 @@
+         0
+        ],
+        [
+-        0.877,
+-        0
++        0.758,
++        1,
++        "hold"
++       ]
++      ],
++      "y": [
++       [
++        0,
++        -802.83
+        ],
+        [
+-        1.086,
+-        1,
+-        "smooth"
++        0.758,
++        -802.83
++       ],
++       [
++        1.2,
++        0,
++        "signature"
+        ]
+       ]
+      },
+@@ -503,6 +544,21 @@
+         1,
+         "smooth"
+        ]
++      ],
++      "y": [
++       [
++        0,
++        -802.83
++       ],
++       [
++        0.758,
++        -802.83
++       ],
++       [
++        1.2,
++        0,
++        "signature"
++       ]
+       ]
+      }
+     },
+@@ -1412,6 +1468,21 @@
+         0.6,
+         "smooth"
+        ]
++      ],
++      "y": [
++       [
++        0,
++        -802.83
++       ],
++       [
++        0.758,
++        -802.83
++       ],
++       [
++        1.2,
++        0,
++        "signature"
++       ]
+       ]
+      },
+      "_rule": "I9 subject 223 u; one scale (3.0 m at 54.0 u/m x perspective 1.01); gate 4n (4)",
+@@ -1456,13 +1527,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -1511,13 +1578,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -1545,13 +1608,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -1827,6 +1886,21 @@
+         0.6,
+         "smooth"
+        ]
++      ],
++      "y": [
++       [
++        0,
++        -802.83
++       ],
++       [
++        0.758,
++        -802.83
++       ],
++       [
++        1.2,
++        0,
++        "signature"
++       ]
+       ]
+      },
+      "_rule": "I9 subject 150 u; one scale (2.1 m at 54.0 u/m x perspective 0.99); gate 4n (4)",
+@@ -1871,13 +1945,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -1926,13 +1996,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -1960,13 +2026,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -2072,6 +2134,21 @@
+         10.0,
+         "linear"
+        ]
++      ],
++      "y": [
++       [
++        0,
++        -802.83
++       ],
++       [
++        0.758,
++        -802.83
++       ],
++       [
++        1.2,
++        0,
++        "signature"
++       ]
+       ]
+      },
+      "_rule": "I9 subject 176 u; one scale (4.4 m at 54.0 u/m x perspective 0.40); gate 4n (4)",
+@@ -2116,13 +2193,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -2171,13 +2244,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -2205,13 +2274,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -2467,6 +2532,21 @@
+         0.6,
+         "smooth"
+        ]
++      ],
++      "y": [
++       [
++        0,
++        -802.83
++       ],
++       [
++        0.758,
++        -802.83
++       ],
++       [
++        1.2,
++        0,
++        "signature"
++       ]
+       ]
+      },
+      "_rule": "I9 subject 155 u; one scale (2.2 m at 54.0 u/m x perspective 1.03); gate 4n (4)",
+@@ -2511,13 +2591,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -2566,13 +2642,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
+@@ -2600,13 +2672,9 @@
+           0
+          ],
+          [
+-          0.877,
+-          0
+-         ],
+-         [
+-          1.086,
++          0.758,
+           1,
+-          "smooth"
++          "hold"
+          ]
+         ]
+        }
