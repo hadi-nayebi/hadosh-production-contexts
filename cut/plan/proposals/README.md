@@ -797,3 +797,14 @@ Gate row 4bl (Gate run 9, fresh agent): the shelter notice's words behaved as an
 T4 allows texture text only where it carries no information; the smeared spans carry none (the reader can't read them), though the narration names the notice. That reading is flagged for the fresh-agent re-read. The board sits near-frontal on the plate, so the lines stay flat (no perspective change).
 
 **Verified** on the 63-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 65.3–69.66 s every 0.033 s PASS; `cover.mjs` 65.3–69.66 s PASS; twelve stills 65.60–66.10 s and 69.30–69.63 s read (`reviews/r3-gate-evidence/43-4bl_whips.jpg`).
+
+## r4-4bq-dictionary-push.patch (hourly run, 2026-12-07 08:33Z; after r4-4bl-printed-notice, step 65)
+
+Gate row 4bq, first part (Gate run 9, fresh agent): the closed dictionary sat dead still from its landing to "understand" (103.0–104.4 s, 41 frames under 0.25/255 of change), with only motes moving. Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`.
+
+| Change | Rule |
+|---|---|
+| The dictionary (and its shadow) slide lands 18 u short at t19 + 1.0 and creeps the rest (outQuint) until 0.1 s before "understand", when the cover opens | skill §0 (static after a fade); §4 (follow-through) |
+| The camera pushes slowly towards it, CAM_B (500, 281.25, 1.0) → CAM_B2 (515, 285.25, 1.035), inOutQuart, from the move's end to 0.1 s before "translate", then holds through the tiles' words | skill §5 (still while text is read); I15 (frame on the desk plate: x 32–998, y 13–557 u) |
+
+**Verified** on the 64-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 101.5–113.5 s every 0.05 s PASS; `cover.mjs` 101.5–113.5 s PASS; stills 102.6–108.0 s read (`reviews/r3-gate-evidence/44-4bq_102.6-108.0.jpg`); mean frame change 103.0 → 103.7 → 104.3 s: 7.6 and 10.2 /255.

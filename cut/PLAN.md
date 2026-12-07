@@ -350,6 +350,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
   - At "understand" (L19+2.59), the dictionary opens.
   - At "translate" (L19+3.41), two tiles lift from its page, "door" and "puerta", joined by a wavering red thread (4 u) that won't settle.
   - At "holy grail" (L19+5.89), lamp light glints on the open book.
+  - **Gate 4bq (proposal `r4-4bq-dictionary-push`):** no dead hold before "understand": the dictionary lands 18 u short and creeps the rest until its cover opens, while the camera pushes slowly towards it (zoom 1.0 → 1.035, inOutQuart) and is still again before "translate", so the tiles' words are read on a still frame.
 - **T:** the tiles at T1 36 u.
 
 **3.3 L20 "Predicting the next word offered a way into the patterns of language.", 109.19–112.48**

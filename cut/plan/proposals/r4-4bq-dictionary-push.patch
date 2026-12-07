@@ -1,0 +1,118 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index cdbc38f..d86e57d 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -193,12 +193,17 @@ t23, t_tr, t_vast, t_coll, t23e, END = d(L23s), d(word('L23', 'Transformer')), d
+ 
+ # camera keys (world = frame units at rest): A paper, A' title close-up, B wide desk, D paper corner, E tiles
+ CAM_A, CAM_T, CAM_B, CAM_D, CAM_E = (500, 281.25, 1.0), (606, 160, 1.75), (500, 281.25, 1.0), (300, 190, 1.7), (500, 360, 1.0)
++# gate 4bq (Gate run 9, static after a fade): the camera held still on the closed dictionary from its landing to
++# "understand" (103.0-104.4 s, 41 frames under 0.25/255 of change). A slow push towards it (zoom 1.0 -> 1.035, its centre
++# 15 u right and 4 u down, inOutQuart) runs from the move's end to just before "translate", so the camera is still again
++# before the tiles' words are read (skill §5); the frame stays on the desk plate (x 32-998, y 13-557 u at 1.035).
++CAM_B2 = (515, 285.25, 1.035)
+ # P: the small paper alone for the stamp (gate 4f, film 116.0 s: at D the right half of the frame was empty desk for the
+ # ~1.9 s before the blocks arrive). Centred on the small paper at 2.2 its 342 u width fills 75% of the frame (I2 >= 50%);
+ # at "architecture" the camera eases out to D, where the blocks land: a move to the thing being named (skill §5).
+ CAM_P = (215, 182, 2.2)
+ keys = [(0, DESK_CAM0, None), (1.0, CAM_A, 'out'), (R3(t_17), CAM_A, None), (R3(t_att - 0.05), CAM_T, 'signature'), (R3(t19 - 0.25), CAM_T, None),
+-        (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t21 - 0.35), CAM_B, None), (R3(t21 + 0.5), CAM_P, 'signature'), (R3(t_arch - 0.15), CAM_P, None),
++        (R3(t19 + 0.65), CAM_B, 'signature'), (R3(t_tra - 0.1), CAM_B2, 'inOutQuart'), (R3(t21 - 0.35), CAM_B2, None), (R3(t21 + 0.5), CAM_P, 'signature'), (R3(t_arch - 0.15), CAM_P, None),
+         (R3(t_arch + 0.45), CAM_D, 'signature'), (R3(t22 - 0.3), CAM_D, None),
+         (R3(t22 + 0.5), CAM_E, 'signature'), (R3(t23 + 0.1), CAM_E, None)]
+ 
+@@ -294,7 +299,9 @@ SFX_LIST = [SFX('sfx-paper-unfold', t_paper, fx_under('sfx-paper-unfold', 'L18')
+ 
+ # ---- the dictionary and the two words (3.2) ----
+ DICT_C, DICT_S = (640, 255), 470
+-dict_tracks = {'x': [[R3(t19 + 0.2), 520], [R3(t19 + 1.0), 0, 'enter'], [R3(t20 - 0.6), 0], [R3(t20 + 0.1), 560, 'exit']],
++# gate 4bq: the slide no longer stops dead 1.4 s before "understand": it lands 18 u short and creeps the rest until the
++# cover opens (about 13 u/s, under 1 px a frame; secondary motion while the camera pushes)
++dict_tracks = {'x': [[R3(t19 + 0.2), 520], [R3(t19 + 1.0), 18, 'enter'], [R3(t_und - 0.1), 0, 'outQuint'], [R3(t20 - 0.6), 0], [R3(t20 + 0.1), 560, 'exit']],
+                'frame': [[0, 0], [R3(t_und - 0.1), 0], [R3(t_und + 0.35), 1, 'signature']]}
+ nodes.append({'id': 'dict-shadow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t19 + 0.2), R3(t20 + 0.1)], 'z': 6, 'depth': {'d': 1},
+               'center': [DICT_C[0] + 14, DICT_C[1] + 40], 'radius': [250, 150], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#00000080'], [1, '#00000000']]}}, 'tracks': {'x': dict_tracks['x']}})
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 8cf7931..03a92af 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -114,9 +114,14 @@
+     500,
+     "signature"
+    ],
++   [
++    8.12,
++    515,
++    "inOutQuart"
++   ],
+    [
+     15.7,
+-    500
++    515
+    ],
+    [
+     16.55,
+@@ -283,9 +288,14 @@
+     281.25,
+     "signature"
+    ],
++   [
++    8.12,
++    285.25,
++    "inOutQuart"
++   ],
+    [
+     15.7,
+-    281.25
++    285.25
+    ],
+    [
+     16.55,
+@@ -452,9 +462,14 @@
+     1.0,
+     "signature"
+    ],
++   [
++    8.12,
++    1.035,
++    "inOutQuart"
++   ],
+    [
+     15.7,
+-    1.0
++    1.035
+    ],
+    [
+     16.55,
+@@ -1239,9 +1254,14 @@
+        ],
+        [
+         5.84,
+-        0,
++        18,
+         "enter"
+        ],
++       [
++        7.3,
++        0,
++        "outQuint"
++       ],
+        [
+         11.54,
+         0
+@@ -1286,9 +1306,14 @@
+        ],
+        [
+         5.84,
+-        0,
++        18,
+         "enter"
+        ],
++       [
++        7.3,
++        0,
++        "outQuint"
++       ],
+        [
+         11.54,
+         0
