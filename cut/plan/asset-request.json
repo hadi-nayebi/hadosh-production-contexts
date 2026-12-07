@@ -511,6 +511,28 @@
       "added": "2026-12-06 (gate 4r)",
       "registration": "a detail pass on a crop of U2-earth-night: x 0.458-0.758, y 0.1786-0.3474 of the square plate (1229 x 691 source px, 16:9, centred on the Iberian Mediterranean coastal light at 0.6080, 0.2630); every coastline, island and city light stays exactly where it is in the crop",
       "prompt": "The same night view of Earth as this crop of U2-earth-night (Iberia, southern France, the western Mediterranean), re-rendered at 5760 x 3240 with real detail: sharp coastlines, city light clusters and the roads between them, dark sea, the same orange-white light colour and exposure as the source. No new cities, no moved coast, no cloud. Nothing upscaled or smeared."
+    },
+    {
+      "id": "U1-room-armchair-fg",
+      "type": "element",
+      "size": "2400x2160",
+      "alpha": "required (object only; everything else transparent)",
+      "light": "only the window's dusk light from camera right: a warm amber rim on the right-facing edges, the rest in deep shadow; no other source",
+      "angle": "camera at sill height looking straight at the window (as U1-room); the chair is near the lens, so it is cropped by the frame's left and bottom edges",
+      "placement": "foreground layer d 0.6 over the left quarter of the U1 radio shot (0-12.1 s); parallax faster than the room in the push",
+      "prompt": "Foreground, very close to camera on the left: the back and one arm of a worn brown leather armchair with a folded wool throw over the arm, and the edge of a small wooden side table with a ceramic cup on it. Dark quiet room at dusk; the only light is the window's warm amber rim from the right. Cropped by the left and bottom edges. Photographic, 35 mm, shallow depth of field acceptable (slightly soft). Transparent background.",
+      "_for": "gate 4bk (Gate run 9, P20): the radio room's left quarter reads as a flat dark wall; foreground props with parallax give it depth (I8)"
+    },
+    {
+      "id": "U1-room-shelf",
+      "type": "element",
+      "size": "1600x2160",
+      "alpha": "required (object only)",
+      "light": "the window's dusk light from camera right, grazing: warm highlights on the spines and edges facing the window, falling off into shadow to the left",
+      "angle": "frontal, camera at sill height (as U1-room); the shelf stands against the left wall, its right side 10% of the image from its right edge",
+      "placement": "midground d 1.1 against the left wall of U1-room, beside the window jamb",
+      "prompt": "A narrow wooden bookshelf against a dark plaster wall in a quiet room at dusk: rows of old cloth-bound books (no readable titles), a small brass clock, a potted trailing plant on the top shelf. Only light: the window's warm amber light grazing from the right. Frontal view at sill height. Photographic. Transparent background, shelf only.",
+      "_for": "gate 4bk: a lit midground object on the bare left wall; secondary motion: the plant's leaves can sway in the window's draught"
     }
   ],
   "fonts": [

@@ -123,6 +123,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **C:** still, framed on the radio.
 - **♪:** the radio is one continuous source (A8, S4), locked in `plan/locked/u1-radio.json` (Hadi approved r3b, S5): `tools/synth_audio.py`'s tuner model shares the needle's dial track. A switch click and a valve warm-up, then static between stations. Nothing in 1.0–1.6 is a separate clip butted against another.
 - **W:** we're scanning the air. These are voices of agents at work.
+- **Gate 4bk (Gate run 9, P20; hourly run 2026-12-07 08:33Z):** the room reads as a window frame on a flat dark wall; from about 7 s the left quarter is empty. Plan: two image layers on the left (I1, I8): `U1-room-shelf` (a bookshelf against the left wall, grazed by the window light, d 1.1; its plant's leaves sway, ambient) and `U1-room-armchair-fg` (the back and arm of an armchair and a side-table edge, cropped by the frame's left and bottom edges, d 0.6, so it slides faster than the room in the push). Requested from Codex in s-claude-075 (`plan/asset-request.json`). Until they land, 4bk stays open; no flat fill or vector stand-in (I1, I6). The sound of 1.0–1.6 stays locked.
 
 **1.1 A1 "Forty-page contract read.", 1.40–3.06**
 - **M:**
