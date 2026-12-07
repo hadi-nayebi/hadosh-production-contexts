@@ -1,0 +1,575 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index f2a0790..296b53b 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -468,11 +468,27 @@ ES_LEN = sum(len(x) for x in ['Entrada del', 'refugio:', 'use la puerta', 'later
+ T_ES = R3(min(word('L13', 'another'), cu.end - 1.3 - ES_LEN / ES_CPS))   # holds >= 1 s before the notice fades for the 0.2 s whip out (r4-43b)
+ notice = board_lines('en', ['Shelter', 'entrance:', 'use the side', 'door.'], BD[1] + 12 + 1.6 * TS, T_SH + 0.4, '#1D2430') + \
+          board_lines('es', ['Entrada del', 'refugio:', 'use la puerta', 'lateral.'], BD[1] + 12 + 1.6 * TS + 4 * TS * 1.15 + 9, T_ES, '#08183F', cps=ES_CPS)   # T6: navy ink, relative luminance 0.011 (gate 4l: #1F4E9A measured 2.38:1 on the sign)
+-for n in notice:   # r4-43b: the words fade as the whip starts (smeared, they drew outside title-safe and under 4.5:1 at 69.6 s), as the summary card does (gate 4l)
+-    t1n = R3(cu.duration - 0.12); t0n = R3(cu.duration - 0.26)   # starts 0.06 s before the whip: blurred at its first frame, es2 drew 4.39:1
+-    op = n.setdefault('tracks', {}).get('opacity')
+-    n['tracks']['opacity'] = [k for k in (op or [[n['time'][0], 1]]) if k[0] < t0n] + [[t0n, 1], [t1n, 0, 'exit']]
+ for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
++# gate 4bl (Gate run 9): the words are printed on the notice, so they are on it whenever it is in frame: through the whip in
++# (the poster no longer lands blank, f1976, with the words fading on 0.4 s later) and through the whip out (they no longer
++# fade while the poster stays, r4-43b). While the whips smear them they are unreadable print, so those spans are separate
++# `texture` nodes (T4: they carry nothing while smeared; r4-43b measured the smear outside title-safe and under 4.5:1); the
++# T1 node holds from 0.06 s after the landing (the blurred landing frame) to 0.06 s before the whip out. The Spanish
++# still writes in on "another" (2.6, it pays off A2); it then stays through the whip out the same way.
++T_SH_IN, T_SH_LAND = c(T_SH), R3(c(T_SH + 0.35) + 0.06)
++T_SH_OUT = R3(cu.duration - 0.26)   # 0.06 s before the whip out (it starts at duration - 0.2)
++def as_texture(n, t0, t1, suffix):
++    m = copy.deepcopy(n); m['id'] = n['id'] + suffix; m['time'] = [t0, t1]; m.pop('tier', None); m['role'] = 'texture'; m.pop('tracks', None)
++    m['_rule'] = 'T4: smeared by the whip, unreadable print on the notice (gate 4bl)'; return m
++printed = []
++for n in notice:
++    if n['id'].startswith('en'):
++        n['time'] = [T_SH_LAND, T_SH_OUT]; n.pop('tracks', None); printed.append(as_texture(n, T_SH_IN, T_SH_LAND, '-in'))
++    else:
++        n['time'] = [n['time'][0], T_SH_OUT]; n['tracks'] = {}
++        n.pop('tracks')
++    printed.append(n); printed.append(as_texture(n, T_SH_OUT, cu.duration, '-out'))
++notice = printed
+ WHIP_SH = R3(1.4 * W / 2.4)   # the shelter whip: 1.4 frame widths at zoom 2.4 keeps the frame on the plate (its left edge SH[0])
+ CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
+ # gate 4bi (Gate run 9): the whip up showed the facades drop away, the upright skyline sharp in the gap, and the map slide
+diff --git a/cut/units/02-work/city.json b/cut/units/02-work/city.json
+index 94ad4eb..dbb0337 100644
+--- a/cut/units/02-work/city.json
++++ b/cut/units/02-work/city.json
+@@ -8437,6 +8437,27 @@
+       9.46
+      ]
+     },
++    {
++     "id": "en0-in",
++     "type": "text",
++     "copy": "en0",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -729.385
++     ],
++     "time": [
++      5.37,
++      5.78
++     ],
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
++    },
+     {
+      "id": "en0",
+      "type": "text",
+@@ -8453,31 +8474,51 @@
+       -729.385
+      ],
+      "time": [
+-      5.77,
++      5.78,
++      9.2
++     ]
++    },
++    {
++     "id": "en0-out",
++     "type": "text",
++     "copy": "en0",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -729.385
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+-     "tracks": {
+-      "opacity": [
+-       [
+-        5.77,
+-        0
+-       ],
+-       [
+-        6.07,
+-        1,
+-        "enter"
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
++    },
++    {
++     "id": "en1-in",
++     "type": "text",
++     "copy": "en1",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -711.198
++     ],
++     "time": [
++      5.37,
++      5.78
++     ],
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "en1",
+@@ -8495,31 +8536,51 @@
+       -711.198
+      ],
+      "time": [
+-      5.77,
++      5.78,
++      9.2
++     ]
++    },
++    {
++     "id": "en1-out",
++     "type": "text",
++     "copy": "en1",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -711.198
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+-     "tracks": {
+-      "opacity": [
+-       [
+-        5.77,
+-        0
+-       ],
+-       [
+-        6.07,
+-        1,
+-        "enter"
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
++    },
++    {
++     "id": "en2-in",
++     "type": "text",
++     "copy": "en2",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -693.012
++     ],
++     "time": [
++      5.37,
++      5.78
++     ],
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "en2",
+@@ -8537,31 +8598,51 @@
+       -693.012
+      ],
+      "time": [
+-      5.77,
++      5.78,
++      9.2
++     ]
++    },
++    {
++     "id": "en2-out",
++     "type": "text",
++     "copy": "en2",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -693.012
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+-     "tracks": {
+-      "opacity": [
+-       [
+-        5.77,
+-        0
+-       ],
+-       [
+-        6.07,
+-        1,
+-        "enter"
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
++    },
++    {
++     "id": "en3-in",
++     "type": "text",
++     "copy": "en3",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -674.826
++     ],
++     "time": [
++      5.37,
++      5.78
++     ],
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "en3",
+@@ -8579,31 +8660,30 @@
+       -674.826
+      ],
+      "time": [
+-      5.77,
++      5.78,
++      9.2
++     ]
++    },
++    {
++     "id": "en3-out",
++     "type": "text",
++     "copy": "en3",
++     "font": "body",
++     "size": 15.814,
++     "color": "#1D2430",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -674.826
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+-     "tracks": {
+-      "opacity": [
+-       [
+-        5.77,
+-        0
+-       ],
+-       [
+-        6.07,
+-        1,
+-        "enter"
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "es0",
+@@ -8622,6 +8702,30 @@
+      ],
+      "time": [
+       6.984,
++      9.2
++     ],
++     "reveal": {
++      "mode": "type",
++      "cps": 34,
++      "at": 6.984
++     }
++    },
++    {
++     "id": "es0-out",
++     "type": "text",
++     "copy": "es0",
++     "font": "body",
++     "size": 15.814,
++     "color": "#08183F",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -647.64
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+      "reveal": {
+@@ -8629,23 +8733,8 @@
+       "cps": 34,
+       "at": 6.984
+      },
+-     "tracks": {
+-      "opacity": [
+-       [
+-        6.984,
+-        1
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "es1",
+@@ -8664,6 +8753,30 @@
+      ],
+      "time": [
+       6.984,
++      9.2
++     ],
++     "reveal": {
++      "mode": "type",
++      "cps": 34,
++      "at": 7.308
++     }
++    },
++    {
++     "id": "es1-out",
++     "type": "text",
++     "copy": "es1",
++     "font": "body",
++     "size": 15.814,
++     "color": "#08183F",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -629.454
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+      "reveal": {
+@@ -8671,23 +8784,8 @@
+       "cps": 34,
+       "at": 7.308
+      },
+-     "tracks": {
+-      "opacity": [
+-       [
+-        6.984,
+-        1
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "es2",
+@@ -8706,6 +8804,30 @@
+      ],
+      "time": [
+       6.984,
++      9.2
++     ],
++     "reveal": {
++      "mode": "type",
++      "cps": 34,
++      "at": 7.543
++     }
++    },
++    {
++     "id": "es2-out",
++     "type": "text",
++     "copy": "es2",
++     "font": "body",
++     "size": 15.814,
++     "color": "#08183F",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -611.268
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+      "reveal": {
+@@ -8713,23 +8835,8 @@
+       "cps": 34,
+       "at": 7.543
+      },
+-     "tracks": {
+-      "opacity": [
+-       [
+-        6.984,
+-        1
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     },
+     {
+      "id": "es3",
+@@ -8748,6 +8855,30 @@
+      ],
+      "time": [
+       6.984,
++      9.2
++     ],
++     "reveal": {
++      "mode": "type",
++      "cps": 34,
++      "at": 7.925
++     }
++    },
++    {
++     "id": "es3-out",
++     "type": "text",
++     "copy": "es3",
++     "font": "body",
++     "size": 15.814,
++     "color": "#08183F",
++     "align": "left",
++     "space": "world",
++     "z": 8,
++     "at": [
++      1956.0,
++      -593.082
++     ],
++     "time": [
++      9.2,
+       9.46
+      ],
+      "reveal": {
+@@ -8755,23 +8886,8 @@
+       "cps": 34,
+       "at": 7.925
+      },
+-     "tracks": {
+-      "opacity": [
+-       [
+-        6.984,
+-        1
+-       ],
+-       [
+-        9.2,
+-        1
+-       ],
+-       [
+-        9.34,
+-        0,
+-        "exit"
+-       ]
+-      ]
+-     }
++     "role": "texture",
++     "_rule": "T4: smeared by the whip, unreadable print on the notice (gate 4bl)"
+     }
+    ]
+   }

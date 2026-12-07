@@ -261,6 +261,7 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **T:**
   - The notice reads "Shelter entrance: use the side door." at T1 34 u.
   - At "another" (L13+2.57), "Entrada del refugio: use la puerta lateral." writes in beneath at T1 34 u. This pays off the A2 agent line.
+- **Gate 4bl (proposal `r4-4bl-printed-notice`):** the words are printed on the notice, so they are on it whenever it is in frame: through the whip in (the poster no longer lands blank) and through the whip out (no fade while the poster stays). The smeared spans are separate `texture` nodes (T4: unreadable while smeared); the T1 lines hold from 0.06 s after the landing to 0.06 s before the whip out. The Spanish still writes in on "another".
 - **♪:** the L13 take is re-requested with "read" respelled "red" (P7).
 
 **2.7 L14 "If the electron stream was a general form of energy, the token stream is a general form of intelligence.", 69.74–77.00**

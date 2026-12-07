@@ -754,3 +754,46 @@ Gate row 4bf (Gate run 8, fresh agent): after the 4bb tilt, the map's lights sho
 
 **Verified** on the 60-step chain plus this patch from a clean worktree: builders reproduce the JSON, validate 0/0; `cover.mjs` 84.6–86.6 s PASS (0.000%); `audit.mjs --contrast` 84.6–86.6 s every 0.033 s PASS; stills 85.60–86.10 s read at full size (`reviews/r3-gate-evidence/39-4bf_85.60-86.00.jpg`): map lights only in the motion-blurred tilt (85.60–85.70 s), none from 85.77 s.
 
+
+## r4-4bh-window-words.patch (hourly run, 2026-12-07 08:33Z; after r4-4bf-solid-quay, step 62)
+
+Gate row 4bh (Gate run 9, fresh agent; legibility scored 2 on this shot): the street facades' window marks (60.2–62.7 s) carried the line's meaning but didn't read at 480×270 or 390 px, and repeated the same three shapes about 100 times. Changes `index.html` (lights `content`, opt-in fields only), `plan/build/build_u2.py` and the regenerated `units/02-work/city.json`.
+
+| Change | Rule |
+|---|---|
+| The marks start in the window at the frame's centre while the camera is still at zoom 1.5 and spread outward, reaching the widest frame's corners as the pull-back ends (`content.from` the camera's rest point, `reach` 760 u, `jitter` 0.25 s); before, starts were random over the line, so the first marks could be anywhere, including outside the close frame | PLAN 2.4; skill §0 (the subject fills the frame) |
+| `style: 'words'`: each window its own wave (2–4.5 cycles, 0.12–0.20 of its height) settling into 2 or 3 ragged lines broken into 1–4 words (3 lines only where they keep 1.4 stroke widths clear; a word only where it keeps 3.5 widths) | I4 (no repeated identical symbols for "many"); gate 4bh |
+| Marks 3.6 u wide in the world (was 2.8): 5.4 u at the pull-back's start (L2 emphasis 4 u) and 2.7 u at its widest zoom 0.75 (L3); window margin 0.12 (was 0.18) | L2, L3 |
+| A dark under-stroke (#120c08, 0.5 × the mark's alpha, 1 u each side) under every mark, for contrast on lamp-lit rooms | R1 (reads at 25% and 390 px); T6 by analogy (marks, not text) |
+| 2.7's token windows keep their r3 marks (`GLYPH_W_ENERGY` 2.8, no new fields): the compiler's default path is unchanged | — |
+
+The flat navy above the roofs at the widest frame is the `U2-sky-night` plate's upper band under d 6 haze; moving the plate down 380 u was tried and brings no texture into frame, so that part of 4bh rides with 4p (the skyline redo, waiting on Codex).
+
+**Verified** on the 61-step chain plus this patch from a clean worktree: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 60.0–63.0 s every 0.033 s PASS (strokes L1–L3 on what is drawn); `cover.mjs` 60–63 s PASS; u2-energy stills at 75.5 and 76.2 s byte-identical to the 61-step chain (the compiler change is opt-in); stills 60.5–62.6 s read at full size and at 25% (`reviews/r3-gate-evidence/43-4bh_*`).
+
+## r4-4bi-whip-cut.patch (hourly run, 2026-12-07 08:33Z; after r4-4bh-window-words, step 63)
+
+Gate row 4bi (Gate run 9, fresh agent): in the whip up to the city from above (62.67–62.80 s) the facades dropped away, the upright skyline showed sharp in the gap, and the map slid down over it like a curtain. Changes `plan/build/build_u2.py` and the regenerated `units/02-work/city.json`.
+
+| Change | Rule |
+|---|---|
+| The whip is a cut on the blur: the camera tilts up from the street (y 230 → −200, zoom 0.75 → 0.8, `exit` easing: accelerating) past the roofs into the sky, the roofs still in the frame's lower part | skill §5 (motion-blurred whip) |
+| The cut lies at absolute 62.75 s, midway between output frames (asserted), so no frame's shutter straddles it | I16 |
+| After the cut the frame is inside the map (y −551 → −621.6, zoom 1.3 → 1.0, `outExpo`), already moving at about the pre-cut screen speed (2.9k against 3.3k u/s) and settling by 62.95 s; the landing never shows the map's edge or feather (asserted) | I15; skill §4 (entrances decelerate) |
+| The map plate is drawn only from the cut, so it never slides over the skyline | gate 4bi |
+
+**Verified** on the 62-step chain plus this patch from a clean worktree (candidate.sh, 63 steps, builders byte-identical, validate 0/0): `cover.mjs` 62.3–63.3 s PASS (0.000%); `audit.mjs --contrast` 60.2–66.0 s every 0.033 s PASS; twelve stills 62.60–62.97 s read (`reviews/r3-gate-evidence/43-4bi_*`; the last pre-cut frame shows the skyline soft under depth blur, moving at a third of the roofs' speed as a crane would). Not yet checked: `qa.py` freezes on a u2-city chunk render, and a fresh-agent read at speed.
+
+## r4-4bl-printed-notice.patch (hourly run, 2026-12-07 08:33Z; after r4-4bi-whip-cut, step 64)
+
+Gate row 4bl (Gate run 9, fresh agent): the shelter notice's words behaved as an overlay: the poster landed blank (f1976), the English faded on 0.4 s later (f1980), and both languages faded before the whip out while the poster stayed. Changes `plan/build/build_u2.py` and the regenerated `units/02-work/city.json`.
+
+| Change | Rule |
+|---|---|
+| The English lines exist from the whip in (unit 5.37 s); while the whip smears them (to 0.06 s after the landing) they are separate `texture` nodes, then the T1 nodes hold at full opacity, with no fade-in | gate 4bl; T4 (smeared print carries nothing readable); T1 |
+| Both languages stay on the notice through the whip out: the T1 nodes end 0.06 s before it (where r4-43b measured the first smeared frame under 4.5:1), `texture` copies carry them to the unit's end | gate 4bl; T5/T6 apply to the T1 spans only (r4-43b) |
+| The Spanish still writes in (type reveal, 34 cps) on "another" (PLAN 2.6, the A2 payoff) | PLAN 2.6 |
+
+T4 allows texture text only where it carries no information; the smeared spans carry none (the reader can't read them), though the narration names the notice. That reading is flagged for the fresh-agent re-read. The board sits near-frontal on the plate, so the lines stay flat (no perspective change).
+
+**Verified** on the 63-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 65.3–69.66 s every 0.033 s PASS; `cover.mjs` 65.3–69.66 s PASS; twelve stills 65.60–66.10 s and 69.30–69.63 s read (`reviews/r3-gate-evidence/43-4bl_whips.jpg`).
