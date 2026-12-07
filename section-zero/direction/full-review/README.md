@@ -16,3 +16,7 @@ PYTHONPATH=source:earlier:overlay OPENBLAS_NUM_THREADS=1 python build.py Section
 The words and camera timing are revised in the opening. The language, dictionary and initial token passage is redrawn against the established palette and plotted geometry. Source frame 9137 starts the computer chapter before the new narration holds are added. The original tower and exterior remain in the final dramatic sequence. The review is for editorial approval.
 
 [Recorded voice and rebuild package](https://drive.google.com/file/d/1fYPn9FjhYH7vYyw15pdMLnKihsfo5COL/view).
+
+## Final opening correction
+
+After assembling the review, run `python repair_opening.py Section-Zero-Direction-Full-Cut.mp4 in/opening.mp4 prefix.mp4 Section-Zero-Direction-Review.mp4` with PyAV and NumPy. Deliver the repaired output. The approved workshop recording supplies Beat 001 verbatim. The visual change removes the tabletop MEANING animation across its entry, hold and exit. Beat 010 demonstrates the return to yacht. Check restored narration and the absence of the graphic independently against the exported video. Picture packets after the first opening GOP and audio packets after the hook splice are retained.
