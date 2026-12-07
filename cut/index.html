@@ -706,12 +706,25 @@ TYPES.path = { draw(g, n, t, ctx) {
   if (n.endsFollow) { const [a, b] = n.endsFollow.map(id => n._u.byId[id]); const oa = a ? [track(a.tracks?.x, nodeTime(a, t), 0), track(a.tracks?.y, nodeTime(a, t), 0)] : [0, 0], ob = b ? [track(b.tracks?.x, nodeTime(b, t), 0), track(b.tracks?.y, nodeTime(b, t), 0)] : [0, 0];
     pts = pts.map((p, i) => { const f = i / (pts.length - 1); return [p[0] + lerp(oa[0], ob[0], f), p[1] + lerp(oa[1], ob[1], f)]; }); }
   const upto = Math.max(1, Math.round(d * (pts.length - 1)));
-  const fn = () => { const c = swapCtx || g; c.strokeStyle = col(B.color); c.lineCap = 'round'; c.lineJoin = 'round'; strokePolyline(c, pts, upto, w, B.roughness, (B.seed || 0) + strHash(n.id) % 97, B.substrokes); };
+  // brush.profile: a track of width multipliers over the path's length (0 = its start, 1 = its end), stroked segment by
+  // segment with round caps; the audit sees each segment's width, so the thinnest one is what L1-L3 measure.
+  const fn = () => { const c = swapCtx || g; c.strokeStyle = col(B.color); c.lineCap = 'round'; c.lineJoin = 'round';
+    if (B.profile) { const N = pts.length - 1; for (let i = 0; i < upto; i++) strokePolyline(c, [pts[i], pts[i + 1]], 1, w * track(B.profile, (i + .5) / N, 1), B.roughness, (B.seed || 0) + strHash(n.id) % 97 + i, B.substrokes); }
+    else strokePolyline(c, pts, upto, w, B.roughness, (B.seed || 0) + strHash(n.id) % 97, B.substrokes); };
   if (B.grain) { // bounds of the drawn part: the points, plus half the width and the roughness jitter (|vnoise| <= 1, so <= rough * width * 1.2)
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i <= upto; i++) { const [x, y] = pts[i]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     const pad = w * (.5 + (B.roughness || 0) * 1.2) + 1; chalkLayer(g, n, B.grain, fn, ctx, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [upto, w, col(B.color), B.roughness, B.substrokes, n.endsFollow ? pts.flat().join(',') : ''].join('|')); }
   else { g.globalAlpha = ctx.opacity; fn(); g.globalAlpha = 1; }
   if (n.tip && d < 1) { const keys = n.draw; dust(g, n, n.tip.emitter, t, tt => { const dd = clamp(track(n.draw, tt, 1)); return pts[Math.round(dd * (pts.length - 1))]; }, [keys[0][0], keys[keys.length - 1][0]]); }
+  // head: a light that travels at the drawing front ({radius, color, alpha}); with `arrive` ({radius, dur}) a flare at the
+  // path's end that swells as the head lands and decays over dur seconds. Not a stroke: the audit's line pass skips it.
+  if (n.head && AUDIT_MODE !== 'lines') { const H_ = n.head, c = H_.color || B.color, a0 = (H_.alpha ?? 1) * ctx.opacity, tEnd = n.draw[n.draw.length - 1][0];
+    if (d < 1) { const f = d * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), u = f - i;
+      drawGlow(g, lerp(pts[i][0], pts[i + 1][0], u), lerp(pts[i][1], pts[i + 1][1], u), H_.radius, c, a0); }
+    const A_ = H_.arrive; if (A_ && t >= tEnd - A_.dur * .25 && t < tEnd + A_.dur) { const e = pts[pts.length - 1],
+      k = t < tEnd ? smooth(prog(t, tEnd - A_.dur * .25, tEnd)) : 1 - smooth(prog(t, tEnd, tEnd + A_.dur));
+      drawGlow(g, e[0], e[1], A_.radius * (.6 + .4 * k), c, a0 * k); }
+    g.globalAlpha = 1; }
 } };
 
 // ---------- follow ----------

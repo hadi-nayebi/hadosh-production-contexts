@@ -594,3 +594,18 @@ Gate row 4at: with the shutter clamped to its own unit (compiler 296e6ac, gate 4
 The other 13 windows the detection missed (all lit in the twin, warmth gain 32–55) stay dark: they read as unlit flats in the 2.4 pull-back, and adding them to the birds' targets would re-run the flock and the handoff. Noted for the owner.
 
 **Verified** on the 48-step chain: builders byte-identical but for street.json and city.json (7 lines each); validate 0/0; `audit.mjs --contrast` 52.0–56.64 s and 60.19–64.0 s every 0.1 s PASS; `cover.mjs` 56.3–56.7 s and 60.19–62.0 s PASS (0.000%); frames 56.567–56.667 s and 61.5 s read at full size (`26-4at_56.60-56.67_after.jpg`: 56.633 s is now the lit room smeared, p99.5 62/255, between the brick and the lit facade); render chunk keys change only for u2-street and u2-city.
+
+## r4-4ag-token-arcs.patch (hourly run, 2026-12-07 00:33Z; after r4-4at-whip-window, step 49)
+
+Gate 4ag (Gate run 4, fresh agent): the trade arcs over the Earth (2.8) "read as clip-art vector lines more than data": flat, even strokes with no glow, taper or travel, chained into continent-long lines. Needs the compiler change committed with it (`index.html` path `brush.profile` and `head`, schema `head`; pixel-neutral for every node without them). Changes `plan/build/build_u2.py` and the regenerated `units/02-work/earth.json` only.
+
+| Change | Rule |
+|---|---|
+| Hops between lit cities 0.05–0.16 of the plate (was 0.06–0.22, which chained into lines across the Atlantic) | skill §2 (variety; a hop reads as one connection) |
+| Core 3.4 u at the apex thinning to 2.04 u at its cities (`brush.profile` 0.6 → 1 → 0.6), with its own two-step glow (drop-shadow 3 px and 10 px) | L3 (secondary ≥ 2 u, measured per segment by the audit); I8 (relative scale: the lifted apex is nearer) |
+| A warm-white head of light travels at the drawing front (radius 14 u) and flares on the city it lands on (radius 26 u, swells over 0.15 s, decays over 0.6 s) | skill §2 (secondary motion layer); I13 (warm white, not amber; the head's ≥ 10% disc ≈ 20 u, under the hero's 33 u amber field, so no token reads as the hero) |
+| The 30 arcs start over a span 0.6 s shorter, so the last flare has decayed exactly where the declared hold begins (L16 − 0.76 s) | PLAN 2.9, P6 (designed stillness unchanged: `qa.allowStill` untouched) |
+
+A separate wide glow pass under each arc was tried and rejected: it read as a second band (crescents, not light).
+
+**Verified** on the 49-step chain: builders byte-identical but for earth.json; validate 0/0; `audit.mjs --contrast` 77.4–84.7 s every 0.1 s PASS (L3 on every arc segment); whole-film audit at 0.2 s PASS; `cover.mjs` 77.4–84.7 s PASS (0.000%, the 4ao span declared as before); stills 80.9, 81.5, 81.93, 82.6 and 83.5 s read at full size (`27-4ag_81.93_arcs_before_after.jpg`, `27-4ag_80.90_heads_after.jpg`). Render chunk key changes only for u2-earth.
