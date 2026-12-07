@@ -1,0 +1,181 @@
+diff --git a/cut/index.html b/cut/index.html
+index 982106b..dd67c7f 100644
+--- a/cut/index.html
++++ b/cut/index.html
+@@ -686,17 +686,36 @@ TYPES.lights = { draw(g, n, t, ctx) {
+ // Lights `content`: a small animated mark inside lit windows, for "activity in every window" beats. kind
+ // 'wave-to-lines': a speech wave across the window that settles into lines of text, left to right. {kind, time:
+ // [t0, t1] (starts spread over it), dur, share (fraction of windows), color, alpha, width (stroke, u)}.
++// Optional (each absent = the original behaviour): `from` [x, y] and `reach` (u): starts spread outward from that point,
++// reaching t1 at distance `reach` (shared by several lights nodes), with `jitter` s; `style: 'words'`: each window its own
++// wave (2-4.5 cycles, its own height) settling into 2 or 3 ragged lines broken into words (3 lines only where they keep 1.4 widths clear, 2-4 words where each keeps 3.5 widths); `margin` (fraction of the
++// window's short side, default .18); `under` {color, alpha, pad (u)}: a dark stroke under every mark, for contrast.
+ function windowContent(g, n, L, tt, ctx) {
+-  const C = n.content, [t0, t1] = [T(n._u, C.time[0]), T(n._u, C.time[1])], dur = C.dur ?? 1.2, sh = C.share ?? 1, lw = C.width ?? 1.2;
+-  g.strokeStyle = g.fillStyle = col(C.color || 'white'); g.lineCap = 'round'; g.lineWidth = lw;
+-  for (const o of L) { if (o.cs > sh || tt < o.ti) continue; const ts = lerp(t0, t1, (o.cs * 7.31) % 1), p = prog(tt, ts, ts + dur); if (p <= 0) continue;
+-    const [x, y, w, h] = o.q, m = Math.min(w, h) * .18, x0 = x + m, x1 = x + w - m, yc = y + h * .5, A = h * .16;
+-    if (C.kind !== 'wave-to-lines') throw Error('Unknown window content ' + C.kind);
+-    const morph = smooth(prog(p, .35, .85)); g.globalAlpha = (C.alpha ?? .85) * ctx.opacity;
+-    if (morph < 1) { g.globalAlpha *= 1 - morph; g.beginPath(); for (let k = 0; k <= 24; k++) { const f = k / 24, xx = lerp(x0, x1, f), env = Math.sin(Math.PI * f);
+-        const yy = yc + A * env * Math.sin(TAU * (f * 3 + tt * 2.2 + o.ph)) * (.6 + .4 * Math.sin(TAU * (tt * 1.3 + o.ph))); k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); g.globalAlpha = (C.alpha ?? .85) * ctx.opacity; }
+-    for (let r = 0; r < 3; r++) { const f = clamp((morph * 3.2 - r * .6)), len = (x1 - x0) * (r === 2 ? .55 : .9) * f; if (len <= 0) continue;
+-      g.fillRect(x0, yc + (r - 1) * h * .17 - lw / 2, len, lw); } }
++  const C = n.content, [t0, t1] = [T(n._u, C.time[0]), T(n._u, C.time[1])], dur = C.dur ?? 1.2, sh = C.share ?? 1, lw = C.width ?? 1.2, WORDS = C.style === 'words';
++  if (C.kind !== 'wave-to-lines') throw Error('Unknown window content ' + C.kind);
++  const fr = x => x - Math.floor(x), U = C.under, A0 = (C.alpha ?? .85) * ctx.opacity;
++  g.lineCap = 'round';
++  for (const o of L) { if (o.cs > sh || tt < o.ti) continue;
++    const ts = C.from ? t0 + (t1 - t0) * clamp(Math.hypot(o.q[0] + o.q[2] / 2 - C.from[0], o.q[1] + o.q[3] / 2 - C.from[1]) / C.reach) + (C.jitter || 0) * (fr(o.ph * 3.17) - .5)
++      : lerp(t0, t1, (o.cs * 7.31) % 1), p = prog(tt, ts, ts + dur); if (p <= 0) continue;
++    const [x, y, w, h] = o.q, m = Math.min(w, h) * (C.margin ?? .18), x0 = x + m, x1 = x + w - m, yc = y + h * .5;
++    const cyc = WORDS ? 2 + 2.5 * fr(o.ph * 1.37) : 3, A = h * (WORDS ? .12 + .08 * fr(o.ph * 2.11) : .16);
++    const nl = WORDS ? (h * .2 >= lw * 2.4 && fr(o.ph * 5.3) < .5 ? 3 : 2) : 3, gap = WORDS ? h * (nl === 2 ? .26 : .2) : h * .17;
++    const morph = smooth(prog(p, .35, .85));
++    const marks = (wid, colr, a) => { g.lineWidth = wid; g.strokeStyle = g.fillStyle = colr;
++      if (morph < 1) { g.globalAlpha = a * (1 - morph); g.beginPath(); for (let k = 0; k <= 24; k++) { const f = k / 24, xx = lerp(x0, x1, f), env = Math.sin(Math.PI * f);
++          const yy = yc + A * env * Math.sin(TAU * (f * cyc + tt * 2.2 + o.ph)) * (.6 + .4 * Math.sin(TAU * (tt * 1.3 + o.ph))); k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); }
++      g.globalAlpha = a;
++      for (let r = 0; r < nl; r++) { const f = clamp((morph * 3.2 - r * .6)), full = (x1 - x0) * (r === nl - 1 ? (WORDS ? .45 + .3 * fr(o.ph * (7 + r)) : .55) : (WORDS ? .82 + .18 * fr(o.ph * (3 + r)) : .9)), len = full * f;
++        if (len <= 0) continue; const yy = yc + (r - (nl - 1) / 2) * gap;
++        if (!WORDS) { g.fillRect(x0, yy - wid / 2, len, wid); continue; }
++        // words: 2-4 dashes with gaps of 1.6 stroke widths, drawn up to len (round caps, so each word reads as a dash)
++        const nw = Math.max(1, Math.min(Math.floor(full / (wid * 3.5)), 2 + Math.floor(fr(o.ph * (11 + r)) * 3))), sg = wid * 1.6, cut = [0]; let acc = 0;
++        for (let k = 0; k < nw; k++) acc += .6 + fr(o.ph * (13 + r * 5 + k)); for (let k = 0, s2 = 0; k < nw; k++) { s2 += .6 + fr(o.ph * (13 + r * 5 + k)); cut.push(s2 / acc); }
++        g.beginPath(); for (let k = 0; k < nw; k++) { const a0 = x0 + full * cut[k] + (k ? sg / 2 : 0) + wid / 2, a1 = Math.min(x0 + full * cut[k + 1] - (k < nw - 1 ? sg / 2 : 0) - wid / 2, x0 + len - wid / 2);
++          if (a1 >= a0) { g.moveTo(a0, yy); g.lineTo(a1, yy); } } g.stroke(); } };
++    if (U) marks(lw + 2 * (U.pad ?? 1), col(U.color || 'black'), A0 * (U.alpha ?? .4));
++    marks(lw, col(C.color || 'white'), A0); }
+   g.globalAlpha = 1;
+ }
+ 
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 33f3912..15fc977 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -397,12 +397,16 @@ street = [copy.deepcopy(p) for p in plates]
+ for p in street:
+     p['time'] = [0, cu.duration]
+     if p['id'] == 'sky': p.update({'at': [-700, -420], 'size': [2400, 1350]})
+-GLYPH_W = 2.8   # L3: 2 u at the city pull-back's widest zoom 0.75 is 2.67 u world, plus 5%
++GLYPH_W = 3.6   # gate 4bh: L3 2.7 u at the pull-back's widest zoom 0.75, 5.4 u (L2 emphasis) at its start, 1.5, where the first marks play
++CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75)
++GLYPH_W_ENERGY = 2.8   # 2.7's token windows keep their r3 marks (L3 at their zoom); gate 4bh is the 2.4 street
++GLYPH_REACH = 760   # gate 4bh: the marks start at the frame centre and spread out to the corners of the widest frame (667 x 375 u from the centre at 0.75)
+ def facade_lights(id_, F, lit, f, z, t_on, sources=None, extra=()):   # extra: windows the detection missed (gate 4at), appended
+     return {**({'sources': sources + [None] * len(extra)} if sources else {}), 'id': id_, 'type': 'lights', 'space': 'world', 'time': [0, cu.duration], 'z': z, 'depth': {'d': 1}, 'at': F[:2], 'size': F[2:], 'rects': grid_rects(F, f) + list(extra),
+             'litAsset': lit, 'ignite': {'time': [t_on, R3(t_on + 0.5)], 'order': 'random', 'ramp': 0.25}, 'flicker': {'amount': 0.05, 'hz': [0.15, 0.5]}, 'level': [0.8, 1.0],
+-            'content': {'kind': 'wave-to-lines', 'time': [c(L11s), c(L11e - 0.6)], 'dur': 1.3, 'share': 0.6, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
+-            'strokeRole': 'secondary', '_rule': 'L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)',
++            'content': {'kind': 'wave-to-lines', 'time': [c(L11s), c(L11e - 0.6)], 'dur': 1.3, 'share': 0.6, 'color': 'white', 'alpha': 0.9, 'width': GLYPH_W,
++                        'style': 'words', 'margin': 0.12, 'from': list(CAM_CW[:2]), 'reach': GLYPH_REACH, 'jitter': 0.25, 'under': {'color': '#120c08', 'alpha': 0.5, 'pad': 1.0}},
++            'strokeRole': 'secondary', '_rule': 'L3: inner detail of a window, >= 2 u at the widest zoom 0.75 (2.7 u); L2 3 u from zoom 0.83 in, so the first marks, at the frame centre at zoom 1.5, draw 5.4 u (gate 4bh)',
+             '_why': '2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)'}
+ ASSETS.update({i: IMGU2(i) for i in ['U2-facade-B-lit', 'U2-facade-C-lit']})
+ city_lights = [facade_lights('lights-A', FA, 'U2-facade-A-lit', 'U2-facade-A.windows.json', 4, 0, SRC_A, [LEAD_WIN_A]),   # gate 4at: lit here too, as in the street
+@@ -470,7 +474,7 @@ for n in notice:   # r4-43b: the words fade as the whip starts (smeared, they dr
+     n['tracks']['opacity'] = [k for k in (op or [[n['time'][0], 1]]) if k[0] < t0n] + [[t0n, 1], [t1n, 0, 'exit']]
+ for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
+ WHIP_SH = R3(1.4 * W / 2.4)   # the shelter whip: 1.4 frame widths at zoom 2.4 keeps the frame on the plate (its left edge SH[0])
+-CAM_CW = (500, 260, 1.5); CAM_CP = (500, 230, 0.75); CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
++CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
+ cam_c = {'zoomSpace': 'log',
+   'x': [[0, R3(CAM_CW[0] + 2 * W / CAM_CW[2])], [0.2, CAM_CW[0], 'out'], [max(0.21, c(L11s)), CAM_CW[0]], [c(T_UP), CAM_CP[0], 'signature'], [c(T_UP + 0.35), CAM_AER[0]],
+         [c(T_SH), CAM_AER[0]], [c(T_SH + 0.35), R3(CAM_SH0[0]), 'signature'], [R3(cu.duration - 0.2), R3(CAM_SH1[0]), 'signature'],
+@@ -572,7 +576,7 @@ energy = [plate('facade-B', 'U2-facade-B', FIT_FB, 1, unit_dur=eu.duration),
+            'level': [0.85, 1.0], '_why': 'the token work: the apartment row lights in a wave from the cable and every window does language work (PLAN 2.7: four thinking windows above the four loads; at share 0.7 the four framed windows drew none, fourth still)'},
+           {'id': 'windows-B-work', 'type': 'lights', 'space': 'world', 'time': [0, eu.duration], 'z': 1.6, 'depth': {'d': 1}, 'at': FIT_FB[:2], 'size': FIT_FB[2:],
+            'rects': B_GLASS, 'litAsset': 'U2-facade-B-lit', 'ignite': {'time': [e(t_tok + 0.5), e(t_int + 0.2)], 'order': 'wave', 'from': [500, 90], 'ramp': 0.3},
+-           'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 1.0, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W},
++           'level': [0.85, 1.0], 'content': {'kind': 'wave-to-lines', 'time': [e(t_tok + 0.7), e(L14e)], 'dur': 1.2, 'share': 1.0, 'color': 'white', 'alpha': 0.85, 'width': GLYPH_W_ENERGY},
+            'strokeRole': 'secondary', '_rule': 'L3', '_why': 'the language work in every window, inside the glass (PLAN 2.7: four thinking windows above the four loads; at share 0.7 the four framed windows drew none)'},
+           {'id': 'pavement', 'type': 'image', 'asset': 'U2-street-ground', 'space': 'world', 'z': 2, 'depth': {'d': 1}, 'time': [0, eu.duration],
+            'crop': [0, 0.735, 1, 0.265], 'at': [R3(500 - 2550 * 2800 / 840 / 2), R3(FOOT_B - 2)], 'size': [R3(2550 * 2800 / 840), R3(2550 * 2800 / 840 * 0.265 * 437.5 / 2800)],
+diff --git a/cut/units/02-work/city.json b/cut/units/02-work/city.json
+index 476feaa..7fb0b47 100644
+--- a/cut/units/02-work/city.json
++++ b/cut/units/02-work/city.json
+@@ -1148,11 +1148,24 @@
+       "dur": 1.3,
+       "share": 0.6,
+       "color": "white",
+-      "alpha": 0.85,
+-      "width": 2.8
++      "alpha": 0.9,
++      "width": 3.6,
++      "style": "words",
++      "margin": 0.12,
++      "from": [
++       500,
++       260
++      ],
++      "reach": 760,
++      "jitter": 0.25,
++      "under": {
++       "color": "#120c08",
++       "alpha": 0.5,
++       "pad": 1.0
++      }
+      },
+      "strokeRole": "secondary",
+-     "_rule": "L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)",
++     "_rule": "L3: inner detail of a window, >= 2 u at the widest zoom 0.75 (2.7 u); L2 3 u from zoom 0.83 in, so the first marks, at the frame centre at zoom 1.5, draw 5.4 u (gate 4bh)",
+      "_why": "2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)"
+     },
+     {
+@@ -1638,11 +1651,24 @@
+       "dur": 1.3,
+       "share": 0.6,
+       "color": "white",
+-      "alpha": 0.85,
+-      "width": 2.8
++      "alpha": 0.9,
++      "width": 3.6,
++      "style": "words",
++      "margin": 0.12,
++      "from": [
++       500,
++       260
++      ],
++      "reach": 760,
++      "jitter": 0.25,
++      "under": {
++       "color": "#120c08",
++       "alpha": 0.5,
++       "pad": 1.0
++      }
+      },
+      "strokeRole": "secondary",
+-     "_rule": "L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)",
++     "_rule": "L3: inner detail of a window, >= 2 u at the widest zoom 0.75 (2.7 u); L2 3 u from zoom 0.83 in, so the first marks, at the frame centre at zoom 1.5, draw 5.4 u (gate 4bh)",
+      "_why": "2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)"
+     },
+     {
+@@ -2878,11 +2904,24 @@
+       "dur": 1.3,
+       "share": 0.6,
+       "color": "white",
+-      "alpha": 0.85,
+-      "width": 2.8
++      "alpha": 0.9,
++      "width": 3.6,
++      "style": "words",
++      "margin": 0.12,
++      "from": [
++       500,
++       260
++      ],
++      "reach": 760,
++      "jitter": 0.25,
++      "under": {
++       "color": "#120c08",
++       "alpha": 0.5,
++       "pad": 1.0
++      }
+      },
+      "strokeRole": "secondary",
+-     "_rule": "L3: inner detail of a window, >= 2 u at zoom 0.75 (gate 4l: 1.6 u world drew 1.21 u)",
++     "_rule": "L3: inner detail of a window, >= 2 u at the widest zoom 0.75 (2.7 u); L2 3 u from zoom 0.83 in, so the first marks, at the frame centre at zoom 1.5, draw 5.4 u (gate 4bh)",
+      "_why": "2.4: in hundreds of windows a small speech wave settles into lines of text (secondary layer)"
+     },
+     {

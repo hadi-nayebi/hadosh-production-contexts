@@ -1,0 +1,105 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 15fc977..f2a0790 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -475,16 +475,30 @@ for n in notice:   # r4-43b: the words fade as the whip starts (smeared, they dr
+ for n in notice: assert text_width('body', n['size'], C3[n['copy']]) <= BD[2] - 14, f'notice line too wide: {C3[n["copy"]]}'
+ WHIP_SH = R3(1.4 * W / 2.4)   # the shelter whip: 1.4 frame widths at zoom 2.4 keeps the frame on the plate (its left edge SH[0])
+ CAM_AER = (500, AER[1] + AER[3] / 2, 1.0)
++# gate 4bi (Gate run 9): the whip up showed the facades drop away, the upright skyline sharp in the gap, and the map slide
++# down over it like a curtain (62.67-62.80 s). The whip is now a cut on the blur (skill §5, motion-blurred whip): the map
++# isn't drawn before the cut, so the tilt up accelerates (exit) past the roofs into the sky (the roofs stay in the frame's
++# lower part), cuts between two output frames (absolute T_UP + 0.15 lies midway between frames, so no shutter straddles
++# it), and the frame lands inside the map already moving up at about the same screen speed (3.3k against 2.9k u/s),
++# decelerating (outExpo) onto the rest framing. The landing frame never shows the map's edge: asserted below.
++T_CUT = R3(T_UP + 0.15)
++WHIP_Z1, WHIP_Z2 = 0.8, 1.3
++WHIP_Y1 = -200.0                                                                     # the roofs (y 30) 181 u above the frame's bottom at the cut
++WHIP_Y2 = R3(AER[1] + AER[3] * (1 - AER_FADE) - 281.25 / WHIP_Z2 - 10)               # frame bottom 10 u above the map's feather
++assert AER[1] + 281.25 / WHIP_Z2 < CAM_AER[1] < WHIP_Y2 and AER[0] < CAM_AER[0] - 500 / WHIP_Z2 and CAM_AER[0] + 500 / WHIP_Z2 < AER[0] + AER[2], 'the landing stays inside the map'
++assert abs(((T_CUT * 30) % 1) - 0.5) < 0.05, 'the cut lies midway between output frames'
+ cam_c = {'zoomSpace': 'log',
+   'x': [[0, R3(CAM_CW[0] + 2 * W / CAM_CW[2])], [0.2, CAM_CW[0], 'out'], [max(0.21, c(L11s)), CAM_CW[0]], [c(T_UP), CAM_CP[0], 'signature'], [c(T_UP + 0.35), CAM_AER[0]],
+         [c(T_SH), CAM_AER[0]], [c(T_SH + 0.35), R3(CAM_SH0[0]), 'signature'], [R3(cu.duration - 0.2), R3(CAM_SH1[0]), 'signature'],
+         [cu.duration, R3(CAM_SH1[0] - WHIP_SH), 'in']],   # r4-43b: a whip left along the shelter wall (1.4 frame widths at 2.4, inside the plate); the energy unit lands it (gate 4n (3), skill §5)
+-  'y': [[0, CAM_CW[1]], [c(L11s), CAM_CW[1]], [c(T_UP), CAM_CP[1], 'signature'], [c(T_UP + 0.35), R3(CAM_AER[1]), 'signature'], [c(T_SH), R3(CAM_AER[1])],
++  'y': [[0, CAM_CW[1]], [c(L11s), CAM_CW[1]], [c(T_UP), CAM_CP[1], 'signature'], [c(T_CUT), WHIP_Y1, 'exit'], [R3(c(T_CUT) + 0.001), WHIP_Y2, 'hold'],
++        [c(T_UP + 0.35), R3(CAM_AER[1]), 'outExpo'], [c(T_SH), R3(CAM_AER[1])],
+         [c(T_SH + 0.35), R3(CAM_SH0[1]), 'signature']],
+-  'zoom': [[0, CAM_CW[2]], [c(L11s), CAM_CW[2]], [c(T_UP), CAM_CP[2], 'signature'], [c(T_UP + 0.35), 1.0, 'signature'], [c(T_SH), 1.12],
++  'zoom': [[0, CAM_CW[2]], [c(L11s), CAM_CW[2]], [c(T_UP), CAM_CP[2], 'signature'], [c(T_CUT), WHIP_Z1, 'exit'], [R3(c(T_CUT) + 0.001), WHIP_Z2, 'hold'],
++           [c(T_UP + 0.35), 1.0, 'outExpo'], [c(T_SH), 1.12],
+            [c(T_SH + 0.35), CAM_SH0[2], 'signature'], [cu.duration, CAM_SH1[2], 'signature']],
+-  '_why': '2.4 pull back across the block (1.5 -> 0.75); a vertical whip up to the city from above, a slow push; a whip right to the shelter and a push in on the notice'}
+-city_nodes = street + city_lights + [plate('aerial', 'U2-city-aerial-night', AER, 5, unit_dur=cu.duration, edgeFade={'bottom': AER_FADE}), aer_lights,
++  '_why': '2.4 pull back across the block (1.5 -> 0.75); a vertical whip up to the city from above, cut on the blur (gate 4bi), a slow push; a whip right to the shelter and a push in on the notice'}
++city_nodes = street + city_lights + [dict(plate('aerial', 'U2-city-aerial-night', AER, 5, unit_dur=cu.duration, edgeFade={'bottom': AER_FADE}), time=[R3(c(T_CUT) + 0.001), cu.duration]), aer_lights,   # gate 4bi: from the cut
+               plate('shelter', 'U2-window-shelter', SH, 5, unit_dur=cu.duration)] + notice
+ write(U / 'assets/copy-city.json', C3)
+ write(U / 'city.json', unit_json(cu, 'Unit 2c · the street pulls back, the city answers, a notice in two languages (PLAN 2.4-2.6)', 'copy-city.json',
+diff --git a/cut/units/02-work/city.json b/cut/units/02-work/city.json
+index 7fb0b47..94ad4eb 100644
+--- a/cut/units/02-work/city.json
++++ b/cut/units/02-work/city.json
+@@ -122,10 +122,20 @@
+     230,
+     "signature"
+    ],
++   [
++    2.56,
++    -200.0,
++    "exit"
++   ],
++   [
++    2.561,
++    -551.19,
++    "hold"
++   ],
+    [
+     2.76,
+     -621.562,
+-    "signature"
++    "outExpo"
+    ],
+    [
+     5.37,
+@@ -151,10 +161,20 @@
+     0.75,
+     "signature"
+    ],
++   [
++    2.56,
++    0.8,
++    "exit"
++   ],
++   [
++    2.561,
++    1.3,
++    "hold"
++   ],
+    [
+     2.76,
+     1.0,
+-    "signature"
++    "outExpo"
+    ],
+    [
+     5.37,
+@@ -171,7 +191,7 @@
+     "signature"
+    ]
+   ],
+-  "_why": "2.4 pull back across the block (1.5 -> 0.75); a vertical whip up to the city from above, a slow push; a whip right to the shelter and a push in on the notice"
++  "_why": "2.4 pull back across the block (1.5 -> 0.75); a vertical whip up to the city from above, cut on the blur (gate 4bi), a slow push; a whip right to the shelter and a push in on the notice"
+  },
+  "audio": [
+   {
+@@ -2942,7 +2962,7 @@
+       "d": 1
+      },
+      "time": [
+-      0,
++      2.561,
+       9.46
+      ],
+      "edgeFade": {

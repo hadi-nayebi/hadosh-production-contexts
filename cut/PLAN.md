@@ -248,10 +248,12 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 **2.4 L11 "Millions of hours of speech become text.", 60.42–62.48**
 - **C:** pull back; zoom 1 → 0.55 across the block.
 - **M:** in hundreds of windows, small speech waves turn into lines of text (secondary).
+  - **Gate 4bh (proposal `r4-4bh-window-words`):** the change starts in the window at the frame's centre while the camera is still close (zoom 1.5) and spreads outward to the frame's corners as it pulls back (`content.from`, `reach` 760 u), so the first ones are seen large and the rest multiply them. Each window has its own wave (2–4.5 cycles, its own height) and settles into 2 or 3 ragged lines broken into words, not three bars. Marks are 3.6 u wide in the world (L2 5.4 u at the start, L3 2.7 u at the widest zoom 0.75) on a dark under-stroke (contrast on lamp-lit rooms). The flat navy sky above the roofs is the `U2-sky-night` plate's upper band under d 6 haze; it is answered with 4p (the skyline plate's redo), not by moving the plate (tried: no texture comes into frame).
 
 **2.5 L12 "Billions of searches are answered in written words.", 63.02–65.41**
 - **C:** continue up to roof level.
 - **M:** windows across the whole skyline flicker with cyan answer-light.
+- **Gate 4bi (proposal `r4-4bi-whip-cut`):** the whip up is a cut on the blur: the camera tilts up past the roofs into the sky (accelerating, the roofs still in the frame's lower part), cuts between two output frames at 62.75 s, and lands inside the map already moving at about the same screen speed, settling by 62.95 s. The map isn't drawn before the cut, so it never slides over the skyline as a curtain.
 
 **2.6 L13 "Words written in one language are read in another.", 66.21–68.90**
 - **A:** U2-window-shelter (a shelter entrance with a notice board).
