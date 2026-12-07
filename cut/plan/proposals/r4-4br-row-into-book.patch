@@ -1,0 +1,1940 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index d6e1f99..d9f9605 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -505,7 +505,33 @@ for n in nodes:
+ # exit), on a fast-start curve ('enter': a fade must lose most of its opacity before the room desk is visible under it;
+ # an ease-in held the tiles at 30% over the chair at film 126.4 s). The desk plate and lamp cone carry the matched dissolve.
+ PROP_OUT = (R3(t23 + 0.1), R3(t23 + 0.4))   # with the pull start (gate 4b): out before the room dissolves in
++# Gate 4br (Gate run 9): with every prop out by PROP_OUT[1] the desk was empty until the room dissolved in, and the room's
++# own open book then appeared from nothing on the bare close-up (a double exposure). The sentence row now leaves WITH the
++# pull: the words fade as before (PROP_OUT, 'enter', so no T1 word is drawn shrunk), and the wooden tiles ride the pull and
++# settle into the line where the room plate's open book lies (its pages measured on U3-reading-room: x 644-800, y 290-324,
++# centre (722, 307) room units), closing up to 0.7 so the row fits the spread (I3: centres and widths scale together, so no
++# tile overlaps another). The book then dissolves in where the row lies: a match on position (skill §5 shared element),
++# with the lamp lead as before. The paper and the rest still leave in PROP_OUT.
++ROW_TILES = [f't{i}' for i in range(len(SENT))] + ['t-blank']
++BOOK_PAGES = (722, 307)
++def desk_of_room(q): return (DESK_CAM0[0] + (q[0] - CAM_END[0]) * CAM_END[2] / DESK_CAM0[2], DESK_CAM0[1] + (q[1] - CAM_END[1]) * CAM_END[2] / DESK_CAM0[2])
++BOOK_DESK = desk_of_room(BOOK_PAGES)
++ROW_K = 0.7
++row_land = lambda cx: (R3(BOOK_DESK[0] + (cx - 500) * ROW_K - cx), R3(BOOK_DESK[1] - ROW_Y))
+ for n in nodes:
++    if n['id'] not in ROW_TILES: continue
++    cx = n['origin'][0]; dx, dy = row_land(cx); tr = n['tracks']
++    assert tr['opacity'][-1][0] <= PROP_OUT[0] and n['time'][1] == COVERED, n['id']
++    tr['x'] = [[PROP_OUT[0], 0], [XF1, dx, 'signature']]
++    tr['y'] = tr['y'] + [[PROP_OUT[0], tr['y'][-1][1]], [XF1, dy, 'signature']]
++    tr['scale'] = [[PROP_OUT[0], 1], [XF1, ROW_K, 'signature']]
++    for c in n['children']:
++        if c['type'] == 'text': c['tracks'] = {'opacity': [[PROP_OUT[0], 1], [PROP_OUT[1], 0, 'enter']]}; c['time'] = [c['time'][0], PROP_OUT[1]] if 'time' in c else [n['time'][0], PROP_OUT[1]]
++    n['_why4br'] = 'gate 4br: the row rides the pull into the room book\'s line (the book dissolves in where it lies)'
++_lands = sorted((R3(n['origin'][0] + row_land(n['origin'][0])[0]), R3(ws[i] * ROW_K)) for i, n in enumerate(x for x in nodes if x['id'] in ROW_TILES))
++assert all(a[0] + a[1] / 2 <= b[0] - b[1] / 2 + 0.01 for a, b in zip(_lands, _lands[1:])), ('landed tiles overlap (I3)', _lands)
++for n in nodes:
++    if n['id'] in ROW_TILES: continue
+     if n['id'] in ('desk', 'lamp-cone') or n.get('space') == 'frame' or not (n['time'][0] < PROP_OUT[0] < n['time'][1]): continue
+     op = n.setdefault('tracks', {}).setdefault('opacity', [[n['time'][0], 1]])
+     if op[-1][1] == 0 and op[-1][0] <= PROP_OUT[1]: continue   # already gone by the end of the prop exit (the attention threads)
+@@ -567,10 +593,20 @@ H_ROOM = (CAM_END[0] + (desk_screen(H_DESK, (0, 0))[0][0] - 500) / CAM_END[2], C
+ BOOK, WINDOW = (722, 300), (905, 120)                                           # the lit open book and the arched window, room plate units
+ t_dim = R3(END - 1.35); t_rise = R3(t23e - 0.2)
+ t_arr = R3(END - 0.4)   # r4 #76 (s-codex-051): the rise eases into the window and the round core settles 0.4 s before the board handoff (Unit 4's hero enters at its 12.24 s, so no velocity carries across the cut)
++# gate 4br: the blank tile slides into the book's line (PROP_OUT[0] -> XF1), so the hero rides its top edge until it lands,
++# then glides from there to the book over the pull's second half
++_bdx, _bdy = row_land(BX)
++def _hero_room(tt):
++    e = SIG(min(1, max(0, (tt - PROP_OUT[0]) / (XF1 - PROP_OUT[0])))); sc = 1 + (ROW_K - 1) * e
++    p = (BX + _bdx * e, ROW_Y + _bdy * e + (H_DESK[1] - ROW_Y) * sc)
++    return (CAM_END[0] + (p[0] - DESK_CAM0[0]) * DESK_CAM0[2] / CAM_END[2], CAM_END[1] + (p[1] - DESK_CAM0[1]) * DESK_CAM0[2] / CAM_END[2])
++assert abs(_hero_room(_tp0)[0] - H_ROOM[0]) < 0.01 and abs(_hero_room(_tp0)[1] - H_ROOM[1]) < 0.01
++H_LAND = _hero_room(XF1)
+ _hk = []
+-for tt in PULL_KEYS:             # rides the pull at H_ROOM, gliding to the book over the pull's second half
++for tt in PULL_KEYS:             # rides the blank tile, then glides to the book over the pull's second half
+     f = SIG(min(1, max(0, (tt - (_tp0 + _tp1) / 2) / ((_tp1 - _tp0) / 2))))
+-    _hk.append((tt, room_screen((H_ROOM[0] + (BOOK[0] - H_ROOM[0]) * f, H_ROOM[1] + (BOOK[1] - H_ROOM[1]) * f), tt)))
++    h0 = _hero_room(tt)
++    _hk.append((tt, room_screen((h0[0] + (BOOK[0] - h0[0]) * f, h0[1] + (BOOK[1] - h0[1]) * f), tt)))
+ hero_back = {'id': 'hero-back', 'type': 'shape', 'shape': 'dot', 'space': 'frame', 'time': [_tp0, END], 'z': 47, 'at': [0, 0], **hero_dot(),
+              'streak': {'factor': 0.05, 'max': 3},   # r4 #76: a 26 u streak on the fast rise read as a yellow pill; at 8 u it was still a capsule (r4-verify #76: aspect 1.6-2.1 at 128.4-129.3 s; 1.1-1.2 with no streak, so the streak, not the shutter, made it). 3 u keeps a hint of travel (aspect <= 1.43 mid-rise)
+              'heroMoment': 'the last light rises to the window and grows 4x into the dawn (PLAN 3.6)',
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index 7c0419a..bda661a 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -1796,7 +1796,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -1813,6 +1813,15 @@
+         12.39,
+         0,
+         "enter"
++       ],
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -1842,15 +1851,28 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "x": [
++       [
++        26.2,
++        0
+        ],
++       [
++        26.917,
++        173.366,
++        "signature"
++       ]
++      ],
++      "scale": [
+        [
+         26.2,
+         1
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        0.7,
++        "signature"
+        ]
+       ]
+      },
+@@ -1880,9 +1902,27 @@
+        "at": [
+         114.223,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t1",
+@@ -1890,7 +1930,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -1916,6 +1956,15 @@
+         22.44,
+         -8,
+         "signature"
++       ],
++       [
++        26.2,
++        -8
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -1945,25 +1994,38 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "brightness": [
++       [
++        22.04,
++        1
+        ],
++       [
++        22.44,
++        1.18,
++        "signature"
++       ]
++      ],
++      "x": [
+        [
+         26.2,
+-        1
++        0
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        138.861,
++        "signature"
+        ]
+       ],
+-      "brightness": [
++      "scale": [
+        [
+-        22.04,
++        26.2,
+         1
+        ],
+        [
+-        22.44,
+-        1.18,
++        26.917,
++        0.7,
+         "signature"
+        ]
+       ]
+@@ -1994,9 +2056,27 @@
+        "at": [
+         229.239,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t2",
+@@ -2004,7 +2084,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -2021,6 +2101,15 @@
+         12.53,
+         0,
+         "enter"
++       ],
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -2050,15 +2139,28 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "x": [
++       [
++        26.2,
++        0
+        ],
++       [
++        26.917,
++        105.836,
++        "signature"
++       ]
++      ],
++      "scale": [
+        [
+         26.2,
+         1
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        0.7,
++        "signature"
+        ]
+       ]
+      },
+@@ -2088,9 +2190,27 @@
+        "at": [
+         339.323,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t3",
+@@ -2098,7 +2218,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -2124,6 +2244,15 @@
+         22.44,
+         -8,
+         "signature"
++       ],
++       [
++        26.2,
++        -8
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -2153,25 +2282,38 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "brightness": [
++       [
++        22.04,
++        1
+        ],
++       [
++        22.44,
++        1.18,
++        "signature"
++       ]
++      ],
++      "x": [
+        [
+         26.2,
+-        1
++        0
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        69.925,
++        "signature"
+        ]
+       ],
+-      "brightness": [
++      "scale": [
+        [
+-        22.04,
++        26.2,
+         1
+        ],
+        [
+-        22.44,
+-        1.18,
++        26.917,
++        0.7,
+         "signature"
+        ]
+       ]
+@@ -2202,9 +2344,27 @@
+        "at": [
+         459.026,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t4",
+@@ -2212,7 +2372,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -2229,6 +2389,15 @@
+         12.67,
+         0,
+         "enter"
++       ],
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -2258,15 +2427,28 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "x": [
++       [
++        26.2,
++        0
+        ],
++       [
++        26.917,
++        33.929,
++        "signature"
++       ]
++      ],
++      "scale": [
+        [
+         26.2,
+         1
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        0.7,
++        "signature"
+        ]
+       ]
+      },
+@@ -2296,9 +2478,27 @@
+        "at": [
+         579.011,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t5",
+@@ -2306,7 +2506,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -2323,6 +2523,15 @@
+         12.74,
+         0,
+         "enter"
++       ],
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -2352,15 +2561,28 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "x": [
++       [
++        26.2,
++        0
+        ],
++       [
++        26.917,
++        6.632,
++        "signature"
++       ]
++      ],
++      "scale": [
+        [
+         26.2,
+         1
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        0.7,
++        "signature"
+        ]
+       ]
+      },
+@@ -2390,9 +2612,27 @@
+        "at": [
+         670.001,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t6",
+@@ -2400,7 +2640,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -2417,6 +2657,15 @@
+         12.81,
+         0,
+         "enter"
++       ],
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -2446,15 +2695,28 @@
+         21.58,
+         1,
+         "enter"
++       ]
++      ],
++      "x": [
++       [
++        26.2,
++        0
+        ],
++       [
++        26.917,
++        -20.58,
++        "signature"
++       ]
++      ],
++      "scale": [
+        [
+         26.2,
+         1
+        ],
+        [
+-        26.5,
+-        0,
+-        "enter"
++        26.917,
++        0.7,
++        "signature"
+        ]
+       ]
+      },
+@@ -2484,9 +2746,27 @@
+        "at": [
+         760.708,
+         450
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       },
++       "time": [
++        11.79,
++        26.5
+        ]
+       }
+-     ]
++     ],
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "t-blank",
+@@ -2494,7 +2774,7 @@
+      "space": "world",
+      "time": [
+       11.79,
+-      26.5
++      26.917
+      ],
+      "z": 12,
+      "origin": [
+@@ -2511,6 +2791,15 @@
+         12.88,
+         0,
+         "enter"
++       ],
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        44.398,
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -2540,15 +2829,6 @@
+         21.58,
+         1,
+         "enter"
+-       ],
+-       [
+-        26.2,
+-        1
+-       ],
+-       [
+-        26.5,
+-        0,
+-        "enter"
+        ]
+       ],
+       "scaleX": [
+@@ -2566,6 +2846,28 @@
+         1,
+         "enter"
+        ]
++      ],
++      "x": [
++       [
++        26.2,
++        0
++       ],
++       [
++        26.917,
++        -55.105,
++        "signature"
++       ]
++      ],
++      "scale": [
++       [
++        26.2,
++        1
++       ],
++       [
++        26.917,
++        0.7,
++        "signature"
++       ]
+       ]
+      },
+      "children": [
+@@ -2598,10 +2900,24 @@
+        "time": [
+         24.93,
+         26.5
+-       ]
++       ],
++       "tracks": {
++        "opacity": [
++         [
++          26.2,
++          1
++         ],
++         [
++          26.5,
++          0,
++          "enter"
++         ]
++        ]
++       }
+       }
+      ],
+-     "_why": "the glowing blank waits for the next word; at \"next\" in L22 it flips to \"oven\" (3.5)"
++     "_why": "the glowing blank waits for the next word; at \"next\" in L22 it flips to \"oven\" (3.5)",
++     "_why4br": "gate 4br: the row rides the pull into the room book's line (the book dissolves in where it lies)"
+     },
+     {
+      "id": "c-oven",
+@@ -8473,477 +8789,477 @@
+        ],
+        [
+         26.233,
+-        875.67,
++        875.403,
+         "linear"
+        ],
+        [
+         26.267,
+-        875.277,
++        874.054,
+         "linear"
+        ],
+        [
+         26.3,
+-        874.621,
++        871.572,
+         "linear"
+        ],
+        [
+         26.333,
+-        873.677,
++        867.603,
+         "linear"
+        ],
+        [
+         26.367,
+-        872.386,
++        861.599,
+         "linear"
+        ],
+        [
+         26.4,
+-        870.806,
++        853.938,
+         "linear"
+        ],
+        [
+         26.433,
+-        868.884,
++        845.35,
+         "linear"
+        ],
+        [
+         26.467,
+-        866.527,
++        836.765,
+         "linear"
+        ],
+        [
+         26.5,
+-        863.853,
++        829.199,
+         "linear"
+        ],
+        [
+         26.533,
+-        860.778,
++        822.336,
+         "linear"
+        ],
+        [
+         26.567,
+-        857.169,
++        815.789,
+         "linear"
+        ],
+        [
+         26.6,
+-        853.219,
++        809.744,
+         "linear"
+        ],
+        [
+         26.633,
+-        848.808,
++        803.849,
+         "linear"
+        ],
+        [
+         26.667,
+-        843.763,
++        797.806,
+         "linear"
+        ],
+        [
+         26.7,
+-        838.366,
++        791.877,
+         "linear"
+        ],
+        [
+         26.733,
+-        832.462,
++        785.813,
+         "linear"
+        ],
+        [
+         26.767,
+-        825.842,
++        779.367,
+         "linear"
+        ],
+        [
+         26.8,
+-        818.895,
++        772.877,
+         "linear"
+        ],
+        [
+         26.833,
+-        811.443,
++        766.133,
+         "linear"
+        ],
+        [
+         26.867,
+-        803.609,
++        759.26,
+         "linear"
+        ],
+        [
+         26.9,
+-        797.392,
++        754.169,
+         "linear"
+        ],
+        [
+         26.933,
+-        792.856,
++        750.913,
+         "linear"
+        ],
+        [
+         26.967,
+-        790.025,
++        749.466,
+         "linear"
+        ],
+        [
+         27.0,
+-        789.048,
++        749.869,
+         "linear"
+        ],
+        [
+         27.033,
+-        789.695,
++        751.92,
+         "linear"
+        ],
+        [
+         27.067,
+-        791.837,
++        755.516,
+         "linear"
+        ],
+        [
+         27.1,
+-        795.054,
++        760.134,
+         "linear"
+        ],
+        [
+         27.133,
+-        799.063,
++        765.518,
+         "linear"
+        ],
+        [
+         27.167,
+-        803.667,
++        771.496,
+         "linear"
+        ],
+        [
+         27.2,
+-        808.283,
++        777.392,
+         "linear"
+        ],
+        [
+         27.233,
+-        812.786,
++        783.112,
+         "linear"
+        ],
+        [
+         27.267,
+-        817.103,
++        788.611,
+         "linear"
+        ],
+        [
+         27.3,
+-        820.849,
++        793.433,
+         "linear"
+        ],
+        [
+         27.333,
+-        824.084,
++        797.672,
+         "linear"
+        ],
+        [
+         27.367,
+-        826.857,
++        801.406,
+         "linear"
+        ],
+        [
+         27.4,
+-        829.011,
++        804.424,
+         "linear"
+        ],
+        [
+         27.433,
+-        830.666,
++        806.878,
+         "linear"
+        ],
+        [
+         27.467,
+-        831.893,
++        808.866,
+         "linear"
+        ],
+        [
+         27.5,
+-        832.669,
++        810.326,
+         "linear"
+        ],
+        [
+         27.533,
+-        833.088,
++        811.377,
+         "linear"
+        ],
+        [
+         27.567,
+-        833.196,
++        812.088,
+         "linear"
+        ],
+        [
+         27.6,
+-        833.036,
++        812.469,
+         "linear"
+        ],
+        [
+         27.633,
+-        832.655,
++        812.59,
+         "linear"
+        ],
+        [
+         27.667,
+-        832.071,
++        812.486,
+         "linear"
+        ],
+        [
+         27.7,
+-        831.351,
++        812.2,
+         "linear"
+        ],
+        [
+         27.733,
+-        830.51,
++        811.762,
+         "linear"
+        ],
+        [
+         27.767,
+-        829.543,
++        811.18,
+         "linear"
+        ],
+        [
+         27.8,
+-        828.527,
++        810.514,
+         "linear"
+        ],
+        [
+         27.833,
+-        827.36,
++        809.69,
+         "linear"
+        ],
+        [
+         27.867,
+-        825.906,
++        808.604,
+         "linear"
+        ],
+        [
+         27.9,
+-        824.247,
++        807.319,
+         "linear"
+        ],
+        [
+         27.933,
+-        822.333,
++        805.802,
+         "linear"
+        ],
+        [
+         27.967,
+-        820.073,
++        803.984,
+         "linear"
+        ],
+        [
+         28.0,
+-        817.576,
++        801.952,
+         "linear"
+        ],
+        [
+         28.033,
+-        814.748,
++        799.632,
+         "linear"
+        ],
+        [
+         28.067,
+-        811.447,
++        796.911,
+         "linear"
+        ],
+        [
+         28.1,
+-        807.826,
++        793.916,
+         "linear"
+        ],
+        [
+         28.133,
+-        803.761,
++        790.545,
+         "linear"
+        ],
+        [
+         28.167,
+-        799.092,
++        786.669,
+         "linear"
+        ],
+        [
+         28.2,
+-        794.123,
++        782.538,
+         "linear"
+        ],
+        [
+         28.233,
+-        788.813,
++        778.122,
+         "linear"
+        ],
+        [
+         28.267,
+-        783.147,
++        773.406,
+         "linear"
+        ],
+        [
+         28.3,
+-        777.653,
++        768.831,
+         "linear"
+        ],
+        [
+         28.333,
+-        772.346,
++        764.408,
+         "linear"
+        ],
+        [
+         28.367,
+-        767.21,
++        760.123,
+         "linear"
+        ],
+        [
+         28.4,
+-        762.615,
++        756.286,
+         "linear"
+        ],
+        [
+         28.433,
+-        758.424,
++        752.782,
+         "linear"
+        ],
+        [
+         28.467,
+-        754.517,
++        749.512,
+         "linear"
+        ],
+        [
+         28.5,
+-        751.097,
++        746.645,
+         "linear"
+        ],
+        [
+         28.533,
+-        748.009,
++        744.052,
+         "linear"
+        ],
+        [
+         28.567,
+-        745.14,
++        741.641,
+         "linear"
+        ],
+        [
+         28.6,
+-        742.627,
++        739.526,
+         "linear"
+        ],
+        [
+         28.633,
+-        740.354,
++        737.609,
+         "linear"
+        ],
+        [
+         28.667,
+-        738.235,
++        735.821,
+         "linear"
+        ],
+        [
+         28.7,
+-        736.374,
++        734.247,
+         "linear"
+        ],
+        [
+         28.733,
+-        734.687,
++        732.819,
+         "linear"
+        ],
+        [
+         28.767,
+-        733.112,
++        731.484,
+         "linear"
+        ],
+        [
+         28.8,
+-        731.728,
++        730.309,
+         "linear"
+        ],
+        [
+         28.833,
+-        730.473,
++        729.243,
+         "linear"
+        ],
+        [
+         28.867,
+-        729.305,
++        728.249,
+         "linear"
+        ],
+        [
+         28.9,
+-        728.283,
++        727.378,
+         "linear"
+        ],
+        [
+         28.933,
+-        727.361,
++        726.592,
+         "linear"
+        ],
+        [
+         28.967,
+-        726.508,
++        725.864,
+         "linear"
+        ],
+        [
+         29.0,
+-        725.769,
++        725.232,
+         "linear"
+        ],
+        [
+         29.033,
+-        725.11,
++        724.669,
+         "linear"
+        ],
+        [
+         29.067,
+-        724.51,
++        724.155,
+         "linear"
+        ],
+        [
+         29.1,
+-        724.0,
++        723.718,
+         "linear"
+        ],
+        [
+         29.133,
+-        723.556,
++        723.337,
+         "linear"
+        ],
+        [
+         29.167,
+-        723.164,
++        723.001,
+         "linear"
+        ],
+        [
+         29.2,
+-        722.843,
++        722.725,
+         "linear"
+        ],
+        [
+         29.233,
+-        722.578,
++        722.498,
+         "linear"
+        ],
+        [
+         29.267,
+-        722.361,
++        722.311,
+         "linear"
+        ],
+        [
+         29.3,
+-        722.201,
++        722.173,
+         "linear"
+        ],
+        [
+         29.333,
+-        722.089,
++        722.076,
+         "linear"
+        ],
+        [
+         29.367,
+-        722.021,
++        722.018,
+         "linear"
+        ],
+        [
+@@ -8968,477 +9284,477 @@
+        ],
+        [
+         26.233,
+-        327.378,
++        327.66,
+         "linear"
+        ],
+        [
+         26.267,
+-        327.786,
++        329.078,
+         "linear"
+        ],
+        [
+         26.3,
+-        328.467,
++        331.686,
+         "linear"
+        ],
+        [
+         26.333,
+-        329.44,
++        335.855,
+         "linear"
+        ],
+        [
+         26.367,
+-        330.763,
++        342.156,
+         "linear"
+        ],
+        [
+         26.4,
+-        332.368,
++        350.184,
+         "linear"
+        ],
+        [
+         26.433,
+-        334.299,
++        359.155,
+         "linear"
+        ],
+        [
+         26.467,
+-        336.637,
++        368.07,
+         "linear"
+        ],
+        [
+         26.5,
+-        339.247,
++        375.847,
+         "linear"
+        ],
+        [
+         26.533,
+-        342.194,
++        382.794,
+         "linear"
+        ],
+        [
+         26.567,
+-        345.577,
++        389.281,
+         "linear"
+        ],
+        [
+         26.6,
+-        349.189,
++        395.104,
+         "linear"
+        ],
+        [
+         26.633,
+-        353.107,
++        400.59,
+         "linear"
+        ],
+        [
+         26.667,
+-        357.44,
++        405.977,
+         "linear"
+        ],
+        [
+         26.7,
+-        361.902,
++        411.0,
+         "linear"
+        ],
+        [
+         26.733,
+-        366.575,
++        415.843,
+         "linear"
+        ],
+        [
+         26.767,
+-        371.559,
++        420.643,
+         "linear"
+        ],
+        [
+         26.8,
+-        376.496,
++        425.098,
+         "linear"
+        ],
+        [
+         26.833,
+-        381.461,
++        429.314,
+         "linear"
+        ],
+        [
+         26.867,
+-        381.877,
++        428.716,
+         "linear"
+        ],
+        [
+         26.9,
+-        378.822,
++        424.471,
+         "linear"
+        ],
+        [
+         26.933,
+-        375.381,
++        419.678,
+         "linear"
+        ],
+        [
+         26.967,
+-        371.453,
++        414.289,
+         "linear"
+        ],
+        [
+         27.0,
+-        367.309,
++        408.687,
+         "linear"
+        ],
+        [
+         27.033,
+-        362.897,
++        402.793,
+         "linear"
+        ],
+        [
+         27.067,
+-        358.152,
++        396.512,
+         "linear"
+        ],
+        [
+         27.1,
+-        353.439,
++        390.319,
+         "linear"
+        ],
+        [
+         27.133,
+-        348.711,
++        384.139,
+         "linear"
+        ],
+        [
+         27.167,
+-        343.915,
++        377.892,
+         "linear"
+        ],
+        [
+         27.2,
+-        339.409,
++        372.034,
+         "linear"
+        ],
+        [
+         27.233,
+-        335.108,
++        366.448,
+         "linear"
+        ],
+        [
+         27.267,
+-        330.937,
++        361.028,
+         "linear"
+        ],
+        [
+         27.3,
+-        327.165,
++        356.12,
+         "linear"
+        ],
+        [
+         27.333,
+-        323.677,
++        351.572,
+         "linear"
+        ],
+        [
+         27.367,
+-        320.378,
++        347.258,
+         "linear"
+        ],
+        [
+         27.4,
+-        317.452,
++        343.42,
+         "linear"
+        ],
+        [
+         27.433,
+-        314.783,
++        339.906,
+         "linear"
+        ],
+        [
+         27.467,
+-        312.284,
++        336.603,
+         "linear"
+        ],
+        [
+         27.5,
+-        310.081,
++        333.679,
+         "linear"
+        ],
+        [
+         27.533,
+-        308.079,
++        331.009,
+         "linear"
+        ],
+        [
+         27.567,
+-        306.206,
++        328.499,
+         "linear"
+        ],
+        [
+         27.6,
+-        304.555,
++        326.276,
+         "linear"
+        ],
+        [
+         27.633,
+-        303.051,
++        324.241,
+         "linear"
+        ],
+        [
+         27.667,
+-        301.639,
++        322.323,
+         "linear"
+        ],
+        [
+         27.7,
+-        300.391,
++        320.617,
+         "linear"
+        ],
+        [
+         27.733,
+-        299.249,
++        319.05,
+         "linear"
+        ],
+        [
+         27.767,
+-        298.173,
++        317.566,
+         "linear"
+        ],
+        [
+         27.8,
+-        297.216,
++        316.24,
+         "linear"
+        ],
+        [
+         27.833,
+-        296.355,
++        315.017,
+         "linear"
+        ],
+        [
+         27.867,
+-        295.582,
++        313.856,
+         "linear"
+        ],
+        [
+         27.9,
+-        294.938,
++        312.816,
+         "linear"
+        ],
+        [
+         27.933,
+-        294.397,
++        311.855,
+         "linear"
+        ],
+        [
+         27.967,
+-        293.947,
++        310.939,
+         "linear"
+        ],
+        [
+         28.0,
+-        293.617,
++        310.118,
+         "linear"
+        ],
+        [
+         28.033,
+-        293.394,
++        309.358,
+         "linear"
+        ],
+        [
+         28.067,
+-        293.283,
++        308.634,
+         "linear"
+        ],
+        [
+         28.1,
+-        293.294,
++        307.985,
+         "linear"
+        ],
+        [
+         28.133,
+-        293.428,
++        307.385,
+         "linear"
+        ],
+        [
+         28.167,
+-        293.693,
++        306.814,
+         "linear"
+        ],
+        [
+         28.2,
+-        294.068,
++        306.303,
+         "linear"
+        ],
+        [
+         28.233,
+-        294.538,
++        305.83,
+         "linear"
+        ],
+        [
+         28.267,
+-        295.092,
++        305.379,
+         "linear"
+        ],
+        [
+         28.3,
+-        295.655,
++        304.973,
+         "linear"
+        ],
+        [
+         28.333,
+-        296.21,
++        304.594,
+         "linear"
+        ],
+        [
+         28.367,
+-        296.744,
++        304.229,
+         "linear"
+        ],
+        [
+         28.4,
+-        297.213,
++        303.897,
+         "linear"
+        ],
+        [
+         28.433,
+-        297.626,
++        303.585,
+         "linear"
+        ],
+        [
+         28.467,
+-        297.996,
++        303.283,
+         "linear"
+        ],
+        [
+         28.5,
+-        298.305,
++        303.008,
+         "linear"
+        ],
+        [
+         28.533,
+-        298.571,
++        302.749,
+         "linear"
+        ],
+        [
+         28.567,
+-        298.804,
++        302.499,
+         "linear"
+        ],
+        [
+         28.6,
+-        298.997,
++        302.272,
+         "linear"
+        ],
+        [
+         28.633,
+-        299.161,
++        302.059,
+         "linear"
+        ],
+        [
+         28.667,
+-        299.304,
++        301.854,
+         "linear"
+        ],
+        [
+         28.7,
+-        299.422,
++        301.669,
+         "linear"
+        ],
+        [
+         28.733,
+-        299.523,
++        301.495,
+         "linear"
+        ],
+        [
+         28.767,
+-        299.61,
++        301.329,
+         "linear"
+        ],
+        [
+         28.8,
+-        299.681,
++        301.179,
+         "linear"
+        ],
+        [
+         28.833,
+-        299.741,
++        301.041,
+         "linear"
+        ],
+        [
+         28.867,
+-        299.793,
++        300.908,
+         "linear"
+        ],
+        [
+         28.9,
+-        299.835,
++        300.79,
+         "linear"
+        ],
+        [
+         28.933,
+-        299.87,
++        300.682,
+         "linear"
+        ],
+        [
+         28.967,
+-        299.899,
++        300.579,
+         "linear"
+        ],
+        [
+         29.0,
+-        299.923,
++        300.489,
+         "linear"
+        ],
+        [
+         29.033,
+-        299.942,
++        300.408,
+         "linear"
+        ],
+        [
+         29.067,
+-        299.957,
++        300.332,
+         "linear"
+        ],
+        [
+         29.1,
+-        299.969,
++        300.267,
+         "linear"
+        ],
+        [
+         29.133,
+-        299.978,
++        300.209,
+         "linear"
+        ],
+        [
+         29.167,
+-        299.986,
++        300.158,
+         "linear"
+        ],
+        [
+         29.2,
+-        299.991,
++        300.115,
+         "linear"
+        ],
+        [
+         29.233,
+-        299.995,
++        300.08,
+         "linear"
+        ],
+        [
+         29.267,
+-        299.997,
++        300.05,
+         "linear"
+        ],
+        [
+         29.3,
+-        299.999,
++        300.028,
+         "linear"
+        ],
+        [
+         29.333,
+-        300.0,
++        300.013,
+         "linear"
+        ],
+        [
+         29.367,
+-        300.0,
++        300.003,
+         "linear"
+        ],
+        [

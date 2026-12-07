@@ -830,3 +830,17 @@ Gate row 4bj (Gate run 9, fresh agent): the dive's grade went dusk → night in 
 | `NIGHT_UP` easing `linear` (was `in`, never applied): a grade crossfade is not spatial motion; the fall spreads evenly over its 1.35 s (unit 33.35–34.70, film 45.50–46.85 s) and reaches the same value at the cut, so the I14 match across 46.85 s (r4-4q) is unchanged | skill §4 (linear for constant, non-spatial change); I14 |
 
 **Verified** on the 66-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 44.5–47.2 s every 0.1 s PASS (the ×10 label included); `cover.mjs` PASS; frame means before/after at 45.50, 45.93, 46.20, 46.47, 46.80, 46.90 s: 112.1/111.2, 95.4/84.5, 68.4/70.0, 43.6/54.6, 34.0/36.1, 35.8/35.8 (`reviews/r3-gate-evidence/45-4bj_before-top_after-bottom.jpg`). Not re-measured: I12 (flock against the falling sky; no checker in `tools/`), for the fresh-agent read with Codex's ×10 timing (s-codex-058/059).
+
+## r4-4br-row-into-book.patch (hourly run, 2026-12-07 09:32Z; after r4-4bj-even-dusk-fall, step 68)
+
+Gate row 4br (Gate run 9, fresh agent): every desk prop left in PROP_OUT (L23 + 0.1 → + 0.4), so the close-up was empty desk until the reading room dissolved in, and the room's own open book then appeared from nothing on the bare desk: a double exposure (film 123.5–123.97 s). Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`.
+
+| Change | Rule |
+|---|---|
+| The sentence row leaves with the pull, not before it: the eight wooden tiles ride the pull and settle (signature ease, PROP_OUT[0] → XF1, 0.72 s) into the line where the room plate's open book lies (its pages measured on U3-reading-room: x 644–800, y 290–324 room units, centre (722, 307) → desk world (558, 496)); the reading room's book then dissolves in where the row lies | skill §5 (transitions through a shared element: a match on position); skill §0 (no empty frame) |
+| The row closes up to 0.7 about the book's centre, centres and widths together, so the landed row (x 246–871) sits inside the spread (230–885) and no tile overlaps another (asserted at build time) | I3 |
+| The words still fade in PROP_OUT on the fast-start curve, so no word is drawn shrunk while readable (opacity ≥ 0.5 only while the pull's zoom is ≥ 0.99: 33.6 u ≥ 33) | T1 |
+| The hero rides the blank tile's top edge through the slide, then glides to the book over the pull's second half as before (no jump at the pull start, asserted) | skill §1.5 (the character tracked across the boundary) |
+| The paper, threads and the rest still leave in PROP_OUT | — |
+
+**Verified** on the 67-step chain plus this patch: candidate.sh 68 steps from a clean worktree, builders reproduce the JSON byte for byte, validate 0/0; `audit.mjs --contrast` 121.5–127.5 s every 0.033 s PASS (182 samples, I13 hero core 4.00–4.13 u); `cover.mjs` 121.5–127.5 s PASS (worst bare 0.000%); stills read: `reviews/r3-gate-evidence/46-4br_123.1-124.2.jpg` (every 0.1 s), `46-4br_123.70.jpg` (full size, mid-dissolve: the book's spread opens under the row), before: `46-4br_before_122.0-125.75.jpg`. Left for a later step: the stacked books and pen cup still ghost in during the 0.35 s plate dissolve (the two plates differ there); the lead's "dissolve only where the plates agree" is not done.
