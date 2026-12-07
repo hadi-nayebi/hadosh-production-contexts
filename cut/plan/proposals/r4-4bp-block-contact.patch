@@ -1,0 +1,248 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index d9f9605..88e2793 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -415,15 +415,28 @@ BLK = [('U3-block-3', 'attention', 120), ('U3-block-1', 'feed-forward', 120), ('
+ # never overlaps another element).
+ BLK_X, base_y = 410, 322
+ BLK_LX = 32
+-ys = []
+-for k, (a, lab, s) in enumerate(reversed(BLK)):   # build from the bottom up: each block visible ~61% of its box tall
+-    h = s * 0.5; ys.append(R3(base_y - h * (k + 0.5)))   # 0.5 of the box: each block sits on the one below (isometric top face hidden)
+-ys = list(reversed(ys))
++# Gate 4bp (Gate run 9, I6/I8): the stack spaced every block 0.5 of its box above the one below, but the photographs are seen
++# from high above (front edge about 0.22 of the box on the cubes), so the upper blocks hovered and leaned off their supports.
++# Each block now rests in true contact: its bottom-face centre (top-face centre + the vertical edge) sits on the top-face
++# centre of the block below. Faces measured from the PNGs (alpha > 200; the top face's four vertices, the front-top vertex
++# from the luminance step on the front edge; box fractions): top-face centre (x, y), vertical edge, front-face middle y.
++BLK_FACE = {'U3-block-1': (0.497, 0.401, 0.223, 0.692), 'U3-block-2': (0.501, 0.385, 0.244, 0.695), 'U3-block-3': (0.493, 0.337, 0.379, 0.624)}
++BLK_AT = [None] * len(BLK)
++BLK_AT[-1] = (R3(BLK_X - BLK[-1][2] / 2), R3(base_y - BLK[-1][2] * 0.25 - BLK[-1][2] / 2 - 4))   # the bottom block on the desk, where it stood
++for k in range(len(BLK) - 2, -1, -1):
++    a, _, s = BLK[k]; b, _, sb = BLK[k + 1]; fb, f = BLK_FACE[b], BLK_FACE[a]
++    sup = (BLK_AT[k + 1][0] + fb[0] * sb, BLK_AT[k + 1][1] + fb[1] * sb)        # the top-face centre of the block below
++    BLK_AT[k] = (R3(sup[0] - f[0] * s), R3(sup[1] - (f[1] + f[2]) * s))     # this block's bottom-face centre on it
++ys = [R3(BLK_AT[k][1] + BLK_FACE[a][3] * s) for k, (a, _, s) in enumerate(BLK)]   # labels at each block's front-face middle
++assert all(b - a >= 24 for a, b in zip(ys, ys[1:])), ('block labels closer than their T1 line pitch', ys)
+ for k, (a, lab, s) in enumerate(BLK):
+     t0 = R3(t_arch + 0.12 * (2 - k)); y = ys[k]
+-    tr = {'y': [[t0, -60], [R3(t0 + 0.45), 0, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.2), 1]]}
++    # gate 4bp: in true contact a block's front covers the support's top face, so it must be opaque before it reaches it: it is
++    # set down with the signature ease (still 53 u up when opaque at t0 + 0.1; was 'enter', which had it most of the way down
++    # while still half transparent, ghosting through the block below)
++    tr = {'y': [[t0, -60], [R3(t0 + 0.45), 0, 'signature']], 'opacity': [[t0, 0], [R3(t0 + 0.1), 1]]}
+     if lab == 'attention': tr['brightness'] = [[R3(t_attn21 - 0.1), 1], [R3(t_attn21 + 0.4), 1.35, 'signature']]
+-    nodes.append({'id': f'block-{k}', 'type': 'image', 'space': 'world', 'time': [t0, R3(t22 + 0.5)], 'asset': a, 'at': [R3(BLK_X - s / 2), R3(y - s / 2 - 4)], 'size': [s, s],
++    nodes.append({'id': f'block-{k}', 'type': 'image', 'space': 'world', 'time': [t0, R3(t22 + 0.5)], 'asset': a, 'at': list(BLK_AT[k]), 'size': [s, s],
+                   'z': 17 - k, 'depth': {'d': 1}, 'tracks': tr, 'symbol': {'during': [R3(t0 + 0.2), R3(t22 - 0.3)], '_rule': 'I9 while its label is on screen'}, '_why': 'the new architecture as stacked wooden blocks; ~73 u tall x zoom 1.7 = 124 u on screen (I9 >= 112)'})
+     # r4 gate run 2 (fresh-agent Step 2, 2026-12-06): "attention" is spoken while its label shows (L21+3.62), so it is a word
+     # the narration points at: T1, not T2. The other two labels are never spoken and stay T2 (>= 0.6 x the T1 beside them).
+@@ -440,17 +453,18 @@ for k, (a, lab, s) in enumerate(BLK):
+ # track), its shadow starts wide and faint and tightens and darkens as it lands (contact shadows sharpen with contact).
+ BLK_SHADOW = '#140A03'
+ for k, (a, lab, s) in enumerate(BLK):
+-    t0 = R3(t_arch + 0.12 * (2 - k)); y = ys[k]; top = y - s / 2 - 4
++    t0 = R3(t_arch + 0.12 * (2 - k)); y = ys[k]; top = BLK_AT[k][1]
+     on_desk = k == len(BLK) - 1
+-    cx, cy = R3(BLK_X - s * (0.05 if on_desk else 0.02)), R3(top + s * (0.69 if on_desk else 0.68))   # the cuboid's bottom vertex sits at 0.41-0.51 of its box
++    f = BLK_FACE[a]   # gate 4bp: a block's shadow on the one below is centred on its own bottom face (= the support's top-face centre)
++    cx, cy = (R3(BLK_X - s * 0.05), R3(top + s * 0.69)) if on_desk else (R3(BLK_AT[k][0] + f[0] * s - s * 0.02), R3(top + (f[1] + f[2]) * s))
+     rx, ry = R3(s * (0.34 if on_desk else 0.21)), R3(s * (0.12 if on_desk else 0.085))   # on a block: inside its top face (x 0.23-0.77 of the box)
+     nodes.append({'id': f'block-shadow-{k}', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [t0, R3(t22 + 0.5)],
+                   'z': R3(17 - k - 0.5), 'depth': {'d': 1}, 'center': [cx, cy], 'radius': [rx, ry],
+                   'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, BLK_SHADOW + ('C8' if on_desk else 'D8')], [0.55, BLK_SHADOW + ('70' if on_desk else '78')], [1, BLK_SHADOW + '00']]}},
+-                  'tracks': {'opacity': [[t0, 0], [R3(t0 + 0.45), 1, 'enter']], 'scale': [[t0, 1.35], [R3(t0 + 0.45), 1, 'enter']]},
++                  'tracks': {'opacity': [[t0, 0], [R3(t0 + 0.45), 1, 'enter']] if on_desk else [[R3(t0 + 0.25), 0], [R3(t0 + 0.45), 1, 'signature']], 'scale': [[t0, 1.35 if on_desk else 1.0], [R3(t0 + 0.45), 1, 'enter']]},   # gate 4bp: on a block the shadow stays inside the top face it falls on (a wide start spilled off it and hid 33% of the block, I9)
+                   '_why': ('contact shadow on the desk' if on_desk else 'contact shadow on the block below') + ' (I6, I8): lamp up-right, so it leans down-left; tightens as the block lands'})
+ nodes.append({'id': 'block-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [R3(t_attn21 - 0.1), R3(t22 + 0.5)], 'z': 18, 'depth': {'d': 1}, 'blend': 'add',
+-              'center': [BLK_X, ys[0]], 'radius': [70, 55], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},
++              'center': [R3(BLK_AT[0][0] + 0.5 * BLK[0][2]), ys[0]], 'radius': [70, 55], 'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#FFB54788'], [1, '#FFB54700']]}},
+               'tracks': {'opacity': [[R3(t_attn21 - 0.1), 0], [R3(t_attn21 + 0.4), 1, 'signature'], [R3(t22 + 0.2), 1], [R3(t22 + 0.5), 0]]}, '_why': 'the attention block glows (3.4)'})
+ 
+ # ---- attention threads from the blank to earlier words, arcing above the row (3.5, I3) ----
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index bda661a..ec7d541 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -3848,8 +3848,8 @@
+      ],
+      "asset": "U3-block-3",
+      "at": [
+-      350.0,
+-      108.0
++      350.96,
++      161.52
+      ],
+      "size": [
+       120,
+@@ -3868,7 +3868,7 @@
+        [
+         18.62,
+         0,
+-        "enter"
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -3877,7 +3877,7 @@
+         0
+        ],
+        [
+-        18.37,
++        18.27,
+         1
+        ]
+       ],
+@@ -3913,7 +3913,7 @@
+      "tier": "T1",
+      "at": [
+       442,
+-      172.0
++      236.4
+      ],
+      "time": [
+       18.37,
+@@ -3978,8 +3978,8 @@
+      ],
+      "asset": "U3-block-1",
+      "at": [
+-      350.0,
+-      168.0
++      350.48,
++      199.32
+      ],
+      "size": [
+       120,
+@@ -3998,7 +3998,7 @@
+        [
+         18.5,
+         0,
+-        "enter"
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -4007,7 +4007,7 @@
+         0
+        ],
+        [
+-        18.25,
++        18.15,
+         1
+        ]
+       ]
+@@ -4032,7 +4032,7 @@
+      "tier": "T1",
+      "at": [
+       442,
+-      232.0
++      282.36
+      ],
+      "time": [
+       18.25,
+@@ -4117,7 +4117,7 @@
+        [
+         18.38,
+         0,
+-        "enter"
++        "signature"
+        ]
+       ],
+       "opacity": [
+@@ -4126,7 +4126,7 @@
+         0
+        ],
+        [
+-        18.13,
++        18.03,
+         1
+        ]
+       ]
+@@ -4151,7 +4151,7 @@
+      "tier": "T1",
+      "at": [
+       448,
+-      292.0
++      311.4
+      ],
+      "time": [
+       18.13,
+@@ -4220,8 +4220,8 @@
+       "d": 1
+      },
+      "center": [
+-      407.6,
+-      189.6
++      407.72,
++      247.44
+      ],
+      "radius": [
+       25.2,
+@@ -4249,19 +4249,19 @@
+      "tracks": {
+       "opacity": [
+        [
+-        18.17,
++        18.42,
+         0
+        ],
+        [
+         18.62,
+         1,
+-        "enter"
++        "signature"
+        ]
+       ],
+       "scale": [
+        [
+         18.17,
+-        1.35
++        1.0
+        ],
+        [
+         18.62,
+@@ -4286,8 +4286,8 @@
+       "d": 1
+      },
+      "center": [
+-      407.6,
+-      249.6
++      407.72,
++      274.2
+      ],
+      "radius": [
+       25.2,
+@@ -4315,19 +4315,19 @@
+      "tracks": {
+       "opacity": [
+        [
+-        18.05,
++        18.3,
+         0
+        ],
+        [
+         18.5,
+         1,
+-        "enter"
++        "signature"
+        ]
+       ],
+       "scale": [
+        [
+         18.05,
+-        1.35
++        1.0
+        ],
+        [
+         18.5,
+@@ -4419,8 +4419,8 @@
+      },
+      "blend": "add",
+      "center": [
+-      410,
+-      172.0
++      410.96,
++      236.4
+      ],
+      "radius": [
+       70,

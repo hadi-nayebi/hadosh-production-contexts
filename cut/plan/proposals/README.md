@@ -844,3 +844,18 @@ Gate row 4br (Gate run 9, fresh agent): every desk prop left in PROP_OUT (L23 + 
 | The paper, threads and the rest still leave in PROP_OUT | — |
 
 **Verified** on the 67-step chain plus this patch: candidate.sh 68 steps from a clean worktree, builders reproduce the JSON byte for byte, validate 0/0; `audit.mjs --contrast` 121.5–127.5 s every 0.033 s PASS (182 samples, I13 hero core 4.00–4.13 u); `cover.mjs` 121.5–127.5 s PASS (worst bare 0.000%); stills read: `reviews/r3-gate-evidence/46-4br_123.1-124.2.jpg` (every 0.1 s), `46-4br_123.70.jpg` (full size, mid-dissolve: the book's spread opens under the row), before: `46-4br_before_122.0-125.75.jpg`. Left for a later step: the stacked books and pen cup still ghost in during the 0.35 s plate dissolve (the two plates differ there); the lead's "dissolve only where the plates agree" is not done.
+
+## r4-4bp-block-contact.patch (hourly run, 2026-12-07 09:32Z; after r4-4br-row-into-book, step 69)
+
+Gate row 4bp, the stack (Gate run 9, fresh agent): the attention / feed-forward / × N blocks hovered with gaps and leaned off one another. The builder spaced every block 0.5 of its 120 u box above the one below, but the photographs are seen from high above (the cubes' front edge is 0.22 of the box), so true contact is far closer. Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`.
+
+| Change | Rule |
+|---|---|
+| Faces measured from the PNGs (alpha > 200; the top face's four vertices; the front-top vertex from the luminance step on the front edge): top-face centre (0.497, 0.401) / (0.501, 0.385) / (0.493, 0.337), vertical edge 0.223 / 0.244 / 0.379 of the box for U3-block-1 / -2 / -3 | I6 (nothing floats), I8 (contact) |
+| Each block's bottom-face centre (top-face centre + edge) sits on the top-face centre of the block below; the bottom block stays where it stood. Box tops 161.5 / 199.3 / 228 u (were 108 / 168 / 228) | I6, I8 |
+| Labels at each block's front-face middle: y 236.4 / 282.4 / 311.4 u (pitch ≥ 24 u asserted; 29 u × 1.7 = 49 u on screen for 34 u text) | T1, I3 |
+| Contact shadows on a block centred on the upper block's bottom face; they stay inside the face (no 1.35× start) and darken only as the block arrives (t0 + 0.25 → + 0.45). The 1.35× start spilled off the face and hid 33% of the middle block (I9 fail at 115.3 s) | I8, I9 |
+| Each block is set down with the signature ease and is opaque by t0 + 0.1 (53 u up): with 'enter' it was most of the way down while half transparent and ghosted through the block below | skill §4 (motion identity), skill §0 (no double exposure) |
+| The attention glow re-centred on the top block | — |
+
+**Verified** on the 68-step chain plus this patch: candidate.sh 69 steps from a clean worktree, builders reproduce the JSON byte for byte, validate 0/0; `audit.mjs --contrast` 113.0–118.5 s every 0.033 s PASS (I9 smallest 124.5 u, every block ≥ 75% visible); `cover.mjs` PASS; stills read: `reviews/r3-gate-evidence/47-4bp_116.60.jpg` (full size), `47-4bp_drop_115.13-116.6.jpg` (the set-down, cropped), `47-4bp_sheet_115.4-117.6.jpg` (25%). Not done in this step (rest of 4bp): the probability bars as wooden bars with the 9%/12% bars at least L2 tall, and dropping the labels' halo where T6 allows.
