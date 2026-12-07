@@ -6,7 +6,6 @@ import numpy as np
 from audio_pass import D,SOURCE,B,N,SEL
 import priority_picture as priority
 from vector_art import GOLD, MINT, INK, ease, glow, text
-from functools import lru_cache
 
 cv.setNumThreads(1)
 CLOCK=json.loads((D/'mix_clock.json').read_text())
@@ -47,13 +46,6 @@ class Read:
         return self.value
     def close(self):self.cap.release()
 
-@lru_cache(16)
-def opening_sample(t):
-    reader=Read('opening')
-    f=reader.frame(round(30*t)).copy()
-    reader.close()
-    return f
-
 def accent(im,p,r,color,a):
     glow(im,np.asarray(p),r,np.asarray(color),a)
 
@@ -65,31 +57,6 @@ def section_time(j):
             return round(j+scale*30*np.sin(2*np.pi*f)*np.sin(np.pi*f)**2)
     return j
 
-def plaque(im,t):
-    # Read the original moving label from its embossed glyphs. Restore the
-    # corresponding rail pixels from the clean hold in the same locked shot.
-    a=range_alpha(t,97.48,103.34,.40,.38)
-    if a<.005:return
-    frame=opening_sample(99.)
-    template=frame[427:458,524:649]
-    result=cv.matchTemplate(im[418:466,295:1090],template,cv.TM_CCOEFF_NORMED)
-    _,strength,_,(x,y)=cv.minMaxLoc(result)
-    if strength<.82:return
-    x+=295-21
-    y+=418-14
-    if not (407<=y<=418 and 310<=x and x+173<=1091):return
-    h,w=59,173
-    src=im[y:y+h,x:x+w].copy()
-    clean=opening_sample(95.5)[y:y+h,x:x+w]
-    y2=y+126
-    cv.addWeighted(clean,a,im[y:y+h,x:x+w],1-a,0,im[y:y+h,x:x+w])
-    layer=im[y2:y2+h,x:x+w]
-    mask=np.ones((h,w),np.float32)
-    cv.rectangle(mask,(1,1),(w-2,h-2),1,-1)
-    taper=np.minimum(np.minimum(np.arange(w),np.arange(w)[::-1])[None,:],np.minimum(np.arange(h),np.arange(h)[::-1])[:,None])
-    alpha=(np.clip(taper/5,0,1)*a)[:,:,None]
-    layer[:]=layer*(1-alpha)+src*alpha
-
 def workshop(im,t,b):
     if b==7:
         vis=range_alpha(t,27.94,31.09,.31,.26)
@@ -100,8 +67,6 @@ def workshop(im,t,b):
         cool=(bgr[:,:,0]>.84*bgr[:,:,2])&(bgr.mean(2)>126)
         bgr[cool]=bgr[cool]*(1-.16*vis)+np.array([144,203,238])*(.16*vis)
         part[:]=np.clip(bgr,0,255)
-    elif b==18:
-        plaque(im,t)
     elif b==31:
         # Preserve the actual additions. Follow the first new selected direction
         # with light localized at the original left cluster instead of adding plaques.
