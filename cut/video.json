@@ -12,7 +12,8 @@
     "jpegQuality": 0.93,
     "motionBlur": {
       "subframes": 6,
-      "shutter": 0.5
+      "shutter": 0.5,
+      "adaptive": {"maxStepPx": 2, "maxSubframes": 32, "_rule": "I16 (gate 4au): samples at most 2 px apart on screen, so a fast move is a smear, not a comb; capped at 32 per frame"}
     },
     "crf": 16
   },

@@ -1294,9 +1294,42 @@ function post(g, u, T_) {
 // The moments one output frame's shutter sees: `subframes` samples spread over `shutter` frames about T, clamped to the
 // frame's own unit (gate 4al): a shutter open across a unit join would blend the next (or previous) shot into this frame,
 // a different camera and scene at 1/n weight, so the samples past the join repeat the unit's own edge instead.
+// Adaptive shutter (gate 4au): with a fixed sample count, a move that travels further than a few pixels between samples
+// shows as discrete copies (a comb) instead of a smear. motionBlur.adaptive {maxStepPx, maxSubframes} raises a frame's
+// count until consecutive samples are at most maxStepPx apart on screen (capped); slower frames keep `subframes`, so
+// they are drawn exactly as before. Travel is measured on the camera (frame corners and centre, at every depth factor the
+// unit uses) and on every tracked node (box corners, or anchor), as drawn on screen, between the shutter's two ends.
+function nodeTree(u) { if (u._tree) return u._tree; const out = [], walk = n => { out.push(n); for (const c of n.children || []) walk(c); if (n.child) walk(n.child); };
+  for (const sc of u.scenes) for (const n of sc.nodes) walk(n); return (u._tree = out); }
+const MOVE_KEYS = ['x', 'y', 'scale', 'scaleX', 'scaleY', 'rotation'];
+function screenOf(u, n, cam, t, p) { // a node-local point as drawn on screen (artboard units)
+  const m = worldMatrix(n, t), x = m.a * p[0] + m.c * p[1] + m.e, y = m.b * p[0] + m.d * p[1] + m.f;
+  if (n._space === 'frame') return [x, y];
+  const c = n.depth != null ? depthOf(u, n, cam, t) : {x: cam.x, y: cam.y, z: cam.z, cx: cam.x, cy: cam.y};
+  const cx = c.cx ?? c.x, cy = c.cy ?? c.y; return [(x - cx) * c.z + W / 2, (y - cy) * c.z + H / 2]; }
+function shutterTravel(u, t0, t1) {
+  const c0 = camAt(u, t0), c1 = camAt(u, t1), D = {...(video.depth || {}), ...(u.depth || {})}, [rx, ry] = D.rest || [W / 2, H / 2];
+  const dn = u._depthNodes ??= nodeTree(u).filter(n => n.depth != null && n._space !== 'frame' && !n._parent); // depth applies to top-level nodes (drawFrame)
+  const ps = [...new Set([1, ...dn.filter(n => live(n, t0) || live(n, t1)).map(n => 1 / Math.max(typeof n.depth === 'number' ? n.depth : n.depth.d, .05))])];
+  let m = 0, why = 'camera';
+  for (const p of ps) { const a = {z: Math.max(1 + (c0.z - 1) * p, .02), x: rx + (c0.x - rx) * p, y: ry + (c0.y - ry) * p}, b = {z: Math.max(1 + (c1.z - 1) * p, .02), x: rx + (c1.x - rx) * p, y: ry + (c1.y - ry) * p};
+    for (const [sx, sy] of [[0, 0], [W, 0], [0, H], [W, H], [W / 2, H / 2]]) { const wx = a.x + (sx - W / 2) / a.z, wy = a.y + (sy - H / 2) / a.z;
+      m = Math.max(m, Math.hypot((wx - b.x) * b.z + W / 2 - sx, (wy - b.y) * b.z + H / 2 - sy)); } }
+  const mv = u._moving ??= nodeTree(u).filter(n => !n._step && n.tracks && MOVE_KEYS.some(k => n.tracks[k]?.length > 1));
+  for (const n of mv) { if (!live(n, t0) && !live(n, t1)) continue; if (nodeOpacity(n, t0) < .05 && nodeOpacity(n, t1) < .05) continue;
+    const pts = n.at && n.size ? [[n.at[0], n.at[1]], [n.at[0] + n.size[0], n.at[1]], [n.at[0], n.at[1] + n.size[1]], [n.at[0] + n.size[0], n.at[1] + n.size[1]]] : [nodeAnchor(n)];
+    for (const q of pts) { const s0 = screenOf(u, n, c0, t0, q), s1 = screenOf(u, n, c1, t1, q);
+      // only what is on screen at one end or the other counts
+      if (Math.min(s0[0], s1[0]) > W || Math.max(s0[0], s1[0]) < 0 || Math.min(s0[1], s1[1]) > H || Math.max(s0[1], s1[1]) < 0) continue;
+      const d = Math.hypot(s1[0] - s0[0], s1[1] - s0[1]); if (Number.isFinite(d) && d > m) { m = d; why = n.id; } } }
+  SHUTTER_WHY = why; return m; }
+let SHUTTER_WHY = null;
 function shutterTimes(T_) {
-  const mb = video.output.motionBlur || {subframes: 1, shutter: 0}, n = mb.subframes || 1, u = unitAt(T_);
+  const mb = video.output.motionBlur || {subframes: 1, shutter: 0}, u = unitAt(T_), A = mb.adaptive;
   const lo = Math.max(0, u.start), hi = Math.min(duration, u.start + u.duration) - 1e-6;
+  let n = mb.subframes || 1;
+  if (A && n > 1) { const h = mb.shutter / video.fps / 2, a = Math.max(lo, T_ - h) - u.start, b = Math.min(hi, T_ + h) - u.start;
+    const px = shutterTravel(u, a, b) * video.output.width / W; n = Math.min(A.maxSubframes, Math.max(n, Math.ceil(px / A.maxStepPx))); }
   return Array.from({length: n}, (_, j) => Math.max(lo, Math.min(hi, n === 1 ? T_ : T_ + ((j + .5) / n - .5) * mb.shutter / video.fps)));
 }
 // Motion-blurred output frame: average of sub-frames across the shutter, then post.
@@ -1304,8 +1337,13 @@ const acc = document.createElement('canvas'), ag = acc.getContext('2d'), work = 
 function renderOutput(T_) {
   const O = video.output; for (const c of [acc, work, cv]) if (c.width !== O.width) { c.width = O.width; c.height = O.height; }
   const ts = shutterTimes(T_); FRAME_T = T_;
-  for (let j = 0; j < ts.length; j++) { drawFrame(wg, ts[j], {post: false});
+  if (ts.length <= (video.output.motionBlur?.subframes || 1)) for (let j = 0; j < ts.length; j++) { drawFrame(wg, ts[j], {post: false});
     ag.globalAlpha = 1 / (j + 1); ag.drawImage(work, 0, 0); }
+  else { // adaptive frames (gate 4au): a running 8-bit average over many samples drifts by its rounding, so sum in float
+    const w = O.width, h = O.height, sum = new Float32Array(w * h * 4);
+    for (let j = 0; j < ts.length; j++) { drawFrame(wg, ts[j], {post: false}); const d = wg.getImageData(0, 0, w, h).data; for (let i = 0; i < d.length; i++) sum[i] += d[i]; }
+    const out = ag.createImageData(w, h), k = 1 / ts.length; for (let i = 0; i < sum.length; i++) out.data[i] = Math.round(sum[i] * k);
+    ag.globalAlpha = 1; ag.putImageData(out, 0, 0); }
   FRAME_T = null; ag.globalAlpha = 1; post(ag, unitAt(T_), T_); return acc;
 }
 
@@ -1420,7 +1458,7 @@ async function load() {
   for (const kind of ['flow', 'sphere', 'swarm']) for (const n of all) if (n.type === kind) TYPES[kind].mount(n);
   buildMirror(); layout(); addEventListener('resize', layout);
   window.film = {ready: true, textPicks: () => TEXT_PICKS, duration, fps: video.fps, units: units.map(u => [u.id, u.start, u.duration]), renderAt: t => { renderAt(t); return true; },
-    frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), cover: (t, o) => coverAt(t, o), shutter: t => shutterTimes(t), standards: video.standards || null};
+    camAt: T_ => { const u = unitAt(T_); return [u.id, camAt(u, T_ - u.start)]; }, shutterWhy: T_ => { const n = shutterTimes(T_).length; return [n, SHUTTER_WHY]; }, frameJPEG: t => renderOutput(t).toDataURL('image/jpeg', video.output.jpegQuality).slice(23), nodes: t => liveNodes(t), depth: (T_, id) => { const u = unitAt(T_), n = u.byId[id]; return n?.depth != null ? depthOf(u, n, camAt(u, T_ - u.start), T_ - u.start) : null; }, audit: (t, o) => auditAt(t, o), cover: (t, o) => coverAt(t, o), shutter: t => shutterTimes(t), standards: video.standards || null};
   renderAt(Q.has('t') ? +Q.get('t') : 0); if (!RENDER) ui.hidden = false;
 }
 function layout() { if (RENDER) { cv.width = video.output.width; cv.height = video.output.height; cv.style.width = '100%'; cv.style.height = '100%'; return; }
