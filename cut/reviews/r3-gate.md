@@ -362,3 +362,15 @@ Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba, 4bc (to r
 
 Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba, 4bc, 4az (to re-read on the next full render), 4ag (still visible), 4bb (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi). Note for the full render: the higher cap adds about 20% to its samples.
 
+### Gate run 7 (partial, fresh agent), hourly run 2026-12-07 04:12Z: 4ba on the encoded u2-power and u3-room chunks of the 56-step chain
+
+Rendered with the 128-sample cap (u2-power 270 frames, 1.44 s/frame; u3-room 103 frames). A fresh agent read every second frame 91.97–94.30 s and 7 full-size frames, given only the shot description and the questions.
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4ba | **continuity resolved**: the glass and the landing show the same room (chair, table, shelves, ladder, lamp); no dissolve; across the cut 93.600 → 93.633 s mean luma 14.39 → 14.58, frame difference 6.1 against 5.3–7.7 on neighbouring frames, the chair within 0.92 levels | 92.23–93.63 | agent report; chunks at the run's scratch path (not committed) |
+| 4bd | **new (from 4ba's fix)**: the room behind the glass reads as a flat backdrop: from 92.3 s to the cut it holds its screen place and size while only the facade and bars grow past it; in the whip (92.233–92.267 s) it stays sharp inside a motion-blurred facade (frame space has no camera travel, so no blur); the lamp seen at the first glimpse leaves the panes for about 1 s and pops back at the right jamb (93.47–93.50 s); the lit grade reads as a warmer, different picture until about 93.3 s (chair difference 27–28 against r_001). Lead: a world-space room at a large depth (d about 12) under a larger copy that only covers the panes the depth layer leaves bare in the whip, so it drifts and blurs with the camera, plus a horizontal offset that keeps the lamp in the panes; grade +0.6 EV at most | 92.23–93.60 | as above |
+| (minor) | the 0.7 s near-hold on the facade between the whip and the push (92.30–93.00 s) reads as a pause; one doubled horizontal bar at 93.600 s (two rows, y ≈ 578 and 616), single at 93.633 s | 92.30–93.60 | as above |
+
+Verdict unchanged: **don't deliver**. Blockers: 4bd (new), 4bc and 4az (to re-read on a full render), 4ag (still visible), 4bb (minor; lead: replace the aerial → quay crossfade with a tilt, the aerial sliding down out of frame as the quay enters from the top, motion-blurred), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
