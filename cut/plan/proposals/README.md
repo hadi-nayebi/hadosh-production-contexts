@@ -819,3 +819,14 @@ Gate row 4bq, second part: once the attention threads were drawn, the frame held
 | Width max(4.2, 1.25 × the thread's): 3.15 u at the tail at zoom 1 | L2 |
 
 **Verified** on the 65-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 118.5–123.5 s every 0.033 s PASS; `cover.mjs` PASS; stills 120.6–121.5 s read (`reviews/r3-gate-evidence/44-4bq_arcs_120.6-121.5.jpg`).
+
+## r4-4bj-even-dusk-fall.patch (hourly run, 2026-12-07 08:33Z; after r4-4bq-attention-pulses, step 67)
+
+Gate row 4bj (Gate run 9, fresh agent): the dive's grade went dusk → night in about 15 frames (45.93–46.47 s) with nothing in the shot motivating it. Changes `plan/build/build_u1.py` and the regenerated `units/01-scale/sky.json`.
+
+| Change | Rule |
+|---|---|
+| Builder bug: the dusk-fall twins' opacity keys were built as `[t, v] + k[2:]` where `k` already held only the easing, so the easing was dropped and the fall ran with the default `smooth` curve, fastest mid-dive. Now `[t, v] + k` | — |
+| `NIGHT_UP` easing `linear` (was `in`, never applied): a grade crossfade is not spatial motion; the fall spreads evenly over its 1.35 s (unit 33.35–34.70, film 45.50–46.85 s) and reaches the same value at the cut, so the I14 match across 46.85 s (r4-4q) is unchanged | skill §4 (linear for constant, non-spatial change); I14 |
+
+**Verified** on the 66-step chain plus this patch: builders reproduce the JSON, validate 0/0; `audit.mjs --contrast` 44.5–47.2 s every 0.1 s PASS (the ×10 label included); `cover.mjs` PASS; frame means before/after at 45.50, 45.93, 46.20, 46.47, 46.80, 46.90 s: 112.1/111.2, 95.4/84.5, 68.4/70.0, 43.6/54.6, 34.0/36.1, 35.8/35.8 (`reviews/r3-gate-evidence/45-4bj_before-top_after-bottom.jpg`). Not re-measured: I12 (flock against the falling sky; no checker in `tools/`), for the fresh-agent read with Codex's ×10 timing (s-codex-058/059).

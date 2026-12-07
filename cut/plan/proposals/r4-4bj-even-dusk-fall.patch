@@ -1,0 +1,64 @@
+diff --git a/cut/plan/build/build_u1.py b/cut/plan/build/build_u1.py
+index ba79e30..6caa90f 100644
+--- a/cut/plan/build/build_u1.py
++++ b/cut/plan/build/build_u1.py
+@@ -516,13 +516,13 @@ X300_REPEL = {'strength': 9000, 'margin': 40, 'rects': [{'rect': [round(_x0, 1),
+ # on the frames either side of the cut: (8.7, 17.2, 39.1) | (9.9, 15.2, 38.1), ΔE*ab 1.1 (I14 limit 2.3).
+ NIGHT_FALL = {'exposure': -1.8, 'saturation': 1.0, 'balance': [0.45, 0.2, 1.0]}
+ NIGHT_AIR_U2 = '#16233A'   # build_u2.py NIGHT_AIR: the street's night airlight, sampled from its sky
+-NIGHT_UP = [[0, 0], [R3(t7e + 0.5), 0], [END, 1.0, 'in']]
++NIGHT_UP = [[0, 0], [R3(t7e + 0.5), 0], [END, 1.0, 'linear']]   # gate 4bj: was 'in', which put most of the fall into the dive's last 0.5 s (45.93-46.47 s read as a snap); a grade crossfade is not spatial motion, so linear (skill §4)
+ for n in list(sky_plates):
+     tw = json.loads(json.dumps(n)); tw['id'] = n['id'] + '-dusk-fall'; tw['z'] = n['z'] + 0.5
+     tw['grade'] = {'exposure': R3((n.get('grade') or {}).get('exposure', 0) + NIGHT_FALL['exposure']), 'saturation': NIGHT_FALL['saturation'], 'balance': NIGHT_FALL['balance'], '_why': 'gate 4g: dusk falls over the dive'}
+     tw['depth'] = {**tw['depth'], 'hazeColor': NIGHT_AIR_U2, '_haze': 'the airlight falls with the light: haze is added after the grade, so a dusk airlight kept the twin at 40/255 however far it was stopped down'}
+     peak = (n.get('tracks') or {}).get('opacity', [[0, 1]])[0][1]
+-    tw.setdefault('tracks', {})['opacity'] = [[t, R3(v * peak)] + k[2:] for t, v, *k in [list(x) for x in NIGHT_UP]]
++    tw.setdefault('tracks', {})['opacity'] = [[t, R3(v * peak)] + k for t, v, *k in [list(x) for x in NIGHT_UP]]   # gate 4bj: k is already the easing (k[2:] dropped it, so the fall ran 'smooth')
+     sky_plates.append(tw)
+ # r4 #29 / gate 4g: the dive is the move that carries the film from dusk into the night street (PLAN 1.14). The birds sink
+ # into the city's light as they dive: the dark flock (G) is tinted towards the warm sunlit amber its people's flock (H)
+diff --git a/cut/units/01-scale/sky.json b/cut/units/01-scale/sky.json
+index a2f4659..1563f1b 100644
+--- a/cut/units/01-scale/sky.json
++++ b/cut/units/01-scale/sky.json
+@@ -4037,7 +4037,8 @@
+        ],
+        [
+         34.7,
+-        1.0
++        1.0,
++        "linear"
+        ]
+       ]
+      },
+@@ -4442,7 +4443,8 @@
+        ],
+        [
+         34.7,
+-        0.8
++        0.8,
++        "linear"
+        ]
+       ],
+       "scale": [
+@@ -5566,7 +5568,8 @@
+        ],
+        [
+         34.7,
+-        1.0
++        1.0,
++        "linear"
+        ]
+       ]
+      },
+@@ -6334,7 +6337,8 @@
+        ],
+        [
+         34.7,
+-        1.0
++        1.0,
++        "linear"
+        ]
+       ]
+      },
