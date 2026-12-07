@@ -1,0 +1,104 @@
+--- a/source/purpose_return.py
++++ b/source/purpose_return.py
+@@ -9,7 +9,15 @@
+ def rot_y(a):
+     a=math.radians(a)
+     return np.array([[math.cos(a),0,-math.sin(a)],[0,1,0],[math.sin(a),0,math.cos(a)]])
+-def scene(t,api,category_clock,map_phase=None):
++def copy_segment(origin, boatness, houseboat, factor, translate, grow):
++    """Translate the exact 3D displacement, then scale it at its new origin."""
++    offset = houseboat - boatness
++    start = boatness + translate * (origin - boatness)
++    length = 1 + (factor - 1) * grow
++    return start, start + length * offset
++
++
++def scene(t,api,category_clock,map_phase=None,*,story_time=None):
+     C,side,names,void,arrow,circle,labels,ease,blend,glow,line,sticker,colors,boat_origin,mean_ink,measurement_axes=api
+     # Example uses assigned for these workshop instances: living, patrol,
+     # recreation, and transport. Each boat keeps its original index.
+@@ -59,7 +67,8 @@
+     purpose_depth=-.10*pts[:,0]+np.array([{'sport':-65,'patrol':-100,'transport':156.25,'home':0}[g] for g in groups])
+     purpose_depth-=purpose_depth.mean()
+     house=origin+delta*1.85
+-    house_z=purpose_depth[names.index('houseboat')]*1.85*wide
++    house_index=names.index('houseboat')
++    house_z=purpose_depth[house_index]*1.85*wide
+     visit=ease(u,34.75,50.6)*(1-ease(q,35.22,38.34))
+     boat_close=0.
+     panorama=ease(q,40.0,55.4)
+@@ -90,7 +99,8 @@
+         return screen_center+zoom*np.array([v@right,v@up])
+     tail=project(origin)
+     ends=blend(side,pts,group)
+-    bpoints=[project(boat+offset*local_zoom,boat_depth+dz*local_zoom*wide) for offset,dz in zip(ends,purpose_depth)]
++    world_points=np.column_stack((boat+ends*local_zoom,boat_depth+purpose_depth*local_zoom*wide))
++    bpoints=[project(p[:2],p[2]) for p in world_points]
+     bmean=np.mean(bpoints,axis=0)
+     if map_phase is not None:
+         base={'house':project(house,house_z),'boatness':bmean}
+@@ -126,7 +136,13 @@
+     for n,off in [('houseboat',(-80,40)),('cutter',(80,39))]:
+         visible=1-ease(u,8.65,9.65)
+         if n=='houseboat':
+-            pending.append((n,bpoints[names.index(n)],[(1040,275),(1080,195)],(179,206,236),ease(u,17.12,17.65)*(1-ease(u,26.2,27.2))))
++            if story_time is None:
++                pending.append((n,bpoints[names.index(n)],[(1040,275),(1080,195)],(179,206,236),ease(u,17.12,17.65)*(1-ease(u,26.2,27.2))))
++            else:
++                end=bpoints[house_index]
++                featured=ease(story_time,98.95,99.52)*(1-ease(story_time,118.43,119.2))
++                title=np.array([min(end[0]+94,1170),max(end[1]-39,35)])
++                pending.append((n,end,[title],(179,206,236),featured))
+         mark(n,bpoints[names.index(n)],off,visible)
+     # Screen-space labels only during the settled purpose hold.
+     label_opacity=ease(u,12.38,12.85)*(1-ease(category_clock,7.65,8.2))
+@@ -165,16 +181,40 @@
+         prop(im,'houseboat',(1073,83),147,pair*ease(category_clock,4.72,5.20)*.94)
+     if wide:
+         arrow(im,tail,bmean,blend(np.array(mean_ink),np.array([237,208,155]),concept_only),5.8)
+-        pending.append(('boatness',blend(tail,bmean,.65),[(830,572),(992,610)],mean_ink,ease(u,17.12,17.65)*(1-ease(u,34.8,36.5))))
++        if story_time is None:
++            pending.append(('boatness',blend(tail,bmean,.65),[(830,572),(992,610)],mean_ink,ease(u,17.12,17.65)*(1-ease(u,34.8,36.5))))
++        else:
++            show_tip=ease(story_time,100.66,101.52)*(1-ease(story_time,114.12,114.76))
++            right_edge=min(1181,max(p[0] for p in bpoints)+92)
++            low_edge=min(652,max(p[1] for p in bpoints)+53)
++            pending.append(('boatness',bmean,[(right_edge,low_edge),bmean+[50,104]],mean_ink,show_tip))
+     end=bpoints[names.index('houseboat')]
+-    diff=ease(u,17.95,20.45)
+-    if diff and q<34.4:difference(im,bmean,blend(bmean,end,diff),0.,line,arrow,(235,245,244))
+-    transfer=ease(u,25.8,34.75)
+-    if transfer>0 and q<34.4:
+-        start=blend(bmean,tail,transfer)
+-        actual=end-bmean
+-        expanded_vector=project(house,house_z)-tail
+-        difference(im,start,start+blend(actual,expanded_vector,transfer),transfer,line,arrow,blend(np.array([235,245,244]),np.array([116,210,249]),transfer))
++    if story_time is None:
++        diff=ease(u,17.95,20.45)
++        if diff and q<34.4:difference(im,bmean,blend(bmean,end,diff),0.,line,arrow,(235,245,244))
++        transfer=ease(u,25.8,34.75)
++        if transfer>0 and q<34.4:
++            start=blend(bmean,tail,transfer)
++            actual=end-bmean
++            expanded_vector=project(house,house_z)-tail
++            difference(im,start,start+blend(actual,expanded_vector,transfer),transfer,line,arrow,blend(np.array([235,245,244]),np.array([116,210,249]),transfer))
++    else:
++        reveal_step=ease(story_time,100.76,102.02)
++        step_strength=1-.46*ease(story_time,107.5,108.2)*(1-ease(story_time,116.75,117.90))
++        if reveal_step:
++            difference(im,bmean,blend(bmean,end,reveal_step),0.,line,arrow,
++                       blend(np.array([235,245,244]),np.array([116,145,144]),1-step_strength))
++        # The short copy reaches the common origin at its original length.
++        # Only then does it grow there. Both operations precede screen projection.
++        if 107.39 < story_time and u < 34.75:
++            translate=ease(story_time,107.39,109.51)
++            grow=ease(story_time,110.70,113.48)
++            origin_point=np.r_[origin,0.]
++            start,head=copy_segment(origin_point,world_points.mean(axis=0),
++                                    world_points[house_index],1.85/local_zoom,translate,grow)
++            p0,p1=(project(p[:2],p[2]) for p in (start,head))
++            difference(im,p0,p1,ease(story_time,109.5,110.4),line,arrow,
++                       blend(np.array([235,245,244]),np.array([116,210,249]),grow))
+     boat_origin(im,bmean)
+     if visit:
+         im[:]=blend(im,house_background,ease(visit,.10,.63)).astype('uint8')
