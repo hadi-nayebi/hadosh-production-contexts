@@ -961,3 +961,16 @@ Gate row 4bu (Gate run 10 partial, fresh agent on stills): r4-4bp-wood-bars read
 Answered, not changed: "the bars face the camera flat (the desk is seen at an angle)". The bars and the candidate tiles are three-sliced from the same U3-tile photograph as the sentence row, so they carry the same viewing angle, front bevel and contact shadow as the tiles below them; with the halos gone and the words printed on wood, the chart reads as tiles laid on the desk (`55-4bu_candidate-tiles_111.2.jpg`). A true foreshortened bar would make the rows' lengths unequal for equal shares.
 
 Verified (scratch worktree of the 76-step chain): validate 0/0; `audit.mjs --contrast` 108–113 s every 0.05 s PASS; `cover.mjs` 108–113 s PASS; stills read full size (`55-4bu_candidate-tiles_111.2.jpg`, `55-4bu_candidate-tiles-rise_109.8.jpg`) and at 25% and 390 px (`55-4bu_candidate-tiles_25pct-390px_111.2.png`).
+
+## r4-4bt-facade-shadows.patch (hourly run, 2026-12-07 14:32Z; after r4-4bu-candidate-tiles, step 78)
+
+Gate row 4bt, the rest (Gate run 10 partial): on the facade the street-lit flock "reads as an overlay": birds lit from below by the street (r4 #31) cast nothing on the brick behind them. Changes `index.html` (one opt-in population field, pixel-neutral for films that don't set it: frames at 40.0 and 121.2 s byte-identical with and without the change), `tools/validate.mjs`, `plan/build/build_u2.py` and the regenerated `units/02-work/street.json`.
+
+| Change | Rule |
+|---|---|
+| **Compiler: sprite `shadow`** `{offset, spread, scale, scaleBySpread, fadeBySpread, blur, alpha, rect}`: before the birds, each bird's own wing-beat frame is cast as a soft black silhouette (blurred once per frame, padded so the blur doesn't bleed between frames), offset by `offset` × a per-bird distance factor, only where it lands inside `rect`. The silhouettes are gathered on one layer and laid on the surface once at `alpha`, so overlapping shadows merge (one light gives one umbra, not a stack) and no shadow covers a bird. Only in shadowed draws, so the audit's measurements are unchanged | I8 (cast shadows); skill §2 (objects touch the scene's surfaces and cast shadows into it) |
+| **The street flock casts up the brick**: offset (−3, −14) u at the median distance, spread 0.5–1.8 (a bird farther from the wall casts a 20%-per-unit larger, 35%-per-unit fainter shadow), scale 1.25, blur 5 sprite px, alpha 0.5, on the facade rect `FA` only (never on the sky) | I8; 4bt; r4 #31 (lit from below) |
+
+First try drew each shadow just before its bird: later shadows painted over earlier birds and the dense stream turned into a dark smudge (`56-4bt_facade-shadows_before-after_47.6.jpg` is the fixed version: left the 77-step chain, right this patch).
+
+Verified (scratch worktree of the 77-step chain): validate 0/0; `audit.mjs` 46.9–52.0 s every 0.1 s PASS; `cover.mjs` 46.9–52.0 s PASS; stills read full size at 47.1, 47.6 and 48.3 s (`56-4bt_facade-shadows_48.3.jpg`, `56-4bt_facade-shadows_before-after_48.3.jpg`). Motion blur at 47.1 s (the crane) softens the shadows as it does the birds. Left for the fresh read: whether 0.5 is enough to read at 25%.
