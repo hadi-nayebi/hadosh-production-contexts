@@ -936,3 +936,13 @@ Gate row 4bt (Gate run 10 partial, fresh agent on stills): the dive kept the riv
 Tunings, read as sheets: the 840 u line kept the arch (`53-4bt_before_45.2-47.6.jpg`); a narrow funnel alone translated the whole ring down and emptied the frame by 46.2 s; peeling with coasting waiters left the top hanging; entry −0.1 or −0.7 failed I3 or split the stream in two; funnel x 555–655 left a knot held above ×10 until it faded.
 
 Verified (scratch worktree of the 74-step chain): validate 0/0; `audit.mjs --contrast` 37.5–49.5 s every 0.1 s and 44.8–47.6 s every frame PASS; `cover.mjs` 44.5–49.0 s PASS; the handoff re-captures byte for byte on unchanged sources; stills read full size and as sheets (`53-4bt_peel-sheet_45.0-47.6.jpg`: one stream pours down from the head; `53-4bt_cut_46.80-46.90.jpg`: the same birds in the same place either side of the cut). Still open in 4bt: "on the facade it reads as an overlay" (lead: the street-lit birds cast no shadow on the brick; a soft contact shadow below each bird on the facade plane, I8).
+
+## r4-4bp-tile-h.patch (hourly run, 2026-12-07 14:32Z; after r4-4bt-dive-sweep, step 76)
+
+A regression found while reading `build_u3.py` for gate 4bu: r4-4bp-wood-bars (step 73) named the U3-tile image's pixel size `TILE_W, TILE_H = 1024, 512`, which rebound the builder's `TILE_H = 72` (the tile face, in u). Everything after that line that uses `TILE_H` moved: the attention threads' top `TOP = ROW_Y - TILE_H / 2 - 4` (412 → 192 u) and the hero's desk point `H_DESK` and its landing on the blank (406 → 186 u). From step 73 the 3.5 threads started 220 u above the row, over the book and out of frame, and the hero waited mid-desk (`54-4bp-tile-h_before-after_121.2.jpg`, top). 4bp's own verification ran 108.0–112.5 s, before the threads exist, so it didn't catch it. Changes `plan/build/build_u3.py` (the pixel constants renamed `TILE_PX_W, TILE_PX_H`) and the regenerated `units/03-origin/desk.json` (26 nodes: att-*, att-pulse-*, hero, hero-back return to their step-72 values; the bars are byte-identical).
+
+| Change | Rule |
+|---|---|
+| The threads arc from each word's tile top into the blank again; the hero rides the blank tile | I3 (arcs above the tiles, no line crosses a word); PLAN 3.5; PLAN §1 character |
+
+Verified (scratch worktree of the 75-step chain): validate 0/0; `audit.mjs --contrast` 117–128 s every 0.1 s PASS (I13 hero in 111 draws); `cover.mjs` 117–128 s PASS; stills read full size at 119.8 and 121.2 s, and a 1 s sheet 122–141 s through the pull and the board handoff.
