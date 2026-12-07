@@ -1,0 +1,356 @@
+{
+ "target_wpm": 165,
+ "lines": [
+  {
+   "id": "A1",
+   "unit": 1,
+   "status": "keep",
+   "spoken": "Forty page contract red.",
+   "display": "40-page contract read.",
+   "words": 4,
+   "est_s": 1.45
+  },
+  {
+   "id": "A2",
+   "unit": 1,
+   "status": "keep",
+   "spoken": "Translating the shelter notice into Spanish.",
+   "display": "Translating the shelter notice into Spanish.",
+   "words": 6,
+   "est_s": 2.18
+  },
+  {
+   "id": "A3",
+   "unit": 1,
+   "status": "keep",
+   "spoken": "Both bids compared.",
+   "display": "Both bids compared.",
+   "words": 3,
+   "est_s": 1.09
+  },
+  {
+   "id": "A4",
+   "unit": 1,
+   "status": "keep",
+   "spoken": "I read what comes before.",
+   "display": "I read what comes before.",
+   "words": 5,
+   "est_s": 1.82
+  },
+  {
+   "id": "N01",
+   "unit": 1,
+   "status": "keep L01",
+   "spoken": "Did you know three point two quadrillion tokens are processed every month?",
+   "display": "Did you know 3.2 quadrillion tokens are processed every month?",
+   "words": 12,
+   "est_s": 4.36
+  },
+  {
+   "id": "N02",
+   "unit": 1,
+   "status": "new",
+   "spoken": "A token is a small piece of text: a short word, or part of a longer one.",
+   "display": "A token is a small piece of text: a short word, or part of a longer one.",
+   "words": 17,
+   "est_s": 6.18
+  },
+  {
+   "id": "N03",
+   "unit": 1,
+   "status": "edit L02",
+   "spoken": "And that number is Google alone, by Google's own count.",
+   "display": "And that number is Google alone, by Google's own count.",
+   "words": 10,
+   "est_s": 3.64
+  },
+  {
+   "id": "N04",
+   "unit": 1,
+   "status": "new",
+   "spoken": "That's more than a billion tokens, every single second.",
+   "display": "That's more than a billion tokens, every single second.",
+   "words": 9,
+   "est_s": 3.27
+  },
+  {
+   "id": "N05",
+   "unit": 1,
+   "status": "edit L03",
+   "spoken": "And its monthly total grew more than three hundred times in just two years.",
+   "display": "And its monthly total grew more than 300× in just two years.",
+   "words": 14,
+   "est_s": 5.09
+  },
+  {
+   "id": "N06",
+   "unit": 1,
+   "status": "edit L04",
+   "spoken": "To grasp the scale, take all the usable public text people have ever written: books, articles, websites.",
+   "display": "To grasp the scale, take all the usable public text people have ever written: books, articles, websites.",
+   "words": 17,
+   "est_s": 6.18
+  },
+  {
+   "id": "N07",
+   "unit": 1,
+   "status": "edit L04",
+   "spoken": "Researchers estimate it at about three hundred trillion tokens.",
+   "display": "Researchers estimate it at about 300 trillion tokens.",
+   "words": 9,
+   "est_s": 3.27
+  },
+  {
+   "id": "N08",
+   "unit": 1,
+   "status": "keep L05",
+   "spoken": "That's about a tenth of Google's monthly volume.",
+   "display": "That's about a tenth of Google's monthly volume.",
+   "words": 8,
+   "est_s": 2.91
+  },
+  {
+   "id": "N09",
+   "unit": 1,
+   "status": "keep L06",
+   "spoken": "Let me say that again.",
+   "display": "Let me say that again.",
+   "words": 5,
+   "est_s": 1.82
+  },
+  {
+   "id": "N10",
+   "unit": 1,
+   "status": "keep L07",
+   "spoken": "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.",
+   "display": "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.",
+   "words": 20,
+   "est_s": 7.27
+  },
+  {
+   "id": "N11",
+   "unit": 2,
+   "status": "new",
+   "spoken": "This isn't just a big number. It's the sign of a new era.",
+   "display": "This isn't just a big number. It's the sign of a new era.",
+   "words": 13,
+   "est_s": 4.73
+  },
+  {
+   "id": "N12",
+   "unit": 2,
+   "status": "edit L08",
+   "spoken": "Because every one of those tokens goes to work.",
+   "display": "Because every one of those tokens goes to work.",
+   "words": 9,
+   "est_s": 3.27
+  },
+  {
+   "id": "N13",
+   "unit": 2,
+   "status": "keep L09",
+   "spoken": "A search comes back as a written answer.",
+   "display": "A search comes back as a written answer.",
+   "words": 8,
+   "est_s": 2.91
+  },
+  {
+   "id": "N14",
+   "unit": 2,
+   "status": "edit L10",
+   "spoken": "A voice becomes text. A long document becomes a summary.",
+   "display": "A voice becomes text. A long document becomes a summary.",
+   "words": 10,
+   "est_s": 3.64
+  },
+  {
+   "id": "N15",
+   "unit": 2,
+   "status": "keep L13",
+   "spoken": "Words written in one language are red in another.",
+   "display": "Words written in one language are read in another.",
+   "words": 9,
+   "est_s": 3.27
+  },
+  {
+   "id": "N16",
+   "unit": 2,
+   "status": "edit L11+L12",
+   "spoken": "Millions of hours of speech become text. Billions of searches are answered in written words.",
+   "display": "Millions of hours of speech become text. Billions of searches are answered in written words.",
+   "words": 15,
+   "est_s": 5.45
+  },
+  {
+   "id": "N17",
+   "unit": 2,
+   "status": "new",
+   "spoken": "More and more, tokens do whole tasks, like the voices you heard at the start: a contract read, two bids compared.",
+   "display": "More and more, tokens do whole tasks, like the voices you heard at the start: a contract read, two bids compared.",
+   "words": 21,
+   "est_s": 7.64
+  },
+  {
+   "id": "N18",
+   "unit": 2,
+   "status": "keep L14",
+   "spoken": "If the electron stream was a general form of energy, the token stream is a general form of intelligence.",
+   "display": "If the electron stream was a general form of energy, the token stream is a general form of intelligence.",
+   "words": 19,
+   "est_s": 6.91
+  },
+  {
+   "id": "N19",
+   "unit": 2,
+   "status": "new",
+   "spoken": "Electricity never did just one job; it powered whatever we plugged in. Tokens are becoming that kind of power for anything that runs on language.",
+   "display": "Electricity never did just one job; it powered whatever we plugged in. Tokens are becoming that kind of power for anything that runs on language.",
+   "words": 25,
+   "est_s": 9.09
+  },
+  {
+   "id": "N20",
+   "unit": 2,
+   "status": "keep L15",
+   "spoken": "So humanity, with its machines, is now processing language at this scale.",
+   "display": "So humanity, with its machines, is now processing language at this scale.",
+   "words": 12,
+   "est_s": 4.36
+  },
+  {
+   "id": "N21",
+   "unit": 2,
+   "status": "keep L16",
+   "spoken": "Think about it.",
+   "display": "Think about it.",
+   "words": 3,
+   "est_s": 1.09
+  },
+  {
+   "id": "N22",
+   "unit": 2,
+   "status": "keep L17",
+   "spoken": "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.",
+   "display": "If industrialization multiplied humanity's physical power, this could be the start of an era that multiplies humanity's cognitive power.",
+   "words": 19,
+   "est_s": 6.91
+  },
+  {
+   "id": "N23",
+   "unit": 3,
+   "status": "keep L18",
+   "spoken": "What set this in motion? The trail leads back to a paper from twenty seventeen: Attention Is All You Need.",
+   "display": "What set this in motion? The trail leads back to a paper from 2017: Attention Is All You Need.",
+   "words": 20,
+   "est_s": 7.27
+  },
+  {
+   "id": "N24",
+   "unit": 3,
+   "status": "keep L19",
+   "spoken": "By then, building AI models that could understand and translate language had long been a holy grail.",
+   "display": "By then, building AI models that could understand and translate language had long been a holy grail.",
+   "words": 17,
+   "est_s": 6.18
+  },
+  {
+   "id": "N25",
+   "unit": 3,
+   "status": "new",
+   "spoken": "One simple idea kept coming back: predict the next word. Your phone's keyboard does a tiny version of it every time it suggests what you'll type.",
+   "display": "One simple idea kept coming back: predict the next word. Your phone's keyboard does a tiny version of it every time it suggests what you'll type.",
+   "words": 26,
+   "est_s": 9.45
+  },
+  {
+   "id": "N26",
+   "unit": 3,
+   "status": "edit L20",
+   "spoken": "Predicting the next word well, across all kinds of text, offered a way into the patterns of language.",
+   "display": "Predicting the next word well, across all kinds of text, offered a way into the patterns of language.",
+   "words": 18,
+   "est_s": 6.55
+  },
+  {
+   "id": "N27",
+   "unit": 3,
+   "status": "keep L21",
+   "spoken": "So, a team at Google built a new architecture around attention.",
+   "display": "So, a team at Google built a new architecture around attention.",
+   "words": 11,
+   "est_s": 4.0
+  },
+  {
+   "id": "N28",
+   "unit": 3,
+   "status": "keep L22",
+   "spoken": "It could weigh which earlier words mattered and pay more attention to them when predicting the next word.",
+   "display": "It could weigh which earlier words mattered and pay more attention to them when predicting the next word.",
+   "words": 18,
+   "est_s": 6.55
+  },
+  {
+   "id": "N29",
+   "unit": 3,
+   "status": "new",
+   "spoken": "Finish the sentence: I tied my boat at the... The word boat points to dock. Change boat to horse, and it points to post.",
+   "display": "Finish the sentence: “I tied my boat at the …” The word boat points to dock. Change boat to horse, and it points to post.",
+   "words": 24,
+   "est_s": 8.73
+  },
+  {
+   "id": "N30",
+   "unit": 3,
+   "status": "new",
+   "spoken": "The team tested it on translation, English into German and French, and it set new records.",
+   "display": "The team tested it on translation, English into German and French, and it set new records.",
+   "words": 16,
+   "est_s": 5.82
+  },
+  {
+   "id": "N31",
+   "unit": 3,
+   "status": "keep L23",
+   "spoken": "The Transformer was born: a model of language built from vast collections of text.",
+   "display": "The Transformer was born: a model of language built from vast collections of text.",
+   "words": 14,
+   "est_s": 5.09
+  },
+  {
+   "id": "N32",
+   "unit": 4,
+   "status": "new",
+   "spoken": "That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.",
+   "display": "That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.",
+   "words": 18,
+   "est_s": 6.55
+  },
+  {
+   "id": "N33",
+   "unit": 4,
+   "status": "keep L24",
+   "spoken": "In this series, we will learn how one ability grew into another: how predicting the next word became agentic systems doing jobs.",
+   "display": "In this series, we will learn how one ability grew into another: how predicting the next word became agentic systems doing jobs.",
+   "words": 22,
+   "est_s": 8.0
+  },
+  {
+   "id": "N34",
+   "unit": 4,
+   "status": "keep L25",
+   "spoken": "We will trace how it matured, from twenty seventeen to today, and build an intuitive understanding of it: how to use it, and how to live through it.",
+   "display": "We will trace how it matured, from 2017 to today, and build an intuitive understanding of it: how to use it, and how to live through it.",
+   "words": 28,
+   "est_s": 10.18
+  },
+  {
+   "id": "N35",
+   "unit": 4,
+   "status": "new",
+   "spoken": "Let's start at the beginning.",
+   "display": "Let's start at the beginning.",
+   "words": 5,
+   "est_s": 1.82
+  }
+ ]
+}
