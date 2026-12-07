@@ -26,7 +26,7 @@ def legible(im,label,pos,size,alpha,color=INK):
     text(im,label,*pos,size,alpha,color)
 
 def fan(im,at,scale,alpha=1.,main=1.,symbol=False):
-    if alpha<=.001:return
+    if alpha<=.001:return at+scale*FANS['boatness']
     for name,v in FANS.items():
         end=at+scale*v
         col=GOLD*main if name=='boatness' else np.asarray(COLORS[LAYOUT[name][2]])*.54
