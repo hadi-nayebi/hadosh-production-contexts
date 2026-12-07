@@ -1,0 +1,133 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 5a9e479..b8c70a1 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -197,7 +197,8 @@ screen = {'id': 'screen', 'type': 'group', 'space': 'world', 'time': [s(t_glass)
+   '_why': 'text laid onto the laptop screen in its own perspective (rotation 1.0, skew -8.3 deg, measured from the quad)',
+   'children': [
+     {'id': 'screen-on', 'type': 'shape', 'shape': 'rect', 'at': [R3(SC[0] - SCW / 2), R3(SC[1] - SCH / 2)], 'size': [R3(SCW), R3(SCH)], 'fill': '#EEF1F5',
+-     'tracks': {'opacity': [[s(t_glass), 0], [s(t_glass + 0.3), 1, 'enter']]}, '_why': 'the screen wakes: dark text on a lit screen gives T6 contrast'},
++     'tracks': {'opacity': [[s(t_glass), 0], [s(t_glass + 0.3), 1, 'signature']]}, '_rule': 'T6; gate 4bc',
++     '_why': 'the screen wakes: dark text on a lit screen gives T6 contrast. It brightens in-out over 9 frames (was enter, which put 60% of it in the first frame: a one-frame luma jump of 12 at 53.37 s, gate 4bc)'},
+   ]}
+ def screen_lines(key_base, lines, t0, t1, cps=None, top=None, fade_out=None):
+     out = []; lh = tz * 1.25; y0 = SC[1] - SCH / 2 + tz * 1.1 if top is None else top
+@@ -238,12 +239,13 @@ WHIP_END = (WHIP_X, 272.0, 2.94)
+ WHIP_OUT = 0.14
+ assert T_ANS_END <= st.end - WHIP_OUT + 0.045, 'the answer is gone before the pull-out shrinks it under T1 (33/36 of the zoom: 0.32 of the pull-out, cubic)'
+ cam = {'zoomSpace': 'log',
+-  'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_glass), CAM_GLASS[0]], [s(t_push1), CAM_SCREEN[0], 'signature'], [R3(st.duration - 0.2), CAM_SCREEN[0]], [st.duration, WHIP_END[0], 'in']],
++  'x': [[0, CAM_WIDE[0]], [s(t_push0), CAM_WIDE[0]], [s(t_glass), CAM_GLASS[0]], [s(t_push1), CAM_SCREEN[0], 'pushRoom'], [R3(st.duration - 0.2), CAM_SCREEN[0]], [st.duration, WHIP_END[0], 'in']],
+   # r4 #29: the film cut from the dusk sky to a flat facade with nothing shared. The street now opens on the sky above the
+   # roofs, where the flock is coming down, and tilts down onto the facade as the birds land (the flock carries across).
+-  'y': [[0, -40], [0.9, CAM_WIDE[1], 'craneOn'], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'signature'], [R3(st.duration - 0.2), CAM_SCREEN[1]], [st.duration, WHIP_END[1], 'in']],
+-  'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_glass), CAM_GLASS[2]], [s(t_push1), CAM_SCREEN[2], 'signature'], [R3(st.duration - WHIP_OUT), CAM_SCREEN[2]], [st.duration, WHIP_END[2], 'in']],
+-  'paths': [{'time': [s(t_push0), s(t_glass)], 'ease': 'in', '_why': 'smooth zoom-and-pan to the glass, accelerating (ease in) so it flows into stage 2, which eases out'}],
++  'y': [[0, -40], [0.9, CAM_WIDE[1], 'craneOn'], [s(t_push0), CAM_WIDE[1]], [s(t_glass), CAM_GLASS[1]], [s(t_push1), CAM_SCREEN[1], 'pushRoom'], [R3(st.duration - 0.2), CAM_SCREEN[1]], [st.duration, WHIP_END[1], 'in']],
++  'zoom': [[0, 1.0], [s(t_push0), 1.06, 'signature'], [s(t_glass), CAM_GLASS[2]], [s(t_push1), CAM_SCREEN[2], 'pushRoom'], [R3(st.duration - WHIP_OUT), CAM_SCREEN[2]], [st.duration, WHIP_END[2], 'in']],
++  'paths': [{'time': [s(t_push0), s(t_glass)], 'ease': 'pushGlass', '_rule': 'skill section 4 (moves ease in and out); gate 4bc',
++             '_why': 'smooth zoom-and-pan to the glass, leaving from rest and still moving at the glass, at the speed stage 2 (pushRoom) takes on into the room: one push, no stop at the glass'}],
+   'focus': [[0, 1], [s(t_push0), 1], [s(t_glass), D_IN, 'signature']],
+   '_crane': 'r4 #29 / gate 4g: the crane leaves at the speed the sky camera handed over (343 u/s, build_u1.py CRANE_DY) and settles on the facade (video.json craneOn: initial slope 1.01, settling like signature)',
+   '_whip': 'the last 0.2 s: a whip pan right (two frame widths at this zoom), accelerating; the next unit lands it',
+@@ -688,6 +690,19 @@ def zoompan(v0, v1, rho, p):   # van Wijk & Nuij, the compiler's camera paths (s
+     r0 = math.log(math.sqrt(b0 * b0 + 1) - b0); r1 = math.log(math.sqrt(b1 * b1 + 1) - b1); S = (r1 - r0) / rho; s_ = p * S
+     cr = math.cosh(r0); uu = w0 / r2 * (cr * math.tanh(rho * s_ + r0) - math.sinh(r0))
+     return x0 + dx * uu / d1, y0 + dy * uu / d1, w0 * cr / math.cosh(rho * s_ + r0)
++# gate 4bc: the push into the hero's window ran its path to the glass with ease 'in' (arriving at 3x its mean speed, about
++# 10 e-folds of zoom a second) and went on into the room with 'signature', which leaves from rest: the push stopped dead at
++# the glass in one frame (53.33 s: zoom 18.8 -> 26.3 -> 28.4 -> 28.5, the blur gone at once). The path now eases in and
++# arrives still moving (pushGlass, end slope 0.4), and stage 2 leaves at that same speed (pushRoom, start slope y1/x1) and
++# settles like signature. Log-zoom speed at the join, from the path's own geometry (d ln w / dp at p = 1) and the keys:
++_vg0, _vg1 = (CAM_WIDE[0], CAM_WIDE[1], W / 1.06), (CAM_GLASS[0], CAM_GLASS[1], W / CAM_GLASS[2])
++_dl = (math.log(zoompan(_vg0, _vg1, 1.42, 1)[2]) - math.log(zoompan(_vg0, _vg1, 1.42, 1 - 1e-5)[2])) / 1e-5
++_pg, _pr = EASES['pushGlass'], EASES['pushRoom']
++_v_in = -_dl * (1 - _pg[3]) / (1 - _pg[2]) / (t_glass - t_push0)                       # e-folds/s arriving at the glass
++_v_out = math.log(CAM_SCREEN[2] / CAM_GLASS[2]) * (_pr[1] / _pr[0]) / (t_push1 - t_glass)  # e-folds/s leaving it
++assert _pg[1] == 0 and _pr[3] == 1 and _pr[2] == EASES['signature'][2], 'leaves the wide shot from rest; settles in the room like signature'
++assert abs(_v_out / _v_in - 1) < 0.03, f'the push keeps its speed through the glass ({_v_in:.2f} vs {_v_out:.2f} e-folds/s)'
++print(f'street push: {_v_in:.2f} e-folds/s at the glass, {_v_out:.2f} after it (gate 4bc)')
+ def zoom_times(cam0, cam1, t0, t1, ease, thresholds):
+     """Film times at which the path's zoom crosses each threshold (zoom falling from cam0 to cam1)."""
+     f = bez(*EASES[ease]); out = []
+diff --git a/cut/units/02-work/street.json b/cut/units/02-work/street.json
+index 635fb49..2ea64ed 100644
+--- a/cut/units/02-work/street.json
++++ b/cut/units/02-work/street.json
+@@ -85,7 +85,7 @@
+    [
+     7.29,
+     765.312,
+-    "signature"
++    "pushRoom"
+    ],
+    [
+     9.59,
+@@ -118,7 +118,7 @@
+    [
+     7.29,
+     253.09,
+-    "signature"
++    "pushRoom"
+    ],
+    [
+     9.59,
+@@ -147,7 +147,7 @@
+    [
+     7.29,
+     39.476,
+-    "signature"
++    "pushRoom"
+    ],
+    [
+     9.65,
+@@ -165,8 +165,9 @@
+      5.49,
+      6.49
+     ],
+-    "ease": "in",
+-    "_why": "smooth zoom-and-pan to the glass, accelerating (ease in) so it flows into stage 2, which eases out"
++    "ease": "pushGlass",
++    "_rule": "skill section 4 (moves ease in and out); gate 4bc",
++    "_why": "smooth zoom-and-pan to the glass, leaving from rest and still moving at the glass, at the speed stage 2 (pushRoom) takes on into the room: one push, no stop at the glass"
+    }
+   ],
+   "focus": [
+@@ -1360,11 +1361,12 @@
+          [
+           6.79,
+           1,
+-          "enter"
++          "signature"
+          ]
+         ]
+        },
+-       "_why": "the screen wakes: dark text on a lit screen gives T6 contrast"
++       "_rule": "T6; gate 4bc",
++       "_why": "the screen wakes: dark text on a lit screen gives T6 contrast. It brightens in-out over 9 frames (was enter, which put 60% of it in the first frame: a one-frame luma jump of 12 at 53.37 s, gate 4bc)"
+       },
+       {
+        "id": "q0",
+diff --git a/cut/video.json b/cut/video.json
+index 30037ac..d96053f 100644
+--- a/cut/video.json
++++ b/cut/video.json
+@@ -192,6 +192,18 @@
+       0.2,
+       1
+     ],
++    "pushGlass": [
++      0.4,
++      0,
++      0.6,
++      0.84
++    ],
++    "pushRoom": [
++      0.12,
++      0.422,
++      0.2,
++      1
++    ],
+     "enter": [
+       0.05,
+       0.7,
