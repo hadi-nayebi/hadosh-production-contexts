@@ -393,3 +393,12 @@ Verdict unchanged: **don't deliver**. Blockers: 4bd, 4be (to re-read), 4bc and 4
 | 4bb | fixed as proposal **r4-4bb-tilt-landing** (step 59, e8ee920): the dive ends in a tilt up (the map slides down out of frame, the quay comes down in from above, opaque, motion-blurred); cover and audit PASS 84.6–86.6 s; to re-read on the moving render (also the map lights in the quay's feathered corners 85.70–86.10 s, unchanged by this patch) | 85.37–85.81 | `36-cand59_4bb_tilt_85.30-86.40.jpg` |
 
 Verdict unchanged: **don't deliver**. Blockers: 4bb, 4bd, 4be, 4bc, 4az (to re-read on a full render of the 59-step chain), 4ag (still visible), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
+### Gate 4ag as a proposal (hourly run, 2026-12-07 06:32Z)
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4ag | fixed as proposal **r4-4ag-pulses** (step 60): the arcs are no longer lit tubes drawn whole: 20 uncrossed routes (was 30, tangled) as faint 2.05 u filaments, and 43 tapered pulses of light that travel them while L15 speaks and freeze where they are on the hit (82.50 s, PLAN 2.9 "the arcs freeze"); audit with contrast, cover and qa.py PASS on u2-earth; to re-read on the moving render | 79.89–84.61 | `37-4ag_81.93_before_after.jpg`, `37-4ag_82.60_frozen_crop.jpg`, `37-4ag_81.80-82.40_pulses_travel.jpg` |
+
+Verdict unchanged: **don't deliver**. Blockers: 4ag, 4bb, 4bd, 4be, 4bc, 4az (to re-read on a full render of the 60-step chain), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
