@@ -610,3 +610,14 @@ Gate 4ag (Gate run 4, fresh agent): the trade arcs over the Earth (2.8) "read as
 Tried and rejected: a separate wide glow pass under each arc (read as a second band: crescents); two chained drop-shadows (the compiler's `parseShadow` reads only the first, so the glow shrank to 3 px); wider midpoint spacing (0.09) to untangle North America (it lengthened the hops instead).
 
 **Verified** on the 49-step chain from a clean worktree: builders byte-identical but for earth.json; validate 0/0; `audit.mjs --contrast` 77.4–84.7 s every 0.1 s PASS (L3 on every segment; the core first measured 1.99 u after rounding and was raised to 2.05 u); whole-film audit at 0.2 s PASS (773 samples); `cover.mjs` 77.4–84.7 s PASS (0.000%, the 4ao span declared as before); stills 80.6–83.5 s read at full size (`27-4ag_81.93_arcs_before_after.jpg`, `27-4ag_80.6-83.5_after.jpg`). Every render chunk key changes (keys include the compiler), but the compiler change is pixel-neutral elsewhere: stills at 5.0, 11.54, 30.0, 56.633, 62.8, 70.0, 89.5, 100.0, 129.333 and 150.5 s are byte-identical between the 48- and 49-step chains, so only u2-earth's pixels change. Open for the owner: arcs still crowd over the eastern United States (the lit land in view is mostly the Americas and Europe).
+
+## r4-4av-machines-with-quay.patch (hourly run, 2026-12-07 00:33Z; after r4-4ag-token-arcs, step 50)
+
+Gate 4av (Gate run 5 re-read, fresh agent): at 85.80 s the flywheel engine stood on the empty quay as a translucent double exposure; the four idle machines and their shadows faded in over 0.3 s (85.70–86.00 s) after the quay plate was already opaque, so they arrived as ghosts on a set. Changes `plan/build/build_u2.py` and the regenerated `units/02-work/power.json` only.
+
+| Change | Rule |
+|---|---|
+| The idle machines (`m*-dim`) and their occlusion pools and contact shadows (`m*-ao`, `m*-shadow`) take the quay plate's opacity keys (`QUAY_OP`, tf[4] → tf[5], 85.49–85.70 s, smooth): they arrive with the quay inside the fall, where the radial motion carries the change | I6 (objects are part of the place); skill §0 (no fade-in on a set) |
+| Unchanged: each machine still lights at "physical" in turn (`m*-lit`, I9 symbol window) | PLAN 2.10 |
+
+**Verified** on the 50-step chain from a clean worktree: builders byte-identical but for power.json; validate 0/0; `audit.mjs --contrast` 84.6–93.6 s every 0.1 s PASS (I9 smallest 140.5 u); `cover.mjs` 84.6–93.6 s PASS (0.000%); stills 85.4, 85.6, 85.8, 86.1 s read at full size (`28-4av_85.4-86.1_after.jpg`: at 85.80 s the machines stand solid on the quay as it lands).

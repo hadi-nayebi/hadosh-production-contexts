@@ -1,0 +1,239 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 7f7c381..242e58f 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -849,6 +849,10 @@ MACH = [  # asset, x centre, foot y (u), real height (m), alpha box [x0, y0, x1,
+   ('U2-loom', 705, 478, 2.1, (0.07, 0.168, 0.948, 0.826), 'rock'),
+   ('U2-locomotive', 300, 372, 4.4, (0.042, 0.255, 0.94, 0.74), 'roll'),
+   ('U2-printing-press', 865, 486, 2.2, (0.053, 0.154, 0.938, 0.857), 'rock')]
++# gate 4av (fresh-agent re-read 2026-12-07): the idle machines and their shadows faded in over 0.3 s after the quay plate
++# was already opaque (85.70-86.00 s), so they stood on it as translucent ghosts. They belong to the quay: they take its
++# plate's opacity keys and arrive with it, inside the fall (I6: objects are part of the place; skill §0 no fade-on-a-set).
++QUAY_OP = [[0, 0], [q(tf[4]), 0], [q(tf[5]), 1, 'smooth']]
+ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+     persp = (foot - HORIZON) / (FRONT - HORIZON)
+     hu = hm * KM * persp                          # subject height on screen
+@@ -869,12 +873,12 @@ for i, (a, x, foot, hm, bb, mode) in enumerate(MACH):
+         # plane is seen more steeply)
+         {'id': f'm{i}-ao', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 1)], 'radius': [R3(wu * 0.62), R3(max(6, wu * (0.06 + 0.08 * persp)))], 'blend': 'multiply',
+          'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#00000090'], [0.55, '#00000050'], [1, '#00000000']]}}, '_why': 'ambient occlusion on the paving (I8; gate 4n (4))',
+-         'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
++         'tracks': {'opacity': QUAY_OP}},
+         {'id': f'm{i}-shadow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - 2)], 'radius': [R3(wu * 0.5), R3(max(4, wu * (0.03 + 0.04 * persp)))], 'blend': 'multiply',
+          'fill': {'radial': {'fit': 'ellipse', 'stops': [[0, '#000000E0'], [0.5, '#000000B0'], [0.85, '#00000040'], [1, '#00000000']]}}, '_why': 'contact shadow on the paving (I8 cast and contact shadows; gate 4n (4))',
+-         'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
++         'tracks': {'opacity': QUAY_OP}},
+         {'id': f'm{i}-dim', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'grade': {'exposure': -1.3, 'saturation': 0.45},   # r4 #56: at -2.2 stops the idle machines read as black holes in the quay
+-         'tracks': {'opacity': [[0, 0], [q(tf[5]), 0], [q(tf[5] + 0.3), 1]]}},
++         'tracks': {'opacity': QUAY_OP}},
+         {'id': f'm{i}-lit', 'type': 'image', 'asset': a, 'at': [ax, ay], 'size': [MS, MS], 'tracks': {'opacity': [[q(ta), 0], [q(ta + 0.3), 1, 'enter']]},
+          'symbol': {'during': [q(ta), q(t_era)], '_rule': 'I9 from its lighting until "era" ("physical power" on screen)'}},
+         {'id': f'm{i}-glow', 'type': 'shape', 'shape': 'ellipse', 'center': [x, R3(foot - hu * 0.45)], 'radius': [R3(wu * 0.6), R3(hu * 0.6)], 'blend': 'add',
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index f15b456..0694419 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -811,12 +811,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -865,12 +866,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -898,12 +900,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1223,12 +1226,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1277,12 +1281,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1310,12 +1315,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1465,12 +1471,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1519,12 +1526,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1552,12 +1560,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1857,12 +1866,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1911,12 +1921,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
+@@ -1944,12 +1955,13 @@
+           0
+          ],
+          [
+-          1.086,
++          0.877,
+           0
+          ],
+          [
+-          1.386,
+-          1
++          1.086,
++          1,
++          "smooth"
+          ]
+         ]
+        }
