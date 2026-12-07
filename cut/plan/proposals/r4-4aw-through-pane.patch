@@ -1,0 +1,395 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 89e0a36..1628f64 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -12,7 +12,7 @@ L18 - 0.75 and ends at L24 - 0.75. The room->desk handoff is a push-through: the
+ dissolves into the desk plate as the desk camera first sees it, so the cut has a shared element.
+ All sizes cite STANDARDS (T1-T3 effective, L2, I2, I9); timings are measured word onsets (beats.json).
+ """
+-import sys
++import sys, math
+ sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
+ from lib import *
+ 
+@@ -73,12 +73,16 @@ ROOM_SHADE, DESK_SHADE = (767.5, 839.9, 204.9), (705.0, 956.0, 103.7)
+ _Z = (DESK_SHADE[1] - DESK_SHADE[0]) / (ROOM_SHADE[1] - ROOM_SHADE[0])
+ CAM_END = (R3(ROOM_SHADE[0] - (DESK_SHADE[0] - 500) / _Z), R3(ROOM_SHADE[2] - (DESK_SHADE[2] - 281.25) / _Z), R3(_Z))
+ t_trail = word('L18', 'trail')
++# gate 4aw: the camera arrives through the glass still moving, so the room takes the push's momentum and settles: a fast-start
++# 3% drift over 0.5 s ('enter' leaves at speed and eases out, skill section 4 follow-through), then the slow settle as before.
++ROOM_DRIFT = (0.5, 1.03)
++assert ROOM_DRIFT[0] < r(word('L18', 'The')), 'the drift settles before the question'
+ room_cam = {'x': [[0, 500], [r(word('L18', 'The')), 520], [room_u.duration, CAM_END[0], 'in']],
+             'y': [[0, 281.25], [r(word('L18', 'The')), 285], [room_u.duration, CAM_END[1], 'in']],
+-            'zoom': [[0, 1.0], [r(word('L18', 'The')), 1.06, 'signature'], [room_u.duration, CAM_END[2], 'in']],
++            'zoom': [[0, 1.0], [ROOM_DRIFT[0], ROOM_DRIFT[1], 'enter'], [r(word('L18', 'The')), 1.06, 'signature'], [room_u.duration, CAM_END[2], 'in']],
+             '_why': 'a slow settle while the question is asked (camera still for the line, R: hold while read), then a single push to the desk that accelerates into the cut; desk.json eases it out'}
+ room_plate = {'id': 'room', 'type': 'image', 'space': 'world', 'time': [0, room_u.duration], 'asset': 'U3-reading-room', 'at': [0, 0], 'size': [1000, 562.5],
+-              'depth': {'d': 1}, 'z': 0, 'tracks': {'opacity': [[0, 0], [0.6, 1, 'enter']]}, '_why': 'I6: the library reading room at night (fades up from Unit 2\'s push through the library window)'}
++              'depth': {'d': 1}, 'z': 0, '_why': 'I6: the library reading room at night, behind the library glass the camera pushes through (gate 4aw: opaque from the first frame; the glass above it opens onto it)'}
+ # gate 4ap (tools/cover.mjs, I15): the room faded up from black, so the push through the library glass landed on 0.4 s of
+ # black (93.63-94.03 s, the whole frame bare). Under the room, in frame space, lies the last view of u2-power: the library
+ # window's glass at the push's end (its camera's last key, on the plate as placed in power.json), so the room dissolves in
+@@ -90,8 +94,35 @@ _vw, _vh = 1000 / _zz, 562.5 / _zz
+ GLASS_CROP = [R3((_zx - _vw / 2 - _lib['at'][0]) / _lib['size'][0]), R3((_zy - _vh / 2 - _lib['at'][1]) / _lib['size'][1]), R3(_vw / _lib['size'][0]), R3(_vh / _lib['size'][1])]
+ assert GLASS_CROP[0] >= 0 and GLASS_CROP[1] >= 0 and GLASS_CROP[0] + GLASS_CROP[2] <= 1 and GLASS_CROP[1] + GLASS_CROP[3] <= 1, 'the glass view lies on the library plate'
+ ASSETS['U2-library-window'] = {'src': '../02-work/assets/img/U2-library-window.jpg', 'kind': 'image'}
+-glass = {'id': 'through-glass', 'type': 'image', 'space': 'frame', 'time': [0, 0.6], 'asset': 'U2-library-window', 'crop': GLASS_CROP, 'at': [0, 0], 'size': [1000, 562.5], 'z': -1,
+-         '_rule': 'I15 (gate 4ap); skill §5 push-through', '_why': 'u2-power\'s last view, the library glass, under the room as it fades up: the cut dissolves through the window, not through black'}
++# gate 4aw: the room faded up over a still glass, so the push stopped at the cut and read as a dissolve. The glass now lies OVER
++# the room and carries u2-power's push on: it keeps scaling about the frame centre (the push's target) at the push's own
++# zoom rate at the cut, read from power.json's last segment (z = z0 + (z1 - z0) v^3, so the log-rate at the end is
++# 3 (z1 - z0) / (z1 dt)), accelerating, so the glazing bars sweep out past the frame edges; it fades as they go, and the room
++# behind it is already there. Scale keys every 1/30 s (linear between: a sampled exponential, no stop at any key).
++_zk = _pc['zoom'][-2:]; GLASS_RATE = 3 * (_zk[1][1] - _zk[0][1]) / (_zk[1][1] * (_zk[1][0] - _zk[0][0]))
++GLASS_T, GLASS_S = 0.5, 10.0                      # the glass is past the frame and gone at 0.5 s (15 frames: skill section 4, transition 10-20 frames)
++# The push's target (the frame centre) lies on the window's middle glazing bar, so a push about it never clears the bars and
++# the cut still reads as a dissolve (first try, stills 93.567-94.233 s). Measured on the 93.567 s still (column and row
++# luma minima): bars at x 294, 508, 723 u and y 302 u, the sill rail at 535 u. The camera steers into the pane right of the
++# middle bar, below the transom (centre GLASS_PANE, half-size 107 x 116 u) while it pushes: at scale 6 every bar is 640 u or
++# more from the frame centre, past the frame edge, before the glass fades.
++GLASS_PANE, GLASS_HALF = (615.5, 418.5), (107.5, 116.5)
++_ga = (math.log(GLASS_S) - GLASS_RATE * GLASS_T) / GLASS_T ** 2
++assert _ga >= 0, 'the push through the glass does not slow at the cut'
++_gk = [R3(i / 30) for i in range(16)]
++def _gs(t): return math.exp(GLASS_RATE * t + _ga * t * t)
++def _gw(t): v = min(1.0, t / 0.3); return v * v * (3 - 2 * v)    # steer: smoothstep over 0.3 s, no jolt at the cut
++# The glass stays opaque until every bar is 30 u past the frame edge (the first 1/600 s step where both half-sizes clear),
++# then fades over what is left (at least 3 frames): what fades is clear glass, not bars over the room.
++GLASS_CLEAR = R3(next(i / 600 for i in range(1, 600) if _gw(i / 600) == 1 and GLASS_HALF[0] * _gs(i / 600) > 530 and GLASS_HALF[1] * _gs(i / 600) > 311.25))
++assert GLASS_T - GLASS_CLEAR >= 0.1, 'the glass fades over at least 3 frames'
++glass = {'id': 'through-glass', 'type': 'image', 'space': 'frame', 'time': [0, GLASS_T], 'asset': 'U2-library-window', 'crop': GLASS_CROP, 'at': [0, 0], 'size': [1000, 562.5], 'z': 2,
++         'origin': [500, 281.25],
++         'tracks': {'scale': [[0, 1]] + [[t, R3(_gs(t)), 'linear'] for t in _gk[1:]],
++                    'x': [[0, 0]] + [[t, R3(-_gw(t) * _gs(t) * (GLASS_PANE[0] - 500)), 'linear'] for t in _gk[1:]],
++                    'y': [[0, 0]] + [[t, R3(-_gw(t) * _gs(t) * (GLASS_PANE[1] - 281.25)), 'linear'] for t in _gk[1:]],
++                    'opacity': [[0, 1], [GLASS_CLEAR, 1, 'hold'], [GLASS_T, 0, 'exit']]},
++         '_rule': 'I15 (gate 4ap); skill §5 push-through (gate 4aw)', '_why': f'u2-power\'s last view, the library glass, carried on at the push\'s rate ({GLASS_RATE:.2f}/s log-zoom), steering into one pane, until its bars pass the frame edges: the camera goes through the pane into the room'}
+ # Gate note (95 s, "the lamp cone has a hard edge"): the compiler drew a radial fill as a circle of radius max(rx, ry), so
+ # every flat glow or shadow here was cut off along its short axis with a visible rim. radial.fit 'ellipse' stretches it.
+ lamp_glow = {'id': 'lamp-glow', 'type': 'shape', 'shape': 'ellipse', 'space': 'world', 'time': [0, room_u.duration], 'z': 1, 'depth': {'d': 1},
+diff --git a/cut/units/03-origin/room.json b/cut/units/03-origin/room.json
+index d536b7f..b2280f1 100644
+--- a/cut/units/03-origin/room.json
++++ b/cut/units/03-origin/room.json
+@@ -118,6 +118,11 @@
+     0,
+     1.0
+    ],
++   [
++    0.5,
++    1.03,
++    "enter"
++   ],
+    [
+     1.82,
+     1.06,
+@@ -189,7 +194,7 @@
+      "space": "frame",
+      "time": [
+       0,
+-      0.6
++      0.5
+      ],
+      "asset": "U2-library-window",
+      "crop": [
+@@ -206,9 +211,274 @@
+       1000,
+       562.5
+      ],
+-     "z": -1,
+-     "_rule": "I15 (gate 4ap); skill §5 push-through",
+-     "_why": "u2-power's last view, the library glass, under the room as it fades up: the cut dissolves through the window, not through black"
++     "z": 2,
++     "origin": [
++      500,
++      281.25
++     ],
++     "tracks": {
++      "scale": [
++       [
++        0,
++        1
++       ],
++       [
++        0.033,
++        1.075,
++        "linear"
++       ],
++       [
++        0.067,
++        1.172,
++        "linear"
++       ],
++       [
++        0.1,
++        1.289,
++        "linear"
++       ],
++       [
++        0.133,
++        1.434,
++        "linear"
++       ],
++       [
++        0.167,
++        1.619,
++        "linear"
++       ],
++       [
++        0.2,
++        1.843,
++        "linear"
++       ],
++       [
++        0.233,
++        2.121,
++        "linear"
++       ],
++       [
++        0.267,
++        2.48,
++        "linear"
++       ],
++       [
++        0.3,
++        2.921,
++        "linear"
++       ],
++       [
++        0.333,
++        3.478,
++        "linear"
++       ],
++       [
++        0.367,
++        4.213,
++        "linear"
++       ],
++       [
++        0.4,
++        5.132,
++        "linear"
++       ],
++       [
++        0.433,
++        6.323,
++        "linear"
++       ],
++       [
++        0.467,
++        7.933,
++        "linear"
++       ],
++       [
++        0.5,
++        10.0,
++        "linear"
++       ]
++      ],
++      "x": [
++       [
++        0,
++        0
++       ],
++       [
++        0.033,
++        -4.177,
++        "linear"
++       ],
++       [
++        0.067,
++        -17.24,
++        "linear"
++       ],
++       [
++        0.1,
++        -38.603,
++        "linear"
++       ],
++       [
++        0.133,
++        -68.795,
++        "linear"
++       ],
++       [
++        0.167,
++        -109.337,
++        "linear"
++       ],
++       [
++        0.2,
++        -157.654,
++        "linear"
++       ],
++       [
++        0.233,
++        -213.757,
++        "linear"
++       ],
++       [
++        0.267,
++        -276.835,
++        "linear"
++       ],
++       [
++        0.3,
++        -337.318,
++        "linear"
++       ],
++       [
++        0.333,
++        -401.681,
++        "linear"
++       ],
++       [
++        0.367,
++        -486.552,
++        "linear"
++       ],
++       [
++        0.4,
++        -592.771,
++        "linear"
++       ],
++       [
++        0.433,
++        -730.346,
++        "linear"
++       ],
++       [
++        0.467,
++        -916.273,
++        "linear"
++       ],
++       [
++        0.5,
++        -1155.0,
++        "linear"
++       ]
++      ],
++      "y": [
++       [
++        0,
++        0
++       ],
++       [
++        0.033,
++        -4.963,
++        "linear"
++       ],
++       [
++        0.067,
++        -20.487,
++        "linear"
++       ],
++       [
++        0.1,
++        -45.872,
++        "linear"
++       ],
++       [
++        0.133,
++        -81.75,
++        "linear"
++       ],
++       [
++        0.167,
++        -129.926,
++        "linear"
++       ],
++       [
++        0.2,
++        -187.342,
++        "linear"
++       ],
++       [
++        0.233,
++        -254.01,
++        "linear"
++       ],
++       [
++        0.267,
++        -328.967,
++        "linear"
++       ],
++       [
++        0.3,
++        -400.839,
++        "linear"
++       ],
++       [
++        0.333,
++        -477.322,
++        "linear"
++       ],
++       [
++        0.367,
++        -578.176,
++        "linear"
++       ],
++       [
++        0.4,
++        -704.397,
++        "linear"
++       ],
++       [
++        0.433,
++        -867.878,
++        "linear"
++       ],
++       [
++        0.467,
++        -1088.818,
++        "linear"
++       ],
++       [
++        0.5,
++        -1372.5,
++        "linear"
++       ]
++      ],
++      "opacity": [
++       [
++        0,
++        1
++       ],
++       [
++        0.395,
++        1,
++        "hold"
++       ],
++       [
++        0.5,
++        0,
++        "exit"
++       ]
++      ]
++     },
++     "_rule": "I15 (gate 4ap); skill §5 push-through (gate 4aw)",
++     "_why": "u2-power's last view, the library glass, carried on at the push's rate (2.02/s log-zoom), steering into one pane, until its bars pass the frame edges: the camera goes through the pane into the room"
+     },
+     {
+      "id": "room",
+@@ -231,20 +501,7 @@
+       "d": 1
+      },
+      "z": 0,
+-     "tracks": {
+-      "opacity": [
+-       [
+-        0,
+-        0
+-       ],
+-       [
+-        0.6,
+-        1,
+-        "enter"
+-       ]
+-      ]
+-     },
+-     "_why": "I6: the library reading room at night (fades up from Unit 2's push through the library window)"
++     "_why": "I6: the library reading room at night, behind the library glass the camera pushes through (gate 4aw: opaque from the first frame; the glass above it opens onto it)"
+     },
+     {
+      "id": "lamp-glow",

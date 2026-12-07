@@ -621,3 +621,16 @@ Gate 4av (Gate run 5 re-read, fresh agent): at 85.80 s the flywheel engine stood
 | Unchanged: each machine still lights at "physical" in turn (`m*-lit`, I9 symbol window) | PLAN 2.10 |
 
 **Verified** on the 50-step chain from a clean worktree: builders byte-identical but for power.json; validate 0/0; `audit.mjs --contrast` 84.6–93.6 s every 0.1 s PASS (I9 smallest 140.5 u); `cover.mjs` 84.6–93.6 s PASS (0.000%); stills 85.4, 85.6, 85.8, 86.1 s read at full size (`28-4av_85.4-86.1_after.jpg`: at 85.80 s the machines stand solid on the quay as it lands).
+
+## r4-4aw-through-pane.patch (hourly run, 2026-12-07 01:33Z; after r4-4av-machines-with-quay, step 51)
+
+Gate row 4aw (Gate run 5): the push through the library glass landed as a dissolve (93.667–93.80 s): r4-4ap-through-glass laid u2-power's last view under the room as a still, and the room faded up over it, so the push stopped at the cut. Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/room.json`. No timing, text or audio change; `desk.json` unchanged.
+
+| Change | Rule |
+|---|---|
+| The glass lies over the room (z 2) and carries u2-power's push on: it scales about the frame centre from the push's own log-zoom rate at the cut (2.02/s, read from power.json's last segment, `z0 + (z1 − z0) v³`), accelerating (no slower at any key; asserted) to 10× at 0.5 s, keyed every 1/30 s | Skill §5 (push-through), §4 (no stop at the join) |
+| The push's target, the frame centre, lies on the window's middle glazing bar, so it steers into the pane right of it, below the transom (centre 615.5, 418.5 u, half-size 107.5 × 116.5 u, measured from the column and row luma minima of the 93.567 s still), with a smoothstep over 0.3 s: the bars sweep out past the frame edges (first try, without the steer, left the middle bar in frame) | Skill §5 |
+| The glass stays opaque until every bar is 30 u past the frame edge (0.395 s, found on the curve), then fades over 0.105 s ('exit'): what fades is clear glass, not bars over the room. The room is opaque from its first frame under it (no fade from the glass's colour) | I15; skill §5 (no crossfade between unrelated frames) |
+| The room camera takes the push's momentum: a fast-start 3% drift over 0.5 s ('enter'), then the existing slow settle to 1.06 at "The" | Skill §4 (follow-through) |
+
+**Verified** on the 51-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0), with the 4au compiler (ebfdf8c, adaptive motion blur: the glass's frames take up to 32 samples): `cover.mjs` 93.0–94.6 s PASS (0.000%); `audit.mjs --contrast` 93.0–95.5 s every 0.033 s PASS; stills 93.60–94.23 s read at full size (`reviews/r3-gate-evidence/29-cand51_4aw_through_pane_93.60-94.23.jpg`): the bars open outward from the pane, the last leaves the left edge at about 94.0 s, then clear warm glass for a frame and the reading room. For the eye at the fresh-agent re-read: the view through the glass is the library window plate's own interior (an arched hall with a chandelier), not the reading room, so the pane is a different room for about 0.4 s; the transition is the glass, not a match of the two interiors.

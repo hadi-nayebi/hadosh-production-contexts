@@ -303,3 +303,13 @@ The stepped blur (4au) recurs at 56.57, 56.83, 60.20 and 62.80 s.
 Also noted by the reviewer, not yet rows: the cloud texture on the Earth is soft and blocky at 80.03 s (the Earth plate at its largest; part of 4r's plate resolution); at the 129.37 s cut the library's particle swarm doesn't carry into the classroom; yellow-green fringes on the classroom's blurred foreground chairs at 129.37 s.
 
 Verdict unchanged: **don't deliver**. Blockers: 4au, 4aw, 4ax, 4ay (new, open); 4av (fixed in proposal r4-4av-machines-with-quay, step 50) and the final 4ag, both to re-read on the next full render; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
+## Hourly run 2026-12-07 01:33Z: 4au and 4aw (fixes, to re-read on the next full render)
+
+| Row | Status | Evidence |
+|---|---|---|
+| 4au | **fixed in the compiler** (ebfdf8c, branch): STANDARDS I16, adaptive motion-blur samples. A frame takes more samples, up to 32, until consecutive ones are at most 2 px apart on screen (camera at every live depth factor, and every tracked node's box), summed in float; every other frame keeps 6 and is byte-identical (40.0 and 100.0 s stills identical to the old compiler). On the 50-step chain 1,137 of 4,633 frames are raised, 270 at the cap, 1.51× the samples (`tools/shutter.mjs`). The 89.53 s quay → offices whip is a smear instead of 6 copies; the eraser at 150.60 s has no stepped edge. `cover.mjs` 46–100 s with the new samples (17,885 sub-frames) PASS. Re-read on the next full render, including the capped frames (whips at 52.5–53.9, 56.5–56.9, 74–76, 78–80.8, 89.2–90.2 s and the chalk stick in Unit 4) | `29-4au_89.53_fixed6_vs_adaptive.jpg`, `29-4au_150.60_fixed6_vs_adaptive.jpg` (top: fixed 6; bottom: adaptive) |
+| 4aw | **fixed in proposal r4-4aw-through-pane** (step 51): the glass lies over the room and carries the push on at its own rate, steering into one pane so the glazing bars sweep out past the frame edges before the clear glass fades onto the room, which drifts on with the push's momentum | `29-cand51_4aw_through_pane_93.60-94.23.jpg` |
+
+Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ax, 4ay (open); 4au, 4aw, 4av and the final 4ag to re-read on the next full render; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi). Note for the next full render: the adaptive shutter costs about 1.5× the samples plus a float read-back on raised frames, so the 51-step render may not fit one hourly run on two processes; the chunk keys carry over between runs.
+
