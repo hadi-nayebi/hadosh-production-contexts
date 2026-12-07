@@ -859,3 +859,15 @@ Gate row 4bp, the stack (Gate run 9, fresh agent): the attention / feed-forward 
 | The attention glow re-centred on the top block | — |
 
 **Verified** on the 68-step chain plus this patch: candidate.sh 69 steps from a clean worktree, builders reproduce the JSON byte for byte, validate 0/0; `audit.mjs --contrast` 113.0–118.5 s every 0.033 s PASS (I9 smallest 124.5 u, every block ≥ 75% visible); `cover.mjs` PASS; stills read: `reviews/r3-gate-evidence/47-4bp_116.60.jpg` (full size), `47-4bp_drop_115.13-116.6.jpg` (the set-down, cropped), `47-4bp_sheet_115.4-117.6.jpg` (25%). Not done in this step (rest of 4bp): the probability bars as wooden bars with the 9%/12% bars at least L2 tall, and dropping the labels' halo where T6 allows.
+
+## r4-4bg-murmuring-hold.patch (hourly run, 2026-12-07 09:32Z; after r4-4bp-block-contact, step 70)
+
+Gate row 4bg, first part (Gate run 9, fresh agent; Hadi P16, "I still don't see the swarm as real flock of birds"): from 24.5 s Google's 2026 flock was a near-uniform disc, its edge as dense as its centre, for 8 s. Each of its 2,600 birds was sprung to a fixed point of a disk (`hold-2026`: seek cluster, disk, arrive spring). Changes `plan/build/build_u1.py` and the regenerated `units/01-scale/sky.json`.
+
+| Change | Rule |
+|---|---|
+| `hold-2026` (L04 start → "tenth") flies free: no arrival spring, topological 7-neighbour flocking (separation [5, 1.0], own population only), curl noise, the flight envelope (55–190 u/s, turn rate 4 rad/s: never hovering), one slowly wandering attractor (lissajous about (745, 195), amp [55, 22], 6.5 s, strength 120) and a soft wall round the disk's footprint (rect x 625–870, y 70–320, strength 420) | skill §6 (murmuration model: topological neighbours, denser at the edge, turning waves); P16 |
+| The hero holds its point in the flock (`hero-hold-2026`) while the birds wheel round it | I13, skill §1.5 |
+| Tuning, measured on stills: attract 230 collapsed the flock into a knot a fifth of the human flock's size (breaks the 1/10 comparison); separation 2.5 with attract 60 spread it over the labels and roofs; attract 120, separation 1.0, wall 420 keeps the footprint and folds into bands and holes. With the wall at 895 u, overshoot reached 984 u (past action-safe, 965 u); the wall now ends at 870 u | I2, SMPTE action-safe (T5 note) |
+
+**Verified** on the 69-step chain plus this patch: candidate.sh 70 steps from a clean worktree, builders reproduce the JSON byte for byte, validate 0/0; `audit.mjs --contrast` 24.0–38.5 s every 0.1 s PASS (I3 particles on every label; I13 hero core 4.21–4.27 u); `cover.mjs` 24–38 s PASS; stills read: `reviews/r3-gate-evidence/48-4bg_hold_25.0-33.4.jpg` (25%, every 0.7 s), `48-4bg_30.10_pre-contain.jpg` (full size, the run before the wall was pulled in). Not done (rest of 4bg): "1/10" is still a 5×2 grid of identical clumps (`ten-flocks`; PLAN 1.11 asks for an arc, `48-4bg_tenths_32.2-36.4.jpg`) and the ×N river is a rigidly rotating ring (`river`, orbit spring).

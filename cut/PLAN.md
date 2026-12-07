@@ -192,6 +192,8 @@ _Times in 1.0–1.6 are clip boundaries from `plan/timeline.json`. Inside those 
 - **M:** at "usable" (L04+1.85), warm sparks rise from the city's lit windows (people's writing) and gather into a compact warm-lit flock, one tenth of the Google flock's area.
 - **T:** at "three hundred trillion" (L04+5.73), "≈ 300 trillion tokens" in T1 38 u, and "all usable public text people have written · Epoch AI estimate" in T2 25 u.
 
+- **Gate 4bg (proposal `r4-4bg-murmuring-hold`, P16):** from L04's start to "tenth" the Google flock is a murmuration, not a held disc: birds fly free (topological 7 neighbours, 55–190 u/s, turn-rate limit) round one slowly wandering attractor inside the disk's footprint (soft wall, right edge 870 u inside action-safe), so its outline folds and rolls with dense bands; the hero holds its place in it.
+
 **1.11 L05 "That's about a tenth of Google's monthly volume.", 32.54–35.42**
 - **M:** at "tenth" (L05+0.96), the Google murmuration divides into 10 sub-flocks the size of the human flock, arranged on an arc. The human flock settles beside them.
 - **T:** "1/10" at T3 48 u.
