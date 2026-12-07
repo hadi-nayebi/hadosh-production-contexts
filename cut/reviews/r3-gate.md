@@ -421,3 +421,11 @@ No black or empty frames, plate edges, crossfades between unrelated shots, or st
 
 Verdict unchanged: **don't deliver**. Blockers: 4bf (new); u2-city, u2-energy and Units 1, 3 (desk), 4 not re-read on this chain, and the whole-film render with audio (seams, A1, qa.py, audioqa) of the 60-step chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
 
+### Gate 4bf as a proposal (hourly run, 2026-12-07 06:32Z)
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4bf | fixed as proposal **r4-4bf-solid-quay** (step 61): the unfaded quay is full at the landing (was 0.3 s after); map lights only inside the motion-blurred tilt, none from 85.77 s; cover and audit with contrast PASS 84.6–86.6 s; to re-read on the moving render | 85.6–86.1 | `39-4bf_85.60-86.00.jpg` |
+
+Verdict unchanged: **don't deliver**. Blockers: 4bf (to re-read); u2-city, u2-energy and Units 1, 3 (desk), 4 not re-read on this chain, and the whole-film render with audio of the 61-step chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+

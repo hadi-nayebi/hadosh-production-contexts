@@ -1,0 +1,73 @@
+diff --git a/cut/plan/build/build_u2.py b/cut/plan/build/build_u2.py
+index 73e40e2..33f3912 100644
+--- a/cut/plan/build/build_u2.py
++++ b/cut/plan/build/build_u2.py
+@@ -909,7 +909,12 @@ tf = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [W / RG2[2] * 0.3
+ # frame with its opaque core: the Earth until the region's core (1 - 2 x FEATHER of its width, plus 10%) spans the frame, the
+ # region and city until the solid quay is in.
+ t_reg_core = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [W / (RG2[2] * (1 - 2 * 0.15)) * 1.1])[0]
+-t_solid = R3(t_fall1 + 0.3)
++# gate 4bf (Gate run 8, fresh agent): with the solid quay arriving 0.3 s after the landing, the map's lights showed through the
++# feathered quay's edges on a picture that had stopped (85.83-86.10 s: "dirt on the lens"). The solid copy now fades in over
++# the tilt's last 0.2 s and is full at the landing, while the picture is still moving and motion-blurred; the map plates go
++# 0.05 s later, as before relative to t_solid.
++SOLID_IN = 0.2
++t_solid = t_fall1
+ FEATHER = {'left': 0.15, 'right': 0.15, 'top': 0.15, 'bottom': 0.15}
+ tp_s = zoom_times(CAM_P0, CAM_P1, t_fall0, t_fall1, 'signature', [W / GD2 * 0.9, W / GD2 * 1.3])
+ power = [STARS('stars', pu.duration, [[0, 1], [q(tp_s[0]), 1], [q(tp_s[1]), 0, 'smooth']]),
+@@ -919,7 +924,7 @@ power = [STARS('stars', pu.duration, [[0, 1], [q(tp_s[0]), 1], [q(tp_s[1]), 0, '
+          plate('industrial', 'U2-industrial', IND, 4, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(tf[4]), 0], [q(tf[5]), 1, 'smooth']]}, edgeFade=FEATHER),
+          # r4 #86: the 6% edge fade softens the plate as it comes out of the Earth, but once the camera lands at zoom 1 it left a
+          # dark border round the frame. An unfaded copy takes over as the fall lands (same picture, so only the edges change).
+-         plate('industrial-solid', 'U2-industrial', IND, 4, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [q(t_solid), 1, 'smooth']]}),
++         plate('industrial-solid', 'U2-industrial', IND, 4, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [R3(q(t_solid) - SOLID_IN), 0], [q(t_solid), 1, 'smooth']]}),
+          # r4 #87: the towers plate sat beside the quay plate as a second rectangle during the fall; it appears after the landing
+          plate('towers', 'U2-towers', TOW, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]}),
+          plate('library', 'U2-library-glazed', LIB, 2, unit_dur=pu.duration, tracks={'opacity': [[0, 0], [q(t_fall1), 0], [R3(q(t_fall1) + 0.3), 1]]},
+diff --git a/cut/units/02-work/power.json b/cut/units/02-work/power.json
+index 5c02fae..6b21751 100644
+--- a/cut/units/02-work/power.json
++++ b/cut/units/02-work/power.json
+@@ -353,11 +353,11 @@
+         "smooth"
+        ],
+        [
+-        1.5,
++        1.2,
+         1
+        ],
+        [
+-        1.55,
++        1.25,
+         0
+        ]
+       ],
+@@ -421,11 +421,11 @@
+         "smooth"
+        ],
+        [
+-        1.5,
++        1.2,
+         1
+        ],
+        [
+-        1.55,
++        1.25,
+         0
+        ]
+       ],
+@@ -536,11 +536,11 @@
+         0
+        ],
+        [
+-        1.2,
++        1.0,
+         0
+        ],
+        [
+-        1.5,
++        1.2,
+         1,
+         "smooth"
+        ]

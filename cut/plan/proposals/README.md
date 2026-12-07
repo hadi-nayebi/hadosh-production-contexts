@@ -744,3 +744,13 @@ Gate row 4ag (Gate run 6, fresh agent): over the Earth the trade arcs still read
 
 **Verified** on the 59-step chain from a clean worktree (candidate.sh then this patch: builders byte-identical, validate 0/0): `audit.mjs --contrast` 77.4–84.7 s every 0.033 s PASS (L3 on every trail segment); whole-film audit at 0.2 s PASS (773 samples); `cover.mjs` 77.4–84.7 s PASS (0.000%); u2-earth rendered alone (214 frames) and `qa.py` PASS (allowStill 82.50 s → end); mean frame difference 81.9–82.5 s 0.32 luma, 1.45% of pixels changing (the pulses), 82.5–84.6 s 0.06 (the designed hold). Compiler pixel-neutral: stills at 5.0, 30.0, 56.633, 100.0, 129.333, 150.5 s byte-identical with and without the `trail` change. Stills read at full size: `reviews/r3-gate-evidence/37-4ag_81.93_before_after.jpg`, `37-4ag_82.60_frozen_crop.jpg`, `37-4ag_81.80-82.40_pulses_travel.jpg`. Open for the re-read: at 25% scale a pulse is about 4 px with its glow; the routes over the eastern United States still converge on its lit cities (no crossings).
 
+## r4-4bf-solid-quay.patch (hourly run, 2026-12-07 06:32Z; after r4-4ag-pulses, step 61)
+
+Gate row 4bf (Gate run 8, fresh agent): after the 4bb tilt, the map's lights showed through the feathered quay plate's edges until the unfaded copy came in 0.3 s after the landing (85.83–86.10 s), on a picture that had stopped: "dirt on the lens". Changes `plan/build/build_u2.py` and the regenerated `units/02-work/power.json`. The quay plate is exactly the frame at the landing (IND 1000 × 562.5 u, camera zoom 1), so any feather on it is in frame; the fix is timing, not a smaller feather.
+
+| Change | Rule |
+|---|---|
+| `industrial-solid` fades in over the tilt's last 0.2 s (`SOLID_IN`) and is full at the landing (`t_solid` = t_fall1, was + 0.3 s); the region and city plates still leave 0.05 s after it, so nothing is bare under the feather | gate 4bf; I15 |
+
+**Verified** on the 60-step chain plus this patch from a clean worktree: builders reproduce the JSON, validate 0/0; `cover.mjs` 84.6–86.6 s PASS (0.000%); `audit.mjs --contrast` 84.6–86.6 s every 0.033 s PASS; stills 85.60–86.10 s read at full size (`reviews/r3-gate-evidence/39-4bf_85.60-86.00.jpg`): map lights only in the motion-blurred tilt (85.60–85.70 s), none from 85.77 s.
+
