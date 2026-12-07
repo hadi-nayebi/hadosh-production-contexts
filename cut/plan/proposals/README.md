@@ -910,3 +910,14 @@ Gate row 4bp, the rest (Gate run 9, fresh agent): the next-word shares (3.3, "ov
 | **Length 2.5 u per percent** (box 22.5 u, fridge 30, bag 42.5, oven 155), the row moved 95 u left (bar start x 705) so "62%" still ends at x 939, inside title-safe | 4bp ("the 9% and 12% bars are tiny"); T5 |
 
 Unchanged: the words and shares (T1 34 u), their times and halos (T6 needs them on the lamp-lit wood: the bars' maple is lighter than the desk, the text sits beside it, not on it). Verified (scratch worktree of the 72-step chain): validate 0/0; `audit.mjs --contrast` 108.0–112.5 s every 0.05 s PASS; `cover.mjs` PASS; stills read full size (`51-4bp_wood-bars_110.4.jpg`, `51-4bp_wood-bars-grow_109.5-110.1.jpg`: the bars grow from the words as before, fading in). Still open in 4bp for the fresh read: the label halos (kept: T6).
+
+## r4-4bs-river-swell.patch (hourly run, 2026-12-07 12:32Z; after r4-4bp-wood-bars, step 74)
+
+Gate row 4bs (Gate run 10 partial, fresh agent on stills): from 41.8 s the river of r4-4bg-river settled into an even-width "C" band. Changes `plan/build/build_u1.py`, the regenerated `units/01-scale/sky.json`, the re-captured `plan/handoff/u1-sky-birds.json` (2,709 birds in frame; hero unchanged at 592.72, 412.09) and the regenerated `units/02-work/street.json`. Compiler: one opt-in sub-field, `orbit.free.swell` (pixel-neutral for films that don't set it).
+
+| Change | Rule |
+|---|---|
+| **The band breathes**: each bird's place across the band (radius 140–182 u, was 150–172) is scaled by 1 + 0.9 sin(3θ − 1.1 t), so the river swells and pinches in three travelling lobes (0.1–1.9× its width) | 4bs; skill §6 (denser where turning birds bunch); P16 |
+| **A radial wave runs round it**: 18 u sin(2θ + 1.7 t), against the flow, so the stream bends and the loop is never a clean circle | 4bs ("a turning wave"); skill §6 |
+
+Verified (scratch worktree of the 73-step chain): validate 0/0; `audit.mjs --contrast` 37.5–47.2 s every 0.1 s PASS; `cover.mjs` 37.5–47.2 s PASS; stills 40.5–44.8 s read (`52-4bs_river-swell_40.5-44.8.jpg`: swells, pinches and stragglers, the take-off unchanged) and either side of the 46.85 s cut (`52-4bs_cut_46.80-46.90.jpg`: the same birds in the same place). Still open: 4bt (the dive keeps the arch), the near side of the ellipse larger (depth by angle) as a further lead in 4bs.
