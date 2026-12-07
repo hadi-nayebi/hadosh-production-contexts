@@ -1,13 +1,4 @@
-"""Render the five approved Direction fixes over the released computer cut.
-
-Use the existing Direction Continuity source directory on PYTHONPATH. Run:
-    PYTHONPATH=source python render_approved.py baseline.mp4 review.mp4
-
-Baseline is Five Direction Revisions (Drive 1L3GV76O_VNaxpEMQ1nAPazjkUN1zBP-6).
-Review only: full-film source interval 05:04.567–07:36.267. The output is
-151.300 s, including the 12-frame pause cut between the spoken lines.
-Drive review: https://drive.google.com/file/d/1SjPMT9kMg4ttM1K3McWGJ8LSQUWl0CD3/view
-"""
+"""Render the corrected Direction review over the released computer cut."""
 import argparse
 from functools import lru_cache
 from pathlib import Path
@@ -20,9 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.interpolate import PchipInterpolator
 
 from home_space import local_geometry
-from render import C, D, W, H, circle, color, ease, line, local_offsets, names, pt
+from render import C, D, W, H, color, ease, line
 from shot_clock import pose_time
-from workshop_geometry import origin_world, project, state
 
 FPS = 30
 END = 4551                         # full-film end reference 00:07:36.267
@@ -30,13 +20,6 @@ REMOVE = (2492, 2504)               # 12 frames of the room-tone hold after Beat
 AXES = np.array([(270, 28), (-217, 42), (0, -194)])
 RAIL = np.array([116, 139, 131])
 LABEL = (213, 222, 212)
-PAIR = ('houseboat', 'cutter')
-TIPS = {name: C + local_offsets(1)[names.index(name)] for name in PAIR}
-WORLD = np.array([state['points'][name] for name in names])
-WORLD[:, 2] += origin_world[2]
-MEAN = WORLD.mean(axis=0)
-UNITS = np.array([np.linalg.norm(project(MEAN + u / 2) - project(MEAN - u / 2)) * .64
-                  for u in np.eye(3)])
 FONT = '/usr/share/fonts/truetype/open-sans/OpenSans-Semibold.ttf'
 # Give the question a stable plane. Catch up as the narrator proposes material,
 # before the original wooden-home lift. Both ends join the released camera.
@@ -86,24 +69,6 @@ def axes_recall(image, t):
         overlay(image, draw, window(t, onset-.10, 21.47, .26, .58))
 
 
-def pair_guides(image, t):
-    for index, (start, end) in enumerate(((66.69,67.27), (67.27,67.78), (67.78,69.23))):
-        def draw(layer):
-            ray = AXES[index] / np.linalg.norm(AXES[index])
-            normal = np.array([-ray[1], ray[0]])
-            line(layer, C-ray*145, C+AXES[index]*.88, RAIL, 1)
-            # Compare the actual registered coordinate; the two parallel tracks
-            # provide legibility while keeping their along-axis distances intact.
-            for name, side in zip(PAIR, (-1, 1)):
-                value = (WORLD[names.index(name)]-MEAN)[index]
-                foot = C + ray * value*UNITS[index] + normal*5*side
-                tip = TIPS[name]
-                line(layer, tip, foot, np.asarray(color[name])*.64, 1)
-                circle(layer, foot, 3.8, color[name])
-                cv.circle(layer, pt(tip), 7*16, color[name], 1, cv.LINE_AA, 4)
-        overlay(image, draw, window(t, start, end, .10, .12))
-
-
 @lru_cache(maxsize=4)
 def fleet(name):
     raw = cv.imread(str(D/'fleet'/f'{name}.png'), cv.IMREAD_UNCHANGED)
@@ -150,10 +115,12 @@ def question(image, t, picture_time):
 
 
 def edit(image, t, picture_time):
+    # Beat 057 keeps the original graph, labels, and camera. Its screen rails
+    # are schematic: never use them as the basis for drawing world components.
+    # If a future beat teaches components, project the 3D box and its endpoints
+    # together from the same origin and camera, then verify alignment in render.
     if 17.2 < t < 21.5:
         axes_recall(image, t)
-    elif 66.6 < t < 69.24:
-        pair_guides(image, t)
     elif 70.38 < t < 73.28:
         purpose(image, t)
     elif 133.94 < t < 140.8:
