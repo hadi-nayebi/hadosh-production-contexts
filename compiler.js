@@ -220,7 +220,7 @@ function tileMesh(n, style) {
   const geo = new RoundedBoxGeometry(1, 1, style.depth || .22, 3, style.bevel || .08);
   const iuv = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); const iglow = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2);
   geo.setAttribute('iUV', iuv); geo.setAttribute('iGlow', iglow);
-  const mat = new THREE.MeshStandardMaterial({ map: ATLAS.tex, color: new THREE.Color(style.tint || '#ffffff'), roughness: style.roughness ?? .45, metalness: style.metalness ?? 0, emissive: new THREE.Color(style.glow || '#ff9a2e'), emissiveIntensity: 1, transparent: true });
+  const mat = new THREE.MeshStandardMaterial({ map: ATLAS.tex, color: new THREE.Color(style.tint || '#ffffff'), roughness: style.roughness ?? .45, metalness: style.metalness ?? 0, emissive: new THREE.Color(style.glow || '#ff9a2e'), emissiveIntensity: 1, transparent: true, envMapIntensity: style.env ?? 1 });
   const edge = new THREE.Color(style.edge || '#ffb347');
   mat.onBeforeCompile = sh => {
     sh.uniforms.uEdge = { value: edge };
@@ -447,6 +447,24 @@ BUILD.label = (o) => {
   return { obj: mesh, update };
 };
 
+BUILD.card = (o) => {
+  const px = o.px || 120; const c = document.createElement('canvas'); const g = c.getContext('2d'); const font = `${o.weight || 600} ${px}px ${o.family || 'Inter Display'}`;
+  g.font = font; const lines = String(o.text).split('\n'); const lh = px * 1.22; const pad = px * .55;
+  const tw = Math.max(...lines.map(l => g.measureText(l).width)); c.width = Math.ceil(Math.max(tw + pad * 2, (o.minWidthPx || 0))); c.height = Math.ceil(lh * lines.length + pad * 1.6);
+  g.fillStyle = o.paper || '#f3ead8'; g.fillRect(0, 0, c.width, c.height);
+  if (o.rule) { g.fillStyle = o.rule; g.fillRect(pad * .5, c.height - pad * .45, c.width - pad, Math.max(3, px * .05)); }
+  g.font = font; g.textBaseline = 'middle'; g.textAlign = o.align === 'left' ? 'left' : 'center';
+  lines.forEach((l, i) => { g.fillStyle = (o.colors && o.colors[i]) || o.ink || '#22201c'; g.fillText(l, o.align === 'left' ? pad : c.width / 2, pad * .8 + lh * (i + .5)); });
+  const tex = canvasTex(c); const H = o.height * c.height / lh; const W = H * c.width / c.height; const T = o.thick || H * .02;
+  const face = new THREE.MeshStandardMaterial({ map: tex, roughness: .85 }); const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(o.paper || '#f3ead8').multiplyScalar(.8), roughness: .9 });
+  const geo = new THREE.BoxGeometry(W, H, T); geo.translate(0, H / 2, 0);
+  const card = new THREE.Mesh(geo, [side, side, side, side, face, side]); card.castShadow = true; card.receiveShadow = true;
+  const pivot = new THREE.Group(); pivot.add(card);
+  if (o.pole) { const pl = new THREE.Mesh(new THREE.CylinderGeometry(H * .03, H * .03, o.pole, 10), new THREE.MeshStandardMaterial({ color: o.poleColor || '#b08a5a', roughness: .6 })); pl.position.set(0, -o.pole / 2, -T); pl.castShadow = true; pivot.add(pl); }
+  else if (o.stand !== false) { const st = new THREE.Mesh(new THREE.BoxGeometry(W * .35, H * .05, H * .3), new THREE.MeshStandardMaterial({ color: o.standColor || '#2a2622', roughness: .5, metalness: .3 })); st.position.set(0, H * .025, -T * 2); st.castShadow = true; pivot.add(st); card.position.y = H * .04; }
+  const update = (t, P) => { const u = P.show ?? 1; const e = ease('outBack', u); card.rotation.x = -(1 - e) * 1.45 + (o.lean ?? -0.12); card.scale.setScalar(Math.max(1e-4, Math.min(1, u * 4))); pivot.visible = u > 0.001; };
+  return { obj: pivot, update };
+};
 // a set of arcs between points (attention weights, routes). Each arc draws on, thickness from its weight.
 BUILD.arcs = (o, ctx) => {
   const grp = new THREE.Group(); const arcs = [];
@@ -567,7 +585,10 @@ class Unit {
     if (S.bgColor) this.scene.background = new THREE.Color(...tv(S.bgColor, t));
     for (const it of this.items) {
       const o = it.o, tr = o.tracks || {};
-      if (it.light) { if (tr.intensity) it.obj.intensity = tv(tr.intensity, t); if (tr.p) it.obj.position.set(...tv(tr.p, t)); if (tr.color) it.obj.color.setRGB(...tv(tr.color, t)); continue; }
+      if (it.light) { if (tr.intensity) it.obj.intensity = tv(tr.intensity, t); if (tr.p) it.obj.position.set(...tv(tr.p, t)); if (tr.color) it.obj.color.setRGB(...tv(tr.color, t));
+        if (tr.target && it.obj.target) { const tg = tv(tr.target, t); it.obj.target.position.set(...tg); if (o.follow) it.obj.position.set(tg[0] + o.follow[0], tg[1] + o.follow[1], tg[2] + o.follow[2]); it.obj.target.updateMatrixWorld(); }
+        if (tr.area && it.obj.shadow?.camera?.isOrthographicCamera) { const a = tv(tr.area, t); Object.assign(it.obj.shadow.camera, { left: -a, right: a, top: a, bottom: -a }); it.obj.shadow.camera.updateProjectionMatrix(); }
+        continue; }
       if (tr.p) it.obj.position.set(...tv(tr.p, t)); if (tr.r) it.obj.rotation.set(...tv(tr.r, t).map(v => v * D2R));
       if (tr.s !== undefined) { const s = tv(tr.s, t); isArr(s) ? it.obj.scale.set(...s) : it.obj.scale.setScalar(Math.max(1e-4, s)); }
       if (o.spin) it.obj.rotation.y = (o.r ? o.r[1] * D2R : 0) + t * o.spin * D2R;
@@ -600,6 +621,16 @@ const GradeShader = {
     gl_FragColor = vec4(c,1.);
   }`,
 };
+const TiltShader = {
+  uniforms: { tDiffuse: { value: null }, uDir: { value: new THREE.Vector2(1, 0) }, uFocus: { value: .5 }, uWidth: { value: .12 }, uFall: { value: .35 }, uMax: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uDir; uniform float uFocus,uWidth,uFall,uMax; varying vec2 vUv;
+  void main(){ float d = abs(vUv.y-uFocus); float r = uMax*smoothstep(uWidth, uWidth+uFall, d);
+    if (r < 0.25) { gl_FragColor = texture2D(tDiffuse,vUv); return; }
+    vec4 c = vec4(0.); float w = 0.;
+    for (int i=-6;i<=6;i++){ float k=float(i)/6.; float g=exp(-k*k*2.); c += g*texture2D(tDiffuse, vUv + uDir*k*r); w += g; }
+    gl_FragColor = c/w; }`,
+};
 const MixShader = {
   uniforms: { tA: { value: null }, tB: { value: null }, uMix: { value: 0 }, uMode: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
@@ -610,7 +641,7 @@ const MixShader = {
     gl_FragColor=mix(a,b,m); }`,
 };
 
-let renderer, composer, bloom, grade, ENVTEX, units = [], rtA, rtB, mixQuad, fsScene, fsCam;
+let tiltH, tiltV, renderer, composer, bloom, grade, ENVTEX, units = [], rtA, rtB, mixQuad, fsScene, fsCam;
 export async function load(filmUrl) {
   FILM = await (await fetch(filmUrl)).json(); const SC = +(new URLSearchParams(location.search).get('scale') || 1); FILM.width = Math.round(FILM.width * SC); FILM.height = Math.round(FILM.height * SC); ASSETDIR = new URL(FILM.assets || 'assets/', new URL(filmUrl, BASE)).href;
   renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -633,6 +664,8 @@ export async function load(filmUrl) {
   composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); if (any(isnan(c)) || any(isinf(c))) c=vec4(0.,0.,0.,1.); gl_FragColor=vec4(min(c.rgb,vec3(64.)),c.a); }' }));
   bloom = new UnrealBloomPass(new THREE.Vector2(FILM.width, FILM.height), .6, .5, .85); composer.addPass(bloom);
+  tiltH = new ShaderPass(TiltShader); tiltH.uniforms.uDir.value.set(1 / FILM.width, 0); composer.addPass(tiltH);
+  tiltV = new ShaderPass(TiltShader); tiltV.uniforms.uDir.value.set(0, 1 / FILM.height); composer.addPass(tiltV);
   grade = new ShaderPass(GradeShader); composer.addPass(grade); composer.addPass(new OutputPass());
   composer.renderToScreen = false;
   rtA = new THREE.WebGLRenderTarget(FILM.width, FILM.height); rtB = new THREE.WebGLRenderTarget(FILM.width, FILM.height);
@@ -643,6 +676,7 @@ function post(u, t) {
   const P = u.u.post || {}; const S = u.u.scene || {};
   renderer.toneMappingExposure = tv(S.exposure, t, 1);
   bloom.strength = tv(P.bloom, t, .6); bloom.radius = tv(P.bloomRadius, t, .5); bloom.threshold = tv(P.bloomThreshold, t, .85);
+  for (const tp of [tiltH, tiltV]) { const u = tp.uniforms; u.uMax.value = tv(P.tiltBlur, t, 0); u.uFocus.value = tv(P.tiltFocus, t, .5); u.uWidth.value = tv(P.tiltWidth, t, .12); u.uFall.value = tv(P.tiltFall, t, .35); tp.enabled = u.uMax.value > 0.01; }
   const g = grade.uniforms; g.uVig.value = tv(P.vignette, t, .35); g.uGrain.value = tv(P.grain, t, .035); g.uT.value = t;
   g.uBlur.value = tv(P.blur, t, 0); const dir = tv(P.blurDir, t, [1, 0]); g.uDir.value.set(dir[0], dir[1]);
   g.uLift.value.set(...tv(P.lift, t, [0, 0, 0])); g.uGain.value.set(...tv(P.gain, t, [1, 1, 1])); g.uFade.value = tv(P.fade, t, 0); g.uFadeCol.value.set(P.fadeColor || '#000'); g.uAb.value = tv(P.aberration, t, .0012);
