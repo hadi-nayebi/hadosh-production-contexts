@@ -1,0 +1,1111 @@
+diff --git a/cut/plan/build/build_u3.py b/cut/plan/build/build_u3.py
+index 3743676..b76baf1 100644
+--- a/cut/plan/build/build_u3.py
++++ b/cut/plan/build/build_u3.py
+@@ -368,15 +368,19 @@ blank['_why'] = 'the glowing blank waits for the next word; at "next" in L22 it
+ nodes.append(blank)
+ # candidates rise above the blank at "next" (3.3): word (T1 34 u), bar (amber), share (T1 34 u, gate 4ad)
+ LABEL_Z = 21     # readable labels sit above the lamp cone (z 20, screen blend), which washed them to 1.8:1 (T6, measured by R5)
+-CAND_BAR = 705   # bar start; the longest row (155 u bar + '62%' at 34 u, 71 u wide) ends at world x 939, inside title-safe (T5, audited)
+-# gate 4bp (I1, I9): the shares were flat amber rects 1 u per percent (box's 9% bar 9 u x 18 u, a speck at 25%). Now each is
+-# a strip of the tiles' own maple (U3-tile, its grain stretched along the length, as long-grain wood is), 2.5 u per percent
+-# and 22 u thick, so 9% is 22.5 u long; the row moves 95 u left to keep '62%' inside title-safe.
+-BAR_U, BAR_H = 2.5, 22
++# gate 4bu (Gate run 10): r4-4bp-wood-bars' bars were legible but the 9%/12% bars were still chips (22.5/30 u) squeezed into
++# the right third of the frame while the desk's middle stood empty, and the labels' black halos floated over the wood unlike
++# the tiles' printed words. Now the candidates are tiles like the sentence's: each word printed in the tiles' dark ink on a
++# small maple tile, and each share printed on its own wooden bar, so no halo is needed (T6 measured by R5 on the wood, the
++# sentence tiles' own ground). The chart moves into the empty middle of the desk (bars from x 479), at 7.5 u per percent:
++# box's 9% is a 67.5 u slat that carries its own "9%" (51.4 u wide at T1 34 u, 8 u clear each side); oven's 62% ends at
++# x 944, inside title-safe (T5). Rows 52 u apart (face 44 u, 8 u of desk between, I3); the top row's tile starts at x 390,
++# 36 px clear of the open book's corner (bars from x 445 touched it, from x 462 left 5 px: 110.4/111.2 s stills). oven stays the row nearest the blank it will fill.
++CAND_BAR, BAR_U, BAR_H, CAND_PITCH, CAND_GAP = 479, 7.5, 44, 52, 8
+ # Three-slice of U3-tile (measured alpha > 128: the wood spans x 83-939 px, y 95-425 px of 1024 x 512, its left edge
+ # slanting 24 px in perspective; its soft contact shadow runs to y 504 and x 40-984). The ends (180 px each, past the slant
+-# and the bevel) keep the photo's own scale; only the middle stretches, along the grain. Stretching the whole tile put a
+-# 15 u slanted inset at the long bar's start (first try, 109.3/110.4 s stills).
++# and the bevel) keep the photo's own scale; only the middle stretches, along the grain (gate 4bp: stretching the whole
++# tile put a slanted inset at the long bar's start).
+ TILE_PX_W, TILE_PX_H = 1024, 512; WOOD_Y0, WOOD_Y1, CROP_X0, CROP_X1, CROP_Y1, CAP = 95, 425, 40, 984, 504, 180
+ def wood_bar(id_, x0, cy, length):
+     k = BAR_H / (WOOD_Y1 - WOOD_Y0); top = cy - BAR_H / 2 - (WOOD_Y0 - 92) * k; hh = (CROP_Y1 - 92) * k; cap = CAP * k
+@@ -386,16 +390,25 @@ def wood_bar(id_, x0, cy, length):
+             {'id': f'{id_}-m', 'type': 'image', 'asset': 'U3-tile', 'crop': sl(CROP_X0 + CAP, CROP_X1 - CAP), 'at': [R3(x + cap - 0.3), R3(top)], 'size': [R3(mid + 0.6), R3(hh)]},
+             {'id': f'{id_}-r', 'type': 'image', 'asset': 'U3-tile', 'crop': sl(CROP_X1 - CAP, CROP_X1), 'at': [R3(x + cap + mid), R3(top)], 'size': [R3(cap), R3(hh)]}]
+ CANDS = [('oven', 62), ('bag', 17), ('fridge', 12), ('box', 9)]
++assert CAND_BAR + BAR_U * CANDS[0][1] <= 945, 'the longest bar leaves title-safe (T5)'
+ for k, (w, p) in enumerate(CANDS):
+-    y = R3(ROW_Y - 80 - 44 * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
+-    nodes.append(text(f'c-{w}', f'cand.{w}', w, 'display', 34, 'T1', 'textWarm', [R3(CAND_BAR - 12), y], t0, t1, align='right', space='world', z=LABEL_Z))
+-    bl = BAR_U * p
++    y = R3(ROW_Y - 80 - CAND_PITCH * k); t0 = R3(t_next20 + 0.08 * k); t1 = R3(t21 - 0.35)
++    tw = R3(text_width('display', 34, w) + 24); tx = R3(CAND_BAR - CAND_GAP - tw / 2); iw, ih = R3(tw / 0.84), R3(BAR_H / 0.69)
++    pw = text_width('display', 34, f'{p}%'); assert BAR_U * p >= pw + 16, f'{p}% does not fit on its bar'
++    COPY[f'cand.{w}'] = w; COPY[f'cand.p.{w}'] = f'{p}%'
++    nodes.append({'id': f'c-{w}', 'type': 'group', 'space': 'world', 'time': [t0, t1], 'z': LABEL_Z, 'depth': {'d': 1}, 'origin': [tx, y],
++                  'children': [{'id': f'c-{w}-img', 'type': 'image', 'asset': 'U3-tile', 'at': [R3(tx - iw / 2), R3(y - ih / 2)], 'size': [iw, ih]},
++                               {'id': f'c-{w}-word', 'type': 'text', 'copy': f'cand.{w}', 'font': 'display', 'size': 34, 'color': 'dark1', 'align': 'center', 'tier': 'T1', 'at': [tx, R3(y - 2)]}],
++                  'tracks': {'y': [[t0, 14], [R3(t0 + 0.45), 0, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.3), 1, 'enter'], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]},
++                  '_why': 'gate 4bu: the candidate word printed on a tile like the sentence\'s own (dark ink on maple, T1 34 u, T6 without a halo); it rises onto the desk at "next" (3.3)'})
+     nodes.append({'id': f'c-bar-{w}', 'type': 'group', 'space': 'world', 'time': [t0, t1], 'z': LABEL_Z, 'depth': {'d': 1}, 'origin': [CAND_BAR, y],
+-                  'children': wood_bar(f'c-bar-{w}', CAND_BAR, y, bl),
+-                  '_why': 'gate 4bp: the share as a wooden bar, the same maple as the tiles (I1), three-sliced so its bevelled ends keep their shape',
+-                  'tracks': {'scaleX': [[t0, 0], [R3(t0 + 0.5), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
+-    nodes.append(text(f'c-p-{w}', f'cand.p.{w}', f'{p}%', 'display', 34, 'T1', 'textWarm', [R3(CAND_BAR + BAR_U * p + 8), y], R3(t0 + 0.25), t1, align='left', space='world', z=LABEL_Z,
+-                      _why='gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)'))
++                  'children': wood_bar(f'c-bar-{w}', CAND_BAR, y, BAR_U * p),
++                  '_why': 'gates 4bp/4bu: the share as a wooden bar of the tiles\' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent',
++                  'tracks': {'scaleX': [[R3(t0 + 0.1), 0], [R3(t0 + 0.6), 1, 'enter']], 'opacity': [[t0, 0], [R3(t0 + 0.1), 0], [R3(t0 + 0.3), 1], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]}})
++    nodes.append({'id': f'c-p-{w}', 'type': 'text', 'copy': f'cand.p.{w}', 'font': 'display', 'size': 34, 'color': 'dark1', 'align': 'right', 'tier': 'T1', 'space': 'world',
++                  'time': [R3(t0 + 0.45), t1], 'z': LABEL_Z + 0.5, 'depth': {'d': 1}, 'at': [R3(CAND_BAR + BAR_U * p - 10), R3(y - 2)],
++                  'tracks': {'opacity': [[R3(t0 + 0.45), 0], [R3(t0 + 0.75), 1, 'enter'], [R3(t1 - 0.3), 1], [t1, 0, 'exit']]},
++                  '_why': 'gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar\'s end in the tiles\' ink once the bar has grown to it'})
+ 
+ # ---- the stamp and the blocks (3.4) ----
+ # The impression sits wholly on the small paper, tilted with it (its lower edge measures -9.9 deg; -8 leaves a hand-pressed
+diff --git a/cut/units/03-origin/desk.json b/cut/units/03-origin/desk.json
+index e9e31e7..d282d44 100644
+--- a/cut/units/03-origin/desk.json
++++ b/cut/units/03-origin/desk.json
+@@ -2921,29 +2921,57 @@
+     },
+     {
+      "id": "c-oven",
+-     "type": "text",
+-     "copy": "cand.oven",
+-     "font": "display",
+-     "size": 34,
+-     "color": "textWarm",
+-     "align": "right",
+-     "tier": "T1",
+-     "at": [
+-      693,
+-      372
+-     ],
++     "type": "group",
++     "space": "world",
+      "time": [
+       12.73,
+       15.7
+      ],
++     "z": 21,
++     "depth": {
++      "d": 1
++     },
++     "origin": [
++      421.62,
++      372
++     ],
++     "children": [
++      {
++       "id": "c-oven-img",
++       "type": "image",
++       "asset": "U3-tile",
++       "at": [
++        362.834,
++        340.116
++       ],
++       "size": [
++        117.571,
++        63.768
++       ]
++      },
++      {
++       "id": "c-oven-word",
++       "type": "text",
++       "copy": "cand.oven",
++       "font": "display",
++       "size": 34,
++       "color": "dark1",
++       "align": "center",
++       "tier": "T1",
++       "at": [
++        421.62,
++        370
++       ]
++      }
++     ],
+      "tracks": {
+       "y": [
+        [
+         12.73,
+-        8
++        14
+        ],
+        [
+-        13.33,
++        13.18,
+         0,
+         "enter"
+        ]
+@@ -2954,7 +2982,7 @@
+         0
+        ],
+        [
+-        13.33,
++        13.03,
+         1,
+         "enter"
+        ],
+@@ -2969,20 +2997,7 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21
++     "_why": "gate 4bu: the candidate word printed on a tile like the sentence's own (dark ink on maple, T1 34 u, T6 without a halo); it rises onto the desk at \"next\" (3.3)"
+     },
+     {
+      "id": "c-bar-oven",
+@@ -2997,7 +3012,7 @@
+       "d": 1
+      },
+      "origin": [
+-      705,
++      479,
+       372
+      ],
+      "children": [
+@@ -3012,12 +3027,12 @@
+         0.8047
+        ],
+        "at": [
+-        702.133,
+-        360.8
++        473.267,
++        349.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       },
+       {
+@@ -3031,12 +3046,12 @@
+         0.8047
+        ],
+        "at": [
+-        713.833,
+-        360.8
++        496.967,
++        349.6
+        ],
+        "size": [
+-        137.467,
+-        27.467
++        429.333,
++        54.933
+        ]
+       },
+       {
+@@ -3050,24 +3065,24 @@
+         0.8047
+        ],
+        "at": [
+-        851.0,
+-        360.8
++        926.0,
++        349.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       }
+      ],
+-     "_why": "gate 4bp: the share as a wooden bar, the same maple as the tiles (I1), three-sliced so its bevelled ends keep their shape",
++     "_why": "gates 4bp/4bu: the share as a wooden bar of the tiles' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent",
+      "tracks": {
+       "scaleX": [
+        [
+-        12.73,
++        12.83,
+         0
+        ],
+        [
+-        13.23,
++        13.33,
+         1,
+         "enter"
+        ]
+@@ -3077,6 +3092,10 @@
+         12.73,
+         0
+        ],
++       [
++        12.83,
++        0
++       ],
+        [
+         13.03,
+         1
+@@ -3099,36 +3118,30 @@
+      "copy": "cand.p.oven",
+      "font": "display",
+      "size": 34,
+-     "color": "textWarm",
+-     "align": "left",
++     "color": "dark1",
++     "align": "right",
+      "tier": "T1",
+-     "at": [
+-      868.0,
+-      372
+-     ],
++     "space": "world",
+      "time": [
+-      12.98,
++      13.18,
+       15.7
+      ],
++     "z": 21.5,
++     "depth": {
++      "d": 1
++     },
++     "at": [
++      934.0,
++      370
++     ],
+      "tracks": {
+-      "y": [
+-       [
+-        12.98,
+-        8
+-       ],
+-       [
+-        13.58,
+-        0,
+-        "enter"
+-       ]
+-      ],
+       "opacity": [
+        [
+-        12.98,
++        13.18,
+         0
+        ],
+        [
+-        13.58,
++        13.48,
+         1,
+         "enter"
+        ],
+@@ -3143,47 +3156,61 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21,
+-     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
++     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
+     },
+     {
+      "id": "c-bag",
+-     "type": "text",
+-     "copy": "cand.bag",
+-     "font": "display",
+-     "size": 34,
+-     "color": "textWarm",
+-     "align": "right",
+-     "tier": "T1",
+-     "at": [
+-      693,
+-      328
+-     ],
++     "type": "group",
++     "space": "world",
+      "time": [
+       12.81,
+       15.7
+      ],
++     "z": 21,
++     "depth": {
++      "d": 1
++     },
++     "origin": [
++      429.73,
++      320
++     ],
++     "children": [
++      {
++       "id": "c-bag-img",
++       "type": "image",
++       "asset": "U3-tile",
++       "at": [
++        380.599,
++        288.116
++       ],
++       "size": [
++        98.263,
++        63.768
++       ]
++      },
++      {
++       "id": "c-bag-word",
++       "type": "text",
++       "copy": "cand.bag",
++       "font": "display",
++       "size": 34,
++       "color": "dark1",
++       "align": "center",
++       "tier": "T1",
++       "at": [
++        429.73,
++        318
++       ]
++      }
++     ],
+      "tracks": {
+       "y": [
+        [
+         12.81,
+-        8
++        14
+        ],
+        [
+-        13.41,
++        13.26,
+         0,
+         "enter"
+        ]
+@@ -3194,7 +3221,7 @@
+         0
+        ],
+        [
+-        13.41,
++        13.11,
+         1,
+         "enter"
+        ],
+@@ -3209,20 +3236,7 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21
++     "_why": "gate 4bu: the candidate word printed on a tile like the sentence's own (dark ink on maple, T1 34 u, T6 without a halo); it rises onto the desk at \"next\" (3.3)"
+     },
+     {
+      "id": "c-bar-bag",
+@@ -3237,8 +3251,8 @@
+       "d": 1
+      },
+      "origin": [
+-      705,
+-      328
++      479,
++      320
+      ],
+      "children": [
+       {
+@@ -3252,12 +3266,12 @@
+         0.8047
+        ],
+        "at": [
+-        702.133,
+-        316.8
++        473.267,
++        297.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       },
+       {
+@@ -3271,12 +3285,12 @@
+         0.8047
+        ],
+        "at": [
+-        713.833,
+-        316.8
++        496.967,
++        297.6
+        ],
+        "size": [
+-        24.967,
+-        27.467
++        91.833,
++        54.933
+        ]
+       },
+       {
+@@ -3290,24 +3304,24 @@
+         0.8047
+        ],
+        "at": [
+-        738.5,
+-        316.8
++        588.5,
++        297.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       }
+      ],
+-     "_why": "gate 4bp: the share as a wooden bar, the same maple as the tiles (I1), three-sliced so its bevelled ends keep their shape",
++     "_why": "gates 4bp/4bu: the share as a wooden bar of the tiles' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent",
+      "tracks": {
+       "scaleX": [
+        [
+-        12.81,
++        12.91,
+         0
+        ],
+        [
+-        13.31,
++        13.41,
+         1,
+         "enter"
+        ]
+@@ -3317,6 +3331,10 @@
+         12.81,
+         0
+        ],
++       [
++        12.91,
++        0
++       ],
+        [
+         13.11,
+         1
+@@ -3339,36 +3357,30 @@
+      "copy": "cand.p.bag",
+      "font": "display",
+      "size": 34,
+-     "color": "textWarm",
+-     "align": "left",
++     "color": "dark1",
++     "align": "right",
+      "tier": "T1",
+-     "at": [
+-      755.5,
+-      328
+-     ],
++     "space": "world",
+      "time": [
+-      13.06,
++      13.26,
+       15.7
+      ],
++     "z": 21.5,
++     "depth": {
++      "d": 1
++     },
++     "at": [
++      596.5,
++      318
++     ],
+      "tracks": {
+-      "y": [
+-       [
+-        13.06,
+-        8
+-       ],
+-       [
+-        13.66,
+-        0,
+-        "enter"
+-       ]
+-      ],
+       "opacity": [
+        [
+-        13.06,
++        13.26,
+         0
+        ],
+        [
+-        13.66,
++        13.56,
+         1,
+         "enter"
+        ],
+@@ -3383,47 +3395,61 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21,
+-     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
++     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
+     },
+     {
+      "id": "c-fridge",
+-     "type": "text",
+-     "copy": "cand.fridge",
+-     "font": "display",
+-     "size": 34,
+-     "color": "textWarm",
+-     "align": "right",
+-     "tier": "T1",
+-     "at": [
+-      693,
+-      284
+-     ],
++     "type": "group",
++     "space": "world",
+      "time": [
+       12.89,
+       15.7
+      ],
++     "z": 21,
++     "depth": {
++      "d": 1
++     },
++     "origin": [
++      413.643,
++      268
++     ],
++     "children": [
++      {
++       "id": "c-fridge-img",
++       "type": "image",
++       "asset": "U3-tile",
++       "at": [
++        345.361,
++        236.116
++       ],
++       "size": [
++        136.564,
++        63.768
++       ]
++      },
++      {
++       "id": "c-fridge-word",
++       "type": "text",
++       "copy": "cand.fridge",
++       "font": "display",
++       "size": 34,
++       "color": "dark1",
++       "align": "center",
++       "tier": "T1",
++       "at": [
++        413.643,
++        266
++       ]
++      }
++     ],
+      "tracks": {
+       "y": [
+        [
+         12.89,
+-        8
++        14
+        ],
+        [
+-        13.49,
++        13.34,
+         0,
+         "enter"
+        ]
+@@ -3434,7 +3460,7 @@
+         0
+        ],
+        [
+-        13.49,
++        13.19,
+         1,
+         "enter"
+        ],
+@@ -3449,20 +3475,7 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21
++     "_why": "gate 4bu: the candidate word printed on a tile like the sentence's own (dark ink on maple, T1 34 u, T6 without a halo); it rises onto the desk at \"next\" (3.3)"
+     },
+     {
+      "id": "c-bar-fridge",
+@@ -3477,8 +3490,8 @@
+       "d": 1
+      },
+      "origin": [
+-      705,
+-      284
++      479,
++      268
+      ],
+      "children": [
+       {
+@@ -3492,12 +3505,12 @@
+         0.8047
+        ],
+        "at": [
+-        702.133,
+-        272.8
++        473.267,
++        245.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       },
+       {
+@@ -3511,12 +3524,12 @@
+         0.8047
+        ],
+        "at": [
+-        713.833,
+-        272.8
++        496.967,
++        245.6
+        ],
+        "size": [
+-        12.467,
+-        27.467
++        54.333,
++        54.933
+        ]
+       },
+       {
+@@ -3530,24 +3543,24 @@
+         0.8047
+        ],
+        "at": [
+-        726.0,
+-        272.8
++        551.0,
++        245.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       }
+      ],
+-     "_why": "gate 4bp: the share as a wooden bar, the same maple as the tiles (I1), three-sliced so its bevelled ends keep their shape",
++     "_why": "gates 4bp/4bu: the share as a wooden bar of the tiles' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent",
+      "tracks": {
+       "scaleX": [
+        [
+-        12.89,
++        12.99,
+         0
+        ],
+        [
+-        13.39,
++        13.49,
+         1,
+         "enter"
+        ]
+@@ -3557,6 +3570,10 @@
+         12.89,
+         0
+        ],
++       [
++        12.99,
++        0
++       ],
+        [
+         13.19,
+         1
+@@ -3579,36 +3596,30 @@
+      "copy": "cand.p.fridge",
+      "font": "display",
+      "size": 34,
+-     "color": "textWarm",
+-     "align": "left",
++     "color": "dark1",
++     "align": "right",
+      "tier": "T1",
+-     "at": [
+-      743.0,
+-      284
+-     ],
++     "space": "world",
+      "time": [
+-      13.14,
++      13.34,
+       15.7
+      ],
++     "z": 21.5,
++     "depth": {
++      "d": 1
++     },
++     "at": [
++      559.0,
++      266
++     ],
+      "tracks": {
+-      "y": [
+-       [
+-        13.14,
+-        8
+-       ],
+-       [
+-        13.74,
+-        0,
+-        "enter"
+-       ]
+-      ],
+       "opacity": [
+        [
+-        13.14,
++        13.34,
+         0
+        ],
+        [
+-        13.74,
++        13.64,
+         1,
+         "enter"
+        ],
+@@ -3623,47 +3634,61 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21,
+-     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
++     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
+     },
+     {
+      "id": "c-box",
+-     "type": "text",
+-     "copy": "cand.box",
+-     "font": "display",
+-     "size": 34,
+-     "color": "textWarm",
+-     "align": "right",
+-     "tier": "T1",
+-     "at": [
+-      693,
+-      240
+-     ],
++     "type": "group",
++     "space": "world",
+      "time": [
+       12.97,
+       15.7
+      ],
++     "z": 21,
++     "depth": {
++      "d": 1
++     },
++     "origin": [
++      430.735,
++      216
++     ],
++     "children": [
++      {
++       "id": "c-box-img",
++       "type": "image",
++       "asset": "U3-tile",
++       "at": [
++        382.8,
++        184.116
++       ],
++       "size": [
++        95.869,
++        63.768
++       ]
++      },
++      {
++       "id": "c-box-word",
++       "type": "text",
++       "copy": "cand.box",
++       "font": "display",
++       "size": 34,
++       "color": "dark1",
++       "align": "center",
++       "tier": "T1",
++       "at": [
++        430.735,
++        214
++       ]
++      }
++     ],
+      "tracks": {
+       "y": [
+        [
+         12.97,
+-        8
++        14
+        ],
+        [
+-        13.57,
++        13.42,
+         0,
+         "enter"
+        ]
+@@ -3674,7 +3699,7 @@
+         0
+        ],
+        [
+-        13.57,
++        13.27,
+         1,
+         "enter"
+        ],
+@@ -3689,20 +3714,7 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21
++     "_why": "gate 4bu: the candidate word printed on a tile like the sentence's own (dark ink on maple, T1 34 u, T6 without a halo); it rises onto the desk at \"next\" (3.3)"
+     },
+     {
+      "id": "c-bar-box",
+@@ -3717,8 +3729,8 @@
+       "d": 1
+      },
+      "origin": [
+-      705,
+-      240
++      479,
++      216
+      ],
+      "children": [
+       {
+@@ -3732,12 +3744,12 @@
+         0.8047
+        ],
+        "at": [
+-        702.133,
+-        228.8
++        473.267,
++        193.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       },
+       {
+@@ -3751,12 +3763,12 @@
+         0.8047
+        ],
+        "at": [
+-        713.833,
+-        228.8
++        496.967,
++        193.6
+        ],
+        "size": [
+-        4.967,
+-        27.467
++        31.833,
++        54.933
+        ]
+       },
+       {
+@@ -3770,24 +3782,24 @@
+         0.8047
+        ],
+        "at": [
+-        718.5,
+-        228.8
++        528.5,
++        193.6
+        ],
+        "size": [
+-        12.0,
+-        27.467
++        24.0,
++        54.933
+        ]
+       }
+      ],
+-     "_why": "gate 4bp: the share as a wooden bar, the same maple as the tiles (I1), three-sliced so its bevelled ends keep their shape",
++     "_why": "gates 4bp/4bu: the share as a wooden bar of the tiles' maple (I1), three-sliced so its bevelled ends keep their shape, 7.5 u per percent",
+      "tracks": {
+       "scaleX": [
+        [
+-        12.97,
++        13.07,
+         0
+        ],
+        [
+-        13.47,
++        13.57,
+         1,
+         "enter"
+        ]
+@@ -3797,6 +3809,10 @@
+         12.97,
+         0
+        ],
++       [
++        13.07,
++        0
++       ],
+        [
+         13.27,
+         1
+@@ -3819,36 +3835,30 @@
+      "copy": "cand.p.box",
+      "font": "display",
+      "size": 34,
+-     "color": "textWarm",
+-     "align": "left",
++     "color": "dark1",
++     "align": "right",
+      "tier": "T1",
+-     "at": [
+-      735.5,
+-      240
+-     ],
++     "space": "world",
+      "time": [
+-      13.22,
++      13.42,
+       15.7
+      ],
++     "z": 21.5,
++     "depth": {
++      "d": 1
++     },
++     "at": [
++      536.5,
++      214
++     ],
+      "tracks": {
+-      "y": [
+-       [
+-        13.22,
+-        8
+-       ],
+-       [
+-        13.82,
+-        0,
+-        "enter"
+-       ]
+-      ],
+       "opacity": [
+        [
+-        13.22,
++        13.42,
+         0
+        ],
+        [
+-        13.82,
++        13.72,
+         1,
+         "enter"
+        ],
+@@ -3863,21 +3873,7 @@
+        ]
+       ]
+      },
+-     "style": {
+-      "filter": "drop-shadow(0px 2px 6px rgba(10,6,2,0.9))",
+-      "_why": "T6 over the dark desk"
+-     },
+-     "halo": {
+-      "color": "#0A0602",
+-      "spread": 0.08,
+-      "blur": 10,
+-      "passes": 3,
+-      "alpha": 1,
+-      "_rule": "T6, R5: the lamp-lit wood measured 1.8-3.2:1 behind the probability and block labels with the shadow alone (audit --contrast)"
+-     },
+-     "space": "world",
+-     "z": 21,
+-     "_why": "gate 4ac/4ad (Gate run 3): the shares are what this beat shows (the next-word probabilities), not a qualifier, so T1 at 34 u, as the words (the camera here is at zoom 0.994: 33 u drew 32.8); at T2 26 u a fresh R1 read squinted at 390 px (P9)"
++     "_why": "gates 4ac/4ad/4bu: the share is what this beat shows, so T1 34 u; printed at the bar's end in the tiles' ink once the bar has grown to it"
+     },
+     {
+      "id": "stamp",

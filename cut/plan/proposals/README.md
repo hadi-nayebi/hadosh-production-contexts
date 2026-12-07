@@ -946,3 +946,18 @@ A regression found while reading `build_u3.py` for gate 4bu: r4-4bp-wood-bars (s
 | The threads arc from each word's tile top into the blank again; the hero rides the blank tile | I3 (arcs above the tiles, no line crosses a word); PLAN 3.5; PLAN §1 character |
 
 Verified (scratch worktree of the 75-step chain): validate 0/0; `audit.mjs --contrast` 117–128 s every 0.1 s PASS (I13 hero in 111 draws); `cover.mjs` 117–128 s PASS; stills read full size at 119.8 and 121.2 s, and a 1 s sheet 122–141 s through the pull and the board handoff.
+
+## r4-4bu-candidate-tiles.patch (hourly run, 2026-12-07 14:32Z; after r4-4bp-tile-h, step 77)
+
+Gate row 4bu (Gate run 10 partial, fresh agent on stills): r4-4bp-wood-bars read as wooden slats, but the 9% and 12% bars were still chips (22.5 u and 30 u), the chart sat in the right third of the frame while the middle of the desk stood empty, and the labels' black halos floated over the wood unlike the tiles' printed words. Changes `plan/build/build_u3.py` and the regenerated `units/03-origin/desk.json`; no compiler change.
+
+| Change | Rule |
+|---|---|
+| **The candidates are tiles**: each word printed in the tiles' dark ink (`dark1`) on a small maple tile (U3-tile, face 44 u), like the sentence's own words, so it needs no halo: measured 8.2–8.7:1 on its tile | 4bu (halos); T1 34 u; T6 measured by R5; I1 |
+| **Each share printed on its bar**, right-aligned 10 u inside the end, in the same ink, appearing once the bar has grown to it (t0 + 0.45 s, 0.3 s `enter`): 6.1–9.3:1 | 4bu; T1 34 u; T6; skill §3 (words appear when the thing they name exists) |
+| **The chart moves into the desk's empty middle**, bars from x 479 at **7.5 u per percent** (was 2.5): box 67.5 u (carries its own "9%", 51.4 u wide, 8 u clear each side; asserted in the builder), fridge 90, bag 127.5, oven 465 u ending at x 944, inside title-safe; bars 44 u thick (was 22), rows 52 u apart (8 u of desk between, I3); the top tile starts at x 390, 36 px clear of the open book's corner (x 445 touched it, x 462 left 5 px) | 4bu ("still small chips"); 4bp; T5; I3; skill §2 (the subject fills the frame) |
+| The word tiles rise 14 u onto the desk as they fade in (0.45 s `enter`), staggered 0.08 s as before; the bars grow from their start after 0.1 s | skill §4 (entrances ease out; stagger) |
+
+Answered, not changed: "the bars face the camera flat (the desk is seen at an angle)". The bars and the candidate tiles are three-sliced from the same U3-tile photograph as the sentence row, so they carry the same viewing angle, front bevel and contact shadow as the tiles below them; with the halos gone and the words printed on wood, the chart reads as tiles laid on the desk (`55-4bu_candidate-tiles_111.2.jpg`). A true foreshortened bar would make the rows' lengths unequal for equal shares.
+
+Verified (scratch worktree of the 76-step chain): validate 0/0; `audit.mjs --contrast` 108–113 s every 0.05 s PASS; `cover.mjs` 108–113 s PASS; stills read full size (`55-4bu_candidate-tiles_111.2.jpg`, `55-4bu_candidate-tiles-rise_109.8.jpg`) and at 25% and 390 px (`55-4bu_candidate-tiles_25pct-390px_111.2.png`).
