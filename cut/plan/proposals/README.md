@@ -668,3 +668,16 @@ Gate row 4ax, the part left open by r4-4ax-whip-out: at 56.70–56.73 s the stre
 | The street's pull-out ends at the lead's new scale: 0.3907 street u per windows u, zoom 1.15 / 0.3907 = 2.94 (was 2.72; asserted against `LEAD_W`) | gate 4ax (scale match across the cut) |
 
 **Verified** on the 54-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 55.5–60.19 s PASS (0.000% bare); `audit.mjs --contrast` 55.5–57.5 s every 0.033 s and 46.85–60.19 s every 0.1 s PASS; mean luma (stills) 56.60–56.83 s 42, 42, 40, 40, 38, 37, 38, 37 (no dip). Full-size stills 56.567–56.833 s read: at 56.733 s the facade rows now dissolve over about 200 px into the window photograph instead of stopping on a vertical edge (`reviews/r3-gate-evidence/30-cand54_4ax_seam_56.733_before_after.jpg`, before above, after below; `30-cand54_4ax_seam_56.57-56.83.jpg`). The 56.83 s line at x ≈ 740 px is inside the voice-window photograph itself (its pilaster against the dome view), not a join, and is left as the photograph's content.
+
+## r4-4ba-glass-room.patch (hourly run, 2026-12-07 03:33Z; after r4-4ax-seam, step 55)
+
+Gate row 4ba: the push through the library glass (r4-4aw-through-pane) showed, through the glass, the photograph's own interior (a pale arched hall under a chandelier), then landed by dissolve in a different room, Unit 3's reading room (dark stacks, green lamp). Changes `plan/build/build_u2.py`, `plan/build/build_u3.py` and the regenerated `units/02-work/power.json`, `units/03-origin/room.json`, `units/03-origin/desk.json` (asset entry only). New on the branch (not in the patch): `tools/glaze.py` and its output `units/02-work/assets/img/U2-library-glazed.webp` (3840 × 2160, lossy colour, lossless alpha, 0.85 MB), made from the delivered `U2-library-window.jpg`. No timing, text or audio change.
+
+| Change | Rule |
+|---|---|
+| The library plate is the glazed twin: frame, bars and stone opaque, panes clear (bars measured on the median column and row luma; fanlight from a luma ramp; a 9 px ring round each pane where lit bleed counts as glass; 2 px solid bar cores; the chandelier's glare on the middle bar taken to the bars' own colour) | I17 |
+| The reading room lies behind it in frame space (`library-room`, z 1.5, under every street plate) from the whip on, the same picture, size and place as u3-room's first frame; a depth layer at d 4–40 left up to 184 u of pane bare in the whip and the push (the tall window outgrows a room still smaller than the frame), so the room holds still (d → ∞) | I17, I8, I15 |
+| A copy graded +1.25 stops (`library-room-lit`) lies over it and fades out from the landing to 0.1 s before the cut: the room first seen lit from the street, settling to its own exposure | I17 |
+| u3-room's through-glass layer uses the glazed plate, so the panes show u3-room's own room plate as the glass sweeps out | I17; skill §5 |
+
+**Verified** on the 55-step chain from a clean worktree (candidate.sh: builders byte-identical, validate 0/0): `cover.mjs` 91.9–94.6 s PASS (0.000% bare); `audit.mjs --contrast` 91.9–95.5 s every 0.033 s and 84.61–93.63 s every 0.1 s PASS; 16 stills 92.04–94.10 s read at full size (`reviews/r3-gate-evidence/32-*`).

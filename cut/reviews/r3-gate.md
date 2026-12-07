@@ -335,3 +335,13 @@ Rendered with the adaptive shutter (4au) from a clean 54-step worktree: u2-stree
 | 4bc | **new (minor)**: the push into the laptop room snaps from heavy zoom blur to sharp in one frame instead of easing out (mean luma jump ≥ 8) | 53.32–53.35 | `31-cand54_reread_A_53.25-53.35_pop_triplet.jpg` |
 
 Verdict: **don't deliver**. Blockers: 4ag (still visible), 4aw/4ba (landing room), 4az (whip comb), 4bb, 4bc (new, minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
+
+### Hourly run 2026-12-07 03:33Z: 4ba as proposal r4-4ba-glass-room (step 55)
+
+| Row | Status | Timecode | Evidence |
+|---|---|---|---|
+| 4ba | **fixed in proposal r4-4ba-glass-room, to re-read**: the library window's panes are cut clear (`tools/glaze.py`, asset `U2-library-glazed.webp`) and the reading room lies behind them from the whip on, placed as u3-room's first frame shows it, so the glass shows the room the push lands in (STANDARDS I17). Seen through the glass it is lit 1.25 stops and settles to its own exposure 0.1 s before the cut (one picture, two exposures). Stills: the window shows the bookcases, chair and table at the landing (92.45 s) and the lamp passing across the panes in the whip (92.21 s); 93.567 → 93.633 s across the cut is the same room under the same bars (mean luma 17.9, 15.6, 15.9); the u3 glass still sweeps out over it (93.70–94.10 s). cover 91.9–94.6 s PASS (0.000%), audit with contrast 91.9–95.5 s @ 0.033 s and 84.61–93.63 s @ 0.1 s PASS | 92.03–94.13 | `32-cand55_4ba_glass_room_92.04-94.10.jpg`, `32-cand55_4ba_glass_room_92.45_crop1to1.jpg`, `32-U2-library-glazed_matte_on_magenta.jpg` |
+
+For the eye at the re-read: (a) the window now reads as a dimmer night interior than the old photograph (mean luma about 41 through the glass at the landing, was about 90); (b) the room holds still behind the window (frame space) while the window slides over it in the whip: check that it reads as depth, not as a backdrop; (c) the plate's second window, at the right edge before the push, still shows the photograph's own lit shelves.
+
+Verdict unchanged until the re-read: **don't deliver**. Blockers: 4ba (to re-read), 4ag (still visible), 4az (whip comb), 4bb, 4bc (minor), u2-energy and Units 1, 3 (desk), 4 not re-read on this chain; 4p, 4r (waiting on Codex assets); 4x (direction, Hadi).
