@@ -117,7 +117,10 @@ def commit_audio(source,patches,target):
         for p in src.demux(video,audio):
             if p.dts is None:continue
             i=int(p.stream.index==audio.index)
-            if i and p.pts in mapping:p=mapping.pop(p.pts)
+            if i and p.pts in mapping:
+                duration=p.duration
+                p=mapping.pop(p.pts)
+                p.duration=duration
             p.stream=streams[i]
             out.mux(p)
         assert not mapping

@@ -147,11 +147,7 @@ def soundtrack(base,master,plan,out_frames):
     last=np.arange(len(score)-opening)/RATE
     music=np.interp(last,[0.,2.,4.5,7.,12.],[1.,.87,.65,.42,.24])
     score[opening:]*=music[:,None]
-    river=pcm(ROOT/"assets/river-ambience.mp3",audio_filter="highpass=f=93,lowpass=f=3100")[:len(last)]
-    assert len(river)==len(last)
-    water_gain=.0071/max(.001,np.sqrt(np.mean(river**2)))
-    entry=np.interp(last,[0.,4.6,5.7,7.2,12.],[0.,0.,.17,.83,1.])
-    score[opening:]+=river*water_gain*entry[:,None]
+    # Direction review uses narration and score. Keep added effects out of the mix.
     reference=level(pcm(master,297.9,300.9))
     for beat,item in plan.items():
         af=f'atempo={item["speed"]:.8f}' if item["speed"]>1.0001 else "anull"
