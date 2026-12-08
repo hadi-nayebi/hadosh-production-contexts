@@ -191,16 +191,16 @@ def language_handler(priority):
         return cv.addWeighted(im,1-a,f,a,0) if a<1 else f
     return at
 
-def apply_patches(specs):
+def apply_patches(specs, *, stem='approved-picture'):
     film.CURRENT=MASTER
     clips=[]
     for lo,hi,factory in specs:
         (a,_),(b,dts)=film.range_for(lo,hi)
-        f=ROOT/f'approved-picture-{a}.mp4'
+        f=ROOT/f'{stem}-{a}.mp4'
         cached=a!=9988 and '--reuse' in sys.argv and f.exists()
         if not cached:
             action=factory()
-            f=film.encode(24,f'approved-picture-{a}',a,b,MASTER,lambda im,j:action(im,j/30))
+            f=film.encode(24,f'{stem}-{a}',a,b,MASTER,lambda im,j:action(im,j/30))
         clips.append((a,b,dts,f))
     with av.open(MASTER) as src,av.open(TARGET,'w',options={'movflags':'+faststart'}) as out:
         video,audio=src.streams.video[0],src.streams.audio[0]
