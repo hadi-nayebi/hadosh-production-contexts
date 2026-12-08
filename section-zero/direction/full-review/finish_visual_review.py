@@ -19,11 +19,11 @@ def plate_arrivals():
     # The first five examples are already on the tray. Prepare independent
     # mattes from the actual clean and settled exposures of the fixed shot.
     opening=194.6333333333
-    closing=197.3333333333
+    closing=197.07
     roi=(290,248,1101,621)
     x,y,X,Y=roi
     first=film.frames(MASTER,round(opening*30),1)[0][y:Y,x:X]
-    last=film.frames(MASTER,round(197.33*30),1)[0][y:Y,x:X]
+    last=film.frames(MASTER,round(196.97*30),1)[0][y:Y,x:X]
     pins=json.loads((ROOT/'scopes-0/pins.json').read_text())
     origin=(688-x,489-y)
     cues=[
@@ -48,11 +48,14 @@ def plate_arrivals():
         cv.circle(stroke,tuple(np.rint(point).astype(int)),7,255,-1,cv.LINE_AA)
         shapes.append((cv.GaussianBlur(plate,(0,0),1.2).astype('f4')/255,
                        cv.GaussianBlur(stroke,(0,0),.9).astype('f4')/255,start,end))
-    delta=np.max(np.abs(first.astype('i2')-last),axis=2)
-    all_strokes=np.maximum.reduce([np.maximum(a,b) for a,b,_,_ in shapes])
-    # Cover actual antialiasing and shadows, leaving pre-existing lines intact.
-    activated=cv.GaussianBlur((delta>5).astype('f4'),(0,0),.65)
-    support=np.clip(all_strokes+activated*.67,0,1)
+    support=np.maximum.reduce([np.maximum(a,b) for a,b,_,_ in shapes])
+    # Exposure differences belonging to the already-present examples are
+    # outside the newcomer mattes. In particular, protect each old arrow tip.
+    keep=np.zeros((Y-y,X-x),np.uint8)
+    for name in ('canoe','kayak','galleon','yacht','runabout'):
+        p=np.rint(np.array(pins[name])-[x,y]).astype(int)
+        cv.circle(keep,tuple(p),5,255,-1,cv.LINE_AA)
+    support*=1-cv.GaussianBlur(keep,(0,0),.75).astype('f4')/255
     union=np.maximum.reduce([a for a,_,_,_ in shapes])
     outer=film.box_weight(Y-y,X-x,6)
     def at(im,t):
@@ -61,7 +64,7 @@ def plate_arrivals():
             reset=E(t,opening,opening+.04)
         else:
             reset=1.
-        reset*=1-E(t,197.04,closing)
+        reset*=1-E(t,196.91,closing)
         if reset<=0:return im
         art=np.zeros((Y-y,X-x),np.float32)
         for matte,stroke,a,b in shapes:
@@ -120,9 +123,47 @@ def pair_comparison():
         return im
     return at
 
+def single_house_dissolve():
+    # Sustain one projected mesh at the end of the house hold. Register the
+    # five visible mesh landmarks and keep the shaft rooted while it turns.
+    from scipy.spatial import Delaunay
+    x,y,X,Y=(719,132,877,252)
+    box=(x,y,X,Y)
+    width,height=X-x,Y-y
+    offset=np.array([x,y],dtype="f4")
+    fixed=[[x,y],[X-1,y],[X-1,Y-1],[x,Y-1],[740,241],[756,226]]
+    pa=np.array(fixed+[[781,137],[854,139],[845,205],[775,192],[809,173]],dtype='f4')-offset
+    pb=np.array(fixed+[[786,143],[845,160],[830,186],[797,186],[807,172]],dtype='f4')-offset
+    first=film.frames(MASTER,round(537.23*30),1)[0][y:Y,x:X].copy()
+    second=film.frames(MASTER,round(538.33*30),1)[0][y:Y,x:X].copy()
+    triangles=Delaunay((pa+pb)*.5).simplices
+    yy,xx=np.mgrid[0:height,0:width].astype('f4')
+    edges=film.box_weight(height,width,8)
+    def at(im,t):
+        if not 537.23<t<538.35:return im
+        u=E(t,537.22,538.33)
+        dst=(pa*(1-u)+pb*u).astype('f4')
+        maps=[np.stack([xx,yy],axis=2).copy(),np.stack([xx,yy],axis=2).copy()]
+        for ids in triangles:
+            mask=np.zeros((height,width),np.uint8)
+            cv.fillConvexPoly(mask,np.rint(dst[ids]*16).astype('i4'),1,cv.LINE_8,4)
+            ys,xs=np.nonzero(mask)
+            sample=np.column_stack((xs,ys)).astype('f4')
+            for net,source in zip(maps,(pa,pb)):
+                f=cv.getAffineTransform(dst[ids],source[ids]).astype('f4')
+                net[ys,xs]=sample@f[:,:2].T+f[:,2]
+        images=[cv.remap(frame,net,None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+                for net,frame in zip(maps,(first,second))]
+        morphed=cv.addWeighted(images[0],1-u,images[1],u,0)
+        amount=fade(t,537.23,537.34,538.27,538.35)
+        film.compose(im,box,morphed,edges*amount)
+        return im
+    return at
+
 def callout_handoff():
     # The widescreen key and compact end-labels occupy different regions.
     # Fade the outgoing key first, so each concept has one readable label.
+    turn=single_house_dissolve()
     reference=film.frames(MASTER,round(538.60*30),1)[0]
     windows=((931,49,1280,133),(985,397,1280,470))
     sources=[]
@@ -157,7 +198,7 @@ def callout_handoff():
             if 0<=k<len(images):
                 strength=fade(t,535.18,535.50,538.11,538.29)
                 film.compose(im,compact,images[k],compact_feather*strength)
-        return im
+        return turn(im,t)
     return at
 
 def language_atlas(priority):
@@ -228,7 +269,7 @@ def language_atlas(priority):
             for i in range(25):
                 u=i/25
                 v=u+.018
-                def path(k):return p0+(p1-p0)*k+[0,36*math.sin(math.pi*k)]
+                def path(k):return p0+(p1-p0)*k+[0,-18*math.sin(math.pi*k)]
                 line(im,path(u),path(v),GOLD*a*.55,2)
             travel=E(t,572.25,573.64)
             if .001<travel<.999:
@@ -257,7 +298,7 @@ def language_atlas(priority):
     return at
 
 SPECS=((194.60,197.34,plate_arrivals),(272.05,280.95,pair_comparison),
-       (535.13,538.31,callout_handoff))
+       (535.13,538.36,callout_handoff))
 
 if __name__=='__main__':
     import argparse
