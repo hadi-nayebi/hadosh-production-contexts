@@ -74,6 +74,7 @@ A local headless renderer works: sandbox Chromium plus Playwright with request r
 - **Proposed (minor, no Blender):** Re-time the same move with one smooth ease (green curve in the plot), keeping the same start and landing frames and length. Add a gentle depth-of-field blur that grows with the push, so the soft wood looks like focus falloff rather than a low-resolution texture.
   - Blender would be the right tool for real 3D depth. But it means rebuilding the room, and every later shot that reuses the workshop would have to match it. That is a big change for an "almost done" film. Muse recommends the retime plus focus falloff now, and Blender later only if Hadi still scores it under 90.
 - **Verdict:** POLISH (picture). It needs the opening source package from Drive to re-run the move. DECIDE: retime only, or retime plus depth blur.
+- **Update 2026-12-09:** Hadi chose SMOOTH SPEED ONLY. Patch built without the Drive package: `tools/b009_retime.py` re-samples the rendered push (frames 1098–1169) along one quintic ease. Largest frame-to-frame speed jump 13.6 → 1.12 (Beat 048 reference 0.99); 0 jumps > 1.5 (was 21). See CHANGELOG.md. **Pending Hadi's approval** of the before/after clip.
 
 ### 5. Beats 012 & 015 · 0:52.133–1:21.267 · number line — #10 ("line or numbers? or line number?")
 - **Now:** The Beat 012 narration was rewritten ("But suppose you only had the numbers…"). Beat 015 still says "…before we put a single word on **the line**."
@@ -196,7 +197,7 @@ A local headless renderer works: sandbox Chromium plus Playwright with request r
 
 - **G1 · Encode quality.** The review MP4 video is about **720 kbit/s** at 1280×720, with a keyframe every 250 frames. A frame-difference scan shows a small image "breath" exactly on almost every keyframe (0:08.33, 0:16.67, 0:25.0, …; `tools/pops.py`). That is the encoder, not the animation. **Proposed:** encode the stable version from the lossless intermediates at CRF 16–18 (about 4–8 Mbit/s) or a 1080p master. This is a build-script change, not a picture change. DECIDE: which resolution to deliver.
 - **G2 · Snap-on highlights.** Several cue highlights switch on in a single frame: yacht/4 at 1:46.1, "[8]" at 2:01.8, and the speedboat/houseboat label colour at 3:37.8 (`pops/all.jpg`). **Proposed:** 4–6 frame fades on each. This is low priority.
-- Checked and **not** a problem: framing of the speedboat at the top of Beats 038–047. An early contact sheet looked clipped, but that was Muse's timestamp overlay. The full frames are fine.
+- Checked and **not** a problem: framing of the speedboat at the top of Beats 038–047. An early crop made the label look cut off ("eedboat"), but that was Muse's own crop boundary. In the full frame the label starts at about x=265 px and is fully visible (`before/B039_047_label_clip.png`).
 
 ## Summary table
 
