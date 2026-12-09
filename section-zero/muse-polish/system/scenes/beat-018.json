@@ -1,0 +1,949 @@
+{
+ "format": "muse-scene/1",
+ "id": "section-zero/beat-018",
+ "title": "Beat 018 \u00b7 Try left and right (1:36.733\u20131:44.700)",
+ "status": "faithful rebuild of the 12:16 review cut (2e35928) \u2014 pending Hadi's approval",
+ "fps": 30,
+ "size": [
+  1280,
+  720
+ ],
+ "frames": [
+  2902,
+  3141
+ ],
+ "assets": {
+  "tray": {
+   "src": "assets/beat-018/tray-1d-still.png",
+   "note": "static still of the workshop tray, no moving actors"
+  },
+  "galleon-label": {
+   "src": "assets/beat-018/galleon-label.png"
+  },
+  "size-marker": {
+   "src": "assets/beat-018/size-marker.png"
+  },
+  "impression-left": {
+   "src": "assets/beat-018/impression-left.png"
+  },
+  "impression-right": {
+   "src": "assets/beat-018/impression-right.png"
+  }
+ },
+ "palette": {
+  "teal": [
+   27,
+   72,
+   62
+  ],
+  "cream-edge": [
+   214,
+   196,
+   140
+  ],
+  "brass": [
+   183,
+   154,
+   109
+  ]
+ },
+ "layers": [
+  {
+   "id": "tray",
+   "type": "image",
+   "asset": "tray",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "impression-left",
+   "type": "image",
+   "asset": "impression-left",
+   "x": 568,
+   "y": 497,
+   "opacity": {
+    "track": [
+     [
+      98.6333,
+      0,
+      "linear"
+     ],
+     [
+      98.8,
+      1,
+      "linear"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "impression-right",
+   "type": "image",
+   "asset": "impression-right",
+   "x": 910,
+   "y": 497,
+   "opacity": {
+    "track": [
+     [
+      101.0333,
+      0,
+      "linear"
+     ],
+     [
+      101.2,
+      1,
+      "linear"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "size-tick",
+   "type": "line",
+   "from": [
+    957.5,
+    432
+   ],
+   "to": [
+    957.5,
+    466
+   ],
+   "width": 1,
+   "color": [
+    213,
+    188,
+    139
+   ],
+   "outline": {
+    "color": [
+     125,
+     96,
+     55
+    ],
+    "width": 1
+   },
+   "opacity": {
+    "track": [
+     [
+      96.9667,
+      1,
+      "linear"
+     ],
+     [
+      97.0667,
+      0,
+      "linear"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "size-marker",
+   "type": "image",
+   "asset": "size-marker",
+   "x": {
+    "track": [
+     [
+      96.7333,
+      941.0,
+      "linear"
+     ],
+     [
+      97.5,
+      941.0,
+      "linear"
+     ],
+     [
+      97.5333,
+      939.0,
+      "linear"
+     ],
+     [
+      97.6,
+      930.0,
+      "linear"
+     ],
+     [
+      97.6333,
+      923.0,
+      "linear"
+     ],
+     [
+      97.7,
+      904.0,
+      "linear"
+     ],
+     [
+      97.7667,
+      879.0,
+      "linear"
+     ],
+     [
+      97.8333,
+      851.0,
+      "linear"
+     ],
+     [
+      97.9,
+      819.0,
+      "linear"
+     ],
+     [
+      98.0333,
+      751.0,
+      "linear"
+     ],
+     [
+      98.1,
+      716.0,
+      "linear"
+     ],
+     [
+      98.1667,
+      683.0,
+      "linear"
+     ],
+     [
+      98.2333,
+      652.0,
+      "linear"
+     ],
+     [
+      98.3,
+      624.0,
+      "linear"
+     ],
+     [
+      98.3667,
+      601.0,
+      "linear"
+     ],
+     [
+      98.4,
+      591.0,
+      "linear"
+     ],
+     [
+      98.4333,
+      583.0,
+      "linear"
+     ],
+     [
+      98.5,
+      572.0,
+      "linear"
+     ],
+     [
+      98.5667,
+      569.0,
+      "linear"
+     ],
+     [
+      99.8,
+      569.0,
+      "linear"
+     ],
+     [
+      99.8667,
+      572.0,
+      "linear"
+     ],
+     [
+      99.9,
+      576.0,
+      "linear"
+     ],
+     [
+      99.9667,
+      588.0,
+      "linear"
+     ],
+     [
+      100.0333,
+      605.0,
+      "linear"
+     ],
+     [
+      100.1,
+      626.0,
+      "linear"
+     ],
+     [
+      100.2,
+      663.0,
+      "linear"
+     ],
+     [
+      100.2667,
+      691.0,
+      "linear"
+     ],
+     [
+      100.4,
+      750.0,
+      "linear"
+     ],
+     [
+      100.5333,
+      808.0,
+      "linear"
+     ],
+     [
+      100.6333,
+      847.0,
+      "linear"
+     ],
+     [
+      100.7,
+      869.0,
+      "linear"
+     ],
+     [
+      100.7667,
+      888.0,
+      "linear"
+     ],
+     [
+      100.8333,
+      902.0,
+      "linear"
+     ],
+     [
+      100.8667,
+      907.0,
+      "linear"
+     ],
+     [
+      100.9333,
+      912.0,
+      "linear"
+     ],
+     [
+      101.0,
+      913.0,
+      "linear"
+     ],
+     [
+      104.7,
+      913.0,
+      "linear"
+     ]
+    ]
+   },
+   "y": 463,
+   "inset": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "arrow-left",
+   "type": "arrow",
+   "origin": [
+    {
+     "bind": "size-marker.center",
+     "axis": "x"
+    },
+    {
+     "bind": "size-marker.center",
+     "axis": "y"
+    }
+   ],
+   "direction": -1,
+   "gap": 13,
+   "size": {
+    "track": [
+     [
+      98.0,
+      1,
+      "linear"
+     ],
+     [
+      98.4,
+      0.55,
+      "linear"
+     ]
+    ]
+   },
+   "shaft": 4.5,
+   "head": {
+    "length": 17,
+    "halfHeight": 12
+   },
+   "fill": [
+    27,
+    72,
+    62
+   ],
+   "outline": {
+    "color": [
+     214,
+     196,
+     140
+    ],
+    "width": 1.2
+   },
+   "length": {
+    "track": [
+     [
+      96.7333,
+      83,
+      "linear"
+     ],
+     [
+      97.6667,
+      80,
+      "linear"
+     ],
+     [
+      97.8333,
+      73,
+      "linear"
+     ],
+     [
+      98.0,
+      64,
+      "linear"
+     ],
+     [
+      98.1667,
+      58,
+      "linear"
+     ],
+     [
+      98.3333,
+      50,
+      "linear"
+     ],
+     [
+      98.5,
+      48,
+      "linear"
+     ],
+     [
+      98.6667,
+      46,
+      "linear"
+     ],
+     [
+      98.8333,
+      46,
+      "linear"
+     ],
+     [
+      99.5,
+      36,
+      "linear"
+     ],
+     [
+      99.5667,
+      0,
+      "linear"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "arrow-right",
+   "type": "arrow",
+   "origin": [
+    {
+     "bind": "size-marker.center",
+     "axis": "x"
+    },
+    {
+     "bind": "size-marker.center",
+     "axis": "y"
+    }
+   ],
+   "direction": 1,
+   "gap": 13,
+   "size": {
+    "track": [
+     [
+      96.7333,
+      1,
+      "linear"
+     ],
+     [
+      99.6,
+      0.55,
+      "linear"
+     ],
+     [
+      100.5,
+      0.55,
+      "linear"
+     ],
+     [
+      100.9333,
+      1,
+      "linear"
+     ]
+    ]
+   },
+   "shaft": 4.5,
+   "head": {
+    "length": 17,
+    "halfHeight": 12
+   },
+   "fill": [
+    27,
+    72,
+    62
+   ],
+   "outline": {
+    "color": [
+     214,
+     196,
+     140
+    ],
+    "width": 1.2
+   },
+   "length": {
+    "track": [
+     [
+      96.7333,
+      85,
+      "linear"
+     ],
+     [
+      97.0,
+      85,
+      "linear"
+     ],
+     [
+      97.2,
+      13,
+      "linear"
+     ],
+     [
+      99.6,
+      13,
+      "linear"
+     ],
+     [
+      99.6667,
+      45,
+      "linear"
+     ],
+     [
+      99.8333,
+      48,
+      "linear"
+     ],
+     [
+      100.0,
+      51,
+      "linear"
+     ],
+     [
+      100.1667,
+      56,
+      "linear"
+     ],
+     [
+      100.3333,
+      62,
+      "linear"
+     ],
+     [
+      100.5,
+      70,
+      "linear"
+     ],
+     [
+      100.6667,
+      75,
+      "linear"
+     ],
+     [
+      100.8333,
+      79,
+      "linear"
+     ],
+     [
+      101.0,
+      80,
+      "linear"
+     ],
+     [
+      101.7333,
+      80,
+      "linear"
+     ],
+     [
+      101.8333,
+      65,
+      "linear"
+     ],
+     [
+      101.9667,
+      20,
+      "linear"
+     ],
+     [
+      102.0,
+      0,
+      "linear"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pickup-stem",
+   "type": "line",
+   "from": [
+    {
+     "bind": "galleon-label.bottom-center",
+     "axis": "x"
+    },
+    {
+     "bind": "galleon-label.bottom-center",
+     "axis": "y"
+    }
+   ],
+   "to": [
+    {
+     "bind": "size-marker.top-center",
+     "axis": "x"
+    },
+    {
+     "bind": "size-marker.top-center",
+     "axis": "y"
+    }
+   ],
+   "width": 5,
+   "color": [
+    183,
+    154,
+    109
+   ],
+   "outline": {
+    "color": [
+     140,
+     110,
+     70
+    ],
+    "width": 1.2
+   },
+   "highlight": {
+    "color": [
+     214,
+     190,
+     145
+    ],
+    "width": 1.5
+   },
+   "reveal": {
+    "track": [
+     [
+      96.9333,
+      0,
+      "linear"
+     ],
+     [
+      97.0667,
+      1,
+      "linear"
+     ]
+    ]
+   },
+   "endCap": {
+    "width": 52,
+    "height": 6,
+    "color": [
+     190,
+     165,
+     115
+    ],
+    "outline": {
+     "color": [
+      140,
+      110,
+      70
+     ],
+     "width": 1
+    },
+    "minReveal": 0
+   }
+  },
+  {
+   "id": "galleon-label",
+   "type": "image",
+   "asset": "galleon-label",
+   "x": {
+    "track": [
+     [
+      96.7333,
+      871.0,
+      "linear"
+     ],
+     [
+      97.5,
+      871.0,
+      "linear"
+     ],
+     [
+      97.5333,
+      869.0,
+      "linear"
+     ],
+     [
+      97.6,
+      860.0,
+      "linear"
+     ],
+     [
+      97.6667,
+      844.0,
+      "linear"
+     ],
+     [
+      97.7333,
+      822.0,
+      "linear"
+     ],
+     [
+      97.8,
+      795.0,
+      "linear"
+     ],
+     [
+      97.8667,
+      765.0,
+      "linear"
+     ],
+     [
+      97.9333,
+      732.0,
+      "linear"
+     ],
+     [
+      98.0,
+      698.0,
+      "linear"
+     ],
+     [
+      98.0667,
+      663.0,
+      "linear"
+     ],
+     [
+      98.1667,
+      612.0,
+      "linear"
+     ],
+     [
+      98.2333,
+      581.0,
+      "linear"
+     ],
+     [
+      98.3,
+      554.0,
+      "linear"
+     ],
+     [
+      98.3667,
+      531.0,
+      "linear"
+     ],
+     [
+      98.4,
+      521.0,
+      "linear"
+     ],
+     [
+      98.4333,
+      513.0,
+      "linear"
+     ],
+     [
+      98.5,
+      502.0,
+      "linear"
+     ],
+     [
+      98.5333,
+      499.0,
+      "linear"
+     ],
+     [
+      99.8333,
+      499.0,
+      "linear"
+     ],
+     [
+      99.9,
+      506.0,
+      "linear"
+     ],
+     [
+      99.9333,
+      511.0,
+      "linear"
+     ],
+     [
+      100.0,
+      526.0,
+      "linear"
+     ],
+     [
+      100.0667,
+      545.0,
+      "linear"
+     ],
+     [
+      100.1333,
+      567.0,
+      "linear"
+     ],
+     [
+      100.2,
+      593.0,
+      "linear"
+     ],
+     [
+      100.3,
+      635.0,
+      "linear"
+     ],
+     [
+      100.3667,
+      665.0,
+      "linear"
+     ],
+     [
+      100.4333,
+      694.0,
+      "linear"
+     ],
+     [
+      100.5,
+      723.0,
+      "linear"
+     ],
+     [
+      100.5667,
+      751.0,
+      "linear"
+     ],
+     [
+      100.6333,
+      776.0,
+      "linear"
+     ],
+     [
+      100.6667,
+      788.0,
+      "linear"
+     ],
+     [
+      100.7333,
+      808.0,
+      "linear"
+     ],
+     [
+      100.8,
+      825.0,
+      "linear"
+     ],
+     [
+      100.8667,
+      836.0,
+      "linear"
+     ],
+     [
+      100.9,
+      840.0,
+      "linear"
+     ],
+     [
+      100.9667,
+      843.0,
+      "linear"
+     ],
+     [
+      104.7,
+      843.0,
+      "linear"
+     ]
+    ]
+   },
+   "y": {
+    "track": [
+     [
+      96.7333,
+      342.0,
+      "linear"
+     ],
+     [
+      97.1333,
+      342.0,
+      "linear"
+     ],
+     [
+      97.2,
+      351.0,
+      "linear"
+     ],
+     [
+      97.2667,
+      366.0,
+      "linear"
+     ],
+     [
+      97.3333,
+      383.0,
+      "linear"
+     ],
+     [
+      97.4,
+      398.0,
+      "linear"
+     ],
+     [
+      97.4333,
+      404.0,
+      "linear"
+     ],
+     [
+      97.4667,
+      407.0,
+      "linear"
+     ],
+     [
+      97.5333,
+      408.0,
+      "linear"
+     ],
+     [
+      104.7,
+      408.0,
+      "linear"
+     ]
+    ]
+   },
+   "inset": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "shadow": {
+    "dx": 1,
+    "dy": 3,
+    "blur": 4,
+    "opacity": 0.35,
+    "color": [
+     40,
+     28,
+     10
+    ]
+   }
+  }
+ ]
+}
