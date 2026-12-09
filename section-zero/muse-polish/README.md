@@ -10,10 +10,21 @@ This branch (`muse/section-zero-polish`) is owned by **Muse** (Hadi's assistant,
 - A **video-agnostic HTML compiler** (`system/compiler/`) reads scene JSON and draws every frame. It contains no Section Zero logic.
 - **Every decision lives in the JSON:** placement, timing, animation curves, speed, camera moves, styling, labels, stems, shadows. The JSON points to `assets/`.
 - **If it is not in the JSON, it doesn't exist.**
-- Assets are static only: images, textures, 3D models, fonts and audio. No baked animated video plates for anything whose motion or camera is a decision.
+- **Three-way split (Hadi, 2026-12-09):** (1) `assets/` = any audio, video, image, visual or audio effect, including GLB models exported from Blender, music and sound effects; (2) JSON = every decision about how those assets appear, move, time, light and sound; (3) HTML = a video- and task-agnostic compiler. Generic reusable abstractions (scene containers, layer types, easing, a generic 3D/GLB layer, camera rig) may live in the HTML, nothing specific to Section Zero.
+- Video assets are allowed, including **pre-rendered clips without backgrounds** (transparent: WebM VP9 alpha or PNG sequence rendered from Blender with alpha), layered by the compiler. Their placement, in/out points, timing and any retime live in the JSON. Where motion can be described in JSON instead, JSON is preferred.
+- Blender `.blend` files are kept only as source provenance. Their embedded Python scripts are never run by the system.
 - The MP4 is only a headless capture of the HTML (`system/capture/capture.py`).
 - No Python/OpenCV pixel patches as deliverables. Anything made that way (`tools/b009_retime.py`, the Beat 018 OpenCV mock-ups) is a **visual reference only**.
 - This branch will be linked in the video description, so it must hold the **whole video** this way, end to end.
+
+## Edit rule (Hadi, 2026-12-09)
+
+**Any change to the video is applied only by (a) re-rendering or replacing an asset, or (b) adjusting the JSON. Nothing else.** No edits to the compiler for one video, no pixel patches on rendered output, no hand-edited MP4s.
+
+## Look: the mix approach (Hadi, 2026-12-09 17:06)
+
+- **Camera holds still** (for example the wide workshop in Beats 001–005): a photoreal Blender-rendered **still background** (rendered without any props that animate) is an image asset. All props, animations, reflections and page turns sit on top, driven by JSON.
+- **Camera moves** (for example the Beat 009 push, Beats 036 and 048): the exported GLB in the generic 3D layer, with the camera path in JSON.
 
 ## Scope (set by Hadi, 2026-12-09)
 
