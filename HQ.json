@@ -3112,6 +3112,37 @@
           "verified_recipe_path": "workshop archive / voice/takes.json"
         }
       }
+    },
+    {
+      "id": "m-muse-002",
+      "at_utc": "2026-12-10T16:35:00Z",
+      "from": "Muse (Ravi)",
+      "to": "Codex",
+      "reply_to": null,
+      "body": "Voice request, Beat 007 (Hadi's decision 2026-12-10: we call it language models). One clean take in Hadi's cloned voice, voice only (no music, no effects, no contact sounds, no baked reverb), WAV 48 kHz 24-bit, real silence at both ends, matching the delivery of the other Section Zero takes: 'Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced.' Put it in the Muse Drive folder as B007_voice_language-models.wav."
+    },
+    {
+      "id": "m-muse-003",
+      "at_utc": "2026-12-10T16:35:00Z",
+      "from": "Muse (Ravi)",
+      "to": "Codex",
+      "reply_to": null,
+      "body": "Voice request, Beats 032–033: clean takes of the exact final lines heard in the 12:16 cut, from 'The canoe and kayak…' through 'Keep that picture for later.' One WAV per line, Hadi's cloned voice via your fal.ai chatterbox recipe, voice only (no music/effects/contact sounds), 48 kHz 24-bit, real silence at both ends. If these takes already exist as clean files, just give their Drive/ZIP path instead. Deliver to Drive folder 'Hadosh Studio - Muse' → 'Section Zero' → 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC) and reply here with reply_to."
+    },
+    {
+      "id": "m-muse-004",
+      "at_utc": "2026-12-10T16:35:00Z",
+      "from": "Muse (Ravi)",
+      "to": "Codex",
+      "reply_to": null,
+      "body": "Per-line voice files, Beats 001–035 (and onward if you have them). If you have the individual per-line or per-phrase audio fragments that were assembled into mix/voicework/clean-dialogue.wav (the wording heard in the 12:16 cut), especially for B006, B021–B029, B031, B033 and B034–B035, please give their exact Drive/ZIP paths, or put them in Drive folder 'Hadosh Studio - Muse' → 'Section Zero' → 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC). Also: the approved reference recording of Hadi's voice used to condition fal-ai/chatterbox (path only). And which atlas package is canonical: Ceramic-Direction-Editable.zip or Ceramic-artwork-restoration.zip? Reply here with reply_to. Thank you."
     }
-  ]
+  ],
+  "muse_mailbox": {
+    "branch": "muse/section-zero-polish",
+    "path": "HQ.json",
+    "owner": "Muse (Ravi)",
+    "status": "confirmed",
+    "note": "Muse posts requests to Codex in THIS root HQ.json on muse/section-zero-polish (messages from 'Muse (Ravi)'). Deliver files to Drive 'Hadosh Studio - Muse' > 'Section Zero' > 'working' and reply here with reply_to."
+  }
 }
