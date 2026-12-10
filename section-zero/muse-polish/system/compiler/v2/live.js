@@ -38,9 +38,11 @@
   #ml-scrub .knob{position:absolute;top:9px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:#fff}
   #ml-scrub .tick{position:absolute;top:11px;width:1px;height:13px;background:rgba(255,255,255,.55)}
   #ml-scrub .tick.u{height:19px;top:8px;width:2px;background:#e9b35f}
-  #ml-big{position:fixed;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:0;z-index:2147483646;
-    background:rgba(0,0,0,.55);color:#fff;font-size:34px;line-height:92px;text-align:center;cursor:pointer;padding-left:6px}
-  #ml-big.hide{display:none}
+  /* paused/playing feedback: a small icon that flashes in the middle and fades out (never left over the picture) */
+  #ml-big{position:fixed;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;z-index:2147483646;
+    background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:56px;text-align:center;pointer-events:none;opacity:0}
+  #ml-big.flash{animation:ml-flash .7s ease-out forwards}
+  @keyframes ml-flash{0%{opacity:.85;transform:scale(.9)}100%{opacity:0;transform:scale(1.3)}}
   #ml-msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(160,60,20,.9);
     padding:6px 12px;border-radius:6px;font-size:13px;display:none}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
@@ -83,7 +85,7 @@
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     document.body.innerHTML = `<div id="ml-wrap"><div id="stage"></div></div>
       <div id="ml-load"><div id="ml-load-t">Loading the scene…</div><div class="bar"><i></i></div><small id="ml-load-s"></small></div>
-      <button id="ml-big" class="hide" aria-label="Play">&#9654;</button><div id="ml-msg"></div>
+      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div>
       <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
         <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
@@ -161,7 +163,6 @@
       $('ml-time').textContent = fmt(t) + ' / ' + fmt(dur); const b = beatAt(t);
       $('ml-beat').textContent = b ? b.id + '  ' + (b.title || '') : '';
       $('ml-play').innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
-      big.classList.toggle('hide', playing);
     };
     const draw = async (tt) => {                     // never overlap two renders; keep only the latest request
       want = tt; if (busy) return; busy = true;
@@ -186,9 +187,10 @@
       paint(); await draw(t); setUrl();
       if (keepPlaying) play();
     };
-    const toggle = () => playing ? pause() : play();
+    const flash = () => { big.innerHTML = playing ? '&#9654;' : '&#10074;&#10074;'; big.classList.remove('flash'); void big.offsetWidth; big.classList.add('flash'); };
+    const toggle = async () => { if (playing) pause(); else await play(); flash(); };
     const parseT = v => { if (v == null || v === '') return 0; const b = beats.find(x => x.id.toUpperCase() === String(v).toUpperCase()); return b ? b.start : (parseFloat(v) || 0); };
-    $('ml-play').onclick = toggle; big.onclick = toggle;
+    $('ml-play').onclick = toggle;
     $('ml-prev').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[Math.max(0, (t - (beats[i] || {}).start > 1 ? i : i - 1))]; if (b) seek(b.start); };
     $('ml-next').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[i + 1]; if (b) seek(b.start); };
     sel.onchange = () => { if (sel.value) seek(parseT(sel.value)); sel.value = ''; };
@@ -198,7 +200,7 @@
     scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
     scrub.addEventListener('pointermove', e => { if (!dragging) return; t = fromX(e.clientX); paint(); draw(t); show(); });
     scrub.addEventListener('pointerup', e => { if (!dragging) return; dragging = false; seek(fromX(e.clientX), wasPlaying); });
-    $('ml-wrap').addEventListener('click', () => { if (ui.classList.contains('hide')) show(); else if (playing) hideUi(); });
+    $('ml-wrap').addEventListener('click', () => { toggle(); show(); });   // tap the picture = play / pause
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(); });
     addEventListener('keydown', e => {
       if (e.target.tagName === 'SELECT') return;
