@@ -30,6 +30,13 @@
  *   mask: asset on any node; its alpha masks the node (stretched to the box)
  *   follow {views: id} on any node: the node rides the camera warp of that views layer
  *          (product of its per-view homographies from pose 0); identity while the layer is off
+ *   follow {warp: name} on any node: the node rides a named camera warp from the top-level
+ *          "warps" section: {pose: track, clock?: [[T, t], ...], mats: [[9 numbers], ...]},
+ *          mats[i] = screen-space homography (row-major) from pose 0 to pose i for one plane
+ *          (e.g. the table top, or an upright card); fractional poses blend neighbours.
+ *          The pose is read on the warp's own clock from global time, so every follower of
+ *          one warp moves together exactly (2.5D layer parenting to a camera plane).
+ *          (product of its per-view homographies from pose 0); identity while the layer is off
  *   grade [20 numbers] on any node: a colour matrix (sRGB, feColorMatrix order) for that node
  *          and its children only, applied before the stage grade
  *   path: vector stroke drawn from JSON: path {d, strokes:[{color,width,dx?,dy?,blur?,opacity?,cap?,dash?}], fill?}
@@ -57,6 +64,14 @@
  *       air     height / first hop height (0..1), e.g. to dim/shrink a contact shadow
  *       impact  squash pulse 0..1 at each contact (1 at the landing, then scaled by the
  *               contact speed), lasting `squashTime` s (default 0.09)
+ *   signals {name: {type: "pulse", at, amount?, attack?, release?}}
+ *     an emphasis swell, e.g. on a spoken mention. at: scene time, cue, or a LIST of them
+ *     (one swell per entry; overlapping swells take the larger value, never add up).
+ *     Each swell rises smoothly for `attack` s (default 0.08) to its peak and settles back for
+ *     `release` s (default 0.35); zero slope at start, peak and end (no pop). Outputs:
+ *       scale   additive scale delta: amount (default 0.15) at the peak, 0 at rest
+ *               (use with gain 1 on a scale track: 1 -> 1.15 -> 1)
+ *       glow    0..1 envelope of the same swell (e.g. for brightness or a highlight's opacity)
  *   A track may add signals to a base value:
  *     {"base": number | keys | {"use": name}, "add": [{"signal": name, "out": "height", "gain": -1}]}
  */
@@ -100,7 +115,20 @@
     if (out === 'impact') return imp;
     throw Error('unknown signal output ' + out);
   }
-  const SIGNALS = { bounce };
+  function pulse(p, G, out) {
+    const A = p.attack === undefined ? 0.08 : p.attack, R = p.release === undefined ? 0.35 : p.release;
+    let env = 0;
+    for (const at of p.ats) {
+      const t = G - at;
+      if (t <= 0 || t >= A + R) continue;
+      const u = t < A ? t / A : 1 - (t - A) / R;
+      env = Math.max(env, u * u * (3 - 2 * u));
+    }
+    if (out === 'scale') return (p.amount === undefined ? 0.15 : p.amount) * env;
+    if (out === 'glow') return env;
+    throw Error('unknown signal output ' + out);
+  }
+  const SIGNALS = { bounce, pulse };
 
   function mapClock(map, t) {
     if (!map) return t;
@@ -132,8 +160,20 @@
       this.signals = {};
       for (const [k, sp] of Object.entries(spec.signals || {})) {
         if (!SIGNALS[sp.type]) throw Error('unknown signal type ' + sp.type);
-        this.signals[k] = Object.assign({}, sp, { at: this.time(sp.at) });
+        const ats = (Array.isArray(sp.at) && !(sp.at.length === 2 && typeof sp.at[0] === 'string' && typeof sp.at[1] === 'number'))
+          ? sp.at.map(a => this.time(a)) : [this.time(sp.at)];
+        this.signals[k] = Object.assign({}, sp, { at: ats[0], ats });
       }
+    }
+    namedWarp(name, G) {  // top-level "warps": camera homographies per pose for one plane
+      const sp = (this.spec.warps || {})[name];
+      if (!sp) throw Error('unknown warp ' + name);
+      if (!sp._tr) { sp._tr = this.track(sp.pose); sp._clock = sp.clock ? sp.clock.map(([a, b]) => [this.time(a), b]) : null; }
+      const n = sp.mats.length, p = Math.max(0, Math.min(n - 1, sample(sp._tr, mapClock(sp._clock, G), 0)));
+      const i = Math.min(n - 2, Math.floor(p)), a = p - i;
+      if (n < 2) return sp.mats[0];
+      const M = mix3(sp.mats[i], sp.mats[i + 1], a);
+      return M.map(x => x / M[8]);
     }
     signal(name, out, G) {
       const sp = this.signals[name];
@@ -378,8 +418,14 @@
         };
         let warp = '';
         if (n.follow) {  // follow: {views: id} -> ride that views layer's camera warp (identity when it is not on)
-          const w = this.warps[n.follow.views];
-          if (w && w.G === this.now) warp = css3(w.M);
+          let M = null;
+          if (n.follow.warp !== undefined) M = this.namedWarp(n.follow.warp, G);
+          else { const w = this.warps[n.follow.views]; if (w && w.G === this.now) M = w.M; }
+          if (M) {  // conjugate by the node's transform origin so the warp acts in parent (screen) space
+            const o = [org[0] * w, org[1] * h];
+            if (o[0] || o[1]) M = mul3([1, 0, -o[0], 0, 1, -o[1], 0, 0, 1], mul3(M, [1, 0, o[0], 0, 1, o[1], 0, 0, 1]));
+            warp = css3(M);
+          }
           el.style.transform = warp;
         }
         if (moves) {

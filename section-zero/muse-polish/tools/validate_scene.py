@@ -17,15 +17,23 @@ Checks and reports violations (exit code 1 if any ERROR):
               signal of the declared type, whose hop count lies within [min_hops, max_hops]
   render      every asset referenced exists in assets and on disk; every cue / signal / shared track
               referenced resolves; signal types are known
+  music       (top-level "music") asset exists; grid complete and consistent (bar_s = beats_per_bar * beat_s = 60/bpm *
+              beats_per_bar, +-1 ms); every edit: whole bars, a <= b, inside the file; every join lands on a downbeat:
+              segment k+1 starts (at) exactly where segment k's last bar ends on the timeline (+-1 ms), so segments
+              never overlap except inside the centred crossfade; the first segment covers t=0 (at - pre_s <= 0) and the
+              segments cover the timeline (last end >= fadeOut end, or >= duration); fadeOut starts on a timeline
+              downbeat; duck parameters present (depth_db < 0, attack/release/preroll >= 0)
+  master      target / gain_db / limiter ceiling present; ceiling below the true-peak target
 Anything marked "draft: needs Hadi" is counted and listed as INFO (not an error).
 """
 import json, sys, os, argparse
 
-KNOWN_SIGNALS = {'bounce'}
+KNOWN_SIGNALS = {'bounce', 'pulse'}
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('scene'); ap.add_argument('--film-end', type=float)
+    ap.add_argument('--no-smooth', action='store_true', help='skip the motion smoothness check (tools/scene_motion.py)')
     a = ap.parse_args()
     s = json.load(open(a.scene)); base = os.path.dirname(os.path.abspath(a.scene))
     errs, warns, info = [], [], []
@@ -114,7 +122,12 @@ def main():
     for k, sg in signals.items():
         if sg.get('type') not in KNOWN_SIGNALS: E(f'signal {k}: unknown type {sg.get("type")}')
         at = sg.get('at')
-        if isinstance(at, str) and at not in cues: E(f'signal {k}: cue {at} missing')
+        for a1 in (at if isinstance(at, list) and not (len(at) == 2 and isinstance(at[0], str) and isinstance(at[1], (int, float))) else [at]):
+            if isinstance(a1, str) and a1 not in cues: E(f'signal {k}: cue {a1} missing')
+        if sg.get('type') == 'pulse':
+            # story/unit rule "emphasis = pulse on spoken mention": a pulse must say which mention it is
+            if not sg.get('mention'): E(f'signal {k}: pulse without "mention" (emphasis = pulse on spoken mention)')
+            if not (0.08 <= sg.get('amount', 0.15) <= 0.2): Wn(f'signal {k}: pulse amount {sg.get("amount")} outside 0.08-0.2')
 
     def tref(v, where):
         if isinstance(v, str) and v not in cues: E(f'{where}: cue {v} missing')
@@ -142,6 +155,55 @@ def main():
     for c in s.get('audio', []):
         if c.get('asset') not in assets: E(f'audio {c.get("id")}: asset {c.get("asset")} missing')
 
+    m = s.get('music')
+    if m:
+        TOL = 0.001
+        if m.get('asset') not in assets: E(f'music: asset {m.get("asset")} missing')
+        g = m.get('grid') or {}
+        for k in ('bpm', 'beats_per_bar', 'beat_s', 'bar_s', 'downbeat_s', 'measured_by'):
+            if k not in g: E(f'music.grid.{k} missing')
+        if all(k in g for k in ('bpm', 'beats_per_bar', 'beat_s', 'bar_s')):
+            if abs(g['beat_s'] * g['beats_per_bar'] - g['bar_s']) > TOL or abs(60 / g['bpm'] - g['beat_s']) > TOL:
+                E('music.grid: bpm / beat_s / bar_s inconsistent')
+        flen = None
+        try:
+            import subprocess
+            src = os.path.join(os.path.dirname(os.path.abspath(a.scene)), assets[m['asset']]['src'])
+            flen = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]))
+        except Exception:
+            pass
+        E_ = m.get('edits') or []
+        if not E_: E('music.edits empty')
+        bar_t = lambda e, n: e['at'] + (n - e['bars'][0]) * g['bar_s']     # timeline time of bar n inside edit e
+        downbeats = []
+        for k, e in enumerate(E_):
+            a_, b_ = e.get('bars', [0, 0])
+            if not (isinstance(a_, int) and isinstance(b_, int) and 1 <= a_ <= b_): E(f'music.edits[{k}].bars {e.get("bars")}: whole bars, ascending')
+            if flen and g.get('downbeat_s', 0) + b_ * g['bar_s'] > flen + TOL: E(f'music.edits[{k}]: bar {b_} ends past the file ({flen:.3f} s)')
+            if k and abs(e['at'] - bar_t(E_[k - 1], E_[k - 1]['bars'][1] + 1)) > TOL:
+                E(f'music.edits[{k}]: join at {e["at"]} is not the downbeat ending segment {k - 1} ({bar_t(E_[k - 1], E_[k - 1]["bars"][1] + 1):.3f})')
+            downbeats += [bar_t(e, n) for n in range(a_, b_ + 2)]
+        if E_:
+            e0 = E_[0]
+            if e0['at'] - e0.get('pre_s', 0) > TOL: E('music: first segment starts after t=0 (timeline not covered)')
+            if e0.get('pre_s', 0) > g.get('downbeat_s', 0) + (e0['bars'][0] - 1) * g.get('bar_s', 0) + TOL: E('music: pre_s reaches before the file start')
+            end = bar_t(E_[-1], E_[-1]['bars'][1] + 1)
+            fo = m.get('fadeOut')
+            need = (fo['at'] + fo['dur']) if fo else s['duration']
+            if end < need - TOL: E(f'music: segments end at {end:.3f} s, before {need:.3f} s')
+            if fo and min(abs(fo['at'] - d) for d in downbeats) > TOL: E(f'music.fadeOut.at {fo["at"]} is not on a downbeat')
+        d = m.get('duck')
+        if d:
+            if not d.get('depth_db', 0) < 0: E('music.duck.depth_db must be negative')
+            for k in ('attack_s', 'release_s', 'preroll_s'):
+                if not (isinstance(d.get(k), (int, float)) and d[k] >= 0): E(f'music.duck.{k} missing or negative')
+        if any(c.get('asset') == m.get('asset') for c in s.get('audio', [])): Wn('music asset also placed as a clip in "audio"')
+    ms = s.get('master')
+    if ms:
+        if 'gain_db' not in ms or 'target' not in ms: E('master: gain_db / target missing')
+        L = ms.get('limiter')
+        if L and ms.get('target') and L.get('ceiling_db', 0) > ms['target'].get('true_peak_dbtp', 0): E('master.limiter.ceiling_db above the true-peak target')
+
     def drafts(o, p):
         if isinstance(o, dict):
             for k, v in o.items(): drafts(v, p + '.' + k)
@@ -150,11 +212,22 @@ def main():
         elif isinstance(o, str) and 'needs Hadi' in o: info.append(p)
     for k in ('objective', 'story', 'units', 'beats'): drafts(s.get(k), k)
 
+    # motion smoothness (frame grid): stop-start at in-between keys, axes stopping while the other
+    # moves (non-coinciding in-between keys), 1-frame back-steps and jumps, 0->1 opacity pops,
+    # stage-grade steps. Every hit is an error: a move must be one continuous move.
+    smooth_hits = None
+    if not a.no_smooth and not errs:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from scene_motion import check as smooth_check
+        smooth_hits = smooth_check(s)
+        for kind, path, ch, f, T, msg in smooth_hits:
+            E(f'smoothness {kind} frame {f} ({T:.3f}s) {path} [{ch}]: {msg}')
     for x in errs: print('ERROR  ', x)
     for x in warns: print('WARN   ', x)
     print(f'INFO    {len(info)} fields marked "draft: needs Hadi"')
     print(f'SUMMARY {len(errs)} errors, {len(warns)} warnings; {len(beats)} beats, {len(units)} units, '
-          f'{len(s.get("story", {}).get("motifs", []))} motifs, {len(root_ids)} root layers')
+          f'{len(s.get("story", {}).get("motifs", []))} motifs, {len(root_ids)} root layers'
+          + ('' if smooth_hits is None else f'; smoothness hits {len(smooth_hits)}'))
     sys.exit(1 if errs else 0)
 
 

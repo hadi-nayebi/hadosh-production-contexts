@@ -25,11 +25,12 @@
     D = data;
     if (root) root.remove();
     root = el('position:fixed;inset:0;pointer-events:none;z-index:2147483647;font-family:"Noto Sans",system-ui,sans-serif;color:#fff', document.body);
-    const bar = el('position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:1.5vh;' +
-      'padding:0.6vh 1.2vh;background:rgba(0,0,0,.62);font-size:2.6vh;line-height:1.25;white-space:nowrap;overflow:hidden', root);
-    hdrL = el('overflow:hidden;text-overflow:ellipsis', bar);
-    hdrR = el('font-variant-numeric:tabular-nums;flex:none', bar);
-    lab = el('position:absolute;top:5.2vh;left:1.2vh;padding:0.3vh 1vh;font-weight:800;font-size:3.4vh;letter-spacing:.08em;border-radius:.6vh;display:none', root);
+    const bar = el('position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:1.5vh;' +
+      'padding:0.5vh 1.2vh;background:rgba(0,0,0,.62);font-size:2.3vh;line-height:1.3', root);
+    // two lines that never overflow: what (file | version | section) wraps; where (beat + timecode) keeps its own line
+    hdrL = el('flex:1 1 60%;min-width:0;overflow-wrap:anywhere', bar);
+    hdrR = el('font-variant-numeric:tabular-nums;flex:0 1 auto;margin-left:auto;text-align:right;overflow-wrap:anywhere', bar);
+    lab = el('position:absolute;top:9vh;left:1.2vh;padding:0.3vh 1vh;font-weight:800;font-size:3.4vh;letter-spacing:.08em;border-radius:.6vh;display:none', root);
     if (data.header.label) {
       lab.textContent = data.header.label; lab.style.display = 'block';
       lab.style.background = /before/i.test(data.header.label) ? 'rgba(170,40,40,.85)' : 'rgba(30,120,60,.85)';

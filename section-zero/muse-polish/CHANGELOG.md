@@ -4,6 +4,47 @@ Base: `section-zero/opening-1d` @ `2e35928`. Review cut: *Section Zero - Directi
 Nothing here has been applied to the Drive review cut. Each entry stays **pending Hadi's approval** until he signs off on the before/after.
 Rule: every fix lands as JSON for the video system (see README). Python/OpenCV outputs are visual references only.
 
+## 2026-12-10 — FINAL ROUND: Beats 001–035 (0:00–4:00.145), PENDING HADI'S REVIEW
+- **Scene:** `system/scenes/section-zero-b001-035.final.json`, built only by scripts and reproducible byte for byte:
+  - `tools/final_round_fixes.py` builds the motion stage from the batch-7 record.
+  - `tools/integrate_final.py` adds the assets, audio, the B007 clock and the snapshot.
+  - The batch-7 file `section-zero-b001-035.json` is kept unchanged as the record.
+- **Motion and defect fixes (JSON only),** F01–F09 and F99 in `section-zero-b001-035.final.NOTES.md` and `.final.fixlog.json`:
+  - B009 keyboard no longer swings over the tray.
+  - Teaching-clock stutters moved to still moments.
+  - The 'anything' setting tool is one continuous move.
+  - Exits fade before the tray rim.
+  - No splice brightness jumps (one grade per shot).
+  - The received counter is smooth.
+  - D2–D8 pops, ghosts, steps and jitter are fixed.
+  - Runabout position and pin ring; the galleon highlight is at 33%.
+  - Emphasis pulses on spoken names (new generic player signal `pulse`).
+  - Every remaining stop-start is rebuilt as one continuous move.
+  - New smoothness check in the validator: 0 hits.
+- **Assets remade by Muse (asset swaps)** in `system/scenes/assets/opening/muse/final/`:
+  - bulb (cold and lit)
+  - LANGUAGE MODELS sign and its warm version (final wording, approved)
+  - LLM screen
+  - motor-yacht print
+  - five glazed word tags ("anything" in sans; serif alternative on disk for Hadi)
+  - re-inked [8, −5] badge glyphs
+  - cream recap clasp
+  - three plane labels (bigger canvases, boxes in JSON)
+  - 14 word-map chips with real alpha
+  - No stand-in art is left in Beats 001–035.
+- **Audio:**
+  - Voice is one clean file per line; music is the real score only. No stand-in beds, sound effects or stems.
+  - The new B007 take (approved) and the new B032/B033 takes are placed.
+  - Voice −1 dB. True peak −1.2 dBFS, voice a median 13.8 dB above the score, no clicks.
+  - `player.html` plays the same mix through Web Audio (fades and gain keys; tested headless).
+- **B007 is 2.145 s longer.** A root clock holds the still moment after LANGUAGE MODELS lights up, so the sign and lamp land on "language models" and Google lands on "Google". Everything after B007 is shifted in JSON (later visuals by 64 frames). The scene is now 4:00.145.
+- **B033 print** shows the final scene's own frame (new chips and labels): `snapshot-6322.webp`.
+- **Still open:**
+  - B033 "Now, back to the tray." has no clean take yet (requested from ChatGPT); its slot is left free.
+  - "anything" sans or serif (Hadi).
+  - Known `views` cross-fade render quirk at batch-grouping boundaries (frames 1150/4600/6570/7053 in batch-7 numbering).
+- **Checks:** validator 0 errors; 40-frame identity pixel-identical; render and before/after on Drive review-clips.
+
 ## 2026-12-10 (overnight) — Batch 7: Beats 031–035 rebuilt in the video system — PENDING HADI'S REVIEW
 - Scene: `system/scenes/section-zero-b001-035.json` (0:00–3:58.000). It extends batch 6. Nothing before 193.733 s changes: Beats 001–030 audio is sample-identical, and picture identity is in the NOTES. `section-zero-b001-030.json` is kept as the batch-6 record.
 - `two-numbers`: the ceramic boats, thick arrows, pulses, dashed rows and tints fade out at the B031 lead-in. The plane names return to full strength and glide to their word-map places.

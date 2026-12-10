@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Muse review renders: fast proxy clips of one SECTION of a scene, for review (generic, video-agnostic).
+
+Standard proxy/dailies practice: reduced frame rate + resolution, JPEG frames, fast x264 preset,
+burned-in review overlay (header with version / section / beat / timecode, subtitles), audio mixed
+from the same JSON. Final full-quality renders stay with capture2.py and never carry the overlay.
+
+Speed comes from a WARM render server: one headless browser keeps the player and every decoded image
+in memory between renders; each job only re-reads the scene JSON (assets whose file changed get a new
+URL, so swapped images are picked up) and draws the requested frames.
+
+  python review.py serve                                   # start the warm server (leave running)
+  python review.py SCENE.json --section B021-B025 -o out.mp4
+  python review.py SCENE.json --time 120 140 -o out.mp4
+  python review.py NEW.json --section B009 --before OLD.json -o b009_before_after.mp4   (stacked, small clips only;
+      --section resolves the beat in each scene; with --time use --before-shift S if the old timeline differs)
+Options: --fps 15  --scale 0.5  --quality 70  --crf 26  --pad 0  --words WORD_TIMES.json  --tag "text"
+         --no-overlay  --no-audio  --cold (don't use the server)
+If no server is running the job runs cold in-process (adds ~35 s browser start + asset load).
+"""
+import argparse, hashlib, json, mimetypes, os, pathlib, socket, subprocess, sys, tempfile, threading, time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from urllib.parse import urlparse, unquote, parse_qs
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent                                   # .../system (served as the web root)
+ORIGIN = 'http://scene.local'
+PORTFILE = pathlib.Path(tempfile.gettempdir()) / 'muse-review-server.json'
+CACHE = pathlib.Path(tempfile.gettempdir()) / 'muse-review-cache'
+CHROME = os.environ.get('CHROME_BIN', '/opt/hatch/bin/hatch-chromium-sandbox')
+PY = sys.executable
+TZ = os.environ.get('MUSE_TZ', 'America/New_York')   # render-time stamp in the header
+
+# ---------------------------------------------------------------- serving files to the page
+_bytes = {}
+def _file_bytes(f):
+    st = f.stat(); k = (str(f), st.st_mtime_ns)
+    if k not in _bytes: _bytes[k] = f.read_bytes()
+    return _bytes[k]
+
+def serve(route):
+    u = urlparse(route.request.url); path = unquote(u.path).lstrip('/')
+    f = (ROOT / path).resolve()
+    if not (ROOT in f.parents and f.is_file()):
+        return route.fulfill(status=404, body='not found')
+    if f.suffix == '.json' and 'muse_rev' in parse_qs(u.query):
+        # scene JSON for a review job: give every asset a URL that changes when its file changes
+        spec = json.loads(f.read_text())
+        for a in (spec.get('assets') or {}).values():
+            src = a.get('src') if isinstance(a, dict) else None
+            if src and '://' not in src:
+                p = (f.parent / src.split('?')[0]).resolve()
+                if p.is_file(): a['src'] = src.split('?')[0] + '?m=%d' % p.stat().st_mtime_ns
+        return route.fulfill(status=200, body=json.dumps(spec), headers={'content-type': 'application/json'})
+    route.fulfill(status=200, body=_file_bytes(f), headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream'})
+
+LOAD_JS = """async url => {
+  const old = document.getElementById('stage'); const st = document.createElement('div'); st.id = 'stage';
+  old.replaceWith(st); const film = await MuseScene.load(url, st); window.museFilm = film; await film.renderTime(0);
+  return {fps: film.fps, frames: film.frames, size: film.spec.size}; }"""
+
+class Renderer:
+    """One warm browser page holding the player; reused across jobs."""
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        self.b = self.pw.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--disable-dev-shm-usage', '--force-color-profile=srgb', '--disable-gpu'])
+        self.page = None; self.rev = 0; self.vp = None
+
+    def _page(self, scene, vp):
+        self.fresh = False
+        if self.page is None or self.vp != vp:
+            self.fresh = True
+            if self.page: self.page.close()
+            self.page = self.b.new_page(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=1)
+            self.page.route(ORIGIN + '/**', serve); self.vp = vp; self.first_scene = scene
+            self.page.goto(f'{ORIGIN}/compiler/v2/player.html?capture=1&scene=/{scene.relative_to(ROOT).as_posix()}?muse_rev=0')
+            self.page.wait_for_function('window.museReady || window.museError', timeout=600000)
+            err = self.page.evaluate('window.museError || null')
+            if err: raise RuntimeError('scene error: ' + str(err))
+            self.page.add_script_tag(content=(HERE / 'review-overlay.js').read_text())
+        return self.page
+
+    def render(self, job, log=print):
+        scene = pathlib.Path(job['scene']).resolve(); spec = json.loads(scene.read_text())
+        W, H = spec['size']; s = job['scale']; vp = (int(W * s) // 2 * 2, int(H * s) // 2 * 2)
+        t0 = time.time(); page = self._page(scene, vp)
+        self.rev += 1
+        if self.fresh and self.first_scene == scene: info = page.evaluate('window.museReady')   # just loaded by goto
+        else: info = page.evaluate(LOAD_JS, f'/{scene.relative_to(ROOT).as_posix()}?muse_rev={self.rev}')
+        page.evaluate(f"document.getElementById('stage').style.transform = 'scale({vp[0] / W})'")
+        log(f'scene loaded in {time.time() - t0:.1f}s')
+        a, b = job['t0'], job['t1']; rfps = job['fps']
+        if job.get('overlay', True): page.evaluate('d => museReview.init(d)', job['overlay_data'])
+        else: page.evaluate("() => { if (window.museReview) museReview.init({header:{title:'',version:'',section:''},fps:30,beats:[],captions:[]}); document.querySelectorAll('body>div[style*=\"z-index: 2147483647\"]').forEach(e => e.remove()) }")
+        n = int(round((b - a) * rfps))
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(rfps), '-i', '-',
+                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(job['crf']), '-pix_fmt', 'yuv420p',
+                               '-movflags', '+faststart', job['video_out']], stdin=subprocess.PIPE)
+        t1 = time.time()
+        for k in range(n):
+            t = a + k / rfps
+            page.evaluate('t => window.museFilm.renderTime(t)', t)
+            if job.get('overlay', True): page.evaluate('t => museReview.update(t)', t)
+            ff.stdin.write(page.screenshot(type='jpeg', quality=job['quality']))
+        ff.stdin.close(); ff.wait()
+        log(f'{n} frames in {time.time() - t1:.1f}s ({(time.time() - t1) / max(1, n):.3f}s/frame)')
+        return info
+
+# ---------------------------------------------------------------- audio (same JSON mix as the final render, cached)
+def audio_key(scene, spec):
+    h = hashlib.sha256(json.dumps([spec.get('audio'), spec.get('music'), spec.get('master'), spec.get('duration')], sort_keys=True).encode())
+    ids = {c['asset'] for c in spec.get('audio') or []} | ({spec['music']['asset']} if spec.get('music') else set())
+    for i in sorted(ids):
+        p = (scene.parent / spec['assets'][i]['src'].split('?')[0]).resolve()
+        h.update(f'{i}:{p.stat().st_mtime_ns if p.exists() else 0}'.encode())
+    h.update((HERE / 'capture2.py').read_bytes())
+    return h.hexdigest()[:16]
+
+def section_audio(scene, spec, log=print):
+    CACHE.mkdir(exist_ok=True); out = CACHE / f'{audio_key(scene, spec)}.wav'
+    if out.exists(): log('audio: cached mix'); return out
+    t = time.time(); tmp = out.with_suffix('.tmp.wav')
+    subprocess.run([PY, str(HERE / 'capture2.py'), str(scene), '-', '--audio-only', str(tmp)], check=True, cwd=str(ROOT.parent),
+                   env=dict(os.environ, MUSE_AUDIO_TMP=str(CACHE)))
+    tmp.rename(out); log(f'audio: mixed from JSON in {time.time() - t:.1f}s'); return out
+
+# ---------------------------------------------------------------- section, captions, header
+def parse_section(spec, sec, times, pad):
+    beats = [b for b in spec.get('beats') or [] if 'start' in b and 'end' in b]
+    if times: a, b = times; label = f'{fmt(a)}-{fmt(b)}'
+    else:
+        lo, _, hi = sec.upper().partition('-'); hi = hi or lo
+        ids = [b['id'] for b in beats]
+        if lo not in ids or hi not in ids: raise SystemExit(f'unknown beat in --section {sec}')
+        a = beats[ids.index(lo)]['start']; b = beats[ids.index(hi)]['end']; label = f'{lo}-{hi}' if lo != hi else lo
+    a = max(0.0, a - pad); b = min(spec['duration'], b + pad)
+    return a, b, label, beats
+
+def fmt(t): return f'{int(t // 60)}:{t % 60:06.3f}'
+
+def build_captions(spec, beats, a, b, words_file):
+    words = []
+    wt = json.loads(pathlib.Path(words_file).read_text()).get('beats', {}) if words_file else {}
+    voice = [c for c in spec.get('audio') or [] if str(c.get('id', '')).startswith('voice')]
+    for bt in beats:
+        if bt['end'] < a - 5 or bt['start'] > b + 5: continue
+        if wt.get(bt['id']):
+            words += [(w['word'], w['t'], w['end']) for w in wt[bt['id']]]; continue
+        text = ((bt.get('written') or {}).get('narration') or '').split()
+        spans = [c['time'] for c in voice if bt['start'] <= (c['time'][0] + c['time'][1]) / 2 < bt['end']] or [[bt['start'], bt['end']]]
+        total = sum(e - s for s, e in spans); chars = sum(len(w) + 1 for w in text) or 1; acc = 0
+        for w in text:   # share each voice span out by word length (fallback when no word timings)
+            u0, u1 = acc / chars * total, (acc + len(w) + 1) / chars * total; acc += len(w) + 1
+            def at(u):
+                for s, e in spans:
+                    if u <= e - s: return s + u
+                    u -= e - s
+                return spans[-1][1]
+            words.append((w, at(u0), at(u1)))
+    words.sort(key=lambda x: x[1]); cues = []; cur = []
+    def flush():
+        if not cur: return
+        lines, line = [], ''
+        for w, _, _ in cur:
+            if len(line) + len(w) + 1 > 42 and line: lines.append(line); line = w
+            else: line = (line + ' ' + w).strip()
+        lines.append(line)
+        cues.append({'start': cur[0][1], 'end': cur[-1][2] + 0.25, 'lines': lines[:2]})
+        cur.clear()
+    for i, wd in enumerate(words):   # subtitle conventions: <=2 lines of <=42 chars, break at sentence ends / pauses
+        if cur and (wd[1] - cur[-1][2] > 0.6 or len(' '.join(x[0] for x in cur + [wd])) > 80): flush()
+        cur.append(wd)
+        if wd[0][-1:] in '.?!': flush()
+    flush()
+    for c, n in zip(cues, cues[1:]): c['end'] = min(max(c['end'], c['start'] + 1.0), n['start'])
+    return [c for c in cues if c['end'] > a and c['start'] < b]
+
+def overlay_data(scene, spec, label, a, b, beats, words, tag, ab):
+    sha = hashlib.sha256(scene.read_bytes()).hexdigest()[:7]
+    ver = f'json {sha}' + (f' | {tag}' if tag else '') + ' | ' + datetime.now(ZoneInfo(TZ)).strftime('%Y-%m-%d %H:%M %Z')
+    return {'header': {'title': scene.name, 'version': ver, 'section': f'{label} ({fmt(a)}-{fmt(b)})', 'label': ab},
+            'fps': spec.get('fps', 30), 'beats': [{'id': x['id'], 'title': x.get('title', ''), 'start': x['start'], 'end': x['end']} for x in beats],
+            'captions': build_captions(spec, beats, a, b, words)}
+
+# ---------------------------------------------------------------- jobs
+def make_job(args, scene, ab=None):
+    spec = json.loads(scene.read_text())
+    a, b, label, beats = parse_section(spec, args.section, args.time, args.pad)
+    return spec, {'scene': str(scene), 't0': a, 't1': b, 'fps': args.fps, 'scale': args.scale, 'quality': args.quality, 'crf': args.crf,
+                  'overlay': not args.no_overlay, 'overlay_data': overlay_data(scene, spec, label, a, b, beats, args.words, args.tag, ab)}
+
+def run_job(job, renderer=None, log=print):
+    """render frames (warm renderer or via server) -> mp4"""
+    if renderer: return renderer.render(job, log)
+    try:
+        port = json.loads(PORTFILE.read_text())['port']
+        with socket.create_connection(('127.0.0.1', port), timeout=5) as s:
+            s.settimeout(None); s.sendall((json.dumps(job) + '\n').encode()); f = s.makefile()
+            for line in f:
+                m = json.loads(line)
+                if 'log' in m: log('[server] ' + m['log'])
+                if 'done' in m:
+                    if not m['done']: raise RuntimeError(m.get('error'))
+                    return m.get('info')
+    except (FileNotFoundError, ConnectionRefusedError, KeyError, socket.timeout):
+        log('no warm server running: rendering cold (start one with `review.py serve`)')
+        r = Renderer()
+        try: return r.render(job, log)
+        finally: r.b.close(); r.pw.stop()
+
+def serve_forever():
+    r = Renderer(); lock = threading.Lock()
+    srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(4)
+    PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid()}))
+    print('review server ready on port', srv.getsockname()[1], flush=True)
+    while True:
+        c, _ = srv.accept()
+        with c, lock:
+            f = c.makefile('rw')
+            try:
+                job = json.loads(f.readline())
+                send = lambda m: (f.write(json.dumps(m) + '\n'), f.flush())
+                info = r.render(job, lambda s: send({'log': s}))
+                send({'done': True, 'info': info})
+            except Exception as e:
+                try: f.write(json.dumps({'done': False, 'error': repr(e)}) + '\n'); f.flush()
+                except Exception: pass
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'serve': return serve_forever()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('scene'); ap.add_argument('-o', '--out', required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument('--section', help='beat id or range, e.g. B009 or B021-B025')
+    g.add_argument('--time', nargs=2, type=float, metavar=('A', 'B'), help='scene seconds')
+    ap.add_argument('--pad', type=float, default=0.0); ap.add_argument('--fps', type=float, default=15)
+    ap.add_argument('--scale', type=float, default=0.5); ap.add_argument('--quality', type=int, default=70)
+    ap.add_argument('--crf', type=int, default=26); ap.add_argument('--words'); ap.add_argument('--tag', default='')
+    ap.add_argument('--before', help='older scene JSON: render it too and stack BEFORE above AFTER')
+    ap.add_argument('--before-shift', type=float, default=0.0, help='with --time: render BEFORE at t+shift (timelines that moved); --section resolves beats in each scene')
+    ap.add_argument('--no-overlay', action='store_true'); ap.add_argument('--no-audio', action='store_true')
+    ap.add_argument('--cold', action='store_true')
+    args = ap.parse_args(); T = time.time()
+    scene = pathlib.Path(args.scene).resolve(); out = pathlib.Path(args.out).resolve()
+    spec, job = make_job(args, scene, 'AFTER' if args.before else None)
+    tmpd = pathlib.Path(tempfile.mkdtemp(prefix='muse-review-'))
+    renderer = Renderer() if args.cold else None
+    aud = {}
+    th = None
+    if not args.no_audio and (spec.get('audio') or spec.get('music')):
+        th = threading.Thread(target=lambda: aud.setdefault('wav', section_audio(scene, spec))); th.start()
+    job['video_out'] = str(tmpd / 'after.mp4'); run_job(job, renderer)
+    vids = [job['video_out']]
+    if args.before:
+        bscene = pathlib.Path(args.before).resolve(); _, bj = make_job(args, bscene, 'BEFORE')
+        if args.time: bj['t0'], bj['t1'] = job['t0'] + args.before_shift, job['t1'] + args.before_shift
+        bj['video_out'] = str(tmpd / 'before.mp4'); run_job(bj, renderer)
+        vids = [bj['video_out'], job['video_out']]
+    if th: th.join()
+    cmd = ['ffmpeg', '-v', 'error', '-y'] + sum((['-i', v] for v in vids), [])
+    if 'wav' in aud: cmd += ['-ss', str(job['t0']), '-t', str(job['t1'] - job['t0']), '-i', str(aud['wav'])]
+    if len(vids) == 2: cmd += ['-filter_complex', '[0:v][1:v]vstack=inputs=2:shortest=1[v]', '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(args.crf)]
+    else: cmd += ['-map', '0:v', '-c:v', 'copy']
+    if 'wav' in aud: cmd += ['-map', f'{len(vids)}:a', '-c:a', 'aac', '-b:a', '128k', '-shortest']
+    subprocess.run(cmd + ['-movflags', '+faststart', str(out)], check=True)
+    if renderer: renderer.b.close(); renderer.pw.stop()
+    print(f'wrote {out}  ({job["t1"] - job["t0"]:.1f}s of video, {time.time() - T:.1f}s wall)')
+
+if __name__ == '__main__':
+    main()
