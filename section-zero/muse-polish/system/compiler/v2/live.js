@@ -94,11 +94,28 @@
     // to an immutable commit URL); otherwise the scene is fetched from o.sceneUrl.
     let spec0 = o.spec;
     if (!spec0) { const specR = await fetch(o.sceneUrl); if (!specR.ok) throw Error('scene ' + specR.status); spec0 = await specR.json(); }
-    const nAssets = Object.keys(spec0.assets || {}).length || 1; let seen = 0, failed = 0;
-    const po = new PerformanceObserver(l => { for (const e of l.getEntries()) { seen++; if (e.responseStatus >= 400) failed++; }
-      bar.style.width = Math.min(100, 100 * seen / nAssets) + '%'; loadT.textContent = `Loading assets ${Math.min(seen, nAssets)} / ${nAssets}`; });
-    try { po.observe({ type: 'resource', buffered: true }); } catch (e) {}
     const t0load = performance.now();
+    // Preload every image in parallel (the player builds node by node, so without this the first open would
+    // fetch ~1,300 files one after another). Decoded images stay in the browser's memory cache, so the
+    // player's own loads are instant. A file that fails is replaced by a transparent pixel and listed, so a
+    // missing asset shows as a gap with a warning instead of stopping the whole film.
+    const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)(\?|$)/i, keep = [], missing = [];
+    const sceneBase = new URL(o.sceneUrl || location.href, location.href);
+    const ents = Object.entries(spec0.assets || {}).filter(([, a]) => imgExt.test(a.src));
+    const nAssets = ents.length; let seen = 0, failed = 0;
+    const tick = () => { seen++; bar.style.width = (100 * seen / Math.max(1, nAssets)) + '%'; loadT.textContent = `Loading pictures ${seen} / ${nAssets}`; };
+    let next = 0;
+    await Promise.all(Array.from({ length: 16 }, async () => {
+      while (next < ents.length) {
+        const [id, a] = ents[next++]; const im = new Image(); im.decoding = 'async';
+        im.src = new URL(a.src, sceneBase).href;
+        try { await im.decode(); keep.push(im); }
+        catch (e) { failed++; missing.push(id); a.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='; }
+        tick();
+      }
+    }));
+    window.museLiveKeep = keep;
+    if (missing.length) console.warn('muse live: missing assets', missing);
     // the player resolves asset paths against the scene URL: give it the original URL, or a blob of the
     // prepared scene (its asset URLs are absolute then, so the base does not matter)
     const loadUrl = o.spec ? URL.createObjectURL(new Blob([JSON.stringify(spec0)], { type: 'application/json' })) : o.sceneUrl;
@@ -107,8 +124,7 @@
     const audio = MuseAudio.create(spec, o.sceneUrl || location.href);
     loadT.textContent = 'Loading sound…';
     await audio.load((d, n) => { loadT.textContent = `Loading sound ${d} / ${n}`; });
-    po.disconnect();
-    window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed };
+    window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, missing };
     const beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
     const review = o.review && window.museReview;
     let capEl = null;
@@ -188,7 +204,7 @@
     window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t;
     t = parseT(o.t); await draw(t); paint();
     $('ml-load').remove(); ui.classList.remove('hide'); show();
-    if (failed) msg(`${failed} file(s) failed to load — some pictures or sounds may be missing.`);
+    if (failed) msg(`${failed} picture(s) not on GitHub yet: shown as gaps (${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ', …' : ''})`);
     window.museLive.ready = true;
   }
   window.MuseLive = { start, captions };
