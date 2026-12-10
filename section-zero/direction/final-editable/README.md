@@ -4,7 +4,7 @@
 
 ## Preview
 
-Extract the whole ZIP. In Chrome or Chromium, open `index.html`, click **Open project folder**, and choose the extracted directory containing `video.json` and `assets/`. Click **Play**. Space or K toggles playback. Left and right seek five seconds. Home goes to the start. A local HTTP server can serve the extracted directory directly, including its assets.
+Open this directory from a checkout of the public production repository on the Codex branch `section-zero/opening-1d`. In Chrome or Chromium, open `index.html`, click **Open project folder**, and select this directory containing `video.json` and `assets/`. For the portable Drive ZIP, extract the whole package and follow the same steps. The branch delivery requires all runtime assets to be committed locally under `assets/`. Click **Play**. Space or K toggles playback. Left and right seek five seconds. Home goes to the start. A local HTTP server can serve the extracted directory directly, including its assets.
 
 The HTML is the reusable compiler. This film's scene order, timing, compositions, keyframes, projected cameras and mix are in JSON. The asset directory contains the separate artwork, poses, meshes and sound files. The full MP4 is a render of the project.
 
