@@ -26,6 +26,12 @@ Rebuild the MP4 from the browser scene at its declared frame rate, mux the confi
 
 Treat the agreed Drive folder as part of the deliverable. If automatic approval rejects an upload there, verify the destination and its existing access, explain the specific blocker, and ask for any exact authorization still needed. A private copy or alternate folder requires Hadi’s explicit direction and cannot stand in for delivery to the agreed folder. Record the destination parent ID and compare the uploaded checksum before marking delivery complete.
 
+## Direction review and sound effects
+
+Review the current cut from frame zero in batches of five active beats. Verify each batch against the compiled moving picture, the JSON cues and local runtime assets. Check each handoff on both sides. Fix visible jumps at their source by matching object and camera registration, preserving identities across scene boundaries and removing simultaneous motion that competes with the narrated action. Record exact beat IDs, frame numbers, changes and unresolved evidence before moving to the next batch. Keep the approved source artifact available for comparison.
+
+Sound effects are limited to shutter clicks at the frames where a photograph is captured. Keep narration and music on separate stems. Verify the effect inventory across every scene, align each shutter with its rendered exposure, and check the exported mix against the stems so an effect embedded in a source mix cannot silently recur.
+
 ## Native delivery and timing
 Preserve Hadi’s approved hook. From “Suppose” onward, mount original voice takes at 1.000×. Never slow a take to fit a target WPM, a storyboard slot, or a camera animation. If a generated performance needs new delivery, obtain a new performance. Fit the picture to the words. Inspect waveform gaps inside recordings and across joins, and report the measured maxima including the end hold. Trace each scene timing key to a cue or the approved opening in qa/timing-basis.json. Record the source passage, sample rate, source sample intervals and checksums for retained speech in qa/native-samples.json.
 
@@ -62,11 +68,11 @@ A spoken word cues a visible event within a complete gesture. Give each moving o
 
 Boat names are thin glazed stoneware pieces with a narrow lit upper edge and a soft contact shadow. Register the name independently of its vessel, leader and data point. Tray axes and area labels use the surrounding glaze as their color and texture reference. Keep the lettering readable and the label face visually quiet. Review the flat view, camera turn, lifted grid and selected pair together at phone size.
 
-Adjust music gain on the music stem and record the multiplier relative to the preceding mix. Preserve the voice and prop-sound gains when Hadi requests a music-level change.
+Adjust music gain on the music stem and record the multiplier relative to the preceding mix. Preserve the voice and approved shutter gains when Hadi requests a music-level change.
 
 ## Timing visible effects in the assembled workshop
 
-Use a waveform-aligned spoken cue from the current cumulative master. Verify when the viewer can recognize the effect, when it reaches its useful size or contrast, and where it settles. Rebuild from the clean actor or source effect when retiming. A start time or an isolated final pose alone cannot test this. Check actual contact sounds as well as picture. Seven emphasis cues in this cut run about 0.7–1.3 seconds; match duration to the action. Give a coordinated list of movements separate spoken invitations when the viewer needs time to follow each one. Keep an entire coordinate badge and its brackets on one fade. Verify the final screen crossing and centered point in the decoded video.
+Use a waveform-aligned spoken cue from the current cumulative master. Verify when the viewer can recognize the effect, when it reaches its useful size or contrast, and where it settles. Rebuild from the clean actor or source effect when retiming. A start time or an isolated final pose alone cannot test this. Check visual contact and settling. Check audio onset at each approved shutter exposure. Seven emphasis cues in this cut run about 0.7–1.3 seconds; match duration to the action. Give a coordinated list of movements separate spoken invitations when the viewer needs time to follow each one. Keep an entire coordinate badge and its brackets on one fade. Verify the final screen crossing and centered point in the decoded video.
 
 ## Camera approach to the workshop computer
 
