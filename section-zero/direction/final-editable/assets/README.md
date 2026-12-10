@@ -1,3 +1,3 @@
 # Section Zero assets
 
-Download the full editable ZIP from the [agreed workshop folder in Google Drive](https://drive.google.com/drive/folders/1qoR2vO1fNHDNJN5RlnioHlBPbixDAeOv). The ZIP includes `assets/` at the same level as `video.json`. Keep that directory structure when combining a branch checkout with the Drive assets.
+Commit every runtime asset referenced by the Direction project under this directory on the Codex branch `section-zero/opening-1d`. Paths are relative to the project folder containing `video.json`. Verify from a clean checkout that the complete film loads and renders using these files. If a runtime file is missing, record its exact path and keep branch delivery open until the checkout passes.
