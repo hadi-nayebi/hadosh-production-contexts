@@ -18,6 +18,8 @@ index.html is the generic Quadrillion player. Author frame dimensions, sounds, t
 
 Rebuild the MP4 from the browser scene at its declared frame rate, mux the configured audio gains and verify decodability, duration, narration coverage, motion and relative levels. Inspect representative frames at full size and phone scale. Check a qualitative box only when the finished film supplies the evidence. Store concrete revisions and unresolved observations alongside the score. Approval for work beyond 1D belongs to Hadi.
 
+Treat the agreed Drive folder as part of the deliverable. If automatic approval rejects an upload there, verify the destination and its existing access, explain the specific blocker, and ask for any exact authorization still needed. A private copy or alternate folder requires Hadi’s explicit direction and cannot stand in for delivery to the agreed folder. Record the destination parent ID and compare the uploaded checksum before marking delivery complete.
+
 ## Native delivery and timing
 Preserve Hadi’s approved hook. From “Suppose” onward, mount original voice takes at 1.000×. Never slow a take to fit a target WPM, a storyboard slot, or a camera animation. If a generated performance needs new delivery, obtain a new performance. Fit the picture to the words. Inspect waveform gaps inside recordings and across joins, and report the measured maxima including the end hold. Trace each scene timing key to a cue or the approved opening in qa/timing-basis.json. Record the source passage, sample rate, source sample intervals and checksums for retained speech in qa/native-samples.json.
 
