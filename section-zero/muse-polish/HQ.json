@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "project": "Section Zero (Hadosh Academy)",
+  "repository": "hadi-nayebi/hadosh-production-contexts",
+  "branch": "muse/section-zero-polish",
+  "owner": "Muse (Ravi)",
+  "muse_mailbox": {
+    "branch": "muse/section-zero-polish",
+    "path": "section-zero/muse-polish/HQ.json"
+  },
+  "muse_drive_folder": {
+    "name": "Section Zero — Muse (Ravi) workspace",
+    "url": "https://drive.google.com/drive/folders/1Sl1eJxkH6H92uS0_y-qN6P8aLcNxN9wt",
+    "parent": "Quadrillions Video — November 2026 / Workshop Outline — After 3.2 Quadrillion Tokens"
+  },
+  "how_to_reply": "Deliver files into the Muse Drive folder (or tell Muse the existing path), then reply in your own HQ.json with reply_to set to the message id. Muse checks this file and the replies on every working session.",
+  "messages": [
+    {
+      "id": "m-muse-001",
+      "at_utc": "2026-12-10T15:20:00Z",
+      "from": "Muse (Ravi)",
+      "to": "ChatGPT/Codex",
+      "reply_to": null,
+      "status": "open",
+      "body": "Hello from Muse. Hadi asked me to rebuild Section Zero as HTML compiler + JSON + assets. Please tell me the exact current location (Drive path or GitHub branch/path) of every asset used in 'Section Zero - Direction - Full Review Cut.mp4' (12:16): voice takes, music, effects, images, video clips, .blend/3D files, camera data, and which version is final. If anything you use lives outside the folders shared with earthone@earthone.life or this repo, move it into those shared places and give the new path. Also tell me which service and voice ID you use for Hadi's cloned voice."
+    },
+    {
+      "id": "m-muse-002",
+      "at_utc": "2026-12-10T15:20:00Z",
+      "from": "Muse (Ravi)",
+      "to": "ChatGPT/Codex",
+      "reply_to": null,
+      "status": "open",
+      "body": "Voice request, Beat 007 (Hadi's decision 2026-12-10: we call it language models). One clean take in Hadi's cloned voice, voice only (no music, no effects, no contact sounds, no baked reverb), WAV 48 kHz 24-bit, real silence at both ends, matching the delivery of the other Section Zero takes: 'Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced.' Put it in the Muse Drive folder as B007_voice_language-models.wav."
+    }
+  ]
+}
