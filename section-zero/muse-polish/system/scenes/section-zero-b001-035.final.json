@@ -14231,7 +14231,11 @@
          1
         ]
        ]
-      }
+      },
+      "style": {
+       "willChange": "opacity"
+      },
+      "why": "style.willChange=opacity keeps the screen glow on its own compositing layer for the whole film, so a frame looks identical whether playback started at 0:00 or was seeked (identity check; was up to 2/255 off on the screen bezel from 0:10.5)."
      },
      {
       "id": "computer-b007",
