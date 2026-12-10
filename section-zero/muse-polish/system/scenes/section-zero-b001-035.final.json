@@ -9793,6 +9793,406 @@
    "src": "assets/opening/muse/final/snapshot-6322.webp",
    "sha256": "35f2f41f3357e70fba810b1c876a416b7427fdcef5e29a2cc56ca48418ddd873",
    "note": "B033 print picture: the final scene's own render at frame 6322 (210.733 s = batch-7 frame 6258 + delta, the last frame before the shutter flash), crop [86,145,1134,532]; tools/snapshot_b031_035.py. No pixel from the cut."
+  },
+  "book-close-1042": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1042.webp",
+   "sha256": "cc13050ac423e2ab2e596fc3f548cd85ab89e230a7fc7566ce4d9ce12de64bf9"
+  },
+  "book-close-1043": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1043.webp",
+   "sha256": "e436e82b120382925ba767ae6ebabc61f872f8e1e38fdc4003a5f32632b89c08"
+  },
+  "book-close-1044": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1044.webp",
+   "sha256": "6fabc4ca135e125146beae435b7ba778ce0fbde039d786751511939c6bf1c5e7"
+  },
+  "book-close-1045": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1045.webp",
+   "sha256": "72c27dbcdf2a919831ddb1c13d0235ea8c08f0c456e035677d0960a1c1a8601f"
+  },
+  "book-close-1046": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1046.webp",
+   "sha256": "58b7d0f8c048fc874476f75d7d80b1b7754ac5df525b385a1bad009bf2036e3d"
+  },
+  "book-close-1047": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1047.webp",
+   "sha256": "71fc0e3d2c157cef32c8b0ba09985eef12fc93bbb8905267211d32492cff04c1"
+  },
+  "book-close-1048": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1048.webp",
+   "sha256": "6b5cc9c6ad2bcd57c5eefb4abd0d54bfd44872bf1496d50690bd351fe8c3f8b5"
+  },
+  "book-close-1049": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1049.webp",
+   "sha256": "2f4ac5867c4f0bd9ffea4d974f557875a3f876a54949f2ec204aa2dffe2be68e"
+  },
+  "book-close-1050": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1050.webp",
+   "sha256": "cce221b82b611d07443290c02f2b2161ea2748378c8816239986262ce68cbc6a"
+  },
+  "book-close-1051": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1051.webp",
+   "sha256": "ddcfd2eefc03ef0bcea96b090c9212ae3fab287fbf2748041ba587b8ccb50874"
+  },
+  "book-close-1052": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1052.webp",
+   "sha256": "dfa1c97900e3e28e71ec9daf437909ff3bfcd0852394320bb1d60b2f67e69898"
+  },
+  "book-close-1053": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1053.webp",
+   "sha256": "7cfd064bea8b2f84d1ed8dd06f55aa8daad4e2f63a9a86bb49761cd373aff7d1"
+  },
+  "book-close-1054": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1054.webp",
+   "sha256": "63a6cde4b773202f806b0c4781cad9a9beb0fcf3eb7fb7d7cbc71d9634430f80"
+  },
+  "book-close-1055": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1055.webp",
+   "sha256": "3582e2f600ee496f12b18bbd0276c6932313b32e631ac9a82cee729fe7d6fd10"
+  },
+  "book-close-1056": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1056.webp",
+   "sha256": "13e5226672b8874a593c2a99811d9fde44546fcdf44d7a8f6e0246893cb4ef9a"
+  },
+  "book-close-1057": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1057.webp",
+   "sha256": "54adf65ac85ba9224526270d734b0b61bd2cb00ae468f34fd3774c3820e699be"
+  },
+  "book-close-1058": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1058.webp",
+   "sha256": "ae7c76799fae02dec4a7c351bb40b60c58aea1b03f0a96a59335313529e9d670"
+  },
+  "book-close-1059": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1059.webp",
+   "sha256": "f91b7e4c1a1e48f27b9ccca37b2d948c967c56288f3f16d403b8ae663e497fbb"
+  },
+  "book-close-1060": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1060.webp",
+   "sha256": "aec77ca7159b4f0edfdd0a5b8cb12de8a8454ec2acd581a4cb435e7f6f95e678"
+  },
+  "book-close-1061": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1061.webp",
+   "sha256": "f1ff1a4dca2b71d52eecaaa848451618dbe1c4249088e7e006e19a09c00b565f"
+  },
+  "book-close-1062": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1062.webp",
+   "sha256": "58bde5c55a396afabd9f3c2077866b39a7f2662d341379cd1144f9cecffd5a3c"
+  },
+  "book-close-1063": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1063.webp",
+   "sha256": "fa88ee0e37751a853a1daee65aee4d8f34ffb296bedaab7aeb4fed64f4c7cee0"
+  },
+  "book-close-1064": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1064.webp",
+   "sha256": "1f5d807150d92ef74def40a2b5e2b23be6560c232a50f95e59b49b2e8d3a9e73"
+  },
+  "book-close-1065": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1065.webp",
+   "sha256": "7f4dc069ad4f0d7fbcde9fd7c6e31c3f3c2a63abc2e63e92ab3b5fbe1d490a3c"
+  },
+  "book-close-1066": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1066.webp",
+   "sha256": "970925aa79203d87bb06bef38533e4bd2c5f1edbd2dfba05a875710f83d46d00"
+  },
+  "book-close-1067": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1067.webp",
+   "sha256": "b22bbbc26a7c50aaec98f5a082a2e97f287b977934a289e04f16a00e167b2461"
+  },
+  "book-close-1068": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1068.webp",
+   "sha256": "4ed29bf596b73bc4ab38ae8ae0e704185decc2e5faa534b865b187006ad6d4d2"
+  },
+  "book-close-1069": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1069.webp",
+   "sha256": "37ccadc5e6f6ea3e0427d9f74a760448a85df434ad3c1e805f002e137ff7cba7"
+  },
+  "book-close-1070": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1070.webp",
+   "sha256": "358d5a1acb8eb7a715172e42387a8bdad8628521a05a42b950ae1c63a1ffdb42"
+  },
+  "book-close-1071": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1071.webp",
+   "sha256": "d16119a7eb5642a52c976a88194b834f2bfb3e192ef46b8d718ecdc7cbf8b35f"
+  },
+  "book-close-1072": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1072.webp",
+   "sha256": "352d8fdde88a407650bbd9f37cb62dc14d018b2cf8c8de77a0aa9bb763994268"
+  },
+  "book-close-1073": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1073.webp",
+   "sha256": "fca11022291060098af685c48cb1fbb07057bb16eb960685dfca636bda53a89d"
+  },
+  "book-close-1074": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1074.webp",
+   "sha256": "05a555f85228bad3a6db2e98e0d52f6671a656dd7c2ca41f6b01024c7bcd751f"
+  },
+  "book-close-1075": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1075.webp",
+   "sha256": "9c64296ffdd5cc6969ee70d136510fbf44413eed4a18ae9f59f029f1af67c2a5"
+  },
+  "book-close-1076": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1076.webp",
+   "sha256": "131ce66ddea2afbbcc914c49d06f52ee491fd5924640fc7019a00b4ebd7c0f03"
+  },
+  "book-close-1077": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1077.webp",
+   "sha256": "7ef52eafaab1d68a6783c82917ba08755073af30f57dfbfa4115343994435828"
+  },
+  "book-close-1078": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1078.webp",
+   "sha256": "e52b2ca3a9d102a8997ece352d343f56ac5025e597039dbad30c50312cb0a724"
+  },
+  "book-close-1079": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1079.webp",
+   "sha256": "1137612a8e9c6f10cd6f59b84975665a8435c86c939a7e525b64eee28c8181f8"
+  },
+  "book-close-1080": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1080.webp",
+   "sha256": "2fa65d8c8e1cbf601d65e1d6237dc835b321a1fe6db91c3e955a6d085df6dca9"
+  },
+  "book-close-1081": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1081.webp",
+   "sha256": "23194f6a0a0caecb3439a3469585476bba2a71c6a9e4714fd8dc0f7dfb90fba1"
+  },
+  "book-close-1082": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1082.webp",
+   "sha256": "103c2ed4531917eaa38efed6a029d6eabfe8df646b909e60dab6a4614202de8b"
+  },
+  "book-close-1083": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1083.webp",
+   "sha256": "3cee83630f976fe1169e85834814fcc5d6225de2e422a81799cd5ce8914c91a5"
+  },
+  "book-close-1084": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1084.webp",
+   "sha256": "27d85ffeb294ec8323b9272edb614f85158de482bdc62ed50d4397c4739f37b5"
+  },
+  "book-close-1085": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1085.webp",
+   "sha256": "101d9c1e733ad4147401f88fc6d8b9bbac2e322bc292ff263729a72e357eb9c9"
+  },
+  "book-close-1086": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1086.webp",
+   "sha256": "033828f245c219a8cd7fc29060c652dd6ea02c348a444e13739baa795487182b"
+  },
+  "book-close-1087": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1087.webp",
+   "sha256": "c57206d7fa28e240a1e30fc9251a3b6e7ea0b9b911a539749ffb3de5ac816947"
+  },
+  "book-close-1088": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1088.webp",
+   "sha256": "7c165e440de892c9e9e089da7b5a7a886ea7e81313d982805eecb8797a82df51"
+  },
+  "book-close-1089": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1089.webp",
+   "sha256": "a766b96c5f3be2c4840ee747777be9419543fc11f72e9b1fcb7a4be9ca122313"
+  },
+  "book-close-1090": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-1090.webp",
+   "sha256": "99838b8d92915990b86df29de4a406a9cf8a5e3461bb29f7869e0f79ec2202fc"
+  },
+  "book-close-900": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-900.webp",
+   "sha256": "fb5d7227a4f16d79d4469838f6bb90b1cb0f17128381c9a4aa942485f01e106d"
+  },
+  "book-close-shadow-1042": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1042.webp",
+   "sha256": "14c72af6781f88c6da6e96fd34ede2939256ffa76091a333c0817ad6b8d1662f"
+  },
+  "book-close-shadow-1043": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1043.webp",
+   "sha256": "b8e07fe1de3ffb81e82307f7968c7c55c7ccd90aa24b015f54441581e16055b7"
+  },
+  "book-close-shadow-1044": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1044.webp",
+   "sha256": "aa78b291b1ff26db2eedde329e0c9b410f5a793dcec9242e2ef1bd2f86fbb137"
+  },
+  "book-close-shadow-1045": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1045.webp",
+   "sha256": "bd3cb0416aae124221667623cc47d3ab4982c65cf36b0a4fc39176e6fec44bbb"
+  },
+  "book-close-shadow-1046": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1046.webp",
+   "sha256": "e65dff87c2a7fb5f2f89e9e123fd3c9c5f4cd356519feac6b2c418c942f7f396"
+  },
+  "book-close-shadow-1047": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1047.webp",
+   "sha256": "3a03d53448280f9245eaeec01b161f69863ec77841be450e481fe90a73eb0ede"
+  },
+  "book-close-shadow-1048": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1048.webp",
+   "sha256": "d035e56b88c3061503b357ed91be0a7958d756f55e35a076a65cd13cb49351d4"
+  },
+  "book-close-shadow-1049": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1049.webp",
+   "sha256": "4cfe8f3c9f2301376b6d6bbad6b4858ff5b26497e2c1624764b201a152bc1c8e"
+  },
+  "book-close-shadow-1050": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1050.webp",
+   "sha256": "3238de11fb9c02c7dbc56d788f8ff074015bb31656b3fd5b5d1ad1aa574ce341"
+  },
+  "book-close-shadow-1051": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1051.webp",
+   "sha256": "e2a8e469eade044e8df08555ec953ac4b831a0d624651c2d8cfd9634a8fe21db"
+  },
+  "book-close-shadow-1052": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1052.webp",
+   "sha256": "2ac9fa5c2f432cc7b8201cbbe7f036a26d5aac2a8ae8c733fa5c31e5c93d11f6"
+  },
+  "book-close-shadow-1053": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1053.webp",
+   "sha256": "e969aa937f98e5da6dc86eb069bb3eaca49efc2d5bf32990c66f87aa7949eba2"
+  },
+  "book-close-shadow-1054": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1054.webp",
+   "sha256": "97ef2a5b4cb49a4f7b51f18b641a3117d0c2027f6e02765d7bb41e4b221d964e"
+  },
+  "book-close-shadow-1055": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1055.webp",
+   "sha256": "ce880c480a014997ee7cb15d98b39e2e6a3340fae7573e637b75d0e33ac6959e"
+  },
+  "book-close-shadow-1056": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1056.webp",
+   "sha256": "5a23c94e208cb08d5520b2223291acbbf30178ecdf3951b2391151c9d5185964"
+  },
+  "book-close-shadow-1057": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1057.webp",
+   "sha256": "d943290c7a7cd0a9147be8df8e91db7d23fc9b697d0185a4a92dd399fded7191"
+  },
+  "book-close-shadow-1058": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1058.webp",
+   "sha256": "ef866855af87885c8177ab18874f766f4c15894800847c78c075d79fa4a450c1"
+  },
+  "book-close-shadow-1059": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1059.webp",
+   "sha256": "477954b8ab6e5e147385c355f270b5a7b976353029c7a431bbf4846cf1ab0e2d"
+  },
+  "book-close-shadow-1060": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1060.webp",
+   "sha256": "266b88c5aee183ed2fa515a9aa94dc9feed5358d3985a5f1ac519ef1eb99696a"
+  },
+  "book-close-shadow-1061": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1061.webp",
+   "sha256": "d9f37eeece22350c8f7f46300f530aa6a6e94cfba6c257bfb9acd13088b7099c"
+  },
+  "book-close-shadow-1062": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1062.webp",
+   "sha256": "8b3f3d468f88298e78e345cb567cb7ffd3613907c394f4a5f7d160bfb79626c0"
+  },
+  "book-close-shadow-1063": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1063.webp",
+   "sha256": "910654d0a4fa7bd2bd88edc09c4769fd37d8bbcd5d0794dae92da2752fcabeb5"
+  },
+  "book-close-shadow-1064": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1064.webp",
+   "sha256": "61941117114995203f2f109c43b0eff197d5f0b050db3e9e612b572e6271d8f4"
+  },
+  "book-close-shadow-1065": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1065.webp",
+   "sha256": "021179fd848aee8abd3605e1a4558413874970c383e0d863370d9c0943a27bf8"
+  },
+  "book-close-shadow-1066": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1066.webp",
+   "sha256": "17ff6f995a6bdea6e2c29de0c74a359da7a359a8a5978a051ceed35ca10e9328"
+  },
+  "book-close-shadow-1067": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1067.webp",
+   "sha256": "d02647d15706936a3c374b08c871dbbf8e635f1ee16bc4b0a70ec665d42d4909"
+  },
+  "book-close-shadow-1068": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1068.webp",
+   "sha256": "c66a6f611a3dfec46ea9ee49ed466a5e04083c02691f466715824ebfabaf5c91"
+  },
+  "book-close-shadow-1069": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1069.webp",
+   "sha256": "ac98e7feac183b9bcf86993af32d367047482fe422f20c65289fda6310a2edba"
+  },
+  "book-close-shadow-1070": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1070.webp",
+   "sha256": "52ff160136afe24b5ac69cfd19918dbc1df59440cfbf54e998d2239f81d740a0"
+  },
+  "book-close-shadow-1071": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1071.webp",
+   "sha256": "b1cd7c0bb29481418ab21a51141c01736602ed0dc91b7b618f5f8f153c164e82"
+  },
+  "book-close-shadow-1072": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1072.webp",
+   "sha256": "8d550d8afa3d1642fc1b44bd3d55ac7f3c7581c4bfcc41b9e1c61b958bd54599"
+  },
+  "book-close-shadow-1073": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1073.webp",
+   "sha256": "981929c5bde53ee4b892688fbf8c55a2442971236e8c344650ed78c65f52ebe3"
+  },
+  "book-close-shadow-1074": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1074.webp",
+   "sha256": "07089a8f5f2532cdc5bd0762fecd0f4814dea6a5999168cf0183c26a627311d9"
+  },
+  "book-close-shadow-1075": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1075.webp",
+   "sha256": "9abf70de6ae4aec4f798e95fb403ff684ad54e98e0adab3bc935316c54ee114e"
+  },
+  "book-close-shadow-1076": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1076.webp",
+   "sha256": "3ec767cd11a365b6699d027cb6517d288e703132eafbc6b54328ddbda27d3429"
+  },
+  "book-close-shadow-1077": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1077.webp",
+   "sha256": "d520d7bf8358506df1fb845b04e7a521963ca11ca22b06524b779376c8acce3f"
+  },
+  "book-close-shadow-1078": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1078.webp",
+   "sha256": "0cb205b46b618f67a7a6bd3b3922582d2a75ac882bb85d5d3603434ae34ed515"
+  },
+  "book-close-shadow-1079": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1079.webp",
+   "sha256": "edb9d2047888ef564990aa654fc1c33c67b29494ff13d2c79a86e1b6a7bf4aeb"
+  },
+  "book-close-shadow-1080": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1080.webp",
+   "sha256": "5267e6c9b46fe89523727d51c7777748686b0e8ce27a0a4f22c9dc17d299c811"
+  },
+  "book-close-shadow-1081": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1081.webp",
+   "sha256": "fa7c0304aed5b488ad800964f23fcb1e65d5433f3237bece7585a337f0d0fa5a"
+  },
+  "book-close-shadow-1082": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1082.webp",
+   "sha256": "2ccb0dea0255e901e44bf371b6f5a279d8d0eadf2dcc18fff52dba3646f03427"
+  },
+  "book-close-shadow-1083": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1083.webp",
+   "sha256": "0f716577003540c290e7c39a9635de7ef4b58571ac7905799638029299fd923c"
+  },
+  "book-close-shadow-1084": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1084.webp",
+   "sha256": "f1de112b8e468c5dc613f6392b2096f5a9c1d6279579fab8095ca9c2e0ce57b6"
+  },
+  "book-close-shadow-1085": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1085.webp",
+   "sha256": "3070bb1eb754c3f16edeb4c8ce49a47754c31ed816007ccebb5b72e6dc13e521"
+  },
+  "book-close-shadow-1086": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1086.webp",
+   "sha256": "5b3f511098ded65b1c489efa07561f74f87b0bc2aebbe7ee7eec552ac84f3773"
+  },
+  "book-close-shadow-1087": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1087.webp",
+   "sha256": "4149d603d79eb665ad5bceccb6e93a2c32d39fdb88b4204c26f1fc331bb5714c"
+  },
+  "book-close-shadow-1088": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1088.webp",
+   "sha256": "2d680db52f3490b2421ca74c5adbae9096cd94c4c4896f26f10eb0458230ba2f"
+  },
+  "book-close-shadow-1089": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1089.webp",
+   "sha256": "b7e7bd2ac60978841fe7410833ac5abc818a532325951d3263405b7f6e1dd36c"
+  },
+  "book-close-shadow-1090": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-1090.webp",
+   "sha256": "2ff6f5258589155c1d8d77858662d48a93848e8b0c439286a9d6fc9b55a0fe37"
+  },
+  "book-close-shadow-900": {
+   "src": "assets/opening/assets/tabletop-polish/b008-close/book-close-shadow-900.webp",
+   "sha256": "0d9a46d62927b6c18b0c0e307927627b481672bdb4a79b6f52f742ecc63d52c2"
   }
  },
  "cues": {
@@ -21115,139 +21515,256 @@
          1,
          1
         ],
-        "tracks": {
-         "x": [
-          [
-           31.82,
-           0
-          ],
-          [
-           33.42,
-           -115.84431655108449
-          ]
-         ],
-         "y": [
-          [
-           31.82,
-           0
-          ],
-          [
-           33.42,
-           3.398269754026046
-          ]
-         ],
-         "stretchX": [
-          [
-           31.82,
-           1
-          ],
-          [
-           33.42,
-           1.0743475956014026
-          ]
-         ],
-         "stretchY": [
-          [
-           31.82,
-           1
-          ],
-          [
-           33.42,
-           1.0546607418096567
-          ]
-         ]
-        },
+        "tracks": {},
         "children": [
          {
           "id": "handoff-book-shadow",
           "type": "sequence",
           "box": [
-           322,
-           364,
-           277,
-           138
+           293.1,
+           255.17,
+           291.03,
+           286.21
           ],
           "tracks": {
-           "opacity": 0.73
+           "opacity": [
+            [
+             33.44,
+             0.41
+            ],
+            [
+             33.62,
+             0
+            ]
+           ]
           },
           "frames": [
            [
-            30.666666666666668,
-            "polish-book47-shadow"
+            30.6667,
+            "book-close-shadow-900"
            ],
            [
-            31.881666666666668,
-            "polish-book46-shadow"
+            31.8314,
+            "book-close-shadow-1042"
            ],
            [
-            31.946666666666665,
-            "polish-book45-shadow"
+            31.8648,
+            "book-close-shadow-1043"
            ],
            [
-            32.01166666666666,
-            "polish-book44-shadow"
+            31.8981,
+            "book-close-shadow-1044"
            ],
            [
-            32.07666666666667,
-            "polish-book43-shadow"
+            31.9314,
+            "book-close-shadow-1045"
            ],
            [
-            32.141666666666666,
-            "polish-book42-shadow"
+            31.9648,
+            "book-close-shadow-1046"
            ],
            [
-            32.20666666666666,
-            "polish-book41-shadow"
+            31.9981,
+            "book-close-shadow-1047"
            ],
            [
-            32.27166666666667,
-            "polish-book40-shadow"
+            32.0314,
+            "book-close-shadow-1048"
            ],
            [
-            32.336666666666666,
-            "polish-book39-shadow"
+            32.0648,
+            "book-close-shadow-1049"
            ],
            [
-            32.401666666666664,
-            "polish-book38-shadow"
+            32.0981,
+            "book-close-shadow-1050"
            ],
            [
-            32.46666666666667,
-            "polish-book37-shadow"
+            32.1314,
+            "book-close-shadow-1051"
            ],
            [
-            32.531666666666666,
-            "polish-book36-shadow"
+            32.1648,
+            "book-close-shadow-1052"
            ],
            [
-            32.596666666666664,
-            "polish-book35-shadow"
+            32.1981,
+            "book-close-shadow-1053"
            ],
            [
-            32.66166666666667,
-            "polish-book34-shadow"
+            32.2314,
+            "book-close-shadow-1054"
            ],
            [
-            32.72666666666667,
-            "polish-book33-shadow"
+            32.2648,
+            "book-close-shadow-1055"
            ],
            [
-            32.791666666666664,
-            "polish-book32-shadow"
+            32.2981,
+            "book-close-shadow-1056"
            ],
            [
-            32.85666666666667,
-            "polish-book31-shadow"
+            32.3314,
+            "book-close-shadow-1057"
            ],
            [
-            32.92166666666667,
-            "polish-book30-shadow"
+            32.3648,
+            "book-close-shadow-1058"
            ],
            [
-            33.07666666666667,
-            "polish-book1-shadow"
+            32.3981,
+            "book-close-shadow-1059"
+           ],
+           [
+            32.4314,
+            "book-close-shadow-1060"
+           ],
+           [
+            32.4648,
+            "book-close-shadow-1061"
+           ],
+           [
+            32.4981,
+            "book-close-shadow-1062"
+           ],
+           [
+            32.5314,
+            "book-close-shadow-1063"
+           ],
+           [
+            32.5648,
+            "book-close-shadow-1064"
+           ],
+           [
+            32.5981,
+            "book-close-shadow-1065"
+           ],
+           [
+            32.6314,
+            "book-close-shadow-1066"
+           ],
+           [
+            32.6648,
+            "book-close-shadow-1067"
+           ],
+           [
+            32.6981,
+            "book-close-shadow-1068"
+           ],
+           [
+            32.7314,
+            "book-close-shadow-1069"
+           ],
+           [
+            32.7648,
+            "book-close-shadow-1070"
+           ],
+           [
+            32.7981,
+            "book-close-shadow-1071"
+           ],
+           [
+            32.8314,
+            "book-close-shadow-1072"
+           ],
+           [
+            32.8648,
+            "book-close-shadow-1073"
+           ],
+           [
+            32.8981,
+            "book-close-shadow-1074"
+           ],
+           [
+            32.9314,
+            "book-close-shadow-1075"
+           ],
+           [
+            32.9648,
+            "book-close-shadow-1076"
+           ],
+           [
+            32.9981,
+            "book-close-shadow-1077"
+           ],
+           [
+            33.0314,
+            "book-close-shadow-1078"
+           ],
+           [
+            33.0648,
+            "book-close-shadow-1079"
+           ],
+           [
+            33.0981,
+            "book-close-shadow-1080"
+           ],
+           [
+            33.1314,
+            "book-close-shadow-1081"
+           ],
+           [
+            33.1648,
+            "book-close-shadow-1082"
+           ],
+           [
+            33.1981,
+            "book-close-shadow-1083"
+           ],
+           [
+            33.2314,
+            "book-close-shadow-1084"
+           ],
+           [
+            33.2648,
+            "book-close-shadow-1085"
+           ],
+           [
+            33.2981,
+            "book-close-shadow-1086"
+           ],
+           [
+            33.3314,
+            "book-close-shadow-1087"
+           ],
+           [
+            33.3648,
+            "book-close-shadow-1088"
+           ],
+           [
+            33.3981,
+            "book-close-shadow-1089"
+           ],
+           [
+            33.4314,
+            "book-close-shadow-1090"
            ]
-          ]
+          ],
+          "why": "B008 book close: the same dictionary model re-rendered in Blender at every 30 fps frame (was ChatGPT's 19 images, ~15 fps with repeats); the slide to its closed place is part of the render."
+         },
+         {
+          "id": "handoff-rest-shadow",
+          "type": "image",
+          "asset": "polish-book-rise-00-shadow",
+          "box": [
+           337,
+           390,
+           168,
+           129
+          ],
+          "tracks": {
+           "opacity": [
+            [
+             33.44,
+             0
+            ],
+            [
+             33.62,
+             0.73
+            ]
+           ]
+          },
+          "why": "the resting shadow the next layer (book-settled) continues with"
          }
         ]
        },
@@ -21260,137 +21777,221 @@
          1,
          1
         ],
-        "tracks": {
-         "x": [
-          [
-           31.82,
-           0
-          ],
-          [
-           33.42,
-           -115.84431655108449
-          ]
-         ],
-         "y": [
-          [
-           31.82,
-           0
-          ],
-          [
-           33.42,
-           3.398269754026046
-          ]
-         ],
-         "stretchX": [
-          [
-           31.82,
-           1
-          ],
-          [
-           33.42,
-           1.0743475956014026
-          ]
-         ],
-         "stretchY": [
-          [
-           31.82,
-           1
-          ],
-          [
-           33.42,
-           1.0546607418096567
-          ]
-         ]
-        },
+        "tracks": {},
         "children": [
          {
           "id": "handoff-dictionary",
           "type": "sequence",
           "box": [
-           328,
-           284,
-           222,
-           199
+           336.55,
+           298.62,
+           204.83,
+           200.0
           ],
           "tracks": {},
           "frames": [
            [
-            30.666666666666668,
-            "book47"
+            30.6667,
+            "book-close-900"
            ],
            [
-            31.881666666666668,
-            "book46"
+            31.8314,
+            "book-close-1042"
            ],
            [
-            31.946666666666665,
-            "book45"
+            31.8648,
+            "book-close-1043"
            ],
            [
-            32.01166666666666,
-            "book44"
+            31.8981,
+            "book-close-1044"
            ],
            [
-            32.07666666666667,
-            "book43"
+            31.9314,
+            "book-close-1045"
            ],
            [
-            32.141666666666666,
-            "book42"
+            31.9648,
+            "book-close-1046"
            ],
            [
-            32.20666666666666,
-            "book41"
+            31.9981,
+            "book-close-1047"
            ],
            [
-            32.27166666666667,
-            "book40"
+            32.0314,
+            "book-close-1048"
            ],
            [
-            32.336666666666666,
-            "book39"
+            32.0648,
+            "book-close-1049"
            ],
            [
-            32.401666666666664,
-            "book38"
+            32.0981,
+            "book-close-1050"
            ],
            [
-            32.46666666666667,
-            "book37"
+            32.1314,
+            "book-close-1051"
            ],
            [
-            32.531666666666666,
-            "book36"
+            32.1648,
+            "book-close-1052"
            ],
            [
-            32.596666666666664,
-            "book35"
+            32.1981,
+            "book-close-1053"
            ],
            [
-            32.66166666666667,
-            "book34"
+            32.2314,
+            "book-close-1054"
            ],
            [
-            32.72666666666667,
-            "book33"
+            32.2648,
+            "book-close-1055"
            ],
            [
-            32.791666666666664,
-            "book32"
+            32.2981,
+            "book-close-1056"
            ],
            [
-            32.85666666666667,
-            "book31"
+            32.3314,
+            "book-close-1057"
            ],
            [
-            32.92166666666667,
-            "book30"
+            32.3648,
+            "book-close-1058"
            ],
            [
-            33.07666666666667,
-            "book1"
+            32.3981,
+            "book-close-1059"
+           ],
+           [
+            32.4314,
+            "book-close-1060"
+           ],
+           [
+            32.4648,
+            "book-close-1061"
+           ],
+           [
+            32.4981,
+            "book-close-1062"
+           ],
+           [
+            32.5314,
+            "book-close-1063"
+           ],
+           [
+            32.5648,
+            "book-close-1064"
+           ],
+           [
+            32.5981,
+            "book-close-1065"
+           ],
+           [
+            32.6314,
+            "book-close-1066"
+           ],
+           [
+            32.6648,
+            "book-close-1067"
+           ],
+           [
+            32.6981,
+            "book-close-1068"
+           ],
+           [
+            32.7314,
+            "book-close-1069"
+           ],
+           [
+            32.7648,
+            "book-close-1070"
+           ],
+           [
+            32.7981,
+            "book-close-1071"
+           ],
+           [
+            32.8314,
+            "book-close-1072"
+           ],
+           [
+            32.8648,
+            "book-close-1073"
+           ],
+           [
+            32.8981,
+            "book-close-1074"
+           ],
+           [
+            32.9314,
+            "book-close-1075"
+           ],
+           [
+            32.9648,
+            "book-close-1076"
+           ],
+           [
+            32.9981,
+            "book-close-1077"
+           ],
+           [
+            33.0314,
+            "book-close-1078"
+           ],
+           [
+            33.0648,
+            "book-close-1079"
+           ],
+           [
+            33.0981,
+            "book-close-1080"
+           ],
+           [
+            33.1314,
+            "book-close-1081"
+           ],
+           [
+            33.1648,
+            "book-close-1082"
+           ],
+           [
+            33.1981,
+            "book-close-1083"
+           ],
+           [
+            33.2314,
+            "book-close-1084"
+           ],
+           [
+            33.2648,
+            "book-close-1085"
+           ],
+           [
+            33.2981,
+            "book-close-1086"
+           ],
+           [
+            33.3314,
+            "book-close-1087"
+           ],
+           [
+            33.3648,
+            "book-close-1088"
+           ],
+           [
+            33.3981,
+            "book-close-1089"
+           ],
+           [
+            33.4314,
+            "book-close-1090"
            ]
-          ]
+          ],
+          "why": "B008 book close: the same dictionary model re-rendered in Blender at every 30 fps frame (was ChatGPT's 19 images, ~15 fps with repeats); the slide to its closed place is part of the render."
          }
         ]
        }
