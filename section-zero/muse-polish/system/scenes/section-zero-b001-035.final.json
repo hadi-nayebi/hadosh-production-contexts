@@ -20027,67 +20027,67 @@
           "crt-sweep-00"
          ],
          [
-          1.3287,
+          1.33323,
           "crt-sweep-01"
          ],
          [
-          1.3686,
+          1.36657,
           "crt-sweep-02"
          ],
          [
-          1.4084,
+          1.3999,
           "crt-sweep-03"
          ],
          [
-          1.4482,
+          1.43323,
           "crt-sweep-04"
          ],
          [
-          1.4881,
+          1.46657,
           "crt-sweep-05"
          ],
          [
-          1.5279,
+          1.4999,
           "crt-sweep-06"
          ],
          [
-          1.5677,
+          1.53323,
           "crt-sweep-07"
          ],
          [
-          1.6075,
+          1.56657,
           "crt-sweep-08"
          ],
          [
-          1.6474,
+          1.5999,
           "crt-sweep-09"
          ],
          [
-          1.6872,
+          1.63323,
           "crt-sweep-10"
          ],
          [
-          1.727,
+          1.66657,
           "crt-sweep-11"
          ],
          [
-          1.7669,
+          1.6999,
           "crt-sweep-12"
          ],
          [
-          1.8067,
+          1.73323,
           "crt-sweep-13"
          ],
          [
-          1.8465,
+          1.76657,
           "crt-sweep-14"
          ],
          [
-          1.8864,
+          1.7999,
           "crt-sweep-15"
          ],
          [
-          1.9262,
+          1.83323,
           "crt-sweep-16"
          ]
         ],
@@ -20118,7 +20118,8 @@
            0
           ]
          ]
-        }
+        },
+        "why_frames": "F14 (Muse, B001-008 audit): one image per output frame. The old spacing ran slightly slower than 30 fps after the clock retime, so an image repeated on two frames in a row (a visible stop mid-turn)."
        }
       ]
      },
@@ -20711,75 +20712,75 @@
         "leaf-0"
        ],
        [
-        5.7989,
+        5.81814,
         "leaf-1"
        ],
        [
-        5.8267,
+        5.84389,
         "leaf-2"
        ],
        [
-        5.8545,
+        5.86965,
         "leaf-3"
        ],
        [
-        5.8823,
+        5.89541,
         "leaf-4"
        ],
        [
-        5.9102,
+        5.92116,
         "leaf-5"
        ],
        [
-        5.938,
+        5.94692,
         "leaf-6"
        ],
        [
-        5.9658,
+        5.97268,
         "leaf-7"
        ],
        [
-        5.9936,
+        5.99843,
         "leaf-8"
        ],
        [
-        6.0214,
+        6.02419,
         "leaf-9"
        ],
        [
-        6.0492,
+        6.04994,
         "leaf-10"
        ],
        [
-        6.077,
+        6.0757,
         "leaf-11"
        ],
        [
-        6.1048,
+        6.10146,
         "leaf-12"
        ],
        [
-        6.1326,
+        6.12721,
         "leaf-13"
        ],
        [
-        6.1604,
+        6.15297,
         "leaf-14"
        ],
        [
-        6.1882,
+        6.17873,
         "leaf-15"
        ],
        [
-        6.216,
+        6.20448,
         "leaf-16"
        ],
        [
-        6.2439,
+        6.23024,
         "leaf-17"
        ],
        [
-        6.2717,
+        6.25599,
         "leaf-18"
        ]
       ],
@@ -20802,7 +20803,8 @@
          0
         ]
        ]
-      }
+      },
+      "why_frames": "F14 (Muse, B001-008 audit): one image per output frame. The old spacing ran slightly slower than 30 fps after the clock retime, so an image repeated on two frames in a row (a visible stop mid-turn)."
      },
      {
       "id": "turning-page-2",
@@ -20823,75 +20825,75 @@
         "leaf-0"
        ],
        [
-        6.1212,
+        6.12721,
         "leaf-1"
        ],
        [
-        6.1473,
+        6.15297,
         "leaf-2"
        ],
        [
-        6.1735,
+        6.17873,
         "leaf-3"
        ],
        [
-        6.1997,
+        6.20448,
         "leaf-4"
        ],
        [
-        6.2259,
+        6.23024,
         "leaf-5"
        ],
        [
-        6.252,
+        6.25599,
         "leaf-6"
        ],
        [
-        6.2782,
+        6.28175,
         "leaf-7"
        ],
        [
-        6.3044,
+        6.30751,
         "leaf-8"
        ],
        [
-        6.3306,
+        6.33326,
         "leaf-9"
        ],
        [
-        6.3567,
+        6.35902,
         "leaf-10"
        ],
        [
-        6.3829,
+        6.38478,
         "leaf-11"
        ],
        [
-        6.4091,
+        6.41053,
         "leaf-12"
        ],
        [
-        6.4352,
+        6.43629,
         "leaf-13"
        ],
        [
-        6.4614,
+        6.46204,
         "leaf-14"
        ],
        [
-        6.4876,
+        6.4878,
         "leaf-15"
        ],
        [
-        6.5138,
+        6.51356,
         "leaf-16"
        ],
        [
-        6.5399,
+        6.53931,
         "leaf-17"
        ],
        [
-        6.5661,
+        6.56507,
         "leaf-18"
        ]
       ],
@@ -20914,7 +20916,8 @@
          0
         ]
        ]
-      }
+      },
+      "why_frames": "F14 (Muse, B001-008 audit): one image per output frame. The old spacing ran slightly slower than 30 fps after the clock retime, so an image repeated on two frames in a row (a visible stop mid-turn)."
      },
      {
       "id": "turning-page-3",
@@ -20935,75 +20938,75 @@
         "leaf-0"
        ],
        [
-        6.4451,
+        6.46204,
         "leaf-1"
        ],
        [
-        6.4712,
+        6.4878,
         "leaf-2"
        ],
        [
-        6.4974,
+        6.51356,
         "leaf-3"
        ],
        [
-        6.5236,
+        6.53931,
         "leaf-4"
        ],
        [
-        6.5498,
+        6.56507,
         "leaf-5"
        ],
        [
-        6.5759,
+        6.59083,
         "leaf-6"
        ],
        [
-        6.6021,
+        6.61658,
         "leaf-7"
        ],
        [
-        6.6283,
+        6.64234,
         "leaf-8"
        ],
        [
-        6.6544,
+        6.66809,
         "leaf-9"
        ],
        [
-        6.6806,
+        6.69385,
         "leaf-10"
        ],
        [
-        6.7068,
+        6.71961,
         "leaf-11"
        ],
        [
-        6.733,
+        6.74536,
         "leaf-12"
        ],
        [
-        6.7591,
+        6.77112,
         "leaf-13"
        ],
        [
-        6.7853,
+        6.79688,
         "leaf-14"
        ],
        [
-        6.8115,
+        6.82263,
         "leaf-15"
        ],
        [
-        6.8377,
+        6.84839,
         "leaf-16"
        ],
        [
-        6.8638,
+        6.87414,
         "leaf-17"
        ],
        [
-        6.89,
+        6.8999,
         "leaf-18"
        ]
       ],
@@ -21026,7 +21029,8 @@
          0
         ]
        ]
-      }
+      },
+      "why_frames": "F14 (Muse, B001-008 audit): one image per output frame. The old spacing ran slightly slower than 30 fps after the clock retime, so an image repeated on two frames in a row (a visible stop mid-turn)."
      },
      {
       "id": "book-b007",
@@ -27036,7 +27040,27 @@
             ],
             [
              15.08,
-             -75
+             -72.5
+            ],
+            [
+             15.09667,
+             -72.3187,
+             "linear"
+            ],
+            [
+             15.11335,
+             -71.775,
+             "linear"
+            ],
+            [
+             15.13002,
+             -70.8687,
+             "linear"
+            ],
+            [
+             15.1467,
+             -69.6,
+             "linear"
             ]
            ],
            "y": [
@@ -27046,7 +27070,27 @@
             ],
             [
              15.08,
-             -3
+             -3.0
+            ],
+            [
+             15.09667,
+             -3.0187,
+             "linear"
+            ],
+            [
+             15.11335,
+             -3.075,
+             "linear"
+            ],
+            [
+             15.13002,
+             -3.1687,
+             "linear"
+            ],
+            [
+             15.1467,
+             -3.3,
+             "linear"
             ]
            ],
            "opacity": [
@@ -27149,7 +27193,8 @@
              ]
             }
            }
-          ]
+          ],
+          "why_motion": "F14 (Muse, B001-008 audit): the pencil used to overshoot the stroke start, stop for two frames, then jump 8 px right. It now eases to rest, then accelerates straight into the writing stroke (one continuous move)."
          }
         ]
        }
@@ -28422,7 +28467,7 @@
              "x": [
               [
                15.1467,
-               -75,
+               -69.6,
                "linear"
               ],
               [
@@ -28743,7 +28788,7 @@
              "y": [
               [
                15.1467,
-               -3,
+               -3.3,
                "linear"
               ],
               [
