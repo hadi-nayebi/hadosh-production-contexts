@@ -32,6 +32,14 @@ Review the current cut from frame zero in batches of five active beats. Verify e
 
 Sound effects are limited to shutter clicks at the frames where a photograph is captured. Keep narration and music on separate stems. Verify the effect inventory across every scene, align each shutter with its rendered exposure, and check the exported mix against the stems so an effect embedded in a source mix cannot silently recur.
 
+## Production decisions and delivery checks
+
+In each beat's JSON, record each production decision with a stable ID, the affected layer, track or cue, what was chosen, who made the decision when known, and the production rationale. Explain how the choice meets the applicable requirement. Record the rationale with the change. For historical decisions with missing evidence, mark the rationale undocumented and cite any surviving source for the known facts.
+
+A shortcut that fails a requirement is a defect. Resolve it before handing over the beat, packaging the cut, or publishing the player. A missing rationale for a new or revised decision or a failed rendered check blocks delivery. Report a concrete blocker when the required result cannot yet be produced.
+
+For the tray entrance across B008 and B009, use one continuous camera path over the same table, tray, and computer. Keep the landed tray registered to the tabletop and the computer visible through the entrance. At normal speed and by seeking through the transition and its joins, check perspective continuity, tabletop contact, and computer visibility in the actual JSON-driven HTML player. Record the review evidence with the beat.
+
 ## Native delivery and timing
 Preserve Hadi’s approved hook. From “Suppose” onward, mount original voice takes at 1.000×. Never slow a take to fit a target WPM, a storyboard slot, or a camera animation. If a generated performance needs new delivery, obtain a new performance. Fit the picture to the words. Inspect waveform gaps inside recordings and across joins, and report the measured maxima including the end hold. Trace each scene timing key to a cue or the approved opening in qa/timing-basis.json. Record the source passage, sample rate, source sample intervals and checksums for retained speech in qa/native-samples.json.
 
