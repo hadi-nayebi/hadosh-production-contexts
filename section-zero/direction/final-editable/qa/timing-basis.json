@@ -1,0 +1,2443 @@
+{
+  "reference": "December 8 restored Direction review · 22,081 picture frames at 30 fps.",
+  "nativeNarrationRate": 1,
+  "sampleClockHz": 24000,
+  "referenceFps": 30,
+  "quietWindows": {
+    "method": "20 ms frames of level-matched dry WAVs, threshold −48 dBFS RMS",
+    "initialSeconds": 0.04,
+    "longestInternalSeconds": 4.84,
+    "longestInternalAt": 725.113333,
+    "closingHoldSeconds": 1.86
+  },
+  "pictureTiming": "Scene root intervals and keyframes use local seconds. Reference frame ranges and cue values identify the approved reading and visual direction for each beat. The opening mapping preserves archival picture timing against the current global beat clock.",
+  "clips": [
+    {
+      "beat": "B001",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        0,
+        158
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B001.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 126400,
+      "programPlacementSample": 0,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-01.wav",
+          "placedSample": 0,
+          "sourceFirstSample": 0,
+          "sourceEndSampleExclusive": 117480
+        }
+      ]
+    },
+    {
+      "beat": "B002",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        158,
+        281
+      ],
+      "sceneLocalCueSeconds": 5.266667,
+      "dryAsset": "assets/narration/B002.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 98400,
+      "programPlacementSample": 126400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-02.wav",
+          "placedSample": 800,
+          "sourceFirstSample": 0,
+          "sourceEndSampleExclusive": 90240
+        }
+      ]
+    },
+    {
+      "beat": "B003",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        281,
+        423
+      ],
+      "sceneLocalCueSeconds": 9.366667,
+      "dryAsset": "assets/narration/B003.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 113600,
+      "programPlacementSample": 224800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-03.wav",
+          "placedSample": 8,
+          "sourceFirstSample": 0,
+          "sourceEndSampleExclusive": 113592
+        }
+      ]
+    },
+    {
+      "beat": "B004",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        423,
+        488
+      ],
+      "sceneLocalCueSeconds": 14.1,
+      "dryAsset": "assets/narration/B004.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 52000,
+      "programPlacementSample": 338400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-04.wav",
+          "placedSample": 11208,
+          "sourceFirstSample": 0,
+          "sourceEndSampleExclusive": 24960
+        }
+      ]
+    },
+    {
+      "beat": "B005",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        488,
+        609
+      ],
+      "sceneLocalCueSeconds": 16.266667,
+      "dryAsset": "assets/narration/B005.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 96800,
+      "programPlacementSample": 390400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-05.wav",
+          "placedSample": 9608,
+          "sourceFirstSample": 0,
+          "sourceEndSampleExclusive": 75600
+        }
+      ]
+    },
+    {
+      "beat": "B006",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        609,
+        717
+      ],
+      "sceneLocalCueSeconds": 20.3,
+      "dryAsset": "assets/narration/B006.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 86400,
+      "programPlacementSample": 487200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 240,
+          "sourceFirstSample": 487440,
+          "sourceEndSampleExclusive": 565920
+        }
+      ]
+    },
+    {
+      "beat": "B007",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        717,
+        940
+      ],
+      "sceneLocalCueSeconds": 23.9,
+      "dryAsset": "assets/narration/B007.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 178400,
+      "programPlacementSample": 573600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "beat007-fitted-dry.wav",
+          "placedSample": 240,
+          "sourceFirstSample": 240,
+          "sourceEndSampleExclusive": 178400
+        }
+      ]
+    },
+    {
+      "beat": "B008",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        940,
+        1093
+      ],
+      "sceneLocalCueSeconds": 31.333333,
+      "dryAsset": "assets/narration/B008.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 122400,
+      "programPlacementSample": 752000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-08.wav",
+          "placedSample": 2392,
+          "sourceFirstSample": 0,
+          "sourceEndSampleExclusive": 106080
+        }
+      ]
+    },
+    {
+      "beat": "B009",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        1093,
+        1319
+      ],
+      "sceneLocalCueSeconds": 36.433333,
+      "dryAsset": "assets/narration/B009.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 180800,
+      "programPlacementSample": 874400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-09.wav",
+          "placedSample": 2968,
+          "sourceFirstSample": 11760,
+          "sourceEndSampleExclusive": 175680
+        }
+      ]
+    },
+    {
+      "beat": "B010",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        1319,
+        1460
+      ],
+      "sceneLocalCueSeconds": 43.966667,
+      "dryAsset": "assets/narration/B010.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 112800,
+      "programPlacementSample": 1055200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "10.wav",
+          "placedSample": 2280,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 111360
+        }
+      ]
+    },
+    {
+      "beat": "B011",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        1460,
+        1564
+      ],
+      "sceneLocalCueSeconds": 48.666667,
+      "dryAsset": "assets/narration/B011.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 83200,
+      "programPlacementSample": 1168000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "11.wav",
+          "placedSample": 5400,
+          "sourceFirstSample": 1200,
+          "sourceEndSampleExclusive": 54240
+        }
+      ]
+    },
+    {
+      "beat": "B012",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        1564,
+        1721
+      ],
+      "sceneLocalCueSeconds": 52.133333,
+      "dryAsset": "assets/narration/B012.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 125600,
+      "programPlacementSample": 1251200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-12.wav",
+          "placedSample": 0,
+          "sourceFirstSample": 2408,
+          "sourceEndSampleExclusive": 117600
+        }
+      ]
+    },
+    {
+      "beat": "B013",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        1721,
+        1940
+      ],
+      "sceneLocalCueSeconds": 57.366667,
+      "dryAsset": "assets/narration/B013.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 175200,
+      "programPlacementSample": 1376800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-13.wav",
+          "placedSample": 15272,
+          "sourceFirstSample": 1680,
+          "sourceEndSampleExclusive": 144000
+        }
+      ]
+    },
+    {
+      "beat": "B014",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        1940,
+        2184
+      ],
+      "sceneLocalCueSeconds": 64.666667,
+      "dryAsset": "assets/narration/B014.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 195200,
+      "programPlacementSample": 1552000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-14.wav",
+          "placedSample": 5360,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 170400
+        }
+      ]
+    },
+    {
+      "beat": "B015",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        2184,
+        2438
+      ],
+      "sceneLocalCueSeconds": 72.8,
+      "dryAsset": "assets/narration/B015.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 203200,
+      "programPlacementSample": 1747200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-15.wav",
+          "placedSample": 408,
+          "sourceFirstSample": 1200,
+          "sourceEndSampleExclusive": 187680
+        }
+      ]
+    },
+    {
+      "beat": "B016",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        2438,
+        2689
+      ],
+      "sceneLocalCueSeconds": 81.266667,
+      "dryAsset": "assets/narration/B016.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 200800,
+      "programPlacementSample": 1950400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-16.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 720,
+          "sourceEndSampleExclusive": 175200
+        }
+      ]
+    },
+    {
+      "beat": "B017",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        2689,
+        2902
+      ],
+      "sceneLocalCueSeconds": 89.633333,
+      "dryAsset": "assets/narration/B017.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 170400,
+      "programPlacementSample": 2151200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-17.wav",
+          "placedSample": 3448,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 140640
+        }
+      ]
+    },
+    {
+      "beat": "B018",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        2902,
+        3141
+      ],
+      "sceneLocalCueSeconds": 96.733333,
+      "dryAsset": "assets/narration/B018.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 191200,
+      "programPlacementSample": 2321600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "18.wav",
+          "placedSample": 4200,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 179040
+        }
+      ]
+    },
+    {
+      "beat": "B019",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        3141,
+        3374
+      ],
+      "sceneLocalCueSeconds": 104.7,
+      "dryAsset": "assets/narration/B019.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 186400,
+      "programPlacementSample": 2512800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-19.wav",
+          "placedSample": 1368,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 175200
+        }
+      ]
+    },
+    {
+      "beat": "B020",
+      "scene": "one-number-workshop.json",
+      "referenceFrameRange": [
+        3374,
+        3643
+      ],
+      "sceneLocalCueSeconds": 112.466667,
+      "dryAsset": "assets/narration/B020.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 215200,
+      "programPlacementSample": 2699200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice-20.wav",
+          "placedSample": 5840,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 165600
+        }
+      ]
+    },
+    {
+      "beat": "B021",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        3643,
+        3881
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B021.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 190400,
+      "programPlacementSample": 2914400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 7920,
+          "sourceFirstSample": 2991920,
+          "sourceEndSampleExclusive": 3164000
+        }
+      ]
+    },
+    {
+      "beat": "B022",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        3881,
+        4113
+      ],
+      "sceneLocalCueSeconds": 7.933333,
+      "dryAsset": "assets/narration/B022.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 185600,
+      "programPlacementSample": 3104800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 3179920,
+          "sourceEndSampleExclusive": 3335200
+        }
+      ]
+    },
+    {
+      "beat": "B023",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        4113,
+        4338
+      ],
+      "sceneLocalCueSeconds": 15.666667,
+      "dryAsset": "assets/narration/B023.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 180000,
+      "programPlacementSample": 3290400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 3600,
+          "sourceFirstSample": 3378000,
+          "sourceEndSampleExclusive": 3537600
+        }
+      ]
+    },
+    {
+      "beat": "B024",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        4338,
+        4515
+      ],
+      "sceneLocalCueSeconds": 23.166667,
+      "dryAsset": "assets/narration/B024.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 141600,
+      "programPlacementSample": 3470400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 7440,
+          "sourceFirstSample": 3561840,
+          "sourceEndSampleExclusive": 3682560
+        }
+      ]
+    },
+    {
+      "beat": "B025",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        4515,
+        4739
+      ],
+      "sceneLocalCueSeconds": 29.066667,
+      "dryAsset": "assets/narration/B025.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 188080,
+      "programPlacementSample": 3612000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 7440,
+          "sourceFirstSample": 3703440,
+          "sourceEndSampleExclusive": 3880800
+        }
+      ]
+    },
+    {
+      "beat": "B026",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        4739,
+        4952
+      ],
+      "sceneLocalCueSeconds": 36.533333,
+      "dryAsset": "assets/narration/B026.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 176400,
+      "programPlacementSample": 3791200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 22800,
+          "sourceFirstSample": 3898000,
+          "sourceEndSampleExclusive": 4050880
+        }
+      ]
+    },
+    {
+      "beat": "B027",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        4952,
+        5091
+      ],
+      "sceneLocalCueSeconds": 43.633333,
+      "dryAsset": "assets/narration/B027.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 111200,
+      "programPlacementSample": 3961600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 22800,
+          "sourceFirstSample": 4068400,
+          "sourceEndSampleExclusive": 4132960
+        }
+      ]
+    },
+    {
+      "beat": "B028",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        5091,
+        5303
+      ],
+      "sceneLocalCueSeconds": 48.266667,
+      "dryAsset": "assets/narration/B028.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 169600,
+      "programPlacementSample": 4072800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 9840,
+          "sourceFirstSample": 4176240,
+          "sourceEndSampleExclusive": 4316160
+        }
+      ]
+    },
+    {
+      "beat": "B029",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        5303,
+        5583
+      ],
+      "sceneLocalCueSeconds": 55.333333,
+      "dryAsset": "assets/narration/B029.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 224000,
+      "programPlacementSample": 4242400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 7920,
+          "sourceFirstSample": 4355920,
+          "sourceEndSampleExclusive": 4553440
+        }
+      ]
+    },
+    {
+      "beat": "B030",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        5583,
+        5812
+      ],
+      "sceneLocalCueSeconds": 64.666667,
+      "dryAsset": "assets/narration/B030.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 183200,
+      "programPlacementSample": 4466400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "30.wav",
+          "placedSample": 10080,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 146880
+        }
+      ]
+    },
+    {
+      "beat": "B031",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        5812,
+        5895
+      ],
+      "sceneLocalCueSeconds": 72.3,
+      "dryAsset": "assets/narration/B031.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 66400,
+      "programPlacementSample": 4649600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "Archived original dry sentence recording",
+          "placedSample": 1920,
+          "sourceFirstSample": 4800,
+          "sourceEndSampleExclusive": 48960
+        }
+      ]
+    },
+    {
+      "beat": "B032",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        5895,
+        6232
+      ],
+      "sceneLocalCueSeconds": 75.066667,
+      "dryAsset": "assets/narration/B032.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 269600,
+      "programPlacementSample": 4716000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "observation.wav",
+          "placedSample": 8880,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 262080
+        }
+      ]
+    },
+    {
+      "beat": "B033",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        6232,
+        6528
+      ],
+      "sceneLocalCueSeconds": 86.3,
+      "dryAsset": "assets/narration/B033.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 236800,
+      "programPlacementSample": 4985600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "bridge1.wav",
+          "placedSample": 14080,
+          "sourceFirstSample": 3672,
+          "sourceEndSampleExclusive": 37512
+        },
+        {
+          "source": "bridge1.wav",
+          "placedSample": 72640,
+          "sourceFirstSample": 42144,
+          "sourceEndSampleExclusive": 76464
+        },
+        {
+          "source": "Archived original dry sentence recording",
+          "placedSample": 119920,
+          "sourceFirstSample": 55920,
+          "sourceEndSampleExclusive": 140160
+        }
+      ]
+    },
+    {
+      "beat": "B034",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        6528,
+        6747
+      ],
+      "sceneLocalCueSeconds": 96.166667,
+      "dryAsset": "assets/narration/B034.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 175200,
+      "programPlacementSample": 5222400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 8880,
+          "sourceFirstSample": 4877680,
+          "sourceEndSampleExclusive": 5032480
+        }
+      ]
+    },
+    {
+      "beat": "B035",
+      "scene": "two-coordinate-tray.json",
+      "referenceFrameRange": [
+        6747,
+        7140
+      ],
+      "sceneLocalCueSeconds": 103.466667,
+      "dryAsset": "assets/narration/B035.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 314400,
+      "programPlacementSample": 5397600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "clean-dialogue.wav",
+          "placedSample": 12240,
+          "sourceFirstSample": 5056240,
+          "sourceEndSampleExclusive": 5341120
+        }
+      ]
+    },
+    {
+      "beat": "B036",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        7140,
+        7316
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B036.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 140800,
+      "programPlacementSample": 5712000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "third-direction-voice.wav",
+          "placedSample": 11760,
+          "sourceFirstSample": 11760,
+          "sourceEndSampleExclusive": 128160
+        }
+      ]
+    },
+    {
+      "beat": "B037",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        7316,
+        7522
+      ],
+      "sceneLocalCueSeconds": 5.866667,
+      "dryAsset": "assets/narration/B037.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 164800,
+      "programPlacementSample": 5852800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "reference-speed-voice.wav",
+          "placedSample": 8880,
+          "sourceFirstSample": 8880,
+          "sourceEndSampleExclusive": 148320
+        }
+      ]
+    },
+    {
+      "beat": "B038",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        7522,
+        7798
+      ],
+      "sceneLocalCueSeconds": 12.733333,
+      "dryAsset": "assets/narration/B038.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 220800,
+      "programPlacementSample": 6017600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "independence-voice.wav",
+          "placedSample": 240,
+          "sourceFirstSample": 240,
+          "sourceEndSampleExclusive": 204000
+        }
+      ]
+    },
+    {
+      "beat": "B039",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        7798,
+        7946
+      ],
+      "sceneLocalCueSeconds": 21.933333,
+      "dryAsset": "assets/narration/B039.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 118400,
+      "programPlacementSample": 6238400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b039-voice.wav",
+          "placedSample": 7440,
+          "sourceFirstSample": 7440,
+          "sourceEndSampleExclusive": 97440
+        }
+      ]
+    },
+    {
+      "beat": "B040",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        7946,
+        8030
+      ],
+      "sceneLocalCueSeconds": 26.866667,
+      "dryAsset": "assets/narration/B040.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 67200,
+      "programPlacementSample": 6356800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b040-voice.wav",
+          "placedSample": 6000,
+          "sourceFirstSample": 6000,
+          "sourceEndSampleExclusive": 49920
+        }
+      ]
+    },
+    {
+      "beat": "B041",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8030,
+        8155
+      ],
+      "sceneLocalCueSeconds": 29.666667,
+      "dryAsset": "assets/narration/B041.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 100000,
+      "programPlacementSample": 6424000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b041-voice.wav",
+          "placedSample": 1200,
+          "sourceFirstSample": 1200,
+          "sourceEndSampleExclusive": 66720
+        }
+      ]
+    },
+    {
+      "beat": "B042",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8155,
+        8222
+      ],
+      "sceneLocalCueSeconds": 33.833333,
+      "dryAsset": "assets/narration/B042.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 53600,
+      "programPlacementSample": 6524000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b042-voice.wav",
+          "placedSample": 6960,
+          "sourceFirstSample": 6960,
+          "sourceEndSampleExclusive": 51840
+        }
+      ]
+    },
+    {
+      "beat": "B043",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8222,
+        8428
+      ],
+      "sceneLocalCueSeconds": 36.066667,
+      "dryAsset": "assets/narration/B043.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 164800,
+      "programPlacementSample": 6577600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b043-voice.wav",
+          "placedSample": 3120,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 158880
+        }
+      ]
+    },
+    {
+      "beat": "B044",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8428,
+        8555
+      ],
+      "sceneLocalCueSeconds": 42.933333,
+      "dryAsset": "assets/narration/B044.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 101600,
+      "programPlacementSample": 6742400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b044-voice.wav",
+          "placedSample": 3120,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 78720
+        }
+      ]
+    },
+    {
+      "beat": "B045",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8555,
+        8749
+      ],
+      "sceneLocalCueSeconds": 47.166667,
+      "dryAsset": "assets/narration/B045.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 155200,
+      "programPlacementSample": 6844000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b045-voice.wav",
+          "placedSample": 2640,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 144480
+        }
+      ]
+    },
+    {
+      "beat": "B046",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8749,
+        8863
+      ],
+      "sceneLocalCueSeconds": 53.633333,
+      "dryAsset": "assets/narration/B046.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 91200,
+      "programPlacementSample": 6999200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b046-voice.wav",
+          "placedSample": 2640,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 81120
+        }
+      ]
+    },
+    {
+      "beat": "B047",
+      "scene": "third-axis-workshop.json",
+      "referenceFrameRange": [
+        8863,
+        9027
+      ],
+      "sceneLocalCueSeconds": 57.433333,
+      "dryAsset": "assets/narration/B047.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 131200,
+      "programPlacementSample": 7090400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "b047-voice.wav",
+          "placedSample": 4080,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 122400
+        }
+      ]
+    },
+    {
+      "beat": "B048",
+      "scene": "inside-the-crt.json",
+      "referenceFrameRange": [
+        9027,
+        9238
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B048.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 168800,
+      "programPlacementSample": 7221600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "entry.wav",
+          "placedSample": 0,
+          "sourceFirstSample": 7992,
+          "sourceEndSampleExclusive": 83520
+        }
+      ]
+    },
+    {
+      "beat": "B049",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        9238,
+        9529
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B049.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 232800,
+      "programPlacementSample": 7390400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "49.wav",
+          "placedSample": 4680,
+          "sourceFirstSample": 4560,
+          "sourceEndSampleExclusive": 186720
+        }
+      ]
+    },
+    {
+      "beat": "B050",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        9529,
+        9747
+      ],
+      "sceneLocalCueSeconds": 9.7,
+      "dryAsset": "assets/narration/B050.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 174400,
+      "programPlacementSample": 7623200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice46.wav",
+          "placedSample": 5040,
+          "sourceFirstSample": 1680,
+          "sourceEndSampleExclusive": 139680
+        }
+      ]
+    },
+    {
+      "beat": "B051",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        9747,
+        9979
+      ],
+      "sceneLocalCueSeconds": 16.966667,
+      "dryAsset": "assets/narration/B051.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 185600,
+      "programPlacementSample": 7797600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "51.wav",
+          "placedSample": 4920,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 153120
+        }
+      ]
+    },
+    {
+      "beat": "B052",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        9979,
+        10173
+      ],
+      "sceneLocalCueSeconds": 24.7,
+      "dryAsset": "assets/narration/B052.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 155200,
+      "programPlacementSample": 7983200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "52.wav",
+          "placedSample": 4440,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 110880
+        }
+      ]
+    },
+    {
+      "beat": "B053",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        10173,
+        10430
+      ],
+      "sceneLocalCueSeconds": 31.166667,
+      "dryAsset": "assets/narration/B053.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 205600,
+      "programPlacementSample": 8138400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "053.wav",
+          "placedSample": 16560,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 161760
+        }
+      ]
+    },
+    {
+      "beat": "B054",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        10430,
+        10625
+      ],
+      "sceneLocalCueSeconds": 39.733333,
+      "dryAsset": "assets/narration/B054.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 156000,
+      "programPlacementSample": 8344000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice49a.wav",
+          "placedSample": 4560,
+          "sourceFirstSample": 1200,
+          "sourceEndSampleExclusive": 143040
+        }
+      ]
+    },
+    {
+      "beat": "B055",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        10625,
+        10886
+      ],
+      "sceneLocalCueSeconds": 46.233333,
+      "dryAsset": "assets/narration/B055.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 208800,
+      "programPlacementSample": 8500000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice50.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 180000
+        }
+      ]
+    },
+    {
+      "beat": "B056",
+      "scene": "boats-and-boatness.json",
+      "referenceFrameRange": [
+        10886,
+        11127
+      ],
+      "sceneLocalCueSeconds": 54.933333,
+      "dryAsset": "assets/narration/B056.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 192800,
+      "programPlacementSample": 8708800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice51.wav",
+          "placedSample": 4560,
+          "sourceFirstSample": 1200,
+          "sourceEndSampleExclusive": 144000
+        }
+      ]
+    },
+    {
+      "beat": "B057",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        11127,
+        11314
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B057.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 149600,
+      "programPlacementSample": 8901600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice52.wav",
+          "placedSample": 4560,
+          "sourceFirstSample": 1200,
+          "sourceEndSampleExclusive": 125760
+        }
+      ]
+    },
+    {
+      "beat": "B058",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        11314,
+        11538
+      ],
+      "sceneLocalCueSeconds": 6.233333,
+      "dryAsset": "assets/narration/B058.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 179200,
+      "programPlacementSample": 9051200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice53.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 149760
+        }
+      ]
+    },
+    {
+      "beat": "B059",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        11538,
+        11738
+      ],
+      "sceneLocalCueSeconds": 13.7,
+      "dryAsset": "assets/narration/B059.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 160000,
+      "programPlacementSample": 9230400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice53a.wav",
+          "placedSample": 6480,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 149760
+        }
+      ]
+    },
+    {
+      "beat": "B060",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        11738,
+        11930
+      ],
+      "sceneLocalCueSeconds": 20.366667,
+      "dryAsset": "assets/narration/B060.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 153600,
+      "programPlacementSample": 9390400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice54.wav",
+          "placedSample": 6480,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 136800
+        }
+      ]
+    },
+    {
+      "beat": "B061",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        11930,
+        12190
+      ],
+      "sceneLocalCueSeconds": 26.766667,
+      "dryAsset": "assets/narration/B061.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 208000,
+      "programPlacementSample": 9544000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice54a.wav",
+          "placedSample": 7920,
+          "sourceFirstSample": 4560,
+          "sourceEndSampleExclusive": 180480
+        }
+      ]
+    },
+    {
+      "beat": "B062",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        12190,
+        12427
+      ],
+      "sceneLocalCueSeconds": 35.433333,
+      "dryAsset": "assets/narration/B062.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 189600,
+      "programPlacementSample": 9752000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "62.wav",
+          "placedSample": 4200,
+          "sourceFirstSample": 4560,
+          "sourceEndSampleExclusive": 142080
+        }
+      ]
+    },
+    {
+      "beat": "B063",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        12427,
+        12643
+      ],
+      "sceneLocalCueSeconds": 43.333333,
+      "dryAsset": "assets/narration/B063.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 172800,
+      "programPlacementSample": 9941600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice56.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 153120
+        }
+      ]
+    },
+    {
+      "beat": "B064",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        12643,
+        12848
+      ],
+      "sceneLocalCueSeconds": 50.533333,
+      "dryAsset": "assets/narration/B064.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 164000,
+      "programPlacementSample": 10114400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice57.wav",
+          "placedSample": 9120,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 132960
+        }
+      ]
+    },
+    {
+      "beat": "B065",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        12848,
+        13034
+      ],
+      "sceneLocalCueSeconds": 57.366667,
+      "dryAsset": "assets/narration/B065.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 148800,
+      "programPlacementSample": 10278400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice58.wav",
+          "placedSample": 5040,
+          "sourceFirstSample": 1680,
+          "sourceEndSampleExclusive": 130560
+        }
+      ]
+    },
+    {
+      "beat": "B066",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        13034,
+        13244
+      ],
+      "sceneLocalCueSeconds": 63.566667,
+      "dryAsset": "assets/narration/B066.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 168000,
+      "programPlacementSample": 10427200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice59.wav",
+          "placedSample": 5040,
+          "sourceFirstSample": 1680,
+          "sourceEndSampleExclusive": 147360
+        }
+      ]
+    },
+    {
+      "beat": "B067",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        13244,
+        13426
+      ],
+      "sceneLocalCueSeconds": 70.566667,
+      "dryAsset": "assets/narration/B067.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 145600,
+      "programPlacementSample": 10595200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice60.wav",
+          "placedSample": 6000,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 110400
+        }
+      ]
+    },
+    {
+      "beat": "B068",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        13426,
+        13610
+      ],
+      "sceneLocalCueSeconds": 76.633333,
+      "dryAsset": "assets/narration/B068.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 147200,
+      "programPlacementSample": 10740800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "68.wav",
+          "placedSample": 6240,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 113760
+        }
+      ]
+    },
+    {
+      "beat": "B071",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        13610,
+        13802
+      ],
+      "sceneLocalCueSeconds": 82.766667,
+      "dryAsset": "assets/narration/B071.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 153600,
+      "programPlacementSample": 10888000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice63.wav",
+          "placedSample": 6000,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 135360
+        }
+      ]
+    },
+    {
+      "beat": "B072",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        13802,
+        14046
+      ],
+      "sceneLocalCueSeconds": 89.166667,
+      "dryAsset": "assets/narration/B072.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 195200,
+      "programPlacementSample": 11041600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice63a.wav",
+          "placedSample": 6000,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 173760
+        }
+      ]
+    },
+    {
+      "beat": "B073",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        14046,
+        14274
+      ],
+      "sceneLocalCueSeconds": 97.3,
+      "dryAsset": "assets/narration/B073.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 182400,
+      "programPlacementSample": 11236800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice64.wav",
+          "placedSample": 10800,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 126720
+        }
+      ]
+    },
+    {
+      "beat": "B074",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        14274,
+        14449
+      ],
+      "sceneLocalCueSeconds": 104.9,
+      "dryAsset": "assets/narration/B074.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 140000,
+      "programPlacementSample": 11419200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice65.wav",
+          "placedSample": 9120,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 129600
+        }
+      ]
+    },
+    {
+      "beat": "B075",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        14449,
+        14607
+      ],
+      "sceneLocalCueSeconds": 110.733333,
+      "dryAsset": "assets/narration/B075.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 126400,
+      "programPlacementSample": 11559200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice65a.wav",
+          "placedSample": 5040,
+          "sourceFirstSample": 1680,
+          "sourceEndSampleExclusive": 108960
+        }
+      ]
+    },
+    {
+      "beat": "B076",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        14607,
+        14814
+      ],
+      "sceneLocalCueSeconds": 116,
+      "dryAsset": "assets/narration/B076.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 165600,
+      "programPlacementSample": 11685600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice66.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 146400
+        }
+      ]
+    },
+    {
+      "beat": "B077",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        14814,
+        15021
+      ],
+      "sceneLocalCueSeconds": 122.9,
+      "dryAsset": "assets/narration/B077.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 165600,
+      "programPlacementSample": 11851200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice66a.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 145440
+        }
+      ]
+    },
+    {
+      "beat": "B078",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        15021,
+        15221
+      ],
+      "sceneLocalCueSeconds": 129.8,
+      "dryAsset": "assets/narration/B078.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 160000,
+      "programPlacementSample": 12016800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice67.wav",
+          "placedSample": 7440,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 134400
+        }
+      ]
+    },
+    {
+      "beat": "B079",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        15221,
+        15434
+      ],
+      "sceneLocalCueSeconds": 136.466667,
+      "dryAsset": "assets/narration/B079.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 170400,
+      "programPlacementSample": 12176800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "beat79.wav",
+          "placedSample": 8400,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 156480
+        }
+      ]
+    },
+    {
+      "beat": "B080",
+      "scene": "purpose-house-and-concepts.json",
+      "referenceFrameRange": [
+        15434,
+        15692
+      ],
+      "sceneLocalCueSeconds": 143.566667,
+      "dryAsset": "assets/narration/B080.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 206400,
+      "programPlacementSample": 12347200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice167.wav",
+          "placedSample": 9840,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 159360
+        }
+      ]
+    },
+    {
+      "beat": "B081",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        15692,
+        15916
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B081.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 179200,
+      "programPlacementSample": 12553600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice68.wav",
+          "placedSample": 8160,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 149760
+        }
+      ]
+    },
+    {
+      "beat": "B082",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        15916,
+        16107
+      ],
+      "sceneLocalCueSeconds": 7.466667,
+      "dryAsset": "assets/narration/B082.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 152800,
+      "programPlacementSample": 12732800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice69.wav",
+          "placedSample": 5520,
+          "sourceFirstSample": 2160,
+          "sourceEndSampleExclusive": 127200
+        }
+      ]
+    },
+    {
+      "beat": "B083",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        16107,
+        16317
+      ],
+      "sceneLocalCueSeconds": 13.833333,
+      "dryAsset": "assets/narration/B083.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 168000,
+      "programPlacementSample": 12885600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "83.wav",
+          "placedSample": 5400,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 135840
+        }
+      ]
+    },
+    {
+      "beat": "B084",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        16317,
+        16517
+      ],
+      "sceneLocalCueSeconds": 20.833333,
+      "dryAsset": "assets/narration/B084.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 160000,
+      "programPlacementSample": 13053600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "84.wav",
+          "placedSample": 4200,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 156000
+        }
+      ]
+    },
+    {
+      "beat": "B085",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        16517,
+        16737
+      ],
+      "sceneLocalCueSeconds": 27.5,
+      "dryAsset": "assets/narration/B085.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 176000,
+      "programPlacementSample": 13213600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "85.wav",
+          "placedSample": 4920,
+          "sourceFirstSample": 4560,
+          "sourceEndSampleExclusive": 141600
+        }
+      ]
+    },
+    {
+      "beat": "B086",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        16737,
+        16915
+      ],
+      "sceneLocalCueSeconds": 34.833333,
+      "dryAsset": "assets/narration/B086.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 142400,
+      "programPlacementSample": 13389600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "86.wav",
+          "placedSample": 3480,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 132480
+        }
+      ]
+    },
+    {
+      "beat": "B087",
+      "scene": "families-and-shared-language-atlas.json",
+      "referenceFrameRange": [
+        16915,
+        17145
+      ],
+      "sceneLocalCueSeconds": 40.766667,
+      "dryAsset": "assets/narration/B087.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 184000,
+      "programPlacementSample": 13532000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "87.wav",
+          "placedSample": 11280,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 98400
+        }
+      ]
+    },
+    {
+      "beat": "B088",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        17145,
+        17349
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B088.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 163200,
+      "programPlacementSample": 13716000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "88.wav",
+          "placedSample": 13440,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 102240
+        }
+      ]
+    },
+    {
+      "beat": "B089",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        17349,
+        17565
+      ],
+      "sceneLocalCueSeconds": 6.8,
+      "dryAsset": "assets/narration/B089.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 172800,
+      "programPlacementSample": 13879200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "89.wav",
+          "placedSample": 36240,
+          "sourceFirstSample": 5520,
+          "sourceEndSampleExclusive": 66720
+        }
+      ]
+    },
+    {
+      "beat": "B090",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        17565,
+        17850
+      ],
+      "sceneLocalCueSeconds": 14,
+      "dryAsset": "assets/narration/B090.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 228000,
+      "programPlacementSample": 14052000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "90.wav",
+          "placedSample": 6600,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 162720
+        }
+      ]
+    },
+    {
+      "beat": "B091",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        17850,
+        18099
+      ],
+      "sceneLocalCueSeconds": 23.5,
+      "dryAsset": "assets/narration/B091.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 199200,
+      "programPlacementSample": 14280000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "91.wav",
+          "placedSample": 5640,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 168960
+        }
+      ]
+    },
+    {
+      "beat": "B092",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        18099,
+        18333
+      ],
+      "sceneLocalCueSeconds": 31.8,
+      "dryAsset": "assets/narration/B092.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 187200,
+      "programPlacementSample": 14479200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "092.wav",
+          "placedSample": 16560,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 172320
+        }
+      ]
+    },
+    {
+      "beat": "B093",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        18333,
+        18604
+      ],
+      "sceneLocalCueSeconds": 39.6,
+      "dryAsset": "assets/narration/B093.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 216800,
+      "programPlacementSample": 14666400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice80.wav",
+          "placedSample": 15360,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 183840
+        }
+      ]
+    },
+    {
+      "beat": "B094",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        18604,
+        18835
+      ],
+      "sceneLocalCueSeconds": 48.633333,
+      "dryAsset": "assets/narration/B094.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 184800,
+      "programPlacementSample": 14883200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice81.wav",
+          "placedSample": 18240,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 138240
+        }
+      ]
+    },
+    {
+      "beat": "B095",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        18835,
+        19067
+      ],
+      "sceneLocalCueSeconds": 56.333333,
+      "dryAsset": "assets/narration/B095.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 185600,
+      "programPlacementSample": 15068000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice82.wav",
+          "placedSample": 17520,
+          "sourceFirstSample": 4560,
+          "sourceEndSampleExclusive": 154560
+        }
+      ]
+    },
+    {
+      "beat": "B096",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        19067,
+        19295
+      ],
+      "sceneLocalCueSeconds": 64.066667,
+      "dryAsset": "assets/narration/B096.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 182400,
+      "programPlacementSample": 15253600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice83.wav",
+          "placedSample": 15120,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 142560
+        }
+      ]
+    },
+    {
+      "beat": "B097",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        19295,
+        19574
+      ],
+      "sceneLocalCueSeconds": 71.666667,
+      "dryAsset": "assets/narration/B097.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 223200,
+      "programPlacementSample": 15436000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice84.wav",
+          "placedSample": 14160,
+          "sourceFirstSample": 3120,
+          "sourceEndSampleExclusive": 182400
+        }
+      ]
+    },
+    {
+      "beat": "B098",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        19574,
+        19835
+      ],
+      "sceneLocalCueSeconds": 80.966667,
+      "dryAsset": "assets/narration/B098.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 208800,
+      "programPlacementSample": 15659200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "098.wav",
+          "placedSample": 18000,
+          "sourceFirstSample": 5520,
+          "sourceEndSampleExclusive": 182400
+        }
+      ]
+    },
+    {
+      "beat": "B099",
+      "scene": "dictionary-tokens-and-text-calculator.json",
+      "referenceFrameRange": [
+        19835,
+        20103
+      ],
+      "sceneLocalCueSeconds": 89.666667,
+      "dryAsset": "assets/narration/B099.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 214400,
+      "programPlacementSample": 15868000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice86.wav",
+          "placedSample": 18480,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 177120
+        }
+      ]
+    },
+    {
+      "beat": "B100",
+      "scene": "recap-and-model-width.json",
+      "referenceFrameRange": [
+        20103,
+        20348
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B100.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 196000,
+      "programPlacementSample": 16082400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice87.wav",
+          "placedSample": 18720,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 157440
+        }
+      ]
+    },
+    {
+      "beat": "B101",
+      "scene": "recap-and-model-width.json",
+      "referenceFrameRange": [
+        20348,
+        20594
+      ],
+      "sceneLocalCueSeconds": 8.166667,
+      "dryAsset": "assets/narration/B101.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 196800,
+      "programPlacementSample": 16278400,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice88.wav",
+          "placedSample": 17040,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 137280
+        }
+      ]
+    },
+    {
+      "beat": "B102",
+      "scene": "recap-and-model-width.json",
+      "referenceFrameRange": [
+        20594,
+        20857
+      ],
+      "sceneLocalCueSeconds": 16.366667,
+      "dryAsset": "assets/narration/B102.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 210400,
+      "programPlacementSample": 16475200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "67.wav",
+          "placedSample": 11520,
+          "sourceFirstSample": 2640,
+          "sourceEndSampleExclusive": 189600
+        }
+      ]
+    },
+    {
+      "beat": "B103",
+      "scene": "recap-and-model-width.json",
+      "referenceFrameRange": [
+        20857,
+        21120
+      ],
+      "sceneLocalCueSeconds": 25.133333,
+      "dryAsset": "assets/narration/B103.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 210400,
+      "programPlacementSample": 16685600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "103.wav",
+          "placedSample": 16080,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 164160
+        }
+      ]
+    },
+    {
+      "beat": "B104",
+      "scene": "recap-and-model-width.json",
+      "referenceFrameRange": [
+        21120,
+        21381
+      ],
+      "sceneLocalCueSeconds": 33.9,
+      "dryAsset": "assets/narration/B104.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 208800,
+      "programPlacementSample": 16896000,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice90.wav",
+          "placedSample": 19440,
+          "sourceFirstSample": 3600,
+          "sourceEndSampleExclusive": 171360
+        }
+      ]
+    },
+    {
+      "beat": "B105",
+      "scene": "recap-and-model-width.json",
+      "referenceFrameRange": [
+        21381,
+        21607
+      ],
+      "sceneLocalCueSeconds": 42.6,
+      "dryAsset": "assets/narration/B105.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 180800,
+      "programPlacementSample": 17104800,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice91.wav",
+          "placedSample": 20400,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 134640
+        }
+      ]
+    },
+    {
+      "beat": "B106",
+      "scene": "window-and-river.json",
+      "referenceFrameRange": [
+        21607,
+        21829
+      ],
+      "sceneLocalCueSeconds": 0,
+      "dryAsset": "assets/narration/B106.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 177600,
+      "programPlacementSample": 17285600,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice92.wav",
+          "placedSample": 17760,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 105120
+        }
+      ]
+    },
+    {
+      "beat": "B107",
+      "scene": "window-and-river.json",
+      "referenceFrameRange": [
+        21829,
+        22081
+      ],
+      "sceneLocalCueSeconds": 7.4,
+      "dryAsset": "assets/narration/B107.wav",
+      "assetSampleRate": 24000,
+      "sourceConformRate": 24000,
+      "assetSampleCount": 201600,
+      "programPlacementSample": 17463200,
+      "nativeTempo": 1,
+      "sourceEdits": [
+        {
+          "source": "voice93.wav",
+          "placedSample": 54472,
+          "sourceFirstSample": 4080,
+          "sourceEndSampleExclusive": 108000
+        }
+      ]
+    }
+  ]
+}

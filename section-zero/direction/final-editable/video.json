@@ -1,0 +1,141 @@
+{
+  "title": "How would you turn a word into numbers?",
+  "frame": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "frameCount": 22081,
+  "assets": {
+    "registered-crt": {
+      "src": "assets/recovered/registered-crt.json",
+      "archiveMember": "crt/mesh.npz"
+    },
+    "registered-flat-photo": {
+      "src": "assets/recovered/registered-flat-photo.png",
+      "archiveMember": "crt/Radial-map-snapshot.png"
+    },
+    "registered-spatial-photo": {
+      "src": "assets/recovered/registered-spatial-photo.png",
+      "archiveMember": "crt/Radial-3D-snapshot.png"
+    },
+    "workshop-panorama": {
+      "src": "assets/recovered/workshop-panorama.jpg",
+      "archiveMember": "crt/room-extension.jpg"
+    },
+    "river-exterior": {
+      "src": "assets/recovered/river-exterior.jpg",
+      "archiveMember": "ground/assets/river-exterior.jpg"
+    },
+    "source-timber-cabin": {
+      "src": "assets/recovered/source-timber-cabin.png",
+      "archiveMember": "computer/ceramics/timber-cabin.png"
+    },
+    "source-stone-manor": {
+      "src": "assets/recovered/source-stone-manor.png",
+      "archiveMember": "computer/ceramics/stone-manor.png"
+    },
+    "source-cruise-ship": {
+      "src": "assets/recovered/source-cruise-ship.png",
+      "archiveMember": "computer/ceramics/cruise-ship.png"
+    },
+    "source-houseboat": {
+      "src": "assets/recovered/source-houseboat.png",
+      "archiveMember": "computer/ceramics/houseboat.png"
+    },
+    "source-coast-cutter": {
+      "src": "assets/recovered/source-coast-cutter.png",
+      "archiveMember": "computer/fleet/cutter.png"
+    },
+    "original-bound-book-cover": {
+      "src": "assets/recovered/original-bound-book-cover.webp",
+      "archiveMember": "oned/assets/book47.webp"
+    },
+    "river-canoe": {
+      "src": "assets/recovered/river-canoe.webp",
+      "archiveMember": "approved river hold · isolated foreground canoe"
+    },
+    "river-water-and-woods": {
+      "src": "assets/recovered/river-water-and-woods.webp",
+      "archiveMember": "approved river hold · clean exterior set plate"
+    },
+    "open-workshop-window": {
+      "src": "assets/recovered/open-workshop-window.webp",
+      "archiveMember": "approved window approach · registered stationary casements and shelves"
+    },
+    "return-workshop-ceramic-tray": {
+      "src": "assets/recovered/return-workshop-ceramic-tray.webp",
+      "archiveMember": "../direction-portable/assets/third-axis/ceramic-tray.webp"
+    },
+    "flat-ceramic-galleon": {
+      "src": "assets/recovered/flat-ceramic-galleon.png",
+      "archiveMember": "twod/assets/two-numbers/galleon-ceramic.png"
+    },
+    "flat-ceramic-yacht": {
+      "src": "assets/recovered/flat-ceramic-yacht.png",
+      "archiveMember": "twod/assets/two-numbers/yacht-ceramic.png"
+    },
+    "flat-ceramic-runabout": {
+      "src": "assets/recovered/flat-ceramic-runabout.png",
+      "archiveMember": "computer/fleet/runabout.png"
+    },
+    "flat-ceramic-canoe": {
+      "src": "assets/recovered/flat-ceramic-canoe.png",
+      "archiveMember": "twod/assets/two-numbers/canoe-ceramic.png"
+    },
+    "flat-ceramic-kayak": {
+      "src": "assets/recovered/flat-ceramic-kayak.png",
+      "archiveMember": "atlas/assets/atlas/models/kayak.png"
+    },
+    "workshop-score": {
+      "src": "assets/audio/workshop-underscore.mp3",
+      "archiveMember": "workshop-score.mp3 · continuous crossfaded score"
+    },
+    "photo-shutter": {
+      "src": "assets/audio/camera-shutter.wav",
+      "archiveMember": "crt/camera-shutter.oga · filtered and shortened"
+    }
+  },
+  "units": [
+    {
+      "id": "one-number-workshop",
+      "src": "one-number-workshop.json"
+    },
+    {
+      "id": "two-coordinate-tray",
+      "src": "two-coordinate-tray.json"
+    },
+    {
+      "id": "third-axis-workshop",
+      "src": "third-axis-workshop.json"
+    },
+    {
+      "id": "inside-the-crt",
+      "src": "inside-the-crt.json"
+    },
+    {
+      "id": "boats-and-boatness",
+      "src": "boats-and-boatness.json"
+    },
+    {
+      "id": "purpose-house-and-concepts",
+      "src": "purpose-house-and-concepts.json"
+    },
+    {
+      "id": "families-and-shared-language-atlas",
+      "src": "families-and-shared-language-atlas.json"
+    },
+    {
+      "id": "dictionary-tokens-and-text-calculator",
+      "src": "dictionary-tokens-and-text-calculator.json"
+    },
+    {
+      "id": "recap-and-model-width",
+      "src": "recap-and-model-width.json"
+    },
+    {
+      "id": "window-and-river",
+      "src": "window-and-river.json"
+    }
+  ]
+}

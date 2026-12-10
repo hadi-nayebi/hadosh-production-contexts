@@ -1,0 +1,472 @@
+{
+  "duration": 62.96666666666664,
+  "fps": 30,
+  "sourceFrameRange": [9238,11127],
+  "beats": [
+    {
+      "id": "B049",
+      "title": "Recall the workshop photograph",
+      "startFrame": 9238,
+      "endFrameExclusive": 9529,
+      "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+      "visualDirection": "Recall the workshop photograph. The original vessel rays remain, and the narration names the word as the thing the two numbers give a direction to."
+    },
+    {
+      "id": "B050",
+      "title": "Speed gets an axis",
+      "startFrame": 9529,
+      "endFrameExclusive": 9747,
+      "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+      "visualDirection": "The projected arrows rotate around their fixed junction. The workshop’s speed photograph supplies the comparison with the original plane."
+    },
+    {
+      "id": "B051",
+      "title": "What makes them boats?",
+      "startFrame": 9747,
+      "endFrameExclusive": 9979,
+      "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
+      "visualDirection": "Recall size, history and speed on their reference axes. The cues recede while the narrator asks what the boats share."
+    },
+    {
+      "id": "B052",
+      "title": "Move the origin back",
+      "startFrame": 9979,
+      "endFrameExclusive": 10173,
+      "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
+      "visualDirection": "Keep the differences at the tips legible while the common starting point recedes. The spoken line gives the viewer those two simultaneous references. Begin the visible retreat of the shared starting point at about 5:35.35. The tips hold their positions until the following side-view move."
+    },
+    {
+      "id": "B053",
+      "title": "See what the arrows share",
+      "startFrame": 10173,
+      "endFrameExclusive": 10430,
+      "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
+      "visualDirection": "The same boat rays rotate into a side view. Their long shafts line up while their tips stay slightly spread. The footage is the same as in the continuity cut."
+    },
+    {
+      "id": "B054",
+      "title": "The tip spread and shared travel",
+      "startFrame": 10430,
+      "endFrameExclusive": 10625,
+      "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
+      "visualDirection": "Hold the long common travel and small tip spread in the same view, so the relationship to the earlier tray photograph can be inspected."
+    },
+    {
+      "id": "B055",
+      "title": "The boatness direction",
+      "startFrame": 10625,
+      "endFrameExclusive": 10886,
+      "narration": "This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We’ll call it boatness.",
+      "visualDirection": "Dim the individual shafts as the thicker average grows from their shared origin. “Boatness” names its direction while the original rays stay visible."
+    },
+    {
+      "id": "B056",
+      "title": "Look down the shared shaft",
+      "startFrame": 10886,
+      "endFrameExclusive": 11127,
+      "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+      "visualDirection": "Look down the average shaft. The projected pattern aligns with the 3D workshop photograph, recovering the older picture through a change of view."
+    }
+  ],
+  "cues": {"B049":0,"B050":9.699999999999989,"B051":16.96666666666664,"B052":24.69999999999999,"B053":31.166666666666686,"B054":39.73333333333335,"B055":46.23333333333335,"B056":54.93333333333334},
+  "assets": {"B049-speech":{"src":"assets/narration/B049.wav"},"B050-speech":{"src":"assets/narration/B050.wav"},"B051-speech":{"src":"assets/narration/B051.wav"},"B052-speech":{"src":"assets/narration/B052.wav"},"B053-speech":{"src":"assets/narration/B053.wav"},"B054-speech":{"src":"assets/narration/B054.wav"},"B055-speech":{"src":"assets/narration/B055.wav"},"B056-speech":{"src":"assets/narration/B056.wav"}},
+  "root": {
+    "id": "boats-and-boatness",
+    "children": [
+      {
+        "id": "computer-background",
+        "type": "group",
+        "box": [0,0,1280,720],
+        "css": {
+          "background": "radial-gradient(ellipse at 49% 52%,#152a32 0%,#0a171d 43%,#060e13 76%)"
+        },
+        "tracks": {}
+      },
+      {
+        "id": "shared-origin-and-halo",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "circle",
+            "points": [[640,360]],
+            "radius": [22,22],
+            "fill": "#6c8c86",
+            "alpha": [[0,0.12],[1,0.03],[7.9,0]]
+          },
+          {
+            "kind": "circle",
+            "points": [[640,360]],
+            "radius": [4,4],
+            "fill": "#e4f0d7",
+            "alpha": [[0,1],[0.7,0],[7.9,1],[27.79999999999999,1],[31.086666666666687,0]]
+          }
+        ]
+      },
+      {
+        "id": "original-flat-workshop-photograph",
+        "type": "image",
+        "asset": "registered-flat-photo",
+        "box": [151,58,978,553],
+        "tracks": {
+          "x": [[0,637],[2,151]],
+          "y": [[0,358],[2,58]],
+          "scale": [[0,0.004],[2,1]],
+          "opacity": [[0,0],[0.23,1],[7.4,1],[8.8,0]]
+        },
+        "css": {
+          "boxSizing": "border-box",
+          "border": "3px solid #b9b7a0",
+          "boxShadow": "0 4px 26px #0008"
+        }
+      },
+      {
+        "id": "original-speed-photograph",
+        "type": "image",
+        "asset": "registered-spatial-photo",
+        "box": [204,144,874,491],
+        "tracks": {
+          "opacity": [[9.699999999999989,0],[11.449999999999989,0.83],[13.399999999999988,1],[15.299999999999988,0],[55.18333333333334,0],[62.15666666666664,0.82],[62.71666666666664,0.06]]
+        },
+        "css": {
+          "boxSizing": "border-box",
+          "border": "3px solid #b9b7a0",
+          "boxShadow": "0 4px 26px #0008"
+        }
+      },
+      {
+        "id": "measured-ray-canoe",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,489.656,"smooth"],[9.7,489.656,"smooth"],[14.6,615.144,"smooth"],[31.086667,615.144,"smooth"],[39.333333,996.272,"smooth"],[55.183333,996.272,"smooth"],[62.716667,615.144,"smooth"]],[[0,283.314,"smooth"],[9.7,283.314,"smooth"],[14.6,414.459,"smooth"],[31.086667,414.459,"smooth"],[39.333333,382.873,"smooth"],[55.183333,382.873,"smooth"],[62.716667,414.459,"smooth"]]]],
+            "stroke": "#7acec0",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-kayak",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,445.506,"smooth"],[9.7,445.506,"smooth"],[14.6,593.598,"smooth"],[31.086667,593.598,"smooth"],[39.333333,993.04,"smooth"],[55.183333,993.04,"smooth"],[62.716667,593.598,"smooth"]],[[0,280.356,"smooth"],[9.7,280.356,"smooth"],[14.6,384.623,"smooth"],[31.086667,384.623,"smooth"],[39.333333,370.342,"smooth"],[55.183333,370.342,"smooth"],[62.716667,384.623,"smooth"]]]],
+            "stroke": "#67b4a1",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-galleon",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,824.16,"smooth"],[9.7,824.16,"smooth"],[14.6,842.905,"smooth"],[31.086667,842.905,"smooth"],[39.333333,1030.436,"smooth"],[55.183333,1030.436,"smooth"],[62.716667,842.905,"smooth"]],[[0,248.932,"smooth"],[9.7,248.932,"smooth"],[14.6,386.859,"smooth"],[31.086667,386.859,"smooth"],[39.333333,371.281,"smooth"],[55.183333,371.281,"smooth"],[62.716667,386.859,"smooth"]]]],
+            "stroke": "#d3b679",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-yacht",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,849.578,"smooth"],[9.7,849.578,"smooth"],[14.6,730.397,"smooth"],[31.086667,730.397,"smooth"],[39.333333,1013.56,"smooth"],[55.183333,1013.56,"smooth"],[62.716667,730.397,"smooth"]],[[0,399.228,"smooth"],[9.7,399.228,"smooth"],[14.6,338.457,"smooth"],[31.086667,338.457,"smooth"],[39.333333,350.952,"smooth"],[55.183333,350.952,"smooth"],[62.716667,338.457,"smooth"]]]],
+            "stroke": "#83b7ca",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-runabout",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,445.689,"smooth"],[9.7,445.689,"smooth"],[14.6,510.043,"smooth"],[31.086667,510.043,"smooth"],[39.333333,980.506,"smooth"],[55.183333,980.506,"smooth"],[62.716667,510.043,"smooth"]],[[0,399.228,"smooth"],[9.7,399.228,"smooth"],[14.6,267.801,"smooth"],[31.086667,267.801,"smooth"],[39.333333,321.276,"smooth"],[55.183333,321.276,"smooth"],[62.716667,267.801,"smooth"]]]],
+            "stroke": "#8baaed",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-coracle",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,407.233,"smooth"],[9.7,407.233,"smooth"],[14.6,609.077,"smooth"],[31.086667,609.077,"smooth"],[39.333333,995.362,"smooth"],[55.183333,995.362,"smooth"],[62.716667,609.077,"smooth"]],[[0,231.279,"smooth"],[9.7,231.279,"smooth"],[14.6,431.871,"smooth"],[31.086667,431.871,"smooth"],[39.333333,390.186,"smooth"],[55.183333,390.186,"smooth"],[62.716667,431.871,"smooth"]]]],
+            "stroke": "#9fc68c",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-longship",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,677.195,"smooth"],[9.7,677.195,"smooth"],[14.6,764.234,"smooth"],[31.086667,764.234,"smooth"],[39.333333,1018.635,"smooth"],[55.183333,1018.635,"smooth"],[62.716667,764.234,"smooth"]],[[0,231.279,"smooth"],[9.7,231.279,"smooth"],[14.6,344.893,"smooth"],[31.086667,344.893,"smooth"],[39.333333,353.655,"smooth"],[55.183333,353.655,"smooth"],[62.716667,344.893,"smooth"]]]],
+            "stroke": "#b6a9d4",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-carrack",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,799.227,"smooth"],[9.7,799.227,"smooth"],[14.6,865.431,"smooth"],[31.086667,865.431,"smooth"],[39.333333,1033.815,"smooth"],[55.183333,1033.815,"smooth"],[62.716667,865.431,"smooth"]],[[0,205.348,"smooth"],[9.7,205.348,"smooth"],[14.6,414.329,"smooth"],[31.086667,414.329,"smooth"],[39.333333,382.818,"smooth"],[55.183333,382.818,"smooth"],[62.716667,414.329,"smooth"]]]],
+            "stroke": "#c99689",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-trireme",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,742.044,"smooth"],[9.7,742.044,"smooth"],[14.6,815.466,"smooth"],[31.086667,815.466,"smooth"],[39.333333,1026.32,"smooth"],[55.183333,1026.32,"smooth"],[62.716667,815.466,"smooth"]],[[0,219.431,"smooth"],[9.7,219.431,"smooth"],[14.6,321.648,"smooth"],[31.086667,321.648,"smooth"],[39.333333,343.892,"smooth"],[55.183333,343.892,"smooth"],[62.716667,321.648,"smooth"]]]],
+            "stroke": "#cead8c",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-speedboat",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,702.375,"smooth"],[9.7,702.375,"smooth"],[14.6,624.606,"smooth"],[31.086667,624.606,"smooth"],[39.333333,997.691,"smooth"],[55.183333,997.691,"smooth"],[62.716667,624.606,"smooth"]],[[0,425.717,"smooth"],[9.7,425.717,"smooth"],[14.6,248.617,"smooth"],[31.086667,248.617,"smooth"],[39.333333,313.219,"smooth"],[55.183333,313.219,"smooth"],[62.716667,248.617,"smooth"]]]],
+            "stroke": "#dead76",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-houseboat",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,719.63,"smooth"],[9.7,719.63,"smooth"],[14.6,632.017,"smooth"],[31.086667,632.017,"smooth"],[39.333333,998.803,"smooth"],[55.183333,998.803,"smooth"],[62.716667,632.017,"smooth"]],[[0,429.604,"smooth"],[9.7,429.604,"smooth"],[14.6,492.602,"smooth"],[31.086667,492.602,"smooth"],[39.333333,415.693,"smooth"],[55.183333,415.693,"smooth"],[62.716667,492.602,"smooth"]]]],
+            "stroke": "#76d5bc",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-hovercraft",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,832.798,"smooth"],[9.7,832.798,"smooth"],[14.6,680.056,"smooth"],[31.086667,680.056,"smooth"],[39.333333,1006.008,"smooth"],[55.183333,1006.008,"smooth"],[62.716667,680.056,"smooth"]],[[0,449.445,"smooth"],[9.7,449.445,"smooth"],[14.6,268.972,"smooth"],[31.086667,268.972,"smooth"],[39.333333,321.768,"smooth"],[55.183333,321.768,"smooth"],[62.716667,268.972,"smooth"]]]],
+            "stroke": "#a3b7d6",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,1],[9.889999999999988,1],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "measured-ray-cutter",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,719.63,"smooth"],[9.7,719.63,"smooth"],[14.6,636.679,"smooth"],[31.086667,636.679,"smooth"],[39.333333,999.502,"smooth"],[55.183333,999.502,"smooth"],[62.716667,636.679,"smooth"]],[[0,429.604,"smooth"],[9.7,429.604,"smooth"],[14.6,489.63,"smooth"],[31.086667,489.63,"smooth"],[39.333333,414.445,"smooth"],[55.183333,414.445,"smooth"],[62.716667,489.63,"smooth"]]]],
+            "stroke": "#dda481",
+            "width": 5,
+            "alpha": [[7.98,0],[8.780000000000001,0],[9.889999999999988,0],[12.699999999999989,1],[48.43333333333335,1],[49.93333333333335,0.32],[55.18333333333334,0.32],[62.71666666666664,0.85]],
+            "head": 16.75
+          }
+        ]
+      },
+      {
+        "id": "average-boatness-ray",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0,640,"smooth"],[27.8,640,"smooth"],[31.086667,207,"smooth"],[39.333333,149,"smooth"],[55.183333,149,"smooth"],[62.716667,640,"smooth"]],[[0,360,"smooth"],[27.8,360,"smooth"],[31.086667,357,"smooth"],[39.333333,366,"smooth"],[55.183333,366,"smooth"],[62.716667,360,"smooth"]]],[[[0,1000,"smooth"],[55.183333,1000,"smooth"],[62.716667,661,"smooth"]],[[0,360,"smooth"],[55.183333,360,"smooth"],[62.716667,358,"smooth"]]]],
+            "stroke": "#edc982",
+            "width": 13,
+            "alpha": [[47.88333333333335,0],[49.58333333333335,1],[55.18333333333334,1],[62.71666666666664,0.44]],
+            "head": 43.550000000000004
+          }
+        ]
+      },
+      {
+        "id": "average-direction-name",
+        "type": "text",
+        "text": "boatness",
+        "box": [995,310,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 29px system-ui",
+          "color": "#edc982",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[48.83333333333335,0],[49.48333333333335,1],[55.68333333333334,1],[62.71666666666664,0]]
+        }
+      },
+      {
+        "id": "measurement-size",
+        "type": "text",
+        "text": "size",
+        "box": [965,377,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 22px system-ui",
+          "color": "#c8ddd7",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[16.96666666666664,0],[17.76666666666664,0.91],[24.29999999999999,0.65],[25.10999999999999,0]]
+        }
+      },
+      {
+        "id": "measurement-history",
+        "type": "text",
+        "text": "history",
+        "box": [350,492,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 22px system-ui",
+          "color": "#c8ddd7",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[16.96666666666664,0],[17.76666666666664,0.91],[24.29999999999999,0.65],[25.10999999999999,0]]
+        }
+      },
+      {
+        "id": "measurement-speed",
+        "type": "text",
+        "text": "speed",
+        "box": [665,117,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 22px system-ui",
+          "color": "#c8ddd7",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[16.96666666666664,0],[17.76666666666664,0.91],[24.29999999999999,0.65],[25.10999999999999,0]]
+        }
+      },
+      {
+        "id": "editable-sound-mix",
+        "type": "group",
+        "children": [
+          {
+            "id": "B049-speech",
+            "type": "audio",
+            "asset": "B049-speech",
+            "time": [0,9.7],
+            "gain": 1
+          },
+          {
+            "id": "B050-speech",
+            "type": "audio",
+            "asset": "B050-speech",
+            "time": [9.699999999999989,16.966666666666654],
+            "gain": 1
+          },
+          {
+            "id": "B051-speech",
+            "type": "audio",
+            "asset": "B051-speech",
+            "time": [16.96666666666664,24.699999999999974],
+            "gain": 1
+          },
+          {
+            "id": "B052-speech",
+            "type": "audio",
+            "asset": "B052-speech",
+            "time": [24.69999999999999,31.166666666666657],
+            "gain": 1
+          },
+          {
+            "id": "B053-speech",
+            "type": "audio",
+            "asset": "B053-speech",
+            "time": [31.166666666666686,39.73333333333335],
+            "gain": 1
+          },
+          {
+            "id": "B054-speech",
+            "type": "audio",
+            "asset": "B054-speech",
+            "time": [39.73333333333335,46.23333333333335],
+            "gain": 1
+          },
+          {
+            "id": "B055-speech",
+            "type": "audio",
+            "asset": "B055-speech",
+            "time": [46.23333333333335,54.93333333333335],
+            "gain": 1
+          },
+          {
+            "id": "B056-speech",
+            "type": "audio",
+            "asset": "B056-speech",
+            "time": [54.93333333333334,62.96666666666667],
+            "gain": 1
+          },
+          {
+            "id": "independent-underscore",
+            "type": "audio",
+            "asset": "workshop-score",
+            "time": [0,62.96666666666664],
+            "sourceStart": 307.93333333333334,
+            "gain": 0.11
+          }
+        ]
+      }
+    ]
+  }
+}

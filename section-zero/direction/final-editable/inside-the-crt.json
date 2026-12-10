@@ -1,0 +1,2177 @@
+{
+  "duration": 7.03333333333336,
+  "fps": 30,
+  "sourceFrameRange": [9027,9238],
+  "beats": [
+    {
+      "id": "B048",
+      "title": "Inside the computer",
+      "startFrame": 9027,
+      "endFrameExclusive": 9238,
+      "narration": "Let’s step inside the computer and look at our map another way.",
+      "visualDirection": "Pan right toward the original tray-facing CRT. Leave the map behind as the computer comes forward. Continue through the glass into the dark volume and settle on one centered dot at the end of the workshop master."
+    }
+  ],
+  "cues": {"B048":0},
+  "assets": {"workshop-window":{"src":"assets/third-axis/workshop-window.webp","source":"Workshop glaze archive · scene/photo.png"},"workshop-left-wall":{"src":"assets/third-axis/workshop-left-wall.webp","source":"Workshop glaze archive · registered wall face from scene/photo.png"},"workshop-back-wall":{"src":"assets/third-axis/workshop-back-wall.webp","source":"Workshop glaze archive · registered wall face from scene/photo.png"},"workshop-table":{"src":"assets/third-axis/workshop-table.webp","source":"Workshop glaze archive · scene/workshop.png"},"ceramic-tray":{"src":"assets/third-axis/ceramic-tray.webp","source":"Workshop glaze archive · scene/tray.png"},"table-photo-props":{"src":"assets/third-axis/table-photo-props.webp","source":"Workshop glaze archive · scene/guide.png"},"speedboat-18":{"src":"assets/third-axis/speedboat-18.webp","source":"Workshop glaze archive · scene/speedboat18.png"},"houseboat-18":{"src":"assets/third-axis/houseboat-18.webp","source":"Workshop glaze archive · scene/houseboat18.png"},"flat-map-photograph":{"src":"assets/third-axis/flat-map-photograph.webp","source":"crt archive · Radial-map-snapshot.png"},"spatial-map-photograph":{"src":"assets/third-axis/spatial-map-photograph.webp","source":"crt archive · Radial-3D-snapshot.png"},"B048-speech":{"src":"assets/narration/B048.wav"}},
+  "root": {
+    "id": "inside-the-crt",
+    "children": [
+      {
+        "id": "right-wing-workshop",
+        "type": "image",
+        "asset": "workshop-panorama",
+        "box": [0,0,1717,540],
+        "tracks": {
+          "x": [[0,1190],[4.94,-500]],
+          "y": [[0,13],[5,-72]],
+          "scale": [[0,1.3],[5.15,1.95]]
+        },
+        "css": {}
+      },
+      {
+        "id": "registered-workshop-at-orbit-end",
+        "children": [
+          {
+            "id": "workshop-background",
+            "type": "group",
+            "css": {
+              "filter": "blur(5.8px)"
+            },
+            "children": [
+              {
+                "id": "workshop-window",
+                "type": "image",
+                "asset": "workshop-window",
+                "box": [0,0,1280,720],
+                "css": {}
+              },
+              {
+                "id": "workshop-back-wall",
+                "type": "image",
+                "asset": "workshop-back-wall",
+                "box": [0,0,640,480],
+                "css": {},
+                "quad": [[1097.105,-375.925],[2772.901,-489.862],[2710.779,879.174],[1087.672,591.75]]
+              },
+              {
+                "id": "workshop-left-wall",
+                "type": "image",
+                "asset": "workshop-left-wall",
+                "box": [0,0,640,480],
+                "css": {},
+                "quad": [[-950.885,-505.125],[1097.105,-375.925],[1087.672,591.75],[-902.759,917.301]]
+              }
+            ]
+          },
+          {
+            "id": "workshop-table",
+            "type": "image",
+            "asset": "workshop-table",
+            "box": [0,0,1000,500],
+            "css": {},
+            "quad": [[191.746,418.156],[2029.664,734.617],[535.586,1112.205],[-1046.22,543.952]]
+          },
+          {
+            "id": "table-photo-props",
+            "type": "image",
+            "asset": "table-photo-props",
+            "box": [0,0,1280,720],
+            "css": {},
+            "quad": [[488.565,425.34],[1749.511,625.906],[725.241,725.99],[-99.21699937172775,534.342]]
+          },
+          {
+            "id": "ceramic-tray-rim",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [[468.372,477.682],[59.63600076788831,531.162],[59.865000785340314,549.261],[468.434,494.284]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[59.63600076788831,531.162],[48.479000890052355,533.709],[48.713000907504366,551.879],[59.865000785340314,549.261]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[48.479000890052355,533.709],[45.00000095986039,535.58],[45.2350009947644,553.803],[48.713000907504366,551.879]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[45.00000095986039,535.58],[50.21200129144852,544.083],[50.44900130890052,562.543],[45.2350009947644,553.803]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[50.21200129144852,544.083],[52.53100134380453,545.191],[52.76700136125655,563.682],[50.44900130890052,562.543]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[52.53100134380453,545.191],[696.047,689.378],[696.019,711.884],[52.76700136125655,563.682]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[696.047,689.378],[763.116,696.353],[763.055,719.052],[696.019,711.884]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[763.116,696.353],[784.274,696.999],[784.202,719.717],[763.055,719.052]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[784.274,696.999],[798.457,696.438],[798.379,719.141],[784.202,719.717]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[798.457,696.438],[810.446,695],[810.362,717.663],[798.379,719.141]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[810.446,695],[1228.4970003664923,612.09],[1228.2360003490403,632.447],[810.362,717.663]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[1228.4970003664923,612.09],[1235.00000017452,608.378],[1234.737,628.632],[1228.2360003490403,632.447]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[1235.00000017452,608.378],[1233.252,606.455],[1232.991,626.655],[1234.737,628.632]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[1233.252,606.455],[1220.167999792507,602.158],[1219.914,622.239],[1232.991,626.655]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[1220.167999792507,602.158],[509.72,478.624],[509.767,495.253],[1219.914,622.239]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[509.72,478.624],[487.067,476.999],[487.122,493.583],[509.767,495.253]],
+                "fill": "#596e58"
+              },
+              {
+                "kind": "polygon",
+                "points": [[487.067,476.999],[468.372,477.682],[468.434,494.284],[487.122,493.583]],
+                "fill": "#596e58"
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "ceramic-tray",
+            "type": "image",
+            "asset": "ceramic-tray",
+            "box": [0,0,1280,720],
+            "css": {},
+            "quad": [[485.156,417.106],[1731.97,612.556],[717.189,709.68],[-98.06599935427575,523.463]]
+          },
+          {
+            "id": "closed-workshop-book",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "polygon",
+                "points": [[202.089,444.992],[365.835,474.527],[365.67,446.853],[201.839,418.707]],
+                "fill": "#b59c73"
+              },
+              {
+                "kind": "polygon",
+                "points": [[365.835,474.527],[225.2329987260035,498.458],[224.97399869109947,469.659],[365.67,446.853]],
+                "fill": "#b59c73"
+              },
+              {
+                "kind": "polygon",
+                "points": [[225.2329987260035,498.458],[74.507,468.862],[74.171,441.454],[224.97399869109947,469.659]],
+                "fill": "#b59c73"
+              },
+              {
+                "kind": "polygon",
+                "points": [[74.507,468.862],[202.089,444.992],[201.839,418.707],[74.171,441.454]],
+                "fill": "#b59c73"
+              },
+              {
+                "kind": "polygon",
+                "points": [[201.839,418.707],[365.67,446.853],[224.97399869109947,469.659],[74.171,441.454]],
+                "fill": "#8a503a",
+                "stroke": "#68402b"
+              },
+              {
+                "kind": "polygon",
+                "points": [[203.612,421.812],[346.117,446.424],[223.76399856893545,466.129],[92.552,441.729]],
+                "fill": "#925742",
+                "stroke": "#b97b52"
+              }
+            ],
+            "css": {
+              "filter": "blur(1.7px)"
+            }
+          },
+          {
+            "id": "tray-survey-grid",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "line",
+                "points": [[135.16100115183247,540.348],[489.06899858638747,496.498]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[204.70100162303663,555.387],[561.4489989005235,509.548]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[277.549,571.141],[637.0289992146597,523.174]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[353.946,587.662],[716.0249982045323,537.417]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[434.159,605.009],[798.674,552.318]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[518.48,623.244],[885.236000191972,567.925]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[607.234,642.438],[975.9960005061082,584.288]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[700.78,662.668],[1071.2650008202445,601.465]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[799.516,684.021],[1171.3900011169285,619.517]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[135.16100115183247,540.348],[799.516,684.021]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[197.6750007155323,532.602],[866.014,672.486]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[258.7100002966841,525.04],[930.6,661.283]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[318.318,517.654],[993.356,650.398]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[376.54999944153576,510.439],[1054.359,639.817]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[433.45199902268763,503.389],[1113.6810018150088,629.527]],
+                "stroke": "#255a59",
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[489.06899858638747,496.498],[1171.3900011169285,619.517]],
+                "stroke": "#255a59",
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "flat-survey-outgoing-vectors",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[430.75499961605584,518.091]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[409.6640010098665,528.837]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[504.69600057591623,546.115]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[623.3240008018594,545.869]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[728.8900007504363,567.614]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[828.8150007155324,575.382]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[857.361,597.826]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[270.36000111692846,546.125]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[670.11,628.314]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[638.545,634.858]],
+                "stroke": "#5b6954",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[413.072,580.011]],
+                "stroke": "#a95521",
+                "width": 2.4,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[500.2450019546248,579.38],[504.955,610.117]],
+                "stroke": "#1b8874",
+                "width": 2.4,
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "flat-survey-label-coracle",
+            "type": "text",
+            "text": "coracle",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":378.992,"y":498.95,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-kayak",
+            "type": "text",
+            "text": "kayak",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":368.416,"y":510.677,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-canoe",
+            "type": "text",
+            "text": "canoe",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":473.164,"y":529.617,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-longship",
+            "type": "text",
+            "text": "longship",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":585.061,"y":529.346,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-trireme",
+            "type": "text",
+            "text": "trireme",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":709.012,"y":553.331,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-carrack",
+            "type": "text",
+            "text": "carrack",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":820.286,"y":561.94,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-galleon",
+            "type": "text",
+            "text": "galleon",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":853.429,"y":586.937,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-runabout",
+            "type": "text",
+            "text": "runabout",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":194.985,"y":529.627,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-yacht",
+            "type": "text",
+            "text": "yacht",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":658.491,"y":621.186,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-hovercraft",
+            "type": "text",
+            "text": "hovercraft",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e7dec6",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":591.304,"y":628.581,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-speedboat",
+            "type": "text",
+            "text": "speedboat",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#e1c29a",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":345.776,"y":567.082,"opacity":0}
+          },
+          {
+            "id": "flat-survey-label-houseboat",
+            "type": "text",
+            "text": "houseboat",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "22px system-ui",
+              "color": "#293f33",
+              "background": "#abd2bc",
+              "boxShadow": "1px 2px 2px #342d254d"
+            },
+            "tracks": {"x":447.905,"y":600.703,"opacity":0}
+          },
+          {
+            "id": "flat-axis-longer-history",
+            "type": "text",
+            "text": "Longer history",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "bold italic 25px system-ui",
+              "color": "#293f33",
+              "background": "transparent"
+            },
+            "tracks": {"x":469.188,"y":496.85,"opacity":0}
+          },
+          {
+            "id": "flat-axis-size",
+            "type": "text",
+            "text": "Size",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "bold italic 25px system-ui",
+              "color": "#293f33",
+              "background": "transparent"
+            },
+            "tracks": {"x":843.376,"y":638.45,"opacity":0}
+          },
+          {
+            "id": "flat-axis-more-recent-designs",
+            "type": "text",
+            "text": "More recent designs",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "bold italic 25px system-ui",
+              "color": "#293f33",
+              "background": "transparent"
+            },
+            "tracks": {"x":155.576,"y":538.125,"opacity":0}
+          },
+          {
+            "id": "floating-reference-grid",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "line",
+                "points": [[-639.952,178.482],[78.908,144.277]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-594.535,184.327],[131.709,148.79400015218772]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-547.219,190.416],[186.443,153.4770001521877]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-497.883,196.766],[243.218,158.334]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-446.395,203.392],[302.15,163.37600017121116]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.139
+              },
+              {
+                "kind": "line",
+                "points": [[-392.61,210.314],[363.366,168.613]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-336.371,217.552],[427,174.057]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-277.507,225.127],[493.199,179.72]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.3800000554528651
+              },
+              {
+                "kind": "line",
+                "points": [[-215.83,233.065],[562.12,185.617]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-151.132,241.391],[633.935,191.76100020925807]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-83.187,250.135],[708.831,198.168]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-11.743,259.33],[787.01,204.85700022828155]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[63.477,269.01],[868.692,211.845]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[142.78,279.216],[954.119,219.153]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[226.509,289.992],[1043.555,226.805]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[315.043,301.386],[1137.287,234.824]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[408.809,313.453],[1235.633,243.237]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[508.286,326.255],[1338.943,252.076]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.3800000554528651
+              },
+              {
+                "kind": "line",
+                "points": [[614.011,339.862],[1447.602,261.372]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[726.591,354.35],[1562.037,271.162]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[846.717,369.81],[1682.72,281.487]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.139
+              },
+              {
+                "kind": "line",
+                "points": [[975.172,386.342],[1810.179,292.391]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[1112.855,404.061],[1944.998,303.925]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[1260.796,423.101],[2087.837,316.145]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[1420.187,443.613],[2239.431,329.115]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-654.207,209.8060006087508],[682.992,402.016]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-583.624,206.08800058972733],[770.56,392.485]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-514.678,202.456],[854.909,383.305]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[-447.314,198.908],[936.213,374.456]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.139
+              },
+              {
+                "kind": "line",
+                "points": [[-381.477,195.439],[1014.634,365.921]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-317.116,192.049],[1090.323,357.683]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.3800000370599133
+              },
+              {
+                "kind": "line",
+                "points": [[-254.182,188.734],[1163.421,349.728]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-192.628,185.491],[1234.058,342.04]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-132.41,182.319],[1302.356,334.606]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-73.483,179.215],[1368.43,327.415]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[-15.808,176.177],[1432.386,320.454]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[40.656,173.202],[1494.325,313.713]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[95.946,170.29],[1554.341,307.181]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[150.099,167.437],[1612.522,300.849]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.3800000370599133
+              },
+              {
+                "kind": "line",
+                "points": [[203.148,164.643],[1668.95,294.707]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.38
+              },
+              {
+                "kind": "line",
+                "points": [[255.128,161.904],[1723.704,288.748]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0.139
+              },
+              {
+                "kind": "line",
+                "points": [[306.071,159.221],[1776.858,282.963]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[356.007,156.59],[1828.479,277.344]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[404.966,154.011],[1878.635,271.885]],
+                "stroke": "#67d5ff",
+                "width": 1.35,
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "speedboat-shadow",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "circle",
+                "points": [[291.95,599.003]],
+                "fill": "#392921",
+                "radius": [44,5],
+                "alpha": 0
+              }
+            ],
+            "css": {
+              "filter": "blur(5px)"
+            }
+          },
+          {
+            "id": "houseboat-shadow",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "circle",
+                "points": [[673.331,602.707]],
+                "fill": "#392921",
+                "radius": [44,5],
+                "alpha": 0
+              }
+            ],
+            "css": {
+              "filter": "blur(5px)"
+            }
+          },
+          {
+            "id": "size-history-speed-axes",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.207,238.076],[916.884,281.005]],
+                "stroke": "#255a59",
+                "width": 3,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.207,238.076],[752.533,220.091]],
+                "stroke": "#255a59",
+                "width": 3,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.833,443.814],[498.652,55.5]],
+                "stroke": "#1e666a",
+                "width": 4,
+                "alpha": 0
+              },
+              {
+                "kind": "circle",
+                "points": [[499.207,238.076]],
+                "fill": "#354f3f",
+                "radius": [4,4],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "speedboat-fixed-footprint",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "line",
+                "points": [[477.059,600.681],[475.1540000207039,64.04]],
+                "stroke": "#a95521",
+                "width": 2.5,
+                "dash": [7,5],
+                "alpha": 0
+              },
+              {
+                "kind": "circle",
+                "points": [[477.059,600.681]],
+                "stroke": "#a95521",
+                "width": 3.5,
+                "radius": [10,5.5],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "speedboat-vector",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "line",
+                "points": [[477.059,600.681],[475.1540000207039,64.04]],
+                "stroke": "#a95521",
+                "width": 1.8,
+                "dash": [5,5],
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.207,238.076],[475.1540000207039,64.04]],
+                "stroke": "#efd0a0",
+                "width": 9,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.207,238.076],[475.1540000207039,64.04]],
+                "stroke": "#a95521",
+                "width": 6,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[475.1540000207039,64.04],[287.89500004140785,64.04]],
+                "stroke": "#a95521",
+                "width": 1.65,
+                "alpha": 0
+              },
+              {
+                "kind": "circle",
+                "points": [[477.059,600.681]],
+                "fill": "#a95521",
+                "radius": [3,3],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "houseboat-vector",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "line",
+                "points": [[487.263,604.395],[486.734,445.267]],
+                "stroke": "#1b8874",
+                "width": 1.8,
+                "dash": [5,5],
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.207,238.076],[486.734,445.267]],
+                "stroke": "#efd0a0",
+                "width": 9,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.207,238.076],[486.734,445.267]],
+                "stroke": "#1b8874",
+                "width": 6,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[486.734,445.267],[673.445,445.267]],
+                "stroke": "#1b8874",
+                "width": 1.65,
+                "alpha": 0
+              },
+              {
+                "kind": "circle",
+                "points": [[487.263,604.395]],
+                "fill": "#1b8874",
+                "radius": [3,3],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "perpendicular-angle-marks",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "line",
+                "points": [[521.168,240.333],[521.079,205.363],[499.101,203.332]],
+                "stroke": "#effcef",
+                "width": 3.5,
+                "alpha": 0
+              },
+              {
+                "kind": "line",
+                "points": [[526.25,236.156],[526.165,201.604],[499.101,203.332]],
+                "stroke": "#effcef",
+                "width": 3.5,
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "speedboat-ceramic-hull",
+            "type": "image",
+            "box": [0,0,157,157],
+            "tracks": {"x":192.89500004140788,"y":18.433,"scale":1.21,"stretchY":0.224,"opacity":0},
+            "asset": "speedboat-18"
+          },
+          {
+            "id": "speedboat-nameplate",
+            "type": "text",
+            "text": "speedboat",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "3px 12px",
+              "borderRadius": "2px",
+              "font": "28px system-ui",
+              "color": "#293f33",
+              "background": "#ead5ad"
+            },
+            "tracks": {"x":204.89500004140788,"y":72.04,"opacity":0}
+          },
+          {
+            "id": "houseboat-ceramic-hull",
+            "type": "image",
+            "box": [0,0,157,157],
+            "tracks": {"x":578.445,"y":363.964,"scale":1.21,"stretchY":0.412,"opacity":0},
+            "asset": "houseboat-18"
+          },
+          {
+            "id": "houseboat-nameplate",
+            "type": "text",
+            "text": "houseboat",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "3px 12px",
+              "borderRadius": "2px",
+              "font": "28px system-ui",
+              "color": "#293f33",
+              "background": "#bedac6"
+            },
+            "tracks": {"x":585.445,"y":453.267,"opacity":0}
+          },
+          {
+            "id": "speed-axis-label",
+            "type": "text",
+            "text": "SPEED",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "bold 21px system-ui",
+              "color": "#254549",
+              "background": "transparent"
+            },
+            "tracks": {"x":505.652,"y":42.5,"opacity":0}
+          },
+          {
+            "id": "speedboat-unassigned-coordinate",
+            "type": "text",
+            "text": "[6, 2, …]",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 10px",
+              "borderRadius": "2px",
+              "font": "31px system-ui",
+              "color": "#293f33",
+              "background": "#eee3c5"
+            },
+            "tracks": {"x":205.89500004140788,"y":111.04,"opacity":0}
+          },
+          {
+            "id": "speedboat-reference-coordinate",
+            "type": "text",
+            "text": "[6, 2, 0]",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 10px",
+              "borderRadius": "2px",
+              "font": "31px system-ui",
+              "color": "#293f33",
+              "background": "#eee3c5"
+            },
+            "tracks": {"x":205.89500004140788,"y":111.04,"opacity":0}
+          },
+          {
+            "id": "spatial-ray-speedboat",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[475.15400037593986,64.04000263157896]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[475.15400037593986,64.04000263157896]],
+                "stroke": "#a95521",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[475.15400037593986,64.04000263157896],[344,34]],
+                "stroke": "#a95521",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[475.15400037593986,64.04000263157896]],
+                "stroke": "#a95521",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-houseboat",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[486.734,445.26699458193997]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.24
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[486.734,445.26699458193997]],
+                "stroke": "#1b8874",
+                "width": 6,
+                "alpha": 0.9999999749373434
+              },
+              {
+                "kind": "line",
+                "points": [[486.734,445.26699458193997],[371,478]],
+                "stroke": "#1b8874",
+                "width": 1.5,
+                "alpha": 0.65
+              },
+              {
+                "kind": "circle",
+                "points": [[486.734,445.26699458193997]],
+                "stroke": "#1b8874",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 4.470938830530152e-8
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-cutter",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[494.018,440.623]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.24
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[494.018,440.623]],
+                "stroke": "#a95521",
+                "width": 6,
+                "alpha": 0.999999963811821
+              },
+              {
+                "kind": "line",
+                "points": [[494.018,440.623],[583,494]],
+                "stroke": "#a95521",
+                "width": 1.5,
+                "alpha": 0.649999963811821
+              },
+              {
+                "kind": "circle",
+                "points": [[494.018,440.623]],
+                "stroke": "#a95521",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 4.470938830530152e-8
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-canoe",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[460.37,323.168]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[460.37,323.168]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[460.37,323.168],[338,329]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[460.37,323.168]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-galleon",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[816.246,280.04299901098904]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[816.246,280.04299901098904]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[816.246,280.04299901098904],[1041,350]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[816.246,280.04299901098904]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-yacht",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[640.453,204.415]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[640.453,204.415]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[640.453,204.415],[574,153]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[640.453,204.415]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-kayak",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[426.705,276.5489987938409]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[426.705,276.5489987938409]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[426.705,276.5489987938409],[322,259]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[426.705,276.5489987938409]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-runabout",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[296.149,94.015]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[296.149,94.015]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[296.149,94.015],[187,104]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[296.149,94.015]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-coracle",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[450.89,350.374]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[450.89,350.374]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[450.89,350.374],[359,387]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[450.89,350.374]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-longship",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[693.322,214.471]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[693.322,214.471]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[693.322,214.471],[690,106]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[693.322,214.471]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-carrack",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[851.444,322.966]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[851.444,322.966]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[851.444,322.966],[930,390]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[851.444,322.966]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-trireme",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[773.373,178.151]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[773.373,178.151]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[773.373,178.151],[832,131]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[773.373,178.151]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-ray-hovercraft",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[561.794,95.845]],
+                "stroke": "#326168",
+                "width": 9,
+                "alpha": 0.108
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[561.794,95.845]],
+                "stroke": "#2e7f8b",
+                "width": 6,
+                "alpha": 0.45
+              },
+              {
+                "kind": "line",
+                "points": [[561.794,95.845],[707,49]],
+                "stroke": "#2e7f8b",
+                "width": 1.5,
+                "alpha": 0.293
+              },
+              {
+                "kind": "circle",
+                "points": [[561.794,95.845]],
+                "stroke": "#2e7f8b",
+                "width": 3,
+                "radius": [9,9],
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "three-perpendicular-room-directions",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[554.118,243.72]],
+                "stroke": "#d8f6ed",
+                "width": 2.5,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[565.6250013263525,233.361]],
+                "stroke": "#d8f6ed",
+                "width": 2.5,
+                "alpha": 0
+              },
+              {
+                "kind": "arrow",
+                "points": [[499.20700186736474,238.076],[498.9450018499127,151.947]],
+                "stroke": "#d8f6ed",
+                "width": 2.5,
+                "alpha": 0
+              }
+            ],
+            "css": {}
+          },
+          {
+            "id": "spatial-nameplate-speedboat",
+            "type": "text",
+            "text": "speedboat",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":287.3,"y":20,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-houseboat",
+            "type": "text",
+            "text": "houseboat",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#beddca",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":314.3,"y":464,"opacity":0.9999999749373434}
+          },
+          {
+            "id": "spatial-nameplate-cutter",
+            "type": "text",
+            "text": "cutter",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#ecd3a7",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":545.2,"y":480,"opacity":0.999999963811821}
+          },
+          {
+            "id": "spatial-nameplate-canoe",
+            "type": "text",
+            "text": "canoe",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":306.5,"y":315,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-galleon",
+            "type": "text",
+            "text": "galleon",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":1010,"y":336,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-yacht",
+            "type": "text",
+            "text": "yacht",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":542.5,"y":139,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-kayak",
+            "type": "text",
+            "text": "kayak",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":290.5,"y":245,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-runabout",
+            "type": "text",
+            "text": "runabout",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":136.6,"y":90,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-coracle",
+            "type": "text",
+            "text": "coracle",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":314.9,"y":373,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-longship",
+            "type": "text",
+            "text": "longship",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":639.6,"y":92,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-carrack",
+            "type": "text",
+            "text": "carrack",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":885.9,"y":376,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-trireme",
+            "type": "text",
+            "text": "trireme",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":787.9,"y":117,"opacity":0.45}
+          },
+          {
+            "id": "spatial-nameplate-hovercraft",
+            "type": "text",
+            "text": "hovercraft",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "1px 6px",
+              "borderRadius": "2px",
+              "font": "25px system-ui",
+              "color": "#293f33",
+              "background": "#e5dcc4",
+              "boxShadow": "1px 2px 3px #30282059"
+            },
+            "tracks": {"x":644,"y":35,"opacity":0.45}
+          },
+          {
+            "id": "flat-map-photograph",
+            "type": "image",
+            "asset": "flat-map-photograph",
+            "box": [0,0,141,79],
+            "css": {
+              "border": "3px solid #efe7d4",
+              "boxShadow": "2px 3px 4px #2f231a80",
+              "boxSizing": "border-box"
+            },
+            "tracks": {"x":19,"y":600,"scale":1,"opacity":0}
+          },
+          {
+            "id": "spatial-map-photograph",
+            "type": "image",
+            "asset": "spatial-map-photograph",
+            "box": [0,0,132,74],
+            "css": {
+              "border": "3px solid #efe7d4",
+              "boxShadow": "2px 3px 4px #2f231a80",
+              "boxSizing": "border-box"
+            },
+            "tracks": {"x":171,"y":601,"scale":1,"opacity":0}
+          },
+          {
+            "id": "home-exterior-hull",
+            "type": "image",
+            "asset": "houseboat-18",
+            "box": [263,341,164,67.5878787878788],
+            "tracks": {"opacity":0}
+          },
+          {
+            "id": "houseboat-warm-window",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "circle",
+                "points": [[350,390]],
+                "fill": "#f2c970",
+                "radius": [10,7],
+                "alpha": 5.802708042583829e-8
+              }
+            ],
+            "css": {
+              "filter": "blur(2px)"
+            }
+          },
+          {
+            "id": "existing-three-coordinates",
+            "type": "text",
+            "text": "[ size, history, speed ]",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "4px 10px",
+              "borderRadius": "2px",
+              "font": "26px system-ui",
+              "color": "#293f33",
+              "background": "#eee3c5"
+            },
+            "tracks": {"x":137,"y":570,"opacity":0}
+          },
+          {
+            "id": "unassigned-fourth-coordinate",
+            "type": "text",
+            "text": "[ size, history, speed, ? ]",
+            "css": {
+              "display": "block",
+              "width": "auto",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "padding": "4px 10px",
+              "borderRadius": "2px",
+              "font": "26px system-ui",
+              "color": "#293f33",
+              "background": "#eee3c5"
+            },
+            "tracks": {"x":137,"y":570,"opacity":1}
+          }
+        ],
+        "time": [0,5.76],
+        "tracks": {
+          "x": [[0,0],[4.82,-865]],
+          "opacity": [[0,1],[3.76,1],[5.23,0]]
+        }
+      },
+      {
+        "id": "original-tray-facing-crt",
+        "type": "mesh",
+        "asset": "registered-crt",
+        "camera": {
+          "eye": [[[0,-2.75,"smooth"],[2,-1.77,"smooth"],[4.02,-0.89,"smooth"],[5.93,0.02,"smooth"]],[[0,-0.64,"smooth"],[2,-0.55,"smooth"],[4.02,-0.44,"smooth"],[5.93,-0.39,"smooth"]],[[0,-3.3,"smooth"],[2,-2.18,"smooth"],[4.02,-1.55,"smooth"],[5.93,-1.01,"smooth"]]],
+          "right": [[[0,0.768,"smooth"],[2,0.776,"smooth"],[4.02,0.823,"smooth"],[5.93,0.996,"smooth"]],[[0,0,"smooth"],[2,0,"smooth"],[4.02,0,"smooth"],[5.93,0,"smooth"]],[[0,-0.64,"smooth"],[2,-0.63,"smooth"],[4.02,-0.568,"smooth"],[5.93,0.087,"smooth"]]],
+          "up": [[[0,-0.028,"smooth"],[2,-0.022,"smooth"],[4.02,-0.004,"smooth"],[5.93,-0.005,"smooth"]],[[0,0.999,"smooth"],[2,0.999,"smooth"],[4.02,1,"smooth"],[5.93,0.998,"smooth"]],[[0,-0.034,"smooth"],[2,-0.028,"smooth"],[4.02,-0.006,"smooth"],[5.93,0.056,"smooth"]]],
+          "forward": [[[0,0.64,"smooth"],[2,0.63,"smooth"],[4.02,0.568,"smooth"],[5.93,-0.087,"smooth"]],[[0,0.044,"smooth"],[2,0.036,"smooth"],[4.02,0.007,"smooth"],[5.93,-0.056,"smooth"]],[[0,0.767,"smooth"],[2,0.776,"smooth"],[4.02,0.823,"smooth"],[5.93,0.995,"smooth"]]],
+          "center": [[[0,1540,"smooth"],[2,1010,"smooth"],[4.02,697,"smooth"],[5.93,640,"smooth"]],[[0,465,"smooth"],[2,435,"smooth"],[4.02,390,"smooth"],[5.93,360,"smooth"]]],
+          "focal": [[0,680],[2,785],[4.02,910],[5.93,1115]]
+        },
+        "tracks": {
+          "opacity": [[0,1],[5.1,1],[6.13,0]]
+        }
+      },
+      {
+        "id": "inside-screen",
+        "type": "group",
+        "box": [0,0,1280,720],
+        "css": {
+          "background": "radial-gradient(ellipse at center,#152a32,#061015 68%)"
+        },
+        "tracks": {
+          "opacity": [[4.93,0],[6.26,1]]
+        }
+      },
+      {
+        "id": "settling-dot",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "circle",
+            "points": [[640,360]],
+            "radius": [4.1,4.1],
+            "fill": "#e2edcd",
+            "alpha": [[5.89,0],[6.78,1]]
+          }
+        ]
+      },
+      {
+        "id": "editable-sound-mix",
+        "type": "group",
+        "children": [
+          {
+            "id": "B048-speech",
+            "type": "audio",
+            "asset": "B048-speech",
+            "time": [0,7.033333333333333],
+            "gain": 1
+          },
+          {
+            "id": "independent-underscore",
+            "type": "audio",
+            "asset": "workshop-score",
+            "time": [0,7.03333333333336],
+            "sourceStart": 300.9,
+            "gain": 0.11
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "duration": 62.89999999999998,
+  "fps": 30,
+  "sourceFrameRange": [7140,9027],
+  "beats": [
+    {
+      "id": "B036",
+      "title": "A third direction",
+      "startFrame": 7140,
+      "endFrameExclusive": 7316,
+      "narration": "You guessed it. We need a third number, and its direction, straight up from the tray.",
+      "visualDirection": "Current cut. The earlier chart clears from the same moving tray before the three-dimensional graph and the two highlighted boats appear. Earlier cut. Use the existing camera move into the speed view with revised easing. The tray and vessels retain their original projection and placements. Smooth the change in camera velocity through the original orbit, keeping the grid and vessel positions registered. The walls and floor stay fixed in the set as the camera lowers and turns toward the tray."
+    },
+    {
+      "id": "B037",
+      "title": "Above and below a reference speed",
+      "startFrame": 7316,
+      "endFrameExclusive": 7522,
+      "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+      "visualDirection": "Reveal a narrow pulse on the existing reference grid. Mark the speedboat’s fixed point on the tray while its speed coordinate is still zero, before it rises relative to the grid. Carry a short wave across the projected tray grid. Replace the overlapping bracket values with one clean change to [6, 2, 0]."
+    },
+    {
+      "id": "B038",
+      "title": "The mark stays put",
+      "startFrame": 7522,
+      "endFrameExclusive": 7798,
+      "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+      "visualDirection": "Current cut. An amber ring and a matching dashed guide make the speedboat’s unchanged point readable while it rises. Earlier cut. Keep the speedboat’s amber footprint visible in the same place as the boat rises. The teal houseboat point stays distinct. Let the highlight clear after the viewer has had time to compare."
+    },
+    {
+      "id": "B039",
+      "title": "Give every vessel a speed number",
+      "startFrame": 7798,
+      "endFrameExclusive": 7946,
+      "narration": "What would our map look like if we gave every vessel a number for speed?",
+      "visualDirection": "Build out from the example pair to the full spatial radial map. Restore the vessel nameplates around the common origin and let the pattern settle."
+    },
+    {
+      "id": "B040",
+      "title": "Keep the spatial map",
+      "startFrame": 7946,
+      "endFrameExclusive": 8030,
+      "narration": "Let’s keep a picture of this pattern, too.",
+      "visualDirection": "A shutter and short flash capture the full 3D pattern. The second photograph settles beside the earlier 2D print."
+    },
+    {
+      "id": "B041",
+      "title": "Find the neighboring arrows",
+      "startFrame": 8030,
+      "endFrameExclusive": 8155,
+      "narration": "Which two arrows still point almost the same way?",
+      "visualDirection": "Hold all the arrows and labels while the viewer searches. The saved pictures stay visible below the map."
+    },
+    {
+      "id": "B042",
+      "title": "Reveal the pair",
+      "startFrame": 8155,
+      "endFrameExclusive": 8222,
+      "narration": "Look at the houseboat and the cutter.",
+      "visualDirection": "Isolate the two neighboring tips. The existing label leaders cue the houseboat first and the cutter second. The amber cutter and teal houseboat remain distinguishable even where their arrows nearly touch."
+    },
+    {
+      "id": "B043",
+      "title": "Meet the cutter",
+      "startFrame": 8222,
+      "endFrameExclusive": 8428,
+      "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+      "visualDirection": "Follow the cutter plaque to its actual arrow tip, then light both registered tips as the narration compares size, history, and speed. Keep their positions and the original ruler. The cutter stays amber, and the houseboat stays teal as the chart leaves the frame."
+    },
+    {
+      "id": "B044",
+      "title": "What the map misses",
+      "startFrame": 8428,
+      "endFrameExclusive": 8555,
+      "narration": "But the houseboat was designed to be a home. Where does that show up?",
+      "visualDirection": "Bring back the ceramic houseboat and warm a cabin window on “home.” Keep the cutter and houseboat endpoints available for comparison."
+    },
+    {
+      "id": "B045",
+      "title": "Try the three existing moves",
+      "startFrame": 8555,
+      "endFrameExclusive": 8749,
+      "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+      "visualDirection": "Move the houseboat on one coordinate for each example and return it to the original position afterward. The cutter stays as the fixed comparison."
+    },
+    {
+      "id": "B046",
+      "title": "A fourth slot",
+      "startFrame": 8749,
+      "endFrameExclusive": 8863,
+      "narration": "To give purpose a direction of its own, we’d need a fourth number.",
+      "visualDirection": "Expand the feature bracket by one slot. A question mark holds the proposed purpose coordinate next to size, history and speed."
+    },
+    {
+      "id": "B047",
+      "title": "The limit of the room",
+      "startFrame": 8863,
+      "endFrameExclusive": 9027,
+      "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+      "visualDirection": "Recall the three workshop axes at their common origin and emphasize their perpendicular geometry while the question hangs."
+    }
+  ],
+  "cues": {"B036":0,"B037":5.866666666666674,"B038":12.73333333333332,"B039":21.933333333333337,"B040":26.866666666666674,"B041":29.666666666666686,"B042":33.833333333333314,"B043":36.06666666666666,"B044":42.93333333333334,"B045":47.166666666666686,"B046":53.633333333333326,"B047":57.43333333333334},
+  "assets": {"workshop-window":{"src":"assets/third-axis/workshop-window.webp","source":"Workshop glaze archive · scene/photo.png"},"workshop-left-wall":{"src":"assets/third-axis/workshop-left-wall.webp","source":"Workshop glaze archive · registered wall face from scene/photo.png"},"workshop-back-wall":{"src":"assets/third-axis/workshop-back-wall.webp","source":"Workshop glaze archive · registered wall face from scene/photo.png"},"workshop-table":{"src":"assets/third-axis/workshop-table.webp","source":"Workshop glaze archive · scene/workshop.png"},"ceramic-tray":{"src":"assets/third-axis/ceramic-tray.webp","source":"Workshop glaze archive · scene/tray.png"},"table-photo-props":{"src":"assets/third-axis/table-photo-props.webp","source":"Workshop glaze archive · scene/guide.png"},"speedboat-00":{"src":"assets/third-axis/speedboat-00.webp","source":"Workshop glaze archive · scene/speedboat00.png"},"speedboat-01":{"src":"assets/third-axis/speedboat-01.webp","source":"Workshop glaze archive · scene/speedboat01.png"},"speedboat-02":{"src":"assets/third-axis/speedboat-02.webp","source":"Workshop glaze archive · scene/speedboat02.png"},"speedboat-03":{"src":"assets/third-axis/speedboat-03.webp","source":"Workshop glaze archive · scene/speedboat03.png"},"speedboat-04":{"src":"assets/third-axis/speedboat-04.webp","source":"Workshop glaze archive · scene/speedboat04.png"},"speedboat-05":{"src":"assets/third-axis/speedboat-05.webp","source":"Workshop glaze archive · scene/speedboat05.png"},"speedboat-06":{"src":"assets/third-axis/speedboat-06.webp","source":"Workshop glaze archive · scene/speedboat06.png"},"speedboat-07":{"src":"assets/third-axis/speedboat-07.webp","source":"Workshop glaze archive · scene/speedboat07.png"},"speedboat-08":{"src":"assets/third-axis/speedboat-08.webp","source":"Workshop glaze archive · scene/speedboat08.png"},"speedboat-09":{"src":"assets/third-axis/speedboat-09.webp","source":"Workshop glaze archive · scene/speedboat09.png"},"speedboat-10":{"src":"assets/third-axis/speedboat-10.webp","source":"Workshop glaze archive · scene/speedboat10.png"},"speedboat-11":{"src":"assets/third-axis/speedboat-11.webp","source":"Workshop glaze archive · scene/speedboat11.png"},"speedboat-12":{"src":"assets/third-axis/speedboat-12.webp","source":"Workshop glaze archive · scene/speedboat12.png"},"speedboat-13":{"src":"assets/third-axis/speedboat-13.webp","source":"Workshop glaze archive · scene/speedboat13.png"},"speedboat-14":{"src":"assets/third-axis/speedboat-14.webp","source":"Workshop glaze archive · scene/speedboat14.png"},"speedboat-15":{"src":"assets/third-axis/speedboat-15.webp","source":"Workshop glaze archive · scene/speedboat15.png"},"speedboat-16":{"src":"assets/third-axis/speedboat-16.webp","source":"Workshop glaze archive · scene/speedboat16.png"},"speedboat-17":{"src":"assets/third-axis/speedboat-17.webp","source":"Workshop glaze archive · scene/speedboat17.png"},"speedboat-18":{"src":"assets/third-axis/speedboat-18.webp","source":"Workshop glaze archive · scene/speedboat18.png"},"houseboat-00":{"src":"assets/third-axis/houseboat-00.webp","source":"Workshop glaze archive · scene/houseboat00.png"},"houseboat-01":{"src":"assets/third-axis/houseboat-01.webp","source":"Workshop glaze archive · scene/houseboat01.png"},"houseboat-02":{"src":"assets/third-axis/houseboat-02.webp","source":"Workshop glaze archive · scene/houseboat02.png"},"houseboat-03":{"src":"assets/third-axis/houseboat-03.webp","source":"Workshop glaze archive · scene/houseboat03.png"},"houseboat-04":{"src":"assets/third-axis/houseboat-04.webp","source":"Workshop glaze archive · scene/houseboat04.png"},"houseboat-05":{"src":"assets/third-axis/houseboat-05.webp","source":"Workshop glaze archive · scene/houseboat05.png"},"houseboat-06":{"src":"assets/third-axis/houseboat-06.webp","source":"Workshop glaze archive · scene/houseboat06.png"},"houseboat-07":{"src":"assets/third-axis/houseboat-07.webp","source":"Workshop glaze archive · scene/houseboat07.png"},"houseboat-08":{"src":"assets/third-axis/houseboat-08.webp","source":"Workshop glaze archive · scene/houseboat08.png"},"houseboat-09":{"src":"assets/third-axis/houseboat-09.webp","source":"Workshop glaze archive · scene/houseboat09.png"},"houseboat-10":{"src":"assets/third-axis/houseboat-10.webp","source":"Workshop glaze archive · scene/houseboat10.png"},"houseboat-11":{"src":"assets/third-axis/houseboat-11.webp","source":"Workshop glaze archive · scene/houseboat11.png"},"houseboat-12":{"src":"assets/third-axis/houseboat-12.webp","source":"Workshop glaze archive · scene/houseboat12.png"},"houseboat-13":{"src":"assets/third-axis/houseboat-13.webp","source":"Workshop glaze archive · scene/houseboat13.png"},"houseboat-14":{"src":"assets/third-axis/houseboat-14.webp","source":"Workshop glaze archive · scene/houseboat14.png"},"houseboat-15":{"src":"assets/third-axis/houseboat-15.webp","source":"Workshop glaze archive · scene/houseboat15.png"},"houseboat-16":{"src":"assets/third-axis/houseboat-16.webp","source":"Workshop glaze archive · scene/houseboat16.png"},"houseboat-17":{"src":"assets/third-axis/houseboat-17.webp","source":"Workshop glaze archive · scene/houseboat17.png"},"houseboat-18":{"src":"assets/third-axis/houseboat-18.webp","source":"Workshop glaze archive · scene/houseboat18.png"},"flat-map-photograph":{"src":"assets/third-axis/flat-map-photograph.webp","source":"crt archive · Radial-map-snapshot.png"},"spatial-map-photograph":{"src":"assets/third-axis/spatial-map-photograph.webp","source":"crt archive · Radial-3D-snapshot.png"},"B036-speech":{"src":"assets/narration/B036.wav"},"B037-speech":{"src":"assets/narration/B037.wav"},"B038-speech":{"src":"assets/narration/B038.wav"},"B039-speech":{"src":"assets/narration/B039.wav"},"B040-speech":{"src":"assets/narration/B040.wav"},"B041-speech":{"src":"assets/narration/B041.wav"},"B042-speech":{"src":"assets/narration/B042.wav"},"B043-speech":{"src":"assets/narration/B043.wav"},"B044-speech":{"src":"assets/narration/B044.wav"},"B045-speech":{"src":"assets/narration/B045.wav"},"B046-speech":{"src":"assets/narration/B046.wav"},"B047-speech":{"src":"assets/narration/B047.wav"}},
+  "root": {
+    "id": "third-axis-workshop",
+    "children": [
+      {
+        "id": "editable-sound-mix",
+        "type": "group",
+        "children": [
+          {
+            "id": "B036-speech",
+            "type": "audio",
+            "asset": "B036-speech",
+            "time": [0,5.866666666666666],
+            "gain": 1
+          },
+          {
+            "id": "B037-speech",
+            "type": "audio",
+            "asset": "B037-speech",
+            "time": [5.866666666666674,12.733333333333341],
+            "gain": 1
+          },
+          {
+            "id": "B038-speech",
+            "type": "audio",
+            "asset": "B038-speech",
+            "time": [12.73333333333332,21.93333333333332],
+            "gain": 1
+          },
+          {
+            "id": "B039-speech",
+            "type": "audio",
+            "asset": "B039-speech",
+            "time": [21.933333333333337,26.86666666666667],
+            "gain": 1
+          },
+          {
+            "id": "B040-speech",
+            "type": "audio",
+            "asset": "B040-speech",
+            "time": [26.866666666666674,29.666666666666675],
+            "gain": 1
+          },
+          {
+            "id": "B041-speech",
+            "type": "audio",
+            "asset": "B041-speech",
+            "time": [29.666666666666686,33.83333333333335],
+            "gain": 1
+          },
+          {
+            "id": "B042-speech",
+            "type": "audio",
+            "asset": "B042-speech",
+            "time": [33.833333333333314,36.06666666666665],
+            "gain": 1
+          },
+          {
+            "id": "B043-speech",
+            "type": "audio",
+            "asset": "B043-speech",
+            "time": [36.06666666666666,42.93333333333333],
+            "gain": 1
+          },
+          {
+            "id": "B044-speech",
+            "type": "audio",
+            "asset": "B044-speech",
+            "time": [42.93333333333334,47.16666666666667],
+            "gain": 1
+          },
+          {
+            "id": "B045-speech",
+            "type": "audio",
+            "asset": "B045-speech",
+            "time": [47.166666666666686,53.633333333333354],
+            "gain": 1
+          },
+          {
+            "id": "B046-speech",
+            "type": "audio",
+            "asset": "B046-speech",
+            "time": [53.633333333333326,57.43333333333332],
+            "gain": 1
+          },
+          {
+            "id": "B047-speech",
+            "type": "audio",
+            "asset": "B047-speech",
+            "time": [57.43333333333334,62.900000000000006],
+            "gain": 1
+          },
+          {
+            "id": "independent-underscore",
+            "type": "audio",
+            "asset": "workshop-score",
+            "time": [0,62.89999999999998],
+            "sourceStart": 238,
+            "gain": 0.11
+          },
+          {
+            "id": "soft-photo-exposure",
+            "type": "audio",
+            "asset": "photo-shutter",
+            "time": [26.649999999999977,26.869999999999976],
+            "gain": 0.18
+          }
+        ]
+      }
+    ]
+  },
+  "layerFiles": ["scenes/third-axis-part-1.json","scenes/third-axis-part-2.json","scenes/third-axis-part-3.json","scenes/third-axis-part-4.json","scenes/third-axis-part-5.json","scenes/third-axis-part-6.json","scenes/third-axis-part-7.json","scenes/third-axis-part-8.json","scenes/third-axis-part-9.json","scenes/third-axis-part-10.json","scenes/third-axis-part-11.json","scenes/third-axis-part-12.json","scenes/third-axis-part-13.json","scenes/third-axis-part-14.json","scenes/third-axis-part-15.json","scenes/third-axis-part-16.json","scenes/third-axis-part-17.json","scenes/third-axis-part-18.json","scenes/third-axis-part-19.json"]
+}

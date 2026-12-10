@@ -1,0 +1,1241 @@
+{
+  "duration": 50.133333333333326,
+  "fps": 30,
+  "sourceFrameRange": [20103,21607],
+  "beats": [
+    {
+      "id": "B100",
+      "title": "Return to the original map",
+      "startFrame": 20103,
+      "endFrameExclusive": 20348,
+      "narration": "Our tray gave us three ways to compare boats. A houseboat gives us something else to ask about. It's a boat and it's a home.",
+      "visualDirection": "Let the book withdraw. Carry the boatness reference shaft from its calculator position into the shared origin of the earlier concept map. The original colored rays and faceted neighborhoods come back into view."
+    },
+    {
+      "id": "B101",
+      "title": "Boat and house neighborhoods",
+      "startFrame": 20348,
+      "endFrameExclusive": 20594,
+      "narration": "On the boat map, we can ask how fast it goes. On the house map, we can ask how much room it has.",
+      "visualDirection": "Reframe the concept map to make room for the two local views. Connect the boat tip to the boat inset and the house tip to the house inset. Emphasize speed in the boat view and floor area in the house view when they are spoken."
+    },
+    {
+      "id": "B102",
+      "title": "What a wooden boat borrows",
+      "startFrame": 20594,
+      "endFrameExclusive": 20857,
+      "narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions.",
+      "visualDirection": "Keep both neighborhood insets and the main map in place. Move a shorter, parallel copy of the wood direction to the boatness shaft. Mark the end as “wooden boat.”"
+    },
+    {
+      "id": "B103",
+      "title": "More directions than we can show",
+      "startFrame": 20857,
+      "endFrameExclusive": 21120,
+      "narration": "Each window shows three selected directions. We can swap one for another. The model has many more coordinates than we can show.",
+      "visualDirection": "The global map, houseboat link and both local views remain registered. In the upper inset, the third displayed direction changes from material to location. No unnamed rays appear. The next beat gives the width as a separate model fact."
+    },
+    {
+      "id": "B104",
+      "title": "12,288 dimensions",
+      "startFrame": 21120,
+      "endFrameExclusive": 21381,
+      "narration": "The largest GPT Three used twelve thousand two hundred eighty-eight dimensions. That’s the number of coordinates available to represent each position.",
+      "visualDirection": "On the same map, add “12,288 dimensions” and “Largest GPT-3.” The local insets and wood contribution remain in view, with location as the house inset’s third displayed direction."
+    },
+    {
+      "id": "B105",
+      "title": "Could context change the direction?",
+      "startFrame": 21381,
+      "endFrameExclusive": 21607,
+      "narration": "Imagine hearing the same word twice. If the words around it change, could its direction change too?",
+      "visualDirection": "Hold the recap graphic. The question about the same word in two contexts plays over the settled drawing."
+    }
+  ],
+  "cues": {"B100":0,"B101":8.166666666666629,"B102":16.366666666666674,"B103":25.133333333333326,"B104":33.89999999999998,"B105":42.60000000000002},
+  "assets": {"B100-speech":{"src":"assets/narration/B100.wav"},"B101-speech":{"src":"assets/narration/B101.wav"},"B102-speech":{"src":"assets/narration/B102.wav"},"B103-speech":{"src":"assets/narration/B103.wav"},"B104-speech":{"src":"assets/narration/B104.wav"},"B105-speech":{"src":"assets/narration/B105.wav"}},
+  "root": {
+    "id": "recap-and-model-width",
+    "children": [
+      {
+        "id": "computer-background",
+        "type": "group",
+        "box": [0,0,1280,720],
+        "css": {
+          "background": "radial-gradient(ellipse at 49% 52%,#152a32 0%,#0a171d 43%,#060e13 76%)"
+        },
+        "tracks": {}
+      },
+      {
+        "id": "recap-independent-direction-boatness",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.48,901,"smooth"],[2.82,415,"smooth"]],[[0.48,455,"smooth"],[2.82,456,"smooth"]]],[[[0.48,901,"smooth"],[2.82,616,"smooth"]],[[0.48,455,"smooth"],[2.82,452,"smooth"]]]],
+            "stroke": "#71c5c1",
+            "width": 6,
+            "alpha": [[0.48,0],[1.24,1]],
+            "head": 20.1
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[626,452],[619.0901699437495,458.8476069173251]],
+            "fill": "#71c5c1",
+            "alpha": [[2.2800000000000002,0],[2.89,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[619.0901699437495,458.8476069173251],[607.9098300562505,456.2320538165058]],
+            "fill": "#71c5c1",
+            "alpha": [[2.2800000000000002,0],[2.89,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[607.9098300562505,456.2320538165058],[607.9098300562505,447.7679461834942]],
+            "fill": "#71c5c1",
+            "alpha": [[2.2800000000000002,0],[2.89,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[607.9098300562505,447.7679461834942],[619.0901699437495,445.1523930826749]],
+            "fill": "#71c5c1",
+            "alpha": [[2.2800000000000002,0],[2.89,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[619.0901699437495,445.1523930826749],[626,452]],
+            "fill": "#71c5c1",
+            "alpha": [[2.2800000000000002,0],[2.89,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-0",
+        "type": "text",
+        "text": "boatness",
+        "box": [626,428,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#71c5c1",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.4299999999999997,0],[3.08,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-house",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.528,901,"smooth"],[2.868,415,"smooth"]],[[0.528,455,"smooth"],[2.868,456,"smooth"]]],[[[0.528,901,"smooth"],[2.868,516,"smooth"]],[[0.528,455,"smooth"],[2.868,329,"smooth"]]]],
+            "stroke": "#71c5c1",
+            "width": 6,
+            "alpha": [[0.528,0],[1.288,1]],
+            "head": 20.1
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[528,329],[519.7082039324994,337.21712830079014]],
+            "fill": "#71c5c1",
+            "alpha": [[2.3280000000000003,0],[2.938,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[519.7082039324994,337.21712830079014],[506.2917960675006,334.07846457980696]],
+            "fill": "#71c5c1",
+            "alpha": [[2.3280000000000003,0],[2.938,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[506.2917960675006,334.07846457980696],[506.2917960675006,323.92153542019304]],
+            "fill": "#71c5c1",
+            "alpha": [[2.3280000000000003,0],[2.938,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[506.2917960675006,323.92153542019304],[519.7082039324994,320.78287169920986]],
+            "fill": "#71c5c1",
+            "alpha": [[2.3280000000000003,0],[2.938,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[519.7082039324994,320.78287169920986],[528,329]],
+            "fill": "#71c5c1",
+            "alpha": [[2.3280000000000003,0],[2.938,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-1",
+        "type": "text",
+        "text": "house",
+        "box": [526,305,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#71c5c1",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.4779999999999998,0],[3.128,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-brick",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.576,901,"smooth"],[2.916,415,"smooth"]],[[0.576,455,"smooth"],[2.916,456,"smooth"]]],[[[0.576,901,"smooth"],[2.916,412,"smooth"]],[[0.576,455,"smooth"],[2.916,299,"smooth"]]]],
+            "stroke": "#8db7db",
+            "width": 3.7,
+            "alpha": [[0.576,0],[1.3359999999999999,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[426,299],[416.3262379212493,308.5866496842551]],
+            "fill": "#8db7db",
+            "alpha": [[2.376,0],[2.986,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[416.3262379212493,308.5866496842551],[400.6737620787507,304.9248753431081]],
+            "fill": "#8db7db",
+            "alpha": [[2.376,0],[2.986,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[400.6737620787507,304.9248753431081],[400.6737620787507,293.0751246568919]],
+            "fill": "#8db7db",
+            "alpha": [[2.376,0],[2.986,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[400.6737620787507,293.0751246568919],[416.3262379212493,289.4133503157449]],
+            "fill": "#8db7db",
+            "alpha": [[2.376,0],[2.986,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[416.3262379212493,289.4133503157449],[426,299]],
+            "fill": "#8db7db",
+            "alpha": [[2.376,0],[2.986,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-2",
+        "type": "text",
+        "text": "brick",
+        "box": [367,275,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#8db7db",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.526,0],[3.176,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-wood",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.624,901,"smooth"],[2.964,415,"smooth"]],[[0.624,455,"smooth"],[2.964,456,"smooth"]]],[[[0.624,901,"smooth"],[2.964,315,"smooth"]],[[0.624,455,"smooth"],[2.964,350,"smooth"]]]],
+            "stroke": "#95cda1",
+            "width": 3.7,
+            "alpha": [[0.624,0],[1.384,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[325,350],[318.09016994374946,356.8476069173251]],
+            "fill": "#95cda1",
+            "alpha": [[2.424,0],[3.0340000000000003,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[318.09016994374946,356.8476069173251],[306.90983005625054,354.2320538165058]],
+            "fill": "#95cda1",
+            "alpha": [[2.424,0],[3.0340000000000003,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[306.90983005625054,354.2320538165058],[306.90983005625054,345.7679461834942]],
+            "fill": "#95cda1",
+            "alpha": [[2.424,0],[3.0340000000000003,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[306.90983005625054,345.7679461834942],[318.09016994374946,343.1523930826749]],
+            "fill": "#95cda1",
+            "alpha": [[2.424,0],[3.0340000000000003,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[318.09016994374946,343.1523930826749],[325,350]],
+            "fill": "#95cda1",
+            "alpha": [[2.424,0],[3.0340000000000003,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-3",
+        "type": "text",
+        "text": "wood",
+        "box": [276.6,326,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#95cda1",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.574,0],[3.224,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-patrol",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.672,901,"smooth"],[3.012,415,"smooth"]],[[0.672,455,"smooth"],[3.012,456,"smooth"]]],[[[0.672,901,"smooth"],[3.012,248,"smooth"]],[[0.672,455,"smooth"],[3.012,411,"smooth"]]]],
+            "stroke": "#edc982",
+            "width": 3.7,
+            "alpha": [[0.6719999999999999,0],[1.432,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[260,411],[251.70820393249937,419.21712830079014]],
+            "fill": "#edc982",
+            "alpha": [[2.472,0],[3.082,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[251.70820393249937,419.21712830079014],[238.29179606750063,416.07846457980696]],
+            "fill": "#edc982",
+            "alpha": [[2.472,0],[3.082,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[238.29179606750063,416.07846457980696],[238.29179606750063,405.92153542019304]],
+            "fill": "#edc982",
+            "alpha": [[2.472,0],[3.082,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[238.29179606750063,405.92153542019304],[251.70820393249937,402.78287169920986]],
+            "fill": "#edc982",
+            "alpha": [[2.472,0],[3.082,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[251.70820393249937,402.78287169920986],[260,411]],
+            "fill": "#edc982",
+            "alpha": [[2.472,0],[3.082,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-4",
+        "type": "text",
+        "text": "patrol",
+        "box": [196.4,387,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#edc982",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.622,0],[3.2720000000000002,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-stone",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.72,901,"smooth"],[3.06,415,"smooth"]],[[0.72,455,"smooth"],[3.06,456,"smooth"]]],[[[0.72,901,"smooth"],[3.06,230,"smooth"]],455]],
+            "stroke": "#95cda1",
+            "width": 3.7,
+            "alpha": [[0.72,0],[1.48,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[244,455],[234.32623792124926,464.5866496842551]],
+            "fill": "#95cda1",
+            "alpha": [[2.52,0],[3.13,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[234.32623792124926,464.5866496842551],[218.67376207875074,460.9248753431081]],
+            "fill": "#95cda1",
+            "alpha": [[2.52,0],[3.13,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[218.67376207875074,460.9248753431081],[218.67376207875074,449.0751246568919]],
+            "fill": "#95cda1",
+            "alpha": [[2.52,0],[3.13,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[218.67376207875074,449.0751246568919],[234.32623792124926,445.4133503157449]],
+            "fill": "#95cda1",
+            "alpha": [[2.52,0],[3.13,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[234.32623792124926,445.4133503157449],[244,455]],
+            "fill": "#95cda1",
+            "alpha": [[2.52,0],[3.13,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-5",
+        "type": "text",
+        "text": "stone",
+        "box": [185,431,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#95cda1",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.67,0],[3.3200000000000003,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-sport",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.768,901,"smooth"],[3.108,415,"smooth"]],[[0.768,455,"smooth"],[3.108,456,"smooth"]]],[[[0.768,901,"smooth"],[3.108,254,"smooth"]],[[0.768,455,"smooth"],[3.108,506,"smooth"]]]],
+            "stroke": "#edc982",
+            "width": 3.7,
+            "alpha": [[0.768,0],[1.528,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[264,506],[257.09016994374946,512.8476069173252]],
+            "fill": "#edc982",
+            "alpha": [[2.568,0],[3.178,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[257.09016994374946,512.8476069173252],[245.90983005625054,510.2320538165058]],
+            "fill": "#edc982",
+            "alpha": [[2.568,0],[3.178,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[245.90983005625054,510.2320538165058],[245.9098300562505,501.7679461834942]],
+            "fill": "#edc982",
+            "alpha": [[2.568,0],[3.178,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[245.9098300562505,501.7679461834942],[257.09016994374946,499.1523930826749]],
+            "fill": "#edc982",
+            "alpha": [[2.568,0],[3.178,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[257.09016994374946,499.1523930826749],[264,506]],
+            "fill": "#edc982",
+            "alpha": [[2.568,0],[3.178,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-6",
+        "type": "text",
+        "text": "sport",
+        "box": [209,519,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#edc982",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.718,0],[3.3680000000000003,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-location",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.816,901,"smooth"],[3.156,415,"smooth"]],[[0.816,455,"smooth"],[3.156,456,"smooth"]]],[[[0.816,901,"smooth"],[3.156,310,"smooth"]],[[0.816,455,"smooth"],[3.156,569,"smooth"]]]],
+            "stroke": "#c396bb",
+            "width": 3.7,
+            "alpha": [[0.8160000000000001,0],[1.576,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[322,569],[313.7082039324994,577.2171283007901]],
+            "fill": "#c396bb",
+            "alpha": [[2.616,0],[3.226,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[313.7082039324994,577.2171283007901],[300.2917960675006,574.078464579807]],
+            "fill": "#c396bb",
+            "alpha": [[2.616,0],[3.226,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[300.2917960675006,574.078464579807],[300.2917960675006,563.921535420193]],
+            "fill": "#c396bb",
+            "alpha": [[2.616,0],[3.226,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[300.2917960675006,563.921535420193],[313.7082039324994,560.7828716992099]],
+            "fill": "#c396bb",
+            "alpha": [[2.616,0],[3.226,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[313.7082039324994,560.7828716992099],[322,569]],
+            "fill": "#c396bb",
+            "alpha": [[2.616,0],[3.226,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-7",
+        "type": "text",
+        "text": "location",
+        "box": [245.2,582,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#c396bb",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.766,0],[3.4160000000000004,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-age",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.864,901,"smooth"],[3.204,415,"smooth"]],[[0.864,455,"smooth"],[3.204,456,"smooth"]]],[[[0.864,901,"smooth"],[3.204,443,"smooth"]],[[0.864,455,"smooth"],[3.204,592,"smooth"]]]],
+            "stroke": "#c396bb",
+            "width": 3.7,
+            "alpha": [[0.864,0],[1.624,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[457,592],[447.3262379212493,601.5866496842551]],
+            "fill": "#c396bb",
+            "alpha": [[2.664,0],[3.274,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[447.3262379212493,601.5866496842551],[431.6737620787507,597.9248753431082]],
+            "fill": "#c396bb",
+            "alpha": [[2.664,0],[3.274,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[431.6737620787507,597.9248753431082],[431.6737620787507,586.0751246568918]],
+            "fill": "#c396bb",
+            "alpha": [[2.664,0],[3.274,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[431.6737620787507,586.0751246568918],[447.3262379212493,582.4133503157449]],
+            "fill": "#c396bb",
+            "alpha": [[2.664,0],[3.274,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[447.3262379212493,582.4133503157449],[457,592]],
+            "fill": "#c396bb",
+            "alpha": [[2.664,0],[3.274,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-8",
+        "type": "text",
+        "text": "age",
+        "box": [453,605,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#c396bb",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.814,0],[3.464,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-transport",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.912,901,"smooth"],[3.252,415,"smooth"]],[[0.912,455,"smooth"],[3.252,456,"smooth"]]],[[[0.912,901,"smooth"],[3.252,566,"smooth"]],[[0.912,455,"smooth"],[3.252,558,"smooth"]]]],
+            "stroke": "#edc982",
+            "width": 3.7,
+            "alpha": [[0.9119999999999999,0],[1.672,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[576,558],[569.0901699437495,564.8476069173252]],
+            "fill": "#edc982",
+            "alpha": [[2.7119999999999997,0],[3.322,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[569.0901699437495,564.8476069173252],[557.9098300562505,562.2320538165058]],
+            "fill": "#edc982",
+            "alpha": [[2.7119999999999997,0],[3.322,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[557.9098300562505,562.2320538165058],[557.9098300562505,553.7679461834942]],
+            "fill": "#edc982",
+            "alpha": [[2.7119999999999997,0],[3.322,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[557.9098300562505,553.7679461834942],[569.0901699437495,551.1523930826748]],
+            "fill": "#edc982",
+            "alpha": [[2.7119999999999997,0],[3.322,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[569.0901699437495,551.1523930826748],[576,558]],
+            "fill": "#edc982",
+            "alpha": [[2.7119999999999997,0],[3.322,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-9",
+        "type": "text",
+        "text": "transport",
+        "box": [576,571,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#edc982",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.862,0],[3.512,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-size",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[0.96,901,"smooth"],[3.3,415,"smooth"]],[[0.96,455,"smooth"],[3.3,456,"smooth"]]],[[[0.96,901,"smooth"],[3.3,578,"smooth"]],[[0.96,455,"smooth"],[3.3,510,"smooth"]]]],
+            "stroke": "#c396bb",
+            "width": 3.7,
+            "alpha": [[0.96,0],[1.72,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[590,510],[581.7082039324994,518.2171283007901]],
+            "fill": "#c396bb",
+            "alpha": [[2.76,0],[3.37,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[581.7082039324994,518.2171283007901],[568.2917960675006,515.078464579807]],
+            "fill": "#c396bb",
+            "alpha": [[2.76,0],[3.37,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[568.2917960675006,515.078464579807],[568.2917960675006,504.92153542019304]],
+            "fill": "#c396bb",
+            "alpha": [[2.76,0],[3.37,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[568.2917960675006,504.92153542019304],[581.7082039324994,501.78287169920986]],
+            "fill": "#c396bb",
+            "alpha": [[2.76,0],[3.37,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[581.7082039324994,501.78287169920986],[590,510]],
+            "fill": "#c396bb",
+            "alpha": [[2.76,0],[3.37,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-10",
+        "type": "text",
+        "text": "size",
+        "box": [588,523,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#c396bb",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.91,0],[3.56,1]]
+        }
+      },
+      {
+        "id": "recap-independent-direction-speed",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[1.008,901,"smooth"],[3.348,415,"smooth"]],[[1.008,455,"smooth"],[3.348,456,"smooth"]]],[[[1.008,901,"smooth"],[3.348,577,"smooth"]],[[1.008,455,"smooth"],[3.348,396,"smooth"]]]],
+            "stroke": "#c396bb",
+            "width": 3.7,
+            "alpha": [[1.008,0],[1.768,1]],
+            "head": 12.395000000000001
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[591,396],[581.3262379212492,405.5866496842551]],
+            "fill": "#c396bb",
+            "alpha": [[2.808,0],[3.418,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[581.3262379212492,405.5866496842551],[565.6737620787508,401.9248753431081]],
+            "fill": "#c396bb",
+            "alpha": [[2.808,0],[3.418,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[565.6737620787508,401.9248753431081],[565.6737620787508,390.0751246568919]],
+            "fill": "#c396bb",
+            "alpha": [[2.808,0],[3.418,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[565.6737620787508,390.0751246568919],[581.3262379212492,386.4133503157449]],
+            "fill": "#c396bb",
+            "alpha": [[2.808,0],[3.418,0.12]]
+          },
+          {
+            "kind": "polygon",
+            "points": [[415,456],[581.3262379212492,386.4133503157449],[591,396]],
+            "fill": "#c396bb",
+            "alpha": [[2.808,0],[3.418,0.12]]
+          }
+        ]
+      },
+      {
+        "id": "recap-name-11",
+        "type": "text",
+        "text": "speed",
+        "box": [587,372,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 17px system-ui",
+          "color": "#c396bb",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[2.958,0],[3.608,1]]
+        }
+      },
+      {
+        "id": "registered-leaders-to-insets",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "line",
+            "points": [[516,329],[695,329],[898,267]],
+            "stroke": "#9eb7a5",
+            "width": 2.1,
+            "alpha": [[8.436666666666628,0],[9.446666666666628,1]]
+          },
+          {
+            "kind": "line",
+            "points": [[616,452],[733,451],[898,532]],
+            "stroke": "#9eb7a5",
+            "width": 2.1,
+            "alpha": [[8.436666666666628,0],[9.446666666666628,1]]
+          },
+          {
+            "kind": "arrow",
+            "points": [[898,364],[770,405]],
+            "stroke": "#71c5c1",
+            "width": 3,
+            "alpha": [[26.083333333333325,0],[26.793333333333326,1]],
+            "head": 10.05
+          },
+          {
+            "kind": "arrow",
+            "points": [[898,432],[770,405]],
+            "stroke": "#71c5c1",
+            "width": 3,
+            "alpha": [[26.163333333333327,0],[26.883333333333326,1]],
+            "head": 10.05
+          }
+        ]
+      },
+      {
+        "id": "house-neighborhood",
+        "children": [
+          {
+            "id": "house-neighborhood-panel",
+            "type": "group",
+            "box": [898,157,310,209],
+            "css": {
+              "background": "linear-gradient(118deg,#354035e8,#273021e8)",
+              "border": "1px solid #63725691",
+              "borderRadius": "2px"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "house-neighborhood-title",
+            "type": "text",
+            "text": "House neighborhood",
+            "box": [913,171,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 26px system-ui",
+              "color": "#d8e0c6",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "house-neighborhood-projected-directions",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[1034.4,299.12],[963,319]],
+                "stroke": "#95cda1",
+                "width": 3.5,
+                "alpha": 1,
+                "head": 11.725
+              },
+              {
+                "kind": "arrow",
+                "points": [[1034.4,299.12],[1034.4,230]],
+                "stroke": "#71c5c1",
+                "width": 3.5,
+                "alpha": 1,
+                "head": 11.725
+              },
+              {
+                "kind": "arrow",
+                "points": [[1034.4,299.12],[1145,309]],
+                "stroke": "#c396bb",
+                "width": 3.5,
+                "alpha": 1,
+                "head": 11.725
+              },
+              {
+                "kind": "circle",
+                "points": [[1034.4,299.12]],
+                "radius": [3.5,3.5],
+                "fill": "#c7decc",
+                "alpha": 1
+              }
+            ]
+          },
+          {
+            "id": "house-neighborhood-axis-0",
+            "type": "text",
+            "text": "floor area",
+            "box": [906,333,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "house-neighborhood-axis-1",
+            "type": "text",
+            "text": "material cost",
+            "box": [1044.4,218,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {"opacity":[[0,1],[27.733333333333327,1],[28.393333333333324,0]]}
+          },
+          {
+            "id": "house-neighborhood-replacement-axis",
+            "type": "text",
+            "text": "location",
+            "box": [1044.4,218,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {"opacity":[[27.733333333333327,0],[28.393333333333324,1]]}
+          },
+          {
+            "id": "house-neighborhood-axis-2",
+            "type": "text",
+            "text": "age",
+            "box": [1098,328,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          }
+        ],
+        "tracks": {
+          "opacity": [[8.436666666666628,0],[9.446666666666628,1]]
+        }
+      },
+      {
+        "id": "boat-neighborhood",
+        "children": [
+          {
+            "id": "boat-neighborhood-panel",
+            "type": "group",
+            "box": [898,431,310,209],
+            "css": {
+              "background": "linear-gradient(118deg,#354035e8,#273021e8)",
+              "border": "1px solid #63725691",
+              "borderRadius": "2px"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "boat-neighborhood-title",
+            "type": "text",
+            "text": "Boat neighborhood",
+            "box": [913,445,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 26px system-ui",
+              "color": "#d8e0c6",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "boat-neighborhood-projected-directions",
+            "type": "shape",
+            "shapes": [
+              {
+                "kind": "arrow",
+                "points": [[1034.4,573.12],[963,593]],
+                "stroke": "#95cda1",
+                "width": 3.5,
+                "alpha": 1,
+                "head": 11.725
+              },
+              {
+                "kind": "arrow",
+                "points": [[1034.4,573.12],[1034.4,504]],
+                "stroke": "#71c5c1",
+                "width": 3.5,
+                "alpha": 1,
+                "head": 11.725
+              },
+              {
+                "kind": "arrow",
+                "points": [[1034.4,573.12],[1145,583]],
+                "stroke": "#c396bb",
+                "width": 3.5,
+                "alpha": 1,
+                "head": 11.725
+              },
+              {
+                "kind": "circle",
+                "points": [[1034.4,573.12]],
+                "radius": [3.5,3.5],
+                "fill": "#c7decc",
+                "alpha": 1
+              }
+            ]
+          },
+          {
+            "id": "boat-neighborhood-axis-0",
+            "type": "text",
+            "text": "speed",
+            "box": [906,607,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "boat-neighborhood-axis-1",
+            "type": "text",
+            "text": "size",
+            "box": [1044.4,492,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          },
+          {
+            "id": "boat-neighborhood-axis-2",
+            "type": "text",
+            "text": "age",
+            "box": [1098,602,1,1],
+            "css": {
+              "width": "max-content",
+              "height": "auto",
+              "whiteSpace": "nowrap",
+              "font": "500 19px system-ui",
+              "color": "#d0d9bf",
+              "textShadow": "0 2px 4px #020b0def"
+            },
+            "tracks": {}
+          }
+        ],
+        "tracks": {
+          "opacity": [[8.436666666666628,0],[9.446666666666628,1]]
+        }
+      },
+      {
+        "id": "independent-wood-vector-copy",
+        "type": "shape",
+        "shapes": [
+          {
+            "kind": "arrow",
+            "points": [[[[19.926667,416,"smooth"],[21.716667,616,"smooth"]],[[19.926667,451,"smooth"],[21.716667,452,"smooth"]]],[[[19.926667,365,"smooth"],[21.716667,565,"smooth"]],[[19.926667,401,"smooth"],[21.716667,402,"smooth"]]]],
+            "stroke": "#95cda1",
+            "width": 4,
+            "alpha": [[19.916666666666675,0],[20.516666666666673,1]],
+            "head": 13.4
+          }
+        ]
+      },
+      {
+        "id": "wooden-boat-outcome",
+        "type": "text",
+        "text": "wooden boat",
+        "box": [527,510,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 19px system-ui",
+          "color": "#e5d6a1",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[21.566666666666674,0],[22.606666666666676,1]]
+        }
+      },
+      {
+        "id": "houseboat-uses-two-neighborhoods",
+        "type": "text",
+        "text": "houseboat",
+        "box": [685,379,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 22px system-ui",
+          "color": "#e5d6a1",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[26.453333333333326,0],[27.263333333333325,1]]
+        }
+      },
+      {
+        "id": "model-width",
+        "type": "text",
+        "text": "12,288",
+        "box": [244,62,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 82px system-ui",
+          "color": "#e8d3a0",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[34.49999999999998,0],[35.07999999999998,1]]
+        }
+      },
+      {
+        "id": "model-width-unit",
+        "type": "text",
+        "text": "dimensions",
+        "box": [291,153,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 34px system-ui",
+          "color": "#d9e1cb",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[34.49999999999998,0],[35.07999999999998,1]]
+        }
+      },
+      {
+        "id": "model-width-attribution",
+        "type": "text",
+        "text": "Largest GPT-3",
+        "box": [299,198,1,1],
+        "css": {
+          "width": "max-content",
+          "height": "auto",
+          "whiteSpace": "nowrap",
+          "font": "500 24px system-ui",
+          "color": "#b7c4ac",
+          "textShadow": "0 2px 4px #020b0def"
+        },
+        "tracks": {
+          "opacity": [[34.49999999999998,0],[35.07999999999998,1]]
+        }
+      },
+      {
+        "id": "editable-sound-mix",
+        "type": "group",
+        "children": [
+          {
+            "id": "B100-speech",
+            "type": "audio",
+            "asset": "B100-speech",
+            "time": [0,8.166666666666666],
+            "gain": 1
+          },
+          {
+            "id": "B101-speech",
+            "type": "audio",
+            "asset": "B101-speech",
+            "time": [8.166666666666629,16.366666666666628],
+            "gain": 1
+          },
+          {
+            "id": "B102-speech",
+            "type": "audio",
+            "asset": "B102-speech",
+            "time": [16.366666666666674,25.13333333333334],
+            "gain": 1
+          },
+          {
+            "id": "B103-speech",
+            "type": "audio",
+            "asset": "B103-speech",
+            "time": [25.133333333333326,33.89999999999999],
+            "gain": 1
+          },
+          {
+            "id": "B104-speech",
+            "type": "audio",
+            "asset": "B104-speech",
+            "time": [33.89999999999998,42.59999999999998],
+            "gain": 1
+          },
+          {
+            "id": "B105-speech",
+            "type": "audio",
+            "asset": "B105-speech",
+            "time": [42.60000000000002,50.133333333333354],
+            "gain": 1
+          },
+          {
+            "id": "independent-underscore",
+            "type": "audio",
+            "asset": "workshop-score",
+            "time": [0,50.133333333333326],
+            "sourceStart": 670.1,
+            "gain": 0.11
+          }
+        ]
+      }
+    ]
+  }
+}
