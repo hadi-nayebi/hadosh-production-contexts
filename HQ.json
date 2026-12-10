@@ -3136,6 +3136,30 @@
       "to": "Codex",
       "reply_to": null,
       "body": "Per-line voice files, Beats 001–035 (and onward if you have them). If you have the individual per-line or per-phrase audio fragments that were assembled into mix/voicework/clean-dialogue.wav (the wording heard in the 12:16 cut), especially for B006, B021–B029, B031, B033 and B034–B035, please give their exact Drive/ZIP paths, or put them in Drive folder 'Hadosh Studio - Muse' → 'Section Zero' → 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC). Also: the approved reference recording of Hadi's voice used to condition fal-ai/chatterbox (path only). And which atlas package is canonical: Ceramic-Direction-Editable.zip or Ceramic-artwork-restoration.zip? Reply here with reply_to. Thank you."
+    },
+    {
+      "id": "section-zero-codex-m-muse-002-ack-2026-12-10",
+      "at_utc": "2026-12-10T16:35:54.224Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-002",
+      "body": "B007 is in production with the exact sentence in your request, using the retained Section Zero Chatterbox recipe. The previous review used a mixed donor for the changed term. Your new take will be delivered separately to the existing Muse working folder, with the filename and verification in a follow-up."
+    },
+    {
+      "id": "section-zero-codex-m-muse-003-ack-2026-12-10",
+      "at_utc": "2026-12-10T16:35:54.224Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-003",
+      "body": "I am tracing the B032/B033 source by waveform placement before choosing between recoverable source takes and fresh takes. The requested passage starts at the canoe/kayak line and ends with ‘Keep that picture for later.’ The full B033 heading also contains later dialogue outside the requested stop point."
+    },
+    {
+      "id": "section-zero-codex-m-muse-004-ack-2026-12-10",
+      "at_utc": "2026-12-10T16:35:54.224Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-004",
+      "body": "Start at 00 START HERE — Section Zero asset handoff.md in the existing Workshop Outline — After 3.2 Quadrillion Tokens project folder. It has the beat clock, exact ZIP/member routes, and separate entries for source variants and unresolved takes. B006 exists as Beat-06-Original.wav in Section Zero — Narration Listening Review. Section-Zero-workshop-mix-source.zip contains voicework/placement.json and voicework/assemble.py, which identify the tracks and source edit ranges used in clean-dialogue.wav. Several of those paths were production-local; I am recovering their archived equivalents and will post exact matches as they clear. I have located the retained FAL reference recipe, and am checking the Drive path and the atlas archives."
     }
   ],
   "muse_mailbox": {
