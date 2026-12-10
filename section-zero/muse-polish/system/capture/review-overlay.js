@@ -1,0 +1,51 @@
+/* Muse review overlay (generic, video-agnostic).
+ * The burned-in "review copy / dailies" layer: a small header strip (version, section, current beat,
+ * running timecode, BEFORE/AFTER label) and subtitles at the bottom. It is NOT part of any scene:
+ * the player never loads it on its own; only review renders (capture/review.py) or a live preview
+ * opened with ?review=1 add it. Final renders are therefore clean by construction.
+ *
+ * window.museReview.init(data)  data = {
+ *   header: {title, version, section, label?},   // plain strings
+ *   fps, beats: [{id, title, start, end}],        // scene seconds
+ *   captions: [{start, end, lines: [str, str?]}]  // scene seconds, max 2 lines (subtitling convention)
+ * }
+ * window.museReview.update(t)   // call after each renderTime(t)
+ * Sized in viewport units, so it stays readable at any proxy resolution.
+ */
+(() => {
+  'use strict';
+  let D = null, root, hdrL, hdrR, cap, lab;
+  const tc = (t, fps) => {
+    const f = Math.max(0, Math.round(t * fps)), F = f % fps, s = Math.floor(f / fps);
+    const p = n => String(n).padStart(2, '0');
+    return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(F)}`;
+  };
+  const el = (css, parent) => { const e = document.createElement('div'); e.style.cssText = css; parent.append(e); return e; };
+  function init(data) {
+    D = data;
+    if (root) root.remove();
+    root = el('position:fixed;inset:0;pointer-events:none;z-index:2147483647;font-family:"Noto Sans",system-ui,sans-serif;color:#fff', document.body);
+    const bar = el('position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:1.5vh;' +
+      'padding:0.6vh 1.2vh;background:rgba(0,0,0,.62);font-size:2.6vh;line-height:1.25;white-space:nowrap;overflow:hidden', root);
+    hdrL = el('overflow:hidden;text-overflow:ellipsis', bar);
+    hdrR = el('font-variant-numeric:tabular-nums;flex:none', bar);
+    lab = el('position:absolute;top:5.2vh;left:1.2vh;padding:0.3vh 1vh;font-weight:800;font-size:3.4vh;letter-spacing:.08em;border-radius:.6vh;display:none', root);
+    if (data.header.label) {
+      lab.textContent = data.header.label; lab.style.display = 'block';
+      lab.style.background = /before/i.test(data.header.label) ? 'rgba(170,40,40,.85)' : 'rgba(30,120,60,.85)';
+    }
+    cap = el('position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);max-width:88vw;text-align:center;' +
+      'background:rgba(0,0,0,.68);padding:0.5vh 1.4vh;border-radius:.8vh;font-size:4.2vh;line-height:1.28;font-weight:600;white-space:pre;display:none', root);
+  }
+  function update(t) {
+    if (!D) return;
+    const b = D.beats.find(x => t >= x.start && t < x.end) || D.beats[D.beats.length - 1];
+    const h = D.header;
+    hdrL.textContent = `${h.title}  |  ${h.version}  |  ${h.section}`;
+    hdrR.textContent = `${b ? b.id + ' ' + b.title : ''}   ${tc(t, D.fps)}`;
+    const c = D.captions.find(x => t >= x.start && t < x.end);
+    if (c) { cap.innerHTML = c.lines.map(s => s.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]))).join('<br>'); cap.style.display = 'block'; }
+    else cap.style.display = 'none';
+  }
+  window.museReview = { init, update, tc };
+})();
