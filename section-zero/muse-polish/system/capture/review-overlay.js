@@ -10,7 +10,9 @@
  *   captions: [{start, end, lines: [str, str?]}]  // scene seconds, max 2 lines (subtitling convention)
  * }
  * window.museReview.update(t)   // call after each renderTime(t)
- * Sized in viewport units, so it stays readable at any proxy resolution.
+ * window.museReview.init(data, box?)  box = element covering exactly the video frame (default: whole page).
+ * Sized in container units of that box (cqh = 1% of the FRAME height), so it scales with the picture, not the
+ * screen, and stays small: subtitles ~3.3% of frame height, header ~1.8% (auxiliary, like dailies burn-ins).
  */
 (() => {
   'use strict';
@@ -21,22 +23,22 @@
     return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(F)}`;
   };
   const el = (css, parent) => { const e = document.createElement('div'); e.style.cssText = css; parent.append(e); return e; };
-  function init(data) {
+  function init(data, box) {
     D = data;
     if (root) root.remove();
-    root = el('position:fixed;inset:0;pointer-events:none;z-index:2147483647;font-family:"Noto Sans",system-ui,sans-serif;color:#fff', document.body);
-    const bar = el('position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:1.5vh;' +
-      'padding:0.5vh 1.2vh;background:rgba(0,0,0,.62);font-size:2.3vh;line-height:1.3', root);
+    root = el((box ? 'position:absolute;' : 'position:fixed;') + 'inset:0;container-type:size;pointer-events:none;z-index:2147483647;font-family:"Noto Sans",system-ui,sans-serif;color:#fff', box || document.body);
+    const bar = el('position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:1.2cqh;' +
+      'padding:0.35cqh 1cqh;background:rgba(0,0,0,.5);font-size:1.8cqh;line-height:1.3;opacity:.9', root);
     // two lines that never overflow: what (file | version | section) wraps; where (beat + timecode) keeps its own line
     hdrL = el('flex:1 1 60%;min-width:0;overflow-wrap:anywhere', bar);
     hdrR = el('font-variant-numeric:tabular-nums;flex:0 1 auto;margin-left:auto;text-align:right;overflow-wrap:anywhere', bar);
-    lab = el('position:absolute;top:9vh;left:1.2vh;padding:0.3vh 1vh;font-weight:800;font-size:3.4vh;letter-spacing:.08em;border-radius:.6vh;display:none', root);
+    lab = el('position:absolute;top:6cqh;left:1cqh;padding:0.25cqh 0.8cqh;font-weight:800;font-size:2.2cqh;letter-spacing:.08em;border-radius:.5cqh;display:none', root);
     if (data.header.label) {
       lab.textContent = data.header.label; lab.style.display = 'block';
       lab.style.background = /before/i.test(data.header.label) ? 'rgba(170,40,40,.85)' : 'rgba(30,120,60,.85)';
     }
-    cap = el('position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);max-width:88vw;text-align:center;' +
-      'background:rgba(0,0,0,.68);padding:0.5vh 1.4vh;border-radius:.8vh;font-size:4.2vh;line-height:1.28;font-weight:600;white-space:pre;display:none', root);
+    cap = el('position:absolute;left:50%;bottom:3cqh;transform:translateX(-50%);max-width:80cqw;width:max-content;text-align:center;' +
+      'background:rgba(0,0,0,.55);padding:0.3cqh 1cqh;border-radius:.6cqh;font-size:3.3cqh;line-height:1.3;font-weight:500;white-space:normal;display:none', root);
   }
   function update(t) {
     if (!D) return;
@@ -48,5 +50,5 @@
     if (c) { cap.innerHTML = c.lines.map(s => s.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]))).join('<br>'); cap.style.display = 'block'; }
     else cap.style.display = 'none';
   }
-  window.museReview = { init, update, tc };
+  window.museReview = { init: (d, b) => { init(d, b); return root; }, update, tc };
 })();

@@ -13,7 +13,10 @@
   *{box-sizing:border-box} html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
   #ml-wrap{position:fixed;inset:0}
-  #stage{position:absolute;left:0;top:0;transform-origin:0 0}
+  #stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;isolation:isolate}
+  /* generic scene-node rules, identical to player.html: every node is absolutely placed in the frame */
+  .n{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+  .n>img{width:100%;height:100%;display:block;object-fit:fill;user-select:none}
   #ml-load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     background:#000;z-index:2147483647;font-size:16px;text-align:center;padding:20px}
   #ml-load .bar{width:min(420px,80vw);height:8px;border-radius:4px;background:#333;overflow:hidden}
@@ -128,11 +131,14 @@
     const beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
     const review = o.review && window.museReview;
     let capEl = null;
-    if (review) { museReview.init({ header: { title: o.title || '', version: o.version || '', section: 'live' }, fps, beats, captions: captions(spec) });
-      const r = [...document.body.children].reverse().find(e => e.style && e.style.zIndex === '2147483647'); capEl = r && r.lastElementChild; }
+    // overlay box = exactly the letterboxed video frame, so header/captions scale with the picture, not the screen
+    const ovBox = document.createElement('div'); ovBox.style.cssText = 'position:fixed;pointer-events:none;z-index:5'; document.body.append(ovBox);
+    if (review) { const r = museReview.init({ header: { title: o.title || '', version: o.version || '', section: 'live' }, fps, beats, captions: captions(spec) }, ovBox);
+      capEl = r && r.lastElementChild; }
     // stage fit (letterbox, centred)
     const [W, H] = spec.size;
-    const fit = () => { const s = Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `translate(${(innerWidth - W * s) / 2}px,${(innerHeight - H * s) / 2}px) scale(${s})`; };
+    const fit = () => { const s = Math.min(innerWidth / W, innerHeight / H), x = (innerWidth - W * s) / 2, y = (innerHeight - H * s) / 2; stage.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+      Object.assign(ovBox.style, { left: x + 'px', top: y + 'px', width: W * s + 'px', height: H * s + 'px' }); try { capLift(); } catch (e) {} };
     fit(); addEventListener('resize', fit);
     // UI
     const ui = $('ml-ui'), big = $('ml-big'), scrub = $('ml-scrub'), fill = scrub.querySelector('.fill');
@@ -146,7 +152,8 @@
     sel.innerHTML = '<option value="">Jump to beat…</option>' + beats.map(b => `<option value="${esc(b.id)}">${esc(b.id)} ${esc(fmt(b.start))} ${esc(b.title || '')}</option>`).join('');
     const beatAt = t => beats.find(b => t >= b.start && t < b.end) || (t >= dur - 1e-6 ? beats[beats.length - 1] : null);
     let t = 0, playing = false, busy = false, want = null, hideTimer = 0;
-    const capLift = () => { if (capEl) capEl.style.bottom = ui.classList.contains('hide') ? '3.5vh' : (ui.offsetHeight + 8) + 'px'; };
+    const capLift = () => { if (!capEl) return; const r = ovBox.getBoundingClientRect(), over = r.bottom - (innerHeight - (ui.classList.contains('hide') ? 0 : ui.offsetHeight));
+      capEl.style.bottom = over > 0 ? `calc(3cqh + ${over}px)` : '3cqh'; };
     const hideUi = () => { ui.classList.add('hide'); capLift(); };
     const show = () => { ui.classList.remove('hide'); capLift(); clearTimeout(hideTimer); if (playing) hideTimer = setTimeout(hideUi, 2800); };
     const paint = () => {
