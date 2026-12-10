@@ -32,3 +32,13 @@ ffmpeg -v error -xerror -i Section-Zero-Direction-Full-Review-Restored.mp4 -f nu
 Judge both spatial wides, the close-up, and the dictionary entrance in the rendered cut. Compare at native and phone display size. Check the frame sequence around each restored movement, the source footage at the house-copy boundaries, and word onsets against the locked text. Compare each new audio join against its dry take or score source. Do not use recognition alone to judge final words. Confirm that the renderer has no added effect layer and test the released file against the exact removed source effect.
 
 The review upload was checked against the local MD5 `9302c465ab6e107fee6fce15a5380913`. The final decoded file has 22,081 contiguous picture frames and 34,503 AAC packets. The local materials splice measured a largest mean luma step of 0.015 levels across the checked frame window. The rendered closing audio matched less than 1% of the original river stem signature over the final hold. Audio checks were by waveform, source comparison and transcription rather than a listening session.
+
+## Direction browser reference
+
+Use the generic [Section Zero compiler](../../index.html) with the manifest in this folder. Copy that same `index.html` into this folder locally, stage the master as described in [assets](assets/README.md), then open the copied HTML and choose this folder. You can also serve the folder locally and open it in a browser.
+
+[The timeline](timeline.json) carries the 30 fps clock, cut boundaries, narration and visual direction. It represents 105 active beats over 22,081 frames and retains Beats 069 and 070 as archived rows. Clip ends are exclusive. The source map lists archives used to recover individual layers. Source clocks, including the first 9,137 frames of the approved workshop parent, are distinct from the clock of this review.
+
+The manifest mounts the existing composite as the reference picture and program audio. This preserves the complete review in one playable sequence while the edit is reconstructed. The early layered timeline remains at the Section Zero project root. The 2D atlas and restoration overlay documented in the source map use their own clocks. The first continuation anchor in the current review is Beat 036 at frame 7140, where the existing camera begins the move into the third axis. Recover the tray and the two vessel layers from the registered workshop source, then align the reference grid and height changes for Beats 037–038.
+
+The audio splice around 0:29 is open. The shared handoff's newer Beat 007 take changes the approved sentence and has a different duration. Any replacement in this cut needs the approved wording, matched word cues and a listening pass.
