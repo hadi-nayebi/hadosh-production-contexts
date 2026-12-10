@@ -39,6 +39,12 @@ This branch (`muse/section-zero-polish`) is owned by **Muse** (Hadi's assistant,
 3. Narration and score audio are never regenerated. Wording changes are listed as voice takes for Hadi's cloned voice.
 4. Google Doc comments are replied to and resolved only after Hadi approves the result.
 
+## Assets are part of the deliverable (Hadi, 2026-12-10)
+- This branch is the final deliverable (linked in the video description): HTML compiler + scene JSON + `system/scenes/assets/`. Every binary the scene JSONs reference is committed here at the exact path the JSON uses, so the video builds completely from this branch. Google Drive ("Hadosh Studio - Muse") is only Muse's workspace for rendering and working copies.
+- `system/scenes/*.assets.manifest.json` pins each asset by sha256.
+- Assets marked `STAND-IN` in the JSON/manifest (cut-outs lifted from the review cut) are placeholders, to be replaced with clean, high-quality assets in the final round.
+- Intentionally NOT on this branch: the stand-in music beds (`assets/**/muse-derived/score-bed-*.wav`) and all sound-effect clips (`sfx-*.wav`, `tray-impact.wav`). They are being removed in the final round (Hadi, 2026-12-10) — the soundtrack is clean voice takes + the real score only. The scene JSON still references them until the final-round audio pass removes those clips, so the soundtrack is incomplete on this branch until then.
+
 ## Files
 
 - **Batch 1, Beats 001–005 (for Hadi's review):** `system/scenes/section-zero-b001-005.json` (the scene), `.NOTES.md` (match numbers + what does not match yet), `.match.json`, `.assets.manifest.json` (sha256 of the 156 local binary assets). Open `system/compiler/v2/player.html?scene=/scenes/section-zero-b001-005.json` from a local web server rooted at `system/`.
@@ -51,7 +57,7 @@ This branch (`muse/section-zero-polish`) is owned by **Muse** (Hadi's assistant,
 - `system/capture/capture.py`: headless capture to MP4.
 - `system/scenes/beat-018.json`: Beat 018, faithful rebuild. `beat-018.polish.json`: proposed galleon fix (pending).
 - `system/scenes/beat-009.camera.json`: approved Beat 009 look, recorded as a JSON camera curve (not renderable until the 3D scene exists).
-- `system/scenes/assets.manifest.json`: sha256 pins for the binary assets (not in git yet, see REBUILD_PLAN.md B3).
+- `system/scenes/assets.manifest.json`: sha256 pins for the binary assets (committed under `system/scenes/assets/`).
 - `CHANGELOG.md`: decisions and status per item.
 - `AUDIT.md`: beat-by-beat audit of Hadi's comments.
 - `tools/b009_retime.py`: **visual reference only** (OpenCV preview of the Beat 009 look). Not part of the system.

@@ -1,5 +1,5 @@
 {
- "note": "Binary assets referenced by the scene JSON. GitHub's connector route used by Muse accepts UTF-8 text only, so these PNGs are not in git yet (decision pending with Hadi). sha256 pins the exact files.",
+ "note": "Binary assets referenced by the scene JSON. Committed in git (Hadi 2026-12-10: assets are part of the deliverable). sha256 pins the exact files.",
  "source": "stills/sprites cut from the review cut (Drive 1J58Q0n5RBjmZ6C7s0Ny1NGmpLBzTovR3, MD5 9302c465ab6e107fee6fce15a5380913), frames 2902-3140",
  "files": {
   "assets/beat-018/galleon-label.png": {

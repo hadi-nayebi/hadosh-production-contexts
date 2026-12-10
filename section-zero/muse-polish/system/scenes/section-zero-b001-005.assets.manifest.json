@@ -1,6 +1,6 @@
 {
  "scene": "section-zero-b001-005.json",
- "note": "Binary assets referenced by the scene. Not in git (GitHub route is text-only, decision B3 pending). sha256 pins the exact files; local copy under system/scenes/assets/.",
+ "note": "Binary assets referenced by the scene. Committed in git under system/scenes/assets/ (Hadi 2026-12-10: assets are part of the deliverable). sha256 pins the exact files.",
  "count": 157,
  "total_bytes": 10951382,
  "files": {
