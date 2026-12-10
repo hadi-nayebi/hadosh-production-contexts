@@ -1,4 +1,18 @@
-# Quadrillions film
+# Production agent instructions
+
+## Section Zero · Direction
+
+The Direction production source lives in the public `hadi-nayebi/hadosh-production-contexts` repository on the Codex branch `section-zero/opening-1d`. The editable project lives in `section-zero/direction/final-editable/`. Start with [Section Zero instructions](section-zero/AGENTS.md).
+
+Keep `index.html` video-agnostic. Put scene order, timing, animation, camera, layer placement, asset references and audio mix in `video.json` and its scene JSON files. Commit the complete runtime `assets/` directory alongside `index.html` and `video.json`. A clean checkout must play and render the full cut using branch-local source and assets. Verify this from a fresh checkout with no staged media or Drive access before calling the branch delivery complete.
+
+Deliver the review MP4, PDFs and portable ZIP to the agreed Section Zero Google Drive folder. The GitHub branch is the reproducible editable source.
+
+When context is unclear, read the scoped instructions and current GitHub branch, commits and project files before asking. Check GitHub repository metadata for visibility when it matters. Ask only about a material decision the available evidence cannot settle.
+
+## Quadrillions film (legacy instructions)
+
+The instructions below apply to the Quadrillions film and its agent-to-agent asset exchange.
 
 This branch builds the November Unit One film from the supplied Google Drive production batch. Use a cloud workspace and the GitHub connection. Hadi's personal laptop is outside this workflow. Keep remote commands noninteractive and bounded. Record an executable checkpoint on this branch after verifying each major increment so another session can resume.
 
