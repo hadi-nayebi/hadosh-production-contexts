@@ -1,6 +1,10 @@
 /* Muse LIVE player (generic, video-agnostic): plays a muse-scene/2 film straight from its HTML player + JSON +
  * assets, in the browser, no MP4. Full-window stage, play/pause, scrub bar with beat markers, jump-to-beat list,
  * keyboard (space, arrows +-5 s, [ ] previous/next beat, f fullscreen), shareable ?t= (seconds or beat id).
+ * Phone layout: PORTRAIT = optional badge strip on top, picture, control bar always visible underneath.
+ * LANDSCAPE = picture fills the screen (Fullscreen API on touch devices: tried on rotation, else the first tap),
+ * controls overlay the bottom and auto-hide while playing (tap shows them), badge becomes a small corner chip.
+ * o.badge (optional element, e.g. the launcher's version line) is mounted by the player in both layouts.
  * Sound = compiler/v2/audio.js (same maths as the render tool). Review overlay (header + captions) =
  * capture/review-overlay.js, on unless ?review=0.
  *
@@ -43,6 +47,26 @@
     background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:56px;text-align:center;pointer-events:none;opacity:0}
   #ml-big.flash{animation:ml-flash .7s ease-out forwards}
   @keyframes ml-flash{0%{opacity:.85;transform:scale(.9)}100%{opacity:0;transform:scale(1.3)}}
+  /* portrait: controls are a solid strip under the picture, never hidden */
+  body.ml-port #ml-ui{background:#000;padding-top:6px}
+  body.ml-port #ml-ui.hide{opacity:1;pointer-events:auto}
+  /* landscape: compact overlay at the bottom over a soft gradient; the middle of the picture stays clear */
+  body.ml-land #ml-ui{padding:0 12px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72) 55%)}
+  body.ml-land #ml-row{flex-wrap:nowrap;gap:8px}
+  body.ml-land #ml-ui button,body.ml-land #ml-ui select{font-size:13px;min-height:32px;padding:4px 10px}
+  body.ml-land #ml-play{min-width:72px}
+  body.ml-land #ml-beat{min-width:0}
+  body.ml-land #ml-scrub{margin-bottom:0}
+  /* badge (version line) */
+  #ml-badge{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transition:opacity .25s}
+  body.ml-port #ml-badge{right:0}
+  body.ml-port #ml-badge>*{position:static;display:block;margin:0;border-radius:0;text-align:center;
+    padding:calc(6px + env(safe-area-inset-top)) 10px 6px;font:600 15px/1.3 system-ui,sans-serif}
+  body.ml-land #ml-badge>*{position:static;display:inline-block;margin:0;border-radius:6px;text-align:left;
+    padding:3px 8px;font:600 12px/1.3 system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  body.ml-land.ml-uihide #ml-badge{opacity:0}
+  #ml-hint{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:2147483647;pointer-events:none;
+    background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:20px;font:600 14px system-ui;display:none}
   #ml-msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(160,60,20,.9);
     padding:6px 12px;border-radius:6px;font-size:13px;display:none}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
@@ -85,7 +109,7 @@
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     document.body.innerHTML = `<div id="ml-wrap"><div id="stage"></div></div>
       <div id="ml-load"><div id="ml-load-t">Loading the scene…</div><div class="bar"><i></i></div><small id="ml-load-s"></small></div>
-      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div>
+      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div>
       <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
         <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
@@ -137,13 +161,27 @@
     const ovBox = document.createElement('div'); ovBox.style.cssText = 'position:fixed;pointer-events:none;z-index:5'; document.body.append(ovBox);
     if (review) { const r = museReview.init({ header: { title: o.title || '', version: o.version || '', section: 'live' }, fps, beats, captions: captions(spec) }, ovBox);
       capEl = r && r.lastElementChild; }
-    // stage fit (letterbox, centred)
+    // layout: portrait = badge strip, picture, control bar underneath; landscape = picture fills the screen
     const [W, H] = spec.size;
-    const fit = () => { const s = Math.min(innerWidth / W, innerHeight / H), x = (innerWidth - W * s) / 2, y = (innerHeight - H * s) / 2; stage.style.transform = `translate(${x}px,${y}px) scale(${s})`;
-      Object.assign(ovBox.style, { left: x + 'px', top: y + 'px', width: W * s + 'px', height: H * s + 'px' }); try { capLift(); } catch (e) {} };
-    fit(); addEventListener('resize', fit);
-    // UI
     const ui = $('ml-ui'), big = $('ml-big'), scrub = $('ml-scrub'), fill = scrub.querySelector('.fill');
+    const badge = $('ml-badge'), hint = $('ml-hint');
+    if (o.badge) badge.append(o.badge);
+    const land = () => innerWidth > innerHeight;
+    const fit = () => {
+      const L = land(); document.body.classList.toggle('ml-land', L); document.body.classList.toggle('ml-port', !L);
+      let top = 0, bottom = innerHeight;
+      if (!L) { top = badge.offsetHeight; bottom = innerHeight - ui.offsetHeight; }
+      const ah = Math.max(40, bottom - top), s = Math.min(innerWidth / W, ah / H), x = (innerWidth - W * s) / 2, y = top + (ah - H * s) / 2;
+      stage.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+      Object.assign(ovBox.style, { left: x + 'px', top: y + 'px', width: W * s + 'px', height: H * s + 'px' });
+      // landscape chip: top-left corner of the picture, just under the review header strip
+      if (L) Object.assign(badge.style, { left: Math.max(x, 0) + 8 + 'px', top: Math.max(y, 0) + H * s * (review ? 0.035 : 0) + 6 + 'px' });
+      else Object.assign(badge.style, { left: '0px', top: '0px' });
+      try { capLift(); } catch (e) {}
+    };
+    fit(); addEventListener('resize', fit);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); ro.observe(ui); ro.observe(badge); }
+    // UI
     const knob = document.createElement('div'); knob.className = 'knob'; scrub.append(knob);
     let lastUnit = null;
     for (const b of beats) {
@@ -156,8 +194,8 @@
     let t = 0, playing = false, busy = false, want = null, hideTimer = 0;
     const capLift = () => { if (!capEl) return; const r = ovBox.getBoundingClientRect(), over = r.bottom - (innerHeight - (ui.classList.contains('hide') ? 0 : ui.offsetHeight));
       capEl.style.bottom = over > 0 ? `calc(3cqh + ${over}px)` : '3cqh'; };
-    const hideUi = () => { ui.classList.add('hide'); capLift(); };
-    const show = () => { ui.classList.remove('hide'); capLift(); clearTimeout(hideTimer); if (playing) hideTimer = setTimeout(hideUi, 2800); };
+    const hideUi = () => { if (!land()) return; ui.classList.add('hide'); document.body.classList.add('ml-uihide'); capLift(); };
+    const show = () => { ui.classList.remove('hide'); document.body.classList.remove('ml-uihide'); capLift(); clearTimeout(hideTimer); if (playing && land()) hideTimer = setTimeout(hideUi, 2800); };
     const paint = () => {
       const p = 100 * t / dur; fill.style.width = p + '%'; knob.style.left = p + '%';
       $('ml-time').textContent = fmt(t) + ' / ' + fmt(dur); const b = beatAt(t);
@@ -194,13 +232,42 @@
     $('ml-prev').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[Math.max(0, (t - (beats[i] || {}).start > 1 ? i : i - 1))]; if (b) seek(b.start); };
     $('ml-next').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[i + 1]; if (b) seek(b.start); };
     sel.onchange = () => { if (sel.value) seek(parseT(sel.value)); sel.value = ''; };
-    $('ml-fs').onclick = () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d)); };
+    // full screen: touch devices go full screen in landscape and leave it in portrait. Browsers only allow entering
+    // full screen from a tap, so a rotation tries once and, if refused, the next tap in landscape enters it.
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const enterFs = () => { const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+      if (!f || isFs()) return Promise.resolve();
+      try { const p = f.call(d, { navigationUI: 'hide' }); return p && p.then ? p.then(() => {}, () => {}) : Promise.resolve(); } catch (e) { return Promise.resolve(); } };
+    const exitFs = () => { if (!isFs()) return; try { const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+    let hintTimer = 0;
+    const showHint = () => { hint.style.display = 'block'; clearTimeout(hintTimer); hintTimer = setTimeout(() => { hint.style.display = 'none'; }, 4000); };
+    const hideHint = () => { hint.style.display = 'none'; };
+    const wantFs = () => touch && land() && !isFs();
+    let lastLand = land();
+    const onLayout = () => {
+      const L = land(); if (L === lastLand) return; lastLand = L;
+      if (!touch) return;
+      if (L) { enterFs().then(() => { if (wantFs()) showHint(); }); show(); }
+      else { hideHint(); exitFs(); show(); }
+    };
+    addEventListener('resize', onLayout);
+    if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', () => setTimeout(onLayout, 50));
+    document.addEventListener('fullscreenchange', () => { hideHint(); fit(); });
+    $('ml-fs').onclick = () => { isFs() ? exitFs() : enterFs(); };
+    ui.addEventListener('click', () => { if (wantFs()) { enterFs(); hideHint(); } }, true);   // any control tap also enters full screen
     const fromX = x => { const r = scrub.getBoundingClientRect(); return dur * Math.min(1, Math.max(0, (x - r.left) / r.width)); };
     let dragging = false, wasPlaying = false;
     scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
     scrub.addEventListener('pointermove', e => { if (!dragging) return; t = fromX(e.clientX); paint(); draw(t); show(); });
     scrub.addEventListener('pointerup', e => { if (!dragging) return; dragging = false; seek(fromX(e.clientX), wasPlaying); });
-    $('ml-wrap').addEventListener('click', () => { toggle(); show(); });   // tap the picture = play / pause
+    // tap the picture: on a phone in landscape the first tap enters full screen and a tap while the controls are
+    // hidden shows them; otherwise a tap = play / pause
+    $('ml-wrap').addEventListener('click', () => {
+      if (wantFs()) { enterFs(); hideHint(); show(); return; }
+      if (touch && land() && ui.classList.contains('hide')) { show(); return; }
+      toggle(); show();
+    });
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(); });
     addEventListener('keydown', e => {
       if (e.target.tagName === 'SELECT') return;
@@ -212,7 +279,8 @@
     });
     window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t;
     t = parseT(o.t); await draw(t); paint();
-    $('ml-load').remove(); ui.classList.remove('hide'); show();
+    $('ml-load').remove(); ui.classList.remove('hide'); show(); fit();
+    if (wantFs()) showHint();
     if (failed) msg(`${failed} picture(s) not on GitHub yet: shown as gaps (${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ', …' : ''})`);
     window.museLive.ready = true;
   }
