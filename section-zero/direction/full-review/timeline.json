@@ -1,0 +1,1128 @@
+{
+  "duration": 736.0333333333333,
+  "fps": 30,
+  "frameCount": 22081,
+  "reference": {
+    "review": "https://drive.google.com/file/d/1J58Q0n5RBjmZ6C7s0Ny1NGmpLBzTovR3/view",
+    "notes": "https://docs.google.com/document/d/1R4kEHMTSWb3mlEJ3_0LIwbmCt_YrkMTJOGH6EqW2yL0/edit",
+    "productionCommit": "2e35928a19bd3673af55a205a3292cd97a2cf620",
+    "md5": "9302c465ab6e107fee6fce15a5380913",
+    "mode": "composited-review-reference",
+    "approvedWorkshopParent": {
+      "firstEditableFrame": 9137,
+      "role": "Original approved workshop parent. The current review contains subsequent review edits and has its own beat clock."
+    }
+  },
+  "cues": {
+    "B001": 0,
+    "B002": 5.266666666666667,
+    "B003": 9.366666666666667,
+    "B004": 14.1,
+    "B005": 16.266666666666666,
+    "B006": 20.3,
+    "B007": 23.9,
+    "B008": 31.333333333333332,
+    "B009": 36.43333333333333,
+    "B010": 43.96666666666667,
+    "B011": 48.666666666666664,
+    "B012": 52.13333333333333,
+    "B013": 57.36666666666667,
+    "B014": 64.66666666666667,
+    "B015": 72.8,
+    "B016": 81.26666666666667,
+    "B017": 89.63333333333334,
+    "B018": 96.73333333333333,
+    "B019": 104.7,
+    "B020": 112.46666666666667,
+    "B021": 121.43333333333334,
+    "B022": 129.36666666666667,
+    "B023": 137.1,
+    "B024": 144.6,
+    "B025": 150.5,
+    "B026": 157.96666666666667,
+    "B027": 165.06666666666666,
+    "B028": 169.7,
+    "B029": 176.76666666666668,
+    "B030": 186.1,
+    "B031": 193.73333333333332,
+    "B032": 196.5,
+    "B033": 207.73333333333332,
+    "B034": 217.6,
+    "B035": 224.9,
+    "B036": 238,
+    "B037": 243.86666666666667,
+    "B038": 250.73333333333332,
+    "B039": 259.93333333333334,
+    "B040": 264.8666666666667,
+    "B041": 267.6666666666667,
+    "B042": 271.8333333333333,
+    "B043": 274.06666666666666,
+    "B044": 280.93333333333334,
+    "B045": 285.1666666666667,
+    "B046": 291.6333333333333,
+    "B047": 295.43333333333334,
+    "B048": 300.9,
+    "B049": 307.93333333333334,
+    "B050": 317.6333333333333,
+    "B051": 324.9,
+    "B052": 332.6333333333333,
+    "B053": 339.1,
+    "B054": 347.6666666666667,
+    "B055": 354.1666666666667,
+    "B056": 362.8666666666667,
+    "B057": 370.9,
+    "B058": 377.1333333333333,
+    "B059": 384.6,
+    "B060": 391.26666666666665,
+    "B061": 397.6666666666667,
+    "B062": 406.3333333333333,
+    "B063": 414.23333333333335,
+    "B064": 421.43333333333334,
+    "B065": 428.26666666666665,
+    "B066": 434.46666666666664,
+    "B067": 441.46666666666664,
+    "B068": 447.53333333333336,
+    "B071": 453.6666666666667,
+    "B072": 460.06666666666666,
+    "B073": 468.2,
+    "B074": 475.8,
+    "B075": 481.6333333333333,
+    "B076": 486.9,
+    "B077": 493.8,
+    "B078": 500.7,
+    "B079": 507.3666666666667,
+    "B080": 514.4666666666667,
+    "B081": 523.0666666666667,
+    "B082": 530.5333333333333,
+    "B083": 536.9,
+    "B084": 543.9,
+    "B085": 550.5666666666667,
+    "B086": 557.9,
+    "B087": 563.8333333333334,
+    "B088": 571.5,
+    "B089": 578.3,
+    "B090": 585.5,
+    "B091": 595,
+    "B092": 603.3,
+    "B093": 611.1,
+    "B094": 620.1333333333333,
+    "B095": 627.8333333333334,
+    "B096": 635.5666666666667,
+    "B097": 643.1666666666666,
+    "B098": 652.4666666666667,
+    "B099": 661.1666666666666,
+    "B100": 670.1,
+    "B101": 678.2666666666667,
+    "B102": 686.4666666666667,
+    "B103": 695.2333333333333,
+    "B104": 704,
+    "B105": 712.7,
+    "B106": 720.2333333333333,
+    "B107": 727.6333333333333
+  },
+  "assets": {
+    "direction-review-master": {
+      "src": "assets/direction-review.mp4"
+    }
+  },
+  "root": {
+    "id": "review",
+    "type": "group",
+    "children": [
+      {
+        "id": "reference-picture",
+        "type": "motionVideo",
+        "asset": "direction-review-master"
+      },
+      {
+        "id": "reference-program-audio",
+        "type": "audio",
+        "asset": "direction-review-master"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "B001",
+      "title": "The opening question",
+      "startFrame": 0,
+      "endFrameExclusive": 158,
+      "narration": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+      "visualDirection": "Hold the wide workshop. A reflection sweeps across the CRT on “language model” and reveals LLM. WORDS lands near the book, and NUMBERS lands nearer the computer. The dictionary opens in the same shot."
+    },
+    {
+      "id": "B002",
+      "title": "Every word in English",
+      "startFrame": 158,
+      "endFrameExclusive": 281,
+      "narration": "Suppose I gave you every word in English, and asked you to do one thing.",
+      "visualDirection": "Let the dictionary leaves turn. ENGLISH arrives on the tabletop near 0:07 as the narrator names it. The set, remaining letter props and CRT stay registered."
+    },
+    {
+      "id": "B003",
+      "title": "Turn words into numbers",
+      "startFrame": 281,
+      "endFrameExclusive": 423,
+      "narration": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+      "visualDirection": "Keep the original tableau, the grouped numbers and the loop arrow. The sentence’s final “what they mean” remains in the narration."
+    },
+    {
+      "id": "B004",
+      "title": "Where would you begin?",
+      "startFrame": 423,
+      "endFrameExclusive": 488,
+      "narration": "Where would you begin?",
+      "visualDirection": "Hold the wide shot and leave room for the question. Introduce the paper path on the bench."
+    },
+    {
+      "id": "B005",
+      "title": "Where an idea runs into trouble",
+      "startFrame": 488,
+      "endFrameExclusive": 609,
+      "narration": "At a few points, we will stop just where that idea runs into trouble.",
+      "visualDirection": "Keep the route on the paper as it develops on the tabletop. Let the viewer see where a choice or obstacle enters before the reveal continues."
+    },
+    {
+      "id": "B006",
+      "title": "Find the next move",
+      "startFrame": 609,
+      "endFrameExclusive": 717,
+      "narration": "Before the answer appears, try to find the next move.",
+      "visualDirection": "The fork in the route becomes legible. The CRT moves from LLM toward the branching diagram while the tabletop route remains visible."
+    },
+    {
+      "id": "B007",
+      "title": "Words, numbers and the Transformer",
+      "startFrame": 717,
+      "endFrameExclusive": 940,
+      "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+      "visualDirection": "Keep the workshop wide. Warm the existing Transformer lettering and lift contrast around the bulb as the CRT and bench hold their positions. The approved B lighting gives the bulb a warm spill on the computer lid while the existing lettering stays readable."
+    },
+    {
+      "id": "B008",
+      "title": "A tool for the series",
+      "startFrame": 940,
+      "endFrameExclusive": 1093,
+      "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+      "visualDirection": "Let the wide workshop settle. Withdraw the fork sheet and opening props as the small ceramic tray enters beside the fixed CRT."
+    },
+    {
+      "id": "B009",
+      "title": "One number for every word",
+      "startFrame": 1093,
+      "endFrameExclusive": 1319,
+      "narration": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+      "visualDirection": "Move through the original workshop and tray approach on a revised timing curve. Use the same starting and landing compositions. The ruler and engraved vessel props retain their assignments. Ease through the same camera path with a gentler peak and the original tray framing at the end."
+    },
+    {
+      "id": "B010",
+      "title": "Decode four",
+      "startFrame": 1319,
+      "endFrameExclusive": 1460,
+      "narration": "Give the computer a four and this list, and it can look up the word yacht.",
+      "visualDirection": "Emphasize the four and then its paired yacht plaque and vessel. Keep the other two assignments visible so the viewer can read the correspondence."
+    },
+    {
+      "id": "B011",
+      "title": "A name tag",
+      "startFrame": 1460,
+      "endFrameExclusive": 1564,
+      "narration": "So one number can serve as a name tag.",
+      "visualDirection": "Hold the yacht and its highlighted four. The numeral and the separate plaque remain distinct."
+    },
+    {
+      "id": "B012",
+      "title": "What the numbers tell us",
+      "startFrame": 1564,
+      "endFrameExclusive": 1721,
+      "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+      "visualDirection": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question."
+    },
+    {
+      "id": "B013",
+      "title": "Twice a yacht?",
+      "startFrame": 1721,
+      "endFrameExclusive": 1940,
+      "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+      "visualDirection": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison."
+    },
+    {
+      "id": "B014",
+      "title": "Trade two labels",
+      "startFrame": 1940,
+      "endFrameExclusive": 2184,
+      "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+      "visualDirection": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle."
+    },
+    {
+      "id": "B015",
+      "title": "Anything over eight",
+      "startFrame": 2184,
+      "endFrameExclusive": 2438,
+      "narration": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
+      "visualDirection": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own."
+    },
+    {
+      "id": "B016",
+      "title": "Order by size",
+      "startFrame": 2438,
+      "endFrameExclusive": 2689,
+      "narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+      "visualDirection": "Bring in the wooden ruler and reconnect the same three models to it. The slider indicates increasing size toward the right."
+    },
+    {
+      "id": "B017",
+      "title": "The galleon’s earlier era",
+      "startFrame": 2689,
+      "endFrameExclusive": 2902,
+      "narration": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+      "visualDirection": "Unfurl the date tag above galleon and keep its size position visible. Hold the tray and the date through the question."
+    },
+    {
+      "id": "B018",
+      "title": "Try left and right",
+      "startFrame": 2902,
+      "endFrameExclusive": 3141,
+      "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
+      "visualDirection": "The galleon marker moves left and right on the size rail. The original solid galleon nameplate rides above the slider. The marker and direction arrow stay visible through both moves."
+    },
+    {
+      "id": "B019",
+      "title": "What one number does",
+      "startFrame": 3141,
+      "endFrameExclusive": 3374,
+      "narration": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
+      "visualDirection": "Keep the three labels and vessels aligned above the horizontal size rail. The lower comparison track reinforces the order from small to large."
+    },
+    {
+      "id": "B020",
+      "title": "The next question",
+      "startFrame": 3374,
+      "endFrameExclusive": 3643,
+      "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
+      "visualDirection": "Hold the size rail and green marker beneath galleon. The leaf and key illustration is visible at the left. Leave the question open before adding the plane."
+    },
+    {
+      "id": "B021",
+      "title": "One more number",
+      "startFrame": 3643,
+      "endFrameExclusive": 3881,
+      "narration": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+      "visualDirection": "Current cut. The three vessels stay as one copy each as the tray lifts. Their original plaques clear while the galleon’s bracket stays registered. Earlier cut. Re-time the approach into the flatter view while retaining the original camera angles, tray registration and galleon bracket. Smooth the approach through the existing projected tray positions, retaining the bracket and landing composition."
+    },
+    {
+      "id": "B022",
+      "title": "A place for galleon",
+      "startFrame": 3881,
+      "endFrameExclusive": 4113,
+      "narration": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+      "visualDirection": "Isolate the ceramic galleon at the large end of the horizontal size line. Keep its width position fixed while the question points toward the available depth."
+    },
+    {
+      "id": "B023",
+      "title": "A direction for history",
+      "startFrame": 4113,
+      "endFrameExclusive": 4338,
+      "narration": "Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+      "visualDirection": "Move galleon toward the longer-history part of the grid. The guide returns from its new position to the same size mark. The opposing labels identify longer history and more recent designs."
+    },
+    {
+      "id": "B024",
+      "title": "Place a modern yacht",
+      "startFrame": 4338,
+      "endFrameExclusive": 4515,
+      "narration": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+      "visualDirection": "Set the ceramic yacht lower on the history axis but near galleon’s horizontal size coordinate. Give its independent position room to settle."
+    },
+    {
+      "id": "B025",
+      "title": "Place the runabout",
+      "startFrame": 4515,
+      "endFrameExclusive": 4739,
+      "narration": "And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+      "visualDirection": "Bring the small motorboat onto the modern side and move it left toward smaller boats. Give the hull a short highlight on “small motorboat.”"
+    },
+    {
+      "id": "B026",
+      "title": "From a line to a plane",
+      "startFrame": 4739,
+      "endFrameExclusive": 4952,
+      "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+      "visualDirection": "Use the horizontal and vertical projections on the tray to compare size and history. Keep the three vessel locations visible together."
+    },
+    {
+      "id": "B027",
+      "title": "Draw from one center",
+      "startFrame": 4952,
+      "endFrameExclusive": 5091,
+      "narration": "Now draw an arrow from the center to each boat.",
+      "visualDirection": "Draw the shafts from the same center toward the marked vessel positions. Their endpoints stay registered to the objects."
+    },
+    {
+      "id": "B028",
+      "title": "Canoe and kayak",
+      "startFrame": 5091,
+      "endFrameExclusive": 5303,
+      "narration": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+      "visualDirection": "Bring in the canoe and kayak high and left on the plane. Keep their two objects and their endpoints distinct even though they sit close together."
+    },
+    {
+      "id": "B029",
+      "title": "Two arrows point almost alike",
+      "startFrame": 5303,
+      "endFrameExclusive": 5583,
+      "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
+      "visualDirection": "Hold the close canoe and kayak rays. Then emphasize the yacht and its contrasting heading on the same grid."
+    },
+    {
+      "id": "B030",
+      "title": "Why directions help",
+      "startFrame": 5583,
+      "endFrameExclusive": 5812,
+      "narration": "With one number we could compare size. With directions we can see when words are alike in more than one way.",
+      "visualDirection": "Hold the canoe and kayak directions through the approved comparison. The next beat brings in coracle first."
+    },
+    {
+      "id": "B031",
+      "title": "More vessel words",
+      "startFrame": 5812,
+      "endFrameExclusive": 5895,
+      "narration": "Let’s add a few more vessel words.",
+      "visualDirection": "Seven new plaques and their rays arrive individually, beginning with coracle. The established examples and axes stay in place."
+    },
+    {
+      "id": "B032",
+      "title": "Canoe, kayak and hovercraft",
+      "startFrame": 5895,
+      "endFrameExclusive": 6232,
+      "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+      "visualDirection": "In the expanded word map, cue canoe and kayak in order. Then trace the contrasting canoe and hovercraft rays from the shared origin, keeping the wider pattern visible."
+    },
+    {
+      "id": "B033",
+      "title": "Keep the flat pattern",
+      "startFrame": 6232,
+      "endFrameExclusive": 6528,
+      "narration": "Keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+      "visualDirection": "Capture the 2D pattern with a shutter and flash. Its print settles at the upper left. Recover the tray and allow a search before revealing the next pair."
+    },
+    {
+      "id": "B034",
+      "title": "Houseboat and speedboat",
+      "startFrame": 6528,
+      "endFrameExclusive": 6747,
+      "narration": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+      "visualDirection": "Highlight the houseboat and speedboat labels near their close tips on the flat tray. Hold the same angle during the question about speed."
+    },
+    {
+      "id": "B035",
+      "title": "What the plane is missing",
+      "startFrame": 6747,
+      "endFrameExclusive": 7140,
+      "narration": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+      "visualDirection": "Compare the two nearby positions in the size-and-history view. The proposed moves remain on the tray and test those existing coordinates while the view stays flat."
+    },
+    {
+      "id": "B036",
+      "title": "A third direction",
+      "startFrame": 7140,
+      "endFrameExclusive": 7316,
+      "narration": "You guessed it. We need a third number, and its direction, straight up from the tray.",
+      "visualDirection": "Current cut. The earlier chart clears from the same moving tray before the three-dimensional graph and the two highlighted boats appear. Earlier cut. Use the existing camera move into the speed view with revised easing. The tray and vessels retain their original projection and placements. Smooth the change in camera velocity through the original orbit, keeping the grid and vessel positions registered. The walls and floor stay fixed in the set as the camera lowers and turns toward the tray."
+    },
+    {
+      "id": "B037",
+      "title": "Above and below a reference speed",
+      "startFrame": 7316,
+      "endFrameExclusive": 7522,
+      "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+      "visualDirection": "Reveal a narrow pulse on the existing reference grid. Mark the speedboat’s fixed point on the tray while its speed coordinate is still zero, before it rises relative to the grid. Carry a short wave across the projected tray grid. Replace the overlapping bracket values with one clean change to [6, 2, 0]."
+    },
+    {
+      "id": "B038",
+      "title": "The mark stays put",
+      "startFrame": 7522,
+      "endFrameExclusive": 7798,
+      "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+      "visualDirection": "Current cut. An amber ring and a matching dashed guide make the speedboat’s unchanged point readable while it rises. Earlier cut. Keep the speedboat’s amber footprint visible in the same place as the boat rises. The teal houseboat point stays distinct. Let the highlight clear after the viewer has had time to compare."
+    },
+    {
+      "id": "B039",
+      "title": "Give every vessel a speed number",
+      "startFrame": 7798,
+      "endFrameExclusive": 7946,
+      "narration": "What would our map look like if we gave every vessel a number for speed?",
+      "visualDirection": "Build out from the example pair to the full spatial radial map. Restore the vessel nameplates around the common origin and let the pattern settle."
+    },
+    {
+      "id": "B040",
+      "title": "Keep the spatial map",
+      "startFrame": 7946,
+      "endFrameExclusive": 8030,
+      "narration": "Let’s keep a picture of this pattern, too.",
+      "visualDirection": "A shutter and short flash capture the full 3D pattern. The second photograph settles beside the earlier 2D print."
+    },
+    {
+      "id": "B041",
+      "title": "Find the neighboring arrows",
+      "startFrame": 8030,
+      "endFrameExclusive": 8155,
+      "narration": "Which two arrows still point almost the same way?",
+      "visualDirection": "Hold all the arrows and labels while the viewer searches. The saved pictures stay visible below the map."
+    },
+    {
+      "id": "B042",
+      "title": "Reveal the pair",
+      "startFrame": 8155,
+      "endFrameExclusive": 8222,
+      "narration": "Look at the houseboat and the cutter.",
+      "visualDirection": "Isolate the two neighboring tips. The existing label leaders cue the houseboat first and the cutter second. The amber cutter and teal houseboat remain distinguishable even where their arrows nearly touch."
+    },
+    {
+      "id": "B043",
+      "title": "Meet the cutter",
+      "startFrame": 8222,
+      "endFrameExclusive": 8428,
+      "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+      "visualDirection": "Follow the cutter plaque to its actual arrow tip, then light both registered tips as the narration compares size, history, and speed. Keep their positions and the original ruler. The cutter stays amber, and the houseboat stays teal as the chart leaves the frame."
+    },
+    {
+      "id": "B044",
+      "title": "What the map misses",
+      "startFrame": 8428,
+      "endFrameExclusive": 8555,
+      "narration": "But the houseboat was designed to be a home. Where does that show up?",
+      "visualDirection": "Bring back the ceramic houseboat and warm a cabin window on “home.” Keep the cutter and houseboat endpoints available for comparison."
+    },
+    {
+      "id": "B045",
+      "title": "Try the three existing moves",
+      "startFrame": 8555,
+      "endFrameExclusive": 8749,
+      "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+      "visualDirection": "Move the houseboat on one coordinate for each example and return it to the original position afterward. The cutter stays as the fixed comparison."
+    },
+    {
+      "id": "B046",
+      "title": "A fourth slot",
+      "startFrame": 8749,
+      "endFrameExclusive": 8863,
+      "narration": "To give purpose a direction of its own, we’d need a fourth number.",
+      "visualDirection": "Expand the feature bracket by one slot. A question mark holds the proposed purpose coordinate next to size, history and speed."
+    },
+    {
+      "id": "B047",
+      "title": "The limit of the room",
+      "startFrame": 8863,
+      "endFrameExclusive": 9027,
+      "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+      "visualDirection": "Recall the three workshop axes at their common origin and emphasize their perpendicular geometry while the question hangs."
+    },
+    {
+      "id": "B048",
+      "title": "Inside the computer",
+      "startFrame": 9027,
+      "endFrameExclusive": 9238,
+      "narration": "Let’s step inside the computer and look at our map another way.",
+      "visualDirection": "Pan right toward the original tray-facing CRT. Leave the map behind as the computer comes forward. Continue through the glass into the dark volume and settle on one centered dot at the end of the workshop master."
+    },
+    {
+      "id": "B049",
+      "title": "Recall the workshop photograph",
+      "startFrame": 9238,
+      "endFrameExclusive": 9529,
+      "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+      "visualDirection": "Recall the workshop photograph. The original vessel rays remain, and the narration names the word as the thing the two numbers give a direction to."
+    },
+    {
+      "id": "B050",
+      "title": "Speed gets an axis",
+      "startFrame": 9529,
+      "endFrameExclusive": 9747,
+      "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+      "visualDirection": "The projected arrows rotate around their fixed junction. The workshop’s speed photograph supplies the comparison with the original plane."
+    },
+    {
+      "id": "B051",
+      "title": "What makes them boats?",
+      "startFrame": 9747,
+      "endFrameExclusive": 9979,
+      "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
+      "visualDirection": "Recall size, history and speed on their reference axes. The cues recede while the narrator asks what the boats share."
+    },
+    {
+      "id": "B052",
+      "title": "Move the origin back",
+      "startFrame": 9979,
+      "endFrameExclusive": 10173,
+      "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
+      "visualDirection": "Keep the differences at the tips legible while the common starting point recedes. The spoken line gives the viewer those two simultaneous references. Begin the visible retreat of the shared starting point at about 5:35.35. The tips hold their positions until the following side-view move."
+    },
+    {
+      "id": "B053",
+      "title": "See what the arrows share",
+      "startFrame": 10173,
+      "endFrameExclusive": 10430,
+      "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
+      "visualDirection": "The same boat rays rotate into a side view. Their long shafts line up while their tips stay slightly spread. The footage is the same as in the continuity cut."
+    },
+    {
+      "id": "B054",
+      "title": "The tip spread and shared travel",
+      "startFrame": 10430,
+      "endFrameExclusive": 10625,
+      "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
+      "visualDirection": "Hold the long common travel and small tip spread in the same view, so the relationship to the earlier tray photograph can be inspected."
+    },
+    {
+      "id": "B055",
+      "title": "The boatness direction",
+      "startFrame": 10625,
+      "endFrameExclusive": 10886,
+      "narration": "This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We’ll call it boatness.",
+      "visualDirection": "Dim the individual shafts as the thicker average grows from their shared origin. “Boatness” names its direction while the original rays stay visible."
+    },
+    {
+      "id": "B056",
+      "title": "Look down the shared shaft",
+      "startFrame": 10886,
+      "endFrameExclusive": 11127,
+      "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+      "visualDirection": "Look down the average shaft. The projected pattern aligns with the 3D workshop photograph, recovering the older picture through a change of view."
+    },
+    {
+      "id": "B057",
+      "title": "Return to the measured pair",
+      "startFrame": 11127,
+      "endFrameExclusive": 11314,
+      "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+      "visualDirection": "Return to the houseboat and cutter at neighboring tips. The existing size, age and speed labels come in as the narrator names the measurements. Each boat keeps its own nameplate and arrow."
+    },
+    {
+      "id": "B058",
+      "title": "Home and patrol",
+      "startFrame": 11314,
+      "endFrameExclusive": 11538,
+      "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+      "visualDirection": "Keep the measured pair and the three axes visible. A small wireframe houseboat appears on the home line and its cabin lights up. The cutter wireframe and patrol cue then appear separately. Both cues clear for the question."
+    },
+    {
+      "id": "B059",
+      "title": "Three chosen properties",
+      "startFrame": 11538,
+      "endFrameExclusive": 11738,
+      "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+      "visualDirection": "Hold the three existing properties during the explanation. A shorter pause leads into the regroup by purpose."
+    },
+    {
+      "id": "B060",
+      "title": "Regroup by purpose",
+      "startFrame": 11738,
+      "endFrameExclusive": 11930,
+      "narration": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.",
+      "visualDirection": "Fade the measurement labels, then regroup the rays by purpose in the same view. Names and category labels resolve at their new tips."
+    },
+    {
+      "id": "B061",
+      "title": "Life aboard",
+      "startFrame": 11930,
+      "endFrameExclusive": 12190,
+      "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+      "visualDirection": "Show the ceramic cruise ship and houseboat next to the purpose cluster, with space to read their shared live-aboard use."
+    },
+    {
+      "id": "B062",
+      "title": "Where the houseboat differs",
+      "startFrame": 12190,
+      "endFrameExclusive": 12427,
+      "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+      "visualDirection": "Keep the previous cut’s precise tip-to-tip step. The spoken cue directs attention to the labeled houseboat already established in the graph."
+    },
+    {
+      "id": "B063",
+      "title": "Copy the step",
+      "startFrame": 12427,
+      "endFrameExclusive": 12643,
+      "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+      "visualDirection": "Current cut. The archived animation carries a copy of the short house displacement back to the shared origin at the same length and angle. Earlier cut. Keep the dashed step visible. Move a same-length copy of the 3D displacement to the common origin. Let the copy settle there, then increase its length along the same direction."
+    },
+    {
+      "id": "B064",
+      "title": "Toward house",
+      "startFrame": 12643,
+      "endFrameExclusive": 12848,
+      "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+      "visualDirection": "Current cut. Only after reaching the origin does the copied step grow toward the house cluster. The houseboat direction stays in view during the move. Earlier cut. The longer copy resolves into the direction labeled house. Hold the houseboat and its short step in view when the narrator returns to what makes it a boat you can live on. Then resume the approach to the house cluster."
+    },
+    {
+      "id": "B065",
+      "title": "The house cluster",
+      "startFrame": 12848,
+      "endFrameExclusive": 13034,
+      "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+      "visualDirection": "Continue from the approach at the end of the preceding beat. Follow the house direction into its local fan. The halo expands into the new local origin and the surrounding shafts resolve."
+    },
+    {
+      "id": "B066",
+      "title": "Area and age",
+      "startFrame": 13034,
+      "endFrameExclusive": 13244,
+      "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.",
+      "visualDirection": "Use named home examples in the local map. Floor area and age occupy distinct directions in the flat comparison."
+    },
+    {
+      "id": "B067",
+      "title": "What third property?",
+      "startFrame": 13244,
+      "endFrameExclusive": 13426,
+      "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?",
+      "visualDirection": "Hold the local house fan and keep floor area and age legible while the narrator asks about a third property. Let the question breathe. Material appears with the answer in the next beat."
+    },
+    {
+      "id": "B068",
+      "title": "Choose a property of the materials",
+      "startFrame": 13426,
+      "endFrameExclusive": 13610,
+      "narration": "Wood, brick, and stone can be sorted by price or by how long they last.",
+      "visualDirection": "Current cut. The existing arrows and their origin carry through the turn. Material colors identify wood, brick and stone, then a single continuous cost axis rises on “price.” The colors overlap in the plotted space. Earlier cut. Keep the house rays visible and introduce the material colors in the legend as wood, brick, and stone are named."
+    },
+    {
+      "id": "B069",
+      "title": "Material cost as a third direction",
+      "archivedAtFrame": 13578,
+      "narration": "Archived take, removed from the current cut. Here, we’re comparing houses by the cost of their materials, alongside floor area and age.",
+      "visualDirection": "Add a continuously scaled material-cost direction alongside floor area and age. Move each example by its own illustrative value."
+    },
+    {
+      "id": "B070",
+      "title": "Material costs overlap",
+      "archivedAtFrame": 13578,
+      "narration": "Archived take, removed from the current cut. The prices overlap. Some wood costs more than some brick, so the houses gather in loose clusters.",
+      "visualDirection": "Show all twelve differently placed rays. Briefly emphasize a higher-cost wooden example and a lower-cost brick example within the overlap."
+    },
+    {
+      "id": "B071",
+      "title": "Pull back from the homes",
+      "startFrame": 13610,
+      "endFrameExclusive": 13802,
+      "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.",
+      "visualDirection": "Restore the house fan’s prior orientation and pull back. Its many local directions contract around their shared mean."
+    },
+    {
+      "id": "B072",
+      "title": "A shared origin",
+      "startFrame": 13802,
+      "endFrameExclusive": 14046,
+      "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
+      "visualDirection": "Continue pulling back until house and boatness can be traced toward the shared origin in one view."
+    },
+    {
+      "id": "B073",
+      "title": "Ask about the cutter",
+      "startFrame": 14046,
+      "endFrameExclusive": 14274,
+      "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?",
+      "visualDirection": "Come back to the local boats and the cutter question. The offset is legible against the houseboat comparison already in the film."
+    },
+    {
+      "id": "B074",
+      "title": "Toward patrol",
+      "startFrame": 14274,
+      "endFrameExclusive": 14449,
+      "narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.",
+      "visualDirection": "Carry the cutter offset back to the shared origin. It points toward the patrol neighborhood while retaining its direction."
+    },
+    {
+      "id": "B075",
+      "title": "Sport and transport",
+      "startFrame": 14449,
+      "endFrameExclusive": 14607,
+      "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport.",
+      "visualDirection": "Keep patrol in view while smaller transfers open the sport and transport groups from the other boat purposes."
+    },
+    {
+      "id": "B076",
+      "title": "Cabin and manor",
+      "startFrame": 14607,
+      "endFrameExclusive": 14814,
+      "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
+      "visualDirection": "Recall the timber cabin and stone manor at the house tip. Both belong to the same house direction while their local positions remain distinct."
+    },
+    {
+      "id": "B077",
+      "title": "Wood, brick and stone",
+      "startFrame": 14814,
+      "endFrameExclusive": 15021,
+      "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
+      "visualDirection": "Trace the separate material directions for wood, brick and stone out of the house neighborhood in a stagger."
+    },
+    {
+      "id": "B078",
+      "title": "Properties also have directions",
+      "startFrame": 15021,
+      "endFrameExclusive": 15221,
+      "narration": "Size and age can have directions too. So can location, or speed, the third number we gave each boat.",
+      "visualDirection": "Open size, age, location and speed as separate rays on the same concept chart."
+    },
+    {
+      "id": "B079",
+      "title": "Three directions in the house view",
+      "startFrame": 15221,
+      "endFrameExclusive": 15434,
+      "narration": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.",
+      "visualDirection": "Keep floor area, age, and material cost visible in the house neighborhood. Hold the chart through the takeaway and the opening of the training beat."
+    },
+    {
+      "id": "B080",
+      "title": "Directions learned from text",
+      "startFrame": 15434,
+      "endFrameExclusive": 15692,
+      "narration": "These are a few examples from English. A language model learns directions like these from patterns in its training text.",
+      "visualDirection": "Settle the English concept map and its property labels as the voice connects the plotted directions to patterns in training text."
+    },
+    {
+      "id": "B081",
+      "title": "Families of concepts",
+      "startFrame": 15692,
+      "endFrameExclusive": 15916,
+      "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things.",
+      "visualDirection": "Fade the outgoing detailed house and boatness callouts before the compact tip labels take over, then rotate the existing rays into families."
+    },
+    {
+      "id": "B082",
+      "title": "Things people do",
+      "startFrame": 15916,
+      "endFrameExclusive": 16107,
+      "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do.",
+      "visualDirection": "Complete the activity group with patrol, sport and transport. Hold the four families together before changing the scale."
+    },
+    {
+      "id": "B083",
+      "title": "Will a different word find the same idea?",
+      "startFrame": 16107,
+      "endFrameExclusive": 16317,
+      "narration": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+      "visualDirection": "Current cut. The English concept fan shrinks into one neighborhood. The same projected branches grow from a shared origin into the first twelve-language reveal at about 9:03.6. Earlier cut. Let the established concept chart give way to the English neighborhood. The existing boat reference becomes the visible example for the question about changing the word."
+    },
+    {
+      "id": "B084",
+      "title": "English as one neighborhood",
+      "startFrame": 16317,
+      "endFrameExclusive": 16517,
+      "narration": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands.",
+      "visualDirection": "Current cut. Start wide, then approach English and Spanish through that same atlas. The matching gold rays and their words appear on the spoken examples. Earlier cut. Keep the English boat ray visible. Reveal Spanish alongside it and highlight barco at the end of the corresponding illustrated direction. Reveal the Spanish neighborhood first. Its gold direction and barco label arrive together on the word."
+    },
+    {
+      "id": "B085",
+      "title": "From boat to barco",
+      "startFrame": 16517,
+      "endFrameExclusive": 16737,
+      "narration": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages.",
+      "visualDirection": "Current cut. Hold the close-up on the same two neighborhoods and the matching gold directions. Earlier cut. Hold both neighborhoods long enough to compare boat and barco. Carry the same vessel cue and the shared highlight across the two local charts. Highlight the boat and barco tips together, then brighten their matching vessel shapes."
+    },
+    {
+      "id": "B086",
+      "title": "Widen the language map",
+      "startFrame": 16737,
+      "endFrameExclusive": 16915,
+      "narration": "That gives us a way to follow one meaning from one language to another. Now try it without either name.",
+      "visualDirection": "Current cut. Pull back through the same spatial layout to the second twelve-language reveal at about 9:20.7. The gold pair stays visible as both words clear on “without either name.” Earlier cut. Keep the English and Spanish maps large in the center. A brief gold path links boat and barco. The other ten projections appear in two staggered rows with legible names and separately drawn silhouettes."
+    },
+    {
+      "id": "B087",
+      "title": "From a word to a phrase",
+      "startFrame": 16915,
+      "endFrameExclusive": 17145,
+      "narration": "The word boat points us toward boatness. Can a phrase take us there too?",
+      "visualDirection": "Current cut. The English gold ray moves into the existing dictionary diagram. The word boat returns when the narration names it. The phrase remains covered until the next beat. Earlier cut. Gather the language map into the familiar gold boat direction, then introduce the dictionary card with boat still visible as the narration asks whether a phrase can take us there."
+    },
+    {
+      "id": "B088",
+      "title": "Each word brings a direction",
+      "startFrame": 17145,
+      "endFrameExclusive": 17349,
+      "narration": "A vessel made to travel on water. Each word brings its own direction.",
+      "visualDirection": "Reveal the definition word by word as it is read. Give its words their individual direction symbols after the second sentence starts."
+    },
+    {
+      "id": "B089",
+      "title": "The phrase points back toward boatness",
+      "startFrame": 17349,
+      "endFrameExclusive": 17565,
+      "narration": "Together, they point back toward the same idea.",
+      "visualDirection": "Group the component symbols with a bracket. A second ray grows from the same origin and lands close to the gold reference direction."
+    },
+    {
+      "id": "B090",
+      "title": "From words to tokens",
+      "startFrame": 17565,
+      "endFrameExclusive": 17850,
+      "narration": "A language model works with pieces of text called tokens. Here, let’s split boatness into boat and its ending.",
+      "visualDirection": "Carry the reference ray from the dictionary to the whole example word boatness. Separate boat and ness, each with its own sphere, after the narrator introduces the example split."
+    },
+    {
+      "id": "B091",
+      "title": "Combine boat and ness",
+      "startFrame": 17850,
+      "endFrameExclusive": 18099,
+      "narration": "Boat names the vessel. The ending points us to what boats share. In our sketch, the pieces give us one direction together.",
+      "visualDirection": "Keep the two pieces visible. Group them and reveal a single boatness direction symbol beneath them. The sketch shows one combined result without drawing an addition operation."
+    },
+    {
+      "id": "B092",
+      "title": "A second route to boatness",
+      "startFrame": 18099,
+      "endFrameExclusive": 18333,
+      "narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.",
+      "visualDirection": "The reference plot keeps the gold boatness label. The definition joins it as a separate aqua ray labeled boat, with its own lead line. The aqua label settles out as the container comparison begins."
+    },
+    {
+      "id": "B093",
+      "title": "Change the vessel’s job",
+      "startFrame": 18333,
+      "endFrameExclusive": 18604,
+      "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.",
+      "visualDirection": "Use the existing definition card. Replace “travel on” with “store,” retaining the vessel and water. The new input appears with its own sphere and the resulting container ray goes to another part of the same plot."
+    },
+    {
+      "id": "B094",
+      "title": "The text calculator",
+      "startFrame": 18604,
+      "endFrameExclusive": 18835,
+      "narration": "We can think of this as a text calculator. Change what goes in, and the direction that comes out can change.",
+      "visualDirection": "“Text calculator” appears above the example. Reuse the input words, the combined direction and the contrasting result as the narrator explains what can change when the inputs change."
+    },
+    {
+      "id": "B095",
+      "title": "Two phrases become a sentence",
+      "startFrame": 18835,
+      "endFrameExclusive": 19067,
+      "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
+      "visualDirection": "Keep the plot on the right. Reveal “The boat” and “crossed the lake” as separate phrase groups on the left, with a direction under each word and then one below each phrase. Both phrase directions meet at a single sentence sphere and a new plotted ray."
+    },
+    {
+      "id": "B096",
+      "title": "Add time and purpose",
+      "startFrame": 19067,
+      "endFrameExclusive": 19295,
+      "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
+      "visualDirection": "The crossing remains on its original line. Add “before dawn to bring the keeper home” below it, word by word, and trace those contributions into the new direction. The graphic adds time and purpose to the same crossing."
+    },
+    {
+      "id": "B097",
+      "title": "Three sentences become a paragraph",
+      "startFrame": 19295,
+      "endFrameExclusive": 19574,
+      "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.",
+      "visualDirection": "Show the lantern sentence above the crossing and the keeper’s arrival below it. Give each sentence its own sphere on the right of the card. Send their contributions into a single paragraph direction."
+    },
+    {
+      "id": "B098",
+      "title": "The crossing becomes a chapter",
+      "startFrame": 19574,
+      "endFrameExclusive": 19835,
+      "narration": "The keeper sets out, crosses the lake, and finds the landing by its lantern. That’s our first chapter. The next two follow the coast and the river.",
+      "visualDirection": "The chapter card shows the keeper setting out, crossing the lake and finding the lantern-lit landing. Those three steps settle into Across the lake. The coast and river chapters then appear in the original layout."
+    },
+    {
+      "id": "B099",
+      "title": "Three journeys become a book",
+      "startFrame": 19835,
+      "endFrameExclusive": 20103,
+      "narration": "Across all three journeys, somebody has to find the way home. That's what the book is about. We got there by adding to one crossing.",
+      "visualDirection": "Move the established chapters into a physical book on the left. Its pages, colored tabs and closing cover remain visible next to the calculator plot. The cover reads “Finding our way home.” The book has its own sphere and plotted direction."
+    },
+    {
+      "id": "B100",
+      "title": "Return to the original map",
+      "startFrame": 20103,
+      "endFrameExclusive": 20348,
+      "narration": "Our tray gave us three ways to compare boats. A houseboat gives us something else to ask about. It's a boat and it's a home.",
+      "visualDirection": "Let the book withdraw. Carry the boatness reference shaft from its calculator position into the shared origin of the earlier concept map. The original colored rays and faceted neighborhoods come back into view."
+    },
+    {
+      "id": "B101",
+      "title": "Boat and house neighborhoods",
+      "startFrame": 20348,
+      "endFrameExclusive": 20594,
+      "narration": "On the boat map, we can ask how fast it goes. On the house map, we can ask how much room it has.",
+      "visualDirection": "Reframe the concept map to make room for the two local views. Connect the boat tip to the boat inset and the house tip to the house inset. Emphasize speed in the boat view and floor area in the house view when they are spoken."
+    },
+    {
+      "id": "B102",
+      "title": "What a wooden boat borrows",
+      "startFrame": 20594,
+      "endFrameExclusive": 20857,
+      "narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions.",
+      "visualDirection": "Keep both neighborhood insets and the main map in place. Move a shorter, parallel copy of the wood direction to the boatness shaft. Mark the end as “wooden boat.”"
+    },
+    {
+      "id": "B103",
+      "title": "More directions than we can show",
+      "startFrame": 20857,
+      "endFrameExclusive": 21120,
+      "narration": "Each window shows three selected directions. We can swap one for another. The model has many more coordinates than we can show.",
+      "visualDirection": "The global map, houseboat link and both local views remain registered. In the upper inset, the third displayed direction changes from material to location. No unnamed rays appear. The next beat gives the width as a separate model fact."
+    },
+    {
+      "id": "B104",
+      "title": "12,288 dimensions",
+      "startFrame": 21120,
+      "endFrameExclusive": 21381,
+      "narration": "The largest GPT Three used twelve thousand two hundred eighty-eight dimensions. That’s the number of coordinates available to represent each position.",
+      "visualDirection": "On the same map, add “12,288 dimensions” and “Largest GPT-3.” The local insets and wood contribution remain in view, with location as the house inset’s third displayed direction."
+    },
+    {
+      "id": "B105",
+      "title": "Could context change the direction?",
+      "startFrame": 21381,
+      "endFrameExclusive": 21607,
+      "narration": "Imagine hearing the same word twice. If the words around it change, could its direction change too?",
+      "visualDirection": "Hold the recap graphic. The question about the same word in two contexts plays over the settled drawing."
+    },
+    {
+      "id": "B106",
+      "title": "Bank at the computer",
+      "startFrame": 21607,
+      "endFrameExclusive": 21829,
+      "narration": "Take the word bank. On its own, you might picture a place where you keep your money.",
+      "visualDirection": "Pull back from that exact graphic on the CRT. The bezel, keys, table and tray come into view, followed by the workshop and open casements. The map stays attached to the screen as the narration introduces one meaning of “bank.”"
+    },
+    {
+      "id": "B107",
+      "title": "Bank by the river",
+      "startFrame": 21829,
+      "endFrameExclusive": 22081,
+      "narration": "Meet me at the bank. If you heard that here by the river, where would you go?",
+      "visualDirection": "Current cut. The existing window-to-river movement plays under the original narration and score. The added river sound effect was removed from the mix. Earlier cut. Continue the same camera move across the sill. The canoe, water and far shore become clear through the opening and remain visible outside. Let the river view hold after the final question."
+    }
+  ],
+  "sourceArchives": [
+    {
+      "firstBeat": "B001",
+      "lastBeat": "B020",
+      "driveId": "1MHu2QqBtLNQc0u7HjopI3GjlLQ1eer45",
+      "members": [
+        "timeline.json",
+        "video.json",
+        "assets/"
+      ],
+      "role": "Earlier layered opening"
+    },
+    {
+      "firstBeat": "B021",
+      "lastBeat": "B034",
+      "driveId": "15ZfQTI71zIMVTCb9TcG2Ql30xF0DLf6F",
+      "members": [
+        "timeline.json",
+        "assets/atlas/models/"
+      ],
+      "role": "Earlier layered 2D source"
+    },
+    {
+      "firstBeat": "B031",
+      "lastBeat": "B034",
+      "driveId": "1TAN0ZlGoQCVZtMgMHfyB-UfRwqrJ-eWW",
+      "members": [
+        "timeline.json",
+        "assets/"
+      ],
+      "role": "Artwork restoration overlay"
+    },
+    {
+      "firstBeat": "B035",
+      "lastBeat": "B039",
+      "driveId": "1KegSRUQGzbfSZ4ZGclpI-VZHA4Dx1vP3",
+      "members": [
+        "scene/registration.json",
+        "scene/outline.npy",
+        "scene/tray.png",
+        "scene/houseboat18.png",
+        "scene/speedboat18.png"
+      ],
+      "role": "Registered third-axis source"
+    },
+    {
+      "firstBeat": "B037",
+      "lastBeat": "B038",
+      "driveId": "1EifNlJbq2jgngX53zMhuYd5cl-rQnTUo",
+      "members": [
+        "checkpoint.json",
+        "reference.wav",
+        "rise.wav"
+      ],
+      "role": "Native voice and historical motion clock"
+    },
+    {
+      "firstBeat": "B039",
+      "lastBeat": "B048",
+      "driveId": "1SsW0QcO7J6Ny91BEqNsDRLxdvI125APK",
+      "members": [
+        "crt.blend",
+        "mesh.npz",
+        "world.json",
+        "beat41-assets/"
+      ],
+      "role": "Workshop and CRT entry"
+    },
+    {
+      "firstBeat": "B049",
+      "lastBeat": "B089",
+      "driveId": "1zk5O3uMqicmELlXWhKzVHZHH4N9HS9LD",
+      "members": [
+        "world.json",
+        "fleet/",
+        "ceramics/"
+      ],
+      "role": "Computer directions and independent source geometry"
+    },
+    {
+      "firstBeat": "B090",
+      "lastBeat": "B107",
+      "driveId": "1t5NQjyQmMQOZ2IKyVQrvlhtjT1uJe9Jw",
+      "members": [
+        "assets/stage.jpg",
+        "assets/room-extension.jpg",
+        "assets/river-exterior.jpg",
+        "assets/world.json"
+      ],
+      "role": "Grounded calculator and workshop return"
+    },
+    {
+      "firstBeat": "B090",
+      "lastBeat": "B107",
+      "driveId": "1lb6PI6w3ZY5NQQXnkTcIGO-gfdaL7w8v",
+      "members": [
+        "calculator-timeline.json",
+        "calculator-media.json"
+      ],
+      "role": "Text calculator source"
+    },
+    {
+      "firstBeat": "B090",
+      "lastBeat": "B107",
+      "driveId": "1OBvDh8a6Zy7QhGRtOeRBb7PALdldiRsB",
+      "members": [
+        "five/timeline.json",
+        "five/assets/"
+      ],
+      "role": "Later title and calculator overlays"
+    }
+  ],
+  "openRecovery": [
+    {
+      "id": "B007",
+      "spliceStart": 28.714,
+      "spliceEnd": 29.435,
+      "decision": "Use a dry take that matches the current wording. The isolated 9.76-second take listed in the shared handoff has different wording and is not a drop-in replacement."
+    },
+    {
+      "id": "B036",
+      "decision": "Rebuild one continuous orbit using the registered tray and separate paired hulls. Historical up.wav is alternate wording."
+    },
+    {
+      "id": "B037-B038",
+      "decision": "Retiming must use the frame-level review boundaries. The grid and rise archive numbers these beats 36 and 37."
+    }
+  ]
+}
