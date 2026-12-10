@@ -36,20 +36,20 @@
   "core_idea": "Turn each word into numbers in such a way that a computer could understand what they mean: meaning lives in directions, not single numbers. (first half quoted from Beat 003; second half draft: needs Hadi)",
   "tone": "Calm, curious, second-person workshop guide; question, hold, reveal; the viewer tries the next move before the answer appears. draft: needs Hadi",
   "theme": "Discovery by doing: physical workshop props on a tray turn into arrows inside the computer. draft: needs Hadi",
-  "status": "Review cut 12:16.033 exists (ChatGPT, OpenCV chain). System rebuild in progress: B001\u2013005 built (awaiting review), B018 proof, B009 camera curve. Polish scope 0:00\u20139:23.833 (B001\u2013B086). B087+ open for later iteration; Hadi not yet convinced the text calculator lands. Two further sections not yet built.",
+  "status": "Review cut 12:16.033 exists (ChatGPT, OpenCV chain). System rebuild in progress: B001–005 built (awaiting review), B018 proof, B009 camera curve. Polish scope 0:00–9:23.833 (B001–B086). B087+ open for later iteration; Hadi not yet convinced the text calculator lands. Two further sections not yet built.",
   "draft": "needs Hadi"
  },
  "story": {
   "arc": [
-   "Act 1 (B001\u2013B008): the question and the contract: turn every English word into numbers a computer could understand; we stop where ideas run into trouble. draft: needs Hadi",
-   "Act 2 (B009\u2013B020): one number per word works as a name tag and as an order by size, but cannot also show the galleon's era. draft: needs Hadi",
-   "Act 3 (B021\u2013B033): two numbers make a plane; arrows from one center show similar words point similar ways. draft: needs Hadi",
-   "Act 4 (B034\u2013B048): speed needs a third axis straight up; purpose (home vs patrol) needs a fourth, and the room has no direction left, so we step inside the computer. draft: needs Hadi",
-   "Act 5 (B049\u2013B077): in concept space the boat arrows share boatness; small steps from its tip point toward house and patrol; the house cluster has its own local map. draft: needs Hadi",
-   "Act 6 (B078\u2013B086): this is the concept space a language model learns from text; the idea of a boat survives the change from boat to barco. draft: needs Hadi",
-   "Act 7 (B087\u2013B099): phrases and tokens reach the same directions; the text calculator builds sentence, paragraph, chapter, book. Open: Hadi not yet convinced. draft: needs Hadi",
-   "Act 8 (B100\u2013B107): back to the map, more dimensions than we can show (12,288), and the hand-off question: can context change a word's direction (bank)? draft: needs Hadi",
-   "Acts 9\u201310: two sections not yet built (content unknown). draft: needs Hadi"
+   "Act 1 (B001–B008): the question and the contract: turn every English word into numbers a computer could understand; we stop where ideas run into trouble. draft: needs Hadi",
+   "Act 2 (B009–B020): one number per word works as a name tag and as an order by size, but cannot also show the galleon's era. draft: needs Hadi",
+   "Act 3 (B021–B033): two numbers make a plane; arrows from one center show similar words point similar ways. draft: needs Hadi",
+   "Act 4 (B034–B048): speed needs a third axis straight up; purpose (home vs patrol) needs a fourth, and the room has no direction left, so we step inside the computer. draft: needs Hadi",
+   "Act 5 (B049–B077): in concept space the boat arrows share boatness; small steps from its tip point toward house and patrol; the house cluster has its own local map. draft: needs Hadi",
+   "Act 6 (B078–B086): this is the concept space a language model learns from text; the idea of a boat survives the change from boat to barco. draft: needs Hadi",
+   "Act 7 (B087–B099): phrases and tokens reach the same directions; the text calculator builds sentence, paragraph, chapter, book. Open: Hadi not yet convinced. draft: needs Hadi",
+   "Act 8 (B100–B107): back to the map, more dimensions than we can show (12,288), and the hand-off question: can context change a word's direction (bank)? draft: needs Hadi",
+   "Acts 9–10: two sections not yet built (content unknown). draft: needs Hadi"
   ],
   "motifs": [
    {
@@ -159,7 +159,7 @@
     "payoffs": [
      {
       "beat": "B027",
-      "how": "Tentative: arrows return as the shafts drawn from one center to each word; the arrow becomes the representation itself. draft: needs Hadi \u2014 no explicit payoff found in the sources."
+      "how": "Tentative: arrows return as the shafts drawn from one center to each word; the arrow becomes the representation itself. draft: needs Hadi — no explicit payoff found in the sources."
      }
     ],
     "draft": "needs Hadi"
@@ -489,7 +489,7 @@
     "payoffs": [
      {
       "beat": "B099",
-      "how": "\"We got there by adding to one crossing.\" draft: needs Hadi \u2014 Hadi is not yet convinced this concept lands."
+      "how": "\"We got there by adding to one crossing.\" draft: needs Hadi — Hadi is not yet convinced this concept lands."
      }
     ],
     "draft": "needs Hadi"
@@ -507,7 +507,7 @@
     "payoffs": [
      {
       "beat": "B107",
-      "how": "\"Meet me at the bank\" by the river. draft: needs Hadi \u2014 full payoff presumably in the not-yet-built sections."
+      "how": "\"Meet me at the bank\" by the river. draft: needs Hadi — full payoff presumably in the not-yet-built sections."
      }
     ],
     "draft": "needs Hadi"
@@ -542,7 +542,7 @@
     },
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "polish pass (0:00\u20139:23.833)",
+   "scope": "polish pass (0:00–9:23.833)",
    "draft": "needs Hadi (purpose/theme wording); entrance_rule is Hadi's instruction of 2026-12-09"
   },
   {
@@ -564,7 +564,7 @@
     "build_class": "3D-photoreal push in B009, then 2D (proven by B018)",
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "polish pass (0:00\u20139:23.833)",
+   "scope": "polish pass (0:00–9:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
   },
   {
@@ -586,7 +586,7 @@
     "build_class": "2.5D (plane layer)",
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "polish pass (0:00\u20139:23.833)",
+   "scope": "polish pass (0:00–9:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
   },
   {
@@ -608,7 +608,7 @@
     "build_class": "3D-simple over static backdrop; B036/B048 travel 3D-photoreal",
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "polish pass (0:00\u20139:23.833)",
+   "scope": "polish pass (0:00–9:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
   },
   {
@@ -630,7 +630,7 @@
     "build_class": "3D-simple + photo insets",
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "polish pass (0:00\u20139:23.833)",
+   "scope": "polish pass (0:00–9:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
   },
   {
@@ -652,7 +652,7 @@
     "build_class": "3D-simple",
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
-   "scope": "polish pass (0:00\u20139:23.833)",
+   "scope": "polish pass (0:00–9:23.833)",
    "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
   },
   {
@@ -691,9 +691,9 @@
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
-    "camera": "pull back from the screen into a low-poly computer room, then a low-poly river with a boat (B106\u2013B107)",
+    "camera": "pull back from the screen into a low-poly computer room, then a low-poly river with a boat (B106–B107)",
     "look": "neighbourhood insets; low-poly room and river",
-    "build_class": "2D/3D-simple; 3D low-poly for B106\u2013B107",
+    "build_class": "2D/3D-simple; 3D low-poly for B106–B107",
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "rebuild as-is, open for later iteration",
@@ -712,7 +712,7 @@
    },
    "scope": "not built",
    "position": "after 12:16.033 or elsewhere; placement not stated in sources",
-   "draft": "needs Hadi \u2014 placeholder only"
+   "draft": "needs Hadi — placeholder only"
   },
   {
    "id": "U10",
@@ -727,7 +727,7 @@
    },
    "scope": "not built",
    "position": "after 12:16.033 or elsewhere; placement not stated in sources",
-   "draft": "needs Hadi \u2014 placeholder only"
+   "draft": "needs Hadi — placeholder only"
   }
  ],
  "beats": [
@@ -737,7 +737,7 @@
    "unit": "U01",
    "start": 0,
    "end": 5.267,
-   "purpose": "The opening question \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The opening question — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
     "M02",
@@ -750,10 +750,10 @@
      "WORDS",
      "NUMBERS"
     ],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Hold the wide workshop. A reflection sweeps across the CRT on \u201clanguage model\u201d and reveals LLM. WORDS lands near the book, and NUMBERS lands nearer the computer. The dictionary opens in the same shot.",
+    "notes": "Hold the wide workshop. A reflection sweeps across the CRT on “language model” and reveals LLM. WORDS lands near the book, and NUMBERS lands nearer the computer. The dictionary opens in the same shot.",
     "layers": [
      {
       "layer": "room",
@@ -803,7 +803,7 @@
      "score-1"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #4 drop MEAN \u2014 done, close after Hadi agrees"
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #4 drop MEAN — done, close after Hadi agrees"
   },
   {
    "id": "B002",
@@ -811,7 +811,7 @@
    "unit": "U01",
    "start": 5.267,
    "end": 9.367,
-   "purpose": "Every word in English \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Every word in English — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M02",
     "M13"
@@ -821,7 +821,7 @@
     "on_screen_text": [
      "ENGLISH"
     ],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Let the dictionary leaves turn. ENGLISH arrives on the tabletop near 0:07 as the narrator names it. The set, remaining letter props and CRT stay registered.",
@@ -860,7 +860,7 @@
    "unit": "U01",
    "start": 9.367,
    "end": 14.1,
-   "purpose": "Turn words into numbers \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Turn words into numbers — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
     "M04"
@@ -868,12 +868,12 @@
    "written": {
     "narration": "Turn each word into numbers in such a way that a computer could understand what they mean.",
     "on_screen_text": [
-     "1, 2, 3\u2026 (number group, per section-zero-b001-005.NOTES.md)"
+     "1, 2, 3… (number group, per section-zero-b001-005.NOTES.md)"
     ],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Keep the original tableau, the grouped numbers and the loop arrow. The sentence\u2019s final \u201cwhat they mean\u201d remains in the narration.",
+    "notes": "Keep the original tableau, the grouped numbers and the loop arrow. The sentence’s final “what they mean” remains in the narration.",
     "layers": [
      {
       "layer": "count",
@@ -905,7 +905,7 @@
      "score-1"
     ]
    },
-   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #1 \"turn into numbers and back\" \u2014 recommend keep (narration change would need new take)"
+   "status": "built in system (batch 1, section-zero-b001-005.json; awaiting Hadi review). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #1 \"turn into numbers and back\" — recommend keep (narration change would need new take)"
   },
   {
    "id": "B004",
@@ -913,14 +913,14 @@
    "unit": "U01",
    "start": 14.1,
    "end": 16.267,
-   "purpose": "Where would you begin? \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Where would you begin? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06"
    ],
    "written": {
     "narration": "Where would you begin?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Hold the wide shot and leave room for the question. Introduce the paper path on the bench.",
@@ -949,14 +949,14 @@
    "unit": "U01",
    "start": 16.267,
    "end": 20.3,
-   "purpose": "Where an idea runs into trouble \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Where an idea runs into trouble — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06"
    ],
    "written": {
     "narration": "At a few points, we will stop just where that idea runs into trouble.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Keep the route on the paper as it develops on the tabletop. Let the viewer see where a choice or obstacle enters before the reveal continues.",
@@ -985,7 +985,7 @@
    "unit": "U01",
    "start": 20.3,
    "end": 23.9,
-   "purpose": "Find the next move \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Find the next move — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06"
    ],
@@ -1044,7 +1044,7 @@
    "unit": "U01",
    "start": 23.9,
    "end": 33.478,
-   "purpose": "Words, numbers and the Transformer \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Words, numbers and the Transformer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03"
    ],
@@ -1113,7 +1113,7 @@
    "unit": "U01",
    "start": 33.478,
    "end": 38.578,
-   "purpose": "A tool for the series \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A tool for the series — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M14"
    ],
@@ -1178,13 +1178,13 @@
    "unit": "U02",
    "start": 38.578,
    "end": 46.112,
-   "purpose": "One number for every word \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "One number for every word — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
     "M05"
    ],
    "written": {
-    "narration": "Let\u2019s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+    "narration": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -1234,7 +1234,7 @@
    "unit": "U02",
    "start": 46.112,
    "end": 50.812,
-   "purpose": "Decode four \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Decode four — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Give the computer a four and this list, and it can look up the word yacht.",
@@ -1271,7 +1271,7 @@
    "unit": "U02",
    "start": 50.812,
    "end": 54.278,
-   "purpose": "A name tag \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A name tag — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "So one number can serve as a name tag.",
@@ -1313,7 +1313,7 @@
    "unit": "U02",
    "start": 54.278,
    "end": 59.512,
-   "purpose": "What the numbers tell us \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What the numbers tell us — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
@@ -1351,7 +1351,7 @@
    "unit": "U02",
    "start": 59.512,
    "end": 66.812,
-   "purpose": "Twice a yacht? \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Twice a yacht? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
@@ -1391,7 +1391,7 @@
    "unit": "U02",
    "start": 66.812,
    "end": 74.945,
-   "purpose": "Trade two labels \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Trade two labels — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
@@ -1433,10 +1433,10 @@
    "unit": "U02",
    "start": 74.945,
    "end": 83.412,
-   "purpose": "Anything over eight \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Anything over eight — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "We could give anything twice yacht\u2019s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
+    "narration": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
     "on_screen_text": [
      "galleon",
      "yacht",
@@ -1448,7 +1448,7 @@
     "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
    },
    "visual": {
-    "notes": "The marker over eight becomes \u201canything.\u201d The vessel labels clear and the brass span and numbers can be read on their own.",
+    "notes": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own.",
     "layers": [
      {
       "layer": "teaching",
@@ -1474,7 +1474,7 @@
    "unit": "U02",
    "start": 83.412,
    "end": 91.778,
-   "purpose": "Order by size \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Order by size — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
@@ -1511,11 +1511,11 @@
   },
   {
    "id": "B017",
-   "title": "The galleon\u2019s earlier era",
+   "title": "The galleon’s earlier era",
    "unit": "U02",
    "start": 91.778,
    "end": 98.878,
-   "purpose": "The galleon\u2019s earlier era \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The galleon’s earlier era — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
    ],
@@ -1556,12 +1556,12 @@
    "unit": "U02",
    "start": 98.878,
    "end": 106.845,
-   "purpose": "Try left and right \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Try left and right — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
    ],
    "written": {
-    "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we\u2019re saying about size.",
+    "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -1597,7 +1597,7 @@
    "unit": "U02",
    "start": 106.845,
    "end": 114.612,
-   "purpose": "What one number does \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What one number does — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
@@ -1637,12 +1637,12 @@
    "unit": "U02",
    "start": 114.612,
    "end": 123.578,
-   "purpose": "The next question \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The next question — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
    ],
    "written": {
-    "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon\u2019s size and era independently?",
+    "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
     "on_screen_text": [
      "canoe",
      "yacht",
@@ -1679,7 +1679,7 @@
    "unit": "U03",
    "start": 123.578,
    "end": 131.512,
-   "purpose": "One more number \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "One more number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
     "M06"
@@ -1687,12 +1687,12 @@
    "written": {
     "narration": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
     "on_screen_text": [
-     "[8, \u22125]"
+     "[8, −5]"
     ],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "Current cut. The three vessels stay as one copy each as the tray lifts. Their original plaques clear while the galleon\u2019s bracket stays registered. Earlier cut. Re-time the approach into the flatter view while retaining the original camera angles, tray registration and galleon bracket. Smooth the approach through the existing projected tray positions, retaining the bracket and landing composition.",
+    "notes": "Current cut. The three vessels stay as one copy each as the tray lifts. Their original plaques clear while the galleon’s bracket stays registered. Earlier cut. Re-time the approach into the flatter view while retaining the original camera angles, tray registration and galleon bracket. Smooth the approach through the existing projected tray positions, retaining the bracket and landing composition.",
     "layers": [
      {
       "layer": "coordinate-tags",
@@ -1736,7 +1736,7 @@
    "unit": "U03",
    "start": 131.512,
    "end": 139.245,
-   "purpose": "A place for galleon \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A place for galleon — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
    ],
@@ -1792,16 +1792,16 @@
    "unit": "U03",
    "start": 139.245,
    "end": 146.745,
-   "purpose": "A direction for history \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A direction for history — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M05"
    ],
    "written": {
-    "narration": "Let\u2019s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+    "narration": "Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
     "on_screen_text": [
      "Longer history",
      "More recent designs",
-     "[8, \u22125]"
+     "[8, −5]"
     ],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
@@ -1857,7 +1857,7 @@
    "unit": "U03",
    "start": 146.745,
    "end": 152.645,
-   "purpose": "Place a modern yacht \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Place a modern yacht — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
@@ -1865,7 +1865,7 @@
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "Set the ceramic yacht lower on the history axis but near galleon\u2019s horizontal size coordinate. Give its independent position room to settle.",
+    "notes": "Set the ceramic yacht lower on the history axis but near galleon’s horizontal size coordinate. Give its independent position room to settle.",
     "layers": [
      {
       "layer": "two-numbers",
@@ -1901,15 +1901,15 @@
    "unit": "U03",
    "start": 152.645,
    "end": 160.112,
-   "purpose": "Place the runabout \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Place the runabout — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "And where would you put a runabout? It\u2019s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+    "narration": "And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "Bring the small motorboat onto the modern side and move it left toward smaller boats. Give the hull a short highlight on \u201csmall motorboat.\u201d",
+    "notes": "Bring the small motorboat onto the modern side and move it left toward smaller boats. Give the hull a short highlight on “small motorboat.”",
     "layers": [
      {
       "layer": "two-numbers",
@@ -1945,7 +1945,7 @@
    "unit": "U03",
    "start": 160.112,
    "end": 167.212,
-   "purpose": "From a line to a plane \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From a line to a plane — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
@@ -2004,7 +2004,7 @@
    "unit": "U03",
    "start": 167.212,
    "end": 171.845,
-   "purpose": "Draw from one center \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
     "M07"
@@ -2048,7 +2048,7 @@
    "unit": "U03",
    "start": 171.845,
    "end": 178.912,
-   "purpose": "Canoe and kayak \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -2095,10 +2095,10 @@
    "unit": "U03",
    "start": 178.912,
    "end": 188.245,
-   "purpose": "Two arrows point almost alike \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way.",
+    "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
@@ -2142,7 +2142,7 @@
    "unit": "U03",
    "start": 188.245,
    "end": 195.878,
-   "purpose": "Why directions help \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -2196,10 +2196,10 @@
    "unit": "U03",
    "start": 195.878,
    "end": 198.645,
-   "purpose": "More vessel words \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "More vessel words — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "Let\u2019s add a few more vessel words.",
+    "narration": "Let’s add a few more vessel words.",
     "on_screen_text": [
      "Longer history",
      "Size",
@@ -2271,7 +2271,7 @@
    "unit": "U03",
    "start": 198.645,
    "end": 209.878,
-   "purpose": "Canoe, kayak and hovercraft \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Canoe, kayak and hovercraft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
@@ -2315,7 +2315,7 @@
    "unit": "U03",
    "start": 209.878,
    "end": 219.745,
-   "purpose": "Keep the flat pattern \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Keep the flat pattern — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08",
     "M14"
@@ -2369,7 +2369,7 @@
    "unit": "U04",
    "start": 219.745,
    "end": 227.045,
-   "purpose": "Houseboat and speedboat \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Houseboat and speedboat — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
    ],
@@ -2420,10 +2420,10 @@
    "unit": "U04",
    "start": 227.045,
    "end": 240.145,
-   "purpose": "What the plane is missing \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What the plane is missing — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They\u2019re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+    "narration": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
     "on_screen_text": [
      "(word map as in B031)"
     ],
@@ -2462,7 +2462,7 @@
    "unit": "U04",
    "start": 240.145,
    "end": 246.012,
-   "purpose": "A third direction \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A third direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
     "M06",
@@ -2471,7 +2471,7 @@
    "written": {
     "narration": "You guessed it. We need a third number, and its direction, straight up from the tray.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. The earlier chart clears from the same moving tray before the three-dimensional graph and the two highlighted boats appear. Earlier cut. Use the existing camera move into the speed view with revised easing. The tray and vessels retain their original projection and placements. Smooth the change in camera velocity through the original orbit, keeping the grid and vessel positions registered. The walls and floor stay fixed in the set as the camera lowers and turns toward the tray."
@@ -2482,7 +2482,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #15 camera sloppy \u2014 monotone camera clock proposed"
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #15 camera sloppy — monotone camera clock proposed"
   },
   {
    "id": "B037",
@@ -2490,15 +2490,15 @@
    "unit": "U04",
    "start": 246.012,
    "end": 252.878,
-   "purpose": "Above and below a reference speed \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Above and below a reference speed — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Reveal a narrow pulse on the existing reference grid. Mark the speedboat\u2019s fixed point on the tray while its speed coordinate is still zero, before it rises relative to the grid. Carry a short wave across the projected tray grid. Replace the overlapping bracket values with one clean change to [6, 2, 0]."
+    "notes": "Reveal a narrow pulse on the existing reference grid. Mark the speedboat’s fixed point on the tray while its speed coordinate is still zero, before it rises relative to the grid. Carry a short wave across the projected tray grid. Replace the overlapping bracket values with one clean change to [6, 2, 0]."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -2506,7 +2506,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #16 grid ripple \u2014 visible plane + ripple proposed"
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #16 grid ripple — visible plane + ripple proposed"
   },
   {
    "id": "B038",
@@ -2514,15 +2514,15 @@
    "unit": "U04",
    "start": 252.878,
    "end": 262.078,
-   "purpose": "The mark stays put \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The mark stays put — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Current cut. An amber ring and a matching dashed guide make the speedboat\u2019s unchanged point readable while it rises. Earlier cut. Keep the speedboat\u2019s amber footprint visible in the same place as the boat rises. The teal houseboat point stays distinct. Let the highlight clear after the viewer has had time to compare."
+    "notes": "Current cut. An amber ring and a matching dashed guide make the speedboat’s unchanged point readable while it rises. Earlier cut. Keep the speedboat’s amber footprint visible in the same place as the boat rises. The teal houseboat point stays distinct. Let the highlight clear after the viewer has had time to compare."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -2530,7 +2530,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #17 mark entry \u2014 pulse + hold mark proposed (mock ready)"
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #17 mark entry — pulse + hold mark proposed (mock ready)"
   },
   {
    "id": "B039",
@@ -2538,12 +2538,12 @@
    "unit": "U04",
    "start": 262.078,
    "end": 267.012,
-   "purpose": "Give every vessel a speed number \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Give every vessel a speed number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "What would our map look like if we gave every vessel a number for speed?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Build out from the example pair to the full spatial radial map. Restore the vessel nameplates around the common origin and let the pattern settle."
@@ -2562,14 +2562,14 @@
    "unit": "U04",
    "start": 267.012,
    "end": 269.812,
-   "purpose": "Keep the spatial map \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Keep the spatial map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
    ],
    "written": {
-    "narration": "Let\u2019s keep a picture of this pattern, too.",
+    "narration": "Let’s keep a picture of this pattern, too.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "A shutter and short flash capture the full 3D pattern. The second photograph settles beside the earlier 2D print."
@@ -2588,12 +2588,12 @@
    "unit": "U04",
    "start": 269.812,
    "end": 273.978,
-   "purpose": "Find the neighboring arrows \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Find the neighboring arrows — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Which two arrows still point almost the same way?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Hold all the arrows and labels while the viewer searches. The saved pictures stay visible below the map."
@@ -2604,7 +2604,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 richer motion near cutter (B041\u2013045) \u2014 options a\u2013d proposed"
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 richer motion near cutter (B041–045) — options a–d proposed"
   },
   {
    "id": "B042",
@@ -2612,14 +2612,14 @@
    "unit": "U04",
    "start": 273.978,
    "end": 276.212,
-   "purpose": "Reveal the pair \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Reveal the pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
    ],
    "written": {
     "narration": "Look at the houseboat and the cutter.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Isolate the two neighboring tips. The existing label leaders cue the houseboat first and the cutter second. The amber cutter and teal houseboat remain distinguishable even where their arrows nearly touch."
@@ -2638,14 +2638,14 @@
    "unit": "U04",
    "start": 276.212,
    "end": 283.078,
-   "purpose": "Meet the cutter \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Meet the cutter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
    ],
    "written": {
     "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Follow the cutter plaque to its actual arrow tip, then light both registered tips as the narration compares size, history, and speed. Keep their positions and the original ruler. The cutter stays amber, and the houseboat stays teal as the chart leaves the frame."
@@ -2656,7 +2656,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #18 richer motion near cutter \u2014 picture polish proposed"
+   "status": "cut only (polish scope). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #18 richer motion near cutter — picture polish proposed"
   },
   {
    "id": "B044",
@@ -2664,17 +2664,17 @@
    "unit": "U04",
    "start": 283.078,
    "end": 287.312,
-   "purpose": "What the map misses \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What the map misses — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
    ],
    "written": {
     "narration": "But the houseboat was designed to be a home. Where does that show up?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Bring back the ceramic houseboat and warm a cabin window on \u201chome.\u201d Keep the cutter and houseboat endpoints available for comparison."
+    "notes": "Bring back the ceramic houseboat and warm a cabin window on “home.” Keep the cutter and houseboat endpoints available for comparison."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -2690,12 +2690,12 @@
    "unit": "U04",
    "start": 287.312,
    "end": 293.778,
-   "purpose": "Try the three existing moves \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Try the three existing moves — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Move the houseboat on one coordinate for each example and return it to the original position afterward. The cutter stays as the fixed comparison."
@@ -2714,14 +2714,14 @@
    "unit": "U04",
    "start": 293.778,
    "end": 297.578,
-   "purpose": "A fourth slot \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A fourth slot — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
    ],
    "written": {
-    "narration": "To give purpose a direction of its own, we\u2019d need a fourth number.",
+    "narration": "To give purpose a direction of its own, we’d need a fourth number.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Expand the feature bracket by one slot. A question mark holds the proposed purpose coordinate next to size, history and speed."
@@ -2740,15 +2740,15 @@
    "unit": "U04",
    "start": 297.578,
    "end": 303.045,
-   "purpose": "The limit of the room \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The limit of the room — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06",
     "M11"
    ],
    "written": {
-    "narration": "Where could its arrow go? There\u2019s no direction left in this room that\u2019s perpendicular to all three.",
+    "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Recall the three workshop axes at their common origin and emphasize their perpendicular geometry while the question hangs."
@@ -2767,15 +2767,15 @@
    "unit": "U04",
    "start": 303.045,
    "end": 310.078,
-   "purpose": "Inside the computer \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Inside the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03",
     "M11"
    ],
    "written": {
-    "narration": "Let\u2019s step inside the computer and look at our map another way.",
+    "narration": "Let’s step inside the computer and look at our map another way.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Pan right toward the original tray-facing CRT. Leave the map behind as the computer comes forward. Continue through the glass into the dark volume and settle on one centered dot at the end of the workshop master."
@@ -2794,14 +2794,14 @@
    "unit": "U05",
    "start": 310.078,
    "end": 319.778,
-   "purpose": "Recall the workshop photograph \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Recall the workshop photograph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
    ],
    "written": {
     "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Recall the workshop photograph. The original vessel rays remain, and the narration names the word as the thing the two numbers give a direction to."
@@ -2812,7 +2812,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow \u2192 word \u2014 done in B049"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow → word — done in B049"
   },
   {
    "id": "B050",
@@ -2820,15 +2820,15 @@
    "unit": "U05",
    "start": 319.778,
    "end": 327.045,
-   "purpose": "Speed gets an axis \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Speed gets an axis — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "The projected arrows rotate around their fixed junction. The workshop\u2019s speed photograph supplies the comparison with the original plane."
+    "notes": "The projected arrows rotate around their fixed junction. The workshop’s speed photograph supplies the comparison with the original plane."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -2844,12 +2844,12 @@
    "unit": "U05",
    "start": 327.045,
    "end": 334.778,
-   "purpose": "What makes them boats? \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What makes them boats? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Recall size, history and speed on their reference axes. The cues recede while the narrator asks what the boats share."
@@ -2860,7 +2860,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off \u2014 rewritten, close after Hadi agrees"
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off — rewritten, close after Hadi agrees"
   },
   {
    "id": "B052",
@@ -2868,12 +2868,12 @@
    "unit": "U05",
    "start": 334.778,
    "end": 341.245,
-   "purpose": "Move the origin back \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Move the origin back — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Keep the differences at the tips legible while the common starting point recedes. The spoken line gives the viewer those two simultaneous references. Begin the visible retreat of the shared starting point at about 5:35.35. The tips hold their positions until the following side-view move."
@@ -2892,12 +2892,12 @@
    "unit": "U05",
    "start": 341.245,
    "end": 349.812,
-   "purpose": "See what the arrows share \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "See what the arrows share — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "The same boat rays rotate into a side view. Their long shafts line up while their tips stay slightly spread. The footage is the same as in the continuity cut."
@@ -2916,14 +2916,14 @@
    "unit": "U05",
    "start": 349.812,
    "end": 356.312,
-   "purpose": "The tip spread and shared travel \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The tip spread and shared travel — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
    ],
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Hold the long common travel and small tip spread in the same view, so the relationship to the earlier tray photograph can be inspected."
@@ -2942,18 +2942,18 @@
    "unit": "U05",
    "start": 356.312,
    "end": 365.012,
-   "purpose": "The boatness direction \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The boatness direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07",
     "M12"
    ],
    "written": {
-    "narration": "This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We\u2019ll call it boatness.",
+    "narration": "This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We’ll call it boatness.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Dim the individual shafts as the thicker average grows from their shared origin. \u201cBoatness\u201d names its direction while the original rays stay visible."
+    "notes": "Dim the individual shafts as the thicker average grows from their shared origin. “Boatness” names its direction while the original rays stay visible."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -2969,14 +2969,14 @@
    "unit": "U05",
    "start": 365.012,
    "end": 373.045,
-   "purpose": "Look down the shared shaft \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Look down the shared shaft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
    ],
    "written": {
     "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Look down the average shaft. The projected pattern aligns with the 3D workshop photograph, recovering the older picture through a change of view."
@@ -2995,12 +2995,12 @@
    "unit": "U05",
    "start": 373.045,
    "end": 379.278,
-   "purpose": "Return to the measured pair \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Return to the measured pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Return to the houseboat and cutter at neighboring tips. The existing size, age and speed labels come in as the narrator names the measurements. Each boat keeps its own nameplate and arrow."
@@ -3019,14 +3019,14 @@
    "unit": "U05",
    "start": 379.278,
    "end": 386.745,
-   "purpose": "Home and patrol \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Home and patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
    ],
    "written": {
     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Keep the measured pair and the three axes visible. A small wireframe houseboat appears on the home line and its cabin lights up. The cutter wireframe and patrol cue then appear separately. Both cues clear for the question."
@@ -3045,14 +3045,14 @@
    "unit": "U05",
    "start": 386.745,
    "end": 393.412,
-   "purpose": "Three chosen properties \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Three chosen properties — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
    ],
    "written": {
     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Hold the three existing properties during the explanation. A shorter pause leads into the regroup by purpose."
@@ -3071,12 +3071,12 @@
    "unit": "U05",
    "start": 393.412,
    "end": 399.812,
-   "purpose": "Regroup by purpose \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Regroup by purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Fade the measurement labels, then regroup the rays by purpose in the same view. Names and category labels resolve at their new tips."
@@ -3095,12 +3095,12 @@
    "unit": "U05",
    "start": 399.812,
    "end": 408.478,
-   "purpose": "Life aboard \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Life aboard — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Show the ceramic cruise ship and houseboat next to the purpose cluster, with space to read their shared live-aboard use."
@@ -3119,17 +3119,17 @@
    "unit": "U05",
    "start": 408.478,
    "end": 416.378,
-   "purpose": "Where the houseboat differs \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Where the houseboat differs — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
    ],
    "written": {
     "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Keep the previous cut\u2019s precise tip-to-tip step. The spoken cue directs attention to the labeled houseboat already established in the graph."
+    "notes": "Keep the previous cut’s precise tip-to-tip step. The spoken cue directs attention to the labeled houseboat already established in the graph."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3137,7 +3137,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #22 \"Look at the houseboat\" \u2014 done"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #22 \"Look at the houseboat\" — done"
   },
   {
    "id": "B063",
@@ -3145,12 +3145,12 @@
    "unit": "U05",
    "start": 416.378,
    "end": 423.578,
-   "purpose": "Copy the step \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Copy the step — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "Let\u2019s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+    "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. The archived animation carries a copy of the short house displacement back to the shared origin at the same length and angle. Earlier cut. Keep the dashed step visible. Move a same-length copy of the 3D displacement to the common origin. Let the copy settle there, then increase its length along the same direction."
@@ -3161,7 +3161,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 common origin with higher dims \u2014 answered, close after Hadi agrees"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 common origin with higher dims — answered, close after Hadi agrees"
   },
   {
    "id": "B064",
@@ -3169,14 +3169,14 @@
    "unit": "U05",
    "start": 423.578,
    "end": 430.412,
-   "purpose": "Toward house \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Toward house — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
    ],
    "written": {
     "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. Only after reaching the origin does the copied step grow toward the house cluster. The houseboat direction stays in view during the move. Earlier cut. The longer copy resolves into the direction labeled house. Hold the houseboat and its short step in view when the narrator returns to what makes it a boat you can live on. Then resume the approach to the house cluster."
@@ -3195,12 +3195,12 @@
    "unit": "U05",
    "start": 430.412,
    "end": 436.612,
-   "purpose": "The house cluster \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The house cluster — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Continue from the approach at the end of the preceding beat. Follow the house direction into its local fan. The halo expands into the new local origin and the surrounding shafts resolve."
@@ -3219,12 +3219,12 @@
    "unit": "U05",
    "start": 436.612,
    "end": 443.612,
-   "purpose": "Area and age \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Area and age — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Use named home examples in the local map. Floor area and age occupy distinct directions in the flat comparison."
@@ -3243,12 +3243,12 @@
    "unit": "U05",
    "start": 443.612,
    "end": 449.678,
-   "purpose": "What third property? \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What third property? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Hold the local house fan and keep floor area and age legible while the narrator asks about a third property. Let the question breathe. Material appears with the answer in the next beat."
@@ -3259,7 +3259,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #24 materials sorted by cost \u2014 done; splice glitch at 7:27.4"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #24 materials sorted by cost — done; splice glitch at 7:27.4"
   },
   {
    "id": "B068",
@@ -3267,15 +3267,15 @@
    "unit": "U05",
    "start": 449.678,
    "end": 455.812,
-   "purpose": "Choose a property of the materials \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Choose a property of the materials — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Wood, brick, and stone can be sorted by price or by how long they last.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Current cut. The existing arrows and their origin carry through the turn. Material colors identify wood, brick and stone, then a single continuous cost axis rises on \u201cprice.\u201d The colors overlap in the plotted space. Earlier cut. Keep the house rays visible and introduce the material colors in the legend as wood, brick, and stone are named."
+    "notes": "Current cut. The existing arrows and their origin carry through the turn. Material colors identify wood, brick and stone, then a single continuous cost axis rises on “price.” The colors overlap in the plotted space. Earlier cut. Keep the house rays visible and introduce the material colors in the legend as wood, brick, and stone are named."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3291,13 +3291,13 @@
    "unit": "U05",
    "start": 455.812,
    "end": 455.812,
-   "purpose": "Material cost as a third direction \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Material cost as a third direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried",
-    "archived_narration": "Here, we\u2019re comparing houses by the cost of their materials, alongside floor area and age."
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried",
+    "archived_narration": "Here, we’re comparing houses by the cost of their materials, alongside floor area and age."
    },
    "visual": {
     "notes": "Add a continuously scaled material-cost direction alongside floor area and age. Move each example by its own illustrative value."
@@ -3308,7 +3308,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "archived: removed from current cut (Archived \u00b7 removed at 7:32.600); zero length at the cut point. Doc verdict: Strong. Open for review.. Open: Hadi comment #24 \u2014 archived"
+   "status": "archived: removed from current cut (Archived · removed at 7:32.600); zero length at the cut point. Doc verdict: Strong. Open for review.. Open: Hadi comment #24 — archived"
   },
   {
    "id": "B070",
@@ -3316,12 +3316,12 @@
    "unit": "U05",
    "start": 455.812,
    "end": 455.812,
-   "purpose": "Material costs overlap \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Material costs overlap — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried",
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried",
     "archived_narration": "The prices overlap. Some wood costs more than some brick, so the houses gather in loose clusters."
    },
    "visual": {
@@ -3333,7 +3333,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "archived: removed from current cut (Archived \u00b7 removed at 7:32.600); zero length at the cut point. Doc verdict: Mixed. Flagged for the next review.. Open: Hadi comment #24 \u2014 archived"
+   "status": "archived: removed from current cut (Archived · removed at 7:32.600); zero length at the cut point. Doc verdict: Mixed. Flagged for the next review.. Open: Hadi comment #24 — archived"
   },
   {
    "id": "B071",
@@ -3341,15 +3341,15 @@
    "unit": "U05",
    "start": 455.812,
    "end": 462.212,
-   "purpose": "Pull back from the homes \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Pull back from the homes — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Restore the house fan\u2019s prior orientation and pull back. Its many local directions contract around their shared mean."
+    "notes": "Restore the house fan’s prior orientation and pull back. Its many local directions contract around their shared mean."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3365,12 +3365,12 @@
    "unit": "U05",
    "start": 462.212,
    "end": 470.345,
-   "purpose": "A shared origin \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A shared origin — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Continue pulling back until house and boatness can be traced toward the shared origin in one view."
@@ -3389,14 +3389,14 @@
    "unit": "U05",
    "start": 470.345,
    "end": 477.945,
-   "purpose": "Ask about the cutter \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Ask about the cutter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
    ],
    "written": {
     "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Come back to the local boats and the cutter question. The offset is legible against the houseboat comparison already in the film."
@@ -3415,14 +3415,14 @@
    "unit": "U05",
    "start": 477.945,
    "end": 483.778,
-   "purpose": "Toward patrol \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Toward patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
    ],
    "written": {
     "narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Carry the cutter offset back to the shared origin. It points toward the patrol neighborhood while retaining its direction."
@@ -3441,12 +3441,12 @@
    "unit": "U05",
    "start": 483.778,
    "end": 489.045,
-   "purpose": "Sport and transport \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Sport and transport — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Keep patrol in view while smaller transfers open the sport and transport groups from the other boat purposes."
@@ -3465,12 +3465,12 @@
    "unit": "U05",
    "start": 489.045,
    "end": 495.945,
-   "purpose": "Cabin and manor \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Cabin and manor — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Recall the timber cabin and stone manor at the house tip. Both belong to the same house direction while their local positions remain distinct."
@@ -3489,12 +3489,12 @@
    "unit": "U05",
    "start": 495.945,
    "end": 502.845,
-   "purpose": "Wood, brick and stone \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Wood, brick and stone — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Trace the separate material directions for wood, brick and stone out of the house neighborhood in a stagger."
@@ -3513,12 +3513,12 @@
    "unit": "U06",
    "start": 502.845,
    "end": 509.512,
-   "purpose": "Properties also have directions \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Properties also have directions — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Size and age can have directions too. So can location, or speed, the third number we gave each boat.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Open size, age, location and speed as separate rays on the same concept chart."
@@ -3537,14 +3537,14 @@
    "unit": "U06",
    "start": 509.512,
    "end": 516.612,
-   "purpose": "Three directions in the house view \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Three directions in the house view — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
    ],
    "written": {
     "narration": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Keep floor area, age, and material cost visible in the house neighborhood. Hold the chart through the takeaway and the opening of the training beat."
@@ -3555,7 +3555,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #25 \"this is the concept space\" \u2014 done"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #25 \"this is the concept space\" — done"
   },
   {
    "id": "B080",
@@ -3563,7 +3563,7 @@
    "unit": "U06",
    "start": 516.612,
    "end": 525.212,
-   "purpose": "Directions learned from text \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Directions learned from text — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03",
     "M13"
@@ -3571,7 +3571,7 @@
    "written": {
     "narration": "These are a few examples from English. A language model learns directions like these from patterns in its training text.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Settle the English concept map and its property labels as the voice connects the plotted directions to patterns in training text."
@@ -3590,12 +3590,12 @@
    "unit": "U06",
    "start": 525.212,
    "end": 532.678,
-   "purpose": "Families of concepts \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Families of concepts — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Fade the outgoing detailed house and boatness callouts before the compact tip labels take over, then rotate the existing rays into families."
@@ -3606,7 +3606,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #26 useless sentence \u2014 removed"
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #26 useless sentence — removed"
   },
   {
    "id": "B082",
@@ -3614,12 +3614,12 @@
    "unit": "U06",
    "start": 532.678,
    "end": 539.045,
-   "purpose": "Things people do \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Things people do — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Complete the activity group with patrol, sport and transport. Hold the four families together before changing the scale."
@@ -3638,14 +3638,14 @@
    "unit": "U06",
    "start": 539.045,
    "end": 546.045,
-   "purpose": "Will a different word find the same idea? \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Will a different word find the same idea? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M13"
    ],
    "written": {
-    "narration": "We\u2019ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+    "narration": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. The English concept fan shrinks into one neighborhood. The same projected branches grow from a shared origin into the first twelve-language reveal at about 9:03.6. Earlier cut. Let the established concept chart give way to the English neighborhood. The existing boat reference becomes the visible example for the question about changing the word."
@@ -3656,7 +3656,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #27 reveal now a question \u2014 done; #29 why twelve languages \u2014 recommend close or explain"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #27 reveal now a question — done; #29 why twelve languages — recommend close or explain"
   },
   {
    "id": "B084",
@@ -3664,12 +3664,12 @@
    "unit": "U06",
    "start": 546.045,
    "end": 552.712,
-   "purpose": "English as one neighborhood \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "English as one neighborhood — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "In English, it\u2019s boat. In Spanish, it\u2019s barco. See where the Spanish example lands.",
+    "narration": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. Start wide, then approach English and Spanish through that same atlas. The matching gold rays and their words appear on the spoken examples. Earlier cut. Keep the English boat ray visible. Reveal Spanish alongside it and highlight barco at the end of the corresponding illustrated direction. Reveal the Spanish neighborhood first. Its gold direction and barco label arrive together on the word."
@@ -3680,7 +3680,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #28 language-space entry / mention Google \u2014 gold-ray link proposed, no Google"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #28 language-space entry / mention Google — gold-ray link proposed, no Google"
   },
   {
    "id": "B085",
@@ -3688,14 +3688,14 @@
    "unit": "U06",
    "start": 552.712,
    "end": 560.045,
-   "purpose": "From boat to barco \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From boat to barco — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M13"
    ],
    "written": {
     "narration": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. Hold the close-up on the same two neighborhoods and the matching gold directions. Earlier cut. Hold both neighborhoods long enough to compare boat and barco. Carry the same vessel cue and the shared highlight across the two local charts. Highlight the boat and barco tips together, then brighten their matching vessel shapes."
@@ -3714,17 +3714,17 @@
    "unit": "U06",
    "start": 560.045,
    "end": 565.978,
-   "purpose": "Widen the language map \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Widen the language map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M13"
    ],
    "written": {
     "narration": "That gives us a way to follow one meaning from one language to another. Now try it without either name.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Current cut. Pull back through the same spatial layout to the second twelve-language reveal at about 9:20.7. The gold pair stays visible as both words clear on \u201cwithout either name.\u201d Earlier cut. Keep the English and Spanish maps large in the center. A brief gold path links boat and barco. The other ten projections appear in two staggered rows with legible names and separately drawn silhouettes."
+    "notes": "Current cut. Pull back through the same spatial layout to the second twelve-language reveal at about 9:20.7. The gold pair stays visible as both words clear on “without either name.” Earlier cut. Keep the English and Spanish maps large in the center. A brief gold path links boat and barco. The other ten projections appear in two staggered rows with legible names and separately drawn silhouettes."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3732,7 +3732,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #29 why twelve; #30 richer language animation \u2014 decide then polish; #31/#32 (B086 part) done"
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #29 why twelve; #30 richer language animation — decide then polish; #31/#32 (B086 part) done"
   },
   {
    "id": "B087",
@@ -3740,7 +3740,7 @@
    "unit": "U07",
    "start": 565.978,
    "end": 573.645,
-   "purpose": "From a word to a phrase \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From a word to a phrase — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M02",
     "M12"
@@ -3748,7 +3748,7 @@
    "written": {
     "narration": "The word boat points us toward boatness. Can a phrase take us there too?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. The English gold ray moves into the existing dictionary diagram. The word boat returns when the narration names it. The phrase remains covered until the next beat. Earlier cut. Gather the language map into the familiar gold boat direction, then introduce the dictionary card with boat still visible as the narration asks whether a phrase can take us there."
@@ -3759,7 +3759,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #31/#32 (B087 side) \u2014 deferred, out of scope"
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #31/#32 (B087 side) — deferred, out of scope"
   },
   {
    "id": "B088",
@@ -3767,12 +3767,12 @@
    "unit": "U07",
    "start": 573.645,
    "end": 580.445,
-   "purpose": "Each word brings a direction \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Each word brings a direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "A vessel made to travel on water. Each word brings its own direction.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Reveal the definition word by word as it is read. Give its words their individual direction symbols after the second sentence starts."
@@ -3783,7 +3783,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #33 \"a vessel made to travel on water\" confusing \u2014 deferred, out of scope"
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #33 \"a vessel made to travel on water\" confusing — deferred, out of scope"
   },
   {
    "id": "B089",
@@ -3791,14 +3791,14 @@
    "unit": "U07",
    "start": 580.445,
    "end": 587.645,
-   "purpose": "The phrase points back toward boatness \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The phrase points back toward boatness — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
    "written": {
     "narration": "Together, they point back toward the same idea.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Group the component symbols with a bracket. A second ray grows from the same origin and lands close to the gold reference direction."
@@ -3817,14 +3817,14 @@
    "unit": "U07",
    "start": 587.645,
    "end": 597.145,
-   "purpose": "From words to tokens \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From words to tokens — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M12"
    ],
    "written": {
-    "narration": "A language model works with pieces of text called tokens. Here, let\u2019s split boatness into boat and its ending.",
+    "narration": "A language model works with pieces of text called tokens. Here, let’s split boatness into boat and its ending.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Carry the reference ray from the dictionary to the whole example word boatness. Separate boat and ness, each with its own sphere, after the narrator introduces the example split."
@@ -3843,12 +3843,12 @@
    "unit": "U07",
    "start": 597.145,
    "end": 605.445,
-   "purpose": "Combine boat and ness \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Combine boat and ness — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Boat names the vessel. The ending points us to what boats share. In our sketch, the pieces give us one direction together.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Keep the two pieces visible. Group them and reveal a single boatness direction symbol beneath them. The sketch shows one combined result without drawing an addition operation."
@@ -3867,14 +3867,14 @@
    "unit": "U07",
    "start": 605.445,
    "end": 613.245,
-   "purpose": "A second route to boatness \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "A second route to boatness — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M12"
    ],
    "written": {
     "narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "The reference plot keeps the gold boatness label. The definition joins it as a separate aqua ray labeled boat, with its own lead line. The aqua label settles out as the container comparison begins."
@@ -3889,21 +3889,21 @@
   },
   {
    "id": "B093",
-   "title": "Change the vessel\u2019s job",
+   "title": "Change the vessel’s job",
    "unit": "U07",
    "start": 613.245,
    "end": 622.278,
-   "purpose": "Change the vessel\u2019s job \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Change the vessel’s job — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M15"
    ],
    "written": {
     "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Use the existing definition card. Replace \u201ctravel on\u201d with \u201cstore,\u201d retaining the vessel and water. The new input appears with its own sphere and the resulting container ray goes to another part of the same plot."
+    "notes": "Use the existing definition card. Replace “travel on” with “store,” retaining the vessel and water. The new input appears with its own sphere and the resulting container ray goes to another part of the same plot."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3919,17 +3919,17 @@
    "unit": "U07",
    "start": 622.278,
    "end": 629.978,
-   "purpose": "The text calculator \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The text calculator — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M15"
    ],
    "written": {
     "narration": "We can think of this as a text calculator. Change what goes in, and the direction that comes out can change.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "\u201cText calculator\u201d appears above the example. Reuse the input words, the combined direction and the contrasting result as the narrator explains what can change when the inputs change."
+    "notes": "“Text calculator” appears above the example. Reuse the input words, the combined direction and the contrasting result as the narrator explains what can change when the inputs change."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3945,15 +3945,15 @@
    "unit": "U07",
    "start": 629.978,
    "end": 637.712,
-   "purpose": "Two phrases become a sentence \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Two phrases become a sentence — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Keep the plot on the right. Reveal \u201cThe boat\u201d and \u201ccrossed the lake\u201d as separate phrase groups on the left, with a direction under each word and then one below each phrase. Both phrase directions meet at a single sentence sphere and a new plotted ray."
+    "notes": "Keep the plot on the right. Reveal “The boat” and “crossed the lake” as separate phrase groups on the left, with a direction under each word and then one below each phrase. Both phrase directions meet at a single sentence sphere and a new plotted ray."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3969,15 +3969,15 @@
    "unit": "U07",
    "start": 637.712,
    "end": 645.312,
-   "purpose": "Add time and purpose \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Add time and purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "The crossing remains on its original line. Add \u201cbefore dawn to bring the keeper home\u201d below it, word by word, and trace those contributions into the new direction. The graphic adds time and purpose to the same crossing."
+    "notes": "The crossing remains on its original line. Add “before dawn to bring the keeper home” below it, word by word, and trace those contributions into the new direction. The graphic adds time and purpose to the same crossing."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -3993,15 +3993,15 @@
    "unit": "U07",
    "start": 645.312,
    "end": 654.612,
-   "purpose": "Three sentences become a paragraph \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Three sentences become a paragraph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Show the lantern sentence above the crossing and the keeper\u2019s arrival below it. Give each sentence its own sphere on the right of the card. Send their contributions into a single paragraph direction."
+    "notes": "Show the lantern sentence above the crossing and the keeper’s arrival below it. Give each sentence its own sphere on the right of the card. Send their contributions into a single paragraph direction."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -4017,12 +4017,12 @@
    "unit": "U07",
    "start": 654.612,
    "end": 663.312,
-   "purpose": "The crossing becomes a chapter \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "The crossing becomes a chapter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "The keeper sets out, crosses the lake, and finds the landing by its lantern. That\u2019s our first chapter. The next two follow the coast and the river.",
+    "narration": "The keeper sets out, crosses the lake, and finds the landing by its lantern. That’s our first chapter. The next two follow the coast and the river.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "The chapter card shows the keeper setting out, crossing the lake and finding the lantern-lit landing. Those three steps settle into Across the lake. The coast and river chapters then appear in the original layout."
@@ -4041,7 +4041,7 @@
    "unit": "U07",
    "start": 663.312,
    "end": 672.245,
-   "purpose": "Three journeys become a book \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Three journeys become a book — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M02",
     "M15"
@@ -4049,10 +4049,10 @@
    "written": {
     "narration": "Across all three journeys, somebody has to find the way home. That's what the book is about. We got there by adding to one crossing.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Move the established chapters into a physical book on the left. Its pages, colored tabs and closing cover remain visible next to the calculator plot. The cover reads \u201cFinding our way home.\u201d The book has its own sphere and plotted direction."
+    "notes": "Move the established chapters into a physical book on the left. Its pages, colored tabs and closing cover remain visible next to the calculator plot. The cover reads “Finding our way home.” The book has its own sphere and plotted direction."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -4068,7 +4068,7 @@
    "unit": "U08",
    "start": 672.245,
    "end": 680.412,
-   "purpose": "Return to the original map \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Return to the original map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M02",
     "M09",
@@ -4077,7 +4077,7 @@
    "written": {
     "narration": "Our tray gave us three ways to compare boats. A houseboat gives us something else to ask about. It's a boat and it's a home.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Let the book withdraw. Carry the boatness reference shaft from its calculator position into the shared origin of the earlier concept map. The original colored rays and faceted neighborhoods come back into view."
@@ -4096,12 +4096,12 @@
    "unit": "U08",
    "start": 680.412,
    "end": 688.612,
-   "purpose": "Boat and house neighborhoods \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Boat and house neighborhoods — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "On the boat map, we can ask how fast it goes. On the house map, we can ask how much room it has.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Reframe the concept map to make room for the two local views. Connect the boat tip to the boat inset and the house tip to the house inset. Emphasize speed in the boat view and floor area in the house view when they are spoken."
@@ -4120,15 +4120,15 @@
    "unit": "U08",
    "start": 688.612,
    "end": 697.378,
-   "purpose": "What a wooden boat borrows \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "What a wooden boat borrows — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Keep both neighborhood insets and the main map in place. Move a shorter, parallel copy of the wood direction to the boatness shaft. Mark the end as \u201cwooden boat.\u201d"
+    "notes": "Keep both neighborhood insets and the main map in place. Move a shorter, parallel copy of the wood direction to the boatness shaft. Mark the end as “wooden boat.”"
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -4144,14 +4144,14 @@
    "unit": "U08",
    "start": 697.378,
    "end": 706.145,
-   "purpose": "More directions than we can show \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "More directions than we can show — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
    ],
    "written": {
     "narration": "Each window shows three selected directions. We can swap one for another. The model has many more coordinates than we can show.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "The global map, houseboat link and both local views remain registered. In the upper inset, the third displayed direction changes from material to location. No unnamed rays appear. The next beat gives the width as a separate model fact."
@@ -4170,20 +4170,20 @@
    "unit": "U08",
    "start": 706.145,
    "end": 714.845,
-   "purpose": "12,288 dimensions \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "12,288 dimensions — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
     "M11"
    ],
    "written": {
-    "narration": "The largest GPT Three used twelve thousand two hundred eighty-eight dimensions. That\u2019s the number of coordinates available to represent each position.",
+    "narration": "The largest GPT Three used twelve thousand two hundred eighty-eight dimensions. That’s the number of coordinates available to represent each position.",
     "on_screen_text": [
      "GPT"
     ],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "On the same map, add \u201c12,288 dimensions\u201d and \u201cLargest GPT-3.\u201d The local insets and wood contribution remain in view, with location as the house inset\u2019s third displayed direction."
+    "notes": "On the same map, add “12,288 dimensions” and “Largest GPT-3.” The local insets and wood contribution remain in view, with location as the house inset’s third displayed direction."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -4199,14 +4199,14 @@
    "unit": "U08",
    "start": 714.845,
    "end": 722.378,
-   "purpose": "Could context change the direction? \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Could context change the direction? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M16"
    ],
    "written": {
     "narration": "Imagine hearing the same word twice. If the words around it change, could its direction change too?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Hold the recap graphic. The question about the same word in two contexts plays over the settled drawing."
@@ -4217,7 +4217,7 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Weak. Flagged for the next review.. Open: Hadi comment #21 don't start with \"Imagine\" \u2014 deferred, out of scope"
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Weak. Flagged for the next review.. Open: Hadi comment #21 don't start with \"Imagine\" — deferred, out of scope"
   },
   {
    "id": "B106",
@@ -4225,17 +4225,17 @@
    "unit": "U08",
    "start": 722.378,
    "end": 729.778,
-   "purpose": "Bank at the computer \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Bank at the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03"
    ],
    "written": {
     "narration": "Take the word bank. On its own, you might picture a place where you keep your money.",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
-    "notes": "Pull back from that exact graphic on the CRT. The bezel, keys, table and tray come into view, followed by the workshop and open casements. The map stays attached to the screen as the narration introduces one meaning of \u201cbank.\u201d"
+    "notes": "Pull back from that exact graphic on the CRT. The bezel, keys, table and tray come into view, followed by the workshop and open casements. The map stays attached to the screen as the narration introduces one meaning of “bank.”"
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
@@ -4251,14 +4251,14 @@
    "unit": "U08",
    "start": 729.778,
    "end": 738.178,
-   "purpose": "Bank by the river \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Bank by the river — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M16"
    ],
    "written": {
     "narration": "Meet me at the bank. If you heard that here by the river, where would you go?",
     "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi \u2014 all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
    },
    "visual": {
     "notes": "Current cut. The existing window-to-river movement plays under the original narration and score. The added river sound effect was removed from the mix. Earlier cut. Continue the same camera move across the sill. The canoe, water and far shore become clear through the opening and remain visible outside. Let the river view hold after the final question."
@@ -4277,7 +4277,7 @@
   "source": "Centered-Tabletop-Study.blend (ChatGPT 1D-Approved), read as data with autoexec disabled by tools/blender/export_set.py",
   "units": "Blender metres; screen in film px (1280x720, y down)",
   "camera": {
-   "name": "Opening camera \u2022 1280 \u00d7 720",
+   "name": "Opening camera • 1280 × 720",
    "location": [
     -1.0833,
     -9.6831,
@@ -9697,7 +9697,7 @@
   "line-b023": {
    "src": "assets/voice/lines/B023_above-and-below-the-line.wav",
    "sha256": "bdca7df85f6aaac00700da42087f70fb69140cbfaa04cd8e0bf2d1149703de85",
-   "note": "Clean voice line B023 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let\u2019s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.\""
+   "note": "Clean voice line B023 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.\""
   },
   "line-b024": {
    "src": "assets/voice/lines/B024_what-about-a-yacht.wav",
@@ -9707,7 +9707,7 @@
   "line-b025": {
    "src": "assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
    "sha256": "01faa925fb2566ba75e1c0a8e889b9b8fd4908af6244379655c249d624cf8292",
-   "note": "Clean voice line B025 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"And where would you put a runabout? It\u2019s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.\""
+   "note": "Clean voice line B025 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.\""
   },
   "line-b026": {
    "src": "assets/voice/lines/B026_size-and-history.wav",
@@ -9727,12 +9727,12 @@
   "line-b029": {
    "src": "assets/voice/lines/B029_almost-the-same-way.wav",
    "sha256": "24293c7050d6c680f3597128df4e78e09d0b3c392d333d2f9b475052dcfe82e4",
-   "note": "Clean voice line B029 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way.\""
+   "note": "Clean voice line B029 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.\""
   },
   "line-b031": {
    "src": "assets/voice/lines/B031_add-more-vessel-words.wav",
    "sha256": "030c49824b52940af87958d28f63b19e65fca8a235d360a31c0feb1becca8620",
-   "note": "Clean voice line B031 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let\u2019s add a few more vessel words.\""
+   "note": "Clean voice line B031 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"Let’s add a few more vessel words.\""
   },
   "line-b033b": {
    "src": "assets/voice/lines/B033b_back-to-the-tray.wav",
@@ -9747,7 +9747,7 @@
   "line-b035": {
    "src": "assets/voice/lines/B035_slide-the-speedboat.wav",
    "sha256": "b70f52c2038e65e4097f0c4286085801192d7fab0145ce8c50d7009ebda749df",
-   "note": "Clean voice line B035 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They\u2019re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\""
+   "note": "Clean voice line B035 (one file per line, cut from ChatGPT clean-dialogue.wav at silences): \"They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.\""
   },
   "voice-07-take": {
    "src": "assets/voice/lines/B007_voice_language-models.wav",
@@ -26898,7 +26898,17 @@
              9
             ]
            ],
-           "opacity": 0.66
+           "opacity": [
+            [
+             14.71,
+             0
+            ],
+            [
+             15.01,
+             0.66,
+             "smooth"
+            ]
+           ]
           }
          },
          {
@@ -26961,14 +26971,16 @@
            "opacity": [
             [
              14.71,
-             0.1
+             0
             ],
             [
-             14.79,
-             1
+             15.01,
+             1,
+             "smooth"
             ]
            ]
-          }
+          },
+          "why_entry": "F13 (Muse, B005 audit): the card arrives with a 0.3 s eased fade; it used to jump from 10% to full in 0.08 s (a 2-frame flash)"
          }
         ]
        }
@@ -27040,8 +27052,9 @@
              0
             ],
             [
-             14.94,
-             1
+             15.07,
+             1,
+             "smooth"
             ]
            ]
           },
