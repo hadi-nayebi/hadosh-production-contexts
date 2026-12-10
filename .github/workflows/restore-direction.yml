@@ -1,0 +1,34 @@
+name: Restore verified Direction runtime assets
+on:
+  push:
+    branches: [section-zero/opening-1d]
+    paths: [.github/workflows/restore-direction.yml]
+permissions:
+  contents: write
+jobs:
+  restore:
+    if: github.sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            .github
+            section-zero/direction/final-editable
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: hadi-nayebi/hadi-nayebi.github.io
+          ref: 603923098eeec70e791eb6e2033c8cf5b1f42f17
+          path: pages-release
+          persist-credentials: false
+          sparse-checkout: workshop/direction
+      - name: Verify and restore the runtime files
+        run: |
+          set -euo pipefail
+          project=section-zero/direction/final-editable
+          node .github/scripts/restore-direction.cjs pages-release/workshop/direction "$project"
+          git add -- "$project/assets"
+          git diff --cached --check
+          git -c user.name='Hadosh Direction deployment' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Restore all 2,095 verified Direction runtime assets'
+          git push origin HEAD:refs/heads/section-zero/opening-1d

@@ -11,7 +11,26 @@
 .play{width:0;height:0;border-left:16px solid #f8fbff;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:translateX(2px)}
 #action.named{border-radius:25px;width:auto;height:auto;padding:12px 24px;white-space:nowrap;font:600 15px system-ui}
 #message{position:absolute;left:10%;right:10%;bottom:10%;text-align:center;color:#fff;background:#111b;padding:12px}#folder{display:none}
-</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output></main>
+
+#transport{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(2px,1vw,12px);padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(transparent,#03060bea);transition:opacity 160ms}
+#transport[hidden]{display:none}
+#screen.quiet #transport:not(:has(:focus-visible)){opacity:0;pointer-events:none}
+#transport button{min-width:44px;min-height:44px;border:0;color:white;background:transparent;font:600 14px system-ui;cursor:pointer}
+#transport button:hover,#transport button:focus-visible{background:#fff2;border-radius:6px}
+#scrubber{width:100%;min-width:0;min-height:36px;margin:0;accent-color:#fff;cursor:pointer}
+#clock{font:500 12px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+#wide{font-size:24px!important}
+#wide[hidden]{display:none}
+</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output>
+<div id="transport" role="group" aria-label="Playback controls" hidden>
+<button id="playback" type="button">Play</button>
+<button id="back" type="button" aria-label="Back 5 seconds">−5s</button>
+<button id="forward" type="button" aria-label="Forward 5 seconds">+5s</button>
+<input id="scrubber" type="range" min="0" max="0" step="0.01" value="0" aria-label="Seek">
+<span id="clock" aria-hidden="true"></span>
+<button id="wide" type="button" aria-label="Enter full screen" title="Full screen">⛶</button>
+</div>
+</main>
 
 <script>
 'use strict';
@@ -1008,6 +1027,69 @@ async function buildNode(u, n, parent) {
     for (const draw of children) draw(t);
   };
 }
+
+const transport = document.querySelector('#transport');
+const playback = document.querySelector('#playback');
+const scrubber = document.querySelector('#scrubber');
+const counter = document.querySelector('#clock');
+const wide = document.querySelector('#wide');
+let hideControls;
+let resumeAfterScrub = false;
+function runtimeLabel(seconds) {
+  const whole = Math.floor(seconds);
+  return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+}
+function syncControls() {
+  playback.textContent = playing ? 'Pause' : elapsed >= duration ? 'Replay' : 'Play';
+  scrubber.value = elapsed;
+  scrubber.setAttribute('aria-valuetext', runtimeLabel(elapsed) + ' of ' + runtimeLabel(duration));
+  counter.textContent = runtimeLabel(elapsed) + ' / ' + runtimeLabel(duration);
+}
+function showControls() {
+  screenEl.classList.remove('quiet');
+  clearTimeout(hideControls);
+  if (playing) hideControls = setTimeout(() => screenEl.classList.add('quiet'), 2500);
+}
+function togglePlayback() {
+  if (playing) paused('Resume');
+  else start();
+}
+transport.addEventListener('click', event => event.stopPropagation());
+screenEl.addEventListener('pointermove', showControls);
+screenEl.addEventListener('pointerdown', showControls);
+playback.onclick = togglePlayback;
+document.querySelector('#back').onclick = () => seek(elapsed - 5);
+document.querySelector('#forward').onclick = () => seek(elapsed + 5);
+scrubber.addEventListener('pointerdown', () => {
+  resumeAfterScrub = playing;
+  if (playing) paused('Resume');
+});
+scrubber.addEventListener('input', () => seek(Number(scrubber.value)));
+scrubber.addEventListener('change', () => {
+  if (resumeAfterScrub) start();
+  resumeAfterScrub = false;
+});
+scrubber.addEventListener('pointerup', () => {
+  if (resumeAfterScrub) start();
+  resumeAfterScrub = false;
+});
+scrubber.addEventListener('pointercancel', () => { resumeAfterScrub = false; });
+wide.hidden = !document.fullscreenEnabled;
+wide.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await screenEl.requestFullscreen();
+  } catch (error) {
+    console.warn('Full screen unavailable', error);
+  }
+};
+document.addEventListener('fullscreenchange', () => {
+  const label = document.fullscreenElement ? 'Exit full screen' : 'Enter full screen';
+  wide.setAttribute('aria-label', label);
+  wide.title = label;
+  resize();
+});
+
 function paint(t) {
   for (const u of units) {
     const active = t >= u.start && t < u.start + u.duration;
@@ -1031,6 +1113,7 @@ function seek(t) {
   origin = performance.now() - elapsed * 1000;
   paint(Math.min(elapsed, duration - .001));
   if (playing && audioClips.length) scheduleSound(elapsed);
+  syncControls();
 }
 function stop() {
   for (const v of film.querySelectorAll("video")) v.pause();
@@ -1041,6 +1124,8 @@ function stop() {
 function paused(label) {
   stop();
   button(label, start, true);
+  syncControls();
+  showControls();
 }
 
 function tick(now) {
@@ -1048,6 +1133,7 @@ function tick(now) {
   const position = audioClips.length ? soundContext.currentTime - soundOrigin : (now - origin) / 1000;
   elapsed = Math.max(0, Math.min(duration, position));
   paint(Math.min(elapsed, duration - .001));
+  syncControls();
   if (elapsed >= duration) {
     paused('Replay');
     return;
@@ -1065,6 +1151,8 @@ async function start() {
       scheduleSound(elapsed);
     }
     playing = true;
+    syncControls();
+    showControls();
     origin = performance.now() - elapsed * 1000;
     frameRequest = requestAnimationFrame(tick);
   } catch (error) {
@@ -1112,6 +1200,9 @@ async function init() {
   if (!duration) throw Error('No playable units in review range');
   ready = true;
   paint(0);
+  scrubber.max = duration;
+  transport.hidden = false;
+  syncControls();
   button('Play', start, true);
 }
 function loadFolder(list) {
@@ -1128,10 +1219,11 @@ function loadFolder(list) {
 }
 document.querySelector('#folder').onchange = e => loadFolder(e.target.files);
 screenEl.onclick = () => {
-  if (playing) paused('Resume');
+  if (!ready) return;
+  togglePlayback();
 };
 document.onkeydown = e => {
-  if (!ready) return;
+  if (!ready || e.target.closest?.('button,input')) return;
   if ([' ', 'k', 'ArrowRight', 'ArrowLeft', 'Home'].includes(e.key)) e.preventDefault();
   if (e.key === ' ' || e.key === 'k') {
     if (playing) paused('Resume');else start();
