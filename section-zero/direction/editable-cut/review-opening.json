@@ -287,6 +287,14 @@
   "assets": {
     "review": {
       "src": "assets/direction-review.mp4"
+    },
+    "line-b007": {
+      "src": "assets/opening/beat007-dialogue.wav",
+      "source": "Matched dry read; native rate with leading, trailing and internal silence trimmed"
+    },
+    "score-b007": {
+      "src": "assets/opening/beat007-score.m4a",
+      "source": "Workshop Mix Source · score aligned at original position"
     }
   },
   "root": {
@@ -299,11 +307,60 @@
         "sourceStart": 0
       },
       {
-        "id": "original-program-audio",
+        "id": "program-audio-before-b007",
         "type": "audio",
         "asset": "review",
-        "sourceStart": 0
+        "time": [
+          0,
+          23.9
+        ]
+      },
+      {
+        "id": "b007-matched-dry-narration",
+        "type": "audio",
+        "asset": "line-b007",
+        "time": [
+          23.9,
+          31.333333333333332
+        ],
+        "gain": 0.75
+      },
+      {
+        "id": "b007-original-workshop-score",
+        "type": "audio",
+        "asset": "score-b007",
+        "time": [
+          23.9,
+          31.333333333333332
+        ],
+        "gain": 0.105
+      },
+      {
+        "id": "program-audio-after-b007",
+        "type": "audio",
+        "asset": "review",
+        "time": [
+          31.333333333333332,
+          238
+        ],
+        "sourceStart": 31.333333333333332
       }
     ]
-  }
+  },
+  "audioCorrections": [
+    {
+      "id": "B007",
+      "range": [
+        23.9,
+        31.333333333333332
+      ],
+      "replaces": "Mixed program-audio splice around 0:29",
+      "rate": 1,
+      "checks": [
+        "Recognized complete approved sentence after silence-only trim",
+        "Checked against original duration"
+      ],
+      "listeningReview": "Pending"
+    }
+  ]
 }

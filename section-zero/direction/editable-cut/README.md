@@ -9,3 +9,7 @@ The first 3:58 and the passage after 5:00.900 use the existing picture and progr
 Workshop speech for the new span comes from time-aligned clean dialogue and the original CRT narration takes. The instrument bed is a separately mounted asset. There are no added sound effects in the reconstructed span. The original camera shutters visible in the old review may be heard only in source ranges that still use that review.
 
 Working project branch: https://github.com/hadi-nayebi/hadosh-production-contexts/tree/section-zero/opening-1d/section-zero/direction/editable-cut
+
+Beat 007 uses a fresh dry read of the approved sentence at native speech rate. The original score is mounted independently over the same video. The transcript and duration passed checks. A human listening review is pending.
+
+[Browser source ZIP](https://drive.google.com/file/d/1cpwIZCEEH8eG77D8WDs1907iaQVaLF5o/view?usp=drivesdk)
