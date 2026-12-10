@@ -158,6 +158,51 @@
             ]
           },
           {
+            "id": "restage-b1-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b1-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": [
+                    [
+                      1.5039830508474576,
+                      0
+                    ],
+                    [
+                      1.958050847457627,
+                      0.96
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
             "id": "restage-b1-crt-bezel-spill",
             "type": "group",
             "box": [0,0,1,1],
@@ -615,6 +660,42 @@
             ]
           },
           {
+            "id": "restage-b2-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b2-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": 0.96
+                }
+              }
+            ]
+          },
+          {
             "id": "restage-b2-dictionary",
             "type": "group",
             "box": [0,0,1,1],
@@ -1044,6 +1125,42 @@
             ]
           },
           {
+            "id": "restage-b3-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b3-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": 0.96
+                }
+              }
+            ]
+          },
+          {
             "id": "restage-b3-crt-bezel-spill",
             "type": "group",
             "box": [0,0,1,1],
@@ -1446,6 +1563,42 @@
             ]
           },
           {
+            "id": "restage-b4-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b4-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": 0.96
+                }
+              }
+            ]
+          },
+          {
             "id": "restage-b4-dictionary",
             "type": "group",
             "box": [0,0,1,1],
@@ -1779,6 +1932,42 @@
                 "box": [807,266,272,259],
                 "asset": "pc29",
                 "tracks": {"opacity":1}
+              }
+            ]
+          },
+          {
+            "id": "restage-b5-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b5-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": 0.96
+                }
               }
             ]
           },
@@ -2128,6 +2317,42 @@
                 "box": [807,266,272,259],
                 "asset": "pc29",
                 "tracks": {"opacity":1}
+              }
+            ]
+          },
+          {
+            "id": "restage-b6-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b6-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": 0.96
+                }
               }
             ]
           },
@@ -2500,6 +2725,54 @@
                 "box": [807,266,272,259],
                 "asset": "pc29",
                 "tracks": {"opacity":1}
+              }
+            ]
+          },
+          {
+            "id": "restage-b7-llm-display",
+            "type": "group",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "css": {
+              "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+            },
+            "children": [
+              {
+                "id": "b7-llm-display",
+                "type": "text",
+                "text": "LLM",
+                "box": [
+                  889,
+                  489,
+                  106,
+                  44
+                ],
+                "css": {
+                  "display": "grid",
+                  "placeItems": "center",
+                  "font": "700 31px Arial, sans-serif",
+                  "color": "#e2f7cb",
+                  "textShadow": "0 0 6px #93d883"
+                },
+                "tracks": {
+                  "opacity": [
+                    [
+                      "screen-diagram",
+                      0.96
+                    ],
+                    [
+                      [
+                        "screen-diagram",
+                        0.42
+                      ],
+                      0
+                    ]
+                  ]
+                }
               }
             ]
           },
