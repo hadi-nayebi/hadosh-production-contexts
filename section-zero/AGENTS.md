@@ -2,7 +2,13 @@
 
 ## Codex Direction cut
 
-The Codex production branch is `section-zero/opening-1d`. Use the [full-cut review and archive map](direction/full-review/restored-review.md#direction-browser-reference) as the 12:16.033 timing reference for rebuilding that branch. The earlier root compiler project and layered atlas describe older checkpoints. Compare their picture and clock against the current review before reusing them. Keep the shared compiler video-agnostic. Author scene timing, independent object layers and audio placements as JSON. Keep the assets on Drive with relative paths under `assets/` in the editable package. Create no new Python scripts for this rebuild.
+The Direction production source lives in the public `hadi-nayebi/hadosh-production-contexts` repository on the Codex branch `section-zero/opening-1d`. The editable project lives in `section-zero/direction/final-editable/`.
+
+Keep `index.html` video-agnostic. Put scene order, timing, animation, camera, layer placement, asset references and audio mix in `video.json` and its scene JSON files. Commit the complete runtime `assets/` directory alongside `index.html` and `video.json`. A clean checkout must play and render the full cut using branch-local source and assets. Verify this from a fresh checkout with no staged media or Drive access before calling the branch delivery complete.
+
+Deliver the review MP4, PDFs and portable ZIP to the agreed Section Zero Google Drive folder. The GitHub branch is the reproducible editable source. When context is unclear, read the scoped instructions and current GitHub branch, commits and project files before asking. Check GitHub repository metadata for visibility when it matters. Ask only about a material decision the available evidence cannot settle.
+
+Use the [full-cut review and archive map](direction/full-review/restored-review.md#direction-browser-reference) as the 12:16.033 timing and editorial reference. Compare earlier checkpoints against the current review before reusing them. Create no new Python scripts for this rebuild.
 
 The Muse source handoff can supply existing assets. It does not transfer ownership of the Codex branch. Work on the Codex branch and record any unresolved layer or dry-take recovery against the exact beat. A compiled plate can serve as the visual reference. A beat is layer-editable when its props, backgrounds, placements and timing can be changed independently.
 
