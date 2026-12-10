@@ -4,7 +4,7 @@
 
 ## Preview
 
-Extract the portable Direction ZIP and open `index.html` in Chrome or Chromium. Click **Open project folder** and choose the directory containing `video.json` and `assets/`. The Codex branch `section-zero/opening-1d` carries the compiler and scene JSON. Its runtime media import is still open. Until those files are committed, use the extracted ZIP for offline playback. Click **Play**. Space or K toggles playback. Left and right seek five seconds. Home goes to the start. A local HTTP server can also serve the extracted directory.
+Open the [full Direction HTML player](https://hadi-nayebi.github.io/workshop/direction/) for the hosted review. The 105-beat source on `section-zero/opening-1d` includes the compiler, the scene JSON and all 2,095 runtime assets. To review a local checkout, serve this directory with a local HTTP server, or open `index.html` in Chrome and select **Open project folder**. Use the on-screen controls for play, pause, seeking and fullscreen.
 
 The HTML is the reusable compiler. This film's scene order, timing, compositions, keyframes, projected cameras and mix are in JSON. The asset directory contains the separate artwork, poses, meshes and sound files. The full MP4 is a render of the project.
 
