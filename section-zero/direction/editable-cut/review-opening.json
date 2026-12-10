@@ -1,0 +1,309 @@
+{
+  "duration": 238,
+  "sourceStart": 0,
+  "explicitReviewPlate": true,
+  "beats": [
+    {
+      "id": "B001",
+      "title": "The opening question",
+      "startFrame": 0,
+      "endFrameExclusive": 158,
+      "narration": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+      "visualDirection": "Hold the wide workshop. A reflection sweeps across the CRT on “language model” and reveals LLM. WORDS lands near the book, and NUMBERS lands nearer the computer. The dictionary opens in the same shot."
+    },
+    {
+      "id": "B002",
+      "title": "Every word in English",
+      "startFrame": 158,
+      "endFrameExclusive": 281,
+      "narration": "Suppose I gave you every word in English, and asked you to do one thing.",
+      "visualDirection": "Let the dictionary leaves turn. ENGLISH arrives on the tabletop near 0:07 as the narrator names it. The set, remaining letter props and CRT stay registered."
+    },
+    {
+      "id": "B003",
+      "title": "Turn words into numbers",
+      "startFrame": 281,
+      "endFrameExclusive": 423,
+      "narration": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+      "visualDirection": "Keep the original tableau, the grouped numbers and the loop arrow. The sentence’s final “what they mean” remains in the narration."
+    },
+    {
+      "id": "B004",
+      "title": "Where would you begin?",
+      "startFrame": 423,
+      "endFrameExclusive": 488,
+      "narration": "Where would you begin?",
+      "visualDirection": "Hold the wide shot and leave room for the question. Introduce the paper path on the bench."
+    },
+    {
+      "id": "B005",
+      "title": "Where an idea runs into trouble",
+      "startFrame": 488,
+      "endFrameExclusive": 609,
+      "narration": "At a few points, we will stop just where that idea runs into trouble.",
+      "visualDirection": "Keep the route on the paper as it develops on the tabletop. Let the viewer see where a choice or obstacle enters before the reveal continues."
+    },
+    {
+      "id": "B006",
+      "title": "Find the next move",
+      "startFrame": 609,
+      "endFrameExclusive": 717,
+      "narration": "Before the answer appears, try to find the next move.",
+      "visualDirection": "The fork in the route becomes legible. The CRT moves from LLM toward the branching diagram while the tabletop route remains visible."
+    },
+    {
+      "id": "B007",
+      "title": "Words, numbers and the Transformer",
+      "startFrame": 717,
+      "endFrameExclusive": 940,
+      "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+      "visualDirection": "Keep the workshop wide. Warm the existing Transformer lettering and lift contrast around the bulb as the CRT and bench hold their positions. The approved B lighting gives the bulb a warm spill on the computer lid while the existing lettering stays readable."
+    },
+    {
+      "id": "B008",
+      "title": "A tool for the series",
+      "startFrame": 940,
+      "endFrameExclusive": 1093,
+      "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+      "visualDirection": "Let the wide workshop settle. Withdraw the fork sheet and opening props as the small ceramic tray enters beside the fixed CRT."
+    },
+    {
+      "id": "B009",
+      "title": "One number for every word",
+      "startFrame": 1093,
+      "endFrameExclusive": 1319,
+      "narration": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+      "visualDirection": "Move through the original workshop and tray approach on a revised timing curve. Use the same starting and landing compositions. The ruler and engraved vessel props retain their assignments. Ease through the same camera path with a gentler peak and the original tray framing at the end."
+    },
+    {
+      "id": "B010",
+      "title": "Decode four",
+      "startFrame": 1319,
+      "endFrameExclusive": 1460,
+      "narration": "Give the computer a four and this list, and it can look up the word yacht.",
+      "visualDirection": "Emphasize the four and then its paired yacht plaque and vessel. Keep the other two assignments visible so the viewer can read the correspondence."
+    },
+    {
+      "id": "B011",
+      "title": "A name tag",
+      "startFrame": 1460,
+      "endFrameExclusive": 1564,
+      "narration": "So one number can serve as a name tag.",
+      "visualDirection": "Hold the yacht and its highlighted four. The numeral and the separate plaque remain distinct."
+    },
+    {
+      "id": "B012",
+      "title": "What the numbers tell us",
+      "startFrame": 1564,
+      "endFrameExclusive": 1721,
+      "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+      "visualDirection": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question."
+    },
+    {
+      "id": "B013",
+      "title": "Twice a yacht?",
+      "startFrame": 1721,
+      "endFrameExclusive": 1940,
+      "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+      "visualDirection": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison."
+    },
+    {
+      "id": "B014",
+      "title": "Trade two labels",
+      "startFrame": 1940,
+      "endFrameExclusive": 2184,
+      "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+      "visualDirection": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle."
+    },
+    {
+      "id": "B015",
+      "title": "Anything over eight",
+      "startFrame": 2184,
+      "endFrameExclusive": 2438,
+      "narration": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
+      "visualDirection": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own."
+    },
+    {
+      "id": "B016",
+      "title": "Order by size",
+      "startFrame": 2438,
+      "endFrameExclusive": 2689,
+      "narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+      "visualDirection": "Bring in the wooden ruler and reconnect the same three models to it. The slider indicates increasing size toward the right."
+    },
+    {
+      "id": "B017",
+      "title": "The galleon’s earlier era",
+      "startFrame": 2689,
+      "endFrameExclusive": 2902,
+      "narration": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+      "visualDirection": "Unfurl the date tag above galleon and keep its size position visible. Hold the tray and the date through the question."
+    },
+    {
+      "id": "B018",
+      "title": "Try left and right",
+      "startFrame": 2902,
+      "endFrameExclusive": 3141,
+      "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
+      "visualDirection": "The galleon marker moves left and right on the size rail. The original solid galleon nameplate rides above the slider. The marker and direction arrow stay visible through both moves."
+    },
+    {
+      "id": "B019",
+      "title": "What one number does",
+      "startFrame": 3141,
+      "endFrameExclusive": 3374,
+      "narration": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
+      "visualDirection": "Keep the three labels and vessels aligned above the horizontal size rail. The lower comparison track reinforces the order from small to large."
+    },
+    {
+      "id": "B020",
+      "title": "The next question",
+      "startFrame": 3374,
+      "endFrameExclusive": 3643,
+      "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
+      "visualDirection": "Hold the size rail and green marker beneath galleon. The leaf and key illustration is visible at the left. Leave the question open before adding the plane."
+    },
+    {
+      "id": "B021",
+      "title": "One more number",
+      "startFrame": 3643,
+      "endFrameExclusive": 3881,
+      "narration": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+      "visualDirection": "Current cut. The three vessels stay as one copy each as the tray lifts. Their original plaques clear while the galleon’s bracket stays registered. Earlier cut. Re-time the approach into the flatter view while retaining the original camera angles, tray registration and galleon bracket. Smooth the approach through the existing projected tray positions, retaining the bracket and landing composition."
+    },
+    {
+      "id": "B022",
+      "title": "A place for galleon",
+      "startFrame": 3881,
+      "endFrameExclusive": 4113,
+      "narration": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+      "visualDirection": "Isolate the ceramic galleon at the large end of the horizontal size line. Keep its width position fixed while the question points toward the available depth."
+    },
+    {
+      "id": "B023",
+      "title": "A direction for history",
+      "startFrame": 4113,
+      "endFrameExclusive": 4338,
+      "narration": "Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+      "visualDirection": "Move galleon toward the longer-history part of the grid. The guide returns from its new position to the same size mark. The opposing labels identify longer history and more recent designs."
+    },
+    {
+      "id": "B024",
+      "title": "Place a modern yacht",
+      "startFrame": 4338,
+      "endFrameExclusive": 4515,
+      "narration": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+      "visualDirection": "Set the ceramic yacht lower on the history axis but near galleon’s horizontal size coordinate. Give its independent position room to settle."
+    },
+    {
+      "id": "B025",
+      "title": "Place the runabout",
+      "startFrame": 4515,
+      "endFrameExclusive": 4739,
+      "narration": "And where would you put a runabout? It’s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+      "visualDirection": "Bring the small motorboat onto the modern side and move it left toward smaller boats. Give the hull a short highlight on “small motorboat.”"
+    },
+    {
+      "id": "B026",
+      "title": "From a line to a plane",
+      "startFrame": 4739,
+      "endFrameExclusive": 4952,
+      "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+      "visualDirection": "Use the horizontal and vertical projections on the tray to compare size and history. Keep the three vessel locations visible together."
+    },
+    {
+      "id": "B027",
+      "title": "Draw from one center",
+      "startFrame": 4952,
+      "endFrameExclusive": 5091,
+      "narration": "Now draw an arrow from the center to each boat.",
+      "visualDirection": "Draw the shafts from the same center toward the marked vessel positions. Their endpoints stay registered to the objects."
+    },
+    {
+      "id": "B028",
+      "title": "Canoe and kayak",
+      "startFrame": 5091,
+      "endFrameExclusive": 5303,
+      "narration": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+      "visualDirection": "Bring in the canoe and kayak high and left on the plane. Keep their two objects and their endpoints distinct even though they sit close together."
+    },
+    {
+      "id": "B029",
+      "title": "Two arrows point almost alike",
+      "startFrame": 5303,
+      "endFrameExclusive": 5583,
+      "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
+      "visualDirection": "Hold the close canoe and kayak rays. Then emphasize the yacht and its contrasting heading on the same grid."
+    },
+    {
+      "id": "B030",
+      "title": "Why directions help",
+      "startFrame": 5583,
+      "endFrameExclusive": 5812,
+      "narration": "With one number we could compare size. With directions we can see when words are alike in more than one way.",
+      "visualDirection": "Hold the canoe and kayak directions through the approved comparison. The next beat brings in coracle first."
+    },
+    {
+      "id": "B031",
+      "title": "More vessel words",
+      "startFrame": 5812,
+      "endFrameExclusive": 5895,
+      "narration": "Let’s add a few more vessel words.",
+      "visualDirection": "Seven new plaques and their rays arrive individually, beginning with coracle. The established examples and axes stay in place."
+    },
+    {
+      "id": "B032",
+      "title": "Canoe, kayak and hovercraft",
+      "startFrame": 5895,
+      "endFrameExclusive": 6232,
+      "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+      "visualDirection": "In the expanded word map, cue canoe and kayak in order. Then trace the contrasting canoe and hovercraft rays from the shared origin, keeping the wider pattern visible."
+    },
+    {
+      "id": "B033",
+      "title": "Keep the flat pattern",
+      "startFrame": 6232,
+      "endFrameExclusive": 6528,
+      "narration": "Keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+      "visualDirection": "Capture the 2D pattern with a shutter and flash. Its print settles at the upper left. Recover the tray and allow a search before revealing the next pair."
+    },
+    {
+      "id": "B034",
+      "title": "Houseboat and speedboat",
+      "startFrame": 6528,
+      "endFrameExclusive": 6747,
+      "narration": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+      "visualDirection": "Highlight the houseboat and speedboat labels near their close tips on the flat tray. Hold the same angle during the question about speed."
+    },
+    {
+      "id": "B035",
+      "title": "What the plane is missing",
+      "startFrame": 6747,
+      "endFrameExclusive": 7140,
+      "narration": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+      "visualDirection": "Compare the two nearby positions in the size-and-history view. The proposed moves remain on the tray and test those existing coordinates while the view stays flat."
+    }
+  ],
+  "assets": {
+    "review": {
+      "src": "assets/direction-review.mp4"
+    }
+  },
+  "root": {
+    "id": "unrebuilt-opening",
+    "children": [
+      {
+        "id": "original-picture",
+        "type": "motionVideo",
+        "asset": "review",
+        "sourceStart": 0
+      },
+      {
+        "id": "original-program-audio",
+        "type": "audio",
+        "asset": "review",
+        "sourceStart": 0
+      }
+    ]
+  }
+}

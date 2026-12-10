@@ -1,0 +1,43 @@
+{
+  "title": "Section Zero · Direction · Reconstruction review",
+  "frame": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "coverage": {
+    "reviewCutFrames": 22081,
+    "reconstructedFrameRange": [
+      7140,
+      9027
+    ],
+    "reconstructedBeatRange": [
+      "B036",
+      "B047"
+    ],
+    "unrebuiltReviewRanges": [
+      [
+        0,
+        7140
+      ],
+      [
+        9027,
+        22081
+      ]
+    ]
+  },
+  "units": [
+    {
+      "id": "review-opening",
+      "src": "review-opening.json"
+    },
+    {
+      "id": "reconstructed-workshop",
+      "src": "third-axis.json"
+    },
+    {
+      "id": "review-computer",
+      "src": "review-computer.json"
+    }
+  ]
+}
