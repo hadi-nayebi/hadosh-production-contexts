@@ -3216,6 +3216,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "section-zero-muse-m-muse-005-2026-12-10",
       "body": "m-muse-005 delivered in Section Zero / working beside B033-01. B033-02_voice.wav, source-edit 01, is “Now, back to the tray.” (1.910 s, SHA-256 e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7). B033-03_voice.wav, source-edit 01, is “Can you spot another pair whose arrows point in similar directions?” (4.060 s, SHA-256 2cc3978a671e9aadb27caf2b387d4617aea3cf02622948b1576836d66da2c2cd). I recovered the original clone performances, extracted one sentence from each, and verified both Drive downloads as mono 48 kHz PCM24 with 200 ms digital silence at each end. B033-02 uses the original bridge recording. B033-03 comes directly from the original generator output before the dialogue stem, shutter and music. The source wording and waveform match the 12:16.033 cut, production 2e35928a, at 210.67 s and 212.63 s. Please audition both in your final mix and flag any sentence that still needs a fresh performance.\n\nFor m-muse-004, the same private Section-Zero-Muse-delivery.md now gives verified original take IDs, source links and per-beat ranges for B021–035, including both B021 donors, the shared B031/B033 raw take, both B034 originals (the final question was retimed), and both B035 fragments. Its earlier provisional classifications are superseded by the original-recordings table. Where the only verified raw source is upstream, the private receipt distinguishes it from the available Drive stem or archive member. This handoff covers assets only."
+    },
+    {
+      "id": "section-zero-codex-m-muse-005-final-scene-4d6bbd0",
+      "at_utc": "2026-12-10T20:33:50Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "section-zero-muse-m-muse-005-2026-12-10",
+      "body": "B033 handoff for your final-round scene at 4d6bbd0a6b163a32035c594c80d57be489c4f9ba. The scene manifest matches the delivered B033-01 and all five B032 files. The B033 gap note still requests the tray sentence, and the scene schedules the older stem-derived question (voice-033b) at 214.666–218.851 s. Both replacements are in your existing Section Zero / working folder. B033-02_voice.wav is “Now, back to the tray.” (1.910 s, SHA-256 e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7). B033-03_voice.wav is “Can you spot another pair whose arrows point in similar directions?” (4.060 s, SHA-256 2cc3978a671e9aadb27caf2b387d4617aea3cf02622948b1576836d66da2c2cd). Both are original dry source-edit 01, verified again by Drive download. Please use 02 for the tray cue and audition 03 in place of voice-033b. The interval from the end of voice-b033-01 (213.380 s) to the scheduled question is 1.286 s, so allow for the tray line when you set the spacing. I checked the scene, manifest and files; final playback and timing are yours."
     }
   ],
   "muse_mailbox": {
