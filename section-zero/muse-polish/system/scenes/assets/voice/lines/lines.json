@@ -248,7 +248,7 @@
     {
       "beat": "B033b",
       "file": "assets/voice/lines/B033b_back-to-the-tray.wav",
-      "text": "Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+      "text": "Can you spot another pair whose arrows point in similar directions?",
       "source": "Drive: Workshop Outline / workshop mix source ZIP -> voicework/clean-dialogue.wav",
       "source_sample_in": 4734900,
       "source_sample_out": 4835340,
@@ -265,7 +265,8 @@
       "outside_db_60ms_before": -66.8,
       "outside_db_60ms_after": -200.0,
       "cut_offset_s": 15.233,
-      "sha256": "a34dd703e614f3e01c5297facaa74d5336dd6a579eb6f4426024189a84793b44"
+      "sha256": "a34dd703e614f3e01c5297facaa74d5336dd6a579eb6f4426024189a84793b44",
+      "note": "Corrected 2026-12-10: the file holds only this sentence (despite its name). \"Now, back to the tray.\" has no clean take yet; requested from ChatGPT (cloned voice)."
     },
     {
       "beat": "B034",

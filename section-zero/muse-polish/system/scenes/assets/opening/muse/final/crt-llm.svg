@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 62" width="90" height="62">
+ <!-- Muse final: LLM strokes fitted to the review cut (frames 54-60, unwarped through crt-plane); scripts/crt_llm.py -->
+ <defs><filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
+ <g fill="none" stroke="#9ff0a8" stroke-width="6.00" opacity=".25" filter="url(#g)" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3">
+  <path d="M17.82 10.42 L17.82 42.24 L31.58 42.74"/>
+  <path d="M39.61 11.21 L39.61 43.03 L51.52 43.46"/>
+  <path d="M58.83 43.73 L58.83 11.91 L65.75 33.42 L72.67 12.41 L72.67 44.23"/>
+ </g>
+ <g fill="none" stroke="#e9fbcf" stroke-width="4.00" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3">
+  <path d="M17.82 10.42 L17.82 42.24 L31.58 42.74"/>
+  <path d="M39.61 11.21 L39.61 43.03 L51.52 43.46"/>
+  <path d="M58.83 43.73 L58.83 11.91 L65.75 33.42 L72.67 12.41 L72.67 44.23"/>
+ </g>
+</svg>
