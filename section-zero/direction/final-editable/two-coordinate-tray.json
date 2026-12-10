@@ -4153,69 +4153,6 @@
             }
           },
           {
-            "id": "flat-axis-longer-history",
-            "type": "text",
-            "text": "Longer history",
-            "css": {
-              "display": "block",
-              "width": "auto",
-              "height": "auto",
-              "whiteSpace": "nowrap",
-              "padding": "1px 6px",
-              "borderRadius": "2px",
-              "font": "bold italic 25px system-ui",
-              "color": "#293f33",
-              "background": "transparent"
-            },
-            "tracks": {
-              "x": 330.0012,
-              "y": 257.9992,
-              "opacity": 1
-            }
-          },
-          {
-            "id": "flat-axis-size",
-            "type": "text",
-            "text": "Size",
-            "css": {
-              "display": "block",
-              "width": "auto",
-              "height": "auto",
-              "whiteSpace": "nowrap",
-              "padding": "1px 6px",
-              "borderRadius": "2px",
-              "font": "bold italic 25px system-ui",
-              "color": "#293f33",
-              "background": "transparent"
-            },
-            "tracks": {
-              "x": 1078.0006,
-              "y": 459,
-              "opacity": 1
-            }
-          },
-          {
-            "id": "flat-axis-more-recent-designs",
-            "type": "text",
-            "text": "More recent designs",
-            "css": {
-              "display": "block",
-              "width": "auto",
-              "height": "auto",
-              "whiteSpace": "nowrap",
-              "padding": "1px 6px",
-              "borderRadius": "2px",
-              "font": "bold italic 25px system-ui",
-              "color": "#293f33",
-              "background": "transparent"
-            },
-            "tracks": {
-              "x": 289.999,
-              "y": 586,
-              "opacity": 1
-            }
-          },
-          {
             "id": "individual-flat-map-rays",
             "type": "shape",
             "shapes": [
@@ -4944,10 +4881,6 @@
             "tracks": {}
           }
         ],
-        "time": [
-          0,
-          72.61999999999998
-        ],
         "tracks": {
           "opacity": [
             [
@@ -4957,14 +4890,6 @@
             [
               8.133333333333336,
               1
-            ],
-            [
-              72.29999999999998,
-              1
-            ],
-            [
-              72.59999999999998,
-              0
             ]
           ]
         }
@@ -6231,7 +6156,7 @@
         "type": "image",
         "asset": "flat-ceramic-kayak",
         "box": [
-          421.9598518518518,
+          396.9598518518518,
           344.1851851851852,
           69,
           50
@@ -6240,11 +6165,11 @@
           "x": [
             [
               51.91666666666665,
-              421.9598518518518
+              396.9598518518518
             ],
             [
               53.16666666666665,
-              421.9598518518518
+              396.9598518518518
             ]
           ],
           "y": [
@@ -6283,7 +6208,7 @@
         "type": "text",
         "text": "kayak",
         "box": [
-          421.4598518518518,
+          390.4598518518518,
           402.1851851851852,
           1,
           1
@@ -6303,11 +6228,11 @@
           "x": [
             [
               51.91666666666665,
-              421.4598518518518
+              390.4598518518518
             ],
             [
               53.16666666666665,
-              421.4598518518518
+              390.4598518518518
             ]
           ],
           "y": [

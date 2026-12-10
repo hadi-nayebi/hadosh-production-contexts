@@ -105,6 +105,7 @@
   "root": {
     "id": "third-axis-workshop",
     "children": [
+      {"id":"brief-spatial-map-exposure","type":"group","box":[0,0,1280,720],"time":[27.413333333333334,27.653333333333332],"css":{"background":"#f6f1db"},"tracks":{"opacity":[[27.413333333333334,0],[27.466666666666665,0.43],[27.643333333333334,0]]}},
       {
         "id": "editable-sound-mix",
         "type": "group",
@@ -205,7 +206,7 @@
             "id": "soft-photo-exposure",
             "type": "audio",
             "asset": "photo-shutter",
-            "time": [26.649999999999977,26.869999999999976],
+            "time": [27.381666666666664,27.601666666666663],
             "gain": 0.18
           }
         ]
