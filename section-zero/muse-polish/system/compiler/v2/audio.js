@@ -71,14 +71,16 @@
     const clips = spec.audio || [], music = spec.music || null, dur = spec.duration;
     const ids = [...new Set([...clips.map(c => c.asset), ...(music ? [music.asset] : [])])];
     let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
-    const eng = { playing: false, count: ids.length };
+    const eng = { playing: false, count: ids.length, missing: [] };
     const context = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
 
     eng.load = async (onProgress) => {
       const c = context(); let done = 0;
       await Promise.all(ids.map(async id => {
-        const r = await fetch(url(id)); if (!r.ok) throw Error('audio ' + id + ' ' + r.status);
-        buffers[id] = await c.decodeAudioData(await r.arrayBuffer());
+        try {                                       // a missing file is skipped (listed in eng.missing), not fatal
+          const r = await fetch(url(id)); if (!r.ok) throw Error(r.status);
+          buffers[id] = await c.decodeAudioData(await r.arrayBuffer());
+        } catch (e) { eng.missing.push(id); }
         done++; onProgress && onProgress(done, ids.length);
       }));
     };
@@ -105,7 +107,7 @@
       tail.connect(c.destination); live.push(out);
       const at = t => c0 + (t - T);                   // scene time -> ctx time
       for (const a of clips) {
-        const [d0, d1] = a.time; if (d1 <= T) continue;
+        const [d0, d1] = a.time; if (d1 <= T || !buffers[a.asset]) continue;
         const from = Math.max(d0, T), kind = a.fadeCurve === 'linear' ? (x => Math.min(1, Math.max(0, x))) : qsin;
         const ks = a.gainKeys && a.gainKeys.length ? [...a.gainKeys].sort((p, q) => p[0] - q[0]) : null;
         const f = t => (a.gain ?? 1) * (a.fadeIn ? kind((t - d0) / a.fadeIn) : 1)
