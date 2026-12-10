@@ -37,6 +37,11 @@
  *          The pose is read on the warp's own clock from global time, so every follower of
  *          one warp moves together exactly (2.5D layer parenting to a camera plane).
  *          (product of its per-view homographies from pose 0); identity while the layer is off
+ *   camera: name on any node: the node is filmed through a named shared camera from the top-level
+ *          "cameras" section: {clock?: [[T, t], ...], tracks: {x, y, scale}} (a dolly/zoom in screen
+ *          space: q -> (x, y) + scale * q). It is applied outermost, in the parent's space, and read on
+ *          the camera's own clock from global time, so every node filmed by one camera moves exactly
+ *          together (one shared camera for a whole shot; nothing can slide against anything else).
  *   grade [20 numbers] on any node: a colour matrix (sRGB, feColorMatrix order) for that node
  *          and its children only, applied before the stage grade
  *   path: vector stroke drawn from JSON: path {d, strokes:[{color,width,dx?,dy?,blur?,opacity?,cap?,dash?}], fill?}
@@ -174,6 +179,16 @@
       if (n < 2) return sp.mats[0];
       const M = mix3(sp.mats[i], sp.mats[i + 1], a);
       return M.map(x => x / M[8]);
+    }
+    namedCamera(name, G) {  // top-level "cameras": one shared screen-space dolly/zoom for many nodes
+      const sp = (this.spec.cameras || {})[name];
+      if (!sp) throw Error('unknown camera ' + name);
+      if (!sp._tr) {
+        sp._tr = {}; for (const [k, v] of Object.entries(sp.tracks || {})) sp._tr[k] = this.track(v);
+        sp._clock = sp.clock ? sp.clock.map(([a, b]) => [this.time(a), b]) : null;
+      }
+      const t = mapClock(sp._clock, G), k = sample(sp._tr.scale, t, 1);
+      return [k, 0, sample(sp._tr.x, t, 0), 0, k, sample(sp._tr.y, t, 0), 0, 0, 1];
     }
     signal(name, out, G) {
       const sp = this.signals[name];
@@ -428,9 +443,17 @@
           }
           el.style.transform = warp;
         }
+        let cam = '';
+        if (n.camera !== undefined) {  // camera: name -> filmed through that shared camera (outermost, parent space)
+          let M = this.namedCamera(n.camera, G);
+          const o = [org[0] * w, org[1] * h];
+          if (o[0] || o[1]) M = mul3([1, 0, -o[0], 0, 1, -o[1], 0, 0, 1], mul3(M, [1, 0, o[0], 0, 1, o[1], 0, 0, 1]));
+          cam = css3(M);
+          if (!moves) el.style.transform = cam + warp;
+        }
         if (moves) {
           const [fx, fy, fa] = follow ? follow(v('pathProgress', 0)) : [0, 0, 0];
-          el.style.transform = warp + 'translate(' + (v('x', x) + fx).toFixed(3) + 'px,' + (v('y', y) + fy).toFixed(3) + 'px) rotate(' + (v('angle', 0) + fa).toFixed(3) +
+          el.style.transform = cam + warp + 'translate(' + (v('x', x) + fx).toFixed(3) + 'px,' + (v('y', y) + fy).toFixed(3) + 'px) rotate(' + (v('angle', 0) + fa).toFixed(3) +
             'deg) scale(' + v('scale', 1).toFixed(5) + ') scale(' + v('stretchX', 1).toFixed(6) + ',' + v('stretchY', 1).toFixed(6) +
             ') rotateY(' + v('turn', 0).toFixed(3) + 'deg)' + (tr.pitch !== undefined ? ' rotateX(' + v('pitch', 0).toFixed(3) + 'deg)' : '');
         }

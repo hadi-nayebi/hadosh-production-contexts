@@ -917,5 +917,19 @@
   "what": "B009 camera push: the computer no longer has its own x/y/scale/angle keys (they were fitted to the cut and slid the computer across the table, up to ~11 px against the table grain). Every computer part now rides the push camera: keyboard and shadows on the table-top plane, desktop and screen on an upright card through the chassis base, both computed from the same camera (ChatGPT camera.json, 56 poses) that rendered the room, tray and book stills. Measured slide vs table now <=4 px (pose-0 px) through pose 28, residual = real 3D height of the keys.",
   "why": "Hadi 2026-12-10 14:56: computer sliding on the table during the push is objectively wrong. Professional standard: 2.5D layer parenting, everything resting on a surface is locked to that surface's camera transform.",
   "still_open": "Book flip (baked 12-frame dissolve inside book-rise-38..49 between two inconsistent book models) and tray growing 61%->100% on the table during the push: both come from ChatGPT's wide shot and top-down shot disagreeing; fix needs a decision (see report)."
+ },
+ {
+  "fix": "F-B009-CAM",
+  "path": "section-zero-b001-035.final.json: top-level cameras.push; camera:'push' on every filmed root layer; camera-props>tray-pass/tray-shadow-pass tracks; book-pass/book-shadow-pass/book-soft-shadow-pass; camera-room>room-pass views; tracks tilt-room-x/y; two-numbers>tilt-set>two-workshop/two-cover/two-dictionary; book-settled/tray-settled time; assets b009-remake/*; system/compiler/v2/player.js (generic named cameras); book-b008 untouched (rests on polish-book-rise-00, which is book-pass pose 0)",
+  "what": "B009 push = ONE shared camera zoom (scale 1 -> 1/0.6145, eased with the approved push pose track, same timing) applied to everything filmed: room, table, computer, keyboard, book, tray, sign. The tray now has one constant physical size on the table (no own grow/slide keys) and lands at 871x643 at (262,44) so B010-B021 tray content lines up; it never touches the keyboard (min gap 46 px, measured every frame). One book model from wide shot to overhead and through the B021 tilt (no swap to ChatGPT's second model), one constant scale, with a soft shadow matching the tray's. Clean tabletop plates (poses 30-55) and sharp tabletop (poses 8-29) re-projected from the wide workshop plate replace the smeared/streaked plates incl. room-55. One-frame drop-out of book+tray at 38.733 s closed. B021 tilt keeps the zoomed framing (room shifted so the tray stays put on the table).",
+  "why": "Hadi 17:27 2026-12-10: 'Yes, use the shared camera zoom' - one shared transform for everything in the shot; tray constant relative to table; landing framing kept for B010-B021.",
+  "verify": "every frame 36.0-48.0 s rendered at 1280x720 + spot frames to 200 s; validator 0 errors; identity re-render 0 px difference; gap check every push frame"
+ },
+ {
+  "fix": "F-B008-LAND",
+  "path": "section-zero-b001-035.final.json: tray>tray-landing-b008>tray-landing (sequence -> views)",
+  "what": "B008 tray landing: the six landing stills now advance as one continuous pose every frame (neighbour cross-fade) with the fall, instead of a stepped sequence holding each still 2-3 frames (repeated frame 1134 at 37.8 s).",
+  "why": "Hadi: no repeated/stuck frames; smooth motion everywhere.",
+  "verify": "every frame 36.0-48.0 s rendered; validator 0 errors"
  }
 ]
