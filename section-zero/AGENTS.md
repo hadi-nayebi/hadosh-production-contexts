@@ -1,4 +1,11 @@
 # Section Zero • Direction
+
+## Codex Direction cut
+
+The Codex production branch is `section-zero/opening-1d`. Use the [full-cut review and archive map](direction/full-review/restored-review.md#direction-browser-reference) as the 12:16.033 timing reference for rebuilding that branch. The earlier root compiler project and layered atlas describe older checkpoints. Compare their picture and clock against the current review before reusing them. Keep the shared compiler video-agnostic. Author scene timing, independent object layers and audio placements as JSON. Keep the assets on Drive with relative paths under `assets/` in the editable package. Create no new Python scripts for this rebuild.
+
+The Muse source handoff can supply existing assets. It does not transfer ownership of the Codex branch. Work on the Codex branch and record any unresolved layer or dry-take recovery against the exact beat. A compiled plate can serve as the visual reference. A beat is layer-editable when its props, backgrounds, placements and timing can be changed independently.
+
 Hadi approved the workshop picture and sound through frame 9136. Start Direction part four with the [editorial handoff](direction/radial-map/Direction-inside-the-computer.md). The next session reviews the first one or two beats before recording or animation.
 
 For the cumulative workshop, use [the inside-computer checkpoint](direction/radial-map/inside-computer-checkpoint.json) and [the finishing record](direction/radial-map/workshop-finishing-table.md). It ends at frame 9136 with one centered point in the void. The next picture is frame 9137. The standalone-hook notes below describe an earlier deliverable.
