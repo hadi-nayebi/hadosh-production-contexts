@@ -1,0 +1,46 @@
+{
+ "assets": [
+  {
+   "id": "dialogue-stem-b021",
+   "src": "assets/opening/workshop-mix-source/voicework/clean-dialogue.wav"
+  },
+  {
+   "id": "score-bed-5",
+   "src": "assets/opening/muse-derived/score-bed-b021-025.wav"
+  }
+ ],
+ "clips": [
+  {
+   "id": "dialogue-b021-023",
+   "asset": "dialogue-stem-b021",
+   "time": [
+    121.5,
+    136.1
+   ],
+   "sourceStart": 124.4,
+   "gain": 0.979,
+   "why": "B021-B023 lines: ChatGPT's clean dialogue stem (workshop-mix-source), placed where the cut speaks them."
+  },
+  {
+   "id": "dialogue-b023-025",
+   "asset": "dialogue-stem-b021",
+   "time": [
+    136.1,
+    157.9667
+   ],
+   "sourceStart": 139.6,
+   "gain": 0.979,
+   "why": "B023-B025 lines, same stem; the cut lets 0.6 s more pause after B023's first sentence."
+  },
+  {
+   "id": "score-bed-5",
+   "asset": "score-bed-5",
+   "time": [
+    121.4333,
+    157.9667
+   ],
+   "gain": 1.0,
+   "why": "STAND-IN music bed for Beats 021-025: the review cut minus the placed voice, until the real score is placed (pending Hadi)."
+  }
+ ]
+}

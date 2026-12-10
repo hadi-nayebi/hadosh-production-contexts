@@ -25,6 +25,18 @@ Scope:
 - Beats 087–107 are rebuilt **faithfully as they are now**, ready for later iteration.
 - Narration and score audio stay exactly as recorded and are referenced as audio assets.
 
+## 0. Progress (batch by batch, five beats at a time; Hadi reviews each batch)
+
+| Batch | Beats | Status |
+|---|---|---|
+| 1 | 001–005 (0:00.000–0:20.300) | **APPROVED by Hadi 2026-12-09 21:49.** `system/scenes/section-zero-b001-005.json`. Picture 31.3–32.8 dB PSNR per beat, audio 38–48 dB SNR. Open items in `section-zero-b001-005.NOTES.md` (page-turn leaf curl, curl arrow, CRT glyphs, stand-in music bed). |
+| 2 | 006–010 (0:20.300–0:48.667) | **Built 2026-12-10 (overnight), awaiting Hadi's review.** `system/scenes/section-zero-b001-010.json` (extends batch 1; 001–005 unchanged). B009 push = JSON pose track over ChatGPT's rendered camera views (not GLB: room has no geometry). Numbers, stand-ins and differences in `section-zero-b001-010.NOTES.md`. Clip: B006-010_system_vs_cut.mp4. |
+| 3 | 011–015 (0:48.667–1:21.267) | **Built 2026-12-10 (overnight), awaiting Hadi's review.** `system/scenes/section-zero-b001-015.json` (extends batch 2; 001–010 unchanged, verified). Picture 33.6–34.9 dB average per beat, audio 65.8–76.0 dB. Player gains generic `cord` and `sweep`. Stand-ins and differences are in `section-zero-b001-015.NOTES.md`. Clip: B011-015_system_vs_cut.mp4. |
+| 4 | 016–020 (1:21.267–2:01.433) | **Built 2026-12-10 (overnight), awaiting Hadi's review.** `system/scenes/section-zero-b001-020.json` (extends batch 3; 001–015 unchanged, verified). B018 faithful from the 1D trial nodes (checked against beat-018.json). Arrow growth and era-tag timing keyed in JSON. Numbers, stand-ins and differences in `section-zero-b001-020.NOTES.md`. Clip: B016-020_system_vs_cut.mp4. |
+| 5 | 021–025 (2:01.433–2:37.967) | **Built 2026-12-10 (overnight), awaiting Hadi's review.** `system/scenes/section-zero-b001-025.json` (extends batch 4; 001–020 unchanged except the "[8]" card in B020's last 11 frames). Tilt = JSON pose track over ChatGPT's registered tilt stills (no generic perspective layer needed: the plane marks are screen-space paths from a measured homography). Player gains generic node `grade`, path `fill`, stroke `dash`. Picture 31.9–32.6 dB average per beat, audio 79 dB. Stand-ins and differences in `section-zero-b001-025.NOTES.md`. Clip: B021-025_system_vs_cut.mp4. |
+| 6 | 026–030 (2:37.967–3:13.733) | **Built 2026-12-10 (overnight), awaiting Hadi's review.** `system/scenes/section-zero-b001-030.json` (extends batch 5; 001–025 unchanged, verified). Projections, arrows, pulses, canoe/kayak and moves are re-authored in JSON from cut measurements (no package). B030 plays ChatGPT's take 30, as the cut does. Player unchanged. Picture 30.8–32.0 dB average per beat, audio 59–75 dB. Differences in `section-zero-b001-030.NOTES.md`. Clip: B026-030_system_vs_cut.mp4. |
+| 7 | 031–035 (3:13.733–3:58.000) | **Built 2026-12-10 (overnight), awaiting Hadi's review.** `system/scenes/section-zero-b001-035.json` (extends batch 6; 001–030 unchanged, verified). The word map (chips, rays, capsules, coloured rays, guides, slide) and the B033 flash/print are re-authored in JSON from cut measurements (no package). The 14 chips are STAND-IN crops of the cut, and the print shows the system's own frame. B034–B035 (start of U04) are still the flat oblique tray, so no 3D was needed. B032–B033 voice has no clean take (heard through the bed). Player unchanged. Picture 26.7–29.8 dB average per beat, audio 62–68 dB. Differences in `section-zero-b001-035.NOTES.md`. Clip: B031-035_system_vs_cut.mp4. |
+
 ## 1. How the current cut is made (inventory)
 
 | Source | What it is | Can it reproduce the current cut? |
@@ -150,8 +162,8 @@ It is a large job. The 2D proof shows the method works, but the 3D ranges are mo
 
 ## 7. Blockers and decisions for Hadi
 
-- **B1: source files and the security check.** Muse's local checkout of `section-zero/opening-1d` failed an automatic safety check, so Muse has not run any ChatGPT-authored code (the player, `render.py`, the patch scripts). Muse is also not using ChatGPT's `.blend` files yet. Decision needed: may Muse open and export the `.blend` files from the Drive ZIPs to glTF, with Blender's script auto-run off? If not, the 3D scenes must be modelled again from reference frames.
-- **B2: the photoreal 3D workshop** (001–009 push, 036/048 travel, 106–107).
+- **B1**: DECIDED 2026-12-09 16:55: yes, export the `.blend` files with scripts disabled. Original notes: **source files and the security check.** Muse's local checkout of `section-zero/opening-1d` failed an automatic safety check, so Muse has not run any ChatGPT-authored code (the player, `render.py`, the patch scripts). Muse is also not using ChatGPT's `.blend` files yet. Decision needed: may Muse open and export the `.blend` files from the Drive ZIPs to glTF, with Blender's script auto-run off? If not, the 3D scenes must be modelled again from reference frames.
+- **B2: the photoreal 3D workshop**: DECIDED 2026-12-09 17:06 (mix: static shots = photoreal still + JSON props; camera moves = GLB layer + JSON camera). Original notes:
   - Blender is **not installed** on Muse's machine.
   - A real-time three.js scene will not match the current Cycles-rendered lighting exactly, even with baked light textures, which count as static assets.
   - Options:

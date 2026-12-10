@@ -1,0 +1,24 @@
+{
+ "copied": {
+  "atlas-kayak": "assets/opening/ceramic-direction/assets/atlas/kayak.png",
+  "atlas-kayak-shadow": "assets/opening/ceramic-direction/assets/atlas/kayak-shadow.png",
+  "atlas-canoe-shadow": "assets/opening/ceramic-direction/assets/atlas/canoe-shadow.png"
+ },
+ "canoe_hull": {
+  "src": "assets/opening/muse-derived/b026-030/canoe-hull.webp",
+  "size": [
+   132,
+   53
+  ]
+ },
+ "kayak_size": [
+  378,
+  87
+ ],
+ "shadow_size": [
+  129,
+  34
+ ],
+ "take30": "assets/opening/cost-and-phrase-source/cont-takes/30.wav",
+ "bed": "assets/opening/muse-derived/score-bed-b026-030.wav"
+}

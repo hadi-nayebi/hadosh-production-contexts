@@ -1,0 +1,908 @@
+{
+ "_about": "Measurements copied into the B016-B020 scene by tools/assemble_b016_020.py (provenance only; the scene JSON is the source of truth). Clock pairs are [cut s, 1D s] at frame-exact times (frame/30); measured in scratch-b4 (dtw.py cost table, reglag.py per-region lags, afit_b4.py voice offsets).",
+ "teaching_clock": [
+  [
+   81.2666,
+   79.833333
+  ],
+  [
+   96.933333,
+   95.5
+  ],
+  [
+   96.966667,
+   95.7
+  ],
+  [
+   103.966667,
+   102.7
+  ],
+  [
+   104.0,
+   103.266667
+  ],
+  [
+   111.766667,
+   111.033333
+  ],
+  [
+   111.8,
+   111.433333
+  ],
+  [
+   120.8,
+   120.433333
+  ],
+  [
+   121.4333,
+   120.433333
+  ]
+ ],
+ "restyle": [
+  {
+   "id": "rank-word-canoe",
+   "asset": "canoe-stone-glazed",
+   "size": [
+    166,
+    77
+   ],
+   "dy": 0.5,
+   "dx": -0.5
+  },
+  {
+   "id": "rank-word-yacht",
+   "asset": "yacht-stone-glazed",
+   "size": [
+    156,
+    77
+   ],
+   "dy": 0.5
+  },
+  {
+   "id": "rank-word-galleon",
+   "asset": "galleon-stone-glazed",
+   "size": [
+    182,
+    77
+   ],
+   "dy": 1.5
+  },
+  {
+   "id": "recap-recognized-yacht",
+   "asset": "yacht-selected-glazed",
+   "size": [
+    156,
+    77
+   ],
+   "dy": 0.5
+  },
+  {
+   "id": "rank-print-yacht",
+   "asset": "yacht-print-motor",
+   "size": [
+    178,
+    161.5
+   ],
+   "dy": -1.6,
+   "dx": 0
+  }
+ ],
+ "node_edits": {
+  "era-folio-carrier": {
+   "clock": [
+    [
+     89.933333,
+     89.933333
+    ],
+    [
+     89.966667,
+     90.3
+    ],
+    [
+     90.5,
+     91.133333
+    ],
+    [
+     91.133333,
+     91.133333
+    ]
+   ],
+   "why": "the cut unfurls the c. 1600 date tag 10 frames earlier than the 1D and about 1.5x faster (scratch-b4 tag-edge track: cut 2742-2758 vs 1D 2709-2734); it then holds until the 1D catches up, so later closing moves are not shifted"
+  },
+  "era-travel-left": {
+   "tracks": {
+    "stretchX": [
+     [
+      "era-move",
+      0.05
+     ],
+     [
+      [
+       "era-move",
+       0.43
+      ],
+      0.83
+     ],
+     [
+      [
+       "era-move",
+       0.8
+      ],
+      1
+     ],
+     [
+      95.3,
+      1.0,
+      "linear"
+     ],
+     [
+      96.4,
+      0.9639,
+      "linear"
+     ],
+     [
+      96.5666,
+      0.8795,
+      "linear"
+     ],
+     [
+      96.7333,
+      0.7711,
+      "linear"
+     ],
+     [
+      96.9,
+      0.6988,
+      "linear"
+     ],
+     [
+      97.0666,
+      0.6024,
+      "linear"
+     ],
+     [
+      97.2333,
+      0.5783,
+      "linear"
+     ],
+     [
+      97.4,
+      0.5542,
+      "linear"
+     ],
+     [
+      97.5666,
+      0.5542,
+      "linear"
+     ],
+     [
+      98.2333,
+      0.4337,
+      "linear"
+     ],
+     [
+      98.3,
+      0.0,
+      "linear"
+     ]
+    ],
+    "stretchY": [
+     [
+      95.3,
+      1,
+      "linear"
+     ],
+     [
+      96.7333,
+      1.0,
+      "linear"
+     ],
+     [
+      97.1333,
+      0.55,
+      "linear"
+     ]
+    ]
+   },
+   "why": "cut-only: in B018 the left arrow shortens as the marker travels left and its head shrinks to 0.55, then it closes at 99.57 s; keys converted from the proven faithful Beat 018 rebuild (beat-018.json arrow-left length/83 and size, cut time -> 1D time through the teaching clock)"
+  },
+  "era-travel-right": {
+   "tracks": {
+    "stretchX": [
+     [
+      "era-move",
+      0.05
+     ],
+     [
+      [
+       "era-move",
+       0.43
+      ],
+      0.83
+     ],
+     [
+      [
+       "era-move",
+       0.8
+      ],
+      1
+     ],
+     [
+      95.3,
+      1.0,
+      "linear"
+     ],
+     [
+      95.7333,
+      1.0,
+      "linear"
+     ],
+     [
+      95.9333,
+      0.1625,
+      "linear"
+     ],
+     [
+      98.3333,
+      0.1625,
+      "linear"
+     ],
+     [
+      98.4,
+      0.5625,
+      "linear"
+     ],
+     [
+      98.5666,
+      0.6,
+      "linear"
+     ],
+     [
+      98.7333,
+      0.6375,
+      "linear"
+     ],
+     [
+      98.9,
+      0.7,
+      "linear"
+     ],
+     [
+      99.0666,
+      0.775,
+      "linear"
+     ],
+     [
+      99.2333,
+      0.875,
+      "linear"
+     ],
+     [
+      99.4,
+      0.9375,
+      "linear"
+     ],
+     [
+      99.5666,
+      0.9875,
+      "linear"
+     ],
+     [
+      99.7333,
+      1.0,
+      "linear"
+     ],
+     [
+      100.4666,
+      1.0,
+      "linear"
+     ],
+     [
+      100.5666,
+      0.8125,
+      "linear"
+     ],
+     [
+      100.7,
+      0.25,
+      "linear"
+     ],
+     [
+      100.7333,
+      0.0,
+      "linear"
+     ]
+    ]
+   },
+   "why": "cut-only: in B018 the right arrow drops to a 13 px stub (not fully closed) while the marker goes left, regrows on the way right, and closes at 102.0 s; keys converted from beat-018.json arrow-right length/80 (capped at 1: the cut holds 80 px = the 1D full wing; its 85 px start is within a pixel or two of the 1D) and size through the teaching clock; the head-size change is not applied (scaling the whole wing thinned the shaft and matched the cut worse: rail-strip PSNR 26.4/26.9 vs 27.2/27.5 without)"
+  }
+ },
+ "new_assets": {
+  "voice-18-revised": [
+   "assets/opening/review-source/voice-18-revised.wav",
+   "ChatGPT Full-Review-Source voice/18.wav (revised B018 line in the cut: \"Move it left and the size number gets smaller...\"). Played from 0.175 s to 7.41 s (the same silence crop ChatGPT's audio pass applied), set by sourceStart/time in the JSON."
+  ],
+  "score-bed-4": [
+   "assets/opening/muse-derived/score-bed-b016-020.wav",
+   "STAND-IN: the cut soundtrack 81.267-121.433 s minus the fitted voice stems (music bed). Real score candidate: ceramic-and-opening workshop-score.mp3 (pending Hadi)."
+  ]
+ },
+ "audio": [
+  [
+   "voice-16",
+   "size-voice",
+   81.466667,
+   0,
+   null,
+   1.387,
+   "B016 line."
+  ],
+  [
+   "voice-17",
+   "era-voice-17",
+   89.666667,
+   0,
+   null,
+   1.386,
+   "B017 line."
+  ],
+  [
+   "voice-18",
+   "voice-18-revised",
+   96.933333,
+   0.175,
+   7.235,
+   0.847,
+   "B018 line (revised take that is in the cut, silence-cropped as in the cut)."
+  ],
+  [
+   "voice-19",
+   "recap-voice-19",
+   104.666667,
+   0,
+   null,
+   1.382,
+   "B019 line."
+  ],
+  [
+   "voice-20",
+   "closing-voice-20",
+   112.6,
+   0,
+   null,
+   1.364,
+   "B020 line."
+  ]
+ ],
+ "editorial": {
+  "B016": {
+   "text": [
+    "2",
+    "4",
+    "8",
+    "canoe",
+    "yacht",
+    "galleon"
+   ],
+   "layers": [
+    [
+     "teaching",
+     "the brass rule folds away and the 2/4/8 line clears; a wooden size guide slides in and the three cards drop onto its stops in size order; the index arrow travels right, growing, as \"farther right means larger\""
+    ]
+   ],
+   "clips": [
+    "voice-16",
+    "score-bed-4"
+   ],
+   "voice": "cloned-voice take as in the cut (1D voice-16)"
+  },
+  "B017": {
+   "text": [
+    "canoe",
+    "yacht",
+    "galleon",
+    "c. 1600"
+   ],
+   "layers": [
+    [
+     "teaching",
+     "a dated tag on a brass clip drops above the galleon and unfurls to read c. 1600; a glint runs along the guide's groove on \"this size line\"; small era wings appear on the index"
+    ]
+   ],
+   "clips": [
+    "voice-17",
+    "score-bed-4"
+   ],
+   "voice": "cloned-voice take as in the cut (1D voice-17)"
+  },
+  "B018": {
+   "text": [
+    "canoe",
+    "yacht",
+    "galleon",
+    "c. 1600"
+   ],
+   "layers": [
+    [
+     "teaching",
+     "the galleon label is picked up on a carriage and slid left (an impression is stamped), then right (a second impression), with the index arrows pointing the way; the label rides on the marker as in the cut (faithful; the B018 galleon polish is a separate file pending Hadi)"
+    ]
+   ],
+   "clips": [
+    "voice-18",
+    "score-bed-4"
+   ],
+   "voice": "revised cloned-voice take as in the cut (voice-18-revised)"
+  },
+  "B019": {
+   "text": [
+    "4",
+    "yacht",
+    "canoe",
+    "galleon",
+    "c. 1600"
+   ],
+   "layers": [
+    [
+     "teaching",
+     "the 4 counter tags yacht again (recognised plaque); the guide is replaced by an order register whose three keys turn green as a reader passes canoe, yacht, galleon"
+    ]
+   ],
+   "clips": [
+    "voice-19",
+    "score-bed-4"
+   ],
+   "voice": "cloned-voice take as in the cut (1D voice-19)"
+  },
+  "B020": {
+   "text": [
+    "canoe",
+    "yacht",
+    "galleon",
+    "c. 1600"
+   ],
+   "layers": [
+    [
+     "teaching",
+     "a leaf card and a key card fold open at the left (meaning, key); a keeper latches over the galleon's size key and a ribbon drops from the date tag; the question is left open"
+    ]
+   ],
+   "clips": [
+    "voice-20",
+    "score-bed-4"
+   ],
+   "voice": "cloned-voice take as in the cut (1D voice-20)"
+  }
+ },
+ "wrap": [
+  {
+   "id": "ordinal-index-grow",
+   "parent": "ordinal-index",
+   "children": [
+    "ordinal-index-shadow",
+    "ordinal-index-body"
+   ],
+   "tracks": {
+    "scale": [
+     [
+      85.4833,
+      1.0,
+      "linear"
+     ],
+     [
+      85.5,
+      1.0002,
+      "linear"
+     ],
+     [
+      85.5167,
+      1.0023,
+      "linear"
+     ],
+     [
+      85.5333,
+      1.0067,
+      "linear"
+     ],
+     [
+      85.55,
+      1.0132,
+      "linear"
+     ],
+     [
+      85.5667,
+      1.0217,
+      "linear"
+     ],
+     [
+      85.5833,
+      1.0321,
+      "linear"
+     ],
+     [
+      85.6,
+      1.0441,
+      "linear"
+     ],
+     [
+      85.6167,
+      1.0578,
+      "linear"
+     ],
+     [
+      85.6333,
+      1.0728,
+      "linear"
+     ],
+     [
+      85.65,
+      1.0892,
+      "linear"
+     ],
+     [
+      85.6667,
+      1.1067,
+      "linear"
+     ],
+     [
+      85.6833,
+      1.1253,
+      "linear"
+     ],
+     [
+      85.7,
+      1.1448,
+      "linear"
+     ],
+     [
+      85.7167,
+      1.165,
+      "linear"
+     ],
+     [
+      85.7333,
+      1.1859,
+      "linear"
+     ],
+     [
+      85.75,
+      1.2072,
+      "linear"
+     ],
+     [
+      85.7667,
+      1.2289,
+      "linear"
+     ],
+     [
+      85.7833,
+      1.2508,
+      "linear"
+     ],
+     [
+      85.8,
+      1.2728,
+      "linear"
+     ],
+     [
+      85.8167,
+      1.2947,
+      "linear"
+     ],
+     [
+      85.8333,
+      1.3165,
+      "linear"
+     ],
+     [
+      85.85,
+      1.3379,
+      "linear"
+     ],
+     [
+      85.8667,
+      1.3589,
+      "linear"
+     ],
+     [
+      85.8833,
+      1.3792,
+      "linear"
+     ],
+     [
+      85.9,
+      1.3989,
+      "linear"
+     ],
+     [
+      85.9167,
+      1.4176,
+      "linear"
+     ],
+     [
+      85.9333,
+      1.4354,
+      "linear"
+     ],
+     [
+      85.95,
+      1.452,
+      "linear"
+     ],
+     [
+      85.9667,
+      1.4673,
+      "linear"
+     ],
+     [
+      85.9833,
+      1.4813,
+      "linear"
+     ],
+     [
+      86.0,
+      1.4936,
+      "linear"
+     ],
+     [
+      86.0167,
+      1.5043,
+      "linear"
+     ],
+     [
+      86.0333,
+      1.5132,
+      "linear"
+     ],
+     [
+      86.05,
+      1.5201,
+      "linear"
+     ],
+     [
+      86.0667,
+      1.525,
+      "linear"
+     ],
+     [
+      86.0833,
+      1.5276,
+      "linear"
+     ],
+     [
+      86.1,
+      1.528,
+      "linear"
+     ],
+     [
+      86.2333,
+      1.528,
+      "linear"
+     ],
+     [
+      86.25,
+      1.5288,
+      "linear"
+     ],
+     [
+      86.2667,
+      1.5312,
+      "linear"
+     ],
+     [
+      86.2833,
+      1.5351,
+      "linear"
+     ],
+     [
+      86.3,
+      1.5404,
+      "linear"
+     ],
+     [
+      86.3167,
+      1.5471,
+      "linear"
+     ],
+     [
+      86.3333,
+      1.555,
+      "linear"
+     ],
+     [
+      86.35,
+      1.5641,
+      "linear"
+     ],
+     [
+      86.3667,
+      1.5744,
+      "linear"
+     ],
+     [
+      86.3833,
+      1.5857,
+      "linear"
+     ],
+     [
+      86.4,
+      1.598,
+      "linear"
+     ],
+     [
+      86.4167,
+      1.6112,
+      "linear"
+     ],
+     [
+      86.4333,
+      1.6252,
+      "linear"
+     ],
+     [
+      86.45,
+      1.6399,
+      "linear"
+     ],
+     [
+      86.4667,
+      1.6553,
+      "linear"
+     ],
+     [
+      86.4833,
+      1.6714,
+      "linear"
+     ],
+     [
+      86.5,
+      1.6879,
+      "linear"
+     ],
+     [
+      86.5167,
+      1.7049,
+      "linear"
+     ],
+     [
+      86.5333,
+      1.7222,
+      "linear"
+     ],
+     [
+      86.55,
+      1.7399,
+      "linear"
+     ],
+     [
+      86.5667,
+      1.7577,
+      "linear"
+     ],
+     [
+      86.5833,
+      1.7757,
+      "linear"
+     ],
+     [
+      86.6,
+      1.7938,
+      "linear"
+     ],
+     [
+      86.6167,
+      1.8119,
+      "linear"
+     ],
+     [
+      86.6333,
+      1.8299,
+      "linear"
+     ],
+     [
+      86.65,
+      1.8477,
+      "linear"
+     ],
+     [
+      86.6667,
+      1.8653,
+      "linear"
+     ],
+     [
+      86.6833,
+      1.8826,
+      "linear"
+     ],
+     [
+      86.7,
+      1.8994,
+      "linear"
+     ],
+     [
+      86.7167,
+      1.9159,
+      "linear"
+     ],
+     [
+      86.7333,
+      1.9318,
+      "linear"
+     ],
+     [
+      86.75,
+      1.9471,
+      "linear"
+     ],
+     [
+      86.7667,
+      1.9617,
+      "linear"
+     ],
+     [
+      86.7833,
+      1.9755,
+      "linear"
+     ],
+     [
+      86.8,
+      1.9885,
+      "linear"
+     ],
+     [
+      86.8167,
+      2.0006,
+      "linear"
+     ],
+     [
+      86.8333,
+      2.0117,
+      "linear"
+     ],
+     [
+      86.85,
+      2.0218,
+      "linear"
+     ],
+     [
+      86.8667,
+      2.0307,
+      "linear"
+     ],
+     [
+      86.8833,
+      2.0384,
+      "linear"
+     ],
+     [
+      86.9,
+      2.0448,
+      "linear"
+     ],
+     [
+      86.9167,
+      2.0498,
+      "linear"
+     ],
+     [
+      86.9333,
+      2.0534,
+      "linear"
+     ],
+     [
+      86.95,
+      2.0555,
+      "linear"
+     ],
+     [
+      86.9667,
+      2.056,
+      "linear"
+     ]
+    ]
+   },
+   "why": "cut-only: the size-index arrow grows with the size it points at, scale = 1 + 0.002 x (x px travelled from the canoe stop; 1.00 canoe, 1.53 yacht, 2.06 galleon), about the arrow centre; measured by scaled template fits on cut frames 2604-2840 (scratch-b4/arrowfit.py); keys follow the 1D index x track so position and growth stay locked"
+  }
+ ],
+ "_restyle_note": "sizes/offsets measured on static cut frames 2680/2850/3250/3500 by phase correlation and scaled template fits (scratch-b4/subpx.py, elfit.py): in the station row the cut's motor yacht is 1.10x the comparison-card cut-out, the galleon plaque sits 1 px lower and the canoe plaque 0.5 px left"
+}

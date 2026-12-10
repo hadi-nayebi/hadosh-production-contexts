@@ -1,0 +1,82 @@
+{
+ "scene": "section-zero-b001-015.json",
+ "b001_010_identity": {
+  "frames_checked": 487,
+  "step": 3,
+  "range": [
+   0,
+   1458
+  ],
+  "byte_identical_first_pass": 483,
+  "differing_first_pass": [
+   1101,
+   1110,
+   1137,
+   1158
+  ],
+  "note": "All 4 are B009 push cross-fade frames. Re-rendered in 5 runs with new player+new JSON (4-frame batches): 4 runs byte-identical to the batch-2 player+b001-010 JSON output, 1 run differed on 2 frames. The batch-2 player itself gives different bytes for these frames depending on render batch (60-frame chunk vs 4-frame batch), up to 29/255 on a few pixels: Chromium raster nondeterminism in the homography cross-fade, not a scene change."
+ },
+ "b001_010_audio_bit_identical": true,
+ "audio_samples_compared": 2336000,
+ "picture_psnr_db": {
+  "B011": {
+   "avg": 34.88,
+   "worst": 34.6,
+   "worst_frames": [
+    1534,
+    1532,
+    1533
+   ],
+   "n": 104
+  },
+  "B012": {
+   "avg": 34.53,
+   "worst": 28.35,
+   "worst_frames": [
+    1583,
+    1584,
+    1586
+   ],
+   "n": 157
+  },
+  "B013": {
+   "avg": 34.13,
+   "worst": 27.5,
+   "worst_frames": [
+    1924,
+    1923,
+    1925
+   ],
+   "n": 219
+  },
+  "B014": {
+   "avg": 33.72,
+   "worst": 30.34,
+   "worst_frames": [
+    1987,
+    2034,
+    1988
+   ],
+   "n": 244
+  },
+  "B015": {
+   "avg": 33.58,
+   "worst": 29.03,
+   "worst_frames": [
+    2380,
+    2384,
+    2385
+   ],
+   "n": 254
+  }
+ },
+ "audio_snr_db": {
+  "B011": 70.4,
+  "B012": 69.2,
+  "B013": 65.8,
+  "B014": 70.1,
+  "B015": 76.0
+ },
+ "audio_note": "Bed = cut minus fitted voices (STAND-IN), so SNR is high by construction; voice takes match at ncc 0.997-1.000.",
+ "clock": "teaching: lag 1.1 s to 56.133; 10-frame hold -> 1.4 s (B013); 4-frame skip at 64.0 -> 1.2667 s (B014); 5-frame hold at 71.667 -> 1.4333 s (B015); end hold from 79.767"
+}

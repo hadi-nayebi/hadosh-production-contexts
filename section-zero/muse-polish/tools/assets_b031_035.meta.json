@@ -1,0 +1,218 @@
+{
+ "chips": {
+  "carrack": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-carrack.webp",
+   "box": [
+    794,
+    257,
+    121,
+    42
+   ],
+   "frame": 6520
+  },
+  "longship": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-longship.webp",
+   "box": [
+    558,
+    291,
+    139,
+    41
+   ],
+   "frame": 6520
+  },
+  "trireme": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-trireme.webp",
+   "box": [
+    709,
+    295,
+    123,
+    42
+   ],
+   "frame": 6520
+  },
+  "galleon": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-galleon.webp",
+   "box": [
+    906,
+    309,
+    122,
+    42
+   ],
+   "frame": 6520
+  },
+  "coracle": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-coracle.webp",
+   "box": [
+    306,
+    311,
+    119,
+    42
+   ],
+   "frame": 6520
+  },
+  "canoe": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-canoe.webp",
+   "box": [
+    488,
+    355,
+    104,
+    42
+   ],
+   "frame": 6520
+  },
+  "kayak": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-kayak.webp",
+   "box": [
+    347,
+    361,
+    101,
+    42
+   ],
+   "frame": 6520
+  },
+  "yacht": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-yacht.webp",
+   "box": [
+    952,
+    515,
+    96,
+    42
+   ],
+   "frame": 6520
+  },
+  "runabout": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-runabout.webp",
+   "box": [
+    330,
+    517,
+    148,
+    42
+   ],
+   "frame": 6520
+  },
+  "speedboat": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-speedboat.webp",
+   "box": [
+    556,
+    529,
+    164,
+    42
+   ],
+   "frame": 6520
+  },
+  "hovercraft": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-hovercraft.webp",
+   "box": [
+    930,
+    561,
+    160,
+    42
+   ],
+   "frame": 6520
+  },
+  "houseboat": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-houseboat.webp",
+   "box": [
+    744,
+    573,
+    166,
+    39
+   ],
+   "frame": 6520
+  },
+  "houseboat-teal": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-houseboat-teal.webp",
+   "box": [
+    744,
+    573,
+    166,
+    39
+   ],
+   "frame": 6700
+  },
+  "speedboat-amber": {
+   "src": "assets/opening/muse-derived/b031-035/standin/chip-speedboat-amber.webp",
+   "box": [
+    556,
+    529,
+    164,
+    42
+   ],
+   "frame": 6700
+  }
+ },
+ "chip_face": {
+  "carrack": [
+   796,
+   259,
+   115,
+   35
+  ],
+  "longship": [
+   560,
+   293,
+   133,
+   34
+  ],
+  "trireme": [
+   711,
+   297,
+   117,
+   35
+  ],
+  "galleon": [
+   908,
+   311,
+   116,
+   35
+  ],
+  "coracle": [
+   308,
+   313,
+   113,
+   35
+  ],
+  "canoe": [
+   490,
+   357,
+   98,
+   35
+  ],
+  "kayak": [
+   349,
+   363,
+   95,
+   35
+  ],
+  "yacht": [
+   954,
+   517,
+   90,
+   35
+  ],
+  "runabout": [
+   332,
+   519,
+   142,
+   35
+  ],
+  "speedboat": [
+   558,
+   531,
+   158,
+   35
+  ],
+  "hovercraft": [
+   932,
+   563,
+   154,
+   35
+  ],
+  "houseboat": [
+   746,
+   573,
+   160,
+   34
+  ]
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "B026": {
+  "on_screen_text": [
+   "Size",
+   "Longer history",
+   "More recent designs"
+  ],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "the runabout finishes sliding left",
+    "props": [
+     "vessels/runabout-set"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "'on the line': the size line is drawn again and a ring marks the runabout's size",
+    "props": [
+     "plane-marks/size-line",
+     "plane-marks/runabout-size-ring"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "'on the plane': galleon and yacht joined by a solid column (same size), yacht and runabout by a solid row (same history)",
+    "props": [
+     "plane-marks/size-column-solid",
+     "plane-marks/recent-row-solid",
+     "plane-marks/recent-row-extension"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-6) until the real score is placed",
+   "sfx": [],
+   "clips": [
+    "dialogue-b026-027",
+    "score-bed-6"
+   ]
+  }
+ },
+ "B027": {
+  "on_screen_text": [],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "an arrow is drawn from the centre to each boat: galleon, yacht, runabout - draft: needs Hadi",
+    "props": [
+     "arrows/arrow-galleon",
+     "arrows/arrow-yacht",
+     "arrows/arrow-runabout"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem) - Hadi comment #19: new take queued",
+   "music": "STAND-IN bed (score-bed-6) until the real score is placed",
+   "sfx": [],
+   "clips": [
+    "dialogue-b026-027",
+    "score-bed-6"
+   ]
+  }
+ },
+ "B028": {
+  "on_screen_text": [],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "a canoe, then a kayak, appear on the size line and rise together into the longer-history half",
+    "props": [
+     "vessels/canoe-set",
+     "vessels/kayak-set"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the centre pulses as the question is asked",
+    "props": [
+     "pulses/pulse-origin"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-6) until the real score is placed",
+   "sfx": [],
+   "clips": [
+    "dialogue-b028",
+    "score-bed-6"
+   ]
+  }
+ },
+ "B029": {
+  "on_screen_text": [],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "the old arrows dim; two arrows reach the kayak and canoe and point almost the same way",
+    "props": [
+     "arrows/arrow-kayak",
+     "arrows/arrow-canoe"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the yacht's point pulses, the yacht swells once ('larger'), and its arrow is drawn again",
+    "props": [
+     "pulses/pulse-yacht",
+     "vessels/motor-yacht-set",
+     "arrows/arrow-yacht-again"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-6) until the real score is placed",
+   "sfx": [],
+   "clips": [
+    "dialogue-b029",
+    "score-bed-6"
+   ]
+  }
+ },
+ "B030": {
+  "on_screen_text": [
+   "Size",
+   "Longer history",
+   "More recent designs"
+  ],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "the kayak and canoe points pulse and a dashed ring gathers them: alike in more than one way",
+    "props": [
+     "pulses/pulse-kayak",
+     "pulses/pulse-canoe",
+     "pulses/pair-ellipse"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "at the splice the half-plane names dim, leading into the next vessel words",
+    "props": [
+     "plane-labels"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "ChatGPT's separate take 30 (Cost-and-Phrase-Source), as the cut uses",
+   "music": "STAND-IN bed (score-bed-6)",
+   "sfx": [],
+   "clips": [
+    "take-30",
+    "score-bed-6"
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30" height="30">
+ <defs><filter id="s"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
+ <path d="M4 7 L27 15 L4 23 L9 15 Z" fill="#000" opacity=".35" transform="translate(1.5,3)" filter="url(#s)"/>
+ <path d="M4 7 L27 15 L4 23 L9 15 Z" fill="#2f7a63" transform="translate(0,2.2)"/>
+ <path d="M4 7 L27 15 L4 23 L9 15 Z" fill="#6cc0a2"/>
+ <path d="M4 7 L27 15 L9 15 Z" fill="#8ad6b8"/>
+</svg>

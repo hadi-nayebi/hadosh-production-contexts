@@ -1,0 +1,182 @@
+{
+ "B021": {
+  "on_screen_text": [
+   "[8, −5]"
+  ],
+  "layers": [
+   {
+    "layer": "coordinate-tags",
+    "why": "the galleon's tag [8] opens and gains a second number, [8, -5]: one more number per word - draft: needs Hadi"
+   },
+   {
+    "layer": "teaching-handoff",
+    "why": "the overhead line tray hands over to the lowering camera"
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the camera lowers and the tray tilts toward the viewer so a second direction can exist",
+    "props": [
+     "tilt-set"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "a square grid lands: the line becomes a plane",
+    "props": [
+     "plane-marks"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-5) until the real score is placed",
+   "sfx": [],
+   "clips": [
+    "dialogue-b021-023",
+    "score-bed-5"
+   ]
+  }
+ },
+ "B022": {
+  "on_screen_text": [
+   "Size"
+  ],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "canoe and yacht step aside so only the galleon is discussed",
+    "props": [
+     "vessels"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the horizontal axis is named Size",
+    "props": [
+     "plane-labels/label-size"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the galleon's size is traced, then a dashed column shows every place with that same size",
+    "props": [
+     "plane-marks/size-axis-galleon",
+     "plane-marks/size-column-*"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-5)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b021-023",
+    "score-bed-5"
+   ]
+  }
+ },
+ "B023": {
+  "on_screen_text": [
+   "Longer history",
+   "More recent designs",
+   "[8, −5]"
+  ],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "a second axis: up for longer history, down for recent designs",
+    "props": [
+     "history-axis"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "each half is shaded as it is named",
+    "props": [
+     "plane-marks/tint-history",
+     "plane-marks/tint-recent"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the galleon rises along its size column into the longer-history half",
+    "props": [
+     "vessels/galleon"
+    ]
+   },
+   {
+    "layer": "coordinate-tags",
+    "why": "its tag rides up with it",
+    "props": [
+     "tag-galleon-risen"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-5)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b021-023",
+    "dialogue-b023-025",
+    "score-bed-5"
+   ]
+  }
+ },
+ "B024": {
+  "on_screen_text": [],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "a modern yacht returns, slides to the galleon's size and drops below the line",
+    "props": [
+     "vessels/motor-yacht-set"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "the column shows it shares the galleon's size",
+    "props": [
+     "plane-marks/size-column-down"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-5)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b023-025",
+    "score-bed-5"
+   ]
+  }
+ },
+ "B025": {
+  "on_screen_text": [],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "a small motorboat lands on the modern side and drops to the yacht's history row",
+    "props": [
+     "vessels/runabout-set"
+    ]
+   },
+   {
+    "layer": "two-numbers",
+    "why": "a dashed row joins it to the yacht: same history, different size",
+    "props": [
+     "plane-marks/recent-row"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "cloned-voice take as in the cut (ChatGPT dialogue stem)",
+   "music": "STAND-IN bed (score-bed-5)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b023-025",
+    "score-bed-5"
+   ]
+  }
+ }
+}

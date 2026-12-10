@@ -1,0 +1,174 @@
+{
+ "B031": {
+  "on_screen_text": [
+   "Longer history",
+   "Size",
+   "More recent designs",
+   "galleon",
+   "yacht",
+   "runabout",
+   "kayak",
+   "canoe",
+   "coracle",
+   "longship",
+   "trireme",
+   "carrack",
+   "speedboat",
+   "houseboat",
+   "hovercraft"
+  ],
+  "layers": [
+   {
+    "layer": "two-numbers",
+    "why": "the ceramic boats, thick arrows and rings fade out; the half-plane names come back to full strength and glide to the word map's places",
+    "props": [
+     "vessels",
+     "arrows/arrow-*",
+     "pulses",
+     "plane-marks/recent-row*",
+     "plane-marks/size-column-*",
+     "plane-labels"
+    ]
+   },
+   {
+    "layer": "wordmap-names",
+    "why": "the \"Longer history\" and \"More recent designs\" names take over from the plane names at full strength and glide to their word-map places",
+    "props": [
+     "wordmap-label-longer-history",
+     "wordmap-label-more-recent"
+    ]
+   },
+   {
+    "layer": "word-map",
+    "why": "the five known boats return as word chips with thin rays, then seven new vessel words arrive one by one, starting with coracle (Hadi comment #14)",
+    "props": [
+     "word-rays",
+     "word-leaders",
+     "word-chips"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "ChatGPT's clean dialogue stem (stem time = cut time + 1.567 s)",
+   "music": "STAND-IN bed (score-bed-7)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b031",
+    "score-bed-7"
+   ]
+  }
+ },
+ "B032": {
+  "on_screen_text": [
+   "(word map as in B031)"
+  ],
+  "layers": [
+   {
+    "layer": "word-map",
+    "why": "canoe and kayak rays light up as green capsules (same direction), fade, then canoe and hovercraft light up (opposite directions)",
+    "props": [
+     "capsules-alike",
+     "capsules-opposite"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "STAND-IN: no clean take of these lines in any package; heard through the bed (the review cut's own mix)",
+   "music": "STAND-IN bed (score-bed-7)",
+   "sfx": [],
+   "clips": [
+    "score-bed-7"
+   ]
+  }
+ },
+ "B033": {
+  "on_screen_text": [
+   "(word map as in B031)"
+  ],
+  "layers": [
+   {
+    "layer": "word-map",
+    "why": "the canoe-hovercraft capsules fade",
+    "props": [
+     "capsules-opposite"
+    ]
+   },
+   {
+    "layer": "snapshot",
+    "why": "\"Keep that picture for later\": shutter flash, a print of the map shrinks to the upper-left corner and stays",
+    "props": [
+     "flash",
+     "print"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "first sentence STAND-IN (inside the bed, no clean take); then ChatGPT's clean dialogue stem (stem time = cut time - 15.233 s)",
+   "music": "STAND-IN bed (score-bed-7)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b033",
+    "score-bed-7"
+   ]
+  }
+ },
+ "B034": {
+  "on_screen_text": [
+   "(word map as in B031)"
+  ],
+  "layers": [
+   {
+    "layer": "snapshot",
+    "why": "the print slides up and away",
+    "props": [
+     "print"
+    ]
+   },
+   {
+    "layer": "word-map",
+    "why": "houseboat glazed teal, speedboat glazed amber; their rays redraw in those colours with rings and running arrowheads, then settle thin",
+    "props": [
+     "word-chips/chip-houseboat-teal",
+     "word-chips/speedboat-set",
+     "ray-houseboat-teal",
+     "ray-speedboat-amber"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "ChatGPT's clean dialogue stem (stem time = cut time - 14.733 s)",
+   "music": "STAND-IN bed (score-bed-7)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b034-035",
+    "score-bed-7"
+   ]
+  }
+ },
+ "B035": {
+  "on_screen_text": [
+   "(word map as in B031)"
+  ],
+  "layers": [
+   {
+    "layer": "word-map",
+    "why": "dashed guides from the size axis to both points, the speedboat's point pulses, then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
+    "props": [
+     "size-guides",
+     "speedboat-ring-pulse",
+     "word-chips/speedboat-set",
+     "ray-speedboat-amber"
+    ]
+   }
+  ],
+  "audio": {
+   "voice": "ChatGPT's clean dialogue stem (stem time = cut time - 14.733 s)",
+   "music": "STAND-IN bed (score-bed-7)",
+   "sfx": [],
+   "clips": [
+    "dialogue-b034-035",
+    "score-bed-7"
+   ]
+  }
+ }
+}

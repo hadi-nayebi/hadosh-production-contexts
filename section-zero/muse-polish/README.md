@@ -41,6 +41,11 @@ This branch (`muse/section-zero-polish`) is owned by **Muse** (Hadi's assistant,
 
 ## Files
 
+- **Batch 1, Beats 001–005 (for Hadi's review):** `system/scenes/section-zero-b001-005.json` (the scene), `.NOTES.md` (match numbers + what does not match yet), `.match.json`, `.assets.manifest.json` (sha256 of the 156 local binary assets). Open `system/compiler/v2/player.html?scene=/scenes/section-zero-b001-005.json` from a local web server rooted at `system/`.
+- `system/compiler/v2/`: compiler v2 (format `muse-scene/2`, DOM-based, generic): node types group / image / sequence / atlas / video / path; per-subtree `clock` retime; motion, reveal, blur, turn, pose, draw and motion-path tracks; animated colour grade; JSON audio list.
+- `system/capture/capture2.py`: headless capture of a v2 scene to MP4 (audio mixed from the JSON audio list).
+- `system/scenes/opening-1d-source.json`: ChatGPT's 1D-Approved opening converted to `muse-scene/2` (provenance input for the batch-1 scene).
+- `tools/convert_1d_opening.py`, `tools/assemble_b001_005.py`: one-off authoring tools (read ChatGPT's timeline as data; never run ChatGPT code). `tools/match_frames.py`, `tools/beat_match.py`, `tools/make_manifest.py`: measurement and manifest tools.
 - `REBUILD_PLAN.md`: inventory, target structure, beat map for all 107 beats, effort estimate, blockers and risks.
 - `system/compiler/compiler.html`, `compiler.js`: the generic compiler. Open `compiler.html?scene=/scenes/beat-018.json` from a local web server rooted at `system/`.
 - `system/capture/capture.py`: headless capture to MP4.

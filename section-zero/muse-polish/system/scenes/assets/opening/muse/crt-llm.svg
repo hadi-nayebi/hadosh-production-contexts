@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 62" width="90" height="62">
+ <defs><filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>
+ <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+  <g stroke="#9ff0a8" stroke-width="7" opacity=".4" filter="url(#g)">
+   <path d="M17 14 V48 H30"/><path d="M39 14 V48 H52"/><path d="M61 48 V14 L69.5 33 L78 14 V48"/>
+  </g>
+  <g stroke="#e9fbcf" stroke-width="5">
+   <path d="M17 14 V48 H30"/><path d="M39 14 V48 H52"/><path d="M61 48 V14 L69.5 33 L78 14 V48"/>
+  </g>
+ </g>
+</svg>
