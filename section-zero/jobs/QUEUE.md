@@ -155,3 +155,4 @@
 | P113 | Player: parallel/lazy image decode so scene load <30 s (generic live.js/player.js; PLAN+REVIEW) | pending (tool) | 05:26 |
 | P114 | Render infra follow-ups: scene load outside fast cap, reuse one browser context, restore P100 pause extras lost in P103 merge (--wait reason, ready-if-renders-done), runner stop kills renders | pending (tool) | 05:26 |
 | P115 | TOOL condense (9 jobs) + REVIEW condense (10 jobs) | pending (condense) | 05:26 |
+| P113 | B036–B045 follow-ups: chip size, B040→B041 gap, music, stage join | pending | 05:26 |
