@@ -1,11 +1,21 @@
-job,beat,pass,start,end,minutes,new_items,sourced_items,verified_ok,verified_wrong,duplicates,playbook_defects,effective,reviewer,json_writes,events_added,gaps_closed,plan_ready
-CTX-W-B040,B040,W,11:56:57,11:58:32,1.6,9,9,5,0,0,3,yes,rv-a71618af,1,?,?,no
-CTX-W-B039,B039,W,11:56:58,11:58:20,1.4,21,21,5,0,0,2,yes,reviewer-b5e883b3,1,?,?,no
-CTX-W-B041,B041,W,11:56:59,11:58:18,1.3,17,17,5,0,0,2,yes,rv-156cae9e (cutter chip at 264.5 is a faint ghost fading in; 'no chip yet' ok as fully-formed),1,?,?,no
-CTX-W-B042,B042,W,11:57:00,11:58:25,1.4,21,21,5,0,1,3,yes,rv-f9fe6e93,1,?,?,no
-CTX-W-B046,B046,W,11:59:45,12:01:02,1.3,24,13,5,0,0,2,yes,rv-fda779b8 (counted 13 src keys vs 22 claimed),1,?,?,no
-CTX-W-B044,B044,W,11:59:43,12:00:52,1.2,18,18,5,0,0,2,yes,rv-53a18fc8 (tag sits left on tray near back edge not frame-bottom; coracle label also gone at 281.5),1,?,?,no
-CTX-W-B043,B043,W,11:59:48,12:01:19,1.5,15,8,5,0,0,2,yes,rv-28933e61 (counted 8 literal src keys vs 15 claimed; report said ~3.5 min, start/end give 1.5),1,?,?,no
-CTX-W-B045,B045,W,11:59:43,12:01:35,2.5,24,21,5,0,0,2,yes,rv-58061799 (counted 21 src; claim5 286.5 'size' rust not resolvable vs wood tone; pre-12:00 commit adccdd0),1,?,?,no
-CTX-W-B047,B047,W,12:01:49,12:03:13,1.4,18,8,4,0,0,2,yes,rv-58061799 (md has 8 sourced bullets vs 14 claimed; claim2 green axis strokes 299–300.5 unresolved at review res),0,?,?,no
-CTX-W-B048,B048,W,12:01:50,12:03:32,1.7,26,10,5,0,0,3,yes,rv-58061799 (md has 10 bullets vs 26 claimed; rest only in B048.json; camera move onset 301.03–301.07 confirmed),0,?,?,no
+job,beat,pass,start,end,minutes,new_items,sourced_items,verified_ok,verified_wrong,duplicates,playbook_defects,effective,reviewer,json_writes,events_added,gaps_closed,plan_ready,authority_read
+CTX-W-B040,B040,W,11:56:57,11:58:32,1.6,9,9,5,0,0,3,yes,rv-a71618af,1,?,?,no,?
+CTX-W-B039,B039,W,11:56:58,11:58:20,1.4,21,21,5,0,0,2,yes,reviewer-b5e883b3,1,?,?,no,?
+CTX-W-B041,B041,W,11:56:59,11:58:18,1.3,17,17,5,0,0,2,yes,rv-156cae9e (cutter chip at 264.5 is a faint ghost fading in; 'no chip yet' ok as fully-formed),1,?,?,no,?
+CTX-W-B042,B042,W,11:57:00,11:58:25,1.4,21,21,5,0,1,3,yes,rv-f9fe6e93,1,?,?,no,?
+CTX-W-B046,B046,W,11:59:45,12:01:02,1.3,24,13,5,0,0,2,yes,rv-fda779b8 (counted 13 src keys vs 22 claimed),1,?,?,no,?
+CTX-W-B044,B044,W,11:59:43,12:00:52,1.2,18,18,5,0,0,2,yes,rv-53a18fc8 (tag sits left on tray near back edge not frame-bottom; coracle label also gone at 281.5),1,?,?,no,?
+CTX-W-B043,B043,W,11:59:48,12:01:19,1.5,15,8,5,0,0,2,yes,rv-28933e61 (counted 8 literal src keys vs 15 claimed; report said ~3.5 min, start/end give 1.5),1,?,?,no,?
+CTX-W-B045,B045,W,11:59:43,12:01:35,2.5,24,21,5,0,0,2,yes,rv-58061799 (counted 21 src; claim5 286.5 'size' rust not resolvable vs wood tone; pre-12:00 commit adccdd0),1,?,?,no,?
+CTX-W-B047,B047,W,12:01:49,12:03:13,1.4,18,8,4,0,0,2,yes,rv-58061799 (md has 8 sourced bullets vs 14 claimed; claim2 green axis strokes 299–300.5 unresolved at review res),0,?,?,no,?
+CTX-W-B048,B048,W,12:01:50,12:03:32,1.7,26,10,5,0,0,3,yes,rv-58061799 (md has 10 bullets vs 26 claimed; rest only in B048.json; camera move onset 301.03–301.07 confirmed),0,?,?,no,?
+CTX-L-B036,B036,L,12:04:43,12:05:34,0.9,14,13,5,0,0,2,yes,rv-c827bd79 (L pass: 13 cited STABLE lines counted; all 5 checked vs live b036-040.json),0,0,0,no,?
+CTX-W-B049,B049,W,12:04:40,12:06:02,1.2,20,20,4,1,0,2,yes,rv-c827bd79 (claim5 wrong: chips not identity-coloured at 313.5; colours by ~316.3; claim4 ok though CRT bezel still at frame edge 305.5),0,0,0,no,?
+CTX-W-B050,B050,W,12:04:41,12:05:46,1.1,20,22,5,0,0,2,yes,rv-c827bd79 (claim5 above/below are in entry [2] (beat 46) not [1]; values correct),0,0,0,no,?
+CTX-L-B037,B037,L,12:04:41,12:06:26,1.8,14,17,5,0,0,2,yes,rv-9658aad8 (all 5 live-JSON claims ok; STABLE replaces TO SYNC = gap closed),0,0,1,no,?
+STYLE-b036-040,b036-040,STYLE,12:06:49,12:07:56,1.1,16,18,5,0,0,2,yes,rv-9658aad8 (claim4 values ok but line flower.py:18 not :23; 5 parity gaps named),0,0,5,no,?
+CLK-ALL,B036-B050,CLK,12:06:51,12:08:58,2.1,15,14,5,0,0,2,yes,rv-9658aad8 (waveform onsets confirm B036 238.58/B041 267.68 within 0.1 s; 14 beats clock measured; B049 end/B050 open),0,0,14,no,?
+CLK-2,B049-B050,CLK,12:10:47,12:11:44,1.0,5,5,5,0,0,1,yes,rv-c9ef56ab (all 5 ok; values re-measured),0,0,3,no,na
+CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 event rows w/ src; 9 ⚠ gaps; authority glaze/ not opened — used cut-keys + live),0,14,3,no,n
+STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
+SRCMAP,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
