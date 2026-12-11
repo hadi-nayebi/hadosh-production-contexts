@@ -186,6 +186,7 @@ Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
 0. **Watchdog + warm server first:** run `tools/jobwatch.py` and act on every flag (§3). **Warm review server (CND-1):** before the first EXECUTE job of a run, the integrator starts the shared warm review
    server (`system/capture/review.py serve`) and confirms it answers; every EXECUTE/REVIEW clip then uses it (both B016–020
    EXE clips rendered cold without it).
+   **Base worktree:** base worktree `pipeline/wt` must equal live head; refresh after every merge (J0054, EXE-wt-refresh.md).
 1. Take the next approved PLN doc; for each execution-list row in dependency order: check its lock is free and the render
    queue length; spawn a worker with the row as instruction (playbook name, lock list, branch, upstream doc link).
 2. When a FIX row ends `done`, spawn its REVIEW worker (different agent).
