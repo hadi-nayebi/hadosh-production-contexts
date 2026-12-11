@@ -372,6 +372,159 @@
      }
     ]
    }
+  },
+  {
+   "id": "B044",
+   "status": "planned",
+   "context": {
+    "beat": "B044",
+    "status": "planned",
+    "collection": "b041-045",
+    "film_range": null,
+    "cut_range": {
+     "v": [
+      277.58,
+      281.79
+     ],
+     "src": "workshop/HANDOFF.md L21–22 cut table (4:37.58 → next line 4:41.79)",
+     "pass": "CTX-W-B044"
+    },
+    "clock": {
+     "chatgpt_script_t0": {
+      "v": 280.9333,
+      "src": "review/final_clock.json key \"44\" (280.933–285.167)",
+      "pass": "CTX-W-B044"
+     },
+     "cut_t0": {
+      "v": 277.58,
+      "src": "workshop/HANDOFF.md L21; spec.json beats.44 says 4:37.567",
+      "pass": "CTX-W-B044"
+     },
+     "film_t0": null,
+     "method": "cut_t0 from HANDOFF cut table, consistent with review/spec.json (277.567); final_clock is +3.35 s later (same drift W-B041 saw). Cut frames 277.6–281.5 checked."
+    },
+    "narration": [
+     {
+      "v": "But the houseboat was designed to be a home. Where does that show up?",
+      "src": "plans/.sz_jobs_base/jobs/P062-full-video/final_script.json B044; same line review/spec.json beats.44",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "Clone take exists: workshop/voice/home.wav",
+      "src": "INTAKE_MAP.md L16 / workshop/voice/takes.json",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "story": [
+     {
+      "v": "Purpose vs measured features: after B043 says cutter is close to houseboat in size, history and speed, B044 names what the three numbers miss (the houseboat is a home) and asks where that shows up — sets up B045 (move along each axis) and B046 fourth number.",
+      "src": "pair/README.md 'Editorial boundary'; workshop/HANDOFF.md L21–24",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "ChatGPT purpose line for its version: 'Distinguish a vessel's purpose from its measured size, history and speed. Carry the unresolved question to the familiar computer.'",
+      "src": "pair/checkpoint41.json purpose",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "visual": [
+     {
+      "v": "Cut 277.6: full 13-ray flower above tray, houseboat+cutter tags green (pair highlight held from B042), static camera.",
+      "src": "cut frame @277.6",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "Cut 278.5–280.5: feature tag '[ size, history, speed ]' on the tray bottom-left; at 279.5 the word 'history' is tinted (red/brown) vs others.",
+      "src": "cut frames @278.5, @279.5, @280.5",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "Cut 281.5: tag gone; a ceramic houseboat image with lit teal/blue cabin windows sits left of the houseboat ray tip, near canoe/coracle labels — 'the cabin light gives the viewer a specific visual referent'.",
+      "src": "cut frame @281.5; workshop/HANDOFF.md L21",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "ChatGPT (older pair beat 41) recipe: houseboat image fades in vis=smooth(.30,1.12); small green leader tip→hull underside; reflected trace pulse .21–1.58; cabin glow smooth(2.37,2.82); then match-dissolve 4.72–5.44 to CRT glass, camera settles 7.02.",
+      "src": "pair/beat41.py tabletop()/frame()/computer(); pair/visual41.json",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "chatgpt_sources": [
+     {
+      "v": "pair/beat41.py, pair/beat41.json, pair/checkpoint41.json, pair/visual41.json, pair/Beat-41-reproduction.txt, pair/README.md, pair/beat41-assets/ (anchors.json, houseboat18.png)",
+      "src": "ls pair/",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "workshop/HANDOFF.md cut table L15–26",
+      "src": "workshop/HANDOFF.md",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "review/final_clock.json, review/spec.json",
+      "src": "review/",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "hadi_direction": [],
+    "assets_available": [
+     {
+      "v": "pair/beat41-assets/houseboat18.png (from original 3D scene), anchors.json (houseboat/cutter tips + origin in flower camera)",
+      "src": "pair/Beat-41-reproduction.txt",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "workshop/voice/home.wav clone take",
+      "src": "INTAKE_MAP.md L16",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "conflicts": [
+     {
+      "a": "pair package (ChatGPT 'beat 41') narration 'The houseboat. It's designed to be a home. Which of our three numbers tells you that?' + dissolve to CRT at 4.72 s",
+      "b": "current cut/final_script: 'But the houseboat was designed to be a home. Where does that show up?' then B045 moves, CRT entry only at B048 (4:57.66)",
+      "src_a": "pair/checkpoint41.json, pair/beat41.py frame()",
+      "src_b": "workshop/HANDOFF.md L21–26; final_script.json",
+      "resolution": "follow the cut (b); use pair/ only for asset/cabin-light recipe",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "a": "cut_t0 277.58 (HANDOFF/spec)",
+      "b": "final_clock 280.933",
+      "src_a": "workshop/HANDOFF.md",
+      "src_b": "review/final_clock.json",
+      "resolution": "open — measure in C pass",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "open_questions": [
+     {
+      "v": "Is the houseboat image at 281.5 in-beat (B044) or B045's start? It appears ~0.3 s before B045 line at 4:41.79.",
+      "src": "cut @281.5 vs HANDOFF L22",
+      "pass": "CTX-W-B044"
+     },
+     {
+      "v": "Duplicate houseboat (image + 'houseboat' tag both visible at 281.5) vs our no-duplicate-name rule — cut shows both; decide from cut per BEAT rules.",
+      "src": "cut @281.5; AGENTS.md CAMERA FIXED rule",
+      "pass": "CTX-W-B044"
+     }
+    ],
+    "gaps": [
+     "film_range: unmeasured — beat not built",
+     "clock.film_t0: unmeasured — not built",
+     "hadi_direction: H pass not run",
+     "cut 0.5 s keys only 5 frames sampled (C pass owed)",
+     "exact cabin-light onset second in cut not measured"
+    ],
+    "passes": [
+     {
+      "pass": "W",
+      "job": "CTX-W-B044",
+      "date": "2026-12-11 11:59–12:0x",
+      "added": "clock, narration, story, visual (5 cut frames + pair/beat41 recipe), sources, assets, 2 conflicts, 2 open questions"
+     }
+    ]
+   }
   }
  ]
 }
