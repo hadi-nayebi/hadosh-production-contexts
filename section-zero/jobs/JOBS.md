@@ -195,3 +195,4 @@
 | J0210 | FIX | JSON-M | root | 9136f20c | P135 end six never-ending layers at B036 cover (240.75 film) (branch muse/sz-p135) | 2026-12-11 07:21:46 |  |  | running | — | — | — |  | ravi |
 | J0211 | REVIEW | REVIEW | b093-094d | 41ec4a99 | V082 verify P082 B093-B094d @55fd716 (reviews J0205) (branch muse/sz-b093-094d) | 2026-12-11 07:22:03 |  |  | running | — | — | — |  | ravi |
 | J0212 | FIX | TOOL | tools | a41dd203 | P133+P134: render runner/warm self-start, job resume REVIEW + lock add, sync 204, refresh_wt deletes (branch muse/sz-tool-p133) | 2026-12-11 07:28:12 |  |  | running | — | — | — |  | ravi |
+| J0213 | FIX | JSON-M | b078-082 | P141-6ebbaaef | P141 safe-area: B079 top labels clipped, B082b label under caption band; safe-area audit B078–B087 (branch muse/sz-p141) | 2026-12-11 07:30:27 |  |  | running | — | — | — |  | ravi |
