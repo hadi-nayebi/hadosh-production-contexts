@@ -21,7 +21,9 @@
 #clock{font:500 12px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wide{font-size:24px!important}
 #wide[hidden]{display:none}
-</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output>
+#cut-revision{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));margin:0;padding:4px 7px;color:white;background:#03060beb;border-radius:4px;font:600 12px/1.2 system-ui;pointer-events:none}
+#cut-revision[hidden]{display:none}
+</style></head><body><main id="screen" aria-label="Film"><div id="film"></div><output id="cut-revision" aria-label="Cut version" role="status">Checking cut version…</output><button id="action" hidden aria-label="Play"><span class="play"></span></button><input id="folder" type="file" webkitdirectory multiple><output id="message" hidden></output>
 <div id="transport" role="group" aria-label="Playback controls" hidden>
 <button id="playback" type="button">Play</button>
 <button id="back" type="button" aria-label="Back 5 seconds">−5s</button>
@@ -32,9 +34,12 @@
 </div>
 </main>
 
+
 <script>
 'use strict';
 
+const manifestPath = document.documentElement.dataset.manifest || 'video.json';
+const revisionBadge = document.querySelector('#cut-revision');
 const film = document.querySelector('#film'),
   screenEl = document.querySelector('#screen'),
   action = document.querySelector('#action'),
@@ -135,6 +140,7 @@ function fail(error) {
   action.hidden = true;
   message.hidden = false;
   message.textContent = String(error.message || error);
+  revisionBadge.textContent = 'Version unknown';
   console.error(error);
 }
 function button(label, fn, icon = false) {
@@ -957,10 +963,14 @@ async function buildNode(u, n, parent) {
       video.load();
     });
     extra = t => {
-      const desired = Math.max(0,Math.min(video.duration-.001,t-bounds[0]));
-      if (!playing || Math.abs(video.currentTime-desired)>.10) {
-        if (Math.abs(video.currentTime-desired)>.004) video.currentTime=desired;
-      }
+      const frameDuration = n.frameRate ? 1 / n.frameRate : 0;
+      const localTime = Math.max(0, t - bounds[0]);
+      const sample = frameDuration && !playing
+        ? (Math.floor(localTime / frameDuration + 1e-6) + 0.25) * frameDuration
+        : localTime;
+      const desired = Math.max(0, Math.min(video.duration - .001, sample));
+      const tolerance = playing ? (frameDuration || .10) : .004;
+      if (Math.abs(video.currentTime - desired) > tolerance) video.currentTime = desired;
       if (playing && video.paused) video.play().catch(()=>{});
       if (!playing && !video.paused) video.pause();
     };
@@ -986,7 +996,10 @@ async function buildNode(u, n, parent) {
   return t => {
     const on = t >= bounds[0] && t < bounds[1];
     setVisible(el, on);
-    if (!on) return;
+    if (!on) {
+      if (n.type === 'motionVideo') el.firstElementChild.pause();
+      return;
+    }
     const v = (key, fallback) => curve(tr[key], t, fallback);
     const offset=n.motionPath ? travelOffset(n.motionPath,v('pathProgress',0)) : [0,0];
     if (indexStops) {
@@ -1160,11 +1173,11 @@ async function start() {
   }
 }
 async function init() {
-  manifest = await json('video.json');
+  manifest = await json(manifestPath);
   viewport = manifest.frame;
   resize();
   document.title = manifest.title || 'Film';
-  const global = register(manifest.assets, 'video.json'),
+  const global = register(manifest.assets, manifestPath),
     entries = manifest.units.filter(e => e.src && (!manifest.review || manifest.review.includes(e.id)));
   for (const entry of entries) {
     const data = await json(entry.src);
@@ -1198,6 +1211,11 @@ async function init() {
   }
   if (document.fonts?.ready) await document.fonts.ready;
   if (!duration) throw Error('No playable units in review range');
+  const sceneRevision = units.length === 1 ? units[0].revision : undefined;
+  if (manifest.revision && units.length === 1 && manifest.revision !== sceneRevision) {
+    throw Error('The release manifest and scene versions differ. Reload the player.');
+  }
+  revisionBadge.textContent = sceneRevision || manifest.revision || 'Version unknown';
   ready = true;
   paint(0);
   scrubber.max = duration;
@@ -1210,7 +1228,7 @@ function loadFolder(list) {
     const name = f.webkitRelativePath.split('/').slice(1).join('/');
     fileURLs.set(name, URL.createObjectURL(f));
   }
-  if (!fileURLs.has('video.json')) {
+  if (!fileURLs.has(manifestPath)) {
     button('Choose project folder', () => document.querySelector('#folder').click());
     return;
   }
@@ -1258,6 +1276,5 @@ if (packed) {
     })));
   }
   init().catch(fail);
-} else if (location.protocol === 'file:') button('Open project folder', () => document.querySelector('#folder').click());else init().catch(fail);
+} else if (location.protocol === 'file:') button('Open project folder', () => document.querySelector('#folder').click());else Promise.resolve(window.filmHostReady).then(init).catch(fail);
 </script></body></html>
-

@@ -34,6 +34,8 @@ Before sending a delivery link or updating the live route, record each affected 
 
 A cue named in the beat’s visual direction needs both a runtime layer and rendered evidence at the spoken cue. When assembling or revising a cut, compare cue-bearing frames with the approved reference, including inherited beats. For Beat 3, check the curl from WORDS toward the numerals as the conversion is spoken.
 
+When a rebuilt camera or tabletop changes its ending registration, render the last frame of that unit, the first frame of the next unit, and the next camera move. Check the same tray, book, and wood surface across the join at playback speed. Verify that the following unit does not reveal a second tray underneath its animated tray. Keep the release internal until the join passes.
+
 ## Timing routine changes
 
 For each requested production update, record when the edit starts, when the rendered check passes, when the change is committed, and when the public URL serves the intended revision. Use observed timestamps and distinguish time spent editing or verifying from time waiting for GitHub Pages. Base future estimates on comparable completed updates. For a different kind of work, say which part is unmeasured.
