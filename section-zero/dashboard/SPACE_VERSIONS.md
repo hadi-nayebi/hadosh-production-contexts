@@ -2,6 +2,7 @@
 Page source is managed by the artifact builder, so its history lives here: one line per version, newest first.
 Ask: artifact_status slug section-zero-dashboard lists the full request text per version.
 
+- v9 (2026-12-11 16:22) — Hourly-inspection fixes: Duplicate is a sixth hatched amber-grey Jobs state (tile, bar, by-pass, detail; tiles sum to total); Noema pending-review (9) in Ravi·Noema + Quality; Jobs footnote compares job files vs view (lag 6 at 16:20, was 31 at probe); by-pass names + header no longer wrap; scorer rule under the tree score. Probe at 390 px (412×915 preset unavailable): 0 px overflow, no clipping. Top level unchanged.
 - v8 (2026-12-11 16:07) — Video tree on the one strict scorer: tile 10% (was 32%), top level = 6 groups 10/20/47/4/0/0, n/a rows grey, synced 34/124, plan-ready 0/124. Builder audit passed (groups visible in landscape, two per row). Lesson: group boundary rule (beat-number vs time range) still open — asked Context.
 - v7 (2026-12-11 16:00) — Video tree tile (units > collections > beats, 11 chips, context-file links, sync ticks) + landscape reflow (4 tiles/row rotated phone, 6 wide). Built on the old loose scorer (32%); superseded within minutes by the strict one-scorer data (10%) — v8 correction building. Lesson: agree the scorer with Context BEFORE showing a number.
 - v6 (2026-12-11 15:49) — branch links, top screen untouched (Hadi 15:47): Live film tile → Watch live + Video branch (muse/section-zero-polish); Jobs tile → Job branch (muse/sz-jobs); small History link under tiles → muse/sz-dashboard.

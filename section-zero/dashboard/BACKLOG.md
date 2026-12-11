@@ -13,10 +13,15 @@
 - [ ] New families appear faster than labels (STD, RES, TOOLS in one hour) — future: the loop that creates a family registers its from/to (in CTX.md or the job file) and the collector reads the registry instead of a hardcoded list
 - [ ] Reviews origin source is stale — new loop sz-reviews-git-memory (Hadi 15:58) writes hidden_files/git-review/ (only gh_commits.py so far, no LOG.md yet); origins still reads plans/review/obs/ (last 08:53) so Reviews will read "silent" even while the new loop works. Switch source once its LOG.md exists
 - [ ] Snapshot size watch: 45 KB (v10) → 363 KB (v11, tree panel 209 KB). Pushes every 5 min; if the tree keeps growing, push + render get slow — consider a slim snapshot for the 5-min push
-### Page (Space) — v6 live (15:49), v7 building in parallel by main chat
-- [ ] Duplicate tile (new bucket) + Noema "9 pending" display + jobfiles drift footnote — page edit BLOCKED this run: builder busy the whole run (v7 edit); steered in via send_input / carried over — verify next run
-- [ ] v5 kept the v4 items? (version label in header, ghost dashed-grey style, dormant-swarm collapse, amber mismatch / amber unlabelled) — verify by inspection (blocked this run: artifact busy)
+### Page (Space) — v9 live (16:22, verified at 390 px; 412×915 preset unavailable)
+- [x] 2026-12-11 16:22 Duplicate tile (new bucket) + Noema "9 pending" display + jobfiles drift footnote — shipped in v9; probe: six Jobs tiles sum to total, pending review 9 shown, footnote live (lag 6 at 16:20)
+- [x] 2026-12-11 16:22 By-pass names + SECTION ZERO header no longer wrap; scorer rule under tree score — shipped in v9
+- [ ] Versus shows "no data" for Noema jobs-done/running (noema.joblist_rows is null by design — no Noema rows in CTX_JOBLIST) — decide: drop those two rows for Noema, or source them from job files (jobstats owner counts)
+- [ ] v5 kept the v4 items? (version label in header — confirmed shown: "v11 · 16:00 EST · 6m ago"; ghost dashed-grey style — code only, no live ghost to verify; dormant-swarm collapse, amber mismatch / amber unlabelled — confirmed present)
+- [ ] Phone check at exactly 412×915 — probe presets are 390×844 / 1440×900 only; 390 is narrower/stricter, but no true 412 capture exists yet
 - [ ] Job-type view: single vs composite, beat create/update/improve/review, asset, JSON (needs a job-type source; JOB-TYPES.md/COMPOSITE.md rows not yet in any job list)
+- [ ] Context space (ctxgraph.py, Hadi 16:05) as a future source — B051–B109 cite only memory notes, 15 ChatGPT packages never cited; dashboard tree covers completeness, not citation sources
+- [ ] Collector version numbering: collect.py VERSION is 11 while tree scorer work is called v12 — one numbering for the snapshot header, or the header shows both
 
 ## 2026-12-11 15:11 batch (Hadi: "5+ dashboard problems fixed every hour")
 ### Page (Space) — artifact edit running in parallel, 15:13
