@@ -53,3 +53,4 @@
 | 2026-12-11 05:54:13 | J0173 | REVIEW | REVIEW: JSON still detector trusted alone → confirm flagged holds with frame diffs + check 1e9 layers for leaks; clock claims settled by a frame pair (edited in place) |
 | 2026-12-11 05:56:31 | J0170 | JSON-M | none: label auto-layout (outward from ball centre, arrow-avoiding, checked over each label's visible window) lives in gen_b078.py; candidate for TOOL-3DLINE once verified |
 | 2026-12-11 06:14:11 | J0182 | REVIEW | none: leak sweeps should include every slate/build boundary frame, not only mid-beat |
+| 2026-12-11 06:20:33 | J0183 | REVIEW | none: fix matched J0182 diagnosis; FU = slate dissolve instead of card-fade+hard cut |
