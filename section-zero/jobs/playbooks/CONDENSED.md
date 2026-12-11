@@ -16,6 +16,8 @@ the integrator merged. It is the one thing the main chat sends Hadi per merge.
 ## Lessons (edited in place, newest wins)
 - A review FAIL whose defects were then fixed and merged counts **effective** (it moved the picture); a FAIL nobody acted on
   counts no effect (CND-6; CND-3 had scored J0133/J0134 inconsistently).
+- Before editing a playbook, read the passage first: authors now edit lessons in place themselves (J0188/J0189/J0204
+  had already written theirs), so CONDENSE merges/cleans and adds only what's missing — no duplicates (CND-7).
 - JOBS.md titles can't be changed with `job set`; fix a wrong title by hand, then `jobs push` (CND-6, J0175).
 
 ## Last step
