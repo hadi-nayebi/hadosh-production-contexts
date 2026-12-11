@@ -141,7 +141,7 @@
 | P069 | b036-040 built ffe4fa4; verify folded into V041 (integrate B036 then B041, playUntil B045) | 05:08 |
 - 05:11 EST J0113: P101/P100 MERGED (b5710e3). Warm server restarting from pipeline/wt (same code as the test server); async render runner starting (tools/render_runner.py). New: tools/render_request.sh + sz_job job pause/ready/resume/waiting (COMMON.md rule).
 | P110 | CONDENSED | tools | TOOL condense due (J0129 printed CONDENSE DUE: 5 TOOL jobs incl. J0113/J0116/J0129) | pending | — | ravi |
-| P111 | sz_job fixes: no commit on failed job end; dedupe rows by id after merge; README path jobs/jobs; hourly jobs push in TLDR | pending (tool) | 05:18 |
+| P111 | sz_job fixes: no commit on failed job end; dedupe rows by id after merge; README path jobs/jobs; hourly jobs push in TLDR | done — live e4c52fd (J0172, review J0176 pass) | 05:18 |
 | P112 | audio.js overlapping starts → unstoppable sound (J0135 concern) | pending — fast-fix/tool | 05:20 |
 | P071 | build b046-050 | RUNNING J0160 noema EXECUTE (observe/plan done, rough stand-ins r-004, staging build; docs jobs/J0138-p071-b046-050/) | 05:20 |
 | P072 | build b051-055 | RUNNING J0161 noema EXECUTE (observe/plan done; docs jobs/J0139-p072-b051-055/) | 05:20 |
@@ -167,3 +167,4 @@
 | P121 | time_insert.py must shift absolute keys inside fragment spaces/camera blocks (B082 risk) + test | pending (tool) | 05:38 |
 | P122 | B022 galleon loop too small on phone (44×22 px @720p, 1.0 s) — make it orbit visibly (Hadi 03:41) | pending (fix) | 05:42 |
 | P123 | B038 ring draws 4:14.75–4:15.1 (not missing); add pulse on "mark" per P055 | pending (fast fix) | 05:42 |
+| P119 | sz_jobsync.txn docstring stale (says every SystemExit is committed; now only commit_msg exits) — one-line doc fix next time the file is touched (review J0176 note) | pending (tool, tiny) | 05:51 | ravi |
