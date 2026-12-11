@@ -1,0 +1,11 @@
+job,beat,pass,start,end,minutes,new_items,sourced_items,verified_ok,verified_wrong,duplicates,playbook_defects,effective,reviewer,json_writes,events_added,gaps_closed,plan_ready
+CTX-W-B040,B040,W,11:56:57,11:58:32,1.6,9,9,5,0,0,3,yes,rv-a71618af,1,?,?,no
+CTX-W-B039,B039,W,11:56:58,11:58:20,1.4,21,21,5,0,0,2,yes,reviewer-b5e883b3,1,?,?,no
+CTX-W-B041,B041,W,11:56:59,11:58:18,1.3,17,17,5,0,0,2,yes,rv-156cae9e (cutter chip at 264.5 is a faint ghost fading in; 'no chip yet' ok as fully-formed),1,?,?,no
+CTX-W-B042,B042,W,11:57:00,11:58:25,1.4,21,21,5,0,1,3,yes,rv-f9fe6e93,1,?,?,no
+CTX-W-B046,B046,W,11:59:45,12:01:02,1.3,24,13,5,0,0,2,yes,rv-fda779b8 (counted 13 src keys vs 22 claimed),1,?,?,no
+CTX-W-B044,B044,W,11:59:43,12:00:52,1.2,18,18,5,0,0,2,yes,rv-53a18fc8 (tag sits left on tray near back edge not frame-bottom; coracle label also gone at 281.5),1,?,?,no
+CTX-W-B043,B043,W,11:59:48,12:01:19,1.5,15,8,5,0,0,2,yes,rv-28933e61 (counted 8 literal src keys vs 15 claimed; report said ~3.5 min, start/end give 1.5),1,?,?,no
+CTX-W-B045,B045,W,11:59:43,12:01:35,2.5,24,21,5,0,0,2,yes,rv-58061799 (counted 21 src; claim5 286.5 'size' rust not resolvable vs wood tone; pre-12:00 commit adccdd0),1,?,?,no
+CTX-W-B047,B047,W,12:01:49,12:03:13,1.4,18,8,4,0,0,2,yes,rv-58061799 (md has 8 sourced bullets vs 14 claimed; claim2 green axis strokes 299–300.5 unresolved at review res),0,?,?,no
+CTX-W-B048,B048,W,12:01:50,12:03:32,1.7,26,10,5,0,0,3,yes,rv-58061799 (md has 10 bullets vs 26 claimed; rest only in B048.json; camera move onset 301.03–301.07 confirmed),0,?,?,no
