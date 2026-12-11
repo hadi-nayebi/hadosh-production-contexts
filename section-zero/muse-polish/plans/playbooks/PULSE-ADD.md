@@ -10,7 +10,8 @@ Object node id, spoken word + clip id, stressed syllable (1 or 2).
 
 ## Steps
 1. Word time from `align.json` of the PLACED clip (or align it); onset refined to the waveform (JSON-P step 3).
-2. Rule check BEFORE writing: object at rest ≥ 0.83 s, no other pulse within 0.5 s, the word names this object.
+2. Rule check BEFORE writing: object at rest ≥ 0.83 s, no other pulse within 0.5 s, the word names this object. Load `plans/knowledge/DENSITY.md` — the 0.5 s is the attentional blink, and two pulses on one onset are one pulse, never two.
+   Size: +10% for a whole object; a sphereDots ball scales its dots, so use ~1.5× + opacity lift (J0197). `at` is film time.
    Fails → stop the row, write why (that's a plan deviation, not a skip).
 3. Signal `pulse-<object>-bNNN` in YOUR fragment, `at` = onset − attack − 0.02; add it to the object's scale `add` list.
 4. Validator; print peak − onset (must be −40..0 ms).

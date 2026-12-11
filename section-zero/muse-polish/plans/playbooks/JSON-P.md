@@ -7,7 +7,9 @@ Median **0:42** (n=2, IQR 0:28–0:56) for compute + apply + validator; alignmen
 ## Rules (Hadi / DECISIONS.md)
 One pulse per spoken mention of an on-screen object; peak at stressed-syllable onset − 20 ms; never two at once;
 ≥ 0.5 s apart; only when the narration names the object; no decorative glints. Shape (v14): scale +10 %, attack 0.15 s,
-release 0.20 s, eased, no colour change. Basis: ITU-R BT.1359 (~45 ms), cueing meta-analysis (STANDARDS.md).
+release 0.20 s, eased, no colour change. Basis: ITU-R BT.1359 (~45 ms), cueing meta-analysis (STANDARDS.md), attentional blink — the ≥0.5 s spacing is experimental, not practice (Dux & Marois 2009; `plans/knowledge/DENSITY.md`).
+
+Load: `plans/knowledge/DENSITY.md` — one pulse per mention, ≥0.5 s apart, never two at once; a shared onset across signals is one pulse, merge them.
 
 ## Scope
 Run only your execution-list row(s) from the PLAN, exactly as written; record the plan's effectiveness metric if the row

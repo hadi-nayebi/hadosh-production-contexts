@@ -3,8 +3,13 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-CHK median **1:29** (n=16, IQR 0:43–3:27) per check; a full stretch review = RND-R + 30 fps motion frames + sheets,
-expect 8–15 min. Log each check row.
+Measured (CND-8, n=4 stretch reviews 06:23–07:26): median **35:46** (9:34–62:36) — lagging; J0187 62:36 and J0198 40:56
+were one agent verifying + hand-merging two stretches in one root hold (overlapping rows), J0200 30:36 rendered a build's
+never-checked frames and fixed 3 labels. CND-7: median 9:40 (n=7), pure delta/sync reviews 0:21–2:03.
+Target 8–15 min per stretch: one stretch per review job; generators re-run on a fresh live branch instead of hand-merges.
+Overruns are CPU load (4 validators in parallel: one run took 7:45) and lock waits, not checking.
+Build+review on the branch while a lock is held; take the lock only for the merge itself (`job resume` refuses a REVIEW
+job until P134: start a new REVIEW `--of <author job> --lock root` just for the merge, J0204). Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
 - **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
@@ -12,6 +17,7 @@ expect 8–15 min. Log each check row.
   job: legibility over time; a motion job: motion f-by-f + rim) + validator + identity outside the range.
 - **Full panel** (steps 3–10 all) once per finished unit (a whole stretch before it is called done).
 - Grade against the professional reference / standard, never against our own previous version.
+- Load `plans/knowledge/DENSITY.md` for any change that adds, moves or pulses visual elements: run the event census on the changed beats (0 beats with ≥5 new elements, 0 beats over 2 events/s, no pulse gap <0.5 s) and flag any whole-map reveal.
 - A FAIL never blocks other work: write the failing items as the next fix instruction (same run). A verdict is a signal; if it
   is wrong, fix this playbook. Integration into the live branch still needs PASS (Hadi: only verified changes go live).
 
@@ -22,10 +28,45 @@ finding; do not improvise it into the verdict. Steps below are the methods those
 
 ## Inputs
 The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. The reviewer is never the executor.
+Work from a copy of `pipeline/wt` (= live) plus the branch's changed files; never a fresh full download.
+
+## Four checks every review runs first (CND-3: each one caught a defect the author's own checks missed)
+A. **The label's promise, per item.** For any user-facing switch, mode, button or card, prove what the user gets in EACH
+   state, item by item (e.g. per voice line: which file plays in mixed and in ravi mode, and whose voice it is). Three
+   reviews passed P063 "Ravi only" while it still played Hadi on all 20 converted lines; Hadi caught it (05:05).
+   Mechanism working ≠ feature working. Get the per-item answer by SIMULATING what the player resolves (run its
+   pick logic, e.g. applyVoiceMode, over every clip in each mode), never from field presence: a clip with no `voices`
+   plays its main file in every mode (J0191 found a "fix" whose premise was false; J0134 counted 19→0 this way).
+B. **Combined state.** Load live root + EVERY pending stretch fragment together before PASS (asset/cue id collisions
+   only show when stretches meet: J0124 found `label-speed` in b036+b041). Rebase/sync onto the latest live head first.
+   List every layer whose time end is open (1e9) and render one frame after its stretch ends: a never-ending layer
+   leaks under the next stretch the moment that stretch has a gap (B040 tray under B083, J0173; word-map at 557 s, J0182).
+   Fastest way: a per-leaf visibility timeline (time × opacity × clocks) from the resolved scene
+   (`plans/jobs/J0202-backward3/vis.py`) lists never-ending layers and slate blinks in one pass (J0202 found 6 layers).
+C. **Clocks and onsets, re-measured.** Read which clock the voice clip is on first (film vs node, J0184). Node TRACK keys:
+   node = film − 2.1333 s after 33.466 s. Signal `at` values (pulse/bounce) run on the global film clock G — never node
+   time (J0179 wrote node times, all 5 pulses fired 2.133 s early; J0188 fixed). Re-measure every pulse against the
+   waveform onset: first frame ≥ gap floor + 20 dB after the inter-word gap (a %-of-peak rise lands mid-/m/, 35 ms late,
+   J0194); never whisper word starts (70–180 ms off, J0124/J0179). **A pulse is proven only by a before/peak frame pair
+   that visibly differs at phone size** — timing right is not enough: on a dotted ball (sphereDots) the pulse scales each
+   dot, not the ball, so +10% (2.4→2.64 px) was invisible; it needs ~1.5× dots + opacity lift (J0197: dark px
+   11,026→23,230). Render the FIRST frame of each slate/edit/build boundary, not only mid-beat; leak sweeps use the same
+   boundary frames (J0167 slates 2.13 s late, J0182 557 s leak).
+D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the label's own rows across ALL frames of the
+   motion (hull + ring/halo), not just the extremes (J0133: hull 12 px into "Size"; J0145; J0184). A move must travel
+   ≥30 px on a 412-px phone (~95 px at 720p) to read, and a highlight ring belongs on/concentric with the move's path,
+   drawn in step with it (J0173: galleon loop 14×7 phone px swung out of its ring; fixed 32×13, J0184).
+   Also run the two label-placement passes the stretch audits lack: **label vs arrow shafts** (`plans/jobs/J0187-v079/
+   arrowchk.py`, 15/s) and **safe area** (label box inside 5 % title-safe, x 64–1216 / y 36–684 at 720p, and above the
+   caption band y ≤ 634; STANDARDS). Two verify passes missed B079 tags cut by the top edge and a B082b label under the
+   caption box; a phone check caught them (07:17–07:29, P141).
 
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
-2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line.
+2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line. Run ONE validator at a time on this VM
+   (1.5 CPU): four in parallel took 7:45 for one run and one was killed (J0204); check `pgrep -f validate_scene` first.
+   Before any frame request: `pgrep -f render_runner` and the warm server must be up — a VM replacement (~06:36) left
+   the async runner stopped and J0192's frames waited on nothing (start: `python3 tools/render_runner.py start`; P133).
 3. Motion, frame by frame: 30 fps frames of every changed range (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only f0,...,f1 --png-dir` — warm, md5-identical to capture2; >40 frames: split calls, DISPATCH §3),
    **as JPEG or half-size frames** (CND-1: 1,400 full-size PNGs took 38 min and ~2 GB on this VM); full-size PNG only for the
    few frames that need an exact md5 identity match (step 9). Delete full-size frames after the verdict; keep sheets/crops.
@@ -48,16 +89,55 @@ The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. Th
 11. Upload evidence (sheets, crops, clip) to Drive working/verify/<J>/; verdict doc with the checks table and links.
 12. **PASS** only if every check passes. FAIL → list each failing item as an instruction for a fix job (it goes back to
     the same stretch owner). Story-leading observations go in a separate "for Hadi" list and never block PASS.
-13. `sz_job.py job end $J --status pass|fail --commit <reviewed sha> --deliverable <verdict link>` (the integrator requires
-    the reviewed sha in the commit column).
+13. `sz_job.py job end $J --status pass|fail --commit <reviewed sha> --deliverable <verdict link>` (status lowercase;
+    the integrator requires the reviewed sha in the commit column). `--effective` is the change's BEFORE→AFTER metric
+    you measured (e.g. "galleon edge 1086→1061 px"); bare "n/a" is not allowed for a PASS (5 of 14 reviews logged
+    "n/a", so nobody could tell whether the change helped).
 
 ## Worked example (real)
 v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps motion of 5 clips + sheets; live player 412×915
 (149 s load, 1629 assets, 0 failed) + 14 screenshots. Gap it missed: faded axis labels at B030 (caught by Hadi) → step 5
 is now mandatory.
 
-## Lessons (edited in place, newest wins)
-- (none yet)
+## Lessons (edited in place, newest wins; condensed CND-7)
+- Root sync 409 → 2-parent merge commit = live tree + stretch files + live root with only that stretch's `$include`
+  lines added (`plans/jobs/J0131-v036/syncmerge.py`); the diff must show only the includes. Live moves every few
+  minutes: re-read live inside the script, refuse only if live touched your files, then integrate at once
+  (`plans/jobs/J0125-p086v082/merge_now.py`; J0125 lost 4 races to hand merges).
+- Retiming a stretch to new takes: remap every key, not only the cues: offsets on changed beats by word-onset anchors,
+  absolute space camera/point keys by the same old→new layout, then re-audit (cue-only retime left the camera still
+  1.1 s and chips off-frame 13 frames, J0125). time_insert.py also adds holds to opening-only clocks; drop them when
+  later cues assume the plain film lag.
+- Prove "local = pushed" with `git hash-object` vs the GitHub contents sha; `gh.py GET` truncates at 20k chars and
+  `get-file` fails over 1 MB (use the blobs API) (J0112, J0136).
+- JSON still detectors miss pulses, views pose and space3d `spaces` cameras: confirm every flagged hold with 2–3 frame
+  diffs (mean≈0 = real still) before filing (J0173: B041–045 "stills" were a moving camera). Clock claims (node vs film)
+  are settled by one frame pair, not by cue arithmetic (J0173 disproved P124's 2.133 s claim this way).
+- Reusable checkers beat re-writing: slates/tree `plans/jobs/J0132-p110/review_d/check.py`, camera
+  `plans/jobs/J0125-p086v082/audit2.py` (after a time insert, patch its sampling start to the film clock, J0128).
+- Tool reviews: re-run the author's scratch-branch tests plus one pure-function test of your own (J0176 7/7 dedupe).
+- After integrate, `refresh_wt.py` updates changed files but does NOT delete files removed on live (J0204 deleted 6
+  slate PNGs by hand): list `git ls-tree` live vs wt and remove extras until P134 lands.
+- `pipeline/wt` is not always clean live: hash-object it against the base AND current live trees before diffing
+  (J0186: it held live 21f1423 + an unpushed P122 edit in a file the reviewed commit also touched). Name the overlap in
+  the verdict so the integrator 3-way merges instead of copying files. Audio reviews: own stems (stem.py/voicesim.py)
+  on 48 kHz, joins vs score-downbeat p90, ebur128 on 32-bit files scaled −12 dB (pre-limiter peaks exceed 0 dBFS).
+- A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
+  with it or flag it (J0134).
+- Label boxes vs arrow SHAFTS: now Check D (J0187). When a fix moves a label that the next stretch continues (J0177 reads
+  P079's tr-tag), apply the same offset in the next stretch's fragment AND its generator params, or the join jumps (J0198:
+  225 px at 613.0 → 0). Branch behind live: first choice is re-running the stretch's generator on a fresh branch from
+  live (J0200); if that's not possible, `sz_job sync` 409 → `plans/jobs/J0198-v080/mergestretch.py BRANCH STRETCH`
+  (merge-base diff, additive root, slates dropped, then put root includes back in story order); `sync` crash 'not valid
+  JSON' → `wtpull.py WT BRANCH`. Both scripts are stopgaps until P134.
+- A paused picture at a slate beat's exact start shows the bare room: the card fades in from the beat start (by design of
+  `gen_slates.py`, not a player bug; J0199). Check paused slate frames at start + 0.4 s; the blink between cards is P136.
+- Stretches built away from live (Noema): before anything else, check node `time` values against the slate they
+  replace (slate node = film − 2.1333) and render the first 2 s of the stretch with slates dropped. J0220: P071 keyed
+  nodes on film time (all 2.13 s late) and had no opaque background, so the old tray showed through all 5 beats; the
+  slate plate had hidden both.
+- Player/tool reviews: test every background or late path in both orders, e.g. a late sound file arriving before Play and
+  during playback (J0208 `rev_J0208_lateplay.py` proved the mid-play restart the author's test never reached).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "REVIEW: ..." --deliverable <Drive link>` (COMMON §5).

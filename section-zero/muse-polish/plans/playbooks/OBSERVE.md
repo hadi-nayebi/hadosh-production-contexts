@@ -9,6 +9,7 @@ No rows yet (RES/PLAN rows exist only as planning). Log yours; target 10–20 mi
 Scope (stretch, theme, or open question such as the ending), the instruction that asked for it, what to compare against
 (ChatGPT's cut frames in `plans/frames/`, the Doc transcript, Hadi's comments, STANDARDS.md).
 Load `plans/knowledge/PACING.md` for any pacing check: run the gap census (`plans/jobs/J0173-backward2/speech.py 0 800`) and compare against the 0.6–1.2 s band.
+Load `plans/knowledge/DENSITY.md` for any density check: run the event census (`plans/knowledge/obs/events_census.py`) and compare against ≤3–4 new elements per beat, ≥0.5 s between events; a whole-map reveal ("every vessel named") is a defect on sight.
 
 ## Steps
 1. Job start (`--family OBSERVE --cat OBSERVE`). Read the scope's fragment(s) via the joined scene (read-only).
@@ -29,7 +30,10 @@ First real OBSERVE run: the B021–035 label-fade finding (Hadi caught it at B03
 would have produced: finding "axis labels fade below 4.5:1 at 188.3–195.9 s", evidence frames, objective, → PLAN.
 
 ## Lessons (edited in place, newest wins)
-- (none yet)
+- Whole-film backward pass: build a per-leaf visibility timeline (time × opacity × clocks) from the resolved scene first
+  (`plans/jobs/J0202-backward3/vis.py`, gaps `gaps.py`); it lists never-ending layers, slate blinks and speech gaps in
+  one pass, then render only boundary frames. Fast lane held >2 min → queue on the async runner (12 frames back in <2 min,
+  J0202). JSON-only defects still need one confirming frame pair before a job is filed (P124 was a false claim).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "OBSERVE: ..." --deliverable <Drive link>` (COMMON §5).

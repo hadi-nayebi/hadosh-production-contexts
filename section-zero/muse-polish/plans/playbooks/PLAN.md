@@ -9,6 +9,7 @@ Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no 
 1. Job start (`--family PLAN --cat PLAN`). Read the upstream (observation or stretch brief `plans/BRIEF.md`,
    `plans/CONTEXT.md`, `plans/STANDARDS.md`), ChatGPT's version of the stretch, Hadi's decisions (DECISIONS.md).
    Load `plans/knowledge/PACING.md`: state the between-line gaps for the stretch (0.6–1.2 s, target 0.8–1.0 s; 1.5–2 s at unit boundaries) and use the gap census as the effectiveness metric where pacing is in scope.
+   Load `plans/knowledge/DENSITY.md`: run the event census (`plans/knowledge/obs/events_census.py`) on the stretch's beats and state the count per beat — 0 beats with ≥5 new elements, 0 beats over 2 events/s; a beat over the cap is a defect in the plan, fixed by staggering arrivals ≥0.5 s apart or splitting the beat.
 1a. **Clock check (CND-1):** for every node you will time, find which clock it runs on (film, camera `push`, warp
    `table-top`/`computer-front`, teaching clock, or the node's own local clock) and convert voice-time onsets into THAT clock
    New or reworded narration: write each line by `plans/knowledge/VOICE_FAL.md` (target s, stress note, per-line settings) — fal only after Hadi approves the text; until then plan with Ravi-TTS placeholders.
