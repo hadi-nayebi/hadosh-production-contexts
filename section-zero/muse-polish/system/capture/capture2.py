@@ -6,7 +6,7 @@ The MP4 is only a recording of what the player draws and plays; nothing is decid
            the true-peak limiter). This script holds no mix maths; it only copies the rendered WAV out of the
            page and muxes it.
 
-usage: python capture2.py SCENE_JSON OUT.mp4 [--frames A B] [--chrome PATH] [--png-dir DIR] [--no-audio]
+usage: python capture2.py SCENE_JSON OUT.mp4 [--frames A B] [--chrome PATH] [--png-dir DIR] [--no-audio] [--voice MODE]
        python capture2.py SCENE_JSON - --audio-only OUT.wav [--audio-range A B]   (sound only, 32-bit float WAV)
 Asset srcs may be relative to the scene or absolute local paths (measurement tools write such scenes).
 """
@@ -26,6 +26,7 @@ ap.add_argument('--jpeg', type=int, help='review mode: JPEG screenshots at this 
 ap.add_argument('--audio-only', help='write only the scene sound (rendered by audio.js) to this WAV and exit')
 ap.add_argument('--audio-range', nargs=2, type=float, help='with --audio-only: scene seconds A B (default whole scene)')
 ap.add_argument('--only', help='comma list of frames: write PNGs to --png-dir only, no MP4')
+ap.add_argument('--voice', help="voice mode for the sound (scene voice_modes key, e.g. 'mixed'); default = the scene's default mode")
 a = ap.parse_args()
 
 root = pathlib.Path(__file__).resolve().parent.parent  # .../system
@@ -60,10 +61,10 @@ def render_audio(b, wav_out, frm=None, to=None):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route(ORIGIN + '/**', serve)
     page.goto(f'{ORIGIN}/__muse_audio.html', timeout=180000)
-    n = page.evaluate("""async ([url, frm, to]) => {
+    n = page.evaluate("""async ([url, frm, to, voice]) => {
         const spec = await MuseScene.resolveIncludes(await (await fetch(url)).json(), url);
-        const buf = await MuseAudio.renderOffline(spec, url, { from: frm ?? 0, to: to ?? spec.duration });
-        window.__museWav = new Uint8Array(MuseAudio.wav(buf)); return window.__museWav.length; }""", [scene_url, frm, to])
+        const buf = await MuseAudio.renderOffline(spec, url, { from: frm ?? 0, to: to ?? spec.duration, voice: voice || undefined });
+        window.__museWav = new Uint8Array(MuseAudio.wav(buf)); return window.__museWav.length; }""", [scene_url, frm, to, a.voice])
     CH = 3 << 20
     with open(wav_out, 'wb') as f:
         for o in range(0, n, CH):
