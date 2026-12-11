@@ -616,18 +616,30 @@ def origins(jl, sx, nq):
                 prow.append({'p': m.group(1), 'job': m.group(2).strip(), 'status': m.group(4).strip()})
                 if 'HELD' in m.group(4): pheld += 1
     except Exception: pass
-    hq_open = 0; hq_acks_h = 0
+    hq_open = 0; hq_acks_h = 0; hq_last = None
     try:
         h = json.load(open(hqf))
         for m in h.get('messages', []):
             if m.get('status') == 'open': hq_open += 1
+            try:
+                t = datetime.datetime.strptime(str(m.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                if hq_last is None or t > hq_last: hq_last = t
+            except Exception: pass
             if m.get('kind') == 'ack':
                 try:
                     t = datetime.datetime.strptime(str(m.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
                     if t >= lo: hq_acks_h += 1
                 except Exception: pass
     except Exception: pass
-    rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(mtime(qf)) if os.path.exists(qf) else None,
+    # v13: last_activity was QUEUE.md mtime (12:46) — the row read as if Main
+    # had been quiet for 4 h while 17 HQ acks landed in the last hour. Use the
+    # latest of QUEUE mtime and the latest HQ message time.
+    main_last = None
+    try:
+        if os.path.exists(qf): main_last = mtime(qf)
+    except Exception: pass
+    if hq_last is not None and (main_last is None or hq_last > main_last): main_last = hq_last
+    rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(main_last) if main_last else None,
                  'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'silent',
                  'detail': f"{len(prow)} P jobs: " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open",
                  'p_jobs': prow, 'source': src(qf, {'also': 'plans/hq/HQ.json'})})
