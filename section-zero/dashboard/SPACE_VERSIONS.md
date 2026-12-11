@@ -14,6 +14,14 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v1 (2026-12-11 12:34) — create: FLOW, SWARMS, LANES, film, jobs, quality, agents, stretch board, beat grid, Ravi vs Noema; push_snapshot/get_latest actions.
 - **v11** (2026-12-11 17:12 EST) — Video tree first level = 17 ARC steps from tree.arc (collector v14+): number, short name, bar %, beats; shared ranges (1/2, 5/6, 8/9, 10–13) dashed amber + bracket 'split not decided'; 6 groups behind Groups toggle; tap step → Hadi sentence/camera/hint → collections → beats (chips, link, sync); deepest 'Open questions': status, tagged/firm, gaps, rule, ARC link. Landscape two columns. Builder probe phone width, no clipping. Not checked on Hadi's phone.
 
+## v13 — 2026-12-11 18:03 EST (hourly improve, collector v20 + page v13)
+- Top level 12 → 9 tiles: Flow/Swarms/Last hour/Agents grouped under one Pipeline tile (tap to see the four rows); "Last 60 min" renamed "Last hour".
+- Live film tile shows time-since-push on the closed tile ("7h 2m since push", amber edge when >60 min).
+- Versus Ravi column reads real collector counters (done 162, pending review 0, branch commits 33, reports 62); no "—" anywhere; null rows omitted.
+- Video tree renders all steps from the snapshot (22 after ARC v2), Groups toggle and all G1–G6 views removed; step names wrap, SHARED chips unclipped.
+- Jobs/Quality details show the view-vs-files drift with amber flags ("view 36 rows behind files · 18 done behind · view 33m old").
+- Independent inspection 98b41aee verified all of the above on the deployed page (9 tiles, 0 px overflow). Remaining: "Ravi · Noema" wraps to two lines at 390 px instead of fitting one line; step 21 breaks mid-word ("BIRTH OF TRANSFORM/ERS"); Quality chart labels crowded — carried to next run. Lesson: the builder's probe and an independent inspection can disagree on "fixed" (wrap vs one line) — verify the exact defect, not the category.
+
 ## v12 — 2026-12-11 17:36 EST (Hadi 17:29 "adopt the expanded map")
 - Video tree first level = 17 firm ARC steps only; Groups toggle and every G1–G6 view removed (Hadi 17:15 rule).
 - Every step / collection / beat: two labelled bars, context % and decisions %; growth sparkline per step from stored snapshots (ARC-4 49%→56% over 12 snapshots).
