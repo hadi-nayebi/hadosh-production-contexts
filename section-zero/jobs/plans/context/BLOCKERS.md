@@ -1,4 +1,4 @@
-# BLOCKERS — 14:47 EST (src: CTX_JOBLIST.md, script context/blockers.py)
+# BLOCKERS — 14:55 EST (src: CTX_JOBLIST.md, script context/blockers.py)
 
 | family | done | running | skipped | unblocked | blocked | blocked by |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@
 | FIX-MD | 1 | 0 | 0 | 0 | 0 |  |
 | CPT | 9 | 0 | 0 | 1 | 0 |  |
 | CPT-MERGE | 0 | 0 | 0 | 0 | 1 | needs 1 CPT parts 1 |
-| REVIEW | 26 | 7 | 0 | 5 | 0 |  |
+| REVIEW | 27 | 2 | 0 | 9 | 0 |  |
 | P | 1 | 0 | 0 | 38 | 0 |  |
 | AUD | 2 | 0 | 0 | 48 | 0 |  |
 | ASSET | 2 | 0 | 0 | 122 | 0 |  |
