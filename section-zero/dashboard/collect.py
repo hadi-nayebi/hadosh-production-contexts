@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 22
+VERSION = 22.1
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -27,6 +27,12 @@ def gh_blocked():
     except Exception: return False
 def mark_gh_blocked():
     try: open(GH_BLOCK, 'w').write((NOW + datetime.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M'))
+    except Exception: pass
+def clear_gh_blocked():
+    # v22.1: a successful GitHub call proves the quota is back — the block
+    # must not keep live/tree stale for 30 min after recovery (18:50: Noema's
+    # GitHub calls succeeded while live/tree were still serving stale).
+    try: os.remove(GH_BLOCK)
     except Exception: pass
 def stale_panel(name):
     lg = load_last_good()
@@ -110,7 +116,7 @@ def panel(name, fn):
         if sp is not None:
             recovered.append(f'{name}: GitHub blocked until {open(GH_BLOCK).read().strip()} — last good {sp.get("stale_since")}')
             return sp
-    try: return fn()
+    try: out = fn()
     except Exception as e:
         # v22: a GitHub 403 must not blank a panel — fall back to last good,
         # flagged stale, and keep the other panels (and ok) intact.
@@ -122,6 +128,9 @@ def panel(name, fn):
                 return sp
         errors.append(f'{name}: {type(e).__name__}: {e}')
         return {'error': f'{type(e).__name__}: {e}'}
+    # v22.1: a GitHub panel that succeeds fresh proves the quota is back
+    if name in GH_PANELS + ('noema',): clear_gh_blocked()
+    return out
 
 # v8: the Context loop appends to CTX_JOBLIST.md / STATS.csv every few minutes,
 # so reading them separately per panel made panels disagree inside one snapshot
@@ -200,6 +209,18 @@ def jobfiles():
             'reviewed': d.get('reviewed'), 'effective': d.get('effective'), 'wrong': d.get('wrong'),
             'source': {'file': 'plans/context/jobstats.py --json (job files)', 'read_at': hm(NOW)}}
 
+
+def _computed_ready():
+    """Plan readiness COMPUTED by plans/context/completeness.py (GATE-1854) — never STATS.csv's plan_ready column."""
+    try:
+        import sys as _s, glob as _g, re as _r
+        _s.path.insert(0, os.path.expanduser('~/workspace/section-zero/polish/plans/context'))
+        import completeness as _cp
+        return {d['beat'] for d in (_cp.detail(f) for f in _g.glob(_cp.CTX + 'B*.md')
+                if _r.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f) if d['plan_ready']}
+    except Exception:
+        return set()
+
 # ---------------- STATS.csv ----------------
 def num(x):
     x = (x or '').strip()
@@ -232,7 +253,7 @@ def stats():
     mins = [num(r.get('minutes')) for r in rows if num(r.get('minutes')) is not None]
     jw_after = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1' and hhmmss(r.get('start')) >= '12:01:00']
     jw_all = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1']
-    pr = [r['beat'] for r in rows if (r.get('plan_ready') or '').strip().lower() == 'yes']
+    pr = sorted(_computed_ready())
     last = []
     for r in rows[-16:]:
         m = num(r.get('minutes'))
@@ -285,7 +306,7 @@ def beats(jl, sx):
     jrun = set(jl.get('_running_beats', [])) if isinstance(jl, dict) else set()
     wdone = {r['beat'] for r in rows} | jdone
     revd = {r['beat'] for r in rev}
-    ready = {r['beat'] for r in rows if (r.get('plan_ready') or '').strip().lower() == 'yes'}
+    ready = _computed_ready()
     out = []; tally = [0] * 5
     for b in ids:
         s = 4 if b in ready else 3 if b in revd else 2 if b in wdone else 1 if os.path.exists(f'{C}/{b}.md') else 0
