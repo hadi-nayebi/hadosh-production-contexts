@@ -1478,7 +1478,7 @@
 | 1474 | B011-B015 | CPT | done 12:24 CPT-B011-B015 |
 | 1475 | B016-B020 | CPT | done 12:31 CPT-B016-B020 |
 | 1476 | B021-B025 | CPT | pending (one CPT at a time, in order) |
-| 1477 | B026-B031 | CPT | pending (one CPT at a time, in order) |
+| 1477 | B026-B031 | CPT | done 12:49 CPT-B026-B031 |
 | 1478 | B032-B035 | CPT | pending (one CPT at a time, in order) |
 | 1479 | B036-B039 | CPT | pending (one CPT at a time, in order) |
 | 1480 | ALL | CPT-MERGE | pending (after all CPT parts B001–B039) |
@@ -1491,6 +1491,11 @@
 | 1490 | B021-B025 | CPT | done 12:43 CPT-B021-B025 |
 | 1491 | B037 | C | pending (interrupted 12:44, 3rd attempt, no B037.md writes) |
 | 1492 | B038 | C | done 12:41 CTX-C-B038-CLOSE |
-| 1493 | B044 | REVIEW | RUNNING 12:44 REVIEW-CLK-R-B044 |
-| 1494 | B026-B031 | CPT | RUNNING 12:44 CPT-B026-B031 |
-| 1495 | B039 | L | RUNNING 12:44 CTX-L-B039-2 |
+| 1493 | B044 | REVIEW | done 12:48 REVIEW-CLK-R-B044 |
+| 1494 | B026-B031 | CPT | done 12:49 CPT-B026-B031 (row 1477 also done) |
+| 1495 | B039 | L | pending (interrupted 12:50, B039.md updated, report missing) |
+| 1496 | B037 | C | RUNNING 12:50 CTX-C-B037-FRM (split part 1) |
+| 1497 | B037 | C | pending (split part 2: CONCEPTS+PROPOSED+HADI, after FRM) |
+| 1498 | CLK-R-B041 + CPT-B001-B005 + CPT-B006-B010 | REVIEW | RUNNING 12:50 REVIEW-CLK-R-B041-CPT-B001-B005-CPT-B006-B010 |
+| 1499 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | RUNNING 12:50 REVIEW-CPT-B021-B025-CPT-B026-B031-CTX-C-B038 |
+| 1498 | B038-B044 | REVIEW | RUNNING 12:50 REVIEW-C-B038-CLK-B044 |
