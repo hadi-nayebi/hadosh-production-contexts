@@ -5,7 +5,7 @@
 | 0001 | B001 | W | done 11:54 CTX-W-B001 |
 | 0002 | B002 | W | done 11:54 CTX-W-B002 |
 | 0003 | B003 | W | done 11:54 CTX-W-B003 |
-| 0004 | B004 | W | pending |
+| 0004 | B004 | W | RUNNING 13:43 CTX-W-B004 |
 | 0005 | B005 | W | pending |
 | 0006 | B006 | W | pending |
 | 0007 | B007 | W | pending |
@@ -161,8 +161,8 @@
 | 0157 | B033 | H | pending |
 | 0158 | B034 | H | pending |
 | 0159 | B035 | H | pending |
-| 0160 | B036 | H | pending (interrupted 13:12, mis-dispatched: legacy H row, not v14 HAND B036>B037 row 1716) |
-| 0161 | B037 | H | pending |
+| 0160 | B036 | H | RUNNING 13:43 CTX-H-B036 |
+| 0161 | B037 | H | RUNNING 13:43 CTX-H-B037 |
 | 0162 | B038 | H | pending |
 | 0163 | B039 | H | pending |
 | 0164 | B040 | H | pending |
@@ -289,7 +289,7 @@
 | 0285 | B037 | C | pending (13:23 correction: row was flipped done in error 13:16 — original CTX-C-B037 interrupted 3x, no STATS row for it; covered only by split rows 1496/1497) |
 | 0286 | B038 | C | done 13:16 CTX-C-B038 (STATS row exists) |
 | 0287 | B039 | C | done 13:27 CTX-C-B039 |
-| 0288 | B040 | C | RUNNING 13:34 CTX-C-B040-R2 |
+| 0288 | B040 | C | duplicate-done 13:42 CTX-C-B040-R2 (dup of 13:33-closed C-B040) |
 | 0289 | B041 | C | pending |
 | 0290 | B042 | C | pending |
 | 0291 | B043 | C | pending |
@@ -1479,7 +1479,7 @@
 | 1475 | B016-B020 | CPT | done 12:31 CPT-B016-B020 |
 | 1476 | B021-B025 | CPT | done 13:16 CPT-B021-B025 (STATS row exists) |
 | 1477 | B026-B031 | CPT | done 12:49 CPT-B026-B031 |
-| 1478 | B032-B035 | CPT | RUNNING 13:34 CPT-B032-B035 |
+| 1478 | B032-B035 | CPT | done 13:38 CPT-B032-B035 |
 | 1479 | B036-B039 | CPT | pending (one CPT at a time, in order) |
 | 1480 | ALL | CPT-MERGE | pending (after all CPT parts B001–B039) |
 | 1482 | B036-B040 | H | done 12:31 CTX-H-B036-040 (P147 part 1) |
@@ -1500,7 +1500,7 @@
 | 1501 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | done 12:53 REVIEW-CPT-B021-B025-CPT-B026-B031 |
 | 1498 | B038-B044 | REVIEW | done 12:54 REVIEW-C-B038-CLK-B044 |
 | 1502 | B036 | P | done 13:20 CTX-P-B036-R3 |
-| 1503 | B037 | P | RUNNING 13:34 CTX-P-B037 |
+| 1503 | B037 | P | pending (timed-out 13:42, no report; 12 frames in jobs/CTX-P-B037, closer needed) |
 | 1504 | B038 | P | pending (12:51 HQ order, P family) |
 | 1505 | B039 | P | pending (12:51 HQ order, P family) |
 | 1506 | B001 | P | pending (12:51 HQ order, P family) |
@@ -1713,7 +1713,7 @@
 | 1713 | B108 | ASSET | pending (12:51 HQ order) |
 | 1714 | B109 | ASSET | pending (12:51 HQ order) |
 | 1715 | B035>B036 | HAND | pending (12:51 HQ order) |
- 1716 | B036>B037 | HAND | done 13:32 CTX-HAND-B036-B037 |
+|1716 | B036>B037 | HAND | done 13:32 CTX-HAND-B036-B037 |
 | 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
 | 1718 | B038>B039 | HAND | pending (12:51 HQ order) |
 | 1719 | B039>B040 | HAND | pending (12:51 HQ order) |
@@ -2004,7 +2004,8 @@
 | 2004 | B106-B109 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 2005 | CLK-R-B050 + CTX-C-B037-FRM + REVIEW-C-B038-CLK-B044 | REVIEW | done 13:12 REVIEW-ASSET-B036-CLK-B050-FRM |
 | 2006 | B037 | REVIEW | done 13:16 REVIEW-C-B037-CTX |
-| 2007 | B036 | REVIEW | RUNNING 13:34 REVIEW-C-B036-R3-R2 |
+| 2007 | B036 | REVIEW | done 13:38 REVIEW-C-B036-R3-R2 |
 | 2008 | B036/B037 | REVIEW | done 13:31 REVIEW-3-DONE |
-| 2009 | B039 | REVIEW | RUNNING 13:34 REVIEW-C-B039-R2 |
-| 2010 | B037/HAND | REVIEW | RUNNING 13:34 REVIEW-AUD-HAND-B037 |
+| 2009 | B039 | REVIEW | done 13:38 REVIEW-C-B039-R2 |
+| 2010 | B037/HAND | REVIEW | done 13:38 REVIEW-AUD-HAND-B037 |
+| 2011 | B032-B035/C-B040 | REVIEW | RUNNING 13:43 REVIEW-CPT-B032-C-B040 |
