@@ -4,6 +4,92 @@
   "show": 5,
   "entries": [
     {
+      "version": "v64",
+      "date": "2026-12-11T05:30:59-05:00",
+      "title": "Pause always stops all sound",
+      "bullets": [
+        "If sound was slow to start and you retried, Pause could leave sound playing. Now Pause always silences everything."
+      ],
+      "beats": "—",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "426646f",
+      "branch": "muse/sz-tool-p112"
+    },
+    {
+      "version": "v63",
+      "date": "2026-12-11T05:28:17-05:00",
+      "title": "\"Ravi only\" now really plays Ravi",
+      "bullets": [
+        "Fixed: Ravi only was still playing Hadi's voice in Beats 1–10 and 32–35. Every line there now has a Ravi take.",
+        "Beat 7 plays the final wording (\"…the language model that researchers at Google built\") in Ravi's voice in both modes until Hadi's take arrives.",
+        "Beats 11–31 switch to Ravi with the values-and-directions merge, next."
+      ],
+      "beats": "B001-B010, B032-B035",
+      "timecode": "0:00–4:00",
+      "tag": "LIVE CHANGE",
+      "commit": "d377811",
+      "branch": "muse/sz-p110a"
+    },
+    {
+      "version": "v62",
+      "date": "2026-12-11T05:26:46-05:00",
+      "title": "Beat 22: galleon circle back",
+      "bullets": [
+        "On \"among the larger boats\" the galleon circles once on the tray, and a dark amber ring draws around its place.",
+        "The size line now reaches the galleon on \"we had a place for it\", just before the circle."
+      ],
+      "beats": "B022",
+      "timecode": "2:14–2:16",
+      "tag": "LIVE CHANGE",
+      "commit": "1f31f74",
+      "branch": "muse/sz-p091-galleon"
+    },
+    {
+      "version": "v61",
+      "date": "2026-12-11T05:24:18-05:00",
+      "title": "Video now runs to about 5:00",
+      "bullets": [
+        "New: Beats 041–045, houseboat vs cutter, the [Size, History, Speed] tag and three moves of the houseboat (my voice)",
+        "Normal playback now continues through 4:57 instead of stopping at 4:00",
+        "Rough visuals; no music after 4:00 yet (music job running)"
+      ],
+      "beats": "B041-B045",
+      "timecode": "4:32-4:57",
+      "tag": "LIVE CHANGE",
+      "commit": "8708776",
+      "branch": "muse/sz-b041-045"
+    },
+    {
+      "version": "v60",
+      "date": "2026-12-11T05:21:29-05:00",
+      "title": "Beats 036–040 rough build",
+      "bullets": [
+        "The third number: Speed joins the tray, the speedboat rises, the full map appears, second photo with shutter (my voice)",
+        "Rough visuals; no music under 4:00–5:00 yet (music job running)"
+      ],
+      "beats": "B036-B040",
+      "timecode": "4:00-4:32",
+      "tag": "LIVE CHANGE",
+      "commit": "9f22bb7",
+      "branch": "muse/sz-b036-040"
+    },
+    {
+      "version": "v59",
+      "date": "2026-12-11T05:17:38-05:00",
+      "title": "Silent playback keeps real time",
+      "bullets": [
+        "Without sound, the timer runs at real speed",
+        "One tap on the notice tries sound again",
+        "Notices no longer hide each other"
+      ],
+      "beats": "all",
+      "timecode": "0:00–4:00",
+      "tag": "TOOL",
+      "commit": "8f7c7be",
+      "branch": "muse/sz-tool-p106"
+    },
+    {
       "version": "v55",
       "date": "2026-12-11T04:55:39-05:00",
       "title": "Pick the voice: yours or Ravi only",

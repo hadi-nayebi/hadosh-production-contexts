@@ -8,7 +8,44 @@
   "build_job": "P070",
   "talking_point": "Houseboat and cutter: close in size/history/speed, home purpose, moves along each axis",
   "kind": "workshop",
-  "plan": "plans/plan/PLN-P062-full-video.md §2"
+  "plan": "plans/plan/PLN-P062-full-video.md §2",
+  "build": "J0100 (P070) rough pass: gen at plans/jobs/J0100-b041-045/gen_b041.py",
+  "moves": {
+   "signs": [
+    1,
+    -1,
+    1
+   ],
+   "screen_px": [
+    147,
+    105,
+    140
+   ],
+   "size_history_angle_deg": 148.2,
+   "keys_rel_v-B045": [
+    [
+     "size",
+     0.29,
+     1.01,
+     1.31,
+     2.03
+    ],
+    [
+     "history",
+     2.23,
+     2.95,
+     3.25,
+     3.87
+    ],
+    [
+     "speed",
+     3.97,
+     4.69,
+     5.64,
+     6.36
+    ]
+   ]
+  }
  },
  "beats": [
   {
@@ -21,20 +58,40 @@
    "motifs": [],
    "written": {
     "narration": "Which two arrows still point almost the same way?",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text": [
+     "canoe",
+     "kayak",
+     "galleon",
+     "yacht",
+     "runabout",
+     "coracle",
+     "longship",
+     "carrack",
+     "trireme",
+     "speedboat",
+     "hovercraft",
+     "houseboat",
+     "cutter"
+    ],
+    "on_screen_text_note": "chips/plaques (images) anchored to tips or screen-fixed tag (J0100)"
    },
    "visual": {
-    "notes": "Hold all the arrows and labels while the viewer searches. The saved pictures stay visible below the map."
+    "notes": "Wide 3D radial map: 13 arrows from one origin, every vessel named on a chip; slow drift while the viewer searches (1.0 s hold). Rough pass (P070/J0100), plan B041-045 v3.",
+    "layers": [
+     {
+      "layer": "b041-film",
+      "why": "Wide 3D radial map: 13 arrows from one origin, every vessel named on a chip; slow drift while the viewer searches (1.0 s hold)."
+     }
+    ]
    },
    "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "voice": "Ravi placeholder take (P064) at cue v-B041",
     "music": "score bed as mixed in the cut (not inventoried per beat)",
     "sfx": [],
-    "sfx_note": "not inventoried"
+    "sfx_note": "none (plan §0.8)"
    },
    "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 richer motion near cutter (B041–045) — options a–d proposed",
-   "timing": "estimate 4.17 s (cut); P068 replaces with the measured Ravi take"
+   "timing": "measured Ravi take 2.960 s (P064 J0084); visuals keyed to cue v-B041 (now 271.945); P068 resets the five v- cues"
   },
   {
    "id": "B042",
@@ -48,20 +105,29 @@
    ],
    "written": {
     "narration": "Look at the houseboat and the cutter.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text": [
+     "houseboat",
+     "cutter"
+    ],
+    "on_screen_text_note": "chips/plaques (images) anchored to tips or screen-fixed tag (J0100)"
    },
    "visual": {
-    "notes": "Isolate the two neighboring tips. The existing label leaders cue the houseboat first and the cutter second. The amber cutter and teal houseboat remain distinguishable even where their arrows nearly touch."
+    "notes": "11 other chips leave, their arrows dim to 35%; houseboat (dark teal) and cutter (lime) pulse as named. Rough pass (P070/J0100), plan B041-045 v3.",
+    "layers": [
+     {
+      "layer": "b041-film",
+      "why": "11 other chips leave, their arrows dim to 35%; houseboat (dark teal) and cutter (lime) pulse as named."
+     }
+    ]
    },
    "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "voice": "Ravi placeholder take (P064) at cue v-B042",
     "music": "score bed as mixed in the cut (not inventoried per beat)",
     "sfx": [],
-    "sfx_note": "not inventoried"
+    "sfx_note": "none (plan §0.8)"
    },
    "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)",
-   "timing": "estimate 2.8 s (est>cut); P068 replaces with the measured Ravi take"
+   "timing": "measured Ravi take 2.440 s (P064 J0084); visuals keyed to cue v-B042 (now 275.084); P068 resets the five v- cues"
   },
   {
    "id": "B043",
@@ -75,20 +141,30 @@
    ],
    "written": {
     "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text": [
+     "houseboat",
+     "cutter",
+     "[Size, History, Speed]"
+    ],
+    "on_screen_text_note": "chips/plaques (images) anchored to tips or screen-fixed tag (J0100)"
    },
    "visual": {
-    "notes": "Follow the cutter plaque to its actual arrow tip, then light both registered tips as the narration compares size, history, and speed. Keep their positions and the original ruler. The cutter stays amber, and the houseboat stays teal as the chart leaves the frame."
+    "notes": "Camera eases in on the pair; tag [Size, History, Speed] enters before \"On our map\"; slots pulse as named. Rough pass (P070/J0100), plan B041-045 v3.",
+    "layers": [
+     {
+      "layer": "b041-film",
+      "why": "Camera eases in on the pair; tag [Size, History, Speed] enters before \"On our map\"; slots pulse as named."
+     }
+    ]
    },
    "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "voice": "Ravi placeholder take (P064) at cue v-B043",
     "music": "score bed as mixed in the cut (not inventoried per beat)",
     "sfx": [],
-    "sfx_note": "not inventoried"
+    "sfx_note": "none (plan §0.8)"
    },
    "status": "cut only (polish scope). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #18 richer motion near cutter — picture polish proposed",
-   "timing": "estimate 6.87 s (cut); P068 replaces with the measured Ravi take"
+   "timing": "measured Ravi take 6.759 s (P064 J0084); visuals keyed to cue v-B043 (now 277.667); P068 resets the five v- cues"
   },
   {
    "id": "B044",
@@ -102,20 +178,30 @@
    ],
    "written": {
     "narration": "But the houseboat was designed to be a home. Where does that show up?",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text": [
+     "houseboat",
+     "cutter",
+     "[Size, History, Speed]"
+    ],
+    "on_screen_text_note": "chips/plaques (images) anchored to tips or screen-fixed tag (J0100)"
    },
    "visual": {
-    "notes": "Bring back the ceramic houseboat and warm a cabin window on “home.” Keep the cutter and houseboat endpoints available for comparison."
+    "notes": "Refined glazed houseboat enters beside its tip (one overshoot); cabin windows warm on \"home\". Question hold. Rough pass (P070/J0100), plan B041-045 v3.",
+    "layers": [
+     {
+      "layer": "b041-film",
+      "why": "Refined glazed houseboat enters beside its tip (one overshoot); cabin windows warm on \"home\". Question hold."
+     }
+    ]
    },
    "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "voice": "Ravi placeholder take (P064) at cue v-B044",
     "music": "score bed as mixed in the cut (not inventoried per beat)",
     "sfx": [],
-    "sfx_note": "not inventoried"
+    "sfx_note": "none (plan §0.8)"
    },
    "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)",
-   "timing": "estimate 4.9 s (est>cut); P068 replaces with the measured Ravi take"
+   "timing": "measured Ravi take 3.401 s (P064 J0084); visuals keyed to cue v-B044 (now 284.668); P068 resets the five v- cues"
   },
   {
    "id": "B045",
@@ -127,25 +213,7655 @@
    "motifs": [],
    "written": {
     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+    "on_screen_text": [
+     "houseboat",
+     "cutter",
+     "[Size, History, Speed]"
+    ],
+    "on_screen_text_note": "chips/plaques (images) anchored to tips or screen-fixed tag (J0100)"
    },
    "visual": {
-    "notes": "Move the houseboat on one coordinate for each example and return it to the original position afterward. The cutter stays as the fixed comparison."
+    "notes": "Houseboat tip (arrow + chip + boat, one transform) moves along size, history, then lifts for speed; ghost + dashed guides; returns each time; slot pulses. Rough pass (P070/J0100), plan B041-045 v3.",
+    "layers": [
+     {
+      "layer": "b041-film",
+      "why": "Houseboat tip (arrow + chip + boat, one transform) moves along size, history, then lifts for speed; ghost + dashed guides; returns each time; slot pulses."
+     }
+    ]
    },
    "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "voice": "Ravi placeholder take (P064) at cue v-B045",
     "music": "score bed as mixed in the cut (not inventoried per beat)",
     "sfx": [],
-    "sfx_note": "not inventoried"
+    "sfx_note": "none (plan §0.8)"
    },
    "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)",
-   "timing": "estimate 6.6 s (est>cut); P068 replaces with the measured Ravi take"
+   "timing": "measured Ravi take 6.310 s (P064 J0084); visuals keyed to cue v-B045 (now 288.466); P068 resets the five v- cues"
   }
  ],
- "nodes": {},
- "signals": {},
- "cues": {},
+ "nodes": {
+  "in-film-b041": [
+   {
+    "id": "b041-film",
+    "type": "group",
+    "time": [
+     "b041-in",
+     "b041-out"
+    ],
+    "why": "B041-B045 rough pass (P070/J0100): radial 3D map, pair isolated, tag, refined houseboat + home, three moves",
+    "tracks": {
+     "opacity": [
+      [
+       269.512,
+       0
+      ],
+      [
+       269.912,
+       1,
+       "standard"
+      ]
+     ]
+    },
+    "children": [
+     {
+      "id": "b041-bg",
+      "type": "image",
+      "asset": "window-plate-b041",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ]
+     },
+     {
+      "id": "b041-veil",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M0 0H1280V720H0Z",
+       "fill": {
+        "color": "#f3ead6"
+       },
+       "strokes": []
+      },
+      "tracks": {
+       "opacity": [
+        [
+         269.512,
+         0.38
+        ]
+       ]
+      },
+      "why": "light veil so dark ink and labels hold contrast over the window plate"
+     },
+     {
+      "id": "houseboat-b044-off",
+      "type": "image",
+      "asset": "houseboat-b044-off",
+      "box": [
+       0,
+       0,
+       340,
+       173.3
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "houseboat",
+       "offset": [
+        -200,
+        105
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B044",
+          0.21
+         ],
+         0
+        ],
+        [
+         [
+          "v-B044",
+          0.51
+         ],
+         1,
+         "standard"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "v-B044",
+          0.21
+         ],
+         0.86
+        ],
+        [
+         [
+          "v-B044",
+          0.51
+         ],
+         1.04,
+         "decelerate"
+        ],
+        [
+         [
+          "v-B044",
+          0.91
+         ],
+         1.0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "B044: the houseboat itself, beside its tip (moves with the tip in B045); one decaying overshoot on entry"
+     },
+     {
+      "id": "houseboat-b044-home",
+      "type": "image",
+      "asset": "houseboat-b044-home",
+      "box": [
+       0,
+       0,
+       340,
+       173.3
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "houseboat",
+       "offset": [
+        -200,
+        105
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B044",
+          1.52
+         ],
+         0
+        ],
+        [
+         [
+          "v-B044",
+          1.82
+         ],
+         1,
+         "standard"
+        ]
+       ],
+       "scale": [
+        [
+         [
+          "v-B044",
+          0.21
+         ],
+         0.86
+        ],
+        [
+         [
+          "v-B044",
+          0.51
+         ],
+         1.04,
+         "decelerate"
+        ],
+        [
+         [
+          "v-B044",
+          0.91
+         ],
+         1.0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "B044 \"home\": the cabin windows warm (0.30 s cross-fade over the unlit still)"
+     },
+     {
+      "id": "b041-world",
+      "type": "space3d",
+      "space": "s041",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "prims": [
+       {
+        "id": "axes",
+        "kind": "frame",
+        "at": "o",
+        "axes": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ],
+        "length": 0.7,
+        "style": "b041-axis"
+       },
+       {
+        "id": "ray-canoe",
+        "kind": "arrow",
+        "from": "o",
+        "to": "canoe",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-kayak",
+        "kind": "arrow",
+        "from": "o",
+        "to": "kayak",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-galleon",
+        "kind": "arrow",
+        "from": "o",
+        "to": "galleon",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-yacht",
+        "kind": "arrow",
+        "from": "o",
+        "to": "yacht",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-runabout",
+        "kind": "arrow",
+        "from": "o",
+        "to": "runabout",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-coracle",
+        "kind": "arrow",
+        "from": "o",
+        "to": "coracle",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-longship",
+        "kind": "arrow",
+        "from": "o",
+        "to": "longship",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-carrack",
+        "kind": "arrow",
+        "from": "o",
+        "to": "carrack",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-trireme",
+        "kind": "arrow",
+        "from": "o",
+        "to": "trireme",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-speedboat",
+        "kind": "arrow",
+        "from": "o",
+        "to": "speedboat",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-hovercraft",
+        "kind": "arrow",
+        "from": "o",
+        "to": "hovercraft",
+        "style": "b041-ray",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.5
+           ],
+           0.35,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ghost-houseboat",
+        "kind": "line",
+        "from": "o",
+        "to": "hb0",
+        "style": "b041-ghost",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B045",
+            0.24
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            0.54
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "v-B045",
+            6.46
+           ],
+           1
+          ],
+          [
+           [
+            "v-B045",
+            6.86
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ghost-tip",
+        "kind": "dots",
+        "names": [
+         "hb0"
+        ],
+        "dotPx": 6,
+        "fill": "#B5CCB2",
+        "ring": {
+         "color": "#1B443C",
+         "width": 2
+        },
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B045",
+            0.24
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            0.54
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "v-B045",
+            6.46
+           ],
+           1
+          ],
+          [
+           [
+            "v-B045",
+            6.86
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "guide-size",
+        "kind": "arrow",
+        "from": "hb0",
+        "to": "g-size",
+        "style": "b041-guide",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "v-B045",
+            0.29
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            1.01
+           ],
+           1,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "v-B045",
+            0.29
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            0.44
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "v-B045",
+            2.03
+           ],
+           1
+          ],
+          [
+           [
+            "v-B045",
+            2.38
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "guide-history",
+        "kind": "arrow",
+        "from": "hb0",
+        "to": "g-history",
+        "style": "b041-guide",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "v-B045",
+            2.23
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            2.95
+           ],
+           1,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "v-B045",
+            2.23
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            2.38
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "v-B045",
+            3.87
+           ],
+           1
+          ],
+          [
+           [
+            "v-B045",
+            4.22
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "guide-speed",
+        "kind": "arrow",
+        "from": "hb0",
+        "to": "g-speed",
+        "style": "b041-guide",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "v-B045",
+            3.97
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            4.69
+           ],
+           1,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "v-B045",
+            3.97
+           ],
+           0
+          ],
+          [
+           [
+            "v-B045",
+            4.12
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "v-B045",
+            6.36
+           ],
+           1
+          ],
+          [
+           [
+            "v-B045",
+            6.71
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "ray-cutter",
+        "kind": "arrow",
+        "from": "o",
+        "to": "cutter",
+        "style": "b041-shaft-cutter"
+       },
+       {
+        "id": "ray-houseboat",
+        "kind": "arrow",
+        "from": "o",
+        "to": "houseboat",
+        "style": "b041-shaft-houseboat"
+       },
+       {
+        "id": "origin",
+        "kind": "dots",
+        "names": [
+         "o"
+        ],
+        "dotPx": 4.5,
+        "fill": "#2e2818"
+       },
+       {
+        "id": "b041-lab-canoe-ld",
+        "kind": "leader",
+        "from": "canoe",
+        "to": {
+         "node": "b041-lab-canoe",
+         "attach": [
+          0.5,
+          0.0
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-kayak-ld",
+        "kind": "leader",
+        "from": "kayak",
+        "to": {
+         "node": "b041-lab-kayak",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-galleon-ld",
+        "kind": "leader",
+        "from": "galleon",
+        "to": {
+         "node": "b041-lab-galleon",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-yacht-ld",
+        "kind": "leader",
+        "from": "yacht",
+        "to": {
+         "node": "b041-lab-yacht",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-runabout-ld",
+        "kind": "leader",
+        "from": "runabout",
+        "to": {
+         "node": "b041-lab-runabout",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-coracle-ld",
+        "kind": "leader",
+        "from": "coracle",
+        "to": {
+         "node": "b041-lab-coracle",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-longship-ld",
+        "kind": "leader",
+        "from": "longship",
+        "to": {
+         "node": "b041-lab-longship",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-carrack-ld",
+        "kind": "leader",
+        "from": "carrack",
+        "to": {
+         "node": "b041-lab-carrack",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-trireme-ld",
+        "kind": "leader",
+        "from": "trireme",
+        "to": {
+         "node": "b041-lab-trireme",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-speedboat-ld",
+        "kind": "leader",
+        "from": "speedboat",
+        "to": {
+         "node": "b041-lab-speedboat",
+         "attach": [
+          0.5,
+          1.0
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-hovercraft-ld",
+        "kind": "leader",
+        "from": "hovercraft",
+        "to": {
+         "node": "b041-lab-hovercraft",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B042",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "v-B042",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b041-lab-houseboat-ld",
+        "kind": "leader",
+        "from": "houseboat",
+        "to": {
+         "node": "b041-lab-houseboat",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader"
+       },
+       {
+        "id": "b041-lab-cutter-ld",
+        "kind": "leader",
+        "from": "cutter",
+        "to": {
+         "node": "b041-lab-cutter",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b041-leader"
+       },
+       {
+        "id": "houseboat-b044-ld",
+        "kind": "leader",
+        "from": "houseboat",
+        "to": {
+         "node": "houseboat-b044-off",
+         "attach": [
+          0.75,
+          0.2
+         ]
+        },
+        "style": "b041-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "v-B044",
+            0.21
+           ],
+           0
+          ],
+          [
+           [
+            "v-B044",
+            0.51
+           ],
+           1,
+           "standard"
+          ]
+         ]
+        }
+       }
+      ],
+      "depthSort": true,
+      "why": "map grid, 13 arrows (11 dim in B042), pair shafts, ghost + guides (B045), leaders"
+     },
+     {
+      "id": "b041-lab-canoe",
+      "type": "image",
+      "asset": "chip-canoe",
+      "box": [
+       0,
+       0,
+       168.4,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "canoe",
+       "offset": [
+        40,
+        52
+       ]
+      },
+      "why": "\"canoe\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-kayak",
+      "type": "image",
+      "asset": "chip-kayak",
+      "box": [
+       0,
+       0,
+       163.5,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "kayak",
+       "offset": [
+        -86,
+        -6
+       ]
+      },
+      "why": "\"kayak\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-galleon",
+      "type": "image",
+      "asset": "chip-galleon",
+      "box": [
+       0,
+       0,
+       197.5,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "galleon",
+       "offset": [
+        112,
+        26
+       ]
+      },
+      "why": "\"galleon\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-yacht",
+      "type": "image",
+      "asset": "chip-yacht",
+      "box": [
+       0,
+       0,
+       155.4,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "yacht",
+       "offset": [
+        -40,
+        34
+       ]
+      },
+      "why": "\"yacht\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-runabout",
+      "type": "image",
+      "asset": "chip-runabout",
+      "box": [
+       0,
+       0,
+       239.6,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "runabout",
+       "offset": [
+        -70,
+        -34
+       ]
+      },
+      "why": "\"runabout\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-coracle",
+      "type": "image",
+      "asset": "chip-coracle",
+      "box": [
+       0,
+       0,
+       192.7,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "coracle",
+       "offset": [
+        -96,
+        38
+       ]
+      },
+      "why": "\"coracle\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-longship",
+      "type": "image",
+      "asset": "chip-longship",
+      "box": [
+       0,
+       0,
+       230.5,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "longship",
+       "offset": [
+        -70,
+        -30
+       ]
+      },
+      "why": "\"longship\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-carrack",
+      "type": "image",
+      "asset": "chip-carrack",
+      "box": [
+       0,
+       0,
+       195.9,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "carrack",
+       "offset": [
+        70,
+        58
+       ]
+      },
+      "why": "\"carrack\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-trireme",
+      "type": "image",
+      "asset": "chip-trireme",
+      "box": [
+       0,
+       0,
+       199.1,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "trireme",
+       "offset": [
+        100,
+        -24
+       ]
+      },
+      "why": "\"trireme\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-speedboat",
+      "type": "image",
+      "asset": "chip-speedboat",
+      "box": [
+       0,
+       0,
+       265.5,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "speedboat",
+       "offset": [
+        0,
+        -40
+       ]
+      },
+      "why": "\"speedboat\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-hovercraft",
+      "type": "image",
+      "asset": "chip-hovercraft",
+      "box": [
+       0,
+       0,
+       259.0,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "hovercraft",
+       "offset": [
+        40,
+        -38
+       ]
+      },
+      "why": "\"hovercraft\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B042",
+          -0.1
+         ],
+         1
+        ],
+        [
+         [
+          "v-B042",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b041-lab-houseboat",
+      "type": "image",
+      "asset": "chip-houseboat",
+      "box": [
+       0,
+       0,
+       289.4,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "houseboat",
+       "offset": [
+        -135,
+        8
+       ]
+      },
+      "why": "\"houseboat\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "scale": {
+        "base": 1,
+        "add": [
+         {
+          "signal": "pulse-houseboat-b042",
+          "out": "scale",
+          "gain": 1
+         },
+         {
+          "signal": "pulse-houseboat-b043",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "b041-lab-cutter",
+      "type": "image",
+      "asset": "chip-cutter-b041",
+      "box": [
+       0,
+       0,
+       171.6,
+       68
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s041",
+       "point": "cutter",
+       "offset": [
+        120,
+        -66
+       ]
+      },
+      "why": "\"cutter\" chip beside its tip on a dashed leader; moves with the tip",
+      "tracks": {
+       "scale": {
+        "base": 1,
+        "add": [
+         {
+          "signal": "pulse-cutter-b042",
+          "out": "scale",
+          "gain": 1
+         },
+         {
+          "signal": "pulse-cutter-b043",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "tag-b041",
+      "type": "group",
+      "time": [
+       [
+        "v-B043",
+        1.7
+       ],
+       "b041-out"
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "v-B043",
+          1.75
+         ],
+         0
+        ],
+        [
+         [
+          "v-B043",
+          2.15
+         ],
+         1,
+         "standard"
+        ]
+       ],
+       "y": [
+        [
+         [
+          "v-B043",
+          1.75
+         ],
+         10
+        ],
+        [
+         [
+          "v-B043",
+          2.15
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "the three numbers each vessel has: [Size, History, Speed]; slots pulse when named (plan tag-b041)",
+      "children": [
+       {
+        "id": "tag-b041-bracket-l",
+        "type": "image",
+        "asset": "tag-glyph-bracket-l",
+        "box": [
+         292.5,
+         22.8,
+         34.5,
+         92.5
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "tag-b041-slot-size",
+        "type": "image",
+        "asset": "label-size",
+        "box": [
+         331.0,
+         26.0,
+         136.5,
+         74.0
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-size-b043",
+            "out": "scale",
+            "gain": 1
+           },
+           {
+            "signal": "pulse-size-b045",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "tag-b041-comma-1",
+        "type": "image",
+        "asset": "tag-glyph-comma",
+        "box": [
+         471.5,
+         22.8,
+         30.1,
+         92.5
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "tag-b041-slot-history",
+        "type": "image",
+        "asset": "label-history",
+        "box": [
+         505.6,
+         26.0,
+         217.8,
+         74.0
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-history-b043",
+            "out": "scale",
+            "gain": 1
+           },
+           {
+            "signal": "pulse-history-b045",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "tag-b041-comma-2",
+        "type": "image",
+        "asset": "tag-glyph-comma",
+        "box": [
+         727.4,
+         22.8,
+         30.1,
+         92.5
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "tag-b041-slot-speed",
+        "type": "image",
+        "asset": "label-speed-b041",
+        "box": [
+         761.5,
+         26.0,
+         187.5,
+         74.0
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-speed-b043",
+            "out": "scale",
+            "gain": 1
+           },
+           {
+            "signal": "pulse-speed-b045",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "tag-b041-bracket-r",
+        "type": "image",
+        "asset": "tag-glyph-bracket-r",
+        "box": [
+         953.0,
+         22.8,
+         34.5,
+         92.5
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signals": {
+  "pulse-houseboat-b042": {
+   "type": "pulse",
+   "at": "say-houseboat-b042",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B042 \"houseboat\""
+  },
+  "pulse-cutter-b042": {
+   "type": "pulse",
+   "at": "say-cutter-b042",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B042 \"cutter\""
+  },
+  "pulse-cutter-b043": {
+   "type": "pulse",
+   "at": "say-cutter-b043",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B043 \"cutter\""
+  },
+  "pulse-houseboat-b043": {
+   "type": "pulse",
+   "at": "say-houseboat-b043",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B043 \"houseboat\""
+  },
+  "pulse-size-b043": {
+   "type": "pulse",
+   "at": "say-size-b043",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B043 \"size\""
+  },
+  "pulse-history-b043": {
+   "type": "pulse",
+   "at": "say-history-b043",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B043 \"history\""
+  },
+  "pulse-speed-b043": {
+   "type": "pulse",
+   "at": "say-speed-b043",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B043 \"speed\""
+  },
+  "pulse-size-b045": {
+   "type": "pulse",
+   "at": "say-size-b045",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B045 \"size\""
+  },
+  "pulse-history-b045": {
+   "type": "pulse",
+   "at": "say-history-b045",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B045 \"history\""
+  },
+  "pulse-speed-b045": {
+   "type": "pulse",
+   "at": "say-speed-b045",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B045 \"speed\""
+  }
+ },
+ "cues": {
+  "say-houseboat-b042": [
+   "v-B042",
+   0.43
+  ],
+  "say-cutter-b042": [
+   "v-B042",
+   1.67
+  ],
+  "say-cutter-b043": [
+   "v-B043",
+   0.27
+  ],
+  "say-houseboat-b043": [
+   "v-B043",
+   3.86
+  ],
+  "say-size-b043": [
+   "v-B043",
+   4.51
+  ],
+  "say-history-b043": [
+   "v-B043",
+   5.17
+  ],
+  "say-speed-b043": [
+   "v-B043",
+   5.85
+  ],
+  "say-size-b045": [
+   "v-B045",
+   1.13
+  ],
+  "say-history-b045": [
+   "v-B045",
+   3.13
+  ],
+  "say-speed-b045": [
+   "v-B045",
+   4.81
+  ],
+  "b041-in": 269.512,
+  "b041-out": 294.867,
+  "v-B041": 269.812,
+  "v-B042": 272.951,
+  "v-B043": 275.534,
+  "v-B044": 282.535,
+  "v-B045": 286.333
+ },
  "tracks": {},
- "assets": {}
+ "assets": {
+  "chip-cutter-b041": {
+   "src": "assets/opening/muse/b041-045/J0100-chip-cutter.webp",
+   "why": "cutter word chip, same plate as chip-kayak (texture reused), Noto Sans ink (J0100)"
+  },
+  "tag-glyph-bracket-l": {
+   "src": "assets/opening/muse/b041-045/J0100-tag-bracket-l.webp",
+   "why": "tag [Size, History, Speed] piece in the label-size plaque look (J0100); b036-040 may replace with its axis-word set"
+  },
+  "tag-glyph-comma": {
+   "src": "assets/opening/muse/b041-045/J0100-tag-comma.webp",
+   "why": "tag [Size, History, Speed] piece in the label-size plaque look (J0100); b036-040 may replace with its axis-word set"
+  },
+  "label-history": {
+   "src": "assets/opening/muse/b041-045/J0100-plaque-history.webp",
+   "why": "tag [Size, History, Speed] piece in the label-size plaque look (J0100); b036-040 may replace with its axis-word set"
+  },
+  "label-speed-b041": {
+   "src": "assets/opening/muse/b041-045/J0100-plaque-speed.webp",
+   "why": "tag [Size, History, Speed] piece in the label-size plaque look (J0100); b036-040 may replace with its axis-word set"
+  },
+  "tag-glyph-bracket-r": {
+   "src": "assets/opening/muse/b041-045/J0100-tag-bracket-r.webp",
+   "why": "tag [Size, History, Speed] piece in the label-size plaque look (J0100); b036-040 may replace with its axis-word set"
+  },
+  "houseboat-b044-off": {
+   "src": "assets/opening/muse/b041-045/J0100-houseboat-off.webp",
+   "why": "refined glaze houseboat, cabin window unlit (J0100 render_houseboat.py, Cycles, -Y)"
+  },
+  "houseboat-b044-home": {
+   "src": "assets/opening/muse/b041-045/J0100-houseboat-home.webp",
+   "why": "refined glaze houseboat, cabin window warm (J0100 render_houseboat.py, Cycles, -Y)"
+  },
+  "window-plate-b041": {
+   "src": "assets/opening/muse/b041-045/J0100-window-plate.webp",
+   "why": "blurred workshop window room (assets-intake/workshop/window-plate.png, a source still, not a cut frame)"
+  },
+  "ravi-b041": {
+   "src": "assets/audio/voice/placeholder-ravi/B041_voice.wav",
+   "why": "Ravi placeholder take of B041 (P064 J0084, current wording; cloned take swaps in one-for-one)"
+  },
+  "ravi-b042": {
+   "src": "assets/audio/voice/placeholder-ravi/B042_voice.wav",
+   "why": "Ravi placeholder take of B042 (P064 J0084, current wording; cloned take swaps in one-for-one)"
+  },
+  "ravi-b043": {
+   "src": "assets/audio/voice/placeholder-ravi/B043_voice.wav",
+   "why": "Ravi placeholder take of B043 (P064 J0084, current wording; cloned take swaps in one-for-one)"
+  },
+  "ravi-b044": {
+   "src": "assets/audio/voice/placeholder-ravi/B044_voice.wav",
+   "why": "Ravi placeholder take of B044 (P064 J0084, current wording; cloned take swaps in one-for-one)"
+  },
+  "ravi-b045": {
+   "src": "assets/audio/voice/placeholder-ravi/B045_voice.wav",
+   "why": "Ravi placeholder take of B045 (P064 J0084, current wording; cloned take swaps in one-for-one)"
+  }
+ },
+ "spaces": {
+  "s041": {
+   "camera": {
+    "mode": "orbit",
+    "fovY": 40,
+    "near": 0.05,
+    "tracks": {
+     "azimuth": [
+      [
+       269.512,
+       -66.0,
+       "linear"
+      ],
+      [
+       269.6364,
+       -65.9225,
+       "linear"
+      ],
+      [
+       269.7608,
+       -65.8281,
+       "linear"
+      ],
+      [
+       269.8853,
+       -65.7178,
+       "linear"
+      ],
+      [
+       270.0097,
+       -65.5924,
+       "linear"
+      ],
+      [
+       270.1341,
+       -65.453,
+       "linear"
+      ],
+      [
+       270.2585,
+       -65.3004,
+       "linear"
+      ],
+      [
+       270.3829,
+       -65.1355,
+       "linear"
+      ],
+      [
+       270.5074,
+       -64.9594,
+       "linear"
+      ],
+      [
+       270.6318,
+       -64.7728,
+       "linear"
+      ],
+      [
+       270.7562,
+       -64.5768,
+       "linear"
+      ],
+      [
+       270.8806,
+       -64.3723,
+       "linear"
+      ],
+      [
+       271.005,
+       -64.1601,
+       "linear"
+      ],
+      [
+       271.1295,
+       -63.9413,
+       "linear"
+      ],
+      [
+       271.2539,
+       -63.7168,
+       "linear"
+      ],
+      [
+       271.3783,
+       -63.4874,
+       "linear"
+      ],
+      [
+       271.5027,
+       -63.2541,
+       "linear"
+      ],
+      [
+       271.6271,
+       -63.0179,
+       "linear"
+      ],
+      [
+       271.7516,
+       -62.7796,
+       "linear"
+      ],
+      [
+       271.876,
+       -62.5403,
+       "linear"
+      ],
+      [
+       272.0004,
+       -62.3007,
+       "linear"
+      ],
+      [
+       272.1248,
+       -62.0619,
+       "linear"
+      ],
+      [
+       272.2492,
+       -61.8247,
+       "linear"
+      ],
+      [
+       272.3737,
+       -61.5902,
+       "linear"
+      ],
+      [
+       272.4981,
+       -61.3591,
+       "linear"
+      ],
+      [
+       272.6225,
+       -61.1326,
+       "linear"
+      ],
+      [
+       272.7469,
+       -60.9114,
+       "linear"
+      ],
+      [
+       272.8713,
+       -60.6965,
+       "linear"
+      ],
+      [
+       272.9958,
+       -60.4889,
+       "linear"
+      ],
+      [
+       273.1202,
+       -60.2894,
+       "linear"
+      ],
+      [
+       273.2446,
+       -60.099,
+       "linear"
+      ],
+      [
+       273.369,
+       -59.9176,
+       "linear"
+      ],
+      [
+       273.4934,
+       -59.7382,
+       "linear"
+      ],
+      [
+       273.6179,
+       -59.5598,
+       "linear"
+      ],
+      [
+       273.7423,
+       -59.3827,
+       "linear"
+      ],
+      [
+       273.8667,
+       -59.2072,
+       "linear"
+      ],
+      [
+       273.9911,
+       -59.0337,
+       "linear"
+      ],
+      [
+       274.1156,
+       -58.8624,
+       "linear"
+      ],
+      [
+       274.24,
+       -58.6939,
+       "linear"
+      ],
+      [
+       274.3644,
+       -58.5283,
+       "linear"
+      ],
+      [
+       274.4888,
+       -58.366,
+       "linear"
+      ],
+      [
+       274.6132,
+       -58.2074,
+       "linear"
+      ],
+      [
+       274.7377,
+       -58.0529,
+       "linear"
+      ],
+      [
+       274.8621,
+       -57.9026,
+       "linear"
+      ],
+      [
+       274.9865,
+       -57.757,
+       "linear"
+      ],
+      [
+       275.1109,
+       -57.6165,
+       "linear"
+      ],
+      [
+       275.2353,
+       -57.4813,
+       "linear"
+      ],
+      [
+       275.3598,
+       -57.3518,
+       "linear"
+      ],
+      [
+       275.4842,
+       -57.2283,
+       "linear"
+      ],
+      [
+       275.6086,
+       -57.1112,
+       "linear"
+      ],
+      [
+       275.733,
+       -57.0008,
+       "linear"
+      ],
+      [
+       275.8574,
+       -56.896,
+       "linear"
+      ],
+      [
+       275.9819,
+       -56.7951,
+       "linear"
+      ],
+      [
+       276.1063,
+       -56.6979,
+       "linear"
+      ],
+      [
+       276.2307,
+       -56.6044,
+       "linear"
+      ],
+      [
+       276.3551,
+       -56.5142,
+       "linear"
+      ],
+      [
+       276.4795,
+       -56.4272,
+       "linear"
+      ],
+      [
+       276.604,
+       -56.3433,
+       "linear"
+      ],
+      [
+       276.7284,
+       -56.2622,
+       "linear"
+      ],
+      [
+       276.8528,
+       -56.1838,
+       "linear"
+      ],
+      [
+       276.9772,
+       -56.1079,
+       "linear"
+      ],
+      [
+       277.1016,
+       -56.0342,
+       "linear"
+      ],
+      [
+       277.2261,
+       -55.9627,
+       "linear"
+      ],
+      [
+       277.3505,
+       -55.8932,
+       "linear"
+      ],
+      [
+       277.4749,
+       -55.8254,
+       "linear"
+      ],
+      [
+       277.5993,
+       -55.7591,
+       "linear"
+      ],
+      [
+       277.7237,
+       -55.6943,
+       "linear"
+      ],
+      [
+       277.8482,
+       -55.6307,
+       "linear"
+      ],
+      [
+       277.9726,
+       -55.5681,
+       "linear"
+      ],
+      [
+       278.097,
+       -55.5063,
+       "linear"
+      ],
+      [
+       278.2214,
+       -55.4452,
+       "linear"
+      ],
+      [
+       278.3458,
+       -55.3846,
+       "linear"
+      ],
+      [
+       278.4703,
+       -55.3243,
+       "linear"
+      ],
+      [
+       278.5947,
+       -55.2641,
+       "linear"
+      ],
+      [
+       278.7191,
+       -55.2038,
+       "linear"
+      ],
+      [
+       278.8435,
+       -55.1433,
+       "linear"
+      ],
+      [
+       278.9679,
+       -55.0823,
+       "linear"
+      ],
+      [
+       279.0924,
+       -55.0208,
+       "linear"
+      ],
+      [
+       279.2168,
+       -54.9589,
+       "linear"
+      ],
+      [
+       279.3412,
+       -54.898,
+       "linear"
+      ],
+      [
+       279.4656,
+       -54.8382,
+       "linear"
+      ],
+      [
+       279.59,
+       -54.7795,
+       "linear"
+      ],
+      [
+       279.7145,
+       -54.7217,
+       "linear"
+      ],
+      [
+       279.8389,
+       -54.6648,
+       "linear"
+      ],
+      [
+       279.9633,
+       -54.6088,
+       "linear"
+      ],
+      [
+       280.0877,
+       -54.5536,
+       "linear"
+      ],
+      [
+       280.2121,
+       -54.499,
+       "linear"
+      ],
+      [
+       280.3366,
+       -54.4452,
+       "linear"
+      ],
+      [
+       280.461,
+       -54.3919,
+       "linear"
+      ],
+      [
+       280.5854,
+       -54.3392,
+       "linear"
+      ],
+      [
+       280.7098,
+       -54.2869,
+       "linear"
+      ],
+      [
+       280.8342,
+       -54.2351,
+       "linear"
+      ],
+      [
+       280.9587,
+       -54.1836,
+       "linear"
+      ],
+      [
+       281.0831,
+       -54.1325,
+       "linear"
+      ],
+      [
+       281.2075,
+       -54.0815,
+       "linear"
+      ],
+      [
+       281.3319,
+       -54.0308,
+       "linear"
+      ],
+      [
+       281.4563,
+       -53.9801,
+       "linear"
+      ],
+      [
+       281.5808,
+       -53.9295,
+       "linear"
+      ],
+      [
+       281.7052,
+       -53.8789,
+       "linear"
+      ],
+      [
+       281.8296,
+       -53.8283,
+       "linear"
+      ],
+      [
+       281.954,
+       -53.7775,
+       "linear"
+      ],
+      [
+       282.0784,
+       -53.7265,
+       "linear"
+      ],
+      [
+       282.2029,
+       -53.6752,
+       "linear"
+      ],
+      [
+       282.3273,
+       -53.6237,
+       "linear"
+      ],
+      [
+       282.4517,
+       -53.5718,
+       "linear"
+      ],
+      [
+       282.5761,
+       -53.5194,
+       "linear"
+      ],
+      [
+       282.7006,
+       -53.4666,
+       "linear"
+      ],
+      [
+       282.825,
+       -53.4132,
+       "linear"
+      ],
+      [
+       282.9494,
+       -53.3592,
+       "linear"
+      ],
+      [
+       283.0738,
+       -53.3045,
+       "linear"
+      ],
+      [
+       283.1982,
+       -53.249,
+       "linear"
+      ],
+      [
+       283.3227,
+       -53.1928,
+       "linear"
+      ],
+      [
+       283.4471,
+       -53.1357,
+       "linear"
+      ],
+      [
+       283.5715,
+       -53.0777,
+       "linear"
+      ],
+      [
+       283.6959,
+       -53.0187,
+       "linear"
+      ],
+      [
+       283.8203,
+       -52.9588,
+       "linear"
+      ],
+      [
+       283.9448,
+       -52.898,
+       "linear"
+      ],
+      [
+       284.0692,
+       -52.8364,
+       "linear"
+      ],
+      [
+       284.1936,
+       -52.7741,
+       "linear"
+      ],
+      [
+       284.318,
+       -52.7112,
+       "linear"
+      ],
+      [
+       284.4424,
+       -52.6476,
+       "linear"
+      ],
+      [
+       284.5669,
+       -52.5833,
+       "linear"
+      ],
+      [
+       284.6913,
+       -52.5186,
+       "linear"
+      ],
+      [
+       284.8157,
+       -52.4533,
+       "linear"
+      ],
+      [
+       284.9401,
+       -52.3875,
+       "linear"
+      ],
+      [
+       285.0645,
+       -52.3213,
+       "linear"
+      ],
+      [
+       285.189,
+       -52.2547,
+       "linear"
+      ],
+      [
+       285.3134,
+       -52.1877,
+       "linear"
+      ],
+      [
+       285.4378,
+       -52.1204,
+       "linear"
+      ],
+      [
+       285.5622,
+       -52.0529,
+       "linear"
+      ],
+      [
+       285.6866,
+       -51.9851,
+       "linear"
+      ],
+      [
+       285.8111,
+       -51.9171,
+       "linear"
+      ],
+      [
+       285.9355,
+       -51.849,
+       "linear"
+      ],
+      [
+       286.0599,
+       -51.7808,
+       "linear"
+      ],
+      [
+       286.1843,
+       -51.7125,
+       "linear"
+      ],
+      [
+       286.3087,
+       -51.6442,
+       "linear"
+      ],
+      [
+       286.4332,
+       -51.5759,
+       "linear"
+      ],
+      [
+       286.5576,
+       -51.5076,
+       "linear"
+      ],
+      [
+       286.682,
+       -51.4395,
+       "linear"
+      ],
+      [
+       286.8064,
+       -51.3715,
+       "linear"
+      ],
+      [
+       286.9308,
+       -51.3037,
+       "linear"
+      ],
+      [
+       287.0553,
+       -51.2361,
+       "linear"
+      ],
+      [
+       287.1797,
+       -51.1688,
+       "linear"
+      ],
+      [
+       287.3041,
+       -51.1018,
+       "linear"
+      ],
+      [
+       287.4285,
+       -51.0351,
+       "linear"
+      ],
+      [
+       287.5529,
+       -50.9688,
+       "linear"
+      ],
+      [
+       287.6774,
+       -50.903,
+       "linear"
+      ],
+      [
+       287.8018,
+       -50.8376,
+       "linear"
+      ],
+      [
+       287.9262,
+       -50.7728,
+       "linear"
+      ],
+      [
+       288.0506,
+       -50.7085,
+       "linear"
+      ],
+      [
+       288.175,
+       -50.6448,
+       "linear"
+      ],
+      [
+       288.2995,
+       -50.5817,
+       "linear"
+      ],
+      [
+       288.4239,
+       -50.5193,
+       "linear"
+      ],
+      [
+       288.5483,
+       -50.4577,
+       "linear"
+      ],
+      [
+       288.6727,
+       -50.3968,
+       "linear"
+      ],
+      [
+       288.7971,
+       -50.3367,
+       "linear"
+      ],
+      [
+       288.9216,
+       -50.2775,
+       "linear"
+      ],
+      [
+       289.046,
+       -50.2191,
+       "linear"
+      ],
+      [
+       289.1704,
+       -50.1617,
+       "linear"
+      ],
+      [
+       289.2948,
+       -50.1052,
+       "linear"
+      ],
+      [
+       289.4192,
+       -50.0498,
+       "linear"
+      ],
+      [
+       289.5437,
+       -49.9954,
+       "linear"
+      ],
+      [
+       289.6681,
+       -49.9413,
+       "linear"
+      ],
+      [
+       289.7925,
+       -49.8869,
+       "linear"
+      ],
+      [
+       289.9169,
+       -49.8323,
+       "linear"
+      ],
+      [
+       290.0413,
+       -49.7776,
+       "linear"
+      ],
+      [
+       290.1658,
+       -49.7227,
+       "linear"
+      ],
+      [
+       290.2902,
+       -49.6679,
+       "linear"
+      ],
+      [
+       290.4146,
+       -49.613,
+       "linear"
+      ],
+      [
+       290.539,
+       -49.5581,
+       "linear"
+      ],
+      [
+       290.6634,
+       -49.5034,
+       "linear"
+      ],
+      [
+       290.7879,
+       -49.4488,
+       "linear"
+      ],
+      [
+       290.9123,
+       -49.3943,
+       "linear"
+      ],
+      [
+       291.0367,
+       -49.3402,
+       "linear"
+      ],
+      [
+       291.1611,
+       -49.2863,
+       "linear"
+      ],
+      [
+       291.2856,
+       -49.2328,
+       "linear"
+      ],
+      [
+       291.41,
+       -49.1796,
+       "linear"
+      ],
+      [
+       291.5344,
+       -49.1269,
+       "linear"
+      ],
+      [
+       291.6588,
+       -49.0747,
+       "linear"
+      ],
+      [
+       291.7832,
+       -49.0231,
+       "linear"
+      ],
+      [
+       291.9077,
+       -48.972,
+       "linear"
+      ],
+      [
+       292.0321,
+       -48.9216,
+       "linear"
+      ],
+      [
+       292.1565,
+       -48.8719,
+       "linear"
+      ],
+      [
+       292.2809,
+       -48.8229,
+       "linear"
+      ],
+      [
+       292.4053,
+       -48.7747,
+       "linear"
+      ],
+      [
+       292.5298,
+       -48.7273,
+       "linear"
+      ],
+      [
+       292.6542,
+       -48.6809,
+       "linear"
+      ],
+      [
+       292.7786,
+       -48.6354,
+       "linear"
+      ],
+      [
+       292.903,
+       -48.5909,
+       "linear"
+      ],
+      [
+       293.0274,
+       -48.5474,
+       "linear"
+      ],
+      [
+       293.1519,
+       -48.505,
+       "linear"
+      ],
+      [
+       293.2763,
+       -48.4638,
+       "linear"
+      ],
+      [
+       293.4007,
+       -48.4237,
+       "linear"
+      ],
+      [
+       293.5251,
+       -48.3849,
+       "linear"
+      ],
+      [
+       293.6495,
+       -48.3474,
+       "linear"
+      ],
+      [
+       293.774,
+       -48.3112,
+       "linear"
+      ],
+      [
+       293.8984,
+       -48.2764,
+       "linear"
+      ],
+      [
+       294.0228,
+       -48.2431,
+       "linear"
+      ],
+      [
+       294.1472,
+       -48.2113,
+       "linear"
+      ],
+      [
+       294.2716,
+       -48.181,
+       "linear"
+      ],
+      [
+       294.3961,
+       -48.1522,
+       "linear"
+      ],
+      [
+       294.5205,
+       -48.1252,
+       "linear"
+      ],
+      [
+       294.6449,
+       -48.0998,
+       "linear"
+      ],
+      [
+       294.7693,
+       -48.0761,
+       "linear"
+      ],
+      [
+       294.8937,
+       -48.0543,
+       "linear"
+      ],
+      [
+       295.0182,
+       -48.0343,
+       "linear"
+      ],
+      [
+       295.1426,
+       -48.0162,
+       "linear"
+      ],
+      [
+       295.267,
+       -48.0,
+       "linear"
+      ]
+     ],
+     "elevation": [
+      [
+       269.512,
+       15.0,
+       "linear"
+      ],
+      [
+       269.6364,
+       14.9864,
+       "linear"
+      ],
+      [
+       269.7608,
+       14.9689,
+       "linear"
+      ],
+      [
+       269.8853,
+       14.9476,
+       "linear"
+      ],
+      [
+       270.0097,
+       14.923,
+       "linear"
+      ],
+      [
+       270.1341,
+       14.8951,
+       "linear"
+      ],
+      [
+       270.2585,
+       14.8645,
+       "linear"
+      ],
+      [
+       270.3829,
+       14.8312,
+       "linear"
+      ],
+      [
+       270.5074,
+       14.7956,
+       "linear"
+      ],
+      [
+       270.6318,
+       14.7581,
+       "linear"
+      ],
+      [
+       270.7562,
+       14.7188,
+       "linear"
+      ],
+      [
+       270.8806,
+       14.678,
+       "linear"
+      ],
+      [
+       271.005,
+       14.6361,
+       "linear"
+      ],
+      [
+       271.1295,
+       14.5933,
+       "linear"
+      ],
+      [
+       271.2539,
+       14.55,
+       "linear"
+      ],
+      [
+       271.3783,
+       14.5063,
+       "linear"
+      ],
+      [
+       271.5027,
+       14.4626,
+       "linear"
+      ],
+      [
+       271.6271,
+       14.4191,
+       "linear"
+      ],
+      [
+       271.7516,
+       14.3762,
+       "linear"
+      ],
+      [
+       271.876,
+       14.3341,
+       "linear"
+      ],
+      [
+       272.0004,
+       14.2931,
+       "linear"
+      ],
+      [
+       272.1248,
+       14.2534,
+       "linear"
+      ],
+      [
+       272.2492,
+       14.2155,
+       "linear"
+      ],
+      [
+       272.3737,
+       14.1795,
+       "linear"
+      ],
+      [
+       272.4981,
+       14.1457,
+       "linear"
+      ],
+      [
+       272.6225,
+       14.1145,
+       "linear"
+      ],
+      [
+       272.7469,
+       14.0861,
+       "linear"
+      ],
+      [
+       272.8713,
+       14.0607,
+       "linear"
+      ],
+      [
+       272.9958,
+       14.0388,
+       "linear"
+      ],
+      [
+       273.1202,
+       14.0204,
+       "linear"
+      ],
+      [
+       273.2446,
+       14.006,
+       "linear"
+      ],
+      [
+       273.369,
+       13.9962,
+       "linear"
+      ],
+      [
+       273.4934,
+       13.9934,
+       "linear"
+      ],
+      [
+       273.6179,
+       13.9973,
+       "linear"
+      ],
+      [
+       273.7423,
+       14.0076,
+       "linear"
+      ],
+      [
+       273.8667,
+       14.0233,
+       "linear"
+      ],
+      [
+       273.9911,
+       14.0441,
+       "linear"
+      ],
+      [
+       274.1156,
+       14.0692,
+       "linear"
+      ],
+      [
+       274.24,
+       14.0979,
+       "linear"
+      ],
+      [
+       274.3644,
+       14.1297,
+       "linear"
+      ],
+      [
+       274.4888,
+       14.1639,
+       "linear"
+      ],
+      [
+       274.6132,
+       14.1999,
+       "linear"
+      ],
+      [
+       274.7377,
+       14.2371,
+       "linear"
+      ],
+      [
+       274.8621,
+       14.2748,
+       "linear"
+      ],
+      [
+       274.9865,
+       14.3123,
+       "linear"
+      ],
+      [
+       275.1109,
+       14.3491,
+       "linear"
+      ],
+      [
+       275.2353,
+       14.3846,
+       "linear"
+      ],
+      [
+       275.3598,
+       14.418,
+       "linear"
+      ],
+      [
+       275.4842,
+       14.4488,
+       "linear"
+      ],
+      [
+       275.6086,
+       14.4763,
+       "linear"
+      ],
+      [
+       275.733,
+       14.4998,
+       "linear"
+      ],
+      [
+       275.8574,
+       14.5208,
+       "linear"
+      ],
+      [
+       275.9819,
+       14.541,
+       "linear"
+      ],
+      [
+       276.1063,
+       14.5606,
+       "linear"
+      ],
+      [
+       276.2307,
+       14.5795,
+       "linear"
+      ],
+      [
+       276.3551,
+       14.5978,
+       "linear"
+      ],
+      [
+       276.4795,
+       14.6157,
+       "linear"
+      ],
+      [
+       276.604,
+       14.6331,
+       "linear"
+      ],
+      [
+       276.7284,
+       14.6502,
+       "linear"
+      ],
+      [
+       276.8528,
+       14.667,
+       "linear"
+      ],
+      [
+       276.9772,
+       14.6835,
+       "linear"
+      ],
+      [
+       277.1016,
+       14.6999,
+       "linear"
+      ],
+      [
+       277.2261,
+       14.7162,
+       "linear"
+      ],
+      [
+       277.3505,
+       14.7324,
+       "linear"
+      ],
+      [
+       277.4749,
+       14.7487,
+       "linear"
+      ],
+      [
+       277.5993,
+       14.765,
+       "linear"
+      ],
+      [
+       277.7237,
+       14.7815,
+       "linear"
+      ],
+      [
+       277.8482,
+       14.7983,
+       "linear"
+      ],
+      [
+       277.9726,
+       14.8153,
+       "linear"
+      ],
+      [
+       278.097,
+       14.8327,
+       "linear"
+      ],
+      [
+       278.2214,
+       14.8505,
+       "linear"
+      ],
+      [
+       278.3458,
+       14.8688,
+       "linear"
+      ],
+      [
+       278.4703,
+       14.8876,
+       "linear"
+      ],
+      [
+       278.5947,
+       14.907,
+       "linear"
+      ],
+      [
+       278.7191,
+       14.9272,
+       "linear"
+      ],
+      [
+       278.8435,
+       14.948,
+       "linear"
+      ],
+      [
+       278.9679,
+       14.9697,
+       "linear"
+      ],
+      [
+       279.0924,
+       14.9922,
+       "linear"
+      ],
+      [
+       279.2168,
+       15.0156,
+       "linear"
+      ],
+      [
+       279.3412,
+       15.0396,
+       "linear"
+      ],
+      [
+       279.4656,
+       15.0641,
+       "linear"
+      ],
+      [
+       279.59,
+       15.0891,
+       "linear"
+      ],
+      [
+       279.7145,
+       15.1145,
+       "linear"
+      ],
+      [
+       279.8389,
+       15.1404,
+       "linear"
+      ],
+      [
+       279.9633,
+       15.1667,
+       "linear"
+      ],
+      [
+       280.0877,
+       15.1933,
+       "linear"
+      ],
+      [
+       280.2121,
+       15.2203,
+       "linear"
+      ],
+      [
+       280.3366,
+       15.2476,
+       "linear"
+      ],
+      [
+       280.461,
+       15.2752,
+       "linear"
+      ],
+      [
+       280.5854,
+       15.303,
+       "linear"
+      ],
+      [
+       280.7098,
+       15.331,
+       "linear"
+      ],
+      [
+       280.8342,
+       15.3593,
+       "linear"
+      ],
+      [
+       280.9587,
+       15.3877,
+       "linear"
+      ],
+      [
+       281.0831,
+       15.4162,
+       "linear"
+      ],
+      [
+       281.2075,
+       15.4448,
+       "linear"
+      ],
+      [
+       281.3319,
+       15.4735,
+       "linear"
+      ],
+      [
+       281.4563,
+       15.5023,
+       "linear"
+      ],
+      [
+       281.5808,
+       15.531,
+       "linear"
+      ],
+      [
+       281.7052,
+       15.5597,
+       "linear"
+      ],
+      [
+       281.8296,
+       15.5884,
+       "linear"
+      ],
+      [
+       281.954,
+       15.617,
+       "linear"
+      ],
+      [
+       282.0784,
+       15.6455,
+       "linear"
+      ],
+      [
+       282.2029,
+       15.6739,
+       "linear"
+      ],
+      [
+       282.3273,
+       15.7021,
+       "linear"
+      ],
+      [
+       282.4517,
+       15.7301,
+       "linear"
+      ],
+      [
+       282.5761,
+       15.7578,
+       "linear"
+      ],
+      [
+       282.7006,
+       15.7853,
+       "linear"
+      ],
+      [
+       282.825,
+       15.8125,
+       "linear"
+      ],
+      [
+       282.9494,
+       15.8394,
+       "linear"
+      ],
+      [
+       283.0738,
+       15.866,
+       "linear"
+      ],
+      [
+       283.1982,
+       15.8922,
+       "linear"
+      ],
+      [
+       283.3227,
+       15.9179,
+       "linear"
+      ],
+      [
+       283.4471,
+       15.9432,
+       "linear"
+      ],
+      [
+       283.5715,
+       15.9681,
+       "linear"
+      ],
+      [
+       283.6959,
+       15.9925,
+       "linear"
+      ],
+      [
+       283.8203,
+       16.0164,
+       "linear"
+      ],
+      [
+       283.9448,
+       16.04,
+       "linear"
+      ],
+      [
+       284.0692,
+       16.0635,
+       "linear"
+      ],
+      [
+       284.1936,
+       16.0868,
+       "linear"
+      ],
+      [
+       284.318,
+       16.1099,
+       "linear"
+      ],
+      [
+       284.4424,
+       16.1328,
+       "linear"
+      ],
+      [
+       284.5669,
+       16.1555,
+       "linear"
+      ],
+      [
+       284.6913,
+       16.178,
+       "linear"
+      ],
+      [
+       284.8157,
+       16.2004,
+       "linear"
+      ],
+      [
+       284.9401,
+       16.2227,
+       "linear"
+      ],
+      [
+       285.0645,
+       16.2448,
+       "linear"
+      ],
+      [
+       285.189,
+       16.2667,
+       "linear"
+      ],
+      [
+       285.3134,
+       16.2885,
+       "linear"
+      ],
+      [
+       285.4378,
+       16.3102,
+       "linear"
+      ],
+      [
+       285.5622,
+       16.3318,
+       "linear"
+      ],
+      [
+       285.6866,
+       16.3532,
+       "linear"
+      ],
+      [
+       285.8111,
+       16.3746,
+       "linear"
+      ],
+      [
+       285.9355,
+       16.3958,
+       "linear"
+      ],
+      [
+       286.0599,
+       16.417,
+       "linear"
+      ],
+      [
+       286.1843,
+       16.4381,
+       "linear"
+      ],
+      [
+       286.3087,
+       16.4591,
+       "linear"
+      ],
+      [
+       286.4332,
+       16.48,
+       "linear"
+      ],
+      [
+       286.5576,
+       16.5009,
+       "linear"
+      ],
+      [
+       286.682,
+       16.5217,
+       "linear"
+      ],
+      [
+       286.8064,
+       16.5425,
+       "linear"
+      ],
+      [
+       286.9308,
+       16.5632,
+       "linear"
+      ],
+      [
+       287.0553,
+       16.5839,
+       "linear"
+      ],
+      [
+       287.1797,
+       16.6046,
+       "linear"
+      ],
+      [
+       287.3041,
+       16.6252,
+       "linear"
+      ],
+      [
+       287.4285,
+       16.6459,
+       "linear"
+      ],
+      [
+       287.5529,
+       16.6665,
+       "linear"
+      ],
+      [
+       287.6774,
+       16.6871,
+       "linear"
+      ],
+      [
+       287.8018,
+       16.7078,
+       "linear"
+      ],
+      [
+       287.9262,
+       16.7285,
+       "linear"
+      ],
+      [
+       288.0506,
+       16.7491,
+       "linear"
+      ],
+      [
+       288.175,
+       16.7699,
+       "linear"
+      ],
+      [
+       288.2995,
+       16.7906,
+       "linear"
+      ],
+      [
+       288.4239,
+       16.8114,
+       "linear"
+      ],
+      [
+       288.5483,
+       16.8323,
+       "linear"
+      ],
+      [
+       288.6727,
+       16.8532,
+       "linear"
+      ],
+      [
+       288.7971,
+       16.8742,
+       "linear"
+      ],
+      [
+       288.9216,
+       16.8952,
+       "linear"
+      ],
+      [
+       289.046,
+       16.9164,
+       "linear"
+      ],
+      [
+       289.1704,
+       16.9376,
+       "linear"
+      ],
+      [
+       289.2948,
+       16.9589,
+       "linear"
+      ],
+      [
+       289.4192,
+       16.9803,
+       "linear"
+      ],
+      [
+       289.5437,
+       17.0019,
+       "linear"
+      ],
+      [
+       289.6681,
+       17.0238,
+       "linear"
+      ],
+      [
+       289.7925,
+       17.0463,
+       "linear"
+      ],
+      [
+       289.9169,
+       17.0694,
+       "linear"
+      ],
+      [
+       290.0413,
+       17.0929,
+       "linear"
+      ],
+      [
+       290.1658,
+       17.1169,
+       "linear"
+      ],
+      [
+       290.2902,
+       17.1413,
+       "linear"
+      ],
+      [
+       290.4146,
+       17.1661,
+       "linear"
+      ],
+      [
+       290.539,
+       17.1913,
+       "linear"
+      ],
+      [
+       290.6634,
+       17.2167,
+       "linear"
+      ],
+      [
+       290.7879,
+       17.2424,
+       "linear"
+      ],
+      [
+       290.9123,
+       17.2683,
+       "linear"
+      ],
+      [
+       291.0367,
+       17.2944,
+       "linear"
+      ],
+      [
+       291.1611,
+       17.3207,
+       "linear"
+      ],
+      [
+       291.2856,
+       17.347,
+       "linear"
+      ],
+      [
+       291.41,
+       17.3734,
+       "linear"
+      ],
+      [
+       291.5344,
+       17.3998,
+       "linear"
+      ],
+      [
+       291.6588,
+       17.4261,
+       "linear"
+      ],
+      [
+       291.7832,
+       17.4525,
+       "linear"
+      ],
+      [
+       291.9077,
+       17.4787,
+       "linear"
+      ],
+      [
+       292.0321,
+       17.5047,
+       "linear"
+      ],
+      [
+       292.1565,
+       17.5306,
+       "linear"
+      ],
+      [
+       292.2809,
+       17.5563,
+       "linear"
+      ],
+      [
+       292.4053,
+       17.5816,
+       "linear"
+      ],
+      [
+       292.5298,
+       17.6067,
+       "linear"
+      ],
+      [
+       292.6542,
+       17.6315,
+       "linear"
+      ],
+      [
+       292.7786,
+       17.6558,
+       "linear"
+      ],
+      [
+       292.903,
+       17.6797,
+       "linear"
+      ],
+      [
+       293.0274,
+       17.7032,
+       "linear"
+      ],
+      [
+       293.1519,
+       17.7261,
+       "linear"
+      ],
+      [
+       293.2763,
+       17.7486,
+       "linear"
+      ],
+      [
+       293.4007,
+       17.7704,
+       "linear"
+      ],
+      [
+       293.5251,
+       17.7916,
+       "linear"
+      ],
+      [
+       293.6495,
+       17.8121,
+       "linear"
+      ],
+      [
+       293.774,
+       17.8319,
+       "linear"
+      ],
+      [
+       293.8984,
+       17.851,
+       "linear"
+      ],
+      [
+       294.0228,
+       17.8693,
+       "linear"
+      ],
+      [
+       294.1472,
+       17.8867,
+       "linear"
+      ],
+      [
+       294.2716,
+       17.9033,
+       "linear"
+      ],
+      [
+       294.3961,
+       17.919,
+       "linear"
+      ],
+      [
+       294.5205,
+       17.9338,
+       "linear"
+      ],
+      [
+       294.6449,
+       17.9475,
+       "linear"
+      ],
+      [
+       294.7693,
+       17.9602,
+       "linear"
+      ],
+      [
+       294.8937,
+       17.9719,
+       "linear"
+      ],
+      [
+       295.0182,
+       17.9824,
+       "linear"
+      ],
+      [
+       295.1426,
+       17.9918,
+       "linear"
+      ],
+      [
+       295.267,
+       18.0,
+       "linear"
+      ]
+     ],
+     "distance": [
+      [
+       269.512,
+       5.3,
+       "linear"
+      ],
+      [
+       269.6364,
+       5.2952,
+       "linear"
+      ],
+      [
+       269.7608,
+       5.2902,
+       "linear"
+      ],
+      [
+       269.8853,
+       5.2851,
+       "linear"
+      ],
+      [
+       270.0097,
+       5.2797,
+       "linear"
+      ],
+      [
+       270.1341,
+       5.274,
+       "linear"
+      ],
+      [
+       270.2585,
+       5.268,
+       "linear"
+      ],
+      [
+       270.3829,
+       5.2617,
+       "linear"
+      ],
+      [
+       270.5074,
+       5.2549,
+       "linear"
+      ],
+      [
+       270.6318,
+       5.2477,
+       "linear"
+      ],
+      [
+       270.7562,
+       5.2399,
+       "linear"
+      ],
+      [
+       270.8806,
+       5.2316,
+       "linear"
+      ],
+      [
+       271.005,
+       5.2227,
+       "linear"
+      ],
+      [
+       271.1295,
+       5.2132,
+       "linear"
+      ],
+      [
+       271.2539,
+       5.2029,
+       "linear"
+      ],
+      [
+       271.3783,
+       5.192,
+       "linear"
+      ],
+      [
+       271.5027,
+       5.1803,
+       "linear"
+      ],
+      [
+       271.6271,
+       5.1678,
+       "linear"
+      ],
+      [
+       271.7516,
+       5.1544,
+       "linear"
+      ],
+      [
+       271.876,
+       5.1401,
+       "linear"
+      ],
+      [
+       272.0004,
+       5.125,
+       "linear"
+      ],
+      [
+       272.1248,
+       5.1088,
+       "linear"
+      ],
+      [
+       272.2492,
+       5.0917,
+       "linear"
+      ],
+      [
+       272.3737,
+       5.0735,
+       "linear"
+      ],
+      [
+       272.4981,
+       5.0543,
+       "linear"
+      ],
+      [
+       272.6225,
+       5.0339,
+       "linear"
+      ],
+      [
+       272.7469,
+       5.0125,
+       "linear"
+      ],
+      [
+       272.8713,
+       4.9898,
+       "linear"
+      ],
+      [
+       272.9958,
+       4.966,
+       "linear"
+      ],
+      [
+       273.1202,
+       4.941,
+       "linear"
+      ],
+      [
+       273.2446,
+       4.9147,
+       "linear"
+      ],
+      [
+       273.369,
+       4.8867,
+       "linear"
+      ],
+      [
+       273.4934,
+       4.8535,
+       "linear"
+      ],
+      [
+       273.6179,
+       4.815,
+       "linear"
+      ],
+      [
+       273.7423,
+       4.772,
+       "linear"
+      ],
+      [
+       273.8667,
+       4.7253,
+       "linear"
+      ],
+      [
+       273.9911,
+       4.6755,
+       "linear"
+      ],
+      [
+       274.1156,
+       4.6233,
+       "linear"
+      ],
+      [
+       274.24,
+       4.5695,
+       "linear"
+      ],
+      [
+       274.3644,
+       4.5146,
+       "linear"
+      ],
+      [
+       274.4888,
+       4.4593,
+       "linear"
+      ],
+      [
+       274.6132,
+       4.4041,
+       "linear"
+      ],
+      [
+       274.7377,
+       4.3497,
+       "linear"
+      ],
+      [
+       274.8621,
+       4.2966,
+       "linear"
+      ],
+      [
+       274.9865,
+       4.2452,
+       "linear"
+      ],
+      [
+       275.1109,
+       4.1961,
+       "linear"
+      ],
+      [
+       275.2353,
+       4.1497,
+       "linear"
+      ],
+      [
+       275.3598,
+       4.1065,
+       "linear"
+      ],
+      [
+       275.4842,
+       4.067,
+       "linear"
+      ],
+      [
+       275.6086,
+       4.0314,
+       "linear"
+      ],
+      [
+       275.733,
+       4.0002,
+       "linear"
+      ],
+      [
+       275.8574,
+       3.9719,
+       "linear"
+      ],
+      [
+       275.9819,
+       3.9443,
+       "linear"
+      ],
+      [
+       276.1063,
+       3.9175,
+       "linear"
+      ],
+      [
+       276.2307,
+       3.8915,
+       "linear"
+      ],
+      [
+       276.3551,
+       3.8663,
+       "linear"
+      ],
+      [
+       276.4795,
+       3.8418,
+       "linear"
+      ],
+      [
+       276.604,
+       3.8181,
+       "linear"
+      ],
+      [
+       276.7284,
+       3.7952,
+       "linear"
+      ],
+      [
+       276.8528,
+       3.7731,
+       "linear"
+      ],
+      [
+       276.9772,
+       3.7517,
+       "linear"
+      ],
+      [
+       277.1016,
+       3.7311,
+       "linear"
+      ],
+      [
+       277.2261,
+       3.7112,
+       "linear"
+      ],
+      [
+       277.3505,
+       3.6921,
+       "linear"
+      ],
+      [
+       277.4749,
+       3.6737,
+       "linear"
+      ],
+      [
+       277.5993,
+       3.6561,
+       "linear"
+      ],
+      [
+       277.7237,
+       3.6392,
+       "linear"
+      ],
+      [
+       277.8482,
+       3.6231,
+       "linear"
+      ],
+      [
+       277.9726,
+       3.6077,
+       "linear"
+      ],
+      [
+       278.097,
+       3.5931,
+       "linear"
+      ],
+      [
+       278.2214,
+       3.5792,
+       "linear"
+      ],
+      [
+       278.3458,
+       3.566,
+       "linear"
+      ],
+      [
+       278.4703,
+       3.5536,
+       "linear"
+      ],
+      [
+       278.5947,
+       3.5419,
+       "linear"
+      ],
+      [
+       278.7191,
+       3.531,
+       "linear"
+      ],
+      [
+       278.8435,
+       3.5208,
+       "linear"
+      ],
+      [
+       278.9679,
+       3.5114,
+       "linear"
+      ],
+      [
+       279.0924,
+       3.5027,
+       "linear"
+      ],
+      [
+       279.2168,
+       3.4948,
+       "linear"
+      ],
+      [
+       279.3412,
+       3.4874,
+       "linear"
+      ],
+      [
+       279.4656,
+       3.4806,
+       "linear"
+      ],
+      [
+       279.59,
+       3.4744,
+       "linear"
+      ],
+      [
+       279.7145,
+       3.4687,
+       "linear"
+      ],
+      [
+       279.8389,
+       3.4634,
+       "linear"
+      ],
+      [
+       279.9633,
+       3.4587,
+       "linear"
+      ],
+      [
+       280.0877,
+       3.4544,
+       "linear"
+      ],
+      [
+       280.2121,
+       3.4506,
+       "linear"
+      ],
+      [
+       280.3366,
+       3.4472,
+       "linear"
+      ],
+      [
+       280.461,
+       3.4442,
+       "linear"
+      ],
+      [
+       280.5854,
+       3.4416,
+       "linear"
+      ],
+      [
+       280.7098,
+       3.4394,
+       "linear"
+      ],
+      [
+       280.8342,
+       3.4375,
+       "linear"
+      ],
+      [
+       280.9587,
+       3.436,
+       "linear"
+      ],
+      [
+       281.0831,
+       3.4347,
+       "linear"
+      ],
+      [
+       281.2075,
+       3.4338,
+       "linear"
+      ],
+      [
+       281.3319,
+       3.4332,
+       "linear"
+      ],
+      [
+       281.4563,
+       3.4328,
+       "linear"
+      ],
+      [
+       281.5808,
+       3.4326,
+       "linear"
+      ],
+      [
+       281.7052,
+       3.4327,
+       "linear"
+      ],
+      [
+       281.8296,
+       3.4329,
+       "linear"
+      ],
+      [
+       281.954,
+       3.4334,
+       "linear"
+      ],
+      [
+       282.0784,
+       3.434,
+       "linear"
+      ],
+      [
+       282.2029,
+       3.4348,
+       "linear"
+      ],
+      [
+       282.3273,
+       3.4357,
+       "linear"
+      ],
+      [
+       282.4517,
+       3.4368,
+       "linear"
+      ],
+      [
+       282.5761,
+       3.4379,
+       "linear"
+      ],
+      [
+       282.7006,
+       3.4391,
+       "linear"
+      ],
+      [
+       282.825,
+       3.4404,
+       "linear"
+      ],
+      [
+       282.9494,
+       3.4417,
+       "linear"
+      ],
+      [
+       283.0738,
+       3.4431,
+       "linear"
+      ],
+      [
+       283.1982,
+       3.4444,
+       "linear"
+      ],
+      [
+       283.3227,
+       3.4458,
+       "linear"
+      ],
+      [
+       283.4471,
+       3.4471,
+       "linear"
+      ],
+      [
+       283.5715,
+       3.4484,
+       "linear"
+      ],
+      [
+       283.6959,
+       3.4496,
+       "linear"
+      ],
+      [
+       283.8203,
+       3.4508,
+       "linear"
+      ],
+      [
+       283.9448,
+       3.4523,
+       "linear"
+      ],
+      [
+       284.0692,
+       3.4539,
+       "linear"
+      ],
+      [
+       284.1936,
+       3.4557,
+       "linear"
+      ],
+      [
+       284.318,
+       3.4577,
+       "linear"
+      ],
+      [
+       284.4424,
+       3.4599,
+       "linear"
+      ],
+      [
+       284.5669,
+       3.4622,
+       "linear"
+      ],
+      [
+       284.6913,
+       3.4647,
+       "linear"
+      ],
+      [
+       284.8157,
+       3.4674,
+       "linear"
+      ],
+      [
+       284.9401,
+       3.4702,
+       "linear"
+      ],
+      [
+       285.0645,
+       3.4731,
+       "linear"
+      ],
+      [
+       285.189,
+       3.4762,
+       "linear"
+      ],
+      [
+       285.3134,
+       3.4794,
+       "linear"
+      ],
+      [
+       285.4378,
+       3.4827,
+       "linear"
+      ],
+      [
+       285.5622,
+       3.4861,
+       "linear"
+      ],
+      [
+       285.6866,
+       3.4896,
+       "linear"
+      ],
+      [
+       285.8111,
+       3.4932,
+       "linear"
+      ],
+      [
+       285.9355,
+       3.4969,
+       "linear"
+      ],
+      [
+       286.0599,
+       3.5006,
+       "linear"
+      ],
+      [
+       286.1843,
+       3.5045,
+       "linear"
+      ],
+      [
+       286.3087,
+       3.5083,
+       "linear"
+      ],
+      [
+       286.4332,
+       3.5122,
+       "linear"
+      ],
+      [
+       286.5576,
+       3.5162,
+       "linear"
+      ],
+      [
+       286.682,
+       3.5202,
+       "linear"
+      ],
+      [
+       286.8064,
+       3.5242,
+       "linear"
+      ],
+      [
+       286.9308,
+       3.5282,
+       "linear"
+      ],
+      [
+       287.0553,
+       3.5322,
+       "linear"
+      ],
+      [
+       287.1797,
+       3.5363,
+       "linear"
+      ],
+      [
+       287.3041,
+       3.5403,
+       "linear"
+      ],
+      [
+       287.4285,
+       3.5443,
+       "linear"
+      ],
+      [
+       287.5529,
+       3.5482,
+       "linear"
+      ],
+      [
+       287.6774,
+       3.5521,
+       "linear"
+      ],
+      [
+       287.8018,
+       3.556,
+       "linear"
+      ],
+      [
+       287.9262,
+       3.5598,
+       "linear"
+      ],
+      [
+       288.0506,
+       3.5636,
+       "linear"
+      ],
+      [
+       288.175,
+       3.5672,
+       "linear"
+      ],
+      [
+       288.2995,
+       3.5708,
+       "linear"
+      ],
+      [
+       288.4239,
+       3.5743,
+       "linear"
+      ],
+      [
+       288.5483,
+       3.5777,
+       "linear"
+      ],
+      [
+       288.6727,
+       3.581,
+       "linear"
+      ],
+      [
+       288.7971,
+       3.5842,
+       "linear"
+      ],
+      [
+       288.9216,
+       3.5872,
+       "linear"
+      ],
+      [
+       289.046,
+       3.5901,
+       "linear"
+      ],
+      [
+       289.1704,
+       3.5929,
+       "linear"
+      ],
+      [
+       289.2948,
+       3.5955,
+       "linear"
+      ],
+      [
+       289.4192,
+       3.5979,
+       "linear"
+      ],
+      [
+       289.5437,
+       3.6002,
+       "linear"
+      ],
+      [
+       289.6681,
+       3.6023,
+       "linear"
+      ],
+      [
+       289.7925,
+       3.6044,
+       "linear"
+      ],
+      [
+       289.9169,
+       3.6065,
+       "linear"
+      ],
+      [
+       290.0413,
+       3.6084,
+       "linear"
+      ],
+      [
+       290.1658,
+       3.6103,
+       "linear"
+      ],
+      [
+       290.2902,
+       3.6122,
+       "linear"
+      ],
+      [
+       290.4146,
+       3.6139,
+       "linear"
+      ],
+      [
+       290.539,
+       3.6157,
+       "linear"
+      ],
+      [
+       290.6634,
+       3.6173,
+       "linear"
+      ],
+      [
+       290.7879,
+       3.619,
+       "linear"
+      ],
+      [
+       290.9123,
+       3.6205,
+       "linear"
+      ],
+      [
+       291.0367,
+       3.622,
+       "linear"
+      ],
+      [
+       291.1611,
+       3.6235,
+       "linear"
+      ],
+      [
+       291.2856,
+       3.6249,
+       "linear"
+      ],
+      [
+       291.41,
+       3.6263,
+       "linear"
+      ],
+      [
+       291.5344,
+       3.6276,
+       "linear"
+      ],
+      [
+       291.6588,
+       3.6288,
+       "linear"
+      ],
+      [
+       291.7832,
+       3.6301,
+       "linear"
+      ],
+      [
+       291.9077,
+       3.6312,
+       "linear"
+      ],
+      [
+       292.0321,
+       3.6323,
+       "linear"
+      ],
+      [
+       292.1565,
+       3.6334,
+       "linear"
+      ],
+      [
+       292.2809,
+       3.6345,
+       "linear"
+      ],
+      [
+       292.4053,
+       3.6355,
+       "linear"
+      ],
+      [
+       292.5298,
+       3.6364,
+       "linear"
+      ],
+      [
+       292.6542,
+       3.6374,
+       "linear"
+      ],
+      [
+       292.7786,
+       3.6383,
+       "linear"
+      ],
+      [
+       292.903,
+       3.6391,
+       "linear"
+      ],
+      [
+       293.0274,
+       3.6399,
+       "linear"
+      ],
+      [
+       293.1519,
+       3.6407,
+       "linear"
+      ],
+      [
+       293.2763,
+       3.6415,
+       "linear"
+      ],
+      [
+       293.4007,
+       3.6422,
+       "linear"
+      ],
+      [
+       293.5251,
+       3.6429,
+       "linear"
+      ],
+      [
+       293.6495,
+       3.6435,
+       "linear"
+      ],
+      [
+       293.774,
+       3.6442,
+       "linear"
+      ],
+      [
+       293.8984,
+       3.6448,
+       "linear"
+      ],
+      [
+       294.0228,
+       3.6453,
+       "linear"
+      ],
+      [
+       294.1472,
+       3.6459,
+       "linear"
+      ],
+      [
+       294.2716,
+       3.6464,
+       "linear"
+      ],
+      [
+       294.3961,
+       3.6469,
+       "linear"
+      ],
+      [
+       294.5205,
+       3.6474,
+       "linear"
+      ],
+      [
+       294.6449,
+       3.6479,
+       "linear"
+      ],
+      [
+       294.7693,
+       3.6484,
+       "linear"
+      ],
+      [
+       294.8937,
+       3.6488,
+       "linear"
+      ],
+      [
+       295.0182,
+       3.6492,
+       "linear"
+      ],
+      [
+       295.1426,
+       3.6496,
+       "linear"
+      ],
+      [
+       295.267,
+       3.65,
+       "linear"
+      ]
+     ],
+     "target": [
+      [
+       269.512,
+       [
+        0.3,
+        -0.4,
+        -0.1
+       ],
+       "linear"
+      ],
+      [
+       269.6364,
+       [
+        0.29989,
+        -0.39994,
+        -0.09953
+       ],
+       "linear"
+      ],
+      [
+       269.7608,
+       [
+        0.29957,
+        -0.39975,
+        -0.0982
+       ],
+       "linear"
+      ],
+      [
+       269.8853,
+       [
+        0.29906,
+        -0.39945,
+        -0.09609
+       ],
+       "linear"
+      ],
+      [
+       270.0097,
+       [
+        0.29838,
+        -0.39907,
+        -0.0933
+       ],
+       "linear"
+      ],
+      [
+       270.1341,
+       [
+        0.29757,
+        -0.3986,
+        -0.08993
+       ],
+       "linear"
+      ],
+      [
+       270.2585,
+       [
+        0.29664,
+        -0.39806,
+        -0.08606
+       ],
+       "linear"
+      ],
+      [
+       270.3829,
+       [
+        0.29561,
+        -0.39746,
+        -0.0818
+       ],
+       "linear"
+      ],
+      [
+       270.5074,
+       [
+        0.29451,
+        -0.39683,
+        -0.07724
+       ],
+       "linear"
+      ],
+      [
+       270.6318,
+       [
+        0.29336,
+        -0.39616,
+        -0.07247
+       ],
+       "linear"
+      ],
+      [
+       270.7562,
+       [
+        0.29218,
+        -0.39548,
+        -0.06759
+       ],
+       "linear"
+      ],
+      [
+       270.8806,
+       [
+        0.291,
+        -0.3948,
+        -0.0627
+       ],
+       "linear"
+      ],
+      [
+       271.005,
+       [
+        0.28984,
+        -0.39413,
+        -0.05788
+       ],
+       "linear"
+      ],
+      [
+       271.1295,
+       [
+        0.28872,
+        -0.39348,
+        -0.05323
+       ],
+       "linear"
+      ],
+      [
+       271.2539,
+       [
+        0.28766,
+        -0.39287,
+        -0.04885
+       ],
+       "linear"
+      ],
+      [
+       271.3783,
+       [
+        0.28669,
+        -0.39231,
+        -0.04483
+       ],
+       "linear"
+      ],
+      [
+       271.5027,
+       [
+        0.28583,
+        -0.39181,
+        -0.04127
+       ],
+       "linear"
+      ],
+      [
+       271.6271,
+       [
+        0.2851,
+        -0.39139,
+        -0.03826
+       ],
+       "linear"
+      ],
+      [
+       271.7516,
+       [
+        0.28453,
+        -0.39106,
+        -0.03589
+       ],
+       "linear"
+      ],
+      [
+       271.876,
+       [
+        0.28414,
+        -0.39084,
+        -0.03427
+       ],
+       "linear"
+      ],
+      [
+       272.0004,
+       [
+        0.28395,
+        -0.39073,
+        -0.03348
+       ],
+       "linear"
+      ],
+      [
+       272.1248,
+       [
+        0.28398,
+        -0.39075,
+        -0.03362
+       ],
+       "linear"
+      ],
+      [
+       272.2492,
+       [
+        0.28426,
+        -0.39091,
+        -0.03478
+       ],
+       "linear"
+      ],
+      [
+       272.3737,
+       [
+        0.28481,
+        -0.39123,
+        -0.03706
+       ],
+       "linear"
+      ],
+      [
+       272.4981,
+       [
+        0.28566,
+        -0.39171,
+        -0.04056
+       ],
+       "linear"
+      ],
+      [
+       272.6225,
+       [
+        0.28682,
+        -0.39238,
+        -0.04536
+       ],
+       "linear"
+      ],
+      [
+       272.7469,
+       [
+        0.28831,
+        -0.39325,
+        -0.05157
+       ],
+       "linear"
+      ],
+      [
+       272.8713,
+       [
+        0.29017,
+        -0.39432,
+        -0.05927
+       ],
+       "linear"
+      ],
+      [
+       272.9958,
+       [
+        0.29242,
+        -0.39562,
+        -0.06856
+       ],
+       "linear"
+      ],
+      [
+       273.1202,
+       [
+        0.29506,
+        -0.39715,
+        -0.07955
+       ],
+       "linear"
+      ],
+      [
+       273.2446,
+       [
+        0.29814,
+        -0.39893,
+        -0.09231
+       ],
+       "linear"
+      ],
+      [
+       273.369,
+       [
+        0.30178,
+        -0.40103,
+        -0.10736
+       ],
+       "linear"
+      ],
+      [
+       273.4934,
+       [
+        0.30663,
+        -0.40383,
+        -0.12749
+       ],
+       "linear"
+      ],
+      [
+       273.6179,
+       [
+        0.31273,
+        -0.40735,
+        -0.15275
+       ],
+       "linear"
+      ],
+      [
+       273.7423,
+       [
+        0.31993,
+        -0.41151,
+        -0.1826
+       ],
+       "linear"
+      ],
+      [
+       273.8667,
+       [
+        0.32811,
+        -0.41624,
+        -0.21648
+       ],
+       "linear"
+      ],
+      [
+       273.9911,
+       [
+        0.33712,
+        -0.42145,
+        -0.25386
+       ],
+       "linear"
+      ],
+      [
+       274.1156,
+       [
+        0.34685,
+        -0.42707,
+        -0.29417
+       ],
+       "linear"
+      ],
+      [
+       274.24,
+       [
+        0.35715,
+        -0.43302,
+        -0.33687
+       ],
+       "linear"
+      ],
+      [
+       274.3644,
+       [
+        0.3679,
+        -0.43923,
+        -0.3814
+       ],
+       "linear"
+      ],
+      [
+       274.4888,
+       [
+        0.37895,
+        -0.44561,
+        -0.42723
+       ],
+       "linear"
+      ],
+      [
+       274.6132,
+       [
+        0.39019,
+        -0.45211,
+        -0.4738
+       ],
+       "linear"
+      ],
+      [
+       274.7377,
+       [
+        0.40147,
+        -0.45862,
+        -0.52056
+       ],
+       "linear"
+      ],
+      [
+       274.8621,
+       [
+        0.41267,
+        -0.46509,
+        -0.56697
+       ],
+       "linear"
+      ],
+      [
+       274.9865,
+       [
+        0.42365,
+        -0.47144,
+        -0.61247
+       ],
+       "linear"
+      ],
+      [
+       275.1109,
+       [
+        0.43427,
+        -0.47758,
+        -0.65651
+       ],
+       "linear"
+      ],
+      [
+       275.2353,
+       [
+        0.44442,
+        -0.48344,
+        -0.69856
+       ],
+       "linear"
+      ],
+      [
+       275.3598,
+       [
+        0.45394,
+        -0.48894,
+        -0.73804
+       ],
+       "linear"
+      ],
+      [
+       275.4842,
+       [
+        0.46272,
+        -0.49401,
+        -0.77443
+       ],
+       "linear"
+      ],
+      [
+       275.6086,
+       [
+        0.47062,
+        -0.49858,
+        -0.80716
+       ],
+       "linear"
+      ],
+      [
+       275.733,
+       [
+        0.47751,
+        -0.50255,
+        -0.83569
+       ],
+       "linear"
+      ],
+      [
+       275.8574,
+       [
+        0.48377,
+        -0.50617,
+        -0.86168
+       ],
+       "linear"
+      ],
+      [
+       275.9819,
+       [
+        0.48993,
+        -0.50973,
+        -0.88719
+       ],
+       "linear"
+      ],
+      [
+       276.1063,
+       [
+        0.49597,
+        -0.51322,
+        -0.91222
+       ],
+       "linear"
+      ],
+      [
+       276.2307,
+       [
+        0.50189,
+        -0.51664,
+        -0.93675
+       ],
+       "linear"
+      ],
+      [
+       276.3551,
+       [
+        0.50768,
+        -0.51999,
+        -0.96076
+       ],
+       "linear"
+      ],
+      [
+       276.4795,
+       [
+        0.51334,
+        -0.52326,
+        -0.98423
+       ],
+       "linear"
+      ],
+      [
+       276.604,
+       [
+        0.51887,
+        -0.52645,
+        -1.00715
+       ],
+       "linear"
+      ],
+      [
+       276.7284,
+       [
+        0.52427,
+        -0.52957,
+        -1.0295
+       ],
+       "linear"
+      ],
+      [
+       276.8528,
+       [
+        0.52952,
+        -0.5326,
+        -1.05126
+       ],
+       "linear"
+      ],
+      [
+       276.9772,
+       [
+        0.53462,
+        -0.53555,
+        -1.07242
+       ],
+       "linear"
+      ],
+      [
+       277.1016,
+       [
+        0.53958,
+        -0.53841,
+        -1.09296
+       ],
+       "linear"
+      ],
+      [
+       277.2261,
+       [
+        0.54438,
+        -0.54119,
+        -1.11287
+       ],
+       "linear"
+      ],
+      [
+       277.3505,
+       [
+        0.54903,
+        -0.54387,
+        -1.13212
+       ],
+       "linear"
+      ],
+      [
+       277.4749,
+       [
+        0.55351,
+        -0.54646,
+        -1.15071
+       ],
+       "linear"
+      ],
+      [
+       277.5993,
+       [
+        0.55783,
+        -0.54896,
+        -1.16861
+       ],
+       "linear"
+      ],
+      [
+       277.7237,
+       [
+        0.56198,
+        -0.55136,
+        -1.18581
+       ],
+       "linear"
+      ],
+      [
+       277.8482,
+       [
+        0.56596,
+        -0.55365,
+        -1.20228
+       ],
+       "linear"
+      ],
+      [
+       277.9726,
+       [
+        0.56975,
+        -0.55585,
+        -1.21803
+       ],
+       "linear"
+      ],
+      [
+       278.097,
+       [
+        0.57337,
+        -0.55794,
+        -1.23302
+       ],
+       "linear"
+      ],
+      [
+       278.2214,
+       [
+        0.5768,
+        -0.55992,
+        -1.24724
+       ],
+       "linear"
+      ],
+      [
+       278.3458,
+       [
+        0.58005,
+        -0.56179,
+        -1.26068
+       ],
+       "linear"
+      ],
+      [
+       278.4703,
+       [
+        0.58309,
+        -0.56356,
+        -1.27332
+       ],
+       "linear"
+      ],
+      [
+       278.5947,
+       [
+        0.58595,
+        -0.5652,
+        -1.28514
+       ],
+       "linear"
+      ],
+      [
+       278.7191,
+       [
+        0.5886,
+        -0.56673,
+        -1.29612
+       ],
+       "linear"
+      ],
+      [
+       278.8435,
+       [
+        0.59104,
+        -0.56815,
+        -1.30625
+       ],
+       "linear"
+      ],
+      [
+       278.9679,
+       [
+        0.59328,
+        -0.56944,
+        -1.31552
+       ],
+       "linear"
+      ],
+      [
+       279.0924,
+       [
+        0.5953,
+        -0.57061,
+        -1.3239
+       ],
+       "linear"
+      ],
+      [
+       279.2168,
+       [
+        0.59711,
+        -0.57165,
+        -1.33139
+       ],
+       "linear"
+      ],
+      [
+       279.3412,
+       [
+        0.59872,
+        -0.57258,
+        -1.33809
+       ],
+       "linear"
+      ],
+      [
+       279.4656,
+       [
+        0.60015,
+        -0.57341,
+        -1.34401
+       ],
+       "linear"
+      ],
+      [
+       279.59,
+       [
+        0.6014,
+        -0.57413,
+        -1.34919
+       ],
+       "linear"
+      ],
+      [
+       279.7145,
+       [
+        0.60248,
+        -0.57476,
+        -1.35368
+       ],
+       "linear"
+      ],
+      [
+       279.8389,
+       [
+        0.6034,
+        -0.57529,
+        -1.35749
+       ],
+       "linear"
+      ],
+      [
+       279.9633,
+       [
+        0.60417,
+        -0.57573,
+        -1.36067
+       ],
+       "linear"
+      ],
+      [
+       280.0877,
+       [
+        0.60479,
+        -0.57609,
+        -1.36325
+       ],
+       "linear"
+      ],
+      [
+       280.2121,
+       [
+        0.60528,
+        -0.57637,
+        -1.36526
+       ],
+       "linear"
+      ],
+      [
+       280.3366,
+       [
+        0.60563,
+        -0.57658,
+        -1.36673
+       ],
+       "linear"
+      ],
+      [
+       280.461,
+       [
+        0.60587,
+        -0.57671,
+        -1.3677
+       ],
+       "linear"
+      ],
+      [
+       280.5854,
+       [
+        0.60599,
+        -0.57678,
+        -1.3682
+       ],
+       "linear"
+      ],
+      [
+       280.7098,
+       [
+        0.606,
+        -0.57679,
+        -1.36827
+       ],
+       "linear"
+      ],
+      [
+       280.8342,
+       [
+        0.60592,
+        -0.57675,
+        -1.36794
+       ],
+       "linear"
+      ],
+      [
+       280.9587,
+       [
+        0.60575,
+        -0.57665,
+        -1.36724
+       ],
+       "linear"
+      ],
+      [
+       281.0831,
+       [
+        0.60551,
+        -0.5765,
+        -1.3662
+       ],
+       "linear"
+      ],
+      [
+       281.2075,
+       [
+        0.60518,
+        -0.57632,
+        -1.36487
+       ],
+       "linear"
+      ],
+      [
+       281.3319,
+       [
+        0.6048,
+        -0.57609,
+        -1.36326
+       ],
+       "linear"
+      ],
+      [
+       281.4563,
+       [
+        0.60435,
+        -0.57584,
+        -1.36143
+       ],
+       "linear"
+      ],
+      [
+       281.5808,
+       [
+        0.60386,
+        -0.57555,
+        -1.35939
+       ],
+       "linear"
+      ],
+      [
+       281.7052,
+       [
+        0.60333,
+        -0.57525,
+        -1.35718
+       ],
+       "linear"
+      ],
+      [
+       281.8296,
+       [
+        0.60276,
+        -0.57492,
+        -1.35485
+       ],
+       "linear"
+      ],
+      [
+       281.954,
+       [
+        0.60218,
+        -0.57458,
+        -1.35241
+       ],
+       "linear"
+      ],
+      [
+       282.0784,
+       [
+        0.60157,
+        -0.57423,
+        -1.3499
+       ],
+       "linear"
+      ],
+      [
+       282.2029,
+       [
+        0.60096,
+        -0.57388,
+        -1.34737
+       ],
+       "linear"
+      ],
+      [
+       282.3273,
+       [
+        0.60035,
+        -0.57352,
+        -1.34483
+       ],
+       "linear"
+      ],
+      [
+       282.4517,
+       [
+        0.59974,
+        -0.57318,
+        -1.34233
+       ],
+       "linear"
+      ],
+      [
+       282.5761,
+       [
+        0.59916,
+        -0.57284,
+        -1.33989
+       ],
+       "linear"
+      ],
+      [
+       282.7006,
+       [
+        0.59859,
+        -0.57251,
+        -1.33755
+       ],
+       "linear"
+      ],
+      [
+       282.825,
+       [
+        0.59806,
+        -0.5722,
+        -1.33535
+       ],
+       "linear"
+      ],
+      [
+       282.9494,
+       [
+        0.59757,
+        -0.57192,
+        -1.33332
+       ],
+       "linear"
+      ],
+      [
+       283.0738,
+       [
+        0.59713,
+        -0.57166,
+        -1.33149
+       ],
+       "linear"
+      ],
+      [
+       283.1982,
+       [
+        0.59674,
+        -0.57144,
+        -1.32989
+       ],
+       "linear"
+      ],
+      [
+       283.3227,
+       [
+        0.59642,
+        -0.57126,
+        -1.32856
+       ],
+       "linear"
+      ],
+      [
+       283.4471,
+       [
+        0.59618,
+        -0.57111,
+        -1.32754
+       ],
+       "linear"
+      ],
+      [
+       283.5715,
+       [
+        0.59601,
+        -0.57102,
+        -1.32684
+       ],
+       "linear"
+      ],
+      [
+       283.6959,
+       [
+        0.59593,
+        -0.57097,
+        -1.32652
+       ],
+       "linear"
+      ],
+      [
+       283.8203,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       283.9448,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.0692,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.1936,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.318,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.4424,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.5669,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.6913,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.8157,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       284.9401,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.0645,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.189,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.3134,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.4378,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.5622,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.6866,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.8111,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       285.9355,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.0599,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.1843,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.3087,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.4332,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.5576,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.682,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.8064,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       286.9308,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.0553,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.1797,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.3041,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.4285,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.5529,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.6774,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.8018,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       287.9262,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.0506,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.175,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.2995,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.4239,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.5483,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.6727,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.7971,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       288.9216,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.046,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.1704,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.2948,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.4192,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.5437,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.6681,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.7925,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       289.9169,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.0413,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.1658,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.2902,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.4146,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.539,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.6634,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.7879,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       290.9123,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.0367,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.1611,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.2856,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.41,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.5344,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.6588,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.7832,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       291.9077,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.0321,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.1565,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.2809,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.4053,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.5298,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.6542,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.7786,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       292.903,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.0274,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.1519,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.2763,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.4007,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.5251,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.6495,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.774,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       293.8984,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.0228,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.1472,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.2716,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.3961,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.5205,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.6449,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.7693,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       294.8937,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       295.0182,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       295.1426,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ],
+      [
+       295.267,
+       [
+        0.59593,
+        -0.57097,
+        -1.3265
+       ],
+       "linear"
+      ]
+     ]
+    }
+   },
+   "points": {
+    "canoe": [
+     -1.29522,
+     0.7182,
+     -0.8
+    ],
+    "kayak": [
+     -1.68225,
+     0.74719,
+     -0.53
+    ],
+    "galleon": [
+     1.65943,
+     1.06132,
+     -0.33
+    ],
+    "yacht": [
+     1.70441,
+     -0.34431,
+     0.19
+    ],
+    "runabout": [
+     -1.59404,
+     -0.34431,
+     0.69
+    ],
+    "coracle": [
+     -2.06551,
+     1.24295,
+     -1.08
+    ],
+    "longship": [
+     0.36001,
+     1.24295,
+     -0.03
+    ],
+    "carrack": [
+     1.48459,
+     1.5168,
+     -0.63
+    ],
+    "trireme": [
+     0.95176,
+     1.36701,
+     0.22
+    ],
+    "speedboat": [
+     0.49037,
+     -0.56864,
+     0.95
+    ],
+    "hovercraft": [
+     1.51692,
+     -0.76426,
+     0.81
+    ],
+    "cutter": [
+     0.67044,
+     -0.58101,
+     -1.24
+    ],
+    "o": [
+     0,
+     0,
+     0
+    ],
+    "hb0": [
+     0.62729,
+     -0.60102,
+     -1.27
+    ],
+    "houseboat": [
+     [
+      [
+       "v-B045",
+       0.0
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       0.29
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       1.01
+      ],
+      [
+       1.22729,
+       -0.60102,
+       -1.27
+      ],
+      "smooth"
+     ],
+     [
+      [
+       "v-B045",
+       1.31
+      ],
+      [
+       1.22729,
+       -0.60102,
+       -1.27
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       2.03
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ],
+      "smooth"
+     ],
+     [
+      [
+       "v-B045",
+       2.23
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       2.95
+      ],
+      [
+       0.62729,
+       -1.10102,
+       -1.27
+      ],
+      "smooth"
+     ],
+     [
+      [
+       "v-B045",
+       3.25
+      ],
+      [
+       0.62729,
+       -1.10102,
+       -1.27
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       3.87
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ],
+      "smooth"
+     ],
+     [
+      [
+       "v-B045",
+       3.97
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       4.69
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -0.77
+      ],
+      "smooth"
+     ],
+     [
+      [
+       "v-B045",
+       5.64
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -0.77
+      ]
+     ],
+     [
+      [
+       "v-B045",
+       6.36
+      ],
+      [
+       0.62729,
+       -0.60102,
+       -1.27
+      ],
+      "smooth"
+     ]
+    ],
+    "g-size": [
+     1.22729,
+     -0.60102,
+     -1.27
+    ],
+    "g-history": [
+     0.62729,
+     -1.10102,
+     -1.27
+    ],
+    "g-speed": [
+     0.62729,
+     -0.60102,
+     -0.77
+    ]
+   }
+  }
+ },
+ "styles": {
+  "b041-ray": {
+   "strokes": [
+    {
+     "color": "#efe6cf",
+     "width": 5.2,
+     "cap": "round",
+     "opacity": 0.55,
+     "blur": 1.5
+    },
+    {
+     "color": "#604e2d",
+     "width": 2.8,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 12,
+    "width": 9,
+    "fill": "#584424",
+    "stroke": {
+     "color": "#efe6cf",
+     "width": 1
+    }
+   },
+   "widthMode": "depth",
+   "kMin": 0.6,
+   "kMax": 1.6
+  },
+  "b041-shaft-houseboat": {
+   "strokes": [
+    {
+     "color": "#B5CCB2",
+     "width": 8.5,
+     "cap": "butt"
+    },
+    {
+     "color": "#1B443C",
+     "width": 5.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 18,
+    "width": 15,
+    "fill": "#1B443C",
+    "stroke": {
+     "color": "#B5CCB2",
+     "width": 1.5
+    }
+   },
+   "widthMode": "depth",
+   "kMin": 0.6,
+   "kMax": 1.7
+  },
+  "b041-shaft-cutter": {
+   "strokes": [
+    {
+     "color": "#1B443C",
+     "width": 8.5,
+     "cap": "butt"
+    },
+    {
+     "color": "#BBD180",
+     "width": 5.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 18,
+    "width": 15,
+    "fill": "#BBD180",
+    "stroke": {
+     "color": "#1B443C",
+     "width": 1.5
+    }
+   },
+   "widthMode": "depth",
+   "kMin": 0.6,
+   "kMax": 1.7
+  },
+  "b041-ghost": {
+   "strokes": [
+    {
+     "color": "#1B443C",
+     "width": 3,
+     "dash": "7 6",
+     "opacity": 0.6
+    }
+   ],
+   "widthMode": "depth",
+   "kMin": 0.6,
+   "kMax": 1.6
+  },
+  "b041-guide": {
+   "strokes": [
+    {
+     "color": "#efe6cf",
+     "width": 4.5,
+     "opacity": 0.6,
+     "cap": "round"
+    },
+    {
+     "color": "#2d2a20",
+     "width": 2.2,
+     "dash": "8 6"
+    }
+   ],
+   "head": {
+    "shape": "open",
+    "length": 12,
+    "width": 10,
+    "stroke": {
+     "color": "#2d2a20",
+     "width": 2.2
+    }
+   }
+  },
+  "b041-grid": {
+   "strokes": [
+    {
+     "color": "#4a4232",
+     "width": 1.2,
+     "opacity": 0.35
+    }
+   ]
+  },
+  "b041-axis": {
+   "strokes": [
+    {
+     "color": "#3c3426",
+     "width": 1.8,
+     "opacity": 0.55
+    }
+   ]
+  },
+  "b041-leader": {
+   "strokes": [
+    {
+     "color": "#3c3426",
+     "width": 1.5,
+     "dash": "5 4",
+     "opacity": 0.8
+    }
+   ]
+  }
+ },
+ "audio_runs": {
+  "audio-b041": [
+   {
+    "id": "voice-b041",
+    "asset": "ravi-b041",
+    "time": [
+     271.945,
+     274.905
+    ],
+    "gain": 0.97,
+    "why": "B041 Ravi take at cue v-B041; heard silence 0.70 s between lines (0.85 s after B041 = search hold)"
+   },
+   {
+    "id": "voice-b042",
+    "asset": "ravi-b042",
+    "time": [
+     275.084,
+     277.524
+    ],
+    "gain": 0.97,
+    "why": "B042 Ravi take at cue v-B042; heard silence 0.70 s between lines (0.85 s after B041 = search hold)"
+   },
+   {
+    "id": "voice-b043",
+    "asset": "ravi-b043",
+    "time": [
+     277.667,
+     284.426
+    ],
+    "gain": 0.97,
+    "why": "B043 Ravi take at cue v-B043; heard silence 0.70 s between lines (0.85 s after B041 = search hold)"
+   },
+   {
+    "id": "voice-b044",
+    "asset": "ravi-b044",
+    "time": [
+     284.668,
+     288.069
+    ],
+    "gain": 0.97,
+    "why": "B044 Ravi take at cue v-B044; heard silence 0.70 s between lines (0.85 s after B041 = search hold)"
+   },
+   {
+    "id": "voice-b045",
+    "asset": "ravi-b045",
+    "time": [
+     288.466,
+     294.776
+    ],
+    "gain": 0.97,
+    "why": "B045 Ravi take at cue v-B045; heard silence 0.70 s between lines (0.85 s after B041 = search hold)"
+   }
+  ]
+ }
 }

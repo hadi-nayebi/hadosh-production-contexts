@@ -212,7 +212,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B073 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B073 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b073",
+     "previous": null
+    }
    },
    {
     "id": "voice-b074",
@@ -223,7 +228,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B074 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B074 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b074",
+     "previous": null
+    }
    },
    {
     "id": "voice-b075",
@@ -234,7 +244,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B075 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B075 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b075",
+     "previous": null
+    }
    },
    {
     "id": "voice-b075a",
@@ -245,7 +260,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
-    "why": "B075a narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B075a narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b075a",
+     "previous": null
+    }
    },
    {
     "id": "voice-b076",
@@ -256,7 +276,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B076 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B076 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b076",
+     "previous": null
+    }
    },
    {
     "id": "voice-b077",
@@ -267,7 +292,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B077 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B077 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b077",
+     "previous": null
+    }
    }
   ]
  }
