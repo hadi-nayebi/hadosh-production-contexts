@@ -1,7 +1,7 @@
 # CTX job list (generated 11:46, 2–3 at a time, pass order across all beats)
 | # | beat | pass | state |
 |---|---|---|---|
-| 0000 | B036-B050 | CLK-ALL | RUNNING 12:06 CLK-ALL |
+| 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
 | 0001 | B001 | W | done 11:54 CTX-W-B001 |
 | 0002 | B002 | W | done 11:54 CTX-W-B002 |
 | 0003 | B003 | W | done 11:54 CTX-W-B003 |
@@ -1460,10 +1460,15 @@
 | 1456 | B109 | A2 | pending |
 | 1457 | B036 | L | done 12:05 CTX-L-B036 |
 | 1458 | B037 | L | done 12:06 CTX-L-B037 (md, no json write) |
-| 1459 | B038 | L | pending |
-| 1460 | B039 | L | pending |
-| 1461 | B041 | R-clock | pending (re-check cut range: W used spec/HANDOFF, ~3.37 s early) |
+| 1459 | B038 | L | done 12:15:31 CTX-L-B038 (md, no json write) |
+| 1460 | B039 | L | done 12:17 CTX-L-B039 (md, no json write) |
+| 1461 | B041 | R-clock | RUNNING 12:16 CLK-R-B041 |
 | 1462 | B044 | R-clock | pending (re-check cut range: W used spec/HANDOFF, ~3.37 s early) |
-| 1463 | b036-040 | STYLE | RUNNING 12:06 STYLE-b036-040 |
-| 1464 | b041-045 | STYLE | pending |
-| 1465 | b046-050 | STYLE | pending |
+| 1463 | b036-040 | STYLE | done 12:07 STYLE-b036-040 |
+| 1464 | b041-045 | STYLE | done 12:12 STYLE-b041-045 |
+| 1465 | b046-050 | STYLE | RUNNING 12:16 STYLE-b046-050 |
+| 1466 | B049-B050 | CLK-2 | done 12:11 CLK-2 |
+| 1467 | B036 | G1 | done 12:11 CTX-G1-B036 |
+| 1468 | ALL | SOURCE_MAP | done 12:13:05 SRCMAP |
+| 1469 | B036 | G2 | RUNNING 12:16 CTX-G2-B036 |
+| 1470 | B038 | C | pending (fresh ffmpeg frames every 0.5 s cut 250.5–259.0; pulse check ~251.93/253.89/255.79; Hadi chat search) |
