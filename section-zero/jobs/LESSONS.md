@@ -71,3 +71,4 @@
 | 2026-12-11 07:00:35 | J0188 | JSON-P | JSON-M: signal 'at' assumed node clock → signals run on global film clock G (edited in place) |
 | 2026-12-11 07:00:44 | J0179 | JSON-P | none: covered by J0188 lesson |
 | 2026-12-11 07:08:57 | J0197 | REVIEW | REVIEW: check what a signal actually drives in the player (sphereDots scale = dot size, not radius) and measure the peak frame against its neighbour before PASS |
+| 2026-12-11 07:09:11 | J0204 | REVIEW | REVIEW: job resume can't restart a REVIEW job (no --of) → start a new REVIEW --of <author job> to take the lock only for the merge (noted in place) |
