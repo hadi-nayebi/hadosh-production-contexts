@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v59",
+      "date": "2026-12-11T05:17:38-05:00",
+      "title": "Silent playback keeps real time",
+      "bullets": [
+        "Without sound, the timer runs at real speed",
+        "One tap on the notice tries sound again",
+        "Notices no longer hide each other"
+      ],
+      "beats": "all",
+      "timecode": "0:00–4:00",
+      "tag": "TOOL",
+      "commit": "8f7c7be",
+      "branch": "muse/sz-tool-p106"
+    },
+    {
       "version": "v55",
       "date": "2026-12-11T04:55:39-05:00",
       "title": "Pick the voice: yours or Ravi only",

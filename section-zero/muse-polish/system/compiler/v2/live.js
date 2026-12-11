@@ -117,7 +117,8 @@
     background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:20px;font:600 14px system-ui;display:none}
   #ml-msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(160,60,20,.9);
     padding:6px 12px;border-radius:6px;font-size:13px;display:none;max-width:92vw;box-sizing:border-box;text-align:center}
-  #ml-msg.tap{cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.5)}`;
+  #ml-msg .note+.note{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3)}
+  #ml-msg .note.tap{cursor:pointer;text-decoration:none;outline:1px solid rgba(255,255,255,.5);outline-offset:3px;border-radius:3px}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -208,8 +209,13 @@
       if (!cl && o.changelogUrl) { try { const r = await fetch(o.changelogUrl, { cache: 'no-store' }); if (r.ok) cl = await r.json(); } catch (e) {} }
       renderLog(cl, $('ml-log-in'));
     })();
-    const msg = (s, onTap) => { const m = $('ml-msg'); m.textContent = s; m.style.display = s ? 'block' : 'none';
-      m.classList.toggle('tap', !!onTap); m.onclick = onTap ? (e => { e.stopPropagation(); onTap(); }) : null;
+    // notices stack: each source (picture loading, sound, voice) keeps its own line, so one never hides another
+    const notes = new Map();
+    const msg = (s, onTap, key = 'pic') => { const m = $('ml-msg'); if (s) notes.set(key, { s, onTap }); else notes.delete(key);
+      m.textContent = ''; m.classList.remove('tap'); m.onclick = null;
+      for (const [k, n] of notes) { const d = document.createElement('div'); d.className = 'note' + (n.onTap ? ' tap' : ''); d.dataset.key = k; d.textContent = n.s;
+        if (n.onTap) d.onclick = e => { e.stopPropagation(); n.onTap(); }; m.append(d); }
+      m.style.display = notes.size ? 'block' : 'none';
       // sit just under the version header so it is never hidden behind it
       let top = 12; for (const b of [$('ml-badge'), o.badge]) if (b && b.getBoundingClientRect) { const r = b.getBoundingClientRect(); if (r.height && r.top < innerHeight / 3) top = Math.max(top, r.bottom + 8); }
       m.style.top = Math.round(top) + 'px'; };
@@ -337,33 +343,66 @@
     };
     // Play never waits on sound (generic): if the browser will not start or advance audio (no output device, blocked
     // AudioContext, no AudioWorklet), the picture plays on the wall clock, silently, with an honest tap-to-retry notice.
-    let wall0 = 0, wallT = 0, silent = false, tok = 0;
+    // The clock is always anchored to performance.now(): wallT = film time at the anchor, wall0 = performance.now() then.
+    // Sound, when it runs, drives the picture via audio.time(), but only while that clock keeps real time: if it stalls
+    // or runs off-rate (seen live 04:51: a phone browser's audio clock ran ~1.5x with no audible output), the picture
+    // falls back to the wall clock, 1:1 with real time, with the tap-to-retry notice.
+    let wall0 = 0, wallT = 0, silent = false, tok = 0, starting = 0, rateA = null, lastT = 0, vmBusy = false;
     const SOUND_MSG = 'Sound couldn\u2019t start in this browser \u2014 playing without sound. Tap here to try sound again.';
+    const anchor = x => { wallT = x; wall0 = performance.now(); rateA = null; };
     const goSilent = why => { if (silent) return; silent = true; try { audio.stop(); } catch (e) {} console.warn('muse live: playing without sound:', why);
-      msg(SOUND_MSG, () => { msg(''); if (playing) { const x = clock(); playing = false; t = x; play(); } }); };
+      msg(SOUND_MSG, () => retrySound(), 'sound'); };
     const clock = () => {
-      const w = Math.min(dur, wallT + (performance.now() - wall0) / 1000);
-      if (silent) return w;
+      const now = performance.now(), el = (now - wall0) / 1000, w = Math.min(dur, wallT + el);
+      if (silent) return (lastT = w);
       const a = audio.time();
-      if (a <= wallT + 1e-3 && w - wallT > 1.0) { goSilent('audio clock not advancing'); return w; }
-      return a;
+      if (a <= wallT + 1e-3) { if (el > 1.0) { goSilent('audio clock not advancing'); return (lastT = w); } return (lastT = a); }
+      if (!vmBusy) {                                  // rate check from the first moment the audio clock moved (any re-anchor resets it)
+        if (!rateA) rateA = { a, now };
+        else { const span = (now - rateA.now) / 1000;
+          if (span > 2.0) { const r = (a - rateA.a) / span;
+            // only a FAST clock is wrong: real sound cannot play faster than real time. A slow one (busy device)
+            // is real sound running late, and the picture stays with the sound.
+            if (r > 1.10) { const keep = lastT; goSilent('audio clock runs at ' + r.toFixed(2) + 'x real time'); anchor(keep); return (lastT = keep); } } }
+      }
+      return (lastT = a);
     };
-    let pending = null;                              // never stack a second audio.start on one that is still stuck
+    // audio.start calls run one at a time, in order; a start whose play/seek/pause is already stale is skipped,
+    // and one that finishes after its moment passed is stopped, so no sound is ever left playing that nothing can stop
+    let chain = Promise.resolve();
+    const queueStart = (tt, my) => { const job = chain.then(() => my !== tok ? 'stale'
+      : audio.start(tt).then(() => true, e => { console.warn('muse live: sound failed to start', e); return false; }));
+      // the next start waits for this one, but never longer than its own time-out: a start stuck forever must not block retries
+      chain = Promise.race([job.then(() => {}, () => {}), new Promise(r => setTimeout(r, 1600))]); return job; };
     const startSound = (tt, my) => new Promise(res => {
-      if (pending) { res(false); return; }
-      let timedOut = false; const to = setTimeout(() => { timedOut = true; res(false); }, 1500);
-      pending = audio.start(tt).then(() => true, e => { console.warn('muse live: sound failed to start', e); return false; });
-      pending.then(ok => {
-        pending = null; clearTimeout(to);
-        if (!timedOut) { res(ok); return; }
-        // sound came up late: it was scheduled from a stale time, so stop it and, if still playing, restart in sync
-        try { audio.stop(); } catch (e) {}
-        if (!ok || my !== tok || !playing) return;
-        const x = clock();
-        audio.start(x).then(() => { if (my !== tok || !playing) { audio.stop(); return; }
-          wallT = x; wall0 = performance.now(); silent = false; msg(''); }, () => {});
+      let done = false; const to = setTimeout(() => { done = true; res(false); }, 1500);
+      queueStart(tt, my).then(r => {
+        clearTimeout(to);
+        if (r === 'stale') { if (!done) { done = true; res(false); } return; }
+        if (!done) { done = true; if (my !== tok && r) audio.stop(); res(my === tok && r); return; }
+        // sound came up late (after the picture went silent, or after a newer start): it was scheduled from a stale
+        // moment, so stop it; if the film is still playing, start sound again at the current moment under the newest token
+        if (!r) return; try { audio.stop(); } catch (e) {}
+        if (!playing) return;
+        const cur = tok, x = clock();
+        queueStart(x, cur).then(ok => { if (ok !== true) return; if (cur !== tok || !playing) { audio.stop(); return; }
+          anchor(x); silent = false; msg('', null, 'sound'); });
       });
     });
+    // retry from the notice: the picture keeps playing silently while sound tries again; one tap is enough
+    const retrySound = () => {
+      if (!playing) { msg('', null, 'sound'); return; }
+      const my = ++tok; const x = clock(); msg('Trying sound\u2026', null, 'sound');
+      startSound(x, my).then(ok => {
+        if (my !== tok || !playing) { if (ok) audio.stop(); return; }
+        if (!ok) { silent = false; goSilentNow(); return; }
+        const w = clock();                            // picture moved on while sound started: bring sound to the picture
+        if (w - x > 0.25) queueStart(w, my).then(ok2 => { if (my !== tok || !playing) { if (ok2 === true) audio.stop(); return; }
+          if (ok2 === true) { anchor(w); silent = false; msg('', null, 'sound'); } else goSilentNow(); });
+        else { anchor(x); silent = false; msg('', null, 'sound'); }
+      });
+    };
+    const goSilentNow = () => { silent = false; goSilent('retry failed'); };
     const loop = async () => {
       if (!playing) return;
       t = clock(); paint();
@@ -371,24 +410,30 @@
       await draw(t); requestAnimationFrame(loop);
     };
     const play = async () => {
+      if (playing || starting) return;                // a second tap while sound is starting does nothing
       if (t >= dur - 0.05) t = 0;
-      const my = ++tok, from = t; silent = false;
+      const my = ++tok, from = t; silent = false; starting = my;
+      $('ml-play').innerHTML = '&#8987; Starting';
       const ok = await startSound(from, my);
-      if (my !== tok) { if (ok) audio.stop(); return; }  // a newer play/pause/seek happened while sound was starting
-      wallT = from; wall0 = performance.now(); playing = true;
+      if (starting === my) starting = 0;
+      if (my !== tok) { paint(); return; }            // a newer play/pause/seek happened while sound was starting
+      anchor(from); lastT = from; playing = true;
       if (!ok) goSilent('start failed or timed out');
-      else if (document.getElementById('ml-msg').textContent === SOUND_MSG) msg('');
+      else msg('', null, 'sound');
       show(); paint(); loop();
     };
-    const pause = () => { if (!playing) return; t = clock(); tok++; audio.stop(); playing = false; paint(); show(); setUrl(); draw(t); };
-    const seek = async (tt, keepPlaying = playing) => {
+    const cancelStart = () => { if (!starting) return false; tok++; starting = 0; return true; };
+    const pause = () => { if (cancelStart()) { audio.stop(); paint(); return; }
+      if (!playing) return; t = clock(); tok++; audio.stop(); playing = false; paint(); show(); setUrl(); draw(t); };
+    const seek = async (tt, keepPlaying = playing || !!starting) => {
       t = Math.max(0, Math.min(dur, tt));
+      cancelStart();                                  // a seek during sound start restarts from the new moment
       if (playing) { tok++; audio.stop(); playing = false; }
       paint(); await draw(t); setUrl();
       if (keepPlaying) play();
     };
     const flash = () => { big.innerHTML = playing ? '&#9654;' : '&#10074;&#10074;'; big.classList.remove('flash'); void big.offsetWidth; big.classList.add('flash'); };
-    const toggle = async () => { if (playing) pause(); else await play(); flash(); };
+    const toggle = async () => { if (playing) pause(); else if (!starting) await play(); flash(); };
     const parseT = v => { if (v == null || v === '') return 0; const b = beats.find(x => x.id.toUpperCase() === String(v).toUpperCase()); return b ? b.start : (parseFloat(v) || 0); };
     $('ml-play').onclick = toggle;
     $('ml-prev').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[Math.max(0, (t - (beats[i] || {}).start > 1 ? i : i - 1))]; if (b) seek(b.start); };
@@ -420,7 +465,7 @@
     ui.addEventListener('click', () => { if (wantFs()) { enterFs(); hideHint(); } }, true);   // any control tap also enters full screen
     const fromX = x => { const r = scrub.getBoundingClientRect(); return dur * Math.min(1, Math.max(0, (x - r.left) / r.width)); };
     let dragging = false, wasPlaying = false;
-    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { tok++; audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
+    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing || !!starting; if (cancelStart()) audio.stop(); if (playing) { tok++; audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
     scrub.addEventListener('pointermove', e => { if (!dragging) return; t = fromX(e.clientX); paint(); draw(t); show(); });
     scrub.addEventListener('pointerup', e => { if (!dragging) return; dragging = false; seek(fromX(e.clientX), wasPlaying); });
     // tap the picture: on a phone in landscape the first tap enters full screen and a tap while the controls are
@@ -451,18 +496,18 @@
         box.querySelectorAll('button').forEach(b => b.onclick = () => setVoice(b.dataset.vm)); }
       const vb = $('ml-voice'); if (vmKeys.length > 1) { vb.classList.add('on'); vb.textContent = '\u{1F5E3}\uFE0F ' + vmLabel(audio.voice); vb.title = 'Voice: tap to switch'; }
     };
-    let vmBusy = false;
+    vmBusy = false;
     const setVoice = async (k) => {
       if (vmBusy || !vmKeys.includes(k) || k === audio.voice) return; vmBusy = true;
       const vb = $('ml-voice'); vb.textContent = '\u23F3 ' + vmLabel(k);
-      try { await audio.setVoice(k); } catch (e) { msg('Could not load that voice'); }
-      vmBusy = false; vmPaint();
+      try { await audio.setVoice(k); } catch (e) { msg('Could not load that voice', null, 'voice'); }
+      vmBusy = false; rateA = null; vmPaint();
       const q = new URLSearchParams(location.search); q.set('voice', audio.voice); history.replaceState(null, '', '?' + q.toString());
     };
     $('ml-voice').onclick = () => { if (vmKeys.length > 1) setVoice(vmKeys[(vmKeys.indexOf(audio.voice) + 1) % vmKeys.length]); };
     vmPaint();
     window.museLive.voice = () => audio.voice; window.museLive.setVoice = setVoice;
-    window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t;
+    window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t; window.museLive.clock = () => playing ? clock() : t;
     t = parseT(o.t); await draw(t); paint();
     // loading done: the page stays (cards readable) with a big Play button. Nothing plays until it is tapped.
     // ?log=0 skips the page (old behaviour: paused player at once). museLive.dismiss() closes it without playing.
