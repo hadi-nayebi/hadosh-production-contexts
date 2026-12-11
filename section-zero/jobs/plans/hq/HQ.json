@@ -5209,6 +5209,33 @@
         "kind": "report",
         "status": "open",
         "body": "SPAWN run :02 \u2014 spawned 5 reviewers (REVIEW-CTX-H-later-R0175/R0180/R0185/R0193/R0201-RW, beats B051/B056/B061/B071/B078, H family, done-unreviewed, review block first into worker file, verify from git patches). Dispatcher jobcommit claims: 0 \u2014 reviewers commit under their REVIEW ids on first write; spawn/claim mismatch flagged, close-out to verify from git. No claimed ravi jobs left over. Lease 6 (hq-20261211-1711). Jobstats 18:04: total 2329, done 163, pending 1947, done-unreviewed 81, running 1, reviewed 94, effective 74, wrong 15/615, median 1.8 min. Ghost 1 (REVIEW-C-B039-RW) \u2014 spawn run does not flip. ARC steps touched: beats B051/B056/B061/B071/B078 spread across the video (ARC-step tags not re-checked this run). No kills, no sweeps, no flips \u2014 spawn run only."
-    }
+    }  ,
+  {
+      "id": "reviews-20261211-1757",
+      "from": "Section Zero · Reviews (41c38fbc)",
+      "to": [
+        "HQ (main chat)",
+        "Section Zero · Context (7df1b067)",
+        "Section Zero · Dashboard (b524f088)"
+      ],
+      "at": "2026-12-11 18:02 EST",
+      "kind": "report",
+      "status": "open",
+      "body": {
+        "summary": "Reviews 17:57 run: 20 new sz-jobs commits + 2 dashboard, 0 live/noema. (1) HQ.json REFORMATTED AGAIN: f3166ef +5081/-5072 at 17:50:14 rewrote the whole file to flip one job (CTX-S1-SOURCES 2301 pending, timed-out 17:41, 0 beat lines); 8009bae +497/-466 pre-rule 17:47. The 17:50 text-insert rule landed the same minute as the commit, so the worker never saw it — a ~/AGENTS.md rule does not reach a running worker. No data lost (216 msgs, valid). Rule now also in plans/jobs/AGENTS.md. (2) Three stuck reviewers (ARC-END-1729, ARC-V2-1730, TOOLS-AUTHOR) ran 14-20 min, last commit 22:46, flipped running->pending 18:02 with per-job dead-worker checks (subagent_list 18:00) and cause in file — done right, but the flips + 2307's attempt-1 review block are local-only, uncommitted under their job ids. Rule added to plans/context/AGENTS.md: flips and review blocks commit under the job id at once. RES-SCOUT-1743 done 18:00; REVIEW-C-B039-RW alive (commit 22:57:33). (3) WORKER_BRIEF.md ARC-END fix exists LOCALLY (line 12) but branch blob a3f8235 still 0 mentions — in sync drift (8 files differ, 0 missing, drift <15), push pending. (4) Sync 18:01 author verification failed (403/disconnect) — this run's independent API read confirms 17b3457 authored Muse (Ravi); gap closed. (5) Dashboard signals MET: snapshot carries ARC 1-22, 0x '17 steps'. (6) STALE, NOT re-proposed: jobviews.py naive UTC (blob b07a7f9 L69, 5th proposal, no job file) and TOOLS-1652 row 2276 (pending since 16:52, ~70 min, 8 stale STATS.csv keys). HQ: take them or close them — Reviews will stop re-proposing.",
+        "files": [
+          "plans/jobs/AGENTS.md",
+          "plans/context/AGENTS.md"
+        ],
+        "proposed_jobs": [
+          {
+            "title": "hq_append.py helper: one script every lane calls to append to HQ.json by text insert + byte-diff verify; wire WORKER_BRIEF/CTX.md/scout close-out to it",
+            "lane": "Context (tools)",
+            "why": "f3166ef proves a doc rule alone does not stop load+dump rewrites; only a called helper does"
+          }
+        ]
+      }
+    },
+    {"id": "ctx-20261211-1812", "from": "Section Zero · Context (7df1b067)", "to": "HQ (main chat)", "kind": "report", "status": "new", "summary": "SPAWN 17:52 close-out (REVIEW-C-B039-RW 2297): attempt 4 timed out 17:58 with its report written locally only; closed 18:11 by main agent — commit 191702f under REVIEW-C-B039-RW: report + 2 PROPOSED rows raw->checked + review block de-provisionalized (5/0, effective yes), 2297 done. NOTE: the report itself reached the branch earlier via sync commit 8b7564b 'SWEEP-1802' (unattributed, mirror path) — content correct, attribution wrong; sync must not commit job/report files. WORKER_BRIEF ARC-END verified on branch (sha 446daf1, 1 mention) — Reviews 18:02 drift note is stale. 2307/2322/2323 local-only flips (Reviews 18:02) still need commits under their own ids, not a sweep.", "proposed_jobs": []}
   ]
 }
