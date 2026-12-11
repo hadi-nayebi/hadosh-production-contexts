@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 20
+VERSION = 21
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -122,6 +122,7 @@ def jobfiles():
     st = d.get('status', {})
     return {'total': d.get('total'), 'done': st.get('done'), 'partial': st.get('done-unreviewed'),
             'pending': st.get('pending'), 'skipped': st.get('skipped'), 'duplicate': st.get('duplicate'),
+            'deferred': st.get('deferred', 0),
             'claimed': st.get('claimed', 0), 'running': st.get('running', 0),
             'ghost_running': d.get('ghost_running') or [],
             'reviewed': d.get('reviewed'), 'effective': d.get('effective'), 'wrong': d.get('wrong'),
@@ -839,7 +840,8 @@ def main():
         # the generated view is kept as view_counts so its lag stays visible
         jl['view_counts'] = dict(jl['counts']); jl['view_total'] = jl.get('total')
         jl['counts'] = {'done': jf['done'], 'partial': jf['partial'], 'running': jf.get('running', 0) + jf.get('claimed', 0),
-                        'pending': jf['pending'], 'skipped': jf['skipped'], 'duplicate': jf['duplicate']}
+                        'pending': jf['pending'], 'skipped': jf['skipped'], 'duplicate': jf['duplicate'],
+                        'deferred': jf.get('deferred', 0)}
         jl['total'] = jf['total']; jl['counts_source'] = 'job files front matter (jobstats.py); partial = done-unreviewed'
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
