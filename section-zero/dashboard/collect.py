@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 18
+VERSION = 19
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -107,6 +107,7 @@ def jobfiles():
     return {'total': d.get('total'), 'done': st.get('done'), 'partial': st.get('done-unreviewed'),
             'pending': st.get('pending'), 'skipped': st.get('skipped'), 'duplicate': st.get('duplicate'),
             'claimed': st.get('claimed', 0), 'running': st.get('running', 0),
+            'ghost_running': d.get('ghost_running') or [],
             'reviewed': d.get('reviewed'), 'effective': d.get('effective'), 'wrong': d.get('wrong'),
             'source': {'file': 'plans/context/jobstats.py --json (job files)', 'read_at': hm(NOW)}}
 
@@ -656,26 +657,36 @@ def origins(jl, sx, nq):
                  'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'silent',
                  'detail': f"{len(prow)} P jobs: " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open",
                  'p_jobs': prow, 'source': src(qf, {'also': 'plans/hq/HQ.json'})})
-    # context: STATS rows ended last hour + joblist running
+    # context: job files front matter (the only state) — v19: STATS.csv +
+    # CTX_JOBLIST are generated views that stop sweeping when the ctx loop
+    # times out (17:38: view still showed 3 RUNNING rows finished 17:17–17:25,
+    # origins last_activity stuck at 16:48). Job files are the truth.
     ctx_h = 0; ctx_last = None; ctx_run = []
     try:
-        for r in read_csv(C + '/STATS.csv'):
-            e = hhmmss(r.get('end'))
-            if e and e >= lo.strftime('%H:%M:%S'):
-                ctx_h += 1; ctx_last = e[:5]
-    except Exception: pass
-    try:
-        for l in read_lines(P + '/CTX_JOBLIST.md'):
-            if re.match(r'^\| \d{4}', l) and 'RUNNING' in l.upper():
-                c = [x.strip() for x in l.split('|')]
-                m = re.search(r'(\d{1,2}:\d{2})', c[4]); jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
-                ctx_run.append(f"{jid.group(1) if jid else c[2]} since {m.group(1) if m else '?'}")
+        lo_dt = NOW - datetime.timedelta(hours=1)
+        last_dt = None
+        for fp in glob.glob(P + '/jobs/ctx/*.md'):
+            try:
+                head = open(fp, encoding='utf-8', errors='replace').read(1200)
+                fm = head.split('---\n', 2)[1] if head.startswith('---') else ''
+                st_m = re.search(r'^status:\s*(\S+)', fm, re.M)
+                up_m = re.search(r'^updated:\s*"?([\d-]{10} \d{2}:\d{2})', fm, re.M)
+                id_m = re.search(r'^id:\s*(\S+)', fm, re.M)
+                if not up_m: continue
+                up = datetime.datetime.strptime(up_m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                if last_dt is None or up > last_dt: last_dt = up
+                st = (st_m.group(1) if st_m else '').strip()
+                if st in ('done', 'done-unreviewed') and up >= lo_dt: ctx_h += 1
+                if st == 'running':
+                    ctx_run.append(f"{id_m.group(1) if id_m else os.path.basename(fp)} since {up.strftime('%H:%M')}")
+            except Exception: pass
+        if last_dt is not None: ctx_last = last_dt.strftime('%H:%M')
     except Exception: pass
     jr = len(ctx_run)
     rows.append({'origin': 'context', 'label': 'Context side chat', 'last_activity': ctx_last,
                  'last_hour_jobs': ctx_h, 'status': 'active' if ctx_h else 'silent',
                  'detail': f"{ctx_h} context jobs finished last hour; {jr} running now" + (f" ({'; '.join(ctx_run)})" if ctx_run else ''),
-                 'source': src(C + '/STATS.csv', {'also': 'CTX_JOBLIST.md'})})
+                 'source': src(P + '/jobs/ctx/*.md', {'also': 'job files front matter (jobstats.py)'})})
     # learning: LEARNING_LOG.md last data row, or newest knowledge doc (log lags the doc)
     lf = P + '/knowledge/LEARNING_LOG.md'; learn_last = None; learn_docs = sorted(glob.glob(P + '/knowledge/*.md'), key=os.path.getmtime)
     learn_last_dt = None
@@ -789,8 +800,12 @@ def main():
                         'pending': jf['pending'], 'skipped': jf['skipped'], 'duplicate': jf['duplicate']}
         jl['total'] = jf['total']; jl['counts_source'] = 'job files front matter (jobstats.py); partial = done-unreviewed'
     if isinstance(jl, dict) and isinstance(sw, dict):
-        rn = sw.get('running_now', [])
-        jl['ghost_running'] = None if AGENTS is None else sum(1 for r in rn if r.get('ghost'))
+        # v19: ghost_running from jobstats (job files), not the STATS/view
+        # running rows — the view keeps finished jobs as RUNNING for hours
+        # while the ctx loop times out, so it counted 3 ghosts that were done.
+        gl = (jf.get('ghost_running') if isinstance(jf, dict) else None)
+        jl['ghost_running'] = len(gl) if isinstance(gl, list) else (None if AGENTS is None else sum(1 for r in rn if r.get('ghost')))
+        jl['ghost_jobs'] = gl if isinstance(gl, list) else None
         jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
     for d in (jl, sx):
         if isinstance(d, dict):
