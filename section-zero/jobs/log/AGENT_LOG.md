@@ -253,7 +253,7 @@
 | 06c7f848 | V077/J0181 resume integrate | 2026-12-11 06:50:54 | running |
 | f63a29b5 | DELTA REVIEW J0188 P123 @6d7f0c5 (J0201) PASS | 2026-12-11 06:56:42 | 2026-12-11 06:58:54 |
 | 23a4a8c0 | FIX P123 resume (J0188) | 2026-12-11 07:00:52 | end merged 8bd1588 |
-| c20454c9 | V079/V080 verify B083–B086a (J0187) + B086b–087 (J0198) | 2026-12-11 06:23:04 | running |
+| c20454c9 | V079/V080 verify B083–B086a (J0187) + B086b–087 (J0198) | 2026-12-11 06:23:04 | 2026-12-11 07:26:23 (PASS both, live b51895d) |
 | 06c7f848 | V077/J0204 integrate B078-082 live a99033f | 2026-12-11 07:09:44 | end |
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) | 2026-12-11 06:43:05 | running |
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) live v73 e7f7fff | 2026-12-11 07:10:58 | end |
@@ -268,3 +268,4 @@
 | cda726a2 | CONDENSE CND-7 (J0207) | 2026-12-11 07:12:46 | done 07:16:21 |
 | 36c73732 | OBSERVE J0202 backward3 | 2026-12-11 07:01:56 | 2026-12-11 07:19:00 |
 | 17de11ec | RESUME P082/J0205 frames+fixes b093-094d | 2026-12-11 06:53:51 | 2026-12-11 07:20:45 paused-for-verify 55fd716 |
+| cdb1e81f | REVIEW J0208 of J0199/P132 f7fa285 (pass) | 2026-12-11 07:17:01 | 2026-12-11 07:26:31 |
