@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11 15:58 EST",
+ "generated": "2026-12-11 16:11 EST",
  "beats": 124,
- "overall": 10.3,
+ "overall": 10.5,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -26,7 +26,7 @@
   "chatgpt": 17.7,
   "hadi": 21.0,
   "style": 11.3,
-  "concepts": 29.8,
+  "concepts": 32.3,
   "audio": 0.0,
   "assets": 1.6,
   "handoff": 1.6
@@ -68,8 +68,8 @@
    "na": 0
   },
   "concepts": {
-   "met": 37,
-   "not_met": 87,
+   "met": 40,
+   "not_met": 84,
    "na": 0
   },
   "audio": {
@@ -94,7 +94,7 @@
   "assets"
  ],
  "gaps_open": 230,
- "checked_rows": 278,
+ "checked_rows": 281,
  "units": [
   {
    "name": "Opening + one number",
@@ -163,11 +163,11 @@
    "first": "B034",
    "last": "B048",
    "beats": 15,
-   "score": 46.7,
+   "score": 48.5,
    "live_beats": 6,
    "status": "part live",
    "gaps_open": 151,
-   "checked": 216,
+   "checked": 219,
    "collections": [
     "b031-035",
     "b036-040",
@@ -182,7 +182,7 @@
     "chatgpt": 87,
     "hadi": 87,
     "style": 80,
-    "concepts": 27,
+    "concepts": 47,
     "audio": 0,
     "assets": 13,
     "handoff": 13
@@ -373,8 +373,8 @@
     "B047",
     "B048"
    ],
-   "score": 0.467,
-   "score_pct": 46.7,
+   "score": 0.485,
+   "score_pct": 48.5,
    "status": "part live"
   },
   {
@@ -1377,8 +1377,8 @@
    "beat": "B036",
    "n": 36,
    "collection": "b036-040",
-   "score": 72.7,
-   "score01": 0.727,
+   "score": 81.8,
+   "score01": 0.818,
    "met": {
     "clock": true,
     "cut": true,
@@ -1387,14 +1387,14 @@
     "chatgpt": true,
     "hadi": true,
     "style": true,
-    "concepts": false,
+    "concepts": true,
     "audio": false,
     "assets": true,
     "handoff": true
    },
    "gaps_open": 26,
    "plan_ready": false,
-   "checked": 24,
+   "checked": 25,
    "live": true,
    "built": true
   },
@@ -1427,8 +1427,8 @@
    "beat": "B038",
    "n": 38,
    "collection": "b036-040",
-   "score": 54.5,
-   "score01": 0.545,
+   "score": 63.6,
+   "score01": 0.636,
    "met": {
     "clock": true,
     "cut": true,
@@ -1437,14 +1437,14 @@
     "chatgpt": true,
     "hadi": true,
     "style": true,
-    "concepts": false,
+    "concepts": true,
     "audio": false,
     "assets": false,
     "handoff": false
    },
    "gaps_open": 23,
    "plan_ready": false,
-   "checked": 17,
+   "checked": 18,
    "live": true,
    "built": true
   },
@@ -1452,8 +1452,8 @@
    "beat": "B039",
    "n": 39,
    "collection": "b036-040",
-   "score": 54.5,
-   "score01": 0.545,
+   "score": 63.6,
+   "score01": 0.636,
    "met": {
     "clock": true,
     "cut": true,
@@ -1462,14 +1462,14 @@
     "chatgpt": true,
     "hadi": true,
     "style": true,
-    "concepts": false,
+    "concepts": true,
     "audio": false,
     "assets": false,
     "handoff": false
    },
    "gaps_open": 9,
    "plan_ready": false,
-   "checked": 11,
+   "checked": 12,
    "live": true,
    "built": true
   },

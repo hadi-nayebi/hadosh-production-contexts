@@ -40,6 +40,7 @@ def main():
     out = []
     now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
     for p in sorted(glob.glob(D + 'B[0-9]*.md')):
+        if '-ALT-' in p: continue  # alternate beats keep their own fork front matter
         v, t, b = compute(p); out.append(v)
         if '--json' in sys.argv: continue
         if time.time() - os.path.getmtime(p) < 60: continue

@@ -173,7 +173,7 @@ def colour(p):
 
 def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
-    files = sorted((f for f in glob.glob(CTX + 'B*.md') if re.match(r'B\d', os.path.basename(f))),
+    files = sorted((f for f in glob.glob(CTX + 'B*.md') if re.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f),
                    key=lambda f: (num(os.path.basename(f)), os.path.basename(f)))
     beats = [detail(f) for f in files]
     units = []
