@@ -17,6 +17,7 @@ job until P134: start a new REVIEW `--of <author job> --lock root` just for the 
   job: legibility over time; a motion job: motion f-by-f + rim) + validator + identity outside the range.
 - **Full panel** (steps 3–10 all) once per finished unit (a whole stretch before it is called done).
 - Grade against the professional reference / standard, never against our own previous version.
+- Load `plans/knowledge/DENSITY.md` for any change that adds, moves or pulses visual elements: run the event census on the changed beats (0 beats with ≥5 new elements, 0 beats over 2 events/s, no pulse gap <0.5 s) and flag any whole-map reveal.
 - A FAIL never blocks other work: write the failing items as the next fix instruction (same run). A verdict is a signal; if it
   is wrong, fix this playbook. Integration into the live branch still needs PASS (Hadi: only verified changes go live).
 
@@ -123,6 +124,8 @@ is now mandatory.
   on 48 kHz, joins vs score-downbeat p90, ebur128 on 32-bit files scaled −12 dB (pre-limiter peaks exceed 0 dBFS).
 - A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
   with it or flag it (J0134).
+- Pulses on space3d prims (J0211): an arrow with pivot 'tip' scales only its HEAD and a dots prim scales the dot size, so gain×amount 0.05–0.1 is invisible at phone size; needs ≥ +40% (gain 4–5 at amount 0.1). Re-measure every pulse onset on the take (spectrogram, stressed syllable), never trust words.json alone.
+- Label placement vs arrows/safe area: run a grid-search placer over the label's visible window (J0211 plans/jobs/J0211-v082/placer.py) instead of hand offsets; residual hits mean the camera/timing or an ink-tag backing must change.
 - Label boxes vs arrow SHAFTS: now Check D (J0187). When a fix moves a label that the next stretch continues (J0177 reads
   P079's tr-tag), apply the same offset in the next stretch's fragment AND its generator params, or the join jumps (J0198:
   225 px at 613.0 → 0). Branch behind live: first choice is re-running the stretch's generator on a fresh branch from
@@ -131,6 +134,10 @@ is now mandatory.
   JSON' → `wtpull.py WT BRANCH`. Both scripts are stopgaps until P134.
 - A paused picture at a slate beat's exact start shows the bare room: the card fades in from the beat start (by design of
   `gen_slates.py`, not a player bug; J0199). Check paused slate frames at start + 0.4 s; the blink between cards is P136.
+- Stretches built away from live (Noema): before anything else, check node `time` values against the slate they
+  replace (slate node = film − 2.1333) and render the first 2 s of the stretch with slates dropped. J0220: P071 keyed
+  nodes on film time (all 2.13 s late) and had no opaque background, so the old tray showed through all 5 beats; the
+  slate plate had hidden both.
 - Player/tool reviews: test every background or late path in both orders, e.g. a late sound file arriving before Play and
   during playback (J0208 `rev_J0208_lateplay.py` proved the mid-play restart the author's test never reached).
 

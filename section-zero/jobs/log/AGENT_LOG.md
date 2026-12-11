@@ -275,7 +275,7 @@
 | 9136f20c | P135 FIX J0210 | 2026-12-11 07:20:07 | paused 08:09 (root lock) |
 | dfe31e13 | V081 REVIEW J0200 | 2026-12-11 06:54:34 | 2026-12-11 07:42:21 |
 | 4aa9b8a4 | FIX P142 outline pop | 2026-12-11 07:44:15 | 2026-12-11 08:03:23 |
-| 41ec4a99 | VERIFY J0211 V082 B093-094d | 2026-12-11 07:22:03 | running |
+| 41ec4a99 | VERIFY J0211 V082 B093-094d | 2026-12-11 07:22:03 | 2026-12-11 08:25:08 (pass, integrated v78 ec7b72e) |
 | 6ebbaaef | FIX J0213 P141 safe-area B079/B082b | 2026-12-11 07:30:27 | running |
 | 2b92c8bd | REVIEW J0215 P126 drift camera B031-035 | 2026-12-11 07:36:40 | 2026-12-11 07:43:33 |
 | b6619fe7 | REVIEW J0216 P135 + B077 seam | 2026-12-11 07:39:10 | running |
