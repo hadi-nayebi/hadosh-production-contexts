@@ -284,13 +284,72 @@
   // deterministic PRNG (mulberry32) for seeded layouts: same seed, same picture, every render
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
+  // Equation-driven roads. A curve is P(s) = origin + dir*s + sum_i axis_i * amount_i * f_i((s - shift_i) / scale_i)
+  // with f from a fixed generic list (no eval): "atan" (2/pi)atan x, "tanh", "tan" (clamped to |x|<1.55), "sin", "x2" x|x|.
+  // atan/tanh terms are asymptotic: the curve bends, then runs parallel to dir forever. s: [s0, s1]; s1 "inf" samples
+  // s = s0 + span * tan(u * pi/2) (u in [0, uMax]) and stops at depth "far" (default 2000 world units), so the road
+  // visibly runs into its vanishing point. samples default 96.
+  const CURVE_FN = { atan: x => 2 / Math.PI * Math.atan(x), tanh: Math.tanh, tan: x => Math.tan(Math.max(-1.55, Math.min(1.55, x))), sin: Math.sin, x2: x => x * Math.abs(x), line: x => x };
+  function sParams(p, C) {
+    const [s0, s1] = p.s || [0, 'inf'], N = p.samples || 96, out = [];
+    if (s1 !== 'inf') { for (let i = 0; i <= N; i++) out.push(s0 + (s1 - s0) * i / N); return out; }
+    const span = p.span || 1, uMax = p.uMax || 0.995;
+    for (let i = 0; i <= N; i++) out.push(s0 + span * Math.tan(i / N * uMax * Math.PI / 2));
+    return out;
+  }
+  function curveAt(p, space, G, s, O, D) {
+    let P = V3.add(O, V3.mul(D, s));
+    for (const tm of p.terms || []) { const f = CURVE_FN[tm.fn || 'atan']; if (!f) throw Error('curve: unknown fn ' + tm.fn);
+      P = V3.add(P, V3.mul(tm.axis, (tm.amount || 0) * f((s - (tm.shift || 0)) / (tm.scale || 1)))); }
+    return P;
+  }
+  function farCut(P3, C, far) {  // stop sampling past depth "far"
+    if (C.affine) return P3; const out = [];
+    for (const P of P3) { out.push(P); if (V3.dot(V3.sub(P, C.eye), C.view) > far) break; }
+    return out;
+  }
+  function curveSamples(p, space, G, C) {
+    const O = space.point(p.origin || [0, 0, 0], G), D = V3.norm(p.dir || [1, 0, 0]);
+    return farCut(sParams(p, C).map(s => curveAt(p, space, G, s, O, D)), C, p.far || 2000);
+  }
+  // Bundle: N roads merge smoothly into one trunk (origin, dir). Road i starts at "from"; its lateral offset from the
+  // trunk decays from its start offset to its lane offset (lane index - centre) * gap along laneAxis with
+  // m(s) = 0.5(1 - tanh((s - at)/width)) ("tanh", default) or 0.5 - atan((s - at)/width)/pi ("atan"), normalised to 1 at the
+  // road's start; optional wiggle {amp, freq, decay}: amp*sin(2pi freq (s-at))*exp(-((s-at)/decay)^2) along laneAxis
+  // (the small braid as roads join). trunk: true draws the shared trunk line too. Roads may carry color/strokes/head.
+  function bundleRoads(p, space, G, C) {
+    const T0 = space.point(p.origin || [0, 0, 0], G), D = V3.norm(p.dir || [1, 0, 0]), M = p.merge || {}, at = M.at || 0, wd = M.width || 1;
+    const mf = (M.fn || 'tanh') === 'atan' ? (x => 0.5 - Math.atan(x) / Math.PI) : (x => 0.5 * (1 - Math.tanh(x)));
+    const lane = V3.norm(p.laneAxis || V3.cross(D, [0, 0, 1])), n = p.roads.length, gap = p.gap || 0, W = p.wiggle;
+    const ss = sParams(p, C), out = [];
+    p.roads.forEach((rd, i) => {
+      const F = space.point(rd.from, G), rel = V3.sub(F, T0), si = V3.dot(rel, D), oi = V3.sub(rel, V3.mul(D, si));
+      const gi = V3.mul(lane, (i - (n - 1) / 2) * gap), m0 = mf((si - at) / wd) || 1e-9, P3 = [];
+      const sList = [si].concat(ss.filter(x => x > si));
+      for (const sv of sList) {
+        const m = Math.min(1, mf((sv - at) / wd) / m0);
+        let P = V3.add(T0, V3.add(V3.mul(D, sv), V3.add(gi, V3.mul(V3.sub(oi, gi), m))));
+        if (W) P = V3.add(P, V3.mul(lane, (W.amp || 0) * Math.sin(2 * Math.PI * (W.freq || 1) * (sv - at) + i) * Math.exp(-Math.pow((sv - at) / (W.decay || wd), 2))));
+        P3.push(P);
+      }
+      out.push({ P3: farCut(P3, C, p.far || 2000), road: Object.assign({ kind: 'road' }, rd) });
+    });
+    if (p.trunk) out.push({ P3: farCut(ss.filter(x => x >= at).map(sv => V3.add(T0, V3.mul(D, sv))), C, p.far || 2000), road: typeof p.trunk === 'object' ? p.trunk : {} });
+    return out;
+  }
   class Space3D {
     constructor(scene, name, sp) {
       this.scene = scene; this.name = name; this.sp = sp; const c = sp.camera || {};
       this.cam = c; this.type = c.type || 'perspective';
       this.clock = sp.clock ? sp.clock.map(([a, b]) => [scene.time(a), b]) : null;
       this.ctr = {}; for (const [k, v] of Object.entries(c.tracks || {})) this.ctr[k] = scene.track(v);
-      this.pts = {}; for (const [k, v] of Object.entries(sp.points || {})) this.pts[k] = typeof v === 'object' && !Array.isArray(v) && (v.mean || v.add) ? v : scene.track(v);
+      this.pts = {};
+      for (const key of sp.data || []) {  // data assets {format:"muse-points/1", points:{name:[x,y,z]}, sets:{name:[point names]}}
+        const D = scene.json3d.get(key); if (!D) throw Error('space ' + name + ': data asset not loaded ' + key);
+        for (const [k, v] of Object.entries(D.points || {})) { if (this.pts[k] !== undefined) throw Error('space ' + name + ': point ' + k + ' defined twice'); this.pts[k] = v; }
+        this.sets = Object.assign(this.sets || {}, D.sets || {});
+      }
+      for (const [k, v] of Object.entries(sp.points || {})) this.pts[k] = typeof v === 'object' && !Array.isArray(v) && (v.mean || v.add) ? v : scene.track(v);
       this.drive = c.drive ? scene.track(c.drive) : null;
     }
     camera(G, box) {  // camera state at global time G for a drawing box [w, h]
@@ -389,7 +448,17 @@
     el.append(cv);
     let ctx = cv.getContext('2d'); const mainCtx = ctx;
     const styles = scene.spec.styles || {};
-    const prims = (n.prims || []).map((p0, k) => {
+    // kind "points": {set | names, mode "dots" | "arrows", from (arrows), ...style} expands to one arrow per point
+    // (id "<id>:<point>") or draws dots; the set comes from the space's data assets.
+    const expanded = [];
+    for (const p0 of n.prims || []) {
+      if (p0.kind !== 'points') { expanded.push(p0); continue; }
+      const names = p0.names || (space.sets || {})[p0.set]; if (!names) throw Error('points: unknown set ' + p0.set);
+      if ((p0.mode || 'dots') === 'arrows') names.forEach(nm => expanded.push(Object.assign({}, p0, { kind: 'arrow', id: (p0.id || 'pts') + ':' + nm, to: nm })));
+      else expanded.push(Object.assign({}, p0, { kind: 'dots', names }));
+    }
+    const prims = expanded.map((p0, k) => {
+      if (p0.style && !styles[p0.style]) throw Error('unknown style ' + p0.style);
       const p = Object.assign({}, p0.style ? styles[p0.style] : {}, p0);
       const tr = {}; for (const [key, v] of Object.entries(p.tracks || {})) tr[key] = key === 'color' ? (Array.isArray(v) ? v.map(([a, c, e]) => [scene.time(a), c, e]) : v) : scene.track(v);
       return { p, tr, k };
@@ -420,18 +489,30 @@
       scene.tips.set(q.p.id, G => lineEnds(q, G, mapClock(n.clock ? n.clock.map(([a, b]) => [scene.time(a), b]) : null, G))[1]);
     const geomOut = [];
 
-    function strokePath(pts2, st) {  // pts2: screen points; st: {color, width, alpha, dash, edge, cap}
+    // Stroke model = the path node's: a list of passes {color, width, cap, dash ("6 4" or [6,4]), dx, dy, opacity, blur};
+    // in 3D, dy is a perpendicular screen offset (px, left of travel), so a "bevel stripe" stays on the same side of a
+    // shaft at any angle. Without "strokes", one pass {color, width}. edge {color, width} adds an outline pass below.
+    // All widths in screen px, times st.k (depth scaling, see widthMode), floored at minWidth (default 1.5 px).
+    const dashArr = d => !d ? [] : (typeof d === 'string' ? d.trim().split(/[ ,]+/).map(Number) : d);
+    function offsetPath(P, o) {
+      if (!o) return P;
+      return P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1;
+        return [p[0] + dy / l * o, p[1] - dx / l * o]; });
+    }
+    function strokePath(pts2, st) {  // pts2: screen points
       if (pts2.length < 2 || st.alpha <= 0) return;
-      const run = (color, width) => {
-        ctx.beginPath(); ctx.moveTo(pts2[0][0], pts2[0][1]); for (let i = 1; i < pts2.length; i++) ctx.lineTo(pts2[i][0], pts2[i][1]);
-        ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, width); ctx.stroke();
-      };
-      ctx.save(); ctx.globalAlpha = st.alpha; ctx.lineCap = st.cap || 'round'; ctx.lineJoin = 'round';
-      ctx.setLineDash(st.dash || []);
-      if (st.edge) run(st.edge.color, st.width + 2 * (st.edge.width || 1));
-      run(st.color, st.width);
-      ctx.restore();
-      geomOut.push({ kind: 'stroke', pts: pts2.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]), width: Math.max(1.5, st.width) });
+      const k = st.k || 1, floor = st.minWidth === undefined ? 1.5 : st.minWidth;
+      const passes = st.strokes ? st.strokes.map(x => Object.assign({ color: st.color }, x)) : [{ color: st.color, width: st.width, dash: st.dash, cap: st.cap }];
+      if (st.edge) passes.unshift({ color: st.edge.color, width: (st.width || passes[0].width) + 2 * (st.edge.width || 1), cap: st.cap, dash: st.dash });
+      let wmax = 0;
+      for (const ps of passes) {
+        const P = offsetPath(pts2, (ps.dy || 0) * k), wpx = Math.max(floor, (ps.width === undefined ? 1.5 : ps.width) * k); wmax = Math.max(wmax, wpx);
+        ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
+        ctx.setLineDash(ps.dash !== undefined ? dashArr(ps.dash) : dashArr(st.dash)); if (ps.blur) ctx.filter = 'blur(' + ps.blur * k + 'px)';
+        ctx.beginPath(); ctx.moveTo(P[0][0] + (ps.dx || 0), P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0] + (ps.dx || 0), P[i][1]);
+        ctx.strokeStyle = ps.color; ctx.lineWidth = wpx; ctx.stroke(); ctx.restore();
+      }
+      geomOut.push({ kind: 'stroke', pts: pts2.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]), width: +wmax.toFixed(2) });
     }
     function fillPoly(pts2, color, alpha, blurPx) {
       if (pts2.length < 3 || alpha <= 0) return;
@@ -477,14 +558,17 @@
       const a = space.project(C, tipW), b = space.project(C, baseW);
       if (a[2] <= C.near) return;
       let dx = a[0] - b[0], dy = a[1] - b[1]; const l = Math.hypot(dx, dy); if (l < 1e-6) return; dx /= l; dy /= l;
-      const sc = (hd.size === 'depth' && !C.affine ? (hd.refDepth || a[2]) / a[2] : 1) * s;
+      const sc = (hd.size === 'depth' && !C.affine ? (hd.refDepth || a[2]) / a[2] : 1) * s * (st.k || 1);
       const L = (hd.length || 14) * sc, W = (hd.width || 10) * sc, bx = a[0] - dx * L, by = a[1] - dy * L;
       const tri = [[a[0], a[1]], [bx - dy * W / 2, by + dx * W / 2], [bx + dy * W / 2, by - dx * W / 2]];
       if (hd.shape === 'cone') {  // two-tone faceted cone look: lit half + shaded half
         fillPoly([tri[0], tri[1], [bx, by]], st.color, ho);
         fillPoly([tri[0], [bx, by], tri[2]], hd.shade || st.color, ho);
       } else if (hd.shape === 'open') strokePath([tri[1], tri[0], tri[2]], Object.assign({}, st, { alpha: ho, dash: [] }));
-      else fillPoly(tri, st.color, ho);
+      else {
+        fillPoly(tri, hd.fill || st.color, ho);
+        if (hd.stroke) { const ring = tri.concat([tri[0]]); strokePath(ring, { color: hd.stroke.color, width: hd.stroke.width || 1, alpha: ho, minWidth: 0, cap: 'butt' }); }
+      }
     }
     function convexHull(P) {
       P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -506,9 +590,13 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap };
+      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+        strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
+      // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
+      const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
+        return d <= C.near ? 1 : Math.max(p.kMin === undefined ? 0.25 : p.kMin, Math.min(p.kMax === undefined ? 4 : p.kMax, (p.refDepth || d) / d)); };
       const depthOf = P3 => C.affine ? 0 : P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
-      const push = (P3, fn) => out.push({ depth: depthOf(P3), fn });
+      const push = (P3, fn) => { const k = kOf(P3); out.push({ depth: depthOf(P3), fn: () => { st.k = k; fn(); } }); };
       const pivot = p.pivot || (p.kind === 'arrow' ? 'tip' : 'none');
       if (p.kind === 'line' || p.kind === 'arrow') {
         const [A, Bd] = lineEnds(q, G, t);
@@ -608,6 +696,26 @@
           push([sg.a, B], () => { for (const seg of proj3(C, [sg.a, B])) strokePath(seg, Object.assign({}, st,
             { color: lit ? hcol : color, width: Math.max(1.5, st.width * sg.w), alpha: alpha * (lit ? 1 : 1 - dim * 0.85) })); });
         }
+      } else if (p.kind === 'dots') {
+        const r0 = p.dotPx || 3;
+        for (const nm of p.names) { const P = space.point(nm, G);
+          push([P], () => { const z = space.project(C, P); if (z[2] <= C.near) return; const rr = r0 * s * (st.k || 1);
+            ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = p.fill || color; ctx.beginPath(); ctx.arc(z[0], z[1], rr, 0, 2 * Math.PI); ctx.fill();
+            if (p.ring) { ctx.lineWidth = p.ring.width || 1; ctx.strokeStyle = p.ring.color; ctx.stroke(); } ctx.restore(); }); }
+      } else if (p.kind === 'curve' || p.kind === 'bundle') {  // R43-family roads (see curveSamples / bundleRoads)
+        const roads = p.kind === 'curve' ? [{ P3: curveSamples(p, space, G, C), road: p }] : bundleRoads(p, space, G, C);
+        const d = clamp01(val(q, 'draw', t, G, 1));
+        for (const rd of roads) {
+          if (rd.road.style) { if (!styles[rd.road.style]) throw Error('unknown style ' + rd.road.style); rd.road = Object.assign({}, styles[rd.road.style], rd.road); }
+          const P3 = trim3(rd.P3, d); if (P3.length < 2) continue;
+          const rst = Object.assign({}, st, rd.road.color ? { color: rd.road.color } : {}, rd.road.strokes ? { strokes: rd.road.strokes } : {});
+          // depth-sort road pieces individually so a road running to infinity sorts correctly against nearer prims
+          const step = Math.max(1, Math.floor(P3.length / 24));
+          for (let i = 0; i + 1 < P3.length; i += step) { const piece = P3.slice(i, Math.min(P3.length, i + step + 1));
+            push(piece, () => { const kk = st.k; for (const seg of proj3(C, piece)) strokePath(seg, Object.assign({}, rst, { k: kk, cap: rst.cap || 'round' })); }); }
+          if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
+            push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
+        }
       } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
         const P = space.point(p.from, G);
         push([P], () => {
@@ -680,6 +788,12 @@
       const t = mapClock(sp._clock, G), k = sample(sp._tr.scale, t, 1);
       return [k, 0, sample(sp._tr.x, t, 0), 0, k, sample(sp._tr.y, t, 0), 0, 0, 1];
     }
+    async loadJson3d(key, format) {
+      if (this.json3d.has(key)) return this.json3d.get(key);
+      const r = await fetch(this.url(key)); if (!r.ok) throw Error('3D data asset ' + key + ' ' + r.status);
+      const js = await r.json(); if (format && js.format !== format) throw Error('3D data asset ' + key + ': format is not ' + format); this.json3d.set(key, js); return js;
+    }
+    async loadSpaceData(name) { const sp = (this.spec.spaces || {})[name]; if (!sp) throw Error('unknown space ' + name); for (const k of sp.data || []) await this.loadJson3d(k, 'muse-points/1'); }
     space(name) {  // top-level "spaces" (space3d layer, anchors, plane3d, clip3d)
       if (!this.spaces[name]) { const sp = (this.spec.spaces || {})[name]; if (!sp) throw Error('unknown space ' + name); this.spaces[name] = new Space3D(this, name, sp); }
       return this.spaces[name];
@@ -878,12 +992,11 @@
           });
         };
       } else if (n.type === 'space3d') {
-        for (const pr of n.prims || []) if (pr.kind === 'polylineSet' && !this.json3d.has(pr.asset)) {
-          const r = await fetch(this.url(pr.asset)); if (!r.ok) throw Error('polylineSet asset ' + pr.asset + ' ' + r.status);
-          const js = await r.json(); if (js.format !== 'muse-polylines/1') throw Error('polylineSet asset ' + pr.asset + ': not muse-polylines/1'); this.json3d.set(pr.asset, js);
-        }
+        for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
+        await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
+      for (const g of [n.anchor, n.plane3d, n.clip3d]) if (g) await this.loadSpaceData(g.space);
       // anchor {space, point, offset?, scale?: false | {refDepth, min?, max?}}: the node's origin point sits on a
       // projected 3D point (+offset px), in its parent's px; x/y tracks add on top. Pure: evaluated from G, no draw order.
       const anchorAt = n.anchor ? (G => {
