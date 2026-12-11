@@ -298,7 +298,8 @@
      0.0
     ],
     "why": "B031: the two half-plane names that glide to their word-map places (same node grade as two-numbers, where the originals live)",
-    "children": []
+    "children": [],
+    "camera": "drift-b031"
    },
    {
     "id": "word-map",
@@ -5714,7 +5715,8 @@
        }
       ]
      }
-    ]
+    ],
+    "camera": "drift-b031"
    },
    {
     "id": "snapshot",
@@ -23373,7 +23375,8 @@
       "why": "the camera shutter: a white flash (B033)",
       "deliberateCut": "a photo flash: the light comes on in one frame by design (smoothness POP check skips it)"
      }
-    ]
+    ],
+    "camera": "drift-b031-print"
    }
   ]
  },

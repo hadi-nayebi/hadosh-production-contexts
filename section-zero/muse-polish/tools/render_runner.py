@@ -41,8 +41,13 @@ def log(m):
     with open(Q / 'runner.log', 'a') as f: f.write(f'{est()} {m}\n')
 
 
-def alive(pid):
-    try: os.kill(int(pid), 0); return True
+def alive(pid, pattern=None):
+    """pid exists (and, with pattern, its command line contains it: after a VM restart the old pid file can point at a
+    reused pid, P133)."""
+    try: os.kill(int(pid), 0)
+    except Exception: return False
+    if not pattern: return True
+    try: return pattern in pathlib.Path(f'/proc/{int(pid)}/cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace')
     except Exception: return False
 
 
@@ -116,7 +121,7 @@ def lane_loop(lane):
 def recover():
     for p in (Q / 'running').glob('*.json'):
         r = _read(p) or {}
-        if not alive(r.get('runner', 0)) or r.get('runner') == os.getpid():
+        if not alive(r.get('runner', 0), 'render_runner.py') or r.get('runner') == os.getpid():
             p.rename(Q / 'pending' / p.name); log(f'recovered {p.stem} to pending')
 
 
@@ -135,15 +140,15 @@ def main(a):
     cur = PID.read_text().strip() if PID.exists() else ''
     if cmd == 'serve': return serve()
     if cmd == 'start':
-        if cur and alive(cur): print('runner already running', cur); return
+        if cur and alive(cur, 'render_runner.py'): print('runner already running', cur); return
         subprocess.Popen([sys.executable, __file__, 'serve'], start_new_session=True, close_fds=True,
                          stdin=subprocess.DEVNULL, stdout=open(Q / 'runner.out', 'a'), stderr=subprocess.STDOUT)
         time.sleep(1); print('runner started', PID.read_text().strip() if PID.exists() else '?')
     elif cmd == 'stop':
-        if cur and alive(cur): os.kill(int(cur), signal.SIGTERM); print('stopped', cur)
+        if cur and alive(cur, 'render_runner.py'): os.kill(int(cur), signal.SIGTERM); print('stopped', cur)
     else:
         n = {d: len(list((Q / d).glob('*.json'))) for d in ('pending', 'running', 'done')}
-        print(json.dumps({'runner': cur if cur and alive(cur) else None, **n}))
+        print(json.dumps({'runner': cur if cur and alive(cur, 'render_runner.py') else None, **n}))
 
 
 if __name__ == '__main__':
