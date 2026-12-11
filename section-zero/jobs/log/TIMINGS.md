@@ -701,3 +701,13 @@ Categories:
 | 12-11 04:55:56–04:58:11 | TOOL | J0123 REVIEW tools: review P101+P100 render infra (reviews J0113) (pass) | 2:15 | 3eb49fff | — plans/jobs/J0113-p101-renderinfra/REVIEW.md |
 | 12-11 04:43:44–05:01:26 | JSON-M | J0118 FIX b026-030: P051-M values/directions lines to live: rebase e250857 onto 428dd9e + unhold B027/B030 picture (branch muse/sz-values-voice2) (branch muse/sz-values-voice2) (paused) | 17:42 | b21ec2f4 | — plans/jobs/J0118-values-merge/RESUME.md |
 | 12-11 05:00:33–05:02:02 | TOOL | J0127 REVIEW tools: re-review J0113 fixes fee240c (reviews J0113) (pass) | 1:29 | 17374782 | [fee240c](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/fee240c2c78121b3696347af956f4c8b04ae819a) plans/jobs/J0113-p101-renderinfra/REVIEW.md |
+| 12-11 04:31:00–04:33:00 | JSON-M | J0097 fixes: chip x/y absolute + glide from live spots, origin rings (fills 3.5 s still), longer speed axis, dashed guides | 2:00 | cc4ddc8d | tools/build.py |
+| 12-11 04:26:00–04:32:16 | RND-W | J0097 check render 6 frames (fast lane, warm) | 6:16 | cc4ddc8d | sheet2.jpg |
+| 12-11 04:33:00–04:43:36 | RND-W | J0097 check render 6 frames (VM restarted mid-run; redone cold heavy, wait 4:31) | 10:36 | cc4ddc8d | sheet3.jpg |
+| 12-11 04:44:00–04:48:14 | RND-W | J0097 B040 print asset + verify 11 frames cold heavy; identity frame 7100 = live (max diff 0) | 4:14 | cc4ddc8d | sheet4.jpg |
+| 12-11 04:49:00–04:56:00 | RND-W | J0097 print-layout check (2/3 frames; OVER-HOLD) + print fix (x/y absolute, scale 0.22) | 7:00 | cc4ddc8d | sheet5.jpg |
+| 12-11 05:00:00–05:04:00 | CHK | J0097 validator 0/0 (no-smooth), scene_motion 239.5–272 s total 0, voice gaps 0.57–0.82 s | 4:00 | cc4ddc8d | — |
+| 12-11 05:04:44–05:05:18 | PUSH | J0097 commit ffe4fa4 on muse/sz-b036-040 | 0:34 | cc4ddc8d | https://github.com/hadi-nayebi/hadosh-production-contexts/commit/ffe4fa428711408ba360a0ad4a8494dd66af2f61 |
+| 12-11 03:30:10–05:05:31 | JSON-M | J0097 FIX b036-040: P069 rough build B036-B040 workshop (third number, speedboat rises, radial map, shutter) (branch muse/sz-b036-040) (done) | 95:21 | cc4ddc8d | [ffe4fa4](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/ffe4fa4) muse/sz-b036-040 ffe4fa4 (fragment b036-040 + root include lines); awaiting separate VERIFY |
+| 12-11 05:03:46–05:08:18 | TOOL | J0129 REVIEW jobs: review P103 job system (reviews J0116) (pass) | 4:32 | b1094b4f | — — |
+| 2026-12-11 | 04:45:49 | 05:09:05 | J0119 | FIX/JSON-M | P091-R B022 galleon circle: clock fix, ring colour/centre, trace moved, 16 frames, validator 0, commit 203a542 (excl. review) | 0c1d9365 |

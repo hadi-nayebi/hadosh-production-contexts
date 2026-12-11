@@ -24,3 +24,5 @@
 | 2026-12-11 04:58:11 | J0123 | TOOL | none: tooling review |
 | 2026-12-11 05:01:26 | J0118 | JSON-M | JSON-M: check what a 'partial' step of an apply script actually changes (read its docstring/compute keys) before scoping a job to it |
 | 2026-12-11 05:02:02 | J0127 | TOOL | none: tooling review |
+| 2026-12-11 05:05:31 | J0097 | JSON-M | none: player x/y tracks are ABSOLUTE box positions (not offsets) — worth adding to the JSON-M playbook |
+| 2026-12-11 05:08:18 | J0129 | TOOL | TOOL: a partial pull must only mark the files it actually pulled as synced (else remote doc edits get reverted); test sync tools against an in-memory fake branch for the multi-writer cases |

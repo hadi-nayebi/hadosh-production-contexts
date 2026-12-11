@@ -137,3 +137,5 @@
 - 05:00 EST J0113: local tools updated (reviewed J0123 PASS): warm_png no longer goes COLD when only live.js differs (compares capture files with the server's real root); render_slot runs a 2nd heavy slot when free mem >1.5 GB. Rollback copies in plans/jobs/J0113-p101-renderinfra/rollback/.
 | P051 | values lines merge | J0118 paused: unhold-only still froze B027 6.5 s; Ravi chose full P054b+c (minus b021-025 dims) → P051-M2 dispatched 05:03 | 05:03 |
 | P103 | job system on GitHub (muse/sz-jobs) + assignee + pause/resume | CUT-OVER 05:03: plans/ synced to muse/sz-jobs (seed 77 commits); new sz_job.py on muse/sz-tools-p103 dc274af awaiting review; until merged, old-tool edits stay local and are pushed by the next new-tool call | 05:03 |
+| P110 | URGENT Ravi-only real + whole film playable (slates) | dispatched 05:08 | 05:08 |
+| P069 | b036-040 built ffe4fa4; verify folded into V041 (integrate B036 then B041, playUntil B045) | 05:08 |
