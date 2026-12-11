@@ -91,3 +91,4 @@
 | 2026-12-11 08:00:07 | J0216 | REVIEW | Frame 7215 differs 19px/max2 between two renders of the SAME scene: compare against two baselines before calling a frame changed |
 | 2026-12-11 08:01:51 | J0219 | REVIEW | REVIEW: for tooling branches, fetch the touched files at the reviewed sha AND at current live head; if live moved those files the forward merge needs checking before integrate |
 | 2026-12-11 08:02:55 | J0217 | JSON-M | JSON-M: polylineSet lines need their own opacity track (edited in place) |
+| 2026-12-11 08:03:21 | J0212 | TOOL | TOOL: no exec bits in commits/wt → bash x.sh; alive = pid + cmdline; 204 merge no-op → pre-check compare; no user systemd/crontab on VM |
