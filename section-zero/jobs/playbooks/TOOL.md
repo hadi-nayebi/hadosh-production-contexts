@@ -34,7 +34,16 @@ Every case passes old→new with numbers; B001–035 identity frames byte-identi
 commands unlisted; the label's promise proved per item.
 
 ## Lessons (edited in place, newest wins; condensed CND-5)
+- Background/late paths (a file or start that resolves after the user acted): test the arrival BOTH before and during
+  playback; J0199's lateload only arrived before Play, the mid-play restart was first proved by the reviewer (J0208 lateplay).
 - First-push-wins claims: Git Data API `PATCH ref force:false`, no git push needed (J0116).
+- Commits carry no exec bit (every tree entry is 100644) and `pipeline/wt` gets none: call helper scripts as
+  `bash x.sh` and test with `-f`, and run the tests with the bits removed (J0212). Local copies under `polish/tools/`
+  that workers call must be byte-identical to the branch after integrate (the branch render_slot.sh was an old version, J0212).
+- Services a tool depends on: check "alive" by pid AND `/proc/<pid>/cmdline` (pids are reused after a VM restart), start
+  them from the tool itself before any lock hold; this VM has no user systemd or crontab (J0212).
+- GitHub returns an empty body on 204 (merge no-op): pre-check `/compare` before calling merge, or the JSON reader
+  crashes (J0198/J0212). Scratch test branches: unique name per run, created fresh, deleted after, never force.
 - A new failure class found in a live check becomes a live-player check step in this playbook (J0103: audio start
   blocking Play → step 2 mocks).
 
