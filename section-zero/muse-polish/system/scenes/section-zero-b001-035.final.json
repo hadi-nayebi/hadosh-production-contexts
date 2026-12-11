@@ -515,7 +515,8 @@
   ],
   "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
   "rules": [
-   "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change."
+   "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change.",
+   "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage."
   ]
  },
  "units": [
@@ -125707,6 +125708,52 @@
                 "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
                },
                {
+                "id": "comparison-yacht-print-contact-shadow",
+                "type": "image",
+                "asset": "yacht-print-motor",
+                "box": [
+                 -81,
+                 193,
+                 162,
+                 147
+                ],
+                "time": [
+                 "fold-yacht",
+                 "closing-cut"
+                ],
+                "tracks": {
+                 "x": -79.5,
+                 "y": 195,
+                 "blur": 1.2,
+                 "opacity": 0.38,
+                 "brightness": 0
+                },
+                "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+               },
+               {
+                "id": "comparison-yacht-stone-contact-shadow",
+                "type": "image",
+                "asset": "yacht-stone-glazed",
+                "box": [
+                 -78,
+                 337,
+                 156,
+                 77
+                ],
+                "time": [
+                 "fold-yacht",
+                 "closing-cut"
+                ],
+                "tracks": {
+                 "x": -76.5,
+                 "y": 339,
+                 "blur": 1.2,
+                 "opacity": 0.38,
+                 "brightness": 0
+                },
+                "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+               },
+               {
                 "id": "comparison-yacht-print",
                 "type": "image",
                 "box": [
@@ -126938,6 +126985,156 @@
                   "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
                  },
                  {
+                  "id": "comparison-canoe-print-contact-shadow",
+                  "type": "image",
+                  "asset": "one-number-canoe-print",
+                  "box": [
+                   -74.0,
+                   270,
+                   148,
+                   65
+                  ],
+                  "time": [
+                   "swap-watch",
+                   "closing-cut"
+                  ],
+                  "tracks": {
+                   "x": [
+                    [
+                     65.1033333333,
+                     -72.5
+                    ],
+                    [
+                     66.1283333333,
+                     -69.5
+                    ],
+                    [
+                     67.1533333333,
+                     -72.5
+                    ]
+                   ],
+                   "y": [
+                    [
+                     65.1033333333,
+                     272
+                    ],
+                    [
+                     66.1283333333,
+                     277
+                    ],
+                    [
+                     67.1533333333,
+                     272
+                    ]
+                   ],
+                   "blur": [
+                    [
+                     65.1033333333,
+                     1.2
+                    ],
+                    [
+                     66.1283333333,
+                     3.5
+                    ],
+                    [
+                     67.1533333333,
+                     1.2
+                    ]
+                   ],
+                   "opacity": [
+                    [
+                     65.1033333333,
+                     0.38
+                    ],
+                    [
+                     66.1283333333,
+                     0.26
+                    ],
+                    [
+                     67.1533333333,
+                     0.38
+                    ]
+                   ],
+                   "brightness": 0
+                  },
+                  "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+                 },
+                 {
+                  "id": "comparison-canoe-stone-contact-shadow",
+                  "type": "image",
+                  "asset": "canoe-stone-glazed",
+                  "box": [
+                   -83,
+                   337,
+                   166,
+                   77
+                  ],
+                  "time": [
+                   "swap-watch",
+                   "closing-cut"
+                  ],
+                  "tracks": {
+                   "x": [
+                    [
+                     65.1033333333,
+                     -81.5
+                    ],
+                    [
+                     66.1283333333,
+                     -78.5
+                    ],
+                    [
+                     67.1533333333,
+                     -81.5
+                    ]
+                   ],
+                   "y": [
+                    [
+                     65.1033333333,
+                     339
+                    ],
+                    [
+                     66.1283333333,
+                     344
+                    ],
+                    [
+                     67.1533333333,
+                     339
+                    ]
+                   ],
+                   "blur": [
+                    [
+                     65.1033333333,
+                     1.2
+                    ],
+                    [
+                     66.1283333333,
+                     3.5
+                    ],
+                    [
+                     67.1533333333,
+                     1.2
+                    ]
+                   ],
+                   "opacity": [
+                    [
+                     65.1033333333,
+                     0.38
+                    ],
+                    [
+                     66.1283333333,
+                     0.26
+                    ],
+                    [
+                     67.1533333333,
+                     0.38
+                    ]
+                   ],
+                   "brightness": 0
+                  },
+                  "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+                 },
+                 {
                   "id": "comparison-canoe-print",
                   "type": "image",
                   "asset": "one-number-canoe-print",
@@ -128161,6 +128358,81 @@
                   },
                   "children": [],
                   "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+                 },
+                 {
+                  "id": "comparison-galleon-stone-contact-shadow",
+                  "type": "image",
+                  "asset": "galleon-stone-glazed",
+                  "box": [
+                   -91,
+                   337,
+                   182,
+                   77
+                  ],
+                  "time": [
+                   "fold-galleon",
+                   "closing-cut"
+                  ],
+                  "tracks": {
+                   "x": [
+                    [
+                     64.7533333333,
+                     -89.5
+                    ],
+                    [
+                     65.7783333333,
+                     -86.5
+                    ],
+                    [
+                     66.8033333333,
+                     -89.5
+                    ]
+                   ],
+                   "y": [
+                    [
+                     64.7533333333,
+                     339
+                    ],
+                    [
+                     65.7783333333,
+                     344
+                    ],
+                    [
+                     66.8033333333,
+                     339
+                    ]
+                   ],
+                   "blur": [
+                    [
+                     64.7533333333,
+                     1.2
+                    ],
+                    [
+                     65.7783333333,
+                     3.5
+                    ],
+                    [
+                     66.8033333333,
+                     1.2
+                    ]
+                   ],
+                   "opacity": [
+                    [
+                     64.7533333333,
+                     0.38
+                    ],
+                    [
+                     65.7783333333,
+                     0.26
+                    ],
+                    [
+                     66.8033333333,
+                     0.38
+                    ]
+                   ],
+                   "brightness": 0
+                  },
+                  "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
                  },
                  {
                   "id": "comparison-galleon-print",
