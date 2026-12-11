@@ -8,6 +8,13 @@ Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no 
 ## Steps
 1. Job start (`--family PLAN --cat PLAN`). Read the upstream (observation or stretch brief `plans/BRIEF.md`,
    `plans/CONTEXT.md`, `plans/STANDARDS.md`), ChatGPT's version of the stretch, Hadi's decisions (DECISIONS.md).
+1a. **Clock check (CND-1):** for every node you will time, find which clock it runs on (film, camera `push`, warp
+   `table-top`/`computer-front`, teaching clock, or the node's own local clock) and convert voice-time onsets into THAT clock
+   before writing a time. Example: the B035 word map runs 2.133 s behind film; B035 pulse times written in film time missed.
+1b. **Baked-asset check (CND-1):** before deciding to remove or change any prop/motion, list the later pre-rendered assets
+   (stills, frame sequences, video clips) that already contain it. If one does, the plan must re-render that asset in the same
+   run or keep the prop as one clean motion; never remove it in JSON while it stays baked downstream. Example: B021 3D frames
+   contain the register/keeper/ribbon/atlas, so B019–020 removals had to wait for a B021 re-render.
 2. Write the instruction doc (COMMON §4 PLAN template). Split every change into execution-list rows, one job category
    each (this folder's playbooks), naming the fragment/asset each row OWNS. Rows that touch the same fragment are
    sequential (depends-on), rows on different fragments run in parallel. Shared assets: exactly one row makes them.

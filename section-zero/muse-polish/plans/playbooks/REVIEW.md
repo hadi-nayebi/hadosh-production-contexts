@@ -26,8 +26,10 @@ The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. Th
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
 2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line.
-3. Motion, frame by frame: 30 fps PNGs of every changed range (`tools/render_slot.sh $PY system/capture/capture2.py <root> - --only f0,...,f1 --png-dir`),
-   contact sheets (≤ 24 frames/sheet). For every moving object: centroid track vs its surface (locked), arcs smooth,
+3. Motion, frame by frame: 30 fps frames of every changed range (`tools/render_slot.sh $PY system/capture/capture2.py <root> - --only f0,...,f1 --png-dir`),
+   **as JPEG or half-size frames** (CND-1: 1,400 full-size PNGs took 38 min and ~2 GB on this VM); full-size PNG only for the
+   few frames that need an exact md5 identity match (step 9). Delete full-size frames after the verdict; keep sheets/crops.
+   Contact sheets (≤ 24 frames/sheet). For every moving object: centroid track vs its surface (locked), arcs smooth,
    no one-frame pops (opacity/brightness step > 0.25 in one frame), no back-steps.
 4. Rim crossings: objects exiting the tray never slide over the rim (check masks at the rim line).
 5. Label legibility over time: for every text/label on screen in the range, sample each 0.5 s; contrast vs its local

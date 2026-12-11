@@ -161,6 +161,9 @@ by a new FIX job (never force-push), the agent is not reused, and the audit line
 Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
 
 ## 9. Dispatch procedure (Ravi)
+0. **Warm review server first (CND-1):** before the first EXECUTE job of a run, the integrator starts the shared warm review
+   server (`system/capture/review.py serve`) and confirms it answers; every EXECUTE/REVIEW clip then uses it (both B016–020
+   EXE clips rendered cold without it).
 1. Take the next approved PLN doc; for each execution-list row in dependency order: check its lock is free and the render
    queue length; spawn a worker with the row as instruction (playbook name, lock list, branch, upstream doc link).
 2. When a FIX row ends `done`, spawn its REVIEW worker (different agent).
