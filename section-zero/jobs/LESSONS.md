@@ -94,3 +94,4 @@
 | 2026-12-11 08:03:21 | J0212 | TOOL | TOOL: no exec bits in commits/wt → bash x.sh; alive = pid + cmdline; 204 merge no-op → pre-check compare; no user systemd/crontab on VM |
 | 2026-12-11 08:11:24 | J0220 | REVIEW | REVIEW: Noema-built stretches - check node times vs replaced slate (film-2.1333) and render first 2 s with slates dropped before anything else |
 | 2026-12-11 08:11:51 | J0222 | REVIEW | REVIEW: safe_audit.py + anchor→ink gap table is the fast JSON-first label review; also check moved labels vs arrow shafts (tag-c-make still crossed) — none edited in place |
+| 2026-12-11 08:13:12 | J0213 | JSON-M | JSON-M: safe area = ink bbox, top≥58 / sides≥64 / ≤624 in caption column 300-980 via safe_audit.py; leaders ignore x/y tracks; same label offset across fragment hard switches (edited in place) |

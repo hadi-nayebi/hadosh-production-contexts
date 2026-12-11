@@ -4,33 +4,33 @@ Rule: every asset creation, JSON edit, render and check gets start/end times log
 (one line per activity, wall-clock, America/New_York). Estimates = median of this category.
 Every log row MUST name its agent (agent column: `ravi` for the main chat, else the worker's short id from tldr/AGENT_LOG.md). Row format: | 12-10 HH:MM:SS–HH:MM:SS | CAT | activity | took | agent | note |
 
-## Medians by category (measured rows only, updated 2026-12-11 06:34 EST from STATS.md — 588 verified rows, 42 excluded, 80 untimed)
+## Medians by category (measured rows only, updated 2026-12-11 08:10 EST from STATS.md — 626 verified rows, 42 excluded, 80 untimed)
 
 | category | n | median | p25–p75 | min | max |
 |---|---|---|---|---|---|
 | JSON-1 | 4 | 0:34 | 0:27–0:35 | 0:08 | 0:38 |
-| JSON-M | 45 | 8:33 | 1:00–46:41 | 0:00 | 2h07m |
-| JSON-P | 4 | 3:31 | 0:56–9:13 | 0:13 | 19:20 |
+| JSON-M | 48 | 10:22 | 1:32–47:40 | 0:00 | 2h07m |
+| JSON-P | 6 | 12:36 | 2:21–32:34 | 0:13 | 1h04m |
 | IMG-T | 3 | 2:10 | 1:35–33:40 | 1:00 | 1h05m |
 | IMG-C | 3 | 1:00 | 1:00–2:00 | 1:00 | 3:00 |
 | BL-S | 57 | 2:25 | 0:45–4:06 | 0:03 | 1h10m |
 | BL-SEQ | 1 | 1h27m | 1h27m–1h27m | 1h27m | 1h27m |
 | AUD-V | 23 | 1:51 | 0:32–3:32 | 0:00 | 44:55 |
-| AUD-M | 5 | 2:30 | 0:57–2:49 | 0:27 | 20:27 |
+| AUD-M | 6 | 2:40 | 1:20–16:02 | 0:27 | 45:36 |
 | RND-R | 53 | 1:23 | 0:54–5:07 | 0:03 | 38:14 |
 | CHK | 94 | 2:46 | 1:16–5:25 | 0:00 | 1h00m |
-| PUSH | 30 | 0:46 | 0:29–1:26 | 0:05 | 6:25 |
+| PUSH | 31 | 0:49 | 0:30–1:28 | 0:05 | 12:05 |
 | ORCH | 7 | 0:25 | 0:14–0:31 | 0:07 | 2:06 |
 | ART | 2 | 29:02 | 24:21–33:43 | 19:40 | 38:24 |
 | STATUS | 1 | 0:00 | 0:00–0:00 | 0:00 | 0:00 |
 | GEN | 2 | 11:40 | 11:22–11:59 | 11:04 | 12:17 |
-| OBSERVE | 11 | 4:04 | 2:54–8:18 | 0:15 | 18:47 |
+| OBSERVE | 12 | 5:02 | 3:01–10:28 | 0:15 | 18:47 |
 | FIX/TOOL | 1 | 7:38 | 7:38–7:38 | 7:38 | 7:38 |
 | CHECK | 1 | 2:42 | 2:42–2:42 | 2:42 | 2:42 |
 | FIX | 4 | 1:18 | 1:13–5:24 | 1:02 | 17:40 |
 | VER | 1 | 1:13 | 1:13–1:13 | 1:13 | 1:13 |
-| TOOL | 37 | 5:03 | 2:22–15:26 | 0:03 | 1h57m |
-| REVIEW | 39 | 4:56 | 2:26–13:11 | 0:00 | 1h03m |
+| TOOL | 40 | 6:18 | 2:27–19:16 | 0:03 | 1h57m |
+| REVIEW | 57 | 7:02 | 3:05–19:34 | 0:00 | 1h03m |
 | PUSH-INTEGRATE | 1 | 2h36m | 2h36m–2h36m | 2h36m | 2h36m |
 | RND-C | 2 | 6:40 | 6:39–6:40 | 6:39 | 6:40 |
 | TOOL/PUSH | 1 | 2:53 | 2:53–2:53 | 2:53 | 2:53 |
@@ -51,9 +51,9 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | PIPELINE | 5 | 2:00 | 1:30–4:04 | 0:54 | 6:12 |
 | RES/DOC | 1 | 3:37 | 3:37–3:37 | 3:37 | 3:37 |
 | BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
-| COMPOSITE | 4 | 23:29 | 20:00–36:38 | 11:05 | 1h14m |
+| COMPOSITE | 9 | 24:56 | 22:58–44:49 | 11:05 | 1h31m |
 | CONDENSE | 1 | 4:00 | 4:00–4:00 | 4:00 | 4:00 |
-| CONDENSED | 3 | 2:10 | 2:00–3:17 | 1:51 | 4:24 |
+| CONDENSED | 5 | 2:39 | 2:10–4:04 | 1:51 | 4:24 |
 | EXECUTE | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
 | VERIFY | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
 
@@ -821,3 +821,4 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 12-11 07:21:46–08:08:55 | JSON-M | J0210 FIX root: P135 end six never-ending layers at B036 cover (240.75 film) (branch muse/sz-p135) (paused) | 47:09 | 9136f20c | [9dee108](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/9dee1081a708c3206e834aa16361a89d1a709a6b) — |
 | 12-11 08:01:59–08:11:23 | REVIEW | J0220 REVIEW b046-050: V071 verify+integrate Noema P071 B046-B050 (af86d98) (reviews J0160) (branch muse/sz-noema-b046-050) (fail) | 9:24 | fff166ee | [af86d98](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/af86d98) https://drive.google.com/file/d/1aruCLiORK85ghPQpRnF2avgNQ2a3yG2k/view |
 | 12-11 08:04:04–08:11:51 | REVIEW | J0222 REVIEW b078-082: VER P141 J0213 safe-area labels B078–B082d (reviews J0213) (branch muse/sz-p141) (pass) | 7:47 | REVIEW-c9a4 | [206c6bb](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/206c6bb) plans/verify/VER-J0222.md |
+| 12-11 07:30:27–08:13:12 | JSON-M | J0213 FIX b078-082: P141 safe-area: B079 top labels clipped, B082b label under caption band; safe-area audit B078–B087 (branch muse/sz-p141) (merged) | 42:45 | P141-6ebbaaef | [c52929d](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/c52929d) plans/jobs/J0213-p141/PART2_RESUME.md |
