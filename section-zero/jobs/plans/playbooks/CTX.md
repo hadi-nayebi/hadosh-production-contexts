@@ -30,7 +30,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 - **W / H / L / CLK / STYLE / G** — workspace / Hadi direction (range rows cover their beats) / live sync / clock / style sheet / gap passes. Close ≥2 gaps. Wording changes: review-clips marked-narration Doc (R-021) + "Wording review in context — cards (P042b)" (R-022) — one card per change, cut before → new words → cut after, with video times.
 - **P** — our player frames every 0.5 s via warm review server, ≤40 frames, ours|cut sheet under plans/jobs/<JOB>/.
 - **AUD / ASSET / HAND** — audio+pulse table / asset inventory / hand-off A>B (needs C both beats). Effective: ≤1/5 wrong + table rows in file. B055–B105: HOLD doc (Drive working/, R-012) gives retained-take durations — cite durations, takes on hold, never approved wording. B015/B027/B030/B032/B033: delivery log working/Section-Zero-Muse-delivery.md (R-017) verifies which take is final before judging any take. B021–B035: PULSE_ONSETS_B021-035.md (R-044, waveform onsets + keep/drop); B021–B029: recovered.zip manifest (R-042, per-beat stem seconds).
-- **CPT** — concept ids + TEACHES/RELIES ON/SETS UP per beat, 5/5 ok. CPT-MERGE only after every part file + review.
+- **CPT** — concept ids + TEACHES/RELIES ON/SETS UP per beat, 5/5 ok. CPT-MERGE only after every part file + review. B087+: alternate-beat forks (Hadi 16:05, B060/B087/B107-ALT-*.md as pattern).
 - **REVIEW** — one job per reviewer; samples 5 claims counted from the REPORT FILE (not the summary); review block first.
 - General effective: reviewer-counted sourced ≥3 + ≥1 event/gap + wrong ≤1/5 + json_writes 0 + authority read.
 
@@ -40,4 +40,4 @@ EVENTS whole beat at 0.5 s (cut AND our P frames) · CLOCK.md clock · style cit
 ## DISPATCH
 - Lease from HQ (current 6: 2 slow C/P/S + 4 fast, ≥4 fast on CODE/DOC; HQ 1526b moved 2 to Learning — re-read the newest HQ lease each run, never assume 8). Count running job files, not spawned agents.
 - One dispatcher: flock `plans/CTX_JOBLIST.lock`; the loop owns :02–:07; other chats never dispatch inside it.
-- Never more than 6 running; no PLAN/EXECUTE/JSON work here — propose to HQ.
+- Never more than 6 running; no PLAN/EXECUTE/JSON work here — propose to HQ.- Graph-gap jobs: CONTEXT_SPACE.md (R-046) — 0-cite packages, paste-only reports, leverage points; re-run ctxgraph.py hourly.
