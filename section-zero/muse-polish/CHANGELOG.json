@@ -4,6 +4,50 @@
   "show": 5,
   "entries": [
     {
+      "version": "v76",
+      "date": "2026-12-11T07:27:39-05:00",
+      "title": "Player: Jump list and stuck sound loading fixed",
+      "bullets": [
+        "The Jump list now shows the beat you are on; arrow keys move one beat instead of jumping back to Beat 1.",
+        "If one sound file stalls while loading, the player no longer hangs: it opens after about 45 seconds, plays without that line, says so, and adds the line when it arrives."
+      ],
+      "beats": "player",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "f7fa285",
+      "branch": "muse/sz-tool-p132"
+    },
+    {
+      "version": "v75",
+      "date": "2026-12-11T07:24:19-05:00",
+      "title": "🎬 Beats 86b–87: the text calculator (rough)",
+      "bullets": [
+        "Continues straight from the two language sheets: many translation steps run in parallel, sentences included",
+        "\"text calculator\": boat + → Spanish = barco, written at the top",
+        "Concept space and token space, then boatness with a question mark. Rough visuals"
+      ],
+      "beats": "B086b-B087",
+      "timecode": "10:13–10:41",
+      "tag": "LIVE CHANGE",
+      "commit": "f6c56ad",
+      "branch": "muse/sz-b086b-087"
+    },
+    {
+      "version": "v74",
+      "date": "2026-12-11T07:21:10-05:00",
+      "title": "🎬 Beats 83–86a: two languages, one step (rough)",
+      "bullets": [
+        "The B082d ball hands over: boat sits on an English glass sheet, and a parallel Spanish sheet appears with barco",
+        "The camera orbits until both sheets read parallel; a teal step crosses from boat to barco",
+        "The same step glides to house → casa: translation is one step. Rough visuals"
+      ],
+      "beats": "B083-B086a",
+      "timecode": "9:43–10:13",
+      "tag": "LIVE CHANGE",
+      "commit": "7d41803",
+      "branch": "muse/sz-b083-086a"
+    },
+    {
       "version": "v73",
       "date": "2026-12-11T07:09:37-05:00",
       "title": "Beats 82a–d: pulses + clearer 'houseboat'",
