@@ -129,6 +129,17 @@ Load: `plans/knowledge/LEGIBILITY.md` (condensed rules + legibility-census metho
 | Value (lightness) contrast carries figure/ground more than hue | Graphics ≥ 3:1 luminance contrast | WCAG 1.4.11 (number); the value-over-hue principle is **practice** | Check each key object in greyscale: it must separate from its background without colour. |
 | Grade continuity at splices | No brightness step between adjacent frames unless the cut motivates it | **unsourced — practice** (Hadi's never-copy rule) | Grade keys in JSON ramp over ≥ 0.5 s or sit on a cut. Check mean luma frame to frame at every splice. |
 
+## 9. Explaining attention + end screens / cards
+
+Load: `plans/knowledge/ATTENTION.md` (condensed rules + attention-census method; HQ-asked topic, 2026-12-11) — one idea per beat (1–2 narration sentences, flag ≥4), one head + one layer + ≤8 tokens per attention view, weights sum to 1 per row, one visible change per pass; end screen last 5–20 s (target 15 s), 2 elements, clean plate, voice through the first 10 s; cards ≤5 hard / ≤2 target, fire within 5 s of the spoken mention, never in the hook, mid-payoff or final 20 s; callback card fires at the Attention beat when the 2017 paper is named.
+
+| Rule | Number | Source | Apply here |
+|---|---|---|---|
+| One idea per beat | 1–2 narration sentences / beat; ≥4 flagged for a split review | Mayer (2020) segmenting, 10/10 comparisons; Guo et al. (2014) edX median engagement ≤6 min | Count sentences in `written.narration` (attention_census.py). Film: median 2, max 5 (B032); B009 multi-idea (3 sentences + 6 new labels, approved — informational). |
+| Attention view | 1 head + 1 layer per view; ≤8 tokens; one query row at a time; row weights sum to 1.00 | Vaswani et al. (2017) softmax rows sum to 1; heat-map practice (one head/layer at a time) | Full n×n matrix or all heads at once = breach (CLUTTER ≤8 chunks agrees). |
+| End screen | Last 5–20 s (target 15 s); 2 elements (1 specific next video + subscribe); clean plate; voice through first 10 s | YouTube Help (5–20 s, ≤4 elements, ≥25 s video); practice (2 elements, 15 s sweet spot) | No end-screen zone exists in the live JSON yet — PLAN target for the ending beats (ARC-16..19). |
+| Cards | ≤5 hard, ≤2 target; teaser ~5 s; fire within 5 s of the spoken mention; never in hook, mid-payoff or final 20 s | YouTube Help (≤5 cards); practice (within 5 s of mention, 1–2 per video) | Callback card fires at the Attention beat when the paper is named; B007 (23.9 s) is the setup and stays uncarded. |
+
 ---
 
 ## Checklist for a stretch plan (4–6 beats) (one page)
@@ -148,6 +159,7 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 
 **Cognitive load (§3)**
 - [ ] ≤ 1 primary animated event at any moment; ≤ 3–4 new elements per beat (Cowan 4 ± 1); events ≥ 0.5 s apart (attentional blink); one pulse per onset. Run the event census (`plans/knowledge/obs/events_census.py`) before approving a stretch plan — 0 beats with ≥5 events, 0 beats over 2 events/s. Full rules: `plans/knowledge/DENSITY.md`.
+- [ ] One idea per beat: ≤ 2 narration sentences per beat; ≥ 4 sentences flagged for a split review; ≥ 3 sentences + ≥ 2 new labels in one beat = multi-idea breach. Run the attention census (`plans/knowledge/obs/attention_census.py`). Full rules: `plans/knowledge/ATTENTION.md`.
 - [ ] Total in one frame: ≤ 8 chunks, ≤ 6 labels, ≤ 4–5 moving objects; adjacent labels ≥ 1 cap-height apart, inside the 5 % safe area. Run the frame-elements census (`plans/knowledge/obs/frame_elements_census.py`) — 0 beats with ≥ 9 elements, 0 beats with ≥ 7 text items. A grouped set (fleet, card rack) counts as one chunk only if it arrives as one group and is named as one thing. Full rules: `plans/knowledge/CLUTTER.md`.
 - [ ] Each visual appears or changes within the phrase that names it. Entries start ≥ 0.2 s before the word (temporal contiguity, d = 1.30).
 - [ ] Labels touch their object and share its transform (spatial contiguity).
@@ -178,6 +190,12 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 - [ ] Material stage correct for the unit (1D stickers → 2D 3D objects → refined 3D).
 - [ ] One light direction; shadows match; greyscale check: key objects separate by value.
 - [ ] No luma step at splices (grade keys ramp ≥ 0.5 s or sit on a cut).
+
+**Attention + outro (§9)**
+- [ ] Attention shown one head + one layer at a time, ≤ 8 tokens per view, one query row at a time; every row's weights sum to 1.00; narration names "learned".
+- [ ] One visible change per attention pass (1 pass = 1 beat, ≥ 0.5 s at rest between passes).
+- [ ] End screen in the last 5–20 s only (target 15 s), 2 elements (1 specific next video + subscribe), clean plate underneath, voice through the first 10 s.
+- [ ] Cards ≤ 2 per video, each fired within 5 s of its spoken mention; none in the hook, mid-payoff or final 20 s. Callback card fires at the Attention beat when the 2017 paper is named.
 
 **Timing estimate:** use only category medians (n, IQR) from tldr/STATS.md; write "no measurement" otherwise.
 

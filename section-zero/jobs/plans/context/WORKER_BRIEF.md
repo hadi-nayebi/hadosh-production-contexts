@@ -1,22 +1,45 @@
-# CTX worker brief v12 (job files + git commits, Hadi 15:19 / 15:44) — dispatcher fills <JOB> <BEAT> <PASS> <ROW>
+# CTX worker brief v13 (job files + git commits, Hadi 15:19 / 15:44; 17:36 paste-only resumes, review template) — dispatcher fills <JOB> <BEAT> <PASS> <ROW>
 
 Section Zero CTX pass <PASS> for <BEAT>, job file plans/jobs/ctx/<ROW>.md (<JOB>). EXPECTED TIME = your family's measured median (jobgrowth.py); commit after every step so your progress is visible — past expected time with no commit the dispatcher reads your activity and steers you; only lost-with-no-commit at 10 min is killed, so the job file must always say the truth. OBSERVE ONLY: never write scene JSON, fragments, assets or the live branch. Base B=~/workspace/section-zero/polish/plans.
 GIT: after EVERY step below run `python3 B/context/jobcommit.py <JOB> "<what you just did>"` (commits your job file + <BEAT>.md to muse/sz-jobs under your job id; add `--files context/reports/<JOB>.md` once the report exists. RANGE jobs (beat: B046-050 or B074-B082): jobcommit EXPANDS the range itself and commits every beat file in it — if a commit message lists only one beat file, the others were byte-identical at that moment, not skipped. Still pass `--files` for the report so it is included. A claim-only commit (job file only, 0 beat bytes) is NOT work — the job stays claimed only while its worker is alive; if no worker was spawned, flip back to pending. After every jobcommit, RE-READ the front matter `status:` — the message prints the local status at call time and a re-base can leave the file at a different status.). Exit 3 = someone else claimed it first → stop. A job with 0 commits or 0 added lines in <BEAT>.md is NOT done.
 1. `TZ=America/New_York date`. In your job file front matter set `status: running`, `updated: "<now>"`. jobcommit.
 2. Read B/playbooks/CTX.md (one screen) and your family line. Read B/context/<BEAT>.md. Open the mandatory sources you need for THIS job; list them under `## SOURCES READ`.
-3. Paste your rows into B/context/<BEAT>.md FIRST (bullets `- **field**: text — src: … — pass: <JOB> — maturity: raw`; one line under ## PASSES). Set `updated:`. jobcommit. A report without pasted rows is not done — B049-R sat 103 min report-only (14:57→16:40), C-B041 3 attempts.
+3. Paste your rows into B/context/<BEAT>.md FIRST (bullets `- **field**: text — src: … — pass: <JOB> — maturity: raw`; one line under ## PASSES). Set `updated:`. jobcommit. A report without pasted rows is not done — B049-R sat 103 min report-only (14:57→16:40), C-B041 3 attempts. RESUME with a report already written: PASTE-ONLY — paste the report's rows, commit, end. Do not re-read sources or re-verify; that is what killed P-B036 attempt 2 (verified, pasted nothing) and C-B039 attempt 2 (timed out before any write).
 4. Then write your report B/context/reports/<JOB>.md (3–6 lines added, start/end, then
 `STATS new_items=<n> sourced_items=<n> events_added=<n> gaps_closed=<n> duplicates=<n> playbook_defects=<n> json_writes=0 plan_ready=<yes|no>`
 and `CLAIMS:` 5 numbered claims each with exact src). Set `report:` and `updated:` in the job file. jobcommit (--files context/reports/<JOB>.md).
 5. Set `status: done-unreviewed`, `updated:`. jobcommit "end". Never `done`. Do not touch CTX_JOBLIST.md or STATS.csv (generated views).
 Cites: `wc -l` and `sed -n '<n>p'` every file:line before writing it. B036–B070: quote B/context/HADI_WALKTHROUGH_20261211-1352.md (`src: hadi-chat 2026-12-11 13:52`); conflicts = OPEN in GAPS. Every beat: read its ARC step in B/context/HADI_ARC_20261211-1635.md (skeleton, Hadi 16:35, v1 iterating) and tag PROPOSED rows `ARC-<n>`.
 C jobs: you are ONE part (FRM1 / FRM2 / CTX); start from the beat's `## PICTURE (from code)` predicted times.
-Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md, LEGIBILITY.md (captions ≤17 CPS target / 20 cap, labels ≤3 words, cap ≥34 px), MUSIC.md (ducked music 10–14 LU under voice, duck ~40 ms / 500–750 ms, every score edit on a downbeat — this film's 29.3 dB gap is Hadi-approved, do not flag) — breaks become PROPOSED raw.
+Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md, LEGIBILITY.md (captions ≤17 CPS target / 20 cap, labels ≤3 words, cap ≥34 px), MUSIC.md (ducked music 10–14 LU under voice, duck ~40 ms / 500–750 ms, every score edit on a downbeat — this film's 29.3 dB gap is Hadi-approved, do not flag), ATTENTION.md (one idea per beat: 1–2 sentences, flag ≥4; 1 head + 1 layer + ≤8 tokens per attention view; end screen last 5–20 s, 2 elements; cards ≤2 within 5 s of the mention) — breaks become PROPOSED raw.
 
-# Reviewer brief v12 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, family expected time (jobgrowth.py), commit after each step
+# Reviewer brief v13 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, family expected time (jobgrowth.py), commit after each step
 WRITE FIRST, VERIFY AFTER (HQ 16:36; evidence: B031/B032 reviewers verified the same 5 claims twice, 16:22 + 16:27 runs, 0 review blocks, 0 STATS rows — verification before writing is what kills reviewers). Never open a source before the block is written and committed.
 1. Set your own REVIEW job file `status: running`, `updated:`.
-2. Read B/context/reports/<JOB>.md ONLY. FIRST write the `review:` block into the WORKER's job file from the report's own STATS counts (provisional: effective per the CTX.md family rule on the report's counts; verified_ok/verified_wrong = the report's claimed counts, marked provisional; all keys quoted strings): job, beat, pass, start, end, minutes, new_items, sourced_items, verified_ok, verified_wrong, duplicates, playbook_defects, effective, reviewer (<your REVIEW id>), json_writes, events_added, gaps_closed, plan_ready, authority_read (y/n/na), ok, wrong. Set the worker file `status: done`. jobcommit immediately (GIT line below).
+2. Read B/context/reports/<JOB>.md ONLY. FIRST write the `review:` block into the WORKER's job file from the report's own STATS counts (provisional: effective per the CTX.md family rule on the report's counts; verified_ok/verified_wrong = the report's claimed counts, marked provisional). Copy this shape exactly, one key per line, all values quoted strings — never prose `verified:`/`checked:` fields: jobviews parses only these keys, and B005's block used prose so its STATS row came out count-less (effective yes, zero counts):
+```
+review:
+  job: "<WORKER JOB>"
+  beat: "<BEAT>"
+  pass: "<PASS>"
+  start: "<HH:MM>"
+  end: "<HH:MM>"
+  minutes: "<n>"
+  new_items: "<n>"
+  sourced_items: "<n>"
+  verified_ok: "<n>"
+  verified_wrong: "<n>"
+  duplicates: "<n>"
+  playbook_defects: "<n>"
+  effective: "<yes|no>"
+  reviewer: "<YOUR REVIEW ID>"
+  json_writes: "0"
+  events_added: "<n>"
+  gaps_closed: "<n>"
+  plan_ready: "<yes|no>"
+  authority_read: "<y|n|na>"
+```
+Set the worker file `status: done`. jobcommit immediately (GIT line below).
 3. Then check 5 claims against the cited sources (file:line with sed, cut frame via ffmpeg -ss <t> -frames:v 1, chat via chat_read_messages) → ok/wrong. If verification contradicts the provisional block, amend the block in a second commit; if it agrees, no second commit needed.
 RETRY (attempts ≥2): the brief pastes the prior attempt's verified counts — write the block from those counts, commit, done; no re-verify at all. Re-verifying an already-verified job is the defect that killed review batches R2–R5 (rows 2108–2119): verified 4 times, 0 writes, 0 STATS rows.
 4. Then your review report B/context/reports/REVIEW-<JOB>.md (5 verdicts, one `playbook fix:` line).
