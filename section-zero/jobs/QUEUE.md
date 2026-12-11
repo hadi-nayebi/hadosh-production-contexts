@@ -136,7 +136,7 @@
 | P109 | REVIEW condense (7 since last) — merge with P107 | pending | 04:59 |
 - 05:00 EST J0113: local tools updated (reviewed J0123 PASS): warm_png no longer goes COLD when only live.js differs (compares capture files with the server's real root); render_slot runs a 2nd heavy slot when free mem >1.5 GB. Rollback copies in plans/jobs/J0113-p101-renderinfra/rollback/.
 | P051 | values lines merge | J0118 paused: unhold-only still froze B027 6.5 s; Ravi chose full P054b+c (minus b021-025 dims) → P051-M2 dispatched 05:03 | 05:03 |
-| P103 | job system on GitHub (muse/sz-jobs) + assignee + pause/resume | CUT-OVER 05:03: plans/ synced to muse/sz-jobs (seed 77 commits); new sz_job.py LIVE fca64fb 05:2x (review J0129 pass); every job state change now commits to muse/sz-jobs | 05:03 |
+| P103 | job system on GitHub (muse/sz-jobs) + assignee + pause/resume | CUT-OVER 05:03: plans/ synced to muse/sz-jobs (seed 77 commits); new sz_job.py LIVE fca64fb 05:12 (review J0129 pass); every job state change now commits to muse/sz-jobs | 05:03 |
 | P110 | URGENT Ravi-only real + whole film playable (slates) | dispatched 05:08 | 05:08 |
 | P069 | b036-040 built ffe4fa4; verify folded into V041 (integrate B036 then B041, playUntil B045) | 05:08 |
 - 05:11 EST J0113: P101/P100 MERGED (b5710e3). Warm server restarting from pipeline/wt (same code as the test server); async render runner starting (tools/render_runner.py). New: tools/render_request.sh + sz_job job pause/ready/resume/waiting (COMMON.md rule).

@@ -192,3 +192,5 @@
 | cc4ddc8d | P069 J0097 b036-040 rough build | 2026-12-11 05:06 | done (ffe4fa4) |
 | 931f828d | J0121 P067m merge full score | 2026-12-11 04:49:28 | running (waiting root lock J0128; whole-mix renders) |
 | 7b5545fb | J0126 P106 play fallback clock + follow-ups | 2026-12-11 05:00 | committed 8f7c7be, review spawned 05:13 |
+- 2026-12-11 05:14:12 a48f15f8 finished J0116 (P103 job branch muse/sz-jobs + tool live fca64fb; review J0129 b1094b4f pass)
+| rev-p091 | J0133 REVIEW J0119 P091-R galleon circle (203a542) | 2026-12-11 05:09:07 | done 05:14:03 FAIL (galleon overlaps Size label) |
