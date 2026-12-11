@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 22:07 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 22:25 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2112,7 +2112,7 @@
 | 2118 | B003 | CODE | pending 15:34 CTX-CODE-B003 |
 | 2119 | B004 | CODE | pending 15:34 CTX-CODE-B004 |
 | 2120 | B005 | CODE | done-partial 17:07 CTX-CODE-B005 |
-| 2121 | B006 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2121 | B006 | CODE | done-partial 17:25 CTX-CODE-B006 |
 | 2122 | B007 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
 | 2123 | B008 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
 | 2124 | B009 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
@@ -2201,9 +2201,9 @@
 | 2207 | B086-B107 | RES | pending 15:52 CTX-RES-B086-B107 |
 | 2208 | B001-B035 | RES | pending 15:52 CTX-RES-B001-B035 |
 | 2209 | ALL | TOOLS | done 15:57 CTX-TOOLS-1557 |
-| 2210 | B036 | AUD | pending 15:59 CTX-AUD-B036-PASTE |
+| 2210 | B036 | AUD | done-partial 17:23 CTX-AUD-B036-PASTE |
 | 2211 | B037 | AUD | pending 15:59 CTX-AUD-B037-PASTE |
-| 2212 | B036 | P | pending 15:59 CTX-P-B036-PASTE |
+| 2212 | B036 | P | done-partial 17:23 CTX-P-B036-PASTE |
 | 2213 | B030 | REVIEW | done 16:35 REVIEW-CODE-B030-RW |
 | 2214 | B031 | REVIEW | done 16:47 REVIEW-CODE-B031-RW |
 | 2215 | B032 | REVIEW | done 16:42 REVIEW-CODE-B032-RW |
@@ -2222,7 +2222,7 @@
 | 2228 | B087-ALT-b | A | pending 16:14 CTX-A-B087-ALT-b |
 | 2229 | B107-ALT-a | A | pending 16:14 CTX-A-B107-ALT-a |
 | 2230 | B107-ALT-b | A | pending 16:14 CTX-A-B107-ALT-b |
-| 2231 | B039 | C | pending 16:14 CTX-C-B039-PASTE |
+| 2231 | B039 | C | RUNNING 17:25 CTX-C-B039-PASTE |
 | 2232 | B021 | W | pending 16:14 CTX-W-TWODREV-B021-B029 |
 | 2233 | B048 | W | pending 16:14 CTX-W-ENTRY-B048-B050 |
 | 2234 | B071 | W | pending 16:14 CTX-W-GROUNDED-B071-B077 |
@@ -2248,10 +2248,10 @@
 | 2254 | B036 | RES | pending 16:39 RES-2254 |
 | 2255 | B049 | RES | pending 16:39 RES-2255 |
 | 2256 | ALL | DOC | done 16:50 CTX-ARC-1635 |
-| 2257 | ALL | RES | RUNNING 16:42 RES-SCOUT-1642 |
+| 2257 | ALL | RES | done-partial 17:08 RES-SCOUT-1642 |
 | 2258 | B041 | REVIEW | done 17:07 REVIEW-C-B041-RW |
 | 2259 | ALL | REVIEW | done 17:05 REVIEW-RES-1628-RW |
-| 2260 | ALL | REVIEW | RUNNING 16:50 REVIEW-DOC-ARC-1635-RW |
+| 2260 | ALL | REVIEW | done 17:08 REVIEW-DOC-ARC-1635-RW |
 | 2261 | B036-B039 | REVIEW | done 17:06 REVIEW-CPT-B036-B039-RW |
 | 2262 | B001+ | RES | pending 16:52 RES-2262 |
 | 2263 | B079 | RES | pending 16:52 RES-2263 |
@@ -2268,8 +2268,21 @@
 | 2274 | B075-B105 | RES | pending 16:52 RES-2274 |
 | 2275 | B046-B086 | RES | pending 16:52 RES-2275 |
 | 2276 | ALL | TOOLS | pending 16:52 CTX-TOOLS-1652 |
-| 2277 | ALL | RES | RUNNING 16:57 RES-SCOUT-1657 |
+| 2277 | ALL | RES | done 17:22 RES-SCOUT-1657 |
 | 2278 | B009 | H | pending 17:04 CTX-H-B009 |
 | 2279 | B001-B005 | H | pending 17:04 CTX-H-B001-B005 |
 | 2280 | B036 | H | pending 17:04 CTX-H-B036-H2 |
 | 2281 | B032-B035 | CPT | pending 17:04 CPT-B032-B035-PART |
+| 2282 | ALL | TOOLS | done 17:20 CTX-GRID-1705 |
+| 2283 | B005 | REVIEW | RUNNING 17:17 REVIEW-CODE-B005-RW |
+| 2284 | ALL | REVIEW | done 17:24 REVIEW-RES-1657-RW |
+| 2285 | ALL | RES | RUNNING 17:15 RES-SCOUT-1712 |
+| 2286 | ALL | ARC | done-partial 17:21 CTX-ARC-TAG-1716 |
+| 2287 | B083-B086 | RES | pending 17:20 RES-2287 |
+| 2288 | B009-B035 | RES | pending 17:20 RES-2288 |
+| 2289 | B087-B094 | RES | pending 17:20 RES-2289 |
+| 2290 | B040-B041 | RES | pending 17:21 RES-2290 |
+| 2291 | B036-B040 | RES | pending 17:21 RES-2291 |
+| 2292 | B046-B050 | RES | pending 17:21 RES-2292 |
+| 2293 | B021-B035 | RES | pending 17:21 RES-2293 |
+| 2294 | B030 | RES | pending 17:21 RES-2294 |
