@@ -2023,7 +2023,7 @@
 | 2023 | B047 | CODE | done 14:41 CTX-CODE-B047 (split roll-up: STATS in half-rows 2088/2089, both yes, per HQ 14:53) |
 | 2024 | B048 | CODE | done 15:01 CTX-CODE-B048 (split roll-up: R row 2090 done 14:44 + W row 2091 done-partial 14:59; STATS in half-rows, no parent STATS row per HQ 14:53) |
 | 2025 | B049 | CODE | pending (killed 14:30, silent 6 min past 3-min cap, no report — retry) |
-| 2026 | B050 | CODE | pending (timed-out 15:05) |
+| 2026 | B050 | CODE | pending (timed-out 15:11) |
 | 2027 | B051 | CODE | pending |
 | 2028 | B052 | CODE | pending |
 | 2029 | B053 | CODE | pending |
@@ -2093,9 +2093,42 @@
 | 2099 | B036 | REVIEW | pending (timed-out 15:05) |
 | 2100 | B040 | REVIEW | pending (timed-out 15:05) |
 | 2101 | B046 | REVIEW | pending (timed-out 15:05) |
-| 2102 | B039/B044 | REVIEW | RUNNING 15:06 REVIEW-CLOSE-CODE-B039-B044-R3 |
-| 2103 | B041-045/B036/B037 | REVIEW | RUNNING 15:06 REVIEW-CLOSE-DOC-B041-045-S-B036-B037-R3 |
-| 2104 | B038/B039 | REVIEW | RUNNING 15:06 REVIEW-S-B038-B039-R3 |
-| 2105 | B036 | REVIEW | RUNNING 15:06 REVIEW-CLOSE-1337-R3 |
-| 2106 | B040 | REVIEW | RUNNING 15:06 REVIEW-CODE-B040-RW-R3 |
-| 2107 | B046 | REVIEW | RUNNING 15:06 REVIEW-CODE-B046-RW-R3 |
+| 2102 | B039/B044 | REVIEW | pending (timed-out 15:11) |
+| 2103 | B041-045/B036/B037 | REVIEW | pending (timed-out 15:11) |
+| 2104 | B038/B039 | REVIEW | pending (timed-out 15:11) |
+| 2105 | B036 | REVIEW | pending (timed-out 15:11) |
+| 2106 | B040 | REVIEW | pending (timed-out 15:11) |
+| 2107 | B046 | REVIEW | pending (timed-out 15:11) |
+| 2108 | B039 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-CODE-B039-R4 |
+| 2109 | B044 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-CODE-B044-R4 |
+| 2110 | B041-045 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-DOC-B041-045-R4 |
+| 2111 | B036/B037 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-S-B036-B037-R4 |
+| 2112 | B038 | REVIEW | RUNNING 15:13 REVIEW-S-B038-R4 |
+| 2113 | B039 | REVIEW | RUNNING 15:13 REVIEW-S-B039-R4 |
+| 2114 | B036 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-1337-R4 |
+| 2115 | B040 | REVIEW | RUNNING 15:13 REVIEW-CODE-B040-R-R4 |
+| 2116 | B001 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2117 | B002 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2118 | B003 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2119 | B004 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2120 | B005 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2121 | B006 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2122 | B007 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2123 | B008 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2124 | B009 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2125 | B021 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2126 | B022 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2127 | B023 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2128 | B024 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2129 | B025 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2130 | B026 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2131 | B027 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2132 | B028 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2133 | B029 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
+| 2134 | B030 | CODE | pending (added 15:17 hq-20261211-1516; scripts radial/render.py, radial/assemble.py) |
+| 2135 | B031 | CODE | pending (added 15:17 hq-20261211-1516; scripts radial/render.py, radial/assemble.py) |
+| 2136 | B032 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
+| 2137 | B033 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
+| 2138 | B034 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
+| 2139 | B035 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
+| 2140 | B046 | REVIEW | RUNNING 15:19 REVIEW-CODE-B046-RW-R5 |
