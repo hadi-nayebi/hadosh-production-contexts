@@ -3741,7 +3741,7 @@
       "type": "group",
       "time": [
        799.103667,
-       804.503667
+       805.403667
       ],
       "stretch": "b102-107",
       "why": "Rough placeholder so the whole film plays: B107 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
@@ -3769,8 +3769,20 @@
          },
          "scale": {
           "use": "slate-drift-scale"
-         }
-        }
+         },
+         "opacity": [
+          [
+           805.003667,
+           1
+          ],
+          [
+           805.403667,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "why_out": "J0226/P089: last slate before the built ending holds until B108's stage is opaque, then dissolves out 0.4 s."
        },
        {
         "id": "slate-B107-card",
@@ -3801,152 +3813,6 @@
           ],
           [
            804.503667,
-           0,
-           "smooth"
-          ]
-         ]
-        }
-       }
-      ]
-     },
-     {
-      "id": "slate-B108",
-      "type": "group",
-      "time": [
-       804.503667,
-       814.097667
-      ],
-      "stretch": "b102-107",
-      "why": "Rough placeholder so the whole film plays: B108 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
-      "children": [
-       {
-        "id": "slate-B108-plate",
-        "type": "image",
-        "asset": "room",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "origin": [
-         0.5,
-         0.5
-        ],
-        "tracks": {
-         "x": {
-          "use": "slate-drift-x"
-         },
-         "y": {
-          "use": "slate-drift-y"
-         },
-         "scale": {
-          "use": "slate-drift-scale"
-         }
-        }
-       },
-       {
-        "id": "slate-B108-card",
-        "type": "image",
-        "asset": "slate-card-b108",
-        "box": [
-         40,
-         112,
-         1200,
-         496
-        ],
-        "tracks": {
-         "opacity": [
-          [
-           804.503667,
-           0,
-           "smooth"
-          ],
-          [
-           804.853667,
-           1,
-           "smooth"
-          ],
-          [
-           813.747667,
-           1,
-           "smooth"
-          ],
-          [
-           814.097667,
-           0,
-           "smooth"
-          ]
-         ]
-        }
-       }
-      ]
-     },
-     {
-      "id": "slate-B109",
-      "type": "group",
-      "time": [
-       814.097667,
-       827.577667
-      ],
-      "stretch": "b102-107",
-      "why": "Rough placeholder so the whole film plays: B109 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
-      "children": [
-       {
-        "id": "slate-B109-plate",
-        "type": "image",
-        "asset": "room",
-        "box": [
-         0,
-         0,
-         1280,
-         720
-        ],
-        "origin": [
-         0.5,
-         0.5
-        ],
-        "tracks": {
-         "x": {
-          "use": "slate-drift-x"
-         },
-         "y": {
-          "use": "slate-drift-y"
-         },
-         "scale": {
-          "use": "slate-drift-scale"
-         }
-        }
-       },
-       {
-        "id": "slate-B109-card",
-        "type": "image",
-        "asset": "slate-card-b109",
-        "box": [
-         40,
-         80,
-         1200,
-         560
-        ],
-        "tracks": {
-         "opacity": [
-          [
-           814.097667,
-           0,
-           "smooth"
-          ],
-          [
-           814.447667,
-           1,
-           "smooth"
-          ],
-          [
-           827.227667,
-           1,
-           "smooth"
-          ],
-          [
-           827.577667,
            0,
            "smooth"
           ]
@@ -20307,16 +20173,6 @@
    "src": "assets/slates/slate-B107.png",
    "sha256": "072bab800cadc67dcf7b18e45e426720d1ed52e6b0d9465ad7aa22ff9bcae6bb",
    "note": "P110 rough slate card for B107 (typeset NotoSans, panel #1F1812 at 91%, text cream/amber, 48 px (cap ~34 px at 720p, STANDARDS §6); times film-local under root clock; replaced when stretch b102-107 is built)."
-  },
-  "slate-card-b108": {
-   "src": "assets/slates/slate-B108.png",
-   "sha256": "0f510984cf900143926ff8e24b149a13b57fc02775009146b90034afc5cd313b",
-   "note": "P110 rough slate card for B108 (typeset NotoSans, panel #1F1812 at 91%, text cream/amber, 48 px (cap ~34 px at 720p, STANDARDS §6); times film-local under root clock; replaced when stretch b102-107 is built)."
-  },
-  "slate-card-b109": {
-   "src": "assets/slates/slate-B109.png",
-   "sha256": "cd3bc5a188dd83a544ece0033ee046b4ed996bcb5769a0a89b4dbc196eb115f1",
-   "note": "P110 rough slate card for B109 (typeset NotoSans, panel #1F1812 at 91%, text cream/amber, 48 px (cap ~34 px at 720p, STANDARDS §6); times film-local under root clock; replaced when stretch b102-107 is built)."
   }
  },
  "audio_runs": {

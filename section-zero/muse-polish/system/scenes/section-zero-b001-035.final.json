@@ -8132,7 +8132,8 @@
    "section-zero/b094e-094j.json#/assets",
    "section-zero/b095-099.json#/assets",
    "section-zero/b102-107.json#/assets",
-   "section-zero/slates.json#/assets"
+   "section-zero/slates.json#/assets",
+   "section-zero/b108-109.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -8364,7 +8365,8 @@
    "section-zero/b093-094d.json#/cues",
    "section-zero/b094e-094j.json#/cues",
    "section-zero/b095-099.json#/cues",
-   "section-zero/b102-107.json#/cues"
+   "section-zero/b102-107.json#/cues",
+   "section-zero/b108-109.json#/cues"
   ]
  },
  "signals": {
@@ -8392,7 +8394,8 @@
    "section-zero/b093-094d.json#/signals",
    "section-zero/b094e-094j.json#/signals",
    "section-zero/b095-099.json#/signals",
-   "section-zero/b102-107.json#/signals"
+   "section-zero/b102-107.json#/signals",
+   "section-zero/b108-109.json#/signals"
   ]
  },
  "tracks": {
@@ -10528,6 +10531,9 @@
     "$include": "section-zero/b088-092b.json#/nodes/in-film-b088"
    },
    {
+    "$include": "section-zero/b108-109.json#/nodes/in-film-b108"
+   },
+   {
     "$include": "section-zero/slates.json#/nodes/slates"
    }
   ],
@@ -12285,7 +12291,10 @@
      1.0
     ]
    ]
-  }
+  },
+  "$include": [
+   "section-zero/b108-109.json#/warps"
+  ]
  },
  "cameras": {
   "_readme": "Shared cameras: a node with camera: name is filmed through it (screen-space dolly/zoom q -> (x, y) + scale*q, applied outermost). Every node of one shot uses the SAME camera, so nothing in the shot can slide or change size against anything else.",
@@ -18698,7 +18707,8 @@
    "section-zero/b082a-082d.json#/spaces",
    "section-zero/b083-086a.json#/spaces",
    "section-zero/b086b-087.json#/spaces",
-   "section-zero/b088-092b.json#/spaces"
+   "section-zero/b088-092b.json#/spaces",
+   "section-zero/b108-109.json#/spaces"
   ]
  },
  "styles": {
@@ -18708,7 +18718,8 @@
    "section-zero/b082a-082d.json#/styles",
    "section-zero/b083-086a.json#/styles",
    "section-zero/b086b-087.json#/styles",
-   "section-zero/b088-092b.json#/styles"
+   "section-zero/b088-092b.json#/styles",
+   "section-zero/b108-109.json#/styles"
   ]
  },
  "music": {
