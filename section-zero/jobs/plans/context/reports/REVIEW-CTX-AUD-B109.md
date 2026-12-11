@@ -1,0 +1,10 @@
+# REVIEW-CTX-AUD-B109 — review of CTX-AUD-B109 (B109, AUD, ARC-20) — 18:44–18:47
+Block written first (provisional 5/0), amended after verification: verified_ok 4, verified_wrong 1, effective yes, json_writes 0.
+
+1. B109 absent from the cut (cut ends after B107) — OK. Cut runs 736.033 s (ffprobe review-cut-2e35928.mp4); INTAKE.md L293 B107 starts 727.633 + 8.4 = 736.033 → B107 is the last beat. Cut tail audio (-40 dB) goes silent from ≈734.18 s, not ~734.8 as the report says (minor, does not change the claim).
+2. B109_voice.wav Ravi TTS 10.48 s — OK. ffprobe 10.479708 s; B109.res.json speed 102, speech 10.38, head/tail 0.05, −20.2 LUFS, try speed 130 = 6.48.
+3. Pace 4.91 syl/s speech-only — WRONG. Arithmetic 47/(10.38−0.805) = 4.91 is right, but the 47-syllable count (copied from res.json) is too high. Own count of the text: It learned that the same way it learned ev-ery-thing else, by get-ting a lit-tle bet-ter, a-gain and a-gain, at pre-dict-ing the next word. To see how, let's step back out of the com-pu-ter = 32 + 12 = 44 (45 if "everything" is 4). Net pace = 44/9.575 = 4.60 (45 → 4.70) syl/s → BELOW the 4.8–5.4 band; gross 4.24. Take is slightly slow; a speed bump (~106–110) or accepting it as placeholder is a PLAN call. If trimmed to the first sentence (32 syl over 0.05–6.98 minus 0.127 pause = 6.80 s) → 4.71 syl/s, still just under band.
+4. Pauses 2.83–2.96 / 6.98–7.50 / 8.73–8.88 — OK. silencedetect n=-40dB d=0.12: 2.8306–2.9574, 6.9774–7.5001, 8.7294–8.8839.
+5. Cut at 6.98–7.50 gives ~7.0 s — OK. Trim at silence start 6.977 + 0.05 tail ≈ 7.03 s, −1.4 s under final_script dur 8.4 (L1237). Note: ENDING_MAP L25 drops only "let's step back out of the computer"; worker drops the whole second sentence incl. "To see how," — sensible (the clause would dangle) but it is the worker's reading, flagged for PLAN.
+
+playbook fix: AUD pace checks must count syllables from the narration text themselves (per-word), never copy `syllables` from J0084 res.json (it overcounts: B109 47 vs 44).
