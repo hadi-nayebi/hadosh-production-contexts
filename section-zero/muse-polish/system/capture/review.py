@@ -115,7 +115,7 @@ def audio_key(scene, spec):
     for i in sorted(ids):
         p = (scene.parent / spec['assets'][i]['src'].split('?')[0]).resolve()
         h.update(f'{i}:{p.stat().st_mtime_ns if p.exists() else 0}'.encode())
-    h.update((HERE / 'capture2.py').read_bytes())
+    h.update((HERE / 'capture2.py').read_bytes()); h.update((ROOT / 'compiler' / 'v2' / 'audio.js').read_bytes())
     return h.hexdigest()[:16]
 
 def section_audio(scene, spec, log=print):

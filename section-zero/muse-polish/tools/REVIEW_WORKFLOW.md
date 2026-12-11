@@ -17,7 +17,7 @@ proxies, not finals. The full-quality render (`system/capture/capture2.py`) runs
 | size | 640×360 (`--scale 0.5`; use `0.75` for 960×540) | 1280×720 |
 | frames | JPEG q70 screenshots | PNG |
 | encode | x264 `veryfast`, crf 26 | x264 crf 12–16 |
-| audio | the same JSON mix (capture2 maths), AAC 128k, cached | same mix |
+| audio | the same JSON mix (rendered by the player's audio.js), AAC 128k, cached | same mix |
 | overlay | header + subtitles burned in | none |
 
 ## How it is fast
@@ -28,7 +28,7 @@ proxies, not finals. The full-quality render (`system/capture/capture2.py`) runs
 2. **Section only.** `--section B021-B025`, `--section B009`, or `--time A B` (scene seconds).
    Beat times come from the scene JSON `beats[].start/end`.
 3. **Proxy frames** as in the table above.
-4. **Audio** is mixed once from the JSON with `capture2.py --audio-only`, then cached under a hash
+4. **Audio** is rendered once from the JSON by the player's `audio.js` (via `capture2.py --audio-only`), then cached under a hash
    of the audio, music and master sections plus the audio files' modification times. Visual-only
    edits reuse the cached mix. When audio changes, it re-mixes (about 30 s) in parallel with the
    frame capture.

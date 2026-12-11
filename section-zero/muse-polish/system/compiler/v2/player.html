@@ -11,6 +11,7 @@ body.capture #play{display:none}
 </style></head>
 <body><div id="stage"></div><button id="play" hidden>Play</button>
 <script src="player.js"></script>
+<script src="audio.js"></script>
 <script>
 'use strict';
 // Generic page: ?scene=<url of a muse-scene/2 JSON>[&capture=1]. No film-specific logic here.
@@ -25,59 +26,13 @@ body.capture #play{display:none}
   if (q.get('capture')) return;
   const fit = () => { const [w, h] = film.spec.size, s = Math.min(innerWidth / w, innerHeight / h); stage.style.transform = 'scale(' + s + ')'; };
   fit(); addEventListener('resize', fit);
-  // Audio (generic): every clip in spec.audio is {asset, time:[a,b] (scene s), sourceStart? (s into the asset),
-  //   gain? (linear, default 1), fadeIn? / fadeOut? (s, at the clip's start / end),
-  //   fadeCurve? ("equalPower" default: quarter-sine gain sin(pi/2*x), the right curve for crossfading
-  //   uncorrelated material; "linear": straight ramp, for micro-fades or correlated material),
-  //   gainKeys? [[t, g], ...] (t in SCENE seconds, g linear; piecewise-linear, held flat before the first
-  //   and after the last key; multiplied with gain and the fades)}.
-  // Played through Web Audio so fades and gain keys are sample-accurate; capture2.py mixes the same fields
-  // with ffmpeg (afade curve=qsin / tri, volume expression) so preview and capture agree.
-  const sceneUrl = new URL(q.get('scene'), location.href);
-  const clips = film.spec.audio || [];
-  let ctx = null; const buffers = {};
-  const loadBuffer = id => buffers[id] || (buffers[id] = fetch(new URL(film.spec.assets[id].src, sceneUrl).href)
-    .then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)));
-  const curve = (kind, up, n = 64) => Float32Array.from({ length: n }, (_, i) => {
-    const x = up ? i / (n - 1) : 1 - i / (n - 1);
-    return kind === 'linear' ? x : Math.sin(Math.PI / 2 * x);
-  });
-  const keyGain = (keys, t) => {
-    if (t <= keys[0][0]) return keys[0][1];
-    for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) {
-      const [t0, g0] = keys[i - 1], [t1, g1] = keys[i]; return g0 + (g1 - g0) * (t - t0) / Math.max(1e-6, t1 - t0);
-    }
-    return keys[keys.length - 1][1];
-  };
-  const schedule = async (t0) => {           // t0 = ctx time that corresponds to scene time 0
-    await Promise.all(clips.map(a => loadBuffer(a.asset)));
-    for (const a of clips) {
-      const [d0, d1] = a.time, dur = d1 - d0, at = t0 + d0;
-      const src = ctx.createBufferSource(); src.buffer = await loadBuffer(a.asset);
-      const g = ctx.createGain(); g.gain.value = a.gain ?? 1;
-      const fade = ctx.createGain(); const keys = ctx.createGain();
-      const kind = a.fadeCurve === 'linear' ? 'linear' : 'equalPower';
-      if (a.fadeIn) { fade.gain.setValueAtTime(0, 0); fade.gain.setValueCurveAtTime(curve(kind, true), at, Math.min(a.fadeIn, dur)); }
-      if (a.fadeOut) fade.gain.setValueCurveAtTime(curve(kind, false), at + Math.max(0, dur - a.fadeOut), Math.min(a.fadeOut, dur));
-      if (a.gainKeys && a.gainKeys.length) {
-        const ks = [...a.gainKeys].sort((p, r) => p[0] - r[0]);
-        keys.gain.setValueAtTime(keyGain(ks, d0), at);
-        for (const [t, v] of ks) if (t > d0 && t < d1) keys.gain.linearRampToValueAtTime(v, t0 + t);
-        keys.gain.linearRampToValueAtTime(keyGain(ks, d1), at + dur);
-      }
-      src.connect(g).connect(fade).connect(keys).connect(ctx.destination);
-      src.start(at, a.sourceStart || 0, dur);
-    }
-  };
+  // Sound: compiler/v2/audio.js, the one mix implementation (the same graph capture2.py renders offline).
+  const audio = MuseAudio.create(film.spec, new URL(q.get('scene'), location.href).href);
   const btn = document.getElementById('play'); btn.hidden = false;
   btn.onclick = async () => {
     btn.disabled = true;
-    ctx = ctx || new AudioContext();
-    if (clips.length) { await Promise.all(clips.map(a => loadBuffer(a.asset))); }
-    const ctxStart = ctx.currentTime + 0.25;  // small lead so every source is scheduled in time
-    await schedule(ctxStart);
-    const t0 = performance.now() + (ctxStart - ctx.currentTime) * 1000;
-    const loop = async () => { const t = (performance.now() - t0) / 1000; if (t < film.spec.duration) { await film.renderTime(t); requestAnimationFrame(loop); } };
+    await audio.load(); await audio.start(0);
+    const loop = async () => { const t = audio.time(); if (t < film.spec.duration) { await film.renderTime(t); requestAnimationFrame(loop); } };
     loop();
   };
 })().catch(e => { document.body.textContent = 'Error: ' + e.message; window.museError = e.message; });

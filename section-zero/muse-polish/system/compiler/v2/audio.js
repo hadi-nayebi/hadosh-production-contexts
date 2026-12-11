@@ -1,23 +1,42 @@
-/* Muse scene audio engine (generic, video-agnostic) for LIVE playback in the browser.
- * Plays a muse-scene/2 file's sound exactly as its JSON describes it, from ANY start time (seek-safe):
+/* Muse scene audio engine (generic, video-agnostic). THE ONLY implementation of a scene's sound mix:
+ * the live player plays it in real time and the MP4 recorder (capture/capture2.py) renders it offline
+ * through exactly the same graph (buildGraph below) in an OfflineAudioContext. No other mix code exists.
+ *
  *   spec.audio  : clips {asset, time:[a,b] (scene s), sourceStart?, gain?, fadeIn?, fadeOut?,
  *                 fadeCurve? ("equalPower" default = quarter-sine, "linear"), gainKeys? [[t,g],...] (scene s)}
  *   spec.music  : one continuous music bus {asset, gain, grid {beat_s, bar_s, downbeat_s, ...},
  *                 edits [{bars:[a,b], at, pre_s?, xfade_beats?}], fadeOut? {at, dur}, duck? {source, depth_db,
  *                 attack_s, release_s, preroll_s, hold_s, rate_hz}}
- *   spec.master : {gain_db, limiter {ceiling_db, attack_ms, release_ms}}
- * The maths is the same as capture/capture2.py (the render reference; see its header): segment placement and
- * equal-power joins on downbeats, sidechain-style auto-duck from the clip spans, quarter-sine fade-out, master gain.
- * Differences, preview only: envelopes are sampled at 100 Hz (duck at its own rate_hz) and the master brick-wall
- * limiter is approximated with a DynamicsCompressor. The MP4 render remains the reference mix.
+ *   spec.master : {gain_db, limiter {ceiling_db, attack_ms, release_ms, oversample?}}
  *
- *   const eng = MuseAudio.create(spec, sceneUrl);   await eng.load(onProgress?);
- *   await eng.start(T);  eng.time();  eng.stop();    eng.playing
+ * Maths:
+ *  - Clip: gain x fade-in x fade-out x gainKeys. Fades are 64-point gain tables (quarter-sine for "equalPower",
+ *    straight line for "linear") played with setValueCurveAtTime (linear interpolation between points);
+ *    gainKeys are piecewise-linear ramps between keys, held flat before the first / after the last key.
+ *  - Music bus: segment k plays file time fa - pre .. fb + post placed so bar a's downbeat lands at `at`;
+ *    joins are equal-power (64-point quarter-sine) crossfades of xfade_beats beats centred on the join downbeat.
+ *    Bus envelope E(t) = gain * 10^(D(t)/20) * fadeOut(t), sampled at duck.rate_hz: D = sidechain-style
+ *    auto-duck from the clip spans (merged when closer than hold_s; dB-linear attack after preroll, release),
+ *    fadeOut = quarter-sine.
+ *  - Master: static gain_db, then a look-ahead brick-wall TRUE-PEAK limiter (AudioWorklet 'muse-limiter'):
+ *    peaks are detected on a 4x (oversample) windowed-sinc interpolation of the signal (ITU-R BS.1770 true-peak
+ *    style), the gain needed to keep every interpolated peak at or under ceiling_db is held over the look-ahead
+ *    window (attack_ms) and smoothed with a box filter of the same length, so the gain is already down when the
+ *    delayed peak arrives (never overshoots); recovery is exponential with release_ms. Latency = look-ahead +
+ *    interpolator delay; it is compensated (the whole mix is scheduled that much earlier), so picture and sound
+ *    stay in sync in both the live player and the render.
+ *
+ *   Live:    const eng = MuseAudio.create(spec, sceneUrl); await eng.load(onProgress?);
+ *            await eng.start(T); eng.time(); eng.stop(); eng.playing
+ *   Offline: const buf = await MuseAudio.renderOffline(spec, sceneUrl, {from?, to?, sampleRate?});  // AudioBuffer
+ *            MuseAudio.wav(buf) -> ArrayBuffer (32-bit float WAV)
  */
 (() => {
   'use strict';
-  const RATE = 100;                                   // envelope sample rate (Hz) for clip / segment gains
+  const RATE = 100;                                   // default duck envelope sample rate (Hz)
+  const NPT = 64;                                     // points per fade / crossfade gain table
   const qsin = x => Math.sin(Math.PI / 2 * Math.min(1, Math.max(0, x)));
+  const lin = x => Math.min(1, Math.max(0, x));
   const keyGain = (keys, t) => {
     if (t <= keys[0][0]) return keys[0][1];
     for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) {
@@ -26,7 +45,7 @@
     return keys[keys.length - 1][1];
   };
 
-  function musicSegments(m, dur) {                    // = capture2.music_segments
+  function musicSegments(m, dur) {
     const g = m.grid, E = m.edits || [], out = [];
     const xf = E.map(e => (e.xfade_beats ?? 1) * g.beat_s);
     E.forEach((e, k) => {
@@ -48,7 +67,7 @@
     }
     return out;
   }
-  function musicEnvelope(m, clips, dur) {             // = capture2.music_envelope; returns E(t)
+  function musicEnvelope(m, clips) {                  // returns E(t)
     const d = m.duck || null, spans = d ? duckSpans(clips, d.hold_s || 0) : [];
     return t => {
       let D = 0;
@@ -65,70 +84,173 @@
     };
   }
 
-  function create(spec, sceneUrl) {
-    const base = new URL(sceneUrl, location.href);
-    const url = id => { const a = (spec.assets || {})[id]; if (!a) throw Error('unknown audio asset ' + id); return new URL(a.src, base).href; };
-    const clips = spec.audio || [], music = spec.music || null, dur = spec.duration;
-    const ids = [...new Set([...clips.map(c => c.asset), ...(music ? [music.asset] : [])])];
-    let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
-    const eng = { playing: false, count: ids.length, missing: [] };
-    const context = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
+  // ------------------------------------------------------------------ true-peak look-ahead limiter (AudioWorklet)
+  const TAPS = 12;                                     // interpolator taps per phase (windowed sinc, +-6 samples)
+  const LIMITER_SRC = `
+  class MuseLimiter extends AudioWorkletProcessor {
+    constructor(o) {
+      super(); const p = o.processorOptions || {};
+      this.c = Math.pow(10, (p.ceiling_db ?? -1) / 20);
+      const L = this.L = Math.max(1, Math.round((p.attack_ms ?? 5) / 1000 * sampleRate));   // look-ahead (samples)
+      this.rel = Math.exp(-1 / Math.max(1, (p.release_ms ?? 50) / 1000 * sampleRate));
+      const os = this.os = Math.max(1, p.oversample ?? 4), T = this.T = ${TAPS};
+      this.ph = [];                                   // polyphase windowed-sinc: phase k = point (newest - T/2 + 1 - k/os)
+      for (let k = 0; k < os; k++) {
+        const h = new Float64Array(T); let s = 0;
+        for (let j = 0; j < T; j++) {
+          const x = j - T / 2 + k / os;               // distance of tap j from the interpolation point
+          const w = 0.5 + 0.5 * Math.cos(Math.PI * x / (T / 2 + 1));
+          h[j] = (Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x)) * w; s += h[j];
+        }
+        for (let j = 0; j < T; j++) h[j] /= s; this.ph.push(h);
+      }
+      // detection index n covers the interval (s, s+1] with s = n - T/2 ... ; audio is delayed by L + T/2 samples so
+      // the gain at the output of sample s already bounds the intervals on both sides of it (see header).
+      this.N = L + T / 2 + 1; this.di = 0; this.hist = null; this.hi = 0; this.dly = null;
+      const W = L + 1, Q = this.Q = W + 2;            // sliding minimum over the last W+1 targets (monotonic deque)
+      this.W = W; this.dq = new Float64Array(Q); this.dv = new Float64Array(Q); this.qh = 0; this.qt = 0; this.n = 0;
+      this.state = 1; this.box = new Float64Array(L + 1).fill(1); this.bi = 0; this.bsum = L + 1;
+    }
+    process(inputs, outputs) {
+      const inp = inputs[0], out = outputs[0], C = out.length, F = out[0].length, T = this.T, L = this.L, Q = this.Q;
+      if (!this.hist) { this.hist = Array.from({ length: C }, () => new Float64Array(2 * T));
+                        this.dly = Array.from({ length: C }, () => new Float64Array(this.N)); }
+      for (let i = 0; i < F; i++) {
+        let pk = 0; const hi = this.hi;
+        for (let ch = 0; ch < C; ch++) {
+          const x = inp.length ? (inp[Math.min(ch, inp.length - 1)][i] || 0) : 0, h = this.hist[ch];
+          h[hi] = x; h[hi + T] = x;                     // doubled ring: h[hi+1 .. hi+T] = last T samples, oldest first
+          for (let k = 0; k < this.os; k++) {
+            const f = this.ph[k]; let y = 0;
+            for (let j = 0; j < T; j++) y += f[j] * h[hi + 1 + j];
+            const a = y < 0 ? -y : y; if (a > pk) pk = a;
+          }
+          this.dly[ch][this.di] = x;
+        }
+        this.hi = (hi + 1) % T;
+        const tg = pk > this.c ? this.c / pk : 1, n = this.n++;
+        while (this.qt > this.qh && this.dv[(this.qt - 1) % Q] >= tg) this.qt--;
+        this.dq[this.qt % Q] = n; this.dv[this.qt % Q] = tg; this.qt++;
+        while (this.dq[this.qh % Q] < n - this.W) this.qh++;
+        const hmin = this.dv[this.qh % Q];
+        this.state = hmin < this.state ? hmin : hmin + (this.state - hmin) * this.rel;   // instant attack, exp. release
+        this.bsum += this.state - this.box[this.bi]; this.box[this.bi] = this.state; this.bi = (this.bi + 1) % (L + 1);
+        const g = Math.min(1, this.bsum / (L + 1));
+        const ri = (this.di + 1) % this.N;            // oldest = delayed by N - 1 = L + T/2 samples
+        for (let ch = 0; ch < C; ch++) out[ch][i] = this.dly[ch][ri] * g;
+        this.di = ri;
+      }
+      return true;
+    }
+  }
+  registerProcessor('muse-limiter', MuseLimiter);`;
+  const limiterLatency = (L, sr) => Math.max(1, Math.round((L.attack_ms ?? 5) / 1000 * sr)) + TAPS / 2;  // samples
+  const workletReady = new WeakMap();
+  async function addLimiter(c) {
+    if (!workletReady.has(c)) {
+      const url = URL.createObjectURL(new Blob([LIMITER_SRC], { type: 'application/javascript' }));
+      workletReady.set(c, c.audioWorklet.addModule(url).finally(() => URL.revokeObjectURL(url)));
+    }
+    return workletReady.get(c);
+  }
 
-    eng.load = async (onProgress) => {
-      const c = context(); let done = 0;
-      await Promise.all(ids.map(async id => {
-        try {                                       // a missing file is skipped (listed in eng.missing), not fatal
-          const r = await fetch(url(id)); if (!r.ok) throw Error(r.status);
-          buffers[id] = await c.decodeAudioData(await r.arrayBuffer());
-        } catch (e) { eng.missing.push(id); }
-        done++; onProgress && onProgress(done, ids.length);
-      }));
-    };
-    // automation helper: one gain node whose gain follows f(t) for scene t in [from, to], placed at ctx time `at`
-    const envNode = (f, from, to, at, rate = RATE) => {
-      const g = ctx.createGain(), n = Math.max(2, Math.ceil((to - from) * rate) + 1);
-      const v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = f(from + (to - from) * i / (n - 1));
-      g.gain.value = v[0];
-      if (to - from > 1e-3) g.gain.setValueCurveAtTime(v, at, to - from);
+  // ------------------------------------------------------------------ the ONE graph builder (live + offline)
+  // Builds every node for scene time T onwards; scene time t plays at ctx time c0 + (t - T).
+  // Returns {nodes (to stop / disconnect), latency (s, already compensated: sound for scene t leaves at c0+(t-T))}.
+  async function buildGraph(c, spec, buffers, T, c0, dest) {
+    const clips = spec.audio || [], music = spec.music || null, dur = spec.duration, ms = spec.master || {};
+    const nodes = [];
+    const out = c.createGain(); out.gain.value = Math.pow(10, (ms.gain_db || 0) / 20); nodes.push(out);
+    let lat = 0;
+    if (ms.limiter) {
+      await addLimiter(c);
+      const L = ms.limiter;
+      const lim = new AudioWorkletNode(c, 'muse-limiter', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+        channelCount: 2, channelCountMode: 'explicit', processorOptions: L });
+      out.connect(lim); lim.connect(dest); nodes.push(lim);
+      lat = limiterLatency(L, c.sampleRate) / c.sampleRate;
+    } else out.connect(dest);
+    const at = t => c0 - lat + (t - T);                 // scene time -> ctx time (latency-compensated)
+    const tableNode = (shape, up, segFrom, segTo, from) => {   // fade over [segFrom, segTo], starting at scene `from`
+      const g = c.createGain(), s = (x) => shape(up ? x : 1 - x);
+      if (from >= segTo) { g.gain.value = s(1); return g; }
+      const tbl = new Float32Array(NPT); for (let i = 0; i < NPT; i++) tbl[i] = s(i / (NPT - 1));
+      const val = u => { const p = Math.min(1, Math.max(0, u)) * (NPT - 1), i = Math.min(NPT - 2, Math.floor(p)); return tbl[i] + (tbl[i + 1] - tbl[i]) * (p - i); };
+      if (from <= segFrom) {
+        g.gain.value = tbl[0]; g.gain.setValueCurveAtTime(tbl, at(segFrom), segTo - segFrom);
+      } else {                                         // seek into the middle of a fade: rest of the same table
+        const u0 = (from - segFrom) / (segTo - segFrom), m = Math.max(2, Math.ceil(NPT * (1 - u0)));
+        const v = new Float32Array(m); for (let i = 0; i < m; i++) v[i] = val(u0 + (1 - u0) * i / (m - 1));
+        g.gain.value = v[0]; g.gain.setValueCurveAtTime(v, at(from), segTo - from);
+      }
       return g;
+    };
+    for (const a of clips) {
+      const [d0, d1] = a.time; if (d1 <= T || !buffers[a.asset]) continue;
+      const from = Math.max(d0, T), shape = a.fadeCurve === 'linear' ? lin : qsin;
+      const src = c.createBufferSource(); src.buffer = buffers[a.asset];
+      let node = src;
+      const g = c.createGain(); g.gain.value = a.gain ?? 1; node = node.connect(g);
+      if (a.fadeIn) node = node.connect(tableNode(shape, true, d0, d0 + Math.min(a.fadeIn, d1 - d0), from));
+      if (a.fadeOut) node = node.connect(tableNode(shape, false, d1 - Math.min(a.fadeOut, d1 - d0), d1, from));
+      if (a.gainKeys && a.gainKeys.length) {
+        const ks = [...a.gainKeys].sort((p, q) => p[0] - q[0]), k = c.createGain();
+        k.gain.value = keyGain(ks, from); k.gain.setValueAtTime(keyGain(ks, from), at(from));
+        for (const [t, v] of ks) if (t > from && t < d1) k.gain.linearRampToValueAtTime(v, at(t));
+        k.gain.linearRampToValueAtTime(keyGain(ks, d1), at(d1));
+        node = node.connect(k);
+      }
+      node.connect(out);
+      src.start(at(from), (a.sourceStart || 0) + (from - d0), d1 - from); nodes.push(src);
+    }
+    if (music && buffers[music.asset]) {
+      const rate = (music.duck && music.duck.rate_hz) || RATE, E = musicEnvelope(music, clips);
+      const bus = c.createGain(), i0 = Math.floor(T * rate), i1 = Math.ceil(dur * rate);
+      const v = new Float32Array(Math.max(2, i1 - i0 + 1)); for (let i = 0; i < v.length; i++) v[i] = E((i0 + i) / rate);
+      bus.gain.value = v[0]; bus.gain.setValueCurveAtTime(v, at(i0 / rate), (v.length - 1) / rate);   // samples on t_i = i/rate
+      bus.connect(out); nodes.push(bus);
+      for (const s of musicSegments(music, dur)) {
+        if (s.t1 <= T) continue;
+        const from = Math.max(s.t0, T);
+        const src = c.createBufferSource(); src.buffer = buffers[music.asset];
+        let node = src;
+        if (s.fin) node = node.connect(tableNode(qsin, true, s.fin[0], s.fin[1], from));
+        if (s.fout) node = node.connect(tableNode(qsin, false, s.fout[0], s.fout[1], from));
+        node.connect(bus);
+        src.start(at(from), s.f0 + (from - s.t0), s.t1 - from); nodes.push(src);
+      }
+    }
+    return { nodes, latency: lat };
+  }
+
+  const assetIds = spec => [...new Set([...(spec.audio || []).map(c => c.asset), ...(spec.music ? [spec.music.asset] : [])])];
+  async function loadBuffers(c, spec, sceneUrl, onProgress) {
+    const base = new URL(sceneUrl, location.href), buffers = {}, missing = [], ids = assetIds(spec); let done = 0;
+    await Promise.all(ids.map(async id => {
+      try {                                             // a missing file is skipped (listed in missing), not fatal
+        const a = (spec.assets || {})[id]; if (!a) throw Error('unknown audio asset ' + id);
+        const r = await fetch(new URL(a.src, base).href); if (!r.ok) throw Error(r.status);
+        buffers[id] = await c.decodeAudioData(await r.arrayBuffer());
+      } catch (e) { missing.push(id); }
+      done++; onProgress && onProgress(done, ids.length);
+    }));
+    return { buffers, missing };
+  }
+
+  function create(spec, sceneUrl) {
+    const dur = spec.duration;
+    let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
+    const eng = { playing: false, count: assetIds(spec).length, missing: [] };
+    const context = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 }));
+    eng.load = async (onProgress) => {
+      const r = await loadBuffers(context(), spec, sceneUrl, onProgress); buffers = r.buffers; eng.missing = r.missing;
     };
     eng.start = async (T) => {
       eng.stop(); const c = context(); if (c.state !== 'running') await c.resume();
-      T = Math.max(0, Math.min(dur, T)); T0 = T; c0 = c.currentTime + 0.12;       // small lead so every node is scheduled in time
-      const out = c.createGain(); const ms = spec.master || {};
-      out.gain.value = Math.pow(10, (ms.gain_db || 0) / 20);
-      let tail = out;
-      if (ms.limiter) {
-        const L = ms.limiter, k = c.createDynamicsCompressor();
-        k.threshold.value = L.ceiling_db; k.knee.value = 0; k.ratio.value = 20;
-        k.attack.value = (L.attack_ms || 5) / 1000; k.release.value = (L.release_ms || 50) / 1000;
-        out.connect(k); tail = k;
-      }
-      tail.connect(c.destination); live.push(out);
-      const at = t => c0 + (t - T);                   // scene time -> ctx time
-      for (const a of clips) {
-        const [d0, d1] = a.time; if (d1 <= T || !buffers[a.asset]) continue;
-        const from = Math.max(d0, T), kind = a.fadeCurve === 'linear' ? (x => Math.min(1, Math.max(0, x))) : qsin;
-        const ks = a.gainKeys && a.gainKeys.length ? [...a.gainKeys].sort((p, q) => p[0] - q[0]) : null;
-        const f = t => (a.gain ?? 1) * (a.fadeIn ? kind((t - d0) / a.fadeIn) : 1)
-          * (a.fadeOut ? kind((d1 - t) / a.fadeOut) : 1) * (ks ? keyGain(ks, t) : 1);
-        const src = c.createBufferSource(); src.buffer = buffers[a.asset];
-        src.connect(envNode(f, from, d1, at(from))).connect(out);
-        src.start(at(from), (a.sourceStart || 0) + (from - d0), d1 - from); live.push(src);
-      }
-      if (music && buffers[music.asset]) {
-        const bus = envNode(musicEnvelope(music, clips, dur), T, dur, at(T), (music.duck && music.duck.rate_hz) || RATE);
-        bus.connect(out); live.push(bus);
-        for (const s of musicSegments(music, dur)) {
-          if (s.t1 <= T) continue;
-          const from = Math.max(s.t0, T);
-          const f = t => (s.fin ? (t < s.fin[0] ? 0 : qsin((t - s.fin[0]) / (s.fin[1] - s.fin[0]))) : 1)
-            * (s.fout ? (t > s.fout[1] ? 0 : t < s.fout[0] ? 1 : qsin(1 - (t - s.fout[0]) / (s.fout[1] - s.fout[0]))) : 1);
-          const src = c.createBufferSource(); src.buffer = buffers[music.asset];
-          src.connect(envNode(f, from, s.t1, at(from))).connect(bus);
-          src.start(at(from), s.f0 + (from - s.t0), s.t1 - from); live.push(src);
-        }
-      }
+      T = Math.max(0, Math.min(dur, T)); T0 = T;
+      if (spec.master && spec.master.limiter) await addLimiter(c);
+      c0 = c.currentTime + 0.15;                        // lead so every node is scheduled in time (> limiter latency)
+      live = (await buildGraph(c, spec, buffers, T, c0, c.destination)).nodes;
       eng.playing = true;
     };
     eng.time = () => !ctx || !eng.playing ? T0 : Math.min(dur, T0 + Math.max(0, ctx.currentTime - c0));
@@ -139,5 +261,32 @@
     };
     return eng;
   }
-  window.MuseAudio = { create, musicSegments, musicEnvelope };
+
+  // Offline render of [from, to] scene seconds through the same graph. Returns an AudioBuffer (stereo).
+  async function renderOffline(spec, sceneUrl, o = {}) {
+    const sr = o.sampleRate || 48000, from = o.from || 0, to = o.to ?? spec.duration;
+    const L = spec.master && spec.master.limiter, pre = L ? limiterLatency(L, sr) : 0;   // samples of limiter latency
+    const N = Math.max(1, Math.round((to - from) * sr));
+    const c = new OfflineAudioContext({ numberOfChannels: 2, length: N + pre, sampleRate: sr });
+    const { buffers, missing } = await loadBuffers(c, spec, sceneUrl);
+    if (missing.length && !o.allowMissing) throw Error('missing audio assets: ' + missing.join(', '));
+    // c0 = latency: scene `from` is fed in at ctx time 0 and leaves the limiter at ctx time `pre` -> trimmed below
+    await buildGraph(c, spec, buffers, from, pre / sr, c.destination);
+    const full = await c.startRendering();
+    const buf = new AudioBuffer({ numberOfChannels: 2, length: N, sampleRate: sr });
+    for (let k = 0; k < 2; k++) buf.copyToChannel(full.getChannelData(k).subarray(pre, pre + N), k);
+    return buf;
+  }
+  function wav(buf) {                                   // AudioBuffer -> 32-bit float WAV (ArrayBuffer)
+    const C = buf.numberOfChannels, N = buf.length, sr = buf.sampleRate, bytes = N * C * 4;
+    const ab = new ArrayBuffer(44 + bytes), v = new DataView(ab);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + bytes, true); str(8, 'WAVE'); str(12, 'fmt '); v.setUint32(16, 16, true);
+    v.setUint16(20, 3, true); v.setUint16(22, C, true); v.setUint32(24, sr, true); v.setUint32(28, sr * C * 4, true);
+    v.setUint16(32, C * 4, true); v.setUint16(34, 32, true); str(36, 'data'); v.setUint32(40, bytes, true);
+    const ch = Array.from({ length: C }, (_, k) => buf.getChannelData(k)), f = new Float32Array(ab, 44);
+    for (let i = 0; i < N; i++) for (let k = 0; k < C; k++) f[i * C + k] = ch[k][i];
+    return ab;
+  }
+  window.MuseAudio = { create, renderOffline, wav, buildGraph, musicSegments, musicEnvelope };
 })();
