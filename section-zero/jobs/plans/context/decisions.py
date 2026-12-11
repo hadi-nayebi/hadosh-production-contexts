@@ -113,25 +113,34 @@ def main():
     now = datetime.datetime.now(ZoneInfo('America/New_York'))
     files = sorted((f for f in glob.glob(os.path.join(HERE, 'B*.md')) if re.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f),
                    key=lambda f: (C.num(os.path.basename(f)), os.path.basename(f)))
+    import sys as _s; _s.path.insert(0, os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dashboard'))
+    import arc as A   # shared beat->ARC mapping (Dashboard tree uses the same); six old groups retired (Hadi 17:15)
+    steps = A.parse_table(open(A.ARC_FILE, encoding='utf-8').read())
+    tags = {}
     per = []
     for f in files:
         b = os.path.basename(f)[:-3]
         s = score_decisions(f)
         fm = C.frontmatter(open(f, encoding='utf-8', errors='replace').read())
-        per.append({'beat': b, 'n': C.num(b), 'collection': fm.get('collection', ''), 'group': 'G%d' % (C.unit_of(C.num(b)) + 1),
-                    **s})
-    groups = []
-    for i, u in enumerate(C.UNITS):
-        bs = [p for p in per if p['group'] == 'G%d' % (i + 1)]
-        groups.append({'id': 'G%d' % (i + 1), 'name': u[0], 'first': 'B%03d' % u[2], 'last': 'B%03d' % u[3], 'beats': len(bs),
-                       'score_pct': round(100 * statistics.mean(p['score'] for p in bs), 1) if bs else 0,
-                       'rows_pct': {k: round(100.0 * sum(p['rows'][k] for p in bs) / len(bs)) if bs else 0 for k in DKEYS}})
-    summary = {'generated': now.strftime('%Y-%m-%d %H:%M EST'), 'schema': 'decisions-v1-10rows', 'keys': DKEYS, 'labels': DLABEL,
+        m = re.match(r'"?ARC-?(\d+)', str(fm.get('arc', '')))
+        if m: tags[b] = int(m.group(1))
+        per.append({'beat': b, 'n': C.num(b), 'collection': fm.get('collection', ''), **s})
+    asg = A.assign(steps, [p['beat'] for p in per], tags)
+    for p in per:
+        ns, firm = asg[p['beat']]; p['arc'] = ns; p['arc_firm'] = firm
+    arc_steps = []
+    for st in steps:
+        bs = [p for p in per if st['n'] in p['arc']]
+        arc_steps.append({'arc': st['n'], 'name': st['unit'], 'first': bs[0]['beat'] if bs else None, 'last': bs[-1]['beat'] if bs else None,
+                          'beats': len(bs), 'shared_with': sorted({n for p in bs for n in p['arc']} - {st['n']}),
+                          'score_pct': round(100 * statistics.mean(p['score'] for p in bs), 1) if bs else 0,
+                          'rows_pct': {k: round(100.0 * sum(p['rows'][k] for p in bs) / len(bs)) if bs else 0 for k in DKEYS}})
+    summary = {'generated': now.strftime('%Y-%m-%d %H:%M EST'), 'schema': 'decisions-v2-10rows-arc17', 'keys': DKEYS, 'labels': DLABEL,
                'beats': len(per), 'overall_pct': round(100 * statistics.mean(p['score'] for p in per), 1),
                'decision_ready': sum(1 for p in per if p['score'] == 1),
                'row_met': {k: sum(p['rows'][k] for p in per) for k in DKEYS},
-               'arc_ranges': arc_ranges(), 'arc_map_note': 'ARC beat ranges are v1 approximations from the ARC file; open ends = ARC map pending Hadi v2',
-               'groups': groups, 'per_beat': per}
+               'arc_ranges': arc_ranges(), 'arc_map_note': 'Beats map to ARC steps by front-matter arc: tag, else the ARC file range; shared_with = split not decided (Hadi v2)',
+               'arc_steps': arc_steps, 'per_beat': per}
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(HERE, 'DECISIONS.json')
     json.dump(summary, open(out, 'w'), indent=1)
     if '--json' in sys.argv:
