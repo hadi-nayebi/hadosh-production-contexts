@@ -102,3 +102,4 @@
 | 2026-12-11 08:26:35 | J0229 | REVIEW | Slate tool reviews: prove idempotence + live->tool byte equality + time-shift equality; copy only scene JSON (not assets) to scratch, /tmp is 512 MB |
 | 2026-12-11 08:34:06 | J0227 | JSON-M | none: lesson for JSON-M (reviewer-suggested offsets must be re-audited — both follow-up offsets failed the safe/arrow audit) goes to CND-9 |
 | 2026-12-11 08:34:51 | CND-9 | REVIEW | CONDENSED by CND-9 |
+| 2026-12-11 08:34:57 | CND-9 | JSON-M | CONDENSED by CND-9 |
