@@ -1,0 +1,381 @@
+[
+ {
+  "beat": "B013",
+  "clip": "voice-13",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-13.wav",
+  "hadi": "assets/opening/assets/twice-four/voice-13.wav",
+  "hadi_asset": "fold-voice-13",
+  "hadi_clip_time": [
+   60.078333,
+   66.308333
+  ],
+  "hadi_clip": {
+   "asset": "fold-voice-13",
+   "time": [
+    60.078333,
+    66.308333
+   ],
+   "gain": 0.8741,
+   "why": "B013 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+   "fadeIn": 0.01,
+   "fadeCurve": "linear"
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B014",
+  "clip": "voice-14",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-14.wav",
+  "hadi": "assets/opening/assets/trade-labels/voice-14.wav",
+  "hadi_asset": "swap-voice-14",
+  "hadi_clip_time": [
+   66.945,
+   74.075
+  ],
+  "hadi_clip": {
+   "asset": "swap-voice-14",
+   "time": [
+    66.945,
+    74.075
+   ],
+   "gain": 0.8705,
+   "why": "B014 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+   "fadeIn": 0.01,
+   "fadeCurve": "linear"
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B015",
+  "clip": "voice-15",
+  "ravi": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
+  "hadi": null,
+  "hadi_asset": null,
+  "hadi_clip_time": null,
+  "hadi_clip": null,
+  "mode": "ravi-only"
+ },
+ {
+  "beat": "B016",
+  "clip": "voice-16",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-16.wav",
+  "hadi": "assets/opening/assets/size-order/voice-16.wav",
+  "hadi_asset": "size-voice",
+  "hadi_clip_time": [
+   83.611667,
+   91.011667
+  ],
+  "hadi_clip": {
+   "asset": "size-voice",
+   "time": [
+    83.611667,
+    91.011667
+   ],
+   "gain": 0.8741,
+   "why": "B016 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B017",
+  "clip": "voice-17",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-17.wav",
+  "hadi": "assets/opening/assets/era-question/voice-17.wav",
+  "hadi_asset": "era-voice-17",
+  "hadi_clip_time": [
+   91.811667,
+   97.931667
+  ],
+  "hadi_clip": {
+   "asset": "era-voice-17",
+   "time": [
+    91.811667,
+    97.931667
+   ],
+   "gain": 0.8732,
+   "why": "B017 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B018",
+  "clip": "voice-18",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-18-revised.wav",
+  "hadi": "assets/opening/review-source/voice-18-revised.wav",
+  "hadi_asset": "voice-18-revised",
+  "hadi_clip_time": [
+   99.078333,
+   106.313333
+  ],
+  "hadi_clip": {
+   "asset": "voice-18-revised",
+   "time": [
+    99.078333,
+    106.313333
+   ],
+   "gain": 0.5337,
+   "why": "B018 line (revised take that is in the cut, silence-cropped as in the cut). fadeOut 0.08 s: the take is cropped mid-tail at 7.41 s (-44 dB), so it is faded out instead of stopping hard. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+   "sourceStart": 0.175,
+   "fadeIn": 0.01,
+   "fadeOut": 0.08,
+   "fadeCurve": "linear"
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B019",
+  "clip": "voice-19",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-19.wav",
+  "hadi": "assets/opening/assets/word-and-order/voice-19.wav",
+  "hadi_asset": "recap-voice-19",
+  "hadi_clip_time": [
+   106.811667,
+   114.311667
+  ],
+  "hadi_clip": {
+   "asset": "recap-voice-19",
+   "time": [
+    106.811667,
+    114.311667
+   ],
+   "gain": 0.8705,
+   "why": "B019 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+   "fadeIn": 0.01,
+   "fadeCurve": "linear"
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B020",
+  "clip": "voice-20",
+  "ravi": "assets/voice/lines/placeholder-ravi/voice-20.wav",
+  "hadi": "assets/opening/assets/closing-question/voice-20.wav",
+  "hadi_asset": "closing-voice-20",
+  "hadi_clip_time": [
+   114.745,
+   121.825
+  ],
+  "hadi_clip": {
+   "asset": "closing-voice-20",
+   "time": [
+    114.745,
+    121.825
+   ],
+   "gain": 0.8589,
+   "why": "B020 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+   "fadeIn": 0.01,
+   "fadeOut": 0.02,
+   "fadeCurve": "linear"
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B021",
+  "clip": "voice-021",
+  "ravi": "assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav",
+  "hadi": "assets/voice/lines/B021_add-one-more-number.wav",
+  "hadi_asset": "line-b021",
+  "hadi_clip_time": [
+   123.775,
+   131.365
+  ],
+  "hadi_clip": {
+   "asset": "line-b021",
+   "time": [
+    123.775,
+    131.365
+   ],
+   "gain": 0.8736,
+   "why": "B021 line: clean per-line file placed at clean-dialogue time 124.53 s + offset -2.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B022",
+  "clip": "voice-022",
+  "ravi": "assets/voice/lines/placeholder-ravi/B022_think-about-the-galleon.wav",
+  "hadi": "assets/voice/lines/B022_think-about-the-galleon.wav",
+  "hadi_asset": "line-b022",
+  "hadi_clip_time": [
+   131.48,
+   138.58
+  ],
+  "hadi_clip": {
+   "asset": "line-b022",
+   "time": [
+    131.48,
+    138.58
+   ],
+   "gain": 0.871,
+   "why": "B022 line: clean per-line file placed at clean-dialogue time 132.235 s + offset -2.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B023",
+  "clip": "voice-023",
+  "ravi": "assets/voice/lines/placeholder-ravi/B023_above-and-below-the-line.wav",
+  "hadi": "assets/voice/lines/B023_above-and-below-the-line.wav",
+  "hadi_asset": "line-b023",
+  "hadi_clip_time": [
+   139.18,
+   146.475
+  ],
+  "hadi_clip": {
+   "asset": "line-b023",
+   "time": [
+    139.18,
+    146.475
+   ],
+   "gain": 0.8765,
+   "why": "B023 line: clean per-line file placed at clean-dialogue time 140.535 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B024",
+  "clip": "voice-024",
+  "ravi": "assets/voice/lines/placeholder-ravi/B024_what-about-a-yacht.wav",
+  "hadi": "assets/voice/lines/B024_what-about-a-yacht.wav",
+  "hadi_asset": "line-b024",
+  "hadi_clip_time": [
+   146.83,
+   152.44
+  ],
+  "hadi_clip": {
+   "asset": "line-b024",
+   "time": [
+    146.83,
+    152.44
+   ],
+   "gain": 0.867,
+   "why": "B024 line: clean per-line file placed at clean-dialogue time 148.185 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B025",
+  "clip": "voice-025",
+  "ravi": "assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav",
+  "hadi": "assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
+  "hadi_asset": "line-b025",
+  "hadi_clip_time": [
+   152.74,
+   160.715
+  ],
+  "hadi_clip": {
+   "asset": "line-b025",
+   "time": [
+    152.74,
+    160.715
+   ],
+   "gain": 0.8727,
+   "why": "B025 line: clean per-line file placed at clean-dialogue time 154.095 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B026",
+  "clip": "voice-026",
+  "ravi": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
+  "hadi": "assets/voice/lines/B026_size-and-history.wav",
+  "hadi_asset": "line-b026",
+  "hadi_clip_time": [
+   160.825,
+   167.79
+  ],
+  "hadi_clip": {
+   "asset": "line-b026",
+   "time": [
+    160.825,
+    167.79
+   ],
+   "gain": 0.8696,
+   "why": "B026 line: clean per-line file placed at clean-dialogue time 162.18 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B027",
+  "clip": "voice-027",
+  "ravi": "assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav",
+  "hadi": null,
+  "hadi_asset": null,
+  "hadi_clip_time": null,
+  "hadi_clip": null,
+  "mode": "ravi-only"
+ },
+ {
+  "beat": "B028",
+  "clip": "voice-028",
+  "ravi": "assets/voice/lines/placeholder-ravi/B028_canoe-and-kayak.wav",
+  "hadi": "assets/voice/lines/B028_canoe-and-kayak.wav",
+  "hadi_asset": "line-b028",
+  "hadi_clip_time": [
+   171.985,
+   178.565
+  ],
+  "hadi_clip": {
+   "asset": "line-b028",
+   "time": [
+    171.985,
+    178.565
+   ],
+   "gain": 0.8745,
+   "why": "B028 line: clean per-line file placed at clean-dialogue time 173.74 s + offset -3.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B029",
+  "clip": "voice-029",
+  "ravi": "assets/voice/lines/placeholder-ravi/B029_almost-the-same-way.wav",
+  "hadi": "assets/voice/lines/B029_almost-the-same-way.wav",
+  "hadi_asset": "line-b029",
+  "hadi_clip_time": [
+   178.9925,
+   187.8225
+  ],
+  "hadi_clip": {
+   "asset": "line-b029",
+   "time": [
+    178.9925,
+    187.8225
+   ],
+   "gain": 0.8737,
+   "why": "B029 line: clean per-line file placed at clean-dialogue time 181.2475 s + offset -4.4 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ },
+ {
+  "beat": "B030",
+  "clip": "take-30",
+  "ravi": "assets/voice/lines/placeholder-ravi/B030_alike-v3.wav",
+  "hadi": null,
+  "hadi_asset": null,
+  "hadi_clip_time": null,
+  "hadi_clip": null,
+  "mode": "ravi-only"
+ },
+ {
+  "beat": "B031",
+  "clip": "voice-031",
+  "ravi": "assets/voice/lines/placeholder-ravi/B031_add-more-vessel-words.wav",
+  "hadi": "assets/voice/lines/B031_add-more-vessel-words.wav",
+  "hadi_asset": "line-b031",
+  "hadi_clip_time": [
+   195.713342,
+   197.865842
+  ],
+  "hadi_clip": {
+   "asset": "line-b031",
+   "time": [
+    195.713342,
+    197.865842
+   ],
+   "gain": 0.877,
+   "why": "B031 line: clean per-line file placed at clean-dialogue time 195.135 s + offset -1.566658 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  "mode": "both"
+ }
+]

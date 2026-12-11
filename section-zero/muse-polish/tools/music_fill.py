@@ -25,6 +25,10 @@ of bar b to the start of bar a costs jump + (1 - seam(a, b)) (+ off_phrase unles
 Beat times come from the scene's beats (after $include) or, with --script FILE (a list of {id, start, dur}), from
 that file; the film end is max(scene duration, script end) unless --duration is given.
 
+music.fadeOut ({at, dur}) is normally REMOVED by --write (the ending segment closes on the score's own outro).
+Opt in to keep an explicit fade (e.g. music fading with the picture at a temporary film end) with
+  music.fadeOut = {"at": S, "dur": S, "keep": true, "why": "..."}   -- --write then leaves it untouched.
+
   python3 tools/music_fill.py SCENE_ROOT.json [--script final_script.json] [--duration S] [--write] [--check]
 """
 import argparse, json, math, pathlib, sys
@@ -156,6 +160,8 @@ if a.check:
     print('music_fill --check: edits current'); sys.exit(0)
 if a.write:
     root['music']['edits'] = edits; root['music']['generated'] = gen['generated']
-    root['music'].pop('fadeOut', None)       # the ending segment closes the film on the score's own outro
+    fo = root['music'].get('fadeOut')
+    if not (isinstance(fo, dict) and fo.get('keep')):
+        root['music'].pop('fadeOut', None)   # the ending segment closes the film on the score's own outro
     root_p.write_text(json.dumps(root, indent=1, ensure_ascii=False) + '\n')
     print('music_fill: wrote', len(edits), 'edits to', root_p.name)
