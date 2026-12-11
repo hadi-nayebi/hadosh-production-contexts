@@ -306,3 +306,5 @@
 | 0e37cbbe | FIX P120+P125 | 2026-12-11 08:51:43 | running |
 | 2026-12-11 08:54:30 | J0226 | ravi-p089-builder | paused-for-verify P089 ending @3aa3be8 |
 | 44fea251 | REVIEW V137-139 J0238 (reviews J0223) | 2026-12-11 08:55:41 | running |
+| 2026-12-11 09:01:08 | 51b4468c | end | V083/J0230 PASS 0a64a5c, integrate after P051 (RESUME.md) |
+| 644401d2 | OBSERVE cut-parity J0240 | 2026-12-11 09:02:04 | running |
