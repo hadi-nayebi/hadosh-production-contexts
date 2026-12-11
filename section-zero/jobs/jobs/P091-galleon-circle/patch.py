@@ -79,6 +79,17 @@ kids.insert(idx, ring)
 
 # 3. size column: unchanged - it already draws at node 134.50 = film 136.63, just before "move" (film 136.78)
 
+# 3b. the galleon's size trace moves onto "we had a PLACE for it" so it lands before the circle starts
+#     (J0119: at 132.817-133.417 it drew to the galleon during the loop = two events at once)
+PLACE = VOICE0 + 2.76 - CLK        # "place" word start (ASR) in node time = 132.107
+sa, _ = find(d['nodes'], 'size-axis-galleon')
+assert sa['tracks']['draw'] == [[132.817, 0], [133.417, 1, 'smooth']], sa['tracks']['draw']
+D0, D1 = round(PLACE - 0.15, 6), round(PLACE + 0.45, 6)   # 0.6 s draw as before, lands 0.10 s before the loop starts
+assert D1 <= T0 - 0.08
+sa['time'][0] = round(D0 - 0.017, 6)
+sa['tracks']['draw'] = [[D0, 0], [D1, 1, 'smooth']]
+sa['why'] = sa.get('why', '') + ' Draws on "we had a place for it" (P091/J0119), landing before the galleon circle on "among the larger boats".'
+
 # 4. beat notes -------------------------------------------------------------
 for b in d['beats']:
     if b['id'] == 'B022':

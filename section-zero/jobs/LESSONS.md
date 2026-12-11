@@ -20,3 +20,4 @@
 | 2026-12-11 04:51:36 | J0120 | REVIEW | none: review |
 | 2026-12-11 04:54:09 | J0122 | REVIEW | none: review |
 | 2026-12-11 04:55:05 | J0115 | JSON-M | JSON-M: render-check only after a JSON audit (projection+overlap+key order) — added audit.py pattern; one 5-frame render sufficed |
+| 2026-12-11 04:57:53 | J0087 | TOOL | none: tool job, no playbook (TOOL is legacy cat) |

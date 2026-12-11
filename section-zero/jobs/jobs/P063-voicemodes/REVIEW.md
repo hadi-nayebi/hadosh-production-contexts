@@ -35,3 +35,12 @@ Picture path is unchanged: no renderer or layer code was touched, and only audio
 4. Root + b001-005/b006-010/b031-035 @4939b68 with voices/voice_modes stripped recursively == c5a1eaa versions (json equal; c5a1eaa versions contain no such keys).
 5. validate_scene.py --no-smooth on wt3 root: 0 errors, 2 warnings (mixed: 1 clip falls back, voice-07; ravi: 20 clips without ravi take fall back — expected), 124 beats.
 6. node applyVoiceMode(joined spec,'mixed'): spec.audio minus voiceKey == spec.audio minus voices for all 124 clips (20 carry voices). 'ravi' mode currently changes 0 srcs (no ravi takes yet) — consistent with warning in 5.
+
+## Re-review of merge 2c04733 (muse/sz-tool-voicemodes3 head, live a3dda9b merged in) — J0122, reviewer-sub P063-R3, 2026-12-11 04:54 EST
+
+**Verdict: PASS.** The merge brings in live's newer live.js and keeps exactly the voice-mode change that passed as 4939b68.
+
+1. compare muse/section-zero-polish (a3dda9b)...2c04733: ahead 2 (4939b68, 2c04733), behind 0, merge base a3dda9b = live head. 11 files changed, the same file list as c5a1eaa→4939b68.
+2. The 10 files other than live.js @2c04733 == @4939b68 (GitHub contents, byte-equal).
+3. live.js: changed lines of diff(a3dda9b→2c04733) == changed lines of diff(c5a1eaa→4939b68) (43 lines each, identical). node --check OK. Line 277: MuseAudio.create(specPlay, …, { voice: URLSearchParams 'voice' || o.voice }). Local wt3 live.js == GitHub @2c04733 (cmp).
+4. validate_scene.py --no-smooth on wt3 root: 0 errors, 2 warnings (the expected voice fallbacks: mixed voice-07; ravi 20 clips), 124 beats.

@@ -1,0 +1,7 @@
+check 1: render_slot[fast]: ticket 141 waited 37s for render.fast.lock
+check 1: [warm] scene loaded in 62.1s (1273 assets + 3 files sent, 42.4 MB; rest from page cache)
+check 1: [warm] 2 png frames in 4.7s
+check 1 wall 105.0 s  scene=pipeline/wt/system/scenes/section-zero-b001-035.final.json
+check 2: render_slot[fast]: ticket 143 waited 79s for render.fast.lock
+check 2: warm_png: job checkout's player differs from the warm server's (wt) -> COLD capture2 (/home/hatch/workspace/section-zero/polish/plans/jobs/J0100-b041-045/wt/system)
+check 2 wall 129.5 s  scene=plans/jobs/J0100-b041-045/wt/system/scenes/section-zero-b001-035.final.json

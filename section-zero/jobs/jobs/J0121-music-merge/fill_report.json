@@ -1,0 +1,133 @@
+{
+ "report": {
+  "times": "scene",
+  "end": 825.768,
+  "segments": 8,
+  "joins": 7,
+  "anchors": [
+   {
+    "beat": "B036",
+    "bar": 65,
+    "beat_t": 240.145,
+    "downbeat_t": 240.052,
+    "err_s": -0.093
+   },
+   {
+    "beat": "B049",
+    "bar": 1,
+    "beat_t": 311.875,
+    "downbeat_t": 310.647,
+    "err_s": -1.228
+   },
+   {
+    "beat": "B078",
+    "bar": 45,
+    "beat_t": 514.217,
+    "downbeat_t": 515.372,
+    "err_s": 1.155
+   },
+   {
+    "beat": "B087",
+    "bar": 13,
+    "beat_t": 631.836,
+    "downbeat_t": 631.853,
+    "err_s": 0.017
+   },
+   {
+    "beat": "(end)",
+    "bar": 69,
+    "beat_t": 825.768,
+    "downbeat_t": 804.81,
+    "err_s": -20.958
+   }
+  ],
+  "min_fill_seam": 0.309
+ },
+ "edits": [
+  {
+   "bars": [
+    1,
+    64
+   ],
+   "at": 0.03,
+   "pre_s": 0.03,
+   "why": "score from its first bar on the film grid"
+  },
+  {
+   "bars": [
+    61,
+    68
+   ],
+   "at": 225.9333,
+   "xfade_beats": 1,
+   "seam": 0.791,
+   "why": "fill: loop seam 0.79 (bar 64 -> 61)"
+  },
+  {
+   "bars": [
+    49,
+    64
+   ],
+   "at": 254.1712,
+   "xfade_beats": 1,
+   "seam": 0.789,
+   "why": "fill: loop seam 0.79 (bar 68 -> 49)"
+  },
+  {
+   "bars": [
+    1,
+    58
+   ],
+   "at": 310.647,
+   "xfade_beats": 2,
+   "seam": 0.318,
+   "why": "anchor: bar 1 on B049 (311.875 s, downbeat -1.228 s) - U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
+  },
+  {
+   "bars": [
+    45,
+    60
+   ],
+   "at": 515.3719,
+   "xfade_beats": 2,
+   "seam": -0.138,
+   "why": "anchor: bar 45 on B078 (514.217 s, downbeat +1.155 s) - U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
+  },
+  {
+   "bars": [
+    29,
+    45
+   ],
+   "at": 571.8477,
+   "xfade_beats": 1,
+   "seam": 0.637,
+   "why": "fill: loop seam 0.64 (bar 60 -> 29)"
+  },
+  {
+   "bars": [
+    13,
+    55
+   ],
+   "at": 631.8533,
+   "xfade_beats": 2,
+   "seam": 0.108,
+   "why": "anchor: bar 13 on B087 (631.836 s, downbeat +0.017 s) - U07 dictionary, text calculator, tree and the boatness ride: section B from its second phrase."
+  },
+  {
+   "bars": [
+    63,
+    74
+   ],
+   "at": 783.6321,
+   "xfade_beats": 2,
+   "seam": 0.309,
+   "why": "fill: loop seam 0.31 (bar 55 -> 63)"
+  }
+ ],
+ "generated": {
+  "by": "tools/music_fill.py",
+  "times": "scene",
+  "end_s": 825.768,
+  "closing_downbeat_s": 825.989
+ }
+}

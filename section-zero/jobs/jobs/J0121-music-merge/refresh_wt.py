@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""J0121: bring pipeline/wt (system/, tools/) to a given branch head by blob compare (EXE-wt-refresh method, J0054).
+Atomic per file (temp + os.replace); old copies saved under wt_before/. Extra local files are left in place.
+  python3 refresh_wt.py [branch]   (default muse/section-zero-polish)
+"""
+import sys, os, json, base64, pathlib, importlib.util
+H = pathlib.Path.home() / 'workspace/section-zero/polish'
+spec = importlib.util.spec_from_file_location('sz', H / 'pipeline/wt/tools/sz_job.py'); sz = importlib.util.module_from_spec(spec); spec.loader.exec_module(sz)
+br = sys.argv[1] if len(sys.argv) > 1 else sz.INTEGRATION
+wt = H / 'pipeline/wt'; bak = pathlib.Path(__file__).parent / 'wt_before'
+c = sz.head(br); files = sz.tree_of(c)
+diff = []
+for rel, sha in files.items():
+    if not rel.startswith(sz.TREE_DIRS): continue
+    p = wt / rel
+    if not p.is_file() or sz.bsha(p.read_bytes()) != sha: diff.append((rel, sha))
+print('head', c[:7], 'files', len(files), 'differ/missing', len(diff))
+for rel, sha in diff:
+    p = wt / rel; p.parent.mkdir(parents=True, exist_ok=True)
+    if p.is_file():
+        b = bak / rel; b.parent.mkdir(parents=True, exist_ok=True); b.write_bytes(p.read_bytes())
+    data = base64.b64decode(sz.api('GET', f'/git/blobs/{sha}')['content'])
+    assert sz.bsha(data) == sha, rel
+    tmp = p.with_name(p.name + '.tmp_j0121'); tmp.write_bytes(data); os.replace(tmp, p)
+    print('  updated', rel)
+json.dump({'head': c, 'updated': [r for r, _ in diff]}, open(pathlib.Path(__file__).parent / f'wt_refresh_{c[:7]}.json', 'w'), indent=1)

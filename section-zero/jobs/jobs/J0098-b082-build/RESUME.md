@@ -18,3 +18,5 @@ Paused per Hadi 04:16 rule (waiting jobs release their worker): the check render
 - S7 end: boat/houseboat/house arrows from origin read small and the reduce leaves few dots; chips houseboat/house appear late (4.05/4.6 s).
 - S4 house→houses ghost map sits far right (801,166 at kf2).
 - No pulses placed yet (chips fade in on their spoken word instead).
+
+## 04:5x EST — resumed and finished by J0115 (P078-R): see plans/jobs/J0115-p078r/REPORT.md (branch @ 31b071f). Next: P086 verify (separate agent) + integrate with 🎬 "rough visuals".
