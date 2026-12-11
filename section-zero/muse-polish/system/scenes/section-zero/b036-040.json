@@ -3071,7 +3071,17 @@
                   272.8838,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3124,7 +3134,17 @@
                   272.8838,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3181,7 +3201,17 @@
                   273.0338,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3228,7 +3258,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3286,7 +3326,17 @@
                   273.3488,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3333,7 +3383,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3391,7 +3451,17 @@
                   273.6638,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3438,7 +3508,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3496,7 +3576,17 @@
                   273.9788,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3543,7 +3633,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3601,7 +3701,17 @@
                   274.2938,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3648,7 +3758,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3706,7 +3826,17 @@
                   274.6088,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3753,7 +3883,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3811,7 +3951,17 @@
                   274.9238,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3858,7 +4008,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -3916,7 +4076,17 @@
                   275.2388,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -3963,7 +4133,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -4021,7 +4201,17 @@
                   275.5538,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -4068,7 +4258,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -4126,7 +4326,17 @@
                   275.3188,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -4173,7 +4383,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -4231,7 +4451,17 @@
                   276.1838,
                   1
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             }
           },
           {
@@ -4278,7 +4508,17 @@
                   1,
                   "smoothstep"
                 ]
-              ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-too-b040",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
             },
             "_why": "F3-A2 chip at 0.8 -> cap 27.2px @720p (>=27); staggered from cut spot to clear neighbours, inside 5% safe area"
           },
@@ -4323,318 +4563,336 @@
               1.0
             ]
           ],
-          "x": [
-            [
-              276.0667,
-              100.0
+          "x": {
+            "base": [
+              [
+                276.0667,
+                100.0
+              ],
+              [
+                276.350033,
+                100.13407,
+                "linear"
+              ],
+              [
+                276.383367,
+                101.07259,
+                "linear"
+              ],
+              [
+                276.4167,
+                103.62,
+                "linear"
+              ],
+              [
+                276.450033,
+                108.58074,
+                "linear"
+              ],
+              [
+                276.483367,
+                116.75926,
+                "linear"
+              ],
+              [
+                276.5167,
+                128.96,
+                "linear"
+              ],
+              [
+                276.550033,
+                145.98741,
+                "linear"
+              ],
+              [
+                276.583367,
+                168.64593,
+                "linear"
+              ],
+              [
+                276.6167,
+                197.74,
+                "linear"
+              ],
+              [
+                276.650033,
+                234.07407,
+                "linear"
+              ],
+              [
+                276.683367,
+                278.45259,
+                "linear"
+              ],
+              [
+                276.7167,
+                331.68,
+                "linear"
+              ],
+              [
+                276.750033,
+                394.56074,
+                "linear"
+              ],
+              [
+                276.783367,
+                467.89926,
+                "linear"
+              ],
+              [
+                276.8167,
+                552.5,
+                "linear"
+              ],
+              [
+                276.850033,
+                637.10074,
+                "linear"
+              ],
+              [
+                276.883367,
+                710.43926,
+                "linear"
+              ],
+              [
+                276.9167,
+                773.32,
+                "linear"
+              ],
+              [
+                276.950033,
+                826.54741,
+                "linear"
+              ],
+              [
+                276.983367,
+                870.92593,
+                "linear"
+              ],
+              [
+                277.0167,
+                907.26,
+                "linear"
+              ],
+              [
+                277.050033,
+                936.35407,
+                "linear"
+              ],
+              [
+                277.083367,
+                959.01259,
+                "linear"
+              ],
+              [
+                277.1167,
+                976.04,
+                "linear"
+              ],
+              [
+                277.150033,
+                988.24074,
+                "linear"
+              ],
+              [
+                277.183367,
+                996.41926,
+                "linear"
+              ],
+              [
+                277.2167,
+                1001.38,
+                "linear"
+              ],
+              [
+                277.250033,
+                1003.92741,
+                "linear"
+              ],
+              [
+                277.283367,
+                1004.86593,
+                "linear"
+              ],
+              [
+                277.3167,
+                1005.0,
+                "linear"
+              ]
             ],
-            [
-              276.350033,
-              100.13407,
-              "linear"
-            ],
-            [
-              276.383367,
-              101.07259,
-              "linear"
-            ],
-            [
-              276.4167,
-              103.62,
-              "linear"
-            ],
-            [
-              276.450033,
-              108.58074,
-              "linear"
-            ],
-            [
-              276.483367,
-              116.75926,
-              "linear"
-            ],
-            [
-              276.5167,
-              128.96,
-              "linear"
-            ],
-            [
-              276.550033,
-              145.98741,
-              "linear"
-            ],
-            [
-              276.583367,
-              168.64593,
-              "linear"
-            ],
-            [
-              276.6167,
-              197.74,
-              "linear"
-            ],
-            [
-              276.650033,
-              234.07407,
-              "linear"
-            ],
-            [
-              276.683367,
-              278.45259,
-              "linear"
-            ],
-            [
-              276.7167,
-              331.68,
-              "linear"
-            ],
-            [
-              276.750033,
-              394.56074,
-              "linear"
-            ],
-            [
-              276.783367,
-              467.89926,
-              "linear"
-            ],
-            [
-              276.8167,
-              552.5,
-              "linear"
-            ],
-            [
-              276.850033,
-              637.10074,
-              "linear"
-            ],
-            [
-              276.883367,
-              710.43926,
-              "linear"
-            ],
-            [
-              276.9167,
-              773.32,
-              "linear"
-            ],
-            [
-              276.950033,
-              826.54741,
-              "linear"
-            ],
-            [
-              276.983367,
-              870.92593,
-              "linear"
-            ],
-            [
-              277.0167,
-              907.26,
-              "linear"
-            ],
-            [
-              277.050033,
-              936.35407,
-              "linear"
-            ],
-            [
-              277.083367,
-              959.01259,
-              "linear"
-            ],
-            [
-              277.1167,
-              976.04,
-              "linear"
-            ],
-            [
-              277.150033,
-              988.24074,
-              "linear"
-            ],
-            [
-              277.183367,
-              996.41926,
-              "linear"
-            ],
-            [
-              277.2167,
-              1001.38,
-              "linear"
-            ],
-            [
-              277.250033,
-              1003.92741,
-              "linear"
-            ],
-            [
-              277.283367,
-              1004.86593,
-              "linear"
-            ],
-            [
-              277.3167,
-              1005.0,
-              "linear"
+            "add": [
+              {
+                "signal": "pulse-picture-b040",
+                "out": "scale",
+                "gain": -600.0
+              }
             ]
-          ],
-          "y": [
-            [
-              276.0667,
-              67.5
+          },
+          "y": {
+            "base": [
+              [
+                276.0667,
+                67.5
+              ],
+              [
+                276.350033,
+                67.55074,
+                "linear"
+              ],
+              [
+                276.383367,
+                67.90593,
+                "linear"
+              ],
+              [
+                276.4167,
+                68.87,
+                "linear"
+              ],
+              [
+                276.450033,
+                70.74741,
+                "linear"
+              ],
+              [
+                276.483367,
+                73.84259,
+                "linear"
+              ],
+              [
+                276.5167,
+                78.46,
+                "linear"
+              ],
+              [
+                276.550033,
+                84.90407,
+                "linear"
+              ],
+              [
+                276.583367,
+                93.47926,
+                "linear"
+              ],
+              [
+                276.6167,
+                104.49,
+                "linear"
+              ],
+              [
+                276.650033,
+                118.24074,
+                "linear"
+              ],
+              [
+                276.683367,
+                135.03593,
+                "linear"
+              ],
+              [
+                276.7167,
+                155.18,
+                "linear"
+              ],
+              [
+                276.750033,
+                178.97741,
+                "linear"
+              ],
+              [
+                276.783367,
+                206.73259,
+                "linear"
+              ],
+              [
+                276.8167,
+                238.75,
+                "linear"
+              ],
+              [
+                276.850033,
+                270.76741,
+                "linear"
+              ],
+              [
+                276.883367,
+                298.52259,
+                "linear"
+              ],
+              [
+                276.9167,
+                322.32,
+                "linear"
+              ],
+              [
+                276.950033,
+                342.46407,
+                "linear"
+              ],
+              [
+                276.983367,
+                359.25926,
+                "linear"
+              ],
+              [
+                277.0167,
+                373.01,
+                "linear"
+              ],
+              [
+                277.050033,
+                384.02074,
+                "linear"
+              ],
+              [
+                277.083367,
+                392.59593,
+                "linear"
+              ],
+              [
+                277.1167,
+                399.04,
+                "linear"
+              ],
+              [
+                277.150033,
+                403.65741,
+                "linear"
+              ],
+              [
+                277.183367,
+                406.75259,
+                "linear"
+              ],
+              [
+                277.2167,
+                408.63,
+                "linear"
+              ],
+              [
+                277.250033,
+                409.59407,
+                "linear"
+              ],
+              [
+                277.283367,
+                409.94926,
+                "linear"
+              ],
+              [
+                277.3167,
+                410.0,
+                "linear"
+              ]
             ],
-            [
-              276.350033,
-              67.55074,
-              "linear"
-            ],
-            [
-              276.383367,
-              67.90593,
-              "linear"
-            ],
-            [
-              276.4167,
-              68.87,
-              "linear"
-            ],
-            [
-              276.450033,
-              70.74741,
-              "linear"
-            ],
-            [
-              276.483367,
-              73.84259,
-              "linear"
-            ],
-            [
-              276.5167,
-              78.46,
-              "linear"
-            ],
-            [
-              276.550033,
-              84.90407,
-              "linear"
-            ],
-            [
-              276.583367,
-              93.47926,
-              "linear"
-            ],
-            [
-              276.6167,
-              104.49,
-              "linear"
-            ],
-            [
-              276.650033,
-              118.24074,
-              "linear"
-            ],
-            [
-              276.683367,
-              135.03593,
-              "linear"
-            ],
-            [
-              276.7167,
-              155.18,
-              "linear"
-            ],
-            [
-              276.750033,
-              178.97741,
-              "linear"
-            ],
-            [
-              276.783367,
-              206.73259,
-              "linear"
-            ],
-            [
-              276.8167,
-              238.75,
-              "linear"
-            ],
-            [
-              276.850033,
-              270.76741,
-              "linear"
-            ],
-            [
-              276.883367,
-              298.52259,
-              "linear"
-            ],
-            [
-              276.9167,
-              322.32,
-              "linear"
-            ],
-            [
-              276.950033,
-              342.46407,
-              "linear"
-            ],
-            [
-              276.983367,
-              359.25926,
-              "linear"
-            ],
-            [
-              277.0167,
-              373.01,
-              "linear"
-            ],
-            [
-              277.050033,
-              384.02074,
-              "linear"
-            ],
-            [
-              277.083367,
-              392.59593,
-              "linear"
-            ],
-            [
-              277.1167,
-              399.04,
-              "linear"
-            ],
-            [
-              277.150033,
-              403.65741,
-              "linear"
-            ],
-            [
-              277.183367,
-              406.75259,
-              "linear"
-            ],
-            [
-              277.2167,
-              408.63,
-              "linear"
-            ],
-            [
-              277.250033,
-              409.59407,
-              "linear"
-            ],
-            [
-              277.283367,
-              409.94926,
-              "linear"
-            ],
-            [
-              277.3167,
-              410.0,
-              "linear"
+            "add": [
+              {
+                "signal": "pulse-picture-b040",
+                "out": "scale",
+                "gain": -325.0
+              }
             ]
-          ],
+          },
           "scale": {
             "base": [
               [
@@ -5015,17 +5273,26 @@
     "pulse-picture-b040": {
       "type": "pulse",
       "at": "say-picture-b040",
-      "amount": 0.15,
+      "amount": 0.0333,
       "attack": 0.15,
       "release": 0.25,
       "mention": "B040 \"picture\": the print is the picture being kept (peak film 279.817, 20 ms before the word)"
+    },
+    "pulse-too-b040": {
+      "type": "pulse",
+      "at": "say-too-b040",
+      "amount": 0.15,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B040 \"this pattern, too\": the B039 map is the pattern being kept (peak film 280.497, 20 ms before 'too'; 0.68 s after the 'picture' pulse)"
     }
   },
   "cues": {
     "say-speed-b038": 265.7419,
     "say-axis-b038": 267.7019,
     "say-directions-b038": 269.6019,
-    "say-picture-b040": 277.5337
+    "say-picture-b040": 279.667,
+    "say-too-b040": 280.417
   },
   "tracks": {},
   "assets": {
