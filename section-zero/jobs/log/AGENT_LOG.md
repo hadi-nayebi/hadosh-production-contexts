@@ -275,3 +275,8 @@
 | 9136f20c | P135 FIX J0210 | 2026-12-11 07:20:07 | running |
 | dfe31e13 | V081 REVIEW J0200 | 2026-12-11 06:54:34 | done 07:42:21 |
 | 4aa9b8a4 | FIX P142 outline pop | 2026-12-11 07:44:15 | running |
+| 41ec4a99 | VERIFY J0211 V082 B093-094d | 2026-12-11 07:22:03 | running |
+| 6ebbaaef | FIX J0213 P141 safe-area B079/B082b | 2026-12-11 07:30:27 | running |
+| 2b92c8bd | REVIEW J0215 P126 drift camera B031-035 | 2026-12-11 07:36:40 | 2026-12-11 07:43:33 (pass) |
+| b6619fe7 | REVIEW J0216 P135 + B077 seam | 2026-12-11 07:39:10 | running |
+| 4e89ca01 | BROWSER phone check live v70+ | 2026-12-11 07:17:00 | 2026-12-11 07:29:00 (done) |
