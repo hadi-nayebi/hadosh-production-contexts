@@ -32,5 +32,8 @@ moving object stay legible; untouched beats identical.
 19:51:22–19:52:03 d072cf9d: lowered the swap-arc apexes in B011–015 so the boats clear the tray rim (`b011-015/apply.py`),
 re-applied and validated in 41 s; pushed as v12 efd3d11 in 9 s.
 
+## Lessons (edited in place, newest wins)
+- (none yet)
+
 ## Last step
-Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "JSON-M: ..." --deliverable <Drive link>` (COMMON §5).

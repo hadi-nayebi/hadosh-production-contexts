@@ -56,5 +56,8 @@ v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps mo
 (149 s load, 1629 assets, 0 failed) + 14 screenshots. Gap it missed: faded axis labels at B030 (caught by Hadi) → step 5
 is now mandatory.
 
+## Lessons (edited in place, newest wins)
+- (none yet)
+
 ## Last step
-Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "REVIEW: ..." --deliverable <Drive link>` (COMMON §5).

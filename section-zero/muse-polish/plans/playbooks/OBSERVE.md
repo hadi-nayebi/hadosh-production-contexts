@@ -27,5 +27,8 @@ Scope (stretch, theme, or open question such as the ending), the instruction tha
 First real OBSERVE run: the B021–035 label-fade finding (Hadi caught it at B030; worker 450be33a fixed it). An OBSERVE job
 would have produced: finding "axis labels fade below 4.5:1 at 188.3–195.9 s", evidence frames, objective, → PLAN.
 
+## Lessons (edited in place, newest wins)
+- (none yet)
+
 ## Last step
-Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "OBSERVE: ..." --deliverable <Drive link>` (COMMON §5).

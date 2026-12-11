@@ -1,6 +1,8 @@
 # Playbooks: common rules (read this first, every job)
 
 Pipeline (Hadi 21:43–21:53): **OBSERVE → PLAN → EXECUTE (FIX) → VERIFY (REVIEW) → CONDENSED**.
+EXECUTE is SINGLE (1–2 atomic steps: JSON-1, ASSET-ADD/SWAP/REMOVE/FLIP, PULSE-ADD, LABEL-EDIT, CUE-RETIME) or COMPOSITE
+(ordered steps, each following its own playbook): `COMPOSITE.md` (Hadi 03:30). Atomic medians: `ATOMIC_MEDIANS.md`.
 Every job has its own **instruction doc** (written by the job that created it) and produces exactly one
 **output doc** plus one **git commit**. Rules for dispatch, worker caps, branches: `../DISPATCH.md`.
 
@@ -119,8 +121,19 @@ CONDENSE GATE — PASS  (names the file + line edited in 3 and the evidence)
 - **Fix defects in the same run**; reporting a failure fixes nothing. Counting/reviewing without effect is not work.
 - **No gates, scores or kill rules Hadi did not ask for.** Retire a job whose objective is wrong (new folder), don't patch it.
 
-## 5. Last step of every playbook
-**Append/update your JOBS.md row** (`sz_job.py job end ...`), with the commit link and the Drive link of your output doc,
-and add your doc's link to the `downstream:` line of the upstream doc.
+## 5. Last step of every playbook (P090, Hadi 03:30)
+1. **Lesson (≤ 1 min):** if the job taught something (a trap, a faster way, a wrong estimate), edit the passage in the
+   playbook IN PLACE (its `## Lessons` list or the step itself; replace stale lines, don't append overrides). Read it back.
+2. **End the job:** `sz_job.py job end $J --status ... --effective "<effective: metric before→after | no effect: … |
+   faked: … | pending: <metric> BEFORE <n> | n/a: why>" --lesson "<playbook>: old → new" | "none: <why>"
+   --deliverable <Drive link>`. Both flags are required; the tool logs `plans/LESSONS.md`.
+3. If it prints **CONDENSE DUE: <category>** (5 jobs since the last condense), tell Ravi in your report; Ravi queues one
+   CONDENSED job for that category (it merges the 5 lessons into the playbook, re-measures the median, marks effectiveness,
+   then `sz_job.py lesson-condensed <cat> CND-<n>`).
+4. Add your doc's link to the `downstream:` line of the upstream doc.
+
+Ledger rules: never write or edit a JOBS.md row by hand (the J number comes only from `sz_job.py job start`; hand-written
+rows caused the J0025/J0029 duplicates and 15 short rows). REVIEW jobs start with `--of <J>`; the tool refuses the agent
+that did that job. `sz_job.py job audit` lists duplicates, short rows, missing effectiveness, self-reviews, stale running.
 
 - **Yacht model trap (P008, 2026-12-10):** `assets-intake/spatial/yacht.blend` = the approved MOTOR yacht; `src/ceramic-direction/assets/atlas/models/yacht.blend` = ChatGPT's SAILING yacht. Always name the motor model by its full path.

@@ -110,6 +110,7 @@ is in `<lock>.owner`. Put the job id in the command's paths (e.g. `plans/jobs/J0
   **8–10 s**; warm after a JSON/asset edit (scene reloads, images stay decoded) **~21–31 s**; first job after a server start ~50 s.
   It falls back to cold capture2 by itself when the server is down/too old, when the job's player code differs from wt's
   (player edits must render with their own player), or with `RENDER_COLD=1`. Batch your frames into one call (reload once).
+  ACTIVE since 02:31 EST 2026-12-11 (live 9a6f50d, J0067). Restart after a VM reboot: `bash plans/jobs/J0067-warm-activate/restart.sh` — OUTSIDE render_slot (J0081: a server started inside a hold inherited the heavy lock and blocked every render ~8 min; render_slot now runs commands with fd 9 closed and `review.py serve` refuses to start holding a render lock).
   Warm server = `pipeline/wt/system/capture/review.py serve` (root wt = live head, §9.0); a VM restart kills it — Ravi restarts
   it (render_slot warns). Measured 00:37 EST: with a heavy hold active, a 5-frame check waited **0 s** on the fast lane vs
   **120 s** on the old single lock.
@@ -157,8 +158,11 @@ something flagged). For each running job: elapsed vs reference (job-level median
 | job | family | category | stretch | agent | title | start (EST) | end (EST) | took | status | effective | commit | deliverable | note |
 | J0007 | REVIEW | REVIEW | b021-025 | 1a2b3c4d | verify J0005 label contrast | 2026-12-10 22:40:01 | 2026-12-10 22:51:13 | 11:12 | pass | effective: min contrast 2.1→6.3 | [abc1234](https://github.com/.../commit/abc1234…) | [VER-J0007](drive link) | |
 ```
-- family ∈ FIX, REVIEW, PLAN, OBSERVE; category = playbook name (JSON-1, JSON-M, JSON-P, IMG-T, IMG-C, BL-S, BL-SEQ,
-  ASSET-REMOVE, AUD-V, AUD-M, RND-R, REVIEW, OBSERVE, PLAN, CONDENSED, PUSH-INTEGRATE).
+- family ∈ FIX (= EXECUTE), EXECUTE, REVIEW, PLAN, OBSERVE; category = playbook name, checked by the tool: atomic JSON-1,
+  ASSET-ADD, ASSET-SWAP, ASSET-REMOVE, ASSET-FLIP, PULSE-ADD, LABEL-EDIT, CUE-RETIME; larger JSON-M, JSON-P, IMG-T, IMG-C,
+  BL-S, BL-SEQ, AUD-V, AUD-M, RND-R; COMPOSITE; REVIEW, OBSERVE, PLAN, CONDENSED, PUSH-INTEGRATE (+ legacy TOOL, PIPELINE,
+  RES, CHK, PUSH, AUDIT until they get playbooks). P090: every `job end` carries --effective and --lesson; REVIEW needs
+  --of and a different agent; CONDENSE every 5 jobs per category (COMMON §5).
 - status: queued → running → done (FIX) / pass / fail (REVIEW) / blocked → merged (integrator sets it on the FIX and REVIEW rows).
 - effective = set by CONDENSE (and corrected by Ravi's audit): `effective: <metric before→after>` | `no effect` | `faked`.
 - commit = the job's commit link (REVIEW: the commit it reviewed); deliverable = Drive link of its output doc.
@@ -223,4 +227,12 @@ Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
   and the stretch id / fragment file name never change. Plans, jobs, branches and locks use the stretch id (`muse/sz-b041-044`).
 - Regrouping touches the root include lists, so it lands as one integration holding the `root` lock while no job holds an affected
   fragment. Finished/in-flight stretches keep their ids.
-- Warm server restart (J0081): `bash plans/jobs/J0067-warm-activate/restart.sh` — OUTSIDE render_slot (J0081: a server started inside a hold inherited the heavy lock and blocked every render ~8 min; render_slot now runs commands with fd 9 closed and `review.py serve` refuses to start holding a render lock).
+
+- Watchdog nudge lesson (01:23 EST 2026-12-11): a nudge to log a row can make a worker end its job; nudges must say "log the row, then CONTINUE your job".
+
+## 12. Every merge adds a change-log card (Hadi 01:32)
+The live player's loading page shows the last five updates as cards from `section-zero/muse-polish/CHANGELOG.json` (newest first), then a Play button (no autoplay). So:
+- **Every merge to `muse/section-zero-polish` adds one card in the same commit:** `sz_job.py integrate <branch> --review J#### -m "…" --card card.json`. The tool fills version, date and commit; it refuses without a card unless `--no-card "<why>"` (nothing to see or hear).
+- card.json: `title` (≤8 plain words, e.g. "Beats 21–25: clearer labels"), `bullets` (1–3 short lines of what Hadi will see or hear, ≤45 characters each, no jargon, no job numbers), `beats`, `timecode` (m:ss–m:ss), `tag`: `LIVE CHANGE` (picture/sound changed) · `STORY` (script/voice/story decision) · `TOOL` (how it's built, nothing to see).
+- Story or tool jobs that matter to Hadi (arc locked, new layer merged) may add a STORY/TOOL card by editing CHANGELOG.json directly (prepend an entry, same fields + `version`, `date`, `commit`, `branch` if not the live branch). HQ-only commits: no card, or one grouped "Voice requests to ChatGPT" STORY card.
+- Write cards in plain words, British Dyslexia Association style: short lines, one idea per line, no italics, no all-caps.

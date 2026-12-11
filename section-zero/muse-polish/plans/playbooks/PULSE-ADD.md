@@ -1,0 +1,29 @@
+# PULSE-ADD: one pulse on one spoken mention
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Full method and rules: `JSON-P.md` (this is its one-pulse atomic form).
+
+## Target
+**≤ 1:15** per pulse (measured JSON-P median 1:11, n=3: 0:13, 1:11, 5:51), +~1:00 if the clip needs alignment first.
+
+## Inputs
+Object node id, spoken word + clip id, stressed syllable (1 or 2).
+
+## Steps
+1. Word time from `align.json` of the PLACED clip (or align it); onset refined to the waveform (JSON-P step 3).
+2. Rule check BEFORE writing: object at rest ≥ 0.83 s, no other pulse within 0.5 s, the word names this object.
+   Fails → stop the row, write why (that's a plan deviation, not a skip).
+3. Signal `pulse-<object>-bNNN` in YOUR fragment, `at` = onset − attack − 0.02; add it to the object's scale `add` list.
+4. Validator; print peak − onset (must be −40..0 ms).
+
+## Done when
+Peak −40..0 ms before the stressed onset, spacing ≥ 0.5 s, validator 0/0/0.
+
+## Worked example (real)
+J0039 00:35:56–00:41:47 (5:51, incl. a plaque nudge): B021/B024/B025 pulses at cues 127.640/150.427/158.210; J0055 later
+measured peaks −20 ms on "numbers"/"galleon"/"yacht".
+
+## Lessons (edited in place, newest wins)
+- Time against the placed clip in the film, never the raw take: a retime moves every onset (J0055 found 95/63 ms late).
+
+## Last step
+`sz_job.py job end $J --status done --effective "pulse offset <before>→<after> ms" --lesson "PULSE-ADD: ..."`.

@@ -28,5 +28,8 @@ outside the range.
 ## Worked example (real)
 B033 "Now, back to the tray." — line-b033b placed from the new clean take (m-muse-005).
 
+## Lessons (edited in place, newest wins)
+- (none yet)
+
 ## Last step
-Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "AUD-V: ..." --deliverable <Drive link>` (COMMON §5).

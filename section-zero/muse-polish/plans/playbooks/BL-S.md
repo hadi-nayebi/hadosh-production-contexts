@@ -30,5 +30,8 @@ v16 e98bb61 (5339e98b): thick die-cut boat stickers. `sticker/build/sticker_blen
 `variants.json` (12 BU thick, 1.6 bevel, cream edge, sun 60°), renders face+edge and shadow-only; `apply_sticker.py` registers
 and places them. 3:23 and 8:52 for the two measured render runs.
 
+## Lessons (edited in place, newest wins)
+- (none yet)
+
 ## Last step
-Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "BL-S: ..." --deliverable <Drive link>` (COMMON §5).

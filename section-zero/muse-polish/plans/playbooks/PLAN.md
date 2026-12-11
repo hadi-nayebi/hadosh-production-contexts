@@ -37,5 +37,8 @@ PLN-n.r2, old → new row) the same run, then the row continues.
 ## Worked example
 `plans/` B021–025 v1 by 388d4c1e (planning coordinator 42e986f8): plan compared with ChatGPT's version and STANDARDS.md.
 
+## Lessons (edited in place, newest wins)
+- (none yet)
+
 ## Last step
-Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "PLAN: ..." --deliverable <Drive link>` (COMMON §5).
