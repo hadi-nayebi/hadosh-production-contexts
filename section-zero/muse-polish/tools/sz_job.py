@@ -102,6 +102,7 @@ def unlock(jid):
 
 PLAYBOOKS = POLISH / 'plans/playbooks'
 LEGACY_CATS = {'TOOL', 'PIPELINE', 'RES', 'CHK', 'PUSH', 'AUDIT', 'BUILD', 'ART', 'HQ'}   # no playbook yet (P090)
+ENFORCE_FROM = dt.datetime(2026, 12, 11, 3, 45, 0, tzinfo=dt.timezone(dt.timedelta(hours=-5)))   # P090 merge (EST)
 EFFECTIVE_RE = re.compile(r'^(effective|no effect|faked|pending|n/a)\b', re.I)
 
 def _jobrow(lines, jid):
@@ -119,7 +120,7 @@ def job_start(a):
         if not getattr(a, 'of', None): sys.exit('REVIEW jobs need --of J00NN (the job being reviewed)')
         rv = _jobrow(JOBS.read_text().splitlines(), a.of) if JOBS.exists() else None
         if rv is None: sys.exit(f'{a.of} not in ledger')
-        if rv[4].split()[0] == a.agent.split()[0]:
+        if len(rv) > 4 and rv[4].split() and rv[4].split()[0] == a.agent.split()[0]:
             sys.exit(f'{a.agent} did {a.of} and cannot review it: ask Ravi for a separate reviewer')
         a.title = f'{a.title} (reviews {a.of})'
     def f(lines):
@@ -137,7 +138,15 @@ def job_start(a):
 
 def job_update(jid, status, commit=None, deliverable=None, note=None, end=False, effective=None, lesson=None):
     done = {}
-    if end and status not in ('blocked', 'queued', 'superseded'):
+    grace = False   # rows started before P090 went live keep their old end flow: warn, never refuse (P090-R)
+    if end and JOBS.exists():
+        r0 = _jobrow(JOBS.read_text().splitlines(), jid)
+        try: grace = r0 is not None and dt.datetime.strptime(r0[6], '%Y-%m-%d %H:%M:%S').replace(tzinfo=NY) < ENFORCE_FROM
+        except Exception: grace = True
+    if end and grace and (not effective or not EFFECTIVE_RE.match(effective) or not lesson):
+        print(f'WARNING: {jid} started before P090 rules ({ENFORCE_FROM:%H:%M} EST): closing it, but give --effective and '
+              '--lesson next time; `job audit` will list it', file=sys.stderr)
+    elif end and status not in ('blocked', 'queued', 'superseded'):
         if not effective or not EFFECTIVE_RE.match(effective):
             sys.exit('job end needs --effective "effective: <metric before→after>" | "no effect: ..." | "faked: ..." | '
                      '"pending: <metric> BEFORE <n>, VERIFY measures AFTER" | "n/a: <why>" (P090: every row)')
