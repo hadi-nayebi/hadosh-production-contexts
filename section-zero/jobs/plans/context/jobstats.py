@@ -28,8 +28,8 @@ res = {'total': len(jobs),
 rev = [j['review'] for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective')]
 res['reviewed'] = len(rev)
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
-res['wrong'] = sum(int(r.get('wrong') or 0) for r in rev)
-res['checked'] = res['wrong'] + sum(int(r.get('ok') or 0) for r in rev)
+res['wrong'] = sum(int(r.get('wrong') or r.get('verified_wrong') or 0) for r in rev)
+res['checked'] = res['wrong'] + sum(int(r.get('ok') or r.get('verified_ok') or 0) for r in rev)
 mins = [float(r['minutes']) for r in rev if re.match(r'^[\d.]+$', r.get('minutes', ''))]
 res['median_min'] = round(statistics.median(mins), 1) if mins else None
 ghosts = []
