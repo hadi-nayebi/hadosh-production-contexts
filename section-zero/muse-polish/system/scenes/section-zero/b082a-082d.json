@@ -8,7 +8,8 @@
   "build_job": "P078",
   "talking_point": "Shared steps in LOCAL MAPS (man→woman, brother→sister, king→queen, boat→boats, sail→sailed); thin to boat/houseboat/house (per PLN-P057)",
   "kind": "space3d",
-  "plan": "plans/plan/PLN-P062-full-video.md §2"
+  "plan": "plans/plan/PLN-P062-full-video.md §2",
+  "build": "J0098 (P078) rough pass + J0115 (P078-R) JSON-audit fixes: gen at plans/jobs/J0115-p078r/gen_b082.py (params.json), audit plans/jobs/J0115-p078r/audit.py"
  },
  "beats": [
   {
@@ -16,16 +17,30 @@
    "title": "One step across the ball: man to woman",
    "unit": "U06",
    "start": 557.455,
-   "end": 565.155,
+   "end": 565.365,
    "purpose": "One step across the ball: man to woman — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
-    "narration": "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen.",
-    "on_screen_text": [],
-    "on_screen_text_note": "set by the stretch build job"
+    "narration": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen.",
+    "on_screen_text": [
+     "people",
+     "man",
+     "woman",
+     "brother",
+     "sister",
+     "king",
+     "queen"
+    ],
+    "on_screen_text_note": "chips/tags (images) anchored to space points (J0098)"
    },
    "visual": {
-    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+    "notes": "S1 three step flicks; S2 people local map opens, amber man->woman; S3 same arrow glides to brother->sister, copy to king->queen. Rough pass (P078/J0098), plan PLN-P057.",
+    "layers": [
+     {
+      "layer": "b082-film",
+      "why": "S1 three step flicks; S2 people local map opens, amber man->woman; S3 same arrow glides to brother->sister, copy to king->queen."
+     }
+    ]
    },
    "audio": {
     "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
@@ -33,23 +48,40 @@
     "sfx": []
    },
    "status": "new (new); wording per final_script.json (P062/P065)",
-   "timing": "estimate 7.7 s (est); P068 replaces with the measured Ravi take"
+   "timing": "Ravi take 7.210 s placed 557.555-564.765 (P086-V082/J0125, beat clock from measured take, gap 0.6 s); visuals keyed to cue v-B082a = clip start"
   },
   {
    "id": "B082b",
    "title": "Other shared steps: plural, past",
    "unit": "U06",
-   "start": 565.155,
-   "end": 569.255,
+   "start": 565.365,
+   "end": 572.418,
    "purpose": "Other shared steps: plural, past — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
-    "narration": "Others do too: one boat to many boats, sail to sailed.",
-    "on_screen_text": [],
-    "on_screen_text_note": "set by the stretch build job"
+    "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed.",
+    "on_screen_text": [
+     "things people make",
+     "boat",
+     "boats",
+     "house",
+     "houses",
+     "things people do",
+     "sail",
+     "sailed",
+     "row",
+     "rowed"
+    ],
+    "on_screen_text_note": "chips/tags (images) anchored to space points (J0098)"
    },
    "visual": {
-    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+    "notes": "S4 things-people-make map: green boat->boats (+ ghost house->houses); S5 things-people-do map: blue sail->sailed (+ ghost row->rowed). Rough pass (P078/J0098), plan PLN-P057.",
+    "layers": [
+     {
+      "layer": "b082-film",
+      "why": "S4 things-people-make map: green boat->boats (+ ghost house->houses); S5 things-people-do map: blue sail->sailed (+ ghost row->rowed)."
+     }
+    ]
    },
    "audio": {
     "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
@@ -57,23 +89,33 @@
     "sfx": []
    },
    "status": "new (new); wording per final_script.json (P062/P065)",
-   "timing": "estimate 4.1 s (est); P068 replaces with the measured Ravi take"
+   "timing": "Ravi take 6.353 s placed 565.465-571.818 (P086-V082/J0125, beat clock from measured take, gap 0.6 s); visuals keyed to cue v-B082b = clip start"
   },
   {
    "id": "B082c",
    "title": "One direction, many words",
    "unit": "U06",
-   "start": 569.255,
-   "end": 572.655,
+   "start": 572.418,
+   "end": 577.249,
    "purpose": "One direction, many words — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
-    "narration": "Each step is one direction, shared by many words.",
-    "on_screen_text": [],
-    "on_screen_text_note": "set by the stretch build job"
+    "narration": "Each step is one direction, shared by many pairs of words, all over the ball.",
+    "on_screen_text": [
+     "people",
+     "things people make",
+     "things people do"
+    ],
+    "on_screen_text_note": "chips/tags (images) anchored to space points (J0098)"
    },
    "visual": {
-    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+    "notes": "S6 pull back: a dozen local maps on three branches; arrows draw in three colour waves on \"one direction\". Rough pass (P078/J0098), plan PLN-P057.",
+    "layers": [
+     {
+      "layer": "b082-film",
+      "why": "S6 pull back: a dozen local maps on three branches; arrows draw in three colour waves on \"one direction\"."
+     }
+    ]
    },
    "audio": {
     "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
@@ -81,23 +123,33 @@
     "sfx": []
    },
    "status": "new (new); wording per final_script.json (P062/P065)",
-   "timing": "estimate 3.4 s (est); P068 replaces with the measured Ravi take"
+   "timing": "Ravi take 4.131 s placed 572.518-576.649 (P086-V082/J0125, beat clock from measured take, gap 0.6 s); visuals keyed to cue v-B082c = clip start"
   },
   {
    "id": "B082d",
    "title": "Thin it out to a handful",
    "unit": "U06",
-   "start": 572.655,
-   "end": 578.855,
+   "start": 577.249,
+   "end": 582.798,
    "purpose": "Thin it out to a handful — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.",
-    "on_screen_text": [],
-    "on_screen_text_note": "set by the stretch build job"
+    "on_screen_text": [
+     "boat",
+     "houseboat",
+     "house"
+    ],
+    "on_screen_text_note": "chips/tags (images) anchored to space points (J0098)"
    },
    "visual": {
-    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+    "notes": "S7 halos close; dots lift into spokes on \"hundreds of thousands of arrows\"; reduce to a handful; boat / houseboat / house arrows + chips. Rough pass (P078/J0098), plan PLN-P057.",
+    "layers": [
+     {
+      "layer": "b082-film",
+      "why": "S7 halos close; dots lift into spokes on \"hundreds of thousands of arrows\"; reduce to a handful; boat / houseboat / house arrows + chips."
+     }
+    ]
    },
    "audio": {
     "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
@@ -105,12 +157,10067 @@
     "sfx": []
    },
    "status": "new (new); wording per final_script.json (P062/P065)",
-   "timing": "estimate 6.2 s (est); P068 replaces with the measured Ravi take"
+   "timing": "Ravi take 4.849 s placed 577.349-582.198 (P086-V082/J0125, beat clock from measured take, gap 0.6 s); visuals keyed to cue v-B082d = clip start"
   }
  ],
- "nodes": {},
+ "nodes": {
+  "in-film-b082a": [
+   {
+    "id": "b082-film",
+    "type": "group",
+    "time": [
+     "b082-in",
+     "b082-out"
+    ],
+    "why": "B082a-d: shared steps drawn inside local maps (PLN-P057 S1-S7), one space3d layer + anchored chips; rough pass (P078)",
+    "children": [
+     {
+      "id": "b082-bg",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M0 0H1280V720H0Z",
+       "fill": {
+        "color": "#bcaf9b"
+       },
+       "strokes": []
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          -0.5
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          0.0
+         ],
+         1,
+         "standard"
+        ]
+       ]
+      },
+      "why": "the language-space stage (beige, as in the space3d look): the ball scene dissolves in over the previous picture"
+     },
+     {
+      "id": "b082-world",
+      "type": "space3d",
+      "space": "s082",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "prims": [
+       {
+        "id": "ball",
+        "kind": "sphereDots",
+        "center": [
+         0,
+         0,
+         0
+        ],
+        "radius": 1,
+        "families": [
+         {
+          "count": 120,
+          "seed": 100,
+          "color": "#7d6446",
+          "around": [
+           0.30109,
+           -0.82297,
+           0.48174
+          ]
+         },
+         {
+          "count": 120,
+          "seed": 101,
+          "color": "#6e5a38",
+          "around": [
+           -0.68074,
+           -0.72199,
+           0.12377
+          ]
+         },
+         {
+          "count": 120,
+          "seed": 102,
+          "color": "#5d6448",
+          "around": [
+           0.84631,
+           -0.43347,
+           -0.30962
+          ]
+         },
+         {
+          "count": 120,
+          "seed": 103,
+          "color": "#66704c",
+          "around": [
+           -0.35221,
+           0.55347,
+           0.75473
+          ]
+         },
+         {
+          "count": 120,
+          "seed": 104,
+          "color": "#7a6a58",
+          "around": [
+           0.46726,
+           0.67493,
+           -0.57109
+          ]
+         },
+         {
+          "count": 120,
+          "seed": 105,
+          "color": "#6a6258",
+          "around": [
+           -0.55347,
+           0.35221,
+           -0.75473
+          ]
+         },
+         {
+          "count": 260,
+          "seed": 99,
+          "color": "#8a7a62"
+         }
+        ],
+        "spread": 0.62,
+        "dotPx": 2.4,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            -0.45
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            0.05
+           ],
+           0.85,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            2.736
+           ],
+           0.85
+          ],
+          [
+           [
+            "f-B082d",
+            3.307
+           ],
+           0.35,
+           "standard"
+          ]
+         ],
+         "lift": [
+          [
+           [
+            "f-B082d",
+            0.834
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            1.645
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            2.321
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            3.12
+           ],
+           0,
+           "standard"
+          ]
+         ],
+         "reduce": [
+          [
+           [
+            "f-B082d",
+            2.215
+           ],
+           980
+          ],
+          [
+           [
+            "f-B082d",
+            3.12
+           ],
+           60,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "halos",
+        "kind": "polylineSet",
+        "asset": "b082-halos",
+        "set": "halos",
+        "fills": {
+         "pm0": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082a",
+              1.75
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082a",
+              2.35
+             ],
+             0.75,
+             "standard"
+            ],
+            [
+             [
+              "f-B082a",
+              4.55
+             ],
+             0.75
+            ],
+            [
+             [
+              "f-B082a",
+              4.95
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              0.153
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082b",
+              0.966
+             ],
+             0.35,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              3.811
+             ],
+             0.35
+            ],
+            [
+             [
+              "f-B082b",
+              4.653
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "pm1": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082a",
+              4.15
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082a",
+              4.75
+             ],
+             0.75,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              0.153
+             ],
+             0.75
+            ],
+            [
+             [
+              "f-B082b",
+              0.966
+             ],
+             0.38,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              3.811
+             ],
+             0.38
+            ],
+            [
+             [
+              "f-B082b",
+              4.653
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "pm2": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082a",
+              5.75
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082a",
+              6.3
+             ],
+             0.5,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              0.153
+             ],
+             0.5
+            ],
+            [
+             [
+              "f-B082b",
+              0.966
+             ],
+             0.25,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              3.811
+             ],
+             0.25
+            ],
+            [
+             [
+              "f-B082b",
+              4.653
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "mk0": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082b",
+              1.169
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082b",
+              1.815
+             ],
+             0.75,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              3.867
+             ],
+             0.75
+            ],
+            [
+             [
+              "f-B082b",
+              4.794
+             ],
+             0.4,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              4.865
+             ],
+             0.4
+            ],
+            [
+             [
+              "f-B082b",
+              5.41
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "mk1": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082b",
+              3.313
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082b",
+              3.811
+             ],
+             0.45,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              3.867
+             ],
+             0.45
+            ],
+            [
+             [
+              "f-B082b",
+              4.794
+             ],
+             0.3,
+             "standard"
+            ],
+            [
+             [
+              "f-B082b",
+              4.865
+             ],
+             0.3
+            ],
+            [
+             [
+              "f-B082b",
+              5.41
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "do0": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082b",
+              3.867
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082b",
+              4.653
+             ],
+             0.75,
+             "standard"
+            ],
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0.75
+            ],
+            [
+             [
+              "f-B082c",
+              0.7
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "do1": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082b",
+              5.872
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082b",
+              6.322
+             ],
+             0.45,
+             "standard"
+            ],
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0.45
+            ],
+            [
+             [
+              "f-B082c",
+              0.7
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g00": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g01": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g02": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g03": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g10": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g11": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g12": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g13": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g20": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g21": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g22": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         },
+         "g23": {
+          "color": "#ece2cc",
+          "glow": 22,
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "f-B082c",
+              0.1
+             ],
+             0
+            ],
+            [
+             [
+              "f-B082c",
+              0.6
+             ],
+             0.7,
+             "standard"
+            ],
+            [
+             [
+              "f-B082d",
+              0.22
+             ],
+             0.7
+            ],
+            [
+             [
+              "f-B082d",
+              0.604
+             ],
+             0,
+             "standard"
+            ]
+           ]
+          }
+         }
+        }
+       },
+       {
+        "id": "fl0",
+        "kind": "arrow",
+        "from": "fl0-a",
+        "to": "fl0-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082a",
+            0.15
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            0.43
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            0.15
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            0.7
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            1.2
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "fl1",
+        "kind": "arrow",
+        "from": "fl1-a",
+        "to": "fl1-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082a",
+            0.42
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            0.7
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            0.42
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            0.97
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            1.47
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "fl2",
+        "kind": "arrow",
+        "from": "fl2-a",
+        "to": "fl2-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082a",
+            0.69
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            0.97
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            0.69
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            1.24
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            1.74
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm0-frame",
+        "kind": "frame",
+        "at": "pm0-c",
+        "axes": [
+         [
+          0.9012,
+          0.43341,
+          -0.0
+         ],
+         [
+          -0.09698,
+          0.20164,
+          0.97465
+         ],
+         [
+          0.42243,
+          -0.87835,
+          0.22375
+         ]
+        ],
+        "length": 0.0567,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            1.75
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082a",
+            2.35
+           ],
+           0.413,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            4.55
+           ],
+           0.413
+          ],
+          [
+           [
+            "f-B082a",
+            4.95
+           ],
+           0.385,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.385
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.193,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.193
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm0-dots",
+        "kind": "dots",
+        "names": [
+         "pm0-a",
+         "pm0-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            2.0
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            2.4
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            4.55
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            4.95
+           ],
+           0.6,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.6
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.35,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.35
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm0-step",
+        "kind": "arrow",
+        "from": "pm0-a",
+        "to": "pm0-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082a",
+            3.15
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            3.62
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            2.0
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            2.4
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            4.55
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            4.95
+           ],
+           0.6,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.6
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.35,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.35
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm1-frame",
+        "kind": "frame",
+        "at": "pm1-c",
+        "axes": [
+         [
+          0.93912,
+          0.34358,
+          -0.0
+         ],
+         [
+          -0.16552,
+          0.45241,
+          0.87632
+         ],
+         [
+          0.30109,
+          -0.82297,
+          0.48174
+         ]
+        ],
+        "length": 0.0567,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            4.15
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082a",
+            4.75
+           ],
+           0.413,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.413
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.209,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.209
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm1-dots",
+        "kind": "dots",
+        "names": [
+         "pm1-a",
+         "pm1-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            4.3
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            4.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            6.0
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            6.4
+           ],
+           0.75,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.75
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.4,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.4
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm2-frame",
+        "kind": "frame",
+        "at": "pm2-c",
+        "axes": [
+         [
+          0.97642,
+          0.21587,
+          -0.0
+         ],
+         [
+          -0.15091,
+          0.68261,
+          0.71503
+         ],
+         [
+          0.15435,
+          -0.69817,
+          0.69909
+         ]
+        ],
+        "length": 0.0567,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            5.75
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082a",
+            6.3
+           ],
+           0.275,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.275
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.138,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.138
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "pm2-dots",
+        "kind": "dots",
+        "names": [
+         "pm2-a",
+         "pm2-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            5.95
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            6.3
+           ],
+           0.85,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.85
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.4,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.4
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "cp1",
+        "kind": "arrow",
+        "from": "cp1-a",
+        "to": "cp1-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            4.2
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            4.35
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            6.0
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            6.4
+           ],
+           0.85,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.75
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.4,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.4
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "cp2",
+        "kind": "arrow",
+        "from": "cp2-a",
+        "to": "cp2-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            5.85
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            6.0
+           ],
+           0.85,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.85
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0.4,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.4
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "mk0-frame",
+        "kind": "frame",
+        "at": "mk0-c",
+        "axes": [
+         [
+          0.72759,
+          -0.68601,
+          0.0
+         ],
+         [
+          0.08491,
+          0.09005,
+          0.99231
+         ],
+         [
+          -0.68074,
+          -0.72199,
+          0.12377
+         ]
+        ],
+        "length": 0.0588,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            1.169
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082b",
+            1.815
+           ],
+           0.413,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.413
+          ],
+          [
+           [
+            "f-B082b",
+            4.794
+           ],
+           0.22,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            4.865
+           ],
+           0.22
+          ],
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "mk0-dots",
+        "kind": "dots",
+        "names": [
+         "mk0-a",
+         "mk0-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            1.337
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            1.815
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082b",
+            4.794
+           ],
+           0.45,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            4.865
+           ],
+           0.45
+          ],
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "mk0-step",
+        "kind": "arrow",
+        "from": "mk0-a",
+        "to": "mk0-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082b",
+            2.69
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            3.146
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            1.337
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            1.815
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082b",
+            4.794
+           ],
+           0.45,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            4.865
+           ],
+           0.45
+          ],
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "mk1-frame",
+        "kind": "frame",
+        "at": "mk1-c",
+        "axes": [
+         [
+          0.83324,
+          -0.55292,
+          0.0
+         ],
+         [
+          0.20857,
+          0.31431,
+          0.92613
+         ],
+         [
+          -0.51207,
+          -0.77168,
+          0.37722
+         ]
+        ],
+        "length": 0.0504,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            3.313
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082b",
+            3.811
+           ],
+           0.248,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.248
+          ],
+          [
+           [
+            "f-B082b",
+            4.794
+           ],
+           0.165,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            4.865
+           ],
+           0.165
+          ],
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "mk1-dots",
+        "kind": "dots",
+        "names": [
+         "mk1-a",
+         "mk1-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            3.424
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.8,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.8
+          ],
+          [
+           [
+            "f-B082b",
+            4.794
+           ],
+           0.4,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            4.865
+           ],
+           0.4
+          ],
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "mk1-step",
+        "kind": "arrow",
+        "from": "mk1-a",
+        "to": "mk1-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082b",
+            3.424
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            3.424
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.8,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.8
+          ],
+          [
+           [
+            "f-B082b",
+            4.794
+           ],
+           0.4,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            4.865
+           ],
+           0.4
+          ],
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "do0-frame",
+        "kind": "frame",
+        "at": "do0-c",
+        "axes": [
+         [
+          0.45588,
+          0.89004,
+          -0.0
+         ],
+         [
+          0.27558,
+          -0.14115,
+          0.95086
+         ],
+         [
+          0.84631,
+          -0.43347,
+          -0.30962
+         ]
+        ],
+        "length": 0.0588,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           0.413,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0.413
+          ],
+          [
+           [
+            "f-B082c",
+            0.7
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "do0-dots",
+        "kind": "dots",
+        "names": [
+         "do0-a",
+         "do0-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            4.07
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "do0-step",
+        "kind": "arrow",
+        "from": "do0-a",
+        "to": "do0-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082b",
+            5.41
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            5.872
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            4.07
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            4.653
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "do1-frame",
+        "kind": "frame",
+        "at": "do1-c",
+        "axes": [
+         [
+          0.31051,
+          0.95057,
+          -0.0
+         ],
+         [
+          0.0441,
+          -0.01441,
+          0.99892
+         ],
+         [
+          0.94955,
+          -0.31018,
+          -0.04639
+         ]
+        ],
+        "length": 0.0504,
+        "style": "b082-axis",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            5.872
+           ],
+           0.0
+          ],
+          [
+           [
+            "f-B082b",
+            6.322
+           ],
+           0.248,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0.248
+          ],
+          [
+           [
+            "f-B082c",
+            0.7
+           ],
+           0.0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "do1-dots",
+        "kind": "dots",
+        "names": [
+         "do1-a",
+         "do1-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            5.985
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            6.375
+           ],
+           0.8,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0.8
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "do1-step",
+        "kind": "arrow",
+        "from": "do1-a",
+        "to": "do1-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082b",
+            6.041
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            6.475
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            5.985
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            6.375
+           ],
+           0.8,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0.8
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g00-dots",
+        "kind": "dots",
+        "names": [
+         "g00-a",
+         "g00-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g00-step",
+        "kind": "arrow",
+        "from": "g00-a",
+        "to": "g00-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.64
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.94
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g01-dots",
+        "kind": "dots",
+        "names": [
+         "g01-a",
+         "g01-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g01-step",
+        "kind": "arrow",
+        "from": "g01-a",
+        "to": "g01-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.67
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.97
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g02-dots",
+        "kind": "dots",
+        "names": [
+         "g02-a",
+         "g02-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g02-step",
+        "kind": "arrow",
+        "from": "g02-a",
+        "to": "g02-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.7
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.0
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g03-dots",
+        "kind": "dots",
+        "names": [
+         "g03-a",
+         "g03-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g03-step",
+        "kind": "arrow",
+        "from": "g03-a",
+        "to": "g03-b",
+        "style": "b082-step-gender",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.73
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.03
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g10-dots",
+        "kind": "dots",
+        "names": [
+         "g10-a",
+         "g10-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g10-step",
+        "kind": "arrow",
+        "from": "g10-a",
+        "to": "g10-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.89
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.19
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g11-dots",
+        "kind": "dots",
+        "names": [
+         "g11-a",
+         "g11-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g11-step",
+        "kind": "arrow",
+        "from": "g11-a",
+        "to": "g11-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.92
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.22
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g12-dots",
+        "kind": "dots",
+        "names": [
+         "g12-a",
+         "g12-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g12-step",
+        "kind": "arrow",
+        "from": "g12-a",
+        "to": "g12-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.95
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.25
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g13-dots",
+        "kind": "dots",
+        "names": [
+         "g13-a",
+         "g13-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g13-step",
+        "kind": "arrow",
+        "from": "g13-a",
+        "to": "g13-b",
+        "style": "b082-step-plural",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            0.98
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.28
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g20-dots",
+        "kind": "dots",
+        "names": [
+         "g20-a",
+         "g20-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g20-step",
+        "kind": "arrow",
+        "from": "g20-a",
+        "to": "g20-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            1.14
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.44
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g21-dots",
+        "kind": "dots",
+        "names": [
+         "g21-a",
+         "g21-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g21-step",
+        "kind": "arrow",
+        "from": "g21-a",
+        "to": "g21-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            1.17
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.47
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g22-dots",
+        "kind": "dots",
+        "names": [
+         "g22-a",
+         "g22-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g22-step",
+        "kind": "arrow",
+        "from": "g22-a",
+        "to": "g22-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            1.2
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.5
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g23-dots",
+        "kind": "dots",
+        "names": [
+         "g23-a",
+         "g23-b"
+        ],
+        "dotPx": 4.2,
+        "fill": "#3a2a18",
+        "widthMode": "depth",
+        "kMin": 0.5,
+        "kMax": 1.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "g23-step",
+        "kind": "arrow",
+        "from": "g23-a",
+        "to": "g23-b",
+        "style": "b082-step-past",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082c",
+            1.23
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            1.53
+           ],
+           1,
+           "decelerate"
+          ]
+         ],
+         "opacity": [
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082c",
+            0.6
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082d",
+            0.22
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082d",
+            0.604
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "end-boat-arrow",
+        "kind": "arrow",
+        "from": "end-o",
+        "to": "end-boat",
+        "style": "b082-arrow-direction",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082d",
+            2.98
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            3.45
+           ],
+           1,
+           "decelerate"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "end-houseboat-arrow",
+        "kind": "arrow",
+        "from": "end-o",
+        "to": "end-houseboat",
+        "style": "b082-arrow-direction",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082d",
+            3.213
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            3.7
+           ],
+           1,
+           "decelerate"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "end-house-arrow",
+        "kind": "arrow",
+        "from": "end-o",
+        "to": "end-house",
+        "style": "b082-arrow-direction",
+        "tracks": {
+         "draw": [
+          [
+           [
+            "f-B082d",
+            3.45
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            3.939
+           ],
+           1,
+           "decelerate"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-man-ld",
+        "kind": "leader",
+        "from": "pm0-a",
+        "to": {
+         "node": "b082-lab-man",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            2.95
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            3.25
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            4.55
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            4.95
+           ],
+           0.6,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.6
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-woman-ld",
+        "kind": "leader",
+        "from": "pm0-b",
+        "to": {
+         "node": "b082-lab-woman",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            3.45
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            3.75
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            4.55
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            4.95
+           ],
+           0.6,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.6
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-brother-ld",
+        "kind": "leader",
+        "from": "pm1-a",
+        "to": {
+         "node": "b082-lab-brother",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            4.45
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            4.75
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            6.0
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            6.4
+           ],
+           0.75,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.75
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-sister-ld",
+        "kind": "leader",
+        "from": "pm1-b",
+        "to": {
+         "node": "b082-lab-sister",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            4.95
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            5.25
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082a",
+            6.0
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082a",
+            6.4
+           ],
+           0.75,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.75
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-king-ld",
+        "kind": "leader",
+        "from": "pm2-a",
+        "to": {
+         "node": "b082-lab-king",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            6.05
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            6.35
+           ],
+           0.85,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.85
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-queen-ld",
+        "kind": "leader",
+        "from": "pm2-b",
+        "to": {
+         "node": "b082-lab-queen",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082a",
+            6.55
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082a",
+            6.85
+           ],
+           0.85,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            0.153
+           ],
+           0.85
+          ],
+          [
+           [
+            "f-B082b",
+            0.966
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-boat-ld",
+        "kind": "leader",
+        "from": "mk0-a",
+        "to": {
+         "node": "b082-lab-boat",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            2.41
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            2.79
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082b",
+            4.212
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-boats-ld",
+        "kind": "leader",
+        "from": "mk0-b",
+        "to": {
+         "node": "b082-lab-boats",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            2.94
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            3.257
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082b",
+            3.867
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082b",
+            4.212
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-sail-ld",
+        "kind": "leader",
+        "from": "do0-a",
+        "to": {
+         "node": "b082-lab-sail",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            5.219
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            5.56
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082c",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-sailed-ld",
+        "kind": "leader",
+        "from": "do0-b",
+        "to": {
+         "node": "b082-lab-sailed",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082b",
+            5.68
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082b",
+            6.007
+           ],
+           1,
+           "standard"
+          ],
+          [
+           [
+            "f-B082c",
+            0.1
+           ],
+           1
+          ],
+          [
+           [
+            "f-B082c",
+            0.45
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-end-boat-ld",
+        "kind": "leader",
+        "from": "end-boat",
+        "to": {
+         "node": "b082-lab-end-boat",
+         "attach": [
+          1.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082d",
+            3.325
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            3.62
+           ],
+           1,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-end-houseboat-ld",
+        "kind": "leader",
+        "from": "end-houseboat",
+        "to": {
+         "node": "b082-lab-end-houseboat",
+         "attach": [
+          0.0,
+          0.5
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082d",
+            3.75
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            4.031
+           ],
+           1,
+           "standard"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b082-lab-end-house-ld",
+        "kind": "leader",
+        "from": "end-house",
+        "to": {
+         "node": "b082-lab-end-house",
+         "attach": [
+          0.5,
+          1.0
+         ]
+        },
+        "style": "b082-leader",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B082d",
+            4.295
+           ],
+           0
+          ],
+          [
+           [
+            "f-B082d",
+            4.603
+           ],
+           1,
+           "standard"
+          ]
+         ]
+        }
+       }
+      ],
+      "why": "ball, local maps, step arrows, leaders; arrows sit 0.012 in front of the map plane, halos 0.03 behind"
+     },
+     {
+      "id": "b082-lab-man",
+      "type": "image",
+      "asset": "J0098-chip-man",
+      "box": [
+       0,
+       0,
+       143.5,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "pm0-a",
+       "offset": [
+        -92,
+        46
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          2.95
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          3.25
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082a",
+          4.55
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082a",
+          4.95
+         ],
+         0.6,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          0.153
+         ],
+         0.6
+        ],
+        [
+         [
+          "f-B082b",
+          0.966
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-woman",
+      "type": "image",
+      "asset": "J0098-chip-woman",
+      "box": [
+       0,
+       0,
+       207.4,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "pm0-b",
+       "offset": [
+        96,
+        -44
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          3.45
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          3.75
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082a",
+          4.55
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082a",
+          4.95
+         ],
+         0.6,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          0.153
+         ],
+         0.6
+        ],
+        [
+         [
+          "f-B082b",
+          0.966
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-brother",
+      "type": "image",
+      "asset": "J0098-chip-brother",
+      "box": [
+       0,
+       0,
+       210.6,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "pm1-a",
+       "offset": [
+        -92,
+        46
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          4.45
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          4.75
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082a",
+          6.0
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082a",
+          6.4
+         ],
+         0.75,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          0.153
+         ],
+         0.75
+        ],
+        [
+         [
+          "f-B082b",
+          0.966
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-sister",
+      "type": "image",
+      "asset": "J0098-chip-sister",
+      "box": [
+       0,
+       0,
+       164.0,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "pm1-b",
+       "offset": [
+        96,
+        -44
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          4.95
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          5.25
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082a",
+          6.0
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082a",
+          6.4
+         ],
+         0.75,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          0.153
+         ],
+         0.75
+        ],
+        [
+         [
+          "f-B082b",
+          0.966
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-king",
+      "type": "image",
+      "asset": "J0098-chip-king",
+      "box": [
+       0,
+       0,
+       135.1,
+       64
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "pm2-a",
+       "offset": [
+        -92,
+        46
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          6.05
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          6.35
+         ],
+         0.85,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          0.153
+         ],
+         0.85
+        ],
+        [
+         [
+          "f-B082b",
+          0.966
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-queen",
+      "type": "image",
+      "asset": "J0098-chip-queen",
+      "box": [
+       0,
+       0,
+       177.8,
+       64
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "pm2-b",
+       "offset": [
+        96,
+        -44
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          6.55
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          6.85
+         ],
+         0.85,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          0.153
+         ],
+         0.85
+        ],
+        [
+         [
+          "f-B082b",
+          0.966
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-boat",
+      "type": "image",
+      "asset": "J0098-chip-boat",
+      "box": [
+       0,
+       0,
+       145.1,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "mk0-a",
+       "offset": [
+        -92,
+        50
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082b",
+          2.41
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082b",
+          2.79
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          3.867
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082b",
+          4.212
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-boats",
+      "type": "image",
+      "asset": "J0098-chip-boats",
+      "box": [
+       0,
+       0,
+       167.1,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "mk0-b",
+       "offset": [
+        96,
+        -48
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082b",
+          2.94
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082b",
+          3.257
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          3.867
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082b",
+          4.212
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-sail",
+      "type": "image",
+      "asset": "J0098-chip-sail",
+      "box": [
+       0,
+       0,
+       117.9,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "do0-a",
+       "offset": [
+        -90,
+        50
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082b",
+          5.219
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082b",
+          5.56
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082c",
+          0.1
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082c",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-sailed",
+      "type": "image",
+      "asset": "J0098-chip-sailed",
+      "box": [
+       0,
+       0,
+       172.3,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "do0-b",
+       "offset": [
+        98,
+        -48
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082b",
+          5.68
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082b",
+          6.007
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "f-B082c",
+          0.1
+         ],
+         1
+        ],
+        [
+         [
+          "f-B082c",
+          0.45
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-end-boat",
+      "type": "image",
+      "asset": "J0098-chip-boat",
+      "box": [
+       0,
+       0,
+       145.1,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "end-boat",
+       "offset": [
+        -96,
+        40
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082d",
+          3.325
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082d",
+          3.62
+         ],
+         1,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-end-houseboat",
+      "type": "image",
+      "asset": "chip-houseboat",
+      "box": [
+       0,
+       0,
+       280.9,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "end-houseboat",
+       "offset": [
+        80,
+        40
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082d",
+          3.75
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082d",
+          4.031
+         ],
+         1,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-lab-end-house",
+      "type": "image",
+      "asset": "J0098-chip-house",
+      "box": [
+       0,
+       0,
+       179.1,
+       66
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "end-house",
+       "offset": [
+        0,
+        -40
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082d",
+          4.295
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082d",
+          4.603
+         ],
+         1,
+         "standard"
+        ]
+       ]
+      },
+      "why": "word chip on a dashed leader beside its dot (labels attach to tips, P035 critique)"
+     },
+     {
+      "id": "b082-tag-people",
+      "type": "image",
+      "asset": "J0098-tag-people",
+      "box": [
+       0,
+       0,
+       140.0,
+       56
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "tag-people",
+       "offset": [
+        0,
+        0
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082a",
+          1.7
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082a",
+          2.1
+         ],
+         0.95,
+         "standard"
+        ],
+        [
+         [
+          "f-B082a",
+          4.45
+         ],
+         0.95
+        ],
+        [
+         [
+          "f-B082a",
+          4.85
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "category caption in ink, no plate: says which local map we are in"
+     },
+     {
+      "id": "b082-tag-make",
+      "type": "image",
+      "asset": "J0098-tag-things-people-make",
+      "box": [
+       0,
+       0,
+       376.0,
+       56
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "tag-make",
+       "offset": [
+        80,
+        40
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082b",
+          1.119
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082b",
+          1.569
+         ],
+         0.95,
+         "standard"
+        ],
+        [
+         [
+          "f-B082b",
+          3.867
+         ],
+         0.95
+        ],
+        [
+         [
+          "f-B082b",
+          4.212
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "category caption in ink, no plate: says which local map we are in"
+     },
+     {
+      "id": "b082-tag-do",
+      "type": "image",
+      "asset": "J0098-tag-things-people-do",
+      "box": [
+       0,
+       0,
+       320.7,
+       56
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "tag-do",
+       "offset": [
+        160,
+        20
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082b",
+          4.794
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082b",
+          5.36
+         ],
+         0.95,
+         "standard"
+        ],
+        [
+         [
+          "f-B082c",
+          0.05
+         ],
+         0.95
+        ],
+        [
+         [
+          "f-B082c",
+          0.5
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "category caption in ink, no plate: says which local map we are in"
+     },
+     {
+      "id": "b082-tag6-people",
+      "type": "image",
+      "asset": "J0098-tag-people",
+      "box": [
+       0,
+       0,
+       140.0,
+       56
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "tag6-people",
+       "offset": [
+        0,
+        -60
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082c",
+          1.6
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082c",
+          2.1
+         ],
+         0.95,
+         "standard"
+        ],
+        [
+         [
+          "f-B082d",
+          0.22
+         ],
+         0.95
+        ],
+        [
+         [
+          "f-B082d",
+          0.604
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "category caption in ink, no plate: says which local map we are in"
+     },
+     {
+      "id": "b082-tag6-make",
+      "type": "image",
+      "asset": "J0098-tag-things-people-make",
+      "box": [
+       0,
+       0,
+       376.0,
+       56
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "tag6-make",
+       "offset": [
+        160,
+        150
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082c",
+          1.6
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082c",
+          2.1
+         ],
+         0.95,
+         "standard"
+        ],
+        [
+         [
+          "f-B082d",
+          0.22
+         ],
+         0.95
+        ],
+        [
+         [
+          "f-B082d",
+          0.604
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "category caption in ink, no plate: says which local map we are in"
+     },
+     {
+      "id": "b082-tag6-do",
+      "type": "image",
+      "asset": "J0098-tag-things-people-do",
+      "box": [
+       0,
+       0,
+       320.7,
+       56
+      ],
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "anchor": {
+       "space": "s082",
+       "point": "tag6-do",
+       "offset": [
+        0,
+        -60
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "f-B082c",
+          1.6
+         ],
+         0
+        ],
+        [
+         [
+          "f-B082c",
+          2.1
+         ],
+         0.95,
+         "standard"
+        ],
+        [
+         [
+          "f-B082d",
+          0.22
+         ],
+         0.95
+        ],
+        [
+         [
+          "f-B082d",
+          0.604
+         ],
+         0,
+         "standard"
+        ]
+       ]
+      },
+      "why": "category caption in ink, no plate: says which local map we are in"
+     }
+    ]
+   }
+  ]
+ },
  "signals": {},
- "cues": {},
+ "cues": {
+  "b082-in": 554.9217,
+  "b082-out": 580.6647,
+  "v-B082a": 557.555,
+  "f-B082a": [
+   "v-B082a",
+   -2.133333
+  ],
+  "v-B082b": 565.465,
+  "f-B082b": [
+   "v-B082b",
+   -2.133333
+  ],
+  "v-B082c": 572.518,
+  "f-B082c": [
+   "v-B082c",
+   -2.133333
+  ],
+  "v-B082d": 577.349,
+  "f-B082d": [
+   "v-B082d",
+   -2.133333
+  ]
+ },
  "tracks": {},
- "assets": {}
+ "assets": {
+  "b082-halos": {
+   "src": "assets/opening/muse/b082a-082d/J0098-b082-halos.json",
+   "why": "halo outlines of the local maps (seeded data, J0098)"
+  },
+  "J0098-chip-man": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-man.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-woman": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-woman.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-brother": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-brother.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-sister": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-sister.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-king": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-king.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-queen": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-queen.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-boat": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-boat.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-boats": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-boats.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-sail": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-sail.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-sailed": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-sailed.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-chip-house": {
+   "src": "assets/opening/muse/b082a-082d/J0098-chip-house.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-tag-people": {
+   "src": "assets/opening/muse/b082a-082d/J0098-tag-people.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-tag-things-people-make": {
+   "src": "assets/opening/muse/b082a-082d/J0098-tag-things-people-make.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "J0098-tag-things-people-do": {
+   "src": "assets/opening/muse/b082a-082d/J0098-tag-things-people-do.webp",
+   "why": "P057 chip/tag look (B031 chips), made by J0079, used by B082a-d"
+  },
+  "ravi-b082a": {
+   "src": "assets/audio/voice/placeholder-ravi/B082a_voice.wav",
+   "sha256": "810c17f753a10859f5aa7073718f158f7412e63058e27eb1e03e468e989c7e67",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B082a: \"Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen.\" 7.210 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b082b": {
+   "src": "assets/audio/voice/placeholder-ravi/B082b_voice.wav",
+   "sha256": "c533e3a8190f367f80d177d9c836a9d162ea44c19c34ed3bff970f00b1ad4619",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B082b: \"Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed.\" 6.353 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b082c": {
+   "src": "assets/audio/voice/placeholder-ravi/B082c_voice.wav",
+   "sha256": "949fce94c9d633d683d6177c9b5df07e5aa084f3c42d62f799294f648cde0817",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B082c: \"Each step is one direction, shared by many pairs of words, all over the ball.\" 4.131 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b082d": {
+   "src": "assets/audio/voice/placeholder-ravi/B082d_voice.wav",
+   "sha256": "87e8b21224cf66a1e899bd3b99847cc47f6702b257ce555c03fe4a8cbc474e8f",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B082d: \"Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.\" 4.849 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "spaces": {
+  "s082": {
+   "camera": {
+    "mode": "lookat",
+    "fovY": 40,
+    "tracks": {
+     "eye": [
+      [
+       557.055,
+       [
+        -0.16741,
+        -3.60165,
+        0.83074
+       ],
+       "linear"
+      ],
+      [
+       557.1798,
+       [
+        -0.13372,
+        -3.55908,
+        0.82542
+       ],
+       "linear"
+      ],
+      [
+       557.3046,
+       [
+        -0.08722,
+        -3.50017,
+        0.81804
+       ],
+       "linear"
+      ],
+      [
+       557.4294,
+       [
+        -0.02942,
+        -3.42686,
+        0.80884
+       ],
+       "linear"
+      ],
+      [
+       557.5542,
+       [
+        0.03815,
+        -3.34113,
+        0.79808
+       ],
+       "linear"
+      ],
+      [
+       557.679,
+       [
+        0.11397,
+        -3.24494,
+        0.78602
+       ],
+       "linear"
+      ],
+      [
+       557.8038,
+       [
+        0.19651,
+        -3.14026,
+        0.77289
+       ],
+       "linear"
+      ],
+      [
+       557.9286,
+       [
+        0.28425,
+        -3.02906,
+        0.75895
+       ],
+       "linear"
+      ],
+      [
+       558.0534,
+       [
+        0.37568,
+        -2.91331,
+        0.74445
+       ],
+       "linear"
+      ],
+      [
+       558.1782,
+       [
+        0.46925,
+        -2.79497,
+        0.72965
+       ],
+       "linear"
+      ],
+      [
+       558.303,
+       [
+        0.56346,
+        -2.676,
+        0.71479
+       ],
+       "linear"
+      ],
+      [
+       558.4278,
+       [
+        0.65677,
+        -2.55839,
+        0.70012
+       ],
+       "linear"
+      ],
+      [
+       558.5526,
+       [
+        0.74766,
+        -2.44408,
+        0.68589
+       ],
+       "linear"
+      ],
+      [
+       558.6774,
+       [
+        0.83462,
+        -2.33505,
+        0.67235
+       ],
+       "linear"
+      ],
+      [
+       558.8022,
+       [
+        0.91611,
+        -2.23328,
+        0.65976
+       ],
+       "linear"
+      ],
+      [
+       558.927,
+       [
+        0.99061,
+        -2.14071,
+        0.64837
+       ],
+       "linear"
+      ],
+      [
+       559.0518,
+       [
+        1.05661,
+        -2.05933,
+        0.63842
+       ],
+       "linear"
+      ],
+      [
+       559.1767,
+       [
+        1.11693,
+        -1.98597,
+        0.6293
+       ],
+       "linear"
+      ],
+      [
+       559.3015,
+       [
+        1.1757,
+        -1.91573,
+        0.62019
+       ],
+       "linear"
+      ],
+      [
+       559.4263,
+       [
+        1.23272,
+        -1.84865,
+        0.61122
+       ],
+       "linear"
+      ],
+      [
+       559.5511,
+       [
+        1.28776,
+        -1.78479,
+        0.60249
+       ],
+       "linear"
+      ],
+      [
+       559.6759,
+       [
+        1.3406,
+        -1.7242,
+        0.59411
+       ],
+       "linear"
+      ],
+      [
+       559.8007,
+       [
+        1.39101,
+        -1.66694,
+        0.58621
+       ],
+       "linear"
+      ],
+      [
+       559.9255,
+       [
+        1.43877,
+        -1.61307,
+        0.57888
+       ],
+       "linear"
+      ],
+      [
+       560.0503,
+       [
+        1.48367,
+        -1.56264,
+        0.57225
+       ],
+       "linear"
+      ],
+      [
+       560.1751,
+       [
+        1.52547,
+        -1.51571,
+        0.56642
+       ],
+       "linear"
+      ],
+      [
+       560.2999,
+       [
+        1.56395,
+        -1.47233,
+        0.5615
+       ],
+       "linear"
+      ],
+      [
+       560.4247,
+       [
+        1.5989,
+        -1.43257,
+        0.55762
+       ],
+       "linear"
+      ],
+      [
+       560.5495,
+       [
+        1.63009,
+        -1.39648,
+        0.55487
+       ],
+       "linear"
+      ],
+      [
+       560.6743,
+       [
+        1.6573,
+        -1.36411,
+        0.55338
+       ],
+       "linear"
+      ],
+      [
+       560.7991,
+       [
+        1.68031,
+        -1.33552,
+        0.55325
+       ],
+       "linear"
+      ],
+      [
+       560.9239,
+       [
+        1.69865,
+        -1.31104,
+        0.5546
+       ],
+       "linear"
+      ],
+      [
+       561.0487,
+       [
+        1.71134,
+        -1.29182,
+        0.55739
+       ],
+       "linear"
+      ],
+      [
+       561.1735,
+       [
+        1.71882,
+        -1.27754,
+        0.5615
+       ],
+       "linear"
+      ],
+      [
+       561.2983,
+       [
+        1.72172,
+        -1.26766,
+        0.56679
+       ],
+       "linear"
+      ],
+      [
+       561.4231,
+       [
+        1.72068,
+        -1.26164,
+        0.57313
+       ],
+       "linear"
+      ],
+      [
+       561.5479,
+       [
+        1.71635,
+        -1.25896,
+        0.58037
+       ],
+       "linear"
+      ],
+      [
+       561.6727,
+       [
+        1.70935,
+        -1.25907,
+        0.58839
+       ],
+       "linear"
+      ],
+      [
+       561.7975,
+       [
+        1.70031,
+        -1.26144,
+        0.59704
+       ],
+       "linear"
+      ],
+      [
+       561.9223,
+       [
+        1.68988,
+        -1.26554,
+        0.60619
+       ],
+       "linear"
+      ],
+      [
+       562.0471,
+       [
+        1.67869,
+        -1.27084,
+        0.6157
+       ],
+       "linear"
+      ],
+      [
+       562.1719,
+       [
+        1.66738,
+        -1.2768,
+        0.62544
+       ],
+       "linear"
+      ],
+      [
+       562.2967,
+       [
+        1.65658,
+        -1.28288,
+        0.63527
+       ],
+       "linear"
+      ],
+      [
+       562.4215,
+       [
+        1.64693,
+        -1.28855,
+        0.64505
+       ],
+       "linear"
+      ],
+      [
+       562.5463,
+       [
+        1.63905,
+        -1.29329,
+        0.65465
+       ],
+       "linear"
+      ],
+      [
+       562.6711,
+       [
+        1.6336,
+        -1.29655,
+        0.66393
+       ],
+       "linear"
+      ],
+      [
+       562.7959,
+       [
+        1.6312,
+        -1.2978,
+        0.67275
+       ],
+       "linear"
+      ],
+      [
+       562.9207,
+       [
+        1.63301,
+        -1.29635,
+        0.68154
+       ],
+       "linear"
+      ],
+      [
+       563.0455,
+       [
+        1.64158,
+        -1.29145,
+        0.6929
+       ],
+       "linear"
+      ],
+      [
+       563.1703,
+       [
+        1.65583,
+        -1.28383,
+        0.70656
+       ],
+       "linear"
+      ],
+      [
+       563.2952,
+       [
+        1.67413,
+        -1.27442,
+        0.72181
+       ],
+       "linear"
+      ],
+      [
+       563.42,
+       [
+        1.69489,
+        -1.26415,
+        0.7379
+       ],
+       "linear"
+      ],
+      [
+       563.5448,
+       [
+        1.71649,
+        -1.25395,
+        0.75409
+       ],
+       "linear"
+      ],
+      [
+       563.6696,
+       [
+        1.73733,
+        -1.24474,
+        0.76967
+       ],
+       "linear"
+      ],
+      [
+       563.7944,
+       [
+        1.7558,
+        -1.23745,
+        0.78388
+       ],
+       "linear"
+      ],
+      [
+       563.9192,
+       [
+        1.77029,
+        -1.23299,
+        0.79601
+       ],
+       "linear"
+      ],
+      [
+       564.044,
+       [
+        1.77921,
+        -1.23231,
+        0.80531
+       ],
+       "linear"
+      ],
+      [
+       564.1688,
+       [
+        1.78094,
+        -1.23633,
+        0.81106
+       ],
+       "linear"
+      ],
+      [
+       564.2936,
+       [
+        1.77387,
+        -1.24596,
+        0.81251
+       ],
+       "linear"
+      ],
+      [
+       564.4184,
+       [
+        1.7564,
+        -1.26214,
+        0.80894
+       ],
+       "linear"
+      ],
+      [
+       564.5432,
+       [
+        1.72692,
+        -1.28579,
+        0.79961
+       ],
+       "linear"
+      ],
+      [
+       564.668,
+       [
+        1.68635,
+        -1.31963,
+        0.7849
+       ],
+       "linear"
+      ],
+      [
+       564.7928,
+       [
+        1.63796,
+        -1.36533,
+        0.76628
+       ],
+       "linear"
+      ],
+      [
+       564.9176,
+       [
+        1.58232,
+        -1.42084,
+        0.74402
+       ],
+       "linear"
+      ],
+      [
+       565.0424,
+       [
+        1.51994,
+        -1.48411,
+        0.7184
+       ],
+       "linear"
+      ],
+      [
+       565.1672,
+       [
+        1.45136,
+        -1.55307,
+        0.68967
+       ],
+       "linear"
+      ],
+      [
+       565.292,
+       [
+        1.37712,
+        -1.62567,
+        0.65812
+       ],
+       "linear"
+      ],
+      [
+       565.5177,
+       [
+        1.29773,
+        -1.69983,
+        0.624
+       ],
+       "linear"
+      ],
+      [
+       565.6446,
+       [
+        1.21372,
+        -1.7735,
+        0.58759
+       ],
+       "linear"
+      ],
+      [
+       565.7715,
+       [
+        1.12564,
+        -1.84461,
+        0.54915
+       ],
+       "linear"
+      ],
+      [
+       565.8984,
+       [
+        1.03399,
+        -1.91111,
+        0.50896
+       ],
+       "linear"
+      ],
+      [
+       566.0253,
+       [
+        0.93932,
+        -1.97092,
+        0.46728
+       ],
+       "linear"
+      ],
+      [
+       566.1523,
+       [
+        0.84216,
+        -2.02198,
+        0.42438
+       ],
+       "linear"
+      ],
+      [
+       566.2792,
+       [
+        0.74302,
+        -2.06224,
+        0.38053
+       ],
+       "linear"
+      ],
+      [
+       566.4061,
+       [
+        0.64245,
+        -2.08963,
+        0.33599
+       ],
+       "linear"
+      ],
+      [
+       566.533,
+       [
+        0.53854,
+        -2.1016,
+        0.2909
+       ],
+       "linear"
+      ],
+      [
+       566.6599,
+       [
+        0.41179,
+        -2.09335,
+        0.24407
+       ],
+       "linear"
+      ],
+      [
+       566.8019,
+       [
+        0.2633,
+        -2.06693,
+        0.19509
+       ],
+       "linear"
+      ],
+      [
+       566.9445,
+       [
+        0.09987,
+        -2.02578,
+        0.14385
+       ],
+       "linear"
+      ],
+      [
+       567.095,
+       [
+        -0.07167,
+        -1.97336,
+        0.09025
+       ],
+       "linear"
+      ],
+      [
+       567.2486,
+       [
+        -0.24451,
+        -1.91312,
+        0.03417
+       ],
+       "linear"
+      ],
+      [
+       567.4415,
+       [
+        -0.41184,
+        -1.84851,
+        -0.02449
+       ],
+       "linear"
+      ],
+      [
+       567.657,
+       [
+        -0.56685,
+        -1.78297,
+        -0.08585
+       ],
+       "linear"
+      ],
+      [
+       567.8728,
+       [
+        -0.70271,
+        -1.71997,
+        -0.15
+       ],
+       "linear"
+      ],
+      [
+       568.0785,
+       [
+        -0.81262,
+        -1.66295,
+        -0.21707
+       ],
+       "linear"
+      ],
+      [
+       568.2033,
+       [
+        -0.88977,
+        -1.61536,
+        -0.28716
+       ],
+       "linear"
+      ],
+      [
+       568.3281,
+       [
+        -0.92734,
+        -1.58066,
+        -0.36038
+       ],
+       "linear"
+      ],
+      [
+       568.4529,
+       [
+        -0.91238,
+        -1.56469,
+        -0.44197
+       ],
+       "linear"
+      ],
+      [
+       568.5812,
+       [
+        -0.83503,
+        -1.57052,
+        -0.54024
+       ],
+       "linear"
+      ],
+      [
+       568.7195,
+       [
+        -0.70729,
+        -1.59134,
+        -0.65011
+       ],
+       "linear"
+      ],
+      [
+       568.8578,
+       [
+        -0.54178,
+        -1.62011,
+        -0.76607
+       ],
+       "linear"
+      ],
+      [
+       568.9961,
+       [
+        -0.35112,
+        -1.64975,
+        -0.88263
+       ],
+       "linear"
+      ],
+      [
+       569.1344,
+       [
+        -0.14792,
+        -1.67319,
+        -0.99427
+       ],
+       "linear"
+      ],
+      [
+       569.2727,
+       [
+        0.05518,
+        -1.68339,
+        -1.09549
+       ],
+       "linear"
+      ],
+      [
+       569.4238,
+       [
+        0.24557,
+        -1.67328,
+        -1.18078
+       ],
+       "linear"
+      ],
+      [
+       569.6006,
+       [
+        0.41064,
+        -1.63578,
+        -1.24463
+       ],
+       "linear"
+      ],
+      [
+       569.7817,
+       [
+        0.54624,
+        -1.55903,
+        -1.2837
+       ],
+       "linear"
+      ],
+      [
+       569.9688,
+       [
+        0.6823,
+        -1.42423,
+        -1.30534
+       ],
+       "linear"
+      ],
+      [
+       570.1474,
+       [
+        0.81953,
+        -1.24616,
+        -1.31216
+       ],
+       "linear"
+      ],
+      [
+       570.3238,
+       [
+        0.95408,
+        -1.04312,
+        -1.30578
+       ],
+       "linear"
+      ],
+      [
+       570.5003,
+       [
+        1.08209,
+        -0.83341,
+        -1.28781
+       ],
+       "linear"
+      ],
+      [
+       570.6767,
+       [
+        1.1997,
+        -0.63533,
+        -1.25984
+       ],
+       "linear"
+      ],
+      [
+       570.8449,
+       [
+        1.30308,
+        -0.46719,
+        -1.22348
+       ],
+       "linear"
+      ],
+      [
+       570.9697,
+       [
+        1.38835,
+        -0.34729,
+        -1.18035
+       ],
+       "linear"
+      ],
+      [
+       571.0945,
+       [
+        1.45167,
+        -0.29394,
+        -1.13205
+       ],
+       "linear"
+      ],
+      [
+       571.2193,
+       [
+        1.49068,
+        -0.32011,
+        -1.08008
+       ],
+       "linear"
+      ],
+      [
+       571.3588,
+       [
+        1.52024,
+        -0.37673,
+        -1.02447
+       ],
+       "linear"
+      ],
+      [
+       571.4989,
+       [
+        1.54536,
+        -0.44652,
+        -0.9653
+       ],
+       "linear"
+      ],
+      [
+       571.6391,
+       [
+        1.56635,
+        -0.52836,
+        -0.90295
+       ],
+       "linear"
+      ],
+      [
+       571.7793,
+       [
+        1.58354,
+        -0.62116,
+        -0.83778
+       ],
+       "linear"
+      ],
+      [
+       571.9083,
+       [
+        1.59725,
+        -0.72381,
+        -0.77014
+       ],
+       "linear"
+      ],
+      [
+       572.0331,
+       [
+        1.60779,
+        -0.83521,
+        -0.70039
+       ],
+       "linear"
+      ],
+      [
+       572.1579,
+       [
+        1.61549,
+        -0.95426,
+        -0.6289
+       ],
+       "linear"
+      ],
+      [
+       572.2827,
+       [
+        1.62068,
+        -1.07985,
+        -0.55602
+       ],
+       "linear"
+      ],
+      [
+       572.4075,
+       [
+        1.62366,
+        -1.21089,
+        -0.48211
+       ],
+       "linear"
+      ],
+      [
+       572.6323,
+       [
+        1.62477,
+        -1.34626,
+        -0.40755
+       ],
+       "linear"
+      ],
+      [
+       572.7572,
+       [
+        1.62433,
+        -1.48486,
+        -0.33267
+       ],
+       "linear"
+      ],
+      [
+       572.882,
+       [
+        1.62265,
+        -1.6256,
+        -0.25786
+       ],
+       "linear"
+      ],
+      [
+       573.0068,
+       [
+        1.62006,
+        -1.76737,
+        -0.18345
+       ],
+       "linear"
+      ],
+      [
+       573.1316,
+       [
+        1.61688,
+        -1.90906,
+        -0.10983
+       ],
+       "linear"
+      ],
+      [
+       573.2564,
+       [
+        1.61343,
+        -2.04958,
+        -0.03734
+       ],
+       "linear"
+      ],
+      [
+       573.3812,
+       [
+        1.61003,
+        -2.18782,
+        0.03365
+       ],
+       "linear"
+      ],
+      [
+       573.506,
+       [
+        1.607,
+        -2.32267,
+        0.10279
+       ],
+       "linear"
+      ],
+      [
+       573.6308,
+       [
+        1.60467,
+        -2.45304,
+        0.16971
+       ],
+       "linear"
+      ],
+      [
+       573.7556,
+       [
+        1.60336,
+        -2.57782,
+        0.23405
+       ],
+       "linear"
+      ],
+      [
+       573.8804,
+       [
+        1.60338,
+        -2.69591,
+        0.29545
+       ],
+       "linear"
+      ],
+      [
+       574.0052,
+       [
+        1.60506,
+        -2.8062,
+        0.35356
+       ],
+       "linear"
+      ],
+      [
+       574.13,
+       [
+        1.60872,
+        -2.90759,
+        0.408
+       ],
+       "linear"
+      ],
+      [
+       574.2548,
+       [
+        1.61468,
+        -2.99899,
+        0.45843
+       ],
+       "linear"
+      ],
+      [
+       574.3796,
+       [
+        1.62326,
+        -3.07928,
+        0.50449
+       ],
+       "linear"
+      ],
+      [
+       574.5044,
+       [
+        1.63479,
+        -3.14736,
+        0.5458
+       ],
+       "linear"
+      ],
+      [
+       574.6292,
+       [
+        1.65153,
+        -3.20054,
+        0.58073
+       ],
+       "linear"
+      ],
+      [
+       574.754,
+       [
+        1.67575,
+        -3.23697,
+        0.60765
+       ],
+       "linear"
+      ],
+      [
+       574.8788,
+       [
+        1.70624,
+        -3.25828,
+        0.62727
+       ],
+       "linear"
+      ],
+      [
+       575.0036,
+       [
+        1.74171,
+        -3.26614,
+        0.64033
+       ],
+       "linear"
+      ],
+      [
+       575.1284,
+       [
+        1.7809,
+        -3.2622,
+        0.64759
+       ],
+       "linear"
+      ],
+      [
+       575.2532,
+       [
+        1.82254,
+        -3.24814,
+        0.64977
+       ],
+       "linear"
+      ],
+      [
+       575.378,
+       [
+        1.86535,
+        -3.22561,
+        0.64763
+       ],
+       "linear"
+      ],
+      [
+       575.5028,
+       [
+        1.90807,
+        -3.19628,
+        0.64189
+       ],
+       "linear"
+      ],
+      [
+       575.6276,
+       [
+        1.94942,
+        -3.16182,
+        0.63331
+       ],
+       "linear"
+      ],
+      [
+       575.7524,
+       [
+        1.98814,
+        -3.12389,
+        0.62262
+       ],
+       "linear"
+      ],
+      [
+       575.8772,
+       [
+        2.02295,
+        -3.08415,
+        0.61056
+       ],
+       "linear"
+      ],
+      [
+       576.002,
+       [
+        2.05258,
+        -3.04426,
+        0.59788
+       ],
+       "linear"
+      ],
+      [
+       576.1268,
+       [
+        2.07577,
+        -3.0059,
+        0.58532
+       ],
+       "linear"
+      ],
+      [
+       576.2516,
+       [
+        2.09125,
+        -2.97071,
+        0.57361
+       ],
+       "linear"
+      ],
+      [
+       576.3764,
+       [
+        2.09773,
+        -2.94038,
+        0.5635
+       ],
+       "linear"
+      ],
+      [
+       576.5012,
+       [
+        2.09396,
+        -2.91656,
+        0.55573
+       ],
+       "linear"
+      ],
+      [
+       576.626,
+       [
+        2.07866,
+        -2.90091,
+        0.55105
+       ],
+       "linear"
+      ],
+      [
+       576.7508,
+       [
+        2.05086,
+        -2.89492,
+        0.54999
+       ],
+       "linear"
+      ],
+      [
+       576.8757,
+       [
+        2.01556,
+        -2.89584,
+        0.5493
+       ],
+       "linear"
+      ],
+      [
+       577.0005,
+       [
+        1.97513,
+        -2.90175,
+        0.54766
+       ],
+       "linear"
+      ],
+      [
+       577.1253,
+       [
+        1.92975,
+        -2.91195,
+        0.54524
+       ],
+       "linear"
+      ],
+      [
+       577.3498,
+       [
+        1.87958,
+        -2.92575,
+        0.5422
+       ],
+       "linear"
+      ],
+      [
+       577.4413,
+       [
+        1.82481,
+        -2.94247,
+        0.53869
+       ],
+       "linear"
+      ],
+      [
+       577.5328,
+       [
+        1.76561,
+        -2.96142,
+        0.53487
+       ],
+       "linear"
+      ],
+      [
+       577.6269,
+       [
+        1.70215,
+        -2.98191,
+        0.53089
+       ],
+       "linear"
+      ],
+      [
+       577.7227,
+       [
+        1.63463,
+        -3.00326,
+        0.52692
+       ],
+       "linear"
+      ],
+      [
+       577.8185,
+       [
+        1.56321,
+        -3.02478,
+        0.52311
+       ],
+       "linear"
+      ],
+      [
+       577.9143,
+       [
+        1.48806,
+        -3.04579,
+        0.51962
+       ],
+       "linear"
+      ],
+      [
+       578.01,
+       [
+        1.40938,
+        -3.06559,
+        0.5166
+       ],
+       "linear"
+      ],
+      [
+       578.1058,
+       [
+        1.32732,
+        -3.0835,
+        0.51422
+       ],
+       "linear"
+      ],
+      [
+       578.2016,
+       [
+        1.24208,
+        -3.09884,
+        0.51263
+       ],
+       "linear"
+      ],
+      [
+       578.3226,
+       [
+        1.15382,
+        -3.11092,
+        0.51198
+       ],
+       "linear"
+      ],
+      [
+       578.4536,
+       [
+        1.06273,
+        -3.11904,
+        0.51244
+       ],
+       "linear"
+      ],
+      [
+       578.5846,
+       [
+        0.96898,
+        -3.12253,
+        0.51416
+       ],
+       "linear"
+      ],
+      [
+       578.7052,
+       [
+        0.87275,
+        -3.1207,
+        0.5173
+       ],
+       "linear"
+      ],
+      [
+       578.8156,
+       [
+        0.77421,
+        -3.11285,
+        0.52201
+       ],
+       "linear"
+      ],
+      [
+       578.926,
+       [
+        0.67354,
+        -3.09831,
+        0.52846
+       ],
+       "linear"
+      ],
+      [
+       579.0364,
+       [
+        0.57093,
+        -3.07639,
+        0.5368
+       ],
+       "linear"
+      ],
+      [
+       579.1553,
+       [
+        0.46653,
+        -3.0464,
+        0.54719
+       ],
+       "linear"
+      ],
+      [
+       579.2905,
+       [
+        0.35957,
+        -3.00707,
+        0.55995
+       ],
+       "linear"
+      ],
+      [
+       579.4257,
+       [
+        0.24085,
+        -2.95258,
+        0.5768
+       ],
+       "linear"
+      ],
+      [
+       579.5609,
+       [
+        0.10955,
+        -2.88313,
+        0.59774
+       ],
+       "linear"
+      ],
+      [
+       579.6932,
+       [
+        -0.0325,
+        -2.80061,
+        0.62225
+       ],
+       "linear"
+      ],
+      [
+       579.8226,
+       [
+        -0.18343,
+        -2.70691,
+        0.64981
+       ],
+       "linear"
+      ],
+      [
+       579.952,
+       [
+        -0.34142,
+        -2.60395,
+        0.67992
+       ],
+       "linear"
+      ],
+      [
+       580.0815,
+       [
+        -0.50459,
+        -2.49362,
+        0.71207
+       ],
+       "linear"
+      ],
+      [
+       580.2087,
+       [
+        -0.67112,
+        -2.37782,
+        0.74573
+       ],
+       "linear"
+      ],
+      [
+       580.3252,
+       [
+        -0.83915,
+        -2.25844,
+        0.78041
+       ],
+       "linear"
+      ],
+      [
+       580.4417,
+       [
+        -1.00683,
+        -2.13739,
+        0.81558
+       ],
+       "linear"
+      ],
+      [
+       580.5581,
+       [
+        -1.17231,
+        -2.01657,
+        0.85075
+       ],
+       "linear"
+      ],
+      [
+       580.6746,
+       [
+        -1.33376,
+        -1.89788,
+        0.88538
+       ],
+       "linear"
+      ],
+      [
+       580.7942,
+       [
+        -1.48931,
+        -1.78321,
+        0.91898
+       ],
+       "linear"
+      ],
+      [
+       580.919,
+       [
+        -1.63713,
+        -1.67446,
+        0.95103
+       ],
+       "linear"
+      ],
+      [
+       581.0438,
+       [
+        -1.77535,
+        -1.57354,
+        0.98102
+       ],
+       "linear"
+      ],
+      [
+       581.1686,
+       [
+        -1.90215,
+        -1.48235,
+        1.00843
+       ],
+       "linear"
+      ],
+      [
+       581.283,
+       [
+        -2.01566,
+        -1.40277,
+        1.03276
+       ],
+       "linear"
+      ],
+      [
+       581.3988,
+       [
+        -2.11405,
+        -1.33672,
+        1.0535
+       ],
+       "linear"
+      ],
+      [
+       581.5314,
+       [
+        -2.19057,
+        -1.28883,
+        1.06955
+       ],
+       "linear"
+      ],
+      [
+       581.664,
+       [
+        -2.23519,
+        -1.26464,
+        1.07978
+       ],
+       "linear"
+      ],
+      [
+       581.7936,
+       [
+        -2.25255,
+        -1.26049,
+        1.08503
+       ],
+       "linear"
+      ],
+      [
+       581.9203,
+       [
+        -2.24789,
+        -1.27239,
+        1.08621
+       ],
+       "linear"
+      ],
+      [
+       582.0469,
+       [
+        -2.22643,
+        -1.29632,
+        1.08425
+       ],
+       "linear"
+      ],
+      [
+       582.1736,
+       [
+        -2.19342,
+        -1.32828,
+        1.08007
+       ],
+       "linear"
+      ],
+      [
+       582.2988,
+       [
+        -2.15409,
+        -1.36427,
+        1.07458
+       ],
+       "linear"
+      ],
+      [
+       582.4236,
+       [
+        -2.11369,
+        -1.40029,
+        1.06871
+       ],
+       "linear"
+      ],
+      [
+       582.5484,
+       [
+        -2.07743,
+        -1.43233,
+        1.06338
+       ],
+       "linear"
+      ],
+      [
+       582.6732,
+       [
+        -2.05057,
+        -1.45639,
+        1.0595
+       ],
+       "linear"
+      ],
+      [
+       582.798,
+       [
+        -2.03834,
+        -1.46846,
+        1.05801
+       ],
+       "linear"
+      ]
+     ],
+     "target": [
+      [
+       557.055,
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "linear"
+      ],
+      [
+       557.1798,
+       [
+        0.00484,
+        -0.01327,
+        0.00801
+       ],
+       "linear"
+      ],
+      [
+       557.3046,
+       [
+        0.01136,
+        -0.03119,
+        0.01916
+       ],
+       "linear"
+      ],
+      [
+       557.4294,
+       [
+        0.01937,
+        -0.05326,
+        0.03306
+       ],
+       "linear"
+      ],
+      [
+       557.5542,
+       [
+        0.02871,
+        -0.07899,
+        0.04932
+       ],
+       "linear"
+      ],
+      [
+       557.679,
+       [
+        0.0392,
+        -0.10788,
+        0.06756
+       ],
+       "linear"
+      ],
+      [
+       557.8038,
+       [
+        0.05067,
+        -0.13944,
+        0.0874
+       ],
+       "linear"
+      ],
+      [
+       557.9286,
+       [
+        0.06293,
+        -0.17318,
+        0.10845
+       ],
+       "linear"
+      ],
+      [
+       558.0534,
+       [
+        0.07582,
+        -0.20859,
+        0.13033
+       ],
+       "linear"
+      ],
+      [
+       558.1782,
+       [
+        0.08916,
+        -0.24519,
+        0.15264
+       ],
+       "linear"
+      ],
+      [
+       558.303,
+       [
+        0.10277,
+        -0.28248,
+        0.175
+       ],
+       "linear"
+      ],
+      [
+       558.4278,
+       [
+        0.11648,
+        -0.31997,
+        0.19703
+       ],
+       "linear"
+      ],
+      [
+       558.5526,
+       [
+        0.13011,
+        -0.35715,
+        0.21835
+       ],
+       "linear"
+      ],
+      [
+       558.6774,
+       [
+        0.14349,
+        -0.39355,
+        0.23856
+       ],
+       "linear"
+      ],
+      [
+       558.8022,
+       [
+        0.15644,
+        -0.42866,
+        0.25728
+       ],
+       "linear"
+      ],
+      [
+       558.927,
+       [
+        0.1688,
+        -0.46198,
+        0.27412
+       ],
+       "linear"
+      ],
+      [
+       559.0518,
+       [
+        0.18037,
+        -0.49303,
+        0.28871
+       ],
+       "linear"
+      ],
+      [
+       559.1767,
+       [
+        0.19192,
+        -0.52352,
+        0.3013
+       ],
+       "linear"
+      ],
+      [
+       559.3015,
+       [
+        0.20427,
+        -0.55544,
+        0.31258
+       ],
+       "linear"
+      ],
+      [
+       559.4263,
+       [
+        0.2172,
+        -0.58837,
+        0.32271
+       ],
+       "linear"
+      ],
+      [
+       559.5511,
+       [
+        0.2305,
+        -0.6219,
+        0.33183
+       ],
+       "linear"
+      ],
+      [
+       559.6759,
+       [
+        0.24395,
+        -0.65561,
+        0.34009
+       ],
+       "linear"
+      ],
+      [
+       559.8007,
+       [
+        0.25734,
+        -0.68907,
+        0.34763
+       ],
+       "linear"
+      ],
+      [
+       559.9255,
+       [
+        0.27045,
+        -0.72186,
+        0.35462
+       ],
+       "linear"
+      ],
+      [
+       560.0503,
+       [
+        0.28307,
+        -0.75357,
+        0.36119
+       ],
+       "linear"
+      ],
+      [
+       560.1751,
+       [
+        0.29499,
+        -0.78377,
+        0.3675
+       ],
+       "linear"
+      ],
+      [
+       560.2999,
+       [
+        0.30598,
+        -0.81205,
+        0.37369
+       ],
+       "linear"
+      ],
+      [
+       560.4247,
+       [
+        0.31583,
+        -0.83798,
+        0.37991
+       ],
+       "linear"
+      ],
+      [
+       560.5495,
+       [
+        0.32433,
+        -0.86115,
+        0.38632
+       ],
+       "linear"
+      ],
+      [
+       560.6743,
+       [
+        0.33126,
+        -0.88113,
+        0.39306
+       ],
+       "linear"
+      ],
+      [
+       560.7991,
+       [
+        0.33641,
+        -0.89751,
+        0.40028
+       ],
+       "linear"
+      ],
+      [
+       560.9239,
+       [
+        0.33964,
+        -0.91001,
+        0.40802
+       ],
+       "linear"
+      ],
+      [
+       561.0487,
+       [
+        0.34129,
+        -0.91921,
+        0.4158
+       ],
+       "linear"
+      ],
+      [
+       561.1735,
+       [
+        0.34152,
+        -0.92548,
+        0.42355
+       ],
+       "linear"
+      ],
+      [
+       561.2983,
+       [
+        0.34049,
+        -0.92912,
+        0.43128
+       ],
+       "linear"
+      ],
+      [
+       561.4231,
+       [
+        0.33835,
+        -0.93045,
+        0.43899
+       ],
+       "linear"
+      ],
+      [
+       561.5479,
+       [
+        0.33523,
+        -0.92976,
+        0.44669
+       ],
+       "linear"
+      ],
+      [
+       561.6727,
+       [
+        0.33129,
+        -0.92735,
+        0.45437
+       ],
+       "linear"
+      ],
+      [
+       561.7975,
+       [
+        0.32666,
+        -0.92354,
+        0.46203
+       ],
+       "linear"
+      ],
+      [
+       561.9223,
+       [
+        0.32149,
+        -0.91862,
+        0.46969
+       ],
+       "linear"
+      ],
+      [
+       562.0471,
+       [
+        0.31592,
+        -0.91289,
+        0.47733
+       ],
+       "linear"
+      ],
+      [
+       562.1719,
+       [
+        0.31011,
+        -0.90667,
+        0.48497
+       ],
+       "linear"
+      ],
+      [
+       562.2967,
+       [
+        0.30419,
+        -0.90025,
+        0.49261
+       ],
+       "linear"
+      ],
+      [
+       562.4215,
+       [
+        0.2983,
+        -0.89394,
+        0.50024
+       ],
+       "linear"
+      ],
+      [
+       562.5463,
+       [
+        0.2926,
+        -0.88804,
+        0.50787
+       ],
+       "linear"
+      ],
+      [
+       562.6711,
+       [
+        0.28722,
+        -0.88285,
+        0.51551
+       ],
+       "linear"
+      ],
+      [
+       562.7959,
+       [
+        0.28232,
+        -0.87868,
+        0.52315
+       ],
+       "linear"
+      ],
+      [
+       562.9207,
+       [
+        0.27816,
+        -0.87554,
+        0.53103
+       ],
+       "linear"
+      ],
+      [
+       563.0455,
+       [
+        0.27537,
+        -0.87202,
+        0.54024
+       ],
+       "linear"
+      ],
+      [
+       563.1703,
+       [
+        0.27368,
+        -0.868,
+        0.5506
+       ],
+       "linear"
+      ],
+      [
+       563.2952,
+       [
+        0.27268,
+        -0.86357,
+        0.56172
+       ],
+       "linear"
+      ],
+      [
+       563.42,
+       [
+        0.27197,
+        -0.85883,
+        0.57323
+       ],
+       "linear"
+      ],
+      [
+       563.5448,
+       [
+        0.27114,
+        -0.85387,
+        0.58473
+       ],
+       "linear"
+      ],
+      [
+       563.6696,
+       [
+        0.26979,
+        -0.84878,
+        0.59585
+       ],
+       "linear"
+      ],
+      [
+       563.7944,
+       [
+        0.26752,
+        -0.84368,
+        0.60621
+       ],
+       "linear"
+      ],
+      [
+       563.9192,
+       [
+        0.26392,
+        -0.83864,
+        0.61542
+       ],
+       "linear"
+      ],
+      [
+       564.044,
+       [
+        0.2586,
+        -0.83377,
+        0.6231
+       ],
+       "linear"
+      ],
+      [
+       564.1688,
+       [
+        0.25114,
+        -0.82917,
+        0.62886
+       ],
+       "linear"
+      ],
+      [
+       564.2936,
+       [
+        0.24115,
+        -0.82492,
+        0.63232
+       ],
+       "linear"
+      ],
+      [
+       564.4184,
+       [
+        0.22822,
+        -0.82114,
+        0.63311
+       ],
+       "linear"
+      ],
+      [
+       564.5432,
+       [
+        0.21194,
+        -0.8179,
+        0.63084
+       ],
+       "linear"
+      ],
+      [
+       564.668,
+       [
+        0.19233,
+        -0.8152,
+        0.62546
+       ],
+       "linear"
+      ],
+      [
+       564.7928,
+       [
+        0.16998,
+        -0.81286,
+        0.61748
+       ],
+       "linear"
+      ],
+      [
+       564.9176,
+       [
+        0.14515,
+        -0.81086,
+        0.60718
+       ],
+       "linear"
+      ],
+      [
+       565.0424,
+       [
+        0.1181,
+        -0.80914,
+        0.59481
+       ],
+       "linear"
+      ],
+      [
+       565.1672,
+       [
+        0.08909,
+        -0.80765,
+        0.58066
+       ],
+       "linear"
+      ],
+      [
+       565.292,
+       [
+        0.05837,
+        -0.80635,
+        0.56499
+       ],
+       "linear"
+      ],
+      [
+       565.5177,
+       [
+        0.0262,
+        -0.8052,
+        0.54808
+       ],
+       "linear"
+      ],
+      [
+       565.6446,
+       [
+        -0.00715,
+        -0.80416,
+        0.53018
+       ],
+       "linear"
+      ],
+      [
+       565.7715,
+       [
+        -0.04143,
+        -0.80317,
+        0.51157
+       ],
+       "linear"
+      ],
+      [
+       565.8984,
+       [
+        -0.07638,
+        -0.80219,
+        0.49252
+       ],
+       "linear"
+      ],
+      [
+       566.0253,
+       [
+        -0.11173,
+        -0.80118,
+        0.4733
+       ],
+       "linear"
+      ],
+      [
+       566.1523,
+       [
+        -0.14724,
+        -0.80009,
+        0.45418
+       ],
+       "linear"
+      ],
+      [
+       566.2792,
+       [
+        -0.18264,
+        -0.79888,
+        0.43543
+       ],
+       "linear"
+      ],
+      [
+       566.4061,
+       [
+        -0.21768,
+        -0.79751,
+        0.41731
+       ],
+       "linear"
+      ],
+      [
+       566.533,
+       [
+        -0.25301,
+        -0.79603,
+        0.39999
+       ],
+       "linear"
+      ],
+      [
+       566.6599,
+       [
+        -0.29613,
+        -0.79536,
+        0.38259
+       ],
+       "linear"
+      ],
+      [
+       566.8019,
+       [
+        -0.34654,
+        -0.79545,
+        0.36486
+       ],
+       "linear"
+      ],
+      [
+       566.9445,
+       [
+        -0.40161,
+        -0.79597,
+        0.34679
+       ],
+       "linear"
+      ],
+      [
+       567.095,
+       [
+        -0.45866,
+        -0.79661,
+        0.32836
+       ],
+       "linear"
+      ],
+      [
+       567.2486,
+       [
+        -0.51503,
+        -0.79705,
+        0.30956
+       ],
+       "linear"
+      ],
+      [
+       567.4415,
+       [
+        -0.56807,
+        -0.79696,
+        0.29037
+       ],
+       "linear"
+      ],
+      [
+       567.657,
+       [
+        -0.61511,
+        -0.79602,
+        0.27077
+       ],
+       "linear"
+      ],
+      [
+       567.8728,
+       [
+        -0.65349,
+        -0.79393,
+        0.25075
+       ],
+       "linear"
+      ],
+      [
+       568.0785,
+       [
+        -0.68055,
+        -0.79035,
+        0.2303
+       ],
+       "linear"
+      ],
+      [
+       568.2033,
+       [
+        -0.69364,
+        -0.78497,
+        0.2094
+       ],
+       "linear"
+      ],
+      [
+       568.3281,
+       [
+        -0.69008,
+        -0.77747,
+        0.18803
+       ],
+       "linear"
+      ],
+      [
+       568.4529,
+       [
+        -0.66458,
+        -0.76713,
+        0.16594
+       ],
+       "linear"
+      ],
+      [
+       568.5812,
+       [
+        -0.6128,
+        -0.7533,
+        0.14269
+       ],
+       "linear"
+      ],
+      [
+       568.7195,
+       [
+        -0.53942,
+        -0.7366,
+        0.11848
+       ],
+       "linear"
+      ],
+      [
+       568.8578,
+       [
+        -0.4494,
+        -0.71768,
+        0.09353
+       ],
+       "linear"
+      ],
+      [
+       568.9961,
+       [
+        -0.3477,
+        -0.69721,
+        0.06806
+       ],
+       "linear"
+      ],
+      [
+       569.1344,
+       [
+        -0.23926,
+        -0.67585,
+        0.0423
+       ],
+       "linear"
+      ],
+      [
+       569.2727,
+       [
+        -0.12904,
+        -0.65425,
+        0.01645
+       ],
+       "linear"
+      ],
+      [
+       569.4238,
+       [
+        -0.02201,
+        -0.63307,
+        -0.00925
+       ],
+       "linear"
+      ],
+      [
+       569.6006,
+       [
+        0.0769,
+        -0.61298,
+        -0.03459
+       ],
+       "linear"
+      ],
+      [
+       569.7817,
+       [
+        0.16829,
+        -0.59425,
+        -0.06031
+       ],
+       "linear"
+      ],
+      [
+       569.9688,
+       [
+        0.27222,
+        -0.57564,
+        -0.08996
+       ],
+       "linear"
+      ],
+      [
+       570.1474,
+       [
+        0.38561,
+        -0.55697,
+        -0.12231
+       ],
+       "linear"
+      ],
+      [
+       570.3238,
+       [
+        0.50216,
+        -0.53828,
+        -0.15557
+       ],
+       "linear"
+      ],
+      [
+       570.5003,
+       [
+        0.61557,
+        -0.51962,
+        -0.18793
+       ],
+       "linear"
+      ],
+      [
+       570.6767,
+       [
+        0.71955,
+        -0.501,
+        -0.21759
+       ],
+       "linear"
+      ],
+      [
+       570.8449,
+       [
+        0.80779,
+        -0.48247,
+        -0.24273
+       ],
+       "linear"
+      ],
+      [
+       570.9697,
+       [
+        0.874,
+        -0.46405,
+        -0.26156
+       ],
+       "linear"
+      ],
+      [
+       571.0945,
+       [
+        0.91188,
+        -0.44579,
+        -0.27227
+       ],
+       "linear"
+      ],
+      [
+       571.2193,
+       [
+        0.91723,
+        -0.42766,
+        -0.27365
+       ],
+       "linear"
+      ],
+      [
+       571.3588,
+       [
+        0.9101,
+        -0.40917,
+        -0.27146
+       ],
+       "linear"
+      ],
+      [
+       571.4989,
+       [
+        0.89738,
+        -0.39022,
+        -0.26766
+       ],
+       "linear"
+      ],
+      [
+       571.6391,
+       [
+        0.8795,
+        -0.37088,
+        -0.26237
+       ],
+       "linear"
+      ],
+      [
+       571.7793,
+       [
+        0.85689,
+        -0.35121,
+        -0.25573
+       ],
+       "linear"
+      ],
+      [
+       571.9083,
+       [
+        0.82998,
+        -0.33129,
+        -0.24785
+       ],
+       "linear"
+      ],
+      [
+       572.0331,
+       [
+        0.79919,
+        -0.31117,
+        -0.23886
+       ],
+       "linear"
+      ],
+      [
+       572.1579,
+       [
+        0.76496,
+        -0.29092,
+        -0.22888
+       ],
+       "linear"
+      ],
+      [
+       572.2827,
+       [
+        0.72771,
+        -0.27062,
+        -0.21803
+       ],
+       "linear"
+      ],
+      [
+       572.4075,
+       [
+        0.68786,
+        -0.25031,
+        -0.20644
+       ],
+       "linear"
+      ],
+      [
+       572.6323,
+       [
+        0.64586,
+        -0.23008,
+        -0.19423
+       ],
+       "linear"
+      ],
+      [
+       572.7572,
+       [
+        0.60212,
+        -0.20998,
+        -0.18153
+       ],
+       "linear"
+      ],
+      [
+       572.882,
+       [
+        0.55708,
+        -0.19009,
+        -0.16845
+       ],
+       "linear"
+      ],
+      [
+       573.0068,
+       [
+        0.51116,
+        -0.17047,
+        -0.15513
+       ],
+       "linear"
+      ],
+      [
+       573.1316,
+       [
+        0.46479,
+        -0.15118,
+        -0.14167
+       ],
+       "linear"
+      ],
+      [
+       573.2564,
+       [
+        0.4184,
+        -0.13229,
+        -0.12822
+       ],
+       "linear"
+      ],
+      [
+       573.3812,
+       [
+        0.37241,
+        -0.11387,
+        -0.11488
+       ],
+       "linear"
+      ],
+      [
+       573.506,
+       [
+        0.32726,
+        -0.09599,
+        -0.10179
+       ],
+       "linear"
+      ],
+      [
+       573.6308,
+       [
+        0.28338,
+        -0.0787,
+        -0.08907
+       ],
+       "linear"
+      ],
+      [
+       573.7556,
+       [
+        0.24119,
+        -0.06208,
+        -0.07684
+       ],
+       "linear"
+      ],
+      [
+       573.8804,
+       [
+        0.20112,
+        -0.04619,
+        -0.06522
+       ],
+       "linear"
+      ],
+      [
+       574.0052,
+       [
+        0.16359,
+        -0.0311,
+        -0.05434
+       ],
+       "linear"
+      ],
+      [
+       574.13,
+       [
+        0.12905,
+        -0.01687,
+        -0.04432
+       ],
+       "linear"
+      ],
+      [
+       574.2548,
+       [
+        0.09791,
+        -0.00357,
+        -0.03528
+       ],
+       "linear"
+      ],
+      [
+       574.3796,
+       [
+        0.0706,
+        0.00873,
+        -0.02735
+       ],
+       "linear"
+      ],
+      [
+       574.5044,
+       [
+        0.04755,
+        0.01997,
+        -0.02065
+       ],
+       "linear"
+      ],
+      [
+       574.6292,
+       [
+        0.02928,
+        0.02983,
+        -0.01532
+       ],
+       "linear"
+      ],
+      [
+       574.754,
+       [
+        0.01577,
+        0.03798,
+        -0.01135
+       ],
+       "linear"
+      ],
+      [
+       574.8788,
+       [
+        0.00654,
+        0.0445,
+        -0.0086
+       ],
+       "linear"
+      ],
+      [
+       575.0036,
+       [
+        0.0011,
+        0.04951,
+        -0.00693
+       ],
+       "linear"
+      ],
+      [
+       575.1284,
+       [
+        -0.00107,
+        0.05311,
+        -0.00621
+       ],
+       "linear"
+      ],
+      [
+       575.2532,
+       [
+        -0.00044,
+        0.05541,
+        -0.0063
+       ],
+       "linear"
+      ],
+      [
+       575.378,
+       [
+        0.00247,
+        0.05651,
+        -0.00705
+       ],
+       "linear"
+      ],
+      [
+       575.5028,
+       [
+        0.00718,
+        0.05652,
+        -0.00832
+       ],
+       "linear"
+      ],
+      [
+       575.6276,
+       [
+        0.01319,
+        0.05555,
+        -0.00999
+       ],
+       "linear"
+      ],
+      [
+       575.7524,
+       [
+        0.02,
+        0.05369,
+        -0.01191
+       ],
+       "linear"
+      ],
+      [
+       575.8772,
+       [
+        0.02712,
+        0.05106,
+        -0.01394
+       ],
+       "linear"
+      ],
+      [
+       576.002,
+       [
+        0.03404,
+        0.04776,
+        -0.01594
+       ],
+       "linear"
+      ],
+      [
+       576.1268,
+       [
+        0.04027,
+        0.04389,
+        -0.01778
+       ],
+       "linear"
+      ],
+      [
+       576.2516,
+       [
+        0.04533,
+        0.03957,
+        -0.01931
+       ],
+       "linear"
+      ],
+      [
+       576.3764,
+       [
+        0.0487,
+        0.03489,
+        -0.0204
+       ],
+       "linear"
+      ],
+      [
+       576.5012,
+       [
+        0.04989,
+        0.02996,
+        -0.02091
+       ],
+       "linear"
+      ],
+      [
+       576.626,
+       [
+        0.04841,
+        0.02489,
+        -0.0207
+       ],
+       "linear"
+      ],
+      [
+       576.7508,
+       [
+        0.04385,
+        0.01976,
+        -0.01966
+       ],
+       "linear"
+      ],
+      [
+       576.8757,
+       [
+        0.03769,
+        0.01414,
+        -0.01834
+       ],
+       "linear"
+      ],
+      [
+       577.0005,
+       [
+        0.03067,
+        0.00788,
+        -0.01698
+       ],
+       "linear"
+      ],
+      [
+       577.1253,
+       [
+        0.02287,
+        0.00102,
+        -0.01556
+       ],
+       "linear"
+      ],
+      [
+       577.3498,
+       [
+        0.01436,
+        -0.0064,
+        -0.01408
+       ],
+       "linear"
+      ],
+      [
+       577.4413,
+       [
+        0.00522,
+        -0.01433,
+        -0.01252
+       ],
+       "linear"
+      ],
+      [
+       577.5328,
+       [
+        -0.00447,
+        -0.02272,
+        -0.01089
+       ],
+       "linear"
+      ],
+      [
+       577.6269,
+       [
+        -0.01465,
+        -0.03153,
+        -0.00918
+       ],
+       "linear"
+      ],
+      [
+       577.7227,
+       [
+        -0.02523,
+        -0.04072,
+        -0.00737
+       ],
+       "linear"
+      ],
+      [
+       577.8185,
+       [
+        -0.03613,
+        -0.05025,
+        -0.00545
+       ],
+       "linear"
+      ],
+      [
+       577.9143,
+       [
+        -0.04729,
+        -0.06006,
+        -0.00343
+       ],
+       "linear"
+      ],
+      [
+       578.01,
+       [
+        -0.05863,
+        -0.07011,
+        -0.00129
+       ],
+       "linear"
+      ],
+      [
+       578.1058,
+       [
+        -0.07007,
+        -0.08037,
+        0.00099
+       ],
+       "linear"
+      ],
+      [
+       578.2016,
+       [
+        -0.08153,
+        -0.09078,
+        0.00339
+       ],
+       "linear"
+      ],
+      [
+       578.3226,
+       [
+        -0.09294,
+        -0.10131,
+        0.00594
+       ],
+       "linear"
+      ],
+      [
+       578.4536,
+       [
+        -0.10422,
+        -0.1119,
+        0.00864
+       ],
+       "linear"
+      ],
+      [
+       578.5846,
+       [
+        -0.1153,
+        -0.12251,
+        0.0115
+       ],
+       "linear"
+      ],
+      [
+       578.7052,
+       [
+        -0.1261,
+        -0.13311,
+        0.01453
+       ],
+       "linear"
+      ],
+      [
+       578.8156,
+       [
+        -0.13654,
+        -0.14363,
+        0.01774
+       ],
+       "linear"
+      ],
+      [
+       578.926,
+       [
+        -0.14655,
+        -0.15405,
+        0.02113
+       ],
+       "linear"
+      ],
+      [
+       579.0364,
+       [
+        -0.15606,
+        -0.16432,
+        0.02471
+       ],
+       "linear"
+      ],
+      [
+       579.1553,
+       [
+        -0.16498,
+        -0.17438,
+        0.0285
+       ],
+       "linear"
+      ],
+      [
+       579.2905,
+       [
+        -0.17329,
+        -0.18427,
+        0.03252
+       ],
+       "linear"
+      ],
+      [
+       579.4257,
+       [
+        -0.18129,
+        -0.19457,
+        0.03716
+       ],
+       "linear"
+      ],
+      [
+       579.5609,
+       [
+        -0.18908,
+        -0.20536,
+        0.04241
+       ],
+       "linear"
+      ],
+      [
+       579.6932,
+       [
+        -0.19665,
+        -0.21654,
+        0.04819
+       ],
+       "linear"
+      ],
+      [
+       579.8226,
+       [
+        -0.204,
+        -0.22804,
+        0.05443
+       ],
+       "linear"
+      ],
+      [
+       579.952,
+       [
+        -0.21112,
+        -0.23975,
+        0.06104
+       ],
+       "linear"
+      ],
+      [
+       580.0815,
+       [
+        -0.21801,
+        -0.25159,
+        0.06792
+       ],
+       "linear"
+      ],
+      [
+       580.2087,
+       [
+        -0.22467,
+        -0.26346,
+        0.075
+       ],
+       "linear"
+      ],
+      [
+       580.3252,
+       [
+        -0.23108,
+        -0.27528,
+        0.08219
+       ],
+       "linear"
+      ],
+      [
+       580.4417,
+       [
+        -0.23725,
+        -0.28695,
+        0.0894
+       ],
+       "linear"
+      ],
+      [
+       580.5581,
+       [
+        -0.24316,
+        -0.29839,
+        0.09655
+       ],
+       "linear"
+      ],
+      [
+       580.6746,
+       [
+        -0.24882,
+        -0.3095,
+        0.10355
+       ],
+       "linear"
+      ],
+      [
+       580.7942,
+       [
+        -0.25422,
+        -0.32019,
+        0.11033
+       ],
+       "linear"
+      ],
+      [
+       580.919,
+       [
+        -0.25935,
+        -0.33037,
+        0.11679
+       ],
+       "linear"
+      ],
+      [
+       581.0438,
+       [
+        -0.26421,
+        -0.33996,
+        0.12284
+       ],
+       "linear"
+      ],
+      [
+       581.1686,
+       [
+        -0.2688,
+        -0.34885,
+        0.12841
+       ],
+       "linear"
+      ],
+      [
+       581.283,
+       [
+        -0.2731,
+        -0.35696,
+        0.13341
+       ],
+       "linear"
+      ],
+      [
+       581.3988,
+       [
+        -0.27712,
+        -0.3642,
+        0.13775
+       ],
+       "linear"
+      ],
+      [
+       581.5314,
+       [
+        -0.28054,
+        -0.37009,
+        0.14118
+       ],
+       "linear"
+      ],
+      [
+       581.664,
+       [
+        -0.28273,
+        -0.37386,
+        0.14337
+       ],
+       "linear"
+      ],
+      [
+       581.7936,
+       [
+        -0.28386,
+        -0.37579,
+        0.1445
+       ],
+       "linear"
+      ],
+      [
+       581.9203,
+       [
+        -0.28411,
+        -0.37623,
+        0.14475
+       ],
+       "linear"
+      ],
+      [
+       582.0469,
+       [
+        -0.28369,
+        -0.3755,
+        0.14433
+       ],
+       "linear"
+      ],
+      [
+       582.1736,
+       [
+        -0.28279,
+        -0.37396,
+        0.14343
+       ],
+       "linear"
+      ],
+      [
+       582.2988,
+       [
+        -0.28162,
+        -0.37194,
+        0.14226
+       ],
+       "linear"
+      ],
+      [
+       582.4236,
+       [
+        -0.28036,
+        -0.36978,
+        0.141
+       ],
+       "linear"
+      ],
+      [
+       582.5484,
+       [
+        -0.27922,
+        -0.36782,
+        0.13986
+       ],
+       "linear"
+      ],
+      [
+       582.6732,
+       [
+        -0.27839,
+        -0.36639,
+        0.13903
+       ],
+       "linear"
+      ],
+      [
+       582.798,
+       [
+        -0.27807,
+        -0.36584,
+        0.13871
+       ],
+       "linear"
+      ]
+     ]
+    }
+   },
+   "points": {
+    "fl0-a": [
+     0.41125,
+     -0.80479,
+     0.4724
+    ],
+    "fl0-b": [
+     0.54189,
+     -0.73833,
+     0.50428
+    ],
+    "fl1-a": [
+     -0.51379,
+     -0.90466,
+     0.08718
+    ],
+    "fl1-b": [
+     -0.60082,
+     -0.80947,
+     0.16376
+    ],
+    "fl2-a": [
+     0.90127,
+     -0.33198,
+     -0.34576
+    ],
+    "fl2-b": [
+     0.98091,
+     -0.22204,
+     -0.28198
+    ],
+    "pm0-a": [
+     0.37119,
+     -0.96384,
+     0.25287
+    ],
+    "pm0-b": [
+     0.50183,
+     -0.89739,
+     0.28475
+    ],
+    "pm0-c": [
+     0.44946,
+     -0.93456,
+     0.23807
+    ],
+    "pm1-a": [
+     0.24107,
+     -0.90441,
+     0.52949
+    ],
+    "pm1-b": [
+     0.37181,
+     -0.83809,
+     0.56125
+    ],
+    "pm1-c": [
+     0.32036,
+     -0.87564,
+     0.51257
+    ],
+    "pm2-a": [
+     0.08434,
+     -0.77132,
+     0.76164
+    ],
+    "pm2-b": [
+     0.21394,
+     -0.70362,
+     0.79511
+    ],
+    "pm2-c": [
+     0.16423,
+     -0.74286,
+     0.74383
+    ],
+    "cp1-a": [
+     [
+      [
+       "v-B082a",
+       4.25
+      ],
+      [
+       0.37119,
+       -0.96384,
+       0.25287
+      ]
+     ],
+     [
+      [
+       "v-B082a",
+       5.05
+      ],
+      [
+       0.24107,
+       -0.90441,
+       0.52949
+      ],
+      "standard"
+     ]
+    ],
+    "cp1-b": [
+     [
+      [
+       "v-B082a",
+       4.25
+      ],
+      [
+       0.50183,
+       -0.89739,
+       0.28475
+      ]
+     ],
+     [
+      [
+       "v-B082a",
+       5.05
+      ],
+      [
+       0.37181,
+       -0.83809,
+       0.56125
+      ],
+      "standard"
+     ]
+    ],
+    "cp2-a": [
+     [
+      [
+       "v-B082a",
+       5.9
+      ],
+      [
+       0.24107,
+       -0.90441,
+       0.52949
+      ]
+     ],
+     [
+      [
+       "v-B082a",
+       6.68
+      ],
+      [
+       0.08434,
+       -0.77132,
+       0.76164
+      ],
+      "standard"
+     ]
+    ],
+    "cp2-b": [
+     [
+      [
+       "v-B082a",
+       5.9
+      ],
+      [
+       0.37181,
+       -0.83809,
+       0.56125
+      ]
+     ],
+     [
+      [
+       "v-B082a",
+       6.68
+      ],
+      [
+       0.21394,
+       -0.70362,
+       0.79511
+      ],
+      "standard"
+     ]
+    ],
+    "tag-people": [
+     0.53892,
+     -1.03011,
+     0.13743
+    ],
+    "mk0-a": [
+     -0.69518,
+     -0.81606,
+     0.07737
+    ],
+    "mk0-b": [
+     -0.78221,
+     -0.72087,
+     0.15395
+    ],
+    "mk0-c": [
+     -0.72431,
+     -0.7682,
+     0.13169
+    ],
+    "mk1-a": [
+     -0.50542,
+     -0.87484,
+     0.36608
+    ],
+    "mk1-b": [
+     -0.59267,
+     -0.77983,
+     0.44265
+    ],
+    "mk1-c": [
+     -0.54484,
+     -0.82107,
+     0.40136
+    ],
+    "tag-make": [
+     -0.83748,
+     -0.75436,
+     -0.01413
+    ],
+    "do0-a": [
+     0.858,
+     -0.52639,
+     -0.38012
+    ],
+    "do0-b": [
+     0.93765,
+     -0.41645,
+     -0.31633
+    ],
+    "do0-c": [
+     0.90047,
+     -0.46122,
+     -0.32944
+    ],
+    "do1-a": [
+     0.97809,
+     -0.38748,
+     -0.08163
+    ],
+    "do1-b": [
+     1.05513,
+     -0.27622,
+     -0.01693
+    ],
+    "do1-c": [
+     1.01032,
+     -0.33003,
+     -0.04936
+    ],
+    "tag-do": [
+     0.85789,
+     -0.54259,
+     -0.49015
+    ],
+    "g00-a": [
+     0.52753,
+     -0.76551,
+     0.47409
+    ],
+    "g00-b": [
+     0.65857,
+     -0.6992,
+     0.50463
+    ],
+    "g00-c": [
+     0.58839,
+     -0.72677,
+     0.48634
+    ],
+    "g01-a": [
+     0.19044,
+     -0.7323,
+     0.74151
+    ],
+    "g01-b": [
+     0.32161,
+     -0.66689,
+     0.77337
+    ],
+    "g01-c": [
+     0.25383,
+     -0.69381,
+     0.75174
+    ],
+    "g02-a": [
+     -0.04564,
+     -0.97521,
+     0.47409
+    ],
+    "g02-b": [
+     0.08576,
+     -0.90867,
+     0.50251
+    ],
+    "g02-c": [
+     0.01953,
+     -0.93489,
+     0.48634
+    ],
+    "g03-a": [
+     0.29146,
+     -1.00842,
+     0.20667
+    ],
+    "g03-b": [
+     0.42333,
+     -0.94191,
+     0.23287
+    ],
+    "g03-c": [
+     0.35409,
+     -0.96785,
+     0.22093
+    ],
+    "tag6-people": [
+     0.42754,
+     -1.16861,
+     0.68407
+    ],
+    "g10-a": [
+     -0.50717,
+     -0.872,
+     0.34242
+    ],
+    "g10-b": [
+     -0.59656,
+     -0.7751,
+     0.41397
+    ],
+    "g10-c": [
+     -0.54654,
+     -0.8182,
+     0.37784
+    ],
+    "g11-a": [
+     -0.82177,
+     -0.59101,
+     0.25122
+    ],
+    "g11-b": [
+     -0.90256,
+     -0.49241,
+     0.3303
+    ],
+    "g11-c": [
+     -0.85877,
+     -0.53932,
+     0.28733
+    ],
+    "g12-a": [
+     -0.79071,
+     -0.69203,
+     -0.1672
+    ],
+    "g12-b": [
+     -0.87584,
+     -0.60145,
+     -0.08325
+    ],
+    "g12-c": [
+     -0.82794,
+     -0.63958,
+     -0.12794
+    ],
+    "g13-a": [
+     -0.4761,
+     -0.97302,
+     -0.076
+    ],
+    "g13-b": [
+     -0.55504,
+     -0.87169,
+     0.00146
+    ],
+    "g13-c": [
+     -0.51571,
+     -0.91846,
+     -0.03743
+    ],
+    "tag6-make": [
+     -0.96665,
+     -1.02523,
+     0.17575
+    ],
+    "g20-a": [
+     0.8233,
+     -0.67344,
+     -0.0131
+    ],
+    "g20-b": [
+     0.90573,
+     -0.56607,
+     0.05152
+    ],
+    "g20-c": [
+     0.85662,
+     -0.61381,
+     0.01865
+    ],
+    "g21-a": [
+     0.6007,
+     -0.76845,
+     -0.48854
+    ],
+    "g21-b": [
+     0.68156,
+     -0.66005,
+     -0.42364
+    ],
+    "g21-c": [
+     0.6357,
+     -0.7081,
+     -0.45321
+    ],
+    "g22-a": [
+     0.77737,
+     -0.29715,
+     -0.66544
+    ],
+    "g22-b": [
+     0.8569,
+     -0.18708,
+     -0.60172
+    ],
+    "g22-c": [
+     0.81104,
+     -0.24036,
+     -0.62877
+    ],
+    "g23-a": [
+     0.99998,
+     -0.20215,
+     -0.19
+    ],
+    "g23-b": [
+     1.07772,
+     -0.0867,
+     -0.13407
+    ],
+    "g23-c": [
+     1.03197,
+     -0.14607,
+     -0.15691
+    ],
+    "tag6-do": [
+     1.20175,
+     -0.61553,
+     -0.43967
+    ],
+    "end-boat": [
+     -0.70222,
+     -0.70732,
+     0.08112
+    ],
+    "end-houseboat": [
+     -0.57983,
+     -0.76205,
+     0.28824
+    ],
+    "end-house": [
+     -0.42021,
+     -0.77021,
+     0.47979
+    ],
+    "end-o": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "styles": {
+  "b082-step-gender": {
+   "strokes": [
+    {
+     "color": "#965a2d",
+     "width": 9,
+     "cap": "round",
+     "opacity": 0.45,
+     "blur": 3
+    },
+    {
+     "color": "#803a18",
+     "width": 4.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 17,
+    "width": 14,
+    "fill": "#803a18",
+    "stroke": {
+     "color": "#803a18",
+     "width": 1
+    }
+   },
+   "widthMode": "depth",
+   "kMin": 0.35,
+   "kMax": 1.7
+  },
+  "b082-step-plural": {
+   "strokes": [
+    {
+     "color": "#5e8a64",
+     "width": 9,
+     "cap": "round",
+     "opacity": 0.45,
+     "blur": 3
+    },
+    {
+     "color": "#2e5a3a",
+     "width": 4.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 17,
+    "width": 14,
+    "fill": "#2e5a3a",
+    "stroke": {
+     "color": "#2e5a3a",
+     "width": 1
+    }
+   },
+   "widthMode": "depth",
+   "kMin": 0.35,
+   "kMax": 1.7
+  },
+  "b082-step-past": {
+   "strokes": [
+    {
+     "color": "#5f7aa0",
+     "width": 9,
+     "cap": "round",
+     "opacity": 0.45,
+     "blur": 3
+    },
+    {
+     "color": "#2f4a6e",
+     "width": 4.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 17,
+    "width": 14,
+    "fill": "#2f4a6e",
+    "stroke": {
+     "color": "#2f4a6e",
+     "width": 1
+    }
+   },
+   "widthMode": "depth",
+   "kMin": 0.35,
+   "kMax": 1.7
+  },
+  "b082-axis": {
+   "strokes": [
+    {
+     "color": "#585442",
+     "width": 1.6,
+     "cap": "round",
+     "opacity": 0.7
+    }
+   ],
+   "widthMode": "depth",
+   "kMin": 0.5,
+   "kMax": 1.6
+  },
+  "b082-leader": {
+   "strokes": [
+    {
+     "color": "#585442",
+     "width": 1.5,
+     "dash": "6 4"
+    }
+   ]
+  },
+  "b082-arrow-direction": {
+   "strokes": [
+    {
+     "color": "#5f3e16",
+     "width": 6,
+     "cap": "butt"
+    },
+    {
+     "color": "#a67e4c",
+     "width": 1.6,
+     "dy": -0.9
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 16,
+    "width": 13,
+    "fill": "#7a542c",
+    "stroke": {
+     "color": "#5f3e16",
+     "width": 1
+    }
+   }
+  }
+ },
+ "audio_runs": {
+  "voice-b082a-082d": [
+   {
+    "id": "voice-b082a",
+    "asset": "ravi-b082a",
+    "time": [
+     557.555,
+     564.765
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (new wording, no Hadi take; Ravi-only line)",
+    "why": "B082a narration, 0.10 s after beat start; beat clock from measured take length (J0125). Gain 0.861 = -1.3 dB to -21.4 LUFS like other placed lines.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b082a",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b082b",
+    "asset": "ravi-b082b",
+    "time": [
+     565.465,
+     571.818
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (new wording, no Hadi take; Ravi-only line)",
+    "why": "B082b narration, 0.10 s after beat start; beat clock from measured take length (J0125). Gain 0.861 = -1.3 dB to -21.4 LUFS like other placed lines.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b082b",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b082c",
+    "asset": "ravi-b082c",
+    "time": [
+     572.518,
+     576.649
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (new wording, no Hadi take; Ravi-only line)",
+    "why": "B082c narration, 0.10 s after beat start; beat clock from measured take length (J0125). Gain 0.861 = -1.3 dB to -21.4 LUFS like other placed lines.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b082c",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b082d",
+    "asset": "ravi-b082d",
+    "time": [
+     577.349,
+     582.198
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (new wording, no Hadi take; Ravi-only line)",
+    "why": "B082d narration, 0.10 s after beat start; beat clock from measured take length (J0125). Gain 0.861 = -1.3 dB to -21.4 LUFS like other placed lines.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b082d",
+     "previous": null
+    }
+   }
+  ]
+ }
 }
