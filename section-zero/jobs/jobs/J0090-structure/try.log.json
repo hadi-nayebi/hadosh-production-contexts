@@ -1,0 +1,141 @@
+{
+  "retired_dropped": [
+    "B069",
+    "B070",
+    "B090",
+    "B091",
+    "B098",
+    "B100",
+    "B101",
+    "B103",
+    "B104"
+  ],
+  "new_beats": [
+    "B075a",
+    "B079a",
+    "B082a",
+    "B082b",
+    "B082c",
+    "B082d",
+    "B086a",
+    "B086b",
+    "B086c",
+    "B086d",
+    "B086e",
+    "B092a",
+    "B092b",
+    "B094a",
+    "B094b",
+    "B094c",
+    "B094d",
+    "B094e",
+    "B094f",
+    "B094g",
+    "B094h",
+    "B094i",
+    "B094j",
+    "B097a"
+  ],
+  "motif_remaps": [
+    {
+      "motif": "M01",
+      "payoffs": "B104",
+      "to": "B092b"
+    },
+    {
+      "motif": "M02",
+      "payoffs": "B100",
+      "to": "B099"
+    },
+    {
+      "motif": "M09",
+      "payoffs": "B100",
+      "to": "B099"
+    },
+    {
+      "motif": "M11",
+      "payoffs": "B103",
+      "to": "B102"
+    },
+    {
+      "motif": "M11",
+      "payoffs": "B104",
+      "to": "B092b"
+    },
+    {
+      "motif": "M12",
+      "payoffs": "B090",
+      "to": "B092"
+    },
+    {
+      "motif": "M14",
+      "payoffs": "B100",
+      "to": "B099"
+    }
+  ],
+  "fragments_removed": [
+    "b066-070.json",
+    "b071-075.json",
+    "b076-080.json",
+    "b081-085.json",
+    "b086-090.json",
+    "b091-095.json",
+    "b096-100.json",
+    "b101-105.json",
+    "b106-107.json"
+  ],
+  "fragments_written": [
+    "b036-040.json",
+    "b041-045.json",
+    "b046-050.json",
+    "b051-055.json",
+    "b056-060.json",
+    "b061-065.json",
+    "b066-072.json",
+    "b073-077.json",
+    "b078-082.json",
+    "b082a-082d.json",
+    "b083-086a.json",
+    "b086b-087.json",
+    "b088-092b.json",
+    "b093-094d.json",
+    "b094e-094j.json",
+    "b095-099.json",
+    "b102-107.json"
+  ],
+  "include_lists": [
+    {
+      "where": "root.beats",
+      "removed": 15,
+      "added": 17,
+      "pointer": "/beats"
+    },
+    {
+      "where": "root.assets.$include",
+      "removed": 15,
+      "added": 17,
+      "pointer": "/assets"
+    },
+    {
+      "where": "root.cues.$include",
+      "removed": 15,
+      "added": 17,
+      "pointer": "/cues"
+    },
+    {
+      "where": "root.signals.$include",
+      "removed": 15,
+      "added": 17,
+      "pointer": "/signals"
+    },
+    {
+      "where": "root.tracks.$include",
+      "removed": 15,
+      "added": 17,
+      "pointer": "/tracks"
+    }
+  ],
+  "prefix_end_B035": 240.145,
+  "duration": 818.355,
+  "beats_b036_on": 87
+}
