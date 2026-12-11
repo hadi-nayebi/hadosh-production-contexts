@@ -455,79 +455,8 @@
               "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
             }
           },
-          {
-            "id": "landing-clearance-restage-b1-meaning-shadow",
-            "type": "group",
-            "tracks": {"x":[[4.385,273.38,"linear"],[4.4,272.2288,"linear"],[4.433333333333334,269.43011,"linear"],[4.466666666666667,266.33816,"linear"],[4.5,263,"linear"],[4.533333333333333,258.8531,"linear"],[4.566666666666666,254.33658,"linear"],[4.6,251,"linear"],[4.633333333333334,248.80808,"linear"],[4.666666666666667,246.88496,"linear"],[4.7,245.51936,"linear"],[4.733333333333333,245,"linear"]],"y":[[4.385,-63.29,"linear"]]},
-            "children": [
-              {
-                "id": "clearance-restage-b1-meaning-shadow",
-                "type": "group",
-                "tracks": {"x":0,"y":0},
-                "children": [
-                  {
-                    "id": "restage-b1-meaning-shadow",
-                    "type": "group",
-                    "box": [0,0,1,1],
-                    "tracks": {"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},
-                    "children": [
-                      {
-                        "id": "b1-meaning-shadow",
-                        "type": "group",
-                        "box": [0,0,229.35999999999999,15],
-                        "origin": [0.5,0.5],
-                        "time": [4.385,5.3],
-                        "tracks": {"x":560.32,"y":650,"opacity":[[4.385,0,"linear"],[4.4216,0,"linear"],[4.4582,0,"linear"],[4.4948,0,"linear"],[4.5314,0.1933333333333333,"linear"],[4.568,0.41407457281395826,"linear"],[4.6046,0.5688155715497066,"linear"],[4.6411999999999995,0.6066666666666667,"linear"],[4.6777999999999995,0.5782445773081201,"linear"],[4.7143999999999995,0.5658333333333333,"linear"],[4.7509999999999994,0.5758733974358978,"linear"],[4.7876,0.595,"linear"],[4.8242,0.6216286057692312,"linear"],[4.8608,0.6565865384615381,"linear"],[4.8974,0.687001201923077,"linear"],[4.934,0.7,"linear"]],"scale":[[4.385,0.98,"linear"],[4.4216,0.98,"linear"],[4.4582,0.98,"linear"],[4.4948,0.98,"linear"],[4.5314,0.98,"linear"],[4.568,0.98,"linear"],[4.6046,0.98,"linear"],[4.6411999999999995,0.98,"linear"],[4.6777999999999995,0.98,"linear"],[4.7143999999999995,0.98,"linear"],[4.7509999999999994,0.98,"linear"],[4.7876,0.98,"linear"],[4.8242,0.98,"linear"],[4.8608,0.98,"linear"],[4.8974,0.98,"linear"],[4.934,0.98,"linear"]]},
-                        "children": [
-                          {
-                            "id": "b1-meaning-shadow-silhouette",
-                            "type": "sequence",
-                            "box": [-4.920000000000007,-47.8,244,58],
-                            "css": {
-                              "filter": "brightness(0) opacity(.52) blur(1.35px)"
-                            },
-                            "tracks": {},
-                            "frames": [[4.385,"meaning0"],[4.4582,"meaning1"],[4.4948,"meaning2"],[4.5314,"meaning4"],[4.568,"meaning6"],[4.6046,"meaning7"],[4.6411999999999995,"meaning9"],[4.6777999999999995,"meaning12"],[4.7143999999999995,"meaning14"],[4.7509999999999994,"meaning15"],[4.7876,"meaning16"],[4.8242,"meaning17"],[4.8608,"meaning18"],[4.934,"meaning19"],[4.9706,"meaning20"]]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "landing-clearance-restage-b1-meaning",
-            "type": "group",
-            "tracks": {"x":[[4.385,273.38,"linear"],[4.4,272.2288,"linear"],[4.433333333333334,269.43011,"linear"],[4.466666666666667,266.33816,"linear"],[4.5,263,"linear"],[4.533333333333333,258.8531,"linear"],[4.566666666666666,254.33658,"linear"],[4.6,251,"linear"],[4.633333333333334,248.80808,"linear"],[4.666666666666667,246.88496,"linear"],[4.7,245.51936,"linear"],[4.733333333333333,245,"linear"]],"y":[[4.385,112.15,"linear"],[4.4,100.77639,"linear"],[4.433333333333334,75.75114,"linear"],[4.466666666666667,51.06455,"linear"],[4.5,26.71,"linear"],[4.533333333333333,-0.63305,"linear"],[4.566666666666666,-27.62673,"linear"],[4.6,-44.29,"linear"],[4.633333333333334,-51.36911,"linear"],[4.666666666666667,-56.57991,"linear"],[4.7,-60.39576,"linear"],[4.733333333333333,-63.29,"linear"],[4.766666666666667,-65.86681,"linear"],[4.8,-67.80437,"linear"],[4.823333333333333,-68.29,"linear"],[4.833333333333333,-68.27908,"linear"],[4.866666666666666,-68.02194,"linear"],[4.9,-67.25378,"linear"],[4.933333333333334,-65.751,"linear"],[4.966666666666667,-63.29,"linear"]]},
-            "children": [
-              {
-                "id": "clearance-restage-b1-meaning",
-                "type": "group",
-                "tracks": {"x":0,"y":0},
-                "children": [
-                  {
-                    "id": "restage-b1-meaning",
-                    "type": "group",
-                    "box": [0,0,1,1],
-                    "tracks": {"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},
-                    "children": [
-                      {
-                        "id": "b1-meaning",
-                        "type": "sequence",
-                        "box": [0,0,244,58],
-                        "origin": [0.5,1],
-                        "time": [4.385,5.3],
-                        "frames": [[4.385,"meaning0"],[4.4582,"meaning1"],[4.4948,"meaning2"],[4.5314,"meaning4"],[4.568,"meaning6"],[4.6046,"meaning7"],[4.6411999999999995,"meaning9"],[4.6777999999999995,"meaning12"],[4.7143999999999995,"meaning14"],[4.7509999999999994,"meaning15"],[4.7876,"meaning16"],[4.8242,"meaning17"],[4.8608,"meaning18"],[4.934,"meaning19"],[4.9706,"meaning20"]],
-                        "tracks": {"x":553,"y":599,"scale":[[4.385,1,"linear"],[4.4216,1,"linear"],[4.4582,1,"linear"],[4.4948,1,"linear"],[4.5314,1,"linear"],[4.568,1,"linear"],[4.6046,1,"linear"],[4.6411999999999995,1,"linear"],[4.6777999999999995,1,"linear"],[4.7143999999999995,1,"linear"],[4.7509999999999994,1,"linear"],[4.7876,1,"linear"],[4.8242,1,"linear"],[4.8608,1,"linear"],[4.8974,1,"linear"],[4.934,1,"linear"]]}
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          {"id":"landing-clearance-restage-b1-meaning-shadow","type":"group","tracks":{"x":245,"y":-3.29},"children":[{"id":"clearance-restage-b1-meaning-shadow","type":"group","tracks":{"x":0,"y":0},"children":[{"id":"restage-b1-meaning-shadow","type":"group","box":[0,0,1,1],"tracks":{"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},"children":[{"id":"b1-meaning-shadow","type":"group","box":[0,0,229.35999999999999,15],"origin":[0.5,0.5],"time":[4.385,5.3],"tracks":{"x":560.32,"y":650,"opacity":[[4.385,0.11],[4.61,0.25],[4.7,0.7],[4.77,0.55],[4.88,0.7]],"scale":[[4.385,0.98,"linear"],[4.4216,0.98,"linear"],[4.4582,0.98,"linear"],[4.4948,0.98,"linear"],[4.5314,0.98,"linear"],[4.568,0.98,"linear"],[4.6046,0.98,"linear"],[4.6411999999999995,0.98,"linear"],[4.6777999999999995,0.98,"linear"],[4.7143999999999995,0.98,"linear"],[4.7509999999999994,0.98,"linear"],[4.7876,0.98,"linear"],[4.8242,0.98,"linear"],[4.8608,0.98,"linear"],[4.8974,0.98,"linear"],[4.934,0.98,"linear"]]},"children":[{"id":"b1-meaning-shadow-silhouette","type":"image","box":[-4.920000000000007,-47.8,244,58],"css":{"filter":"brightness(0) opacity(.52) blur(1.35px)"},"tracks":{},"asset":"meaning20"}]}]}]}]},
+          {"id":"landing-clearance-restage-b1-meaning","type":"group","tracks":{"x":245,"y":[[4.385,-54],[4.5,-45,"linear"],[4.6,-30,"linear"],[4.7,-3.29,"linear"],[4.77,-8.5,"smooth"],[4.88,-3.29,"smooth"]]},"children":[{"id":"clearance-restage-b1-meaning","type":"group","tracks":{"x":0,"y":0},"children":[{"id":"restage-b1-meaning","type":"group","box":[0,0,1,1],"tracks":{"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},"children":[{"id":"b1-meaning","type":"image","box":[0,0,244,58],"origin":[0.5,1],"time":[4.385,5.3],"tracks":{"x":553,"y":599},"asset":"meaning20"}]}]}]}
         ],
         "time": [0,5.3]
       },
@@ -824,63 +753,8 @@
               }
             ]
           },
-          {
-            "id": "landing-restage-b2-meaning-shadow",
-            "type": "group",
-            "tracks": {"x":245,"y":-63.29},
-            "children": [
-              {
-                "id": "restage-b2-meaning-shadow",
-                "type": "group",
-                "box": [0,0,1,1],
-                "tracks": {"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},
-                "children": [
-                  {
-                    "id": "b2-meaning-shadow",
-                    "type": "group",
-                    "box": [0,0,229.35999999999999,15],
-                    "origin": [0.5,0.5],
-                    "tracks": {"x":560.32,"y":650,"opacity":[[5.3,0.7],[5.476666666666667,0.7],[5.888888888888888,0]],"scale":0.98},
-                    "children": [
-                      {
-                        "id": "b2-meaning-shadow-silhouette",
-                        "type": "image",
-                        "box": [-4.920000000000007,-47.8,244,58],
-                        "css": {
-                          "filter": "brightness(0) opacity(.52) blur(1.35px)"
-                        },
-                        "tracks": {},
-                        "asset": "meaning20"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "landing-restage-b2-meaning",
-            "type": "group",
-            "tracks": {"x":245,"y":-63.29},
-            "children": [
-              {
-                "id": "restage-b2-meaning",
-                "type": "group",
-                "box": [0,0,1,1],
-                "tracks": {"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},
-                "children": [
-                  {
-                    "id": "b2-meaning",
-                    "type": "image",
-                    "box": [0,0,244,58],
-                    "origin": [0.5,1],
-                    "tracks": {"x":553,"y":599,"scale":[[5.3,1],[5.476666666666667,1],[5.888888888888888,0.04]],"opacity":[[5.3,1],[5.476666666666667,1],[5.888888888888888,0]]},
-                    "asset": "meaning20"
-                  }
-                ]
-              }
-            ]
-          },
+          {"id":"landing-restage-b2-meaning-shadow","type":"group","tracks":{"x":245,"y":-3.29},"children":[{"id":"restage-b2-meaning-shadow","type":"group","box":[0,0,1,1],"tracks":{"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},"children":[{"id":"b2-meaning-shadow","type":"group","box":[0,0,229.35999999999999,15],"origin":[0.5,0.5],"tracks":{"x":560.32,"y":650,"opacity":[[5.3,0.7],[5.476666666666667,0.7],[5.888888888888888,0]],"scale":0.98},"children":[{"id":"b2-meaning-shadow-silhouette","type":"image","box":[-4.920000000000007,-47.8,244,58],"css":{"filter":"brightness(0) opacity(.52) blur(1.35px)"},"tracks":{},"asset":"meaning20"}]}]}]},
+          {"id":"landing-restage-b2-meaning","type":"group","tracks":{"x":245,"y":-3.29},"children":[{"id":"restage-b2-meaning","type":"group","box":[0,0,1,1],"tracks":{"x":-171.75,"y":-200.24,"stretchX":1.29,"stretchY":1.29},"children":[{"id":"b2-meaning","type":"image","box":[0,0,244,58],"origin":[0.5,1],"tracks":{"x":553,"y":599,"scale":[[5.3,1],[5.476666666666667,1],[5.888888888888888,0.04]],"opacity":[[5.3,1],[5.476666666666667,1],[5.888888888888888,0]]},"asset":"meaning20"}]}]},
           {
             "id": "restage-b2-turning-page-1",
             "type": "group",
