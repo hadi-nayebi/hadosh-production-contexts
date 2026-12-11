@@ -9056,6 +9056,58 @@
       "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
      }
     ]
+   },
+   {
+    "id": "p051-twice-token",
+    "type": "image",
+    "asset": "p051-twice-token",
+    "box": [
+     731.5,
+     493,
+     181,
+     47
+    ],
+    "origin": [
+     0.5,
+     1
+    ],
+    "time": [
+     74.8567,
+     81.2033
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       74.8567,
+       0
+      ],
+      [
+       75.1067,
+       1,
+       "smooth"
+      ],
+      [
+       80.9533,
+       1
+      ],
+      [
+       81.2033,
+       0,
+       "smooth"
+      ]
+     ],
+     "scale": {
+      "base": 1,
+      "add": [
+       {
+        "signal": "pulse-twice-b015",
+        "out": "scale",
+        "gain": 1
+       }
+      ]
+     }
+    },
+    "why": "Hadi 02:29: the 'twice' belongs to the numbers (8 = twice 4), so the quoted token sits on the number line between 4 and 8, under the brass rule, apart from the word card; enters 0.4 s before 'That twice', exits with the rule. Node times are on the teaching group local clock (= scene - 1.4333 here); the pulse signal stays in scene time."
    }
   ]
  },
@@ -9106,6 +9158,17 @@
    "release": 0.2,
    "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
    "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  },
+  "pulse-twice-b015": {
+   "type": "pulse",
+   "at": [
+    76.52
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B015 \"That TWICE belongs\"",
+   "sync": "peak = at+attack = 76.67 = stressed-syllable onset (JSON 76.69, whisper word stamp film 78.72 +~100 ms) - 20 ms"
   }
  },
  "cues": {},
@@ -9130,6 +9193,11 @@
   "ravi-b012": {
    "src": "assets/voice/lines/placeholder-ravi/voice-12.wav",
    "note": "RAVI variant of an unchanged line (B012: \"But suppose you only had the numbers. What could they tell you about the meanings of the words?\"), TTS length-matched to the Hadi take within 3% (J0196, plans/jobs/J0084-voice-ravi-full/gen_one.py). HADI variant = asset 'voice-12'."
+  },
+  "p051-twice-token": {
+   "src": "assets/opening/muse/b011-015/P051-twice-token.png",
+   "sha256": "9e9c2a31a95e31c4a410f37204919785a8c8d8abf1f14b04848db9e45a9bf6a4",
+   "note": "P051-T: quoted \"twice\" token, Noto Serif, ink rgb(22,60,46) (darker than numerals for >=4.5:1 on tray), 362x94 @2x (cap 36 px at 720p)."
   }
  },
  "audio_runs": {
