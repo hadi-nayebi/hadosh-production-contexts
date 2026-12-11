@@ -102,6 +102,14 @@
        "plane-marks/size-axis-galleon",
        "plane-marks/size-column-*"
       ]
+     },
+     {
+      "layer": "two-numbers",
+      "why": "the galleon circles its place among the larger boats, an amber ring drawn with it (Hadi 03:41)",
+      "props": [
+       "galleon",
+       "plane-marks/galleon-circle"
+      ]
      }
     ]
    },
@@ -4590,15 +4598,15 @@
         }
        ]
       },
-      "why": "a dashed column at the galleon's size: every point on it has the same size, any history (B022) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
+      "why": "a dashed column at the galleon's size: every point on it has the same size, any history (B022) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
       "tracks": {
        "revealUp": [
         [
-         134.517,
+         136.317,
          0
         ],
         [
-         135.550334,
+         137.350334,
          1,
          "linear"
         ]
@@ -4641,7 +4649,7 @@
        ]
       },
       "time": [
-       134.500334,
+       136.300334,
        1000000000.0
       ]
      },
@@ -4665,15 +4673,15 @@
         }
        ]
       },
-      "why": "the column continues below the line; it fades while the galleon rises and returns when the yacht drops onto it (B022, B024) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
+      "why": "the column continues below the line; it fades while the galleon rises and returns when the yacht drops onto it (B022, B024) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
       "tracks": {
        "revealDown": [
         [
-         134.617,
+         136.417,
          0
         ],
         [
-         135.300334,
+         137.100334,
          1,
          "linear"
         ]
@@ -4732,7 +4740,7 @@
        ]
       },
       "time": [
-       134.600334,
+       136.400334,
        1000000000.0
       ]
      },
@@ -4756,15 +4764,15 @@
         }
        ]
       },
-      "why": "the lower end of the column, with its end ring (B022)",
+      "why": "the lower end of the column, with its end ring (B022) Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
       "tracks": {
        "revealDown": [
         [
-         135.300334,
+         137.100334,
          0
         ],
         [
-         135.483667,
+         137.283667,
          1,
          "linear"
         ]
@@ -4782,9 +4790,61 @@
        ]
       },
       "time": [
-       135.283667,
+       137.083667,
        140.033333
       ]
+     },
+     {
+      "id": "galleon-circle",
+      "type": "path",
+      "time": [
+       134.78,
+       136.5
+      ],
+      "path": {
+       "d": "M 972.00 517.00 a 76.00 27.00 0 1 0 0 -54.00 a 76.00 27.00 0 1 0 0 54.00",
+       "strokes": [
+        {
+         "color": "rgb(40,16,4)",
+         "width": 9,
+         "cap": "round"
+        },
+        {
+         "color": "rgb(128,58,24)",
+         "width": 6,
+         "cap": "round"
+        }
+       ]
+      },
+      "tracks": {
+       "draw": [
+        [
+         134.78,
+         0
+        ],
+        [
+         135.78,
+         1,
+         "smooth"
+        ]
+       ],
+       "opacity": [
+        [
+         134.78,
+         1.0
+        ],
+        [
+         136.1,
+         1.0
+        ],
+        [
+         136.45,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "the galleon's place among the larger boats is circled as it loops (B022, Hadi 03:41); amber like the other highlights, dark edge for contrast on the tray; it clears before the size column answers \"where could we move it\""
      },
      {
       "id": "size-column-ring",
@@ -4798,9 +4858,9 @@
         }
        ]
       },
-      "why": "a ring marks where the galleon's column crosses the line",
+      "why": "a ring marks where the galleon's column crosses the line Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
       "time": [
-       134.500334,
+       136.300334,
        150.666667
       ]
      },
@@ -6607,6 +6667,161 @@
        912.98
       ],
       [
+       134.78,
+       912.98,
+       "linear"
+      ],
+      [
+       134.813333,
+       912.533,
+       "linear"
+      ],
+      [
+       134.846667,
+       911.196,
+       "linear"
+      ],
+      [
+       134.88,
+       908.998,
+       "linear"
+      ],
+      [
+       134.913333,
+       906.005,
+       "linear"
+      ],
+      [
+       134.946667,
+       902.357,
+       "linear"
+      ],
+      [
+       134.98,
+       898.299,
+       "linear"
+      ],
+      [
+       135.013333,
+       894.204,
+       "linear"
+      ],
+      [
+       135.046667,
+       890.565,
+       "linear"
+      ],
+      [
+       135.08,
+       887.962,
+       "linear"
+      ],
+      [
+       135.113333,
+       886.98,
+       "linear"
+      ],
+      [
+       135.146667,
+       888.088,
+       "linear"
+      ],
+      [
+       135.18,
+       891.521,
+       "linear"
+      ],
+      [
+       135.213333,
+       897.18,
+       "linear"
+      ],
+      [
+       135.246667,
+       904.595,
+       "linear"
+      ],
+      [
+       135.28,
+       912.98,
+       "linear"
+      ],
+      [
+       135.313333,
+       921.365,
+       "linear"
+      ],
+      [
+       135.346667,
+       928.78,
+       "linear"
+      ],
+      [
+       135.38,
+       934.439,
+       "linear"
+      ],
+      [
+       135.413333,
+       937.872,
+       "linear"
+      ],
+      [
+       135.446667,
+       938.98,
+       "linear"
+      ],
+      [
+       135.48,
+       937.998,
+       "linear"
+      ],
+      [
+       135.513333,
+       935.395,
+       "linear"
+      ],
+      [
+       135.546667,
+       931.756,
+       "linear"
+      ],
+      [
+       135.58,
+       927.661,
+       "linear"
+      ],
+      [
+       135.613333,
+       923.603,
+       "linear"
+      ],
+      [
+       135.646667,
+       919.955,
+       "linear"
+      ],
+      [
+       135.68,
+       916.962,
+       "linear"
+      ],
+      [
+       135.713333,
+       914.764,
+       "linear"
+      ],
+      [
+       135.746667,
+       913.427,
+       "linear"
+      ],
+      [
+       135.78,
+       912.98,
+       "linear"
+      ],
+      [
        137.5,
        912.98,
        "linear"
@@ -7196,6 +7411,161 @@
       [
        132.066667,
        319.98
+      ],
+      [
+       134.78,
+       319.98,
+       "linear"
+      ],
+      [
+       134.813333,
+       319.982,
+       "linear"
+      ],
+      [
+       134.846667,
+       320.006,
+       "linear"
+      ],
+      [
+       134.88,
+       320.11,
+       "linear"
+      ],
+      [
+       134.913333,
+       320.383,
+       "linear"
+      ],
+      [
+       134.946667,
+       320.94,
+       "linear"
+      ],
+      [
+       134.98,
+       321.901,
+       "linear"
+      ],
+      [
+       135.013333,
+       323.371,
+       "linear"
+      ],
+      [
+       135.046667,
+       325.406,
+       "linear"
+      ],
+      [
+       135.08,
+       327.985,
+       "linear"
+      ],
+      [
+       135.113333,
+       330.98,
+       "linear"
+      ],
+      [
+       135.146667,
+       334.157,
+       "linear"
+      ],
+      [
+       135.18,
+       337.191,
+       "linear"
+      ],
+      [
+       135.213333,
+       339.716,
+       "linear"
+      ],
+      [
+       135.246667,
+       341.392,
+       "linear"
+      ],
+      [
+       135.28,
+       341.98,
+       "linear"
+      ],
+      [
+       135.313333,
+       341.392,
+       "linear"
+      ],
+      [
+       135.346667,
+       339.716,
+       "linear"
+      ],
+      [
+       135.38,
+       337.191,
+       "linear"
+      ],
+      [
+       135.413333,
+       334.157,
+       "linear"
+      ],
+      [
+       135.446667,
+       330.98,
+       "linear"
+      ],
+      [
+       135.48,
+       327.985,
+       "linear"
+      ],
+      [
+       135.513333,
+       325.406,
+       "linear"
+      ],
+      [
+       135.546667,
+       323.371,
+       "linear"
+      ],
+      [
+       135.58,
+       321.901,
+       "linear"
+      ],
+      [
+       135.613333,
+       320.94,
+       "linear"
+      ],
+      [
+       135.646667,
+       320.383,
+       "linear"
+      ],
+      [
+       135.68,
+       320.11,
+       "linear"
+      ],
+      [
+       135.713333,
+       320.006,
+       "linear"
+      ],
+      [
+       135.746667,
+       319.982,
+       "linear"
+      ],
+      [
+       135.78,
+       319.98,
+       "linear"
       ],
       [
        137.5,
@@ -9194,7 +9564,7 @@
       ]
      }
     },
-    "why": "the galleon nudges when its size is traced (B022), then keeps its size coordinate but rises into the longer-history half (B022-B023): its x stays on the size column while the plane carries it up; scale shrinks with distance"
+    "why": "the galleon circles once on the tray over \"among the larger boats\" (B022, Hadi 03:41: bring the circle back, more obvious; far point 20 ms before \"LAR-ger\"), then keeps its size coordinate but rises into the longer-history half (B022-B023): its x stays on the size column while the plane carries it up"
    },
    {
     "id": "motor-yacht-set",
@@ -68359,10 +68729,10 @@
       "type": "image",
       "asset": "j0065-ink-size",
       "box": [
-        1073.75,
-        443.0,
-        85.0,
-        36.75
+       1073.75,
+       443.0,
+       85.0,
+       36.75
       ],
       "tracks": {
        "opacity": [
