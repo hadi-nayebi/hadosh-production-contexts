@@ -157,7 +157,7 @@
     "sfx": []
    },
    "status": "new (new); wording per final_script.json (P062/P065)",
-   "timing": "Ravi take 4.849 s placed 577.349-582.198 (P086-V082/J0125, beat clock from measured take, gap 0.6 s); visuals keyed to cue v-B082d = clip start"
+   "timing": "Ravi take 4.776 s (P119 re-take) placed 577.349-582.125 (P086-V082/J0125, beat clock from measured take, gap 0.673 s to B083); visuals keyed to cue v-B082d = clip start"
   }
  ],
  "nodes": {
@@ -298,38 +298,52 @@
         "spread": 0.62,
         "dotPx": 2.4,
         "tracks": {
-         "opacity": [
-          [
+         "opacity": {
+          "base": [
            [
-            "f-B082a",
-            -0.45
+            [
+             "f-B082a",
+             -0.45
+            ],
+            0
            ],
-           0
+           [
+            [
+             "f-B082a",
+             0.05
+            ],
+            0.85,
+            "standard"
+           ],
+           [
+            [
+             "f-B082d",
+             2.736
+            ],
+            0.85
+           ],
+           [
+            [
+             "f-B082d",
+             3.307
+            ],
+            0.35,
+            "standard"
+           ]
           ],
-          [
-           [
-            "f-B082a",
-            0.05
-           ],
-           0.85,
-           "standard"
-          ],
-          [
-           [
-            "f-B082d",
-            2.736
-           ],
-           0.85
-          ],
-          [
-           [
-            "f-B082d",
-            3.307
-           ],
-           0.35,
-           "standard"
+          "add": [
+           {
+            "signal": "pulse-ball-b082a",
+            "out": "glow",
+            "gain": 0.15
+           },
+           {
+            "signal": "pulse-ball-b082c",
+            "out": "glow",
+            "gain": 0.15
+           }
           ]
-         ],
+         },
          "lift": [
           [
            [
@@ -378,8 +392,24 @@
            60,
            "standard"
           ]
-         ]
-        }
+         ],
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-ball-b082a",
+            "out": "scale",
+            "gain": 1
+           },
+           {
+            "signal": "pulse-ball-b082c",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        },
+        "why_scale": "P119 (+J0197 review fix): on the two spoken mentions of \"the ball\" (B082a, B082c) the dots swell 1.5x in size and brighten 0.85->1.0, peak 20 ms before the stressed onset; ball at rest at both. sphereDots 'scale' scales DOT size, not the radius, so the original +10% (2.4->2.64 px) was invisible. Signals run on audio time, so cues key off v- cues."
        },
        {
         "id": "halos",
@@ -4643,14 +4673,14 @@
           [
            [
             "f-B082d",
-            3.325
+            3.285
            ],
            0
           ],
           [
            [
             "f-B082d",
-            3.62
+            3.58
            ],
            1,
            "standard"
@@ -4675,14 +4705,14 @@
           [
            [
             "f-B082d",
-            3.75
+            3.73
            ],
            0
           ],
           [
            [
             "f-B082d",
-            4.031
+            4.011
            ],
            1,
            "standard"
@@ -4707,14 +4737,14 @@
           [
            [
             "f-B082d",
-            4.295
+            4.255
            ],
            0
           ],
           [
            [
             "f-B082d",
-            4.603
+            4.563
            ],
            1,
            "standard"
@@ -5392,14 +5422,14 @@
         [
          [
           "f-B082d",
-          3.325
+          3.285
          ],
          0
         ],
         [
          [
           "f-B082d",
-          3.62
+          3.58
          ],
          1,
          "standard"
@@ -5435,14 +5465,14 @@
         [
          [
           "f-B082d",
-          3.75
+          3.73
          ],
          0
         ],
         [
          [
           "f-B082d",
-          4.031
+          4.011
          ],
          1,
          "standard"
@@ -5478,14 +5508,14 @@
         [
          [
           "f-B082d",
-          4.295
+          4.255
          ],
          0
         ],
         [
          [
           "f-B082d",
-          4.603
+          4.563
          ],
          1,
          "standard"
@@ -5846,7 +5876,24 @@
    }
   ]
  },
- "signals": {},
+ "signals": {
+  "pulse-ball-b082a": {
+   "type": "pulse",
+   "at": "say-ball-b082a",
+   "amount": 0.5,
+   "attack": 0.15,
+   "release": 0.35,
+   "mention": "B082a \"ball\" (stressed onset 1.400 s into ravi-b082a; peak 20 ms before; P119)"
+  },
+  "pulse-ball-b082c": {
+   "type": "pulse",
+   "at": "say-ball-b082c",
+   "amount": 0.5,
+   "attack": 0.15,
+   "release": 0.35,
+   "mention": "B082c \"ball\" (stressed onset 3.865 s into ravi-b082c; peak 20 ms before; P119)"
+  }
+ },
  "cues": {
   "b082-in": 554.9217,
   "b082-out": 580.6647,
@@ -5869,6 +5916,14 @@
   "f-B082d": [
    "v-B082d",
    -2.133333
+  ],
+  "say-ball-b082a": [
+   "v-B082a",
+   1.23
+  ],
+  "say-ball-b082c": [
+   "v-B082c",
+   3.695
   ]
  },
  "tracks": {},
@@ -5950,8 +6005,8 @@
   },
   "ravi-b082d": {
    "src": "assets/audio/voice/placeholder-ravi/B082d_voice.wav",
-   "sha256": "87e8b21224cf66a1e899bd3b99847cc47f6702b257ce555c03fe4a8cbc474e8f",
-   "note": "Ravi TTS placeholder (not Hadi's voice) for B082d: \"Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.\" 4.849 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+   "sha256": "7fc8ef84903f35c6b4a741a4e1edf48f01851560c06b3448451b2b77b16d5fc3",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B082d: \"Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.\" 4.776 s, 48 kHz 24-bit mono, -20.2 LUFS, peak -2.0 dBFS. P119/J0174 re-take (TTS speed 136) so \"houseboat\" is one word (base.en + small.en both hear \"houseboat\"; old take base.en heard \"house, boat\")."
   }
  },
  "spaces": {
@@ -10207,7 +10262,7 @@
     "asset": "ravi-b082d",
     "time": [
      577.349,
-     582.198
+     582.125
     ],
     "gain": 0.861,
     "voice_mode": "ravi (new wording, no Hadi take; Ravi-only line)",
