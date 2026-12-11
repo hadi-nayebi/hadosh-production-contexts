@@ -20,6 +20,7 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
   `tools/render_slot.sh <cmd>` — two lanes (DISPATCH §3, P031). **≤ 40-frame checks: `RENDER_LANE=fast tools/render_slot.sh …`**
   (own lock, warm review server, killed at 120 s). Everything else is HEAVY (one at a time, nice 19) and must be **chunked so one
   hold ≤ 120 s** (call render_slot once per chunk). Keep your job id in output paths so waits are attributed. Light work goes on while you wait.
+- Audio/voice/transcript work: follow `plans/knowledge/VOICE_FAL.md` (fal clone only for Hadi-approved final text; drafts use Ravi's TTS).
 - Never edit `push/section-zero/muse-polish/` (shared read-only mirror) or another job's worktree. Never HQ.json, main,
   section-zero/opening-1d, dashboard. Never force-push. 403/429 rate-limit from GitHub = hard stop, report.
 - Edit rule (Hadi): a change lives in exactly one of two places: the scene JSON (your stretch fragment) or an asset file.

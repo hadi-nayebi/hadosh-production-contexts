@@ -10,6 +10,7 @@ Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no 
    `plans/CONTEXT.md`, `plans/STANDARDS.md`), ChatGPT's version of the stretch, Hadi's decisions (DECISIONS.md).
 1a. **Clock check (CND-1):** for every node you will time, find which clock it runs on (film, camera `push`, warp
    `table-top`/`computer-front`, teaching clock, or the node's own local clock) and convert voice-time onsets into THAT clock
+   New or reworded narration: write each line by `plans/knowledge/VOICE_FAL.md` (target s, stress note, per-line settings) — fal only after Hadi approves the text; until then plan with Ravi-TTS placeholders.
    before writing a time. Example: the B035 word map runs 2.133 s behind film; B035 pulse times written in film time missed.
 1b. **Baked-asset check (CND-1):** before deciding to remove or change any prop/motion, list the later pre-rendered assets
    (stills, frame sequences, video clips) that already contain it. If one does, the plan must re-render that asset in the same

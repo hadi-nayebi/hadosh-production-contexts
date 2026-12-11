@@ -56,6 +56,7 @@ Rules:
    branch head; identical files come from the local mirror, the rest is downloaded) and commits with `sz_job.py commit`
    (refuses if the branch moved: `sync` first). This is the git flow without a local clone (the token connector is API-only;
    the existing push helpers already used the git data API). Never force, never HQ.json/main/opening-1d/dashboard.
+   Voice takes: only Ravi requests them in HQ, using the template in `plans/knowledge/VOICE_FAL.md`, and only for Hadi-approved final text (Hadi 01:17); drafts/placeholders = Ravi's TTS.
 3. **Asset files are namespaced**: `system/scenes/assets/opening/muse/<stretch>/<job>-<name>.<ext>`; registered in that
    stretch's fragment `assets`. Never overwrite a shared asset file in place.
 4. **Shared assets are made once by one job** (the plan names it; others depend on it). If two stretches need the same new
