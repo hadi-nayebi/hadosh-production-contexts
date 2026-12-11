@@ -459,6 +459,10 @@ SWARMS = [
  # v10: Learning STD family (playbooks/STD.md, HQ lease_learn 15:26, rows 2141-2197)
  ('STD','knowledge docs (standards + bands)','beat file: STANDARDS','observe'),
  ('STD-T','knowledge docs (bands)','beat file: STANDARDS TARGETS','observe'),
+ # v10: Resource scout family (sz-ctx-resource-scout, rows 2203-2208, 15:52)
+ ('RES','VM + Drive + GitHub + chats (uncited sources)','plans/context/RESOURCES.md','observe'),
+ # v10: Tools family (Hadi 15:44 git-workplace build, row 2209, done 15:57)
+ ('TOOLS','Hadi instruction: git is the workplace','plans/context/jobcommit.py + jobgrowth.py','observe'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
