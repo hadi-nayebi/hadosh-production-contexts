@@ -32,11 +32,15 @@ Treat Hadi’s settled decisions as acceptance criteria for the actual rendered 
 
 Before sending a delivery link or updating the live route, record each affected decision, the exact candidate revision, its beat or time range, and the rendered evidence that it passes. For the workshop opening, confirm the MEANING prop and its shadow are absent from Beats 1 and 2. Read LANGUAGE MODELS on the rear sign in the render. For the overhead move, follow the same tray corner, wood grain, book edge, and computer base throughout the shot at normal speed and frame by frame. Require continuous prop identity and stable tabletop contact under one shared camera. The computer leaves view by crossing the frame edge. A mid-shot asset swap, texture dissolve, duplicate edge, or sliding contact point fails the check. Startup, smooth playback, and matching endpoint frames verify separate properties and cannot clear these failures.
 
+A cue named in the beat’s visual direction needs both a runtime layer and rendered evidence at the spoken cue. When assembling or revising a cut, compare cue-bearing frames with the approved reference, including inherited beats. For Beat 3, check the curl from WORDS toward the numerals as the conversion is spoken.
+
 ## Timing routine changes
 
 For each requested production update, record when the edit starts, when the rendered check passes, when the change is committed, and when the public URL serves the intended revision. Use observed timestamps and distinguish time spent editing or verifying from time waiting for GitHub Pages. Base future estimates on comparable completed updates. For a different kind of work, say which part is unmeasured.
 
 The r4 rear-sign replacement reused an approved image. The edit script started at 02:13:26 UTC on 2026-12-11. The phone-size render check was captured at 02:13:37, the website commit landed at 02:14:16, and the Pages deployment succeeded at 02:15:53. Those milestones were 11 seconds, 50 seconds, and 2 minutes 27 seconds from the recorded start. This measures a sign replacement, playback check, and deployment. The start of the edit was reconstructed from the script timestamp. [Website commit](https://github.com/hadi-nayebi/hadi-nayebi.github.io/commit/b3633ad8dd5a68a952320ef85835c8e8032157ac) and [Pages deployment](https://github.com/hadi-nayebi/hadi-nayebi.github.io/actions/runs/48696539998).
+
+The r5 curled-arrow restoration reused Muse’s Blender atlas. Work started at 02:18:01 UTC on 2026-12-11, the rendered frame comparison was complete at 02:19:05, the website commit landed at 02:19:22, and Pages deployed it at 02:21:07. This included tracing the omission to the first editable scene. [Website commit](https://github.com/hadi-nayebi/hadi-nayebi.github.io/commit/5b1e4de32450cb98d68d531aad8207c2deff0af9) and [Pages deployment](https://github.com/hadi-nayebi/hadi-nayebi.github.io/actions/runs/48697199011).
 
 ## Direction review and sound effects
 
