@@ -103,7 +103,7 @@ Art style (Hadi 00:42): **C, Ryoji Ikeda-style hairlines** — the tree reads as
 | retired | B104 | retired: cut (yes #3); 12,288 moves to B092b | 8.70 | 0 | |
 | **Total B078–B107** | | | **235.34** | **289.70** | Δ **+54.36** |
 
-- Kinds line: **B075a** (new, 4.0 s target, b073-077 → 6 beats): "Inside one family, smaller directions sort out the kinds." (P006 recommendation; owned by B071-075 plan).
+- Kinds line (P056: reworded 2026-12-11 after Hadi crossed out "family" → "category"; narration uses "category" for concept groups everywhere, incl. B094b–d): **B075a** (new, 4.0 s target, b073-077 → 6 beats): "So even inside one category, like boats, smaller directions sort them into kinds." (P006 recommendation; owned by B071-075 plan).
 - B086 `cut2`: the separate clip instance 86b ("Now try it without either name.", 564.27–565.75) is removed in JSON (no new take); it would dangle ≈45 s before B087. Words exit re-keyed to after sentence 1 (≈563.70–563.90); see B081-086 §0.11.
 - `tighten` = existing take kept whole; only the silence/hold around it shortens (never cut speech). `keep` = unchanged.
 - Tight lines (≤0.4 s margin, measure the take): B094f, B094j, B094l. If a take runs over, its junction/stop stretches by the overflow; the total check in §3 is re-run with measured lengths.
