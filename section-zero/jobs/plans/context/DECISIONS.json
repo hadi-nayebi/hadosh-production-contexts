@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 17:19 EST",
+ "generated": "2026-12-11 17:23 EST",
  "schema": "decisions-v2-10rows-arc17",
  "keys": [
   "camera",
@@ -26,19 +26,19 @@
   "arc": "ARC step"
  },
  "beats": 124,
- "overall_pct": 18.2,
+ "overall_pct": 22.2,
  "decision_ready": 2,
  "row_met": {
-  "camera": 27,
+  "camera": 24,
   "motion": 21,
   "asset_n": 16,
-  "asset_type": 23,
-  "text": 49,
+  "asset_type": 22,
+  "text": 23,
   "transition": 10,
   "audio": 19,
   "handoff": 2,
   "style": 14,
-  "arc": 45
+  "arc": 124
  },
  "arc_ranges": {
   "1": {
@@ -150,20 +150,18 @@
    "arc": 1,
    "name": "Opening",
    "first": "B001",
-   "last": "B020",
-   "beats": 20,
-   "shared_with": [
-    2
-   ],
-   "score_pct": 33.5,
+   "last": "B008",
+   "beats": 8,
+   "shared_with": [],
+   "score_pct": 45.0,
    "rows_pct": {
-    "camera": 45,
-    "motion": 25,
-    "asset_n": 20,
-    "asset_type": 20,
-    "text": 100,
+    "camera": 62,
+    "motion": 62,
+    "asset_n": 50,
+    "asset_type": 50,
+    "text": 62,
     "transition": 0,
-    "audio": 25,
+    "audio": 62,
     "handoff": 0,
     "style": 0,
     "arc": 100
@@ -172,21 +170,19 @@
   {
    "arc": 2,
    "name": "1D",
-   "first": "B001",
+   "first": "B009",
    "last": "B020",
-   "beats": 20,
-   "shared_with": [
-    1
-   ],
-   "score_pct": 33.5,
+   "beats": 12,
+   "shared_with": [],
+   "score_pct": 12.5,
    "rows_pct": {
-    "camera": 45,
-    "motion": 25,
-    "asset_n": 20,
-    "asset_type": 20,
-    "text": 100,
+    "camera": 8,
+    "motion": 0,
+    "asset_n": 0,
+    "asset_type": 0,
+    "text": 17,
     "transition": 0,
-    "audio": 25,
+    "audio": 0,
     "handoff": 0,
     "style": 0,
     "arc": 100
@@ -196,18 +192,18 @@
    "arc": 3,
    "name": "2D",
    "first": "B021",
-   "last": "B033",
-   "beats": 13,
+   "last": "B035",
+   "beats": 15,
    "shared_with": [],
-   "score_pct": 28.5,
+   "score_pct": 18.0,
    "rows_pct": {
-    "camera": 23,
-    "motion": 8,
-    "asset_n": 8,
-    "asset_type": 23,
-    "text": 100,
+    "camera": 20,
+    "motion": 7,
+    "asset_n": 7,
+    "asset_type": 13,
+    "text": 13,
     "transition": 0,
-    "audio": 23,
+    "audio": 20,
     "handoff": 0,
     "style": 0,
     "arc": 100
@@ -216,68 +212,64 @@
   {
    "arc": 4,
    "name": "3D",
-   "first": "B034",
+   "first": "B036",
    "last": "B048",
-   "beats": 15,
+   "beats": 13,
    "shared_with": [],
-   "score_pct": 70.0,
+   "score_pct": 80.0,
    "rows_pct": {
-    "camera": 87,
-    "motion": 87,
-    "asset_n": 67,
-    "asset_type": 80,
-    "text": 93,
-    "transition": 53,
-    "audio": 60,
-    "handoff": 13,
-    "style": 80,
-    "arc": 80
+    "camera": 100,
+    "motion": 100,
+    "asset_n": 77,
+    "asset_type": 92,
+    "text": 92,
+    "transition": 62,
+    "audio": 69,
+    "handoff": 15,
+    "style": 92,
+    "arc": 100
    }
   },
   {
    "arc": 5,
    "name": "Computer \u00b7 local space",
    "first": "B049",
-   "last": "B054",
-   "beats": 6,
-   "shared_with": [
-    6
-   ],
-   "score_pct": 25.0,
+   "last": "B051",
+   "beats": 3,
+   "shared_with": [],
+   "score_pct": 60.0,
    "rows_pct": {
-    "camera": 33,
-    "motion": 33,
-    "asset_n": 17,
-    "asset_type": 33,
-    "text": 33,
-    "transition": 33,
-    "audio": 33,
+    "camera": 67,
+    "motion": 67,
+    "asset_n": 33,
+    "asset_type": 67,
+    "text": 67,
+    "transition": 67,
+    "audio": 67,
     "handoff": 0,
-    "style": 33,
-    "arc": 0
+    "style": 67,
+    "arc": 100
    }
   },
   {
    "arc": 6,
    "name": "Fan + 4th dimension",
-   "first": "B049",
+   "first": "B052",
    "last": "B054",
-   "beats": 6,
-   "shared_with": [
-    5
-   ],
-   "score_pct": 25.0,
+   "beats": 3,
+   "shared_with": [],
+   "score_pct": 10.0,
    "rows_pct": {
-    "camera": 33,
-    "motion": 33,
-    "asset_n": 17,
-    "asset_type": 33,
-    "text": 33,
-    "transition": 33,
-    "audio": 33,
+    "camera": 0,
+    "motion": 0,
+    "asset_n": 0,
+    "asset_type": 0,
+    "text": 0,
+    "transition": 0,
+    "audio": 0,
     "handoff": 0,
-    "style": 33,
-    "arc": 0
+    "style": 0,
+    "arc": 100
    }
   },
   {
@@ -287,7 +279,7 @@
    "last": "B055",
    "beats": 1,
    "shared_with": [],
-   "score_pct": 0.0,
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -298,67 +290,59 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 8,
    "name": "Back to local space \u00b7 purpose",
    "first": "B056",
-   "last": "B077",
-   "beats": 21,
-   "shared_with": [
-    9
-   ],
-   "score_pct": 1.0,
+   "last": "B064",
+   "beats": 9,
+   "shared_with": [],
+   "score_pct": 11.1,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
     "asset_n": 0,
-    "asset_type": 10,
+    "asset_type": 11,
     "text": 0,
     "transition": 0,
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 9,
    "name": "House tour",
-   "first": "B056",
+   "first": "B065",
    "last": "B077",
-   "beats": 21,
-   "shared_with": [
-    8
-   ],
-   "score_pct": 1.0,
+   "beats": 12,
+   "shared_with": [],
+   "score_pct": 10.8,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
     "asset_n": 0,
-    "asset_type": 10,
+    "asset_type": 8,
     "text": 0,
     "transition": 0,
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 10,
    "name": "Sphere",
    "first": "B078",
-   "last": "B094d",
-   "beats": 31,
-   "shared_with": [
-    11,
-    12,
-    13
-   ],
-   "score_pct": 0.0,
+   "last": "B082c",
+   "beats": 9,
+   "shared_with": [],
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -369,21 +353,17 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 11,
    "name": "Back to a 13-arrow view \u2192 another space",
-   "first": "B078",
-   "last": "B094d",
-   "beats": 31,
-   "shared_with": [
-    10,
-    12,
-    13
-   ],
-   "score_pct": 0.0,
+   "first": "B082d",
+   "last": "B082d",
+   "beats": 1,
+   "shared_with": [],
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -394,21 +374,17 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 12,
    "name": "Language space",
-   "first": "B078",
-   "last": "B094d",
-   "beats": 31,
-   "shared_with": [
-    10,
-    11,
-    13
-   ],
-   "score_pct": 0.0,
+   "first": "B083",
+   "last": "B094",
+   "beats": 17,
+   "shared_with": [],
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -419,21 +395,17 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 13,
    "name": "Back to the sphere \u00b7 clusters",
-   "first": "B078",
+   "first": "B094a",
    "last": "B094d",
-   "beats": 31,
-   "shared_with": [
-    10,
-    11,
-    12
-   ],
-   "score_pct": 0.0,
+   "beats": 4,
+   "shared_with": [],
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -444,7 +416,7 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
@@ -454,7 +426,7 @@
    "last": "B094j",
    "beats": 6,
    "shared_with": [],
-   "score_pct": 0.0,
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -465,7 +437,7 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
@@ -475,7 +447,7 @@
    "last": "B102",
    "beats": 6,
    "shared_with": [],
-   "score_pct": 0.0,
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -486,17 +458,17 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 16,
    "name": "Stay inside \u2192 Attention",
    "first": "B105",
-   "last": "B107",
-   "beats": 3,
+   "last": "B108",
+   "beats": 4,
    "shared_with": [],
-   "score_pct": 0.0,
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -507,17 +479,17 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   },
   {
    "arc": 17,
    "name": "Prediction",
-   "first": "B108",
+   "first": "B109",
    "last": "B109",
-   "beats": 2,
+   "beats": 1,
    "shared_with": [],
-   "score_pct": 0.0,
+   "score_pct": 10.0,
    "rows_pct": {
     "camera": 0,
     "motion": 0,
@@ -528,7 +500,7 @@
     "audio": 0,
     "handoff": 0,
     "style": 0,
-    "arc": 0
+    "arc": 100
    }
   }
  ],
@@ -554,10 +526,9 @@
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B002",
@@ -580,10 +551,9 @@
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B003",
@@ -606,10 +576,9 @@
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B004",
@@ -632,17 +601,16 @@
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B005",
    "n": 5,
    "collection": "b001-005",
    "rows": {
-    "camera": true,
+    "camera": false,
     "motion": true,
     "asset_n": false,
     "asset_type": true,
@@ -653,41 +621,39 @@
     "style": false,
     "arc": true
    },
-   "score": 0.6,
+   "score": 0.5,
    "arc_steps": [
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B006",
    "n": 6,
    "collection": "b006-010",
    "rows": {
-    "camera": true,
+    "camera": false,
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.3,
+   "score": 0.1,
    "arc_steps": [
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B007",
@@ -698,48 +664,46 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.3,
+   "score": 0.2,
    "arc_steps": [
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B008",
    "n": 8,
    "collection": "b006-010",
    "rows": {
-    "camera": true,
+    "camera": false,
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.3,
+   "score": 0.1,
    "arc_steps": [
     "1"
    ],
    "arc": [
-    1,
-    2
+    1
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B009",
@@ -762,10 +726,9 @@
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B010",
@@ -788,10 +751,9 @@
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B011",
@@ -802,22 +764,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B012",
@@ -828,22 +789,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B013",
@@ -854,22 +814,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B014",
@@ -880,22 +839,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B015",
@@ -906,22 +864,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B016",
@@ -932,22 +889,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B017",
@@ -958,22 +914,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B018",
@@ -984,22 +939,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B019",
@@ -1010,22 +964,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B020",
@@ -1036,22 +989,21 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "2"
    ],
    "arc": [
-    1,
     2
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B021",
@@ -1062,14 +1014,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1087,14 +1039,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1112,14 +1064,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1137,14 +1089,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1162,14 +1114,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1187,14 +1139,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1212,14 +1164,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1237,14 +1189,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1262,14 +1214,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
@@ -1336,15 +1288,15 @@
     "camera": true,
     "motion": false,
     "asset_n": false,
-    "asset_type": true,
-    "text": true,
+    "asset_type": false,
+    "text": false,
     "transition": false,
     "audio": true,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.5,
+   "score": 0.3,
    "arc_steps": [
     "3"
    ],
@@ -1362,14 +1314,14 @@
     "motion": false,
     "asset_n": false,
     "asset_type": true,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.4,
+   "score": 0.3,
    "arc_steps": [
     "3"
    ],
@@ -1387,19 +1339,19 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
    "arc": [
-    4
+    3
    ],
    "arc_firm": true
   },
@@ -1412,19 +1364,19 @@
     "motion": false,
     "asset_n": false,
     "asset_type": false,
-    "text": true,
+    "text": false,
     "transition": false,
     "audio": false,
     "handoff": false,
     "style": false,
     "arc": true
    },
-   "score": 0.2,
+   "score": 0.1,
    "arc_steps": [
     "3"
    ],
    "arc": [
-    4
+    3
    ],
    "arc_firm": true
   },
@@ -1694,10 +1646,12 @@
     "audio": true,
     "handoff": false,
     "style": true,
-    "arc": false
+    "arc": true
    },
-   "score": 0.5,
-   "arc_steps": [],
+   "score": 0.6,
+   "arc_steps": [
+    "4"
+   ],
    "arc": [
     4
    ],
@@ -1717,10 +1671,12 @@
     "audio": false,
     "handoff": false,
     "style": true,
-    "arc": false
+    "arc": true
    },
-   "score": 0.4,
-   "arc_steps": [],
+   "score": 0.5,
+   "arc_steps": [
+    "4"
+   ],
    "arc": [
     4
    ],
@@ -1740,10 +1696,13 @@
     "audio": false,
     "handoff": false,
     "style": true,
-    "arc": false
+    "arc": true
    },
-   "score": 0.6,
-   "arc_steps": [],
+   "score": 0.7,
+   "arc_steps": [
+    "4",
+    "5"
+   ],
    "arc": [
     4
    ],
@@ -1763,15 +1722,16 @@
     "audio": true,
     "handoff": false,
     "style": true,
-    "arc": false
+    "arc": true
    },
-   "score": 0.8,
-   "arc_steps": [],
-   "arc": [
-    5,
-    6
+   "score": 0.9,
+   "arc_steps": [
+    "5"
    ],
-   "arc_firm": false
+   "arc": [
+    5
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B050",
@@ -1787,15 +1747,16 @@
     "audio": true,
     "handoff": false,
     "style": true,
-    "arc": false
+    "arc": true
    },
-   "score": 0.7,
-   "arc_steps": [],
-   "arc": [
-    5,
-    6
+   "score": 0.8,
+   "arc_steps": [
+    "5"
    ],
-   "arc_firm": false
+   "arc": [
+    5
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B051",
@@ -1811,15 +1772,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    5,
-    6
+   "score": 0.1,
+   "arc_steps": [
+    "5"
    ],
-   "arc_firm": false
+   "arc": [
+    5
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B052",
@@ -1835,15 +1797,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "6"
+   ],
    "arc": [
-    5,
     6
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B053",
@@ -1859,15 +1822,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "6"
+   ],
    "arc": [
-    5,
     6
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B054",
@@ -1883,15 +1847,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "6"
+   ],
    "arc": [
-    5,
     6
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B055",
@@ -1907,10 +1872,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "7"
+   ],
    "arc": [
     7
    ],
@@ -1930,15 +1897,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.1,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.2,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B057",
@@ -1954,15 +1922,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B058",
@@ -1978,15 +1947,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B059",
@@ -2002,15 +1972,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B060",
@@ -2026,15 +1997,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B061",
@@ -2050,15 +2022,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B062",
@@ -2074,15 +2047,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B063",
@@ -2098,15 +2072,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B064",
@@ -2122,15 +2097,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    8,
-    9
+   "score": 0.1,
+   "arc_steps": [
+    "8"
    ],
-   "arc_firm": false
+   "arc": [
+    8
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B065",
@@ -2146,15 +2122,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B066",
@@ -2170,15 +2147,17 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9",
+    "13ARROW"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B067",
@@ -2194,15 +2173,17 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9",
+    "13ARROW"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B068",
@@ -2218,15 +2199,17 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9",
+    "13ARROW"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B071",
@@ -2242,15 +2225,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B072",
@@ -2266,15 +2250,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B073",
@@ -2290,15 +2275,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B074",
@@ -2314,15 +2300,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B075",
@@ -2338,15 +2325,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B075a",
@@ -2362,15 +2350,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B076",
@@ -2386,15 +2375,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B077",
@@ -2410,15 +2400,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.1,
-   "arc_steps": [],
+   "score": 0.2,
+   "arc_steps": [
+    "9"
+   ],
    "arc": [
-    8,
     9
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B078",
@@ -2434,17 +2425,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B079",
@@ -2460,17 +2450,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B079a",
@@ -2486,17 +2475,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B080",
@@ -2512,17 +2500,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B081",
@@ -2538,17 +2525,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B082",
@@ -2564,17 +2550,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B082a",
@@ -2590,17 +2575,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B082b",
@@ -2616,17 +2600,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B082c",
@@ -2642,17 +2625,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "10"
    ],
-   "arc_firm": false
+   "arc": [
+    10
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B082d",
@@ -2668,17 +2650,17 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "11",
+    "13ARROW"
    ],
-   "arc_firm": false
+   "arc": [
+    11
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B083",
@@ -2694,17 +2676,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B084",
@@ -2720,17 +2701,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B085",
@@ -2746,17 +2726,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B086",
@@ -2772,17 +2751,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B086a",
@@ -2798,17 +2776,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B086b",
@@ -2824,17 +2801,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B086c",
@@ -2850,17 +2826,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B086d",
@@ -2876,17 +2851,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B086e",
@@ -2902,17 +2876,17 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12",
+    "13"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B087",
@@ -2928,17 +2902,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B088",
@@ -2954,17 +2927,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B089",
@@ -2980,17 +2952,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B092",
@@ -3006,17 +2977,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B092a",
@@ -3032,17 +3002,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B092b",
@@ -3058,17 +3027,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B093",
@@ -3084,17 +3052,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B094",
@@ -3110,17 +3077,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
-   "arc": [
-    10,
-    11,
-    12,
-    13
+   "score": 0.1,
+   "arc_steps": [
+    "12"
    ],
-   "arc_firm": false
+   "arc": [
+    12
+   ],
+   "arc_firm": true
   },
   {
    "beat": "B094a",
@@ -3136,17 +3102,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "13"
+   ],
    "arc": [
-    10,
-    11,
-    12,
     13
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B094b",
@@ -3162,17 +3127,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "13"
+   ],
    "arc": [
-    10,
-    11,
-    12,
     13
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B094c",
@@ -3188,17 +3152,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "13"
+   ],
    "arc": [
-    10,
-    11,
-    12,
     13
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B094d",
@@ -3214,17 +3177,16 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "13"
+   ],
    "arc": [
-    10,
-    11,
-    12,
     13
    ],
-   "arc_firm": false
+   "arc_firm": true
   },
   {
    "beat": "B094e",
@@ -3240,10 +3202,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "14"
+   ],
    "arc": [
     14
    ],
@@ -3263,10 +3227,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "14"
+   ],
    "arc": [
     14
    ],
@@ -3286,10 +3252,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "14"
+   ],
    "arc": [
     14
    ],
@@ -3309,10 +3277,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "14"
+   ],
    "arc": [
     14
    ],
@@ -3332,10 +3302,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "14"
+   ],
    "arc": [
     14
    ],
@@ -3355,10 +3327,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "14"
+   ],
    "arc": [
     14
    ],
@@ -3378,10 +3352,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "15"
+   ],
    "arc": [
     15
    ],
@@ -3401,10 +3377,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "15"
+   ],
    "arc": [
     15
    ],
@@ -3424,10 +3402,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "15"
+   ],
    "arc": [
     15
    ],
@@ -3447,10 +3427,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "15"
+   ],
    "arc": [
     15
    ],
@@ -3470,10 +3452,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "15"
+   ],
    "arc": [
     15
    ],
@@ -3493,10 +3477,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "15"
+   ],
    "arc": [
     15
    ],
@@ -3516,10 +3502,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "16"
+   ],
    "arc": [
     16
    ],
@@ -3539,10 +3527,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "16"
+   ],
    "arc": [
     16
    ],
@@ -3562,10 +3552,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "16"
+   ],
    "arc": [
     16
    ],
@@ -3585,12 +3577,14 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "16"
+   ],
    "arc": [
-    17
+    16
    ],
    "arc_firm": true
   },
@@ -3608,10 +3602,12 @@
     "audio": false,
     "handoff": false,
     "style": false,
-    "arc": false
+    "arc": true
    },
-   "score": 0.0,
-   "arc_steps": [],
+   "score": 0.1,
+   "arc_steps": [
+    "17"
+   ],
    "arc": [
     17
    ],

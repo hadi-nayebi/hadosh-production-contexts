@@ -77,7 +77,8 @@ def score_decisions(path):
     sec = C.sections(text)
     base = C.detail(path)['met']
     rows = _rows(text)
-    src = [r for r in rows if 'src:' in r and not NEG.search(r)]
+    # the ARC tag line counts only for the ARC row, never as camera/text/motion evidence
+    src = [r for r in rows if 'src:' in r and not NEG.search(r) and not r.startswith('- **arc**:')]
     has = lambda rx, pool=src: any(rx.search(r) for r in pool)
     d = {}
     d['camera'] = has(RX['camera'])
@@ -121,9 +122,13 @@ def main():
     for f in files:
         b = os.path.basename(f)[:-3]
         s = score_decisions(f)
-        fm = C.frontmatter(open(f, encoding='utf-8', errors='replace').read())
+        txt = open(f, encoding='utf-8', errors='replace').read()
+        fm = C.frontmatter(txt)
         m = re.match(r'"?ARC-?(\d+)', str(fm.get('arc', '')))
+        # beat's own ARC tag line (CTX-ARC-TAG-1716, raw) wins over the ARC file range; first step if "a|b"
+        t = re.search(r'^- \*\*arc\*\*: ARC-(\d+)', txt, re.M)
         if m: tags[b] = int(m.group(1))
+        elif t: tags[b] = int(t.group(1))
         per.append({'beat': b, 'n': C.num(b), 'collection': fm.get('collection', ''), **s})
     asg = A.assign(steps, [p['beat'] for p in per], tags)
     for p in per:

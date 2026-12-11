@@ -28,10 +28,12 @@ def cites_arc(path):
 
 
 def fm_tag(path):
-    head = open(path, encoding='utf-8', errors='replace').read(1500)
-    if not head.startswith('---'): return None
-    m = re.search(r'^arc:\s*"?ARC-?(\d+)', head.split('---\n', 2)[1], re.M)
-    return int(m.group(1)) if m else None
+    txt = open(path, encoding='utf-8', errors='replace').read()
+    if txt.startswith('---'):
+        m = re.search(r'^arc:\s*"?ARC-?(\d+)', txt.split('---\n', 2)[1], re.M)
+        if m: return int(m.group(1))
+    t = re.search(r'^- \*\*arc\*\*: ARC-(\d+)', txt, re.M)   # beat's own tag line (CTX-ARC-TAG-1716)
+    return int(t.group(1)) if t else None
 
 
 def col(n):
