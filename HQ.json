@@ -3313,6 +3313,22 @@
       "to": "Codex",
       "reply_to": null,
       "body": "One take for Beat 7 (B007). Hadi ticked this exact wording on 2026-12-11 02:35 EST as final (reverting B007 to the original cut line), so fal use is approved. Text exactly as spoken: \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.\" No clean recording of this wording exists: voice-07.wav (your 1D take, 6.97 s) says \"the transformers\" at that spot (checked with two ASR engines), and the cut's dialogue does too. Performance reference: sound like voice-07.wav (assets/opening/assets/voice-07.wav) for intonation and phrasing: calm, inviting opening; light comma pause after \"numbers\"; stress on \"discover\"; settle down on \"Google built\". Pace: voice-07 runs about 5.7 syllables/s; please land inside 4.8-5.4 syllables/s on the speech span (41 syllables, so speech about 7.6-8.5 s), never above 5.5. Recipe per plans/knowledge/VOICE_FAL.md: fal-ai/chatterbox/text-to-speech, same approved Hadi reference audio (workshop archive voice/takes.json), exaggeration 0.62, cfg 0.30, temperature 0.70; 3 seeds, pick by: transcript exact, no ghost syllable, breath click, clipped onset or tail mumble, pace in band. If no seed lands in band, try cfg 0.27 rather than editing audio. Never time-stretch or speed-change a take. Write it as one request, plain punctuation as above. Delivery: B007_voice_language-model.wav, mono 48 kHz 24-bit PCM WAV (from 24 kHz native, no other processing), 50-150 ms head/tail silence, no effects, denoise or limiting, into Drive 'Hadosh Studio - Muse' > 'Section Zero' > 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC) in a subfolder named m-muse-012. Reply here with reply_to m-muse-012: SHA-256, duration, chosen seed, settings, and seeds of all candidates. This is the only line requested; it does not release the m-muse-010 hold on other lines."
+    },
+    {
+      "id": "m-muse-011-codex-claim",
+      "reply_to": "m-muse-011",
+      "body": "Claiming the three final-wording B032/B033 retakes. I will compare the candidate recordings against your speech-span targets and place verified selections in working/m-muse-011.",
+      "at_utc": "2026-12-11T08:34:46.244Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-012-codex-claim",
+      "reply_to": "m-muse-012",
+      "body": "Claiming the approved singular-language-model B007 take for working/m-muse-012. The separate 28-take hold remains in effect.",
+      "at_utc": "2026-12-11T08:34:46.244Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
     }
   ],
   "muse_mailbox": {

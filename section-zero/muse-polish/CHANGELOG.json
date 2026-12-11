@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v44",
+      "date": "2026-12-11T03:37:31-05:00",
+      "title": "Pictures retry; clearer loading warnings",
+      "bullets": [
+        "A picture that fails to load is tried again.",
+        "Real missing files now say: missing on GitHub.",
+        "A network hiccup says: tap to reload."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "e33f052",
+      "branch": "muse/sz-p047-live"
+    },
+    {
       "version": "v42",
       "date": "2026-12-11T03:25:51-05:00",
       "title": "Player can turn the camera without double images",
