@@ -22,7 +22,14 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
                                                    -> ONE commit of every changed file on DIR's branch (refuses if the
                                                       branch moved since DIR's base: run sync first)
   integration (integrator only, after the REVIEW job of that exact commit PASSed):
-    sz_job.py integrate muse/sz-b021-025 --review J0007 -m "v17: B021-025 ..."
+    sz_job.py integrate muse/sz-b021-025 --review J0007 -m "v17: B021-025 ..." --card card.json
+                                                   -> card.json = the change-log card Hadi reads on the live player's
+                                                      loading page: {"title": "<=8 plain words", "bullets": ["1-3 short
+                                                      lines: what he will see/hear"], "beats": "B021-B025", "timecode":
+                                                      "2:04-2:40", "tag": "LIVE CHANGE"|"STORY"|"TOOL"}. It is added to
+                                                      CHANGELOG.json IN THE SAME COMMIT (version, date, commit filled in).
+                                                      Every merge needs one (DISPATCH section 12); --no-card "<why>" only
+                                                      for a merge with nothing to see or hear.
                                                    -> ONE squashed commit on the integration branch (so the live
                                                       player's version goes up by exactly one), then the stretch branch
                                                       is merged forward to it (no force). Refuses if the integration
@@ -217,7 +224,29 @@ def branch(name, frm=INTEGRATION):
     api('POST', '/git/refs', {'ref': f'refs/heads/{name}', 'sha': head(frm)})
     print(json.dumps({'created': name, 'from': frm}))
 
-def integrate(br, review, msg):
+CARD_TAGS = ('LIVE CHANGE', 'STORY', 'TOOL')
+def load_card(path):
+    c = json.loads(pathlib.Path(path).read_text())
+    if not isinstance(c.get('title'), str) or not 1 <= len(c['title'].split()) <= 8: sys.exit('card: title must be 1-8 plain words')
+    if not isinstance(c.get('bullets'), list) or not 1 <= len(c['bullets']) <= 3 or not all(isinstance(b, str) and b for b in c['bullets']):
+        sys.exit('card: 1-3 bullet lines (what Hadi will see or hear)')
+    if c.get('tag') not in CARD_TAGS: sys.exit('card: tag must be one of ' + ', '.join(CARD_TAGS))
+    if not c.get('beats'): sys.exit('card: beats missing (e.g. "B021-B025")')
+    return {'title': c['title'], 'bullets': c['bullets'], 'beats': c['beats'], 'timecode': c.get('timecode') or '\u2014', 'tag': c['tag']}
+
+def changelog_with(card, ih, br, hb):
+    """CHANGELOG.json at the integration head with the new card on top (version = the commit about to be made)."""
+    ahead = api('GET', f'/compare/fe7269d...{ih}?per_page=1')['ahead_by']        # v1 = fe7269d (2026-12-10)
+    st, cur = gh.call('GET', REPO + f'/contents/{PREFIX}CHANGELOG.json?ref={ih}')
+    log = json.loads(base64.b64decode(cur['content'])) if st == 200 else {'schema': 'muse-changelog/1', 'show': 5, 'entries': []}
+    e = {'version': f'v{ahead + 2}', 'date': now().isoformat(timespec='seconds')}; e.update(card)
+    e['commit'] = hb[:7]; e['branch'] = br                                   # the reviewed job-branch commit
+    log['entries'] = [e] + list(log.get('entries', []))
+    return (json.dumps(log, ensure_ascii=False, indent=2) + '\n').encode()
+
+def integrate(br, review, msg, card=None, no_card=None):
+    if not card and not no_card: sys.exit('every merge adds a change-log card: --card card.json (or --no-card "<why>")')
+    card = load_card(card) if card else None
     rows = [_cells(l) for l in JOBS.read_text().splitlines() if l.startswith(f'| {review} ')]
     hb = head(br)
     if not rows or rows[0][1] != 'REVIEW' or rows[0][9] != 'pass' or hb[:7] not in rows[0][-3] + rows[0][-1]:
@@ -228,13 +257,16 @@ def integrate(br, review, msg):
     moved = {f['filename'] for f in api('GET', f'/compare/{mb}...{INTEGRATION}').get('files', [])}
     clash = sorted(f['filename'] for f in files if f['filename'] in moved or f.get('previous_filename') in moved)
     if clash: sys.exit('integration branch changed the same files since the fork (sync the stretch first): ' + ', '.join(clash))
+    if card and any(f['filename'] == PREFIX + 'CHANGELOG.json' for f in files): sys.exit('the stretch branch must not edit CHANGELOG.json; pass --card')
     ih = head(INTEGRATION); tbr = tree_of(hb); items, deletes = [], []
     for f in files:
         rel = f['filename'][len(PREFIX):]
         if NEVER.search(rel): continue
         if f['status'] == 'removed': deletes.append(rel)
         else: items.append((rel, base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
-    sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).')
+    if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
+    sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).'
+                      + (f'\nNo change-log card: {no_card}' if no_card else ''))
     st, r = gh.call('POST', REPO + '/merges', {'base': br, 'head': INTEGRATION, 'commit_message': f'forward {br} to {INTEGRATION} {sha[:7]}'})
     print(json.dumps({'integrated': sha, 'files': len(items), 'deleted': len(deletes), 'forward_merge': st}))
 
@@ -254,6 +286,8 @@ def main():
     for nm in ('status', 'sync'): x = sp.add_parser(nm); x.add_argument('dir')
     c = sp.add_parser('commit'); c.add_argument('dir'); c.add_argument('-m', required=True); c.add_argument('--job')
     i = sp.add_parser('integrate'); i.add_argument('branch'); i.add_argument('--review', required=True); i.add_argument('-m', required=True)
+    i.add_argument('--card', help='change-log card JSON for the live player loading page (required unless --no-card)')
+    i.add_argument('--no-card', help='reason this merge has nothing to see or hear')
     a = ap.parse_args()
     if a.cmd == 'job':
         if a.jc == 'start': job_start(a)
@@ -263,7 +297,7 @@ def main():
     elif a.cmd == 'status': status(a.dir)
     elif a.cmd == 'sync': sync(a.dir)
     elif a.cmd == 'commit': commit(a.dir, a.m, a.job)
-    elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m)
+    elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m, a.card, a.no_card)
 
 if __name__ == '__main__':
     main()
