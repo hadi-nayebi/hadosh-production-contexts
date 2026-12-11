@@ -2021,9 +2021,9 @@
 | 2021 | B045 | CODE | done 14:10 CTX-CODE-B045 |
 | 2022 | B046 | CODE | done 14:41 CTX-CODE-B046 (split roll-up: STATS in half-rows 2086/2087, no parent STATS row per HQ 14:53) |
 | 2023 | B047 | CODE | done 14:41 CTX-CODE-B047 (split roll-up: STATS in half-rows 2088/2089, both yes, per HQ 14:53) |
-| 2024 | B048 | CODE | pending (interrupted 14:35, 3rd attempt, nothing committed — SPLIT next, per 14:33 rule) |
+| 2024 | B048 | CODE | done 15:01 CTX-CODE-B048 (split roll-up: R row 2090 done 14:44 + W row 2091 done-partial 14:59; STATS in half-rows, no parent STATS row per HQ 14:53) |
 | 2025 | B049 | CODE | pending (killed 14:30, silent 6 min past 3-min cap, no report — retry) |
-| 2026 | B050 | CODE | pending |
+| 2026 | B050 | CODE | pending (timed-out 15:05) |
 | 2027 | B051 | CODE | pending |
 | 2028 | B052 | CODE | pending |
 | 2029 | B053 | CODE | pending |
@@ -2087,9 +2087,15 @@
 | 2093 | B046 | REVIEW | pending (timed-out 14:59)|
 | 2094 | B047 | REVIEW | done 14:50 REVIEW-CODE-B047-RW |
 | 2095 | B049 | CODE | done-partial 14:59 CTX-CODE-B049-R|
-| 2096 | B039/B044 | REVIEW | RUNNING 14:59 REVIEW-CLOSE-CODE-B039-B044-R2 |
-| 2097 | B041-045/B036/B037 | REVIEW | RUNNING 14:59 REVIEW-CLOSE-DOC-B041-045-S-B036-B037-R2 |
-| 2098 | B038/B039 | REVIEW | RUNNING 14:59 REVIEW-S-B038-B039-R2 |
-| 2099 | B036 | REVIEW | RUNNING 14:59 REVIEW-CLOSE-1337-R2 |
-| 2100 | B040 | REVIEW | RUNNING 14:59 REVIEW-CODE-B040-RW-R2 |
-| 2101 | B046 | REVIEW | RUNNING 14:59 REVIEW-CODE-B046-RW-R2 |
+| 2096 | B039/B044 | REVIEW | pending (timed-out 15:05) |
+| 2097 | B041-045/B036/B037 | REVIEW | pending (timed-out 15:05) |
+| 2098 | B038/B039 | REVIEW | pending (timed-out 15:05) |
+| 2099 | B036 | REVIEW | pending (timed-out 15:05) |
+| 2100 | B040 | REVIEW | pending (timed-out 15:05) |
+| 2101 | B046 | REVIEW | pending (timed-out 15:05) |
+| 2102 | B039/B044 | REVIEW | RUNNING 15:06 REVIEW-CLOSE-CODE-B039-B044-R3 |
+| 2103 | B041-045/B036/B037 | REVIEW | RUNNING 15:06 REVIEW-CLOSE-DOC-B041-045-S-B036-B037-R3 |
+| 2104 | B038/B039 | REVIEW | RUNNING 15:06 REVIEW-S-B038-B039-R3 |
+| 2105 | B036 | REVIEW | RUNNING 15:06 REVIEW-CLOSE-1337-R3 |
+| 2106 | B040 | REVIEW | RUNNING 15:06 REVIEW-CODE-B040-RW-R3 |
+| 2107 | B046 | REVIEW | RUNNING 15:06 REVIEW-CODE-B046-RW-R3 |
