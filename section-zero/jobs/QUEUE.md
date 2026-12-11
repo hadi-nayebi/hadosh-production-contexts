@@ -166,7 +166,10 @@
 | P119 | B082a–d follow-ups: pulses on spoken nouns, S6 make-arrows end-on, S7 arrows ~200 px, B082d Ravi take re-say "houseboat" (ASR hears house, boat) | pending (fix) | 05:38 |
 | P121 | time_insert.py must shift absolute keys inside fragment spaces/camera blocks (B082 risk) + test | pending (tool) | 05:38 |
 | P122 | B022 galleon loop too small on phone (44×22 px @720p, 1.0 s) — make it orbit visibly (Hadi 03:41) | pending (fix) | 05:42 |
-| P123 | B038 ring draws 4:14.75–4:15.1 (not missing); add pulse on "mark" per P055 | pending (fast fix) | 05:42 |
+| P123 | B036–B040 zero pulses incl. "mark" (B038 ring does draw 4:14.75–4:15.1) | pending (fix) | 05:42 |
 | P119 | sz_jobsync.txn docstring stale (says every SystemExit is committed; now only commit_msg exits) — one-line doc fix next time the file is touched (review J0176 note) | pending (tool, tiny) | 05:51 | ravi |
 | P121 | (update 05:53) time_insert.py does NOT shift fragment spaces keys — confirmed by J0128 (shift_spaces.py workaround in J0118-values-merge/work128); fold into tool + also presplit for dual-clock cues | pending (tool) | 05:53 |
 | P122a | B033-01 "hadi" variant points to line-b033-01-ravi — fix mapping (check after P110) | pending (fast fix) | 05:53 |
+| P126 | B032–B035 stills >3 s (4.2/8.0/6.0 s pixel-confirmed) — add purposeful slow moves | pending (fix) | 05:55 |
+| P127 | Voice gaps B033b→B034 1.50 s, B082→B082a 2.71 s (B040→B041 is P105) | pending (fix) | 05:55 |
+| P128 | B083+ shows stale B040 tray after B082d (b036-040 layer to 1e9, b083 nodes empty) — end layer + slate | pending (fix) | 05:55 |
