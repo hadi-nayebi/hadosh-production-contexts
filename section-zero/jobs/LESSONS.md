@@ -78,3 +78,4 @@
 | 2026-12-11 07:20:37 | J0205 | COMPOSITE | JSON-M: step 5b now says sync player files into job wt for warm frames (else cold capture killed at 120 s) and land chips after a turning move (edited in place) |
 | 2026-12-11 07:25:10 | J0200 | REVIEW | REVIEW: job-branch that conflicts with live → rebuild the stretch with its generator on a fresh branch from live (sz_job branch …-r) instead of hand-merging; cold capture in job wt can hang — copy pipeline/wt so the warm server is used (heavy lane, ~30 s for 15 frames) |
 | 2026-12-11 07:25:58 | J0187 | REVIEW | REVIEW: added shaft-vs-label pass + continued-label rule + mergestretch/wtpull (edited in place) |
+| 2026-12-11 07:26:07 | J0198 | REVIEW | REVIEW: same edit as J0187 (mergestretch for 409 syncs) |
