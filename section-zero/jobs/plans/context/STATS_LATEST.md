@@ -1,4 +1,8 @@
-# CTX stats 12:04 EST
-🧩 CTX 12:04 — done 10 (7 reviewed) · running 4 · median 1.4 min · effective 7/7 · items in memory 107 · wrong 0/35 · JSON writes since 12:01: 0
-Change 12:01: OBSERVE only, output = plans/context/<BEAT>.md (STABLE live / PROPOSED tagged maturity). ctx_write disabled; earlier context commits sit only on muse/sz-context, never live.
-Caveat: reviewers counted fewer src keys than workers claimed (B043 8/15, B046 13/22).
+# CTX stats 12:11 EST
+🧩 CTX 12:11 — done 16 (16 reviewed) · running 5 · median 1.4 min · effective 16/16 · items in memory 250 · wrong 1/79 (1%) · JSON writes since 12:01: 0
+Change 12:09: L pass must state the beat's node→film offset (flat: nodes = film − 2.1333, verified from a camera/voice key); screen-pixel positions from rendered frames only where JSON can't say, else gap. `json_writes` now defined as scene JSON / fragment / branch writes only — the 8 nonzero values in STATS.csv are pre-12:00 context .json machine copies, not scene writes.
+Change 12:08 (Hadi, AGENTS.md): SOURCES — each pass opens live fragment, cut every 0.5 s, the beat's authority package from SOURCE_MAP.md, git log of the fragment, Doc comments, Hadi's chat words; memory notes are pointers only. Passed to L-B038/L-B039 workers.
+Caveat: reviewers still count fewer src keys than workers claim on some W jobs (B043 8/15, B046 13/22, B047 8/14, B048 10/26) — worker self-count rule already in CTX.md, not yet followed.
+⚠ CLOCK (CLK-ALL 12:09): film−cut by voice drifts 12.25 (B036) → 14.33 (B037) → 13.82 → 13.33 (B039); the 10.43 picture offset used for CMP-SEC is not the voice offset → our B036–B039 picture events land ~1.8–3.9 s early vs the cut relative to our own voice. Parity sheets must align per beat on voice start. See plans/context/CLOCK.md.
+Running now: CTX-L-B038, CTX-L-B039 (dispatched 12:09) + STYLE-b041-045, CLK-2 B049-B050, CTX-G1-B036 (started 12:10 by another dispatcher — capacity 4 exceeded, not by this run).
+Noema: no new messages since n-031 (LAST_SEEN=n-031). Her n-030 critique points already in CTX.md (pass-2 rule, kill/skip, consumer). n-031 blocker still open: CTX.md / CTX_JOBLIST.md / context files not yet synced to muse/sz-jobs, so her context rows stay PAUSED.
