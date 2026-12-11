@@ -1,642 +1,659 @@
 {
-  "_readme": "Change log shown as cards on the live player's loading page (newest first). DATA, not code: the generic launcher/live.js only renders it. Every merge to the live branch adds one entry in the same commit (plans/DISPATCH.md §12). Fields: version (e.g. 'v23' or 'v24–v29'), date (ISO 8601 with offset, time of the push), title (plain words, max 8 words), bullets (1–3 short lines: what Hadi will see or hear), beats, timecode (m:ss–m:ss or '—'), tag ('LIVE CHANGE' = picture/sound changed, 'STORY' = script/voice/story decision, 'TOOL' = how it is built, nothing to see), commit (short sha), branch (only when not muse/section-zero-polish).",
-  "schema": "muse-changelog/1",
-  "show": 5,
-  "entries": [
-    {
-      "version": "v85",
-      "date": "2026-12-11T09:13:15-05:00",
-      "title": "🎬 Removed everything after 4:00 for rebuild",
-      "bullets": [
-        "Beats 36 onward taken out",
-        "Will be rebuilt from ChatGPT's original assets",
-        "The film now ends at 4:01, the music closing on its resolving bar"
-      ],
-      "beats": "B036-B109",
-      "timecode": "4:00–end",
-      "tag": "LIVE CHANGE",
-      "commit": "a66e914",
-      "branch": "muse/sz-cut-after-b035"
-    },
-    {
-      "version": "v84",
-      "date": "2026-12-11T08:48:48-05:00",
-      "title": "Beats 79–87: labels inside the frame",
-      "bullets": [
-        "Spanish words barco and casa, the Spanish tag, the token tag and the text calculator caption stay inside the frame and clear of the captions",
-        "barco no longer jumps at the start of Beat 86b, and the things people make tags no longer sit on arrows or read as boat things people make"
-      ],
-      "beats": "B078-B087",
-      "timecode": "8:46–10:41",
-      "tag": "LIVE CHANGE",
-      "commit": "0cc4f56",
-      "branch": "muse/sz-p141b"
-    },
-    {
-      "version": "v83",
-      "date": "2026-12-11T08:48:28-05:00",
-      "title": "🎬 Rough cards no longer blink between lines",
-      "bullets": [
-        "Where the picture isn't built yet, each rough card now dissolves straight into the next one instead of dropping to an empty room between lines",
-        "At 8:34, the last rough card before Beats 78–82 now holds the room until the new picture is fully in, then dissolves into it, so the old tray no longer shows through"
-      ],
-      "beats": "B046-B109 (rough cards)",
-      "timecode": "4:57–13:50",
-      "tag": "LIVE CHANGE",
-      "commit": "6ba58c3",
-      "branch": "muse/sz-p136-r"
-    },
-    {
-      "version": "v82",
-      "date": "2026-12-11T08:23:08-05:00",
-      "title": "🎬 Beats 93–94d: six branches burst out (rough)",
-      "bullets": [
-        "The boat chain from the last beat stays on screen; one step turns from 'travel on' to 'store' and the result swings from boat to container, then back and forth on 'change what goes in'",
-        "The ball returns and bursts into six long branches (things people make, nature, things people do, qualities, people, time and places); the camera follows things people make into boats, houses, tools, then canoe, yacht, galleon",
-        "'It's a sketch': each branch gets its own starting point, then one shared origin pulses and the branches redraw from it"
-      ],
-      "beats": "B093-B094d",
-      "timecode": "11:10–11:46",
-      "tag": "LIVE CHANGE",
-      "commit": "fefa11d",
-      "branch": "muse/sz-b093-094d-r"
-    },
-    {
-      "version": "v81",
-      "date": "2026-12-11T08:20:47-05:00",
-      "title": "Beat 87→88: no outline pop at the cut",
-      "bullets": [
-        "The two thin glass-sheet outlines now fade out together with their sheets at the start of Beat 86e, instead of staying through Beat 87 and blinking off at the cut to Beat 88",
-        "Nothing else in the picture changed"
-      ],
-      "beats": "B086e-B088",
-      "timecode": "10:30–10:41",
-      "tag": "LIVE CHANGE",
-      "commit": "bfe7f68",
-      "branch": "muse/sz-p142"
-    },
-    {
-      "version": "v80",
-      "date": "2026-12-11T08:12:34-05:00",
-      "title": "Beats 79–82b: labels no longer cut or covered",
-      "bullets": [
-        "'concept space' and 'material cost' sit fully inside the frame (were cut by the top edge at 8:46)",
-        "'things people make' moves up beside the boat, clear of the captions (9:27)",
-        "12 more labels in Beats 78–82d nudged away from the edges and caption area"
-      ],
-      "beats": "B078-B082d",
-      "timecode": "8:34–9:43",
-      "tag": "LIVE CHANGE",
-      "commit": "206c6bb",
-      "branch": "muse/sz-p141"
-    },
-    {
-      "version": "v78",
-      "date": "2026-12-11T07:58:00-05:00",
-      "title": "Beats 32–35: no more frozen frames",
-      "bullets": [
-        "The tray shot now drifts gently instead of freezing for 4–8 seconds",
-        "Slow push in on the arrows, a searching pan across the tray, closer on houseboat and speedboat, then back out to the whole map",
-        "The snapshot print still lands in its corner"
-      ],
-      "beats": "B031-B035",
-      "timecode": "3:17–4:00",
-      "tag": "LIVE CHANGE",
-      "commit": "8d72235",
-      "branch": "muse/sz-p126"
-    },
-    {
-      "version": "v77",
-      "date": "2026-12-11T07:40:21-05:00",
-      "title": "🎬 Beats 88–92b: phrase points to word (rough)",
-      "bullets": [
-        "The phrase 'a vessel made to travel on water' is written as it is spoken; its four words become arrows that join head to tail, and the chain points back near boatness",
-        "Boat and boatness pulse when named; the definition lands close to the word; a dictionary loop (vessel, ship, craft) shows words explained by other words; house gets its own definition arrow",
-        "A panel shows two nearly matching rows of numbers, boatness and its definition: the first 64 of about 12,000 (made-up example values)"
-      ],
-      "beats": "B088-B092b",
-      "timecode": "10:41–11:10",
-      "tag": "LIVE CHANGE",
-      "commit": "9c6a4e1",
-      "branch": "muse/sz-b088-092b-r2"
-    },
-    {
-      "version": "v76",
-      "date": "2026-12-11T07:27:39-05:00",
-      "title": "Player: Jump list and stuck sound loading fixed",
-      "bullets": [
-        "The Jump list now shows the beat you are on; arrow keys move one beat instead of jumping back to Beat 1.",
-        "If one sound file stalls while loading, the player no longer hangs: it opens after about 45 seconds, plays without that line, says so, and adds the line when it arrives."
-      ],
-      "beats": "player",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "f7fa285",
-      "branch": "muse/sz-tool-p132"
-    },
-    {
-      "version": "v75",
-      "date": "2026-12-11T07:24:19-05:00",
-      "title": "🎬 Beats 86b–87: the text calculator (rough)",
-      "bullets": [
-        "Continues straight from the two language sheets: many translation steps run in parallel, sentences included",
-        "\"text calculator\": boat + → Spanish = barco, written at the top",
-        "Concept space and token space, then boatness with a question mark. Rough visuals"
-      ],
-      "beats": "B086b-B087",
-      "timecode": "10:13–10:41",
-      "tag": "LIVE CHANGE",
-      "commit": "f6c56ad",
-      "branch": "muse/sz-b086b-087"
-    },
-    {
-      "version": "v74",
-      "date": "2026-12-11T07:21:10-05:00",
-      "title": "🎬 Beats 83–86a: two languages, one step (rough)",
-      "bullets": [
-        "The B082d ball hands over: boat sits on an English glass sheet, and a parallel Spanish sheet appears with barco",
-        "The camera orbits until both sheets read parallel; a teal step crosses from boat to barco",
-        "The same step glides to house → casa: translation is one step. Rough visuals"
-      ],
-      "beats": "B083-B086a",
-      "timecode": "9:43–10:13",
-      "tag": "LIVE CHANGE",
-      "commit": "7d41803",
-      "branch": "muse/sz-b083-086a"
-    },
-    {
-      "version": "v73",
-      "date": "2026-12-11T07:09:37-05:00",
-      "title": "Beats 82a–d: pulses + clearer 'houseboat'",
-      "bullets": [
-        "The dotted ball swells gently each time the narration says \"the ball\" (9:18.9 and 9:36.4).",
-        "The last line now says \"houseboat\" as one word, not \"house, boat\"."
-      ],
-      "beats": "B082a-B082d",
-      "timecode": "9:17-9:42",
-      "tag": "LIVE CHANGE",
-      "commit": "6759d7c",
-      "branch": "muse/sz-p119"
-    },
-    {
-      "version": "v72",
-      "date": "2026-12-11T07:06:33-05:00",
-      "title": "🎬 Beats 78–82: graph to sphere (rough)",
-      "bullets": [
-        "Size, age, location and speed get their own arrows; then a house view with hut, cottage and mansion on three axes",
-        "Arrows multiply into a mass, shrink to their tips, and the tips form a ball; boat, house, sail and king sit on it",
-        "The camera visits three clusters (nature, things people make, qualities), then patrol, sport and transport (things people do), and hands the same ball to Beats 82a–d"
-      ],
-      "beats": "B078-B082",
-      "timecode": "8:34–9:17",
-      "tag": "LIVE CHANGE",
-      "commit": "984ac41",
-      "branch": "muse/sz-b078-082"
-    },
-    {
-      "version": "v71",
-      "date": "2026-12-11T06:59:34-05:00",
-      "title": "Beats 36–40: things pulse when named",
-      "bullets": [
-        "The speedboat, houseboat, amber mark and Speed label each pulse once as the narration names them.",
-        "Each pulse peaks just before the stressed syllable; the boats now move only after their pulse settles."
-      ],
-      "beats": "B037-B038",
-      "timecode": "4:10-4:20",
-      "tag": "LIVE CHANGE",
-      "commit": "6d7f0c5",
-      "branch": "muse/sz-p123"
-    },
-    {
-      "version": "v70",
-      "date": "2026-12-11T06:38:23-05:00",
-      "title": "Music now runs the whole film",
-      "bullets": [
-        "One continuous score from start to end, joined on bar lines.",
-        "The score's own closing bars end the film.",
-        "Dips under the voice; rough: later parts reuse the score's own bars."
-      ],
-      "beats": "B001-B109",
-      "timecode": "0:00-13:50",
-      "tag": "LIVE CHANGE",
-      "commit": "6c18b1f",
-      "branch": "muse/sz-music-merge3"
-    },
-    {
-      "version": "v69",
-      "date": "2026-12-11T06:24:42-05:00",
-      "title": "Beat 22: galleon loop bigger",
-      "bullets": [
-        "The galleon now travels a clear loop round its place, inside the amber ring, about three times wider than before and over 1.7 seconds, so it reads on a phone.",
-        "The ring draws along with the boat and is gone before the size column appears."
-      ],
-      "beats": "B022",
-      "timecode": "2:14–2:16",
-      "tag": "LIVE CHANGE",
-      "commit": "95cc7ad",
-      "branch": "muse/sz-p122-galleon"
-    },
-    {
-      "version": "v68",
-      "date": "2026-12-11T06:21:28-05:00",
-      "title": "No old tray after 9:42",
-      "bullets": [
-        "Fixed: from Beat 83 on, the old Beat 36–40 speed tray and print pictures showed under the language-space lines. Those beats now show their rough card.",
-        "Fixed: a half-second flash of the old word-map tray at 9:17, where Beat 82 hands over to Beat 82a."
-      ],
-      "beats": "B082-B083+",
-      "timecode": "9:15–end",
-      "tag": "LIVE CHANGE",
-      "commit": "ee612a2",
-      "branch": "muse/sz-p128"
-    },
-    {
-      "version": "v67",
-      "date": "2026-12-11T05:53:59-05:00",
-      "title": "Whole film plays now — rough after 5:00",
-      "bullets": [
-        "The video now runs to the end (~13:48) instead of stopping. Beats without a picture yet show a rough moving card: the workshop drifting behind, the beat title and its narration in large text, tagged \"rough — picture coming\".",
-        "Each card is replaced automatically when that stretch's real picture lands.",
-        "Also live: \"Ravi only\" now plays Ravi in Beats 1–10 and 32–35 (11–31 next)."
-      ],
-      "beats": "B046-B109",
-      "timecode": "4:57–13:48",
-      "tag": "LIVE CHANGE",
-      "commit": "7e9aeeb",
-      "branch": "muse/sz-p110d"
-    },
-    {
-      "version": "v65",
-      "date": "2026-12-11T05:33:03-05:00",
-      "title": "🎬 Beats 82a–d: steps across the ball (rough)",
-      "bullets": [
-        "After 'Patrol, sport, transport', four new lines in Ravi's voice: the same step works across the ball (man→woman, brother→sister, king→queen; boat→boats; sail→sailed)",
-        "Rough local maps open per branch, then a pull-back to a dozen maps and a thin-out to boat, houseboat, house",
-        "Everything from B083 on moves 3.9 s later to fit the new lines"
-      ],
-      "beats": "B082a-B082d",
-      "timecode": "9:17–9:43",
-      "tag": "LIVE CHANGE",
-      "commit": "d3f84a2",
-      "branch": "muse/sz-b082a-b082d"
-    },
-    {
-      "version": "v64",
-      "date": "2026-12-11T05:30:59-05:00",
-      "title": "Pause always stops all sound",
-      "bullets": [
-        "If sound was slow to start and you retried, Pause could leave sound playing. Now Pause always silences everything."
-      ],
-      "beats": "—",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "426646f",
-      "branch": "muse/sz-tool-p112"
-    },
-    {
-      "version": "v63",
-      "date": "2026-12-11T05:28:17-05:00",
-      "title": "\"Ravi only\" now really plays Ravi",
-      "bullets": [
-        "Fixed: Ravi only was still playing Hadi's voice in Beats 1–10 and 32–35. Every line there now has a Ravi take.",
-        "Beat 7 plays the final wording (\"…the language model that researchers at Google built\") in Ravi's voice in both modes until Hadi's take arrives.",
-        "Beats 11–31 switch to Ravi with the values-and-directions merge, next."
-      ],
-      "beats": "B001-B010, B032-B035",
-      "timecode": "0:00–4:00",
-      "tag": "LIVE CHANGE",
-      "commit": "d377811",
-      "branch": "muse/sz-p110a"
-    },
-    {
-      "version": "v62",
-      "date": "2026-12-11T05:26:46-05:00",
-      "title": "Beat 22: galleon circle back",
-      "bullets": [
-        "On \"among the larger boats\" the galleon circles once on the tray, and a dark amber ring draws around its place.",
-        "The size line now reaches the galleon on \"we had a place for it\", just before the circle."
-      ],
-      "beats": "B022",
-      "timecode": "2:14–2:16",
-      "tag": "LIVE CHANGE",
-      "commit": "1f31f74",
-      "branch": "muse/sz-p091-galleon"
-    },
-    {
-      "version": "v61",
-      "date": "2026-12-11T05:24:18-05:00",
-      "title": "Video now runs to about 5:00",
-      "bullets": [
-        "New: Beats 041–045, houseboat vs cutter, the [Size, History, Speed] tag and three moves of the houseboat (my voice)",
-        "Normal playback now continues through 4:57 instead of stopping at 4:00",
-        "Rough visuals; no music after 4:00 yet (music job running)"
-      ],
-      "beats": "B041-B045",
-      "timecode": "4:32-4:57",
-      "tag": "LIVE CHANGE",
-      "commit": "8708776",
-      "branch": "muse/sz-b041-045"
-    },
-    {
-      "version": "v60",
-      "date": "2026-12-11T05:21:29-05:00",
-      "title": "Beats 036–040 rough build",
-      "bullets": [
-        "The third number: Speed joins the tray, the speedboat rises, the full map appears, second photo with shutter (my voice)",
-        "Rough visuals; no music under 4:00–5:00 yet (music job running)"
-      ],
-      "beats": "B036-B040",
-      "timecode": "4:00-4:32",
-      "tag": "LIVE CHANGE",
-      "commit": "9f22bb7",
-      "branch": "muse/sz-b036-040"
-    },
-    {
-      "version": "v59",
-      "date": "2026-12-11T05:17:38-05:00",
-      "title": "Silent playback keeps real time",
-      "bullets": [
-        "Without sound, the timer runs at real speed",
-        "One tap on the notice tries sound again",
-        "Notices no longer hide each other"
-      ],
-      "beats": "all",
-      "timecode": "0:00–4:00",
-      "tag": "TOOL",
-      "commit": "8f7c7be",
-      "branch": "muse/sz-tool-p106"
-    },
-    {
-      "version": "v55",
-      "date": "2026-12-11T04:55:39-05:00",
-      "title": "Pick the voice: yours or Ravi only",
-      "bullets": [
-        "Two voice buttons under Play.",
-        "Your voice + Ravi: Ravi fills gaps.",
-        "Voice button in controls switches it."
-      ],
-      "beats": "Whole video",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "2c04733",
-      "branch": "muse/sz-tool-voicemodes3"
-    },
-    {
-      "version": "v54",
-      "date": "2026-12-11T04:46:50-05:00",
-      "title": "Play button fixed",
-      "bullets": [
-        "Play no longer waits for sound to start.",
-        "If a browser blocks sound, the picture still plays and a note says so.",
-        "Tap the note to try sound again."
-      ],
-      "beats": "Whole video",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "6d45b39",
-      "branch": "muse/sz-p092-play"
-    },
-    {
-      "version": "v51",
-      "date": "2026-12-11T04:31:25-05:00",
-      "title": "Narration placed from 5:00 to the end",
-      "bullets": [
-        "Every line from Beat 46 to the new ending now plays, in Ravi's placeholder voice",
-        "New ending: attention, then we step out of the computer",
-        "Pictures there are still rough; Beats 36-45 and 82a-d come with their builds"
-      ],
-      "beats": "B046-B109",
-      "timecode": "4:57-13:46",
-      "tag": "LIVE CHANGE",
-      "commit": "2a3f971",
-      "branch": "muse/sz-voice-timeline"
-    },
-    {
-      "version": "v50",
-      "date": "2026-12-11T04:20:03-05:00",
-      "title": "Beat 33: Let's keep that picture for later",
-      "bullets": [
-        "New wording at the photo moment, as you asked",
-        "Plays in Ravi's voice until your cloned take arrives",
-        "\"Now, back to the tray.\" follows after a natural pause"
-      ],
-      "beats": "B033",
-      "timecode": "3:30-3:39",
-      "tag": "LIVE CHANGE",
-      "commit": "6648604",
-      "branch": "muse/sz-b033-lets"
-    },
-    {
-      "version": "v45",
-      "date": "2026-12-11T03:38:34-05:00",
-      "title": "Tray labels now handwritten on the tray",
-      "bullets": [
-        "Size, Longer history and More recent designs are written in dark ink on the tray",
-        "No white boxes; the writing lies flat with the grid and stays put",
-        "The photo at Beat 33 shows the same handwriting"
-      ],
-      "beats": "B021-B035",
-      "timecode": "2:11-4:00",
-      "tag": "LIVE CHANGE",
-      "commit": "8df0c2a",
-      "branch": "muse/sz-p048-traylabels"
-    },
-    {
-      "version": "v44",
-      "date": "2026-12-11T03:37:31-05:00",
-      "title": "Pictures retry; clearer loading warnings",
-      "bullets": [
-        "A picture that fails to load is tried again.",
-        "Real missing files now say: missing on GitHub.",
-        "A network hiccup says: tap to reload."
-      ],
-      "beats": "Whole video",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "e33f052",
-      "branch": "muse/sz-p047-live"
-    },
-    {
-      "version": "v42",
-      "date": "2026-12-11T03:25:51-05:00",
-      "title": "Player can turn the camera without double images",
-      "bullets": [
-        "Camera views now show one picture at a time, gently warped between angles.",
-        "Nothing in the current video changes yet.",
-        "It is the base for fixing the double image at the camera lift (around 2:08)."
-      ],
-      "beats": "Beat 21 tilt (coming)",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "26f22cf",
-      "branch": "muse/sz-tool-viewswarp"
-    },
-    {
-      "version": "v37",
-      "date": "2026-12-11T02:48:10-05:00",
-      "title": "Beat 33: 'Now, back to the tray.' restored",
-      "bullets": [
-        "The missing line is back in your voice",
-        "It sits between the photo and the question"
-      ],
-      "beats": "B033",
-      "timecode": "3:32–3:36",
-      "tag": "LIVE CHANGE",
-      "commit": "4ff0594",
-      "branch": "muse/sz-b033-tray"
-    },
-    {
-      "version": "v32",
-      "date": "2026-12-11T02:09:10-05:00",
-      "title": "New 3D line tool for later scenes",
-      "bullets": [
-        "The player can now draw thick 3D arrows, curved roads that merge, and the word sphere.",
-        "Nothing in the current video changes yet.",
-        "It will build the sphere, tree and boatness scenes."
-      ],
-      "beats": "Later story (B078 onward)",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "ca5884a",
-      "branch": "muse/sz-tool-3dline"
-    },
-    {
-      "version": "v31",
-      "date": "2026-12-11T02:06:18-05:00",
-      "title": "Beats 21–25: clearer labels, smoother slides",
-      "bullets": [
-        "Axis labels are bigger and easy to read.",
-        "The yacht and runabout slide in one smooth move.",
-        "Numbers and boats pulse as they are named."
-      ],
-      "beats": "B021–B025",
-      "timecode": "2:04–2:40",
-      "tag": "LIVE CHANGE",
-      "commit": "fd2c6e7"
-    },
-    {
-      "version": "v30",
-      "date": "2026-12-11T01:47:46-05:00",
-      "title": "Loading page: updates and a Play button",
-      "bullets": [
-        "One bar shows all loading.",
-        "The last five updates appear as cards.",
-        "Nothing plays until you tap Play."
-      ],
-      "beats": "Whole video",
-      "timecode": "—",
-      "tag": "TOOL"
-    },
-    {
-      "version": "v24–v29",
-      "date": "2026-12-11T01:19:25-05:00",
-      "title": "Voice lines for the later story",
-      "bullets": [
-        "Asked ChatGPT for 28 new lines in your voice.",
-        "Then put them on hold until you approve the words.",
-        "Nothing you see or hear has changed."
-      ],
-      "beats": "B055, B075a–B105",
-      "timecode": "—",
-      "tag": "STORY",
-      "commit": "4105928"
-    },
-    {
-      "version": "plan",
-      "date": "2026-12-11T00:54:10-05:00",
-      "title": "Story locked: boatness ride to the end",
-      "bullets": [
-        "Six branches, then the sphere, then languages.",
-        "Boatness comes back as a word you rarely hear.",
-        "Target length about 13 minutes 18 seconds."
-      ],
-      "beats": "B055, B078–B107",
-      "timecode": "—",
-      "tag": "STORY",
-      "commit": "8c0dd53",
-      "branch": "muse/sz-plans"
-    },
-    {
-      "version": "v23",
-      "date": "2026-12-10T23:58:03-05:00",
-      "title": "Beats 16–20: smoother, cleaner moves",
-      "bullets": [
-        "Brass ruler and numbers fade out in place.",
-        "Galleon dents, punch and glints are gone.",
-        "\"Move it right\" lands right, then slides back."
-      ],
-      "beats": "B016–B020",
-      "timecode": "1:23–2:04",
-      "tag": "LIVE CHANGE",
-      "commit": "e5e7323"
-    },
-    {
-      "version": "v20–v22",
-      "date": "2026-12-10T23:24:54-05:00",
-      "title": "Three new values lines requested",
-      "bullets": [
-        "New lines for Beats 15, 27 and 30.",
-        "They explain values first, then directions.",
-        "Waiting for your ear check before going in."
-      ],
-      "beats": "B015, B027, B030",
-      "timecode": "—",
-      "tag": "STORY",
-      "commit": "d8bc173"
-    },
-    {
-      "version": "v19",
-      "date": "2026-12-10T22:42:00-05:00",
-      "title": "Scene file split into parts",
-      "bullets": [
-        "One small file per group of beats.",
-        "Workers can fix beats side by side.",
-        "Nothing you see or hear has changed."
-      ],
-      "beats": "B001–B107",
-      "timecode": "—",
-      "tag": "TOOL",
-      "commit": "9c49d79"
-    },
-    {
-      "version": "v18",
-      "date": "2026-12-10T22:05:12-05:00",
-      "title": "Beat 33: camera shutter at the photo",
-      "bullets": [
-        "A soft shutter click on the print flash.",
-        "The only sound effect in the video."
-      ],
-      "beats": "B033",
-      "timecode": "3:30–3:32",
-      "tag": "LIVE CHANGE",
-      "commit": "a7e1b7a"
-    },
-    {
-      "version": "v17",
-      "date": "2026-12-10T21:51:22-05:00",
-      "title": "Beat 30: axis labels stay clear",
-      "bullets": [
-        "Labels no longer dim for a moment.",
-        "Same words, same place, full strength."
-      ],
-      "beats": "B030",
-      "timecode": "3:08–3:16",
-      "tag": "LIVE CHANGE",
-      "commit": "edff31f"
-    },
-    {
-      "version": "v16",
-      "date": "2026-12-10T21:18:55-05:00",
-      "title": "Boats become thick die-cut stickers",
-      "bullets": [
-        "Each boat is a sticker with a cream edge.",
-        "Each sticker has its own soft shadow.",
-        "Boats now enter inside the tray."
-      ],
-      "beats": "B013–B020",
-      "timecode": "0:59–2:04",
-      "tag": "LIVE CHANGE",
-      "commit": "e98bb61"
-    }
-  ]
+ "_readme": "Change log shown as cards on the live player's loading page (newest first). DATA, not code: the generic launcher/live.js only renders it. Every merge to the live branch adds one entry in the same commit (plans/DISPATCH.md §12). Fields: version (e.g. 'v23' or 'v24–v29'), date (ISO 8601 with offset, time of the push), title (plain words, max 8 words), bullets (1–3 short lines: what Hadi will see or hear), beats, timecode (m:ss–m:ss or '—'), tag ('LIVE CHANGE' = picture/sound changed, 'STORY' = script/voice/story decision, 'TOOL' = how it is built, nothing to see), commit (short sha), branch (only when not muse/section-zero-polish).",
+ "schema": "muse-changelog/1",
+ "show": 5,
+ "entries": [
+  {
+   "version": "v86",
+   "date": "2026-12-11T10:04:07-05:00",
+   "title": "🎬 Value vs direction lines now in video",
+   "bullets": [
+    "New lines explain one number versus a direction (B011–B031)",
+    "B027: arrows from the centre show two numbers point a direction",
+    "B030: canoe and kayak alike in size and in history",
+    "This part plays in Ravi's voice until the wording is final",
+    "Film now ends at 4:14 with a fade, until Beat 36 is rebuilt"
+   ],
+   "beats": "B011-B031",
+   "timecode": "0:50–4:14",
+   "tag": "LIVE CHANGE",
+   "commit": "3193e3b",
+   "branch": "muse/sz-values-voice12"
+  },
+  {
+   "version": "v85",
+   "date": "2026-12-11T09:13:15-05:00",
+   "title": "🎬 Removed everything after 4:00 for rebuild",
+   "bullets": [
+    "Beats 36 onward taken out",
+    "Will be rebuilt from ChatGPT's original assets",
+    "The film now ends at 4:01, the music closing on its resolving bar"
+   ],
+   "beats": "B036-B109",
+   "timecode": "4:00–end",
+   "tag": "LIVE CHANGE",
+   "commit": "a66e914",
+   "branch": "muse/sz-cut-after-b035"
+  },
+  {
+   "version": "v84",
+   "date": "2026-12-11T08:48:48-05:00",
+   "title": "Beats 79–87: labels inside the frame",
+   "bullets": [
+    "Spanish words barco and casa, the Spanish tag, the token tag and the text calculator caption stay inside the frame and clear of the captions",
+    "barco no longer jumps at the start of Beat 86b, and the things people make tags no longer sit on arrows or read as boat things people make"
+   ],
+   "beats": "B078-B087",
+   "timecode": "8:46–10:41",
+   "tag": "LIVE CHANGE",
+   "commit": "0cc4f56",
+   "branch": "muse/sz-p141b"
+  },
+  {
+   "version": "v83",
+   "date": "2026-12-11T08:48:28-05:00",
+   "title": "🎬 Rough cards no longer blink between lines",
+   "bullets": [
+    "Where the picture isn't built yet, each rough card now dissolves straight into the next one instead of dropping to an empty room between lines",
+    "At 8:34, the last rough card before Beats 78–82 now holds the room until the new picture is fully in, then dissolves into it, so the old tray no longer shows through"
+   ],
+   "beats": "B046-B109 (rough cards)",
+   "timecode": "4:57–13:50",
+   "tag": "LIVE CHANGE",
+   "commit": "6ba58c3",
+   "branch": "muse/sz-p136-r"
+  },
+  {
+   "version": "v82",
+   "date": "2026-12-11T08:23:08-05:00",
+   "title": "🎬 Beats 93–94d: six branches burst out (rough)",
+   "bullets": [
+    "The boat chain from the last beat stays on screen; one step turns from 'travel on' to 'store' and the result swings from boat to container, then back and forth on 'change what goes in'",
+    "The ball returns and bursts into six long branches (things people make, nature, things people do, qualities, people, time and places); the camera follows things people make into boats, houses, tools, then canoe, yacht, galleon",
+    "'It's a sketch': each branch gets its own starting point, then one shared origin pulses and the branches redraw from it"
+   ],
+   "beats": "B093-B094d",
+   "timecode": "11:10–11:46",
+   "tag": "LIVE CHANGE",
+   "commit": "fefa11d",
+   "branch": "muse/sz-b093-094d-r"
+  },
+  {
+   "version": "v81",
+   "date": "2026-12-11T08:20:47-05:00",
+   "title": "Beat 87→88: no outline pop at the cut",
+   "bullets": [
+    "The two thin glass-sheet outlines now fade out together with their sheets at the start of Beat 86e, instead of staying through Beat 87 and blinking off at the cut to Beat 88",
+    "Nothing else in the picture changed"
+   ],
+   "beats": "B086e-B088",
+   "timecode": "10:30–10:41",
+   "tag": "LIVE CHANGE",
+   "commit": "bfe7f68",
+   "branch": "muse/sz-p142"
+  },
+  {
+   "version": "v80",
+   "date": "2026-12-11T08:12:34-05:00",
+   "title": "Beats 79–82b: labels no longer cut or covered",
+   "bullets": [
+    "'concept space' and 'material cost' sit fully inside the frame (were cut by the top edge at 8:46)",
+    "'things people make' moves up beside the boat, clear of the captions (9:27)",
+    "12 more labels in Beats 78–82d nudged away from the edges and caption area"
+   ],
+   "beats": "B078-B082d",
+   "timecode": "8:34–9:43",
+   "tag": "LIVE CHANGE",
+   "commit": "206c6bb",
+   "branch": "muse/sz-p141"
+  },
+  {
+   "version": "v78",
+   "date": "2026-12-11T07:58:00-05:00",
+   "title": "Beats 32–35: no more frozen frames",
+   "bullets": [
+    "The tray shot now drifts gently instead of freezing for 4–8 seconds",
+    "Slow push in on the arrows, a searching pan across the tray, closer on houseboat and speedboat, then back out to the whole map",
+    "The snapshot print still lands in its corner"
+   ],
+   "beats": "B031-B035",
+   "timecode": "3:17–4:00",
+   "tag": "LIVE CHANGE",
+   "commit": "8d72235",
+   "branch": "muse/sz-p126"
+  },
+  {
+   "version": "v77",
+   "date": "2026-12-11T07:40:21-05:00",
+   "title": "🎬 Beats 88–92b: phrase points to word (rough)",
+   "bullets": [
+    "The phrase 'a vessel made to travel on water' is written as it is spoken; its four words become arrows that join head to tail, and the chain points back near boatness",
+    "Boat and boatness pulse when named; the definition lands close to the word; a dictionary loop (vessel, ship, craft) shows words explained by other words; house gets its own definition arrow",
+    "A panel shows two nearly matching rows of numbers, boatness and its definition: the first 64 of about 12,000 (made-up example values)"
+   ],
+   "beats": "B088-B092b",
+   "timecode": "10:41–11:10",
+   "tag": "LIVE CHANGE",
+   "commit": "9c6a4e1",
+   "branch": "muse/sz-b088-092b-r2"
+  },
+  {
+   "version": "v76",
+   "date": "2026-12-11T07:27:39-05:00",
+   "title": "Player: Jump list and stuck sound loading fixed",
+   "bullets": [
+    "The Jump list now shows the beat you are on; arrow keys move one beat instead of jumping back to Beat 1.",
+    "If one sound file stalls while loading, the player no longer hangs: it opens after about 45 seconds, plays without that line, says so, and adds the line when it arrives."
+   ],
+   "beats": "player",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "f7fa285",
+   "branch": "muse/sz-tool-p132"
+  },
+  {
+   "version": "v75",
+   "date": "2026-12-11T07:24:19-05:00",
+   "title": "🎬 Beats 86b–87: the text calculator (rough)",
+   "bullets": [
+    "Continues straight from the two language sheets: many translation steps run in parallel, sentences included",
+    "\"text calculator\": boat + → Spanish = barco, written at the top",
+    "Concept space and token space, then boatness with a question mark. Rough visuals"
+   ],
+   "beats": "B086b-B087",
+   "timecode": "10:13–10:41",
+   "tag": "LIVE CHANGE",
+   "commit": "f6c56ad",
+   "branch": "muse/sz-b086b-087"
+  },
+  {
+   "version": "v74",
+   "date": "2026-12-11T07:21:10-05:00",
+   "title": "🎬 Beats 83–86a: two languages, one step (rough)",
+   "bullets": [
+    "The B082d ball hands over: boat sits on an English glass sheet, and a parallel Spanish sheet appears with barco",
+    "The camera orbits until both sheets read parallel; a teal step crosses from boat to barco",
+    "The same step glides to house → casa: translation is one step. Rough visuals"
+   ],
+   "beats": "B083-B086a",
+   "timecode": "9:43–10:13",
+   "tag": "LIVE CHANGE",
+   "commit": "7d41803",
+   "branch": "muse/sz-b083-086a"
+  },
+  {
+   "version": "v73",
+   "date": "2026-12-11T07:09:37-05:00",
+   "title": "Beats 82a–d: pulses + clearer 'houseboat'",
+   "bullets": [
+    "The dotted ball swells gently each time the narration says \"the ball\" (9:18.9 and 9:36.4).",
+    "The last line now says \"houseboat\" as one word, not \"house, boat\"."
+   ],
+   "beats": "B082a-B082d",
+   "timecode": "9:17-9:42",
+   "tag": "LIVE CHANGE",
+   "commit": "6759d7c",
+   "branch": "muse/sz-p119"
+  },
+  {
+   "version": "v72",
+   "date": "2026-12-11T07:06:33-05:00",
+   "title": "🎬 Beats 78–82: graph to sphere (rough)",
+   "bullets": [
+    "Size, age, location and speed get their own arrows; then a house view with hut, cottage and mansion on three axes",
+    "Arrows multiply into a mass, shrink to their tips, and the tips form a ball; boat, house, sail and king sit on it",
+    "The camera visits three clusters (nature, things people make, qualities), then patrol, sport and transport (things people do), and hands the same ball to Beats 82a–d"
+   ],
+   "beats": "B078-B082",
+   "timecode": "8:34–9:17",
+   "tag": "LIVE CHANGE",
+   "commit": "984ac41",
+   "branch": "muse/sz-b078-082"
+  },
+  {
+   "version": "v71",
+   "date": "2026-12-11T06:59:34-05:00",
+   "title": "Beats 36–40: things pulse when named",
+   "bullets": [
+    "The speedboat, houseboat, amber mark and Speed label each pulse once as the narration names them.",
+    "Each pulse peaks just before the stressed syllable; the boats now move only after their pulse settles."
+   ],
+   "beats": "B037-B038",
+   "timecode": "4:10-4:20",
+   "tag": "LIVE CHANGE",
+   "commit": "6d7f0c5",
+   "branch": "muse/sz-p123"
+  },
+  {
+   "version": "v70",
+   "date": "2026-12-11T06:38:23-05:00",
+   "title": "Music now runs the whole film",
+   "bullets": [
+    "One continuous score from start to end, joined on bar lines.",
+    "The score's own closing bars end the film.",
+    "Dips under the voice; rough: later parts reuse the score's own bars."
+   ],
+   "beats": "B001-B109",
+   "timecode": "0:00-13:50",
+   "tag": "LIVE CHANGE",
+   "commit": "6c18b1f",
+   "branch": "muse/sz-music-merge3"
+  },
+  {
+   "version": "v69",
+   "date": "2026-12-11T06:24:42-05:00",
+   "title": "Beat 22: galleon loop bigger",
+   "bullets": [
+    "The galleon now travels a clear loop round its place, inside the amber ring, about three times wider than before and over 1.7 seconds, so it reads on a phone.",
+    "The ring draws along with the boat and is gone before the size column appears."
+   ],
+   "beats": "B022",
+   "timecode": "2:14–2:16",
+   "tag": "LIVE CHANGE",
+   "commit": "95cc7ad",
+   "branch": "muse/sz-p122-galleon"
+  },
+  {
+   "version": "v68",
+   "date": "2026-12-11T06:21:28-05:00",
+   "title": "No old tray after 9:42",
+   "bullets": [
+    "Fixed: from Beat 83 on, the old Beat 36–40 speed tray and print pictures showed under the language-space lines. Those beats now show their rough card.",
+    "Fixed: a half-second flash of the old word-map tray at 9:17, where Beat 82 hands over to Beat 82a."
+   ],
+   "beats": "B082-B083+",
+   "timecode": "9:15–end",
+   "tag": "LIVE CHANGE",
+   "commit": "ee612a2",
+   "branch": "muse/sz-p128"
+  },
+  {
+   "version": "v67",
+   "date": "2026-12-11T05:53:59-05:00",
+   "title": "Whole film plays now — rough after 5:00",
+   "bullets": [
+    "The video now runs to the end (~13:48) instead of stopping. Beats without a picture yet show a rough moving card: the workshop drifting behind, the beat title and its narration in large text, tagged \"rough — picture coming\".",
+    "Each card is replaced automatically when that stretch's real picture lands.",
+    "Also live: \"Ravi only\" now plays Ravi in Beats 1–10 and 32–35 (11–31 next)."
+   ],
+   "beats": "B046-B109",
+   "timecode": "4:57–13:48",
+   "tag": "LIVE CHANGE",
+   "commit": "7e9aeeb",
+   "branch": "muse/sz-p110d"
+  },
+  {
+   "version": "v65",
+   "date": "2026-12-11T05:33:03-05:00",
+   "title": "🎬 Beats 82a–d: steps across the ball (rough)",
+   "bullets": [
+    "After 'Patrol, sport, transport', four new lines in Ravi's voice: the same step works across the ball (man→woman, brother→sister, king→queen; boat→boats; sail→sailed)",
+    "Rough local maps open per branch, then a pull-back to a dozen maps and a thin-out to boat, houseboat, house",
+    "Everything from B083 on moves 3.9 s later to fit the new lines"
+   ],
+   "beats": "B082a-B082d",
+   "timecode": "9:17–9:43",
+   "tag": "LIVE CHANGE",
+   "commit": "d3f84a2",
+   "branch": "muse/sz-b082a-b082d"
+  },
+  {
+   "version": "v64",
+   "date": "2026-12-11T05:30:59-05:00",
+   "title": "Pause always stops all sound",
+   "bullets": [
+    "If sound was slow to start and you retried, Pause could leave sound playing. Now Pause always silences everything."
+   ],
+   "beats": "—",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "426646f",
+   "branch": "muse/sz-tool-p112"
+  },
+  {
+   "version": "v63",
+   "date": "2026-12-11T05:28:17-05:00",
+   "title": "\"Ravi only\" now really plays Ravi",
+   "bullets": [
+    "Fixed: Ravi only was still playing Hadi's voice in Beats 1–10 and 32–35. Every line there now has a Ravi take.",
+    "Beat 7 plays the final wording (\"…the language model that researchers at Google built\") in Ravi's voice in both modes until Hadi's take arrives.",
+    "Beats 11–31 switch to Ravi with the values-and-directions merge, next."
+   ],
+   "beats": "B001-B010, B032-B035",
+   "timecode": "0:00–4:00",
+   "tag": "LIVE CHANGE",
+   "commit": "d377811",
+   "branch": "muse/sz-p110a"
+  },
+  {
+   "version": "v62",
+   "date": "2026-12-11T05:26:46-05:00",
+   "title": "Beat 22: galleon circle back",
+   "bullets": [
+    "On \"among the larger boats\" the galleon circles once on the tray, and a dark amber ring draws around its place.",
+    "The size line now reaches the galleon on \"we had a place for it\", just before the circle."
+   ],
+   "beats": "B022",
+   "timecode": "2:14–2:16",
+   "tag": "LIVE CHANGE",
+   "commit": "1f31f74",
+   "branch": "muse/sz-p091-galleon"
+  },
+  {
+   "version": "v61",
+   "date": "2026-12-11T05:24:18-05:00",
+   "title": "Video now runs to about 5:00",
+   "bullets": [
+    "New: Beats 041–045, houseboat vs cutter, the [Size, History, Speed] tag and three moves of the houseboat (my voice)",
+    "Normal playback now continues through 4:57 instead of stopping at 4:00",
+    "Rough visuals; no music after 4:00 yet (music job running)"
+   ],
+   "beats": "B041-B045",
+   "timecode": "4:32-4:57",
+   "tag": "LIVE CHANGE",
+   "commit": "8708776",
+   "branch": "muse/sz-b041-045"
+  },
+  {
+   "version": "v60",
+   "date": "2026-12-11T05:21:29-05:00",
+   "title": "Beats 036–040 rough build",
+   "bullets": [
+    "The third number: Speed joins the tray, the speedboat rises, the full map appears, second photo with shutter (my voice)",
+    "Rough visuals; no music under 4:00–5:00 yet (music job running)"
+   ],
+   "beats": "B036-B040",
+   "timecode": "4:00-4:32",
+   "tag": "LIVE CHANGE",
+   "commit": "9f22bb7",
+   "branch": "muse/sz-b036-040"
+  },
+  {
+   "version": "v59",
+   "date": "2026-12-11T05:17:38-05:00",
+   "title": "Silent playback keeps real time",
+   "bullets": [
+    "Without sound, the timer runs at real speed",
+    "One tap on the notice tries sound again",
+    "Notices no longer hide each other"
+   ],
+   "beats": "all",
+   "timecode": "0:00–4:00",
+   "tag": "TOOL",
+   "commit": "8f7c7be",
+   "branch": "muse/sz-tool-p106"
+  },
+  {
+   "version": "v55",
+   "date": "2026-12-11T04:55:39-05:00",
+   "title": "Pick the voice: yours or Ravi only",
+   "bullets": [
+    "Two voice buttons under Play.",
+    "Your voice + Ravi: Ravi fills gaps.",
+    "Voice button in controls switches it."
+   ],
+   "beats": "Whole video",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "2c04733",
+   "branch": "muse/sz-tool-voicemodes3"
+  },
+  {
+   "version": "v54",
+   "date": "2026-12-11T04:46:50-05:00",
+   "title": "Play button fixed",
+   "bullets": [
+    "Play no longer waits for sound to start.",
+    "If a browser blocks sound, the picture still plays and a note says so.",
+    "Tap the note to try sound again."
+   ],
+   "beats": "Whole video",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "6d45b39",
+   "branch": "muse/sz-p092-play"
+  },
+  {
+   "version": "v51",
+   "date": "2026-12-11T04:31:25-05:00",
+   "title": "Narration placed from 5:00 to the end",
+   "bullets": [
+    "Every line from Beat 46 to the new ending now plays, in Ravi's placeholder voice",
+    "New ending: attention, then we step out of the computer",
+    "Pictures there are still rough; Beats 36-45 and 82a-d come with their builds"
+   ],
+   "beats": "B046-B109",
+   "timecode": "4:57-13:46",
+   "tag": "LIVE CHANGE",
+   "commit": "2a3f971",
+   "branch": "muse/sz-voice-timeline"
+  },
+  {
+   "version": "v50",
+   "date": "2026-12-11T04:20:03-05:00",
+   "title": "Beat 33: Let's keep that picture for later",
+   "bullets": [
+    "New wording at the photo moment, as you asked",
+    "Plays in Ravi's voice until your cloned take arrives",
+    "\"Now, back to the tray.\" follows after a natural pause"
+   ],
+   "beats": "B033",
+   "timecode": "3:30-3:39",
+   "tag": "LIVE CHANGE",
+   "commit": "6648604",
+   "branch": "muse/sz-b033-lets"
+  },
+  {
+   "version": "v45",
+   "date": "2026-12-11T03:38:34-05:00",
+   "title": "Tray labels now handwritten on the tray",
+   "bullets": [
+    "Size, Longer history and More recent designs are written in dark ink on the tray",
+    "No white boxes; the writing lies flat with the grid and stays put",
+    "The photo at Beat 33 shows the same handwriting"
+   ],
+   "beats": "B021-B035",
+   "timecode": "2:11-4:00",
+   "tag": "LIVE CHANGE",
+   "commit": "8df0c2a",
+   "branch": "muse/sz-p048-traylabels"
+  },
+  {
+   "version": "v44",
+   "date": "2026-12-11T03:37:31-05:00",
+   "title": "Pictures retry; clearer loading warnings",
+   "bullets": [
+    "A picture that fails to load is tried again.",
+    "Real missing files now say: missing on GitHub.",
+    "A network hiccup says: tap to reload."
+   ],
+   "beats": "Whole video",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "e33f052",
+   "branch": "muse/sz-p047-live"
+  },
+  {
+   "version": "v42",
+   "date": "2026-12-11T03:25:51-05:00",
+   "title": "Player can turn the camera without double images",
+   "bullets": [
+    "Camera views now show one picture at a time, gently warped between angles.",
+    "Nothing in the current video changes yet.",
+    "It is the base for fixing the double image at the camera lift (around 2:08)."
+   ],
+   "beats": "Beat 21 tilt (coming)",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "26f22cf",
+   "branch": "muse/sz-tool-viewswarp"
+  },
+  {
+   "version": "v37",
+   "date": "2026-12-11T02:48:10-05:00",
+   "title": "Beat 33: 'Now, back to the tray.' restored",
+   "bullets": [
+    "The missing line is back in your voice",
+    "It sits between the photo and the question"
+   ],
+   "beats": "B033",
+   "timecode": "3:32–3:36",
+   "tag": "LIVE CHANGE",
+   "commit": "4ff0594",
+   "branch": "muse/sz-b033-tray"
+  },
+  {
+   "version": "v32",
+   "date": "2026-12-11T02:09:10-05:00",
+   "title": "New 3D line tool for later scenes",
+   "bullets": [
+    "The player can now draw thick 3D arrows, curved roads that merge, and the word sphere.",
+    "Nothing in the current video changes yet.",
+    "It will build the sphere, tree and boatness scenes."
+   ],
+   "beats": "Later story (B078 onward)",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "ca5884a",
+   "branch": "muse/sz-tool-3dline"
+  },
+  {
+   "version": "v31",
+   "date": "2026-12-11T02:06:18-05:00",
+   "title": "Beats 21–25: clearer labels, smoother slides",
+   "bullets": [
+    "Axis labels are bigger and easy to read.",
+    "The yacht and runabout slide in one smooth move.",
+    "Numbers and boats pulse as they are named."
+   ],
+   "beats": "B021–B025",
+   "timecode": "2:04–2:40",
+   "tag": "LIVE CHANGE",
+   "commit": "fd2c6e7"
+  },
+  {
+   "version": "v30",
+   "date": "2026-12-11T01:47:46-05:00",
+   "title": "Loading page: updates and a Play button",
+   "bullets": [
+    "One bar shows all loading.",
+    "The last five updates appear as cards.",
+    "Nothing plays until you tap Play."
+   ],
+   "beats": "Whole video",
+   "timecode": "—",
+   "tag": "TOOL"
+  },
+  {
+   "version": "v24–v29",
+   "date": "2026-12-11T01:19:25-05:00",
+   "title": "Voice lines for the later story",
+   "bullets": [
+    "Asked ChatGPT for 28 new lines in your voice.",
+    "Then put them on hold until you approve the words.",
+    "Nothing you see or hear has changed."
+   ],
+   "beats": "B055, B075a–B105",
+   "timecode": "—",
+   "tag": "STORY",
+   "commit": "4105928"
+  },
+  {
+   "version": "plan",
+   "date": "2026-12-11T00:54:10-05:00",
+   "title": "Story locked: boatness ride to the end",
+   "bullets": [
+    "Six branches, then the sphere, then languages.",
+    "Boatness comes back as a word you rarely hear.",
+    "Target length about 13 minutes 18 seconds."
+   ],
+   "beats": "B055, B078–B107",
+   "timecode": "—",
+   "tag": "STORY",
+   "commit": "8c0dd53",
+   "branch": "muse/sz-plans"
+  },
+  {
+   "version": "v23",
+   "date": "2026-12-10T23:58:03-05:00",
+   "title": "Beats 16–20: smoother, cleaner moves",
+   "bullets": [
+    "Brass ruler and numbers fade out in place.",
+    "Galleon dents, punch and glints are gone.",
+    "\"Move it right\" lands right, then slides back."
+   ],
+   "beats": "B016–B020",
+   "timecode": "1:23–2:04",
+   "tag": "LIVE CHANGE",
+   "commit": "e5e7323"
+  },
+  {
+   "version": "v20–v22",
+   "date": "2026-12-10T23:24:54-05:00",
+   "title": "Three new values lines requested",
+   "bullets": [
+    "New lines for Beats 15, 27 and 30.",
+    "They explain values first, then directions.",
+    "Waiting for your ear check before going in."
+   ],
+   "beats": "B015, B027, B030",
+   "timecode": "—",
+   "tag": "STORY",
+   "commit": "d8bc173"
+  },
+  {
+   "version": "v19",
+   "date": "2026-12-10T22:42:00-05:00",
+   "title": "Scene file split into parts",
+   "bullets": [
+    "One small file per group of beats.",
+    "Workers can fix beats side by side.",
+    "Nothing you see or hear has changed."
+   ],
+   "beats": "B001–B107",
+   "timecode": "—",
+   "tag": "TOOL",
+   "commit": "9c49d79"
+  },
+  {
+   "version": "v18",
+   "date": "2026-12-10T22:05:12-05:00",
+   "title": "Beat 33: camera shutter at the photo",
+   "bullets": [
+    "A soft shutter click on the print flash.",
+    "The only sound effect in the video."
+   ],
+   "beats": "B033",
+   "timecode": "3:30–3:32",
+   "tag": "LIVE CHANGE",
+   "commit": "a7e1b7a"
+  },
+  {
+   "version": "v17",
+   "date": "2026-12-10T21:51:22-05:00",
+   "title": "Beat 30: axis labels stay clear",
+   "bullets": [
+    "Labels no longer dim for a moment.",
+    "Same words, same place, full strength."
+   ],
+   "beats": "B030",
+   "timecode": "3:08–3:16",
+   "tag": "LIVE CHANGE",
+   "commit": "edff31f"
+  },
+  {
+   "version": "v16",
+   "date": "2026-12-10T21:18:55-05:00",
+   "title": "Boats become thick die-cut stickers",
+   "bullets": [
+    "Each boat is a sticker with a cream edge.",
+    "Each sticker has its own soft shadow.",
+    "Boats now enter inside the tray."
+   ],
+   "beats": "B013–B020",
+   "timecode": "0:59–2:04",
+   "tag": "LIVE CHANGE",
+   "commit": "e98bb61"
+  }
+ ]
 }
