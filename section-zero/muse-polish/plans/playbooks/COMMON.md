@@ -17,8 +17,9 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
 - Clock: only `sz_job.py` or `TZ=America/New_York date '+%Y-%m-%d %H:%M:%S'` at the moment. Never typed afterwards.
 - Spawn/finish row in `$POL/tldr/AGENT_LOG.md`: `| id8 | role | YYYY-MM-DD HH:MM:SS | running |` → set finish time + `done`.
 - Every render-heavy command (Chromium capture/review, Blender, ffmpeg, `--audio-only`) runs through the render queue:
-  `tools/render_slot.sh <cmd>` (flock on `plans/render.lock`, niced; ONE render on this VM at a time, DISPATCH §3 has the
-  measured basis: load 51 on 1.5 CPU made a 1:10 render take 6:00). Light work goes on while you wait.
+  `tools/render_slot.sh <cmd>` — two lanes (DISPATCH §3, P031). **≤ 40-frame checks: `RENDER_LANE=fast tools/render_slot.sh …`**
+  (own lock, warm review server, killed at 120 s). Everything else is HEAVY (one at a time, nice 19) and must be **chunked so one
+  hold ≤ 120 s** (call render_slot once per chunk). Keep your job id in output paths so waits are attributed. Light work goes on while you wait.
 - Never edit `push/section-zero/muse-polish/` (shared read-only mirror) or another job's worktree. Never HQ.json, main,
   section-zero/opening-1d, dashboard. Never force-push. 403/429 rate-limit from GitHub = hard stop, report.
 - Edit rule (Hadi): a change lives in exactly one of two places: the scene JSON (your stretch fragment) or an asset file.

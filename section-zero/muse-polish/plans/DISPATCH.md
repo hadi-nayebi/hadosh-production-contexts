@@ -79,19 +79,41 @@ Measured basis:
   `~/workspace/...` (e.g. the job folder), never /tmp. A full /tmp killed a capture (`OSError: No space left on device`) at 22:30;
   the review audio cache `/tmp/muse-review-cache` also lives there (88 MB at 22:30).
 
-Caps:
-| kind | examples | max at once |
-|---|---|---|
-| **render slot** | Chromium capture/review (`capture2.py`, `review.py`), Blender, ffmpeg encodes, `--audio-only` mixes, live-page screenshots | **1** (`RENDER_SLOTS=2` only when `free -m` available > 2 GB and load(1 min) < 3) |
-| light | reading, planning, doc writing, JSON edits by script, validator (~18 s CPU), git API, Drive uploads | the rest, up to **12 workers total** |
-Every render-heavy command runs through the queue:
+Caps and lanes (P031, Hadi 00:29: "fast jobs have to have their own lane so they're not clogged by long-running jobs"):
+| lane | examples | lock | rule |
+|---|---|---|---|
+| **FAST** `RENDER_LANE=fast` | label / JSON-value check, ≤ 40 frames, warm review server | `plans/render.fast.lock` | refused above 40 frames; killed at 120 s per hold; nice 0 |
+| **HEAVY** (default) | Blender, frame sequences, full proxies, ffmpeg encodes, `--audio-only` mixes, live screenshots | `plans/render.lock` (`RENDER_SLOTS=2` only when free mem > 2 GB and load(1m) < 3) | nice 19; **chunked: one hold ≤ 120 s** |
+| light | reading, planning, docs, JSON edits by script, validator, git API, Drive | none | up to the worker cap (§10) |
+One canonical queue, outside every worktree; worktree copies of `tools/render_slot.sh` are 2-line wrappers that exec it:
 ```
-~/workspace/section-zero/polish/pipeline/wt/tools/render_slot.sh <command ...>     # (after the split lands: tools/render_slot.sh)
+RENDER_LANE=fast ~/workspace/section-zero/polish/tools/render_slot.sh <≤40-frame command>     # e.g. review.py --time A B --fps F
+~/workspace/section-zero/polish/tools/render_slot.sh <heavy chunk>                           # e.g. blender -b … -s 1 -e 24
 ```
-It waits for `plans/render.lock` (flock), runs niced, records the holder in `plans/render.lock.owner`. The warm review server
-(`review.py serve`) holds a Chromium permanently: only Ravi starts it, one per VM, and jobs submitted to it still take the slot.
-Ravi keeps ≤ 12 workers, prefers ≤ 2 FIX jobs that need renders queued at a time, and moves light jobs (OBSERVE reading, PLAN,
-docs) forward while the slot is busy. If load(5 min) > 6 or available memory < 900 MB, start no new worker.
+Every hold is logged to `plans/render_slot.log` (EST start | lane | pid | wait s | hold s | rc | frames | cmd); the holder is in
+`<lock>.owner`. Put the job id in the command's paths (e.g. `plans/jobs/J0033-…/`) so waits are attributed to the job.
+- **Chunking (heavy):** a Blender/sequence render is called once per chunk sized so one hold ≤ 120 s (measure s/frame on the
+  first chunk, then chunk = 120 s ÷ s/frame), re-queuing between chunks so fast checks and other jobs slip in. A hold over 120 s
+  is logged `OVER-HOLD` and is a defect in that job's instruction.
+- The warm review server (`review.py serve`, one per VM, Ravi starts it — §9.0; a VM restart kills it) keeps fast checks at
+  ~10–15 s. Measured 00:37 EST: with a heavy hold active, a 5-frame check waited **0 s** and finished in **14.8 s** on the fast
+  lane vs **120 s wait, 152.4 s total** on the old single lock.
+- Machine guard: if load(5 min) > 6 or available memory < 900 MB, start no new worker; /tmp is a 512 MB tmpfs — frames go under
+  the job folder.
+
+**Watchdog (Ravi, every turn, not only at TLDRs):** run `python3 ~/workspace/section-zero/polish/tools/jobwatch.py` (exit 1 =
+something flagged). For each running job: elapsed vs reference (job-level median of done jobs of that category, n ≥ 3, else
+20 min), slot wait, minutes since its last TIMINGS row. Every flag is diagnosed the same turn — never "let it run":
+- **OVER (> 2× reference):** find the cause (slot wait in render_slot.log, stuck process in `ps`, oversized instruction) and fix it
+  (split the job, chunk the render, kill the stuck process) or close and re-queue a smaller job.
+- **SILENT (> 10 min with no TIMINGS row):** check the worker (`subagent_list`, its job folder, `ps`). Dead or idle → close it and
+  re-queue the job; alive but not logging → tell it to log (a job that doesn't log can't be measured).
+- **SLOT (> 60 s waiting):** the job is queueing, not working — move fast checks to the fast lane, chunk the holder.
+- **CPU hog:** any non-render process > 30 % CPU for > 10 min is killed (00:30: a stuck `tail|rev|cut|rev` shell ate ~⅓ CPU for 95 min).
+- **Job time = one job.** A job's clock starts at its own JOBS.md start and stops at its end. An agent that runs several jobs
+  (af27e3ff ran J0026, J0030, J0033) is never shown as one 92-minute bar; the board shows the current job's elapsed only.
+- **No long-lived coordinators.** One coordinator per run (one stretch's EXE→VER→CND, or one planning pass); it ends when its run
+  condenses. Standing "planning coordinator" style agents are not used: they hide stalls (TOOL-3DLINE sat silent 55 min under one).
 
 ## 4. Review before merge
 - A FIX job's own checks never count as the verdict. A **different** worker runs REVIEW on the exact commit
@@ -161,7 +183,7 @@ by a new FIX job (never force-push), the agent is not reused, and the audit line
 Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
 
 ## 9. Dispatch procedure (Ravi)
-0. **Warm review server first (CND-1):** before the first EXECUTE job of a run, the integrator starts the shared warm review
+0. **Watchdog + warm server first:** run `tools/jobwatch.py` and act on every flag (§3). **Warm review server (CND-1):** before the first EXECUTE job of a run, the integrator starts the shared warm review
    server (`system/capture/review.py serve`) and confirms it answers; every EXECUTE/REVIEW clip then uses it (both B016–020
    EXE clips rendered cold without it).
 1. Take the next approved PLN doc; for each execution-list row in dependency order: check its lock is free and the render

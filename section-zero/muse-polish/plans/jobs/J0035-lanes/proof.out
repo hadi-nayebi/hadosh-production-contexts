@@ -1,0 +1,17 @@
+== 00:34:36 BEFORE: heavy hold 45 s, then 5-frame check via OLD single-lock script
+heavy owner: 1850 2026-12-11 00:34:25 nice -n 19 /home/hatch/workspace/tools/blender-4.2.23-linux-x64/blender -b --factory-startup --disable-autoexec -P ../nested_spaces.py
+render_slot[heavy]: waited 77s for render.lock
+render_slot: waited 120s for /home/hatch/workspace/section-zero/polish/plans/render.lock
+[server] 5 frames in 1.1s (0.226s/frame)
+wrote /home/hatch/workspace/section-zero/polish/plans/jobs/J0035-lanes/before5.mp4  (0.4s of video, 31.8s wall)
+BEFORE total 152.4 s
+== 00:37:10 AFTER: heavy hold 45 s, then same 5-frame check via RENDER_LANE=fast
+heavy owner: 2858 2026-12-11 00:37:10 [heavy] sleep 45
+[server] 5 frames in 1.0s (0.201s/frame)
+wrote /home/hatch/workspace/section-zero/polish/plans/jobs/J0035-lanes/after5.mp4  (0.4s of video, 14.6s wall)
+AFTER total 14.8 s; heavy still holding: 2858 2026-12-11 00:37:10 [heavy] sleep 45
+== log
+2026-12-11 00:33:04 | heavy | 49467 | 0 | 40 | 0 | ? | sleep 40
+2026-12-11 00:35:53 | heavy | 1912 | 77 | 45 | 0 | ? | sleep 45
+2026-12-11 00:37:12 | fast | 2876 | 0 | 15 | 0 | 6 | /home/hatch/workspace/tools/venv-capture/bin/python system/capture/review.py system/scenes/section-zero-b001-035.final.json --time 110 110.417 --fps 12 --no-audio -o /home/hatch/workspace/section-zero/polish/plans/jobs/J0035-lanes/after5.mp4
+2026-12-11 00:37:10 | heavy | 2858 | 0 | 45 | 0 | ? | sleep 45
