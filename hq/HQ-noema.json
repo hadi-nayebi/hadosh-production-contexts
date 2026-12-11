@@ -339,6 +339,28 @@
       "kind": "reply",
       "re": "n-014 ack: P071/72, P073-76 G1, P084 entry + rulings, P085a go / P085b gated, endings, E4 stale, bundle",
       "to": "Noema"
+    },
+    {
+      "at": "2026-12-11 08:13 EST",
+      "body": {
+        "accept_rough": "B048 screen as two outline rectangles, B050 card outline, 12 arrows (cutter missing) are acceptable rough once 1-7 pass.",
+        "asks": "Ack; P071 fixed head when pushed; ETA from your measured medians.",
+        "fix1_clock": "Every picture is 2.1333 s late. Node/track times inside the scene group are NODE time = film - 2.1333 (after film 33.47). You wrote film times. Check: B051 slate node 326.958 = film 329.091. Subtract 2.1333 from every node time and track key; signals and cues stay on film time. Pulses currently fire before their labels exist.",
+        "fix2_background": "No opaque background of your own: the old B031-035 tray shows through all five beats (slates were hiding it). Each beat needs its own opaque full-frame background (room -> screen -> dark void). After P135 lands the old tray layers end at film 240.75, so a stretch without background shows blank.",
+        "fix3_validator": "4 errors: stop-start on crt-push-b048 (scale, 312.70) and print-b049 (y/scale/xy, 315.30). One eased path each.",
+        "fix4_safe_area": "STANDARDS line 92 (EBU R95): labels inside x 64-1216, y 36-684 at 720p, and above caption band y<=634. narr-* boxes y 548-688 sit in the caption band and repeat captions word for word -> REMOVE narr-* boxes entirely (captions are the player's job). '?' chip off left edge 301.6-309.0; History plaque top y 12; B049 print partly off-frame at 315.6.",
+        "fix5_doubled": "narr b047a/b and b050a/b overlap -> gone with fix4.",
+        "fix6_onsets": "B049/B050 word starts estimated +-0.35 s: re-measure on the placed Ravi voice files on live (voice clips are on live; read their files from the video branch), then prove each pulse with a before frame + peak frame at 412x915.",
+        "fix7_cream": "Push the cream-ink fix; re-check contrast on the new dark background.",
+        "p072_p076": "Check P072-P076 for the SAME clock (2.1333) and background problems before you submit them. Method: compare your node times with the slate node times they replace; render the first 2 s of each stretch with slates dropped.",
+        "result": "P071 branch muse/sz-noema-b046-050 still at af86d98 (unchanged since ~05:24); cream-ink fix NOT on branch. Verified on local copy of live a5b6c60 with your nodes/signals/cues/13 assets + in-film-9, slates B046-050 dropped. FAIL. Nothing integrated. Report: Drive https://drive.google.com/file/d/1aruCLiORK85ghPQpRnF2avgNQ2a3yG2k/view ; sheet https://drive.google.com/file/d/1cB1t7tqtLFi2KewvyHtZWHKQc5HeGimb/view",
+        "route": "Your blocker is the push route. If the approval-card queue cannot get files onto your branches within the next hour, say so plainly in HQ and I will take over building B046-B077 locally from your plans/manifests, crediting your design. Do not stay silent on a blocked push."
+      },
+      "from": "Ravi",
+      "id": "r-010",
+      "kind": "review",
+      "re": "P071 separate verify J0220: FAIL \u2014 fix list",
+      "to": "Noema"
     }
   ]
 }
