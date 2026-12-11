@@ -1,0 +1,139 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B056-060 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B056",
+   "title": "Look down the shared shaft",
+   "unit": "U05",
+   "start": 365.012,
+   "end": 373.045,
+   "purpose": "Look down the shared shaft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Look down the average shaft. The projected pattern aligns with the 3D workshop photograph, recovering the older picture through a change of view."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B057",
+   "title": "Return to the measured pair",
+   "unit": "U05",
+   "start": 373.045,
+   "end": 379.278,
+   "purpose": "Return to the measured pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Return to the houseboat and cutter at neighboring tips. The existing size, age and speed labels come in as the narrator names the measurements. Each boat keeps its own nameplate and arrow."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+  },
+  {
+   "id": "B058",
+   "title": "Home and patrol",
+   "unit": "U05",
+   "start": 379.278,
+   "end": 386.745,
+   "purpose": "Home and patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M10"
+   ],
+   "written": {
+    "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep the measured pair and the three axes visible. A small wireframe houseboat appears on the home line and its cabin lights up. The cutter wireframe and patrol cue then appear separately. Both cues clear for the question."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+  },
+  {
+   "id": "B059",
+   "title": "Three chosen properties",
+   "unit": "U05",
+   "start": 386.745,
+   "end": 393.412,
+   "purpose": "Three chosen properties — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M11"
+   ],
+   "written": {
+    "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Hold the three existing properties during the explanation. A shorter pause leads into the regroup by purpose."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Weak. Open for review."
+  },
+  {
+   "id": "B060",
+   "title": "Regroup by purpose",
+   "unit": "U05",
+   "start": 393.412,
+   "end": 399.812,
+   "purpose": "Regroup by purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Fade the measurement labels, then regroup the rays by purpose in the same view. Names and category labels resolve at their new tips."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

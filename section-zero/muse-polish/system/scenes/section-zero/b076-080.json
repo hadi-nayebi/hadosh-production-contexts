@@ -1,0 +1,138 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B076-080 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B076",
+   "title": "Cabin and manor",
+   "unit": "U05",
+   "start": 489.045,
+   "end": 495.945,
+   "purpose": "Cabin and manor — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the timber cabin and stone manor at the house tip. Both belong to the same house direction while their local positions remain distinct."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B077",
+   "title": "Wood, brick and stone",
+   "unit": "U05",
+   "start": 495.945,
+   "end": 502.845,
+   "purpose": "Wood, brick and stone — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Trace the separate material directions for wood, brick and stone out of the house neighborhood in a stagger."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B078",
+   "title": "Properties also have directions",
+   "unit": "U06",
+   "start": 502.845,
+   "end": 509.512,
+   "purpose": "Properties also have directions — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Size and age can have directions too. So can location, or speed, the third number we gave each boat.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Open size, age, location and speed as separate rays on the same concept chart."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+  },
+  {
+   "id": "B079",
+   "title": "Three directions in the house view",
+   "unit": "U06",
+   "start": 509.512,
+   "end": 516.612,
+   "purpose": "Three directions in the house view — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M11"
+   ],
+   "written": {
+    "narration": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep floor area, age, and material cost visible in the house neighborhood. Hold the chart through the takeaway and the opening of the training beat."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #25 \"this is the concept space\" — done"
+  },
+  {
+   "id": "B080",
+   "title": "Directions learned from text",
+   "unit": "U06",
+   "start": 516.612,
+   "end": 525.212,
+   "purpose": "Directions learned from text — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M03",
+    "M13"
+   ],
+   "written": {
+    "narration": "These are a few examples from English. A language model learns directions like these from patterns in its training text.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Settle the English concept map and its property labels as the voice connects the plotted directions to patterns in training text."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

@@ -1,0 +1,137 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B061-065 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B061",
+   "title": "Life aboard",
+   "unit": "U05",
+   "start": 399.812,
+   "end": 408.478,
+   "purpose": "Life aboard — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Show the ceramic cruise ship and houseboat next to the purpose cluster, with space to read their shared live-aboard use."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+  },
+  {
+   "id": "B062",
+   "title": "Where the houseboat differs",
+   "unit": "U05",
+   "start": 408.478,
+   "end": 416.378,
+   "purpose": "Where the houseboat differs — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M09"
+   ],
+   "written": {
+    "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep the previous cut’s precise tip-to-tip step. The spoken cue directs attention to the labeled houseboat already established in the graph."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #22 \"Look at the houseboat\" — done"
+  },
+  {
+   "id": "B063",
+   "title": "Copy the step",
+   "unit": "U05",
+   "start": 416.378,
+   "end": 423.578,
+   "purpose": "Copy the step — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The archived animation carries a copy of the short house displacement back to the shared origin at the same length and angle. Earlier cut. Keep the dashed step visible. Move a same-length copy of the 3D displacement to the common origin. Let the copy settle there, then increase its length along the same direction."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 common origin with higher dims — answered, close after Hadi agrees"
+  },
+  {
+   "id": "B064",
+   "title": "Toward house",
+   "unit": "U05",
+   "start": 423.578,
+   "end": 430.412,
+   "purpose": "Toward house — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M09"
+   ],
+   "written": {
+    "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. Only after reaching the origin does the copied step grow toward the house cluster. The houseboat direction stays in view during the move. Earlier cut. The longer copy resolves into the direction labeled house. Hold the houseboat and its short step in view when the narrator returns to what makes it a boat you can live on. Then resume the approach to the house cluster."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 (see B063)"
+  },
+  {
+   "id": "B065",
+   "title": "The house cluster",
+   "unit": "U05",
+   "start": 430.412,
+   "end": 436.612,
+   "purpose": "The house cluster — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Continue from the approach at the end of the preceding beat. Follow the house direction into its local fan. The halo expands into the new local origin and the surrounding shafts resolve."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

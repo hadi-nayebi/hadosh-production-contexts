@@ -1,0 +1,9275 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B011-015 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B011",
+   "title": "A name tag",
+   "unit": "U02",
+   "start": 50.812,
+   "end": 54.278,
+   "purpose": "A name tag — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "So one number can serve as a name tag.",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "2",
+     "4",
+     "8",
+     "4"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Hold the yacht and its highlighted four. The numeral and the separate plaque remain distinct.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the 4 counter slides up to the yacht plaque and a linen loop ties it on like a name tag (cord node between tag-eye and tag-stud) - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-11-revised.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-11",
+     "score-2"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B012",
+   "title": "What the numbers tell us",
+   "unit": "U02",
+   "start": 54.278,
+   "end": 59.512,
+   "purpose": "What the numbers tell us — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+    "on_screen_text": [
+     "2",
+     "4",
+     "8"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Take away the vessels and plaques to leave the numbered line. Hold the bare 2, 4 and 8 through the question.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the plaques and vessels lift away on a clear slip, leaving the bare 2, 4, 8 on the line; a glint scans each numeral as the question is asked - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/numbers-only/voice-12.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-12",
+     "score-2"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B013",
+   "title": "Twice a yacht?",
+   "unit": "U02",
+   "start": 59.512,
+   "end": 66.812,
+   "purpose": "Twice a yacht? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+    "on_screen_text": [
+     "2",
+     "4",
+     "8",
+     "galleon",
+     "yacht"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Bring in the brass measuring pieces and let the span from four to eight read. Cue eight and four on their respective words, then bring yacht and galleon back into the comparison.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a folding brass rule measures 0-4, unfolds to 0-8 (twice four); 4 and 8 glint on their words; the galleon card, then the yacht card, drop back in - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/twice-four/voice-13.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-13",
+     "score-2"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B014",
+   "title": "Trade two labels",
+   "unit": "U02",
+   "start": 66.812,
+   "end": 74.945,
+   "purpose": "Trade two labels — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "2",
+     "4",
+     "8"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Exchange the canoe and galleon positions while the numeral ticks stay fixed. Keep yacht held above four and let the swapped comparison settle.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the canoe card joins; canoe and galleon lift and trade places while the numbers stay put, so the canoe now sits over 8 - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/trade-labels/voice-14.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-14",
+     "score-2",
+     "score-3"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B015",
+   "title": "Anything over eight",
+   "unit": "U02",
+   "start": 74.945,
+   "end": 83.412,
+   "purpose": "Anything over eight — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
+    "on_screen_text": [
+     "galleon",
+     "yacht",
+     "anything",
+     "2",
+     "4",
+     "8"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a setting tool swaps the canoe label for \"anything\" over 8; the brass rule glints 0-4 and 4-8; the cards clear, leaving the rule and numbers - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/arithmetic-first/voice-15.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-15",
+     "score-3"
+    ]
+   },
+   "status": "built in system (batch 3, section-zero-b001-015.json; awaiting Hadi review)"
+  }
+ ],
+ "nodes": {
+  "in-teaching-surface-1": [
+   {
+    "id": "equal-unit-rule",
+    "type": "image",
+    "asset": "one-number-rule",
+    "box": [
+     312,
+     436,
+     774,
+     36
+    ],
+    "tracks": {
+     "revealRight": [
+      [
+       "rule-start",
+       0
+      ],
+      [
+       "rule-finish",
+       1
+      ]
+     ]
+    },
+    "time": [
+     0,
+     [
+      "size-suppose",
+      0.08
+     ]
+    ],
+    "children": []
+   },
+   {
+    "id": "clear-key-cast-shadow",
+    "type": "image",
+    "asset": "numbers-only-slip-shadow",
+    "box": [
+     368,
+     160,
+     744,
+     291
+    ],
+    "time": [
+     "bare-suppose",
+     "bare-numbers"
+    ],
+    "tracks": {
+     "opacity": 0,
+     "y": [
+      [
+       "bare-suppose",
+       160
+      ],
+      [
+       [
+        "bare-numbers",
+        -0.1
+       ],
+       22
+      ]
+     ],
+     "stretchY": [
+      [
+       "bare-suppose",
+       1
+      ],
+      [
+       "bare-numbers",
+       0.5
+      ]
+     ]
+    },
+    "why": "hidden (Muse B011-015 round, 2026-12-10): the clear slip read as a grey rectangle as the cards lift away in B012"
+   },
+   {
+    "id": "clear-key-carrier",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1,
+     426
+    ],
+    "origin": [
+     0,
+     1
+    ],
+    "tracks": {
+     "y": {
+      "use": "list-leaves-y"
+     },
+     "stretchY": {
+      "use": "list-leaves-tilt"
+     },
+     "opacity": [
+      [
+       51.433333,
+       1.0,
+       "linear"
+      ],
+      [
+       51.766667,
+       0.0,
+       "smooth"
+      ]
+     ]
+    },
+    "time": [
+     "bare-suppose",
+     "bare-numbers"
+    ],
+    "children": [
+     {
+      "id": "clear-key-body",
+      "type": "image",
+      "asset": "numbers-only-clear-slip",
+      "box": [
+       382,
+       170,
+       710,
+       257
+      ],
+      "time": [
+       "bare-suppose",
+       "bare-numbers"
+      ],
+      "tracks": {
+       "opacity": 0
+      },
+      "why": "hidden (Muse B011-015 round, 2026-12-10): the clear slip read as a grey rectangle as the cards lift away in B012"
+     }
+    ]
+   },
+   {
+    "id": "station-yacht",
+    "type": "group",
+    "box": [
+     658,
+     0,
+     0,
+     0
+    ],
+    "children": [
+     {
+      "id": "illustrated-key-yacht",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       426
+      ],
+      "origin": [
+       0,
+       1
+      ],
+      "tracks": {
+       "y": {
+        "use": "list-leaves-y"
+       },
+       "stretchY": {
+        "use": "list-leaves-tilt"
+       },
+       "opacity": [
+        [
+         51.6,
+         1.0,
+         "linear"
+        ],
+        [
+         51.9,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "time": [
+       0,
+       "bare-numbers"
+      ],
+      "children": [
+       {
+        "id": "yacht-print-contact-shadow",
+        "type": "image",
+        "asset": "sticker-yacht-shadow",
+        "box": [
+         -101,
+         173,
+         202,
+         187
+        ],
+        "time": [
+         "word-yacht",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "origin": [
+         0.5,
+         0.893048
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-yacht",
+           0.325
+          ],
+          [
+           [
+            "word-yacht",
+            0.075
+           ],
+           0.5
+          ]
+         ]
+        }
+       },
+       {
+        "id": "yacht-print",
+        "type": "image",
+        "asset": "sticker-yacht",
+        "box": [
+         -101,
+         173,
+         202,
+         187
+        ],
+        "time": [
+         "word-yacht",
+         "closing-cut"
+        ],
+        "origin": [
+         0.5,
+         0.893048
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-yacht",
+           0.65
+          ],
+          [
+           [
+            "word-yacht",
+            0.075
+           ],
+           1
+          ]
+         ]
+        },
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "yacht-stone",
+        "type": "image",
+        "asset": "yacht-stone-glazed",
+        "box": [
+         -78,
+         337,
+         156,
+         77
+        ],
+        "time": [
+         "word-yacht",
+         "closing-cut"
+        ],
+        "origin": [
+         0.5,
+         1
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-yacht",
+           0.65
+          ],
+          [
+           [
+            "word-yacht",
+            0.075
+           ],
+           1
+          ]
+         ],
+         "y": [
+          [
+           "word-yacht",
+           333
+          ],
+          [
+           [
+            "word-yacht",
+            0.1
+           ],
+           337
+          ]
+         ]
+        }
+       },
+       {
+        "id": "received-counter",
+        "type": "group",
+        "time": [
+         "lookup-send",
+         "closing-cut"
+        ],
+        "box": [
+         -280,
+         548,
+         88,
+         88
+        ],
+        "tracks": {
+         "x": [
+          [
+           48.2,
+           -44.0,
+           "linear"
+          ],
+          [
+           48.233333,
+           -42.27873,
+           "linear"
+          ],
+          [
+           48.266667,
+           -41.544518,
+           "linear"
+          ],
+          [
+           48.3,
+           -40.630533,
+           "linear"
+          ],
+          [
+           48.333333,
+           -39.517216,
+           "linear"
+          ],
+          [
+           48.366667,
+           -38.180113,
+           "linear"
+          ],
+          [
+           48.4,
+           -36.590551,
+           "linear"
+          ],
+          [
+           48.433333,
+           -34.718115,
+           "linear"
+          ],
+          [
+           48.466667,
+           -32.533717,
+           "linear"
+          ],
+          [
+           48.5,
+           -30.012309,
+           "linear"
+          ],
+          [
+           48.533333,
+           -27.134927,
+           "linear"
+          ],
+          [
+           48.566667,
+           -23.890802,
+           "linear"
+          ],
+          [
+           48.6,
+           -20.276343,
+           "linear"
+          ],
+          [
+           48.633333,
+           -16.29839,
+           "linear"
+          ],
+          [
+           48.666667,
+           -11.973648,
+           "linear"
+          ],
+          [
+           48.7,
+           -7.32892,
+           "linear"
+          ],
+          [
+           48.733333,
+           -2.400894,
+           "linear"
+          ],
+          [
+           48.766667,
+           2.76454,
+           "linear"
+          ],
+          [
+           48.8,
+           8.113434,
+           "linear"
+          ],
+          [
+           48.833333,
+           13.585335,
+           "linear"
+          ],
+          [
+           48.866667,
+           19.115208,
+           "linear"
+          ],
+          [
+           48.9,
+           24.635624,
+           "linear"
+          ],
+          [
+           48.933333,
+           30.079111,
+           "linear"
+          ],
+          [
+           48.966667,
+           35.380552,
+           "linear"
+          ],
+          [
+           49.0,
+           40.479486,
+           "linear"
+          ],
+          [
+           49.033333,
+           45.322191,
+           "linear"
+          ],
+          [
+           49.066667,
+           49.863426,
+           "linear"
+          ],
+          [
+           49.1,
+           54.067736,
+           "linear"
+          ],
+          [
+           49.133333,
+           57.910259,
+           "linear"
+          ],
+          [
+           49.166667,
+           61.376994,
+           "linear"
+          ],
+          [
+           49.2,
+           64.464539,
+           "linear"
+          ],
+          [
+           49.233333,
+           67.179345,
+           "linear"
+          ],
+          [
+           49.266667,
+           69.536558,
+           "linear"
+          ],
+          [
+           49.3,
+           71.558548,
+           "linear"
+          ],
+          [
+           49.333333,
+           73.273247,
+           "linear"
+          ],
+          [
+           49.366667,
+           74.712399,
+           "linear"
+          ],
+          [
+           49.4,
+           75.909855,
+           "linear"
+          ],
+          [
+           49.433333,
+           76.899991,
+           "linear"
+          ],
+          [
+           49.466667,
+           77.71634,
+           "linear"
+          ],
+          [
+           49.5,
+           78.390466,
+           "linear"
+          ],
+          [
+           49.533333,
+           78.951125,
+           "linear"
+          ],
+          [
+           49.566667,
+           79.423697,
+           "linear"
+          ],
+          [
+           49.6,
+           79.829863,
+           "linear"
+          ],
+          [
+           49.633333,
+           80.187505,
+           "linear"
+          ],
+          [
+           49.666667,
+           80.510776,
+           "linear"
+          ],
+          [
+           49.7,
+           80.810297,
+           "linear"
+          ],
+          [
+           49.733333,
+           81.093444,
+           "linear"
+          ],
+          [
+           49.766667,
+           81.364693,
+           "linear"
+          ],
+          [
+           49.8,
+           81.625998,
+           "linear"
+          ],
+          [
+           49.833333,
+           81.877193,
+           "linear"
+          ],
+          [
+           49.866667,
+           82.116406,
+           "linear"
+          ],
+          [
+           49.9,
+           82.340498,
+           "linear"
+          ],
+          [
+           49.933333,
+           82.545502,
+           "linear"
+          ],
+          [
+           49.966667,
+           82.727088,
+           "linear"
+          ],
+          [
+           50.0,
+           82.881018,
+           "linear"
+          ],
+          [
+           50.033333,
+           83.003586,
+           "linear"
+          ],
+          [
+           50.066667,
+           83.092022,
+           "linear"
+          ],
+          [
+           50.1,
+           83.144812,
+           "linear"
+          ],
+          [
+           50.133333,
+           83.161938,
+           "linear"
+          ],
+          [
+           50.166667,
+           83.144978,
+           "linear"
+          ],
+          [
+           50.2,
+           83.097073,
+           "linear"
+          ],
+          [
+           50.233333,
+           83.022756,
+           "linear"
+          ],
+          [
+           50.266667,
+           82.927543,
+           "linear"
+          ],
+          [
+           50.3,
+           82.817716,
+           "linear"
+          ],
+          [
+           50.333333,
+           82.699666,
+           "linear"
+          ],
+          [
+           50.366667,
+           82.579466,
+           "linear"
+          ],
+          [
+           50.4,
+           82.462476,
+           "linear"
+          ],
+          [
+           50.433333,
+           82.353094,
+           "linear"
+          ],
+          [
+           50.466667,
+           82.254657,
+           "linear"
+          ],
+          [
+           50.5,
+           82.16947,
+           "linear"
+          ],
+          [
+           50.533333,
+           82.098845,
+           "linear"
+          ],
+          [
+           50.566667,
+           81.931411,
+           "linear"
+          ]
+         ],
+         "y": [
+          [
+           48.2,
+           545.992779,
+           "linear"
+          ],
+          [
+           48.233333,
+           545.308607,
+           "linear"
+          ],
+          [
+           48.266667,
+           545.09116,
+           "linear"
+          ],
+          [
+           48.3,
+           544.862613,
+           "linear"
+          ],
+          [
+           48.333333,
+           544.63262,
+           "linear"
+          ],
+          [
+           48.366667,
+           544.406327,
+           "linear"
+          ],
+          [
+           48.4,
+           544.183244,
+           "linear"
+          ],
+          [
+           48.433333,
+           543.95725,
+           "linear"
+          ],
+          [
+           48.466667,
+           543.717005,
+           "linear"
+          ],
+          [
+           48.5,
+           543.446229,
+           "linear"
+          ],
+          [
+           48.533333,
+           543.123708,
+           "linear"
+          ],
+          [
+           48.566667,
+           542.723543,
+           "linear"
+          ],
+          [
+           48.6,
+           542.213824,
+           "linear"
+          ],
+          [
+           48.633333,
+           541.558322,
+           "linear"
+          ],
+          [
+           48.666667,
+           540.716254,
+           "linear"
+          ],
+          [
+           48.7,
+           539.643091,
+           "linear"
+          ],
+          [
+           48.733333,
+           538.291634,
+           "linear"
+          ],
+          [
+           48.766667,
+           536.613364,
+           "linear"
+          ],
+          [
+           48.8,
+           534.560032,
+           "linear"
+          ],
+          [
+           48.833333,
+           532.085448,
+           "linear"
+          ],
+          [
+           48.866667,
+           529.147398,
+           "linear"
+          ],
+          [
+           48.9,
+           525.709595,
+           "linear"
+          ],
+          [
+           48.933333,
+           521.743581,
+           "linear"
+          ],
+          [
+           48.966667,
+           517.230455,
+           "linear"
+          ],
+          [
+           49.0,
+           512.162339,
+           "linear"
+          ],
+          [
+           49.033333,
+           506.543476,
+           "linear"
+          ],
+          [
+           49.066667,
+           500.390879,
+           "linear"
+          ],
+          [
+           49.1,
+           493.734491,
+           "linear"
+          ],
+          [
+           49.133333,
+           486.616815,
+           "linear"
+          ],
+          [
+           49.166667,
+           479.092043,
+           "linear"
+          ],
+          [
+           49.2,
+           471.224708,
+           "linear"
+          ],
+          [
+           49.233333,
+           463.087936,
+           "linear"
+          ],
+          [
+           49.266667,
+           454.761399,
+           "linear"
+          ],
+          [
+           49.3,
+           446.329063,
+           "linear"
+          ],
+          [
+           49.333333,
+           437.876853,
+           "linear"
+          ],
+          [
+           49.366667,
+           429.490328,
+           "linear"
+          ],
+          [
+           49.4,
+           421.252471,
+           "linear"
+          ],
+          [
+           49.433333,
+           413.241666,
+           "linear"
+          ],
+          [
+           49.466667,
+           405.529915,
+           "linear"
+          ],
+          [
+           49.5,
+           398.181339,
+           "linear"
+          ],
+          [
+           49.533333,
+           391.250972,
+           "linear"
+          ],
+          [
+           49.566667,
+           384.783867,
+           "linear"
+          ],
+          [
+           49.6,
+           378.814503,
+           "linear"
+          ],
+          [
+           49.633333,
+           373.36649,
+           "linear"
+          ],
+          [
+           49.666667,
+           368.452559,
+           "linear"
+          ],
+          [
+           49.7,
+           364.074833,
+           "linear"
+          ],
+          [
+           49.733333,
+           360.225362,
+           "linear"
+          ],
+          [
+           49.766667,
+           356.886908,
+           "linear"
+          ],
+          [
+           49.8,
+           354.033967,
+           "linear"
+          ],
+          [
+           49.833333,
+           351.634,
+           "linear"
+          ],
+          [
+           49.866667,
+           349.648836,
+           "linear"
+          ],
+          [
+           49.9,
+           348.036212,
+           "linear"
+          ],
+          [
+           49.933333,
+           346.751389,
+           "linear"
+          ],
+          [
+           49.966667,
+           345.748781,
+           "linear"
+          ],
+          [
+           50.0,
+           344.983528,
+           "linear"
+          ],
+          [
+           50.033333,
+           344.412948,
+           "linear"
+          ],
+          [
+           50.066667,
+           343.997787,
+           "linear"
+          ],
+          [
+           50.1,
+           343.703207,
+           "linear"
+          ],
+          [
+           50.133333,
+           343.499475,
+           "linear"
+          ],
+          [
+           50.166667,
+           343.362306,
+           "linear"
+          ],
+          [
+           50.2,
+           343.272867,
+           "linear"
+          ],
+          [
+           50.233333,
+           343.217441,
+           "linear"
+          ],
+          [
+           50.266667,
+           343.187218,
+           "linear"
+          ],
+          [
+           50.3,
+           343.176717,
+           "linear"
+          ],
+          [
+           50.333333,
+           343.183528,
+           "linear"
+          ],
+          [
+           50.366667,
+           343.207089,
+           "linear"
+          ],
+          [
+           50.4,
+           343.247555,
+           "linear"
+          ],
+          [
+           50.433333,
+           343.30459,
+           "linear"
+          ],
+          [
+           50.466667,
+           343.376236,
+           "linear"
+          ],
+          [
+           50.5,
+           343.458213,
+           "linear"
+          ],
+          [
+           50.533333,
+           343.544042,
+           "linear"
+          ],
+          [
+           50.566667,
+           343.851153,
+           "linear"
+          ]
+         ],
+         "opacity": [
+          [
+           "lookup-send",
+           0.29
+          ],
+          [
+           [
+            "lookup-send",
+            0.1
+           ],
+           1
+          ]
+         ],
+         "angle": [
+          [
+           48.2,
+           -0.011632,
+           "linear"
+          ],
+          [
+           48.233333,
+           -0.948881,
+           "linear"
+          ],
+          [
+           48.266667,
+           -1.222167,
+           "linear"
+          ],
+          [
+           48.3,
+           -1.487785,
+           "linear"
+          ],
+          [
+           48.333333,
+           -1.722379,
+           "linear"
+          ],
+          [
+           48.366667,
+           -1.90671,
+           "linear"
+          ],
+          [
+           48.4,
+           -2.026827,
+           "linear"
+          ],
+          [
+           48.433333,
+           -2.07356,
+           "linear"
+          ],
+          [
+           48.466667,
+           -2.041412,
+           "linear"
+          ],
+          [
+           48.5,
+           -1.927685,
+           "linear"
+          ],
+          [
+           48.533333,
+           -1.732109,
+           "linear"
+          ],
+          [
+           48.566667,
+           -1.456235,
+           "linear"
+          ],
+          [
+           48.6,
+           -1.10536,
+           "linear"
+          ],
+          [
+           48.633333,
+           -0.686255,
+           "linear"
+          ],
+          [
+           48.666667,
+           -0.208035,
+           "linear"
+          ],
+          [
+           48.7,
+           0.318167,
+           "linear"
+          ],
+          [
+           48.733333,
+           0.879571,
+           "linear"
+          ],
+          [
+           48.766667,
+           1.46216,
+           "linear"
+          ],
+          [
+           48.8,
+           2.051115,
+           "linear"
+          ],
+          [
+           48.833333,
+           2.631274,
+           "linear"
+          ],
+          [
+           48.866667,
+           3.187581,
+           "linear"
+          ],
+          [
+           48.9,
+           3.705521,
+           "linear"
+          ],
+          [
+           48.933333,
+           4.171521,
+           "linear"
+          ],
+          [
+           48.966667,
+           4.573305,
+           "linear"
+          ],
+          [
+           49.0,
+           4.900195,
+           "linear"
+          ],
+          [
+           49.033333,
+           5.14335,
+           "linear"
+          ],
+          [
+           49.066667,
+           5.295949,
+           "linear"
+          ],
+          [
+           49.1,
+           5.353303,
+           "linear"
+          ],
+          [
+           49.133333,
+           5.312912,
+           "linear"
+          ],
+          [
+           49.166667,
+           5.17447,
+           "linear"
+          ],
+          [
+           49.2,
+           4.939819,
+           "linear"
+          ],
+          [
+           49.233333,
+           4.61286,
+           "linear"
+          ],
+          [
+           49.266667,
+           4.199439,
+           "linear"
+          ],
+          [
+           49.3,
+           3.707206,
+           "linear"
+          ],
+          [
+           49.333333,
+           3.145456,
+           "linear"
+          ],
+          [
+           49.366667,
+           2.524961,
+           "linear"
+          ],
+          [
+           49.4,
+           1.857786,
+           "linear"
+          ],
+          [
+           49.433333,
+           1.157103,
+           "linear"
+          ],
+          [
+           49.466667,
+           0.436973,
+           "linear"
+          ],
+          [
+           49.5,
+           -0.287888,
+           "linear"
+          ],
+          [
+           49.533333,
+           -1.002381,
+           "linear"
+          ],
+          [
+           49.566667,
+           -1.691344,
+           "linear"
+          ],
+          [
+           49.6,
+           -2.339924,
+           "linear"
+          ],
+          [
+           49.633333,
+           -2.933998,
+           "linear"
+          ],
+          [
+           49.666667,
+           -3.460649,
+           "linear"
+          ],
+          [
+           49.7,
+           -3.908666,
+           "linear"
+          ],
+          [
+           49.733333,
+           -4.269056,
+           "linear"
+          ],
+          [
+           49.766667,
+           -4.535515,
+           "linear"
+          ],
+          [
+           49.8,
+           -4.704832,
+           "linear"
+          ],
+          [
+           49.833333,
+           -4.777162,
+           "linear"
+          ],
+          [
+           49.866667,
+           -4.75614,
+           "linear"
+          ],
+          [
+           49.9,
+           -4.648781,
+           "linear"
+          ],
+          [
+           49.933333,
+           -4.465173,
+           "linear"
+          ],
+          [
+           49.966667,
+           -4.217944,
+           "linear"
+          ],
+          [
+           50.0,
+           -3.921533,
+           "linear"
+          ],
+          [
+           50.033333,
+           -3.591332,
+           "linear"
+          ],
+          [
+           50.066667,
+           -3.242741,
+           "linear"
+          ],
+          [
+           50.1,
+           -2.890238,
+           "linear"
+          ],
+          [
+           50.133333,
+           -2.546547,
+           "linear"
+          ],
+          [
+           50.166667,
+           -2.221972,
+           "linear"
+          ],
+          [
+           50.2,
+           -1.923976,
+           "linear"
+          ],
+          [
+           50.233333,
+           -1.657024,
+           "linear"
+          ],
+          [
+           50.266667,
+           -1.422431,
+           "linear"
+          ],
+          [
+           50.3,
+           -1.219251,
+           "linear"
+          ],
+          [
+           50.333333,
+           -1.044347,
+           "linear"
+          ],
+          [
+           50.366667,
+           -0.893225,
+           "linear"
+          ],
+          [
+           50.4,
+           -0.760882,
+           "linear"
+          ],
+          [
+           50.433333,
+           -0.64274,
+           "linear"
+          ],
+          [
+           50.466667,
+           -0.535555,
+           "linear"
+          ],
+          [
+           50.5,
+           -0.438024,
+           "linear"
+          ],
+          [
+           50.533333,
+           -0.350799,
+           "linear"
+          ],
+          [
+           50.566667,
+           -0.095121,
+           "linear"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "id": "received-contact-shadow",
+          "type": "image",
+          "asset": "lookup-counter-shadow",
+          "box": [
+           0,
+           0,
+           88,
+           88
+          ],
+          "tracks": {
+           "x": [
+            [
+             48.1933333333,
+             0
+            ],
+            [
+             48.2,
+             0.006801,
+             "linear"
+            ],
+            [
+             48.233333,
+             0.225062,
+             "linear"
+            ],
+            [
+             48.266667,
+             0.690059,
+             "linear"
+            ],
+            [
+             48.3,
+             1.319473,
+             "linear"
+            ],
+            [
+             48.333333,
+             2.030991,
+             "linear"
+            ],
+            [
+             48.366667,
+             2.742297,
+             "linear"
+            ],
+            [
+             48.4,
+             3.371074,
+             "linear"
+            ],
+            [
+             48.433333,
+             3.835008,
+             "linear"
+            ],
+            [
+             48.466667,
+             4.075803,
+             "linear"
+            ],
+            [
+             48.5,
+             4.260129,
+             "linear"
+            ],
+            [
+             48.533333,
+             4.436829,
+             "linear"
+            ],
+            [
+             48.566667,
+             4.605618,
+             "linear"
+            ],
+            [
+             48.6,
+             4.766214,
+             "linear"
+            ],
+            [
+             48.633333,
+             4.918335,
+             "linear"
+            ],
+            [
+             48.666667,
+             5.061697,
+             "linear"
+            ],
+            [
+             48.7,
+             5.196018,
+             "linear"
+            ],
+            [
+             48.733333,
+             5.321016,
+             "linear"
+            ],
+            [
+             48.766667,
+             5.436406,
+             "linear"
+            ],
+            [
+             48.8,
+             5.541908,
+             "linear"
+            ],
+            [
+             48.833333,
+             5.637237,
+             "linear"
+            ],
+            [
+             48.866667,
+             5.722112,
+             "linear"
+            ],
+            [
+             48.9,
+             5.796248,
+             "linear"
+            ],
+            [
+             48.933333,
+             5.859365,
+             "linear"
+            ],
+            [
+             48.966667,
+             5.911179,
+             "linear"
+            ],
+            [
+             49.0,
+             5.951406,
+             "linear"
+            ],
+            [
+             49.033333,
+             5.979765,
+             "linear"
+            ],
+            [
+             49.066667,
+             5.995973,
+             "linear"
+            ],
+            [
+             49.1,
+             5.99941,
+             "linear"
+            ],
+            [
+             49.133333,
+             5.979255,
+             "linear"
+            ],
+            [
+             49.166667,
+             5.931885,
+             "linear"
+            ],
+            [
+             49.2,
+             5.859302,
+             "linear"
+            ],
+            [
+             49.233333,
+             5.763502,
+             "linear"
+            ],
+            [
+             49.266667,
+             5.646487,
+             "linear"
+            ],
+            [
+             49.3,
+             5.510255,
+             "linear"
+            ],
+            [
+             49.333333,
+             5.356804,
+             "linear"
+            ],
+            [
+             49.366667,
+             5.188135,
+             "linear"
+            ],
+            [
+             49.4,
+             5.006247,
+             "linear"
+            ],
+            [
+             49.433333,
+             4.813137,
+             "linear"
+            ],
+            [
+             49.466667,
+             4.610807,
+             "linear"
+            ],
+            [
+             49.5,
+             4.401254,
+             "linear"
+            ],
+            [
+             49.533333,
+             4.186478,
+             "linear"
+            ],
+            [
+             49.566667,
+             3.968478,
+             "linear"
+            ],
+            [
+             49.6,
+             3.749253,
+             "linear"
+            ],
+            [
+             49.633333,
+             3.530803,
+             "linear"
+            ],
+            [
+             49.666667,
+             3.315126,
+             "linear"
+            ],
+            [
+             49.7,
+             3.104222,
+             "linear"
+            ],
+            [
+             49.733333,
+             2.900089,
+             "linear"
+            ],
+            [
+             49.766667,
+             2.704727,
+             "linear"
+            ],
+            [
+             49.8,
+             2.520136,
+             "linear"
+            ],
+            [
+             49.833333,
+             2.348313,
+             "linear"
+            ],
+            [
+             49.866667,
+             2.191259,
+             "linear"
+            ],
+            [
+             49.9,
+             2.050972,
+             "linear"
+            ],
+            [
+             49.933333,
+             1.924885,
+             "linear"
+            ],
+            [
+             49.966667,
+             1.795881,
+             "linear"
+            ],
+            [
+             50.0,
+             1.663153,
+             "linear"
+            ],
+            [
+             50.033333,
+             1.527901,
+             "linear"
+            ],
+            [
+             50.066667,
+             1.391326,
+             "linear"
+            ],
+            [
+             50.1,
+             1.254628,
+             "linear"
+            ],
+            [
+             50.133333,
+             1.119009,
+             "linear"
+            ],
+            [
+             50.166667,
+             0.985668,
+             "linear"
+            ],
+            [
+             50.2,
+             0.855807,
+             "linear"
+            ],
+            [
+             50.233333,
+             0.730626,
+             "linear"
+            ],
+            [
+             50.266667,
+             0.611326,
+             "linear"
+            ],
+            [
+             50.3,
+             0.499107,
+             "linear"
+            ],
+            [
+             50.333333,
+             0.39517,
+             "linear"
+            ],
+            [
+             50.366667,
+             0.300715,
+             "linear"
+            ],
+            [
+             50.4,
+             0.216944,
+             "linear"
+            ],
+            [
+             50.433333,
+             0.145057,
+             "linear"
+            ],
+            [
+             50.466667,
+             0.086255,
+             "linear"
+            ],
+            [
+             50.5,
+             0.041737,
+             "linear"
+            ],
+            [
+             50.533333,
+             0.012706,
+             "linear"
+            ],
+            [
+             50.566667,
+             0.000361,
+             "linear"
+            ],
+            [
+             50.573333,
+             0.0,
+             "linear"
+            ]
+           ],
+           "y": [
+            [
+             48.1933333333,
+             0
+            ],
+            [
+             48.2,
+             0.012521,
+             "linear"
+            ],
+            [
+             48.233333,
+             0.413245,
+             "linear"
+            ],
+            [
+             48.266667,
+             1.262888,
+             "linear"
+            ],
+            [
+             48.3,
+             2.405158,
+             "linear"
+            ],
+            [
+             48.333333,
+             3.683767,
+             "linear"
+            ],
+            [
+             48.366667,
+             4.942421,
+             "linear"
+            ],
+            [
+             48.4,
+             6.024832,
+             "linear"
+            ],
+            [
+             48.433333,
+             6.774708,
+             "linear"
+            ],
+            [
+             48.466667,
+             7.083137,
+             "linear"
+            ],
+            [
+             48.5,
+             7.28314,
+             "linear"
+            ],
+            [
+             48.533333,
+             7.471967,
+             "linear"
+            ],
+            [
+             48.566667,
+             7.649647,
+             "linear"
+            ],
+            [
+             48.6,
+             7.816209,
+             "linear"
+            ],
+            [
+             48.633333,
+             7.971681,
+             "linear"
+            ],
+            [
+             48.666667,
+             8.116091,
+             "linear"
+            ],
+            [
+             48.7,
+             8.249468,
+             "linear"
+            ],
+            [
+             48.733333,
+             8.371841,
+             "linear"
+            ],
+            [
+             48.766667,
+             8.483237,
+             "linear"
+            ],
+            [
+             48.8,
+             8.583686,
+             "linear"
+            ],
+            [
+             48.833333,
+             8.673216,
+             "linear"
+            ],
+            [
+             48.866667,
+             8.751855,
+             "linear"
+            ],
+            [
+             48.9,
+             8.819632,
+             "linear"
+            ],
+            [
+             48.933333,
+             8.876576,
+             "linear"
+            ],
+            [
+             48.966667,
+             8.922714,
+             "linear"
+            ],
+            [
+             49.0,
+             8.958076,
+             "linear"
+            ],
+            [
+             49.033333,
+             8.98269,
+             "linear"
+            ],
+            [
+             49.066667,
+             8.996584,
+             "linear"
+            ],
+            [
+             49.1,
+             8.999116,
+             "linear"
+            ],
+            [
+             49.133333,
+             8.968882,
+             "linear"
+            ],
+            [
+             49.166667,
+             8.897828,
+             "linear"
+            ],
+            [
+             49.2,
+             8.788952,
+             "linear"
+            ],
+            [
+             49.233333,
+             8.645254,
+             "linear"
+            ],
+            [
+             49.266667,
+             8.469731,
+             "linear"
+            ],
+            [
+             49.3,
+             8.265382,
+             "linear"
+            ],
+            [
+             49.333333,
+             8.035207,
+             "linear"
+            ],
+            [
+             49.366667,
+             7.782203,
+             "linear"
+            ],
+            [
+             49.4,
+             7.50937,
+             "linear"
+            ],
+            [
+             49.433333,
+             7.219706,
+             "linear"
+            ],
+            [
+             49.466667,
+             6.91621,
+             "linear"
+            ],
+            [
+             49.5,
+             6.601881,
+             "linear"
+            ],
+            [
+             49.533333,
+             6.279717,
+             "linear"
+            ],
+            [
+             49.566667,
+             5.952717,
+             "linear"
+            ],
+            [
+             49.6,
+             5.62388,
+             "linear"
+            ],
+            [
+             49.633333,
+             5.296204,
+             "linear"
+            ],
+            [
+             49.666667,
+             4.972689,
+             "linear"
+            ],
+            [
+             49.7,
+             4.656332,
+             "linear"
+            ],
+            [
+             49.733333,
+             4.350134,
+             "linear"
+            ],
+            [
+             49.766667,
+             4.057091,
+             "linear"
+            ],
+            [
+             49.8,
+             3.780204,
+             "linear"
+            ],
+            [
+             49.833333,
+             3.52247,
+             "linear"
+            ],
+            [
+             49.866667,
+             3.286888,
+             "linear"
+            ],
+            [
+             49.9,
+             3.076458,
+             "linear"
+            ],
+            [
+             49.933333,
+             2.887327,
+             "linear"
+            ],
+            [
+             49.966667,
+             2.693822,
+             "linear"
+            ],
+            [
+             50.0,
+             2.49473,
+             "linear"
+            ],
+            [
+             50.033333,
+             2.291852,
+             "linear"
+            ],
+            [
+             50.066667,
+             2.086989,
+             "linear"
+            ],
+            [
+             50.1,
+             1.881943,
+             "linear"
+            ],
+            [
+             50.133333,
+             1.678513,
+             "linear"
+            ],
+            [
+             50.166667,
+             1.478503,
+             "linear"
+            ],
+            [
+             50.2,
+             1.283711,
+             "linear"
+            ],
+            [
+             50.233333,
+             1.095939,
+             "linear"
+            ],
+            [
+             50.266667,
+             0.916988,
+             "linear"
+            ],
+            [
+             50.3,
+             0.74866,
+             "linear"
+            ],
+            [
+             50.333333,
+             0.592754,
+             "linear"
+            ],
+            [
+             50.366667,
+             0.451073,
+             "linear"
+            ],
+            [
+             50.4,
+             0.325416,
+             "linear"
+            ],
+            [
+             50.433333,
+             0.217586,
+             "linear"
+            ],
+            [
+             50.466667,
+             0.129382,
+             "linear"
+            ],
+            [
+             50.5,
+             0.062606,
+             "linear"
+            ],
+            [
+             50.533333,
+             0.019059,
+             "linear"
+            ],
+            [
+             50.566667,
+             0.000541,
+             "linear"
+            ],
+            [
+             50.573333,
+             0.0,
+             "linear"
+            ]
+           ],
+           "opacity": [
+            [
+             "tag-single",
+             1
+            ],
+            [
+             "tag-number",
+             0.72
+            ],
+            [
+             "tag-beautifully",
+             0.67
+            ],
+            [
+             "tag-name",
+             0.87
+            ],
+            [
+             [
+              "tag-tag",
+              0.4
+             ],
+             1
+            ]
+           ],
+           "scale": [
+            [
+             48.1933333333,
+             1
+            ],
+            [
+             48.2,
+             1.000008,
+             "linear"
+            ],
+            [
+             48.233333,
+             1.000288,
+             "linear"
+            ],
+            [
+             48.266667,
+             1.000942,
+             "linear"
+            ],
+            [
+             48.3,
+             1.001941,
+             "linear"
+            ],
+            [
+             48.333333,
+             1.003253,
+             "linear"
+            ],
+            [
+             48.366667,
+             1.004849,
+             "linear"
+            ],
+            [
+             48.4,
+             1.006699,
+             "linear"
+            ],
+            [
+             48.433333,
+             1.00877,
+             "linear"
+            ],
+            [
+             48.466667,
+             1.011034,
+             "linear"
+            ],
+            [
+             48.5,
+             1.013459,
+             "linear"
+            ],
+            [
+             48.533333,
+             1.016016,
+             "linear"
+            ],
+            [
+             48.566667,
+             1.018673,
+             "linear"
+            ],
+            [
+             48.6,
+             1.0214,
+             "linear"
+            ],
+            [
+             48.633333,
+             1.024167,
+             "linear"
+            ],
+            [
+             48.666667,
+             1.026943,
+             "linear"
+            ],
+            [
+             48.7,
+             1.029697,
+             "linear"
+            ],
+            [
+             48.733333,
+             1.0324,
+             "linear"
+            ],
+            [
+             48.766667,
+             1.03502,
+             "linear"
+            ],
+            [
+             48.8,
+             1.037528,
+             "linear"
+            ],
+            [
+             48.833333,
+             1.039892,
+             "linear"
+            ],
+            [
+             48.866667,
+             1.042083,
+             "linear"
+            ],
+            [
+             48.9,
+             1.044069,
+             "linear"
+            ],
+            [
+             48.933333,
+             1.045821,
+             "linear"
+            ],
+            [
+             48.966667,
+             1.047308,
+             "linear"
+            ],
+            [
+             49.0,
+             1.048498,
+             "linear"
+            ],
+            [
+             49.033333,
+             1.049363,
+             "linear"
+            ],
+            [
+             49.066667,
+             1.049871,
+             "linear"
+            ],
+            [
+             49.1,
+             1.049997,
+             "linear"
+            ],
+            [
+             49.133333,
+             1.049892,
+             "linear"
+            ],
+            [
+             49.166667,
+             1.049644,
+             "linear"
+            ],
+            [
+             49.2,
+             1.049258,
+             "linear"
+            ],
+            [
+             49.233333,
+             1.048742,
+             "linear"
+            ],
+            [
+             49.266667,
+             1.048103,
+             "linear"
+            ],
+            [
+             49.3,
+             1.047347,
+             "linear"
+            ],
+            [
+             49.333333,
+             1.046482,
+             "linear"
+            ],
+            [
+             49.366667,
+             1.045514,
+             "linear"
+            ],
+            [
+             49.4,
+             1.044449,
+             "linear"
+            ],
+            [
+             49.433333,
+             1.043296,
+             "linear"
+            ],
+            [
+             49.466667,
+             1.04206,
+             "linear"
+            ],
+            [
+             49.5,
+             1.040749,
+             "linear"
+            ],
+            [
+             49.533333,
+             1.03937,
+             "linear"
+            ],
+            [
+             49.566667,
+             1.037929,
+             "linear"
+            ],
+            [
+             49.6,
+             1.036432,
+             "linear"
+            ],
+            [
+             49.633333,
+             1.034888,
+             "linear"
+            ],
+            [
+             49.666667,
+             1.033303,
+             "linear"
+            ],
+            [
+             49.7,
+             1.031684,
+             "linear"
+            ],
+            [
+             49.733333,
+             1.030037,
+             "linear"
+            ],
+            [
+             49.766667,
+             1.028369,
+             "linear"
+            ],
+            [
+             49.8,
+             1.026688,
+             "linear"
+            ],
+            [
+             49.833333,
+             1.025,
+             "linear"
+            ],
+            [
+             49.866667,
+             1.023312,
+             "linear"
+            ],
+            [
+             49.9,
+             1.021631,
+             "linear"
+            ],
+            [
+             49.933333,
+             1.019963,
+             "linear"
+            ],
+            [
+             49.966667,
+             1.018316,
+             "linear"
+            ],
+            [
+             50.0,
+             1.016697,
+             "linear"
+            ],
+            [
+             50.033333,
+             1.015112,
+             "linear"
+            ],
+            [
+             50.066667,
+             1.013568,
+             "linear"
+            ],
+            [
+             50.1,
+             1.012071,
+             "linear"
+            ],
+            [
+             50.133333,
+             1.01063,
+             "linear"
+            ],
+            [
+             50.166667,
+             1.009251,
+             "linear"
+            ],
+            [
+             50.2,
+             1.00794,
+             "linear"
+            ],
+            [
+             50.233333,
+             1.006704,
+             "linear"
+            ],
+            [
+             50.266667,
+             1.005551,
+             "linear"
+            ],
+            [
+             50.3,
+             1.004486,
+             "linear"
+            ],
+            [
+             50.333333,
+             1.003518,
+             "linear"
+            ],
+            [
+             50.366667,
+             1.002653,
+             "linear"
+            ],
+            [
+             50.4,
+             1.001897,
+             "linear"
+            ],
+            [
+             50.433333,
+             1.001258,
+             "linear"
+            ],
+            [
+             50.466667,
+             1.000742,
+             "linear"
+            ],
+            [
+             50.5,
+             1.000356,
+             "linear"
+            ],
+            [
+             50.533333,
+             1.000108,
+             "linear"
+            ],
+            [
+             50.566667,
+             1.000003,
+             "linear"
+            ],
+            [
+             50.573333,
+             1.0,
+             "linear"
+            ]
+           ]
+          }
+         },
+         {
+          "id": "received-body",
+          "type": "image",
+          "asset": "lookup-counter-body",
+          "box": [
+           8,
+           8,
+           72,
+           72
+          ]
+         },
+         {
+          "id": "received-four",
+          "type": "image",
+          "asset": "lookup-counter-four",
+          "box": [
+           27,
+           20,
+           34,
+           45
+          ],
+          "tracks": {
+           "opacity": [
+            [
+             "lookup-incoming-four",
+             0.67
+            ],
+            [
+             [
+              "lookup-incoming-four",
+              0.075
+             ],
+             1
+            ]
+           ],
+           "scale": {
+            "base": 1,
+            "add": [
+             {
+              "signal": "pulse-four-b010",
+              "out": "scale",
+              "gain": 1
+             }
+            ]
+           }
+          },
+          "time": [
+           "lookup-incoming-four",
+           "closing-cut"
+          ],
+          "origin": [
+           0.5,
+           0.5
+          ]
+         },
+         {
+          "id": "tag-eye",
+          "type": "image",
+          "asset": "name-tag-pierced-eye",
+          "box": [
+           14.5,
+           20.5,
+           15,
+           15
+          ],
+          "time": [
+           [
+            "tag-beautifully",
+            0.24
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": [
+            [
+             [
+              "tag-beautifully",
+              0.24
+             ],
+             0.13
+            ],
+            [
+             [
+              "tag-beautifully",
+              0.4
+             ],
+             1
+            ]
+           ]
+          }
+         }
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "lookup-stroke",
+        "type": "image",
+        "asset": "lookup-index-trace",
+        "box": [
+         -8.5,
+         407,
+         17,
+         47
+        ],
+        "tracks": {
+         "revealUp": [
+          [
+           "lookup-exactly",
+           0.1
+          ],
+          [
+           [
+            "lookup-exactly",
+            0.48
+           ],
+           1
+          ],
+          [
+           "tag-single",
+           1
+          ],
+          [
+           [
+            "tag-number",
+            0.12
+           ],
+           0
+          ]
+         ]
+        },
+        "time": [
+         "lookup-exactly",
+         "closing-cut"
+        ]
+       },
+       {
+        "id": "identified-word",
+        "type": "image",
+        "asset": "yacht-selected-glazed",
+        "box": [
+         -78,
+         337,
+         156,
+         77
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "lookup-word",
+           0.32
+          ],
+          [
+           [
+            "lookup-word",
+            0.13
+           ],
+           1
+          ]
+         ]
+        },
+        "time": [
+         "lookup-word",
+         "closing-cut"
+        ]
+       },
+       {
+        "id": "tag-stud",
+        "type": "image",
+        "asset": "name-tag-catch-stud",
+        "box": [
+         59,
+         358,
+         12,
+         12
+        ],
+        "time": [
+         "tag-as",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "tag-as",
+           0.12
+          ],
+          [
+           [
+            "tag-as",
+            0.17
+           ],
+           1
+          ]
+         ]
+        }
+       },
+       {
+        "id": "tag-linen-loop",
+        "type": "cord",
+        "time": [
+         [
+          "tag-beautifully",
+          0.43
+         ],
+         "closing-cut"
+        ],
+        "box": [
+         0,
+         0,
+         220,
+         650
+        ],
+        "sag": 3.8,
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "tag-beautifully",
+            0.43
+           ],
+           0.1
+          ],
+          [
+           [
+            "tag-beautifully",
+            0.53
+           ],
+           1
+          ]
+         ],
+         "catch": [
+          [
+           "tag-name",
+           0
+          ],
+          [
+           "tag-tag",
+           1
+          ]
+         ],
+         "bow": [
+          [
+           [
+            "tag-beautifully",
+            0.43
+           ],
+           1
+          ],
+          [
+           [
+            "tag-beautifully",
+            0.56
+           ],
+           5.2
+          ],
+          [
+           "tag-name",
+           7.4
+          ],
+          [
+           "tag-tag",
+           7
+          ],
+          [
+           [
+            "tag-tag",
+            0.17
+           ],
+           9
+          ],
+          [
+           [
+            "tag-tag",
+            0.4
+           ],
+           7.7
+          ]
+         ],
+         "length": [
+          [
+           [
+            "tag-beautifully",
+            0.43
+           ],
+           1
+          ],
+          [
+           [
+            "tag-beautifully",
+            0.55
+           ],
+           13
+          ],
+          [
+           "tag-name",
+           16
+          ],
+          [
+           "tag-tag",
+           16
+          ]
+         ]
+        },
+        "strokes": [
+         {
+          "color": "#5e412c",
+          "width": 5.0,
+          "opacity": 0.35,
+          "dx": 1.5,
+          "dy": 2.3
+         },
+         {
+          "color": "#72593e",
+          "width": 4.6
+         },
+         {
+          "color": "#d5bb8e",
+          "width": 2.65
+         },
+         {
+          "color": "#f5e4c4",
+          "width": 1.25,
+          "dash": "2.2 3.0"
+         }
+        ],
+        "from": "tag-eye",
+        "to": "tag-stud"
+       },
+       {
+        "id": "tag-stud-cap",
+        "type": "image",
+        "asset": "name-tag-catch-stud",
+        "box": [
+         60.0,
+         359.0,
+         10,
+         10
+        ],
+        "time": [
+         "tag-tag",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "tag-tag",
+           0.65
+          ],
+          [
+           [
+            "tag-tag",
+            0.09
+           ],
+           1
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "yacht-numeral",
+      "type": "image",
+      "asset": "one-number-4",
+      "box": [
+       -25.5,
+       473,
+       51,
+       67
+      ],
+      "time": [
+       "value-4",
+       [
+        "size-suppose",
+        0.08
+       ]
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         "value-4",
+         0.65
+        ],
+        [
+         [
+          "value-4",
+          0.075
+         ],
+         1
+        ]
+       ],
+       "scale": {
+        "base": [
+         [
+          "value-4",
+          0.9
+         ],
+         [
+          [
+           "value-4",
+           0.09
+          ],
+          1
+         ],
+         [
+          43.7667,
+          1
+         ],
+         [
+          43.9,
+          1.07
+         ],
+         [
+          44.3,
+          1.07
+         ],
+         [
+          44.5667,
+          1
+         ]
+        ],
+        "add": [
+         {
+          "signal": "pulse-4-b012-13",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "scan-ink-4",
+      "type": "image",
+      "asset": "numbers-only-lit-4",
+      "box": [
+       -25.5,
+       473,
+       51,
+       67
+      ],
+      "time": [
+       "bare-scan-4",
+       [
+        "bare-scan-4",
+        0.38
+       ]
+      ],
+      "tracks": {
+       "opacity": 0,
+       "sweep": [
+        [
+         "bare-scan-4",
+         -0.5
+        ],
+        [
+         [
+          "bare-scan-4",
+          0.38
+         ],
+         1.5
+        ]
+       ]
+      },
+      "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+     },
+     {
+      "id": "inspect-4",
+      "type": "image",
+      "box": [
+       -25.5,
+       473,
+       51,
+       67
+      ],
+      "time": [
+       "fold-look-four",
+       [
+        "fold-look-four",
+        0.54
+       ]
+      ],
+      "asset": "numbers-only-lit-4",
+      "tracks": {
+       "opacity": 0,
+       "sweep": [
+        [
+         "fold-look-four",
+         -0.35
+        ],
+        [
+         [
+          "fold-look-four",
+          0.46
+         ],
+         1.25
+        ]
+       ]
+      },
+      "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+     },
+     {
+      "id": "folding-rule",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "fold-look-eight",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "ruler-cast-shadow",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "fold-look-eight",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "base-leaf-shadow",
+          "type": "image",
+          "box": [
+           -339,
+           -16,
+           350,
+           32
+          ],
+          "time": [
+           "fold-look-eight",
+           "closing-cut"
+          ],
+          "asset": "fold-leaf-shadow",
+          "tracks": {},
+          "children": []
+         },
+         {
+          "id": "turning-shadow-hinge",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           "fold-look-eight",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "swing-leaf-shadow",
+            "type": "image",
+            "box": [
+             -339,
+             -16,
+             350,
+             32
+            ],
+            "time": [
+             "fold-look-eight",
+             "closing-cut"
+            ],
+            "asset": "fold-leaf-shadow",
+            "tracks": {},
+            "children": []
+           }
+          ],
+          "tracks": {
+           "angle": {
+            "use": "brass-unfold-angle"
+           }
+          }
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           "fold-look-eight",
+           8
+          ],
+          [
+           "fold-seated",
+           1.2
+          ],
+          [
+           "size-numbers",
+           1.2
+          ],
+          [
+           [
+            "size-more",
+            0.16
+           ],
+           7
+          ]
+         ],
+         "y": [
+          [
+           "fold-look-eight",
+           18
+          ],
+          [
+           "fold-seated",
+           2.5
+          ],
+          [
+           "size-numbers",
+           2.5
+          ],
+          [
+           [
+            "size-more",
+            0.16
+           ],
+           13
+          ]
+         ],
+         "blur": [
+          [
+           "fold-look-eight",
+           5.4
+          ],
+          [
+           "fold-seated",
+           1.2
+          ],
+          [
+           "size-numbers",
+           1.2
+          ],
+          [
+           [
+            "size-more",
+            0.16
+           ],
+           5.3
+          ]
+         ],
+         "opacity": [
+          [
+           "fold-look-eight",
+           0.3
+          ],
+          [
+           "fold-seated",
+           0.65
+          ],
+          [
+           "size-numbers",
+           0.65
+          ],
+          [
+           [
+            "size-more",
+            0.16
+           ],
+           0.43
+          ]
+         ]
+        }
+       },
+       {
+        "id": "brass-fixed",
+        "type": "image",
+        "box": [
+         -339,
+         -16,
+         350,
+         32
+        ],
+        "time": [
+         "fold-look-eight",
+         "closing-cut"
+        ],
+        "asset": "fold-brass-leaf",
+        "tracks": {},
+        "children": []
+       },
+       {
+        "id": "brass-turning-hinge",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "fold-look-eight",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "brass-turning",
+          "type": "image",
+          "box": [
+           -339,
+           -16,
+           350,
+           32
+          ],
+          "time": [
+           "fold-look-eight",
+           "closing-cut"
+          ],
+          "asset": "fold-brass-leaf",
+          "tracks": {},
+          "children": []
+         },
+         {
+          "id": "brass-turning-reverse",
+          "type": "image",
+          "box": [
+           -339,
+           -16,
+           350,
+           32
+          ],
+          "time": [
+           "fold-look-eight",
+           "closing-cut"
+          ],
+          "asset": "fold-brass-leaf-opposed",
+          "tracks": {
+           "opacity": [
+            [
+             58.7,
+             0.0,
+             "linear"
+            ],
+            [
+             58.7333,
+             0.0,
+             "linear"
+            ],
+            [
+             58.75,
+             0.0002,
+             "linear"
+            ],
+            [
+             58.7667,
+             0.0008,
+             "linear"
+            ],
+            [
+             58.7833,
+             0.0024,
+             "linear"
+            ],
+            [
+             58.8,
+             0.0055,
+             "linear"
+            ],
+            [
+             58.8167,
+             0.0107,
+             "linear"
+            ],
+            [
+             58.8333,
+             0.0186,
+             "linear"
+            ],
+            [
+             58.85,
+             0.03,
+             "linear"
+            ],
+            [
+             58.8667,
+             0.0455,
+             "linear"
+            ],
+            [
+             58.8833,
+             0.0656,
+             "linear"
+            ],
+            [
+             58.9,
+             0.0907,
+             "linear"
+            ],
+            [
+             58.9167,
+             0.1211,
+             "linear"
+            ],
+            [
+             58.9333,
+             0.1569,
+             "linear"
+            ],
+            [
+             58.95,
+             0.198,
+             "linear"
+            ],
+            [
+             58.9667,
+             0.244,
+             "linear"
+            ],
+            [
+             58.9833,
+             0.2944,
+             "linear"
+            ],
+            [
+             59.0,
+             0.3486,
+             "linear"
+            ],
+            [
+             59.0167,
+             0.4056,
+             "linear"
+            ],
+            [
+             59.0333,
+             0.4643,
+             "linear"
+            ],
+            [
+             59.05,
+             0.5238,
+             "linear"
+            ],
+            [
+             59.0667,
+             0.5828,
+             "linear"
+            ],
+            [
+             59.0833,
+             0.6402,
+             "linear"
+            ],
+            [
+             59.1,
+             0.695,
+             "linear"
+            ],
+            [
+             59.1167,
+             0.7463,
+             "linear"
+            ],
+            [
+             59.1333,
+             0.7932,
+             "linear"
+            ],
+            [
+             59.15,
+             0.8353,
+             "linear"
+            ],
+            [
+             59.1667,
+             0.8722,
+             "linear"
+            ],
+            [
+             59.1833,
+             0.9037,
+             "linear"
+            ],
+            [
+             59.2,
+             0.9298,
+             "linear"
+            ],
+            [
+             59.2167,
+             0.9509,
+             "linear"
+            ],
+            [
+             59.2333,
+             0.9672,
+             "linear"
+            ],
+            [
+             59.25,
+             0.9794,
+             "linear"
+            ],
+            [
+             59.2667,
+             0.988,
+             "linear"
+            ],
+            [
+             59.2833,
+             0.9937,
+             "linear"
+            ],
+            [
+             59.3,
+             0.9971,
+             "linear"
+            ],
+            [
+             59.3167,
+             0.9989,
+             "linear"
+            ],
+            [
+             59.3333,
+             0.9997,
+             "linear"
+            ],
+            [
+             59.35,
+             1.0,
+             "linear"
+            ],
+            [
+             80.2,
+             1.0,
+             "linear"
+            ],
+            [
+             80.2167,
+             0.9998,
+             "linear"
+            ],
+            [
+             80.2333,
+             0.9993,
+             "linear"
+            ],
+            [
+             80.25,
+             0.9982,
+             "linear"
+            ],
+            [
+             80.2667,
+             0.9961,
+             "linear"
+            ],
+            [
+             80.2833,
+             0.9928,
+             "linear"
+            ],
+            [
+             80.3,
+             0.9878,
+             "linear"
+            ],
+            [
+             80.3167,
+             0.9806,
+             "linear"
+            ],
+            [
+             80.3333,
+             0.971,
+             "linear"
+            ],
+            [
+             80.35,
+             0.9585,
+             "linear"
+            ],
+            [
+             80.3667,
+             0.9427,
+             "linear"
+            ],
+            [
+             80.3833,
+             0.9235,
+             "linear"
+            ],
+            [
+             80.4,
+             0.9005,
+             "linear"
+            ],
+            [
+             80.4167,
+             0.8738,
+             "linear"
+            ],
+            [
+             80.4333,
+             0.8431,
+             "linear"
+            ],
+            [
+             80.45,
+             0.8087,
+             "linear"
+            ],
+            [
+             80.4667,
+             0.7707,
+             "linear"
+            ],
+            [
+             80.4833,
+             0.7294,
+             "linear"
+            ],
+            [
+             80.5,
+             0.6851,
+             "linear"
+            ],
+            [
+             80.5167,
+             0.6385,
+             "linear"
+            ],
+            [
+             80.5333,
+             0.59,
+             "linear"
+            ],
+            [
+             80.55,
+             0.5402,
+             "linear"
+            ],
+            [
+             80.5667,
+             0.4899,
+             "linear"
+            ],
+            [
+             80.5833,
+             0.4398,
+             "linear"
+            ],
+            [
+             80.6,
+             0.3905,
+             "linear"
+            ],
+            [
+             80.6167,
+             0.3426,
+             "linear"
+            ],
+            [
+             80.6333,
+             0.2969,
+             "linear"
+            ],
+            [
+             80.65,
+             0.2537,
+             "linear"
+            ],
+            [
+             80.6667,
+             0.2137,
+             "linear"
+            ],
+            [
+             80.6833,
+             0.1771,
+             "linear"
+            ],
+            [
+             80.7,
+             0.1442,
+             "linear"
+            ],
+            [
+             80.7167,
+             0.1151,
+             "linear"
+            ],
+            [
+             80.7333,
+             0.0898,
+             "linear"
+            ],
+            [
+             80.75,
+             0.0684,
+             "linear"
+            ],
+            [
+             80.7667,
+             0.0506,
+             "linear"
+            ],
+            [
+             80.7833,
+             0.0362,
+             "linear"
+            ],
+            [
+             80.8,
+             0.0248,
+             "linear"
+            ],
+            [
+             80.8167,
+             0.0162,
+             "linear"
+            ],
+            [
+             80.8333,
+             0.01,
+             "linear"
+            ],
+            [
+             80.85,
+             0.0057,
+             "linear"
+            ],
+            [
+             80.8667,
+             0.0029,
+             "linear"
+            ],
+            [
+             80.8833,
+             0.0013,
+             "linear"
+            ],
+            [
+             80.9,
+             0.0004,
+             "linear"
+            ],
+            [
+             80.9167,
+             0.0001,
+             "linear"
+            ],
+            [
+             80.9333,
+             0.0,
+             "linear"
+            ],
+            [
+             80.9667,
+             0.0,
+             "linear"
+            ]
+           ]
+          },
+          "children": []
+         }
+        ],
+        "tracks": {
+         "angle": {
+          "use": "brass-unfold-angle"
+         }
+        }
+       },
+       {
+        "id": "brass-equal-span-1",
+        "type": "image",
+        "asset": "swap-ruler-reflection",
+        "box": [
+         -339,
+         -16,
+         350,
+         32
+        ],
+        "time": [
+         "swap-glint-0",
+         [
+          "swap-glint-0",
+          0.43
+         ]
+        ],
+        "tracks": {
+         "opacity": 0,
+         "sweep": [
+          [
+           "swap-glint-0",
+           -0.5
+          ],
+          [
+           [
+            "swap-glint-0",
+            0.43
+           ],
+           1.5
+          ]
+         ]
+        },
+        "origin": [
+         0.9685714285714285,
+         0
+        ],
+        "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+       },
+       {
+        "id": "brass-equal-span-2",
+        "type": "image",
+        "asset": "swap-ruler-reflection",
+        "box": [
+         -339,
+         -16,
+         350,
+         32
+        ],
+        "time": [
+         "swap-glint-1",
+         [
+          "swap-glint-1",
+          0.43
+         ]
+        ],
+        "tracks": {
+         "opacity": 0,
+         "stretchX": -1,
+         "sweep": [
+          [
+           "swap-glint-1",
+           1.5
+          ],
+          [
+           [
+            "swap-glint-1",
+            0.43
+           ],
+           -0.5
+          ]
+         ]
+        },
+        "origin": [
+         0.9685714285714285,
+         0
+        ],
+        "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+       },
+       {
+        "id": "matching-brass-span-1",
+        "type": "image",
+        "box": [
+         -339,
+         -16,
+         350,
+         32
+        ],
+        "time": [
+         [
+          "arithmetic-arithmetic",
+          0.1
+         ],
+         [
+          "arithmetic-relation",
+          0.47
+         ]
+        ],
+        "asset": "swap-ruler-reflection",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "arithmetic-arithmetic",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "arithmetic-arithmetic",
+            0.26
+           ],
+           0.76
+          ],
+          [
+           [
+            "arithmetic-relation",
+            0.32
+           ],
+           0.76
+          ],
+          [
+           [
+            "arithmetic-relation",
+            0.47
+           ],
+           0
+          ]
+         ],
+         "sweep": [
+          [
+           [
+            "arithmetic-arithmetic",
+            0.1
+           ],
+           -0.42
+          ],
+          [
+           [
+            "arithmetic-relation",
+            0.47
+           ],
+           1.42
+          ]
+         ]
+        },
+        "origin": [
+         0.9685714285714285,
+         0
+        ]
+       },
+       {
+        "id": "matching-brass-span-2",
+        "type": "image",
+        "box": [
+         -339,
+         -16,
+         350,
+         32
+        ],
+        "time": [
+         [
+          "arithmetic-arithmetic",
+          0.1
+         ],
+         [
+          "arithmetic-relation",
+          0.47
+         ]
+        ],
+        "asset": "swap-ruler-reflection",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "arithmetic-arithmetic",
+            0.1
+           ],
+           0
+          ],
+          [
+           [
+            "arithmetic-arithmetic",
+            0.26
+           ],
+           0.76
+          ],
+          [
+           [
+            "arithmetic-relation",
+            0.32
+           ],
+           0.76
+          ],
+          [
+           [
+            "arithmetic-relation",
+            0.47
+           ],
+           0
+          ]
+         ],
+         "stretchX": -1,
+         "sweep": [
+          [
+           [
+            "arithmetic-arithmetic",
+            0.1
+           ],
+           1.42
+          ],
+          [
+           [
+            "arithmetic-relation",
+            0.47
+           ],
+           -0.42
+          ]
+         ]
+        },
+        "origin": [
+         0.9685714285714285,
+         0
+        ]
+       },
+       {
+        "id": "registered-pin",
+        "type": "image",
+        "box": [
+         -15,
+         -15,
+         30,
+         30
+        ],
+        "time": [
+         "fold-look-eight",
+         "closing-cut"
+        ],
+        "asset": "fold-brass-pin",
+        "tracks": {},
+        "children": []
+       }
+      ],
+      "tracks": {
+       "y": {
+        "use": "brass-rule-height"
+       },
+       "x": [
+        [
+         80.9533333333,
+         0
+        ],
+        [
+         80.966731,
+         0.544319,
+         "linear"
+        ],
+        [
+         81.000064,
+         6.474056,
+         "linear"
+        ],
+        [
+         81.033397,
+         18.568233,
+         "linear"
+        ],
+        [
+         81.06673,
+         36.373518,
+         "linear"
+        ],
+        [
+         81.100064,
+         59.436581,
+         "linear"
+        ],
+        [
+         81.133397,
+         87.304092,
+         "linear"
+        ],
+        [
+         81.16673,
+         119.522721,
+         "linear"
+        ],
+        [
+         81.200063,
+         155.639136,
+         "linear"
+        ],
+        [
+         81.233397,
+         195.200008,
+         "linear"
+        ],
+        [
+         81.26673,
+         237.752007,
+         "linear"
+        ],
+        [
+         81.300063,
+         282.841801,
+         "linear"
+        ],
+        [
+         81.333396,
+         330.016061,
+         "linear"
+        ],
+        [
+         81.36673,
+         378.821456,
+         "linear"
+        ],
+        [
+         81.400063,
+         428.804656,
+         "linear"
+        ],
+        [
+         81.433396,
+         479.51233,
+         "linear"
+        ],
+        [
+         81.466729,
+         530.491148,
+         "linear"
+        ],
+        [
+         81.500063,
+         581.28778,
+         "linear"
+        ],
+        [
+         81.533396,
+         631.448895,
+         "linear"
+        ],
+        [
+         81.566729,
+         680.521163,
+         "linear"
+        ],
+        [
+         81.600062,
+         728.051254,
+         "linear"
+        ],
+        [
+         81.633396,
+         773.585837,
+         "linear"
+        ],
+        [
+         81.666729,
+         816.671581,
+         "linear"
+        ],
+        [
+         81.700062,
+         856.855157,
+         "linear"
+        ],
+        [
+         81.733396,
+         893.683234,
+         "linear"
+        ],
+        [
+         81.766729,
+         926.702482,
+         "linear"
+        ],
+        [
+         81.800062,
+         955.45957,
+         "linear"
+        ],
+        [
+         81.833395,
+         979.501168,
+         "linear"
+        ],
+        [
+         81.866729,
+         998.373945,
+         "linear"
+        ],
+        [
+         81.900062,
+         1011.624572,
+         "linear"
+        ],
+        [
+         81.933395,
+         1018.799718,
+         "linear"
+        ],
+        [
+         81.953333,
+         1020.0,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "measure-tick-0",
+      "type": "image",
+      "box": [
+       -333,
+       426,
+       10,
+       27
+      ],
+      "time": [
+       "fold-seated",
+       "closing-cut"
+      ],
+      "asset": "fold-index",
+      "tracks": {
+       "revealDown": [
+        [
+         "fold-seated",
+         0
+        ],
+        [
+         [
+          "fold-seated",
+          0.18
+         ],
+         1
+        ]
+       ],
+       "opacity": [
+        [
+         "size-maybe",
+         0.79
+        ],
+        [
+         "size-numbers",
+         0
+        ]
+       ]
+      },
+      "children": []
+     },
+     {
+      "id": "measure-tick-4",
+      "type": "image",
+      "box": [
+       -5,
+       426,
+       10,
+       27
+      ],
+      "time": [
+       "fold-seated",
+       "closing-cut"
+      ],
+      "asset": "fold-index",
+      "tracks": {
+       "revealDown": [
+        [
+         "fold-seated",
+         0
+        ],
+        [
+         [
+          "fold-seated",
+          0.18
+         ],
+         1
+        ]
+       ],
+       "opacity": [
+        [
+         "size-maybe",
+         0.79
+        ],
+        [
+         "size-numbers",
+         0
+        ]
+       ]
+      },
+      "children": []
+     },
+     {
+      "id": "measure-tick-8",
+      "type": "image",
+      "box": [
+       323,
+       426,
+       10,
+       27
+      ],
+      "time": [
+       "fold-open",
+       "closing-cut"
+      ],
+      "asset": "fold-index",
+      "tracks": {
+       "revealDown": [
+        [
+         "fold-open",
+         0
+        ],
+        [
+         [
+          "fold-open",
+          0.18
+         ],
+         1
+        ]
+       ],
+       "opacity": [
+        [
+         "size-maybe",
+         0.79
+        ],
+        [
+         "size-numbers",
+         0
+        ]
+       ]
+      },
+      "children": []
+     },
+     {
+      "id": "withdraw-yacht",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       0,
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "comparison-yacht",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "fold-yacht",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "yacht-station-shadow",
+          "type": "image",
+          "box": [
+           -93,
+           185,
+           186,
+           219
+          ],
+          "time": [
+           "fold-yacht",
+           "closing-cut"
+          ],
+          "asset": "fold-station-shadow",
+          "tracks": {
+           "x": [
+            [
+             "fold-yacht",
+             -84
+            ],
+            [
+             [
+              "fold-yacht",
+              0.69
+             ],
+             -91.5
+            ]
+           ],
+           "y": [
+            [
+             "fold-yacht",
+             201
+            ],
+            [
+             [
+              "fold-yacht",
+              0.69
+             ],
+             187
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.09
+             ],
+             187
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.31
+             ],
+             199
+            ]
+           ],
+           "blur": [
+            [
+             "fold-yacht",
+             5.3
+            ],
+            [
+             [
+              "fold-yacht",
+              0.69
+             ],
+             1.6
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.09
+             ],
+             1.6
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.31
+             ],
+             5
+            ]
+           ],
+           "opacity": 0
+          },
+          "children": [],
+          "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+         },
+         {
+          "id": "yacht-clear-support",
+          "type": "image",
+          "box": [
+           -93,
+           185,
+           186,
+           219
+          ],
+          "time": [
+           "fold-yacht",
+           "closing-cut"
+          ],
+          "asset": "fold-station-slip",
+          "tracks": {
+           "opacity": 0
+          },
+          "children": [],
+          "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+         },
+         {
+          "id": "comparison-yacht-print-contact-shadow",
+          "type": "image",
+          "asset": "sticker-yacht-shadow",
+          "box": [
+           -101,
+           173,
+           202,
+           187
+          ],
+          "time": [
+           "fold-yacht",
+           "closing-cut"
+          ],
+          "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+          "origin": [
+           0.5,
+           0.5
+          ],
+          "tracks": {
+           "opacity": 0.5
+          }
+         },
+         {
+          "id": "comparison-yacht-stone-contact-shadow",
+          "type": "image",
+          "asset": "yacht-stone-glazed",
+          "box": [
+           -78,
+           337,
+           156,
+           77
+          ],
+          "time": [
+           "fold-yacht",
+           "closing-cut"
+          ],
+          "tracks": {
+           "x": -76.5,
+           "y": 339,
+           "blur": 1.2,
+           "opacity": 0.38,
+           "brightness": 0
+          },
+          "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+         },
+         {
+          "id": "comparison-yacht-print",
+          "type": "image",
+          "box": [
+           -101,
+           173,
+           202,
+           187
+          ],
+          "time": [
+           "fold-yacht",
+           "closing-cut"
+          ],
+          "asset": "sticker-yacht",
+          "tracks": {
+           "scale": 1
+          },
+          "children": [],
+          "origin": [
+           0.5,
+           0.5
+          ],
+          "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+         },
+         {
+          "id": "comparison-yacht-stone",
+          "type": "image",
+          "box": [
+           -78,
+           337,
+           156,
+           77
+          ],
+          "time": [
+           "fold-yacht",
+           "closing-cut"
+          ],
+          "asset": "yacht-stone-glazed",
+          "tracks": {
+           "scale": 1
+          },
+          "children": [],
+          "origin": [
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           "fold-yacht",
+           -36
+          ],
+          [
+           [
+            "fold-yacht",
+            0.5
+           ],
+           0
+          ],
+          [
+           [
+            "fold-yacht",
+            0.67
+           ],
+           0
+          ]
+         ],
+         "x": 0,
+         "opacity": [
+          [
+           "fold-yacht",
+           0
+          ],
+          [
+           [
+            "fold-yacht",
+            0.3
+           ],
+           1
+          ]
+         ]
+        },
+        "why": "enters inside the tray with a short fade+drop, lands once (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         77.4633333333,
+         0
+        ],
+        [
+         77.4667,
+         -0.012374,
+         "linear"
+        ],
+        [
+         77.500033,
+         -1.353889,
+         "linear"
+        ],
+        [
+         77.533367,
+         -4.505796,
+         "linear"
+        ],
+        [
+         77.5667,
+         -8.891289,
+         "linear"
+        ],
+        [
+         77.600033,
+         -13.933562,
+         "linear"
+        ],
+        [
+         77.633367,
+         -19.753101,
+         "linear"
+        ],
+        [
+         77.6667,
+         -28.74658,
+         "linear"
+        ],
+        [
+         77.700033,
+         -40.91144,
+         "linear"
+        ],
+        [
+         77.733367,
+         -55.94506,
+         "linear"
+        ],
+        [
+         77.7667,
+         -73.544822,
+         "linear"
+        ],
+        [
+         77.800033,
+         -93.408106,
+         "linear"
+        ],
+        [
+         77.833367,
+         -115.232292,
+         "linear"
+        ],
+        [
+         77.8667,
+         -138.714761,
+         "linear"
+        ],
+        [
+         77.900033,
+         -163.552893,
+         "linear"
+        ],
+        [
+         77.933367,
+         -189.444069,
+         "linear"
+        ],
+        [
+         77.9667,
+         -216.085669,
+         "linear"
+        ],
+        [
+         78.000033,
+         -243.175073,
+         "linear"
+        ],
+        [
+         78.033367,
+         -270.409662,
+         "linear"
+        ],
+        [
+         78.0667,
+         -297.486816,
+         "linear"
+        ],
+        [
+         78.100033,
+         -324.103916,
+         "linear"
+        ],
+        [
+         78.133367,
+         -349.958342,
+         "linear"
+        ],
+        [
+         78.1667,
+         -374.747475,
+         "linear"
+        ],
+        [
+         78.200033,
+         -398.168694,
+         "linear"
+        ],
+        [
+         78.233367,
+         -419.919382,
+         "linear"
+        ],
+        [
+         78.2667,
+         -439.696917,
+         "linear"
+        ],
+        [
+         78.300033,
+         -457.19868,
+         "linear"
+        ],
+        [
+         78.333367,
+         -472.122052,
+         "linear"
+        ],
+        [
+         78.3667,
+         -484.164413,
+         "linear"
+        ],
+        [
+         78.400033,
+         -493.023144,
+         "linear"
+        ],
+        [
+         78.433367,
+         -498.395624,
+         "linear"
+        ],
+        [
+         78.463333,
+         -500.0,
+         "linear"
+        ]
+       ],
+       "x": [
+        [
+         77.4633333333,
+         0
+        ],
+        [
+         77.4667,
+         6.8e-05,
+         "linear"
+        ],
+        [
+         77.500033,
+         0.007884,
+         "linear"
+        ],
+        [
+         77.533367,
+         0.028054,
+         "linear"
+        ],
+        [
+         77.5667,
+         0.05969,
+         "linear"
+        ],
+        [
+         77.600033,
+         0.101903,
+         "linear"
+        ],
+        [
+         77.633367,
+         0.153804,
+         "linear"
+        ],
+        [
+         77.6667,
+         0.214505,
+         "linear"
+        ],
+        [
+         77.700033,
+         0.283115,
+         "linear"
+        ],
+        [
+         77.733367,
+         0.358747,
+         "linear"
+        ],
+        [
+         77.7667,
+         0.440511,
+         "linear"
+        ],
+        [
+         77.800033,
+         0.527519,
+         "linear"
+        ],
+        [
+         77.833367,
+         0.618881,
+         "linear"
+        ],
+        [
+         77.8667,
+         0.713709,
+         "linear"
+        ],
+        [
+         77.900033,
+         0.811115,
+         "linear"
+        ],
+        [
+         77.933367,
+         0.910208,
+         "linear"
+        ],
+        [
+         77.9667,
+         1.0101,
+         "linear"
+        ],
+        [
+         78.000033,
+         1.109902,
+         "linear"
+        ],
+        [
+         78.033367,
+         1.208726,
+         "linear"
+        ],
+        [
+         78.0667,
+         1.305682,
+         "linear"
+        ],
+        [
+         78.100033,
+         1.399882,
+         "linear"
+        ],
+        [
+         78.133367,
+         1.490436,
+         "linear"
+        ],
+        [
+         78.1667,
+         1.576457,
+         "linear"
+        ],
+        [
+         78.200033,
+         1.657054,
+         "linear"
+        ],
+        [
+         78.233367,
+         1.731339,
+         "linear"
+        ],
+        [
+         78.2667,
+         1.798423,
+         "linear"
+        ],
+        [
+         78.300033,
+         1.857417,
+         "linear"
+        ],
+        [
+         78.333367,
+         1.907433,
+         "linear"
+        ],
+        [
+         78.3667,
+         1.947581,
+         "linear"
+        ],
+        [
+         78.400033,
+         1.976973,
+         "linear"
+        ],
+        [
+         78.433367,
+         1.99472,
+         "linear"
+        ],
+        [
+         78.463333,
+         2.0,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         77.500033,
+         1.0,
+         "linear"
+        ],
+        [
+         77.833367,
+         0.0,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "station-canoe",
+    "type": "group",
+    "box": [
+     494,
+     0,
+     0,
+     0
+    ],
+    "children": [
+     {
+      "id": "illustrated-key-canoe",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       426
+      ],
+      "origin": [
+       0,
+       1
+      ],
+      "tracks": {
+       "y": {
+        "use": "list-leaves-y"
+       },
+       "stretchY": {
+        "use": "list-leaves-tilt"
+       },
+       "opacity": [
+        [
+         51.6,
+         1.0,
+         "linear"
+        ],
+        [
+         51.9,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "time": [
+       0,
+       "bare-numbers"
+      ],
+      "children": [
+       {
+        "id": "canoe-print-contact-shadow",
+        "type": "image",
+        "asset": "sticker-canoe-shadow",
+        "box": [
+         -94.0,
+         250,
+         188,
+         105
+        ],
+        "time": [
+         "word-canoe",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "origin": [
+         0.5,
+         0.809524
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-canoe",
+           0.325
+          ],
+          [
+           [
+            "word-canoe",
+            0.075
+           ],
+           0.5
+          ]
+         ]
+        }
+       },
+       {
+        "id": "canoe-print",
+        "type": "image",
+        "asset": "sticker-canoe",
+        "box": [
+         -94.0,
+         250,
+         188,
+         105
+        ],
+        "time": [
+         "word-canoe",
+         "closing-cut"
+        ],
+        "origin": [
+         0.5,
+         0.809524
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-canoe",
+           0.65
+          ],
+          [
+           [
+            "word-canoe",
+            0.075
+           ],
+           1
+          ]
+         ]
+        },
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "canoe-stone",
+        "type": "image",
+        "asset": "canoe-stone-glazed",
+        "box": [
+         -83,
+         337,
+         166,
+         77
+        ],
+        "time": [
+         "word-canoe",
+         "closing-cut"
+        ],
+        "origin": [
+         0.5,
+         1
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-canoe",
+           0.65
+          ],
+          [
+           [
+            "word-canoe",
+            0.075
+           ],
+           1
+          ]
+         ],
+         "y": [
+          [
+           "word-canoe",
+           333
+          ],
+          [
+           [
+            "word-canoe",
+            0.1
+           ],
+           337
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "canoe-numeral",
+      "type": "image",
+      "asset": "one-number-2",
+      "box": [
+       -21.5,
+       473,
+       43,
+       67
+      ],
+      "time": [
+       "value-2",
+       [
+        "size-suppose",
+        0.08
+       ]
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         "value-2",
+         0.65
+        ],
+        [
+         [
+          "value-2",
+          0.075
+         ],
+         1
+        ]
+       ],
+       "scale": {
+        "base": [
+         [
+          "value-2",
+          0.9
+         ],
+         [
+          [
+           "value-2",
+           0.09
+          ],
+          1
+         ]
+        ],
+        "add": [
+         {
+          "signal": "pulse-2-b012",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "scan-ink-2",
+      "type": "image",
+      "asset": "numbers-only-lit-2",
+      "box": [
+       -21.5,
+       473,
+       43,
+       67
+      ],
+      "time": [
+       "bare-scan-2",
+       [
+        "bare-scan-2",
+        0.38
+       ]
+      ],
+      "tracks": {
+       "opacity": 0,
+       "sweep": [
+        [
+         "bare-scan-2",
+         -0.5
+        ],
+        [
+         [
+          "bare-scan-2",
+          0.38
+         ],
+         1.5
+        ]
+       ]
+      },
+      "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+     },
+     {
+      "id": "two-registration-tongue",
+      "type": "image",
+      "asset": "swap-tongue",
+      "box": [
+       -34,
+       381,
+       47,
+       30
+      ],
+      "time": [
+       "swap-watch",
+       "closing-cut"
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         64.75333333329999,
+         1
+        ],
+        [
+         64.9533333333,
+         0
+        ]
+       ],
+       "scale": [
+        [
+         "arithmetic-before",
+         1
+        ],
+        [
+         [
+          "arithmetic-before",
+          0.32
+         ],
+         0
+        ]
+       ]
+      },
+      "origin": [
+       0.723404255319149,
+       0.9333333333333333
+      ],
+      "children": []
+     },
+     {
+      "id": "withdraw-canoe",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       0,
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "comparison-canoe",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "swap-watch",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "canoe-fired-edge",
+          "type": "image",
+          "asset": "swap-canoe-edge",
+          "box": [
+           -73.0,
+           402,
+           146,
+           7
+          ],
+          "time": [
+           "swap-trade",
+           [
+            "swap-trade",
+            2.15
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             64.6533333333,
+             0
+            ],
+            [
+             64.666633,
+             0.001732,
+             "linear"
+            ],
+            [
+             64.699967,
+             0.020373,
+             "linear"
+            ],
+            [
+             64.7333,
+             0.057196,
+             "linear"
+            ],
+            [
+             64.766633,
+             0.109374,
+             "linear"
+            ],
+            [
+             64.799967,
+             0.174078,
+             "linear"
+            ],
+            [
+             64.8333,
+             0.248481,
+             "linear"
+            ],
+            [
+             64.866633,
+             0.329756,
+             "linear"
+            ],
+            [
+             64.899967,
+             0.415076,
+             "linear"
+            ],
+            [
+             64.9333,
+             0.501612,
+             "linear"
+            ],
+            [
+             64.966633,
+             0.586538,
+             "linear"
+            ],
+            [
+             64.999967,
+             0.667026,
+             "linear"
+            ],
+            [
+             65.0333,
+             0.740248,
+             "linear"
+            ],
+            [
+             65.066633,
+             0.803377,
+             "linear"
+            ],
+            [
+             65.099967,
+             0.853585,
+             "linear"
+            ],
+            [
+             65.1333,
+             0.888045,
+             "linear"
+            ],
+            [
+             65.166633,
+             0.905527,
+             "linear"
+            ],
+            [
+             65.199967,
+             0.918937,
+             "linear"
+            ],
+            [
+             65.2333,
+             0.931643,
+             "linear"
+            ],
+            [
+             65.266633,
+             0.943554,
+             "linear"
+            ],
+            [
+             65.299967,
+             0.954579,
+             "linear"
+            ],
+            [
+             65.3333,
+             0.964628,
+             "linear"
+            ],
+            [
+             65.366633,
+             0.973609,
+             "linear"
+            ],
+            [
+             65.399967,
+             0.981432,
+             "linear"
+            ],
+            [
+             65.4333,
+             0.988006,
+             "linear"
+            ],
+            [
+             65.466633,
+             0.99324,
+             "linear"
+            ],
+            [
+             65.499967,
+             0.997042,
+             "linear"
+            ],
+            [
+             65.5333,
+             0.999323,
+             "linear"
+            ],
+            [
+             65.563333,
+             1.0,
+             "linear"
+            ],
+            [
+             65.9133333333,
+             1
+            ],
+            [
+             65.9333,
+             0.999412,
+             "linear"
+            ],
+            [
+             65.966633,
+             0.995949,
+             "linear"
+            ],
+            [
+             65.999967,
+             0.989674,
+             "linear"
+            ],
+            [
+             66.0333,
+             0.980919,
+             "linear"
+            ],
+            [
+             66.066633,
+             0.970017,
+             "linear"
+            ],
+            [
+             66.099967,
+             0.957304,
+             "linear"
+            ],
+            [
+             66.1333,
+             0.943112,
+             "linear"
+            ],
+            [
+             66.166633,
+             0.927774,
+             "linear"
+            ],
+            [
+             66.199967,
+             0.911625,
+             "linear"
+            ],
+            [
+             66.2333,
+             0.89439,
+             "linear"
+            ],
+            [
+             66.266633,
+             0.867129,
+             "linear"
+            ],
+            [
+             66.299967,
+             0.828104,
+             "linear"
+            ],
+            [
+             66.3333,
+             0.779034,
+             "linear"
+            ],
+            [
+             66.366633,
+             0.721639,
+             "linear"
+            ],
+            [
+             66.399967,
+             0.657636,
+             "linear"
+            ],
+            [
+             66.4333,
+             0.588746,
+             "linear"
+            ],
+            [
+             66.466633,
+             0.516688,
+             "linear"
+            ],
+            [
+             66.499967,
+             0.443181,
+             "linear"
+            ],
+            [
+             66.5333,
+             0.369944,
+             "linear"
+            ],
+            [
+             66.566633,
+             0.298697,
+             "linear"
+            ],
+            [
+             66.599967,
+             0.231158,
+             "linear"
+            ],
+            [
+             66.6333,
+             0.169047,
+             "linear"
+            ],
+            [
+             66.666633,
+             0.114083,
+             "linear"
+            ],
+            [
+             66.699967,
+             0.067985,
+             "linear"
+            ],
+            [
+             66.7333,
+             0.032472,
+             "linear"
+            ],
+            [
+             66.766633,
+             0.009265,
+             "linear"
+            ],
+            [
+             66.799967,
+             8.1e-05,
+             "linear"
+            ],
+            [
+             66.803333,
+             0.0,
+             "linear"
+            ]
+           ],
+           "opacity": 0
+          }
+         },
+         {
+          "id": "canoe-projected-slip",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           404
+          ],
+          "time": [
+           "swap-watch",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "canoe-station-shadow",
+            "type": "image",
+            "asset": "fold-station-shadow",
+            "box": [
+             -93,
+             185,
+             186,
+             219
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "tracks": {
+             "x": [
+              [
+               "swap-watch",
+               -84
+              ],
+              [
+               [
+                "swap-watch",
+                0.48
+               ],
+               -91.5
+              ],
+              [
+               "swap-trade",
+               -91.5
+              ],
+              [
+               [
+                "swap-trade",
+                0.5
+               ],
+               -84
+              ],
+              [
+               [
+                "swap-trade",
+                1.57
+               ],
+               -84
+              ],
+              [
+               [
+                "swap-trade",
+                2.15
+               ],
+               -91.5
+              ]
+             ],
+             "y": [
+              [
+               "swap-watch",
+               217
+              ],
+              [
+               [
+                "swap-watch",
+                0.48
+               ],
+               187
+              ],
+              [
+               "swap-trade",
+               187
+              ],
+              [
+               [
+                "swap-trade",
+                0.5
+               ],
+               217
+              ],
+              [
+               [
+                "swap-trade",
+                1.57
+               ],
+               217
+              ],
+              [
+               [
+                "swap-trade",
+                2.15
+               ],
+               187
+              ],
+              [
+               [
+                "arithmetic-begin",
+                0.04
+               ],
+               187
+              ],
+              [
+               [
+                "arithmetic-begin",
+                0.26
+               ],
+               199
+              ]
+             ],
+             "blur": [
+              [
+               "swap-watch",
+               9.1
+              ],
+              [
+               [
+                "swap-watch",
+                0.48
+               ],
+               1.6
+              ],
+              [
+               "swap-trade",
+               1.6
+              ],
+              [
+               [
+                "swap-trade",
+                0.5
+               ],
+               9.1
+              ],
+              [
+               [
+                "swap-trade",
+                1.57
+               ],
+               9.1
+              ],
+              [
+               [
+                "swap-trade",
+                2.15
+               ],
+               1.6
+              ],
+              [
+               [
+                "arithmetic-begin",
+                0.04
+               ],
+               1.6
+              ],
+              [
+               [
+                "arithmetic-begin",
+                0.26
+               ],
+               5
+              ]
+             ],
+             "opacity": 0
+            },
+            "children": [],
+            "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+           },
+           {
+            "id": "canoe-clear-support",
+            "type": "image",
+            "asset": "fold-station-slip",
+            "box": [
+             -93,
+             185,
+             186,
+             219
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "tracks": {
+             "opacity": 0
+            },
+            "children": [],
+            "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+           },
+           {
+            "id": "comparison-canoe-print-contact-shadow",
+            "type": "image",
+            "asset": "sticker-canoe-shadow",
+            "box": [
+             -94.0,
+             250,
+             188,
+             105
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+            "tracks": {
+             "x": [
+              [
+               65.1033333333,
+               -94.0
+              ],
+              [
+               66.1283333333,
+               -88.0
+              ],
+              [
+               67.1533333333,
+               -94.0
+              ]
+             ],
+             "y": [
+              [
+               65.1033333333,
+               250
+              ],
+              [
+               66.1283333333,
+               259
+              ],
+              [
+               67.1533333333,
+               250
+              ]
+             ],
+             "blur": [
+              [
+               65.1033333333,
+               0
+              ],
+              [
+               66.1283333333,
+               4
+              ],
+              [
+               67.1533333333,
+               0
+              ]
+             ],
+             "opacity": [
+              [
+               65.1033333333,
+               0.5
+              ],
+              [
+               66.1283333333,
+               0.325
+              ],
+              [
+               67.1533333333,
+               0.5
+              ]
+             ]
+            }
+           },
+           {
+            "id": "comparison-canoe-stone-contact-shadow",
+            "type": "image",
+            "asset": "canoe-stone-glazed",
+            "box": [
+             -83,
+             337,
+             166,
+             77
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "tracks": {
+             "x": [
+              [
+               65.1033333333,
+               -81.5
+              ],
+              [
+               66.1283333333,
+               -78.5
+              ],
+              [
+               67.1533333333,
+               -81.5
+              ]
+             ],
+             "y": [
+              [
+               65.1033333333,
+               339
+              ],
+              [
+               66.1283333333,
+               344
+              ],
+              [
+               67.1533333333,
+               339
+              ]
+             ],
+             "blur": [
+              [
+               65.1033333333,
+               1.2
+              ],
+              [
+               66.1283333333,
+               3.5
+              ],
+              [
+               67.1533333333,
+               1.2
+              ]
+             ],
+             "opacity": [
+              [
+               65.1033333333,
+               0.38
+              ],
+              [
+               66.1283333333,
+               0.26
+              ],
+              [
+               67.1533333333,
+               0.38
+              ]
+             ],
+             "brightness": 0
+            },
+            "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+           },
+           {
+            "id": "comparison-canoe-print",
+            "type": "image",
+            "asset": "sticker-canoe",
+            "box": [
+             -94.0,
+             250,
+             188,
+             105
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "tracks": {},
+            "children": [],
+            "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+           },
+           {
+            "id": "comparison-canoe-stone",
+            "type": "image",
+            "asset": "canoe-stone-glazed",
+            "box": [
+             -83,
+             337,
+             166,
+             77
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "tracks": {},
+            "children": []
+           },
+           {
+            "id": "canoe-clay-reflection",
+            "type": "image",
+            "asset": "swap-stone-reflection",
+            "box": [
+             -75.0,
+             345,
+             150,
+             59
+            ],
+            "time": [
+             "swap-canoes",
+             [
+              "swap-canoes",
+              0.56
+             ]
+            ],
+            "tracks": {
+             "opacity": 0,
+             "sweep": [
+              [
+               "swap-canoes",
+               -0.35
+              ],
+              [
+               [
+                "swap-canoes",
+                0.53
+               ],
+               1.4
+              ]
+             ]
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+           }
+          ],
+          "tracks": {
+           "stretchY": 1,
+           "scale": {
+            "base": 1,
+            "add": [
+             {
+              "signal": "pulse-canoe-b014",
+              "out": "scale",
+              "gain": 1
+             }
+            ]
+           }
+          },
+          "origin": [
+           0,
+           1
+          ]
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           63.7133333333,
+           -36
+          ],
+          [
+           64.2633333333,
+           0
+          ],
+          [
+           65.10333333329999,
+           0
+          ],
+          [
+           66.12833333329999,
+           -95
+          ],
+          [
+           67.1533333333,
+           0
+          ]
+         ],
+         "x": [
+          [
+           63.7133333333,
+           -28
+          ],
+          [
+           65.10333333329999,
+           -28
+          ],
+          [
+           67.1533333333,
+           492
+          ]
+         ],
+         "opacity": [
+          [
+           63.7133333333,
+           0
+          ],
+          [
+           64.0133333333,
+           1
+          ]
+         ],
+         "scale": [
+          [
+           65.10333333329999,
+           1
+          ],
+          [
+           66.12833333329999,
+           1.05
+          ],
+          [
+           67.1533333333,
+           1
+          ]
+         ]
+        },
+        "why": "canoe enters INSIDE the tray (short fade+drop, never crosses the rim); swap = one lifted arc (low), no squash (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         71.5333333333,
+         0
+        ],
+        [
+         71.533367,
+         -1e-06,
+         "linear"
+        ],
+        [
+         71.5667,
+         -1.091402,
+         "linear"
+        ],
+        [
+         71.600033,
+         -4.018982,
+         "linear"
+        ],
+        [
+         71.633367,
+         -8.269851,
+         "linear"
+        ],
+        [
+         71.6667,
+         -13.331122,
+         "linear"
+        ],
+        [
+         71.700033,
+         -19.500753,
+         "linear"
+        ],
+        [
+         71.733367,
+         -31.04187,
+         "linear"
+        ],
+        [
+         71.7667,
+         -48.068161,
+         "linear"
+        ],
+        [
+         71.800033,
+         -69.881229,
+         "linear"
+        ],
+        [
+         71.833367,
+         -95.782677,
+         "linear"
+        ],
+        [
+         71.8667,
+         -125.074108,
+         "linear"
+        ],
+        [
+         71.900033,
+         -157.057125,
+         "linear"
+        ],
+        [
+         71.933367,
+         -191.03333,
+         "linear"
+        ],
+        [
+         71.9667,
+         -226.304328,
+         "linear"
+        ],
+        [
+         72.000033,
+         -262.17172,
+         "linear"
+        ],
+        [
+         72.033367,
+         -297.937109,
+         "linear"
+        ],
+        [
+         72.0667,
+         -332.902099,
+         "linear"
+        ],
+        [
+         72.100033,
+         -366.368293,
+         "linear"
+        ],
+        [
+         72.133367,
+         -397.637293,
+         "linear"
+        ],
+        [
+         72.1667,
+         -426.010703,
+         "linear"
+        ],
+        [
+         72.200033,
+         -450.790125,
+         "linear"
+        ],
+        [
+         72.233367,
+         -471.277162,
+         "linear"
+        ],
+        [
+         72.2667,
+         -486.773418,
+         "linear"
+        ],
+        [
+         72.300033,
+         -496.580495,
+         "linear"
+        ],
+        [
+         72.333333,
+         -500.0,
+         "linear"
+        ]
+       ],
+       "x": [
+        [
+         71.5333333333,
+         0
+        ],
+        [
+         71.533367,
+         0.0,
+         "linear"
+        ],
+        [
+         71.5667,
+         0.065957,
+         "linear"
+        ],
+        [
+         71.600033,
+         0.256035,
+         "linear"
+        ],
+        [
+         71.633367,
+         0.558949,
+         "linear"
+        ],
+        [
+         71.6667,
+         0.963414,
+         "linear"
+        ],
+        [
+         71.700033,
+         1.458146,
+         "linear"
+        ],
+        [
+         71.733367,
+         2.031859,
+         "linear"
+        ],
+        [
+         71.7667,
+         2.67327,
+         "linear"
+        ],
+        [
+         71.800033,
+         3.371093,
+         "linear"
+        ],
+        [
+         71.833367,
+         4.114043,
+         "linear"
+        ],
+        [
+         71.8667,
+         4.890836,
+         "linear"
+        ],
+        [
+         71.900033,
+         5.690188,
+         "linear"
+        ],
+        [
+         71.933367,
+         6.500813,
+         "linear"
+        ],
+        [
+         71.9667,
+         7.311426,
+         "linear"
+        ],
+        [
+         72.000033,
+         8.110744,
+         "linear"
+        ],
+        [
+         72.033367,
+         8.88748,
+         "linear"
+        ],
+        [
+         72.0667,
+         9.630352,
+         "linear"
+        ],
+        [
+         72.100033,
+         10.328073,
+         "linear"
+        ],
+        [
+         72.133367,
+         10.969359,
+         "linear"
+        ],
+        [
+         72.1667,
+         11.542926,
+         "linear"
+        ],
+        [
+         72.200033,
+         12.037488,
+         "linear"
+        ],
+        [
+         72.233367,
+         12.441762,
+         "linear"
+        ],
+        [
+         72.2667,
+         12.744461,
+         "linear"
+        ],
+        [
+         72.300033,
+         12.934302,
+         "linear"
+        ],
+        [
+         72.333333,
+         13.0,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         71.5333,
+         1,
+         "linear"
+        ],
+        [
+         71.8667,
+         0
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "station-galleon",
+    "type": "group",
+    "box": [
+     986,
+     0,
+     0,
+     0
+    ],
+    "children": [
+     {
+      "id": "illustrated-key-galleon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       426
+      ],
+      "origin": [
+       0,
+       1
+      ],
+      "tracks": {
+       "y": {
+        "use": "list-leaves-y"
+       },
+       "stretchY": {
+        "use": "list-leaves-tilt"
+       },
+       "opacity": [
+        [
+         51.6,
+         1.0,
+         "linear"
+        ],
+        [
+         51.9,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "time": [
+       0,
+       "bare-numbers"
+      ],
+      "children": [
+       {
+        "id": "galleon-print-contact-shadow",
+        "type": "image",
+        "asset": "sticker-galleon-shadow",
+        "box": [
+         -95.0,
+         174,
+         190,
+         181
+        ],
+        "time": [
+         "word-galleon",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "origin": [
+         0.5,
+         0.889503
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-galleon",
+           0.325
+          ],
+          [
+           [
+            "word-galleon",
+            0.075
+           ],
+           0.5
+          ]
+         ]
+        }
+       },
+       {
+        "id": "galleon-print",
+        "type": "image",
+        "asset": "sticker-galleon",
+        "box": [
+         -95.0,
+         174,
+         190,
+         181
+        ],
+        "time": [
+         "word-galleon",
+         "closing-cut"
+        ],
+        "origin": [
+         0.5,
+         0.889503
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-galleon",
+           0.65
+          ],
+          [
+           [
+            "word-galleon",
+            0.075
+           ],
+           1
+          ]
+         ]
+        },
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "galleon-stone",
+        "type": "image",
+        "asset": "galleon-stone-glazed",
+        "box": [
+         -91,
+         337,
+         182,
+         77
+        ],
+        "time": [
+         "word-galleon",
+         "closing-cut"
+        ],
+        "origin": [
+         0.5,
+         1
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "word-galleon",
+           0.65
+          ],
+          [
+           [
+            "word-galleon",
+            0.075
+           ],
+           1
+          ]
+         ],
+         "y": [
+          [
+           "word-galleon",
+           333
+          ],
+          [
+           [
+            "word-galleon",
+            0.1
+           ],
+           337
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "galleon-numeral",
+      "type": "image",
+      "asset": "one-number-8",
+      "box": [
+       -23.0,
+       473,
+       46,
+       67
+      ],
+      "time": [
+       "value-8",
+       [
+        "size-suppose",
+        0.08
+       ]
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         "value-8",
+         0.65
+        ],
+        [
+         [
+          "value-8",
+          0.075
+         ],
+         1
+        ]
+       ],
+       "scale": {
+        "base": [
+         [
+          "value-8",
+          0.9
+         ],
+         [
+          [
+           "value-8",
+           0.09
+          ],
+          1
+         ]
+        ],
+        "add": [
+         {
+          "signal": "pulse-8-b012-15",
+          "out": "scale",
+          "gain": 1
+         }
+        ]
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "scan-ink-8",
+      "type": "image",
+      "asset": "numbers-only-lit-8",
+      "box": [
+       -23.0,
+       473,
+       46,
+       67
+      ],
+      "time": [
+       "bare-scan-8",
+       [
+        "bare-scan-8",
+        0.38
+       ]
+      ],
+      "tracks": {
+       "opacity": 0,
+       "sweep": [
+        [
+         "bare-scan-8",
+         -0.5
+        ],
+        [
+         [
+          "bare-scan-8",
+          0.38
+         ],
+         1.5
+        ]
+       ]
+      },
+      "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+     },
+     {
+      "id": "inspect-8",
+      "type": "image",
+      "box": [
+       -23.0,
+       473,
+       46,
+       67
+      ],
+      "time": [
+       "fold-look-eight",
+       [
+        "fold-look-eight",
+        0.54
+       ]
+      ],
+      "asset": "numbers-only-lit-8",
+      "tracks": {
+       "opacity": 0,
+       "sweep": [
+        [
+         "fold-look-eight",
+         -0.35
+        ],
+        [
+         [
+          "fold-look-eight",
+          0.46
+         ],
+         1.25
+        ]
+       ]
+      },
+      "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+     },
+     {
+      "id": "withdraw-galleon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       0,
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "comparison-galleon",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "fold-galleon",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "galleon-fired-edge",
+          "type": "image",
+          "asset": "swap-galleon-edge",
+          "box": [
+           -80.5,
+           402,
+           161,
+           7
+          ],
+          "time": [
+           [
+            "swap-trade",
+            0.08
+           ],
+           [
+            "swap-trade",
+            2.21
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             64.7333333333,
+             0
+            ],
+            [
+             64.766633,
+             0.009985,
+             "linear"
+            ],
+            [
+             64.799967,
+             0.03826,
+             "linear"
+            ],
+            [
+             64.8333,
+             0.08224,
+             "linear"
+            ],
+            [
+             64.866633,
+             0.139339,
+             "linear"
+            ],
+            [
+             64.899967,
+             0.206974,
+             "linear"
+            ],
+            [
+             64.9333,
+             0.282559,
+             "linear"
+            ],
+            [
+             64.966633,
+             0.36351,
+             "linear"
+            ],
+            [
+             64.999967,
+             0.447241,
+             "linear"
+            ],
+            [
+             65.0333,
+             0.531169,
+             "linear"
+            ],
+            [
+             65.066633,
+             0.612708,
+             "linear"
+            ],
+            [
+             65.099967,
+             0.689274,
+             "linear"
+            ],
+            [
+             65.1333,
+             0.758282,
+             "linear"
+            ],
+            [
+             65.166633,
+             0.817146,
+             "linear"
+            ],
+            [
+             65.199967,
+             0.863283,
+             "linear"
+            ],
+            [
+             65.2333,
+             0.894108,
+             "linear"
+            ],
+            [
+             65.266633,
+             0.91161,
+             "linear"
+            ],
+            [
+             65.299967,
+             0.927625,
+             "linear"
+            ],
+            [
+             65.3333,
+             0.942703,
+             "linear"
+            ],
+            [
+             65.366633,
+             0.956583,
+             "linear"
+            ],
+            [
+             65.399967,
+             0.969001,
+             "linear"
+            ],
+            [
+             65.4333,
+             0.979695,
+             "linear"
+            ],
+            [
+             65.466633,
+             0.988403,
+             "linear"
+            ],
+            [
+             65.499967,
+             0.994862,
+             "linear"
+            ],
+            [
+             65.5333,
+             0.99881,
+             "linear"
+            ],
+            [
+             65.563333,
+             1.0,
+             "linear"
+            ],
+            [
+             65.9133333333,
+             1
+            ],
+            [
+             65.9333,
+             0.999629,
+             "linear"
+            ],
+            [
+             65.966633,
+             0.997418,
+             "linear"
+            ],
+            [
+             65.999967,
+             0.993343,
+             "linear"
+            ],
+            [
+             66.0333,
+             0.987553,
+             "linear"
+            ],
+            [
+             66.066633,
+             0.980195,
+             "linear"
+            ],
+            [
+             66.099967,
+             0.971415,
+             "linear"
+            ],
+            [
+             66.1333,
+             0.961361,
+             "linear"
+            ],
+            [
+             66.166633,
+             0.95018,
+             "linear"
+            ],
+            [
+             66.199967,
+             0.93802,
+             "linear"
+            ],
+            [
+             66.2333,
+             0.925028,
+             "linear"
+            ],
+            [
+             66.266633,
+             0.91135,
+             "linear"
+            ],
+            [
+             66.299967,
+             0.896847,
+             "linear"
+            ],
+            [
+             66.3333,
+             0.872465,
+             "linear"
+            ],
+            [
+             66.366633,
+             0.835209,
+             "linear"
+            ],
+            [
+             66.399967,
+             0.786947,
+             "linear"
+            ],
+            [
+             66.4333,
+             0.729542,
+             "linear"
+            ],
+            [
+             66.466633,
+             0.66486,
+             "linear"
+            ],
+            [
+             66.499967,
+             0.594767,
+             "linear"
+            ],
+            [
+             66.5333,
+             0.521127,
+             "linear"
+            ],
+            [
+             66.566633,
+             0.445807,
+             "linear"
+            ],
+            [
+             66.599967,
+             0.370672,
+             "linear"
+            ],
+            [
+             66.6333,
+             0.297587,
+             "linear"
+            ],
+            [
+             66.666633,
+             0.228417,
+             "linear"
+            ],
+            [
+             66.699967,
+             0.165028,
+             "linear"
+            ],
+            [
+             66.7333,
+             0.109285,
+             "linear"
+            ],
+            [
+             66.766633,
+             0.063054,
+             "linear"
+            ],
+            [
+             66.799967,
+             0.028199,
+             "linear"
+            ],
+            [
+             66.8333,
+             0.006587,
+             "linear"
+            ],
+            [
+             66.863333,
+             0.0,
+             "linear"
+            ]
+           ],
+           "opacity": 0
+          }
+         },
+         {
+          "id": "galleon-projected-slip",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           404
+          ],
+          "time": [
+           "fold-galleon",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "galleon-station-shadow",
+            "type": "image",
+            "box": [
+             -93,
+             185,
+             186,
+             219
+            ],
+            "time": [
+             "fold-galleon",
+             "closing-cut"
+            ],
+            "asset": "fold-station-shadow",
+            "tracks": {
+             "x": [
+              [
+               "fold-galleon",
+               -84
+              ],
+              [
+               [
+                "fold-galleon",
+                0.69
+               ],
+               -91.5
+              ],
+              [
+               [
+                "swap-trade",
+                0.08
+               ],
+               -91.5
+              ],
+              [
+               [
+                "swap-trade",
+                0.59
+               ],
+               -84
+              ],
+              [
+               [
+                "swap-trade",
+                1.64
+               ],
+               -84
+              ],
+              [
+               [
+                "swap-trade",
+                2.21
+               ],
+               -91.5
+              ]
+             ],
+             "y": [
+              [
+               "fold-galleon",
+               201
+              ],
+              [
+               [
+                "fold-galleon",
+                0.69
+               ],
+               187
+              ],
+              [
+               [
+                "swap-trade",
+                0.08
+               ],
+               187
+              ],
+              [
+               [
+                "swap-trade",
+                0.59
+               ],
+               217
+              ],
+              [
+               [
+                "swap-trade",
+                1.64
+               ],
+               217
+              ],
+              [
+               [
+                "swap-trade",
+                2.21
+               ],
+               187
+              ],
+              [
+               "arithmetic-before",
+               187
+              ],
+              [
+               [
+                "arithmetic-before",
+                0.22
+               ],
+               199
+              ]
+             ],
+             "blur": [
+              [
+               "fold-galleon",
+               5.3
+              ],
+              [
+               [
+                "fold-galleon",
+                0.69
+               ],
+               1.6
+              ],
+              [
+               [
+                "swap-trade",
+                0.08
+               ],
+               1.6
+              ],
+              [
+               [
+                "swap-trade",
+                0.59
+               ],
+               9.1
+              ],
+              [
+               [
+                "swap-trade",
+                1.64
+               ],
+               9.1
+              ],
+              [
+               [
+                "swap-trade",
+                2.21
+               ],
+               1.6
+              ],
+              [
+               "arithmetic-before",
+               1.6
+              ],
+              [
+               [
+                "arithmetic-before",
+                0.22
+               ],
+               5
+              ]
+             ],
+             "opacity": 0
+            },
+            "children": [],
+            "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+           },
+           {
+            "id": "galleon-clear-support",
+            "type": "image",
+            "box": [
+             -93,
+             185,
+             186,
+             219
+            ],
+            "time": [
+             "fold-galleon",
+             "closing-cut"
+            ],
+            "asset": "fold-station-slip",
+            "tracks": {
+             "opacity": 0
+            },
+            "children": [],
+            "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+           },
+           {
+            "id": "comparison-galleon-stone-contact-shadow",
+            "type": "image",
+            "asset": "galleon-stone-glazed",
+            "box": [
+             -91,
+             337,
+             182,
+             77
+            ],
+            "time": [
+             "fold-galleon",
+             "closing-cut"
+            ],
+            "tracks": {
+             "x": [
+              [
+               64.7533333333,
+               -89.5
+              ],
+              [
+               65.7783333333,
+               -86.5
+              ],
+              [
+               66.8033333333,
+               -89.5
+              ]
+             ],
+             "y": [
+              [
+               64.7533333333,
+               339
+              ],
+              [
+               65.7783333333,
+               344
+              ],
+              [
+               66.8033333333,
+               339
+              ]
+             ],
+             "blur": [
+              [
+               64.7533333333,
+               1.2
+              ],
+              [
+               65.7783333333,
+               3.5
+              ],
+              [
+               66.8033333333,
+               1.2
+              ]
+             ],
+             "opacity": [
+              [
+               64.7533333333,
+               0.38
+              ],
+              [
+               65.7783333333,
+               0.26
+              ],
+              [
+               66.8033333333,
+               0.38
+              ]
+             ],
+             "brightness": 0
+            },
+            "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+           },
+           {
+            "id": "comparison-galleon-print-contact-shadow",
+            "type": "image",
+            "asset": "sticker-galleon-shadow",
+            "box": [
+             -95.0,
+             174,
+             190,
+             181
+            ],
+            "time": [
+             "fold-galleon",
+             "closing-cut"
+            ],
+            "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+            "tracks": {
+             "x": [
+              [
+               64.7533333333,
+               -95.0
+              ],
+              [
+               65.7783333333,
+               -89.0
+              ],
+              [
+               66.8033333333,
+               -95.0
+              ]
+             ],
+             "y": [
+              [
+               64.7533333333,
+               174
+              ],
+              [
+               65.7783333333,
+               183
+              ],
+              [
+               66.8033333333,
+               174
+              ]
+             ],
+             "blur": [
+              [
+               64.7533333333,
+               0
+              ],
+              [
+               65.7783333333,
+               4
+              ],
+              [
+               66.8033333333,
+               0
+              ]
+             ],
+             "opacity": [
+              [
+               64.7533333333,
+               0.5
+              ],
+              [
+               65.7783333333,
+               0.325
+              ],
+              [
+               66.8033333333,
+               0.5
+              ]
+             ]
+            }
+           },
+           {
+            "id": "comparison-galleon-print",
+            "type": "image",
+            "box": [
+             -95.0,
+             174,
+             190,
+             181
+            ],
+            "time": [
+             "fold-galleon",
+             "closing-cut"
+            ],
+            "asset": "sticker-galleon",
+            "tracks": {},
+            "children": [],
+            "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+           },
+           {
+            "id": "comparison-galleon-stone",
+            "type": "image",
+            "box": [
+             -91,
+             337,
+             182,
+             77
+            ],
+            "time": [
+             "fold-galleon",
+             "closing-cut"
+            ],
+            "asset": "galleon-stone-glazed",
+            "tracks": {},
+            "children": []
+           }
+          ],
+          "tracks": {
+           "stretchY": 1,
+           "scale": 1
+          },
+          "origin": [
+           0,
+           1
+          ]
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           "fold-galleon",
+           -36
+          ],
+          [
+           [
+            "fold-galleon",
+            0.5
+           ],
+           0
+          ],
+          [
+           [
+            "fold-galleon",
+            0.67
+           ],
+           0
+          ],
+          [
+           64.75333333329999,
+           0
+          ],
+          [
+           65.7783333333,
+           -170
+          ],
+          [
+           66.8033333333,
+           -13
+          ]
+         ],
+         "x": [
+          [
+           "fold-galleon",
+           0
+          ],
+          [
+           64.75333333329999,
+           0
+          ],
+          [
+           66.8033333333,
+           -520
+          ]
+         ],
+         "scale": [
+          [
+           64.75333333329999,
+           1
+          ],
+          [
+           65.7783333333,
+           1.05
+          ],
+          [
+           66.8033333333,
+           1
+          ]
+         ],
+         "opacity": [
+          [
+           "fold-galleon",
+           0
+          ],
+          [
+           [
+            "fold-galleon",
+            0.3
+           ],
+           1
+          ]
+         ]
+        },
+        "why": "swap: one lifted arc (high), passes over the canoe; x one eased move, y rises to apex and settles; scale 1.05 while lifted, no squash (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         77.3733333333,
+         0
+        ],
+        [
+         77.400033,
+         -0.738341,
+         "linear"
+        ],
+        [
+         77.433367,
+         -3.416414,
+         "linear"
+        ],
+        [
+         77.4667,
+         -7.498647,
+         "linear"
+        ],
+        [
+         77.500033,
+         -12.400036,
+         "linear"
+        ],
+        [
+         77.533367,
+         -17.698414,
+         "linear"
+        ],
+        [
+         77.5667,
+         -25.450837,
+         "linear"
+        ],
+        [
+         77.600033,
+         -36.238498,
+         "linear"
+        ],
+        [
+         77.633367,
+         -49.789962,
+         "linear"
+        ],
+        [
+         77.6667,
+         -65.833793,
+         "linear"
+        ],
+        [
+         77.700033,
+         -84.098555,
+         "linear"
+        ],
+        [
+         77.733367,
+         -104.312814,
+         "linear"
+        ],
+        [
+         77.7667,
+         -126.205133,
+         "linear"
+        ],
+        [
+         77.800033,
+         -149.504078,
+         "linear"
+        ],
+        [
+         77.833367,
+         -173.938212,
+         "linear"
+        ],
+        [
+         77.8667,
+         -199.2361,
+         "linear"
+        ],
+        [
+         77.900033,
+         -225.126308,
+         "linear"
+        ],
+        [
+         77.933367,
+         -251.337398,
+         "linear"
+        ],
+        [
+         77.9667,
+         -277.597936,
+         "linear"
+        ],
+        [
+         78.000033,
+         -303.636487,
+         "linear"
+        ],
+        [
+         78.033367,
+         -329.181614,
+         "linear"
+        ],
+        [
+         78.0667,
+         -353.961882,
+         "linear"
+        ],
+        [
+         78.100033,
+         -377.705857,
+         "linear"
+        ],
+        [
+         78.133367,
+         -400.142102,
+         "linear"
+        ],
+        [
+         78.1667,
+         -420.999181,
+         "linear"
+        ],
+        [
+         78.200033,
+         -440.00566,
+         "linear"
+        ],
+        [
+         78.233367,
+         -456.890103,
+         "linear"
+        ],
+        [
+         78.2667,
+         -471.381074,
+         "linear"
+        ],
+        [
+         78.300033,
+         -483.207138,
+         "linear"
+        ],
+        [
+         78.333367,
+         -492.096859,
+         "linear"
+        ],
+        [
+         78.3667,
+         -497.778802,
+         "linear"
+        ],
+        [
+         78.400033,
+         -499.981532,
+         "linear"
+        ],
+        [
+         78.403333,
+         -500.0,
+         "linear"
+        ]
+       ],
+       "x": [
+        [
+         77.3733333333,
+         0
+        ],
+        [
+         77.400033,
+         -0.029716,
+         "linear"
+        ],
+        [
+         77.433367,
+         -0.14693,
+         "linear"
+        ],
+        [
+         77.4667,
+         -0.347416,
+         "linear"
+        ],
+        [
+         77.500033,
+         -0.625073,
+         "linear"
+        ],
+        [
+         77.533367,
+         -0.9738,
+         "linear"
+        ],
+        [
+         77.5667,
+         -1.387496,
+         "linear"
+        ],
+        [
+         77.600033,
+         -1.86006,
+         "linear"
+        ],
+        [
+         77.633367,
+         -2.385391,
+         "linear"
+        ],
+        [
+         77.6667,
+         -2.957388,
+         "linear"
+        ],
+        [
+         77.700033,
+         -3.56995,
+         "linear"
+        ],
+        [
+         77.733367,
+         -4.216976,
+         "linear"
+        ],
+        [
+         77.7667,
+         -4.892366,
+         "linear"
+        ],
+        [
+         77.800033,
+         -5.590018,
+         "linear"
+        ],
+        [
+         77.833367,
+         -6.303831,
+         "linear"
+        ],
+        [
+         77.8667,
+         -7.027705,
+         "linear"
+        ],
+        [
+         77.900033,
+         -7.755539,
+         "linear"
+        ],
+        [
+         77.933367,
+         -8.481231,
+         "linear"
+        ],
+        [
+         77.9667,
+         -9.19868,
+         "linear"
+        ],
+        [
+         78.000033,
+         -9.901786,
+         "linear"
+        ],
+        [
+         78.033367,
+         -10.584448,
+         "linear"
+        ],
+        [
+         78.0667,
+         -11.240565,
+         "linear"
+        ],
+        [
+         78.100033,
+         -11.864036,
+         "linear"
+        ],
+        [
+         78.133367,
+         -12.448759,
+         "linear"
+        ],
+        [
+         78.1667,
+         -12.988635,
+         "linear"
+        ],
+        [
+         78.200033,
+         -13.477562,
+         "linear"
+        ],
+        [
+         78.233367,
+         -13.909438,
+         "linear"
+        ],
+        [
+         78.2667,
+         -14.278164,
+         "linear"
+        ],
+        [
+         78.300033,
+         -14.577638,
+         "linear"
+        ],
+        [
+         78.333367,
+         -14.801759,
+         "linear"
+        ],
+        [
+         78.3667,
+         -14.944426,
+         "linear"
+        ],
+        [
+         78.400033,
+         -14.999539,
+         "linear"
+        ],
+        [
+         78.403333,
+         -15.0,
+         "linear"
+        ]
+       ],
+       "opacity": [
+        [
+         77.5667,
+         1.0,
+         "linear"
+        ],
+        [
+         77.900033,
+         0.0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "eight-word-setter",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "arithmetic-anything",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "arbitrary-word-and-slip",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "arithmetic-anything",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "arbitrary-slip-shadow",
+          "type": "image",
+          "box": [
+           -97,
+           -35,
+           194,
+           70
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "asset": "fold-station-shadow",
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             -90
+            ],
+            [
+             "arithmetic-putting",
+             -90
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             -95.8
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.18
+             ],
+             -95.8
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.42
+             ],
+             -91
+            ]
+           ],
+           "y": [
+            [
+             "arithmetic-anything",
+             -22
+            ],
+            [
+             "arithmetic-putting",
+             -22
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             -33
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.18
+             ],
+             -33
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.42
+             ],
+             -24
+            ]
+           ],
+           "blur": [
+            [
+             "arithmetic-anything",
+             4
+            ],
+            [
+             "arithmetic-putting",
+             4
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             1.4
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.18
+             ],
+             1.4
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.42
+             ],
+             4
+            ]
+           ],
+           "opacity": 0
+          },
+          "children": [],
+          "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+         },
+         {
+          "id": "arbitrary-clear-slip",
+          "type": "image",
+          "box": [
+           -97,
+           -35,
+           194,
+           70
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "asset": "fold-station-slip",
+          "tracks": {
+           "opacity": 0
+          },
+          "children": [],
+          "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+         },
+         {
+          "id": "cast-word-stone",
+          "type": "image",
+          "box": [
+           -88.704,
+           -29.232,
+           177.408,
+           58.24
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "asset": "arithmetic-word-stone-shadow",
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             -80.704
+            ],
+            [
+             "arithmetic-putting",
+             -80.704
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             -87.30399999999999
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.18
+             ],
+             -87.30399999999999
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.42
+             ],
+             -83.704
+            ]
+           ],
+           "y": [
+            [
+             "arithmetic-anything",
+             -16.232
+            ],
+            [
+             "arithmetic-putting",
+             -16.232
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             -26.832
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.18
+             ],
+             -26.832
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.42
+             ],
+             -17.232
+            ]
+           ],
+           "blur": [
+            [
+             "arithmetic-anything",
+             5.2
+            ],
+            [
+             "arithmetic-putting",
+             5.2
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             1.5
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.18
+             ],
+             1.5
+            ],
+            [
+             [
+              "arithmetic-before",
+              0.42
+             ],
+             4.8
+            ]
+           ],
+           "opacity": 0.37
+          },
+          "children": []
+         },
+         {
+          "id": "arbitrary-name",
+          "type": "image",
+          "box": [
+           -91,
+           -32,
+           182,
+           77
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "asset": "anything-word-glazed",
+          "tracks": {
+           "scale": 1
+          },
+          "children": [],
+          "origin": [
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           [
+            "arithmetic-before",
+            0.18
+           ],
+           0
+          ],
+          [
+           [
+            "arithmetic-before",
+            0.33
+           ],
+           -15
+          ],
+          [
+           [
+            "arithmetic-before",
+            1.2
+           ],
+           -480
+          ]
+         ],
+         "opacity": [
+          [
+           77.700033,
+           1.0,
+           "linear"
+          ],
+          [
+           78.033367,
+           0.0,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "setting-tool-shadow",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "arithmetic-anything",
+         [
+          "arithmetic-eight",
+          1.08
+         ]
+        ],
+        "children": [
+         {
+          "id": "shadow-aperture-left-jaw",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "cast-left-jaw",
+            "type": "image",
+            "box": [
+             -101.248,
+             -79.856,
+             30.464,
+             74.368
+            ],
+            "time": [
+             "arithmetic-anything",
+             "closing-cut"
+            ],
+            "asset": "arithmetic-left-jaw-shadow",
+            "tracks": {
+             "x": [
+              [
+               "arithmetic-anything",
+               -93.248
+              ],
+              [
+               "arithmetic-putting",
+               -93.248
+              ],
+              [
+               [
+                "arithmetic-eight",
+                -0.09
+               ],
+               -99.848
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.18
+               ],
+               -99.848
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.49
+               ],
+               -96.248
+              ]
+             ],
+             "y": [
+              [
+               "arithmetic-anything",
+               -66.856
+              ],
+              [
+               "arithmetic-putting",
+               -66.856
+              ],
+              [
+               [
+                "arithmetic-eight",
+                -0.09
+               ],
+               -77.45599999999999
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.18
+               ],
+               -77.45599999999999
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.49
+               ],
+               -69.856
+              ]
+             ],
+             "blur": [
+              [
+               "arithmetic-anything",
+               5.2
+              ],
+              [
+               "arithmetic-putting",
+               5.2
+              ],
+              [
+               [
+                "arithmetic-eight",
+                -0.09
+               ],
+               1.5
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.18
+               ],
+               1.5
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.49
+               ],
+               4.3
+              ]
+             ],
+             "opacity": 0.35
+            }
+           }
+          ],
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.04
+             ],
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.21
+             ],
+             -12
+            ]
+           ]
+          }
+         },
+         {
+          "id": "shadow-aperture-right-jaw",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "cast-right-jaw",
+            "type": "image",
+            "box": [
+             70.784,
+             -79.856,
+             30.464,
+             74.368
+            ],
+            "time": [
+             "arithmetic-anything",
+             "closing-cut"
+            ],
+            "asset": "arithmetic-right-jaw-shadow",
+            "tracks": {
+             "x": [
+              [
+               "arithmetic-anything",
+               78.784
+              ],
+              [
+               "arithmetic-putting",
+               78.784
+              ],
+              [
+               [
+                "arithmetic-eight",
+                -0.09
+               ],
+               72.18400000000001
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.18
+               ],
+               72.18400000000001
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.49
+               ],
+               75.784
+              ]
+             ],
+             "y": [
+              [
+               "arithmetic-anything",
+               -66.856
+              ],
+              [
+               "arithmetic-putting",
+               -66.856
+              ],
+              [
+               [
+                "arithmetic-eight",
+                -0.09
+               ],
+               -77.45599999999999
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.18
+               ],
+               -77.45599999999999
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.49
+               ],
+               -69.856
+              ]
+             ],
+             "blur": [
+              [
+               "arithmetic-anything",
+               5.2
+              ],
+              [
+               "arithmetic-putting",
+               5.2
+              ],
+              [
+               [
+                "arithmetic-eight",
+                -0.09
+               ],
+               1.5
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.18
+               ],
+               1.5
+              ],
+              [
+               [
+                "arithmetic-eight",
+                0.49
+               ],
+               4.3
+              ]
+             ],
+             "opacity": 0.35
+            }
+           }
+          ],
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.04
+             ],
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.21
+             ],
+             12
+            ]
+           ]
+          }
+         },
+         {
+          "id": "cast-tool-bridge",
+          "type": "image",
+          "box": [
+           -98.56,
+           -145.712,
+           197.568,
+           88.704
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "asset": "arithmetic-tool-bridge-shadow",
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             -90.56
+            ],
+            [
+             "arithmetic-putting",
+             -90.56
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             -97.16
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.18
+             ],
+             -97.16
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.49
+             ],
+             -93.56
+            ]
+           ],
+           "y": [
+            [
+             "arithmetic-anything",
+             -132.712
+            ],
+            [
+             "arithmetic-putting",
+             -132.712
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             -143.31199999999998
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.18
+             ],
+             -143.31199999999998
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.49
+             ],
+             -135.712
+            ]
+           ],
+           "blur": [
+            [
+             "arithmetic-anything",
+             5.2
+            ],
+            [
+             "arithmetic-putting",
+             5.2
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.09
+             ],
+             1.5
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.18
+             ],
+             1.5
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.49
+             ],
+             4.3
+            ]
+           ],
+           "opacity": 0.35
+          }
+         }
+        ],
+        "tracks": {
+         "x": 0,
+         "y": 0,
+         "angle": [
+          [
+           74.8633,
+           0
+          ],
+          [
+           75.6933,
+           14,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           74.9667,
+           1.0,
+           "linear"
+          ],
+          [
+           75.300033,
+           0.0,
+           "smooth"
+          ]
+         ],
+         "pathProgress": [
+          [
+           74.8633,
+           0
+          ],
+          [
+           75.6933,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "motionPath": [
+         {
+          "end": 0.46988,
+          "c1": [
+           30.46,
+           -39.333
+          ],
+          "c2": [
+           37.612,
+           -86.983
+          ],
+          "to": [
+           91.381,
+           -118.0
+          ]
+         },
+         {
+          "end": 0.759036,
+          "c1": [
+           124.469,
+           -137.087
+          ],
+          "c2": [
+           163.646,
+           -160.934
+          ],
+          "to": [
+           204.0,
+           -178.675
+          ]
+         },
+         {
+          "end": 1.0,
+          "c1": [
+           237.628,
+           -193.459
+          ],
+          "c2": [
+           314.667,
+           -195.558
+          ],
+          "to": [
+           370,
+           -204
+          ]
+         }
+        ],
+        "why": "Exit: one curved path, one smooth ease (final round)."
+       },
+       {
+        "id": "setting-tool",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "arithmetic-anything",
+         [
+          "arithmetic-eight",
+          1.08
+         ]
+        ],
+        "children": [
+         {
+          "id": "aperture-left-jaw",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "setting-left-jaw",
+            "type": "image",
+            "box": [
+             -101.248,
+             -79.856,
+             30.464,
+             74.368
+            ],
+            "time": [
+             "arithmetic-anything",
+             "closing-cut"
+            ],
+            "asset": "arithmetic-left-jaw",
+            "tracks": {}
+           }
+          ],
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.04
+             ],
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.21
+             ],
+             -12
+            ]
+           ]
+          }
+         },
+         {
+          "id": "aperture-right-jaw",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "setting-right-jaw",
+            "type": "image",
+            "box": [
+             70.784,
+             -79.856,
+             30.464,
+             74.368
+            ],
+            "time": [
+             "arithmetic-anything",
+             "closing-cut"
+            ],
+            "asset": "arithmetic-right-jaw",
+            "tracks": {}
+           }
+          ],
+          "tracks": {
+           "x": [
+            [
+             "arithmetic-anything",
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              -0.04
+             ],
+             0
+            ],
+            [
+             [
+              "arithmetic-eight",
+              0.21
+             ],
+             12
+            ]
+           ]
+          }
+         },
+         {
+          "id": "setting-tool-bridge",
+          "type": "image",
+          "box": [
+           -98.56,
+           -145.712,
+           197.568,
+           88.704
+          ],
+          "time": [
+           "arithmetic-anything",
+           "closing-cut"
+          ],
+          "asset": "arithmetic-tool-bridge",
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "x": 0,
+         "y": 0,
+         "angle": [
+          [
+           74.8633,
+           0
+          ],
+          [
+           75.6933,
+           14,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           74.9667,
+           1.0,
+           "linear"
+          ],
+          [
+           75.300033,
+           0.0,
+           "smooth"
+          ]
+         ],
+         "pathProgress": [
+          [
+           74.8633,
+           0
+          ],
+          [
+           75.6933,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "motionPath": [
+         {
+          "end": 0.46988,
+          "c1": [
+           30.46,
+           -39.333
+          ],
+          "c2": [
+           37.612,
+           -86.983
+          ],
+          "to": [
+           91.381,
+           -118.0
+          ]
+         },
+         {
+          "end": 0.759036,
+          "c1": [
+           124.469,
+           -137.087
+          ],
+          "c2": [
+           163.646,
+           -160.934
+          ],
+          "to": [
+           204.0,
+           -178.675
+          ]
+         },
+         {
+          "end": 1.0,
+          "c1": [
+           237.628,
+           -193.459
+          ],
+          "c2": [
+           314.667,
+           -195.558
+          ],
+          "to": [
+           370,
+           -204
+          ]
+         }
+        ],
+        "why": "Exit: one curved path, one smooth ease (final round)."
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         "arithmetic-anything",
+         422
+        ],
+        [
+         [
+          "arithmetic-anything",
+          0.54
+         ],
+         8
+        ],
+        [
+         "arithmetic-putting",
+         8
+        ],
+        [
+         [
+          "arithmetic-eight",
+          -0.09
+         ],
+         0
+        ]
+       ],
+       "y": [
+        [
+         "arithmetic-anything",
+         177
+        ],
+        [
+         [
+          "arithmetic-anything",
+          0.54
+         ],
+         248
+        ],
+        [
+         "arithmetic-putting",
+         248
+        ],
+        [
+         [
+          "arithmetic-eight",
+          -0.09
+         ],
+         369
+        ]
+       ],
+       "angle": [
+        [
+         "arithmetic-anything",
+         -12
+        ],
+        [
+         [
+          "arithmetic-anything",
+          0.54
+         ],
+         -6
+        ],
+        [
+         "arithmetic-putting",
+         -6
+        ],
+        [
+         [
+          "arithmetic-eight",
+          -0.09
+         ],
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "id": "receipt-eight",
+      "type": "image",
+      "box": [
+       -23.0,
+       473,
+       46,
+       67
+      ],
+      "time": [
+       "arithmetic-eight",
+       [
+        "arithmetic-eight",
+        0.56
+       ]
+      ],
+      "asset": "numbers-only-lit-8",
+      "tracks": {
+       "opacity": 0,
+       "sweep": [
+        [
+         "arithmetic-eight",
+         -0.42
+        ],
+        [
+         [
+          "arithmetic-eight",
+          0.5
+         ],
+         1.45
+        ]
+       ]
+      },
+      "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
+     }
+    ]
+   }
+  ]
+ },
+ "signals": {
+  "pulse-2-b012": {
+   "type": "pulse",
+   "at": [
+    55.338
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B012 \"numbers\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  },
+  "pulse-4-b012-13": {
+   "type": "pulse",
+   "at": [
+    55.338,
+    60.443
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B012 \"numbers\"; B013 \"Look at FOUR\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  },
+  "pulse-8-b012-15": {
+   "type": "pulse",
+   "at": [
+    55.338,
+    61.673,
+    78.022
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  },
+  "pulse-canoe-b014": {
+   "type": "pulse",
+   "at": [
+    73.51
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ "cues": {},
+ "tracks": {},
+ "assets": {},
+ "audio_runs": {
+  "audio-3": [
+   {
+    "id": "voice-11",
+    "asset": "voice-11-revised",
+    "time": [
+     50.986667,
+     53.266667
+    ],
+    "gain": 0.7021,
+    "why": "B011 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "fadeIn": 0.01,
+    "fadeCurve": "linear"
+   },
+   {
+    "id": "voice-12",
+    "asset": "voice-12",
+    "time": [
+     54.178333,
+     59.218333
+    ],
+    "gain": 0.8785,
+    "why": "B012 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+   },
+   {
+    "id": "voice-13",
+    "asset": "fold-voice-13",
+    "time": [
+     60.078333,
+     66.308333
+    ],
+    "gain": 0.8741,
+    "why": "B013 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "fadeIn": 0.01,
+    "fadeCurve": "linear"
+   },
+   {
+    "id": "voice-14",
+    "asset": "swap-voice-14",
+    "time": [
+     66.945,
+     74.075
+    ],
+    "gain": 0.8705,
+    "why": "B014 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "fadeIn": 0.01,
+    "fadeCurve": "linear"
+   },
+   {
+    "id": "voice-15",
+    "asset": "arithmetic-voice-15",
+    "time": [
+     74.911667,
+     83.031667
+    ],
+    "gain": 0.8759,
+    "why": "B015 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "fadeIn": 0.01,
+    "fadeCurve": "linear"
+   }
+  ]
+ }
+}

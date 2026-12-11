@@ -1,0 +1,8997 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B016-020 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B016",
+   "title": "Order by size",
+   "unit": "U02",
+   "start": 83.412,
+   "end": 91.778,
+   "purpose": "Order by size — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+    "on_screen_text": [
+     "2",
+     "4",
+     "8",
+     "canoe",
+     "yacht",
+     "galleon"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Bring in the wooden ruler and reconnect the same three models to it. The slider indicates increasing size toward the right.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the brass rule folds away and the 2/4/8 line clears; a wooden size guide slides in and the three cards drop onto its stops in size order; the index arrow travels right, growing, as \"farther right means larger\" - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/size-order/voice-16.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-16",
+     "score-3"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B017",
+   "title": "The galleon’s earlier era",
+   "unit": "U02",
+   "start": 91.778,
+   "end": 98.878,
+   "purpose": "The galleon’s earlier era — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M05"
+   ],
+   "written": {
+    "narration": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Unfurl the date tag above galleon and keep its size position visible. Hold the tray and the date through the question.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a dated tag on a brass clip drops above the galleon and unfurls to read c. 1600; a glint runs along the guide's groove on \"this size line\"; small era wings appear on the index - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/era-question/voice-17.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-17",
+     "score-3"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B018",
+   "title": "Try left and right",
+   "unit": "U02",
+   "start": 98.878,
+   "end": 106.845,
+   "purpose": "Try left and right — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M05"
+   ],
+   "written": {
+    "narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we’re saying about size.",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "The galleon marker moves left and right on the size rail. The original solid galleon nameplate rides above the slider. The marker and direction arrow stay visible through both moves.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the galleon label is picked up on a carriage and slid left (an impression is stamped), then right (a second impression), with the index arrows pointing the way; the label rides on the marker as in the cut (faithful; the B018 galleon polish is a separate file pending Hadi) - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-18-revised.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-18",
+     "score-3"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B019",
+   "title": "What one number does",
+   "unit": "U02",
+   "start": 106.845,
+   "end": 114.612,
+   "purpose": "What one number does — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
+    "on_screen_text": [
+     "4",
+     "yacht",
+     "canoe",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Keep the three labels and vessels aligned above the horizontal size rail. The lower comparison track reinforces the order from small to large.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "the 4 counter tags yacht again (recognised plaque); the guide is replaced by an order register whose three keys turn green as a reader passes canoe, yacht, galleon - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/word-and-order/voice-19.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-19",
+     "score-3"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)"
+  },
+  {
+   "id": "B020",
+   "title": "The next question",
+   "unit": "U02",
+   "start": 114.612,
+   "end": 123.578,
+   "purpose": "The next question — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M05"
+   ],
+   "written": {
+    "narration": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
+    "on_screen_text": [
+     "canoe",
+     "yacht",
+     "galleon",
+     "c. 1600"
+    ],
+    "on_screen_text_note": "draft: needs Hadi - labels read from the cut frames"
+   },
+   "visual": {
+    "notes": "Hold the size rail and green marker beneath galleon. The leaf and key illustration is visible at the left. Leave the question open before adding the plane.",
+    "layers": [
+     {
+      "layer": "teaching",
+      "why": "a leaf card and a key card fold open at the left (meaning, key); a keeper latches over the galleon's size key and a ribbon drops from the date tag; the question is left open - draft: needs Hadi"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/opening/assets/closing-question/voice-20.wav",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-20",
+     "score-3",
+     "score-4"
+    ]
+   },
+   "status": "built in system (batch 4, section-zero-b001-020.json; awaiting Hadi review)"
+  }
+ ],
+ "nodes": {
+  "in-teaching-surface-2": [
+   {
+    "id": "ordinal-guide",
+    "type": "group",
+    "box": [
+     298,
+     409,
+     1,
+     1
+    ],
+    "time": [
+     "size-more",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "ordinal-guide-shadow",
+      "type": "image",
+      "asset": "size-guide-shadow",
+      "box": [
+       0,
+       0,
+       800,
+       142
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "tracks": {
+       "x": [
+        [
+         "size-more",
+         6
+        ],
+        [
+         [
+          "size-suppose",
+          0.03
+         ],
+         1.5
+        ]
+       ],
+       "y": [
+        [
+         "size-more",
+         12
+        ],
+        [
+         [
+          "size-suppose",
+          0.03
+         ],
+         3.0
+        ]
+       ],
+       "opacity": 0.44,
+       "blur": [
+        [
+         "size-more",
+         4
+        ],
+        [
+         [
+          "size-suppose",
+          0.03
+         ],
+         1.5
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ordinal-guide-body",
+      "type": "image",
+      "asset": "size-guide",
+      "box": [
+       0,
+       0,
+       800,
+       142
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "tracks": {}
+     },
+     {
+      "id": "registered-stop-canoe",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "socket-canoe",
+        "type": "image",
+        "asset": "size-stop",
+        "box": [
+         -12,
+         17,
+         24,
+         66
+        ],
+        "time": [
+         "size-more",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         132,
+         "linear"
+        ],
+        [
+         0.0167,
+         132,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "registered-stop-yacht",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "socket-yacht",
+        "type": "image",
+        "asset": "size-stop",
+        "box": [
+         -12,
+         17,
+         24,
+         66
+        ],
+        "time": [
+         "size-more",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         0.0,
+         396,
+         "linear"
+        ],
+        [
+         0.0167,
+         396,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "registered-stop-galleon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "socket-galleon",
+        "type": "image",
+        "asset": "size-stop",
+        "box": [
+         -12,
+         17,
+         24,
+         66
+        ],
+        "time": [
+         "size-more",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "trial-pickup",
+          0.1
+         ],
+         1
+        ],
+        [
+         [
+          "trial-pickup",
+          0.51
+         ],
+         0.08
+        ],
+        [
+         [
+          "recap-and",
+          0.35
+         ],
+         0.08
+        ],
+        [
+         [
+          "recap-and",
+          0.75
+         ],
+         1
+        ]
+       ],
+       "x": [
+        [
+         0.0,
+         660,
+         "linear"
+        ],
+        [
+         0.0167,
+         660,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "era-reading-groove",
+      "type": "group",
+      "box": [
+       0,
+       72,
+       1,
+       1
+      ],
+      "time": [
+       "era-this",
+       [
+        "era-this",
+        0.82
+       ]
+      ],
+      "children": [
+       {
+        "id": "era-groove-reflection",
+        "type": "image",
+        "asset": "era-groove-reflection",
+        "box": [
+         -51,
+         -2,
+         102,
+         5
+        ],
+        "time": [
+         "era-this",
+         [
+          "era-this",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "era-this",
+           0
+          ],
+          [
+           [
+            "era-this",
+            0.2
+           ],
+           0.83
+          ],
+          [
+           [
+            "era-this",
+            0.64
+           ],
+           0.75
+          ],
+          [
+           [
+            "era-this",
+            0.82
+           ],
+           0
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         92.0667,
+         132,
+         "linear"
+        ],
+        [
+         92.0833,
+         132.245,
+         "linear"
+        ],
+        [
+         92.1,
+         133.721,
+         "linear"
+        ],
+        [
+         92.1167,
+         136.48,
+         "linear"
+        ],
+        [
+         92.1333,
+         140.465,
+         "linear"
+        ],
+        [
+         92.15,
+         145.618,
+         "linear"
+        ],
+        [
+         92.1667,
+         151.883,
+         "linear"
+        ],
+        [
+         92.1833,
+         159.202,
+         "linear"
+        ],
+        [
+         92.2,
+         167.519,
+         "linear"
+        ],
+        [
+         92.2167,
+         176.774,
+         "linear"
+        ],
+        [
+         92.2333,
+         186.912,
+         "linear"
+        ],
+        [
+         92.25,
+         197.875,
+         "linear"
+        ],
+        [
+         92.2667,
+         209.606,
+         "linear"
+        ],
+        [
+         92.2833,
+         222.047,
+         "linear"
+        ],
+        [
+         92.3,
+         235.141,
+         "linear"
+        ],
+        [
+         92.3167,
+         248.831,
+         "linear"
+        ],
+        [
+         92.3333,
+         263.06,
+         "linear"
+        ],
+        [
+         92.35,
+         277.77,
+         "linear"
+        ],
+        [
+         92.3667,
+         292.903,
+         "linear"
+        ],
+        [
+         92.3833,
+         308.404,
+         "linear"
+        ],
+        [
+         92.4,
+         324.214,
+         "linear"
+        ],
+        [
+         92.4167,
+         340.276,
+         "linear"
+        ],
+        [
+         92.4333,
+         356.532,
+         "linear"
+        ],
+        [
+         92.45,
+         372.927,
+         "linear"
+        ],
+        [
+         92.4667,
+         389.401,
+         "linear"
+        ],
+        [
+         92.4833,
+         405.898,
+         "linear"
+        ],
+        [
+         92.5,
+         422.361,
+         "linear"
+        ],
+        [
+         92.5167,
+         438.732,
+         "linear"
+        ],
+        [
+         92.5333,
+         454.955,
+         "linear"
+        ],
+        [
+         92.55,
+         470.971,
+         "linear"
+        ],
+        [
+         92.5667,
+         486.723,
+         "linear"
+        ],
+        [
+         92.5833,
+         502.155,
+         "linear"
+        ],
+        [
+         92.6,
+         517.209,
+         "linear"
+        ],
+        [
+         92.6167,
+         531.827,
+         "linear"
+        ],
+        [
+         92.6333,
+         545.952,
+         "linear"
+        ],
+        [
+         92.65,
+         559.528,
+         "linear"
+        ],
+        [
+         92.6667,
+         572.496,
+         "linear"
+        ],
+        [
+         92.6833,
+         584.799,
+         "linear"
+        ],
+        [
+         92.7,
+         596.381,
+         "linear"
+        ],
+        [
+         92.7167,
+         607.184,
+         "linear"
+        ],
+        [
+         92.7333,
+         617.15,
+         "linear"
+        ],
+        [
+         92.75,
+         626.222,
+         "linear"
+        ],
+        [
+         92.7667,
+         634.343,
+         "linear"
+        ],
+        [
+         92.7833,
+         641.456,
+         "linear"
+        ],
+        [
+         92.8,
+         647.503,
+         "linear"
+        ],
+        [
+         92.8167,
+         652.428,
+         "linear"
+        ],
+        [
+         92.8333,
+         656.172,
+         "linear"
+        ],
+        [
+         92.85,
+         658.679,
+         "linear"
+        ],
+        [
+         92.8667,
+         659.891,
+         "linear"
+        ],
+        [
+         92.8833,
+         660,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "trial-left-mark",
+      "type": "group",
+      "box": [
+       288,
+       91,
+       1,
+       1
+      ],
+      "time": [
+       "trial-start",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "trial-left-impression",
+        "type": "image",
+        "box": [
+         -16,
+         0,
+         32,
+         23
+        ],
+        "asset": "trial-impression",
+        "time": [
+         "trial-start",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "trial-smaller",
+            0.15
+           ],
+           0
+          ],
+          [
+           [
+            "trial-smaller",
+            0.22
+           ],
+           1
+          ]
+         ]
+        }
+       },
+       {
+        "id": "trial-left-impression-glint",
+        "type": "image",
+        "box": [
+         -16,
+         0,
+         32,
+         23
+        ],
+        "asset": "trial-bevel-light",
+        "time": [
+         "trial-start",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "trial-either",
+            0.05
+           ],
+           0
+          ],
+          [
+           [
+            "trial-either",
+            0.25
+           ],
+           1
+          ],
+          [
+           [
+            "trial-either",
+            0.6
+           ],
+           0
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {}
+     },
+     {
+      "id": "trial-right-mark",
+      "type": "group",
+      "box": [
+       632,
+       91,
+       1,
+       1
+      ],
+      "time": [
+       "trial-start",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "trial-right-impression",
+        "type": "image",
+        "box": [
+         -16,
+         0,
+         32,
+         23
+        ],
+        "asset": "trial-impression",
+        "time": [
+         "trial-start",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "trial-bigger",
+            0.15
+           ],
+           0
+          ],
+          [
+           [
+            "trial-bigger",
+            0.22
+           ],
+           1
+          ]
+         ]
+        }
+       },
+       {
+        "id": "trial-right-impression-glint",
+        "type": "image",
+        "box": [
+         -16,
+         0,
+         32,
+         23
+        ],
+        "asset": "trial-bevel-light",
+        "time": [
+         "trial-start",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "trial-changes",
+            0.09
+           ],
+           0
+          ],
+          [
+           [
+            "trial-changes",
+            0.29
+           ],
+           1
+          ],
+          [
+           [
+            "trial-changes",
+            0.64
+           ],
+           0
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {}
+     },
+     {
+      "id": "ordinal-index",
+      "type": "group",
+      "box": [
+       0,
+       72,
+       1,
+       1
+      ],
+      "time": [
+       "size-more",
+       [
+        "recap-and",
+        1.09
+       ]
+      ],
+      "children": [
+       {
+        "id": "trial-telescoping-pickup",
+        "type": "group",
+        "box": [
+         -6.5,
+         -80,
+         13,
+         80
+        ],
+        "time": [
+         "trial-start",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "trial-telescoping-pickup-shadow",
+          "type": "image",
+          "box": [
+           1.2,
+           2,
+           13,
+           80
+          ],
+          "asset": "trial-stem-shadow",
+          "time": [
+           "trial-start",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.4,
+           "blur": 1.4
+          }
+         },
+         {
+          "id": "trial-telescoping-pickup-body",
+          "type": "image",
+          "box": [
+           0,
+           0,
+           13,
+           80
+          ],
+          "asset": "trial-stem",
+          "time": [
+           "trial-start",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           "trial-start",
+           0.02
+          ],
+          [
+           [
+            "trial-start",
+            0.09
+           ],
+           0.03
+          ],
+          [
+           [
+            "trial-start",
+            0.28
+           ],
+           1
+          ],
+          [
+           [
+            "trial-pickup",
+            0.13
+           ],
+           1
+          ],
+          [
+           [
+            "trial-pickup",
+            0.51
+           ],
+           0.175
+          ],
+          [
+           [
+            "recap-and",
+            0.3
+           ],
+           0.175
+          ],
+          [
+           [
+            "recap-and",
+            0.72
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.76
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.06
+           ],
+           0.02
+          ]
+         ],
+         "opacity": [
+          [
+           "trial-start",
+           0
+          ],
+          [
+           [
+            "trial-start",
+            0.1
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.95
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.07
+           ],
+           0
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         1
+        ]
+       },
+       {
+        "id": "trial-brass-shoe",
+        "type": "group",
+        "box": [
+         -63,
+         -7,
+         126,
+         21
+        ],
+        "time": [
+         "trial-start",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "trial-brass-shoe-shadow",
+          "type": "image",
+          "box": [
+           1.2,
+           2,
+           126,
+           21
+          ],
+          "asset": "trial-shoe-shadow",
+          "time": [
+           "trial-start",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.4,
+           "blur": 1.4
+          }
+         },
+         {
+          "id": "trial-brass-shoe-body",
+          "type": "image",
+          "box": [
+           0,
+           0,
+           126,
+           21
+          ],
+          "asset": "trial-shoe",
+          "time": [
+           "trial-start",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           "trial-start",
+           -7
+          ],
+          [
+           [
+            "trial-start",
+            0.09
+           ],
+           -9
+          ],
+          [
+           [
+            "trial-start",
+            0.28
+           ],
+           -88
+          ],
+          [
+           [
+            "trial-pickup",
+            0.13
+           ],
+           -88
+          ],
+          [
+           [
+            "trial-pickup",
+            0.51
+           ],
+           -22
+          ],
+          [
+           [
+            "recap-and",
+            0.3
+           ],
+           -22
+          ],
+          [
+           [
+            "recap-and",
+            0.72
+           ],
+           -88
+          ],
+          [
+           [
+            "recap-and",
+            0.76
+           ],
+           -88
+          ],
+          [
+           [
+            "recap-and",
+            1.06
+           ],
+           -7
+          ]
+         ],
+         "stretchX": [
+          [
+           "trial-start",
+           0.03
+          ],
+          [
+           [
+            "trial-start",
+            0.1
+           ],
+           0.14
+          ],
+          [
+           [
+            "trial-start",
+            0.27
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.75
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.05
+           ],
+           0.03
+          ]
+         ],
+         "opacity": [
+          [
+           "trial-start",
+           0
+          ],
+          [
+           [
+            "trial-start",
+            0.1
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.95
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.07
+           ],
+           0
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "trial-spring-die",
+        "type": "group",
+        "box": [
+         -14.5,
+         -12,
+         29,
+         28
+        ],
+        "time": [
+         "trial-smaller",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "trial-spring-die-shadow",
+          "type": "image",
+          "box": [
+           1.2,
+           2,
+           29,
+           28
+          ],
+          "asset": "trial-punch-shadow",
+          "time": [
+           "trial-smaller",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.4,
+           "blur": 1.4
+          }
+         },
+         {
+          "id": "trial-spring-die-body",
+          "type": "image",
+          "box": [
+           0,
+           0,
+           29,
+           28
+          ],
+          "asset": "trial-punch",
+          "time": [
+           "trial-smaller",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           "trial-smaller",
+           -12
+          ],
+          [
+           [
+            "trial-smaller",
+            0.18
+           ],
+           13
+          ],
+          [
+           [
+            "trial-smaller",
+            0.225
+           ],
+           13
+          ],
+          [
+           [
+            "trial-smaller",
+            0.4
+           ],
+           -12
+          ],
+          [
+           "trial-bigger",
+           -12
+          ],
+          [
+           [
+            "trial-bigger",
+            0.18
+           ],
+           13
+          ],
+          [
+           [
+            "trial-bigger",
+            0.225
+           ],
+           13
+          ],
+          [
+           [
+            "trial-bigger",
+            0.4
+           ],
+           -12
+          ]
+         ],
+         "opacity": [
+          [
+           "trial-smaller",
+           0
+          ],
+          [
+           [
+            "trial-smaller",
+            0.08
+           ],
+           1
+          ],
+          [
+           [
+            "trial-smaller",
+            0.33
+           ],
+           1
+          ],
+          [
+           [
+            "trial-smaller",
+            0.4
+           ],
+           0
+          ],
+          [
+           "trial-bigger",
+           0
+          ],
+          [
+           [
+            "trial-bigger",
+            0.08
+           ],
+           1
+          ],
+          [
+           [
+            "trial-bigger",
+            0.33
+           ],
+           1
+          ],
+          [
+           [
+            "trial-bigger",
+            0.4
+           ],
+           0
+          ]
+         ]
+        }
+       },
+       {
+        "id": "era-travel-right",
+        "type": "group",
+        "box": [
+         2,
+         -15,
+         82,
+         30
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "era-wing-shadow-right",
+          "type": "image",
+          "asset": "era-travel-right-shadow",
+          "box": [
+           1,
+           1.4,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.48,
+           "blur": 1.1
+          }
+         },
+         {
+          "id": "era-wing-right",
+          "type": "image",
+          "asset": "era-travel-right",
+          "box": [
+           0,
+           0,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           93.193333,
+           0.05
+          ],
+          [
+           93.200037,
+           0.050489,
+           "linear"
+          ],
+          [
+           93.233371,
+           0.066585,
+           "linear"
+          ],
+          [
+           93.266704,
+           0.102877,
+           "linear"
+          ],
+          [
+           93.300037,
+           0.155872,
+           "linear"
+          ],
+          [
+           93.33337,
+           0.222079,
+           "linear"
+          ],
+          [
+           93.366704,
+           0.298006,
+           "linear"
+          ],
+          [
+           93.400037,
+           0.38016,
+           "linear"
+          ],
+          [
+           93.43337,
+           0.465051,
+           "linear"
+          ],
+          [
+           93.466703,
+           0.549185,
+           "linear"
+          ],
+          [
+           93.500037,
+           0.629071,
+           "linear"
+          ],
+          [
+           93.53337,
+           0.701218,
+           "linear"
+          ],
+          [
+           93.566703,
+           0.762132,
+           "linear"
+          ],
+          [
+           93.600036,
+           0.808323,
+           "linear"
+          ],
+          [
+           93.63337,
+           0.837231,
+           "linear"
+          ],
+          [
+           93.666703,
+           0.860877,
+           "linear"
+          ],
+          [
+           93.700036,
+           0.883708,
+           "linear"
+          ],
+          [
+           93.733369,
+           0.905407,
+           "linear"
+          ],
+          [
+           93.766703,
+           0.925652,
+           "linear"
+          ],
+          [
+           93.800036,
+           0.944127,
+           "linear"
+          ],
+          [
+           93.833369,
+           0.960511,
+           "linear"
+          ],
+          [
+           93.866702,
+           0.974487,
+           "linear"
+          ],
+          [
+           93.900036,
+           0.985734,
+           "linear"
+          ],
+          [
+           93.933369,
+           0.993935,
+           "linear"
+          ],
+          [
+           93.966702,
+           0.99877,
+           "linear"
+          ],
+          [
+           93.993333,
+           1.0,
+           "linear"
+          ],
+          [
+           95.3,
+           1.0,
+           "linear"
+          ],
+          [
+           95.7333,
+           1.0,
+           "linear"
+          ],
+          [
+           95.9333,
+           0.1625,
+           "linear"
+          ],
+          [
+           98.3333,
+           0.1625,
+           "linear"
+          ],
+          [
+           98.4,
+           0.5625,
+           "linear"
+          ],
+          [
+           98.5666,
+           0.6,
+           "linear"
+          ],
+          [
+           98.7333,
+           0.6375,
+           "linear"
+          ],
+          [
+           98.9,
+           0.7,
+           "linear"
+          ],
+          [
+           99.0666,
+           0.775,
+           "linear"
+          ],
+          [
+           99.2333,
+           0.875,
+           "linear"
+          ],
+          [
+           99.4,
+           0.9375,
+           "linear"
+          ],
+          [
+           99.5666,
+           0.9875,
+           "linear"
+          ],
+          [
+           99.7333,
+           1.0,
+           "linear"
+          ],
+          [
+           100.4666,
+           1.0,
+           "linear"
+          ],
+          [
+           100.5666,
+           0.8125,
+           "linear"
+          ],
+          [
+           100.7,
+           0.25,
+           "linear"
+          ],
+          [
+           100.7333,
+           0.0,
+           "linear"
+          ]
+         ]
+        },
+        "origin": [
+         0,
+         0.5
+        ],
+        "why": "cut-only: in B018 the right arrow drops to a 13 px stub (not fully closed) while the marker goes left, regrows on the way right, and closes at 102.0 s; keys converted from beat-018.json arrow-right length/80 (capped at 1: the cut holds 80 px = the 1D full wing; its 85 px start is within a pixel or two of the 1D) and size through the teaching clock; the head-size change is not applied (scaling the whole wing thinned the shaft and matched the cut worse: rail-strip PSNR 26.4/26.9 vs 27.2/27.5 without)"
+       },
+       {
+        "id": "era-travel-left",
+        "type": "group",
+        "box": [
+         -84,
+         -15,
+         82,
+         30
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "era-wing-shadow-left",
+          "type": "image",
+          "asset": "era-travel-left-shadow",
+          "box": [
+           1,
+           1.4,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {
+           "opacity": 0.48,
+           "blur": 1.1
+          }
+         },
+         {
+          "id": "era-wing-left",
+          "type": "image",
+          "asset": "era-travel-left",
+          "box": [
+           0,
+           0,
+           82,
+           30
+          ],
+          "time": [
+           "era-move",
+           "closing-cut"
+          ],
+          "tracks": {}
+         }
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           93.193333,
+           0.05
+          ],
+          [
+           93.200037,
+           0.050489,
+           "linear"
+          ],
+          [
+           93.233371,
+           0.066585,
+           "linear"
+          ],
+          [
+           93.266704,
+           0.102877,
+           "linear"
+          ],
+          [
+           93.300037,
+           0.155872,
+           "linear"
+          ],
+          [
+           93.33337,
+           0.222079,
+           "linear"
+          ],
+          [
+           93.366704,
+           0.298006,
+           "linear"
+          ],
+          [
+           93.400037,
+           0.38016,
+           "linear"
+          ],
+          [
+           93.43337,
+           0.465051,
+           "linear"
+          ],
+          [
+           93.466703,
+           0.549185,
+           "linear"
+          ],
+          [
+           93.500037,
+           0.629071,
+           "linear"
+          ],
+          [
+           93.53337,
+           0.701218,
+           "linear"
+          ],
+          [
+           93.566703,
+           0.762132,
+           "linear"
+          ],
+          [
+           93.600036,
+           0.808323,
+           "linear"
+          ],
+          [
+           93.63337,
+           0.837231,
+           "linear"
+          ],
+          [
+           93.666703,
+           0.860877,
+           "linear"
+          ],
+          [
+           93.700036,
+           0.883708,
+           "linear"
+          ],
+          [
+           93.733369,
+           0.905407,
+           "linear"
+          ],
+          [
+           93.766703,
+           0.925652,
+           "linear"
+          ],
+          [
+           93.800036,
+           0.944127,
+           "linear"
+          ],
+          [
+           93.833369,
+           0.960511,
+           "linear"
+          ],
+          [
+           93.866702,
+           0.974487,
+           "linear"
+          ],
+          [
+           93.900036,
+           0.985734,
+           "linear"
+          ],
+          [
+           93.933369,
+           0.993935,
+           "linear"
+          ],
+          [
+           93.966702,
+           0.99877,
+           "linear"
+          ],
+          [
+           93.993333,
+           1.0,
+           "linear"
+          ],
+          [
+           95.3,
+           1.0,
+           "linear"
+          ],
+          [
+           96.4,
+           0.9639,
+           "linear"
+          ],
+          [
+           96.5666,
+           0.8795,
+           "linear"
+          ],
+          [
+           96.7333,
+           0.7711,
+           "linear"
+          ],
+          [
+           96.9,
+           0.6988,
+           "linear"
+          ],
+          [
+           97.0666,
+           0.6024,
+           "linear"
+          ],
+          [
+           97.2333,
+           0.5783,
+           "linear"
+          ],
+          [
+           97.4,
+           0.5542,
+           "linear"
+          ],
+          [
+           97.5666,
+           0.5542,
+           "linear"
+          ],
+          [
+           98.2333,
+           0.4337,
+           "linear"
+          ],
+          [
+           98.3,
+           0.0,
+           "linear"
+          ]
+         ],
+         "stretchY": [
+          [
+           95.3,
+           1,
+           "linear"
+          ],
+          [
+           96.7333,
+           1.0,
+           "linear"
+          ],
+          [
+           97.1333,
+           0.55,
+           "linear"
+          ]
+         ]
+        },
+        "origin": [
+         1,
+         0.5
+        ],
+        "why": "cut-only: in B018 the left arrow shortens as the marker travels left and its head shrinks to 0.55, then it closes at 99.57 s; keys converted from the proven faithful Beat 018 rebuild (beat-018.json arrow-left length/83 and size, cut time -> 1D time through the teaching clock)"
+       },
+       {
+        "id": "ordinal-index-grow",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "why": "cut-only: the size-index arrow grows with the size it points at, scale = 1 + 0.002 x (x px travelled from the canoe stop; 1.00 canoe, 1.53 yacht, 2.06 galleon), about the arrow centre; measured by scaled template fits on cut frames 2604-2840 (scratch-b4/arrowfit.py); keys follow the 1D index x track so position and growth stay locked",
+        "tracks": {
+         "scale": [
+          [
+           85.4833,
+           1.0,
+           "linear"
+          ],
+          [
+           85.500054,
+           1.032504,
+           "linear"
+          ],
+          [
+           85.533387,
+           1.046902,
+           "linear"
+          ],
+          [
+           85.566721,
+           1.064765,
+           "linear"
+          ],
+          [
+           85.600054,
+           1.08612,
+           "linear"
+          ],
+          [
+           85.633387,
+           1.110857,
+           "linear"
+          ],
+          [
+           85.66672,
+           1.138719,
+           "linear"
+          ],
+          [
+           85.700054,
+           1.169295,
+           "linear"
+          ],
+          [
+           85.733387,
+           1.202021,
+           "linear"
+          ],
+          [
+           85.76672,
+           1.2362,
+           "linear"
+          ],
+          [
+           85.800053,
+           1.27104,
+           "linear"
+          ],
+          [
+           85.833387,
+           1.305695,
+           "linear"
+          ],
+          [
+           85.86672,
+           1.339346,
+           "linear"
+          ],
+          [
+           85.900053,
+           1.371221,
+           "linear"
+          ],
+          [
+           85.933386,
+           1.400667,
+           "linear"
+          ],
+          [
+           85.96672,
+           1.42719,
+           "linear"
+          ],
+          [
+           86.000053,
+           1.450502,
+           "linear"
+          ],
+          [
+           86.033386,
+           1.470545,
+           "linear"
+          ],
+          [
+           86.066719,
+           1.487502,
+           "linear"
+          ],
+          [
+           86.100053,
+           1.501785,
+           "linear"
+          ],
+          [
+           86.133386,
+           1.514002,
+           "linear"
+          ],
+          [
+           86.166719,
+           1.524901,
+           "linear"
+          ],
+          [
+           86.200052,
+           1.535308,
+           "linear"
+          ],
+          [
+           86.233386,
+           1.54605,
+           "linear"
+          ],
+          [
+           86.266719,
+           1.557886,
+           "linear"
+          ],
+          [
+           86.300052,
+           1.571456,
+           "linear"
+          ],
+          [
+           86.333386,
+           1.587233,
+           "linear"
+          ],
+          [
+           86.366719,
+           1.605507,
+           "linear"
+          ],
+          [
+           86.400052,
+           1.626384,
+           "linear"
+          ],
+          [
+           86.433385,
+           1.649794,
+           "linear"
+          ],
+          [
+           86.466719,
+           1.675518,
+           "linear"
+          ],
+          [
+           86.500052,
+           1.703219,
+           "linear"
+          ],
+          [
+           86.533385,
+           1.732466,
+           "linear"
+          ],
+          [
+           86.566718,
+           1.762766,
+           "linear"
+          ],
+          [
+           86.600052,
+           1.793588,
+           "linear"
+          ],
+          [
+           86.633385,
+           1.82438,
+           "linear"
+          ],
+          [
+           86.666718,
+           1.85461,
+           "linear"
+          ],
+          [
+           86.700051,
+           1.883746,
+           "linear"
+          ],
+          [
+           86.733385,
+           1.911315,
+           "linear"
+          ],
+          [
+           86.766718,
+           1.936909,
+           "linear"
+          ],
+          [
+           86.800051,
+           1.960204,
+           "linear"
+          ],
+          [
+           86.833384,
+           1.98096,
+           "linear"
+          ],
+          [
+           86.866718,
+           1.999021,
+           "linear"
+          ],
+          [
+           86.900051,
+           2.0143,
+           "linear"
+          ],
+          [
+           86.933384,
+           2.026785,
+           "linear"
+          ],
+          [
+           86.9667,
+           2.056,
+           "linear"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "id": "ordinal-index-shadow",
+          "type": "image",
+          "asset": "size-index-shadow",
+          "box": [
+           -27,
+           -12,
+           58,
+           31
+          ],
+          "time": [
+           "size-more",
+           "closing-cut"
+          ],
+          "tracks": {
+           "blur": 1.3,
+           "opacity": [
+            [
+             "era-move",
+             0.44
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0
+            ]
+           ],
+           "stretchX": [
+            [
+             "era-move",
+             1
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0.02
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.5
+          ]
+         },
+         {
+          "id": "ordinal-index-body",
+          "type": "image",
+          "asset": "size-index",
+          "box": [
+           -29,
+           -15.5,
+           58,
+           31
+          ],
+          "time": [
+           "size-more",
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchX": [
+            [
+             "era-move",
+             1
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0.02
+            ]
+           ],
+           "opacity": [
+            [
+             "era-move",
+             1
+            ],
+            [
+             [
+              "era-move",
+              0.25
+             ],
+             0
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.5
+          ]
+         }
+        ]
+       },
+       {
+        "id": "era-pivot-shadow",
+        "type": "image",
+        "asset": "era-pivot-cap-shadow",
+        "box": [
+         -17,
+         -13.5,
+         37,
+         32
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           "era-move",
+           0.02
+          ],
+          [
+           [
+            "era-move",
+            0.24
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.76
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.05
+           ],
+           0.07
+          ]
+         ],
+         "opacity": [
+          [
+           "era-move",
+           0
+          ],
+          [
+           [
+            "era-move",
+            0.16
+           ],
+           0.42
+          ],
+          [
+           [
+            "recap-and",
+            0.8
+           ],
+           0.42
+          ],
+          [
+           [
+            "recap-and",
+            1.07
+           ],
+           0
+          ]
+         ],
+         "blur": 1.3
+        },
+        "origin": [
+         0.5,
+         0.5
+        ]
+       },
+       {
+        "id": "era-pivot-body",
+        "type": "image",
+        "asset": "era-pivot-cap",
+        "box": [
+         -18.5,
+         -16,
+         37,
+         32
+        ],
+        "time": [
+         "era-move",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchX": [
+          [
+           "era-move",
+           0.02
+          ],
+          [
+           [
+            "era-move",
+            0.24
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.76
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.05
+           ],
+           0.07
+          ]
+         ],
+         "opacity": [
+          [
+           "era-move",
+           0
+          ],
+          [
+           [
+            "era-move",
+            0.16
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.8
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            1.07
+           ],
+           0
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "tracks": {
+       "x": [
+        [
+         85.4833,
+         132,
+         "linear"
+        ],
+        [
+         85.500054,
+         148.25512,
+         "linear"
+        ],
+        [
+         85.533387,
+         155.454352,
+         "linear"
+        ],
+        [
+         85.566721,
+         164.385732,
+         "linear"
+        ],
+        [
+         85.600054,
+         175.062982,
+         "linear"
+        ],
+        [
+         85.633387,
+         187.430754,
+         "linear"
+        ],
+        [
+         85.66672,
+         201.360896,
+         "linear"
+        ],
+        [
+         85.700054,
+         216.647864,
+         "linear"
+        ],
+        [
+         85.733387,
+         233.009686,
+         "linear"
+        ],
+        [
+         85.76672,
+         250.098194,
+         "linear"
+        ],
+        [
+         85.800053,
+         267.517867,
+         "linear"
+        ],
+        [
+         85.833387,
+         284.845082,
+         "linear"
+        ],
+        [
+         85.86672,
+         301.670531,
+         "linear"
+        ],
+        [
+         85.900053,
+         317.608747,
+         "linear"
+        ],
+        [
+         85.933386,
+         332.332033,
+         "linear"
+        ],
+        [
+         85.96672,
+         345.594236,
+         "linear"
+        ],
+        [
+         86.000053,
+         357.250849,
+         "linear"
+        ],
+        [
+         86.033386,
+         367.272853,
+         "linear"
+        ],
+        [
+         86.066719,
+         375.751666,
+         "linear"
+        ],
+        [
+         86.100053,
+         382.893376,
+         "linear"
+        ],
+        [
+         86.133386,
+         389.001795,
+         "linear"
+        ],
+        [
+         86.166719,
+         394.451713,
+         "linear"
+        ],
+        [
+         86.200052,
+         399.655365,
+         "linear"
+        ],
+        [
+         86.233386,
+         405.026257,
+         "linear"
+        ],
+        [
+         86.266719,
+         410.944837,
+         "linear"
+        ],
+        [
+         86.300052,
+         417.729934,
+         "linear"
+        ],
+        [
+         86.333386,
+         425.618722,
+         "linear"
+        ],
+        [
+         86.366719,
+         434.756355,
+         "linear"
+        ],
+        [
+         86.400052,
+         445.194907,
+         "linear"
+        ],
+        [
+         86.433385,
+         456.899935,
+         "linear"
+        ],
+        [
+         86.466719,
+         469.762271,
+         "linear"
+        ],
+        [
+         86.500052,
+         483.612473,
+         "linear"
+        ],
+        [
+         86.533385,
+         498.235697,
+         "linear"
+        ],
+        [
+         86.566718,
+         513.385503,
+         "linear"
+        ],
+        [
+         86.600052,
+         528.79587,
+         "linear"
+        ],
+        [
+         86.633385,
+         544.19152,
+         "linear"
+        ],
+        [
+         86.666718,
+         559.305906,
+         "linear"
+        ],
+        [
+         86.700051,
+         573.873781,
+         "linear"
+        ],
+        [
+         86.733385,
+         587.657939,
+         "linear"
+        ],
+        [
+         86.766718,
+         600.454713,
+         "linear"
+        ],
+        [
+         86.800051,
+         612.101621,
+         "linear"
+        ],
+        [
+         86.833384,
+         622.479622,
+         "linear"
+        ],
+        [
+         86.866718,
+         631.509929,
+         "linear"
+        ],
+        [
+         86.900051,
+         639.14952,
+         "linear"
+        ],
+        [
+         86.933384,
+         645.391863,
+         "linear"
+        ],
+        [
+         86.9667,
+         660.0,
+         "linear"
+        ],
+        [
+         96.2167,
+         660.0,
+         "linear"
+        ],
+        [
+         96.2333,
+         659.903,
+         "linear"
+        ],
+        [
+         96.25,
+         659.318,
+         "linear"
+        ],
+        [
+         96.2667,
+         658.219,
+         "linear"
+        ],
+        [
+         96.2833,
+         656.622,
+         "linear"
+        ],
+        [
+         96.3,
+         654.544,
+         "linear"
+        ],
+        [
+         96.3167,
+         652.003,
+         "linear"
+        ],
+        [
+         96.3333,
+         649.014,
+         "linear"
+        ],
+        [
+         96.35,
+         645.595,
+         "linear"
+        ],
+        [
+         96.3667,
+         641.763,
+         "linear"
+        ],
+        [
+         96.3833,
+         637.534,
+         "linear"
+        ],
+        [
+         96.4,
+         632.925,
+         "linear"
+        ],
+        [
+         96.4167,
+         627.954,
+         "linear"
+        ],
+        [
+         96.4333,
+         622.638,
+         "linear"
+        ],
+        [
+         96.45,
+         616.992,
+         "linear"
+        ],
+        [
+         96.4667,
+         611.034,
+         "linear"
+        ],
+        [
+         96.4833,
+         604.781,
+         "linear"
+        ],
+        [
+         96.5,
+         598.249,
+         "linear"
+        ],
+        [
+         96.5167,
+         591.456,
+         "linear"
+        ],
+        [
+         96.5333,
+         584.419,
+         "linear"
+        ],
+        [
+         96.55,
+         577.153,
+         "linear"
+        ],
+        [
+         96.5667,
+         569.677,
+         "linear"
+        ],
+        [
+         96.5833,
+         562.007,
+         "linear"
+        ],
+        [
+         96.6,
+         554.159,
+         "linear"
+        ],
+        [
+         96.6167,
+         546.152,
+         "linear"
+        ],
+        [
+         96.6333,
+         538.001,
+         "linear"
+        ],
+        [
+         96.65,
+         529.723,
+         "linear"
+        ],
+        [
+         96.6667,
+         521.336,
+         "linear"
+        ],
+        [
+         96.6833,
+         512.856,
+         "linear"
+        ],
+        [
+         96.7,
+         504.3,
+         "linear"
+        ],
+        [
+         96.7167,
+         495.685,
+         "linear"
+        ],
+        [
+         96.7333,
+         487.028,
+         "linear"
+        ],
+        [
+         96.75,
+         478.345,
+         "linear"
+        ],
+        [
+         96.7667,
+         469.655,
+         "linear"
+        ],
+        [
+         96.7833,
+         460.972,
+         "linear"
+        ],
+        [
+         96.8,
+         452.315,
+         "linear"
+        ],
+        [
+         96.8167,
+         443.7,
+         "linear"
+        ],
+        [
+         96.8333,
+         435.144,
+         "linear"
+        ],
+        [
+         96.85,
+         426.664,
+         "linear"
+        ],
+        [
+         96.8667,
+         418.277,
+         "linear"
+        ],
+        [
+         96.8833,
+         409.999,
+         "linear"
+        ],
+        [
+         96.9,
+         401.848,
+         "linear"
+        ],
+        [
+         96.9167,
+         393.841,
+         "linear"
+        ],
+        [
+         96.9333,
+         385.993,
+         "linear"
+        ],
+        [
+         96.95,
+         378.323,
+         "linear"
+        ],
+        [
+         96.9667,
+         370.847,
+         "linear"
+        ],
+        [
+         96.9833,
+         363.581,
+         "linear"
+        ],
+        [
+         97.0,
+         356.544,
+         "linear"
+        ],
+        [
+         97.0167,
+         349.751,
+         "linear"
+        ],
+        [
+         97.0333,
+         343.219,
+         "linear"
+        ],
+        [
+         97.05,
+         336.966,
+         "linear"
+        ],
+        [
+         97.0667,
+         331.008,
+         "linear"
+        ],
+        [
+         97.0833,
+         325.362,
+         "linear"
+        ],
+        [
+         97.1,
+         320.046,
+         "linear"
+        ],
+        [
+         97.1167,
+         315.074,
+         "linear"
+        ],
+        [
+         97.1333,
+         310.466,
+         "linear"
+        ],
+        [
+         97.15,
+         306.237,
+         "linear"
+        ],
+        [
+         97.1667,
+         302.405,
+         "linear"
+        ],
+        [
+         97.1833,
+         298.986,
+         "linear"
+        ],
+        [
+         97.2,
+         295.997,
+         "linear"
+        ],
+        [
+         97.2167,
+         293.456,
+         "linear"
+        ],
+        [
+         97.2333,
+         291.378,
+         "linear"
+        ],
+        [
+         97.25,
+         289.781,
+         "linear"
+        ],
+        [
+         97.2667,
+         288.682,
+         "linear"
+        ],
+        [
+         97.2833,
+         288.097,
+         "linear"
+        ],
+        [
+         97.3,
+         288.0,
+         "linear"
+        ],
+        [
+         98.5333,
+         288.0,
+         "linear"
+        ],
+        [
+         98.55,
+         288.211,
+         "linear"
+        ],
+        [
+         98.5667,
+         288.836,
+         "linear"
+        ],
+        [
+         98.5833,
+         289.862,
+         "linear"
+        ],
+        [
+         98.6,
+         291.278,
+         "linear"
+        ],
+        [
+         98.6167,
+         293.071,
+         "linear"
+        ],
+        [
+         98.6333,
+         295.229,
+         "linear"
+        ],
+        [
+         98.65,
+         297.739,
+         "linear"
+        ],
+        [
+         98.6667,
+         300.59,
+         "linear"
+        ],
+        [
+         98.6833,
+         303.769,
+         "linear"
+        ],
+        [
+         98.7,
+         307.263,
+         "linear"
+        ],
+        [
+         98.7167,
+         311.062,
+         "linear"
+        ],
+        [
+         98.7333,
+         315.152,
+         "linear"
+        ],
+        [
+         98.75,
+         319.521,
+         "linear"
+        ],
+        [
+         98.7667,
+         324.156,
+         "linear"
+        ],
+        [
+         98.7833,
+         329.047,
+         "linear"
+        ],
+        [
+         98.8,
+         334.18,
+         "linear"
+        ],
+        [
+         98.8167,
+         339.543,
+         "linear"
+        ],
+        [
+         98.8333,
+         345.124,
+         "linear"
+        ],
+        [
+         98.85,
+         350.911,
+         "linear"
+        ],
+        [
+         98.8667,
+         356.891,
+         "linear"
+        ],
+        [
+         98.8833,
+         363.053,
+         "linear"
+        ],
+        [
+         98.9,
+         369.383,
+         "linear"
+        ],
+        [
+         98.9167,
+         375.87,
+         "linear"
+        ],
+        [
+         98.9333,
+         382.502,
+         "linear"
+        ],
+        [
+         98.95,
+         389.265,
+         "linear"
+        ],
+        [
+         98.9667,
+         396.149,
+         "linear"
+        ],
+        [
+         98.9833,
+         403.141,
+         "linear"
+        ],
+        [
+         99.0,
+         410.228,
+         "linear"
+        ],
+        [
+         99.0167,
+         417.398,
+         "linear"
+        ],
+        [
+         99.0333,
+         424.639,
+         "linear"
+        ],
+        [
+         99.05,
+         431.94,
+         "linear"
+        ],
+        [
+         99.0667,
+         439.286,
+         "linear"
+        ],
+        [
+         99.0833,
+         446.667,
+         "linear"
+        ],
+        [
+         99.1,
+         454.07,
+         "linear"
+        ],
+        [
+         99.1167,
+         461.483,
+         "linear"
+        ],
+        [
+         99.1333,
+         468.893,
+         "linear"
+        ],
+        [
+         99.15,
+         476.289,
+         "linear"
+        ],
+        [
+         99.1667,
+         483.657,
+         "linear"
+        ],
+        [
+         99.1833,
+         490.987,
+         "linear"
+        ],
+        [
+         99.2,
+         498.265,
+         "linear"
+        ],
+        [
+         99.2167,
+         505.479,
+         "linear"
+        ],
+        [
+         99.2333,
+         512.618,
+         "linear"
+        ],
+        [
+         99.25,
+         519.668,
+         "linear"
+        ],
+        [
+         99.2667,
+         526.618,
+         "linear"
+        ],
+        [
+         99.2833,
+         533.455,
+         "linear"
+        ],
+        [
+         99.3,
+         540.168,
+         "linear"
+        ],
+        [
+         99.3167,
+         546.743,
+         "linear"
+        ],
+        [
+         99.3333,
+         553.169,
+         "linear"
+        ],
+        [
+         99.35,
+         559.433,
+         "linear"
+        ],
+        [
+         99.3667,
+         565.523,
+         "linear"
+        ],
+        [
+         99.3833,
+         571.428,
+         "linear"
+        ],
+        [
+         99.4,
+         577.134,
+         "linear"
+        ],
+        [
+         99.4167,
+         582.629,
+         "linear"
+        ],
+        [
+         99.4333,
+         587.902,
+         "linear"
+        ],
+        [
+         99.45,
+         592.939,
+         "linear"
+        ],
+        [
+         99.4667,
+         597.729,
+         "linear"
+        ],
+        [
+         99.4833,
+         602.26,
+         "linear"
+        ],
+        [
+         99.5,
+         606.519,
+         "linear"
+        ],
+        [
+         99.5167,
+         610.493,
+         "linear"
+        ],
+        [
+         99.5333,
+         614.172,
+         "linear"
+        ],
+        [
+         99.55,
+         617.542,
+         "linear"
+        ],
+        [
+         99.5667,
+         620.591,
+         "linear"
+        ],
+        [
+         99.5833,
+         623.307,
+         "linear"
+        ],
+        [
+         99.6,
+         625.677,
+         "linear"
+        ],
+        [
+         99.6167,
+         627.691,
+         "linear"
+        ],
+        [
+         99.6333,
+         629.334,
+         "linear"
+        ],
+        [
+         99.65,
+         630.596,
+         "linear"
+        ],
+        [
+         99.6667,
+         631.463,
+         "linear"
+        ],
+        [
+         99.6833,
+         631.924,
+         "linear"
+        ],
+        [
+         99.7,
+         632.0,
+         "linear"
+        ],
+        [
+         106.7167,
+         632.0,
+         "linear"
+        ],
+        [
+         106.7333,
+         632.112,
+         "linear"
+        ],
+        [
+         106.75,
+         632.765,
+         "linear"
+        ],
+        [
+         106.7667,
+         633.932,
+         "linear"
+        ],
+        [
+         106.7833,
+         635.534,
+         "linear"
+        ],
+        [
+         106.8,
+         637.491,
+         "linear"
+        ],
+        [
+         106.8167,
+         639.724,
+         "linear"
+        ],
+        [
+         106.8333,
+         642.156,
+         "linear"
+        ],
+        [
+         106.85,
+         644.705,
+         "linear"
+        ],
+        [
+         106.8667,
+         647.295,
+         "linear"
+        ],
+        [
+         106.8833,
+         649.844,
+         "linear"
+        ],
+        [
+         106.9,
+         652.276,
+         "linear"
+        ],
+        [
+         106.9167,
+         654.509,
+         "linear"
+        ],
+        [
+         106.9333,
+         656.466,
+         "linear"
+        ],
+        [
+         106.95,
+         658.068,
+         "linear"
+        ],
+        [
+         106.9667,
+         659.235,
+         "linear"
+        ],
+        [
+         106.9833,
+         659.888,
+         "linear"
+        ],
+        [
+         107.0,
+         660,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "recap-order-register",
+      "type": "group",
+      "box": [
+       0,
+       53,
+       1,
+       1
+      ],
+      "time": [
+       [
+        "recap-assign",
+        0.12
+       ],
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "recap-register-shadow",
+        "type": "image",
+        "asset": "recap-register-shadow",
+        "box": [
+         54,
+         2,
+         684,
+         66
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "tracks": {
+         "x": [
+          [
+           [
+            "recap-assign",
+            0.12
+           ],
+           64
+          ],
+          [
+           [
+            "recap-assign",
+            1.01
+           ],
+           55
+          ]
+         ],
+         "y": [
+          [
+           [
+            "recap-assign",
+            0.12
+           ],
+           11
+          ],
+          [
+           [
+            "recap-assign",
+            1.01
+           ],
+           2
+          ]
+         ],
+         "blur": [
+          [
+           [
+            "recap-assign",
+            0.12
+           ],
+           5
+          ],
+          [
+           [
+            "recap-assign",
+            1.01
+           ],
+           1.5
+          ]
+         ],
+         "opacity": 0.43
+        }
+       },
+       {
+        "id": "recap-register-body",
+        "type": "image",
+        "asset": "recap-register",
+        "box": [
+         54,
+         0,
+         684,
+         66
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-key-canoe",
+        "type": "group",
+        "box": [
+         0,
+         22,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "recap-well-canoe",
+          "type": "image",
+          "asset": "recap-key-well",
+          "box": [
+           -35.5,
+           -1,
+           71,
+           38
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-back-canoe",
+          "type": "image",
+          "asset": "recap-key-back",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           [
+            "recap-contact-canoe",
+            0.1
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             "recap-contact-canoe",
+             1
+            ],
+            [
+             [
+              "recap-contact-canoe",
+              0.1
+             ],
+             0.06
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         },
+         {
+          "id": "recap-green-canoe",
+          "type": "image",
+          "asset": "recap-key-green",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-contact-canoe",
+            0.1
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             [
+              "recap-contact-canoe",
+              0.1
+             ],
+             0.06
+            ],
+            [
+             [
+              "recap-contact-canoe",
+              0.26
+             ],
+             1
+            ]
+           ],
+           "brightness": [
+            [
+             [
+              "recap-contact-canoe",
+              0.1
+             ],
+             0.68
+            ],
+            [
+             [
+              "recap-contact-canoe",
+              0.26
+             ],
+             1
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           0.0,
+           132,
+           "linear"
+          ],
+          [
+           0.0167,
+           132,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-key-yacht",
+        "type": "group",
+        "box": [
+         0,
+         22,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "recap-well-yacht",
+          "type": "image",
+          "asset": "recap-key-well",
+          "box": [
+           -35.5,
+           -1,
+           71,
+           38
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-back-yacht",
+          "type": "image",
+          "asset": "recap-key-back",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           [
+            "recap-contact-yacht",
+            0.1
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             "recap-contact-yacht",
+             1
+            ],
+            [
+             [
+              "recap-contact-yacht",
+              0.1
+             ],
+             0.06
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         },
+         {
+          "id": "recap-green-yacht",
+          "type": "image",
+          "asset": "recap-key-green",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-contact-yacht",
+            0.1
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             [
+              "recap-contact-yacht",
+              0.1
+             ],
+             0.06
+            ],
+            [
+             [
+              "recap-contact-yacht",
+              0.26
+             ],
+             1
+            ]
+           ],
+           "brightness": [
+            [
+             [
+              "recap-contact-yacht",
+              0.1
+             ],
+             0.68
+            ],
+            [
+             [
+              "recap-contact-yacht",
+              0.26
+             ],
+             1
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           0.0,
+           396,
+           "linear"
+          ],
+          [
+           0.0167,
+           396,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-key-galleon",
+        "type": "group",
+        "box": [
+         0,
+         22,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "recap-well-galleon",
+          "type": "image",
+          "asset": "recap-key-well",
+          "box": [
+           -35.5,
+           -1,
+           71,
+           38
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-back-galleon",
+          "type": "image",
+          "asset": "recap-key-back",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           [
+            "recap-contact-galleon",
+            0.1
+           ]
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             "recap-contact-galleon",
+             1
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.1
+             ],
+             0.06
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         },
+         {
+          "id": "recap-green-galleon",
+          "type": "image",
+          "asset": "recap-key-green",
+          "box": [
+           -30.5,
+           2.8,
+           61,
+           28
+          ],
+          "time": [
+           [
+            "recap-contact-galleon",
+            0.1
+           ],
+           "closing-cut"
+          ],
+          "tracks": {
+           "stretchY": [
+            [
+             [
+              "recap-contact-galleon",
+              0.1
+             ],
+             0.06
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.26
+             ],
+             1
+            ]
+           ],
+           "brightness": [
+            [
+             [
+              "recap-contact-galleon",
+              0.1
+             ],
+             0.68
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.26
+             ],
+             1
+            ]
+           ]
+          },
+          "origin": [
+           0.5,
+           0.08
+          ]
+         }
+        ],
+        "tracks": {
+         "x": [
+          [
+           0.0,
+           660,
+           "linear"
+          ],
+          [
+           0.0167,
+           660,
+           "linear"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-reader-index",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         [
+          "recap-assign",
+          0.12
+         ],
+         "closing-cut"
+        ],
+        "tracks": {
+         "x": [
+          [
+           108.5833,
+           132,
+           "linear"
+          ],
+          [
+           108.6,
+           150.955739,
+           "linear"
+          ],
+          [
+           108.633333,
+           158.478461,
+           "linear"
+          ],
+          [
+           108.666666,
+           167.401875,
+           "linear"
+          ],
+          [
+           108.7,
+           177.645194,
+           "linear"
+          ],
+          [
+           108.733333,
+           189.11664,
+           "linear"
+          ],
+          [
+           108.766666,
+           201.712838,
+           "linear"
+          ],
+          [
+           108.8,
+           215.304037,
+           "linear"
+          ],
+          [
+           108.833333,
+           229.718988,
+           "linear"
+          ],
+          [
+           108.866666,
+           244.73929,
+           "linear"
+          ],
+          [
+           108.9,
+           260.105247,
+           "linear"
+          ],
+          [
+           108.933333,
+           275.522257,
+           "linear"
+          ],
+          [
+           108.966666,
+           290.703707,
+           "linear"
+          ],
+          [
+           109.0,
+           305.360468,
+           "linear"
+          ],
+          [
+           109.033333,
+           319.231098,
+           "linear"
+          ],
+          [
+           109.066666,
+           332.096148,
+           "linear"
+          ],
+          [
+           109.1,
+           343.790097,
+           "linear"
+          ],
+          [
+           109.133333,
+           354.209969,
+           "linear"
+          ],
+          [
+           109.166666,
+           363.319932,
+           "linear"
+          ],
+          [
+           109.2,
+           371.151475,
+           "linear"
+          ],
+          [
+           109.233333,
+           377.799181,
+           "linear"
+          ],
+          [
+           109.266666,
+           383.412532,
+           "linear"
+          ],
+          [
+           109.3,
+           388.184557,
+           "linear"
+          ],
+          [
+           109.333333,
+           392.338431,
+           "linear"
+          ],
+          [
+           109.366666,
+           396.113227,
+           "linear"
+          ],
+          [
+           109.4,
+           399.749968,
+           "linear"
+          ],
+          [
+           109.433333,
+           403.478976,
+           "linear"
+          ],
+          [
+           109.466666,
+           407.509246,
+           "linear"
+          ],
+          [
+           109.5,
+           412.02027,
+           "linear"
+          ],
+          [
+           109.533333,
+           417.156492,
+           "linear"
+          ],
+          [
+           109.566666,
+           423.024341,
+           "linear"
+          ],
+          [
+           109.6,
+           429.691611,
+           "linear"
+          ],
+          [
+           109.633333,
+           437.188823,
+           "linear"
+          ],
+          [
+           109.666666,
+           445.512138,
+           "linear"
+          ],
+          [
+           109.7,
+           454.627337,
+           "linear"
+          ],
+          [
+           109.733333,
+           464.474387,
+           "linear"
+          ],
+          [
+           109.766666,
+           474.972172,
+           "linear"
+          ],
+          [
+           109.799999,
+           486.023043,
+           "linear"
+          ],
+          [
+           109.833333,
+           497.516939,
+           "linear"
+          ],
+          [
+           109.866666,
+           509.334971,
+           "linear"
+          ],
+          [
+           109.899999,
+           521.35246,
+           "linear"
+          ],
+          [
+           109.933333,
+           533.441523,
+           "linear"
+          ],
+          [
+           109.966666,
+           545.473362,
+           "linear"
+          ],
+          [
+           109.999999,
+           557.32043,
+           "linear"
+          ],
+          [
+           110.033333,
+           568.858653,
+           "linear"
+          ],
+          [
+           110.066666,
+           579.969822,
+           "linear"
+          ],
+          [
+           110.099999,
+           590.552902,
+           "linear"
+          ],
+          [
+           110.133333,
+           600.511002,
+           "linear"
+          ],
+          [
+           110.166666,
+           609.770706,
+           "linear"
+          ],
+          [
+           110.199999,
+           618.280473,
+           "linear"
+          ],
+          [
+           110.233333,
+           626.009786,
+           "linear"
+          ],
+          [
+           110.266666,
+           632.942674,
+           "linear"
+          ],
+          [
+           110.299999,
+           639.066873,
+           "linear"
+          ],
+          [
+           110.333333,
+           644.364504,
+           "linear"
+          ],
+          [
+           110.366666,
+           648.812388,
+           "linear"
+          ],
+          [
+           110.4,
+           660.0,
+           "linear"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "id": "recap-reader",
+          "type": "group",
+          "box": [
+           0,
+           0,
+           1,
+           1
+          ],
+          "time": [
+           [
+            "recap-assign",
+            0.12
+           ],
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "id": "recap-reader-shadow",
+            "type": "image",
+            "asset": "recap-reader-shadow",
+            "box": [
+             -22,
+             -1,
+             49,
+             35
+            ],
+            "time": [
+             [
+              "recap-assign",
+              0.12
+             ],
+             "closing-cut"
+            ],
+            "tracks": {
+             "opacity": 0.47,
+             "blur": 1.45
+            }
+           },
+           {
+            "id": "closing-keeper-shadow",
+            "type": "image",
+            "asset": "closing-keeper-shadow",
+            "box": [
+             -36.8,
+             12.6,
+             76,
+             47
+            ],
+            "time": [
+             "closing-size",
+             "closing-cut"
+            ],
+            "tracks": {
+             "pitch": {
+              "use": "closing-keeper-angle"
+             },
+             "y": [
+              [
+               117.4133333,
+               20.6
+              ],
+              [
+               117.433333,
+               20.542002,
+               "linear"
+              ],
+              [
+               117.466666,
+               20.211263,
+               "linear"
+              ],
+              [
+               117.5,
+               19.63608,
+               "linear"
+              ],
+              [
+               117.533333,
+               18.872008,
+               "linear"
+              ],
+              [
+               117.566666,
+               17.974601,
+               "linear"
+              ],
+              [
+               117.6,
+               16.999416,
+               "linear"
+              ],
+              [
+               117.633333,
+               16.002009,
+               "linear"
+              ],
+              [
+               117.666666,
+               15.037934,
+               "linear"
+              ],
+              [
+               117.7,
+               14.162748,
+               "linear"
+              ],
+              [
+               117.733333,
+               13.432006,
+               "linear"
+              ],
+              [
+               117.766666,
+               12.901263,
+               "linear"
+              ],
+              [
+               117.8,
+               12.626075,
+               "linear"
+              ],
+              [
+               117.813333,
+               12.6,
+               "linear"
+              ]
+             ],
+             "opacity": 0.49,
+             "blur": [
+              [
+               "closing-size",
+               4
+              ],
+              [
+               [
+                "closing-size",
+                0.4
+               ],
+               1.05
+              ]
+             ]
+            },
+            "origin": [
+             0.5,
+             0
+            ]
+           },
+           {
+            "id": "closing-keeper",
+            "type": "image",
+            "asset": "closing-keeper",
+            "box": [
+             -38,
+             10,
+             76,
+             47
+            ],
+            "time": [
+             "closing-size",
+             "closing-cut"
+            ],
+            "tracks": {
+             "pitch": {
+              "use": "closing-keeper-angle"
+             },
+             "brightness": [
+              [
+               "closing-size",
+               0.74
+              ],
+              [
+               [
+                "closing-size",
+                0.29
+               ],
+               1.07
+              ],
+              [
+               [
+                "closing-size",
+                0.4
+               ],
+               1
+              ]
+             ]
+            },
+            "origin": [
+             0.5,
+             0
+            ]
+           },
+           {
+            "id": "recap-reader-body",
+            "type": "image",
+            "asset": "recap-reader",
+            "box": [
+             -24.5,
+             -3.5,
+             49,
+             35
+            ],
+            "time": [
+             [
+              "recap-assign",
+              0.12
+             ],
+             "closing-cut"
+            ],
+            "tracks": {}
+           }
+          ],
+          "tracks": {
+           "x": [
+            [
+             "recap-size",
+             -32
+            ],
+            [
+             [
+              "recap-size",
+              0.22
+             ],
+             0
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.08
+             ],
+             0
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.49
+             ],
+             38
+            ],
+            [
+             "closing-galleon",
+             38
+            ],
+            [
+             [
+              "closing-galleon",
+              0.46
+             ],
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         [
+          "recap-assign",
+          0.12
+         ],
+         430
+        ],
+        [
+         [
+          "recap-assign",
+          0.87
+         ],
+         60
+        ],
+        [
+         [
+          "recap-assign",
+          1.01
+         ],
+         53
+        ]
+       ],
+       "x": [
+        [
+         [
+          "recap-assign",
+          0.12
+         ],
+         -6
+        ],
+        [
+         [
+          "recap-assign",
+          1.01
+         ],
+         0
+        ]
+       ]
+      }
+     }
+    ],
+    "tracks": {
+     "y": [
+      [
+       "size-more",
+       755
+      ],
+      [
+       [
+        "size-suppose",
+        0.03
+       ],
+       409
+      ]
+     ],
+     "x": [
+      [
+       "size-more",
+       290
+      ],
+      [
+       [
+        "size-suppose",
+        0.03
+       ],
+       298
+      ]
+     ]
+    }
+   },
+   {
+    "id": "size-station-canoe",
+    "type": "group",
+    "box": [
+     430,
+     0,
+     1,
+     1
+    ],
+    "time": [
+     "size-these",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "rank-entry-canoe",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       406
+      ],
+      "time": [
+       "size-these",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "rank-shadow-canoe",
+        "type": "image",
+        "asset": "fold-station-shadow",
+        "box": [
+         -84.5,
+         275.56756756756755,
+         169,
+         130.43243243243245
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-glass-canoe",
+        "type": "image",
+        "asset": "fold-station-slip",
+        "box": [
+         -84.5,
+         275.56756756756755,
+         169,
+         130.43243243243245
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-print-canoe-contact-shadow",
+        "type": "image",
+        "asset": "sticker-canoe-rank-shadow",
+        "box": [
+         -74.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "tracks": {
+         "opacity": 0.5
+        }
+       },
+       {
+        "id": "rank-print-canoe",
+        "type": "image",
+        "asset": "sticker-canoe-rank",
+        "box": [
+         -74.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {},
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "rank-word-canoe",
+        "type": "image",
+        "asset": "canoe-stone-glazed",
+        "box": [
+         -83.5,
+         337.0,
+         166,
+         77
+        ],
+        "time": [
+         "size-these",
+         "closing-cut"
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-rim-read-canoe",
+        "type": "image",
+        "asset": "recap-rim-canoe",
+        "box": [
+         -73.0,
+         346,
+         146,
+         58
+        ],
+        "time": [
+         "recap-contact-canoe",
+         [
+          "recap-contact-canoe",
+          0.43
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "recap-contact-canoe",
+           0
+          ],
+          [
+           [
+            "recap-contact-canoe",
+            0.08
+           ],
+           0.92
+          ],
+          [
+           [
+            "recap-contact-canoe",
+            0.3
+           ],
+           0.92
+          ],
+          [
+           [
+            "recap-contact-canoe",
+            0.43
+           ],
+           0
+          ]
+         ],
+         "sweep": [
+          [
+           "recap-contact-canoe",
+           -0.36
+          ],
+          [
+           [
+            "recap-contact-canoe",
+            0.43
+           ],
+           1.4
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         "size-these",
+         -36
+        ],
+        [
+         [
+          "size-these",
+          0.5
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         "size-these",
+         -14
+        ],
+        [
+         [
+          "size-these",
+          0.63
+         ],
+         0
+        ]
+       ],
+       "angle": [
+        [
+         "size-these",
+         -3
+        ],
+        [
+         [
+          "size-these",
+          0.63
+         ],
+         0
+        ]
+       ],
+       "opacity": [
+        [
+         "size-these",
+         0
+        ],
+        [
+         [
+          "size-these",
+          0.3
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       1
+      ],
+      "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
+     }
+    ],
+    "tracks": {}
+   },
+   {
+    "id": "size-station-yacht",
+    "type": "group",
+    "box": [
+     694,
+     0,
+     1,
+     1
+    ],
+    "time": [
+     "size-three",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "rank-entry-yacht",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       406
+      ],
+      "time": [
+       "size-three",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "rank-shadow-yacht",
+        "type": "image",
+        "asset": "fold-station-shadow",
+        "box": [
+         -93.5,
+         174.21379310344827,
+         187,
+         231.78620689655173
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-glass-yacht",
+        "type": "image",
+        "asset": "fold-station-slip",
+        "box": [
+         -93.5,
+         174.21379310344827,
+         187,
+         231.78620689655173
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-print-yacht-contact-shadow",
+        "type": "image",
+        "asset": "sticker-yacht-rank-shadow",
+        "box": [
+         -109.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "tracks": {
+         "opacity": 0.5
+        }
+       },
+       {
+        "id": "rank-print-yacht",
+        "type": "image",
+        "asset": "sticker-yacht-rank",
+        "box": [
+         -109.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {},
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "rank-word-yacht",
+        "type": "image",
+        "asset": "yacht-stone-glazed",
+        "box": [
+         -78.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         "size-three",
+         "closing-cut"
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-recognized-yacht",
+        "type": "image",
+        "asset": "yacht-selected-glazed",
+        "box": [
+         -78.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         "recap-identify",
+         [
+          "recap-and",
+          0.24
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "recap-identify",
+           0
+          ],
+          [
+           [
+            "recap-identify",
+            0.17
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.04
+           ],
+           1
+          ],
+          [
+           [
+            "recap-and",
+            0.24
+           ],
+           0
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-rim-read-yacht",
+        "type": "image",
+        "asset": "recap-rim-yacht",
+        "box": [
+         -74.0,
+         346,
+         148,
+         58
+        ],
+        "time": [
+         "recap-contact-yacht",
+         [
+          "recap-contact-yacht",
+          0.43
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "recap-contact-yacht",
+           0
+          ],
+          [
+           [
+            "recap-contact-yacht",
+            0.08
+           ],
+           0.92
+          ],
+          [
+           [
+            "recap-contact-yacht",
+            0.3
+           ],
+           0.92
+          ],
+          [
+           [
+            "recap-contact-yacht",
+            0.43
+           ],
+           0
+          ]
+         ],
+         "sweep": [
+          [
+           "recap-contact-yacht",
+           -0.36
+          ],
+          [
+           [
+            "recap-contact-yacht",
+            0.43
+           ],
+           1.4
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         "size-three",
+         -36
+        ],
+        [
+         [
+          "size-three",
+          0.5
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         "size-three",
+         5
+        ],
+        [
+         [
+          "size-three",
+          0.66
+         ],
+         0
+        ]
+       ],
+       "angle": [
+        [
+         "size-three",
+         2
+        ],
+        [
+         [
+          "size-three",
+          0.66
+         ],
+         0
+        ]
+       ],
+       "opacity": [
+        [
+         "size-three",
+         0
+        ],
+        [
+         [
+          "size-three",
+          0.3
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       1
+      ],
+      "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
+     },
+     {
+      "id": "recap-yacht-tag",
+      "type": "group",
+      "box": [
+       -164,
+       322,
+       108,
+       80
+      ],
+      "time": [
+       "recap-one",
+       [
+        "recap-and",
+        0.82
+       ]
+      ],
+      "children": [
+       {
+        "id": "recap-counter-shadow",
+        "type": "image",
+        "asset": "lookup-counter-shadow",
+        "box": [
+         -9,
+         -9,
+         98,
+         98
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "x": [
+          [
+           "recap-one",
+           -2
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           -2
+          ]
+         ],
+         "y": [
+          [
+           "recap-one",
+           3
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           -9
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           3
+          ]
+         ],
+         "blur": [
+          [
+           "recap-one",
+           3.4
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           0.6
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           0.6
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           3.4
+          ]
+         ],
+         "opacity": [
+          [
+           "recap-one",
+           0.53
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           0.85
+          ],
+          [
+           [
+            "recap-and",
+            0.05
+           ],
+           0.85
+          ],
+          [
+           [
+            "recap-and",
+            0.77
+           ],
+           0.53
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-green-counter",
+        "type": "image",
+        "asset": "lookup-counter-body",
+        "box": [
+         0,
+         0,
+         80,
+         80
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-four",
+        "type": "image",
+        "asset": "lookup-counter-four",
+        "box": [
+         22,
+         14,
+         36,
+         46
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           "recap-number",
+           0
+          ],
+          [
+           [
+            "recap-number",
+            0.07
+           ],
+           1
+          ]
+         ]
+        }
+       },
+       {
+        "id": "recap-counter-eye",
+        "type": "image",
+        "asset": "name-tag-pierced-eye",
+        "box": [
+         59,
+         21,
+         14,
+         14
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-clasp-shadow",
+        "type": "image",
+        "asset": "recap-tag-clasp-shadow",
+        "box": [
+         86,
+         21.4,
+         22,
+         26
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {
+         "opacity": 0.42,
+         "blur": 1.2
+        }
+       },
+       {
+        "id": "recap-clasp",
+        "type": "image",
+        "asset": "recap-tag-clasp",
+        "box": [
+         85,
+         19,
+         22,
+         26
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-pin",
+        "type": "image",
+        "asset": "name-tag-catch-stud",
+        "box": [
+         88,
+         21,
+         13,
+         13
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "tracks": {}
+       },
+       {
+        "id": "recap-linen-loop",
+        "type": "cord",
+        "box": [
+         0,
+         0,
+         110,
+         88
+        ],
+        "time": [
+         "recap-one",
+         [
+          "recap-and",
+          0.82
+         ]
+        ],
+        "sag": 3.5,
+        "strokes": [
+         {
+          "color": "#5e412c",
+          "width": 5.0,
+          "opacity": 0.35,
+          "dx": 1.5,
+          "dy": 2.3
+         },
+         {
+          "color": "#72593e",
+          "width": 4.6
+         },
+         {
+          "color": "#d5bb8e",
+          "width": 2.65
+         },
+         {
+          "color": "#f5e4c4",
+          "width": 1.25,
+          "dash": "2.2 3.0"
+         }
+        ],
+        "tracks": {
+         "catch": 1,
+         "bow": [
+          [
+           "recap-one",
+           3.8
+          ],
+          [
+           [
+            "recap-one",
+            0.59
+           ],
+           5.5
+          ],
+          [
+           [
+            "recap-one",
+            0.7
+           ],
+           4.2
+          ]
+         ],
+         "length": 12
+        },
+        "from": "recap-counter-eye",
+        "to": "recap-pin"
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         104.3933333,
+         -104
+        ],
+        [
+         104.4,
+         -103.862227,
+         "linear"
+        ],
+        [
+         104.433334,
+         -99.285477,
+         "linear"
+        ],
+        [
+         104.466667,
+         -88.977612,
+         "linear"
+        ],
+        [
+         104.5,
+         -73.959574,
+         "linear"
+        ],
+        [
+         104.533334,
+         -55.252307,
+         "linear"
+        ],
+        [
+         104.566667,
+         -33.876755,
+         "linear"
+        ],
+        [
+         104.6,
+         -10.853862,
+         "linear"
+        ],
+        [
+         104.633333,
+         12.79543,
+         "linear"
+        ],
+        [
+         104.666667,
+         36.050176,
+         "linear"
+        ],
+        [
+         104.7,
+         57.889432,
+         "linear"
+        ],
+        [
+         104.733333,
+         78.680259,
+         "linear"
+        ],
+        [
+         104.766667,
+         103.047483,
+         "linear"
+        ],
+        [
+         104.8,
+         130.449352,
+         "linear"
+        ],
+        [
+         104.833333,
+         159.723478,
+         "linear"
+        ],
+        [
+         104.866667,
+         189.707475,
+         "linear"
+        ],
+        [
+         104.9,
+         219.238955,
+         "linear"
+        ],
+        [
+         104.933333,
+         247.155531,
+         "linear"
+        ],
+        [
+         104.966667,
+         272.294816,
+         "linear"
+        ],
+        [
+         105.0,
+         293.494424,
+         "linear"
+        ],
+        [
+         105.033333,
+         309.591967,
+         "linear"
+        ],
+        [
+         105.066667,
+         319.425057,
+         "linear"
+        ],
+        [
+         105.093333,
+         322.0,
+         "linear"
+        ],
+        [
+         106.7433333,
+         322
+        ],
+        [
+         107.4633333,
+         -112
+        ]
+       ],
+       "x": [
+        [
+         104.3933333,
+         -181
+        ],
+        [
+         104.4,
+         -180.995403,
+         "linear"
+        ],
+        [
+         104.433334,
+         -180.839812,
+         "linear"
+        ],
+        [
+         104.466667,
+         -180.479361,
+         "linear"
+        ],
+        [
+         104.5,
+         -179.93608,
+         "linear"
+        ],
+        [
+         104.533334,
+         -179.231995,
+         "linear"
+        ],
+        [
+         104.566667,
+         -178.389135,
+         "linear"
+        ],
+        [
+         104.6,
+         -177.429528,
+         "linear"
+        ],
+        [
+         104.633333,
+         -176.375201,
+         "linear"
+        ],
+        [
+         104.666667,
+         -175.248182,
+         "linear"
+        ],
+        [
+         104.7,
+         -174.070499,
+         "linear"
+        ],
+        [
+         104.733333,
+         -172.86418,
+         "linear"
+        ],
+        [
+         104.766667,
+         -171.651253,
+         "linear"
+        ],
+        [
+         104.8,
+         -170.453745,
+         "linear"
+        ],
+        [
+         104.833333,
+         -169.293685,
+         "linear"
+        ],
+        [
+         104.866667,
+         -168.193101,
+         "linear"
+        ],
+        [
+         104.9,
+         -167.174019,
+         "linear"
+        ],
+        [
+         104.933333,
+         -166.258468,
+         "linear"
+        ],
+        [
+         104.966667,
+         -165.468477,
+         "linear"
+        ],
+        [
+         105.0,
+         -164.826072,
+         "linear"
+        ],
+        [
+         105.033333,
+         -164.353281,
+         "linear"
+        ],
+        [
+         105.066667,
+         -164.072133,
+         "linear"
+        ],
+        [
+         105.093333,
+         -164.0,
+         "linear"
+        ],
+        [
+         106.7433333,
+         -164
+        ],
+        [
+         107.4633333,
+         -180
+        ]
+       ],
+       "angle": [
+        [
+         104.3933333,
+         -6
+        ],
+        [
+         104.4,
+         -5.999047,
+         "linear"
+        ],
+        [
+         104.433334,
+         -5.966501,
+         "linear"
+        ],
+        [
+         104.466667,
+         -5.890118,
+         "linear"
+        ],
+        [
+         104.5,
+         -5.77326,
+         "linear"
+        ],
+        [
+         104.533334,
+         -5.619286,
+         "linear"
+        ],
+        [
+         104.566667,
+         -5.431558,
+         "linear"
+        ],
+        [
+         104.6,
+         -5.213437,
+         "linear"
+        ],
+        [
+         104.633333,
+         -4.968285,
+         "linear"
+        ],
+        [
+         104.666667,
+         -4.699461,
+         "linear"
+        ],
+        [
+         104.7,
+         -4.410327,
+         "linear"
+        ],
+        [
+         104.733333,
+         -4.104244,
+         "linear"
+        ],
+        [
+         104.766667,
+         -3.784572,
+         "linear"
+        ],
+        [
+         104.8,
+         -3.454674,
+         "linear"
+        ],
+        [
+         104.833333,
+         -3.117909,
+         "linear"
+        ],
+        [
+         104.866667,
+         -2.777639,
+         "linear"
+        ],
+        [
+         104.9,
+         -2.437225,
+         "linear"
+        ],
+        [
+         104.933333,
+         -2.100028,
+         "linear"
+        ],
+        [
+         104.966667,
+         -1.703976,
+         "linear"
+        ],
+        [
+         105.0,
+         -1.140621,
+         "linear"
+        ],
+        [
+         105.033333,
+         -0.560425,
+         "linear"
+        ],
+        [
+         105.066667,
+         -0.12829,
+         "linear"
+        ],
+        [
+         105.093333,
+         0.0,
+         "linear"
+        ],
+        [
+         106.7433333,
+         0
+        ],
+        [
+         107.4633333,
+         -5
+        ]
+       ]
+      },
+      "origin": [
+       0.92,
+       0.32
+      ]
+     }
+    ],
+    "tracks": {}
+   },
+   {
+    "id": "size-station-galleon",
+    "type": "group",
+    "box": [
+     958,
+     0,
+     1,
+     1
+    ],
+    "time": [
+     "size-vessels",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "rank-entry-galleon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1,
+       406
+      ],
+      "time": [
+       "size-vessels",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "rank-shadow-galleon",
+        "type": "image",
+        "asset": "fold-station-shadow",
+        "box": [
+         -114.0,
+         127.47999999999999,
+         228,
+         278.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-glass-galleon",
+        "type": "image",
+        "asset": "fold-station-slip",
+        "box": [
+         -114.0,
+         127.47999999999999,
+         228,
+         278.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "tracks": {
+         "opacity": 0
+        },
+        "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+       },
+       {
+        "id": "rank-print-galleon-contact-shadow",
+        "type": "image",
+        "asset": "sticker-galleon-rank-shadow",
+        "box": [
+         -124.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+        "tracks": {
+         "opacity": 0.5
+        }
+       },
+       {
+        "id": "rank-print-galleon",
+        "type": "image",
+        "asset": "sticker-galleon-rank",
+        "box": [
+         -124.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "tracks": {},
+        "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
+       },
+       {
+        "id": "trial-single-word-carriage",
+        "type": "group",
+        "box": [
+         0,
+         0,
+         1,
+         1
+        ],
+        "time": [
+         "size-vessels",
+         "closing-cut"
+        ],
+        "children": [
+         {
+          "id": "trial-ceramic-contact",
+          "type": "image",
+          "box": [
+           -82.7,
+           347.5,
+           166,
+           58
+          ],
+          "asset": "trial-stone-shadow",
+          "time": [
+           "trial-pickup",
+           "closing-cut"
+          ],
+          "tracks": {
+           "blur": [
+            [
+             [
+              "trial-pickup",
+              0.04
+             ],
+             1.1
+            ],
+            [
+             [
+              "trial-pickup",
+              0.22
+             ],
+             2.3
+            ],
+            [
+             [
+              "trial-pickup",
+              0.51
+             ],
+             1.35
+            ]
+           ],
+           "opacity": [
+            [
+             "trial-pickup",
+             0
+            ],
+            [
+             [
+              "trial-pickup",
+              0.22
+             ],
+             0.36
+            ],
+            [
+             [
+              "trial-pickup",
+              0.51
+             ],
+             0.3
+            ],
+            [
+             [
+              "recap-and",
+              0.4
+             ],
+             0.3
+            ],
+            [
+             [
+              "recap-and",
+              0.72
+             ],
+             0
+            ]
+           ]
+          }
+         },
+         {
+          "id": "rank-word-galleon",
+          "type": "image",
+          "asset": "galleon-stone-glazed",
+          "box": [
+           -91.0,
+           338.0,
+           182,
+           77
+          ],
+          "time": [
+           "size-vessels",
+           "closing-cut"
+          ],
+          "tracks": {}
+         },
+         {
+          "id": "recap-rim-read-galleon",
+          "type": "image",
+          "asset": "recap-rim-galleon",
+          "box": [
+           -83.0,
+           346,
+           166,
+           58
+          ],
+          "time": [
+           "recap-contact-galleon",
+           [
+            "recap-contact-galleon",
+            0.43
+           ]
+          ],
+          "tracks": {
+           "opacity": [
+            [
+             "recap-contact-galleon",
+             0
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.08
+             ],
+             0.92
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.3
+             ],
+             0.92
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.43
+             ],
+             0
+            ]
+           ],
+           "sweep": [
+            [
+             "recap-contact-galleon",
+             -0.36
+            ],
+            [
+             [
+              "recap-contact-galleon",
+              0.43
+             ],
+             1.4
+            ]
+           ]
+          }
+         }
+        ],
+        "tracks": {
+         "y": [
+          [
+           [
+            "trial-pickup",
+            0.13
+           ],
+           0
+          ],
+          [
+           [
+            "trial-pickup",
+            0.51
+           ],
+           66
+          ],
+          [
+           [
+            "recap-and",
+            0.3
+           ],
+           66
+          ],
+          [
+           [
+            "recap-and",
+            0.72
+           ],
+           0
+          ]
+         ],
+         "x": [
+          [
+           85.4833,
+           0,
+           "linear"
+          ],
+          [
+           96.2167,
+           0,
+           "linear"
+          ],
+          [
+           96.2333,
+           -0.097,
+           "linear"
+          ],
+          [
+           96.25,
+           -0.682,
+           "linear"
+          ],
+          [
+           96.2667,
+           -1.781,
+           "linear"
+          ],
+          [
+           96.2833,
+           -3.378,
+           "linear"
+          ],
+          [
+           96.3,
+           -5.456,
+           "linear"
+          ],
+          [
+           96.3167,
+           -7.997,
+           "linear"
+          ],
+          [
+           96.3333,
+           -10.986,
+           "linear"
+          ],
+          [
+           96.35,
+           -14.405,
+           "linear"
+          ],
+          [
+           96.3667,
+           -18.237,
+           "linear"
+          ],
+          [
+           96.3833,
+           -22.466,
+           "linear"
+          ],
+          [
+           96.4,
+           -27.075,
+           "linear"
+          ],
+          [
+           96.4167,
+           -32.046,
+           "linear"
+          ],
+          [
+           96.4333,
+           -37.362,
+           "linear"
+          ],
+          [
+           96.45,
+           -43.008,
+           "linear"
+          ],
+          [
+           96.4667,
+           -48.966,
+           "linear"
+          ],
+          [
+           96.4833,
+           -55.219,
+           "linear"
+          ],
+          [
+           96.5,
+           -61.751,
+           "linear"
+          ],
+          [
+           96.5167,
+           -68.544,
+           "linear"
+          ],
+          [
+           96.5333,
+           -75.581,
+           "linear"
+          ],
+          [
+           96.55,
+           -82.847,
+           "linear"
+          ],
+          [
+           96.5667,
+           -90.323,
+           "linear"
+          ],
+          [
+           96.5833,
+           -97.993,
+           "linear"
+          ],
+          [
+           96.6,
+           -105.841,
+           "linear"
+          ],
+          [
+           96.6167,
+           -113.848,
+           "linear"
+          ],
+          [
+           96.6333,
+           -121.999,
+           "linear"
+          ],
+          [
+           96.65,
+           -130.277,
+           "linear"
+          ],
+          [
+           96.6667,
+           -138.664,
+           "linear"
+          ],
+          [
+           96.6833,
+           -147.144,
+           "linear"
+          ],
+          [
+           96.7,
+           -155.7,
+           "linear"
+          ],
+          [
+           96.7167,
+           -164.315,
+           "linear"
+          ],
+          [
+           96.7333,
+           -172.972,
+           "linear"
+          ],
+          [
+           96.75,
+           -181.655,
+           "linear"
+          ],
+          [
+           96.7667,
+           -190.345,
+           "linear"
+          ],
+          [
+           96.7833,
+           -199.028,
+           "linear"
+          ],
+          [
+           96.8,
+           -207.685,
+           "linear"
+          ],
+          [
+           96.8167,
+           -216.3,
+           "linear"
+          ],
+          [
+           96.8333,
+           -224.856,
+           "linear"
+          ],
+          [
+           96.85,
+           -233.336,
+           "linear"
+          ],
+          [
+           96.8667,
+           -241.723,
+           "linear"
+          ],
+          [
+           96.8833,
+           -250.001,
+           "linear"
+          ],
+          [
+           96.9,
+           -258.152,
+           "linear"
+          ],
+          [
+           96.9167,
+           -266.159,
+           "linear"
+          ],
+          [
+           96.9333,
+           -274.007,
+           "linear"
+          ],
+          [
+           96.95,
+           -281.677,
+           "linear"
+          ],
+          [
+           96.9667,
+           -289.153,
+           "linear"
+          ],
+          [
+           96.9833,
+           -296.419,
+           "linear"
+          ],
+          [
+           97.0,
+           -303.456,
+           "linear"
+          ],
+          [
+           97.0167,
+           -310.249,
+           "linear"
+          ],
+          [
+           97.0333,
+           -316.781,
+           "linear"
+          ],
+          [
+           97.05,
+           -323.034,
+           "linear"
+          ],
+          [
+           97.0667,
+           -328.992,
+           "linear"
+          ],
+          [
+           97.0833,
+           -334.638,
+           "linear"
+          ],
+          [
+           97.1,
+           -339.954,
+           "linear"
+          ],
+          [
+           97.1167,
+           -344.926,
+           "linear"
+          ],
+          [
+           97.1333,
+           -349.534,
+           "linear"
+          ],
+          [
+           97.15,
+           -353.763,
+           "linear"
+          ],
+          [
+           97.1667,
+           -357.595,
+           "linear"
+          ],
+          [
+           97.1833,
+           -361.014,
+           "linear"
+          ],
+          [
+           97.2,
+           -364.003,
+           "linear"
+          ],
+          [
+           97.2167,
+           -366.544,
+           "linear"
+          ],
+          [
+           97.2333,
+           -368.622,
+           "linear"
+          ],
+          [
+           97.25,
+           -370.219,
+           "linear"
+          ],
+          [
+           97.2667,
+           -371.318,
+           "linear"
+          ],
+          [
+           97.2833,
+           -371.903,
+           "linear"
+          ],
+          [
+           97.3,
+           -372.0,
+           "linear"
+          ],
+          [
+           98.5333,
+           -372.0,
+           "linear"
+          ],
+          [
+           98.55,
+           -371.789,
+           "linear"
+          ],
+          [
+           98.5667,
+           -371.164,
+           "linear"
+          ],
+          [
+           98.5833,
+           -370.138,
+           "linear"
+          ],
+          [
+           98.6,
+           -368.722,
+           "linear"
+          ],
+          [
+           98.6167,
+           -366.929,
+           "linear"
+          ],
+          [
+           98.6333,
+           -364.771,
+           "linear"
+          ],
+          [
+           98.65,
+           -362.261,
+           "linear"
+          ],
+          [
+           98.6667,
+           -359.41,
+           "linear"
+          ],
+          [
+           98.6833,
+           -356.231,
+           "linear"
+          ],
+          [
+           98.7,
+           -352.737,
+           "linear"
+          ],
+          [
+           98.7167,
+           -348.938,
+           "linear"
+          ],
+          [
+           98.7333,
+           -344.848,
+           "linear"
+          ],
+          [
+           98.75,
+           -340.479,
+           "linear"
+          ],
+          [
+           98.7667,
+           -335.844,
+           "linear"
+          ],
+          [
+           98.7833,
+           -330.953,
+           "linear"
+          ],
+          [
+           98.8,
+           -325.82,
+           "linear"
+          ],
+          [
+           98.8167,
+           -320.457,
+           "linear"
+          ],
+          [
+           98.8333,
+           -314.876,
+           "linear"
+          ],
+          [
+           98.85,
+           -309.089,
+           "linear"
+          ],
+          [
+           98.8667,
+           -303.109,
+           "linear"
+          ],
+          [
+           98.8833,
+           -296.947,
+           "linear"
+          ],
+          [
+           98.9,
+           -290.617,
+           "linear"
+          ],
+          [
+           98.9167,
+           -284.13,
+           "linear"
+          ],
+          [
+           98.9333,
+           -277.498,
+           "linear"
+          ],
+          [
+           98.95,
+           -270.735,
+           "linear"
+          ],
+          [
+           98.9667,
+           -263.851,
+           "linear"
+          ],
+          [
+           98.9833,
+           -256.859,
+           "linear"
+          ],
+          [
+           99.0,
+           -249.772,
+           "linear"
+          ],
+          [
+           99.0167,
+           -242.602,
+           "linear"
+          ],
+          [
+           99.0333,
+           -235.361,
+           "linear"
+          ],
+          [
+           99.05,
+           -228.06,
+           "linear"
+          ],
+          [
+           99.0667,
+           -220.714,
+           "linear"
+          ],
+          [
+           99.0833,
+           -213.333,
+           "linear"
+          ],
+          [
+           99.1,
+           -205.93,
+           "linear"
+          ],
+          [
+           99.1167,
+           -198.517,
+           "linear"
+          ],
+          [
+           99.1333,
+           -191.107,
+           "linear"
+          ],
+          [
+           99.15,
+           -183.711,
+           "linear"
+          ],
+          [
+           99.1667,
+           -176.343,
+           "linear"
+          ],
+          [
+           99.1833,
+           -169.013,
+           "linear"
+          ],
+          [
+           99.2,
+           -161.735,
+           "linear"
+          ],
+          [
+           99.2167,
+           -154.521,
+           "linear"
+          ],
+          [
+           99.2333,
+           -147.382,
+           "linear"
+          ],
+          [
+           99.25,
+           -140.332,
+           "linear"
+          ],
+          [
+           99.2667,
+           -133.382,
+           "linear"
+          ],
+          [
+           99.2833,
+           -126.545,
+           "linear"
+          ],
+          [
+           99.3,
+           -119.832,
+           "linear"
+          ],
+          [
+           99.3167,
+           -113.257,
+           "linear"
+          ],
+          [
+           99.3333,
+           -106.831,
+           "linear"
+          ],
+          [
+           99.35,
+           -100.567,
+           "linear"
+          ],
+          [
+           99.3667,
+           -94.477,
+           "linear"
+          ],
+          [
+           99.3833,
+           -88.572,
+           "linear"
+          ],
+          [
+           99.4,
+           -82.866,
+           "linear"
+          ],
+          [
+           99.4167,
+           -77.371,
+           "linear"
+          ],
+          [
+           99.4333,
+           -72.098,
+           "linear"
+          ],
+          [
+           99.45,
+           -67.061,
+           "linear"
+          ],
+          [
+           99.4667,
+           -62.271,
+           "linear"
+          ],
+          [
+           99.4833,
+           -57.74,
+           "linear"
+          ],
+          [
+           99.5,
+           -53.481,
+           "linear"
+          ],
+          [
+           99.5167,
+           -49.507,
+           "linear"
+          ],
+          [
+           99.5333,
+           -45.828,
+           "linear"
+          ],
+          [
+           99.55,
+           -42.458,
+           "linear"
+          ],
+          [
+           99.5667,
+           -39.409,
+           "linear"
+          ],
+          [
+           99.5833,
+           -36.693,
+           "linear"
+          ],
+          [
+           99.6,
+           -34.323,
+           "linear"
+          ],
+          [
+           99.6167,
+           -32.309,
+           "linear"
+          ],
+          [
+           99.6333,
+           -30.666,
+           "linear"
+          ],
+          [
+           99.65,
+           -29.404,
+           "linear"
+          ],
+          [
+           99.6667,
+           -28.537,
+           "linear"
+          ],
+          [
+           99.6833,
+           -28.076,
+           "linear"
+          ],
+          [
+           99.7,
+           -28.0,
+           "linear"
+          ],
+          [
+           106.7167,
+           -28.0,
+           "linear"
+          ],
+          [
+           106.7333,
+           -27.888,
+           "linear"
+          ],
+          [
+           106.75,
+           -27.235,
+           "linear"
+          ],
+          [
+           106.7667,
+           -26.068,
+           "linear"
+          ],
+          [
+           106.7833,
+           -24.466,
+           "linear"
+          ],
+          [
+           106.8,
+           -22.509,
+           "linear"
+          ],
+          [
+           106.8167,
+           -20.276,
+           "linear"
+          ],
+          [
+           106.8333,
+           -17.844,
+           "linear"
+          ],
+          [
+           106.85,
+           -15.295,
+           "linear"
+          ],
+          [
+           106.8667,
+           -12.705,
+           "linear"
+          ],
+          [
+           106.8833,
+           -10.156,
+           "linear"
+          ],
+          [
+           106.9,
+           -7.724,
+           "linear"
+          ],
+          [
+           106.9167,
+           -5.491,
+           "linear"
+          ],
+          [
+           106.9333,
+           -3.534,
+           "linear"
+          ],
+          [
+           106.95,
+           -1.932,
+           "linear"
+          ],
+          [
+           106.9667,
+           -0.765,
+           "linear"
+          ],
+          [
+           106.9833,
+           -0.112,
+           "linear"
+          ],
+          [
+           107.0,
+           0,
+           "linear"
+          ]
+         ]
+        }
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         "size-vessels",
+         -36
+        ],
+        [
+         [
+          "size-vessels",
+          0.5
+         ],
+         0
+        ]
+       ],
+       "x": [
+        [
+         "size-vessels",
+         13
+        ],
+        [
+         [
+          "size-vessels",
+          0.83
+         ],
+         0
+        ]
+       ],
+       "angle": [
+        [
+         "size-vessels",
+         3
+        ],
+        [
+         [
+          "size-vessels",
+          0.83
+         ],
+         0
+        ]
+       ],
+       "opacity": [
+        [
+         "size-vessels",
+         0
+        ],
+        [
+         [
+          "size-vessels",
+          0.3
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       1
+      ],
+      "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
+     },
+     {
+      "id": "era-folio-carrier",
+      "type": "group",
+      "box": [
+       -82,
+       140,
+       1,
+       1
+      ],
+      "time": [
+       "era-galleon",
+       "closing-cut"
+      ],
+      "children": [
+       {
+        "id": "closing-ribbon-shadow",
+        "type": "image",
+        "asset": "closing-ribbon-shadow",
+        "box": [
+         -10.2,
+         12.0,
+         23,
+         41
+        ],
+        "time": [
+         "closing-era",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           118.0333333,
+           0.04
+          ],
+          [
+           118.066666,
+           0.06861,
+           "linear"
+          ],
+          [
+           118.1,
+           0.145192,
+           "linear"
+          ],
+          [
+           118.133333,
+           0.255872,
+           "linear"
+          ],
+          [
+           118.166666,
+           0.386777,
+           "linear"
+          ],
+          [
+           118.2,
+           0.524033,
+           "linear"
+          ],
+          [
+           118.233333,
+           0.653766,
+           "linear"
+          ],
+          [
+           118.266666,
+           0.762102,
+           "linear"
+          ],
+          [
+           118.3,
+           0.835167,
+           "linear"
+          ],
+          [
+           118.333333,
+           0.881158,
+           "linear"
+          ],
+          [
+           118.366666,
+           0.924349,
+           "linear"
+          ],
+          [
+           118.4,
+           0.961094,
+           "linear"
+          ],
+          [
+           118.433333,
+           0.987488,
+           "linear"
+          ],
+          [
+           118.466666,
+           0.999626,
+           "linear"
+          ],
+          [
+           118.473333,
+           1.0,
+           "linear"
+          ]
+         ],
+         "blur": 1.2,
+         "opacity": 0.48
+        },
+        "origin": [
+         0.5,
+         0
+        ]
+       },
+       {
+        "id": "closing-ribbon",
+        "type": "image",
+        "asset": "closing-ribbon",
+        "box": [
+         -11.7,
+         10.5,
+         23,
+         41
+        ],
+        "time": [
+         "closing-era",
+         "closing-cut"
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           118.0333333,
+           0.04
+          ],
+          [
+           118.066666,
+           0.06861,
+           "linear"
+          ],
+          [
+           118.1,
+           0.145192,
+           "linear"
+          ],
+          [
+           118.133333,
+           0.255872,
+           "linear"
+          ],
+          [
+           118.166666,
+           0.386777,
+           "linear"
+          ],
+          [
+           118.2,
+           0.524033,
+           "linear"
+          ],
+          [
+           118.233333,
+           0.653766,
+           "linear"
+          ],
+          [
+           118.266666,
+           0.762102,
+           "linear"
+          ],
+          [
+           118.3,
+           0.835167,
+           "linear"
+          ],
+          [
+           118.333333,
+           0.881158,
+           "linear"
+          ],
+          [
+           118.366666,
+           0.924349,
+           "linear"
+          ],
+          [
+           118.4,
+           0.961094,
+           "linear"
+          ],
+          [
+           118.433333,
+           0.987488,
+           "linear"
+          ],
+          [
+           118.466666,
+           0.999626,
+           "linear"
+          ],
+          [
+           118.473333,
+           1.0,
+           "linear"
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         0
+        ]
+       },
+       {
+        "id": "era-folio-shadow",
+        "type": "image",
+        "asset": "era-folio-shadow",
+        "box": [
+         -230,
+         -49,
+         230,
+         73
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {
+         "turn": [
+          [
+           90.253333,
+           86.8
+          ],
+          [
+           90.300069,
+           86.168944,
+           "linear"
+          ],
+          [
+           90.352152,
+           84.097043,
+           "linear"
+          ],
+          [
+           90.404235,
+           80.772953,
+           "linear"
+          ],
+          [
+           90.456318,
+           76.393939,
+           "linear"
+          ],
+          [
+           90.508402,
+           71.157267,
+           "linear"
+          ],
+          [
+           90.560485,
+           65.260202,
+           "linear"
+          ],
+          [
+           90.612568,
+           58.900009,
+           "linear"
+          ],
+          [
+           90.664651,
+           52.273952,
+           "linear"
+          ],
+          [
+           90.716735,
+           45.579298,
+           "linear"
+          ],
+          [
+           90.768818,
+           39.01331,
+           "linear"
+          ],
+          [
+           90.820901,
+           32.773255,
+           "linear"
+          ],
+          [
+           90.872984,
+           27.056398,
+           "linear"
+          ],
+          [
+           90.925067,
+           21.152874,
+           "linear"
+          ],
+          [
+           90.977151,
+           14.077962,
+           "linear"
+          ],
+          [
+           91.029234,
+           7.223548,
+           "linear"
+          ],
+          [
+           91.081317,
+           2.04558,
+           "linear"
+          ],
+          [
+           91.133333,
+           0.0,
+           "linear"
+          ],
+          [
+           118.0333333,
+           0
+          ],
+          [
+           118.27333329999999,
+           18.5
+          ],
+          [
+           118.6433333,
+           0
+          ]
+         ],
+         "x": [
+          [
+           "era-galleon",
+           -220
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           -228
+          ]
+         ],
+         "y": [
+          [
+           88.633333,
+           -34
+          ],
+          [
+           89.533333,
+           -45
+          ],
+          [
+           90.253333,
+           -45
+          ],
+          [
+           90.300069,
+           -44.937227,
+           "linear"
+          ],
+          [
+           90.352152,
+           -44.73563,
+           "linear"
+          ],
+          [
+           90.404235,
+           -44.42146,
+           "linear"
+          ],
+          [
+           90.456318,
+           -44.021839,
+           "linear"
+          ],
+          [
+           90.508402,
+           -43.563888,
+           "linear"
+          ],
+          [
+           90.560485,
+           -43.074729,
+           "linear"
+          ],
+          [
+           90.612568,
+           -42.581483,
+           "linear"
+          ],
+          [
+           90.664651,
+           -42.111272,
+           "linear"
+          ],
+          [
+           90.716735,
+           -41.691216,
+           "linear"
+          ],
+          [
+           90.768818,
+           -41.348439,
+           "linear"
+          ],
+          [
+           90.820901,
+           -41.11006,
+           "linear"
+          ],
+          [
+           90.872984,
+           -41.003203,
+           "linear"
+          ],
+          [
+           90.925067,
+           -41.371501,
+           "linear"
+          ],
+          [
+           90.977151,
+           -42.583935,
+           "linear"
+          ],
+          [
+           91.029234,
+           -44.121184,
+           "linear"
+          ],
+          [
+           91.081317,
+           -45.440716,
+           "linear"
+          ],
+          [
+           91.133333,
+           -46.0,
+           "linear"
+          ],
+          [
+           118.0333333,
+           -46
+          ],
+          [
+           118.27333329999999,
+           -41
+          ],
+          [
+           118.6433333,
+           -46
+          ]
+         ],
+         "blur": [
+          [
+           "era-galleon",
+           6
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           2
+          ],
+          [
+           "era-earlier",
+           2
+          ],
+          [
+           [
+            "era-earlier",
+            0.64
+           ],
+           3.5
+          ],
+          [
+           [
+            "era-earlier",
+            0.88
+           ],
+           1.6
+          ],
+          [
+           "closing-era",
+           1.6
+          ],
+          [
+           [
+            "closing-era",
+            0.24
+           ],
+           3.2
+          ],
+          [
+           [
+            "closing-era",
+            0.61
+           ],
+           1.6
+          ]
+         ],
+         "opacity": 0.5
+        },
+        "origin": [
+         1,
+         0.8
+        ]
+       },
+       {
+        "id": "era-dated-leaf",
+        "type": "image",
+        "asset": "era-folio",
+        "box": [
+         -230,
+         -49,
+         230,
+         73
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {
+         "turn": [
+          [
+           90.253333,
+           86.8
+          ],
+          [
+           90.300069,
+           86.168944,
+           "linear"
+          ],
+          [
+           90.352152,
+           84.097043,
+           "linear"
+          ],
+          [
+           90.404235,
+           80.772953,
+           "linear"
+          ],
+          [
+           90.456318,
+           76.393939,
+           "linear"
+          ],
+          [
+           90.508402,
+           71.157267,
+           "linear"
+          ],
+          [
+           90.560485,
+           65.260202,
+           "linear"
+          ],
+          [
+           90.612568,
+           58.900009,
+           "linear"
+          ],
+          [
+           90.664651,
+           52.273952,
+           "linear"
+          ],
+          [
+           90.716735,
+           45.579298,
+           "linear"
+          ],
+          [
+           90.768818,
+           39.01331,
+           "linear"
+          ],
+          [
+           90.820901,
+           32.773255,
+           "linear"
+          ],
+          [
+           90.872984,
+           27.056398,
+           "linear"
+          ],
+          [
+           90.925067,
+           21.152874,
+           "linear"
+          ],
+          [
+           90.977151,
+           14.077962,
+           "linear"
+          ],
+          [
+           91.029234,
+           7.223548,
+           "linear"
+          ],
+          [
+           91.081317,
+           2.04558,
+           "linear"
+          ],
+          [
+           91.133333,
+           0.0,
+           "linear"
+          ],
+          [
+           118.0333333,
+           0
+          ],
+          [
+           118.27333329999999,
+           18.5
+          ],
+          [
+           118.6433333,
+           0
+          ]
+         ],
+         "brightness": [
+          [
+           "era-earlier",
+           0.64
+          ],
+          [
+           [
+            "era-earlier",
+            0.63
+           ],
+           0.91
+          ],
+          [
+           [
+            "era-earlier",
+            0.88
+           ],
+           1
+          ],
+          [
+           "closing-era",
+           1
+          ],
+          [
+           [
+            "closing-era",
+            0.18
+           ],
+           1.1
+          ],
+          [
+           [
+            "closing-era",
+            0.43
+           ],
+           1.1
+          ],
+          [
+           [
+            "closing-era",
+            0.68
+           ],
+           1
+          ]
+         ]
+        },
+        "origin": [
+         1,
+         0.8
+        ]
+       },
+       {
+        "id": "era-clip-shadow",
+        "type": "image",
+        "asset": "era-hinge-shadow",
+        "box": [
+         -13,
+         -14,
+         28,
+         39
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {
+         "x": [
+          [
+           "era-galleon",
+           -4
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           -12
+          ]
+         ],
+         "y": [
+          [
+           "era-galleon",
+           -1
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           -12
+          ]
+         ],
+         "blur": [
+          [
+           "era-galleon",
+           4.8
+          ],
+          [
+           [
+            "era-galleon",
+            0.9
+           ],
+           1.4
+          ]
+         ],
+         "opacity": 0.48
+        }
+       },
+       {
+        "id": "era-clip",
+        "type": "image",
+        "asset": "era-hinge",
+        "box": [
+         -14,
+         -16,
+         28,
+         39
+        ],
+        "time": [
+         "era-galleon",
+         "closing-cut"
+        ],
+        "tracks": {}
+       }
+      ],
+      "tracks": {
+       "y": [
+        [
+         88.633333,
+         -67
+        ],
+        [
+         88.633381,
+         -66.999998,
+         "linear"
+        ],
+        [
+         88.666714,
+         -65.891391,
+         "linear"
+        ],
+        [
+         88.700047,
+         -62.703695,
+         "linear"
+        ],
+        [
+         88.73338,
+         -57.634363,
+         "linear"
+        ],
+        [
+         88.766714,
+         -50.880845,
+         "linear"
+        ],
+        [
+         88.800047,
+         -42.640594,
+         "linear"
+        ],
+        [
+         88.83338,
+         -33.11106,
+         "linear"
+        ],
+        [
+         88.866713,
+         -22.489695,
+         "linear"
+        ],
+        [
+         88.900047,
+         -10.973951,
+         "linear"
+        ],
+        [
+         88.93338,
+         1.23872,
+         "linear"
+        ],
+        [
+         88.966713,
+         13.950868,
+         "linear"
+        ],
+        [
+         89.000046,
+         26.965041,
+         "linear"
+        ],
+        [
+         89.03338,
+         40.083787,
+         "linear"
+        ],
+        [
+         89.066713,
+         53.109655,
+         "linear"
+        ],
+        [
+         89.100046,
+         65.845193,
+         "linear"
+        ],
+        [
+         89.133379,
+         78.092949,
+         "linear"
+        ],
+        [
+         89.166713,
+         89.655473,
+         "linear"
+        ],
+        [
+         89.200046,
+         100.335312,
+         "linear"
+        ],
+        [
+         89.233379,
+         109.935016,
+         "linear"
+        ],
+        [
+         89.266712,
+         118.257132,
+         "linear"
+        ],
+        [
+         89.300046,
+         125.104209,
+         "linear"
+        ],
+        [
+         89.333379,
+         130.278795,
+         "linear"
+        ],
+        [
+         89.366712,
+         133.58344,
+         "linear"
+        ],
+        [
+         89.400046,
+         135.49659,
+         "linear"
+        ],
+        [
+         89.433379,
+         137.229087,
+         "linear"
+        ],
+        [
+         89.466712,
+         138.663172,
+         "linear"
+        ],
+        [
+         89.500045,
+         139.639818,
+         "linear"
+        ],
+        [
+         89.533333,
+         140.0,
+         "linear"
+        ]
+       ]
+      },
+      "clock": [
+       [
+        89.933333,
+        89.933333
+       ],
+       [
+        89.966667,
+        90.3
+       ],
+       [
+        90.5,
+        91.133333
+       ],
+       [
+        91.133333,
+        91.133333
+       ]
+      ],
+      "why": "the cut unfurls the c. 1600 date tag 10 frames earlier than the 1D and about 1.5x faster (scratch-b4 tag-edge track: cut 2742-2758 vs 1D 2709-2734); it then holds until the 1D catches up, so later closing moves are not shifted"
+     }
+    ],
+    "tracks": {}
+   },
+   {
+    "id": "closing-atlas",
+    "type": "group",
+    "box": [
+     19,
+     336,
+     218,
+     213
+    ],
+    "time": [
+     "closing-build",
+     "closing-cut"
+    ],
+    "children": [
+     {
+      "id": "closing-folio-base-shadow",
+      "type": "image",
+      "asset": "closing-leaf-page-shadow",
+      "box": [
+       2.4,
+       3,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {
+       "opacity": 0.46,
+       "blur": 2.1
+      }
+     },
+     {
+      "id": "closing-moving-shadow",
+      "type": "image",
+      "asset": "closing-key-page-shadow",
+      "box": [
+       110.9,
+       2.3,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {
+       "turn": {
+        "use": "closing-folio-turn"
+       },
+       "x": [
+        [
+         113.1733333,
+         110.9
+        ],
+        [
+         113.2,
+         110.981471,
+         "linear"
+        ],
+        [
+         113.233333,
+         111.294558,
+         "linear"
+        ],
+        [
+         113.266666,
+         111.811438,
+         "linear"
+        ],
+        [
+         113.3,
+         112.498974,
+         "linear"
+        ],
+        [
+         113.333333,
+         113.324028,
+         "linear"
+        ],
+        [
+         113.366666,
+         114.253464,
+         "linear"
+        ],
+        [
+         113.4,
+         115.254145,
+         "linear"
+        ],
+        [
+         113.433333,
+         116.292934,
+         "linear"
+        ],
+        [
+         113.466666,
+         117.336693,
+         "linear"
+        ],
+        [
+         113.5,
+         118.352287,
+         "linear"
+        ],
+        [
+         113.533333,
+         119.306577,
+         "linear"
+        ],
+        [
+         113.566666,
+         120.166427,
+         "linear"
+        ],
+        [
+         113.6,
+         120.898701,
+         "linear"
+        ],
+        [
+         113.633333,
+         121.47026,
+         "linear"
+        ],
+        [
+         113.666666,
+         121.847968,
+         "linear"
+        ],
+        [
+         113.7,
+         121.998688,
+         "linear"
+        ],
+        [
+         113.733333,
+         121.920977,
+         "linear"
+        ],
+        [
+         113.766666,
+         121.661299,
+         "linear"
+        ],
+        [
+         113.8,
+         121.242383,
+         "linear"
+        ],
+        [
+         113.833333,
+         120.686656,
+         "linear"
+        ],
+        [
+         113.866666,
+         120.016547,
+         "linear"
+        ],
+        [
+         113.9,
+         119.254482,
+         "linear"
+        ],
+        [
+         113.933333,
+         118.42289,
+         "linear"
+        ],
+        [
+         113.966666,
+         117.544199,
+         "linear"
+        ],
+        [
+         114.0,
+         116.640838,
+         "linear"
+        ],
+        [
+         114.033333,
+         115.735233,
+         "linear"
+        ],
+        [
+         114.066666,
+         114.849813,
+         "linear"
+        ],
+        [
+         114.1,
+         114.007007,
+         "linear"
+        ],
+        [
+         114.133333,
+         113.229241,
+         "linear"
+        ],
+        [
+         114.166666,
+         112.538944,
+         "linear"
+        ],
+        [
+         114.2,
+         111.958544,
+         "linear"
+        ],
+        [
+         114.233333,
+         111.510469,
+         "linear"
+        ],
+        [
+         114.266666,
+         111.217147,
+         "linear"
+        ],
+        [
+         114.3,
+         111.101006,
+         "linear"
+        ],
+        [
+         114.303333,
+         111.1,
+         "linear"
+        ]
+       ],
+       "y": [
+        [
+         113.1733333,
+         2.3
+        ],
+        [
+         113.2,
+         2.356516,
+         "linear"
+        ],
+        [
+         113.233333,
+         2.573703,
+         "linear"
+        ],
+        [
+         113.266666,
+         2.932259,
+         "linear"
+        ],
+        [
+         113.3,
+         3.409198,
+         "linear"
+        ],
+        [
+         113.333333,
+         3.981533,
+         "linear"
+        ],
+        [
+         113.366666,
+         4.626277,
+         "linear"
+        ],
+        [
+         113.4,
+         5.320443,
+         "linear"
+        ],
+        [
+         113.433333,
+         6.041044,
+         "linear"
+        ],
+        [
+         113.466666,
+         6.765094,
+         "linear"
+        ],
+        [
+         113.5,
+         7.469604,
+         "linear"
+        ],
+        [
+         113.533333,
+         8.13159,
+         "linear"
+        ],
+        [
+         113.566666,
+         8.728062,
+         "linear"
+        ],
+        [
+         113.6,
+         9.236036,
+         "linear"
+        ],
+        [
+         113.633333,
+         9.632523,
+         "linear"
+        ],
+        [
+         113.666666,
+         9.894536,
+         "linear"
+        ],
+        [
+         113.7,
+         9.99909,
+         "linear"
+        ],
+        [
+         113.733333,
+         9.947076,
+         "linear"
+        ],
+        [
+         113.766666,
+         9.773164,
+         "linear"
+        ],
+        [
+         113.8,
+         9.492605,
+         "linear"
+        ],
+        [
+         113.833333,
+         9.120421,
+         "linear"
+        ],
+        [
+         113.866666,
+         8.671632,
+         "linear"
+        ],
+        [
+         113.9,
+         8.161258,
+         "linear"
+        ],
+        [
+         113.933333,
+         7.604321,
+         "linear"
+        ],
+        [
+         113.966666,
+         7.01584,
+         "linear"
+        ],
+        [
+         114.0,
+         6.410836,
+         "linear"
+        ],
+        [
+         114.033333,
+         5.80433,
+         "linear"
+        ],
+        [
+         114.066666,
+         5.211343,
+         "linear"
+        ],
+        [
+         114.1,
+         4.646894,
+         "linear"
+        ],
+        [
+         114.133333,
+         4.126005,
+         "linear"
+        ],
+        [
+         114.166666,
+         3.663696,
+         "linear"
+        ],
+        [
+         114.2,
+         3.274988,
+         "linear"
+        ],
+        [
+         114.233333,
+         2.974901,
+         "linear"
+        ],
+        [
+         114.266666,
+         2.778456,
+         "linear"
+        ],
+        [
+         114.3,
+         2.700674,
+         "linear"
+        ],
+        [
+         114.303333,
+         2.7,
+         "linear"
+        ]
+       ],
+       "blur": [
+        [
+         "closing-map",
+         1.7
+        ],
+        [
+         [
+          "closing-map",
+          0.53
+         ],
+         6.0
+        ],
+        [
+         [
+          "closing-map",
+          1.13
+         ],
+         1.65
+        ]
+       ],
+       "opacity": 0.44
+      },
+      "origin": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "id": "closing-oak",
+      "type": "image",
+      "asset": "closing-leaf-page",
+      "box": [
+       0,
+       0,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {}
+     },
+     {
+      "id": "closing-cover",
+      "type": "image",
+      "asset": "closing-cloth",
+      "box": [
+       109,
+       0,
+       109,
+       213
+      ],
+      "time": [
+       "closing-build",
+       "closing-edge"
+      ],
+      "tracks": {
+       "turn": {
+        "use": "closing-folio-turn"
+       },
+       "brightness": [
+        [
+         "closing-map",
+         0.98
+        ],
+        [
+         [
+          "closing-map",
+          0.53
+         ],
+         0.66
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "id": "closing-key",
+      "type": "image",
+      "asset": "closing-key-page",
+      "box": [
+       109,
+       0,
+       109,
+       213
+      ],
+      "time": [
+       "closing-edge",
+       "closing-cut"
+      ],
+      "tracks": {
+       "turn": {
+        "use": "closing-folio-turn"
+       },
+       "brightness": [
+        [
+         [
+          "closing-map",
+          0.53
+         ],
+         0.64
+        ],
+        [
+         [
+          "closing-map",
+          0.99
+         ],
+         0.97
+        ],
+        [
+         [
+          "closing-map",
+          1.13
+         ],
+         1
+        ]
+       ]
+      },
+      "origin": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "id": "closing-sewing",
+      "type": "image",
+      "asset": "closing-spine",
+      "box": [
+       103.4,
+       0.2,
+       11,
+       212.5
+      ],
+      "time": [
+       "closing-build",
+       "closing-cut"
+      ],
+      "tracks": {}
+     }
+    ],
+    "tracks": {
+     "y": [
+      [
+       112.8533333,
+       752
+      ],
+      [
+       112.866666,
+       750.966033,
+       "linear"
+      ],
+      [
+       112.9,
+       740.052165,
+       "linear"
+      ],
+      [
+       112.933333,
+       718.999831,
+       "linear"
+      ],
+      [
+       112.966666,
+       690.009073,
+       "linear"
+      ],
+      [
+       113.0,
+       655.279933,
+       "linear"
+      ],
+      [
+       113.033333,
+       617.012453,
+       "linear"
+      ],
+      [
+       113.066666,
+       577.406675,
+       "linear"
+      ],
+      [
+       113.1,
+       538.66264,
+       "linear"
+      ],
+      [
+       113.133333,
+       502.980391,
+       "linear"
+      ],
+      [
+       113.166666,
+       472.55997,
+       "linear"
+      ],
+      [
+       113.2,
+       449.601418,
+       "linear"
+      ],
+      [
+       113.233333,
+       434.336153,
+       "linear"
+      ],
+      [
+       113.266666,
+       420.032316,
+       "linear"
+      ],
+      [
+       113.3,
+       406.102307,
+       "linear"
+      ],
+      [
+       113.333333,
+       392.781134,
+       "linear"
+      ],
+      [
+       113.366666,
+       380.303803,
+       "linear"
+      ],
+      [
+       113.4,
+       368.905322,
+       "linear"
+      ],
+      [
+       113.433333,
+       358.820698,
+       "linear"
+      ],
+      [
+       113.466666,
+       350.284938,
+       "linear"
+      ],
+      [
+       113.5,
+       343.53305,
+       "linear"
+      ],
+      [
+       113.533333,
+       338.80004,
+       "linear"
+      ],
+      [
+       113.566666,
+       336.320915,
+       "linear"
+      ],
+      [
+       113.583333,
+       336.0,
+       "linear"
+      ]
+     ],
+     "x": [
+      [
+       112.8533333,
+       -1
+      ],
+      [
+       112.866666,
+       -0.980228,
+       "linear"
+      ],
+      [
+       112.9,
+       -0.765254,
+       "linear"
+      ],
+      [
+       112.933333,
+       -0.332065,
+       "linear"
+      ],
+      [
+       112.966666,
+       0.296488,
+       "linear"
+      ],
+      [
+       113.0,
+       1.097556,
+       "linear"
+      ],
+      [
+       113.033333,
+       2.048289,
+       "linear"
+      ],
+      [
+       113.066666,
+       3.125838,
+       "linear"
+      ],
+      [
+       113.1,
+       4.307353,
+       "linear"
+      ],
+      [
+       113.133333,
+       5.569984,
+       "linear"
+      ],
+      [
+       113.166666,
+       6.890882,
+       "linear"
+      ],
+      [
+       113.2,
+       8.247197,
+       "linear"
+      ],
+      [
+       113.233333,
+       9.616079,
+       "linear"
+      ],
+      [
+       113.266666,
+       10.974679,
+       "linear"
+      ],
+      [
+       113.3,
+       12.300148,
+       "linear"
+      ],
+      [
+       113.333333,
+       13.569635,
+       "linear"
+      ],
+      [
+       113.366666,
+       14.760291,
+       "linear"
+      ],
+      [
+       113.4,
+       15.849267,
+       "linear"
+      ],
+      [
+       113.433333,
+       16.813712,
+       "linear"
+      ],
+      [
+       113.466666,
+       17.630778,
+       "linear"
+      ],
+      [
+       113.5,
+       18.277614,
+       "linear"
+      ],
+      [
+       113.533333,
+       18.731371,
+       "linear"
+      ],
+      [
+       113.566666,
+       18.9692,
+       "linear"
+      ],
+      [
+       113.583333,
+       19.0,
+       "linear"
+      ]
+     ],
+     "angle": [
+      [
+       112.8533333,
+       -9
+      ],
+      [
+       112.866666,
+       -8.994266,
+       "linear"
+      ],
+      [
+       112.9,
+       -8.931924,
+       "linear"
+      ],
+      [
+       112.933333,
+       -8.806299,
+       "linear"
+      ],
+      [
+       112.966666,
+       -8.624018,
+       "linear"
+      ],
+      [
+       113.0,
+       -8.391709,
+       "linear"
+      ],
+      [
+       113.033333,
+       -8.115996,
+       "linear"
+      ],
+      [
+       113.066666,
+       -7.803507,
+       "linear"
+      ],
+      [
+       113.1,
+       -7.460868,
+       "linear"
+      ],
+      [
+       113.133333,
+       -7.094705,
+       "linear"
+      ],
+      [
+       113.166666,
+       -6.711644,
+       "linear"
+      ],
+      [
+       113.2,
+       -6.318313,
+       "linear"
+      ],
+      [
+       113.233333,
+       -5.921337,
+       "linear"
+      ],
+      [
+       113.266666,
+       -5.527343,
+       "linear"
+      ],
+      [
+       113.3,
+       -5.142957,
+       "linear"
+      ],
+      [
+       113.333333,
+       -4.774806,
+       "linear"
+      ],
+      [
+       113.366666,
+       -4.429516,
+       "linear"
+      ],
+      [
+       113.4,
+       -4.113713,
+       "linear"
+      ],
+      [
+       113.433333,
+       -3.834023,
+       "linear"
+      ],
+      [
+       113.466666,
+       -3.597074,
+       "linear"
+      ],
+      [
+       113.5,
+       -3.409492,
+       "linear"
+      ],
+      [
+       113.533333,
+       -3.277902,
+       "linear"
+      ],
+      [
+       113.566666,
+       -3.208932,
+       "linear"
+      ],
+      [
+       113.583333,
+       -3.2,
+       "linear"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {},
+ "audio_runs": {
+  "audio-4": [
+   {
+    "id": "voice-16",
+    "asset": "size-voice",
+    "time": [
+     83.611667,
+     91.011667
+    ],
+    "gain": 0.8741,
+    "why": "B016 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+   },
+   {
+    "id": "voice-17",
+    "asset": "era-voice-17",
+    "time": [
+     91.811667,
+     97.931667
+    ],
+    "gain": 0.8732,
+    "why": "B017 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+   },
+   {
+    "id": "voice-18",
+    "asset": "voice-18-revised",
+    "time": [
+     99.078333,
+     106.313333
+    ],
+    "gain": 0.5337,
+    "why": "B018 line (revised take that is in the cut, silence-cropped as in the cut). fadeOut 0.08 s: the take is cropped mid-tail at 7.41 s (-44 dB), so it is faded out instead of stopping hard. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "sourceStart": 0.175,
+    "fadeIn": 0.01,
+    "fadeOut": 0.08,
+    "fadeCurve": "linear"
+   },
+   {
+    "id": "voice-19",
+    "asset": "recap-voice-19",
+    "time": [
+     106.811667,
+     114.311667
+    ],
+    "gain": 0.8705,
+    "why": "B019 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "fadeIn": 0.01,
+    "fadeCurve": "linear"
+   },
+   {
+    "id": "voice-20",
+    "asset": "closing-voice-20",
+    "time": [
+     114.745,
+     121.825
+    ],
+    "gain": 0.8589,
+    "why": "B020 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear"
+   }
+  ]
+ }
+}

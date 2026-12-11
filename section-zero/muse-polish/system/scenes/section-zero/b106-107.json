@@ -1,0 +1,65 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B106-107 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B106",
+   "title": "Bank at the computer",
+   "unit": "U08",
+   "start": 722.378,
+   "end": 729.778,
+   "purpose": "Bank at the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M03"
+   ],
+   "written": {
+    "narration": "Take the word bank. On its own, you might picture a place where you keep your money.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Pull back from that exact graphic on the CRT. The bezel, keys, table and tray come into view, followed by the workshop and open casements. The map stays attached to the screen as the narration introduces one meaning of “bank.”"
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review."
+  },
+  {
+   "id": "B107",
+   "title": "Bank by the river",
+   "unit": "U08",
+   "start": 729.778,
+   "end": 738.178,
+   "purpose": "Bank by the river — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M16"
+   ],
+   "written": {
+    "narration": "Meet me at the bank. If you heard that here by the river, where would you go?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The existing window-to-river movement plays under the original narration and score. The added river sound effect was removed from the mix. Earlier cut. Continue the same camera move across the sill. The canoe, water and far shore become clear through the opening and remain visible outside. Let the river view hold after the final question."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

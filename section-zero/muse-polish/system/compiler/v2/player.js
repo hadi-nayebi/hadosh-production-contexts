@@ -79,6 +79,16 @@
  *       glow    0..1 envelope of the same swell (e.g. for brightness or a highlight's opacity)
  *   A track may add signals to a base value:
  *     {"base": number | keys | {"use": name}, "add": [{"signal": name, "out": "height", "gain": -1}]}
+ *
+ * Includes (generic; lets one film be split into a small ROOT file plus FRAGMENT files that can be
+ * edited independently, e.g. one per stretch of beats). Resolved before anything else, by
+ * MuseScene.resolveIncludes(spec, sceneUrl) (load() does it; the live launcher and audio pages call it):
+ *   in an ARRAY:  {"$include": "file.json#/json/pointer"}  is replaced, in place, by the elements of the
+ *                 array found at that RFC 6901 pointer (order kept, so z-order and clip order are exact);
+ *   in an OBJECT: "$include": "file.json#/ptr" | ["...", ...]  merges the keys of the object(s) found there
+ *                 into this object (after its own keys); a key defined twice is an error (one owner).
+ *   File paths are relative to the ROOT scene file, in fragments too (asset srcs likewise). Fragments may
+ *   include further fragments. A scene without "$include" is returned unchanged.
  */
 'use strict';
 (function () {
@@ -480,8 +490,64 @@
     }
   }
 
+  // ---- includes (see header): root file + fragment files -> one scene object ----
+  const INC = '$include';
+  const isIncObj = v => v && typeof v === 'object' && !Array.isArray(v) && Object.prototype.hasOwnProperty.call(v, INC);
+  function collectIncludes(v, out) {
+    if (Array.isArray(v)) { for (const e of v) collectIncludes(e, out); }
+    else if (v && typeof v === 'object') {
+      if (isIncObj(v)) for (const r of [].concat(v[INC])) out.add(r);
+      for (const [k, x] of Object.entries(v)) if (k !== INC) collectIncludes(x, out);
+    }
+    return out;
+  }
+  async function resolveIncludes(spec, sceneUrl, fetchJson) {
+    const base = new URL(sceneUrl, location.href);
+    const files = new Map();                                     // absolute url -> parsed JSON
+    const fileOf = ref => new URL(String(ref).split('#')[0], base).href;
+    const at = ref => {                                          // value at file#pointer (a fresh copy)
+      const i = String(ref).indexOf('#'), ptr = i < 0 ? '' : String(ref).slice(i + 1);
+      let v = files.get(fileOf(ref));
+      for (const p of ptr.split('/').slice(1)) {
+        const k = p.replace(/~1/g, '/').replace(/~0/g, '~');
+        if (v === null || typeof v !== 'object' || !Object.prototype.hasOwnProperty.call(v, k)) throw Error('include ' + ref + ': no "' + k + '"');
+        v = v[k];
+      }
+      return JSON.parse(JSON.stringify(v));
+    };
+    const expand = v => {                                        // one level: replace every include by its target
+      if (Array.isArray(v)) {
+        const out = [];
+        for (const e of v) {
+          if (isIncObj(e)) { const g = at(e[INC]); if (!Array.isArray(g)) throw Error('include ' + e[INC] + ' inside an array must point at an array'); out.push(...g); }
+          else out.push(expand(e));
+        }
+        return out;
+      }
+      if (v && typeof v === 'object') {
+        const out = {};
+        for (const [k, x] of Object.entries(v)) if (k !== INC) out[k] = expand(x);
+        if (isIncObj(v)) for (const r of [].concat(v[INC])) {
+          const g = at(r);
+          if (!g || typeof g !== 'object' || Array.isArray(g)) throw Error('include ' + r + ' inside an object must point at an object');
+          for (const [k, x] of Object.entries(g)) { if (Object.prototype.hasOwnProperty.call(out, k)) throw Error('include ' + r + ': "' + k + '" is defined twice'); out[k] = x; }
+        }
+        return out;
+      }
+      return v;
+    };
+    const get = fetchJson || (async u => { const r = await fetch(u); if (!r.ok) throw Error('include ' + u + ' ' + r.status); return r.json(); });
+    for (let round = 0; ; round++) {
+      const refs = collectIncludes(spec, new Set());
+      if (!refs.size) return spec;
+      if (round > 16) throw Error('includes nested too deep (a loop?)');
+      await Promise.all([...new Set([...refs].map(fileOf))].filter(u => !files.has(u)).map(async u => files.set(u, await get(u))));
+      spec = expand(spec);
+    }
+  }
+
   async function load(sceneUrl, stage) {
-    const spec = await (await fetch(sceneUrl)).json();
+    const spec = await resolveIncludes(await (await fetch(sceneUrl)).json(), sceneUrl);
     if (spec.format !== 'muse-scene/2') throw Error('not a muse-scene/2 file');
     const [W, H] = spec.size;
     Object.assign(stage.style, { width: W + 'px', height: H + 'px', background: spec.background || '#000' });
@@ -517,5 +583,5 @@
       async renderFrame(i) { await this.renderTime(i / fps); },
     };
   }
-  window.MuseScene = { load, sample, mapClock };
+  window.MuseScene = { load, sample, mapClock, resolveIncludes };
 })();

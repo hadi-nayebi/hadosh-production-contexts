@@ -13,7 +13,8 @@ import numpy as np
 
 ap = argparse.ArgumentParser(); ap.add_argument('scene'); ap.add_argument('--out-dir', required=True); ap.add_argument('--only'); ap.add_argument('--base', help='folder the asset srcs are relative to (default: the scene folder)')
 a = ap.parse_args()
-scene = pathlib.Path(a.scene).resolve(); spec = json.loads(scene.read_text())
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'system' / 'capture')); import scene_include
+scene = pathlib.Path(a.scene).resolve(); spec = scene_include.load(scene)
 cap = pathlib.Path(__file__).resolve().parent.parent / 'system' / 'capture' / 'capture2.py'
 out = pathlib.Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
 

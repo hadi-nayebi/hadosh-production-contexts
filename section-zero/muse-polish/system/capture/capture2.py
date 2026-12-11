@@ -12,6 +12,8 @@ Asset srcs may be relative to the scene or absolute local paths (measurement too
 """
 import argparse, base64, json, mimetypes, os, pathlib, subprocess, tempfile
 from urllib.parse import urlparse, unquote
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scene_include   # root + fragment scenes (generic includes)
 
 ap = argparse.ArgumentParser()
 ap.add_argument('scene'); ap.add_argument('out')
@@ -28,12 +30,12 @@ a = ap.parse_args()
 
 root = pathlib.Path(__file__).resolve().parent.parent  # .../system
 scene = pathlib.Path(a.scene).resolve()
-spec = json.loads(scene.read_text())
+spec = scene_include.load(scene)
 ORIGIN = 'https://scene.local'   # https: AudioWorklet needs a secure context
 # files the page may read: the system tree, the scene itself and the exact asset files it lists
-allowed = {scene} | {(scene.parent / v['src'].split('?')[0]).resolve() for v in (spec.get('assets') or {}).values() if isinstance(v, dict) and v.get('src')}
+allowed = set(scene_include.fragment_files(scene)) | {(scene.parent / v['src'].split('?')[0]).resolve() for v in (spec.get('assets') or {}).values() if isinstance(v, dict) and v.get('src')}
 scene_url = '/' + (scene.relative_to(root).as_posix() if root in scene.parents else scene.as_posix().lstrip('/'))
-AUDIO_PAGE = b'<!doctype html><meta charset="utf-8"><script src="/compiler/v2/audio.js"></script>'
+AUDIO_PAGE = b'<!doctype html><meta charset="utf-8"><script src="/compiler/v2/player.js"></script><script src="/compiler/v2/audio.js"></script>'
 
 def serve(route):
     path = unquote(urlparse(route.request.url).path)
@@ -57,9 +59,9 @@ def render_audio(b, wav_out, frm=None, to=None):
     page = b.new_page(); errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route(ORIGIN + '/**', serve)
-    page.goto(f'{ORIGIN}/__muse_audio.html')
+    page.goto(f'{ORIGIN}/__muse_audio.html', timeout=180000)
     n = page.evaluate("""async ([url, frm, to]) => {
-        const spec = await (await fetch(url)).json();
+        const spec = await MuseScene.resolveIncludes(await (await fetch(url)).json(), url);
         const buf = await MuseAudio.renderOffline(spec, url, { from: frm ?? 0, to: to ?? spec.duration });
         window.__museWav = new Uint8Array(MuseAudio.wav(buf)); return window.__museWav.length; }""", [scene_url, frm, to])
     CH = 3 << 20
@@ -91,8 +93,8 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route(ORIGIN + '/**', serve)
-    page.goto(f'{ORIGIN}/compiler/v2/player.html?capture=1&scene={scene_url}')
-    page.wait_for_function('window.museReady || window.museError', timeout=180000)
+    page.goto(f'{ORIGIN}/compiler/v2/player.html?capture=1&scene={scene_url}', timeout=180000)
+    page.wait_for_function('window.museReady || window.museError', timeout=900000)
     if page.evaluate('window.museError || null'): raise SystemExit('scene error: ' + page.evaluate('window.museError'))
     info = page.evaluate('window.museReady')
     if a.only:

@@ -35,7 +35,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('scene'); ap.add_argument('--film-end', type=float)
     ap.add_argument('--no-smooth', action='store_true', help='skip the motion smoothness check (tools/scene_motion.py)')
     a = ap.parse_args()
-    s = json.load(open(a.scene)); base = os.path.dirname(os.path.abspath(a.scene))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'system', 'capture'))
+    import scene_include   # root + fragment scenes are validated as the joined film
+    s = scene_include.load(a.scene); base = os.path.dirname(os.path.abspath(a.scene))
     errs, warns, info = [], [], []
     E, Wn = errs.append, warns.append
 

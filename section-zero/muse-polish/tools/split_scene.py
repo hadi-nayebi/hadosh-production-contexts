@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Split a monolithic muse-scene/2 film into a ROOT file + one FRAGMENT file per stretch of beats.
+The joined result (generic $include, see system/capture/scene_include.py and MuseScene.resolveIncludes)
+is the same film: same nodes in the same order, same clips in the same order, same beats.
+
+usage: split_scene.py MONOLITH.json CONFIG.json OUT_ROOT.json
+  writes OUT_ROOT.json (may be the same path as MONOLITH) and <dir>/<stretch>.json next to it.
+Video-specific choices (which subtree each stretch owns) live in CONFIG.json, not here.
+"""
+import json, pathlib, re, sys
+
+src, cfgp, outp = map(pathlib.Path, sys.argv[1:4])
+spec = json.loads(src.read_text()); cfg = json.loads(cfgp.read_text())
+D = cfg['dir']; N = cfg['stretch_size']
+beats = spec['beats']
+stretches = []
+for i in range(0, len(beats), N):
+    a, b = beats[i]['id'][1:], beats[min(i + N, len(beats)) - 1]['id'][1:]
+    stretches.append(f'b{a}-{b}')
+beat_st = {bt['id']: stretches[i // N] for i, bt in enumerate(beats)}
+spans = [(bt['start'], bt['end'], beat_st[bt['id']]) for bt in beats if 'start' in bt]
+frag = {s: {'_readme': [f'Fragment of {outp.name}: beats {s.upper()} and the render subtrees / clips / signals / cues this stretch owns.',
+                        'Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js).'],
+            'beats': [], 'nodes': {}, 'audio': [], 'signals': {}, 'cues': {}, 'tracks': {}, 'assets': {}} for s in stretches}
+ref = lambda s, ptr: {'$include': f'{D}/{s}.json#/{ptr}'}
+
+def st_of_time(t):
+    for a, b, s in spans:
+        if a <= t < b: return s
+    return stretches[-1] if t >= spans[-1][0] else stretches[0]
+
+# beats
+for s in stretches: frag[s]['beats'] = [bt for bt in beats if beat_st[bt['id']] == s]
+spec['beats'] = [ref(s, 'beats') for s in stretches]
+
+# render tree
+used = set()
+def split_children(node):
+    kids, out, run, run_st, k = node.get('children') or [], [], [], None, 0
+    def flush():
+        nonlocal run, run_st, k
+        if run:
+            k += 1; key = f"in-{node['id']}-{k}"
+            frag[run_st]['nodes'][key] = run; out.append(ref(run_st, 'nodes/' + key)); run = []
+        run_st = None
+    for c in kids:
+        cid = c.get('id'); st = cfg['nodes'].get(cid)
+        if st:
+            used.add(cid)
+            if st != run_st: flush(); run_st = st
+            run.append(c)
+        else:
+            flush()
+            if cid in cfg['shells']: split_children(c)
+            out.append(c)
+    flush()
+    node['children'] = out
+split_children(spec['root'])
+miss = set(cfg['nodes']) - used
+if miss: sys.exit(f'config names nodes not found where expected: {sorted(miss)}')
+
+# audio: voice clips by start time; listed assets (spanning score) stay in the root
+out, run, run_st, k = [], [], None, 0
+def aflush():
+    global run, run_st, k
+    if run:
+        k += 1; key = f'audio-{k}'
+        frag[run_st].setdefault('audio_runs', {})[key] = run; out.append(ref(run_st, 'audio_runs/' + key)); run = []
+    run_st = None
+for c in spec.get('audio') or []:
+    if c['asset'] in cfg['root_audio_assets']: aflush(); out.append(c); continue
+    st = st_of_time(c['time'][0])
+    if st != run_st: aflush(); run_st = st
+    run.append(c)
+aflush()
+spec['audio'] = out
+for s in stretches: frag[s].pop('audio')
+
+# keyed dicts: entries whose name ends in a beat id (b012, b012-13, b032b) move to that beat's stretch
+for sec in cfg['keyed_by_beat_suffix']:
+    d = spec.get(sec) or {}
+    for name in list(d):
+        m = re.search(r'-b(\d{3})', name)
+        st = cfg.get(sec + '_extra', {}).get(name) or (beat_st.get('B' + m.group(1)) if m else None)
+        if st: frag[st][sec][name] = d.pop(name)
+for sec in ('signals', 'cues', 'tracks', 'assets'):
+    d = spec.setdefault(sec, {}); d['$include'] = [f'{D}/{s}.json#/{sec}' for s in stretches]
+
+spec['_readme'] = list(spec.get('_readme') or []) + [
+    f'SPLIT (2026-12-10): this ROOT file holds the film-wide parts (objective, story, units, set, grade, warps, cameras, master, score, '
+    f'shared assets/cues/tracks, the shared room/table and the shell groups). Each five-beat stretch lives in {D}/<stretch>.json '
+    '(its beats, the render subtrees it owns, its voice clips, its signals/cues, and NEW assets/cues/tracks it adds). The generic '
+    '$include (player.js MuseScene.resolveIncludes; system/capture/scene_include.py) joins them into one film. Ownership: tools/split_config.section-zero.json.']
+od = outp.parent / D; od.mkdir(parents=True, exist_ok=True)
+for s in stretches:
+    (od / f'{s}.json').write_text(json.dumps(frag[s], ensure_ascii=False, indent=1) + '\n')
+outp.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n')
+print('root', outp, outp.stat().st_size, 'bytes;', len(stretches), 'fragments in', od)
+for s in stretches:
+    f = frag[s]; print(f'  {s}: {len(f["beats"])} beats, {sum(len(v) for v in f["nodes"].values())} subtrees, '
+                       f'{sum(len(v) for v in f.get("audio_runs", {}).values())} clips, {len(f["signals"])} signals, {len(f["cues"])} cues, '
+                       f'{(od / (s + ".json")).stat().st_size} bytes')

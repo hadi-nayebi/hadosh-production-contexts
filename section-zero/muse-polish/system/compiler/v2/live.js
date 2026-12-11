@@ -123,6 +123,10 @@
     // to an immutable commit URL); otherwise the scene is fetched from o.sceneUrl.
     let spec0 = o.spec;
     if (!spec0) { const specR = await fetch(o.sceneUrl); if (!specR.ok) throw Error('scene ' + specR.status); spec0 = await specR.json(); }
+    // a scene split into root + fragment files is joined first (generic, MuseScene.resolveIncludes). With a
+    // prepared o.spec, fragment-added asset paths are still relative to the root scene: make them absolute.
+    spec0 = await MuseScene.resolveIncludes(spec0, o.sceneUrl || location.href);
+    if (o.spec) for (const a of Object.values(spec0.assets || {})) if (a && a.src) a.src = new URL(a.src, new URL(o.sceneUrl || location.href, location.href)).href;
     const t0load = performance.now();
     // Preload every image in parallel (the player builds node by node, so without this the first open would
     // fetch ~1,300 files one after another). Decoded images stay in the browser's memory cache, so the

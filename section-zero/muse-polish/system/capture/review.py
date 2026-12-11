@@ -22,11 +22,13 @@ import argparse, hashlib, json, mimetypes, os, pathlib, socket, subprocess, sys,
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from urllib.parse import urlparse, unquote, parse_qs
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scene_include   # root + fragment scenes are joined here (generic includes)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent                                   # .../system (served as the web root)
 ORIGIN = 'http://scene.local'
-PORTFILE = pathlib.Path(tempfile.gettempdir()) / 'muse-review-server.json'
+PORTFILE = pathlib.Path(os.environ.get('MUSE_REVIEW_PORTFILE') or pathlib.Path(tempfile.gettempdir()) / 'muse-review-server.json')
 CACHE = pathlib.Path(tempfile.gettempdir()) / 'muse-review-cache'
 CHROME = os.environ.get('CHROME_BIN', '/opt/hatch/bin/hatch-chromium-sandbox')
 PY = sys.executable
@@ -39,14 +41,25 @@ def _file_bytes(f):
     if k not in _bytes: _bytes[k] = f.read_bytes()
     return _bytes[k]
 
+FS_ROOTS = [pathlib.Path.home().resolve(), pathlib.Path(tempfile.gettempdir()).resolve()]   # where job scenes may live
+def scene_url(scene, rev):
+    """URL of a scene file anywhere under FS_ROOTS (any worktree / scratch copy); its assets and fragments resolve
+    relative to it, so every job renders ITS OWN files, not the server's checkout."""
+    scene = pathlib.Path(scene).resolve()
+    if not any(r in scene.parents for r in FS_ROOTS): raise ValueError(f'scene outside {FS_ROOTS}: {scene}')
+    return '/fs' + scene.as_posix() + f'?muse_rev={rev}'
+
 def serve(route):
     u = urlparse(route.request.url); path = unquote(u.path).lstrip('/')
-    f = (ROOT / path).resolve()
-    if not (ROOT in f.parents and f.is_file()):
+    if path.startswith('fs/'):
+        f = pathlib.Path('/' + path[3:]).resolve(); ok = any(r in f.parents for r in FS_ROOTS)
+    else:
+        f = (ROOT / path).resolve(); ok = ROOT in f.parents
+    if not (ok and f.is_file()):
         return route.fulfill(status=404, body='not found')
     if f.suffix == '.json' and 'muse_rev' in parse_qs(u.query):
         # scene JSON for a review job: give every asset a URL that changes when its file changes
-        spec = json.loads(f.read_text())
+        spec = scene_include.load(f)   # joined: root + fragments
         for a in (spec.get('assets') or {}).values():
             src = a.get('src') if isinstance(a, dict) else None
             if src and '://' not in src:
@@ -56,8 +69,12 @@ def serve(route):
     route.fulfill(status=200, body=_file_bytes(f), headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream'})
 
 LOAD_JS = """async url => {
-  const old = document.getElementById('stage'); const st = document.createElement('div'); st.id = 'stage';
-  old.replaceWith(st); const film = await MuseScene.load(url, st); window.museFilm = film; await film.renderTime(0);
+  window.museError = null;
+  const st = document.createElement('div'); st.id = 'stage';
+  const old = document.getElementById('stage');
+  if (old) old.replaceWith(st); else document.body.prepend(st);      // a failed earlier load may have wiped the body
+  for (const n of [...document.body.childNodes]) if (n.nodeType === 3) n.remove();   // stale 'Error: ...' text
+  const film = await MuseScene.load(url, st); window.museFilm = film; await film.renderTime(0);
   return {fps: film.fps, frames: film.frames, size: film.spec.size}; }"""
 
 class Renderer:
@@ -75,20 +92,23 @@ class Renderer:
             if self.page: self.page.close()
             self.page = self.b.new_page(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=1)
             self.page.route(ORIGIN + '/**', serve); self.vp = vp; self.first_scene = scene
-            self.page.goto(f'{ORIGIN}/compiler/v2/player.html?capture=1&scene=/{scene.relative_to(ROOT).as_posix()}?muse_rev=0')
+            self.page.goto(f'{ORIGIN}/compiler/v2/player.html?capture=1&scene={scene_url(scene, 0)}')
             self.page.wait_for_function('window.museReady || window.museError', timeout=600000)
             err = self.page.evaluate('window.museError || null')
-            if err: raise RuntimeError('scene error: ' + str(err))
+            if err: self.page.close(); self.page = None; raise RuntimeError('scene error: ' + str(err))
             self.page.add_script_tag(content=(HERE / 'review-overlay.js').read_text())
         return self.page
 
     def render(self, job, log=print):
-        scene = pathlib.Path(job['scene']).resolve(); spec = json.loads(scene.read_text())
+        scene = pathlib.Path(job['scene']).resolve(); spec = scene_include.load(scene)
         W, H = spec['size']; s = job['scale']; vp = (int(W * s) // 2 * 2, int(H * s) // 2 * 2)
         t0 = time.time(); page = self._page(scene, vp)
         self.rev += 1
-        if self.fresh and self.first_scene == scene: info = page.evaluate('window.museReady')   # just loaded by goto
-        else: info = page.evaluate(LOAD_JS, f'/{scene.relative_to(ROOT).as_posix()}?muse_rev={self.rev}')
+        try:
+            if self.fresh and self.first_scene == scene: info = page.evaluate('window.museReady')   # just loaded by goto
+            else: info = page.evaluate(LOAD_JS, scene_url(scene, self.rev))
+        except Exception:
+            self.page.close(); self.page = None; raise     # never keep a broken page: the next job starts clean
         page.evaluate(f"document.getElementById('stage').style.transform = 'scale({vp[0] / W})'")
         log(f'scene loaded in {time.time() - t0:.1f}s')
         a, b = job['t0'], job['t1']; rfps = job['fps']
@@ -186,7 +206,7 @@ def overlay_data(scene, spec, label, a, b, beats, words, tag, ab):
 
 # ---------------------------------------------------------------- jobs
 def make_job(args, scene, ab=None):
-    spec = json.loads(scene.read_text())
+    spec = scene_include.load(scene)
     a, b, label, beats = parse_section(spec, args.section, args.time, args.pad)
     return spec, {'scene': str(scene), 't0': a, 't1': b, 'fps': args.fps, 'scale': args.scale, 'quality': args.quality, 'crf': args.crf,
                   'overlay': not args.no_overlay, 'overlay_data': overlay_data(scene, spec, label, a, b, beats, args.words, args.tag, ab)}

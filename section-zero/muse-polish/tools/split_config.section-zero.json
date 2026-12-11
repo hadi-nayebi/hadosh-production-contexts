@@ -1,0 +1,29 @@
+{
+  "_readme": [
+    "How tools/split_scene.py splits section-zero-b001-035.final.json into a ROOT file + one FRAGMENT per five-beat stretch.",
+    "The joined film (root + fragments, generic $include in player.js / scene_include.py) is identical to the monolith.",
+    "nodes: top-level render subtree id -> stretch that OWNS it (where it first acts / is edited most). A subtree that lives on",
+    "into later stretches (e.g. the motor yacht B021-B035) stays with its owner; a later stretch's job that must change it edits",
+    "the owner's fragment through the dispatcher (one owner per fragment at a time).",
+    "shells: groups kept in the root whose CHILDREN are distributed to stretches (their own time/tracks stay in the root).",
+    "Unlisted root-level nodes stay inline in the root (the shared set: room, table)."
+  ],
+  "dir": "section-zero",
+  "stretch_size": 5,
+  "nodes": {
+    "title": "b001-005", "computer": "b001-005", "crt-text": "b001-005", "crt-light": "b001-005", "book": "b001-005",
+    "words": "b001-005", "numbers": "b001-005", "english": "b001-005", "count": "b001-005", "arrow": "b001-005", "writing": "b001-005",
+    "camera-room": "b006-010", "camera-props": "b006-010", "lamp": "b006-010", "tray": "b006-010",
+    "equal-unit-rule": "b011-015", "clear-key-cast-shadow": "b011-015", "clear-key-carrier": "b011-015",
+    "station-yacht": "b011-015", "station-canoe": "b011-015", "station-galleon": "b011-015",
+    "ordinal-guide": "b016-020", "size-station-canoe": "b016-020", "size-station-yacht": "b016-020", "size-station-galleon": "b016-020", "closing-atlas": "b016-020",
+    "tilt-set": "b021-025", "plane-marks": "b021-025", "history-axis": "b021-025", "plane-labels": "b021-025", "coordinate-tags": "b021-025",
+    "two-canoe": "b021-025", "two-galleon": "b021-025", "galleon": "b021-025", "motor-yacht-set": "b021-025", "runabout-set": "b021-025",
+    "arrows": "b026-030", "pulses": "b026-030", "kayak-set": "b026-030", "canoe-set": "b026-030",
+    "wordmap-names": "b031-035", "word-map": "b031-035", "snapshot": "b031-035"
+  },
+  "shells": ["teaching-handoff", "teaching", "teaching-surface", "two-numbers", "vessels"],
+  "root_audio_assets": ["workshop-score"],
+  "keyed_by_beat_suffix": ["signals", "cues"],
+  "signals_extra": {"words-bounce": "b001-005", "numbers-bounce": "b001-005", "english-bounce": "b001-005", "count-bounce": "b001-005"}
+}

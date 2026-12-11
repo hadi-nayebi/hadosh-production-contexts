@@ -23,7 +23,7 @@ Checks (each reported with node path, frame and scene time):
   POP          an opacity track goes from <=0.1 to >=0.9 (or back) within one frame.
   GRADE-STEP   the stage grade changes by a visible amount within one frame (hold keys = splice steps).
 """
-import json, math, sys, argparse, re
+import json, math, sys, argparse, re, os
 
 EASE = {'linear': lambda v: v, 'hold': lambda v: 1.0 if v >= 1 else 0.0, 'smooth': lambda v: v * v * (3 - 2 * v)}
 MOTION = ['x', 'y', 'angle', 'scale', 'stretchX', 'stretchY', 'turn', 'pitch']
@@ -253,7 +253,8 @@ def main():
     ap.add_argument('--to', dest='t1', type=float); ap.add_argument('--max-dwell', type=float, default=0.2)
     ap.add_argument('--json'); ap.add_argument('--kinds')
     a = ap.parse_args()
-    spec = json.load(open(a.scene))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'system', 'capture')); import scene_include
+    spec = scene_include.load(a.scene)
     hits = check(spec, a.t0, a.t1, a.max_dwell)
     if a.kinds: hits = [h for h in hits if h[0] in a.kinds.split(',')]
     hits.sort(key=lambda h: (h[3], h[1]))

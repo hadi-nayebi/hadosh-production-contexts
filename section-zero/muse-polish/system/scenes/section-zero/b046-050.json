@@ -1,0 +1,143 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B046-050 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B046",
+   "title": "A fourth slot",
+   "unit": "U04",
+   "start": 293.778,
+   "end": 297.578,
+   "purpose": "A fourth slot — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M11"
+   ],
+   "written": {
+    "narration": "To give purpose a direction of its own, we’d need a fourth number.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Expand the feature bracket by one slot. A question mark holds the proposed purpose coordinate next to size, history and speed."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+  },
+  {
+   "id": "B047",
+   "title": "The limit of the room",
+   "unit": "U04",
+   "start": 297.578,
+   "end": 303.045,
+   "purpose": "The limit of the room — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M06",
+    "M11"
+   ],
+   "written": {
+    "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the three workshop axes at their common origin and emphasize their perpendicular geometry while the question hangs."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+  },
+  {
+   "id": "B048",
+   "title": "Inside the computer",
+   "unit": "U04",
+   "start": 303.045,
+   "end": 310.078,
+   "purpose": "Inside the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M03",
+    "M11"
+   ],
+   "written": {
+    "narration": "Let’s step inside the computer and look at our map another way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Pan right toward the original tray-facing CRT. Leave the map behind as the computer comes forward. Continue through the glass into the dark volume and settle on one centered dot at the end of the workshop master."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+  },
+  {
+   "id": "B049",
+   "title": "Recall the workshop photograph",
+   "unit": "U05",
+   "start": 310.078,
+   "end": 319.778,
+   "purpose": "Recall the workshop photograph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the workshop photograph. The original vessel rays remain, and the narration names the word as the thing the two numbers give a direction to."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow → word — done in B049"
+  },
+  {
+   "id": "B050",
+   "title": "Speed gets an axis",
+   "unit": "U05",
+   "start": 319.778,
+   "end": 327.045,
+   "purpose": "Speed gets an axis — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The projected arrows rotate around their fixed junction. The workshop’s speed photograph supplies the comparison with the original plane."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

@@ -1,0 +1,139 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B041-045 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B041",
+   "title": "Find the neighboring arrows",
+   "unit": "U04",
+   "start": 269.812,
+   "end": 273.978,
+   "purpose": "Find the neighboring arrows — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Which two arrows still point almost the same way?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Hold all the arrows and labels while the viewer searches. The saved pictures stay visible below the map."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 richer motion near cutter (B041–045) — options a–d proposed"
+  },
+  {
+   "id": "B042",
+   "title": "Reveal the pair",
+   "unit": "U04",
+   "start": 273.978,
+   "end": 276.212,
+   "purpose": "Reveal the pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M10"
+   ],
+   "written": {
+    "narration": "Look at the houseboat and the cutter.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Isolate the two neighboring tips. The existing label leaders cue the houseboat first and the cutter second. The amber cutter and teal houseboat remain distinguishable even where their arrows nearly touch."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
+  },
+  {
+   "id": "B043",
+   "title": "Meet the cutter",
+   "unit": "U04",
+   "start": 276.212,
+   "end": 283.078,
+   "purpose": "Meet the cutter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M10"
+   ],
+   "written": {
+    "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Follow the cutter plaque to its actual arrow tip, then light both registered tips as the narration compares size, history, and speed. Keep their positions and the original ruler. The cutter stays amber, and the houseboat stays teal as the chart leaves the frame."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #18 richer motion near cutter — picture polish proposed"
+  },
+  {
+   "id": "B044",
+   "title": "What the map misses",
+   "unit": "U04",
+   "start": 283.078,
+   "end": 287.312,
+   "purpose": "What the map misses — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M09"
+   ],
+   "written": {
+    "narration": "But the houseboat was designed to be a home. Where does that show up?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Bring back the ceramic houseboat and warm a cabin window on “home.” Keep the cutter and houseboat endpoints available for comparison."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
+  },
+  {
+   "id": "B045",
+   "title": "Try the three existing moves",
+   "unit": "U04",
+   "start": 287.312,
+   "end": 293.778,
+   "purpose": "Try the three existing moves — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Move the houseboat on one coordinate for each example and return it to the original position afterward. The cutter stays as the fixed comparison."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

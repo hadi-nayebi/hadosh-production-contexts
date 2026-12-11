@@ -1,0 +1,138 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B051-055 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B051",
+   "title": "What makes them boats?",
+   "unit": "U05",
+   "start": 327.045,
+   "end": 334.778,
+   "purpose": "What makes them boats? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall size, history and speed on their reference axes. The cues recede while the narrator asks what the boats share."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off — rewritten, close after Hadi agrees"
+  },
+  {
+   "id": "B052",
+   "title": "Move the origin back",
+   "unit": "U05",
+   "start": 334.778,
+   "end": 341.245,
+   "purpose": "Move the origin back — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep the differences at the tips legible while the common starting point recedes. The spoken line gives the viewer those two simultaneous references. Begin the visible retreat of the shared starting point at about 5:35.35. The tips hold their positions until the following side-view move."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B053",
+   "title": "See what the arrows share",
+   "unit": "U05",
+   "start": 341.245,
+   "end": 349.812,
+   "purpose": "See what the arrows share — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The same boat rays rotate into a side view. Their long shafts line up while their tips stay slightly spread. The footage is the same as in the continuity cut."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Revised in the current computer cut. Open for review."
+  },
+  {
+   "id": "B054",
+   "title": "The tip spread and shared travel",
+   "unit": "U05",
+   "start": 349.812,
+   "end": 356.312,
+   "purpose": "The tip spread and shared travel — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Hold the long common travel and small tip spread in the same view, so the relationship to the earlier tray photograph can be inspected."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B055",
+   "title": "The boatness direction",
+   "unit": "U05",
+   "start": 356.312,
+   "end": 365.012,
+   "purpose": "The boatness direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M07",
+    "M12"
+   ],
+   "written": {
+    "narration": "This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We’ll call it boatness.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Dim the individual shafts as the thicker average grows from their shared origin. “Boatness” names its direction while the original rays stay visible."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}
