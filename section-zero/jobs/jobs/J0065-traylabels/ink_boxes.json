@@ -1,0 +1,56 @@
+[
+ {
+  "id": "size",
+  "file": "J0065-ink-size.webp",
+  "box": [
+   1073.75,
+   443.0,
+   85.0,
+   36.75
+  ],
+  "cap_target": 36,
+  "plane_anchor": [
+   8.353,
+   6.739
+  ],
+  "su": 99.3,
+  "sv": 40.1,
+  "elong": 2.48
+ },
+ {
+  "id": "longer-history",
+  "file": "J0065-ink-longer-history.webp",
+  "box": [
+   306.25,
+   256.0,
+   251.25,
+   47.0
+  ],
+  "cap_target": 32,
+  "plane_anchor": [
+   0.138,
+   1.456
+  ],
+  "su": 88.9,
+  "sv": 31.9,
+  "elong": 3.02
+ },
+ {
+  "id": "more-recent-designs",
+  "file": "J0065-ink-more-recent-designs.webp",
+  "box": [
+   233.75,
+   570.0,
+   374.25,
+   46.25
+  ],
+  "cap_target": 32,
+  "plane_anchor": [
+   0.175,
+   9.69
+  ],
+  "su": 106.8,
+  "sv": 46.1,
+  "elong": 2.36
+ }
+]
