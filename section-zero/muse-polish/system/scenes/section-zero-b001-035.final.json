@@ -13560,7 +13560,7 @@
     31.3
    ],
    "sourceStart": 0.0,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -13701,7 +13701,7 @@
    ],
    "fadeOut": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Score at offset 0 through B006 and the first part of B007. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Score at offset 0 through B006 and the first part of B007. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top."
   },
   {
    "id": "score-2",
@@ -13711,7 +13711,7 @@
     73.905
    ],
    "sourceStart": 28.15714,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -13853,7 +13853,7 @@
    "fadeIn": 1.0,
    "fadeOut": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Extension inside B007: the score repeats 2.14286 s of itself from a matching point (crossfade at 30.8 s), so the music gains the 2.145 s the longer B007 take needs without a jump. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Extension inside B007: the score repeats 2.14286 s of itself from a matching point (crossfade at 30.8 s), so the music gains the 2.145 s the longer B007 take needs without a jump. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   },
   {
    "id": "score-3",
@@ -13863,7 +13863,7 @@
     122.525
    ],
    "sourceStart": 72.52374,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -14005,7 +14005,7 @@
    "fadeIn": 1.0,
    "fadeOut": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 0.381 (old -1.764 + delta): covers the cut's -1.267 and -2.2 s stretches (within 0.47 s of both). gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 0.381 (old -1.764 + delta): covers the cut's -1.267 and -2.2 s stretches (within 0.47 s of both). gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   },
   {
    "id": "score-4",
@@ -14015,7 +14015,7 @@
     170.545
    ],
    "sourceStart": 122.70708,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -14157,7 +14157,7 @@
    "fadeIn": 1.0,
    "fadeOut": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset -1.182 (old -3.327 + delta): covers the cut's -2.9 and -3.5 s stretches. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset -1.182 (old -3.327 + delta): covers the cut's -2.9 and -3.5 s stretches. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   },
   {
    "id": "score-5",
@@ -14167,7 +14167,7 @@
     192.645
    ],
    "sourceStart": 171.44466,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -14309,7 +14309,7 @@
    "fadeIn": 1.0,
    "fadeOut": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset -1.9 (old -4.045 + delta): covers the cut's -3.9 and -4.4 s stretches. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset -1.9 (old -4.045 + delta): covers the cut's -3.9 and -4.4 s stretches. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   },
   {
    "id": "score-6",
@@ -14319,7 +14319,7 @@
     213.245
    ],
    "sourceStart": 191.1031,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -14461,7 +14461,7 @@
    "fadeIn": 1.0,
    "fadeOut": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 0.542 (old -1.603 + delta): plays the score straight on through the B031 line and the B032 window (score 191.1-212.7 s, the passage's own continuation, no loop), matching the cut's music at 192-216 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 0.542 (old -1.603 + delta): plays the score straight on through the B031 line and the B032 window (score 191.1-212.7 s, the passage's own continuation, no loop), matching the cut's music at 192-216 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   },
   {
    "id": "score-7",
@@ -14471,7 +14471,7 @@
     240.145
    ],
    "sourceStart": 195.01792,
-   "gain": 0.097,
+   "gain": 0.0485,
    "gainKeys": [
     [
      3.0,
@@ -14612,7 +14612,7 @@
    ],
    "fadeIn": 1.0,
    "fadeCurve": "equalPower",
-   "why": "Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 17.227 (old 15.082 + delta): back on the clean-dialogue clock for B033b-B035 (cut = stem + 14.733 s), like the cut's music from 217 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 17.227 (old 15.082 + delta): back on the clean-dialogue clock for B033b-B035 (cut = stem + 14.733 s), like the cut's music from 217 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   }
  ],
  "master": {
