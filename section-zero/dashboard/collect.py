@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 19
+VERSION = 20
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -65,6 +65,22 @@ def read_lines(path):
     return read_text(path).splitlines()
 def read_csv(path):
     return list(csv.DictReader(io.StringIO(read_text(path))))
+
+# v20: job-file front matter (the only state) — one scan per run, shared by
+# lanes/swarms/origins, so a stale generated view cannot resurrect finished
+# jobs as RUNNING (17:44: view still listed 3 RUNNING rows done 17:17–17:25).
+_JF_STATUS = None
+def jobfile_status():
+    global _JF_STATUS
+    if _JF_STATUS is not None: return _JF_STATUS
+    _JF_STATUS = {}
+    try:
+        for _f in glob.glob(P + '/jobs/ctx/*.md'):
+            _h = open(_f, errors='ignore').read(1200)
+            _i = re.search(r'^id:\s*(\S+)', _h, re.M); _s = re.search(r'^status:\s*(\S+)', _h, re.M)
+            if _i and _s: _JF_STATUS[_i.group(1)] = _s.group(1)
+    except Exception: _JF_STATUS = {}
+    return _JF_STATUS
 
 # ---------------- job list ----------------
 def joblist():
@@ -384,7 +400,7 @@ def noema(jl, sx):
     def ago(at):
         try:
             t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
-            return round((NOW - t).total_seconds() / 60)
+            return max(0, round((NOW - t).total_seconds() / 60))  # v20: never -1 (17:23 audit: message stamped after snapshot)
         except Exception: return None
     # commits: Noema branches ahead of video branch (today), sz-jobs commits mentioning noema
     since = NOW.replace(hour=0, minute=0, second=0).astimezone(datetime.timezone.utc)
@@ -531,6 +547,11 @@ def swarms():
         a = agg.setdefault(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); a[k] += 1
         if k == 'running':
             m = re.search(r'(\d{1,2}:\d{2})', c[4]); jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
+            # v20: same cross-check as lanes v17 — the view keeps finished jobs
+            # as RUNNING for hours while the ctx loop times out; a job whose
+            # front matter says done/done-unreviewed/skipped/duplicate is not running.
+            if jid and jobfile_status().get(jid.group(1)) in ('done', 'done-unreviewed', 'skipped', 'duplicate'):
+                continue
             run_now.append({'row': c[1], 'beat': c[2], 'swarm': k0, 'since': m.group(1) if m else None, 'job': jid.group(1) if jid else None,
                             'ghost': is_ghost(jid.group(1) if jid else None, c[1], AGENTS, m.group(1) if m else None)})
     rows = read_csv(sf)
@@ -592,14 +613,7 @@ def lanes():
         if a and b and b >= lo:
             bars.append({'job': r['job'], 'swarm': fam(r.get('pass')), 'a': round((a - lo).total_seconds() / 60, 2), 'b': round((b - lo).total_seconds() / 60, 2),
                          'state': 'effective' if (r.get('effective') or '').strip().lower() == 'yes' else 'done'})
-    jf_status = {}
-    try:
-        import glob as _g
-        for _f in _g.glob(P + '/jobs/ctx/*.md'):
-            _h = open(_f, errors='ignore').read(1200)
-            _i = re.search(r'^id:\s*(\S+)', _h, re.M); _s = re.search(r'^status:\s*(\S+)', _h, re.M)
-            if _i and _s: jf_status[_i.group(1)] = _s.group(1)
-    except Exception: jf_status = {}
+    jf_status = jobfile_status()
     for l in read_lines(f):
         if re.match(r'^\| \d{4}', l) and 'RUNNING' in l.upper():
             c = [x.strip() for x in l.split('|')]
@@ -784,12 +798,40 @@ def main():
     ln = panel('lanes', lanes)
     og = panel('origins', lambda: origins(jl, sx, nq))
     vt = panel('tree', video_tree)
-    # Ravi side for the side-by-side
+    # Ravi side for the side-by-side — v20: headline counts from job files (the
+    # only state), not the lagging view (17:44: view done 144 vs files 158 —
+    # the page showed two different "jobs done" numbers); the three '—' rows
+    # get real counters with documented sources, or None (page omits the row).
     ravi = None
     if isinstance(jl, dict) and 'counts' in jl and isinstance(sx, dict) and 'rows' in sx:
         ni = sx.get('noema_in_stats_csv', 0)
-        ravi = {'joblist_done': jl['counts']['done'], 'joblist_running': jl['counts']['running'],
+        jf_ok = isinstance(jf, dict) and 'error' not in jf
+        try:
+            # v20: LOCAL git log, not the GitHub API — the muse/sz-dashboard
+            # branch on GitHub inherits ~900 main-repo job commits as ancestry
+            # (head a33f20bd is not even in the local repo), so the API count
+            # (959) is not Ravi's dashboard work; local log today is (32).
+            out = subprocess.run(['git', '-C', OUTDIR, 'log', '--since', NOW.strftime('%Y-%m-%d 00:00'),
+                                  '--format=%H'], capture_output=True, text=True, timeout=30)
+            branch_commits = len([l for l in out.stdout.splitlines() if l.strip()]) if out.returncode == 0 else None
+        except Exception as e:
+            errors.append(f'ravi branch commits: {e}'); branch_commits = None
+        try:
+            hq = json.load(open(P + '/hq/HQ.json'))
+            today = NOW.strftime('%Y-%m-%d')
+            reports = sum(1 for m in hq.get('messages', []) if str(m.get('at', '')).startswith(today)
+                          and str(m.get('from', '')) in ('HQ (main chat)', 'HQ (main)', 'Section Zero · Dashboard (b524f088)'))
+        except Exception as e:
+            errors.append(f'ravi reports: {e}'); reports = None
+        ravi = {'done': jf['done'] if jf_ok else jl['counts']['done'],
+                'joblist_done': jl['counts']['done'], 'joblist_running': jl['counts']['running'],
+                'running': (jf.get('running', 0) + jf.get('claimed', 0)) if jf_ok else jl['counts']['running'],
                 'stats_rows': sx['rows'] - ni, 'reviewed': sx['reviewed'], 'effective': sx['effective'],
+                'pending_review': sx.get('pending_review'),
+                'branch_commits_today': branch_commits,
+                'branch_commits_note': 'Local git log on muse/sz-dashboard today (GitHub branch inherits main-repo history; API count unusable)',
+                'reports_today': reports,
+                'reports_today_note': 'HQ.json messages from Ravi (main + dashboard chats) today',
                 'szjobs_commits_today': (nq.get('szjobs_commits_today') or {}).get('ravi') if isinstance(nq, dict) else None}
     if isinstance(jl, dict) and isinstance(jf, dict) and 'error' not in jf:
         jl['jobfiles'] = jf
@@ -799,10 +841,34 @@ def main():
         jl['counts'] = {'done': jf['done'], 'partial': jf['partial'], 'running': jf.get('running', 0) + jf.get('claimed', 0),
                         'pending': jf['pending'], 'skipped': jf['skipped'], 'duplicate': jf['duplicate']}
         jl['total'] = jf['total']; jl['counts_source'] = 'job files front matter (jobstats.py); partial = done-unreviewed'
+        # v20: name the view-vs-files drift explicitly so the page can flag it
+        # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
+        # regenerates the view died with run|793 at ~17:32 and has not rerun).
+        try:
+            _vc = hm(mtime(P + '/CTX_JOBLIST.md'))
+            _hh, _mm = [int(v) for v in _vc.split(':')]
+            _vt = NOW.replace(hour=_hh, minute=_mm, second=0, microsecond=0)
+            _age = round((NOW - _vt).total_seconds() / 60)
+            if _age < 0: _age += 1440
+        except Exception:
+            _vc = None; _age = None
+        jl['drift'] = {'files_total': jf['total'], 'view_total': jl['view_total'],
+                       'lag_rows': (jf['total'] or 0) - (jl['view_total'] or 0),
+                       'lag_done': (jf['done'] or 0) - (jl['view_counts'].get('done') or 0),
+                       'view_changed': _vc, 'view_age_min': _age}
+    if isinstance(sx, dict) and isinstance(jf, dict) and 'error' not in jf and 'error' not in sx:
+        # v20: STATS.csv is a generated view too — it stops sweeping with the ctx
+        # loop (17:44: STATS 87 reviewed / 69 effective vs job files 92 / 72).
+        sx['drift'] = {'stats_reviewed': sx.get('reviewed'), 'files_reviewed': jf.get('reviewed'),
+                       'lag_reviewed': (jf.get('reviewed') or 0) - (sx.get('reviewed') or 0),
+                       'stats_effective': sx.get('effective'), 'files_effective': jf.get('effective'),
+                       'lag_effective': (jf.get('effective') or 0) - (sx.get('effective') or 0),
+                       'stats_changed': (sx.get('source') or {}).get('file_changed')}
     if isinstance(jl, dict) and isinstance(sw, dict):
         # v19: ghost_running from jobstats (job files), not the STATS/view
         # running rows — the view keeps finished jobs as RUNNING for hours
         # while the ctx loop times out, so it counted 3 ghosts that were done.
+        rn = (sw.get('running_now', []) if isinstance(sw, dict) else [])
         gl = (jf.get('ghost_running') if isinstance(jf, dict) else None)
         jl['ghost_running'] = len(gl) if isinstance(gl, list) else (None if AGENTS is None else sum(1 for r in rn if r.get('ghost')))
         jl['ghost_jobs'] = gl if isinstance(gl, list) else None

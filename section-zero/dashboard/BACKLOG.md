@@ -1,5 +1,18 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 17:56 batch (hourly improve, collector v20 + page v13)
+### Collector (data) — v20 (verified in snapshot 17:56:04 EST, 573214 bytes)
+- [x] 2026-12-11 17:56 running_now still listed 3 finished jobs as RUNNING (CTX-C-B039-PASTE, REVIEW-CODE-B005-RW, RES-SCOUT-1712 — files say done since 17:17–17:41, view stale since 17:25) — v19 fixed the ghost COUNT but not the list. swarms() now drops rows whose file says done/done-unreviewed/skipped/duplicate (shared jobfile_status() helper; lanes() uses it too). running_now [] in v20 snapshot
+- [x] 2026-12-11 17:56 Ravi jobs-done differed on one page: Jobs tile 162 (job files) vs Versus Ravi row 144 (lagging view) — ravi.done now from jobfiles; joblist_done kept as the view count so the lag stays visible
+- [x] 2026-12-11 17:56 Ravi three "—" rows in Versus (hard-coded literals, confirmed by inspection 03f23caf) — real counters with documented sources: pending_review 0 (STATS.csv), branch_commits_today 32 (local git log on muse/sz-dashboard), reports_today 62 (HQ.json messages from Ravi today); each carries a *_note; page omits the row if null, never shows "—"
+- [x] 2026-12-11 17:56 view drift had no named object (lag 36 rows / 18 done, view 31 min old, SWEEP dead since ~17:32) — jobs.drift {files_total, view_total, lag_rows, lag_done, view_changed, view_age_min}; quality drift too (STATS 87 reviewed / 69 effective vs job files 94 / 74, lag 7 / 5) as quality.drift
+- [x] 2026-12-11 17:56 Noema min_ago could go -1 (message stamped after snapshot) — ago() clamped at 0 (17:23 audit cosmetic)
+- [x] 2026-12-11 17:56 latent crash in v19 ghost block: `rn` undefined when jobstats fails (NameError kills the whole collect) — rn defined before use
+- [ ] Mirror branch history polluted (found verifying branch_commits_today): muse/sz-dashboard on GitHub has 959 commits since midnight (inherits main-repo job history — P001/P062/P063 doc commits; head a33f20bd is not in the local repo) vs local 32 commits. The GitHub API count is unusable for Ravi's work (local log used instead). Branch needs re-creation from local history — needs Hadi/main decision; never rewrite silently
+- [ ] Snapshot size 573 KB — tree.groups (G1–G6, banned by Hadi 17:15) still shipped; cut after page v13 removes the Groups toggle and is verified live on Hadi's phone
+- [ ] Page v13 (this run): 12→9 tiles (Flow/Swarms/Last hour/Agents under one Pipeline tile), Live tile shows time-since-push + amber when >60 min, Ravi·Noema name wraps, Versus uses the new Ravi counters, tree renders ALL steps from the snapshot (22 after ARC v2 — never hard-code 17), Groups toggle removed, step names wrap, SHARED chip not clipped
+- [ ] Inspection 03f23caf caveat: all phone captures at 390×844, not 412×915 — the exact 412 px rendering (incl. whether Ravi·Noema still truncates) is still unobserved; Google Fonts blocked in the audit sandbox, so varied type is unverified as rendered
+
 ## 2026-12-11 16:36 batch (hourly improve, collector v13 + page v10)
 ### Collector (data) — v13 (4 fixes, all verified in pushed snapshot id 63, 16:43:35 EST)
 - [x] 2026-12-11 16:36 skip-nobeat rows (B069/B070 CODE, "no B069/B070 in final_script") counted as pending — classifier in joblist() + swarms() now treats any 'skip-*' as skipped; skipped 125 -> 127, matches jobstats.py; pending no longer inflated
