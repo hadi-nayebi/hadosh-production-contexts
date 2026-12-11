@@ -20,6 +20,11 @@
 # Every hold is logged to plans/render_slot.log:  EST-start | lane | pid | wait_s | hold_s | rc | frames | T<ticket> cmd
 # The holder is written to <lock>.owner.  RENDER_SLOTS=2 (heavy only) when free mem >2 GB and load(1m) <3.
 # RENDER_SLOT_DIR overrides the plans dir (tests only).
+# LOCK FD (J0081): the lock lives on fd 9 of THIS shell only. The command runs with fd 9 closed (9>&-), so nothing it
+# starts (e.g. a warm review server, a setsid/nohup daemon) can inherit the lock and keep holding it after the job ends
+# (02:31 EST 2026-12-11: a server restarted inside a hold kept fd 9 and blocked every heavy render ~8 min).
+# Never start long-lived servers through render_slot anyway: restart the warm server with
+# `bash plans/jobs/J0067-warm-activate/restart.sh` (outside the slot).
 P=${RENDER_SLOT_DIR:-$HOME/workspace/section-zero/polish/plans}
 LANE=${RENDER_LANE:-heavy}; LOG=$P/render_slot.log; FAST_MAX_FRAMES=${FAST_MAX_FRAMES:-40}; HOLD_MAX=${HOLD_MAX:-120}
 est() { TZ=America/New_York date '+%Y-%m-%d %H:%M:%S'; }
@@ -111,10 +116,10 @@ while :; do
         echo "$$ $(est) [$LANE] T$SEQ $*" > "$f.owner"
         start=$(est)
         if [ "$LANE" = fast ]; then
-          timeout -k 5 $HOLD_MAX nice -n $NICE "$@"; rc=$?
+          timeout -k 5 $HOLD_MAX nice -n $NICE "$@" 9>&-; rc=$?
           { [ $rc -eq 124 ] || [ $rc -eq 137 ]; } && echo "render_slot[fast]: KILLED after ${HOLD_MAX}s — too big for the fast lane; split it or use heavy" >&2
         else
-          nice -n $NICE "$@"; rc=$?
+          nice -n $NICE "$@" 9>&-; rc=$?
         fi
         held=$(( $(date +%s) - t1 )); : > "$f.owner"
         note=""; [ "$LANE" != fast ] && [ $held -gt $HOLD_MAX ] && note=" OVER-HOLD(chunk it)"

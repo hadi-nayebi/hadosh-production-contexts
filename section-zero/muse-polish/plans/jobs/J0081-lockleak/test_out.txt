@@ -1,0 +1,13 @@
+[OLD] daemon pid 62623; holders of render.lock after the job exited: 62623 
+[OLD] next heavy job rc=124 (124 = blocked by leaked lock) after 6084 ms
+[NEW] daemon pid 62894; holders of render.lock after the job exited: 
+[NEW] next heavy job rc=0 (124 = blocked by leaked lock) after 229 ms
+[OLD] render lock fds inherited by the command: ['/tmp/locktest/render.lock']
+[NEW] render lock fds inherited by the command: []
+[OLD path] review.py serve started inside the OLD render_slot (inherits fd 9):
+review server REFUSED: started holding render lock fd(s) 9->/tmp/locktest/render.lock (closed). Start it OUTSIDE render_slot: bash plans/jobs/J0067-warm-activate/restart.sh
+rc=3
+portfile written: no; holders of render.lock now: 0
+[NEW path] _drop_render_locks() as seen by a command under the NEW render_slot:
+locks found: []
+final heavy job rc=0 after 377 ms

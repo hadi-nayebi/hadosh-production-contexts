@@ -223,3 +223,4 @@ Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
   and the stretch id / fragment file name never change. Plans, jobs, branches and locks use the stretch id (`muse/sz-b041-044`).
 - Regrouping touches the root include lists, so it lands as one integration holding the `root` lock while no job holds an affected
   fragment. Finished/in-flight stretches keep their ids.
+- Warm server restart (J0081): `bash plans/jobs/J0067-warm-activate/restart.sh` — OUTSIDE render_slot (J0081: a server started inside a hold inherited the heavy lock and blocked every render ~8 min; render_slot now runs commands with fd 9 closed and `review.py serve` refuses to start holding a render lock).
