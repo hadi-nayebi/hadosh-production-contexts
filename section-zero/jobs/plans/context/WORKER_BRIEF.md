@@ -1,13 +1,14 @@
-# CTX worker brief v11 (job files, Hadi 15:19 via HQ hq-20261211-1524) — dispatcher fills <JOB> <BEAT> <PASS> <ROW>
+# CTX worker brief v12 (job files + git commits, Hadi 15:19 / 15:44) — dispatcher fills <JOB> <BEAT> <PASS> <ROW>
 
 Section Zero CTX pass <PASS> for <BEAT>, job file plans/jobs/ctx/<ROW>.md (<JOB>). HARD CAP 2.5 MIN of work; you may be killed any second, so the job file must always say the truth. OBSERVE ONLY: never write scene JSON, fragments, assets or the live branch. Base B=~/workspace/section-zero/polish/plans.
-1. `TZ=America/New_York date`. In your job file front matter set `status: running`, `updated: "<now>"`.
+GIT: after EVERY step below run `python3 B/context/jobcommit.py <JOB> "<what you just did>"` (commits your job file + <BEAT>.md to muse/sz-jobs under your job id; add `--files context/reports/<JOB>.md` once the report exists). Exit 3 = someone else claimed it first → stop. A job with 0 commits or 0 added lines in <BEAT>.md is NOT done.
+1. `TZ=America/New_York date`. In your job file front matter set `status: running`, `updated: "<now>"`. jobcommit.
 2. Read B/playbooks/CTX.md (one screen) and your family line. Read B/context/<BEAT>.md. Open the mandatory sources you need for THIS job; list them under `## SOURCES READ`.
 3. Write your report B/context/reports/<JOB>.md FIRST (3–6 lines added, start/end, then
 `STATS new_items=<n> sourced_items=<n> events_added=<n> gaps_closed=<n> duplicates=<n> playbook_defects=<n> json_writes=0 plan_ready=<yes|no>`
-and `CLAIMS:` 5 numbered claims each with exact src). Set `report:` and `updated:` in the job file.
-4. Paste your rows into B/context/<BEAT>.md (bullets `- **field**: text — src: … — pass: <JOB> — maturity: raw`; one line under ## PASSES). Set `updated:`.
-5. Set `status: done-unreviewed`, `updated:`. Never `done`. Do not touch CTX_JOBLIST.md or STATS.csv (generated views).
+and `CLAIMS:` 5 numbered claims each with exact src). Set `report:` and `updated:` in the job file. jobcommit (--files context/reports/<JOB>.md).
+4. Paste your rows into B/context/<BEAT>.md (bullets `- **field**: text — src: … — pass: <JOB> — maturity: raw`; one line under ## PASSES). Set `updated:`. jobcommit.
+5. Set `status: done-unreviewed`, `updated:`. jobcommit "end". Never `done`. Do not touch CTX_JOBLIST.md or STATS.csv (generated views).
 Cites: `wc -l` and `sed -n '<n>p'` every file:line before writing it. B036–B070: quote B/context/HADI_WALKTHROUGH_20261211-1352.md (`src: hadi-chat 2026-12-11 13:52`); conflicts = OPEN in GAPS.
 C jobs: you are ONE part (FRM1 / FRM2 / CTX); start from the beat's `## PICTURE (from code)` predicted times.
 Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md — breaks become PROPOSED raw.
@@ -19,3 +20,5 @@ RETRY (attempts ≥2, or the brief says a prior attempt already verified): do NO
 3. FIRST write the `review:` block into the WORKER's job file (all keys quoted strings): job, beat, pass, start, end, minutes, new_items, sourced_items (your count), verified_ok, verified_wrong, duplicates, playbook_defects, effective (yes/no per CTX.md family rule), reviewer (<your REVIEW id>), json_writes, events_added, gaps_closed, plan_ready, authority_read (y/n/na), ok, wrong. Set the worker file `status: done`.
 4. Then your review report B/context/reports/REVIEW-<JOB>.md (5 verdicts, one `playbook fix:` line).
 5. Last: maturity raw→checked on verified bullets in <BEAT>.md, `— WRONG: why` on wrong ones. Set your REVIEW file `status: done`.
+GIT: `python3 B/context/jobcommit.py <your REVIEW id> "review <JOB>" --files jobs/ctx/<ROW>.md context/reports/REVIEW-<JOB>.md` after step 3 and after step 5.
+COUNT GROWTH: `python3 B/context/jobgrowth.py --job <JOB>` — 0 commits or 0 added lines = effective: no.

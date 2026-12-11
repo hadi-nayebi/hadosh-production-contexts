@@ -145,7 +145,7 @@ def main(argv):
         tot_a = tot_d = 0; names = []; trailers = []
         for rel, (data, rd) in changes.items():
             a, d = counts(rd, data); tot_a += a; tot_d += d; names.append(os.path.basename(rel))
-            if '/context/' in rel:
+            if '/context/' in rel and rel.endswith('.md'):
                 trailers.append(f'beat-bytes: {os.path.basename(rel)} {len(rd or b"")}->{len(data)} +{a} -{d}')
         msg = (f'{job_id} {stage}/{status}: {what} (+{tot_a} -{tot_d} lines {" ".join(sorted(names))})\n\n'
                + '\n'.join(trailers + [f'job: {job_id}', f'author-agent: {author}']))

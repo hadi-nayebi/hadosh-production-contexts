@@ -43,7 +43,17 @@ res['ghost_running'] = ghosts
 fam = collections.defaultdict(C)
 for j in jobs: fam[j.get('family')][j.get('status')] += 1
 res['family'] = {k: dict(v) for k, v in sorted(fam.items())}
-if '--json' in sys.argv: print(json.dumps(res, indent=1))
+if '--json' in sys.argv or '--growth' in sys.argv:
+    try:  # git-based productivity per job (jobgrowth.py, Hadi 15:44)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import jobgrowth
+        g = jobgrowth.build('--offline' in sys.argv)
+        res['growth'] = {k: g[k] for k in ('since', 'commits_seen', 'unattributed_commits', 'jobs_with_commits',
+                         'family_expected_min', 'global_expected_min', 'running_no_commit_flags',
+                         'done_but_no_growth', 'last_finished', 'error')}
+    except Exception as e:
+        res['growth'] = {'error': str(e)}
+if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))
 else:
     for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running'):
         print(f'{k}: {res[k]}')

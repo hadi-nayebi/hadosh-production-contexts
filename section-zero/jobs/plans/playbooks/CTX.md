@@ -1,10 +1,11 @@
-# CTX playbook v16 — one screen (Hadi 15:19 via HQ hq-20261211-1524)
+# CTX playbook v17 — one screen (Hadi 15:19 job files; 15:44 git is the workplace)
 Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. Read it only to trace a rule's history.
 
 ## STATE = THE JOB FILE (only source of truth)
 - One file per job: `plans/jobs/ctx/<row>.md`, YAML front matter: id, row, beat, family, stage, status (pending/claimed/running/done-unreviewed/done/skipped/duplicate), owner (ravi|noema), updated ("YYYY-MM-DD HH:MM" EST), attempts, report, review{…}.
 - Nobody edits `CTX_JOBLIST.md` or appends `STATS.csv`. Both are views: `python3 context/jobviews.py` regenerates them. Counts: `python3 context/jobstats.py [--json]` (ghost = running, updated > 5 min ago).
-- Shared with Noema on `muse/sz-jobs`: pull before claiming, re-read the file, claim by commit (status claimed, owner, updated), push. First commit wins; if your push loses, drop the job.
+- **GIT IS THE WORKPLACE** (Hadi 15:44): every job step is a commit on `muse/sz-jobs` under the job id: `python3 context/jobcommit.py <JOB-ID> "<what>" [--files …]` at CLAIM, after EVERY write, at END. It commits the job file + the job's beat file(s) at once, so Noema sees it live. Exit 3 = someone claimed first → drop the job. Full note: context/GIT_WORKFLOW.md.
+- **DONE = GROWTH IN GIT**: a job with 0 commits or 0 added beat/context lines is NOT done, whatever its report says. `python3 context/jobgrowth.py` (also `jobstats.py --json` → `growth`) shows commits, lines, beat bytes per job and flags running jobs with no commit past their FAMILY's measured median.
 - Noema's lane: pending CODE/DOC/W for B049–B068. Ravi: everything else.
 
 ## LIFECYCLE (a kill must leave the file truthful)
@@ -12,7 +13,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 2. Worker at start: status running, updated now. Before any long step and after every write: updated now (+ `report:` path once the report exists).
 3. Worker end: report written → beat-file rows written → status done-unreviewed. Never `done`.
 4. Reviewer (one job each): writes `review:` block FIRST (reviewer, ok, wrong, effective, sourced_items, minutes + the 19 STATS fields), then its report, then maturity edits; sets status done.
-5. Ghost (running, no update > 5 min, no live agent) → status pending, note `timed-out HH:MM`. Third failure = split (R reads + reports, W pastes), never a third identical retry.
+5. No commit past the family's expected time (jobgrowth flag) → INVESTIGATE first (agent alive? last tool call? lost?): productive-but-slow → leave; lost → steer back with subagent_send; still lost with no commit at 10 min → kill, status pending, write the cause in the job file (`timed-out HH:MM: <cause>`), jobcommit. Third failure = split, never a third identical retry.
 
 ## OUTPUT = plans/context/<BEAT>.md (OBSERVE only; json_writes 0, never scene JSON/fragments/assets/live)
 - Front matter (beat, collection, plan_ready, passes_done, gaps_open, sources_read) is computed by `context/beat_fm.py`; don't hand-edit it.

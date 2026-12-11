@@ -23,7 +23,7 @@ R = '/repos/hadi-nayebi/hadosh-production-contexts'
 BR = 'muse/sz-jobs'
 L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
 CACHE = L + 'context/.jobgrowth_cache.json'
-SINCE = '2026-12-11T20:50:00Z'   # jobcommit.py went live ~15:50 EST; earlier commits are batch mirrors
+SINCE = '2026-12-11T20:47:00Z'   # jobcommit.py went live 15:48 EST (4cf91ac); earlier commits are batch mirrors
 EST = ZoneInfo('America/New_York')
 JOBRE = re.compile(r'^([A-Z][A-Za-z0-9_.-]*[A-Za-z0-9])\s+([a-z?]+)/([a-z?-]+):')
 
@@ -130,7 +130,7 @@ def build(offline=False):
                 try: age = round((nowest - datetime.datetime.strptime(j.get('updated', '')[:16], '%Y-%m-%d %H:%M')).total_seconds() / 60, 1)
                 except Exception: age = None
             if age is None or age > exp:
-                flags.append({'job': jid, 'family': fam, 'owner': j.get('owner'), 'status': st,
+                flags.append({'job': jid, 'family': fam, 'owner': j.get('owner') if isinstance(j.get('owner'), str) else '', 'status': st,
                               'min_no_commit': age, 'expected_min': exp, 'commits': g['commits'] if g else 0,
                               'action': 'kill+write cause' if (age or 99) >= 10 and not g else 'investigate/steer'})
         if st in ('done', 'done-unreviewed') and g is not None and g['added'] == 0:
@@ -139,7 +139,7 @@ def build(offline=False):
     for jid, j in jobs.items():
         if j.get('status') in ('done', 'done-unreviewed') and jid not in out:
             u = j.get('updated', '')
-            if u >= '2026-12-11 15:50': notdone.append(jid)
+            if u >= '2026-12-11 15:48': notdone.append(jid)
     fin = sorted([(v['last'], k) for k, v in out.items() if v['status'] in ('done', 'done-unreviewed')], reverse=True)
     return {'since': SINCE, 'commits_seen': len(shas), 'new_fetched': new, 'unattributed_commits': unattributed,
             'jobs_with_commits': len(out), 'family_expected_min': fexp, 'global_expected_min': gexp,
