@@ -7,3 +7,5 @@ Noema: no new messages since n-031. n-031 blocker (CTX.md / CTX_JOBLIST.md / con
 ⚠ CLOCK (from 12:11, still open): film−cut voice offsets drift 12.25 → 14.33 → 13.82 → 13.33 (B036–B039); parity sheets must align per beat on voice start. B050 clock.cut_range cites spec (314.267–321.534) vs CLK-2 measured 317.62–323.60 — needs an R pass.
 Source tally (src: regex over B*.md, classifier undercounts file:line cites as "other"): live 33 · cut 43 · intake 23 (2/27 folders: flower, glaze) · git 0 · Doc 1 · chat 1 · memory 73 · missing 0 · other 1013 (mostly file:line cites).
 Concepts: parts 3/8 done (B001–B015; B011–B015 report awaits review) · concepts in parts 15 · beats tagged 15 (B001–B015) · reviewer flags 0 so far. CPT-MERGE only after all 8 parts.
+
+⚠ BULK-SKIP NOTE (HQ 12:29): 124 J-pass rows (B001–B109) were bulk-marked 'done-skip superseded' with no time and no STATS row when the 12:00 OBSERVE-only rule retired the J pass (context never writes scene JSON; only PLAN→EXECUTE do). They count as SKIPPED, not DONE. Dashboard now: 35 done / 124 skipped / 74 partial / 1 running / 1247 pending.
