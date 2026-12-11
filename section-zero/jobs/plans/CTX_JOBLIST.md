@@ -286,7 +286,7 @@
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | pending |
-| 0285 | B037 | C | RUNNING 12:29 CTX-C-B037 (retry) |
+| 0285 | B037 | C | pending (timed-out 12:39) |
 | 0286 | B038 | C | pending |
 | 0287 | B039 | C | pending |
 | 0288 | B040 | C | pending |
@@ -1482,12 +1482,12 @@
 | 1478 | B032-B035 | CPT | pending (one CPT at a time, in order) |
 | 1479 | B036-B039 | CPT | pending (one CPT at a time, in order) |
 | 1480 | ALL | CPT-MERGE | pending (after all CPT parts B001–B039) |
-| 1481 | B036-B040 | H | done 12:31 CTX-H-B036-040 (P147a) |
-| 1481 | B036 | C | done 12:32 CTX-C-B036 (P146) |
 | 1482 | B036-B040 | H | done 12:31 CTX-H-B036-040 (P147 part 1) |
-| 1483 | B041-B045 | H | pending (P147 part 2) |
-| 1484 | B046-B050 | H | pending (P147 part 3) |
 | 1485 | B036 | G2 | done 12:23 CTX-G2-B036-CLOSE (closer, 0.9 min) |
-| 1486 | CPT-B016-B020 + CTX-C-B036 + CTX-H-B036-040 | REVIEW | RUNNING 12:34 REVIEW-CPT-B016-B020-CTX-C-B036-CTX-H-B036-040 |
-| 1487 | B041-B045 | H | RUNNING 12:34 CTX-H-B041-045 (P147 part 2) |
-| 1488 | B046-B050 | H | RUNNING 12:34 CTX-H-B046-050 (P147 part 3) |
+| 1486 | CPT-B016-B020 + CTX-C-B036 + CTX-H-B036-040 | REVIEW | done 12:36 REVIEW-CPT-B016-B020-CTX-C-B036-CTX-H-B036-040 |
+| 1487 | B041-B045 | H | done 12:38 CTX-H-B041-045 (P147 part 2) |
+| 1488 | B046-B050 | H | done 12:38 CTX-H-B046-050 (P147 part 3) |
+| 1489 | B041-B050 | REVIEW | RUNNING 12:39 REVIEW-CTX-H-B041-045-CTX-H-B046-050 |
+| 1490 | B021-B025 | CPT | RUNNING 12:39 CPT-B021-B025 |
+| 1491 | B037 | C | RUNNING 12:39 CTX-C-B037 (retry 2) |
+| 1492 | B038 | C | RUNNING 12:39 CTX-C-B038-CLOSE |
