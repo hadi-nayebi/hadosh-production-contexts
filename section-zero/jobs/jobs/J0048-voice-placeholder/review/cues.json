@@ -1,0 +1,234 @@
+[
+ {
+  "i": 1,
+  "beat": "B055",
+  "take": "A",
+  "start": 0.4,
+  "end": 9.741,
+  "text": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+ },
+ {
+  "i": 2,
+  "beat": "B055",
+  "take": "B",
+  "start": 10.141,
+  "end": 18.717,
+  "text": "This middle arrow is their average. In concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+ },
+ {
+  "i": 3,
+  "beat": "B075a",
+  "take": "",
+  "start": 19.117,
+  "end": 23.433,
+  "text": "Inside one family, smaller directions sort out the kinds."
+ },
+ {
+  "i": 4,
+  "beat": "B079a",
+  "take": "",
+  "start": 23.833,
+  "end": 29.915,
+  "text": "Now add every concept we know. Keep only where each arrow points: the tips cover a ball."
+ },
+ {
+  "i": 5,
+  "beat": "B082a",
+  "take": "",
+  "start": 30.315,
+  "end": 38.268,
+  "text": "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen."
+ },
+ {
+  "i": 6,
+  "beat": "B082b",
+  "take": "",
+  "start": 38.668,
+  "end": 43.275,
+  "text": "Others do too: one boat to many boats, sail to sailed."
+ },
+ {
+  "i": 7,
+  "beat": "B082c",
+  "take": "",
+  "start": 43.675,
+  "end": 47.601,
+  "text": "Each step is one direction, shared by many words."
+ },
+ {
+  "i": 8,
+  "beat": "B082d",
+  "take": "",
+  "start": 48.001,
+  "end": 54.332,
+  "text": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
+ },
+ {
+  "i": 9,
+  "beat": "B086a",
+  "take": "",
+  "start": 54.732,
+  "end": 60.131,
+  "text": "That step is a translation. Take the same step from house, and you land on casa."
+ },
+ {
+  "i": 10,
+  "beat": "B086b",
+  "take": "",
+  "start": 60.531,
+  "end": 66.601,
+  "text": "How does a model learn steps like this? Its training text holds millions of translated sentences."
+ },
+ {
+  "i": 11,
+  "beat": "B086c",
+  "take": "",
+  "start": 67.001,
+  "end": 73.704,
+  "text": "Directions are so alike across languages that each translated pair helps line up many at once."
+ },
+ {
+  "i": 12,
+  "beat": "B086d",
+  "take": "",
+  "start": 74.104,
+  "end": 79.86,
+  "text": "Keep the meaning, change the language. That's a text calculator, and translation is its first job."
+ },
+ {
+  "i": 13,
+  "beat": "B086e",
+  "take": "",
+  "start": 80.26,
+  "end": 86.793,
+  "text": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space."
+ },
+ {
+  "i": 14,
+  "beat": "B092a",
+  "take": "",
+  "start": 87.193,
+  "end": 94.601,
+  "text": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points."
+ },
+ {
+  "i": 15,
+  "beat": "B092b",
+  "take": "",
+  "start": 95.001,
+  "end": 101.252,
+  "text": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way."
+ },
+ {
+  "i": 16,
+  "beat": "B094",
+  "take": "",
+  "start": 101.652,
+  "end": 107.122,
+  "text": "That's the calculator again. Change what goes in, and the direction that comes out changes."
+ },
+ {
+  "i": 17,
+  "beat": "B094a",
+  "take": "",
+  "start": 107.522,
+  "end": 113.363,
+  "text": "Back to our ball. This time, give every arrow its length back, and it bursts open."
+ },
+ {
+  "i": 18,
+  "beat": "B094b",
+  "take": "",
+  "start": 113.763,
+  "end": 120.186,
+  "text": "Some directions hold whole families of finer directions inside them, and their tips lead on to others."
+ },
+ {
+  "i": 19,
+  "beat": "B094c",
+  "take": "",
+  "start": 120.586,
+  "end": 124.689,
+  "text": "The deeper you go into a family, the more directions there are."
+ },
+ {
+  "i": 20,
+  "beat": "B094d",
+  "take": "",
+  "start": 125.089,
+  "end": 130.03,
+  "text": "It's a sketch: each family gets its own starting point. A real model uses one."
+ },
+ {
+  "i": 21,
+  "beat": "B094e",
+  "take": "",
+  "start": 130.43,
+  "end": 138.583,
+  "text": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add."
+ },
+ {
+  "i": 22,
+  "beat": "B094f",
+  "take": "",
+  "start": 138.983,
+  "end": 144.64,
+  "text": "Take boat away, and the ness step is left. Move that step to house: houseness."
+ },
+ {
+  "i": 23,
+  "beat": "B094g",
+  "take": "",
+  "start": 145.04,
+  "end": 151.538,
+  "text": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way."
+ },
+ {
+  "i": 24,
+  "beat": "B094h",
+  "take": "",
+  "start": 151.938,
+  "end": 158.777,
+  "text": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions."
+ },
+ {
+  "i": 25,
+  "beat": "B094i",
+  "take": "",
+  "start": 159.177,
+  "end": 165.994,
+  "text": "An invention is something new. One word carries it, new, and new plus ness is a real word."
+ },
+ {
+  "i": 26,
+  "beat": "B094j",
+  "take": "",
+  "start": 166.394,
+  "end": 174.338,
+  "text": "Small and quick join too. Every ness points one far way: the quality of being. That's where boatness pointed all along."
+ },
+ {
+  "i": 27,
+  "beat": "B097a",
+  "take": "",
+  "start": 174.738,
+  "end": 183.255,
+  "text": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction."
+ },
+ {
+  "i": 28,
+  "beat": "B099",
+  "take": "",
+  "start": 183.655,
+  "end": 188.141,
+  "text": "Across three journeys, somebody finds the way home. That's what the book is about."
+ },
+ {
+  "i": 29,
+  "beat": "B105",
+  "take": "",
+  "start": 188.541,
+  "end": 194.234,
+  "text": "Hear the same word twice. If the words around it change, could its direction change too?"
+ }
+]

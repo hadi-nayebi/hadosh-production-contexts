@@ -1,0 +1,194 @@
+[
+ {
+  "beat": "B075a",
+  "asr": "Inside one family, smaller directions sort out the kinds.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B079a",
+  "asr": "Now, add every concept we know. Keep only where each arrow points. The tips cover a ball.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B082a",
+  "asr": "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B082b",
+  "asr": "Others do too, one boat, many boats, sail to sailed.",
+  "exact": false,
+  "diff": []
+ },
+ {
+  "beat": "B082c",
+  "asr": "Each step is one direction, shared by many words.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B082d",
+  "asr": "Let's thin it out, hundreds of thousands of arrows, then just a handful, boat, house, boat, house.",
+  "exact": false,
+  "diff": [
+   "houseboat"
+  ]
+ },
+ {
+  "beat": "B086a",
+  "asr": "That step is a translation. Take the same step from house and you land on Casa.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B086b",
+  "asr": "How does a model learn steps like this? Its training text holds millions of translated sentences.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B086c",
+  "asr": "Directions are so alike across languages that each translated pair helps line up many at once.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B086d",
+  "asr": "Keep the meaning, change the language. That's a text calculator, and translation is its first job.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B086e",
+  "asr": "Back in concept space, a model reads pieces of text called tokens, so let's call this token space.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B092a",
+  "asr": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B092b",
+  "asr": "Different words, same meaning. In about 12,000 directions, they point nearly the same way.",
+  "exact": false,
+  "diff": [
+   "twelve",
+   "thousand",
+   "+12000"
+  ]
+ },
+ {
+  "beat": "B094",
+  "asr": "That's the calculator again. Change what goes in and the direction that comes out changes.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094a",
+  "asr": "back to our ball. This time, give every arrow its length back and it bursts open.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094b",
+  "asr": "Some directions hold whole families of finer directions inside them and their tips lead on to others.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094c",
+  "asr": "The deeper you go into a family, the more directions there are.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094d",
+  "asr": "It's a sketch. Each family gets its own starting point. A real model uses one.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094e",
+  "asr": "Remember, boatness, a rare word, but boat is a token, nest is a token, and their directions simply add.",
+  "exact": false,
+  "diff": [
+   "ness",
+   "+nest"
+  ]
+ },
+ {
+  "beat": "B094f",
+  "asr": "Take boat away and the nest step is left. Move that step to house, houseness.",
+  "exact": false,
+  "diff": [
+   "ness",
+   "+nest"
+  ]
+ },
+ {
+  "beat": "B094g",
+  "asr": "In plain words, what makes a boat a boat, or a house a house, each phrase points the same way.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094h",
+  "asr": "The roads join, things people make, sort them by how new the idea is, and they lean toward inventions.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B094i",
+  "asr": "An invention is something new, one word carries it, new, and new plus NAS is a real word.",
+  "exact": false,
+  "diff": [
+   "ness",
+   "+nas"
+  ]
+ },
+ {
+  "beat": "B094j",
+  "asr": "Small and quick join two, every nest points one far away, the quality of being. That's where Boettness pointed all along.",
+  "exact": false,
+  "diff": [
+   "too",
+   "ness",
+   "way",
+   "boatness",
+   "+two",
+   "+nest",
+   "+away",
+   "+boettness"
+  ]
+ },
+ {
+  "beat": "B097a",
+  "asr": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B099",
+  "asr": "Across three journeys, somebody finds the way home. That's what the book is about.",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B105",
+  "asr": "Hear the same word twice. If the words around it change, could its direction change too?",
+  "exact": true,
+  "diff": []
+ },
+ {
+  "beat": "B055",
+  "asr": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear.",
+  "exact": true,
+  "diff": []
+ }
+]
