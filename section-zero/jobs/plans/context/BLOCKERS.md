@@ -1,4 +1,4 @@
-# BLOCKERS — 14:13 EST (src: CTX_JOBLIST.md, script context/blockers.py)
+# BLOCKERS — 14:24 EST (src: CTX_JOBLIST.md, script context/blockers.py)
 
 | family | done | running | skipped | unblocked | blocked | blocked by |
 |---|---|---|---|---|---|---|
@@ -6,7 +6,7 @@
 | W | 18 | 0 | 0 | 106 | 0 |  |
 | H | 78 | 0 | 0 | 49 | 0 |  |
 | C | 7 | 0 | 0 | 122 | 0 |  |
-| S | 2 | 0 | 0 | 2 | 120 | needs C+W 74 · needs C+W+H 32 · needs C 11 |
+| S | 2 | 2 | 0 | 0 | 120 | needs C+W 74 · needs C+W+H 32 · needs C 11 |
 | R | 1 | 0 | 0 | 123 | 0 |  |
 | W2 | 0 | 0 | 0 | 18 | 106 | needs W 106 |
 | H2 | 0 | 0 | 0 | 89 | 35 | needs H 35 |
@@ -26,7 +26,7 @@
 | FIX-MD | 1 | 0 | 0 | 0 | 0 |  |
 | CPT | 9 | 0 | 0 | 1 | 0 |  |
 | CPT-MERGE | 0 | 0 | 0 | 0 | 1 | needs 1 CPT parts 1 |
-| REVIEW | 23 | 0 | 0 | 4 | 0 |  |
+| REVIEW | 24 | 1 | 0 | 5 | 0 |  |
 | P | 1 | 0 | 0 | 38 | 0 |  |
 | AUD | 2 | 0 | 0 | 48 | 0 |  |
 | ASSET | 2 | 0 | 0 | 122 | 0 |  |
@@ -34,3 +34,4 @@
 | CLK | 0 | 0 | 0 | 109 | 0 |  |
 | CODE | 9 | 4 | 2 | 20 | 0 |  |
 | DOC | 2 | 0 | 0 | 5 | 0 |  |
+| G | 2 | 0 | 0 | 0 | 0 |  |
