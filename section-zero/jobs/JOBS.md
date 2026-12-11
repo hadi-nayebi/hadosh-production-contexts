@@ -164,3 +164,4 @@
 | J0179 | FIX | JSON-P | b036-040 | a1403189 | P123 pulses B036-B040 (branch muse/sz-p123) | 2026-12-11 05:55:45 |  |  | running | — | — | — |  | ravi |
 | J0180 | FIX | JSON-M | b021-025 | c7e31d6d | P122 B022 galleon loop bigger (branch muse/sz-p122-galleon) | 2026-12-11 05:56:45 |  |  | queued | — | — | — | b021-025 is held by J0178 2026-12-11 05:54:20: queue this job | ravi |
 | J0181 | REVIEW | REVIEW | b078-082 | f1a2cfd0 | V077 verify+integrate B078-B082 graph to sphere (reviews J0170) (branch muse/sz-b078-082) | 2026-12-11 05:57:46 |  |  | running | — | — | — |  | ravi |
+| J0182 | REVIEW | REVIEW | — | rev-j0132p128 | Review P128 7354cf2 (reviews J0132) | 2026-12-11 05:58:40 |  |  | running | — | — | — |  | ravi |
