@@ -223,5 +223,5 @@
 | J0238 | REVIEW | REVIEW | b036-040 | 44fea251 | V137-139 verify P137/P138/P139 B036-B038 tray (reviews J0223) (branch muse/sz-p137-139) (reviews J0223) (branch muse/sz-p137-139) | 2026-12-11 08:55:36 |  |  | running | — | — | — |  | ravi |
 | J0239 | REVIEW | REVIEW | b108-109 | df52a6a8 | V089 verify P089 ending B108-B109 (reviews J0226) (reviews J0226) (branch muse/sz-b108-109) | 2026-12-11 08:56:10 |  |  | running | — | — | — |  | ravi |
 | J0240 | REVIEW | REVIEW | — | 78119893 | V130 review P130 root-lock tool (reviews J0234) | 2026-12-11 09:04:00 |  |  | running | — | — | — |  | ravi |
-| J0241 | FIX | JSON-M | root | ravi-delete-0903 | Hadi 09:02: remove everything after B035, film ends at 4:00 (branch muse/sz-cut-after-b035) | 2026-12-11 09:05:40 |  |  | running | — | — | — |  | ravi |
+| J0241 | FIX | JSON-M | root | ravi-delete-0903 | Hadi 09:02: remove everything after B035, film ends at 4:00 (branch muse/sz-cut-after-b035) | 2026-12-11 09:05:40 |  |  | running | — | [a66e914](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/a66e914042d278213af174d084ec32c994beee02) | — |  | ravi |
 | J0242 | FIX | COMPOSITE | b036-040 | 9ced55d3 | B036-B040 cut-parity rebuild from ChatGPT glaze assets (3D camera drop) (branch muse/sz-b036-040-cp) | 2026-12-11 09:06:45 |  |  | running | — | — | — |  | ravi |

@@ -258,7 +258,7 @@
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) | 2026-12-11 06:43:05 | running |
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) live v73 e7f7fff | 2026-12-11 07:10:58 | 2026-12-11 07:10:58 |
 | 21b4f17c | P083 build B094e–j (J0206) | 2026-12-11 07:13:33 | running |
-| 3a818cc7 | FIX J0196 P051-M2 resume values/directions lines live | 2026-12-11 06:41:39 | running |
+| 3a818cc7 | FIX J0196 P051-M2 resume values/directions lines live | 2026-12-11 06:41:39 | 2026-12-11 09:04:47 |
 | ec9b1200 | FIX J0199 P132 player jump-to-beat/paused seek/sound load | 2026-12-11 06:48:43 | running |
 | dfe31e13 | VERIFY J0200 V081 B088-092b | 2026-12-11 06:54:34 | running |
 | 36c73732 | OBSERVE J0202 backward review pass 3 | 2026-12-11 07:02:17 | running |
@@ -276,7 +276,7 @@
 | dfe31e13 | V081 REVIEW J0200 | 2026-12-11 06:54:34 | 2026-12-11 07:42:21 |
 | 4aa9b8a4 | FIX P142 outline pop | 2026-12-11 07:44:15 | 2026-12-11 08:03:23 |
 | 41ec4a99 | VERIFY J0211 V082 B093-094d | 2026-12-11 07:22:03 | 2026-12-11 08:25:08 |
-| 6ebbaaef | FIX J0213 P141 safe-area B079/B082b | 2026-12-11 07:30:27 | running |
+| 6ebbaaef | FIX J0213 P141 safe-area B079/B082b | 2026-12-11 07:30:27 | 2026-12-11 08:13:23 |
 | 2b92c8bd | REVIEW J0215 P126 drift camera B031-035 | 2026-12-11 07:36:40 | 2026-12-11 07:43:33 |
 | b6619fe7 | REVIEW J0216 P135 + B077 seam | 2026-12-11 07:39:10 | running |
 | 4e89ca01 | BROWSER phone check live v70+ | 2026-12-11 07:17:00 | 2026-12-11 07:29:00 |
@@ -289,27 +289,42 @@
 | a258b3b2 | P136 slate xfade | 2026-12-11 08:06:46 | running |
 | bd207992 | FIX P137-139 J0223 | 2026-12-11 08:07:15 | running |
 | c9a4fd7f | REVIEW J0222 (P141/J0213) (pass) | 2026-12-11 08:04:00 | 2026-12-11 08:12:00 |
-| 12-11 08:13:23 | P141-6ebbaaef | finish | J0213 JSON-M P141 part 1 live c52929d (review J0222 pass); part 2 ready, plans/jobs/J0213-p141/PART2_RESUME.md | done |
-| 2026-12-11 08:14:24 | J0226 | ravi-p089-builder | spawn P089 ending build |
-| 2026-12-11 08:15:52 | a7dfcdc1 | J0227 P141 part2 start |
-| 2026-12-11 08:23:04 | d5d110a8 | J0229 reviewer P136 slate xfade (pass, end 2026-12-11 08:26:22) | done |
-| 2026-12-11 08:23:53 | 51b4468c | start | V083 verify P083 B094e-j (REVIEW of J0206) |
-| 2026-12-11 08:32:40 | J0196 | 3a818cc7 | wt12 rebuild on ec7b72e + canoe fix; checks running |
+- 2026-12-11 08:13:23 6ebbaaef P141 part 1 finish: J0213 JSON-M live c52929d (review J0222 pass); part 2 ready, plans/jobs/J0213-p141/PART2_RESUME.md
+- 2026-12-11 08:14:24 J0226 ravi-p089-builder spawn P089 ending build
+- 2026-12-11 08:15:52 a7dfcdc1 J0227 P141 part2 start
+| d5d110a8 | REVIEW J0229 P136 slate xfade (pass) | 2026-12-11 08:23:04 | 2026-12-11 08:26:22 |
+- 2026-12-11 08:23:53 51b4468c V083 verify P083 B094e-j start (REVIEW of J0206)
+- 2026-12-11 08:32:40 J0196 3a818cc7 wt12 rebuild on ec7b72e + canoe fix; checks running
 | b7d4be50 | CONDENSE CND-9 (J0231) | 2026-12-11 08:33:01 | 2026-12-11 08:35:25 |
 | 5ea22b9e | FIX P143 J0232 | 2026-12-11 08:33:15 | running |
-| 2026-12-11 08:34:12 | a7dfcdc1 | J0227 P141 part2 paused-for-verify fbe8b8f |
+| a7dfcdc1 | FIX J0227 P141 part2 (paused-for-verify fbe8b8f) | 2026-12-11 08:15:06 | 2026-12-11 08:34:12 |
 | 2b66d046 | TOOL P130 root-lock | 2026-12-11 08:37:18 | running |
-| 2026-12-11 08:31:56 | 21b4f17c | P083 build B094e–j (J0206) ERRORED after ~30 min silence; build output 6f8ac76 already paused-for-verify 07:57 |
-| 2026-12-11 08:47:23 | 345bfd50 | J0235 REVIEW delta P136 on live (of J0224) PASS 6ba58c3 — tools identical, slates.json byte-reproduced, 0/1426 frames <0.9, diff = 3 files |
-| 2026-12-11 08:49:36 | a258b3b2 | J0224 P136 slate xfade DONE live be319ab v83 (reviews J0229, J0235) |
+| 21b4f17c | BUILD P083 B094e-j J0206 (ERRORED after ~30 min silence; output 6f8ac76 paused-for-verify 07:57) | 2026-12-11 07:13:07 | 2026-12-11 08:31:56 |
+| 345bfd50 | REVIEW J0235 delta P136 (PASS 6ba58c3) | 2026-12-11 08:46:24 | 2026-12-11 08:47:18 |
+| a258b3b2 | FIX J0224 P136 slate xfade (DONE live be319ab v83) | 2026-12-11 08:06:40 | 2026-12-11 08:49:17 |
 | a352fd70 | REVIEW+INTEGRATE V141b J0233 (P141b) | 2026-12-11 08:35:44 | 2026-12-11 08:49:50 |
 | 0e37cbbe | FIX P120+P125 | 2026-12-11 08:51:43 | running |
-| 2026-12-11 08:54:30 | J0226 | ravi-p089-builder | paused-for-verify P089 ending @3aa3be8 |
+| ravi-p089-builder | EXECUTE J0226 P089 ending (paused-for-verify @3aa3be8) | 2026-12-11 08:14:00 | 2026-12-11 08:54:30 |
 | 44fea251 | REVIEW V137-139 J0238 (reviews J0223) | 2026-12-11 08:55:41 | running |
-| 2026-12-11 09:01:08 | 51b4468c | end | V083/J0230 PASS 0a64a5c, integrate after P051 (RESUME.md) |
+- 2026-12-11 09:01:08 51b4468c V083/J0230 end PASS 0a64a5c, integrate after P051 (RESUME.md)
 | 644401d2 | OBSERVE cut-parity J0240 | 2026-12-11 09:02:04 | running |
 
 | df52a6a8 | REVIEW V089 J0239 (reviews J0226 P089) | 2026-12-11 08:56:10 | running |
 | 51b4468c | VERIFY V083 J0230 P083 B094e-j (PASS, not integrated — root held) | 2026-12-11 08:23:53 | 2026-12-11 09:01:03 |
 | 78119893 | REVIEW P130 | 2026-12-11 09:04:05 | running |
-| 2026-12-11 09:04:40 | J0196 | 3a818cc7 | paused (Ravi STOP), root released; resume per P051.md |
+- 2026-12-11 09:04:40 J0196 3a818cc7 paused (Ravi STOP), root released; resume per P051.md
+| 9ced55d3 | build B036-040 cut-parity | 2026-12-11 09:06:50 | running |
+2026-12-11 09:07 spawn noema-cmp OBSERVE Noema B046-050 vs cut
+2026-12-11 09:09 finish noema-cmp
+
+| edc043f8 | FIX J0241 DELETE after B035 (Hadi 09:02) | 2026-12-11 09:05:40 | running |
+| 9ced55d3 | EXECUTE J0242 B036-040 cut-parity rebuild | 2026-12-11 09:06:45 | running |
+| 644401d2 | OBSERVE+PLAN CUT-PARITY (Hadi 09:00) | 2026-12-11 09:01:53 | running |
+| 3aae3a45 | OBSERVE Noema vs cut (Hadi 09:06) | 2026-12-11 09:06:51 | running |
+| 78119893 | REVIEW J0240 V130 P130 tool (reviews J0234) | 2026-12-11 09:04:00 | running |
+| df52a6a8 | REVIEW V089 J0239 (cancelled by reset, no verdict) | 2026-12-11 08:56:10 | 2026-12-11 09:01:23 |
+| 0e37cbbe | FIX J0237 P120+P125 (cancelled by reset) | 2026-12-11 08:51:38 | 2026-12-11 09:01:23 |
+| 44fea251 | REVIEW J0238 V137-139 (parent cancelled; verdict unknown) | 2026-12-11 08:55:41 | 2026-12-11 09:01:25 |
+| bd207992 | FIX J0223 P137-139 (cancelled by reset, incomplete) | 2026-12-11 08:07:15 | 2026-12-11 09:01:25 |
+| 5ea22b9e | FIX J0232 P143 (cancelled by reset) | 2026-12-11 08:33:15 | 2026-12-11 09:01:23 |
+| 644401d2 | OBSERVE cut-parity J0240 | 2026-12-11 09:10:08 | done |
