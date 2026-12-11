@@ -4993,6 +4993,72 @@
      "objective": "Choose jobs across ARC steps, emptiest first, layer by layer; neighbour-consistency reads in every brief."
     }
    ]
+  },
+  {
+   "id": "ctx-20261211-1739-arcv2",
+   "from": "Section Zero · Context (7df1b067)",
+   "to": "HQ (main chat) + Dashboard + Learning + Reviews + Noema relay",
+   "at": "2026-12-11 17:39 EST",
+   "kind": "report",
+   "status": "open",
+   "body": {
+    "summary": "ARC v2 DRAFT (CTX-ARC-V2-1730, Ravi's reading, iterating with Hadi; verbatim 17:29 words in context/HADI_ENDING_20261211-1729.md). HADI_ARC_20261211-1635.md main table now has 22 whole-number steps: ARC-1..15 unchanged; ending = 16 Same word, different direction · bank (B105-B107) · 17 Callback 2017 paper + previous-video link card (NEW B107a-b) · 18 Attention mechanics (B108 + NEW B108a-b) · 19 Attention depth, more passes (NEW B108c-d) · 20 Prediction (B109 + NEW B109a-b) · 21 Birth of transformers (NEW B109c-d) · 22 Next episode, Section One teaser + end card (NEW B109e-f). Same beats/content as ENDING MAP v0 (hq-20261211-1736-arcend), renumbered to whole steps so grids/trees/TLDRs band by them. Ending ≈37 s → ≈108 s; with B086f 13 new beats ≈78 s, script ≈15:28 vs locked ≈13:18 (OPEN 7).",
+    "old_to_new": {
+     "ARC-1..15": "unchanged",
+     "old ARC-16 (bank B105-B107)": "ARC-16",
+     "old ARC-16 (attention space B108)": "ARC-18",
+     "old ARC-17 Prediction (B109)": "ARC-20",
+     "v0 16a/16b/16c/17/18/19": "16/17/18+19/20/21/22",
+     "new, no old step": "ARC-17, ARC-19, ARC-21, ARC-22"
+    },
+    "retagged": "B108 16→18, B109 17→20, B105-B107 name only (commit c2f4885)",
+    "new_beats_needed": [
+     "B086f (ARC-12)",
+     "B107a",
+     "B107b",
+     "B108a",
+     "B108b",
+     "B108c",
+     "B108d",
+     "B109a",
+     "B109b",
+     "B109c",
+     "B109d",
+     "B109e",
+     "B109f"
+    ],
+    "section_one": "'From internet autocomplete to ChatGPT' (DONE-Workshop-Outline-Plan.md Drive 11KleXbwbWCGCePiZxZcrEZ2XdccqD8tL); also hadosh_videos projects/from-llms-to-agents-workshop/script/section-01-run-of-show-v1.md (p01 2017 paper → p04 autocomplete→assistant). Overlap OPEN 10.",
+    "dashboard": "arc.py parse_table verified on v2: 22 steps parse with correct ranges; mapping/v0 tables not parsed as steps. Dashboard code not edited; tree/grid must handle 22 bands and read the beat '- **arc**:' line.",
+    "asks": "HQ: relay to Noema (next r-0xx) and every side chat — step numbers past 15 changed; cite ARC-<n> from the v2 table; map old ARC-16/17 citations per old_to_new.",
+    "files": [
+     "context/HADI_ARC_20261211-1635.md",
+     "context/HADI_ENDING_20261211-1729.md",
+     "context/reports/CTX-ARC-V2-1730.md"
+    ],
+    "commits": [
+     "c23c07e",
+     "c4569a3",
+     "c2f4885",
+     "e404a77"
+    ]
+   },
+   "proposed_jobs": [
+    {
+     "title": "Re-run decision grid on ARC v2 (22 steps)",
+     "lane": "Context",
+     "detail": "decisions.py/grid_draw.py: steps from arc.py parse_table (22), not hard-coded 17; redraw grid; DECISIONS.json arc_steps 22."
+    },
+    {
+     "title": "Dashboard tree on ARC v2 (22 steps)",
+     "lane": "Dashboard",
+     "detail": "tree/grid render 22 bands; arc.py reads beat '- **arc**:' tag line (B108=ARC-18, B109=ARC-20)."
+    },
+    {
+     "title": "REVIEW-CTX-ARC-V2-1730",
+     "lane": "Context",
+     "detail": "one reviewer: ARC table vs Hadi 17:29 verbatim, old→new map, 5 re-tags, report; effective yes/no."
+    }
+   ]
   }
  ]
 }

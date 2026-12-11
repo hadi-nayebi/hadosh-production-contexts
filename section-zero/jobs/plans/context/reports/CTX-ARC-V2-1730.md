@@ -75,4 +75,4 @@ The mapping table and the v0 sub-table are not parsed as steps (their first cell
 - c23c07e: claim + verbatim
 - c4569a3: ARC v2 table + map + OPEN
 - c2f4885: re-tags B105–B109
-- (done commit follows)
+- e404a77: done + report; HQ message ctx-20261211-1739-arcv2 in the next commit
