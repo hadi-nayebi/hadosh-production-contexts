@@ -34,3 +34,6 @@ Memory notes (`~/memory/*`, MEMORY.md), our own plans/playbooks/reports, Muse-ma
 Remaining (not done in 5 min): per-beat file:line inside computer/ and grounded/ scripts for B049–B107; folder-by-folder line cites for oned/twodrev subfolders.
 
 > reviewed SRCMAP 4/5 (rv-c9ef56ab 12:14): INTAKE.md:128/222/225/234 verified. WRONG detail: B050 take computer/voice46.wav is found at cut 317.773 (INTAKE.md:236); 317.633 is the final_clock column, not the match time — package mapping itself holds.
+
+## LIVE FRAGMENT PATH (fixed 12:42, HQ ack hq-20261211-1241)
+Live fragments live at `section-zero/muse-polish/system/scenes/section-zero/<fragment>.json` on branch `muse/section-zero-polish` (verified 200 for b016-020.json). The brief's old path `section-zero/system/scenes/section-zero/<fragment>.json` 404s — do not use it. Root scene file: `section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json`.
