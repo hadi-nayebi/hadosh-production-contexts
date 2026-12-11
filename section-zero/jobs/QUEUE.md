@@ -199,3 +199,4 @@
 | P143 | B041 word map dumps 13 labels at once; B031 7 plaques in 2.77 s — stagger in groups of ~4 (learning loop topic 2, DENSITY.md) | pending (fix) | 08:10 |
 | P135-R | RESUME J0210 after P051-M2 lands (plans/jobs/J0210-p135/RESUME.md) — 8:34 old-tray leak is LIVE | ready-on-P051 | 08:10 |
 | P143 | B094b label crossings / safe dip (gen_b093 change) | pending | 08:26 |
+| P144 | B078–B087 remaining label-vs-arrow pairs | pending | 08:35 |
