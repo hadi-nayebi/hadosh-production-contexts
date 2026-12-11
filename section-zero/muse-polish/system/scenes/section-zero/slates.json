@@ -2208,7 +2208,7 @@
       "type": "group",
       "time": [
        503.743667,
-       512.083667
+       512.983667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B077 has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -2236,8 +2236,20 @@
          },
          "scale": {
           "use": "slate-drift-scale"
-         }
-        }
+         },
+         "opacity": [
+          [
+           512.583667,
+           1
+          ],
+          [
+           512.983667,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "why_out": "P135/J0210: holds until B078's bg is opaque (f-B078 +0.4), then dissolves out 0.4 s, so nothing beneath the film (room / old tray) shows through B078's fade-in."
        },
        {
         "id": "slate-B077-card",

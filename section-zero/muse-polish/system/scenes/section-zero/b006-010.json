@@ -292,7 +292,7 @@
     "type": "group",
     "time": [
      36.6,
-     1000000000.0
+     238.617
     ],
     "children": [
      {
@@ -1307,7 +1307,8 @@
      }
     ],
     "why": "camera push, room plate only (drawn under the computer)",
-    "camera": "push"
+    "camera": "push",
+    "why_end": "P135/J0210: ends where B036's opaque clear plate (b36-clear-plate) fully covers the frame (node 238.617 = film 240.75); before this it ran to 1e9 and showed through any later fade without a slate under it (B078 dissolve 8:34.2)."
    }
   ],
   "in-film-3": [
@@ -1316,7 +1317,7 @@
     "type": "group",
     "time": [
      36.6,
-     1000000000.0
+     238.617
     ],
     "children": [
      {
@@ -4854,7 +4855,8 @@
      }
     ],
     "why": "camera push, tray and book passes (drawn over the computer so the far desk can never cross the tray)",
-    "camera": "push"
+    "camera": "push",
+    "why_end": "P135/J0210: ends where B036's opaque clear plate (b36-clear-plate) fully covers the frame (node 238.617 = film 240.75); before this it ran to 1e9 and showed through any later fade without a slate under it (B078 dissolve 8:34.2)."
    },
    {
     "id": "lamp",

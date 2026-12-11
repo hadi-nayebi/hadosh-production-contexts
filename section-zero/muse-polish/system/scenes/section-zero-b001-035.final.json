@@ -9842,7 +9842,12 @@
       ]
      }
     ],
-    "camera": "push"
+    "camera": "push",
+    "time": [
+     0,
+     238.617
+    ],
+    "why_end": "P135/J0210: ends where B036's opaque clear plate (b36-clear-plate) fully covers the frame (node 238.617 = film 240.75); before this it ran to 1e9 and showed through any later fade without a slate under it (B078 dissolve 8:34.2)."
    },
    {
     "$include": "section-zero/b006-010.json#/nodes/in-film-1"
@@ -9864,7 +9869,7 @@
     "type": "group",
     "time": [
      125.883333,
-     1000000000.0
+     238.617
     ],
     "grade": [
      1.0142,
@@ -9972,7 +9977,8 @@
      {
       "$include": "section-zero/b021-025.json#/nodes/in-two-numbers-3"
      }
-    ]
+    ],
+    "why_end": "P135/J0210: ends where B036's opaque clear plate (b36-clear-plate) fully covers the frame (node 238.617 = film 240.75); before this it ran to 1e9 and showed through any later fade without a slate under it (B078 dissolve 8:34.2)."
    },
    {
     "id": "teaching-handoff",
