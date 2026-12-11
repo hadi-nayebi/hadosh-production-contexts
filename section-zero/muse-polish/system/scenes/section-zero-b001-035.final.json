@@ -121526,1271 +121526,6 @@
           ]
          },
          {
-          "id": "station-canoe",
-          "type": "group",
-          "box": [
-           494,
-           0,
-           0,
-           0
-          ],
-          "children": [
-           {
-            "id": "illustrated-key-canoe",
-            "type": "group",
-            "box": [
-             0,
-             0,
-             1,
-             426
-            ],
-            "origin": [
-             0,
-             1
-            ],
-            "tracks": {
-             "y": {
-              "use": "list-leaves-y"
-             },
-             "stretchY": {
-              "use": "list-leaves-tilt"
-             },
-             "opacity": [
-              [
-               51.6,
-               1.0,
-               "linear"
-              ],
-              [
-               51.9,
-               0.0,
-               "smooth"
-              ]
-             ]
-            },
-            "time": [
-             0,
-             "bare-numbers"
-            ],
-            "children": [
-             {
-              "id": "canoe-print",
-              "type": "image",
-              "asset": "one-number-canoe-print",
-              "box": [
-               -74.0,
-               270,
-               148,
-               65
-              ],
-              "time": [
-               "word-canoe",
-               "closing-cut"
-              ],
-              "origin": [
-               0.5,
-               1
-              ],
-              "tracks": {
-               "opacity": [
-                [
-                 "word-canoe",
-                 0.65
-                ],
-                [
-                 [
-                  "word-canoe",
-                  0.075
-                 ],
-                 1
-                ]
-               ]
-              }
-             },
-             {
-              "id": "canoe-stone",
-              "type": "image",
-              "asset": "canoe-stone-glazed",
-              "box": [
-               -83,
-               337,
-               166,
-               77
-              ],
-              "time": [
-               "word-canoe",
-               "closing-cut"
-              ],
-              "origin": [
-               0.5,
-               1
-              ],
-              "tracks": {
-               "opacity": [
-                [
-                 "word-canoe",
-                 0.65
-                ],
-                [
-                 [
-                  "word-canoe",
-                  0.075
-                 ],
-                 1
-                ]
-               ],
-               "y": [
-                [
-                 "word-canoe",
-                 333
-                ],
-                [
-                 [
-                  "word-canoe",
-                  0.1
-                 ],
-                 337
-                ]
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "id": "canoe-numeral",
-            "type": "image",
-            "asset": "one-number-2",
-            "box": [
-             -21.5,
-             473,
-             43,
-             67
-            ],
-            "time": [
-             "value-2",
-             [
-              "size-suppose",
-              0.08
-             ]
-            ],
-            "origin": [
-             0.5,
-             1
-            ],
-            "tracks": {
-             "opacity": [
-              [
-               "value-2",
-               0.65
-              ],
-              [
-               [
-                "value-2",
-                0.075
-               ],
-               1
-              ]
-             ],
-             "scale": {
-              "base": [
-               [
-                "value-2",
-                0.9
-               ],
-               [
-                [
-                 "value-2",
-                 0.09
-                ],
-                1
-               ]
-              ],
-              "add": [
-               {
-                "signal": "pulse-2-b012",
-                "out": "scale",
-                "gain": 1
-               }
-              ]
-             }
-            },
-            "children": []
-           },
-           {
-            "id": "scan-ink-2",
-            "type": "image",
-            "asset": "numbers-only-lit-2",
-            "box": [
-             -21.5,
-             473,
-             43,
-             67
-            ],
-            "time": [
-             "bare-scan-2",
-             [
-              "bare-scan-2",
-              0.38
-             ]
-            ],
-            "tracks": {
-             "opacity": [
-              [
-               "bare-scan-2",
-               0
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.13
-               ],
-               0.9
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.24
-               ],
-               0.81
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.38
-               ],
-               0
-              ]
-             ],
-             "sweep": [
-              [
-               "bare-scan-2",
-               -0.5
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.38
-               ],
-               1.5
-              ]
-             ]
-            }
-           },
-           {
-            "id": "two-registration-tongue",
-            "type": "image",
-            "asset": "swap-tongue",
-            "box": [
-             -34,
-             381,
-             47,
-             30
-            ],
-            "time": [
-             "swap-watch",
-             "closing-cut"
-            ],
-            "tracks": {
-             "opacity": [
-              [
-               "swap-watch",
-               0
-              ],
-              [
-               [
-                "swap-watch",
-                0.65
-               ],
-               1
-              ]
-             ],
-             "scale": [
-              [
-               "arithmetic-before",
-               1
-              ],
-              [
-               [
-                "arithmetic-before",
-                0.32
-               ],
-               0
-              ]
-             ]
-            },
-            "origin": [
-             0.723404255319149,
-             0.9333333333333333
-            ],
-            "children": []
-           },
-           {
-            "id": "withdraw-canoe",
-            "type": "group",
-            "box": [
-             0,
-             0,
-             1,
-             1
-            ],
-            "time": [
-             0,
-             "closing-cut"
-            ],
-            "children": [
-             {
-              "id": "comparison-canoe",
-              "type": "group",
-              "box": [
-               0,
-               0,
-               1,
-               1
-              ],
-              "time": [
-               "swap-watch",
-               "closing-cut"
-              ],
-              "children": [
-               {
-                "id": "canoe-fired-edge",
-                "type": "image",
-                "asset": "swap-canoe-edge",
-                "box": [
-                 -73.0,
-                 402,
-                 146,
-                 7
-                ],
-                "time": [
-                 "swap-trade",
-                 [
-                  "swap-trade",
-                  2.15
-                 ]
-                ],
-                "tracks": {
-                 "stretchY": [
-                  [
-                   64.6533333333,
-                   0
-                  ],
-                  [
-                   64.666633,
-                   0.001732,
-                   "linear"
-                  ],
-                  [
-                   64.699967,
-                   0.020373,
-                   "linear"
-                  ],
-                  [
-                   64.7333,
-                   0.057196,
-                   "linear"
-                  ],
-                  [
-                   64.766633,
-                   0.109374,
-                   "linear"
-                  ],
-                  [
-                   64.799967,
-                   0.174078,
-                   "linear"
-                  ],
-                  [
-                   64.8333,
-                   0.248481,
-                   "linear"
-                  ],
-                  [
-                   64.866633,
-                   0.329756,
-                   "linear"
-                  ],
-                  [
-                   64.899967,
-                   0.415076,
-                   "linear"
-                  ],
-                  [
-                   64.9333,
-                   0.501612,
-                   "linear"
-                  ],
-                  [
-                   64.966633,
-                   0.586538,
-                   "linear"
-                  ],
-                  [
-                   64.999967,
-                   0.667026,
-                   "linear"
-                  ],
-                  [
-                   65.0333,
-                   0.740248,
-                   "linear"
-                  ],
-                  [
-                   65.066633,
-                   0.803377,
-                   "linear"
-                  ],
-                  [
-                   65.099967,
-                   0.853585,
-                   "linear"
-                  ],
-                  [
-                   65.1333,
-                   0.888045,
-                   "linear"
-                  ],
-                  [
-                   65.166633,
-                   0.905527,
-                   "linear"
-                  ],
-                  [
-                   65.199967,
-                   0.918937,
-                   "linear"
-                  ],
-                  [
-                   65.2333,
-                   0.931643,
-                   "linear"
-                  ],
-                  [
-                   65.266633,
-                   0.943554,
-                   "linear"
-                  ],
-                  [
-                   65.299967,
-                   0.954579,
-                   "linear"
-                  ],
-                  [
-                   65.3333,
-                   0.964628,
-                   "linear"
-                  ],
-                  [
-                   65.366633,
-                   0.973609,
-                   "linear"
-                  ],
-                  [
-                   65.399967,
-                   0.981432,
-                   "linear"
-                  ],
-                  [
-                   65.4333,
-                   0.988006,
-                   "linear"
-                  ],
-                  [
-                   65.466633,
-                   0.99324,
-                   "linear"
-                  ],
-                  [
-                   65.499967,
-                   0.997042,
-                   "linear"
-                  ],
-                  [
-                   65.5333,
-                   0.999323,
-                   "linear"
-                  ],
-                  [
-                   65.563333,
-                   1.0,
-                   "linear"
-                  ],
-                  [
-                   65.9133333333,
-                   1
-                  ],
-                  [
-                   65.9333,
-                   0.999412,
-                   "linear"
-                  ],
-                  [
-                   65.966633,
-                   0.995949,
-                   "linear"
-                  ],
-                  [
-                   65.999967,
-                   0.989674,
-                   "linear"
-                  ],
-                  [
-                   66.0333,
-                   0.980919,
-                   "linear"
-                  ],
-                  [
-                   66.066633,
-                   0.970017,
-                   "linear"
-                  ],
-                  [
-                   66.099967,
-                   0.957304,
-                   "linear"
-                  ],
-                  [
-                   66.1333,
-                   0.943112,
-                   "linear"
-                  ],
-                  [
-                   66.166633,
-                   0.927774,
-                   "linear"
-                  ],
-                  [
-                   66.199967,
-                   0.911625,
-                   "linear"
-                  ],
-                  [
-                   66.2333,
-                   0.89439,
-                   "linear"
-                  ],
-                  [
-                   66.266633,
-                   0.867129,
-                   "linear"
-                  ],
-                  [
-                   66.299967,
-                   0.828104,
-                   "linear"
-                  ],
-                  [
-                   66.3333,
-                   0.779034,
-                   "linear"
-                  ],
-                  [
-                   66.366633,
-                   0.721639,
-                   "linear"
-                  ],
-                  [
-                   66.399967,
-                   0.657636,
-                   "linear"
-                  ],
-                  [
-                   66.4333,
-                   0.588746,
-                   "linear"
-                  ],
-                  [
-                   66.466633,
-                   0.516688,
-                   "linear"
-                  ],
-                  [
-                   66.499967,
-                   0.443181,
-                   "linear"
-                  ],
-                  [
-                   66.5333,
-                   0.369944,
-                   "linear"
-                  ],
-                  [
-                   66.566633,
-                   0.298697,
-                   "linear"
-                  ],
-                  [
-                   66.599967,
-                   0.231158,
-                   "linear"
-                  ],
-                  [
-                   66.6333,
-                   0.169047,
-                   "linear"
-                  ],
-                  [
-                   66.666633,
-                   0.114083,
-                   "linear"
-                  ],
-                  [
-                   66.699967,
-                   0.067985,
-                   "linear"
-                  ],
-                  [
-                   66.7333,
-                   0.032472,
-                   "linear"
-                  ],
-                  [
-                   66.766633,
-                   0.009265,
-                   "linear"
-                  ],
-                  [
-                   66.799967,
-                   8.1e-05,
-                   "linear"
-                  ],
-                  [
-                   66.803333,
-                   0.0,
-                   "linear"
-                  ]
-                 ],
-                 "opacity": 0
-                }
-               },
-               {
-                "id": "canoe-projected-slip",
-                "type": "group",
-                "box": [
-                 0,
-                 0,
-                 1,
-                 404
-                ],
-                "time": [
-                 "swap-watch",
-                 "closing-cut"
-                ],
-                "children": [
-                 {
-                  "id": "canoe-station-shadow",
-                  "type": "image",
-                  "asset": "fold-station-shadow",
-                  "box": [
-                   -93,
-                   185,
-                   186,
-                   219
-                  ],
-                  "time": [
-                   "swap-watch",
-                   "closing-cut"
-                  ],
-                  "tracks": {
-                   "x": [
-                    [
-                     "swap-watch",
-                     -84
-                    ],
-                    [
-                     [
-                      "swap-watch",
-                      0.48
-                     ],
-                     -91.5
-                    ],
-                    [
-                     "swap-trade",
-                     -91.5
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      0.5
-                     ],
-                     -84
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      1.57
-                     ],
-                     -84
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      2.15
-                     ],
-                     -91.5
-                    ]
-                   ],
-                   "y": [
-                    [
-                     "swap-watch",
-                     217
-                    ],
-                    [
-                     [
-                      "swap-watch",
-                      0.48
-                     ],
-                     187
-                    ],
-                    [
-                     "swap-trade",
-                     187
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      0.5
-                     ],
-                     217
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      1.57
-                     ],
-                     217
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      2.15
-                     ],
-                     187
-                    ],
-                    [
-                     [
-                      "arithmetic-begin",
-                      0.04
-                     ],
-                     187
-                    ],
-                    [
-                     [
-                      "arithmetic-begin",
-                      0.26
-                     ],
-                     199
-                    ]
-                   ],
-                   "blur": [
-                    [
-                     "swap-watch",
-                     9.1
-                    ],
-                    [
-                     [
-                      "swap-watch",
-                      0.48
-                     ],
-                     1.6
-                    ],
-                    [
-                     "swap-trade",
-                     1.6
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      0.5
-                     ],
-                     9.1
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      1.57
-                     ],
-                     9.1
-                    ],
-                    [
-                     [
-                      "swap-trade",
-                      2.15
-                     ],
-                     1.6
-                    ],
-                    [
-                     [
-                      "arithmetic-begin",
-                      0.04
-                     ],
-                     1.6
-                    ],
-                    [
-                     [
-                      "arithmetic-begin",
-                      0.26
-                     ],
-                     5
-                    ]
-                   ],
-                   "opacity": 0
-                  },
-                  "children": [],
-                  "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
-                 },
-                 {
-                  "id": "canoe-clear-support",
-                  "type": "image",
-                  "asset": "fold-station-slip",
-                  "box": [
-                   -93,
-                   185,
-                   186,
-                   219
-                  ],
-                  "time": [
-                   "swap-watch",
-                   "closing-cut"
-                  ],
-                  "tracks": {
-                   "opacity": 0
-                  },
-                  "children": [],
-                  "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
-                 },
-                 {
-                  "id": "comparison-canoe-print",
-                  "type": "image",
-                  "asset": "one-number-canoe-print",
-                  "box": [
-                   -74.0,
-                   270,
-                   148,
-                   65
-                  ],
-                  "time": [
-                   "swap-watch",
-                   "closing-cut"
-                  ],
-                  "tracks": {},
-                  "children": []
-                 },
-                 {
-                  "id": "comparison-canoe-stone",
-                  "type": "image",
-                  "asset": "canoe-stone-glazed",
-                  "box": [
-                   -83,
-                   337,
-                   166,
-                   77
-                  ],
-                  "time": [
-                   "swap-watch",
-                   "closing-cut"
-                  ],
-                  "tracks": {},
-                  "children": []
-                 },
-                 {
-                  "id": "canoe-clay-reflection",
-                  "type": "image",
-                  "asset": "swap-stone-reflection",
-                  "box": [
-                   -75.0,
-                   345,
-                   150,
-                   59
-                  ],
-                  "time": [
-                   "swap-canoes",
-                   [
-                    "swap-canoes",
-                    0.56
-                   ]
-                  ],
-                  "tracks": {
-                   "opacity": 0.8,
-                   "sweep": [
-                    [
-                     "swap-canoes",
-                     -0.35
-                    ],
-                    [
-                     [
-                      "swap-canoes",
-                      0.53
-                     ],
-                     1.4
-                    ]
-                   ]
-                  }
-                 }
-                ],
-                "tracks": {
-                 "stretchY": 1,
-                 "scale": {
-                  "base": 1,
-                  "add": [
-                   {
-                    "signal": "pulse-canoe-b014",
-                    "out": "scale",
-                    "gain": 1
-                   }
-                  ]
-                 }
-                },
-                "origin": [
-                 0,
-                 1
-                ]
-               }
-              ],
-              "tracks": {
-               "y": [
-                [
-                 63.7133333333,
-                 -36
-                ],
-                [
-                 64.2633333333,
-                 0
-                ],
-                [
-                 64.75333333329999,
-                 0
-                ],
-                [
-                 65.7783333333,
-                 -70
-                ],
-                [
-                 66.8033333333,
-                 0
-                ]
-               ],
-               "x": [
-                [
-                 63.7133333333,
-                 -28
-                ],
-                [
-                 64.75333333329999,
-                 -28
-                ],
-                [
-                 66.8033333333,
-                 492
-                ]
-               ],
-               "opacity": [
-                [
-                 63.7133333333,
-                 0
-                ],
-                [
-                 64.0133333333,
-                 1
-                ]
-               ],
-               "scale": [
-                [
-                 64.75333333329999,
-                 1
-                ],
-                [
-                 65.7783333333,
-                 1.05
-                ],
-                [
-                 66.8033333333,
-                 1
-                ]
-               ]
-              },
-              "why": "canoe enters INSIDE the tray (short fade+drop, never crosses the rim); swap = one lifted arc (low), no squash (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
-             }
-            ],
-            "tracks": {
-             "y": [
-              [
-               71.5333333333,
-               0
-              ],
-              [
-               71.533367,
-               -1e-06,
-               "linear"
-              ],
-              [
-               71.5667,
-               -1.091402,
-               "linear"
-              ],
-              [
-               71.600033,
-               -4.018982,
-               "linear"
-              ],
-              [
-               71.633367,
-               -8.269851,
-               "linear"
-              ],
-              [
-               71.6667,
-               -13.331122,
-               "linear"
-              ],
-              [
-               71.700033,
-               -19.500753,
-               "linear"
-              ],
-              [
-               71.733367,
-               -31.04187,
-               "linear"
-              ],
-              [
-               71.7667,
-               -48.068161,
-               "linear"
-              ],
-              [
-               71.800033,
-               -69.881229,
-               "linear"
-              ],
-              [
-               71.833367,
-               -95.782677,
-               "linear"
-              ],
-              [
-               71.8667,
-               -125.074108,
-               "linear"
-              ],
-              [
-               71.900033,
-               -157.057125,
-               "linear"
-              ],
-              [
-               71.933367,
-               -191.03333,
-               "linear"
-              ],
-              [
-               71.9667,
-               -226.304328,
-               "linear"
-              ],
-              [
-               72.000033,
-               -262.17172,
-               "linear"
-              ],
-              [
-               72.033367,
-               -297.937109,
-               "linear"
-              ],
-              [
-               72.0667,
-               -332.902099,
-               "linear"
-              ],
-              [
-               72.100033,
-               -366.368293,
-               "linear"
-              ],
-              [
-               72.133367,
-               -397.637293,
-               "linear"
-              ],
-              [
-               72.1667,
-               -426.010703,
-               "linear"
-              ],
-              [
-               72.200033,
-               -450.790125,
-               "linear"
-              ],
-              [
-               72.233367,
-               -471.277162,
-               "linear"
-              ],
-              [
-               72.2667,
-               -486.773418,
-               "linear"
-              ],
-              [
-               72.300033,
-               -496.580495,
-               "linear"
-              ],
-              [
-               72.333333,
-               -500.0,
-               "linear"
-              ]
-             ],
-             "x": [
-              [
-               71.5333333333,
-               0
-              ],
-              [
-               71.533367,
-               0.0,
-               "linear"
-              ],
-              [
-               71.5667,
-               0.065957,
-               "linear"
-              ],
-              [
-               71.600033,
-               0.256035,
-               "linear"
-              ],
-              [
-               71.633367,
-               0.558949,
-               "linear"
-              ],
-              [
-               71.6667,
-               0.963414,
-               "linear"
-              ],
-              [
-               71.700033,
-               1.458146,
-               "linear"
-              ],
-              [
-               71.733367,
-               2.031859,
-               "linear"
-              ],
-              [
-               71.7667,
-               2.67327,
-               "linear"
-              ],
-              [
-               71.800033,
-               3.371093,
-               "linear"
-              ],
-              [
-               71.833367,
-               4.114043,
-               "linear"
-              ],
-              [
-               71.8667,
-               4.890836,
-               "linear"
-              ],
-              [
-               71.900033,
-               5.690188,
-               "linear"
-              ],
-              [
-               71.933367,
-               6.500813,
-               "linear"
-              ],
-              [
-               71.9667,
-               7.311426,
-               "linear"
-              ],
-              [
-               72.000033,
-               8.110744,
-               "linear"
-              ],
-              [
-               72.033367,
-               8.88748,
-               "linear"
-              ],
-              [
-               72.0667,
-               9.630352,
-               "linear"
-              ],
-              [
-               72.100033,
-               10.328073,
-               "linear"
-              ],
-              [
-               72.133367,
-               10.969359,
-               "linear"
-              ],
-              [
-               72.1667,
-               11.542926,
-               "linear"
-              ],
-              [
-               72.200033,
-               12.037488,
-               "linear"
-              ],
-              [
-               72.233367,
-               12.441762,
-               "linear"
-              ],
-              [
-               72.2667,
-               12.744461,
-               "linear"
-              ],
-              [
-               72.300033,
-               12.934302,
-               "linear"
-              ],
-              [
-               72.333333,
-               13.0,
-               "linear"
-              ]
-             ],
-             "opacity": [
-              [
-               71.5333,
-               1,
-               "linear"
-              ],
-              [
-               71.8667,
-               0
-              ]
-             ]
-            }
-           }
-          ]
-         },
-         {
           "id": "station-yacht",
           "type": "group",
           "box": [
@@ -127570,6 +126305,1268 @@
                77.833367,
                0.0,
                "smooth"
+              ]
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "id": "station-canoe",
+          "type": "group",
+          "box": [
+           494,
+           0,
+           0,
+           0
+          ],
+          "children": [
+           {
+            "id": "illustrated-key-canoe",
+            "type": "group",
+            "box": [
+             0,
+             0,
+             1,
+             426
+            ],
+            "origin": [
+             0,
+             1
+            ],
+            "tracks": {
+             "y": {
+              "use": "list-leaves-y"
+             },
+             "stretchY": {
+              "use": "list-leaves-tilt"
+             },
+             "opacity": [
+              [
+               51.6,
+               1.0,
+               "linear"
+              ],
+              [
+               51.9,
+               0.0,
+               "smooth"
+              ]
+             ]
+            },
+            "time": [
+             0,
+             "bare-numbers"
+            ],
+            "children": [
+             {
+              "id": "canoe-print",
+              "type": "image",
+              "asset": "one-number-canoe-print",
+              "box": [
+               -74.0,
+               270,
+               148,
+               65
+              ],
+              "time": [
+               "word-canoe",
+               "closing-cut"
+              ],
+              "origin": [
+               0.5,
+               1
+              ],
+              "tracks": {
+               "opacity": [
+                [
+                 "word-canoe",
+                 0.65
+                ],
+                [
+                 [
+                  "word-canoe",
+                  0.075
+                 ],
+                 1
+                ]
+               ]
+              }
+             },
+             {
+              "id": "canoe-stone",
+              "type": "image",
+              "asset": "canoe-stone-glazed",
+              "box": [
+               -83,
+               337,
+               166,
+               77
+              ],
+              "time": [
+               "word-canoe",
+               "closing-cut"
+              ],
+              "origin": [
+               0.5,
+               1
+              ],
+              "tracks": {
+               "opacity": [
+                [
+                 "word-canoe",
+                 0.65
+                ],
+                [
+                 [
+                  "word-canoe",
+                  0.075
+                 ],
+                 1
+                ]
+               ],
+               "y": [
+                [
+                 "word-canoe",
+                 333
+                ],
+                [
+                 [
+                  "word-canoe",
+                  0.1
+                 ],
+                 337
+                ]
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "canoe-numeral",
+            "type": "image",
+            "asset": "one-number-2",
+            "box": [
+             -21.5,
+             473,
+             43,
+             67
+            ],
+            "time": [
+             "value-2",
+             [
+              "size-suppose",
+              0.08
+             ]
+            ],
+            "origin": [
+             0.5,
+             1
+            ],
+            "tracks": {
+             "opacity": [
+              [
+               "value-2",
+               0.65
+              ],
+              [
+               [
+                "value-2",
+                0.075
+               ],
+               1
+              ]
+             ],
+             "scale": {
+              "base": [
+               [
+                "value-2",
+                0.9
+               ],
+               [
+                [
+                 "value-2",
+                 0.09
+                ],
+                1
+               ]
+              ],
+              "add": [
+               {
+                "signal": "pulse-2-b012",
+                "out": "scale",
+                "gain": 1
+               }
+              ]
+             }
+            },
+            "children": []
+           },
+           {
+            "id": "scan-ink-2",
+            "type": "image",
+            "asset": "numbers-only-lit-2",
+            "box": [
+             -21.5,
+             473,
+             43,
+             67
+            ],
+            "time": [
+             "bare-scan-2",
+             [
+              "bare-scan-2",
+              0.38
+             ]
+            ],
+            "tracks": {
+             "opacity": [
+              [
+               "bare-scan-2",
+               0
+              ],
+              [
+               [
+                "bare-scan-2",
+                0.13
+               ],
+               0.9
+              ],
+              [
+               [
+                "bare-scan-2",
+                0.24
+               ],
+               0.81
+              ],
+              [
+               [
+                "bare-scan-2",
+                0.38
+               ],
+               0
+              ]
+             ],
+             "sweep": [
+              [
+               "bare-scan-2",
+               -0.5
+              ],
+              [
+               [
+                "bare-scan-2",
+                0.38
+               ],
+               1.5
+              ]
+             ]
+            }
+           },
+           {
+            "id": "two-registration-tongue",
+            "type": "image",
+            "asset": "swap-tongue",
+            "box": [
+             -34,
+             381,
+             47,
+             30
+            ],
+            "time": [
+             "swap-watch",
+             "closing-cut"
+            ],
+            "tracks": {
+             "opacity": [
+              [
+               64.75333333329999,
+               1
+              ],
+              [
+               64.9533333333,
+               0
+              ]
+             ],
+             "scale": [
+              [
+               "arithmetic-before",
+               1
+              ],
+              [
+               [
+                "arithmetic-before",
+                0.32
+               ],
+               0
+              ]
+             ]
+            },
+            "origin": [
+             0.723404255319149,
+             0.9333333333333333
+            ],
+            "children": []
+           },
+           {
+            "id": "withdraw-canoe",
+            "type": "group",
+            "box": [
+             0,
+             0,
+             1,
+             1
+            ],
+            "time": [
+             0,
+             "closing-cut"
+            ],
+            "children": [
+             {
+              "id": "comparison-canoe",
+              "type": "group",
+              "box": [
+               0,
+               0,
+               1,
+               1
+              ],
+              "time": [
+               "swap-watch",
+               "closing-cut"
+              ],
+              "children": [
+               {
+                "id": "canoe-fired-edge",
+                "type": "image",
+                "asset": "swap-canoe-edge",
+                "box": [
+                 -73.0,
+                 402,
+                 146,
+                 7
+                ],
+                "time": [
+                 "swap-trade",
+                 [
+                  "swap-trade",
+                  2.15
+                 ]
+                ],
+                "tracks": {
+                 "stretchY": [
+                  [
+                   64.6533333333,
+                   0
+                  ],
+                  [
+                   64.666633,
+                   0.001732,
+                   "linear"
+                  ],
+                  [
+                   64.699967,
+                   0.020373,
+                   "linear"
+                  ],
+                  [
+                   64.7333,
+                   0.057196,
+                   "linear"
+                  ],
+                  [
+                   64.766633,
+                   0.109374,
+                   "linear"
+                  ],
+                  [
+                   64.799967,
+                   0.174078,
+                   "linear"
+                  ],
+                  [
+                   64.8333,
+                   0.248481,
+                   "linear"
+                  ],
+                  [
+                   64.866633,
+                   0.329756,
+                   "linear"
+                  ],
+                  [
+                   64.899967,
+                   0.415076,
+                   "linear"
+                  ],
+                  [
+                   64.9333,
+                   0.501612,
+                   "linear"
+                  ],
+                  [
+                   64.966633,
+                   0.586538,
+                   "linear"
+                  ],
+                  [
+                   64.999967,
+                   0.667026,
+                   "linear"
+                  ],
+                  [
+                   65.0333,
+                   0.740248,
+                   "linear"
+                  ],
+                  [
+                   65.066633,
+                   0.803377,
+                   "linear"
+                  ],
+                  [
+                   65.099967,
+                   0.853585,
+                   "linear"
+                  ],
+                  [
+                   65.1333,
+                   0.888045,
+                   "linear"
+                  ],
+                  [
+                   65.166633,
+                   0.905527,
+                   "linear"
+                  ],
+                  [
+                   65.199967,
+                   0.918937,
+                   "linear"
+                  ],
+                  [
+                   65.2333,
+                   0.931643,
+                   "linear"
+                  ],
+                  [
+                   65.266633,
+                   0.943554,
+                   "linear"
+                  ],
+                  [
+                   65.299967,
+                   0.954579,
+                   "linear"
+                  ],
+                  [
+                   65.3333,
+                   0.964628,
+                   "linear"
+                  ],
+                  [
+                   65.366633,
+                   0.973609,
+                   "linear"
+                  ],
+                  [
+                   65.399967,
+                   0.981432,
+                   "linear"
+                  ],
+                  [
+                   65.4333,
+                   0.988006,
+                   "linear"
+                  ],
+                  [
+                   65.466633,
+                   0.99324,
+                   "linear"
+                  ],
+                  [
+                   65.499967,
+                   0.997042,
+                   "linear"
+                  ],
+                  [
+                   65.5333,
+                   0.999323,
+                   "linear"
+                  ],
+                  [
+                   65.563333,
+                   1.0,
+                   "linear"
+                  ],
+                  [
+                   65.9133333333,
+                   1
+                  ],
+                  [
+                   65.9333,
+                   0.999412,
+                   "linear"
+                  ],
+                  [
+                   65.966633,
+                   0.995949,
+                   "linear"
+                  ],
+                  [
+                   65.999967,
+                   0.989674,
+                   "linear"
+                  ],
+                  [
+                   66.0333,
+                   0.980919,
+                   "linear"
+                  ],
+                  [
+                   66.066633,
+                   0.970017,
+                   "linear"
+                  ],
+                  [
+                   66.099967,
+                   0.957304,
+                   "linear"
+                  ],
+                  [
+                   66.1333,
+                   0.943112,
+                   "linear"
+                  ],
+                  [
+                   66.166633,
+                   0.927774,
+                   "linear"
+                  ],
+                  [
+                   66.199967,
+                   0.911625,
+                   "linear"
+                  ],
+                  [
+                   66.2333,
+                   0.89439,
+                   "linear"
+                  ],
+                  [
+                   66.266633,
+                   0.867129,
+                   "linear"
+                  ],
+                  [
+                   66.299967,
+                   0.828104,
+                   "linear"
+                  ],
+                  [
+                   66.3333,
+                   0.779034,
+                   "linear"
+                  ],
+                  [
+                   66.366633,
+                   0.721639,
+                   "linear"
+                  ],
+                  [
+                   66.399967,
+                   0.657636,
+                   "linear"
+                  ],
+                  [
+                   66.4333,
+                   0.588746,
+                   "linear"
+                  ],
+                  [
+                   66.466633,
+                   0.516688,
+                   "linear"
+                  ],
+                  [
+                   66.499967,
+                   0.443181,
+                   "linear"
+                  ],
+                  [
+                   66.5333,
+                   0.369944,
+                   "linear"
+                  ],
+                  [
+                   66.566633,
+                   0.298697,
+                   "linear"
+                  ],
+                  [
+                   66.599967,
+                   0.231158,
+                   "linear"
+                  ],
+                  [
+                   66.6333,
+                   0.169047,
+                   "linear"
+                  ],
+                  [
+                   66.666633,
+                   0.114083,
+                   "linear"
+                  ],
+                  [
+                   66.699967,
+                   0.067985,
+                   "linear"
+                  ],
+                  [
+                   66.7333,
+                   0.032472,
+                   "linear"
+                  ],
+                  [
+                   66.766633,
+                   0.009265,
+                   "linear"
+                  ],
+                  [
+                   66.799967,
+                   8.1e-05,
+                   "linear"
+                  ],
+                  [
+                   66.803333,
+                   0.0,
+                   "linear"
+                  ]
+                 ],
+                 "opacity": 0
+                }
+               },
+               {
+                "id": "canoe-projected-slip",
+                "type": "group",
+                "box": [
+                 0,
+                 0,
+                 1,
+                 404
+                ],
+                "time": [
+                 "swap-watch",
+                 "closing-cut"
+                ],
+                "children": [
+                 {
+                  "id": "canoe-station-shadow",
+                  "type": "image",
+                  "asset": "fold-station-shadow",
+                  "box": [
+                   -93,
+                   185,
+                   186,
+                   219
+                  ],
+                  "time": [
+                   "swap-watch",
+                   "closing-cut"
+                  ],
+                  "tracks": {
+                   "x": [
+                    [
+                     "swap-watch",
+                     -84
+                    ],
+                    [
+                     [
+                      "swap-watch",
+                      0.48
+                     ],
+                     -91.5
+                    ],
+                    [
+                     "swap-trade",
+                     -91.5
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      0.5
+                     ],
+                     -84
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      1.57
+                     ],
+                     -84
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      2.15
+                     ],
+                     -91.5
+                    ]
+                   ],
+                   "y": [
+                    [
+                     "swap-watch",
+                     217
+                    ],
+                    [
+                     [
+                      "swap-watch",
+                      0.48
+                     ],
+                     187
+                    ],
+                    [
+                     "swap-trade",
+                     187
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      0.5
+                     ],
+                     217
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      1.57
+                     ],
+                     217
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      2.15
+                     ],
+                     187
+                    ],
+                    [
+                     [
+                      "arithmetic-begin",
+                      0.04
+                     ],
+                     187
+                    ],
+                    [
+                     [
+                      "arithmetic-begin",
+                      0.26
+                     ],
+                     199
+                    ]
+                   ],
+                   "blur": [
+                    [
+                     "swap-watch",
+                     9.1
+                    ],
+                    [
+                     [
+                      "swap-watch",
+                      0.48
+                     ],
+                     1.6
+                    ],
+                    [
+                     "swap-trade",
+                     1.6
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      0.5
+                     ],
+                     9.1
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      1.57
+                     ],
+                     9.1
+                    ],
+                    [
+                     [
+                      "swap-trade",
+                      2.15
+                     ],
+                     1.6
+                    ],
+                    [
+                     [
+                      "arithmetic-begin",
+                      0.04
+                     ],
+                     1.6
+                    ],
+                    [
+                     [
+                      "arithmetic-begin",
+                      0.26
+                     ],
+                     5
+                    ]
+                   ],
+                   "opacity": 0
+                  },
+                  "children": [],
+                  "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+                 },
+                 {
+                  "id": "canoe-clear-support",
+                  "type": "image",
+                  "asset": "fold-station-slip",
+                  "box": [
+                   -93,
+                   185,
+                   186,
+                   219
+                  ],
+                  "time": [
+                   "swap-watch",
+                   "closing-cut"
+                  ],
+                  "tracks": {
+                   "opacity": 0
+                  },
+                  "children": [],
+                  "why": "hidden: the clear slip / its rectangular shadow read as a pale square patch behind the card (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+                 },
+                 {
+                  "id": "comparison-canoe-print",
+                  "type": "image",
+                  "asset": "one-number-canoe-print",
+                  "box": [
+                   -74.0,
+                   270,
+                   148,
+                   65
+                  ],
+                  "time": [
+                   "swap-watch",
+                   "closing-cut"
+                  ],
+                  "tracks": {},
+                  "children": []
+                 },
+                 {
+                  "id": "comparison-canoe-stone",
+                  "type": "image",
+                  "asset": "canoe-stone-glazed",
+                  "box": [
+                   -83,
+                   337,
+                   166,
+                   77
+                  ],
+                  "time": [
+                   "swap-watch",
+                   "closing-cut"
+                  ],
+                  "tracks": {},
+                  "children": []
+                 },
+                 {
+                  "id": "canoe-clay-reflection",
+                  "type": "image",
+                  "asset": "swap-stone-reflection",
+                  "box": [
+                   -75.0,
+                   345,
+                   150,
+                   59
+                  ],
+                  "time": [
+                   "swap-canoes",
+                   [
+                    "swap-canoes",
+                    0.56
+                   ]
+                  ],
+                  "tracks": {
+                   "opacity": 0.8,
+                   "sweep": [
+                    [
+                     "swap-canoes",
+                     -0.35
+                    ],
+                    [
+                     [
+                      "swap-canoes",
+                      0.53
+                     ],
+                     1.4
+                    ]
+                   ]
+                  }
+                 }
+                ],
+                "tracks": {
+                 "stretchY": 1,
+                 "scale": {
+                  "base": 1,
+                  "add": [
+                   {
+                    "signal": "pulse-canoe-b014",
+                    "out": "scale",
+                    "gain": 1
+                   }
+                  ]
+                 }
+                },
+                "origin": [
+                 0,
+                 1
+                ]
+               }
+              ],
+              "tracks": {
+               "y": [
+                [
+                 63.7133333333,
+                 -36
+                ],
+                [
+                 64.2633333333,
+                 0
+                ],
+                [
+                 65.10333333329999,
+                 0
+                ],
+                [
+                 66.12833333329999,
+                 -95
+                ],
+                [
+                 67.1533333333,
+                 0
+                ]
+               ],
+               "x": [
+                [
+                 63.7133333333,
+                 -28
+                ],
+                [
+                 65.10333333329999,
+                 -28
+                ],
+                [
+                 67.1533333333,
+                 492
+                ]
+               ],
+               "opacity": [
+                [
+                 63.7133333333,
+                 0
+                ],
+                [
+                 64.0133333333,
+                 1
+                ]
+               ],
+               "scale": [
+                [
+                 65.10333333329999,
+                 1
+                ],
+                [
+                 66.12833333329999,
+                 1.05
+                ],
+                [
+                 67.1533333333,
+                 1
+                ]
+               ]
+              },
+              "why": "canoe enters INSIDE the tray (short fade+drop, never crosses the rim); swap = one lifted arc (low), no squash (Muse B011-015 round, Hadi plan 2026-12-10 19:46)"
+             }
+            ],
+            "tracks": {
+             "y": [
+              [
+               71.5333333333,
+               0
+              ],
+              [
+               71.533367,
+               -1e-06,
+               "linear"
+              ],
+              [
+               71.5667,
+               -1.091402,
+               "linear"
+              ],
+              [
+               71.600033,
+               -4.018982,
+               "linear"
+              ],
+              [
+               71.633367,
+               -8.269851,
+               "linear"
+              ],
+              [
+               71.6667,
+               -13.331122,
+               "linear"
+              ],
+              [
+               71.700033,
+               -19.500753,
+               "linear"
+              ],
+              [
+               71.733367,
+               -31.04187,
+               "linear"
+              ],
+              [
+               71.7667,
+               -48.068161,
+               "linear"
+              ],
+              [
+               71.800033,
+               -69.881229,
+               "linear"
+              ],
+              [
+               71.833367,
+               -95.782677,
+               "linear"
+              ],
+              [
+               71.8667,
+               -125.074108,
+               "linear"
+              ],
+              [
+               71.900033,
+               -157.057125,
+               "linear"
+              ],
+              [
+               71.933367,
+               -191.03333,
+               "linear"
+              ],
+              [
+               71.9667,
+               -226.304328,
+               "linear"
+              ],
+              [
+               72.000033,
+               -262.17172,
+               "linear"
+              ],
+              [
+               72.033367,
+               -297.937109,
+               "linear"
+              ],
+              [
+               72.0667,
+               -332.902099,
+               "linear"
+              ],
+              [
+               72.100033,
+               -366.368293,
+               "linear"
+              ],
+              [
+               72.133367,
+               -397.637293,
+               "linear"
+              ],
+              [
+               72.1667,
+               -426.010703,
+               "linear"
+              ],
+              [
+               72.200033,
+               -450.790125,
+               "linear"
+              ],
+              [
+               72.233367,
+               -471.277162,
+               "linear"
+              ],
+              [
+               72.2667,
+               -486.773418,
+               "linear"
+              ],
+              [
+               72.300033,
+               -496.580495,
+               "linear"
+              ],
+              [
+               72.333333,
+               -500.0,
+               "linear"
+              ]
+             ],
+             "x": [
+              [
+               71.5333333333,
+               0
+              ],
+              [
+               71.533367,
+               0.0,
+               "linear"
+              ],
+              [
+               71.5667,
+               0.065957,
+               "linear"
+              ],
+              [
+               71.600033,
+               0.256035,
+               "linear"
+              ],
+              [
+               71.633367,
+               0.558949,
+               "linear"
+              ],
+              [
+               71.6667,
+               0.963414,
+               "linear"
+              ],
+              [
+               71.700033,
+               1.458146,
+               "linear"
+              ],
+              [
+               71.733367,
+               2.031859,
+               "linear"
+              ],
+              [
+               71.7667,
+               2.67327,
+               "linear"
+              ],
+              [
+               71.800033,
+               3.371093,
+               "linear"
+              ],
+              [
+               71.833367,
+               4.114043,
+               "linear"
+              ],
+              [
+               71.8667,
+               4.890836,
+               "linear"
+              ],
+              [
+               71.900033,
+               5.690188,
+               "linear"
+              ],
+              [
+               71.933367,
+               6.500813,
+               "linear"
+              ],
+              [
+               71.9667,
+               7.311426,
+               "linear"
+              ],
+              [
+               72.000033,
+               8.110744,
+               "linear"
+              ],
+              [
+               72.033367,
+               8.88748,
+               "linear"
+              ],
+              [
+               72.0667,
+               9.630352,
+               "linear"
+              ],
+              [
+               72.100033,
+               10.328073,
+               "linear"
+              ],
+              [
+               72.133367,
+               10.969359,
+               "linear"
+              ],
+              [
+               72.1667,
+               11.542926,
+               "linear"
+              ],
+              [
+               72.200033,
+               12.037488,
+               "linear"
+              ],
+              [
+               72.233367,
+               12.441762,
+               "linear"
+              ],
+              [
+               72.2667,
+               12.744461,
+               "linear"
+              ],
+              [
+               72.300033,
+               12.934302,
+               "linear"
+              ],
+              [
+               72.333333,
+               13.0,
+               "linear"
+              ]
+             ],
+             "opacity": [
+              [
+               71.5333,
+               1,
+               "linear"
+              ],
+              [
+               71.8667,
+               0
               ]
              ]
             }
