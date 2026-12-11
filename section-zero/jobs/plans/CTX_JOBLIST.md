@@ -2019,10 +2019,10 @@
 | 2019 | B044 | CODE | done 14:10 CTX-CODE-B044 (cites corrected by CLOSE-CODE-B044; STATS row from REVIEW-CODE-DOC-B041-045) |
 | 2020 | B041-045 | DOC | done 14:11 CTX-DOC-B041-045 (STATS row exists; 7 HADI bullets now in beat files via CLOSE-DOC-B041-045) |
 | 2021 | B045 | CODE | done 14:10 CTX-CODE-B045 |
-| 2022 | B046 | CODE | RUNNING 14:22 CTX-CODE-B046 |
-| 2023 | B047 | CODE | RUNNING 14:22 CTX-CODE-B047 |
-| 2024 | B048 | CODE | RUNNING 14:26 CTX-CODE-B048 |
-| 2025 | B049 | CODE | RUNNING 14:23 CTX-CODE-B049 |
+| 2022 | B046 | CODE | RUNNING 14:31 CTX-CODE-B046 |
+| 2023 | B047 | CODE | RUNNING 14:31 CTX-CODE-B047 |
+| 2024 | B048 | CODE | RUNNING 14:31 CTX-CODE-B048 |
+| 2025 | B049 | CODE | pending (killed 14:30, silent 6 min past 3-min cap, no report — retry) |
 | 2026 | B050 | CODE | pending |
 | 2027 | B051 | CODE | pending |
 | 2028 | B052 | CODE | pending |
@@ -2045,7 +2045,7 @@
 | 2045 | B069 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2047 | B036-040 | DOC | done 14:06 CTX-DOC-B036-040 |
-| 2048 | B046-050 | DOC | RUNNING 14:26 CTX-DOC-B046-050 |
+| 2048 | B046-050 | DOC | pending (interrupted 14:30, no report, Doc comments read only — retry) |
 | 2049 | B051-055 | DOC | pending |
 | 2050 | B056-060 | DOC | pending |
 | 2051 | B061-065 | DOC | pending |
@@ -2054,7 +2054,7 @@
 | 2054 | B037 | CODE | done 14:10 CTX-CODE-B037 |
 | 2055 | B038 | CODE | done 14:10 CTX-CODE-B038 |
 | 2056 | B039 | CODE | done 14:13 CTX-CODE-B039 (PICTURE table tagged by CLOSE-CODE-B039) |
-| 2057 | B040 | CODE | RUNNING 14:22 CTX-CODE-B040 |
+| 2057 | B040 | CODE | RUNNING 14:31 CTX-CODE-B040 |
 | 2058 | B036/B037 | REVIEW | done 14:04 CLOSE-S-B036-S-B037 |
 | 2059 | B042 | REVIEW | done 14:08 REVIEW-CODE-B042 |
 | 2060 | B041/B043/B044/DOC | REVIEW | done 14:05 REVIEW-CODE-DOC-B041-045 (CODE-B041 yes, CODE-B043 yes, CODE-B044 no — bad pair/beat41.py line cites, closer owed; DOC-B041-045 no — 0 of 11 HADI bullets in beat files, closer owed) |
@@ -2070,4 +2070,14 @@
 | 2070 | B036 | G | done 14:20 CTX-G-B036-VIS (6 VISUAL bullets added to B036.md; ## VISUAL now 8 bullets) |
 | 2071 | B037 | G | done 14:20 CTX-G-B037-VIS (5 VISUAL bullets added, 1 gap closed) |
 | 2072 | B043 | REVIEW | duplicate-done 14:20 (STATS row already exists from REVIEW-CODE-DOC-B041-045; review NOT owed — dispatcher error, no spawn) |
-| 2073 | B042/B036/B037 | REVIEW | RUNNING 14:24 REVIEW-CLOSE-G-B042-B036-B037 |
+| 2073 | B042/B036/B037 | REVIEW | done 14:27 REVIEW-CLOSE-G-B042-B036-B037 (B042 yes, B036 yes, B037 yes — 3 STATS rows) |
+| 2074 | B039/B044 | REVIEW | RUNNING 14:31 REVIEW-CLOSE-CODE-B039-B044 |
+| 2075 | B041-045/B036/B037 | REVIEW | RUNNING 14:31 REVIEW-CLOSE-DOC-B041-045-S-B036-B037 |
+| 2076 | B038/B039 | REVIEW | RUNNING 14:31 REVIEW-S-B038-B039 |
+| 2077 | B036 | REVIEW | RUNNING 14:31 REVIEW-CLOSE-1337 |
+| 2074 | B040 | CODE | RUNNING 14:34 CTX-CODE-B040-R |
+| 2075 | B040 | CODE | pending (CTX-CODE-B040-W, after 2074) |
+| 2076 | B046 | CODE | RUNNING 14:34 CTX-CODE-B046-R |
+| 2077 | B046 | CODE | pending (CTX-CODE-B046-W, after 2076) |
+| 2078 | B047 | CODE | RUNNING 14:34 CTX-CODE-B047-R |
+| 2079 | B047 | CODE | pending (CTX-CODE-B047-W, after 2078) |
