@@ -797,3 +797,5 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 06:40:45–07:09:11 | J0204 resume V077: re-merge B078–082 onto live, validator (contended, 7:45), 5 frames, integrate a99033f v72 | REVIEW | 28:26 | 06c7f848 | a99033f | plans/jobs/J0181-v077/frames3/sheet3.jpg |
 | 12-11 05:39:20–07:10:43 | COMPOSITE | J0174 FIX b082a-082d: P119 B082a-d pulses + B082d houseboat re-take (branch muse/sz-p119) (merged) | 91:23 | 033f96f8 | [e7f7fff](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/e7f7fff7cf1d1c058429aa8cecc4827fe227ff6d) — |
 | 12-11 07:13:42–07:16:21 | CONDENSED | J0207 PLAN —: CND-7 CONDENSE REVIEW lessons (J0181,J0186,J0194,J0195,J0197,J0201,J0204) (done) | 2:39 | cda726a2 | — https://drive.google.com/file/d/1YV3qYoKyXDDbz2tx_FXxYiDite8XTuaP/view |
+| 07:01:56–07:19:00 | Backward review pass 3 (whole film, live 8bd1588) — OBS-backward3, P135–P139 | OBSERVE | 17:04 | 36c73732 | — | plans/review/obs/OBS-backward3.md |
+| 12-11 07:02:17–07:19:11 | OBSERVE | J0202 OBSERVE —: Backward review pass 3 (whole film, live 8bd1588) (done) | 16:54 | 36c73732 | — plans/review/obs/OBS-backward3.md |

@@ -74,3 +74,4 @@
 | 2026-12-11 07:09:11 | J0204 | REVIEW | REVIEW: job resume can't restart a REVIEW job (no --of) → start a new REVIEW --of <author job> to take the lock only for the merge (noted in place) |
 | 2026-12-11 07:10:43 | J0174 | COMPOSITE | JSON-P: a pulse on a sphereDots ball needs amount ~0.5 (+glow on opacity) because scale drives dot size; check the peak frame against its neighbour |
 | 2026-12-11 07:16:21 | J0207 | CONDENSED | CONDENSED: read the playbook passage before editing — authors already write lessons in place; merge, don't duplicate (edited in place) |
+| 2026-12-11 07:19:11 | J0202 | OBSERVE | Build a per-leaf visibility timeline (time x opacity x clocks) from the resolved scene first: it lists never-ending layers and slate blinks in one pass; then render only boundary frames. When the fast lane is held >2 min, queue on the async runner (12 frames back in <2 min). |
