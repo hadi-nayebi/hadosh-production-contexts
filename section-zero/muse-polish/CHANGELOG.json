@@ -4,6 +4,20 @@
   "show": 5,
   "entries": [
     {
+      "version": "v62",
+      "date": "2026-12-11T05:26:46-05:00",
+      "title": "Beat 22: galleon circle back",
+      "bullets": [
+        "On \"among the larger boats\" the galleon circles once on the tray, and a dark amber ring draws around its place.",
+        "The size line now reaches the galleon on \"we had a place for it\", just before the circle."
+      ],
+      "beats": "B022",
+      "timecode": "2:14–2:16",
+      "tag": "LIVE CHANGE",
+      "commit": "1f31f74",
+      "branch": "muse/sz-p091-galleon"
+    },
+    {
       "version": "v61",
       "date": "2026-12-11T05:24:18-05:00",
       "title": "Video now runs to about 5:00",
