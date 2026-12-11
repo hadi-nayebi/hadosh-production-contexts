@@ -225,3 +225,4 @@
 | J0240 | REVIEW | REVIEW | — | 78119893 | V130 review P130 root-lock tool (reviews J0234) | 2026-12-11 09:04:00 |  |  | running | — | — | — |  | ravi |
 | J0241 | FIX | JSON-M | root | ravi-delete-0903 | Hadi 09:02: remove everything after B035, film ends at 4:00 (branch muse/sz-cut-after-b035) | 2026-12-11 09:05:40 |  |  | running | — | [a66e914](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/a66e914042d278213af174d084ec32c994beee02) | — |  | ravi |
 | J0242 | FIX | COMPOSITE | b036-040 | 9ced55d3 | B036-B040 cut-parity rebuild from ChatGPT glaze assets (3D camera drop) (branch muse/sz-b036-040-cp) | 2026-12-11 09:06:45 |  |  | running | — | — | — |  | ravi |
+| J0243 | REVIEW | REVIEW | root | review-66a5440e | review J0241 cut after B035 (reviews J0241) | 2026-12-11 09:10:52 |  |  | running | — | — | — |  | ravi |
