@@ -1,0 +1,512 @@
+[
+ {
+  "block": 1,
+  "seg": "cut B004-B007",
+  "at": "0:15.80",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Where would you begin? At a few points, we will stop just where that idea runs into trouble. Before the answer appears, try to find the next move. Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built."
+ },
+ {
+  "block": 1,
+  "seg": "new B007 clone",
+  "at": "0:36.90",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models built on the transformer that researchers at Google introduced."
+ },
+ {
+  "block": 1,
+  "seg": "cut B008-B009",
+  "at": "0:48.27",
+  "match": 0.949,
+  "missing": [
+   "yacht",
+   "galleon"
+  ],
+  "asr": "And, the picture you develop here will be one of our tools throughout the rest of the series. Let's try the simplest thing. One number for every word, say canoe is two, yada is four, and gallien is eight."
+ },
+ {
+  "block": 2,
+  "seg": "cut B013-B015",
+  "at": "1:08.57",
+  "match": 0.886,
+  "missing": [
+   "four",
+   "eight",
+   "eight",
+   "four",
+   "a",
+   "did",
+   "yacht's",
+   "eight"
+  ],
+  "asr": "Look at 4 and 8. 8 is twice 4. Was there anything in the word galleon that meant twice a yacht? Watch what happens if we trade two labels. Now canoe is twice a yacht. Do we just discover something about canoes? We could give anything twice yachts number by putting its name over 8. The arithmetic relationship was there before we put a single word on the line."
+ },
+ {
+  "block": 2,
+  "seg": "new B015 clone",
+  "at": "1:36.20",
+  "match": 1.0,
+  "missing": [],
+  "asr": "that twice belongs to the numbers, not to the words."
+ },
+ {
+  "block": 2,
+  "seg": "cut B016-B016",
+  "at": "1:41.03",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger."
+ },
+ {
+  "block": 3,
+  "seg": "cut B025-B027",
+  "at": "1:54.57",
+  "match": 0.983,
+  "missing": [
+   "the"
+  ],
+  "asr": "And where would you put a runabout? It's a small motorboat, so it belongs on the modern side with a yacht over toward the smaller boats. On the line, we could arrange these boats by size. On the plane, we can see how they compare in both size and history. Now draw an arrow from the center to each boat."
+ },
+ {
+  "block": 3,
+  "seg": "new B027 clone",
+  "at": "2:17.63",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Now draw an arrow from the center to each word. Two numbers make one direction."
+ },
+ {
+  "block": 4,
+  "seg": "cut B028-B030",
+  "at": "2:29.07",
+  "match": 0.985,
+  "missing": [
+   "its"
+  ],
+  "asr": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point? They point almost the same way. Now look at the yacht. It's larger, and its design is more recent. It's arrow points a different way. With one number we could compare size. With directions we can see when words are alike in more than one way."
+ },
+ {
+  "block": 4,
+  "seg": "new B030 clone",
+  "at": "2:56.97",
+  "match": 1.0,
+  "missing": [],
+  "asr": "One number only gives an amount. Directions show when words are alike in more than one way."
+ },
+ {
+  "block": 5,
+  "seg": "cut B031-B033",
+  "at": "3:09.80",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Let's add a few more vessel words. The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats. Keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?"
+ },
+ {
+  "block": 5,
+  "seg": "new B032 clone",
+  "at": "3:38.70",
+  "match": 1.0,
+  "missing": [],
+  "asr": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways, yet both are boats. Keep that picture for later."
+ },
+ {
+  "block": 5,
+  "seg": "cut B034-B034",
+  "at": "3:52.23",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?"
+ },
+ {
+  "block": 6,
+  "seg": "cut B053-B055",
+  "at": "4:05.73",
+  "match": 0.969,
+  "missing": [
+   "arrowheads",
+   "we'll"
+  ],
+  "asr": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way. On the workshop tile, those arrow heads looked far apart. From here, we can see how closely they travel together. This middle arrow is their average. Here, in concept space, its direction stands for what these boats share. Well, call it boatness."
+ },
+ {
+  "block": 6,
+  "seg": "new B055 place",
+  "at": "4:32.97",
+  "match": 1.0,
+  "missing": [],
+  "asr": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+ },
+ {
+  "block": 6,
+  "seg": "new B055 place",
+  "at": "4:45.60",
+  "match": 1.0,
+  "missing": [],
+  "asr": "This middle arrow is their average. In concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+ },
+ {
+  "block": 6,
+  "seg": "cut B056-B056",
+  "at": "4:56.50",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view."
+ },
+ {
+  "block": 7,
+  "seg": "cut B074-B075",
+  "at": "5:10.57",
+  "match": 1.0,
+  "missing": [],
+  "asr": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference. The other boats give us steps of their own. Some point toward sport, others toward transport."
+ },
+ {
+  "block": 7,
+  "seg": "new B075a place",
+  "at": "5:25.07",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Inside one family, smaller directions sort out the kinds."
+ },
+ {
+  "block": 7,
+  "seg": "cut B076-B076",
+  "at": "5:31.67",
+  "match": 0.955,
+  "missing": [
+   "manor"
+  ],
+  "asr": "We can read the house map the same way. A timber cabin and a stone manner both share the direction for house."
+ },
+ {
+  "block": 8,
+  "seg": "cut B078-B079",
+  "at": "5:45.77",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Size and age can have directions too, so can location, or speed, the third number we gave each boat. This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more."
+ },
+ {
+  "block": 8,
+  "seg": "new B079a place",
+  "at": "6:02.93",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Now, add every concept we know. Keep only where each arrow points. The tips cover a ball."
+ },
+ {
+  "block": 9,
+  "seg": "cut B080-B082",
+  "at": "6:15.17",
+  "match": 1.0,
+  "missing": [],
+  "asr": "These are a few examples from English. A language model learns directions like these from patterns in its training text. Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things. Patrol, sport, and transport cluster together too. Each describes something people do."
+ },
+ {
+  "block": 9,
+  "seg": "new B082a place",
+  "at": "6:44.63",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen."
+ },
+ {
+  "block": 9,
+  "seg": "new B082b place",
+  "at": "6:53.10",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Others do too, one boat to many boats, sail to Sailed."
+ },
+ {
+  "block": 9,
+  "seg": "new B082c place",
+  "at": "6:58.23",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Each step is one direction, shared by many words."
+ },
+ {
+  "block": 9,
+  "seg": "new B082d place",
+  "at": "7:02.63",
+  "match": 0.938,
+  "missing": [
+   "houseboat"
+  ],
+  "asr": "Let's thin it out. Hundreds of thousands of arrows, then just a handful. Boat, house, boat, house."
+ },
+ {
+  "block": 10,
+  "seg": "cut B083-B086",
+  "at": "7:16.97",
+  "match": 0.986,
+  "missing": [
+   "lands"
+  ],
+  "asr": "We've been following the idea of a boat. If I change the word you hear, can you still find the same idea? In English, it's boat. In Spanish, it's barco. See where the Spanish example land. The name changes. The idea of a vessel that travels on water is still recognizable in both languages. That gives us a way to follow one meaning from one language to another. Now try it without either name."
+ },
+ {
+  "block": 10,
+  "seg": "new B086 short",
+  "at": "7:48.20",
+  "match": 1.0,
+  "missing": [],
+  "asr": "That gives us a way to follow one meaning from one language to another."
+ },
+ {
+  "block": 10,
+  "seg": "new B086a place",
+  "at": "7:56.30",
+  "match": 1.0,
+  "missing": [],
+  "asr": "That step is a translation. Take the same step from house and you land on Casa."
+ },
+ {
+  "block": 10,
+  "seg": "new B086b place",
+  "at": "8:02.20",
+  "match": 1.0,
+  "missing": [],
+  "asr": "How does a model learn steps like this? Its training text holds millions of translated sentences."
+ },
+ {
+  "block": 10,
+  "seg": "new B086c place",
+  "at": "8:08.80",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Directions are so alike across languages that each translated pair helps line up many at once."
+ },
+ {
+  "block": 10,
+  "seg": "new B086d place",
+  "at": "8:15.97",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Keep the meaning, change the language. That's a text calculator, and translation is its first job."
+ },
+ {
+  "block": 10,
+  "seg": "new B086e place",
+  "at": "8:22.23",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Back in concept space a model reads pieces of text called tokens. So let's call this token space"
+ },
+ {
+  "block": 11,
+  "seg": "cut B087-B091",
+  "at": "8:36.80",
+  "match": 0.974,
+  "missing": [
+   "let's",
+   "ending"
+  ],
+  "asr": "The word boat points us toward boatness. Can a phrase take us there too? A vessel made to travel on water. Each word brings its own direction. Together they point back toward the same idea. A language model works with pieces of text called tokens. Here, lets split boatness into boat and its end. Boat names the vessel. The ending points us to what boats share. In our sketch, the pieces give us one direction together."
+ },
+ {
+  "block": 11,
+  "seg": "cut B092-B092",
+  "at": "9:24.33",
+  "match": 1.0,
+  "missing": [],
+  "asr": "The definition describes a boat. Boatness is what boats share. Their meanings are related so the two arrows land close."
+ },
+ {
+  "block": 11,
+  "seg": "new B092a place",
+  "at": "9:39.10",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points."
+ },
+ {
+  "block": 11,
+  "seg": "new B092b place",
+  "at": "9:47.03",
+  "match": 0.867,
+  "missing": [
+   "twelve",
+   "thousand"
+  ],
+  "asr": "Different words, same meaning. In about 12,000 directions, they point nearly the same way."
+ },
+ {
+  "block": 12,
+  "seg": "cut B093-B094",
+  "at": "9:59.93",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container. We can think of this as a text calculator. Change what goes in and the direction that comes out can change."
+ },
+ {
+  "block": 12,
+  "seg": "new B094 place",
+  "at": "10:21.77",
+  "match": 1.0,
+  "missing": [],
+  "asr": "That's the calculator again. Change what goes in and the direction that comes out changes."
+ },
+ {
+  "block": 12,
+  "seg": "new B094a place",
+  "at": "10:30.27",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Back to our ball. This time give every arrow its length back and it bursts open."
+ },
+ {
+  "block": 12,
+  "seg": "new B094b place",
+  "at": "10:36.60",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Some directions hold whole families of finer directions inside them and their tips lead on to others"
+ },
+ {
+  "block": 12,
+  "seg": "new B094c place",
+  "at": "10:43.53",
+  "match": 1.0,
+  "missing": [],
+  "asr": "The deeper you go into a family, the more directions there are."
+ },
+ {
+  "block": 12,
+  "seg": "new B094d place",
+  "at": "10:48.13",
+  "match": 1.0,
+  "missing": [],
+  "asr": "It's a sketch. Each family gets its own starting point. A real model uses one."
+ },
+ {
+  "block": 13,
+  "seg": "new B094e place",
+  "at": "10:59.73",
+  "match": 0.947,
+  "missing": [
+   "ness"
+  ],
+  "asr": "Remember, boatness is a rare word, but boat is a token, nass is a token, and their directions simply add."
+ },
+ {
+  "block": 13,
+  "seg": "new B094f place",
+  "at": "11:08.37",
+  "match": 0.933,
+  "missing": [
+   "ness"
+  ],
+  "asr": "Take boat away and the nest step is left. Move that step to house, houseness."
+ },
+ {
+  "block": 13,
+  "seg": "new B094g place",
+  "at": "11:14.50",
+  "match": 1.0,
+  "missing": [],
+  "asr": "In plain words, what makes a boat a boat, or a house a house, each phrase points the same way."
+ },
+ {
+  "block": 13,
+  "seg": "new B094h place",
+  "at": "11:21.47",
+  "match": 1.0,
+  "missing": [],
+  "asr": "The roads join, things people make, sort them by how new the idea is, and they lean toward inventions."
+ },
+ {
+  "block": 13,
+  "seg": "new B094i place",
+  "at": "11:28.80",
+  "match": 1.0,
+  "missing": [],
+  "asr": "An invention is something new, one word carries it, new, and new plus ness is a real word."
+ },
+ {
+  "block": 13,
+  "seg": "new B094j place",
+  "at": "11:36.10",
+  "match": 0.905,
+  "missing": [
+   "ness",
+   "way"
+  ],
+  "asr": "Small and quick join too. Every nest points one far away, the quality of being. That's where boatness pointed all along."
+ },
+ {
+  "block": 13,
+  "seg": "cut B095-B097",
+  "at": "11:46.33",
+  "match": 1.0,
+  "missing": [],
+  "asr": "The boat crossed the lake. Now, the boat has done something. A direction for that sentence has to carry the crossing too. Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose. A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
+ },
+ {
+  "block": 14,
+  "seg": "new B097a place",
+  "at": "12:17.03",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction."
+ },
+ {
+  "block": 15,
+  "seg": "cut B098-B099",
+  "at": "12:33.03",
+  "match": 1.0,
+  "missing": [],
+  "asr": "The keeper sets out, crosses the lake, and finds the landing by its lantern. That's our first chapter. The next two follow the coast and the river. Across all three journeys, somebody has to find the way home. That's what the book is about. We got there by adding to one crossing."
+ },
+ {
+  "block": 15,
+  "seg": "new B099 place",
+  "at": "13:00.17",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Across three journeys somebody finds the way home. That's what the book is about"
+ },
+ {
+  "block": 16,
+  "seg": "cut B100-B101",
+  "at": "13:10.23",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Our tray gave us three ways to compare boats. A houseboat gives us something else to ask about. It's a boat and it's a home. On the boat map, we can ask how fast it goes. On the house map, we can ask how much room it has."
+ },
+ {
+  "block": 17,
+  "seg": "cut B102-B105",
+  "at": "13:40.23",
+  "match": 0.919,
+  "missing": [
+   "three",
+   "twelve",
+   "thousand",
+   "two",
+   "hundred",
+   "eighty",
+   "eight"
+  ],
+  "asr": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions. Each window shows three selected directions. We can swap one for another. The model has many more coordinates than we can show. The largest GPT-3 used 12,288 dimensions. That's the number of coordinates available to represent each position. Imagine hearing the same word twice. If the words around it change, could its direction change too?"
+ },
+ {
+  "block": 17,
+  "seg": "new B105 place",
+  "at": "14:25.03",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Hear the same word twice. If the words around it change, could its direction change too?"
+ },
+ {
+  "block": 17,
+  "seg": "cut B106-B107",
+  "at": "14:33.00",
+  "match": 1.0,
+  "missing": [],
+  "asr": "Take the word bank. On its own, you might picture a place where you keep your money. Meet me at the bank. If you heard that here by the river, where would you go?"
+ }
+]

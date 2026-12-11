@@ -1,0 +1,812 @@
+[
+ {
+  "block": 0,
+  "name": "Start",
+  "start_f": 0,
+  "end_f": 292,
+  "start": "0:00",
+  "segs": [
+   {
+    "name": "b00_s00",
+    "start": 0,
+    "frames": 292,
+    "t": "intro"
+   }
+  ]
+ },
+ {
+  "block": 1,
+  "name": "B007 Google line",
+  "start_f": 292,
+  "end_f": 1992,
+  "start": "0:09",
+  "segs": [
+   {
+    "name": "b01_s00",
+    "start": 292,
+    "frames": 288,
+    "t": "intro"
+   },
+   {
+    "name": "b01_s01",
+    "start": 580,
+    "frames": 517,
+    "t": "master"
+   },
+   {
+    "name": "b01_s02",
+    "start": 1097,
+    "frames": 202,
+    "t": "cue"
+   },
+   {
+    "name": "b01_s03",
+    "start": 1299,
+    "frames": 260,
+    "t": "new"
+   },
+   {
+    "name": "b01_s04",
+    "start": 1559,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b01_s05",
+    "start": 1613,
+    "frames": 379,
+    "t": "master"
+   }
+  ]
+ },
+ {
+  "block": 2,
+  "name": "B015 twice yacht",
+  "start_f": 1992,
+  "end_f": 3447,
+  "start": "1:06",
+  "segs": [
+   {
+    "name": "b02_s00",
+    "start": 1992,
+    "frames": 230,
+    "t": "intro"
+   },
+   {
+    "name": "b02_s01",
+    "start": 2222,
+    "frames": 717,
+    "t": "master"
+   },
+   {
+    "name": "b02_s02",
+    "start": 2939,
+    "frames": 112,
+    "t": "cue"
+   },
+   {
+    "name": "b02_s03",
+    "start": 3051,
+    "frames": 91,
+    "t": "new"
+   },
+   {
+    "name": "b02_s04",
+    "start": 3142,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b02_s05",
+    "start": 3196,
+    "frames": 251,
+    "t": "master"
+   }
+  ]
+ },
+ {
+  "block": 3,
+  "name": "B027 arrows",
+  "start_f": 3447,
+  "end_f": 4439,
+  "start": "1:54",
+  "segs": [
+   {
+    "name": "b03_s00",
+    "start": 3447,
+    "frames": 155,
+    "t": "intro"
+   },
+   {
+    "name": "b03_s01",
+    "start": 3602,
+    "frames": 576,
+    "t": "master"
+   },
+   {
+    "name": "b03_s02",
+    "start": 4178,
+    "frames": 116,
+    "t": "cue"
+   },
+   {
+    "name": "b03_s03",
+    "start": 4294,
+    "frames": 145,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 4,
+  "name": "B030 directions",
+  "start_f": 4439,
+  "end_f": 5635,
+  "start": "2:27",
+  "segs": [
+   {
+    "name": "b04_s00",
+    "start": 4439,
+    "frames": 198,
+    "t": "intro"
+   },
+   {
+    "name": "b04_s01",
+    "start": 4637,
+    "frames": 721,
+    "t": "master"
+   },
+   {
+    "name": "b04_s02",
+    "start": 5358,
+    "frames": 116,
+    "t": "cue"
+   },
+   {
+    "name": "b04_s03",
+    "start": 5474,
+    "frames": 161,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 5,
+  "name": "B032-B033 re-recorded",
+  "start_f": 5635,
+  "end_f": 7351,
+  "start": "3:07",
+  "segs": [
+   {
+    "name": "b05_s00",
+    "start": 5635,
+    "frames": 224,
+    "t": "intro"
+   },
+   {
+    "name": "b05_s01",
+    "start": 5859,
+    "frames": 716,
+    "t": "master"
+   },
+   {
+    "name": "b05_s02",
+    "start": 6575,
+    "frames": 151,
+    "t": "cue"
+   },
+   {
+    "name": "b05_s03",
+    "start": 6726,
+    "frames": 352,
+    "t": "new"
+   },
+   {
+    "name": "b05_s04",
+    "start": 7078,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b05_s05",
+    "start": 7132,
+    "frames": 219,
+    "t": "master"
+   }
+  ]
+ },
+ {
+  "block": 6,
+  "name": "B055 boatness born",
+  "start_f": 7351,
+  "end_f": 9301,
+  "start": "4:05",
+  "segs": [
+   {
+    "name": "b06_s00",
+    "start": 7351,
+    "frames": 186,
+    "t": "intro"
+   },
+   {
+    "name": "b06_s01",
+    "start": 7537,
+    "frames": 713,
+    "t": "master"
+   },
+   {
+    "name": "b06_s02",
+    "start": 8250,
+    "frames": 104,
+    "t": "cue"
+   },
+   {
+    "name": "b06_s03",
+    "start": 8354,
+    "frames": 295,
+    "t": "new"
+   },
+   {
+    "name": "b06_s04",
+    "start": 8649,
+    "frames": 84,
+    "t": "cue"
+   },
+   {
+    "name": "b06_s05",
+    "start": 8733,
+    "frames": 273,
+    "t": "new"
+   },
+   {
+    "name": "b06_s06",
+    "start": 9006,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b06_s07",
+    "start": 9060,
+    "frames": 241,
+    "t": "master"
+   }
+  ]
+ },
+ {
+  "block": 7,
+  "name": "B075a new line",
+  "start_f": 9301,
+  "end_f": 10322,
+  "start": "5:10",
+  "segs": [
+   {
+    "name": "b07_s00",
+    "start": 9301,
+    "frames": 181,
+    "t": "intro"
+   },
+   {
+    "name": "b07_s01",
+    "start": 9482,
+    "frames": 333,
+    "t": "master"
+   },
+   {
+    "name": "b07_s02",
+    "start": 9815,
+    "frames": 102,
+    "t": "nothing"
+   },
+   {
+    "name": "b07_s03",
+    "start": 9917,
+    "frames": 144,
+    "t": "new"
+   },
+   {
+    "name": "b07_s04",
+    "start": 10061,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b07_s05",
+    "start": 10115,
+    "frames": 207,
+    "t": "master"
+   }
+  ]
+ },
+ {
+  "block": 8,
+  "name": "B079a new line",
+  "start_f": 10322,
+  "end_f": 11250,
+  "start": "5:44",
+  "segs": [
+   {
+    "name": "b08_s00",
+    "start": 10322,
+    "frames": 216,
+    "t": "intro"
+   },
+   {
+    "name": "b08_s01",
+    "start": 10538,
+    "frames": 413,
+    "t": "master"
+   },
+   {
+    "name": "b08_s02",
+    "start": 10951,
+    "frames": 102,
+    "t": "nothing"
+   },
+   {
+    "name": "b08_s03",
+    "start": 11053,
+    "frames": 197,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 9,
+  "name": "B082a-d new lines",
+  "start_f": 11250,
+  "end_f": 13048,
+  "start": "6:15",
+  "segs": [
+   {
+    "name": "b09_s00",
+    "start": 11250,
+    "frames": 170,
+    "t": "intro"
+   },
+   {
+    "name": "b09_s01",
+    "start": 11420,
+    "frames": 673,
+    "t": "master"
+   },
+   {
+    "name": "b09_s02",
+    "start": 12093,
+    "frames": 102,
+    "t": "nothing"
+   },
+   {
+    "name": "b09_s03",
+    "start": 12195,
+    "frames": 109,
+    "t": "cue"
+   },
+   {
+    "name": "b09_s04",
+    "start": 12304,
+    "frames": 254,
+    "t": "new"
+   },
+   {
+    "name": "b09_s05",
+    "start": 12558,
+    "frames": 154,
+    "t": "new"
+   },
+   {
+    "name": "b09_s06",
+    "start": 12712,
+    "frames": 132,
+    "t": "new"
+   },
+   {
+    "name": "b09_s07",
+    "start": 12844,
+    "frames": 204,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 10,
+  "name": "B086 shortened + B086a-e",
+  "start_f": 13048,
+  "end_f": 15443,
+  "start": "7:14",
+  "segs": [
+   {
+    "name": "b10_s00",
+    "start": 13048,
+    "frames": 226,
+    "t": "intro"
+   },
+   {
+    "name": "b10_s01",
+    "start": 13274,
+    "frames": 808,
+    "t": "master"
+   },
+   {
+    "name": "b10_s02",
+    "start": 14082,
+    "frames": 129,
+    "t": "cue"
+   },
+   {
+    "name": "b10_s03",
+    "start": 14211,
+    "frames": 126,
+    "t": "new"
+   },
+   {
+    "name": "b10_s04",
+    "start": 14337,
+    "frames": 117,
+    "t": "cue"
+   },
+   {
+    "name": "b10_s05",
+    "start": 14454,
+    "frames": 177,
+    "t": "new"
+   },
+   {
+    "name": "b10_s06",
+    "start": 14631,
+    "frames": 198,
+    "t": "new"
+   },
+   {
+    "name": "b10_s07",
+    "start": 14829,
+    "frames": 215,
+    "t": "new"
+   },
+   {
+    "name": "b10_s08",
+    "start": 15044,
+    "frames": 188,
+    "t": "new"
+   },
+   {
+    "name": "b10_s09",
+    "start": 15232,
+    "frames": 211,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 11,
+  "name": "B090-B091 removed + B092a-b",
+  "start_f": 15443,
+  "end_f": 17978,
+  "start": "8:34",
+  "segs": [
+   {
+    "name": "b11_s00",
+    "start": 15443,
+    "frames": 226,
+    "t": "intro"
+   },
+   {
+    "name": "b11_s01",
+    "start": 15669,
+    "frames": 1184,
+    "t": "master"
+   },
+   {
+    "name": "b11_s02",
+    "start": 16853,
+    "frames": 188,
+    "t": "reason"
+   },
+   {
+    "name": "b11_s03",
+    "start": 17041,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b11_s04",
+    "start": 17095,
+    "frames": 234,
+    "t": "master"
+   },
+   {
+    "name": "b11_s05",
+    "start": 17329,
+    "frames": 102,
+    "t": "nothing"
+   },
+   {
+    "name": "b11_s06",
+    "start": 17431,
+    "frames": 107,
+    "t": "cue"
+   },
+   {
+    "name": "b11_s07",
+    "start": 17538,
+    "frames": 238,
+    "t": "new"
+   },
+   {
+    "name": "b11_s08",
+    "start": 17776,
+    "frames": 202,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 12,
+  "name": "B094 reword + B094a-d",
+  "start_f": 17978,
+  "end_f": 19771,
+  "start": "9:59",
+  "segs": [
+   {
+    "name": "b12_s00",
+    "start": 17978,
+    "frames": 185,
+    "t": "intro"
+   },
+   {
+    "name": "b12_s01",
+    "start": 18163,
+    "frames": 502,
+    "t": "master"
+   },
+   {
+    "name": "b12_s02",
+    "start": 18665,
+    "frames": 153,
+    "t": "cue"
+   },
+   {
+    "name": "b12_s03",
+    "start": 18818,
+    "frames": 178,
+    "t": "new"
+   },
+   {
+    "name": "b12_s04",
+    "start": 18996,
+    "frames": 77,
+    "t": "cue"
+   },
+   {
+    "name": "b12_s05",
+    "start": 19073,
+    "frames": 190,
+    "t": "new"
+   },
+   {
+    "name": "b12_s06",
+    "start": 19263,
+    "frames": 208,
+    "t": "new"
+   },
+   {
+    "name": "b12_s07",
+    "start": 19471,
+    "frames": 138,
+    "t": "new"
+   },
+   {
+    "name": "b12_s08",
+    "start": 19609,
+    "frames": 162,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 13,
+  "name": "B094e-j boatness ride",
+  "start_f": 19771,
+  "end_f": 22094,
+  "start": "10:59",
+  "segs": [
+   {
+    "name": "b13_s00",
+    "start": 19771,
+    "frames": 186,
+    "t": "intro"
+   },
+   {
+    "name": "b13_s01",
+    "start": 19957,
+    "frames": 259,
+    "t": "new"
+   },
+   {
+    "name": "b13_s02",
+    "start": 20216,
+    "frames": 184,
+    "t": "new"
+   },
+   {
+    "name": "b13_s03",
+    "start": 20400,
+    "frames": 209,
+    "t": "new"
+   },
+   {
+    "name": "b13_s04",
+    "start": 20609,
+    "frames": 220,
+    "t": "new"
+   },
+   {
+    "name": "b13_s05",
+    "start": 20829,
+    "frames": 219,
+    "t": "new"
+   },
+   {
+    "name": "b13_s06",
+    "start": 21048,
+    "frames": 253,
+    "t": "new"
+   },
+   {
+    "name": "b13_s07",
+    "start": 21301,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b13_s08",
+    "start": 21355,
+    "frames": 739,
+    "t": "master"
+   }
+  ]
+ },
+ {
+  "block": 14,
+  "name": "B097a new line",
+  "start_f": 22094,
+  "end_f": 22546,
+  "start": "12:16",
+  "segs": [
+   {
+    "name": "b14_s00",
+    "start": 22094,
+    "frames": 182,
+    "t": "intro"
+   },
+   {
+    "name": "b14_s01",
+    "start": 22276,
+    "frames": 270,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 15,
+  "name": "B098 removed + B099 reword",
+  "start_f": 22546,
+  "end_f": 23719,
+  "start": "12:31",
+  "segs": [
+   {
+    "name": "b15_s00",
+    "start": 22546,
+    "frames": 210,
+    "t": "intro"
+   },
+   {
+    "name": "b15_s01",
+    "start": 22756,
+    "frames": 529,
+    "t": "master"
+   },
+   {
+    "name": "b15_s02",
+    "start": 23285,
+    "frames": 132,
+    "t": "reason"
+   },
+   {
+    "name": "b15_s03",
+    "start": 23417,
+    "frames": 153,
+    "t": "cue"
+   },
+   {
+    "name": "b15_s04",
+    "start": 23570,
+    "frames": 149,
+    "t": "new"
+   }
+  ]
+ },
+ {
+  "block": 16,
+  "name": "B100-B101 removed",
+  "start_f": 23719,
+  "end_f": 24497,
+  "start": "13:10",
+  "segs": [
+   {
+    "name": "b16_s00",
+    "start": 23719,
+    "frames": 153,
+    "t": "intro"
+   },
+   {
+    "name": "b16_s01",
+    "start": 23872,
+    "frames": 491,
+    "t": "master"
+   },
+   {
+    "name": "b16_s02",
+    "start": 24363,
+    "frames": 134,
+    "t": "reason"
+   }
+  ]
+ },
+ {
+  "block": 17,
+  "name": "B103-B104 removed + B105 reword",
+  "start_f": 24497,
+  "end_f": 26919,
+  "start": "13:36",
+  "segs": [
+   {
+    "name": "b17_s00",
+    "start": 24497,
+    "frames": 275,
+    "t": "intro"
+   },
+   {
+    "name": "b17_s01",
+    "start": 24772,
+    "frames": 1013,
+    "t": "master"
+   },
+   {
+    "name": "b17_s02",
+    "start": 25785,
+    "frames": 178,
+    "t": "reason"
+   },
+   {
+    "name": "b17_s03",
+    "start": 25963,
+    "frames": 153,
+    "t": "cue"
+   },
+   {
+    "name": "b17_s04",
+    "start": 26116,
+    "frames": 185,
+    "t": "new"
+   },
+   {
+    "name": "b17_s05",
+    "start": 26301,
+    "frames": 54,
+    "t": "cue"
+   },
+   {
+    "name": "b17_s06",
+    "start": 26355,
+    "frames": 474,
+    "t": "master"
+   },
+   {
+    "name": "b17_s07",
+    "start": 26829,
+    "frames": 90,
+    "t": "cue"
+   }
+  ]
+ }
+]

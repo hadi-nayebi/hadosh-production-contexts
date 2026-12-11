@@ -1,0 +1,858 @@
+[
+{
+"id": "B001",
+"title": "The opening question",
+"unit": "U01",
+"start": 0,
+"end": 5.267,
+"narration": "Have you ever wondered how a language model turns words into numbers without losing their meaning?"
+},
+{
+"id": "B002",
+"title": "Every word in English",
+"unit": "U01",
+"start": 5.267,
+"end": 9.367,
+"narration": "Suppose I gave you every word in English, and asked you to do one thing."
+},
+{
+"id": "B003",
+"title": "Turn words into numbers",
+"unit": "U01",
+"start": 9.367,
+"end": 14.1,
+"narration": "Turn each word into numbers in such a way that a computer could understand what they mean."
+},
+{
+"id": "B004",
+"title": "Where would you begin?",
+"unit": "U01",
+"start": 14.1,
+"end": 16.267,
+"narration": "Where would you begin?"
+},
+{
+"id": "B005",
+"title": "Where an idea runs into trouble",
+"unit": "U01",
+"start": 16.267,
+"end": 20.3,
+"narration": "At a few points, we will stop just where that idea runs into trouble."
+},
+{
+"id": "B006",
+"title": "Find the next move",
+"unit": "U01",
+"start": 20.3,
+"end": 23.9,
+"narration": "Before the answer appears, try to find the next move."
+},
+{
+"id": "B007",
+"title": "Words, numbers and language models",
+"unit": "U01",
+"start": 23.9,
+"end": 33.478,
+"narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind language models, built on the transformer that researchers at Google introduced."
+},
+{
+"id": "B008",
+"title": "A tool for the series",
+"unit": "U01",
+"start": 33.478,
+"end": 38.578,
+"narration": "And the picture you develop here will be one of our tools throughout the rest of the series."
+},
+{
+"id": "B009",
+"title": "One number for every word",
+"unit": "U02",
+"start": 38.578,
+"end": 46.112,
+"narration": "Let\u2019s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight."
+},
+{
+"id": "B010",
+"title": "Decode four",
+"unit": "U02",
+"start": 46.112,
+"end": 50.812,
+"narration": "Give the computer a four and this list, and it can look up the word yacht."
+},
+{
+"id": "B011",
+"title": "A name tag",
+"unit": "U02",
+"start": 50.812,
+"end": 54.278,
+"narration": "So one number can serve as a name tag."
+},
+{
+"id": "B012",
+"title": "What the numbers tell us",
+"unit": "U02",
+"start": 54.278,
+"end": 59.512,
+"narration": "But suppose you only had the numbers. What could they tell you about the meanings of the words?"
+},
+{
+"id": "B013",
+"title": "Twice a yacht?",
+"unit": "U02",
+"start": 59.512,
+"end": 66.812,
+"narration": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?"
+},
+{
+"id": "B014",
+"title": "Trade two labels",
+"unit": "U02",
+"start": 66.812,
+"end": 74.945,
+"narration": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?"
+},
+{
+"id": "B015",
+"title": "Anything over eight",
+"unit": "U02",
+"start": 74.945,
+"end": 83.412,
+"narration": "We could give anything twice yacht\u2019s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line."
+},
+{
+"id": "B016",
+"title": "Order by size",
+"unit": "U02",
+"start": 83.412,
+"end": 91.778,
+"narration": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger."
+},
+{
+"id": "B017",
+"title": "The galleon\u2019s earlier era",
+"unit": "U02",
+"start": 91.778,
+"end": 98.878,
+"narration": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?"
+},
+{
+"id": "B018",
+"title": "Try left and right",
+"unit": "U02",
+"start": 98.878,
+"end": 106.845,
+"narration": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we\u2019re saying about size."
+},
+{
+"id": "B019",
+"title": "What one number does",
+"unit": "U02",
+"start": 106.845,
+"end": 114.612,
+"narration": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning."
+},
+{
+"id": "B020",
+"title": "The next question",
+"unit": "U02",
+"start": 114.612,
+"end": 123.578,
+"narration": "We want to build a map of meaning for all words. What could we add to represent the galleon\u2019s size and era independently?"
+},
+{
+"id": "B021",
+"title": "One more number",
+"unit": "U03",
+"start": 123.578,
+"end": 131.512,
+"narration": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane."
+},
+{
+"id": "B022",
+"title": "A place for galleon",
+"unit": "U03",
+"start": 131.512,
+"end": 139.245,
+"narration": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?"
+},
+{
+"id": "B023",
+"title": "A direction for history",
+"unit": "U03",
+"start": 139.245,
+"end": 146.745,
+"narration": "Let\u2019s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs."
+},
+{
+"id": "B024",
+"title": "Place a modern yacht",
+"unit": "U03",
+"start": 146.745,
+"end": 152.645,
+"narration": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?"
+},
+{
+"id": "B025",
+"title": "Place the runabout",
+"unit": "U03",
+"start": 152.645,
+"end": 160.112,
+"narration": "And where would you put a runabout? It\u2019s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats."
+},
+{
+"id": "B026",
+"title": "From a line to a plane",
+"unit": "U03",
+"start": 160.112,
+"end": 167.212,
+"narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history."
+},
+{
+"id": "B027",
+"title": "Draw from one center",
+"unit": "U03",
+"start": 167.212,
+"end": 171.845,
+"narration": "Now draw an arrow from the center to each boat."
+},
+{
+"id": "B028",
+"title": "Canoe and kayak",
+"unit": "U03",
+"start": 171.845,
+"end": 178.912,
+"narration": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?"
+},
+{
+"id": "B029",
+"title": "Two arrows point almost alike",
+"unit": "U03",
+"start": 178.912,
+"end": 188.245,
+"narration": "They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way."
+},
+{
+"id": "B030",
+"title": "Why directions help",
+"unit": "U03",
+"start": 188.245,
+"end": 195.878,
+"narration": "With one number we could compare size. With directions we can see when words are alike in more than one way."
+},
+{
+"id": "B031",
+"title": "More vessel words",
+"unit": "U03",
+"start": 195.878,
+"end": 198.645,
+"narration": "Let\u2019s add a few more vessel words."
+},
+{
+"id": "B032",
+"title": "Canoe, kayak and hovercraft",
+"unit": "U03",
+"start": 198.645,
+"end": 209.878,
+"narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats."
+},
+{
+"id": "B033",
+"title": "Keep the flat pattern",
+"unit": "U03",
+"start": 209.878,
+"end": 219.745,
+"narration": "Keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?"
+},
+{
+"id": "B034",
+"title": "Houseboat and speedboat",
+"unit": "U04",
+"start": 219.745,
+"end": 227.045,
+"narration": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?"
+},
+{
+"id": "B035",
+"title": "What the plane is missing",
+"unit": "U04",
+"start": 227.045,
+"end": 240.145,
+"narration": "They\u2019re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes."
+},
+{
+"id": "B036",
+"title": "A third direction",
+"unit": "U04",
+"start": 240.145,
+"end": 246.012,
+"narration": "You guessed it. We need a third number, and its direction, straight up from the tray."
+},
+{
+"id": "B037",
+"title": "Above and below a reference speed",
+"unit": "U04",
+"start": 246.012,
+"end": 252.878,
+"narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below."
+},
+{
+"id": "B038",
+"title": "The mark stays put",
+"unit": "U04",
+"start": 252.878,
+"end": 262.078,
+"narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray."
+},
+{
+"id": "B039",
+"title": "Give every vessel a speed number",
+"unit": "U04",
+"start": 262.078,
+"end": 267.012,
+"narration": "What would our map look like if we gave every vessel a number for speed?"
+},
+{
+"id": "B040",
+"title": "Keep the spatial map",
+"unit": "U04",
+"start": 267.012,
+"end": 269.812,
+"narration": "Let\u2019s keep a picture of this pattern, too."
+},
+{
+"id": "B041",
+"title": "Find the neighboring arrows",
+"unit": "U04",
+"start": 269.812,
+"end": 273.978,
+"narration": "Which two arrows still point almost the same way?"
+},
+{
+"id": "B042",
+"title": "Reveal the pair",
+"unit": "U04",
+"start": 273.978,
+"end": 276.212,
+"narration": "Look at the houseboat and the cutter."
+},
+{
+"id": "B043",
+"title": "Meet the cutter",
+"unit": "U04",
+"start": 276.212,
+"end": 283.078,
+"narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+},
+{
+"id": "B044",
+"title": "What the map misses",
+"unit": "U04",
+"start": 283.078,
+"end": 287.312,
+"narration": "But the houseboat was designed to be a home. Where does that show up?"
+},
+{
+"id": "B045",
+"title": "Try the three existing moves",
+"unit": "U04",
+"start": 287.312,
+"end": 293.778,
+"narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+},
+{
+"id": "B046",
+"title": "A fourth slot",
+"unit": "U04",
+"start": 293.778,
+"end": 297.578,
+"narration": "To give purpose a direction of its own, we\u2019d need a fourth number."
+},
+{
+"id": "B047",
+"title": "The limit of the room",
+"unit": "U04",
+"start": 297.578,
+"end": 303.045,
+"narration": "Where could its arrow go? There\u2019s no direction left in this room that\u2019s perpendicular to all three."
+},
+{
+"id": "B048",
+"title": "Inside the computer",
+"unit": "U04",
+"start": 303.045,
+"end": 310.078,
+"narration": "Let\u2019s step inside the computer and look at our map another way."
+},
+{
+"id": "B049",
+"title": "Recall the workshop photograph",
+"unit": "U05",
+"start": 310.078,
+"end": 319.778,
+"narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction."
+},
+{
+"id": "B050",
+"title": "Speed gets an axis",
+"unit": "U05",
+"start": 319.778,
+"end": 327.045,
+"narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
+},
+{
+"id": "B051",
+"title": "What makes them boats?",
+"unit": "U05",
+"start": 327.045,
+"end": 334.778,
+"narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
+},
+{
+"id": "B052",
+"title": "Move the origin back",
+"unit": "U05",
+"start": 334.778,
+"end": 341.245,
+"narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
+},
+{
+"id": "B053",
+"title": "See what the arrows share",
+"unit": "U05",
+"start": 341.245,
+"end": 349.812,
+"narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
+},
+{
+"id": "B054",
+"title": "The tip spread and shared travel",
+"unit": "U05",
+"start": 349.812,
+"end": 356.312,
+"narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
+},
+{
+"id": "B055",
+"title": "The boatness direction",
+"unit": "U05",
+"start": 356.312,
+"end": 365.012,
+"narration": "This middle arrow is their average. Here in concept space, its direction stands for what these boats share. We\u2019ll call it boatness."
+},
+{
+"id": "B056",
+"title": "Look down the shared shaft",
+"unit": "U05",
+"start": 365.012,
+"end": 373.045,
+"narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view."
+},
+{
+"id": "B057",
+"title": "Return to the measured pair",
+"unit": "U05",
+"start": 373.045,
+"end": 379.278,
+"narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
+},
+{
+"id": "B058",
+"title": "Home and patrol",
+"unit": "U05",
+"start": 379.278,
+"end": 386.745,
+"narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
+},
+{
+"id": "B059",
+"title": "Three chosen properties",
+"unit": "U05",
+"start": 386.745,
+"end": 393.412,
+"narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
+},
+{
+"id": "B060",
+"title": "Regroup by purpose",
+"unit": "U05",
+"start": 393.412,
+"end": 399.812,
+"narration": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses."
+},
+{
+"id": "B061",
+"title": "Life aboard",
+"unit": "U05",
+"start": 399.812,
+"end": 408.478,
+"narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard."
+},
+{
+"id": "B062",
+"title": "Where the houseboat differs",
+"unit": "U05",
+"start": 408.478,
+"end": 416.378,
+"narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?"
+},
+{
+"id": "B063",
+"title": "Copy the step",
+"unit": "U05",
+"start": 416.378,
+"end": 423.578,
+"narration": "Let\u2019s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
+},
+{
+"id": "B064",
+"title": "Toward house",
+"unit": "U05",
+"start": 423.578,
+"end": 430.412,
+"narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on."
+},
+{
+"id": "B065",
+"title": "The house cluster",
+"unit": "U05",
+"start": 430.412,
+"end": 436.612,
+"narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average."
+},
+{
+"id": "B066",
+"title": "Area and age",
+"unit": "U05",
+"start": 436.612,
+"end": 443.612,
+"narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
+},
+{
+"id": "B067",
+"title": "What third property?",
+"unit": "U05",
+"start": 443.612,
+"end": 449.678,
+"narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?"
+},
+{
+"id": "B068",
+"title": "Choose a property of the materials",
+"unit": "U05",
+"start": 449.678,
+"end": 455.812,
+"narration": "Wood, brick, and stone can be sorted by price or by how long they last."
+},
+{
+"id": "B069",
+"title": "Material cost as a third direction",
+"unit": "U05",
+"start": 455.812,
+"end": 455.812,
+"narration": ""
+},
+{
+"id": "B070",
+"title": "Material costs overlap",
+"unit": "U05",
+"start": 455.812,
+"end": 455.812,
+"narration": ""
+},
+{
+"id": "B071",
+"title": "Pull back from the homes",
+"unit": "U05",
+"start": 455.812,
+"end": 462.212,
+"narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view."
+},
+{
+"id": "B072",
+"title": "A shared origin",
+"unit": "U05",
+"start": 462.212,
+"end": 470.345,
+"narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
+},
+{
+"id": "B073",
+"title": "Ask about the cutter",
+"unit": "U05",
+"start": 470.345,
+"end": 477.945,
+"narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?"
+},
+{
+"id": "B074",
+"title": "Toward patrol",
+"unit": "U05",
+"start": 477.945,
+"end": 483.778,
+"narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference."
+},
+{
+"id": "B075",
+"title": "Sport and transport",
+"unit": "U05",
+"start": 483.778,
+"end": 489.045,
+"narration": "The other boats give us steps of their own. Some point toward sport, others toward transport."
+},
+{
+"id": "B076",
+"title": "Cabin and manor",
+"unit": "U05",
+"start": 489.045,
+"end": 495.945,
+"narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house."
+},
+{
+"id": "B077",
+"title": "Wood, brick and stone",
+"unit": "U05",
+"start": 495.945,
+"end": 502.845,
+"narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone."
+},
+{
+"id": "B078",
+"title": "Properties also have directions",
+"unit": "U06",
+"start": 502.845,
+"end": 509.512,
+"narration": "Size and age can have directions too. So can location, or speed, the third number we gave each boat."
+},
+{
+"id": "B079",
+"title": "Three directions in the house view",
+"unit": "U06",
+"start": 509.512,
+"end": 516.612,
+"narration": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more."
+},
+{
+"id": "B080",
+"title": "Directions learned from text",
+"unit": "U06",
+"start": 516.612,
+"end": 525.212,
+"narration": "These are a few examples from English. A language model learns directions like these from patterns in its training text."
+},
+{
+"id": "B081",
+"title": "Families of concepts",
+"unit": "U06",
+"start": 525.212,
+"end": 532.678,
+"narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
+},
+{
+"id": "B082",
+"title": "Things people do",
+"unit": "U06",
+"start": 532.678,
+"end": 539.045,
+"narration": "Patrol, sport, and transport cluster together, too. Each describes something people do."
+},
+{
+"id": "B083",
+"title": "Will a different word find the same idea?",
+"unit": "U06",
+"start": 539.045,
+"end": 546.045,
+"narration": "We\u2019ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?"
+},
+{
+"id": "B084",
+"title": "English as one neighborhood",
+"unit": "U06",
+"start": 546.045,
+"end": 552.712,
+"narration": "In English, it\u2019s boat. In Spanish, it\u2019s barco. See where the Spanish example lands."
+},
+{
+"id": "B085",
+"title": "From boat to barco",
+"unit": "U06",
+"start": 552.712,
+"end": 560.045,
+"narration": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages."
+},
+{
+"id": "B086",
+"title": "Widen the language map",
+"unit": "U06",
+"start": 560.045,
+"end": 565.978,
+"narration": "That gives us a way to follow one meaning from one language to another. Now try it without either name."
+},
+{
+"id": "B087",
+"title": "From a word to a phrase",
+"unit": "U07",
+"start": 565.978,
+"end": 573.645,
+"narration": "The word boat points us toward boatness. Can a phrase take us there too?"
+},
+{
+"id": "B088",
+"title": "Each word brings a direction",
+"unit": "U07",
+"start": 573.645,
+"end": 580.445,
+"narration": "A vessel made to travel on water. Each word brings its own direction."
+},
+{
+"id": "B089",
+"title": "The phrase points back toward boatness",
+"unit": "U07",
+"start": 580.445,
+"end": 587.645,
+"narration": "Together, they point back toward the same idea."
+},
+{
+"id": "B090",
+"title": "From words to tokens",
+"unit": "U07",
+"start": 587.645,
+"end": 597.145,
+"narration": "A language model works with pieces of text called tokens. Here, let\u2019s split boatness into boat and its ending."
+},
+{
+"id": "B091",
+"title": "Combine boat and ness",
+"unit": "U07",
+"start": 597.145,
+"end": 605.445,
+"narration": "Boat names the vessel. The ending points us to what boats share. In our sketch, the pieces give us one direction together."
+},
+{
+"id": "B092",
+"title": "A second route to boatness",
+"unit": "U07",
+"start": 605.445,
+"end": 613.245,
+"narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close."
+},
+{
+"id": "B093",
+"title": "Change the vessel\u2019s job",
+"unit": "U07",
+"start": 613.245,
+"end": 622.278,
+"narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container."
+},
+{
+"id": "B094",
+"title": "The text calculator",
+"unit": "U07",
+"start": 622.278,
+"end": 629.978,
+"narration": "We can think of this as a text calculator. Change what goes in, and the direction that comes out can change."
+},
+{
+"id": "B095",
+"title": "Two phrases become a sentence",
+"unit": "U07",
+"start": 629.978,
+"end": 637.712,
+"narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too."
+},
+{
+"id": "B096",
+"title": "Add time and purpose",
+"unit": "U07",
+"start": 637.712,
+"end": 645.312,
+"narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose."
+},
+{
+"id": "B097",
+"title": "Three sentences become a paragraph",
+"unit": "U07",
+"start": 645.312,
+"end": 654.612,
+"narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
+},
+{
+"id": "B098",
+"title": "The crossing becomes a chapter",
+"unit": "U07",
+"start": 654.612,
+"end": 663.312,
+"narration": "The keeper sets out, crosses the lake, and finds the landing by its lantern. That\u2019s our first chapter. The next two follow the coast and the river."
+},
+{
+"id": "B099",
+"title": "Three journeys become a book",
+"unit": "U07",
+"start": 663.312,
+"end": 672.245,
+"narration": "Across all three journeys, somebody has to find the way home. That's what the book is about. We got there by adding to one crossing."
+},
+{
+"id": "B100",
+"title": "Return to the original map",
+"unit": "U08",
+"start": 672.245,
+"end": 680.412,
+"narration": "Our tray gave us three ways to compare boats. A houseboat gives us something else to ask about. It's a boat and it's a home."
+},
+{
+"id": "B101",
+"title": "Boat and house neighborhoods",
+"unit": "U08",
+"start": 680.412,
+"end": 688.612,
+"narration": "On the boat map, we can ask how fast it goes. On the house map, we can ask how much room it has."
+},
+{
+"id": "B102",
+"title": "What a wooden boat borrows",
+"unit": "U08",
+"start": 688.612,
+"end": 697.378,
+"narration": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions."
+},
+{
+"id": "B103",
+"title": "More directions than we can show",
+"unit": "U08",
+"start": 697.378,
+"end": 706.145,
+"narration": "Each window shows three selected directions. We can swap one for another. The model has many more coordinates than we can show."
+},
+{
+"id": "B104",
+"title": "12,288 dimensions",
+"unit": "U08",
+"start": 706.145,
+"end": 714.845,
+"narration": "The largest GPT Three used twelve thousand two hundred eighty-eight dimensions. That\u2019s the number of coordinates available to represent each position."
+},
+{
+"id": "B105",
+"title": "Could context change the direction?",
+"unit": "U08",
+"start": 714.845,
+"end": 722.378,
+"narration": "Imagine hearing the same word twice. If the words around it change, could its direction change too?"
+},
+{
+"id": "B106",
+"title": "Bank at the computer",
+"unit": "U08",
+"start": 722.378,
+"end": 729.778,
+"narration": "Take the word bank. On its own, you might picture a place where you keep your money."
+},
+{
+"id": "B107",
+"title": "Bank by the river",
+"unit": "U08",
+"start": 729.778,
+"end": 738.178,
+"narration": "Meet me at the bank. If you heard that here by the river, where would you go?"
+}
+]
