@@ -1,0 +1,748 @@
+{
+ "format": "muse-scene/2",
+ "fps": 24,
+ "size": [
+  1280,
+  720
+ ],
+ "duration": 1.0,
+ "background": "#bcaf9b",
+ "title": "P057 kf1 \u2014 PROTOTYPE key frame, fabricated seeded data (not a final asset)",
+ "styles": {
+  "step-gender": {
+   "strokes": [
+    {
+     "color": "#965a2d",
+     "width": 9,
+     "cap": "round",
+     "opacity": 0.45,
+     "blur": 3
+    },
+    {
+     "color": "#803a18",
+     "width": 4.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 17,
+    "width": 14,
+    "fill": "#803a18",
+    "stroke": {
+     "color": "#803a18",
+     "width": 1
+    }
+   }
+  },
+  "step-plural": {
+   "strokes": [
+    {
+     "color": "#5e8a64",
+     "width": 9,
+     "cap": "round",
+     "opacity": 0.45,
+     "blur": 3
+    },
+    {
+     "color": "#2e5a3a",
+     "width": 4.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 17,
+    "width": 14,
+    "fill": "#2e5a3a",
+    "stroke": {
+     "color": "#2e5a3a",
+     "width": 1
+    }
+   }
+  },
+  "step-past": {
+   "strokes": [
+    {
+     "color": "#5f7aa0",
+     "width": 9,
+     "cap": "round",
+     "opacity": 0.45,
+     "blur": 3
+    },
+    {
+     "color": "#2f4a6e",
+     "width": 4.5,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 17,
+    "width": 14,
+    "fill": "#2f4a6e",
+    "stroke": {
+     "color": "#2f4a6e",
+     "width": 1
+    }
+   }
+  },
+  "axis": {
+   "strokes": [
+    {
+     "color": "#585442",
+     "width": 1.6,
+     "cap": "round",
+     "opacity": 0.7
+    }
+   ]
+  },
+  "leader": {
+   "strokes": [
+    {
+     "color": "#585442",
+     "width": 1.5,
+     "dash": "6 4"
+    }
+   ]
+  },
+  "trail": {
+   "strokes": [
+    {
+     "color": "#803a18",
+     "width": 2,
+     "dash": "5 6",
+     "opacity": 0.6
+    }
+   ]
+  }
+ },
+ "assets": {
+  "halos": {
+   "src": "p057_kf1_halos.json"
+  },
+  "chip-man": {
+   "src": "assets/chip-man.webp"
+  },
+  "chip-woman": {
+   "src": "assets/chip-woman.webp"
+  },
+  "chip-brother": {
+   "src": "assets/chip-brother.webp"
+  },
+  "chip-sister": {
+   "src": "assets/chip-sister.webp"
+  },
+  "chip-king": {
+   "src": "assets/chip-king.webp"
+  },
+  "chip-queen": {
+   "src": "assets/chip-queen.webp"
+  },
+  "tag-people": {
+   "src": "assets/tag-people.webp"
+  }
+ },
+ "spaces": {
+  "w": {
+   "camera": {
+    "mode": "lookat",
+    "fovY": 40,
+    "tracks": {
+     "eye": [
+      1.50848,
+      -1.25932,
+      0.6631
+     ],
+     "target": [
+      0.28021,
+      -0.87715,
+      0.52677
+     ],
+     "roll": 0.0
+    }
+   },
+   "points": {
+    "pm0-a": [
+     0.37119,
+     -0.96384,
+     0.25287
+    ],
+    "pm0-b": [
+     0.50183,
+     -0.89739,
+     0.28475
+    ],
+    "pm0-c": [
+     0.44946,
+     -0.93456,
+     0.23807
+    ],
+    "pm1-a": [
+     0.24107,
+     -0.90441,
+     0.52949
+    ],
+    "pm1-b": [
+     0.37181,
+     -0.83809,
+     0.56125
+    ],
+    "pm1-c": [
+     0.32036,
+     -0.87564,
+     0.51257
+    ],
+    "pm2-a": [
+     0.08434,
+     -0.77132,
+     0.76164
+    ],
+    "pm2-b": [
+     0.21394,
+     -0.70362,
+     0.79511
+    ],
+    "pm2-c": [
+     0.16423,
+     -0.74286,
+     0.74383
+    ],
+    "tag-people": [
+     0.08853,
+     -0.72111,
+     0.92573
+    ]
+   }
+  }
+ },
+ "root": {
+  "id": "film",
+  "type": "group",
+  "children": [
+   {
+    "id": "world",
+    "type": "space3d",
+    "space": "w",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "prims": [
+     {
+      "id": "halos",
+      "kind": "polylineSet",
+      "asset": "halos",
+      "set": "halos",
+      "fills": {
+       "pm0": {
+        "color": "#ece2cc",
+        "glow": 22,
+        "opacity": 0.7
+       },
+       "pm1": {
+        "color": "#ece2cc",
+        "glow": 22,
+        "opacity": 0.7
+       },
+       "pm2g": {
+        "color": "#ece2cc",
+        "glow": 22,
+        "opacity": 0.42
+       }
+      }
+     },
+     {
+      "id": "ball",
+      "kind": "sphereDots",
+      "center": [
+       0,
+       0,
+       0
+      ],
+      "radius": 1,
+      "families": [
+       {
+        "count": 120,
+        "seed": 100,
+        "color": "#7d6446",
+        "around": [
+         0.30109,
+         -0.82297,
+         0.48174
+        ]
+       },
+       {
+        "count": 120,
+        "seed": 101,
+        "color": "#6e5a38",
+        "around": [
+         -0.68074,
+         -0.72199,
+         0.12377
+        ]
+       },
+       {
+        "count": 120,
+        "seed": 102,
+        "color": "#5d6448",
+        "around": [
+         0.84631,
+         -0.43347,
+         -0.30962
+        ]
+       },
+       {
+        "count": 120,
+        "seed": 103,
+        "color": "#66704c",
+        "around": [
+         -0.35221,
+         0.55347,
+         0.75473
+        ]
+       },
+       {
+        "count": 120,
+        "seed": 104,
+        "color": "#7a6a58",
+        "around": [
+         0.46726,
+         0.67493,
+         -0.57109
+        ]
+       },
+       {
+        "count": 120,
+        "seed": 105,
+        "color": "#6a6258",
+        "around": [
+         -0.55347,
+         0.35221,
+         -0.75473
+        ]
+       },
+       {
+        "count": 260,
+        "seed": 99,
+        "color": "#8a7a62"
+       }
+      ],
+      "spread": 0.62,
+      "dotPx": 2.4,
+      "opacity": 0.85
+     },
+     {
+      "id": "pm0-frame",
+      "kind": "frame",
+      "at": "pm0-c",
+      "axes": [
+       [
+        0.9012,
+        0.43341,
+        -0.0
+       ],
+       [
+        -0.09698,
+        0.20164,
+        0.97465
+       ],
+       [
+        0.42243,
+        -0.87835,
+        0.22375
+       ]
+      ],
+      "length": 0.0567,
+      "style": "axis",
+      "opacity": 0.55,
+      "widthMode": "depth",
+      "kMin": 0.5,
+      "kMax": 1.6
+     },
+     {
+      "id": "pm0-dots",
+      "kind": "dots",
+      "names": [
+       "pm0-a",
+       "pm0-b"
+      ],
+      "dotPx": 4.2,
+      "fill": "#3a2a18",
+      "opacity": 1,
+      "widthMode": "depth",
+      "kMin": 0.5,
+      "kMax": 1.8
+     },
+     {
+      "id": "pm0-step",
+      "kind": "arrow",
+      "from": "pm0-a",
+      "to": "pm0-b",
+      "style": "step-gender",
+      "opacity": 1,
+      "widthMode": "depth",
+      "kMin": 0.35,
+      "kMax": 1.7
+     },
+     {
+      "id": "pm1-frame",
+      "kind": "frame",
+      "at": "pm1-c",
+      "axes": [
+       [
+        0.93912,
+        0.34358,
+        -0.0
+       ],
+       [
+        -0.16552,
+        0.45241,
+        0.87632
+       ],
+       [
+        0.30109,
+        -0.82297,
+        0.48174
+       ]
+      ],
+      "length": 0.0567,
+      "style": "axis",
+      "opacity": 0.55,
+      "widthMode": "depth",
+      "kMin": 0.5,
+      "kMax": 1.6
+     },
+     {
+      "id": "pm1-dots",
+      "kind": "dots",
+      "names": [
+       "pm1-a",
+       "pm1-b"
+      ],
+      "dotPx": 4.2,
+      "fill": "#3a2a18",
+      "opacity": 1,
+      "widthMode": "depth",
+      "kMin": 0.5,
+      "kMax": 1.8
+     },
+     {
+      "id": "pm1-step",
+      "kind": "arrow",
+      "from": "pm1-a",
+      "to": "pm1-b",
+      "style": "step-gender",
+      "opacity": 1,
+      "widthMode": "depth",
+      "kMin": 0.35,
+      "kMax": 1.7
+     },
+     {
+      "id": "pm2-frame",
+      "kind": "frame",
+      "at": "pm2-c",
+      "axes": [
+       [
+        0.97642,
+        0.21587,
+        -0.0
+       ],
+       [
+        -0.15091,
+        0.68261,
+        0.71503
+       ],
+       [
+        0.15435,
+        -0.69817,
+        0.69909
+       ]
+      ],
+      "length": 0.0567,
+      "style": "axis",
+      "opacity": 0.35,
+      "widthMode": "depth",
+      "kMin": 0.5,
+      "kMax": 1.6
+     },
+     {
+      "id": "pm2-dots",
+      "kind": "dots",
+      "names": [
+       "pm2-a",
+       "pm2-b"
+      ],
+      "dotPx": 4.2,
+      "fill": "#3a2a18",
+      "opacity": 0.6,
+      "widthMode": "depth",
+      "kMin": 0.5,
+      "kMax": 1.8
+     },
+     {
+      "id": "kf1-lab-chip-man-ld",
+      "kind": "leader",
+      "from": "pm0-a",
+      "to": {
+       "node": "kf1-lab-chip-man",
+       "attach": [
+        1.0,
+        0.5
+       ]
+      },
+      "style": "leader",
+      "opacity": 0.8
+     },
+     {
+      "id": "kf1-lab-chip-woman-ld",
+      "kind": "leader",
+      "from": "pm0-b",
+      "to": {
+       "node": "kf1-lab-chip-woman",
+       "attach": [
+        0.0,
+        0.5
+       ]
+      },
+      "style": "leader",
+      "opacity": 0.8
+     },
+     {
+      "id": "kf1-lab-chip-brother-ld",
+      "kind": "leader",
+      "from": "pm1-a",
+      "to": {
+       "node": "kf1-lab-chip-brother",
+       "attach": [
+        1.0,
+        0.5
+       ]
+      },
+      "style": "leader",
+      "opacity": 1
+     },
+     {
+      "id": "kf1-lab-chip-sister-ld",
+      "kind": "leader",
+      "from": "pm1-b",
+      "to": {
+       "node": "kf1-lab-chip-sister",
+       "attach": [
+        0.0,
+        0.5
+       ]
+      },
+      "style": "leader",
+      "opacity": 1
+     },
+     {
+      "id": "kf1-lab-chip-king-ld",
+      "kind": "leader",
+      "from": "pm2-a",
+      "to": {
+       "node": "kf1-lab-chip-king",
+       "attach": [
+        1.0,
+        0.5
+       ]
+      },
+      "style": "leader",
+      "opacity": 0.7
+     },
+     {
+      "id": "kf1-lab-chip-queen-ld",
+      "kind": "leader",
+      "from": "pm2-b",
+      "to": {
+       "node": "kf1-lab-chip-queen",
+       "attach": [
+        0.0,
+        0.5
+       ]
+      },
+      "style": "leader",
+      "opacity": 0.7
+     }
+    ]
+   },
+   {
+    "id": "kf1-lab-chip-man",
+    "type": "image",
+    "asset": "chip-man",
+    "box": [
+     0,
+     0,
+     117.4,
+     54
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "pm0-a",
+     "offset": [
+      -80,
+      50
+     ]
+    },
+    "opacity": 0.8,
+    "why": "word plaque on a dashed leader beside its dot (P035 critique: labels must attach to tips)"
+   },
+   {
+    "id": "kf1-lab-chip-woman",
+    "type": "image",
+    "asset": "chip-woman",
+    "box": [
+     0,
+     0,
+     169.7,
+     54
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "pm0-b",
+     "offset": [
+      90,
+      -50
+     ]
+    },
+    "opacity": 0.8,
+    "why": "word plaque on a dashed leader beside its dot (P035 critique: labels must attach to tips)"
+   },
+   {
+    "id": "kf1-lab-chip-brother",
+    "type": "image",
+    "asset": "chip-brother",
+    "box": [
+     0,
+     0,
+     185.0,
+     58
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "pm1-a",
+     "offset": [
+      -90,
+      48
+     ]
+    },
+    "opacity": 1,
+    "why": "word plaque on a dashed leader beside its dot (P035 critique: labels must attach to tips)"
+   },
+   {
+    "id": "kf1-lab-chip-sister",
+    "type": "image",
+    "asset": "chip-sister",
+    "box": [
+     0,
+     0,
+     144.1,
+     58
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "pm1-b",
+     "offset": [
+      86,
+      -46
+     ]
+    },
+    "opacity": 1,
+    "why": "word plaque on a dashed leader beside its dot (P035 critique: labels must attach to tips)"
+   },
+   {
+    "id": "kf1-lab-chip-king",
+    "type": "image",
+    "asset": "chip-king",
+    "box": [
+     0,
+     0,
+     92.9,
+     44
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "pm2-a",
+     "offset": [
+      -66,
+      40
+     ]
+    },
+    "opacity": 0.7,
+    "why": "word plaque on a dashed leader beside its dot (P035 critique: labels must attach to tips)"
+   },
+   {
+    "id": "kf1-lab-chip-queen",
+    "type": "image",
+    "asset": "chip-queen",
+    "box": [
+     0,
+     0,
+     122.2,
+     44
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "pm2-b",
+     "offset": [
+      70,
+      -38
+     ]
+    },
+    "opacity": 0.7,
+    "why": "word plaque on a dashed leader beside its dot (P035 critique: labels must attach to tips)"
+   },
+   {
+    "id": "tag-people-tag-people",
+    "type": "image",
+    "asset": "tag-people",
+    "box": [
+     0,
+     0,
+     115.0,
+     46
+    ],
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "anchor": {
+     "space": "w",
+     "point": "tag-people",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "opacity": 0.95,
+    "why": "category caption in ink, no plate: says which local map we are in"
+   }
+  ]
+ }
+}
