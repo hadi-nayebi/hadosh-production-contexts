@@ -26,6 +26,12 @@ Rebuild the MP4 from the browser scene at its declared frame rate, mux the confi
 
 Treat the agreed Drive folder as part of the deliverable. If automatic approval rejects an upload there, verify the destination and its existing access, explain the specific blocker, and ask for any exact authorization still needed. A private copy or alternate folder requires Hadi’s explicit direction and cannot stand in for delivery to the agreed folder. Record the destination parent ID and compare the uploaded checksum before marking delivery complete.
 
+## Release gate for settled decisions
+
+Treat Hadi’s settled decisions as acceptance criteria for the actual rendered cut. If a requirement fails in the picture, sound, or player, keep the candidate internal. When the correction is already authorized, keep working, render the corrected version, and repeat the failed check. Report the exact blocker when work cannot proceed. Publish or hand off an intermediate with a known defect only when Hadi explicitly asks to see that intermediate.
+
+Before sending a delivery link or updating the live route, record each affected decision, the exact candidate revision, its beat or time range, and the rendered evidence that it passes. For the workshop opening, confirm MEANING visibly falls, contacts, and settles on the tabletop at its cue. Read LANGUAGE MODELS on the rear sign in the render. For the overhead move, follow the same tray corner, wood grain, book edge, and computer base throughout the shot at normal speed and frame by frame. Require continuous prop identity and stable tabletop contact under one shared camera. The computer leaves view by crossing the frame edge. A mid-shot asset swap, texture dissolve, duplicate edge, or sliding contact point fails the check. Startup, smooth playback, and matching endpoint frames verify separate properties and cannot clear these failures.
+
 ## Direction review and sound effects
 
 Review the current cut from frame zero in batches of five active beats. Verify each batch against the compiled moving picture, the JSON cues and local runtime assets. Check each handoff on both sides. Fix visible jumps at their source by matching object and camera registration, preserving identities across scene boundaries and removing simultaneous motion that competes with the narrated action. Record exact beat IDs, frame numbers, changes and unresolved evidence before moving to the next batch. Keep the approved source artifact available for comparison.
