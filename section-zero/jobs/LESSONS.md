@@ -33,3 +33,4 @@
 | 2026-12-11 05:16:14 | J0135 | REVIEW | none: tests matched claims; overlapping-start orphan risk in audio.js flagged as follow-up |
 | 2026-12-11 05:18:00 | J0136 | REVIEW | none: fix matched J0134's recommendation; note gh.py get-file can't fetch >1 MB files (use git/blobs via gh.call) |
 | 2026-12-11 05:18:42 | J0126 | TOOL | none: live.js tool fix; lesson for TOOL: when a clock runs off-rate, test with a mock clock on performance.now (VM headless audio runs slow, masks fast-clock bugs) |
+| 2026-12-11 05:25:01 | J0137 | TOOL | COMMON: waits >2 min -> render_request.sh + job pause + end (edited in place) |

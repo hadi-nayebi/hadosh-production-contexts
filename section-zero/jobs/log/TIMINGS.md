@@ -4,62 +4,53 @@ Rule: every asset creation, JSON edit, render and check gets start/end times log
 (one line per activity, wall-clock, America/New_York). Estimates = median of this category.
 Every log row MUST name its agent (agent column: `ravi` for the main chat, else the worker's short id from tldr/AGENT_LOG.md). Row format: | 12-10 HH:MM:SS–HH:MM:SS | CAT | activity | took | agent | note |
 
-## Medians by category (measured rows only, updated 2026-12-11 04:03 EST from STATS.md — 474 verified rows, 42 excluded, 51 untimed)
+## Medians by category (measured rows only, updated 2026-12-11 05:22 EST from STATS.md — 549 verified rows, 42 excluded, 58 untimed)
 
 | category | n | median | p25–p75 | min | max |
 |---|---|---|---|---|---|
 | JSON-1 | 4 | 0:34 | 0:27–0:35 | 0:08 | 0:38 |
-| JSON-M | 24 | 3:34 | 0:44–9:51 | 0:01 | 1h11m |
+| JSON-M | 38 | 6:48 | 0:54–24:32 | 0:00 | 2h07m |
 | JSON-P | 3 | 1:11 | 0:42–3:31 | 0:13 | 5:51 |
-| IMG-T | 2 | 33:40 | 17:55–49:24 | 2:10 | 1h05m |
+| IMG-T | 3 | 2:10 | 1:35–33:40 | 1:00 | 1h05m |
 | IMG-C | 3 | 1:00 | 1:00–2:00 | 1:00 | 3:00 |
-| BL-S | 55 | 2:04 | 0:45–3:44 | 0:03 | 1h10m |
+| BL-S | 57 | 2:25 | 0:45–4:06 | 0:03 | 1h10m |
 | BL-SEQ | 1 | 1h27m | 1h27m–1h27m | 1h27m | 1h27m |
-| AUD-V | 21 | 1:51 | 0:32–2:46 | 0:00 | 18:43 |
+| AUD-V | 23 | 1:51 | 0:32–3:32 | 0:00 | 44:55 |
 | AUD-M | 5 | 2:30 | 0:57–2:49 | 0:27 | 20:27 |
 | RND-R | 53 | 1:23 | 0:54–5:07 | 0:03 | 38:14 |
-| CHK | 84 | 2:10 | 1:09–5:00 | 0:00 | 1h00m |
-| PUSH | 26 | 0:46 | 0:22–1:22 | 0:05 | 6:25 |
-| ART | 2 | 29:02 | 24:21–33:43 | 19:40 | 38:24 |
-| MERGE | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
-| IMG | 4 | 1:03 | 0:44–1:24 | 0:39 | 1:34 |
-| RND-C | 2 | 6:40 | 6:39–6:40 | 6:39 | 6:40 |
-| AUDIT | 2 | 3:45 | 2:24–5:06 | 1:04 | 6:26 |
-| PIPELINE | 4 | 2:47 | 1:21–4:36 | 0:54 | 6:12 |
-| CHECK | 1 | 2:42 | 2:42–2:42 | 2:42 | 2:42 |
-| STATUS | 1 | 0:00 | 0:00–0:00 | 0:00 | 0:00 |
-| WASTE | 2 | 5:58 | 5:11–6:44 | 4:25 | 7:30 |
-| FIX | 4 | 1:18 | 1:13–5:24 | 1:02 | 17:40 |
-| RES | 53 | 2:55 | 1:28–5:40 | 0:07 | 14:30 |
+| CHK | 94 | 2:46 | 1:16–5:25 | 0:00 | 1h00m |
+| PUSH | 30 | 0:46 | 0:29–1:26 | 0:05 | 6:25 |
 | ORCH | 7 | 0:25 | 0:14–0:31 | 0:07 | 2:06 |
-| RES/DOC | 1 | 3:37 | 3:37–3:37 | 3:37 | 3:37 |
-| PUSH-INTEGRATE | 1 | 2h36m | 2h36m–2h36m | 2h36m | 2h36m |
-| CHK/RND-R | 1 | 13:57 | 13:57–13:57 | 13:57 | 13:57 |
-| BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
-| FIX/TOOL | 1 | 7:38 | 7:38–7:38 | 7:38 | 7:38 |
-| REVIEW | 12 | 5:00 | 1:02–12:32 | 0:00 | 1h03m |
-| VER | 1 | 1:13 | 1:13–1:13 | 1:13 | 1:13 |
-| TOOL/PUSH | 1 | 2:53 | 2:53–2:53 | 2:53 | 2:53 |
-| PLAN | 60 | 3:46 | 1:45–7:53 | 0:04 | 26:56 |
+| ART | 2 | 29:02 | 24:21–33:43 | 19:40 | 38:24 |
+| STATUS | 1 | 0:00 | 0:00–0:00 | 0:00 | 0:00 |
 | GEN | 2 | 11:40 | 11:22–11:59 | 11:04 | 12:17 |
-| TOOL | 21 | 3:26 | 2:16–8:30 | 0:03 | 37:18 |
-| OBSERVE | 8 | 3:50 | 3:01–7:35 | 2:12 | 12:47 |
-
-Method: stats.py verified rows (see tldr/STATS.md, 296 rows, updated 2026-12-11 01:16 EST); approximate (~) rows included at face value; combined, wasted/lost and git-contradicted rows excluded. Min/max from exact-second rows. *CHK min 0 s is the B051–055 plan structure self-check row (0:00).
-
-Categories:
-- JSON-1: one value / one track change (gain, timing, opacity)
-- JSON-M: motion rewrite of a prop (path, arc, camera curve)
-- JSON-P: pulses/signals from word times
-- IMG-T: typeset/2D image asset (PIL/SVG plaque, sign, label)
-- IMG-C: cutout/cleanup of an existing image original
-- BL-S: Blender still(s) of an existing model
-- BL-SEQ: Blender image sequence (per-frame poses)
-- AUD-V: voice line cut/clean
-- AUD-M: mix change + loudness measure
-- RND-R: review proxy render of a section
-- CHK: verification (validator, contact sheets, live page)
-- PUSH: GitHub push
+| OBSERVE | 9 | 4:04 | 3:08–9:42 | 2:12 | 18:47 |
+| FIX/TOOL | 1 | 7:38 | 7:38–7:38 | 7:38 | 7:38 |
+| CHECK | 1 | 2:42 | 2:42–2:42 | 2:42 | 2:42 |
+| FIX | 4 | 1:18 | 1:13–5:24 | 1:02 | 17:40 |
+| VER | 1 | 1:13 | 1:13–1:13 | 1:13 | 1:13 |
+| TOOL | 34 | 4:20 | 2:18–17:01 | 0:03 | 1h57m |
+| REVIEW | 25 | 3:19 | 1:20–8:26 | 0:00 | 1h03m |
+| PUSH-INTEGRATE | 1 | 2h36m | 2h36m–2h36m | 2h36m | 2h36m |
+| RND-C | 2 | 6:40 | 6:39–6:40 | 6:39 | 6:40 |
+| TOOL/PUSH | 1 | 2:53 | 2:53–2:53 | 2:53 | 2:53 |
+| CHK/COMMIT | 1 | 10:03 | 10:03–10:03 | 10:03 | 10:03 |
+| RND-W | 6 | 8:48 | 6:27–17:55 | 4:14 | 22:52 |
+| ASSET/BL-S | 1 | 11:28 | 11:28–11:28 | 11:28 | 11:28 |
+| RES | 53 | 2:55 | 1:28–5:40 | 0:07 | 14:30 |
+| HQ | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
+| JSON-C | 1 | 11:00 | 11:00–11:00 | 11:00 | 11:00 |
+| WASTE | 2 | 5:58 | 5:11–6:44 | 4:25 | 7:30 |
+| CHK/RND-R | 1 | 13:57 | 13:57–13:57 | 13:57 | 13:57 |
+| LABEL-EDIT | 2 | 15:34 | 11:21–19:48 | 7:08 | 24:01 |
+| PLAN | 61 | 3:50 | 1:45–7:57 | 0:04 | 26:56 |
+| IMG | 4 | 1:03 | 0:44–1:24 | 0:39 | 1:34 |
+| AUDIT | 2 | 3:45 | 2:24–5:06 | 1:04 | 6:26 |
+| DOC | 1 | 5:30 | 5:30–5:30 | 5:30 | 5:30 |
+| MERGE | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
+| PIPELINE | 5 | 2:00 | 1:30–4:04 | 0:54 | 6:12 |
+| RES/DOC | 1 | 3:37 | 3:37–3:37 | 3:37 | 3:37 |
+| BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
 
 ## Measured so far (from this project's records; approximate where noted)
 | date | category | activity | wall time | source |
@@ -724,3 +715,4 @@ Categories:
 | 12-11 05:16:26–05:18:00 | REVIEW | J0136 REVIEW b006-010: re-review P110a B007 fix (reviews J0132) (pass) | 1:34 | rev2-j0132a | [d377811](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/d3778117bc4787d199d4625d053e758c25e3f39e) — |
 | 12-11 05:00:21–05:18:42 | TOOL | J0126 FIX —: P106 Play fallback clock 1:1 + follow-ups (live.js) (branch muse/sz-tool-p106) (merged) | 18:21 | 7b5545fb | [937520c](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/937520c4f54d337c3a612ba88b7444ab6ab7d4d3) — |
 | 2026-12-11 | 05:16:56 | 05:19:30 | J0126 | FIX/TOOL | P106 integrate 937520c (v59), wt refresh live.js+CHANGELOG, P110 created | 7b5545fb |
+| 12-11 05:19:58–05:25:01 | TOOL | J0137 EXECUTE tools: resumes J0113: P101+P100 render infra: warm server cross-scene image cache; pause/ready job states + async render runner (done) | 5:03 | dbf38702 | [b5710e3](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/b5710e3ae1c876ef1d45584c9a679f0c06432cc3) plans/jobs/J0113-p101-renderinfra/REPORT.md |
