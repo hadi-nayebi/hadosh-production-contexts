@@ -1,0 +1,170 @@
+{
+ "_readme": "B041-B045 fragment (F5, 2026-12-11): narration, Ravi placeholder voice. Picture TEMP pending cut-parity build (PLN-B041-045). Camera = cut's settled B036 pose, no new moves.",
+ "beats": [
+  {
+   "id": "B041",
+   "unit": "U04",
+   "start": 281.478,
+   "end": 285.088,
+   "written": {
+    "narration": "Which two arrows still point almost the same way?"
+   },
+   "TEMP": true,
+   "temp_why": "F5: sound + timeline only. Picture for B041-B045 = the cut's settled B036 camera (fixed) with B040's world, then PLN-B041-045 asset animation (13-ray map, pair highlight, tag, houseboat). Not for live until that picture lands."
+  },
+  {
+   "id": "B042",
+   "unit": "U04",
+   "start": 285.088,
+   "end": 287.977,
+   "written": {
+    "narration": "Look at the houseboat and the cutter."
+   },
+   "TEMP": true,
+   "temp_why": "F5: sound + timeline only. Picture for B041-B045 = the cut's settled B036 camera (fixed) with B040's world, then PLN-B041-045 asset animation (13-ray map, pair highlight, tag, houseboat). Not for live until that picture lands."
+  },
+  {
+   "id": "B043",
+   "unit": "U04",
+   "start": 287.977,
+   "end": 295.187,
+   "written": {
+    "narration": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+   },
+   "TEMP": true,
+   "temp_why": "F5: sound + timeline only. Picture for B041-B045 = the cut's settled B036 camera (fixed) with B040's world, then PLN-B041-045 asset animation (13-ray map, pair highlight, tag, houseboat). Not for live until that picture lands."
+  },
+  {
+   "id": "B044",
+   "unit": "U04",
+   "start": 295.187,
+   "end": 299.037,
+   "written": {
+    "narration": "But the houseboat was designed to be a home. Where does that show up?"
+   },
+   "TEMP": true,
+   "temp_why": "F5: sound + timeline only. Picture for B041-B045 = the cut's settled B036 camera (fixed) with B040's world, then PLN-B041-045 asset animation (13-ray map, pair highlight, tag, houseboat). Not for live until that picture lands."
+  },
+  {
+   "id": "B045",
+   "unit": "U04",
+   "start": 299.037,
+   "end": 305.748,
+   "written": {
+    "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
+   },
+   "TEMP": true,
+   "temp_why": "F5: sound + timeline only. Picture for B041-B045 = the cut's settled B036 camera (fixed) with B040's world, then PLN-B041-045 asset animation (13-ray map, pair highlight, tag, houseboat). Not for live until that picture lands."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b041": {
+   "src": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",
+   "sha256": "b794298c0fab213a4a7b8923ab8c2c65f5b5b86f8539da582b16b81dfc9a0388",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B041: \"Which two arrows still point almost the same way?\" 2.960 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b042": {
+   "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+   "sha256": "212f80773e75bbf172653ceee410a5ed45efc7254f99ea37760363fd49ede6df",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B042: \"Look at the houseboat and the cutter.\" 2.440 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b043": {
+   "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
+   "sha256": "52a5d170cb380e71328d77a723cb3df702f2a1b9019a5fdb3caae48bdec5a63b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B043: \"This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.\" 6.759 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b044": {
+   "src": "assets/audio/voice/placeholder-ravi/B044_ravi.wav",
+   "sha256": "8458e899c98ae78fa4ddc0074b8436ad9d6a3bb12811df079926637cf94bc46b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B044: \"But the houseboat was designed to be a home. Where does that show up?\" 3.401 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b045": {
+   "src": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
+   "sha256": "9f72d53e943f04ff787c9e7777f8950087c491e581b98e62a3fd49397ea2b57e",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B045: \"Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.\" 6.310 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  }
+ },
+ "audio_runs": {
+  "audio-9": [
+   {
+    "id": "voice-b041",
+    "asset": "ravi-b041",
+    "time": [
+     281.877883,
+     284.837591
+    ],
+    "gain": 0.891,
+    "why": "B041 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F5). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b041",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b042",
+    "asset": "ravi-b042",
+    "time": [
+     285.287591,
+     287.727341
+    ],
+    "gain": 0.891,
+    "why": "B042 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F5). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b042",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b043",
+    "asset": "ravi-b043",
+    "time": [
+     288.177341,
+     294.936633
+    ],
+    "gain": 0.891,
+    "why": "B043 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F5). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b043",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b044",
+    "asset": "ravi-b044",
+    "time": [
+     295.386633,
+     298.787258
+    ],
+    "gain": 0.891,
+    "why": "B044 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F5). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b044",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b045",
+    "asset": "ravi-b045",
+    "time": [
+     299.237258,
+     305.547675
+    ],
+    "gain": 0.891,
+    "why": "B045 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F5). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b045",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
