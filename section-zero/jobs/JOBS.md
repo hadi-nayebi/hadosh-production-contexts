@@ -173,3 +173,4 @@
 | J0188 | FIX | JSON-P | b036-040 | 23a4a8c0 | resumes J0179: P123 pulses B036-B040 (branch muse/sz-p123) | 2026-12-11 06:23:37 |  |  | running | — | — | — |  | ravi |
 | J0189 | EXECUTE | COMPOSITE | b088-092b | 562120ae | P081 BUILD B088-B092b phrase->word chain rough (branch muse/sz-b088-092b) | 2026-12-11 06:23:50 |  |  | running | — | — | — |  | ravi |
 | J0190 | FIX | JSON-M | b021-025 | c7e31d6d | resumes J0180: P122 B022 galleon loop bigger (integrate, reviewed J0184) (branch muse/sz-p122-galleon) | 2026-12-11 06:24:07 |  |  | running | — | — | — |  | ravi |
+| J0191 | OBSERVE | OBSERVE | b036-045 | sub-7d665f6a | P131 Ravi-only check B036–B045 (premise false) | 2026-12-11 06:25:19 |  |  | running | — | — | — |  | ravi |
