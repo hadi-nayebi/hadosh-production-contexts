@@ -1,0 +1,439 @@
+{
+ "format": "muse-scene/2",
+ "fps": 30,
+ "size": [
+  1280,
+  720
+ ],
+ "duration": 6,
+ "background": "#c3bea9",
+ "styles": {
+  "arrow-direction": {
+   "strokes": [
+    {
+     "color": "#5f3e16",
+     "width": 6,
+     "cap": "butt"
+    },
+    {
+     "color": "#a67e4c",
+     "width": 1.6,
+     "cap": "butt",
+     "dy": -0.9
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 16,
+    "width": 13,
+    "fill": "#7a542c",
+    "stroke": {
+     "color": "#5f3e16",
+     "width": 1
+    }
+   }
+  },
+  "arrow-ray": {
+   "strokes": [
+    {
+     "color": "#604e2d",
+     "width": 2.6,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 10,
+    "width": 7.2,
+    "fill": "#584424",
+    "stroke": {
+     "color": "#584424",
+     "width": 0.8
+    }
+   }
+  },
+  "pin": {
+   "fill": "#2e5038",
+   "dotPx": 3.6
+  },
+  "leader": {
+   "strokes": [
+    {
+     "color": "#585442",
+     "width": 1.1,
+     "dash": "6 4",
+     "cap": "butt"
+    }
+   ]
+  },
+  "capsule": {
+   "strokes": [
+    {
+     "color": "#364228",
+     "width": 9.5,
+     "cap": "round"
+    },
+    {
+     "color": "#87965c",
+     "width": 6,
+     "cap": "round"
+    }
+   ]
+  },
+  "arrow-amber": {
+   "strokes": [
+    {
+     "color": "#965a2d",
+     "width": 6.5,
+     "cap": "round",
+     "opacity": 0.55,
+     "blur": 2
+    },
+    {
+     "color": "#803a18",
+     "width": 3,
+     "cap": "butt"
+    }
+   ],
+   "head": {
+    "shape": "triangle",
+    "length": 11,
+    "width": 9.2,
+    "fill": "#803a18",
+    "stroke": {
+     "color": "#803a18",
+     "width": 0.8
+    }
+   }
+  },
+  "grid": {
+   "color": "#597b61",
+   "width": 1.2,
+   "opacity": 0.45
+  }
+ },
+ "assets": {
+  "localdata": {
+   "src": "space3d-style-test.points.json"
+  }
+ },
+ "spaces": {
+  "road": {
+   "data": [
+    "localdata"
+   ],
+   "camera": {
+    "mode": "lookat",
+    "tracks": {
+     "eye": [
+      [
+       0,
+       [
+        -6,
+        -5,
+        3.2
+       ]
+      ],
+      [
+       6,
+       [
+        -4,
+        -2.5,
+        2.2
+       ],
+       "standard"
+      ]
+     ],
+     "target": [
+      [
+       0,
+       [
+        1,
+        0,
+        0.5
+       ]
+      ],
+      [
+       6,
+       [
+        3,
+        0.5,
+        0.6
+       ],
+       "standard"
+      ]
+     ],
+     "fovY": 45
+    },
+    "near": 0.1
+   },
+   "points": {
+    "o": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "root": {
+  "id": "root",
+  "type": "group",
+  "children": [
+   {
+    "id": "w",
+    "type": "space3d",
+    "space": "road",
+    "prims": [
+     {
+      "id": "g",
+      "kind": "grid",
+      "style": "grid",
+      "plane": {
+       "u": [
+        1,
+        0,
+        0
+       ],
+       "v": [
+        0,
+        1,
+        0
+       ]
+      },
+      "extent": [
+       [
+        -4,
+        -4
+       ],
+       [
+        60,
+        4
+       ]
+      ],
+      "step": 0.5,
+      "subdiv": 24,
+      "minSpacingPx": 4
+     },
+     {
+      "id": "b",
+      "kind": "bundle",
+      "origin": [
+       0,
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ],
+      "roads": [
+       {
+        "from": [
+         -3,
+         -2.2,
+         0
+        ],
+        "style": "arrow-direction"
+       },
+       {
+        "from": [
+         -2.6,
+         -0.8,
+         0
+        ],
+        "style": "arrow-direction"
+       },
+       {
+        "from": [
+         -3.2,
+         0.9,
+         0
+        ],
+        "style": "arrow-direction"
+       },
+       {
+        "from": [
+         -2.4,
+         2.1,
+         0
+        ],
+        "style": "arrow-direction"
+       }
+      ],
+      "gap": 0.12,
+      "merge": {"at": 1.5, "width": 1.4, "fn": "exp"},
+      "wiggle": {"amp": 0.025, "freq": 0.35, "decay": 1.0},
+      "s": [
+       -4,
+       "inf"
+      ],
+      "span": 3,
+      "samples": 140,
+      "far": 400,
+      "widthMode": "depth",
+      "refDepth": 6,
+      "kMin": 0.3,
+      "kMax": 1.6,
+      "tracks": {
+       "draw": [
+        [
+         0.2,
+         0
+        ],
+        [
+         2.6,
+         1,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "c",
+      "kind": "curve",
+      "style": "arrow-amber",
+      "origin": [
+       0,
+       -2.6,
+       0.02
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ],
+      "terms": [
+       {
+        "axis": [
+         0,
+         1,
+         0
+        ],
+        "amount": 1.6,
+        "scale": 1.4,
+        "fn": "atan",
+        "shift": 1
+       }
+      ],
+      "s": [
+       -2,
+       "inf"
+      ],
+      "span": 3,
+      "far": 400,
+      "widthMode": "depth",
+      "refDepth": 6,
+      "kMin": 0.3,
+      "kMax": 1.6,
+      "tracks": {
+       "draw": [
+        [
+         1.0,
+         0
+        ],
+        [
+         3.4,
+         1,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "rays",
+      "kind": "points",
+      "set": "local",
+      "mode": "arrows",
+      "from": "o",
+      "style": "arrow-ray",
+      "widthMode": "depth",
+      "refDepth": 7,
+      "kMin": 0.5,
+      "kMax": 1.5,
+      "tracks": {
+       "draw": [
+        [
+         2.5,
+         0
+        ],
+        [
+         3.5,
+         1,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "pins",
+      "kind": "points",
+      "set": "local",
+      "mode": "dots",
+      "style": "pin",
+      "tracks": {
+       "opacity": [
+        [
+         3.3,
+         0
+        ],
+        [
+         3.6,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "cap",
+      "kind": "line",
+      "style": "capsule",
+      "from": "o",
+      "to": "w3",
+      "tracks": {
+       "opacity": [
+        [
+         4.2,
+         0
+        ],
+        [
+         4.6,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ld",
+      "kind": "line",
+      "style": "leader",
+      "from": "w3",
+      "to": {
+       "add": [
+        "w3",
+        [
+         0,
+         0,
+         -1
+        ]
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         4.2,
+         0
+        ],
+        [
+         4.6,
+         1
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

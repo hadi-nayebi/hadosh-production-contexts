@@ -93,21 +93,77 @@
 'use strict';
 (function () {
   const clamp01 = v => Math.max(0, Math.min(1, v));
+  // cubic-bezier(x1,y1,x2,y2) as in CSS Easing Functions Level 1: solve x(u)=v by Newton, bisection fallback
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = u => ((ax * u + bx) * u + cx) * u, Y = u => ((ay * u + by) * u + cy) * u, dX = u => (3 * ax * u + 2 * bx) * u + cx;
+    return v => {
+      if (v <= 0) return 0; if (v >= 1) return 1;
+      let u = v;
+      for (let i = 0; i < 8; i++) { const e = X(u) - v; if (Math.abs(e) < 1e-7) return Y(u); const d = dX(u); if (Math.abs(d) < 1e-6) break; u -= e / d; }
+      let lo = 0, hi = 1; u = v;
+      for (let i = 0; i < 40; i++) { const x = X(u); if (Math.abs(x - v) < 1e-7) break; if (x < v) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return Y(u);
+    };
+  }
+  // trapezoid velocity profile: accelerate over `r` of the time, constant speed, decelerate over the last `r`
+  function trapezoid(r) {
+    r = Math.max(1e-6, Math.min(0.5, r === undefined ? 0.25 : r));
+    const vmax = 1 / (1 - r);
+    return v => {
+      if (v <= 0) return 0; if (v >= 1) return 1;
+      if (v < r) return vmax * v * v / (2 * r);
+      if (v <= 1 - r) return vmax * (r / 2 + (v - r));
+      const w = 1 - v; return 1 - vmax * w * w / (2 * r);
+    };
+  }
   const EASE = {
     linear: v => v,
     hold: v => (v >= 1 ? 1 : 0),
     smooth: v => v * v * (3 - 2 * v),
+    standard: bezier(0.4, 0, 0.2, 1),      // Material standard
+    decelerate: bezier(0, 0, 0.2, 1),
+    accelerate: bezier(0.4, 0, 1, 1),
+    emphasized: bezier(0.05, 0.7, 0.1, 1), // Material 3 emphasized (decelerate)
   };
+  const easeCache = new Map();
+  function easeFn(mode) {
+    if (mode === undefined || mode === null) return EASE.smooth;
+    if (typeof mode === 'string') return EASE[mode] || EASE.smooth;
+    if (Array.isArray(mode)) {
+      const k = JSON.stringify(mode);
+      if (!easeCache.has(k)) {
+        if (mode[0] === 'bezier') easeCache.set(k, bezier(mode[1], mode[2], mode[3], mode[4]));
+        else if (mode[0] === 'trapezoid') easeCache.set(k, trapezoid(mode[1]));
+        else throw Error('unknown ease ' + k);
+      }
+      return easeCache.get(k);
+    }
+    throw Error('unknown ease ' + mode);
+  }
   const MOTION = ['x', 'y', 'angle', 'scale', 'stretchX', 'stretchY', 'turn', 'pitch'];
 
+  // interpolate one segment: numbers, or vectors (arrays of numbers, element-wise); interp "log" = equal ratios
+  function lerpVal(v0, v1, e, log) {
+    if (Array.isArray(v0)) return v0.map((a, k) => lerpVal(a, v1[k], e, log));
+    if (log) return Math.exp(Math.log(v0) + (Math.log(v1) - Math.log(v0)) * e);
+    return v0 + (v1 - v0) * e;
+  }
   function sample(track, t, fallback) {
     if (track === undefined) return fallback;
     if (typeof track === 'number') return track;
-    if (!track.length) return fallback;
+    let log = false;
+    if (track && !Array.isArray(track) && track.keys) { log = track.interp === 'log'; track = track.keys; }
+    if (!Array.isArray(track) || !track.length) return fallback;
+    if (!Array.isArray(track[0])) return track;          // a constant vector, e.g. [x, y, z]
     if (t <= track[0][0]) return track[0][1];
     for (let i = 1; i < track.length; i++) {
       const [t1, v1, mode] = track[i], [t0, v0] = track[i - 1];
-      if (t <= t1) return v0 + (v1 - v0) * (EASE[mode || 'smooth'] || EASE.smooth)(clamp01((t - t0) / (t1 - t0)));
+      if (t <= t1) {
+        if (!log && typeof v0 === 'number' && (mode === undefined || typeof mode === 'string'))   // the v2 path, unchanged
+          return v0 + (v1 - v0) * (EASE[mode || 'smooth'] || EASE.smooth)(clamp01((t - t0) / (t1 - t0)));
+        return lerpVal(v0, v1, easeFn(mode)(clamp01((t - t0) / (t1 - t0))), log);
+      }
     }
     return track[track.length - 1][1];
   }
@@ -165,7 +221,560 @@
     const det = a * A + b * B + c * C;
     return [A, -(b * i - c * h), b * f - c * e, B, a * i - c * g, -(a * f - c * d), C, -(a * h - b * g), a * e - b * d].map(x => x / det);
   };
+  // 4-point homography (row-major 3x3) mapping src[i] -> dst[i]
+  function homography(src, dst) {
+    const A = [], b = [];
+    for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = dst[i];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    for (let c = 0; c < 8; c++) {  // Gaussian elimination, partial pivoting
+      let piv = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+      [A[c], A[piv]] = [A[piv], A[c]]; [b[c], b[piv]] = [b[piv], b[c]];
+      for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; }
+    }
+    return [0, 1, 2, 3, 4, 5, 6, 7].map(i => b[i] / A[i][i]).concat([1]);
+  }
   const css3 = m => 'matrix3d(' + [m[0], m[3], 0, m[6], m[1], m[4], 0, m[7], 0, 0, 1, 0, m[2], m[5], 0, m[8]].map(x => x.toPrecision(10)).join(',') + ') ';
+
+  // ---- space3d: generic JSON-driven 3D line layer (TOOL-3DLINE) -------------------------------------
+  // Top-level "spaces": {name: {camera, points, clock?}}. A camera projects world points (any units) to the
+  // drawing box of a space3d node (px). Modes: "lookat" (eye, target, up?, roll?), "orbit" (target, azimuth,
+  // elevation, distance, roll?; z up, azimuth from +x toward +y, degrees), "basis" (eye, right, up, view);
+  // focal "f" (px) or "fovY" (deg); "center" principal point (default box centre); "near" (default 0.05).
+  // type "affine": screen = scale * (origin + matrix(2x3) . P), no depth (declaration order).
+  // "drive": {use: sharedTrack} samples every camera track at q = that track's value (ease lives once, in q).
+  // Every camera value and every point is a normal track (number / vector / keys / {keys, interp:"log"}).
+  // Point refs: "name" (space point), [x,y,z] literal, {mean:[refs]}, {add:[ref, [dx,dy,dz]]}, "tip:<primId>".
+  // Look comes from JSON "styles" (SPACE3D.md §6). Unstyled prims fall back to a neutral mid-grey (#808080), 1.5 px wide
+  // (tree highlight: near-black #202020);
+  // widths never drawn below minWidth (default 1.5 px, the legibility floor).
+  const V3 = {
+    sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+    mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    len: a => Math.hypot(a[0], a[1], a[2]), lerp: (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u],
+  };
+  V3.norm = a => { const l = V3.len(a) || 1; return V3.mul(a, 1 / l); };
+  const D2R = Math.PI / 180;
+  // colours: "#rrggbb" keys interpolated in OKLab (Ottosson 2020), output rounded to 8 bit
+  const hex = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c); if (!m) throw Error('bad colour ' + c); const n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const s2l = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  const l2s = c => Math.round(255 * Math.max(0, Math.min(1, c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055)));
+  function toOklab(rgb) {
+    const [r, g, b] = rgb.map(s2l);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
+      s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function fromOklab([L, A, B]) {
+    const l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return [l2s(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), l2s(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), l2s(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)];
+  }
+  function sampleColor(track, t, fallback) {
+    if (track === undefined) return fallback;
+    if (typeof track === 'string') return track;
+    if (t <= track[0][0]) return track[0][1];
+    for (let i = 1; i < track.length; i++) {
+      const [t1, c1, mode] = track[i], [t0, c0] = track[i - 1];
+      if (t <= t1) {
+        const e = easeFn(mode)(clamp01((t - t0) / (t1 - t0))), a = toOklab(hex(c0)), b = toOklab(hex(c1));
+        const [r, g, bl] = fromOklab(a.map((x, k) => x + (b[k] - x) * e));
+        return 'rgb(' + r + ',' + g + ',' + bl + ')';
+      }
+    }
+    return track[track.length - 1][1];
+  }
+  // deterministic PRNG (mulberry32) for seeded layouts: same seed, same picture, every render
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  // Equation-driven roads. A curve is P(s) = origin + dir*s + sum_i axis_i * amount_i * f_i((s - shift_i) / scale_i)
+  // with f from a fixed generic list (no eval): "atan" (2/pi)atan x, "tanh", "tan" (clamped to |x|<1.55), "sin", "x2" x|x|.
+  // atan/tanh terms are asymptotic: the curve bends, then runs parallel to dir forever. s: [s0, s1]; s1 "inf" samples
+  // s = s0 + span * tan(u * pi/2) (u in [0, uMax]) and stops at depth "far" (default 2000 world units), so the road
+  // visibly runs into its vanishing point. samples default 96.
+  const CURVE_FN = { atan: x => 2 / Math.PI * Math.atan(x), tanh: Math.tanh, tan: x => Math.tan(Math.max(-1.55, Math.min(1.55, x))), sin: Math.sin, x2: x => x * Math.abs(x), line: x => x };
+  function sParams(p, C) {
+    const [s0, s1] = p.s || [0, 'inf'], N = p.samples || 96, out = [];
+    if (s1 !== 'inf') { for (let i = 0; i <= N; i++) out.push(s0 + (s1 - s0) * i / N); return out; }
+    const span = p.span || 1, uMax = p.uMax || 0.995;
+    for (let i = 0; i <= N; i++) out.push(s0 + span * Math.tan(i / N * uMax * Math.PI / 2));
+    return out;
+  }
+  function curveAt(p, space, G, s, O, D) {
+    let P = V3.add(O, V3.mul(D, s));
+    for (const tm of p.terms || []) { const f = CURVE_FN[tm.fn || 'atan']; if (!f) throw Error('curve: unknown fn ' + tm.fn);
+      P = V3.add(P, V3.mul(tm.axis, (tm.amount || 0) * f((s - (tm.shift || 0)) / (tm.scale || 1)))); }
+    return P;
+  }
+  function farCut(P3, C, far) {  // stop sampling past depth "far"
+    if (C.affine) return P3; const out = [];
+    for (const P of P3) { out.push(P); if (V3.dot(V3.sub(P, C.eye), C.view) > far) break; }
+    return out;
+  }
+  function curveSamples(p, space, G, C) {
+    const O = space.point(p.origin || [0, 0, 0], G), D = V3.norm(p.dir || [1, 0, 0]);
+    return farCut(sParams(p, C).map(s => curveAt(p, space, G, s, O, D)), C, p.far || 2000);
+  }
+  // Bundle: N roads merge smoothly into one trunk (origin, dir). Road i starts at "from"; its lateral offset from the
+  // trunk decays from its start offset to its lane offset (lane rank - centre) * gap along laneAxis (rank = order of the
+  // roads' start offsets along laneAxis, so lanes keep the start order) with
+  // m(s) = 0.5(1 - tanh((s - at)/width)) ("tanh", default) or 0.5 - atan((s - at)/width)/pi ("atan"), normalised to 1 at the
+  // road's start; optional wiggle {amp, freq, decay}: amp*sin(2pi freq (s-at))*exp(-((s-at)/decay)^2) along laneAxis
+  // times (1 - m), so it only appears once a road has joined its lane (the small braid; amp capped at 0.45*gap when gap > 0). trunk: true draws the shared trunk line too. Roads may carry color/strokes/head.
+  function bundleRoads(p, space, G, C) {
+    const T0 = space.point(p.origin || [0, 0, 0], G), D = V3.norm(p.dir || [1, 0, 0]), M = p.merge || {}, at = M.at || 0, wd = M.width || 1;
+    const fnm = M.fn || 'tanh', mf = fnm === 'atan' ? (x => 0.5 - Math.atan(x) / Math.PI) : (x => 0.5 * (1 - Math.tanh(x)));
+    const lane = V3.norm(p.laneAxis || V3.cross(D, [0, 0, 1])), n = p.roads.length, gap = p.gap || 0, W = p.wiggle;
+    const ss = sParams(p, C), out = [];
+    // lanes follow the roads' start order along laneAxis (never array order), so no two roads ever cross;
+    // wiggle amplitude is capped below half the lane gap (neighbours with different phases can't touch);
+    // with gap 0 all roads wiggle in phase (they share one lane).
+    const starts = p.roads.map(rd => { const rel = V3.sub(space.point(rd.from, G), T0); return V3.dot(V3.sub(rel, V3.mul(D, V3.dot(rel, D))), lane); });
+    const rank = new Array(n); starts.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, i], r) => { rank[i] = r; });
+    const wAmp = W ? (gap > 0 ? Math.min(W.amp || 0, 0.45 * gap) : (W.amp || 0)) : 0;
+    p.roads.forEach((rd, i) => {
+      const F = space.point(rd.from, G), rel = V3.sub(F, T0), si = V3.dot(rel, D), oi = V3.sub(rel, V3.mul(D, si));
+      const gi = V3.mul(lane, (rank[i] - (n - 1) / 2) * gap), m0 = mf((si - at) / wd) || 1e-9, P3 = [];
+      const sList = [si].concat(ss.filter(x => x > si));
+      for (const sv of sList) {
+        // "exp": on-ramp, m = exp(-(s - s_i)/width) from the road's own start: steepest at the start, no inflection,
+        // tangent to its lane at infinity (no lane-change S). tanh/atan: centred step at "at" (roads run straight, then shift).
+        const m = fnm === 'exp' ? Math.exp(-Math.max(0, sv - si) / wd) : Math.min(1, mf((sv - at) / wd) / m0);
+        let P = V3.add(T0, V3.add(V3.mul(D, sv), V3.add(gi, V3.mul(V3.sub(oi, gi), m))));
+        if (W) P = V3.add(P, V3.mul(lane, wAmp * (1 - m) * Math.sin(2 * Math.PI * (W.freq || 1) * (sv - at) + (gap > 0 ? rank[i] : 0)) * Math.exp(-Math.pow((sv - at) / (W.decay || wd), 2))));
+        P3.push(P);
+      }
+      out.push({ P3: farCut(P3, C, p.far || 2000), road: Object.assign({ kind: 'road' }, rd) });
+    });
+    if (p.trunk) out.push({ P3: farCut(ss.filter(x => x >= at).map(sv => V3.add(T0, V3.mul(D, sv))), C, p.far || 2000), road: typeof p.trunk === 'object' ? p.trunk : {} });
+    return out;
+  }
+  class Space3D {
+    constructor(scene, name, sp) {
+      this.scene = scene; this.name = name; this.sp = sp; const c = sp.camera || {};
+      this.cam = c; this.type = c.type || 'perspective';
+      this.clock = sp.clock ? sp.clock.map(([a, b]) => [scene.time(a), b]) : null;
+      this.ctr = {}; for (const [k, v] of Object.entries(c.tracks || {})) this.ctr[k] = scene.track(v);
+      this.pts = {};
+      for (const key of sp.data || []) {  // data assets {format:"muse-points/1", points:{name:[x,y,z]}, sets:{name:[point names]}}
+        const D = scene.json3d.get(key); if (!D) throw Error('space ' + name + ': data asset not loaded ' + key);
+        for (const [k, v] of Object.entries(D.points || {})) { if (this.pts[k] !== undefined) throw Error('space ' + name + ': point ' + k + ' defined twice'); this.pts[k] = v; }
+        this.sets = Object.assign(this.sets || {}, D.sets || {});
+      }
+      for (const [k, v] of Object.entries(sp.points || {})) this.pts[k] = typeof v === 'object' && !Array.isArray(v) && (v.mean || v.add) ? v : scene.track(v);
+      this.drive = c.drive ? scene.track(c.drive) : null;
+    }
+    camera(G, box) {  // camera state at global time G for a drawing box [w, h]
+      const t = mapClock(this.clock, G), q = this.drive ? sample(this.drive, G, 0) : t, T = this.ctr, s = k => sample(T[k], q, undefined);
+      const [w, h] = box;
+      if (this.type === 'affine') return { affine: true, M: this.cam.matrix, o: this.cam.origin || [0, 0], k: this.cam.scale === undefined ? 1 : this.cam.scale };
+      const mode = this.cam.mode || 'lookat';
+      let eye, right, up, view;
+      if (mode === 'basis') { eye = s('eye'); right = s('right'); up = s('up'); view = s('view'); }
+      else {
+        let target = s('target') || [0, 0, 0];
+        if (mode === 'orbit') {
+          const az = (s('azimuth') || 0) * D2R, el = (s('elevation') || 0) * D2R, d = s('distance');
+          eye = V3.add(target, [d * Math.cos(el) * Math.cos(az), d * Math.cos(el) * Math.sin(az), d * Math.sin(el)]);
+        } else { eye = s('eye'); }
+        view = V3.norm(V3.sub(target, eye));
+        let hint = s('up') || [0, 0, 1];
+        if (Math.abs(V3.dot(V3.norm(hint), view)) > 0.9999) hint = [0, 1, 0];
+        right = V3.norm(V3.cross(view, hint)); up = V3.cross(right, view);
+        const roll = (s('roll') || 0) * D2R;
+        if (roll) { const c = Math.cos(roll), sn = Math.sin(roll); [right, up] = [V3.add(V3.mul(right, c), V3.mul(up, sn)), V3.sub(V3.mul(up, c), V3.mul(right, sn))]; }
+      }
+      const fov = s('fovY'), f = s('f') !== undefined ? s('f') : h / 2 / Math.tan((fov === undefined ? 40 : fov) * D2R / 2);
+      const ctr = s('center') || [w / 2, h / 2];
+      return { eye, right, up, view, f, cx: ctr[0], cy: ctr[1], near: this.cam.near || 0.05 };
+    }
+    project(C, P) {  // -> [x, y, depth] (depth <= near: behind the camera)
+      if (C.affine) { const [a, b] = C.M; return [C.k * (C.o[0] + a[0] * P[0] + a[1] * P[1] + a[2] * P[2]), C.k * (C.o[1] + b[0] * P[0] + b[1] * P[1] + b[2] * P[2]), 1]; }
+      const v = V3.sub(P, C.eye), d = V3.dot(v, C.view);
+      return [C.cx + C.f * V3.dot(v, C.right) / d, C.cy - C.f * V3.dot(v, C.up) / d, d];
+    }
+    point(ref, G, ctx, seen) {  // resolve a point reference to world coordinates at global time G
+      if (Array.isArray(ref)) return Array.isArray(ref[0]) ? sample(this.scene.track(ref), mapClock(this.clock, G), [0, 0, 0]) : ref;
+      if (ref && typeof ref === 'object') {
+        if (ref.mean) { const ps = ref.mean.map(r => this.point(r, G, ctx, seen)); return V3.mul(ps.reduce(V3.add, [0, 0, 0]), 1 / ps.length); }
+        if (ref.add) return V3.add(this.point(ref.add[0], G, ctx, seen), ref.add[1]);
+        throw Error('bad point ref ' + JSON.stringify(ref));
+      }
+      if (typeof ref === 'string' && ref.startsWith('tip:')) {
+        const f = this.scene.tips.get(ref.slice(4)); if (!f) throw Error('unknown tip ' + ref); return f(G);
+      }
+      seen = seen || new Set(); if (seen.has(ref)) throw Error('point cycle at ' + ref); seen.add(ref);
+      const p = this.pts[ref]; if (p === undefined) throw Error('space ' + this.name + ': unknown point ' + ref);
+      if (p.mean || p.add) return this.point(p, G, ctx, seen);
+      return sample(p, mapClock(this.clock, G), [0, 0, 0]);
+    }
+  }
+
+  // clip a 3D segment to the near plane; returns [A, B] or null
+  function nearClip(C, A, B) {
+    if (C.affine) return [A, B];
+    const da = V3.dot(V3.sub(A, C.eye), C.view) - C.near, db = V3.dot(V3.sub(B, C.eye), C.view) - C.near;
+    if (da < 0 && db < 0) return null;
+    if (da >= 0 && db >= 0) return [A, B];
+    const u = da / (da - db), M = V3.lerp(A, B, u);
+    return da < 0 ? [M, B] : [A, M];
+  }
+
+  // R41: seeded branching tree. p: {root, dir?, levels, branch (count or [min,max]), length, decay?, spread (deg),
+  // jitter (deg), taper?, seed, maxSegments?}. Each segment {a, b, level, w, path:"0.2.1"}. Deterministic.
+  function growTree(p, space, G) {
+    const r = rng(p.seed || 1), root = space.point(p.root || [0, 0, 0], G), cap = p.maxSegments || 3000, out = [];
+    const decay = p.decay === undefined ? 0.68 : p.decay, taper = p.taper === undefined ? 0.72 : p.taper;
+    const spread = (p.spread === undefined ? 38 : p.spread) * D2R, jit = (p.jitter === undefined ? 14 : p.jitter) * D2R;
+    const nb = () => Array.isArray(p.branch) ? p.branch[0] + Math.floor(r() * (p.branch[1] - p.branch[0] + 1)) : (p.branch || 3);
+    const perp = d => { let u = V3.cross(d, [0, 0, 1]); if (V3.len(u) < 1e-6) u = V3.cross(d, [1, 0, 0]); u = V3.norm(u); return [u, V3.cross(d, u)]; };
+    const turn = (d, ang, phi) => { const [u, v] = perp(d), side = V3.add(V3.mul(u, Math.cos(phi)), V3.mul(v, Math.sin(phi)));
+      return V3.norm(V3.add(V3.mul(d, Math.cos(ang)), V3.mul(side, Math.sin(ang)))); };
+    const rootDirs = p.dirs || (() => { const k = p.trunks || 6, ds = []; for (let i = 0; i < k; i++) { const z = 2 * r() - 1, a = 2 * Math.PI * r(), s = Math.sqrt(1 - z * z); ds.push([s * Math.cos(a), s * Math.sin(a), z]); } return ds; })();
+    const grow = (a, d, L, w, level, path) => {
+      if (out.length >= cap) return;
+      const b = V3.add(a, V3.mul(d, L * (0.8 + 0.4 * r())));
+      out.push({ a, b, level, w, path });
+      if (level + 1 >= (p.levels || 4)) return;
+      const k = nb(), phi0 = r() * 2 * Math.PI;
+      for (let i = 0; i < k; i++) grow(b, turn(d, spread * (0.6 + 0.8 * r()) + (r() - 0.5) * jit, phi0 + i * 2 * Math.PI / k + (r() - 0.5) * jit), L * decay, w * taper, level + 1, path + '.' + i);
+    };
+    rootDirs.forEach((d, i) => grow(root, V3.norm(d), p.length || 1, 1, 0, String(i)));
+    out.depthMax = (p.levels || 4) - 1;
+    return out;
+  }
+
+  // space3d node: draws "prims" of one space on a canvas the size of its box (DPR-aware).
+  // Projected points are in the PARENT's px (the frame for top-level nodes); the canvas is offset by the box.
+  // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
+  // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
+  // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
+  // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
+  // Node fields: stagger {tracks:[...], step, order?}; motionBlur {shutter (deg), samples}.
+  function buildSpace3D(scene, n, el, w, h) {
+    const space = scene.space(n.space), [bx, by] = n.box || [0, 0];  // projection is in parent px; canvas offset by the box
+    const cv = document.createElement('canvas');
+    const dpr = n.dpr || window.devicePixelRatio || 1;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    Object.assign(cv.style, { width: w + 'px', height: h + 'px', display: 'block' });
+    el.append(cv);
+    let ctx = cv.getContext('2d'); const mainCtx = ctx;
+    const styles = scene.spec.styles || {};
+    // kind "points": {set | names, mode "dots" | "arrows", from (arrows), ...style} expands to one arrow per point
+    // (id "<id>:<point>") or draws dots; the set comes from the space's data assets.
+    const expanded = [];
+    for (const p0 of n.prims || []) {
+      if (p0.kind !== 'points') { expanded.push(p0); continue; }
+      const names = p0.names || (space.sets || {})[p0.set]; if (!names) throw Error('points: unknown set ' + p0.set);
+      if ((p0.mode || 'dots') === 'arrows') names.forEach(nm => expanded.push(Object.assign({}, p0, { kind: 'arrow', id: (p0.id || 'pts') + ':' + nm, to: nm })));
+      else expanded.push(Object.assign({}, p0, { kind: 'dots', names }));
+    }
+    const prims = expanded.map((p0, k) => {
+      if (p0.style && !styles[p0.style]) throw Error('unknown style ' + p0.style);
+      const p = Object.assign({}, p0.style ? styles[p0.style] : {}, p0);
+      const tr = {}; for (const [key, v] of Object.entries(p.tracks || {})) tr[key] = key === 'color' ? (Array.isArray(v) ? v.map(([a, c, e]) => [scene.time(a), c, e]) : v) : scene.track(v);
+      return { p, tr, k };
+    });
+    const stg = n.stagger || null, order = stg && stg.order ? stg.order : null;
+    const lag = q => { if (!stg) return 0; const i = order ? order.indexOf(q.p.id) : q.k; return i < 0 ? 0 : i * (stg.step === undefined ? 0.067 : stg.step); };
+    const val = (q, key, t, G, f) => {
+      const tt = stg && stg.tracks.includes(key) ? t - lag(q) : t, x = q.tr[key];
+      if (x && x.base !== undefined && !Array.isArray(x)) { let r = sample(x.base, tt, f); for (const a of x.add) r += a.gain * scene.signal(a.signal, a.out || 'scale', G); return r; }
+      return sample(x, tt, f);
+    };
+    // polyline-set assets are fetched once at build (see build: scene.json3d)
+    for (const q of prims) if (q.p.kind === 'polylineSet') q.asset = scene.json3d.get(q.p.asset);
+    // tips of arrows/lines, for "tip:<id>" refs (current drawn end, world units)
+    const lineEnds = (q, G, t) => {
+      const p = q.p;
+      let A = space.point(p.from, G), B = space.point(p.to, G);
+      if (p.carry) {  // R33: a parallel copy of another line carried toward a point and lengthened, ONE track
+        const src = prims.find(r => r.p.id === p.carry.of); if (!src) throw Error('carry: unknown prim ' + p.carry.of);
+        const sA = space.point(src.p.from, G), sB = space.point(src.p.to, G), c = clamp01(val(q, 'carry', t, G, 0));
+        const [f0, f1] = p.carry.length || [1, 1], dir = V3.sub(sB, sA);
+        A = V3.lerp(sA, space.point(p.carry.to, G), c); B = V3.add(A, V3.mul(dir, f0 + (f1 - f0) * c));
+      }
+      const d = clamp01(val(q, 'draw', t, G, 1));
+      return [A, V3.lerp(A, B, d), B];
+    };
+    for (const q of prims) if (q.p.id && (q.p.kind === 'arrow' || q.p.kind === 'line'))
+      scene.tips.set(q.p.id, G => lineEnds(q, G, mapClock(n.clock ? n.clock.map(([a, b]) => [scene.time(a), b]) : null, G))[1]);
+    const geomOut = [];
+
+    // Stroke model = the path node's: a list of passes {color, width, cap, dash ("6 4" or [6,4]), dx, dy, opacity, blur};
+    // in 3D, dy is a perpendicular screen offset (px, left of travel), so a "bevel stripe" stays on the same side of a
+    // shaft at any angle. Without "strokes", one pass {color, width}. edge {color, width} adds an outline pass below.
+    // All widths in screen px, times st.k (depth scaling, see widthMode), floored at minWidth (default 1.5 px).
+    const dashArr = d => !d ? [] : (typeof d === 'string' ? d.trim().split(/[ ,]+/).map(Number) : d);
+    function offsetPath(P, o) {
+      if (!o) return P;
+      return P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1;
+        return [p[0] + dy / l * o, p[1] - dx / l * o]; });
+    }
+    function strokePath(pts2, st) {  // pts2: screen points
+      if (pts2.length < 2 || st.alpha <= 0) return;
+      const k = st.k || 1, floor = st.minWidth === undefined ? 1.5 : st.minWidth;
+      const passes = st.strokes ? st.strokes.map(x => Object.assign({ color: st.color }, x)) : [{ color: st.color, width: st.width, dash: st.dash, cap: st.cap }];
+      if (st.edge) passes.unshift({ color: st.edge.color, width: (st.width || passes[0].width) + 2 * (st.edge.width || 1), cap: st.cap, dash: st.dash });
+      let wmax = 0;
+      for (const ps of passes) {
+        const P = offsetPath(pts2, (ps.dy || 0) * k), wpx = Math.max(floor, (ps.width === undefined ? 1.5 : ps.width) * k); wmax = Math.max(wmax, wpx);
+        ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
+        ctx.setLineDash(ps.dash !== undefined ? dashArr(ps.dash) : dashArr(st.dash)); if (ps.blur) ctx.filter = 'blur(' + ps.blur * k + 'px)';
+        ctx.beginPath(); ctx.moveTo(P[0][0] + (ps.dx || 0), P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0] + (ps.dx || 0), P[i][1]);
+        ctx.strokeStyle = ps.color; ctx.lineWidth = wpx; ctx.stroke(); ctx.restore();
+      }
+      geomOut.push({ kind: 'stroke', pts: pts2.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]), width: +wmax.toFixed(2) });
+    }
+    function fillPoly(pts2, color, alpha, blurPx) {
+      if (pts2.length < 3 || alpha <= 0) return;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; if (blurPx) ctx.filter = 'blur(' + blurPx + 'px)';
+      ctx.beginPath(); ctx.moveTo(pts2[0][0], pts2[0][1]); for (let i = 1; i < pts2.length; i++) ctx.lineTo(pts2[i][0], pts2[i][1]); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    // project a 3D polyline (near-clipped per segment) to screen pieces
+    function proj3(C, P3) {
+      const out = []; let cur = [];
+      for (let i = 0; i + 1 < P3.length; i++) {
+        const s = nearClip(C, P3[i], P3[i + 1]);
+        if (!s) { if (cur.length) out.push(cur); cur = []; continue; }
+        const a = space.project(C, s[0]), b = space.project(C, s[1]);
+        if (!cur.length) cur.push(a);
+        else { const l = cur[cur.length - 1]; if (Math.abs(l[0] - a[0]) > 1e-6 || Math.abs(l[1] - a[1]) > 1e-6) { out.push(cur); cur = [a]; } }
+        cur.push(b);
+      }
+      if (cur.length) out.push(cur);
+      return out;
+    }
+    function trim3(P3, d) {  // keep the first fraction d of a 3D polyline (by 3D length)
+      if (d >= 1) return P3; if (d <= 0) return [];
+      const L = []; let tot = 0; for (let i = 1; i < P3.length; i++) { const l = V3.len(V3.sub(P3[i], P3[i - 1])); L.push(l); tot += l; }
+      let want = tot * d; const out = [P3[0]];
+      for (let i = 1; i < P3.length; i++) { if (want >= L[i - 1]) { out.push(P3[i]); want -= L[i - 1]; } else { out.push(V3.lerp(P3[i - 1], P3[i], L[i - 1] ? want / L[i - 1] : 0)); break; } }
+      return out;
+    }
+    function head(C, q, tipW, baseW, st, t, G, s) {  // arrowhead at tip (world), shaft direction from baseW
+      const p = q.p, hd = p.head; if (!hd) return;
+      const ho = clamp01(val(q, 'headOpacity', t, G, 1)) * st.alpha; if (ho <= 0) return;
+      if (hd.shape === 'cone3d') {  // R23: true cone, silhouette = convex hull of apex + base circle; end-on -> disc
+        const ax = V3.norm(V3.sub(tipW, baseW)), r = hd.r * s, L = hd.L * s, bc = V3.sub(tipW, V3.mul(ax, L));
+        let u = V3.cross(ax, [0, 0, 1]); if (V3.len(u) < 1e-6) u = V3.cross(ax, [0, 1, 0]); u = V3.norm(u); const v = V3.cross(ax, u);
+        const pts = [space.project(C, tipW)];
+        for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * Math.PI; pts.push(space.project(C, V3.add(bc, V3.add(V3.mul(u, r * Math.cos(a)), V3.mul(v, r * Math.sin(a)))))); }
+        if (pts.some(z => z[2] <= C.near)) return;
+        const hull = convexHull(pts.map(z => [z[0], z[1]]));
+        fillPoly(hull, st.color, ho);
+        if (hd.rim) { const ring = pts.slice(1).map(z => [z[0], z[1]]); ring.push(ring[0]); strokePath(ring, { color: hd.rim.color, width: hd.rim.width || 1.5, alpha: ho }); }
+        return;
+      }
+      const a = space.project(C, tipW), b = space.project(C, baseW);
+      if (a[2] <= C.near) return;
+      let dx = a[0] - b[0], dy = a[1] - b[1]; const l = Math.hypot(dx, dy); if (l < 1e-6) return; dx /= l; dy /= l;
+      const sc = (hd.size === 'depth' && !C.affine ? (hd.refDepth || a[2]) / a[2] : 1) * s * (st.k || 1);
+      const L = (hd.length || 14) * sc, W = (hd.width || 10) * sc, bx = a[0] - dx * L, by = a[1] - dy * L;
+      const tri = [[a[0], a[1]], [bx - dy * W / 2, by + dx * W / 2], [bx + dy * W / 2, by - dx * W / 2]];
+      if (hd.shape === 'cone') {  // two-tone faceted cone look: lit half + shaded half
+        fillPoly([tri[0], tri[1], [bx, by]], st.color, ho);
+        fillPoly([tri[0], [bx, by], tri[2]], hd.shade || st.color, ho);
+      } else if (hd.shape === 'open') strokePath([tri[1], tri[0], tri[2]], Object.assign({}, st, { alpha: ho, dash: [] }));
+      else {
+        fillPoly(tri, hd.fill || st.color, ho);
+        if (hd.stroke) { const ring = tri.concat([tri[0]]); strokePath(ring, { color: hd.stroke.color, width: hd.stroke.width || 1, alpha: ho, minWidth: 0, cap: 'butt' }); }
+      }
+    }
+    function convexHull(P) {
+      P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+      for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+      for (const p of P.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+      return lo.slice(0, -1).concat(up.slice(0, -1));
+    }
+    const pivotScale = (pts, piv, s) => s === 1 ? pts : pts.map(z => [piv[0] + (z[0] - piv[0]) * s, piv[1] + (z[1] - piv[1]) * s, z[2]]);
+
+    // one prim -> list of draw items {depth, fn}
+    function items(q, C, t, G) {
+      const p = q.p, out = [];
+      const alpha = clamp01(val(q, 'opacity', t, G, p.opacity === undefined ? 1 : p.opacity));
+      if (alpha <= 0) return out;
+      const color = sampleColor(q.tr.color, t, p.color || '#808080');
+      const s = val(q, 'scale', t, G, 1);
+      let dash = p.dash || null;
+      if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
+        const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
+      }
+      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+        strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
+      // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
+      const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
+        return d <= C.near ? 1 : Math.max(p.kMin === undefined ? 0.25 : p.kMin, Math.min(p.kMax === undefined ? 4 : p.kMax, (p.refDepth || d) / d)); };
+      const depthOf = P3 => C.affine ? 0 : P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
+      const push = (P3, fn) => { const k = kOf(P3); out.push({ depth: depthOf(P3), fn: () => { st.k = k; fn(); } }); };
+      const pivot = p.pivot || (p.kind === 'arrow' ? 'tip' : 'none');
+      if (p.kind === 'line' || p.kind === 'arrow') {
+        const [A, Bd] = lineEnds(q, G, t);
+        if (V3.len(V3.sub(Bd, A)) < 1e-9) return out;
+        push([A, Bd], () => {
+          for (let seg of proj3(C, [A, Bd])) {
+            if (pivot === 'center' && s !== 1) { const m = [(seg[0][0] + seg[seg.length - 1][0]) / 2, (seg[0][1] + seg[seg.length - 1][1]) / 2]; seg = pivotScale(seg, m, s); }
+            if (pivot === 'origin' && s !== 1) seg = pivotScale(seg, seg[0], s);
+            const shaft = seg;
+            if (p.kind === 'arrow' && p.head && p.head.shape !== 'cone3d' && !p.head.overlay) {  // stop the shaft under the head
+              const a = shaft[shaft.length - 1], b = shaft[0], l = Math.hypot(a[0] - b[0], a[1] - b[1]), hl = (p.head.length || 14) * (pivot === 'tip' ? s : 1) * 0.6;
+              if (l > hl) shaft[shaft.length - 1] = [a[0] + (b[0] - a[0]) * hl / l, a[1] + (b[1] - a[1]) * hl / l, a[2]];
+            }
+            strokePath(shaft, st);
+          }
+          if (p.kind === 'arrow') head(C, q, Bd, A, st, t, G, pivot === 'tip' ? s : 1);
+        });
+      } else if (p.kind === 'polyline') {
+        const P3 = trim3(p.points.map(r => space.point(r, G)), clamp01(val(q, 'draw', t, G, 1)));
+        if (P3.length > 1) push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, st); });
+      } else if (p.kind === 'rightAngle') {
+        const at = space.point(p.at, G), [u, v] = p.axes.map(V3.norm), z = p.size || 0.15;
+        const P3 = trim3([V3.add(at, V3.mul(u, z)), V3.add(at, V3.add(V3.mul(u, z), V3.mul(v, z))), V3.add(at, V3.mul(v, z))], clamp01(val(q, 'draw', t, G, 1)));
+        if (P3.length > 1) push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, Object.assign({}, st, { cap: 'butt' })); });
+      } else if (p.kind === 'frame') {  // R39: a local 3-axis frame at a point, only 3 of many axes drawn
+        const at = space.point(p.at, G), L = (p.length || 1) * clamp01(val(q, 'draw', t, G, 1));
+        const axes = p.axes || [[1, 0, 0], [0, 1, 0], [0, 0, 1]], cols = p.colors || [];
+        axes.forEach((ax, i) => { const P3 = [at, V3.add(at, V3.mul(V3.norm(ax), L))];
+          push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, Object.assign({}, st, { color: cols[i] || color })); }); });
+      } else if (p.kind === 'grid') {  // R8: each family fades out where its projected spacing < minSpacingPx
+        const o = p.plane.origin || [0, 0, 0], U = p.plane.u, Vv = p.plane.v, [[u0, v0], [u1, v1]] = p.extent, stp = p.step, k = p.subdiv || 16;
+        const minS = p.minSpacingPx === undefined ? 6 : p.minSpacingPx, band = p.fadeBandPx === undefined ? 6 : p.fadeBandPx;
+        const at = (a, b) => V3.add(o, V3.add(V3.mul(U, a), V3.mul(Vv, b)));
+        const fam = (along, isU) => {
+          const n0 = Math.ceil((isU ? v0 : u0) / stp - 1e-9), n1 = Math.floor((isU ? v1 : u1) / stp + 1e-9);
+          for (let i = n0; i <= n1; i++) {
+            const c = i * stp, [a0, a1] = isU ? [u0, u1] : [v0, v1];
+            for (let j = 0; j < k; j++) {
+              const sA = a0 + (a1 - a0) * j / k, sB = a0 + (a1 - a0) * (j + 1) / k, mid = (sA + sB) / 2;
+              const A = isU ? at(sA, c) : at(c, sA), B = isU ? at(sB, c) : at(c, sB);
+              push([A, B], () => {
+                const seg = nearClip(C, A, B); if (!seg) return;
+                const m = isU ? at(mid, c) : at(c, mid), m2 = isU ? at(mid, c + stp) : at(c + stp, mid);
+                const pm = space.project(C, m), pn = space.project(C, m2);
+                if (pm[2] <= C.near || pn[2] <= C.near) return;
+                const sp = Math.hypot(pm[0] - pn[0], pm[1] - pn[1]), x = clamp01((sp - minS) / band), a = x * x * (3 - 2 * x);
+                if (a <= 0) return;
+                strokePath([space.project(C, seg[0]), space.project(C, seg[1])], Object.assign({}, st, { alpha: st.alpha * a, cap: 'butt' }));
+              });
+            }
+          }
+        };
+        fam(U, true); fam(Vv, false);
+      } else if (p.kind === 'polylineSet') {  // R14/R22: JSON asset {format:"muse-polylines/1", sets, fills}
+        const A = q.asset; if (!A) throw Error('polylineSet: asset not loaded ' + p.asset);
+        const xf = P => p.at ? V3.add(space.point(p.at, G), V3.mul(P, p.size || 1)) : P;
+        const fills = (A.fills || {})[p.set] || {};
+        for (const [fname, fo] of Object.entries(p.fills || {})) {
+          const poly = fills[fname]; if (!poly) throw Error('polylineSet: no fill ' + fname);
+          const ftr = fo._tr || (fo._tr = scene.track((fo.tracks || {}).opacity));
+          const fa = clamp01(fo.tracks && fo.tracks.opacity !== undefined ? sample(ftr, t, 1) : (fo.opacity === undefined ? 1 : fo.opacity)) * alpha;
+          const P3 = poly.map(xf);
+          push(P3, () => { const P2 = P3.map(P => space.project(C, P)); if (P2.some(z => z[2] <= C.near)) return;
+            if (fo.glow) fillPoly(P2, fo.color, fa * 0.6, fo.glow); fillPoly(P2, fo.color, fa); });
+        }
+        for (const line of A.sets[p.set] || []) { const P3 = line.map(xf); push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, st); }); }
+      } else if (p.kind === 'sphereDots') {  // R36 (+R38 lift, R49 reduce): unit directions on a ball
+        const ctr = space.point(p.center || [0, 0, 0], G), R = p.radius || 1, lift = clamp01(val(q, 'lift', t, G, 0));
+        if (!q.dirs) {
+          q.dirs = [];
+          for (const fm of p.families || [{ count: p.count || 200, seed: p.seed || 1 }]) {
+            const r = rng(fm.seed || p.seed || 1), list = fm.dirs || Array.from({ length: fm.count || 100 }, () => {  // uniform on the sphere
+              const z = 2 * r() - 1, a = 2 * Math.PI * r(), s2 = Math.sqrt(1 - z * z); return [s2 * Math.cos(a), s2 * Math.sin(a), z]; });
+            for (const d of list) q.dirs.push({ d: V3.norm(d), color: fm.color, around: fm.around });
+          }
+          // families may cluster around a direction: pull each dir toward "around" by its "spread"
+          for (const e of q.dirs) if (e.around) e.d = V3.norm(V3.add(V3.norm(e.around), V3.mul(e.d, (p.spread === undefined ? 0.45 : p.spread))));
+        }
+        // R49 reduce: the "reduce" track is the visible count. Dots leave in a seeded shuffled order (reduceSeed, default
+        // seed) so the ball thins evenly, never by family/sector. Dot of rank r fades over a count window of length
+        // L = max(1, reduceFade * r) (reduceFade default 0.5), window [min(r, N-L), min(N, r+L)]: no pops, all dots full
+        // at count N, and the last dots are mostly full at small counts. Without a reduce track every dot is at full alpha.
+        const N = q.dirs.length, red = p.tracks && p.tracks.reduce !== undefined;
+        if (red && !q.order) { const r = rng(p.reduceSeed || p.seed || 1), o = q.dirs.map((_, i) => i);
+          for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const tmp = o[i]; o[i] = o[j]; o[j] = tmp; }
+          q.order = new Array(N); o.forEach((di, rk) => { q.order[di] = rk; }); }
+        const keepF = red ? Math.max(0, Math.min(N, val(q, 'reduce', t, G, N))) : N, ff = p.reduceFade === undefined ? 0.5 : p.reduceFade;
+        const dot = p.dotPx || 2.2;
+        q.dirs.forEach((e, di) => {
+          let vis = 1;
+          if (red) { const rr = q.order[di], L = Math.max(1, ff * rr), lo = Math.min(rr, N - L), hi = Math.min(N, rr + L); vis = clamp01((keepF - lo) / ((hi - lo) || 1)); }
+          if (vis <= 0) return;
+          const P = V3.add(ctr, V3.mul(e.d, R)), a2 = alpha * vis;
+          push([P], () => {
+            const s2 = space.project(C, P); if (s2[2] <= C.near) return;
+            const c2 = e.color || color;
+            if (lift > 0) { const seg = proj3(C, [ctr, V3.lerp(P, ctr, 1 - lift)])[0]; if (seg) strokePath(seg, Object.assign({}, st, { color: c2, alpha: a2 * 0.8 })); }
+            ctx.save(); ctx.globalAlpha = a2; ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(s2[0], s2[1], dot * s, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+          });
+        });
+      } else if (p.kind === 'tree') {  // R41 seeded branching tree (+R42 highlight path)
+        if (!q.segs) { q.segs = growTree(p, space, G); q.depthMax = q.segs.depthMax; }
+        const dim = clamp01(val(q, 'dim', t, G, 0)), grow = clamp01(val(q, 'draw', t, G, 1)), hi = new Set((p.highlight || []).map(String));
+        const hcol = p.highlightColor || '#202020';
+        for (const sg of q.segs) {
+          const u = clamp01((grow * (q.depthMax + 1)) - sg.level); if (u <= 0) continue;
+          const B = V3.lerp(sg.a, sg.b, u), lit = hi.has(sg.path);
+          push([sg.a, B], () => { for (const seg of proj3(C, [sg.a, B])) strokePath(seg, Object.assign({}, st,
+            { color: lit ? hcol : color, width: st.width * sg.w, alpha: alpha * (lit ? 1 : 1 - dim * 0.85) })); });
+        }
+      } else if (p.kind === 'dots') {
+        const r0 = p.dotPx || 3;
+        for (const nm of p.names) { const P = space.point(nm, G);
+          push([P], () => { const z = space.project(C, P); if (z[2] <= C.near) return; const rr = r0 * s * (st.k || 1);
+            ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = p.fill || color; ctx.beginPath(); ctx.arc(z[0], z[1], rr, 0, 2 * Math.PI); ctx.fill();
+            if (p.ring) { ctx.lineWidth = p.ring.width || 1; ctx.strokeStyle = p.ring.color; ctx.stroke(); } ctx.restore(); }); }
+      } else if (p.kind === 'curve' || p.kind === 'bundle') {  // R43-family roads (see curveSamples / bundleRoads)
+        const roads = p.kind === 'curve' ? [{ P3: curveSamples(p, space, G, C), road: p }] : bundleRoads(p, space, G, C);
+        const d = clamp01(val(q, 'draw', t, G, 1));
+        for (const rd of roads) {
+          if (rd.road.style) { if (!styles[rd.road.style]) throw Error('unknown style ' + rd.road.style); rd.road = Object.assign({}, styles[rd.road.style], rd.road); }
+          const P3 = trim3(rd.P3, d); if (P3.length < 2) continue;
+          const rst = Object.assign({}, st, rd.road.color ? { color: rd.road.color } : {}, rd.road.strokes ? { strokes: rd.road.strokes } : {});
+          // depth-sort road pieces individually so a road running to infinity sorts correctly against nearer prims
+          const step = Math.max(1, Math.floor(P3.length / 24));
+          for (let i = 0; i + 1 < P3.length; i += step) { const piece = P3.slice(i, Math.min(P3.length, i + step + 1));
+            push(piece, () => { const kk = st.k; for (const seg of proj3(C, piece)) strokePath(seg, Object.assign({}, rst, { k: kk, cap: rst.cap || 'round' })); }); }
+          if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
+            push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
+        }
+      } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
+        const P = space.point(p.from, G);
+        push([P], () => {
+          const a = space.project(C, P), box = scene.anchorBox(p.to.node, G); if (!box || a[2] <= C.near) return;
+          const [fx, fy] = p.to.attach || [0.5, 0.5], tx = box[0] + box[2] * fx, ty = box[1] + box[3] * fy;
+          strokePath([a, [tx, ty]], st);
+        });
+      } else throw Error('space3d ' + n.id + ': unknown prim kind ' + p.kind);
+      return out;
+    }
+
+    function drawAt(G, t) {
+      const C = space.camera(G, scene.spec.size); let all = [];
+      for (const q of prims) all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j })));
+      if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
+      for (const it of all) it.fn();
+    }
+    const mb = n.motionBlur, tmp = mb ? document.createElement('canvas') : null;
+    return t => {
+      const G = scene.now; geomOut.length = 0;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
+      if (!mb || !(mb.samples > 1)) drawAt(G, t);
+      else {  // R13: deterministic shutter-angle supersampling, running-average weights 1/(k+1) = exact mean
+        const S = mb.samples, ex = (mb.shutter === undefined ? 180 : mb.shutter) / 360 / (scene.spec.fps || 30);
+        tmp.width = cv.width; tmp.height = cv.height; const sub = tmp.getContext('2d');
+        mainCtx.setTransform(1, 0, 0, 1, 0, 0); mainCtx.clearRect(0, 0, cv.width, cv.height);
+        for (let k = 0; k < S; k++) {
+          const dt = (k / (S - 1) - 0.5) * ex;
+          sub.setTransform(1, 0, 0, 1, 0, 0); sub.clearRect(0, 0, tmp.width, tmp.height); sub.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
+          ctx = sub; drawAt(G + dt, t + dt); ctx = mainCtx;
+          mainCtx.globalAlpha = 1 / (k + 1); mainCtx.drawImage(tmp, 0, 0); mainCtx.globalAlpha = 1;
+        }
+        mainCtx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
+      }
+      scene.geom[n.id || ('space3d#' + scene.geomCount)] = { space: n.space, box: [bx, by, w, h], strokes: geomOut.slice() };
+    };
+  }
 
   class Scene {
     constructor(spec, base, stage) {
@@ -173,6 +782,7 @@
       this.cues = spec.cues || {}; this.shared = spec.tracks || {};
       this.images = new Map(); this.draws = []; this.warps = {}; this.post = []; this.byId = new Map();
       this.signals = {};
+      this.spaces = {}; this.tips = new Map(); this.json3d = new Map(); this.geom = {}; this.anchorFns = new Map(); this.now = 0;
       for (const [k, sp] of Object.entries(spec.signals || {})) {
         if (!SIGNALS[sp.type]) throw Error('unknown signal type ' + sp.type);
         const ats = (Array.isArray(sp.at) && !(sp.at.length === 2 && typeof sp.at[0] === 'string' && typeof sp.at[1] === 'number'))
@@ -200,6 +810,17 @@
       const t = mapClock(sp._clock, G), k = sample(sp._tr.scale, t, 1);
       return [k, 0, sample(sp._tr.x, t, 0), 0, k, sample(sp._tr.y, t, 0), 0, 0, 1];
     }
+    async loadJson3d(key, format) {
+      if (this.json3d.has(key)) return this.json3d.get(key);
+      const r = await fetch(this.url(key)); if (!r.ok) throw Error('3D data asset ' + key + ' ' + r.status);
+      const js = await r.json(); if (format && js.format !== format) throw Error('3D data asset ' + key + ': format is not ' + format); this.json3d.set(key, js); return js;
+    }
+    async loadSpaceData(name) { const sp = (this.spec.spaces || {})[name]; if (!sp) throw Error('unknown space ' + name); for (const k of sp.data || []) await this.loadJson3d(k, 'muse-points/1'); }
+    space(name) {  // top-level "spaces" (space3d layer, anchors, plane3d, clip3d)
+      if (!this.spaces[name]) { const sp = (this.spec.spaces || {})[name]; if (!sp) throw Error('unknown space ' + name); this.spaces[name] = new Space3D(this, name, sp); }
+      return this.spaces[name];
+    }
+    anchorBox(id, G) { const f = this.anchorFns.get(id); if (!f) throw Error('leader: node ' + id + ' has no anchor'); return f(G); }
     signal(name, out, G) {
       const sp = this.signals[name];
       if (!sp) throw Error('unknown signal ' + name);
@@ -218,7 +839,10 @@
       }
       if (v && typeof v === 'object' && !Array.isArray(v) && v.base !== undefined)
         return { base: this.track(v.base), add: (v.add || []).map(a => Object.assign({ gain: 1 }, a)) };
+      if (v && typeof v === 'object' && !Array.isArray(v) && v.keys !== undefined)
+        return { keys: this.track(v.keys), interp: v.interp };
       if (!Array.isArray(v)) return v;
+      if (v.length && !Array.isArray(v[0])) return v;     // constant vector
       return v.map(([w, val, mode]) => [this.time(w), val, mode]);
     }
     url(id) {
@@ -246,7 +870,7 @@
       const tr = {};
       for (const [k, v] of Object.entries(n.tracks || {})) tr[k] = this.track(v);
       const clock = n.clock ? n.clock.map(([a, b]) => [this.time(a), b]) : null;
-      const moves = MOTION.some(k => tr[k] !== undefined) || x || y || n.motionPath;
+      const moves = MOTION.some(k => tr[k] !== undefined) || x || y || n.motionPath || n.anchor || n.plane3d;
       const baseFilter = (n.style || {}).filter || '';
       let gradeUrl = '';
       if (n.grade) {
@@ -389,7 +1013,28 @@
             for (const pe of strokes) pe.setAttribute('d', d);
           });
         };
+      } else if (n.type === 'space3d') {
+        for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
+        await this.loadSpaceData(n.space);
+        content = buildSpace3D(this, n, el, w, h);
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
+      for (const g of [n.anchor, n.plane3d, n.clip3d]) if (g) await this.loadSpaceData(g.space);
+      // anchor {space, point, offset?, scale?: false | {refDepth, min?, max?}}: the node's origin point sits on a
+      // projected 3D point (+offset px), in its parent's px; x/y tracks add on top. Pure: evaluated from G, no draw order.
+      const anchorAt = n.anchor ? (G => {
+        const A = n.anchor, sp = this.space(A.space), C = sp.camera(G, this.spec.size), q = sp.project(C, sp.point(A.point, G));
+        let k = 1; if (A.scale && !C.affine) k = Math.max(A.scale.min === undefined ? 0 : A.scale.min, Math.min(A.scale.max === undefined ? 1e9 : A.scale.max, A.scale.refDepth / q[2]));
+        const off = A.offset || [0, 0];
+        return { x: q[0] + off[0] - org[0] * w, y: q[1] + off[1] - org[1] * h, k, behind: !C.affine && q[2] <= C.near };
+      }) : null;
+      if (anchorAt && n.id) this.anchorFns.set(n.id, G => { const a = anchorAt(G); const ox = a.x + org[0] * w, oy = a.y + org[1] * h;
+        return [ox - org[0] * w * a.k, oy - org[1] * h * a.k, w * a.k, h * a.k]; });
+      // plane3d {space, corners:[P00,P10,P11,P01]}: the box is mapped onto a projected 3D quad (4-point homography)
+      const planeAt = n.plane3d ? (G => {
+        const sp = this.space(n.plane3d.space), C = sp.camera(G, this.spec.size), c = n.plane3d.corners.map(P => sp.project(C, sp.point(P, G)));
+        if (c.some(z => z[2] <= C.near)) return null;
+        return homography([[0, 0], [w, 0], [w, h], [0, h]], c.map(z => [z[0], z[1]]));
+      }) : null;
       let follow = null;
       if (n.motionPath && Array.isArray(n.motionPath)) {
         // segment form: [{end, c1, c2, to}, ...] cubic Beziers from [0,0]; pathProgress 0..1 is
@@ -461,17 +1106,44 @@
           cam = css3(M);
           if (!moves) el.style.transform = cam + warp;
         }
+        let anc = null, plane = '';
+        if (anchorAt) { anc = anchorAt(G); if (anc.behind) { el.style.display = 'none'; return; } }
+        if (planeAt) {
+          let M = planeAt(G); if (!M) { el.style.display = 'none'; return; }
+          const o = [org[0] * w, org[1] * h];
+          if (o[0] || o[1]) M = mul3([1, 0, -o[0], 0, 1, -o[1], 0, 0, 1], mul3(M, [1, 0, o[0], 0, 1, o[1], 0, 0, 1]));
+          plane = css3(M);
+        }
         if (moves) {
           const [fx, fy, fa] = follow ? follow(v('pathProgress', 0)) : [0, 0, 0];
-          el.style.transform = cam + warp + 'translate(' + (v('x', x) + fx).toFixed(3) + 'px,' + (v('y', y) + fy).toFixed(3) + 'px) rotate(' + (v('angle', 0) + fa).toFixed(3) +
-            'deg) scale(' + v('scale', 1).toFixed(5) + ') scale(' + v('stretchX', 1).toFixed(6) + ',' + v('stretchY', 1).toFixed(6) +
+          const bx0 = anc ? anc.x + (tr.x !== undefined ? v('x', 0) : 0) : (planeAt ? (tr.x !== undefined ? v('x', 0) : 0) : v('x', x));
+          const by0 = anc ? anc.y + (tr.y !== undefined ? v('y', 0) : 0) : (planeAt ? (tr.y !== undefined ? v('y', 0) : 0) : v('y', y));
+          el.style.transform = cam + warp + plane + 'translate(' + (bx0 + fx).toFixed(3) + 'px,' + (by0 + fy).toFixed(3) + 'px) rotate(' + (v('angle', 0) + fa).toFixed(3) +
+            'deg) scale(' + (v('scale', 1) * (anc ? anc.k : 1)).toFixed(5) + ') scale(' + v('stretchX', 1).toFixed(6) + ',' + v('stretchY', 1).toFixed(6) +
             ') rotateY(' + v('turn', 0).toFixed(3) + 'deg)' + (tr.pitch !== undefined ? ' rotateX(' + v('pitch', 0).toFixed(3) + 'deg)' : '');
         }
         if (tr.opacity !== undefined) el.style.opacity = v('opacity', 1).toFixed(4);
-        if (tr.sweep !== undefined) {
-          const [ang, soft, core] = n.sweepShape || [105, 65, 16], m = v('sweep', 0) * 100;
-          const g = 'linear-gradient(' + ang + 'deg,transparent ' + (m - soft) + '%,black ' + (m - core) + '%,black ' + (m + core) + '%,transparent ' + (m + soft) + '%)';
-          el.style.webkitMaskImage = g; el.style.maskImage = g;
+        if (tr.sweep !== undefined || n.edgeFade) {
+          const masks = [];
+          if (tr.sweep !== undefined) {
+            const [ang, soft, core] = n.sweepShape || [105, 65, 16], m = v('sweep', 0) * 100;
+            masks.push('linear-gradient(' + ang + 'deg,transparent ' + (m - soft) + '%,black ' + (m - core) + '%,black ' + (m + core) + '%,transparent ' + (m + soft) + '%)');
+          }
+          if (n.edgeFade) {  // edgeFade {left, right, top, bottom} px alpha ramps at the box edges
+            const E = n.edgeFade;
+            if (E.left || E.right) masks.push('linear-gradient(90deg,transparent 0px,black ' + (E.left || 0) + 'px,black calc(100% - ' + (E.right || 0) + 'px),transparent 100%)');
+            if (E.top || E.bottom) masks.push('linear-gradient(180deg,transparent 0px,black ' + (E.top || 0) + 'px,black calc(100% - ' + (E.bottom || 0) + 'px),transparent 100%)');
+          }
+          const g = masks.join(','); el.style.webkitMaskImage = g; el.style.maskImage = g;
+          if (masks.length > 1) { el.style.maskComposite = 'intersect'; el.style.webkitMaskComposite = 'source-in'; }
+        }
+        if (n.clip3d) {  // clip3d {space, polygon:[3D points], tracks:{open}}: visible only inside the projected outline
+          const sp = this.space(n.clip3d.space), C = sp.camera(G, this.spec.size);
+          let P2 = n.clip3d.polygon.map(P => sp.project(C, sp.point(P, G)));
+          const op = n.clip3d._tr === undefined ? (n.clip3d._tr = this.track((n.clip3d.tracks || {}).open)) : n.clip3d._tr, o = sample(op, t, 0);
+          if (o > 0) { const cx = P2.reduce((a, z) => a + z[0], 0) / P2.length, cy = P2.reduce((a, z) => a + z[1], 0) / P2.length, k = 1 + o * 40;
+            P2 = P2.map(z => [cx + (z[0] - cx) * k, cy + (z[1] - cy) * k]); }
+          el.style.clipPath = o >= 1 ? 'none' : 'polygon(' + P2.map(z => (z[0] - x).toFixed(2) + 'px ' + (z[1] - y).toFixed(2) + 'px').join(',') + ')';
         }
         const ins = [
           tr.revealUp !== undefined ? (1 - v('revealUp', 1)) * 100 : 0,
@@ -579,9 +1251,11 @@
     const frames = Math.round(spec.duration * fps);
     return {
       spec, fps, frames,
-      async renderTime(t) { scene.now = t; scene.post = []; grade(t); await draw(t); for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
+      async renderTime(t) { scene.now = t; scene.post = []; scene.geom = {}; grade(t); await draw(t); for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
       async renderFrame(i) { await this.renderTime(i / fps); },
+      // read-only debug export (probes): per space3d node its strokes in frame px; per anchored node its box
+      async geometry(t) { await this.renderTime(t); const a = {}; for (const [id, f] of scene.anchorFns) a[id] = f(t).map(z => +z.toFixed(2)); return { t, spaces: JSON.parse(JSON.stringify(scene.geom)), anchors: a }; },
     };
   }
-  window.MuseScene = { load, sample, mapClock, resolveIncludes };
+  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes };
 })();
