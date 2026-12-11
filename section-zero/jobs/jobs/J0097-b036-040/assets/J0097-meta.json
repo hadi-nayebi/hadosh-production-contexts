@@ -1,0 +1,92 @@
+{
+ "label-speed": {
+  "file": "J0097-label-speed.webp",
+  "px": [
+   771,
+   351
+  ],
+  "box": [
+   192.75,
+   87.75
+  ],
+  "sha256": "ee3e1e26ad3ea70e5bc42e084b0ee3067317fc012989003a69817670264916ef",
+  "text": "Speed",
+  "cap_rendered": 36,
+  "font": "NotoSans-Bold.ttf",
+  "font_px": 201,
+  "shear": 0.0,
+  "plaque_rendered": [
+   180.8,
+   75.8
+  ],
+  "pad_rendered": [
+   15.0,
+   13.75,
+   13.75
+  ],
+  "plaque_origin_rendered": [
+   6.0,
+   6.0
+  ]
+ },
+ "label-faster": {
+  "file": "J0097-label-faster.webp",
+  "px": [
+   797,
+   302
+  ],
+  "box": [
+   199.25,
+   75.5
+  ],
+  "sha256": "aa931d06bdae7087b5ef7a7dc2ff2b65958b4796c3156557846ce30e682cb1b8",
+  "text": "Faster",
+  "cap_rendered": 36,
+  "font": "NotoSans-Bold.ttf",
+  "font_px": 201,
+  "shear": 0.0,
+  "plaque_rendered": [
+   187.2,
+   63.5
+  ],
+  "pad_rendered": [
+   15.0,
+   13.75,
+   13.75
+  ],
+  "plaque_origin_rendered": [
+   6.0,
+   6.0
+  ]
+ },
+ "label-slower": {
+  "file": "J0097-label-slower.webp",
+  "px": [
+   843,
+   302
+  ],
+  "box": [
+   210.75,
+   75.5
+  ],
+  "sha256": "5b174b9c74f47af3efe3004f3493ff68844bb03c5d5a6c40d9e62ec9597d16c0",
+  "text": "Slower",
+  "cap_rendered": 36,
+  "font": "NotoSans-Bold.ttf",
+  "font_px": 201,
+  "shear": 0.0,
+  "plaque_rendered": [
+   198.8,
+   63.5
+  ],
+  "pad_rendered": [
+   15.0,
+   13.75,
+   13.75
+  ],
+  "plaque_origin_rendered": [
+   6.0,
+   6.0
+  ]
+ }
+}
