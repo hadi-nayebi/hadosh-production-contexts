@@ -17,3 +17,7 @@ Append ONE row to ~/workspace/section-zero/polish/plans/context/STATS.csv:
 job,beat,pass,start,end,minutes,new_items,sourced_items,verified_ok,verified_wrong,duplicates,playbook_defects,effective,reviewer,json_writes
 plus columns events_added,gaps_closed,plan_ready,authority_read at the end (effective = yes only if YOUR counted sourced≥3 AND (events_added≥1 or gaps_closed≥1, checked in the file) AND wrong≤1 AND json_writes=0 AND authority_read=y (the beat's SOURCE_MAP authority package was actually opened and cited); pure package facts with no plan use = no).
 Report: the 5 verdicts, the CSV row, one line "playbook fix:" if errors came from CTX.md.
+
+
+## C PASS = 3 JOBS (HQ 13:33)
+If you are a C job you are ONE of FRM1 (first half of the beat's CLOCK range), FRM2 (second half) or CTX (notes from those frames). Hard cap 3 min. Write your report + flip your part's state first, then the beat-file edit. Do not do the other two parts.
