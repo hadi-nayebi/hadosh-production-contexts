@@ -516,7 +516,8 @@
   "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
   "rules": [
    "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change.",
-   "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage."
+   "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage.",
+   "Sound effects: none, except the camera shutter at the photo moments (B033 print; later the second photograph). Hadi 2026-12-10 21:35."
   ]
  },
  "units": [
@@ -11567,6 +11568,11 @@
    "src": "assets/opening/muse/final/sticker/canoe-rank-shadow.webp",
    "sha256": "74f28b97576f55b99b26c212e68665a116654ec4f66d3236af407ee97c765522",
    "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
+  },
+  "camera-shutter": {
+   "src": "assets/audio/sfx/camera-shutter.wav",
+   "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff",
+   "note": "Camera shutter recording from ChatGPT/Codex workshop package (workshop/camera-shutter.oga, 96 kHz Vorbis; freedesktop sound theme, CC-BY/CC-BY-SA/GPL - credit in camera-shutter.CREDIT.txt). Resampled to 48 kHz 24-bit stereo (soxr), no other processing. Noise floor -91 dBFS, peak -1.1 dBFS, 0.87 s; clicks between 0.062 and 0.37 s."
   }
  },
  "cues": {
@@ -13632,6 +13638,16 @@
    ],
    "gain": 1.1761,
    "why": "B033 sentence: speech starts 208.915, just after the shutter flash (208.633), 0.40 s after S5 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+  },
+  {
+   "id": "sfx-shutter-b033",
+   "asset": "camera-shutter",
+   "time": [
+    210.7009,
+    211.5731
+   ],
+   "gain": 0.47,
+   "why": "B033 \"Keep that picture for later\": the one sound effect Hadi kept (2026-12-10 21:35). The first click (file 0.0891 s) lands 10 ms before the flash's first bright frame (210.800 s global = film-local 208.666667 + clock offset), so sound never trails picture (ITU-R BT.1359). It sits in the gap between B032-05 speech end (210.50 s) and B033-01 speech start (211.07 s), so no word is covered. Gain 0.47 (-6.6 dB): momentary loudness ~10 LU under the B033 voice, peak below voice peaks."
   },
   {
    "id": "voice-033b",
