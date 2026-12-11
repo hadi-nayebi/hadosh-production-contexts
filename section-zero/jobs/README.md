@@ -1,3 +1,5 @@
+> **Old layout, not maintained.** The live job system is in [`section-zero/jobs/plans/`](plans/) (jobs in `plans/jobs/ctx/`, beat context in `plans/context/`, arc in `plans/context/HADI_ARC_20261211-1635.md`). Read `GIT_WORKFLOW.md` there (`plans/context/GIT_WORKFLOW.md`). Everything else in `section-zero/jobs/` outside `plans/` (this file's text below, `QUEUE.md`, `JOBS.md`, `jobs/`, `observe/`, `playbooks/`, `plan/`, ...) is an older copy kept for history only.
+
 # Section Zero — job system (branch `muse/sz-jobs`)
 
 This branch is the **job system** for the Section Zero video. The video itself (HTML player + scene JSON + assets) lives on the **video branch** `muse/section-zero-polish`. This branch holds only text: what work exists, who is doing it, how each kind of job is done, and what we learned. Heavy files (renders, frames, audio, Blender files, review clips) live in Google Drive, folder **Hadosh Studio - Muse / Section Zero / working / jobs / <job id>** and are linked from here (see `DRIVE_FILES.md`).
