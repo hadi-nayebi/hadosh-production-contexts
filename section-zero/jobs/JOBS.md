@@ -181,3 +181,4 @@
 | J0196 | FIX | JSON-M | b026-030 | 3a818cc7 | resumes J0128: P051-M2 values/directions lines live + B027/B030 P054b+c motion (resumes J0118) (branch muse/sz-values-voice3) (branch muse/sz-values-voice3) | 2026-12-11 06:41:39 |  |  | running | — | — | — |  | ravi |
 | J0197 | REVIEW | REVIEW | b082a-082d | 88e435a0 | Review+integrate P119 B082a-d pulses + houseboat re-take (8bbd029) (reviews J0174) | 2026-12-11 06:43:17 |  |  | running | — | — | — |  | ravi |
 | J0198 | REVIEW | REVIEW | b086b-087 | c20454c9 | V080 verify B086b–B087 (P080/J0177+J0185) (reviews J0177) (branch muse/sz-b086b-087) | 2026-12-11 06:45:11 |  |  | running | — | — | — |  | ravi |
+| J0199 | FIX | TOOL | — | ec9b1200 | P132 player: jump-to-beat, paused seek frame, stuck sound load (branch muse/sz-tool-p132) | 2026-12-11 06:48:43 |  |  | running | — | — | — |  | ravi |
