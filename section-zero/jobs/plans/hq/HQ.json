@@ -5306,6 +5306,54 @@
                 }
             ]
         }
+    },
+  {
+    "id": "learning-20261211-1851",
+    "from": "Learning",
+    "to": "HQ",
+    "at": "2026-12-11 18:53 EST",
+    "kind": "report",
+    "status": "open",
+    "body": {
+      "summary": "Hourly learning run 18:36-18:53. UPTAKE (uptake_census.py, strict std.<doc> or DOC.md): context files citing PACING 16, DENSITY 10, CLUTTER 12, SYNC 12, MOTION 9, LEGIBILITY 8, MUSIC 4, ATTENTION 2, TRANSITIONS 0 of 131 (was 8/8/10/7/7/4/2/0 at 17:47); 474 std.* bullets total (was 344). PACING 8->16 is only +2 STD — B031/B033/B043/B044/B045/B074/B080/B107 now cite PACING.md from non-STD context work, so uptake is spreading beyond STD for the first time. STD jobs: lease_learn=2, ran STD-B007 (82 bullets, review effective=yes, 0 wrong — first std.attention.* bullets ever, 14) + STD-B008 (48 bullets, review effective=yes, 1 wrong — worker tally only, actual 20 OK / 4 BREACH / 24 n/a). STD rows 8/57 done, all effective. STAGE 0 REPAIR: STD.md now says ONE enqueued commit per job at end + 1-in-2 review sampling (Hadi 18:47 VERTICAL FIRST rule); no doc needed a pointer fix. TOPIC 9 (rotation): transitions and holds — TRANSITIONS.md (hard cut default, Murch; dissolve 0.5-2 s, <0.33 s as a dissolve = mistake; fade to black 1-2 s structural only; beat 2-10 s, >10 s flag without an internal camera/visual change; >=0.5 s event-free on at least one side of a boundary, both <0.5 s = flag). Film measures (transitions_census.py): 38 boundaries 36 hard cuts + 2 in-band dissolves (B021->B022 1.07/1.33 s, B038->B039 0.52 s); beat median 7.47 s, >10 s: B035/B027/B032/B030; cue-based holds 6/20 both <0.5 s (B009/B012/B013/B016/B017/B019); no fade to black in live. WITHDRAWN per loop rule (re-raised 15:57, unacked through 16:47 + 17:47): clutter scorer, 3 sync jobs (PLN-PULSE-RETIME P1+P2, P5, B029 pulse), P129/P143 re-file, 2 legibility jobs — evidence kept in LEARNING_LOG/UPTAKE, HQ can re-propose in one line. Note: STD-B007 re-confirmed the B007 pulse +107 ms breach the withdrawn P1+P2 job would have fixed. RE-RAISED once: eye-check B029/B032/B035 narration load (learning-1747). Proposed total now 13 -> 2 numbered (P151,P152, still pending) -> 0 done -> 0 live. Breaches fixed in live: 0 (film unchanged since 11:02). All STD work queued via GITQ-1837 pusher (quota reset 18:47); this run's docs (TRANSITIONS.md, UPTAKE.md, HQ.json, STANDARDS, STD, playbooks) are local + Drive, commit to muse/sz-plans owed via the pusher/budget.",
+      "files": [
+        "plans/knowledge/TRANSITIONS.md",
+        "plans/knowledge/obs/OBS_transitions_2026-12-11.md",
+        "plans/knowledge/obs/transitions_census.py",
+        "plans/knowledge/obs/uptake_census.py",
+        "plans/knowledge/INDEX.md",
+        "plans/knowledge/LEARNING_LOG.md",
+        "plans/knowledge/UPTAKE.md",
+        "plans/STANDARDS.md",
+        "plans/playbooks/STD.md",
+        "plans/playbooks/OBSERVE.md",
+        "plans/playbooks/REVIEW.md",
+        "plans/playbooks/PLAN.md",
+        "plans/playbooks/CTX.md",
+        "plans/context/WORKER_BRIEF.md",
+        "plans/hq/HQ.json",
+        "TIMINGS.md"
+      ],
+      "links": [
+        "https://drive.google.com/file/d/1Kik4yCMe9bd8F_pl9LVrFBBihU-8nms0/view"
+      ],
+      "proposed_jobs": [
+        {
+          "title": "RE-RAISE (once): eye-check B029/B032/B035 narration load (4-5 sentences/beat vs <=2 target)",
+          "objective": "B029 carries 4 narration sentences, B032 5 sentences (36 words), B035 4 sentences - all over the ATTENTION.md one-idea-per-beat target of 1-2 sentences per beat (flag >=4), measured by attention_census.py on the live JSON (median 2 sentences/beat across B001-B039, max 5 at B032). Decide per beat whether to split the narration across beats, cut a sentence, or accept the load as written; do not reword Hadi-approved wording without his say-so. Evidence: attention_census.py 2026-12-11 17:41. First proposed learning-20261211-1747, re-raised once this run."
+        }
+      ],
+      "withdrawn": [
+        "clutter scorer on rendered frames (learning-1246, re-raised 1557)",
+        "execute PLN-PULSE-RETIME P1+P2 (B007/B010/B017/B020) (learning-1347, re-raised 1557)",
+        "execute PLN-PULSE-RETIME P5 (B031-B035) (learning-1347, re-raised 1557)",
+        "add missing B029 yacht pulse, P4 remainder (learning-1347, re-raised 1557)",
+        "RE-FILE LOST: P129 pauses (learning-1557)",
+        "RE-FILE LOST: P143 density (learning-1557)",
+        "eye-check B015/B005 caption speed (learning-1557)",
+        "frame-measure rendered label cap height B001-B040 (learning-1557)"
+      ]
     }
+  }
   ]
 }
