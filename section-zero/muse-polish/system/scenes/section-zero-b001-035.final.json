@@ -11507,6 +11507,66 @@
    "src": "assets/opening/assets/one-number/b009-remake/book-tilt-shadow-076.webp",
    "sha256": "56b67e3a17227fef196372e6111f0117844af64a625f378cebc9deb4ab534294",
    "note": "Ravi remake 2026-12-10 (Beat 009 shared camera): Blender -b -Y, own scripts"
+  },
+  "sticker-canoe": {
+   "src": "assets/opening/muse/final/sticker/canoe.webp",
+   "sha256": "bc234b6040e397ecf628aa1a001f4e55d1b4b0d5ad275cf67be91a8da6c17562",
+   "note": "Muse 2026-12-10 (Hadi 20:43): thick die-cut 1D sticker, Blender render (Muse script sticker_blender.py, auto-run off): ChatGPT original twod/assets/two-numbers/canoe-ceramic.png as face art, 3 px cream die-cut border, 12 px (≈2 poker chips) cream body, 1.6 px rounded edge, seen 25° from the front, floating 5 px above the tile. Face sits exactly on the old print box; canvas = box + 20 px each side."
+  },
+  "sticker-canoe-shadow": {
+   "src": "assets/opening/muse/final/sticker/canoe-shadow.webp",
+   "sha256": "0c4eb31b7d5ccda94ea7490ccfc83cad32413ecd39d5a8b787bdd10b17e9e45c",
+   "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
+  },
+  "sticker-galleon": {
+   "src": "assets/opening/muse/final/sticker/galleon.webp",
+   "sha256": "7422fa4524f086eeab03ef7f01d783e35d9378bc0b54b648614ac12b0c35842f",
+   "note": "Muse 2026-12-10 (Hadi 20:43): thick die-cut 1D sticker, Blender render (Muse script sticker_blender.py, auto-run off): ChatGPT original twod/assets/two-numbers/galleon-ceramic.png as face art, 3 px cream die-cut border, 12 px (≈2 poker chips) cream body, 1.6 px rounded edge, seen 25° from the front, floating 5 px above the tile. Face sits exactly on the old print box; canvas = box + 20 px each side."
+  },
+  "sticker-galleon-shadow": {
+   "src": "assets/opening/muse/final/sticker/galleon-shadow.webp",
+   "sha256": "832efbd3e48bdfad811e055b4729e7f3de6dc53f05bcd2c94ef18b5c108d7b4a",
+   "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
+  },
+  "sticker-yacht": {
+   "src": "assets/opening/muse/final/sticker/yacht.webp",
+   "sha256": "e8782d2afb41909079431e2ca63b5beaab9f4613305cb80c4b92a88c3ead2920",
+   "note": "Muse 2026-12-10 (Hadi 20:43): thick die-cut 1D sticker, Blender render (Muse script sticker_blender.py, auto-run off): ChatGPT original spatial/yacht.png as face art, 3 px cream die-cut border, 12 px (≈2 poker chips) cream body, 1.6 px rounded edge, seen 25° from the front, floating 5 px above the tile. Face sits exactly on the old print box; canvas = box + 20 px each side."
+  },
+  "sticker-yacht-shadow": {
+   "src": "assets/opening/muse/final/sticker/yacht-shadow.webp",
+   "sha256": "1f2ba894afe239b5de4a22b2b9904a0dfeb2f8ff4c0cb311bfda46235a3d081a",
+   "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
+  },
+  "sticker-yacht-rank": {
+   "src": "assets/opening/muse/final/sticker/yacht-rank.webp",
+   "sha256": "91e7d5b9b2f078a708102c79091ed7c02afd4df89360e56753e54b35017fe059",
+   "note": "Muse 2026-12-10 (Hadi 20:43): thick die-cut 1D sticker, Blender render (Muse script sticker_blender.py, auto-run off): ChatGPT original spatial/yacht.png as face art, 3 px cream die-cut border, 12 px (≈2 poker chips) cream body, 1.6 px rounded edge, seen 25° from the front, floating 5 px above the tile. Face sits exactly on the old print box; canvas = box + 20 px each side."
+  },
+  "sticker-yacht-rank-shadow": {
+   "src": "assets/opening/muse/final/sticker/yacht-rank-shadow.webp",
+   "sha256": "1ea5b99b929a2f34db4ba087020b6a572b44483aa26a19245debbf65078903a7",
+   "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
+  },
+  "sticker-galleon-rank": {
+   "src": "assets/opening/muse/final/sticker/galleon-rank.webp",
+   "sha256": "28e3352bf05afb39ca6ed95c5e168e87506e5b25da1176bfeee8d51647a0e96c",
+   "note": "Muse 2026-12-10 (Hadi 20:43): thick die-cut 1D sticker, Blender render (Muse script sticker_blender.py, auto-run off): ChatGPT original twod/assets/two-numbers/galleon-ceramic.png as face art, 3 px cream die-cut border, 12 px (≈2 poker chips) cream body, 1.6 px rounded edge, seen 25° from the front, floating 5 px above the tile. Face sits exactly on the old print box; canvas = box + 20 px each side."
+  },
+  "sticker-galleon-rank-shadow": {
+   "src": "assets/opening/muse/final/sticker/galleon-rank-shadow.webp",
+   "sha256": "35ad2fb7593ed834a13d4a58804a960ca43dddb5b82a03c5677a318da44a3880",
+   "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
+  },
+  "sticker-canoe-rank": {
+   "src": "assets/opening/muse/final/sticker/canoe-rank.webp",
+   "sha256": "be32e2373948d3f00393bfea56ea076da1a0821a1bc7aaf06bb39fe9e7f2c06d",
+   "note": "Muse 2026-12-10 (Hadi 20:43): thick die-cut 1D sticker, Blender render (Muse script sticker_blender.py, auto-run off): ChatGPT original twod/assets/two-numbers/canoe-ceramic.png as face art, 3 px cream die-cut border, 12 px (≈2 poker chips) cream body, 1.6 px rounded edge, seen 25° from the front, floating 5 px above the tile. Face sits exactly on the old print box; canvas = box + 20 px each side."
+  },
+  "sticker-canoe-rank-shadow": {
+   "src": "assets/opening/muse/final/sticker/canoe-rank-shadow.webp",
+   "sha256": "74f28b97576f55b99b26c212e68665a116654ec4f66d3236af407ee97c765522",
+   "note": "Shadow-only pass of the same Blender sticker on a shadow catcher (sun from upper left, 60° high, 6° soft), same canvas/box as the sticker."
   }
  },
  "cues": {
@@ -121513,14 +121573,49 @@
             ],
             "children": [
              {
+              "id": "yacht-print-contact-shadow",
+              "type": "image",
+              "asset": "sticker-yacht-shadow",
+              "box": [
+               -101,
+               173,
+               202,
+               187
+              ],
+              "time": [
+               "word-yacht",
+               "closing-cut"
+              ],
+              "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+              "origin": [
+               0.5,
+               0.893048
+              ],
+              "tracks": {
+               "opacity": [
+                [
+                 "word-yacht",
+                 0.325
+                ],
+                [
+                 [
+                  "word-yacht",
+                  0.075
+                 ],
+                 0.5
+                ]
+               ]
+              }
+             },
+             {
               "id": "yacht-print",
               "type": "image",
-              "asset": "yacht-print-motor",
+              "asset": "sticker-yacht",
               "box": [
-               -81,
-               193,
-               162,
-               147
+               -101,
+               173,
+               202,
+               187
               ],
               "time": [
                "word-yacht",
@@ -121528,7 +121623,7 @@
               ],
               "origin": [
                0.5,
-               1
+               0.893048
               ],
               "tracks": {
                "opacity": [
@@ -121544,7 +121639,8 @@
                  1
                 ]
                ]
-              }
+              },
+              "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
              },
              {
               "id": "yacht-stone",
@@ -125710,25 +125806,25 @@
                {
                 "id": "comparison-yacht-print-contact-shadow",
                 "type": "image",
-                "asset": "yacht-print-motor",
+                "asset": "sticker-yacht-shadow",
                 "box": [
-                 -81,
-                 193,
-                 162,
-                 147
+                 -101,
+                 173,
+                 202,
+                 187
                 ],
                 "time": [
                  "fold-yacht",
                  "closing-cut"
                 ],
+                "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+                "origin": [
+                 0.5,
+                 0.5
+                ],
                 "tracks": {
-                 "x": -79.5,
-                 "y": 195,
-                 "blur": 1.2,
-                 "opacity": 0.38,
-                 "brightness": 0
-                },
-                "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+                 "opacity": 0.5
+                }
                },
                {
                 "id": "comparison-yacht-stone-contact-shadow",
@@ -125757,16 +125853,16 @@
                 "id": "comparison-yacht-print",
                 "type": "image",
                 "box": [
-                 -81,
-                 193,
-                 162,
-                 147
+                 -101,
+                 173,
+                 202,
+                 187
                 ],
                 "time": [
                  "fold-yacht",
                  "closing-cut"
                 ],
-                "asset": "yacht-print-motor",
+                "asset": "sticker-yacht",
                 "tracks": {
                  "scale": 1
                 },
@@ -125774,7 +125870,8 @@
                 "origin": [
                  0.5,
                  0.5
-                ]
+                ],
+                "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
                },
                {
                 "id": "comparison-yacht-stone",
@@ -126227,14 +126324,49 @@
             ],
             "children": [
              {
+              "id": "canoe-print-contact-shadow",
+              "type": "image",
+              "asset": "sticker-canoe-shadow",
+              "box": [
+               -94.0,
+               250,
+               188,
+               105
+              ],
+              "time": [
+               "word-canoe",
+               "closing-cut"
+              ],
+              "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+              "origin": [
+               0.5,
+               0.809524
+              ],
+              "tracks": {
+               "opacity": [
+                [
+                 "word-canoe",
+                 0.325
+                ],
+                [
+                 [
+                  "word-canoe",
+                  0.075
+                 ],
+                 0.5
+                ]
+               ]
+              }
+             },
+             {
               "id": "canoe-print",
               "type": "image",
-              "asset": "one-number-canoe-print",
+              "asset": "sticker-canoe",
               "box": [
-               -74.0,
-               270,
-               148,
-               65
+               -94.0,
+               250,
+               188,
+               105
               ],
               "time": [
                "word-canoe",
@@ -126242,7 +126374,7 @@
               ],
               "origin": [
                0.5,
-               1
+               0.809524
               ],
               "tracks": {
                "opacity": [
@@ -126258,7 +126390,8 @@
                  1
                 ]
                ]
-              }
+              },
+              "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
              },
              {
               "id": "canoe-stone",
@@ -126987,77 +127120,76 @@
                  {
                   "id": "comparison-canoe-print-contact-shadow",
                   "type": "image",
-                  "asset": "one-number-canoe-print",
+                  "asset": "sticker-canoe-shadow",
                   "box": [
-                   -74.0,
-                   270,
-                   148,
-                   65
+                   -94.0,
+                   250,
+                   188,
+                   105
                   ],
                   "time": [
                    "swap-watch",
                    "closing-cut"
                   ],
+                  "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
                   "tracks": {
                    "x": [
                     [
                      65.1033333333,
-                     -72.5
+                     -94.0
                     ],
                     [
                      66.1283333333,
-                     -69.5
+                     -88.0
                     ],
                     [
                      67.1533333333,
-                     -72.5
+                     -94.0
                     ]
                    ],
                    "y": [
                     [
                      65.1033333333,
-                     272
+                     250
                     ],
                     [
                      66.1283333333,
-                     277
+                     259
                     ],
                     [
                      67.1533333333,
-                     272
+                     250
                     ]
                    ],
                    "blur": [
                     [
                      65.1033333333,
-                     1.2
+                     0
                     ],
                     [
                      66.1283333333,
-                     3.5
+                     4
                     ],
                     [
                      67.1533333333,
-                     1.2
+                     0
                     ]
                    ],
                    "opacity": [
                     [
                      65.1033333333,
-                     0.38
+                     0.5
                     ],
                     [
                      66.1283333333,
-                     0.26
+                     0.325
                     ],
                     [
                      67.1533333333,
-                     0.38
+                     0.5
                     ]
-                   ],
-                   "brightness": 0
-                  },
-                  "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
+                   ]
+                  }
                  },
                  {
                   "id": "comparison-canoe-stone-contact-shadow",
@@ -127137,19 +127269,20 @@
                  {
                   "id": "comparison-canoe-print",
                   "type": "image",
-                  "asset": "one-number-canoe-print",
+                  "asset": "sticker-canoe",
                   "box": [
-                   -74.0,
-                   270,
-                   148,
-                   65
+                   -94.0,
+                   250,
+                   188,
+                   105
                   ],
                   "time": [
                    "swap-watch",
                    "closing-cut"
                   ],
                   "tracks": {},
-                  "children": []
+                  "children": [],
+                  "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
                  },
                  {
                   "id": "comparison-canoe-stone",
@@ -127615,14 +127748,49 @@
             ],
             "children": [
              {
+              "id": "galleon-print-contact-shadow",
+              "type": "image",
+              "asset": "sticker-galleon-shadow",
+              "box": [
+               -95.0,
+               174,
+               190,
+               181
+              ],
+              "time": [
+               "word-galleon",
+               "closing-cut"
+              ],
+              "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+              "origin": [
+               0.5,
+               0.889503
+              ],
+              "tracks": {
+               "opacity": [
+                [
+                 "word-galleon",
+                 0.325
+                ],
+                [
+                 [
+                  "word-galleon",
+                  0.075
+                 ],
+                 0.5
+                ]
+               ]
+              }
+             },
+             {
               "id": "galleon-print",
               "type": "image",
-              "asset": "one-number-galleon-print",
+              "asset": "sticker-galleon",
               "box": [
-               -75.0,
-               194,
-               150,
-               141
+               -95.0,
+               174,
+               190,
+               181
               ],
               "time": [
                "word-galleon",
@@ -127630,7 +127798,7 @@
               ],
               "origin": [
                0.5,
-               1
+               0.889503
               ],
               "tracks": {
                "opacity": [
@@ -127647,7 +127815,7 @@
                 ]
                ]
               },
-              "mask": "galleon-print-matte"
+              "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
              },
              {
               "id": "galleon-stone",
@@ -128435,22 +128603,96 @@
                   "why": "1D sticker shadow (story rule: material progression): the sticker's own silhouette (its picture drawn black, brightness 0), offset 1.5/2 px down-right like the other shadows on the tray (light from upper left), 1.2 px blur, low opacity, so it reads as a flat sticker lying on the paper, not a floating object. During the B014 swap lift (same keys as the sticker's scale) it grows and softens slightly, then returns to the tight sticker shadow on landing. Replaces the hidden rectangular slip shadow (Hadi 2026-12-10 20:16)."
                  },
                  {
-                  "id": "comparison-galleon-print",
+                  "id": "comparison-galleon-print-contact-shadow",
                   "type": "image",
+                  "asset": "sticker-galleon-shadow",
                   "box": [
-                   -75.0,
-                   194,
-                   150,
-                   141
+                   -95.0,
+                   174,
+                   190,
+                   181
                   ],
                   "time": [
                    "fold-galleon",
                    "closing-cut"
                   ],
-                  "asset": "one-number-galleon-print",
+                  "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+                  "tracks": {
+                   "x": [
+                    [
+                     64.7533333333,
+                     -95.0
+                    ],
+                    [
+                     65.7783333333,
+                     -89.0
+                    ],
+                    [
+                     66.8033333333,
+                     -95.0
+                    ]
+                   ],
+                   "y": [
+                    [
+                     64.7533333333,
+                     174
+                    ],
+                    [
+                     65.7783333333,
+                     183
+                    ],
+                    [
+                     66.8033333333,
+                     174
+                    ]
+                   ],
+                   "blur": [
+                    [
+                     64.7533333333,
+                     0
+                    ],
+                    [
+                     65.7783333333,
+                     4
+                    ],
+                    [
+                     66.8033333333,
+                     0
+                    ]
+                   ],
+                   "opacity": [
+                    [
+                     64.7533333333,
+                     0.5
+                    ],
+                    [
+                     65.7783333333,
+                     0.325
+                    ],
+                    [
+                     66.8033333333,
+                     0.5
+                    ]
+                   ]
+                  }
+                 },
+                 {
+                  "id": "comparison-galleon-print",
+                  "type": "image",
+                  "box": [
+                   -95.0,
+                   174,
+                   190,
+                   181
+                  ],
+                  "time": [
+                   "fold-galleon",
+                   "closing-cut"
+                  ],
+                  "asset": "sticker-galleon",
                   "tracks": {},
-                  "mask": "galleon-print-matte",
-                  "children": []
+                  "children": [],
+                  "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
                  },
                  {
                   "id": "comparison-galleon-stone",
@@ -134611,47 +134853,9 @@
                "closing-cut"
               ],
               "tracks": {
-               "x": [
-                [
-                 "size-these",
-                 -76.5
-                ],
-                [
-                 [
-                  "size-these",
-                  0.63
-                 ],
-                 -83.1
-                ]
-               ],
-               "y": [
-                [
-                 "size-these",
-                 290.56756756756755
-                ],
-                [
-                 [
-                  "size-these",
-                  0.63
-                 ],
-                 277.56756756756755
-                ]
-               ],
-               "blur": [
-                [
-                 "size-these",
-                 5
-                ],
-                [
-                 [
-                  "size-these",
-                  0.63
-                 ],
-                 1.4
-                ]
-               ],
-               "opacity": 0.27
-              }
+               "opacity": 0
+              },
+              "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
              },
              {
               "id": "rank-glass-canoe",
@@ -134667,23 +134871,46 @@
                "size-these",
                "closing-cut"
               ],
-              "tracks": {}
+              "tracks": {
+               "opacity": 0
+              },
+              "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
              },
              {
-              "id": "rank-print-canoe",
+              "id": "rank-print-canoe-contact-shadow",
               "type": "image",
-              "asset": "one-number-canoe-print",
+              "asset": "sticker-canoe-rank-shadow",
               "box": [
-               -54.0,
-               291.56756756756755,
-               108,
-               47.432432432432435
+               -74.0,
+               271.56756756756755,
+               148,
+               87.43243243243244
               ],
               "time": [
                "size-these",
                "closing-cut"
               ],
-              "tracks": {}
+              "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+              "tracks": {
+               "opacity": 0.5
+              }
+             },
+             {
+              "id": "rank-print-canoe",
+              "type": "image",
+              "asset": "sticker-canoe-rank",
+              "box": [
+               -74.0,
+               271.56756756756755,
+               148,
+               87.43243243243244
+              ],
+              "time": [
+               "size-these",
+               "closing-cut"
+              ],
+              "tracks": {},
+              "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
              },
              {
               "id": "rank-word-canoe",
@@ -134766,12 +134993,12 @@
              "y": [
               [
                "size-these",
-               -431
+               -36
               ],
               [
                [
                 "size-these",
-                0.63
+                0.5
                ],
                0
               ]
@@ -134801,12 +135028,26 @@
                ],
                0
               ]
+             ],
+             "opacity": [
+              [
+               "size-these",
+               0
+              ],
+              [
+               [
+                "size-these",
+                0.3
+               ],
+               1
+              ]
              ]
             },
             "origin": [
              0,
              1
-            ]
+            ],
+            "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
            }
           ],
           "tracks": {}
@@ -134854,47 +135095,9 @@
                "closing-cut"
               ],
               "tracks": {
-               "x": [
-                [
-                 "size-three",
-                 -85.5
-                ],
-                [
-                 [
-                  "size-three",
-                  0.66
-                 ],
-                 -92.1
-                ]
-               ],
-               "y": [
-                [
-                 "size-three",
-                 189.21379310344827
-                ],
-                [
-                 [
-                  "size-three",
-                  0.66
-                 ],
-                 176.21379310344827
-                ]
-               ],
-               "blur": [
-                [
-                 "size-three",
-                 5
-                ],
-                [
-                 [
-                  "size-three",
-                  0.66
-                 ],
-                 1.4
-                ]
-               ],
-               "opacity": 0.27
-              }
+               "opacity": 0
+              },
+              "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
              },
              {
               "id": "rank-glass-yacht",
@@ -134910,23 +135113,46 @@
                "size-three",
                "closing-cut"
               ],
-              "tracks": {}
+              "tracks": {
+               "opacity": 0
+              },
+              "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
              },
              {
-              "id": "rank-print-yacht",
+              "id": "rank-print-yacht-contact-shadow",
               "type": "image",
-              "asset": "yacht-print-motor",
+              "asset": "sticker-yacht-rank-shadow",
               "box": [
-               -89.0,
-               182.2569,
-               178,
-               161.5
+               -109.0,
+               162.2569,
+               218,
+               201.5
               ],
               "time": [
                "size-three",
                "closing-cut"
               ],
-              "tracks": {}
+              "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+              "tracks": {
+               "opacity": 0.5
+              }
+             },
+             {
+              "id": "rank-print-yacht",
+              "type": "image",
+              "asset": "sticker-yacht-rank",
+              "box": [
+               -109.0,
+               162.2569,
+               218,
+               201.5
+              ],
+              "time": [
+               "size-three",
+               "closing-cut"
+              ],
+              "tracks": {},
+              "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
              },
              {
               "id": "rank-word-yacht",
@@ -135056,12 +135282,12 @@
              "y": [
               [
                "size-three",
-               -431
+               -36
               ],
               [
                [
                 "size-three",
-                0.66
+                0.5
                ],
                0
               ]
@@ -135091,12 +135317,26 @@
                ],
                0
               ]
+             ],
+             "opacity": [
+              [
+               "size-three",
+               0
+              ],
+              [
+               [
+                "size-three",
+                0.3
+               ],
+               1
+              ]
              ]
             },
             "origin": [
              0,
              1
-            ]
+            ],
+            "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
            },
            {
             "id": "recap-yacht-tag",
@@ -135866,47 +136106,9 @@
                "closing-cut"
               ],
               "tracks": {
-               "x": [
-                [
-                 "size-vessels",
-                 -106.0
-                ],
-                [
-                 [
-                  "size-vessels",
-                  0.83
-                 ],
-                 -112.6
-                ]
-               ],
-               "y": [
-                [
-                 "size-vessels",
-                 142.48
-                ],
-                [
-                 [
-                  "size-vessels",
-                  0.83
-                 ],
-                 129.48
-                ]
-               ],
-               "blur": [
-                [
-                 "size-vessels",
-                 5
-                ],
-                [
-                 [
-                  "size-vessels",
-                  0.83
-                 ],
-                 1.4
-                ]
-               ],
-               "opacity": 0.27
-              }
+               "opacity": 0
+              },
+              "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
              },
              {
               "id": "rank-glass-galleon",
@@ -135922,24 +136124,46 @@
                "size-vessels",
                "closing-cut"
               ],
-              "tracks": {}
+              "tracks": {
+               "opacity": 0
+              },
+              "why": "Hidden (pale rectangle behind a sticker; same fix as v12 in B011–B015). The sticker carries its own shadow."
+             },
+             {
+              "id": "rank-print-galleon-contact-shadow",
+              "type": "image",
+              "asset": "sticker-galleon-rank-shadow",
+              "box": [
+               -124.0,
+               123.47999999999999,
+               248,
+               235.52
+              ],
+              "time": [
+               "size-vessels",
+               "closing-cut"
+              ],
+              "why": "Rendered float shadow of the thick sticker (same Blender scene, shadow catcher), light from upper left like every tray shadow. Rest = sticker floating 5 px above the tile; while the sticker is lifted (B014 swap) the shadow moves further down-right, softens and fades a little, then returns on landing.",
+              "tracks": {
+               "opacity": 0.5
+              }
              },
              {
               "id": "rank-print-galleon",
               "type": "image",
-              "asset": "one-number-galleon-print",
+              "asset": "sticker-galleon-rank",
               "box": [
-               -104.0,
-               143.48,
-               208,
-               195.52
+               -124.0,
+               123.47999999999999,
+               248,
+               235.52
               ],
               "time": [
                "size-vessels",
                "closing-cut"
               ],
               "tracks": {},
-              "mask": "galleon-print-matte"
+              "why": "1D thick die-cut sticker (story rule MATERIAL PROGRESSION; Hadi 2026-12-10 20:43): flat 2D picture of the boat on a thick cream sticker body (about two poker chips), floating slightly above the tile. Face art = ChatGPT's ceramic original, the same object it becomes at the B021 lift; face kept exactly where the old print sat (box grown by 20 px each side for the border, edge and shadow)."
              },
              {
               "id": "trial-single-word-carriage",
@@ -136926,12 +137150,12 @@
              "y": [
               [
                "size-vessels",
-               -431
+               -36
               ],
               [
                [
                 "size-vessels",
-                0.83
+                0.5
                ],
                0
               ]
@@ -136961,12 +137185,26 @@
                ],
                0
               ]
+             ],
+             "opacity": [
+              [
+               "size-vessels",
+               0
+              ],
+              [
+               [
+                "size-vessels",
+                0.3
+               ],
+               1
+              ]
              ]
             },
             "origin": [
              0,
              1
-            ]
+            ],
+            "why": "Entrance inside the tray (fade in + 36 px drop, as v12 cards in B013–B014); the old drop from y −431 started above the tray rim. Small x/angle settle kept."
            },
            {
             "id": "era-folio-carrier",
