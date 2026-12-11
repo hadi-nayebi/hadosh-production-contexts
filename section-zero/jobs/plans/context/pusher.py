@@ -133,6 +133,12 @@ def sweepable(rel):
     return True
 
 
+def fm_only(rel, rsha):
+    if not re.match(r'context/B\d{3}', rel) or not rsha or not os.path.exists(CACHE + rsha): return False
+    body = lambda t: re.sub(r'^---\n.*?\n---\n', '', t, count=1, flags=re.S)
+    return body(open(CACHE + rsha, 'rb').read().decode(errors='replace')) == body(open(L + rel, 'rb').read().decode(errors='replace'))
+
+
 def drift(rem, skip):
     out, unowned = [], 0
     nowt = time.time()
@@ -147,6 +153,7 @@ def drift(rem, skip):
         if rem.get(PRE + rel) == blob_sha(open(p, 'rb').read()): continue
         if nowt - os.path.getmtime(p) < 120: continue
         if sweepable(rel): out.append(rel)
+        elif fm_only(rel, rem.get(PRE + rel)): out.append(rel)   # beat front matter recomputed, body unchanged
         else: unowned += 1
     return sorted(out), unowned
 
@@ -294,6 +301,7 @@ def cycle():
         gitq.put_back(entries); made = []
         notes.append(f'ERROR {type(ex).__name__}: {str(ex)[:200]}')
         sweep, unowned = [], 0
+    gitq.done_inflight()
     st['last'] = {'at': now_ny().isoformat(), 'commits': len(made), 'calls': api.n}
     save_state(st)
     hour = len([t for t in st['calls'] if t > time.time() - 3600])
@@ -312,6 +320,8 @@ def main(a):
     if '--loop' in a:
         i = a.index('--loop'); every = int(a[i + 1]) if len(a) > i + 1 and a[i + 1].isdigit() else 60
         open(HID + 'pusher.pid', 'w').write(str(os.getpid()))
+        n = gitq.recover_inflight()
+        if n: log_line(f'START: {n} in-flight entries from a killed cycle put back in the queue')
         while True:
             t0 = time.time()
             try: cycle()
