@@ -84,3 +84,4 @@
 | 2026-12-11 07:34:59 | CND-8 | REVIEW | CONDENSED by CND-8 |
 | 2026-12-11 07:35:08 | CND-8 | COMPOSITE | CONDENSED by CND-8 |
 | 2026-12-11 07:35:18 | J0214 | CONDENSED | CONDENSED: builds filed as JSON-M condense with COMPOSITE; check STANDARDS for a missing rule before writing a playbook-only number (safe area was in no doc) |
+| 2026-12-11 07:43:33 | J0215 | REVIEW | REVIEW: named-camera fixes - check coverage by pixels (left col / edges) not just x>0 math (x up to +5 px is hidden by CX zoom origin + wider art); render one mid-shrink frame of any print/inset riding a second camera; live branch may have moved (b001761) so integration must re-check the root cameras section merges cleanly |
