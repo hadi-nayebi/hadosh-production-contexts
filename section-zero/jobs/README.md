@@ -9,7 +9,7 @@ Git history of this branch is the project's continuous memory: every job state c
 - Branch: https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs
 - Pending list / queue: https://github.com/hadi-nayebi/hadosh-production-contexts/blob/muse/sz-jobs/section-zero/jobs/QUEUE.md
 - Job ledger (one row per job, start/end/status/effectiveness): https://github.com/hadi-nayebi/hadosh-production-contexts/blob/muse/sz-jobs/section-zero/jobs/JOBS.md
-- Pending job objectives: https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/jobs/pending
+- Pending job objectives: https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/jobs/pending (yes, `jobs/jobs/`: the job-system root is `section-zero/jobs/` and inside it the job folders live in `jobs/`; locally that is `plans/jobs/pending/`. In the table below paths are relative to `section-zero/jobs/`.)
 - Worker lanes (the nine): https://github.com/hadi-nayebi/hadosh-production-contexts/blob/muse/sz-jobs/section-zero/jobs/ALLOCATION.md
 - How jobs are run: https://github.com/hadi-nayebi/hadosh-production-contexts/blob/muse/sz-jobs/section-zero/jobs/DISPATCH.md
 - Playbooks (how each job type is done, with timings and lessons): https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/playbooks

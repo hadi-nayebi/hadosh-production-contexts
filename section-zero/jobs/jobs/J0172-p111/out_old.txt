@@ -1,0 +1,63 @@
+T1 claim: two copies claim the same lock at the same moment (P103 regression)
+  rc {'museA': 1, 'museB': 0}
+  $ jobs pull -> rc 0 | {"pulled": "5aac144", "files": 3} | 
+  $ jobs pull -> rc 0 | {"pulled": "5aac144", "files": 3} | 
+T2 failed check (job end without --effective) makes no commit and changes nothing
+  $ job end J0001 -> rc 1 |  | ive: <metric before→after>" | "no effect: ..." | "faked: ..." | "pending: <metric> BEFORE <n>, VERIFY measures AFTER" | "n/a: <why>" (P090: every row)
+  newest commit: sync: job end needs --effective "effective: <metric before→after>" | "no effect: ..." | "faked: ..." | "pending: <metric> BEFORE <n>, VERIFY measures AFTER" | "n/a: <why>" (P090: every row)
+T3 TOOL needs plans/playbooks/TOOL.md now
+  $ job start --family -> rc 0 | J0003 | 
+  $ job start --family -> rc 0 | J0004 | 
+T4 job ready --note (P100 runner) still works
+  $ job pause J0004 -> rc 0 |  | 
+  $ job ready J0004 -> rc 0 |  | 
+T5 same row changed on both sides -> one row after merge (latest state wins)
+  $ jobs pull -> rc 0 | {"pulled": "cc7f10b", "files": 4} | 
+  $ job set J0004 -> rc 0 |  | 
+  $ job end J0004 -> rc 0 |  | 
+  $ jobs pull -> rc 0 | {"pulled": "05a3d86", "files": 5} | 
+  B rows for J0004 : ['| J0004 | FIX | TOOL…running', '| J0004 | FIX | TOOL…pass']
+  $ job audit -> rc 0 | tiveness 0 []
+self-reviews 0 []
+running > 2 h (close or re-queue) 0 [] | 
+T6 two different jobs with the same id (offline start) are both kept and reported
+  $ job start --family -> rc 0 | J0005 | 
+  $ job start --family -> rc 0 | J0005 | 
+  $ jobs pull -> rc 0 | {"pulled": "5bf69fd", "files": 5} | 
+  $ job audit -> rc 0 | tiveness 0 []
+self-reviews 0 []
+running > 2 h (close or re-queue) 0 [] | 
+T7 hourly one-liner: jobs push -m (no changes -> no commit; a doc change -> one commit)
+  $ jobs push -m -> rc 0 | sync: first push of scratch playbooks | 
+  $ jobs push -m -> rc 0 | sync: hourly test | 
+  $ jobs push -m -> rc 0 | sync: hourly test | 
+commits on scratch branch, newest first:
+   sync: hourly test
+   sync: first push of scratch playbooks
+   J0005 start P995 —: P995 online
+   J0004 end pass eff=n/a P997 —: none: test
+   J0004 ready P997 —: renders done
+   J0004 pause P997 —: wait render: look at frames
+   J0004 start P997 —: P997 tool with playbook
+   J0003 start P997 —: P997 tool without playbook
+   sync: job end needs --effective "effective: <metric before→after>" | "no effect: ..." | "faked: ..." | "pending: <metric> BEFORE <n>, VERIFY measures AFTER" | "n/a: <why>" (P090: every row)
+   J0002 queued P999 b999-999: b999-999 is held by J0001 2026-12-11 05:43:13: queue this job
+   J0001 start P999 b999-999: P999 claim by museB
+   test: scratch job branch (P111)
+RESULTS
+  PASS  T1 exactly one claim wins
+  PASS  T2 refused
+  FAIL  T2 no new commit
+  PASS  T2 ledger untouched
+  FAIL  T3 refused without TOOL.md
+  PASS  T3 accepted with TOOL.md
+  PASS  T2b pending local edit pushed by the next good command
+  PASS  T4 ready --note
+  FAIL  T5 one row
+  FAIL  T5 kept the ended row
+  FAIL  T5 audit clean
+  FAIL  T6 both kept + warned
+  PASS  T7 nothing to push -> no commit
+  PASS  T7 doc change -> one commit
+scratch branch deleted: True
+SOME FAIL
