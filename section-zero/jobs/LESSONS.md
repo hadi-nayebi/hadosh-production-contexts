@@ -106,3 +106,4 @@
 | 2026-12-11 08:35:20 | J0231 | CONDENSED | CONDENSED: most lessons arrive pre-written; condense checks cross-cutting docs (STANDARDS/COMPOSITE/DISPATCH) for the same rule |
 | 2026-12-11 08:47:18 | J0235 | REVIEW | Re-applied tool on new base: verify tool cmp + byte-reproduce output on JSON-only /tmp copy + coverage; ~4 min |
 | 2026-12-11 08:48:01 | J0233 | REVIEW | REVIEW: label-offset fixes proven by live-vs-after sorted pair diff of the same audit (edited in place) |
+| 2026-12-11 08:49:17 | J0224 | JSON-M | Group opacity in the DOM player is a true layer composite: fade the INCOMING slate group over the outgoing one (identical plate) for a clean dissolve; derive windows from the JSON itself (no extra fields) so time_insert shifts stay consistent |
