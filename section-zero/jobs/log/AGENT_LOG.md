@@ -179,7 +179,7 @@
 | 96a9ae2c | J0108 P093 B033 lets — 6648604, review pass, not merged | 2026-12-11 03:53:22 | 2026-12-11 04:17:23 |
 | b64d1629 | J0109 P094 backward review pass 1 — PAUSED, frames 80-240 rendering | 2026-12-11 04:04:29 | 2026-12-11 04:23:16 |
 | 527d499d | J0098 P078 b082a-d build — PAUSED 5a09176 | 2026-12-11 03:30:12 | 2026-12-11 04:38:11 |
-| dbf38702 | J0113 P101+P100 render infra | 2026-12-11 04:26:27 | 2026-12-11 05:25:15 done (J0137, merged b5710e3) |
+| dbf38702 | J0113 P101+P100 render infra | 2026-12-11 04:26:27 | 2026-12-11 05:25:15 |
 | 8d67b836 | J0087 voice modes — 8c5a94a PASS J0111, live 7b9932f | 2026-12-11 02:58:14 | 2026-12-11 04:56:00 |
 | 9df64270 | J0114 review J0069 e250857 — errored, runtime restart drain | 2026-12-11 04:36:06 | 2026-12-11 04:37:20 |
 | bf8634c0 | J0069 worker P054b+c — partial frames | — | 2026-12-11 04:42:05 |
@@ -204,39 +204,45 @@
 | f47f2543 | J0103 P092 Play fix — 6d45b39, live a3dda9b | 2026-12-11 03:46:09 | 2026-12-11 04:40:50 |
 | fcf977ed | J0104 P091 galleon circle — PAUSED 920f684 | 2026-12-11 03:47:18 | 2026-12-11 04:43:42 |
 | rev2-p091 | J0145 review J0119 P091-R galleon circle 1f31f74 — PASS | 2026-12-11 05:23:40 | 2026-12-11 05:26:01 |
-| 931f828d | J0121 P067m merge full score | 05:26:33 | paused (root lock J0128; RESUME.md) |
+2026-12-11 05:26:33 | 931f828d | J0121 P067m merge full score | paused (root lock J0128; RESUME.md)
 2026-12-11 05:27:10 4b7ae9de J0124/J0131 end: B036-040 live 649f6da, B041-045 live b8ff5b1, playUntil B045
-| 2026-12-11 05:28:00 | 0c1d9365 | P091-R end: J0119 merged live 0fe9448 (v62); reviewers J0133 FAIL, J0145 PASS |
-| 2026-12-11 05:28:57 | J0128 | released root lock (Ravi 05:29: P067m waiting); kept b026-030; root retaken only for final integrate |
+2026-12-11 05:28:00 | 0c1d9365 | P091-R end: J0119 merged live 0fe9448 (v62); reviewers J0133 FAIL, J0145 PASS
+2026-12-11 05:28:57 | J0128 | released root lock (Ravi 05:29: P067m waiting); kept b026-030; root retaken only for final integrate
 2026-12-11 05:29:58 | J0132 | p110-0b597ff4 | INTEGRATE A 13977da live (review J0136)
 - 05:31 b828e30f J0138 P112 done → live a246ed6 v64 (review J0168 pass)
 2026-12-11 05:32:17 | J0132 | p110-0b597ff4 | pipeline/wt refreshed to 13977da (36 files, blob-verified)
-| 2026-12-11 05:33 | 8cf4a05e | P115/J0169 CONDENSE REVIEW+JSON-M+TOOL | finished: CND-3/4/5, playbooks edited, new TOOL.md |
+| 8cf4a05e | P115/J0169 CONDENSE REVIEW+JSON-M+TOOL | 2026-12-11 05:29:23 | 2026-12-11 05:33:47 |
 | 2bb75a6e | J0125 review P086-V082 B082a-d | 2026-12-11 04:56:20 | running |
-| 2bb75a6e | J0125 review P086-V082 B082a-d | 2026-12-11 05:37:49 | end (PASS, live bb8c755) |
+| 2bb75a6e | J0125 review P086-V082 B082a-d | 2026-12-11 05:37:49 | 2026-12-11 05:38:10 |
 | ae18c5e3 | P077 BUILD b078-082 graph→sphere | 2026-12-11 05:28:43 | running |
 | 6fbec2e2 | P079 BUILD b083-086a language space | 2026-12-11 05:34:35 | running |
 | 21faaf35 | P111 TOOL sz_job.py fixes | 2026-12-11 05:34:35 | running |
 | 033f96f8 | P119 FAST-FIX b082a-d pulses | 2026-12-11 05:38:40 | running |
 | 57711e41 | live phone check v65 bb8c755 (B038 ring) | 2026-12-11 05:38:40 | running |
-| rev-p111 | REVIEW P111 | 05:46 | 05:49 |
+| rev-p111 | REVIEW P111 | 2026-12-11 05:46:03 | 2026-12-11 05:49:22 |
 | 21faaf35 | P111 sz_job fixes (J0172) | 2026-12-11 05:34:44 | 2026-12-11 05:50:59 |
-| 2026-12-11 05:52:32 | J0128 | paused for P067m music merge; root (05:28) + b026-030 released; resume in pending/P051.md |
-| 3220471d | P080 build b086b-087 | 2026-12-11 05:53:31 | paused (render request) 2026-12-11 06:16:33 |
-| 2026-12-11 05:54:12 | J0173 | 57711e41 | REVIEW | 05:39→05:54 done — OBS-backward2, jobs P122 P123 P126 P127 P128 |
+2026-12-11 05:52:32 | J0128 | paused for P067m music merge; root (05:28) + b026-030 released; resume in pending/P051.md
+| 3220471d | P080 build b086b-087 | 2026-12-11 05:53:31 | 2026-12-11 06:16:33 |
+| 57711e41 | OBS-backward2 review pass 2 (J0173) | 2026-12-11 05:39:12 | 2026-12-11 05:54:13 |
 2026-12-11 05:55:52 | J0132 | p110-0b597ff4 | INTEGRATE B 526124d live (review J0175)
-| a1403189 | FIX P123 J0179 | 2026-12-11 05:55:53 | paused 2026-12-11 06:15:14 (wait render) |
-| 2026-12-11 05:56:45 | J0170 | ae18c5e3 | JSON-M | 05:31→05:56 paused-for-verify — P077 B078–B082 rough build @ f30b5ea (muse/sz-b078-082), 20 frames checked; needs verify + integrate |
+| a1403189 | FIX P123 J0179 | 2026-12-11 05:55:53 | 2026-12-11 06:15:05 |
+| ae18c5e3 | P077 B078–B082 rough build (J0170) | 2026-12-11 05:31:44 | 2026-12-11 05:56:31 |
 2026-12-11 05:58:41 | J0132 | p110-0b597ff4 | P128 fix committed muse/sz-p128 7354cf2 (b036-040 end 1e9→294.867); review rev-j0132p128 dispatched
 | 6f1f1ad6 | P067m RESUME music merge | 2026-12-11 05:53:00 | running |
 | c7e31d6d | P122 FAST-FIX B022 galleon loop | 2026-12-11 05:55:11 | running |
 | f1a2cfd0 | V077 VERIFY P077 B078-082 | 2026-12-11 05:57:16 | running |
 | 6fbec2e2 | P079 BUILD b083-086a (J0171) | 2026-12-11 05:34:46 | running |
-| f1a2cfd0 | REVIEW V077/J0181 | 2026-12-11 06:21:04 | paused (root lock) |
-| 6fbec2e2 | P079 BUILD b083-086a (J0171) | 2026-12-11 06:22 | paused-for-verify (463b0d9) |
+| f1a2cfd0 | REVIEW V077/J0181 | 2026-12-11 05:57:46 | 2026-12-11 06:20:55 |
+| 6fbec2e2 | P079 BUILD b083-086a (J0171) | 2026-12-11 05:35:11 | 2026-12-11 06:21:52 |
 2026-12-11 06:22:19 | J0132 | p110-0b597ff4 | INTEGRATE P128 21f1423 (review J0183); job end done
 | 562120a | P081 build B088-B092b (J0189) | 2026-12-11 06:24:00 | running |
-| 7d665f6a | OBSERVE P131/J0191 | 2026-12-11 06:23:49 | end 06:25:39 |
-| c7e31d6d | FIX J0180/J0190 P122 galleon loop | 2026-12-11 05:55:20 | 2026-12-11 06:27:03 merged 16c396e |
+| 7d665f6a | OBSERVE P131/J0191 | 2026-12-11 06:23:49 | 2026-12-11 06:25:39 |
+| c7e31d6d | FIX J0180/J0190 P122 galleon loop | 2026-12-11 05:55:20 | 2026-12-11 06:27:03 |
 | 3a0076db | P082 build B093–B094d (J0192) | 2026-12-11 06:27:28 | running |
-| 2026-12-11 06:31 | 21b04b0e | J0193 CND-6 CONDENSE REVIEW | finished: REVIEW.md checks A–D edited in place, ledger fixes J0134/J0175 |
+2026-12-11 06:31 | 21b04b0e | J0193 CND-6 CONDENSE REVIEW | finished: REVIEW.md checks A-D edited in place, ledger fixes J0134/J0175
+| 3d3ffc19 | RESUME P080 B086b-087 (J0185) | 2026-12-11 06:21:17 | 2026-12-11 06:32:22 |
+| 698d9e3a | REVIEW J0186 music merge c5e3b6a | 2026-12-11 06:22:09 | running |
+| c20454c9 | VERIFY V079 B083-086a (J0187) | 2026-12-11 06:23:22 | running |
+| 39ec2138 | browser live check v69 B022 galleon | 2026-12-11 06:23:10 | running |
+| 23a4a8c0 | RESUME P123 pulses B036-040 (J0188) | 2026-12-11 06:23:37 | running |
+| 21b04b0e | CONDENSE CND-6 (J0193) | 2026-12-11 06:29:10 | 2026-12-11 06:31:01 |
