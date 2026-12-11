@@ -604,6 +604,44 @@
     const pivotScale = (pts, piv, s) => s === 1 ? pts : pts.map(z => [piv[0] + (z[0] - piv[0]) * s, piv[1] + (z[1] - piv[1]) * s, z[2]]);
 
     // one prim -> list of draw items {depth, fn}
+    // T5: non-even atlas view pick. atlas {frames[], atlasAz[], atlasEl[], pick:"nearest", hysteresisDeg};
+    // view from tracks viewAz/viewEl (prim tracks or top-level) else from the scene camera (eye seen from the point,
+    // relative to az0 * azDir). Distance sqrt((daz*cos el)^2 + del^2), daz wrapped to +-180. Hysteresis is a pure
+    // function of frame time: replay the choice on a fixed 1/fps grid from (t - window) forward, starting from plain
+    // nearest, so a frame never depends on what was drawn before it (identity renders stay pixel-identical).
+    const atlasView = (q, P, t, G) => {
+      const p = q.p, ta = q.tr.viewAz || (p.viewAz !== undefined ? (q._vaz = q._vaz || scene.track(p.viewAz)) : undefined);
+      const te = q.tr.viewEl || (p.viewEl !== undefined ? (q._vel = q._vel || scene.track(p.viewEl)) : undefined);
+      let az, el;
+      if (ta === undefined || te === undefined) {
+        const C = space.camera(G, scene.spec.size), e = V3.sub(C.eye, P);
+        az = (Math.atan2(e[1], e[0]) * 180 / Math.PI - (p.az0 || 0)) * (p.azDir || 1);
+        el = Math.atan2(e[2], Math.hypot(e[0], e[1])) * 180 / Math.PI;
+      }
+      if (ta !== undefined) az = sample(ta, t, az || 0);
+      if (te !== undefined) el = sample(te, t, el || 0);
+      return [az, el];
+    };
+    const atlasDist = (A, i, az, el) => {
+      const da = ((((A.atlasAz[i] - az) % 360) + 540) % 360) - 180, de = A.atlasEl[i] - el;
+      return Math.hypot(da * Math.cos(el * Math.PI / 180), de);
+    };
+    const atlasNearest = (A, az, el) => { let b = 0, bd = Infinity; for (let i = 0; i < A.atlasAz.length; i++) { const d = atlasDist(A, i, az, el); if (d < bd) { bd = d; b = i; } } return b; };
+    function atlasPick(q, A, P, t, G) {
+      const N = Math.min(A.atlasAz.length, A.atlasEl.length, (q.p._imgs || []).length), h = A.hysteresisDeg || 0;
+      if (!N) return 0;
+      const [az, el] = atlasView(q, P, t, G);
+      if (!(h > 0)) return Math.min(atlasNearest(A, az, el), N - 1);
+      const dt = 1 / (scene.spec.fps || 30), W = A.hysteresisWindow === undefined ? 2 : A.hysteresisWindow;
+      const steps = Math.round(W / dt);
+      let cur = -1;
+      for (let k = steps; k >= 0; k--) {  // grid anchored to t's frame index so neighbouring frames agree
+        const tk = Math.round(t / dt) * dt - k * dt, off = tk - t, [a, e] = k ? atlasView(q, P, t + off, G + off) : [az, el];
+        const b = atlasNearest(A, a, e);
+        if (cur < 0 || atlasDist(A, b, a, e) < atlasDist(A, cur, a, e) - h) cur = b;
+      }
+      return Math.min(cur, N - 1);
+    }
     function items(q, C, t, G) {
       const p = q.p, out = [];
       const alpha = clamp01(val(q, 'opacity', t, G, p.opacity === undefined ? 1 : p.opacity));
@@ -780,12 +818,15 @@
       } else if (p.kind === 'sprite') {  // T2: image billboard at a 3D point, scaled by depth; atlas picks a view by camera azimuth
         // {at (point name | [x,y,z]), asset | atlas [ids...], size (world width at the point, default 1),
         //  anchor [ax, ay] (0..1 of image, default [0.5, 1] bottom centre), az0 (deg, azimuth of atlas[0]), azDir (+1 | -1)}
+        // atlas may also be {frames, atlasAz, atlasEl, pick:'nearest', hysteresisDeg} (T5, non-even views; see atlasPick)
         // tracks: opacity, scale. Atlas view i covers azimuth az0 + i*360/N (nearest), azimuth = eye seen from the point.
         const P = Array.isArray(p.at) ? p.at : space.point(p.at, G), imgs = p._imgs || [];
         push([P], () => {
           const z = space.project(C, P); if (z[2] <= C.near || !imgs.length) return;
           let im = imgs[0];
-          if (imgs.length > 1 && !C.affine) {
+          const A = p.atlas && !Array.isArray(p.atlas) ? p.atlas : null;
+          if (A && A.atlasAz && A.atlasEl && imgs.length > 1) im = imgs[atlasPick(q, A, P, t, G)];
+          else if (imgs.length > 1 && !C.affine) {
             const e = V3.sub(C.eye, P), az = Math.atan2(e[1], e[0]) * 180 / Math.PI;
             const rel = ((((az - (p.az0 || 0)) * (p.azDir || 1)) % 360) + 360) % 360;
             im = imgs[Math.round(rel / (360 / imgs.length)) % imgs.length];
@@ -1069,7 +1110,7 @@
       } else if (n.type === 'space3d') {
         for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
         for (const pr of n.prims || []) if (pr.kind === 'sprite') {  // preload sprite images (asset or atlas views)
-          pr._imgs = await Promise.all((pr.atlas || [pr.asset]).map(async id => { const im = new Image(); im.src = (await this.image(id)).src; await im.decode(); return im; }));
+          pr._imgs = await Promise.all((pr.atlas ? (Array.isArray(pr.atlas) ? pr.atlas : pr.atlas.frames) : [pr.asset]).map(async id => { const im = new Image(); im.src = (await this.image(id)).src; await im.decode(); return im; }));
         }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
