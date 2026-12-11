@@ -12014,7 +12014,7 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": "B035",
+  "playUntil": "B045",
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
   "timeline": "B046-B082 and B083-B109 timed from the measured Ravi takes (P068/J0107, MANIFEST J0084): line + 0.6 s gap (0.9 s at a stretch boundary); B046-B082 spread their spare time over the gaps (more at stretch boundaries) because b041-045 and b082a-082d are fixed anchors while their builders work. B036-B045 and B082a-B082d keep their P066 windows; their builders place the takes (plans/jobs/J0107-voice-timeline/timeline.json). B001-B035 unchanged.",
   "retired_beats": [
