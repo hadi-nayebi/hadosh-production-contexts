@@ -4,6 +4,20 @@
   "show": 5,
   "entries": [
     {
+      "version": "v76",
+      "date": "2026-12-11T07:27:39-05:00",
+      "title": "Player: Jump list and stuck sound loading fixed",
+      "bullets": [
+        "The Jump list now shows the beat you are on; arrow keys move one beat instead of jumping back to Beat 1.",
+        "If one sound file stalls while loading, the player no longer hangs: it opens after about 45 seconds, plays without that line, says so, and adds the line when it arrives."
+      ],
+      "beats": "player",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "f7fa285",
+      "branch": "muse/sz-tool-p132"
+    },
+    {
       "version": "v75",
       "date": "2026-12-11T07:24:19-05:00",
       "title": "🎬 Beats 86b–87: the text calculator (rough)",
