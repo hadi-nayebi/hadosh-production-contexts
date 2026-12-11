@@ -1,0 +1,6 @@
+WARN    root layer slates: not referenced by any beat
+WARN    signal pulse-ball-b082a: pulse amount 0.5 outside 0.08-0.2
+WARN    signal pulse-ball-b082c: pulse amount 0.5 outside 0.08-0.2
+WARN    voice mode mixed: 81 clip(s) have no "hadi" take yet and fall back (voice-07, voice-b033-01, voice-b046, voice-b047, voice-b048, voice-b049, ...)
+INFO    273 fields marked "draft: needs Hadi"
+SUMMARY 0 errors, 4 warnings; 124 beats, 10 units, 16 motifs, 27 root layers; smoothness hits 0

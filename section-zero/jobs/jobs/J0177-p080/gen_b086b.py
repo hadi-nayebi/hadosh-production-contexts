@@ -295,7 +295,7 @@ def build(frag):
     labels.append(('boatness', 'boatness', 'J0177-chip-boatness', tuple(PV('off_bness', (0, -44))), 66, [[T('B087', bn - 0.1), 0], [T('B087', bn + 0.2), 1, 'standard']], None, False))
     # English/Spanish ink tags are already gone at B086a's end (P079 fades them at B086a start); the translation tag
     # is visible there at P079's 'tr-tag' point, offset (0, 50): it continues, then goes with the step.
-    tags = [('translation-b086a', 'tr-tag', 'J0177-tag-translation', (0, 50), 64, [[T(VB, -0.1), 1], [T(VB, st_fade[0]), 1], [T(VB, st_fade[1]), 0, 'standard']]),
+    tags = [('translation-b086a', 'tr-tag', 'J0177-tag-translation', tuple(PV('off_tr', (0, -175))), 64, [[T(VB, -0.1), 1], [T(VB, st_fade[0]), 1], [T(VB, st_fade[1]), 0, 'standard']]),
             ('concept', 'tagC', 'J0177-tag-concept-space', (0, 0), 70, [[T('B086e', ob('B086e', 'concept') - 0.05), 0], [T('B086e', ob('B086e', 'concept') + 0.3), 1, 'standard'],
                                                                        [T('B086e', ob('B086e', 'token') - 0.30), 1], [T('B086e', ob('B086e', 'token') - 0.05), 0, 'standard']]),  # sequential swap (J0185: crossfade showed ghost letters)
             ('token', 'tagC', 'J0177-tag-token-space', (0, 0), 70, [[T('B086e', ob('B086e', 'token') - 0.05), 0], [T('B086e', ob('B086e', 'token') + 0.25), 1, 'standard'],

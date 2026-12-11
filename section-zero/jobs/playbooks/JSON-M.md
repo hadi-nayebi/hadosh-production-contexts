@@ -36,6 +36,7 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    them against the audit's issue count: 8 audit runs (~3 s each) took B083–B086a from 433 flagged samples to 0 with no
    render (J0171). Translucent sheets/halos go on their own space3d canvas BEFORE the arrow canvas, or they wash the arrows.
 5b. Motion check, only for spans the audit flags or that depend on art: 30 fps frames of the move (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only <f0..f1> --png-dir plans/jobs/$J/` — warm, md5-identical to capture2, DISPATCH §3), contact sheet,
+   (a job worktree's player always differs from the warm server's, so warm_png falls back to a COLD capture: ~150 s for 17 frames + any lock wait — batch ALL frames in one call, render once after the audit is clean; J0189),
    track the prop centre vs its surface (must move together), and rim crossings (exits must not slide over the tray rim).
 6. RND-R proxy of the range ±1 s; watch it. Commit; execution log with sheet + proxy links.
 

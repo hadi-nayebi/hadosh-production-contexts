@@ -1,0 +1,157 @@
+{
+ "asset": "workshop-score",
+ "gain": 0.06,
+ "grid": {
+  "bpm": 67.994,
+  "beats_per_bar": 4,
+  "beat_s": 0.882435,
+  "bar_s": 3.529739,
+  "downbeat_s": 0.03,
+  "phrase_bars": 4,
+  "sections_at_bars": [
+   9,
+   45,
+   65,
+   69
+  ],
+  "measured_by": "tools/measure_music_grid.py (spectral-flux onsets, autocorrelation tempo, least-squares bar-line fit; 63 bars, offset IQR -10.0..+3.6 ms, drift -6.3 ms)"
+ },
+ "plan": {
+  "analysis": "workshop-score-analysis",
+  "start_bar": 1,
+  "anchors": [
+   {
+    "beat": "B036",
+    "bar": 65,
+    "why": "U04 lift into the third number: the score's section change (bar 65) opens the new space, as in MUSIC-EXT §2."
+   },
+   {
+    "beat": "B049",
+    "bar": 1,
+    "why": "U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
+   },
+   {
+    "beat": "B078",
+    "bar": 45,
+    "why": "U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
+   },
+   {
+    "beat": "B087",
+    "bar": 13,
+    "why": "U07 dictionary, text calculator, tree and the boatness ride: section B from its second phrase."
+   }
+  ],
+  "ending": {
+   "bars": [
+    63,
+    74
+   ],
+   "why": "The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
+  },
+  "xfade": {
+   "seam_hi": 0.7,
+   "seam_lo": 0.4,
+   "beats": [
+    1,
+    1,
+    2
+   ]
+  },
+  "fill": {
+   "jump": 0.25,
+   "off_phrase": 0.6,
+   "backward": 0.15,
+   "prefer_late": 0.5,
+   "cue_seam_weight": 1.0
+  },
+  "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits."
+ },
+ "duck": {
+  "source": "voice",
+  "depth_db": -6,
+  "attack_s": 0.04,
+  "preroll_s": 0.12,
+  "release_s": 0.6,
+  "hold_s": 1.0,
+  "rate_hz": 100,
+  "why": "Player-computed sidechain duck from the clip spans (no hand keys). STANDARDS §7: attack 20-50 ms, release 500-750 ms, hold through gaps < 1 s; preroll so the first syllable is clean. Voice already sits ~25 dB over the music, so -6 dB only lets the music breathe in pauses."
+ },
+ "why": "ONE continuous score for the whole film (Hadi 13:55 2026-12-10: one music bed, edits only on bar lines / phrase boundaries, short equal-power crossfades, auto-duck). Replaces the 7 hand-placed clips that copied ChatGPT's sub-bar retimes and its off-grid 4.73-bar jump at 212.2 s. workshop-score.mp3 is the only score (no stems, no lossless), so the extension past 4:22 reuses its own bars on its own grid.",
+ "edits": [
+  {
+   "bars": [
+    1,
+    64
+   ],
+   "at": 0.03,
+   "pre_s": 0.03,
+   "why": "score from its first bar on the film grid"
+  },
+  {
+   "bars": [
+    61,
+    68
+   ],
+   "at": 225.9333,
+   "xfade_beats": 1,
+   "seam": 0.791,
+   "why": "fill: loop seam 0.79 (bar 64 -> 61)"
+  },
+  {
+   "bars": [
+    49,
+    64
+   ],
+   "at": 254.1712,
+   "xfade_beats": 1,
+   "seam": 0.789,
+   "why": "fill: loop seam 0.79 (bar 68 -> 49)"
+  },
+  {
+   "bars": [
+    1,
+    58
+   ],
+   "at": 310.647,
+   "xfade_beats": 2,
+   "seam": 0.318,
+   "why": "anchor: bar 1 on B049 (311.875 s, downbeat -1.228 s) - U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
+  },
+  {
+   "bars": [
+    45,
+    66
+   ],
+   "at": 515.3719,
+   "xfade_beats": 2,
+   "seam": -0.138,
+   "why": "anchor: bar 45 on B078 (514.217 s, downbeat +1.155 s) - U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
+  },
+  {
+   "bars": [
+    1,
+    56
+   ],
+   "at": 593.0262,
+   "xfade_beats": 1,
+   "seam": 0.415,
+   "why": "fill: loop seam 0.41 (bar 66 -> 1)"
+  },
+  {
+   "bars": [
+    63,
+    74
+   ],
+   "at": 790.6915,
+   "xfade_beats": 2,
+   "seam": 0.284,
+   "why": "anchor: bar 63 on (end) (829.711 s, downbeat -39.019 s) - The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
+  }
+ ],
+ "generated": {
+  "by": "tools/music_fill.py",
+  "times": "scene",
+  "end_s": 829.711,
+  "closing_downbeat_s": 833.048
+ }
+}

@@ -4,25 +4,13 @@
    "beat": "B027",
    "at": 170.9,
    "delta": 7.7,
-   "warnings": [
-    {
-     "kind": "gain-ramp-across-T",
-     "where": "audio/score-5",
-     "detail": "158.145->179.145 ramp gets 7.7 s longer (slow level automation)"
-    }
-   ]
+   "warnings": []
   },
   {
    "beat": "B030",
    "at": 202.4,
    "delta": 2.79,
-   "warnings": [
-    {
-     "kind": "gain-ramp-across-T",
-     "where": "audio/score-6",
-     "detail": "195.845->210.845 ramp gets 2.79 s longer (slow level automation)"
-    }
-   ]
+   "warnings": []
   }
  ],
  "old": {

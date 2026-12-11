@@ -74,7 +74,7 @@
  {
   "id": "B009",
   "file": "voice-09.wav",
-  "text": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+  "text": "Let\u2019s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
   "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/one-number/voice-09.wav",
   "clone_seg": null,
   "mode": "match",
@@ -85,24 +85,6 @@
   "file": "voice-10-revised.wav",
   "text": "Give the computer a four and this list, and it can look up the word yacht.",
   "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/review-source/voice-10-revised.wav",
-  "clone_seg": null,
-  "mode": "match",
-  "why": ""
- },
- {
-  "id": "B011",
-  "file": "voice-11-revised.wav",
-  "text": "So one number can serve as a name tag.",
-  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/review-source/voice-11-revised.wav",
-  "clone_seg": null,
-  "mode": "match",
-  "why": ""
- },
- {
-  "id": "B012",
-  "file": "voice-12.wav",
-  "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
-  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/numbers-only/voice-12.wav",
   "clone_seg": null,
   "mode": "match",
   "why": ""
@@ -191,7 +173,7 @@
  {
   "id": "B035",
   "file": "B035_slide-the-speedboat.wav",
-  "text": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+  "text": "They\u2019re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
   "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B035_slide-the-speedboat.wav",
   "clone_seg": null,
   "mode": "match",
@@ -242,7 +224,7 @@
  {
   "id": "B040",
   "file": "B040_voice.wav",
-  "text": "Let’s keep a picture of this pattern, too.",
+  "text": "Let\u2019s keep a picture of this pattern, too.",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/snapshot.wav",
   "clone_seg": null,
   "mode": "match",
@@ -296,7 +278,7 @@
  {
   "id": "B046",
   "file": "B046_voice.wav",
-  "text": "To give purpose a direction of its own, we’d need a fourth number.",
+  "text": "To give purpose a direction of its own, we\u2019d need a fourth number.",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/fourth.wav",
   "clone_seg": null,
   "mode": "match",
@@ -305,7 +287,7 @@
  {
   "id": "B047",
   "file": "B047_voice.wav",
-  "text": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+  "text": "Where could its arrow go? There\u2019s no direction left in this room that\u2019s perpendicular to all three.",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/perpendicular.wav",
   "clone_seg": null,
   "mode": "match",
@@ -314,7 +296,7 @@
  {
   "id": "B048",
   "file": "B048_voice.wav",
-  "text": "Let’s step inside the computer and look at our map another way.",
+  "text": "Let\u2019s step inside the computer and look at our map another way.",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/entry.wav",
   "clone_seg": null,
   "mode": "match",
@@ -449,7 +431,7 @@
  {
   "id": "B063",
   "file": "B063_voice.wav",
-  "text": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+  "text": "Let\u2019s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice56.wav",
   "clone_seg": null,
   "mode": "match",
@@ -665,7 +647,7 @@
  {
   "id": "B083",
   "file": "B083_voice.wav",
-  "text": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+  "text": "We\u2019ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/83.wav",
   "clone_seg": null,
   "mode": "match",
@@ -674,7 +656,7 @@
  {
   "id": "B084",
   "file": "B084_voice.wav",
-  "text": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands.",
+  "text": "In English, it\u2019s boat. In Spanish, it\u2019s barco. See where the Spanish example lands.",
   "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/84.wav",
   "clone_seg": null,
   "mode": "match",
@@ -1003,5 +985,23 @@
   "clone_seg": null,
   "mode": "pace",
   "why": "new ending (Hadi 03:30, P089)"
+ },
+ {
+  "id": "B011",
+  "file": "voice-11-revised.wav",
+  "text": "So one number can serve as a name tag.",
+  "clone": "/home/hatch/workspace/section-zero/polish/plans/jobs/J0118-values-merge/wt6/system/scenes/assets/opening/review-source/voice-11-revised.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": "J0196: Ravi-only mode had no Ravi take for B011"
+ },
+ {
+  "id": "B012",
+  "file": "voice-12.wav",
+  "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+  "clone": "/home/hatch/workspace/section-zero/polish/plans/jobs/J0118-values-merge/wt6/system/scenes/assets/opening/assets/numbers-only/voice-12.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": "J0196: Ravi-only mode had no Ravi take for B012"
  }
 ]

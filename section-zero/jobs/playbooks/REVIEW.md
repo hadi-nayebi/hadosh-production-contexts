@@ -6,7 +6,7 @@ index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 Measured (CND-6, n=7 single-change reviews 05:26–06:23): median **5:20** (p25 3:19, p75 7:02; CND-3 was 2:52, n=14).
 Stretch verify (+ integrate): **23:09** (J0181, paused on the root lock) after 19:34 / 31:08 in CND-3, against an 8–15 min
 target; the overrun is render-queue load and lock waits, not checking. Build+review on the branch while a lock is held;
-take the lock only for the merge itself. Check JSON first (P099 rule), render only flagged spots. Log each check row.
+take the lock only for the merge itself (`job resume` refuses a REVIEW job — no `--of`; start a new REVIEW `--of <author job> --lock root` just for the merge, J0204). Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
 - **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
@@ -40,7 +40,8 @@ B. **Combined state.** Load live root + EVERY pending stretch fragment together 
 C. **Clocks and onsets, re-measured.** Convert word/film times to the node clock (node = film − 2.1333 s after 33.466 s)
    for node TRACK keys only — signal `at` values are film time (G), J0188; prove a pulse with a pre/peak frame pair diff.
    before judging any key, after reading which clock the voice clip itself is on (film vs node, J0184); re-measure every
-   pulse against the waveform onset (energy rise / fricative ZCR), never whisper word starts (70–180 ms off, J0124/J0179).
+   pulse against the waveform onset (energy rise / fricative ZCR), never whisper word starts (70–180 ms off, J0124/J0179); onset = first frame ≥ gap floor + 20 dB after the inter-word gap
+   (a %-of-peak rise lands mid-nasal on /m/, 35 ms late, J0194). Signals run on the global film clock G (J0188).
    Render the FIRST frame of each slate/edit/build boundary, not only mid-beat; leak sweeps use the same boundary frames
    (J0167 slates 2.13 s late, J0182 557 s leak).
 D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the label's own rows across ALL frames of the
@@ -100,6 +101,10 @@ is now mandatory.
 - Reusable checkers beat re-writing: slates/tree `plans/jobs/J0132-p110/review_d/check.py`, camera
   `plans/jobs/J0125-p086v082/audit2.py` (after a time insert, patch its sampling start to the film clock, J0128).
 - Tool reviews: re-run the author's scratch-branch tests plus one pure-function test of your own (J0176 7/7 dedupe).
+- `pipeline/wt` is not always clean live: hash-object it against the base AND current live trees before diffing
+  (J0186: it held live 21f1423 + an unpushed P122 edit in a file the reviewed commit also touched). Name the overlap in
+  the verdict so the integrator 3-way merges instead of copying files. Audio reviews: own stems (stem.py/voicesim.py)
+  on 48 kHz, joins vs score-downbeat p90, ebur128 on 32-bit files scaled −12 dB (pre-limiter peaks exceed 0 dBFS).
 - A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
   with it or flag it (J0134).
 
