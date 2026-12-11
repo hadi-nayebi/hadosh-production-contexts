@@ -49,3 +49,4 @@
 | 2026-12-11 05:37:43 | J0125 | REVIEW | REVIEW: root-sync merge note → + re-read live inside the merge script and integrate at once; retime = remap all keys (word-onset anchors + absolute space keys), drop time_insert holds on opening-only clocks (edited in place) |
 | 2026-12-11 05:49:22 | J0176 | REVIEW | REVIEW: none: diff is small and fully covered by scratch-branch tests; pure-function unit test of dedupe was the fast extra check |
 | 2026-12-11 05:49:29 | J0175 | REVIEW | none: reusable checker saved at plans/jobs/J0132-p110/review_d/check.py (TREE [SHA]); slates under root clock must be film-local |
+| 2026-12-11 05:50:54 | J0172 | TOOL | TOOL: test a ledger tool on a scratch branch with old vs new binary side by side — the old-tool run proves each test catches the bug (T3 exposed a 2nd bug: caller-side queued-row guess) |
