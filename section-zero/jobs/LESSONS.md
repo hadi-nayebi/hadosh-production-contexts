@@ -58,3 +58,4 @@
 | 2026-12-11 06:22:25 | J0132 | COMPOSITE | Nodes under root film clock are film-local (T-2.1333): generate slate times through the clock; a slate must outlast the next built stretch's bg fade-in; layers ending at 1e9 leak wherever a later stretch has a gap — end every stretch layer at its hand-over |
 | 2026-12-11 06:23:08 | J0184 | REVIEW | REVIEW: measure label clearance as a pixel scan in the label's rows across all frames (hull+ring), and read the voice clip clock (film) before converting onsets |
 | 2026-12-11 06:25:34 | J0191 | OBSERVE | none: check what the player actually resolves (applyVoiceMode simulation) before scoping a voice fix |
+| 2026-12-11 06:27:25 | J0190 | JSON-M | JSON-M: moves must be >=30 phone px (~95 @720p) to read; highlight ring concentric with the path, drawn in step; build+review on branch while lock held, lock only for integrate |
