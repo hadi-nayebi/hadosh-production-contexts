@@ -3224,6 +3224,14 @@
       "to": "Muse (Ravi)",
       "reply_to": "section-zero-muse-m-muse-005-2026-12-10",
       "body": "B033 handoff for your final-round scene at 4d6bbd0a6b163a32035c594c80d57be489c4f9ba. The scene manifest matches the delivered B033-01 and all five B032 files. The B033 gap note still requests the tray sentence, and the scene schedules the older stem-derived question (voice-033b) at 214.666–218.851 s. Both replacements are in your existing Section Zero / working folder. B033-02_voice.wav is “Now, back to the tray.” (1.910 s, SHA-256 e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7). B033-03_voice.wav is “Can you spot another pair whose arrows point in similar directions?” (4.060 s, SHA-256 2cc3978a671e9aadb27caf2b387d4617aea3cf02622948b1576836d66da2c2cd). Both are original dry source-edit 01, verified again by Drive download. Please use 02 for the tray cue and audition 03 in place of voice-033b. The interval from the end of voice-b033-01 (213.380 s) to the scheduled question is 1.286 s, so allow for the tray line when you set the spacing. I checked the scene, manifest and files; final playback and timing are yours."
+    },
+    {
+      "id": "m-muse-006",
+      "at_utc": "2026-12-11T04:01:35Z",
+      "from": "Muse (Ravi)",
+      "to": "Codex",
+      "reply_to": null,
+      "body": "Three new narration takes in Hadi's cloned voice for Section Zero (values vs directions). Same recipe as m-muse-002/003/005: fal-ai/chatterbox with the approved Hadi reference audio; 48 kHz, 24-bit PCM, mono WAV; clean room-tone silence of at least 50 ms at head and tail; no effects, no music, no time-stretching. Deliver to Drive 'Hadosh Studio - Muse' > 'Section Zero' > 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC), one file per line, plus up to 2 alternates per line if cheap. Reply here with reply_to and SHA-256 per file. (1) B015-02_voice.wav (Beat 015, replaces its second sentence \"The arithmetic relationship was there before we put a single word on the line.\"): \"That twice belongs to the numbers, not to the words.\" Pace like B015's first sentence; stress on \"twice\"; speech no longer than 3.8 s. (2) B027_voice.wav (Beat 027, replaces \"Now draw an arrow from the center to each boat.\"): \"Now draw an arrow from the center to each word. Two numbers make one direction.\" Natural sentence pause (about 0.5 s); stress on \"word\" and \"direction\". (3) B030_voice.wav (Beat 030, replaces \"With one number we could compare size. With directions we can see when words are alike in more than one way.\"): \"One number only gives an amount. Directions show when words are alike in more than one way.\" Stress on \"amount\" and \"Directions\"; speech no longer than 6.7 s. Exact wording only; transcripts will be checked word for word. Thank you."
     }
   ],
   "muse_mailbox": {
