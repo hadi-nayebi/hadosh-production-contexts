@@ -56,6 +56,15 @@ res['ghost_running'] = ghosts
 fam = collections.defaultdict(C)
 for j in jobs: fam[j.get('family')][j.get('status')] += 1
 res['family'] = {k: dict(v) for k, v in sorted(fam.items(), key=lambda kv: str(kv[0]))}
+try:  # plan readiness is COMPUTED from beat files (GATE-1854), never a hand-written line
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import completeness as _cp
+    _bs = [_cp.detail(f) for f in glob.glob(_cp.CTX + 'B*.md') if re.match(r'B\d', os.path.basename(f)) and '-ALT-' not in f]
+    res['beats'] = len(_bs)
+    res['plan_ready'] = sorted(d['beat'] for d in _bs if d['plan_ready'])
+    res['plan_ready_n'] = len(res['plan_ready'])
+except Exception as e:
+    res['plan_ready'] = {'error': str(e)}
 if '--json' in sys.argv or '--growth' in sys.argv:
     try:  # git-based productivity per job (jobgrowth.py, Hadi 15:44)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,5 +77,5 @@ if '--json' in sys.argv or '--growth' in sys.argv:
         res['growth'] = {'error': str(e)}
 if '--json' in sys.argv: print(json.dumps(res, indent=1, default=list))
 else:
-    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running'):
+    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running','plan_ready'):
         print(f'{k}: {res[k]}')
