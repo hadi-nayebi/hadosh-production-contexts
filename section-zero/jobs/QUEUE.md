@@ -183,3 +183,4 @@
 | P130 | Root-lock contention: root held 05:03–05:28 (P051-M2), 05:54→06:21+ (music). Rule+tool: take root ONLY for commit+integrate (≤2 min); builds/reviews never hold it; sz_job warns at 5 min hold and auto-flags in status. Consider making include lines in root auto-merged (additive) so integrates do not need root at all. | pending (tool) | 06:22 |
 | P131 | Ravi-only B036–B045 — premise false, already Ravi in both modes (J0191, FINDING.md) | done (no effect) | 06:25 |
 | P132 | Player bugs from phone check 06:46: Jump-to-beat resets to 0:00; paused ?t= view black until Play; load stall at sound 131/132. | running (fast fix) | 06:47 |
+| P133 | After VM replacement (~06:36) the async render_runner was not restarted (warm server was). Add runner + warm server to a startup unit / self-start in render_request.sh so frame jobs never wait on a dead runner. | pending (tool) | 06:55 |

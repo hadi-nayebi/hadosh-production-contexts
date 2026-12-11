@@ -182,3 +182,4 @@
 | J0197 | REVIEW | REVIEW | b082a-082d | 88e435a0 | Review+integrate P119 B082a-d pulses + houseboat re-take (8bbd029) (reviews J0174) | 2026-12-11 06:43:17 |  |  | running | — | — | — |  | ravi |
 | J0198 | REVIEW | REVIEW | b086b-087 | c20454c9 | V080 verify B086b–B087 (P080/J0177+J0185) (reviews J0177) (branch muse/sz-b086b-087) | 2026-12-11 06:45:11 |  |  | running | — | — | — |  | ravi |
 | J0199 | FIX | TOOL | — | ec9b1200 | P132 player: jump-to-beat, paused seek frame, stuck sound load (branch muse/sz-tool-p132) | 2026-12-11 06:48:43 |  |  | running | — | — | — |  | ravi |
+| J0200 | REVIEW | REVIEW | b088-092b | dfe31e13 | V081 verify B088-B092b (P081/J0189) (reviews J0189) (branch muse/sz-b088-092b) | 2026-12-11 06:54:34 |  |  | running | — | — | — |  | ravi |
