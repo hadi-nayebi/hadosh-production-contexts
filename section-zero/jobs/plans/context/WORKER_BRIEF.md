@@ -21,3 +21,5 @@ Report: the 5 verdicts, the CSV row, one line "playbook fix:" if errors came fro
 
 ## C PASS = 3 JOBS (HQ 13:33)
 If you are a C job you are ONE of FRM1 (first half of the beat's CLOCK range), FRM2 (second half) or CTX (notes from those frames). Hard cap 3 min. Write your report + flip your part's state first, then the beat-file edit. Do not do the other two parts.
+
+> HQ hq-20261211-1356: for every pass on B036-B070, plans/context/HADI_WALKTHROUGH_20261211-1352.md is a MANDATORY source — quote the matching step (src: hadi-chat 2026-12-11 13:52); log any conflict with cut/transcript as an OPEN item, never resolve it.
