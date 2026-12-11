@@ -120751,29 +120751,10 @@
            131.333333,
            1,
            "smooth"
-          ],
-          [
-           190.783333,
-           1
-          ],
-          [
-           190.791667,
-           0.8,
-           "hold"
-          ],
-          [
-           193.733333,
-           0.8,
-           "linear"
-          ],
-          [
-           194.7,
-           1.0,
-           "smooth"
           ]
          ]
         },
-        "why": "the horizontal axis is named: size (B022). Remade asset (final round 2026-12-10)."
+        "why": "the horizontal axis is named: size (B022). Remade asset (final round 2026-12-10). Stays at full strength through B030 and the word map: the cut's one-frame dim to 0.8 at 190.79 s (and recovery) is removed (Hadi 2026-12-10 21:31: labels faded at B030)."
        },
        {
         "id": "label-longer-history",
@@ -120795,29 +120776,14 @@
            138.8,
            1,
            "smooth"
-          ],
-          [
-           190.783333,
-           1
-          ],
-          [
-           190.791667,
-           0.34,
-           "hold"
-          ],
-          [
-           193.733333,
-           0.34,
-           "linear"
-          ],
-          [
-           194.7,
-           0.0,
-           "smooth"
           ]
          ]
         },
-        "why": "the upper half is named (B023). Remade asset (final round 2026-12-10)."
+        "why": "the upper half is named (B023). Remade asset (final round 2026-12-10). Full strength until 193.742 s, then the word-map copy (same picture, same place) takes over on the next frame at full strength, so it reads as one label. Removed: the cut's one-frame drop to ~0.34 at 190.79 s and the 1 s cross-fade between the two copies, which made the labels look washed out through B030 (Hadi 2026-12-10 21:31).",
+        "time": [
+         0,
+         193.741667
+        ]
        },
        {
         "id": "label-more-recent",
@@ -120839,29 +120805,14 @@
            143.0,
            1,
            "smooth"
-          ],
-          [
-           190.783333,
-           1
-          ],
-          [
-           190.791667,
-           0.33,
-           "hold"
-          ],
-          [
-           193.733333,
-           0.33,
-           "linear"
-          ],
-          [
-           194.7,
-           0.0,
-           "smooth"
           ]
          ]
         },
-        "why": "the lower half is named (B023). Remade asset (final round 2026-12-10)."
+        "why": "the lower half is named (B023). Remade asset (final round 2026-12-10). Full strength until 193.742 s, then the word-map copy (same picture, same place) takes over on the next frame at full strength, so it reads as one label. Removed: the cut's one-frame drop to ~0.34 at 190.79 s and the 1 s cross-fade between the two copies, which made the labels look washed out through B030 (Hadi 2026-12-10 21:31).",
+        "time": [
+         0,
+         193.741667
+        ]
        }
       ]
      }
@@ -142623,17 +142574,7 @@
        76
       ],
       "tracks": {
-       "opacity": [
-        [
-         193.733333,
-         0
-        ],
-        [
-         194.7,
-         1,
-         "smooth"
-        ]
-       ],
+       "opacity": 1,
        "x": [
         [
          193.733333,
@@ -142657,7 +142598,7 @@
         ]
        ]
       },
-      "why": "The \"longer-history\" name on the word map: from frame 5813 it takes over from the plane name at full strength and glides to its word-map place (measured per frame). A copy, so the original node stays unchanged before 193.733 s.",
+      "why": "The \"longer-history\" name on the word map: from frame 5813 it takes over from the plane name on the very next frame at full strength (no cross-fade; Hadi 2026-12-10 21:31) and glides to its word-map place (measured per frame). A copy, so the original node stays unchanged before 193.733 s.",
       "time": [
        193.741667,
        1000000000.0
@@ -142674,17 +142615,7 @@
        77
       ],
       "tracks": {
-       "opacity": [
-        [
-         193.733333,
-         0
-        ],
-        [
-         194.7,
-         1,
-         "smooth"
-        ]
-       ],
+       "opacity": 1,
        "x": [
         [
          193.733333,
@@ -142708,7 +142639,7 @@
         ]
        ]
       },
-      "why": "The \"more-recent\" name on the word map: from frame 5813 it takes over from the plane name at full strength and glides to its word-map place (measured per frame). A copy, so the original node stays unchanged before 193.733 s.",
+      "why": "The \"more-recent\" name on the word map: from frame 5813 it takes over from the plane name on the very next frame at full strength (no cross-fade; Hadi 2026-12-10 21:31) and glides to its word-map place (measured per frame). A copy, so the original node stays unchanged before 193.733 s.",
       "time": [
        193.741667,
        1000000000.0
