@@ -156,3 +156,4 @@
 | P114 | Render infra follow-ups: scene load outside fast cap, reuse one browser context, restore P100 pause extras lost in P103 merge (--wait reason, ready-if-renders-done), runner stop kills renders | pending (tool) | 05:26 |
 | P115 | TOOL condense (9 jobs) + REVIEW condense (10 jobs) | pending (condense) | 05:26 |
 | P113 | B036–B045 follow-ups: chip size, B040→B041 gap, music, stage join | pending | 05:26 |
+- 05:28 EST P091 DONE: Beat 22 galleon circle live 0fe9448 (v62), J0119; J0104 superseded. CONDENSE DUE for JSON-M (9) and REVIEW (12) — queue CONDENSED jobs.
