@@ -486,6 +486,7 @@
     };
     // polyline-set assets are fetched once at build (see build: scene.json3d)
     for (const q of prims) if (q.p.kind === 'polylineSet') q.asset = scene.json3d.get(q.p.asset);
+    for (const q of prims) if (q.p.kind === 'plane') q.img = scene.planeImgs.get(q.p.asset);
     // tips of arrows/lines, for "tip:<id>" refs (current drawn end, world units)
     const lineEnds = (q, G, t) => {
       const p = q.p;
@@ -740,6 +741,34 @@
             push(piece, () => { const kk = st.k; for (const seg of proj3(C, piece)) strokePath(seg, Object.assign({}, rst, { k: kk, cap: rst.cap || 'round' })); }); }
           if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
             push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
+        }
+      } else if (p.kind === 'plane') {  // T6: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12)}
+        // subdivided N x N; each cell = two affine-mapped image triangles (clip + transform), depth-sorted per cell
+        const im = q.img, N = Math.max(1, Math.round(p.subdiv || 12)), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+        const K = p.corners.map(r => space.point(r, G));
+        const W3 = (u, v) => V3.add(V3.lerp(K[0], K[1], u), V3.mul(V3.sub(V3.lerp(K[3], K[2], u), V3.lerp(K[0], K[1], u)), v));
+        const tri = (s0, s1, s2, t0, t1, t2) => {  // screen pts s*, image pts t*
+          const d = (t1[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (t1[1] - t0[1]); if (Math.abs(d) < 1e-9) return;
+          const ex = [s1[0] - s0[0], s2[0] - s0[0]], ey = [s1[1] - s0[1], s2[1] - s0[1]];
+          const ux = [t1[0] - t0[0], t2[0] - t0[0]], uy = [t1[1] - t0[1], t2[1] - t0[1]];
+          const a = (ex[0] * uy[1] - ex[1] * uy[0]) / d, c = (ex[1] * ux[0] - ex[0] * ux[1]) / d;
+          const b = (ey[0] * uy[1] - ey[1] * uy[0]) / d, dd = (ey[1] * ux[0] - ey[0] * ux[1]) / d;
+          // expand the clip triangle ~0.5px about its centroid to hide AA seams between cells
+          const cx = (s0[0] + s1[0] + s2[0]) / 3, cy = (s0[1] + s1[1] + s2[1]) / 3;
+          const g = P => { const dx = P[0] - cx, dy = P[1] - cy, l = Math.hypot(dx, dy) || 1; return [P[0] + dx / l * 0.6, P[1] + dy / l * 0.6]; };
+          const A = g(s0), B = g(s1), Cc = g(s2);
+          ctx.save(); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(Cc[0], Cc[1]); ctx.closePath(); ctx.clip();
+          ctx.globalAlpha = alpha; ctx.transform(a, b, c, dd, s0[0] - a * t0[0] - c * t0[1], s0[1] - b * t0[0] - dd * t0[1]);
+          ctx.drawImage(im, 0, 0); ctx.restore();
+        };
+        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+          const uv = [[i / N, j / N], [(i + 1) / N, j / N], [(i + 1) / N, (j + 1) / N], [i / N, (j + 1) / N]];
+          const P3 = uv.map(([u, v]) => W3(u, v));
+          if (!C.affine && P3.some(P => V3.dot(V3.sub(P, C.eye), C.view) <= C.near)) continue;  // cell behind near plane
+          push(P3, () => {
+            const S = P3.map(P => space.project(C, P)), T = uv.map(([u, v]) => [u * iw, v * ih]);
+            tri(S[0], S[1], S[2], T[0], T[1], T[2]); tri(S[0], S[2], S[3], T[0], T[2], T[3]);
+          });
         }
       } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
         const P = space.point(p.from, G);
@@ -1021,6 +1050,7 @@
         };
       } else if (n.type === 'space3d') {
         for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
+        for (const pr of n.prims || []) if (pr.kind === 'plane') { const im = await this.image(pr.asset); (this.planeImgs = this.planeImgs || new Map()).set(pr.asset, im); }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
