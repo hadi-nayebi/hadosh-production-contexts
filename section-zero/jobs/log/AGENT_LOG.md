@@ -232,3 +232,4 @@
 | c7e31d6d | P122 FAST-FIX B022 galleon loop | 2026-12-11 05:55:11 | running |
 | f1a2cfd0 | V077 VERIFY P077 B078-082 | 2026-12-11 05:57:16 | running |
 | 6fbec2e2 | P079 BUILD b083-086a (J0171) | 2026-12-11 05:34:46 | running |
+| f1a2cfd0 | REVIEW V077/J0181 | 2026-12-11 06:21:04 | paused (root lock) |
