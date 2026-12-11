@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 16:22 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 21:25 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -286,7 +286,7 @@
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | done 13:12 CTX-C-B036-R3 |
-| 0285 | B037 | C | RUNNING 16:21 CTX-C-B037-R0285 |
+| 0285 | B037 | C | pending 16:23 CTX-C-B037-R0285 |
 | 0286 | B038 | C | done 13:16 CTX-C-B038 (STATS row exists) |
 | 0287 | B039 | C | done 13:27 CTX-C-B039 |
 | 0288 | B040 | C | duplicate-done 13:42 CTX-C-B040-R2 (dup of 13:33-closed C-B040) |
@@ -2189,9 +2189,9 @@
 | 2195 | b111-115 | STD-T | pending 15:26 STD-T-b111-115 |
 | 2196 | b116-120 | STD-T | pending 15:26 STD-T-b116-120 |
 | 2197 | b121-124 | STD-T | pending 15:26 STD-T-b121-124 |
-| 2198 | B074-B082 | CODE | RUNNING 16:21 CTX-CODE-B074-B082 |
+| 2198 | B074-B082 | CODE | done-partial 16:23 CTX-CODE-B074-B082 |
 | 2199 | B001-B020 | C | pending 15:42 CTX-C-B001-B020 |
-| 2200 | B092-B107 | CODE | RUNNING 16:21 CTX-CODE-B092-B107 |
+| 2200 | B092-B107 | CODE | pending 16:23 CTX-CODE-B092-B107 |
 | 2201 | B001 | AUD | pending 15:42 CTX-AUD-B001 |
 | 2202 | B068-B070 | DOC | pending 15:42 CTX-DOC-B068-B070 |
 | 2203 | B082-B105 | RES | pending 15:52 CTX-RES-B082-B105 |
@@ -2208,7 +2208,7 @@
 | 2214 | B031 | REVIEW | pending 16:00 REVIEW-CODE-B031-RW |
 | 2215 | B032 | REVIEW | pending 16:00 REVIEW-CODE-B032-RW |
 | 2216 | B033 | REVIEW | pending 16:00 REVIEW-CODE-B033-RW |
-| 2217 | B046-050 | REVIEW | RUNNING 16:22 REVIEW-DOC-B046-050-RW |
+| 2217 | B046-050 | REVIEW | done 16:23 REVIEW-DOC-B046-050-RW |
 | 2218 | B048 | CODE | done 16:06 CTX-CODE-B048-FIX-CITE |
 | 2219 | ALL | RES | pending 16:06 RES-2219 |
 | 2220 | ALL | RES | pending 16:06 RES-2220 |
@@ -2236,3 +2236,8 @@
 | 2242 | ALL | CPT | pending 16:14 CTX-CPT-PAYOFF-ALL |
 | 2243 | B021 | CLK | pending 16:14 CTX-CLK-B021-B035-BATCH |
 | 2244 | ALL | RES | RUNNING 16:22 RES-SCOUT-1613 |
+| 2245 | B049 | RES | pending 16:23 RES-2245 |
+| 2246 | ALL | RES | pending 16:23 RES-2246 |
+| 2247 | ALL | RES | pending 16:23 RES-2247 |
+| 2248 | ALL | RES | pending 16:23 RES-2248 |
+| 2249 | B108 | RES | pending 16:23 RES-2249 |
