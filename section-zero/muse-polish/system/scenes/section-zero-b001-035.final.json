@@ -6102,19 +6102,19 @@
    "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/upright-transformer-warm.webp). scratch-final/assets/scripts/sign_finish.py: same per-channel mapping as rear-title -> upright-transformer-warm (fit err 0.0)"
   },
   "label-size": {
-   "src": "assets/opening/muse/final/label-size.webp",
-   "sha256": "e47914e698675a02d93e4200ca1b1fa70a28a1261ef469300bb48de76f063ab9",
-   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/b021-025/standin/label-size.webp). scratch-final/assets/scripts/labels.py + labels.json (size/shear/x-scale/offset fitted to the stand-in, Nelder-Mead); faint sage plaque from opening/axes labels.py art() (data) at 27% opacity; font: NotoSans-Bold (glaze/fonts)"
+   "src": "assets/opening/muse/b021-025/J0013-label-size.webp",
+   "sha256": "974b7d759a7da2c4ce4fe46b366671f788b2c9e717173ab3026eeb8d8d15ed2c",
+   "note": "P001 #5 (J0013, ee50de6f, 2026-12-10): re-typeset per STANDARDS v1.1 §6: NotoSans-Bold, cap 36 px as rendered at 1280x720 (asset 4x, node scale 0.25), solid opaque cream plaque (alpha 1.0, padding >= 0.38 cap) with a 2 px darker rim + tight shadow, ink (60,60,38) on cream (248,239,216). Script: pipeline/jobs/p001-exe-b-work/typeset_j0013.py. Replaces assets/opening/muse/final/label-size.webp."
   },
   "label-longer-history": {
-   "src": "assets/opening/muse/final/label-longer-history.webp",
-   "sha256": "626eb5df6eb464f6f70141729a94dfef79b78f45adb50d71acb7a8c25b8c1666",
-   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/b021-025/standin/label-longer-history.webp). scratch-final/assets/scripts/labels.py + labels.json (size/shear/x-scale/offset fitted to the stand-in, Nelder-Mead); faint sage plaque from opening/axes labels.py art() (data) at 27% opacity; font: NotoSans-Bold (glaze/fonts)"
+   "src": "assets/opening/muse/b021-025/J0013-label-longer-history.webp",
+   "sha256": "0201429a0490c1a900dfb73d68a5124887d5047c3775aeff264f48fa0d52d21e",
+   "note": "P001 #5 (J0013, ee50de6f, 2026-12-10): re-typeset per STANDARDS v1.1 §6: NotoSans-Bold, cap 36 px as rendered at 1280x720 (asset 4x, node scale 0.25), solid opaque cream plaque (alpha 1.0, padding >= 0.38 cap) with a 2 px darker rim + tight shadow, ink (60,60,38) on cream (248,239,216). Script: pipeline/jobs/p001-exe-b-work/typeset_j0013.py. Replaces assets/opening/muse/final/label-longer-history.webp."
   },
   "label-more-recent": {
-   "src": "assets/opening/muse/final/label-more-recent-designs.webp",
-   "sha256": "440083ff46ec0d3bdae31f443bb5705d5d8d32ebbc53256da4dd357baeba040e",
-   "note": "Muse final round 2026-12-10 (remade asset, replaces assets/opening/muse-derived/b021-025/standin/label-more-recent.webp). scratch-final/assets/scripts/labels.py + labels.json (size/shear/x-scale/offset fitted to the stand-in, Nelder-Mead); faint sage plaque from opening/axes labels.py art() (data) at 27% opacity; font: NotoSans-Bold (glaze/fonts)"
+   "src": "assets/opening/muse/b021-025/J0013-label-more-recent-designs.webp",
+   "sha256": "f0e75799e22d34e4c10199abc632fb03a9593119233747e69a88667f0e9088d8",
+   "note": "P001 #5 (J0013, ee50de6f, 2026-12-10): re-typeset per STANDARDS v1.1 §6: NotoSans-Bold, cap 36 px as rendered at 1280x720 (asset 4x, node scale 0.25), solid opaque cream plaque (alpha 1.0, padding >= 0.38 cap) with a 2 px darker rim + tight shadow, ink (60,60,38) on cream (248,239,216). Script: pipeline/jobs/p001-exe-b-work/typeset_j0013.py. Replaces assets/opening/muse/final/label-more-recent-designs.webp."
   },
   "chip-canoe": {
    "src": "assets/opening/muse/final/chip-canoe.webp",
