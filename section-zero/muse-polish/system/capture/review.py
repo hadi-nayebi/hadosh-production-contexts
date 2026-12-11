@@ -35,11 +35,34 @@ PY = sys.executable
 TZ = os.environ.get('MUSE_TZ', 'America/New_York')   # render-time stamp in the header
 
 # ---------------------------------------------------------------- serving files to the page
-_bytes = {}
+# P101: assets are served by CONTENT (/cas/<digest><ext>), not by path. Every job worktree hard-links or copies the same
+# asset files, so the same picture now has the same URL in every job scene: the warm page's browser memory cache serves
+# it again without a new request or decode, and a job scene reloads only its JSON plus the assets it really changed.
+# Before (path URLs) each job scene re-sent all ~1,700 files through the Playwright route (base64 over the driver pipe)
+# and re-decoded them: 60-120+ s per job scene under load. Bytes live in one bounded LRU (the old per-path dict grew
+# with every worktree and was never freed).
+from collections import OrderedDict
+CACHE_MAX = int(os.environ.get('MUSE_REVIEW_CACHE_MB', '320')) << 20
+_bytes = OrderedDict(); _bytes_n = [0]
+_digest = {}      # (dev, inode, mtime_ns, size) -> content digest; hard-linked copies share one entry
+_cas = {}         # digest -> a file currently holding those bytes
+STATS = {'fs': 0, 'cas': 0, 'bytes': 0}
+def _cached(key, load):
+    if key in _bytes: _bytes.move_to_end(key); return _bytes[key]
+    b = load(); _bytes[key] = b; _bytes_n[0] += len(b)
+    while _bytes_n[0] > CACHE_MAX and len(_bytes) > 1: _bytes_n[0] -= len(_bytes.popitem(last=False)[1])
+    return b
 def _file_bytes(f):
-    st = f.stat(); k = (str(f), st.st_mtime_ns)
-    if k not in _bytes: _bytes[k] = f.read_bytes()
-    return _bytes[k]
+    st = f.stat(); return _cached((str(f), st.st_mtime_ns), f.read_bytes)
+def _digest_of(p):
+    st = p.stat(); k = (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size); d = _digest.get(k)
+    if d is None:
+        h = hashlib.sha1()
+        with open(p, 'rb') as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b''): h.update(chunk)
+        d = _digest[k] = h.hexdigest()[:20]
+    _cas[d] = (p, k)
+    return d
 
 FS_ROOTS = [pathlib.Path.home().resolve(), pathlib.Path(tempfile.gettempdir()).resolve()]   # where job scenes may live
 def scene_url(scene, rev):
@@ -51,6 +74,14 @@ def scene_url(scene, rev):
 
 def serve(route):
     u = urlparse(route.request.url); path = unquote(u.path).lstrip('/')
+    if path.startswith('cas/'):
+        d = path[4:].split('.')[0]; f, k = _cas.get(d, (None, None))
+        if not (f and f.is_file()): return route.fulfill(status=404, body='not found')
+        st = f.stat()   # rewritten in place since the scene load? then these bytes are not <d> any more (review J0123)
+        if (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size) != k: return route.fulfill(status=409, body='asset changed: reload')
+        body = _cached(('cas', d), f.read_bytes); STATS['cas'] += 1; STATS['bytes'] += len(body)
+        return route.fulfill(status=200, body=body, headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream',
+                                                             'cache-control': 'public, max-age=31536000, immutable'})
     if path.startswith('fs/'):
         f = pathlib.Path('/' + path[3:]).resolve(); ok = any(r in f.parents for r in FS_ROOTS)
     else:
@@ -64,9 +95,10 @@ def serve(route):
             src = a.get('src') if isinstance(a, dict) else None
             if src and '://' not in src:
                 p = (f.parent / src.split('?')[0]).resolve()
-                if p.is_file(): a['src'] = src.split('?')[0] + '?m=%d' % p.stat().st_mtime_ns
+                if p.is_file(): a['src'] = '/cas/' + _digest_of(p) + p.suffix.lower()   # same bytes -> same URL in every job
         return route.fulfill(status=200, body=json.dumps(spec), headers={'content-type': 'application/json'})
-    route.fulfill(status=200, body=_file_bytes(f), headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream'})
+    body = _file_bytes(f); STATS['fs'] += 1; STATS['bytes'] += len(body)
+    route.fulfill(status=200, body=body, headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream'})
 
 LOAD_JS = """async url => {
   window.museError = null;
@@ -76,6 +108,18 @@ LOAD_JS = """async url => {
   for (const n of [...document.body.childNodes]) if (n.nodeType === 3) n.remove();   // stale 'Error: ...' text
   const film = await MuseScene.load(url, st); window.museFilm = film; await film.renderTime(0);
   return {fps: film.fps, frames: film.frames, size: film.spec.size}; }"""
+
+# P101: hold the pictures of the last KEEP_FILMS loaded films in the page, so their decoded images stay in the browser's
+# memory cache when the next (job) scene with mostly the same assets loads. Same-URL images are then not requested again.
+KEEP_FILMS = int(os.environ.get('MUSE_REVIEW_KEEP_FILMS', '1'))
+KEEP_JS = """n => { const k = window.__museKeep || (window.__museKeep = []), urls = new Set();
+  document.querySelectorAll('#stage img').forEach(i => i.src && urls.add(i.src));
+  document.querySelectorAll('#stage .n').forEach(e => { const m = /url\\("?([^")]+)"?\\)/.exec(e.style.backgroundImage || ''); if (m) urls.add(new URL(m[1], location.href).href); });
+  k.push([...urls].map(u => { const im = new Image(); im.src = u; return im; })); while (k.length > n) k.shift(); return urls.size; }"""
+
+def _load_log(t0, before):
+    d = {x: STATS[x] - before[x] for x in STATS}
+    return f"scene loaded in {time.time() - t0:.1f}s ({d['cas']} assets + {d['fs']} files sent, {d['bytes'] / 1e6:.1f} MB; rest from page cache)"
 
 class Renderer:
     """One warm browser page holding the player; reused across jobs."""
@@ -102,7 +146,7 @@ class Renderer:
     def render(self, job, log=print):
         scene = pathlib.Path(job['scene']).resolve(); spec = scene_include.load(scene)
         W, H = spec['size']; s = job['scale']; vp = (int(W * s) // 2 * 2, int(H * s) // 2 * 2)
-        t0 = time.time(); page = self._page(scene, vp); self.png_key = None
+        before = dict(STATS); t0 = time.time(); page = self._page(scene, vp); self.png_key = None
         self.rev += 1
         try:
             if self.fresh and self.first_scene == scene: info = page.evaluate('window.museReady')   # just loaded by goto
@@ -110,7 +154,7 @@ class Renderer:
         except Exception:
             self.page.close(); self.page = None; raise     # never keep a broken page: the next job starts clean
         page.evaluate(f"document.getElementById('stage').style.transform = 'scale({vp[0] / W})'")
-        log(f'scene loaded in {time.time() - t0:.1f}s')
+        page.evaluate(KEEP_JS, KEEP_FILMS); log(_load_log(t0, before))
         a, b = job['t0'], job['t1']; rfps = job['fps']
         if job.get('overlay', True): page.evaluate('d => museReview.init(d)', job['overlay_data'])
         else: page.evaluate("() => { if (window.museReview) museReview.init({header:{title:'',version:'',section:''},fps:30,beats:[],captions:[]}); document.querySelectorAll('body>div[style*=\"z-index: 2147483647\"]').forEach(e => e.remove()) }")
@@ -138,7 +182,7 @@ class Renderer:
         files = [pathlib.Path(x) for x in scene_include.fragment_files(scene)] + [
             (scene.parent / a['src'].split('?')[0]) for a in (spec.get('assets') or {}).values() if isinstance(a, dict) and a.get('src') and '://' not in a['src']]
         key = (str(scene), tuple((str(f), f.stat().st_mtime_ns if f.exists() else 0) for f in files))
-        t0 = time.time(); page = self._page(scene, vp)
+        before = dict(STATS); t0 = time.time(); page = self._page(scene, vp)
         if self.fresh: self.png_key = None
         if getattr(self, 'png_key', None) == key:
             info = page.evaluate('window.museFilm && {fps: museFilm.fps, frames: museFilm.frames, size: museFilm.spec.size}')
@@ -151,7 +195,7 @@ class Renderer:
             except Exception:
                 self.page.close(); self.page = None; self.png_key = None; raise
             self.png_key = key
-            log(f'scene loaded in {time.time() - t0:.1f}s')
+            page.evaluate(KEEP_JS, KEEP_FILMS); log(_load_log(t0, before))
         page.set_viewport_size({'width': W, 'height': H})
         page.evaluate("""() => { document.getElementById('stage').style.transform = 'none';
             document.querySelectorAll('body>div[style*="z-index: 2147483647"]').forEach(e => e.style.visibility = 'hidden'); }""")
@@ -291,7 +335,7 @@ def serve_forever():
         sys.exit(3)
     r = Renderer(); lock = threading.Lock()
     srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(4)
-    PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid()}))
+    PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid(), 'root': str(ROOT)}))   # root: warm_png compares players
     print('review server ready on port', srv.getsockname()[1], flush=True)
     while True:
         c, _ = srv.accept()
