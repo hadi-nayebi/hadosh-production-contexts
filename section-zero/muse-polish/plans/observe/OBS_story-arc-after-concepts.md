@@ -11,6 +11,8 @@
 5. Runtime **≈13:18**: the ness highway and the phrase→word chain fit inside it via trims (§3).
 Art style (Hadi 00:42): **C, Ryoji Ikeda-style hairlines** — the tree reads as lightning growing in all directions, ~a dozen local origins per arm, only a handful visited (B094a–l). Ravi's standards calls folded in (not questions): Chain A (things people make → inventions → technology); one junction label **"things people make"** in both passes (WordNet *artifact* = "a man-made object"; "build" retired); the ◆ difference symbol from B094i on; no prediction in this video.
 
+**P034 amendment (2026-12-11, J0043, `OBS_boatness-arc.md`):** M9 + M10 merge into one stretch **b094e-094j "Boatness, a possible word"** (35.5 s): boat+ness add → ness step moved to house → plain-words definitions → things people make → leans toward inventions → new → newness → small/quick → -ness "the quality of being". Plant at **B055** ("…a word you rarely hear", same length). B094k/B094l retire; tree J2 and technology stop dropped; swift → quick. Total **798.42 s = 13:18.4**. Rows below for b094e-094h / b094i-094l are superseded.
+
 ## 1. The arc (final)
 | # | Movement | Stretch | Picture (form only) |
 |---|---|---|---|

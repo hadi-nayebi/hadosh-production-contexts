@@ -1,4 +1,4 @@
-# Arc v4 beat map, B078-B107 (P033 / J0037). Data only; prints tables. Durations are TARGETS until takes are measured.
+# Arc v4 beat map (+P034 boatness arc, J0043: b094e-094j merged; B055 reword outside this range, same length), B078-B107 (P033 / J0037). Data only; prints tables. Durations are TARGETS until takes are measured.
 import json,sys
 TODAY={'B078':6.67,'B079':7.1,'B080':8.6,'B081':7.47,'B082':6.37,'B083':7.0,'B084':6.67,'B085':7.33,'B086':5.93,'B087':7.67,'B088':6.8,'B089':7.2,'B090':9.5,'B091':8.3,'B092':7.8,'B093':9.03,'B094':7.7,'B095':7.73,'B096':7.6,'B097':9.3,'B098':8.7,'B099':8.93,'B100':8.17,'B101':8.2,'B102':8.77,'B103':8.77,'B104':8.7,'B105':7.53,'B106':7.4,'B107':8.4}
 # status: keep = existing take, same timing · tighten = existing take, gaps tightened (speech never cut) · cut2 = existing take, 2nd sentence removed by JSON clip instance · reword = new take · new = new beat + new take
@@ -32,16 +32,13 @@ S=[
  ('B094b','new',6.0,"Some directions hold whole families of finer directions inside them, and their tips lead on to others."),
  ('B094c','new',4.5,"The deeper you go into a family, the more directions there are."),
  ('B094d','new',5.0,"It's a sketch: each family gets its own starting point. A real model uses one.")]),
-('b094e-094h','The ness highway',[
- ('B094e','new',6.5,"Boatness is two tokens, boat and ness. Ride the boat road, ness on top. House joins: things people make."),
- ('B094f','new',3.5,"Tree joins: things in the world. Each carries its own ness."),
- ('B094g','new',3.5,"Down to thing: nouns. Thingness is a real word."),
- ('B094h','new',6.0,"Small and swift join, where ness really lives. Every ness points one far way: the quality of being something.")]),
-('b094i-094l','Phrases become words',[
- ('B094i','new',4.5,"Boat and house together: things people make. We only see three of its directions."),
- ('B094j','new',4.5,"Sort them by how new the idea is, and the group leans one way: inventions."),
- ('B094k','new',4.0,"Inventions are ways of getting things done. One word for that: technology."),
- ('B094l','new',2.5,"Each phrase points where a single word points.")]),
+('b094e-094j','Boatness, a possible word (P034: merged ness highway + phrase chain)',[
+ ('B094e','new',6.0,"Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add."),
+ ('B094f','new',5.0,"Take boat away, and the ness step is left. Move that step to house: houseness."),
+ ('B094g','new',6.0,"In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way."),
+ ('B094h','new',6.0,"The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions."),
+ ('B094i','new',6.0,"An invention is something new. One word carries it, new, and new plus ness is a real word."),
+ ('B094j','new',6.5,"Small and quick join too. Every ness points one far way: the quality of being. That's where boatness pointed all along.")]),
 ('b095-097a','Sentences and paragraphs',[
  ('B095','tighten',7.0,None),('B096','keep',7.6,None),('B097','tighten',8.5,None),
  ('B097a','new',8.0,"Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.")]),
@@ -51,7 +48,7 @@ S=[
  ('B105','reword',6.0,"Hear the same word twice. If the words around it change, could its direction change too?"),
  ('B106','tighten',6.5,None),('B107','keep',8.4,None)]),
 ]
-RETIRED={'B090':'tokens split moves into B094e (ness highway)','B091':'superseded by the ness highway B094e–h','B098':'chapter dropped (Hadi 00:33 yes #3)','B100':'cut (yes #3); the tree shows the original map','B101':'cut (yes #3)','B103':'cut (yes #3); \"3 of many\" said at B094i','B104':'cut (yes #3); 12,288 moves to B092b'}
+RETIRED={'B094k':'P034: merged into b094e-094j (technology stop dropped)','B094l':'P034: generalization said at B094g','B090':'tokens split moves into B094e (ness highway)','B091':'superseded by the ness highway B094e–h','B098':'chapter dropped (Hadi 00:33 yes #3)','B100':'cut (yes #3); the tree shows the original map','B101':'cut (yes #3)','B103':'cut (yes #3); \"3 of many\" said at B094i','B104':'cut (yes #3); 12,288 moves to B092b'}
 WPS=3.6
 if __name__=='__main__':
     mode=sys.argv[1] if len(sys.argv)>1 else 'md'
@@ -64,7 +61,7 @@ if __name__=='__main__':
                 sp=f"{len(l.split())/WPS:.1f}" if l else ''
                 print(f"| {sid} · {tp} | {b} | {s} | {TODAY.get(b,0):.2f} | {t:.2f} | {sp} |"); st+=t
             print(f"| **{sid} subtotal** | {len(bs)} beats | | {sum(TODAY.get(b,0) for b,*_ in bs):.2f} | **{st:.2f}** | |"); tot+=st
-        for b,why in RETIRED.items(): print(f"| retired | {b} | retired: {why} | {TODAY[b]:.2f} | 0 | |")
+        for b,why in RETIRED.items(): print(f"| retired | {b} | retired: {why} | {TODAY.get(b,0):.2f} | 0 | |")
         print(f"| **Total B078–B107** | | | **{today:.2f}** | **{tot:.2f}** | Δ **{tot-today:+.2f}** |")
         for sid,tp,bs in S:
             for b,s,t,l in bs:

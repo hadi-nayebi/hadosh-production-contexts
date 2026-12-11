@@ -1,4 +1,5 @@
-# VOICE BATCH — arc v4 FINAL (P033 / J0037, 2026-12-11 00:44 EST)
+# VOICE BATCH — arc v4 FINAL (P033 / J0037, 2026-12-11 00:44 EST) · amended P034 / J0043 (boatness arc)
+**P034 amendment:** #18–#23 CHANGED (b094e-094j merged ride, `observe/OBS_boatness-arc.md`); old B094k/B094l lines CANCELLED (beats retired); B055 reword ADDED (#27). HQ m-muse-007 (b0921ad) went out with the old texts → the orchestrator posts ONE amendment message; Codex must not record the old B094e–B094l lines.
 Ready for ONE HQ request by the orchestrator (Muse (Ravi) → Codex, root HQ.json on muse/section-zero-polish). **Not posted** by this job.
 - Voice: Hadi's cloned voice, same recipe as earlier deliveries (fal-ai/chatterbox/text-to-speech with the approved Hadi reference; workshop archive voice/takes.json). 48 kHz 24-bit WAV, one file per line, file name = beat id (e.g. `B094e.wav`), transcript must match the text below word for word. No music, no effects, ≤ 0.15 s silence at head and tail.
 - Target s = beat length in the plan (arc v4 §2); the spoken line should run ≈ 0.3–1.0 s shorter (natural pace ≈ 3.6 words/s like the neighbouring takes). If a take runs long, keep it (do not speed up); the plan absorbs it.
@@ -25,21 +26,20 @@ Ready for ONE HQ request by the orchestrator (Muse (Ravi) → Codex, root HQ.jso
 | 15 | B094b | new | Some directions hold whole families of finer directions inside them, and their tips lead on to others. | 6.0 | 17 |
 | 16 | B094c | new | The deeper you go into a family, the more directions there are. | 4.5 | 12 |
 | 17 | B094d | new | It's a sketch: each family gets its own starting point. A real model uses one. | 5.0 | 15 |
-| 18 | B094e | new | Boatness is two tokens, boat and ness. Ride the boat road, ness on top. House joins: things people make. | 6.5 | 19 |
-| 19 | B094f | new | Tree joins: things in the world. Each carries its own ness. | 3.5 | 11 |
-| 20 | B094g | new | Down to thing: nouns. Thingness is a real word. | 3.5 | 9 |
-| 21 | B094h | new | Small and swift join, where ness really lives. Every ness points one far way: the quality of being something. | 6.0 | 19 |
-| 22 | B094i | new | Boat and house together: things people make. We only see three of its directions. | 4.5 | 14 |
-| 23 | B094j | new | Sort them by how new the idea is, and the group leans one way: inventions. | 4.5 | 15 |
-| 24 | B094k | new | Inventions are ways of getting things done. One word for that: technology. | 4.0 | 12 |
-| 25 | B094l | new | Each phrase points where a single word points. | 2.5 | 8 |
-| 26 | B097a | new | Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction. | 8.0 | 26 |
-| 27 | B099 | reword | Across three journeys, somebody finds the way home. That's what the book is about. | 6.0 | 14 |
-| 28 | B105 | reword | Hear the same word twice. If the words around it change, could its direction change too? | 6.0 | 16 |
+| 18 | B094e | **CHANGED P034** | Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add. | 6.0 | 19 |
+| 19 | B094f | **CHANGED P034** | Take boat away, and the ness step is left. Move that step to house: houseness. | 5.0 | 15 |
+| 20 | B094g | **CHANGED P034** | In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way. | 6.0 | 20 |
+| 21 | B094h | **CHANGED P034** | The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions. | 6.0 | 19 |
+| 22 | B094i | **CHANGED P034** | An invention is something new. One word carries it, new, and new plus ness is a real word. | 6.0 | 18 |
+| 23 | B094j | **CHANGED P034** | Small and quick join too. Every ness points one far way: the quality of being. That's where boatness pointed all along. | 6.5 | 21 |
+| 24 | B097a | new | Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction. | 8.0 | 26 |
+| 25 | B099 | reword | Across three journeys, somebody finds the way home. That's what the book is about. | 6.0 | 14 |
+| 26 | B105 | reword | Hear the same word twice. If the words around it change, could its direction change too? | 6.0 | 16 |
+| 27 | B055 | **CHANGED P034 (reword, new take)** | This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear. | 8.7 (beat unchanged; take ≤8.4) | 26 |
 
-**29 lines** (#0–#28): 25 new, 3 reworded (B094, B099, B105), 1 new in b073-077 (B075a).
+**28 lines** (#0–#27): 24 new lines (incl. B075a; 6 changed by P034), 3 reworded (B094, B099, B105), 1 reword in the fixed part (B055). Cancelled vs m-muse-007: B094k, B094l.
 
-Pronunciation notes for the request: "casa" = Spanish KAH-sah; "ness" as in the suffix; "thingness" THING-ness; in B092b say "twelve thousand" (the plaque carries 12,288).
+Pronunciation notes for the request: "casa" = Spanish KAH-sah; "ness" as in the suffix; "thingness" THING-ness; in B092b say "twelve thousand" (the plaque carries 12,288); stress BOAT-ness, HOUSE-ness, NEW-ness.
 
 Optional, NOT in the batch (would add ≈ 2.5 s; Doc #28): "Google researchers showed this step in 2013." — only if the orchestrator decides to spend the time; source Mikolov, Yih & Zweig 2013.
 
