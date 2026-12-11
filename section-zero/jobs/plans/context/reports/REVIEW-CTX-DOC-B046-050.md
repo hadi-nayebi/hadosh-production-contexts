@@ -13,3 +13,5 @@ Worker CTX-DOC-B046-050 (15:49–15:51, 2 min). Growth: 2 commits, +13 lines, +2
 - The B047/B048 walkthrough cites the worker counted as pre-existing came from CTX-CODE-B047/B048, not from a DOC pass — worth noting, not an error.
 
 playbook fix: CTX.md names doc_comments.py as a mandatory DOC source but the script is absent from the workspace — record its real location in SOURCE_MAP.md or drop it from the mandatory list, so DOC passes stop flagging the same defect every run.
+
+CORRECTION 16:38 (scout RES-SCOUT-1628, R-081): the "doc_comments.py absent" finding above is WRONG — the script exists at plans/context/doc_comments.py (verified present; fetches Hadi's Drive comments on Doc 1R4kEHMTSWb3mlEJ3_0LIwbmCt_YrkMTJOGH6EqW2yL0, caches doc_comments.json). Its path is now recorded in SOURCE_MAP.md Always-open; DOC passes must not re-flag this defect.
