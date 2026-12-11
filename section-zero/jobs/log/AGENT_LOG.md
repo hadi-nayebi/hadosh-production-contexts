@@ -258,3 +258,11 @@
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) | 2026-12-11 06:43:05 | running |
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) live v73 e7f7fff | 2026-12-11 07:10:58 | end |
 | 21b4f17c | P083 build B094e–j (J0206) | 2026-12-11 07:13:33 | running |
+| 3a818cc7 | FIX J0196 P051-M2 resume values/directions lines live | 2026-12-11 06:41:39 | running |
+| ec9b1200 | FIX J0199 P132 player jump-to-beat/paused seek/sound load | 2026-12-11 06:48:43 | running |
+| dfe31e13 | VERIFY J0200 V081 B088-092b | 2026-12-11 06:54:34 | running |
+| 36c73732 | OBSERVE J0202 backward review pass 3 | 2026-12-11 07:02:17 | running |
+| 525e6128 | FIX J0203 P126 B032-035 stills over 3 s | 2026-12-11 07:02:49 | running |
+| 17de11ec | EXECUTE J0205 P082 resume B093-094d | 2026-12-11 07:08:20 | running |
+| 21b4f17c | EXECUTE J0206 P083 build B094e-094j boatness ride | 2026-12-11 07:13:07 | running |
+| cda726a2 | CONDENSE CND-7 | 2026-12-11 07:12:46 | running |
