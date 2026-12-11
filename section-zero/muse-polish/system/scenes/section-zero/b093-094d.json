@@ -1,0 +1,170 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B093-B094d and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b093-094d",
+  "build_job": "P082",
+  "talking_point": "Calculator: store → container; ball bursts into tree; categories inside categories; sketch caveat",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B093",
+   "title": "Change the vessel’s job",
+   "unit": "U07",
+   "start": 671.355,
+   "end": 680.455,
+   "purpose": "Change the vessel’s job — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M15"
+   ],
+   "written": {
+    "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Use the existing definition card. Replace “travel on” with “store,” retaining the vessel and water. The new input appears with its own sphere and the resulting container ray goes to another part of the same plot."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 9.1 s (est>cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094",
+   "title": "The text calculator",
+   "unit": "U07",
+   "start": 680.455,
+   "end": 686.355,
+   "purpose": "The text calculator — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M15"
+   ],
+   "written": {
+    "narration": "That's the calculator again. Change what goes in, and the direction that comes out changes.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "“Text calculator” appears above the example. Reuse the input words, the combined direction and the contrasting result as the narrator explains what can change when the inputs change."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 5.9 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094a",
+   "title": "The ball bursts open",
+   "unit": "U07",
+   "start": 686.355,
+   "end": 691.655,
+   "purpose": "The ball bursts open — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Back to our ball. This time, give every arrow its length back, and it bursts open.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 5.3 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094b",
+   "title": "Categories inside directions",
+   "unit": "U07",
+   "start": 691.655,
+   "end": 698.055,
+   "purpose": "Categories inside directions — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Some directions hold whole categories of finer directions inside them, and their tips lead on to others.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 6.4 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094c",
+   "title": "Deeper means more",
+   "unit": "U07",
+   "start": 698.055,
+   "end": 702.655,
+   "purpose": "Deeper means more — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "The deeper you go into a category, the more directions there are.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 4.6 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094d",
+   "title": "It is a sketch",
+   "unit": "U07",
+   "start": 702.655,
+   "end": 708.655,
+   "purpose": "It is a sketch — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "It's a sketch: each category gets its own starting point. A real model uses one.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 6.0 s (est); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

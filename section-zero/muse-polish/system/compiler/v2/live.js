@@ -1,6 +1,7 @@
 /* Muse LIVE player (generic, video-agnostic): plays a muse-scene/2 film straight from its HTML player + JSON +
  * assets, in the browser, no MP4. Full-window stage, play/pause, scrub bar with beat markers, jump-to-beat list,
  * keyboard (space, arrows +-5 s, [ ] previous/next beat, f fullscreen), shareable ?t= (seconds or beat id).
+ * integration.playUntil (scene JSON, beat id or seconds) ends live playback at the verified prefix; ?full=1 ignores it.
  * Phone layout: PORTRAIT = optional badge strip on top, picture, control bar always visible underneath.
  * LANDSCAPE = picture fills the screen (Fullscreen API on touch devices: tried on rotation, else the first tap),
  * controls overlay the bottom and auto-hide while playing (tap shows them), badge becomes a small corner chip.
@@ -248,8 +249,18 @@
     const loadUrl = (o.spec || failed) ? URL.createObjectURL(new Blob([JSON.stringify(spec0)], { type: 'application/json' })) : o.sceneUrl;
     prog(.85, .9, 0, 'building the film');
     const film = await MuseScene.load(loadUrl, stage);
-    const spec = film.spec, dur = spec.duration, fps = film.fps;
-    const audio = MuseAudio.create(spec, o.sceneUrl || location.href);
+    const spec = film.spec, fps = film.fps;
+    // integration.playUntil (generic): the live page plays only the verified prefix of a longer timeline.
+    // A beat id = that beat's end (follows time-inserts), a number = seconds; ?full=1 plays the whole timeline.
+    const dur = (() => {
+      const pu = (spec.integration || {}).playUntil, full = new URLSearchParams(location.search).get('full') === '1';
+      if (full || pu == null) return spec.duration;
+      const b = typeof pu === 'string' ? (spec.beats || []).find(x => x.id === pu) : null;
+      const e = b ? b.end : (typeof pu === 'number' ? pu : spec.duration);
+      return Math.max(0, Math.min(spec.duration, e));
+    })();
+    const specPlay = dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
+    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href);
     prog(.9, 1, 0, 'sound');
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };

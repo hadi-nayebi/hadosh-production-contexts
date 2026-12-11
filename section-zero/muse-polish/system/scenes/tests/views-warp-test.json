@@ -1,0 +1,119 @@
+{
+ "format": "muse-scene/2",
+ "_readme": [
+  "TEST-ONLY unit scene for views interpolate:'warp' (P058/J0082). 3 stills, each H = +150 px x; pose = 0.3*t, so frame f shows pose f/100."
+ ],
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "duration": 10,
+ "background": "#ffffff",
+ "assets": {
+  "still-r": {
+   "src": "views-warp/still-r.png"
+  },
+  "still-g": {
+   "src": "views-warp/still-g.png"
+  },
+  "still-b": {
+   "src": "views-warp/still-b.png"
+  }
+ },
+ "beats": [
+  {
+   "id": "T001",
+   "title": "views warp unit",
+   "start": 0,
+   "end": 10
+  }
+ ],
+ "root": {
+  "id": "film",
+  "type": "group",
+  "children": [
+   {
+    "id": "v",
+    "type": "views",
+    "interpolate": "warp",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "tracks": {
+     "pose": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       3,
+       "linear"
+      ]
+     ]
+    },
+    "views": [
+     [
+      "still-r",
+      100,
+      260,
+      200,
+      200,
+      [
+       1,
+       0,
+       150,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      "still-g",
+      250,
+      260,
+      200,
+      200,
+      [
+       1,
+       0,
+       150,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      "still-b",
+      400,
+      260,
+      200,
+      200,
+      [
+       1,
+       0,
+       150,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    "why": "unit test"
+   }
+  ]
+ }
+}

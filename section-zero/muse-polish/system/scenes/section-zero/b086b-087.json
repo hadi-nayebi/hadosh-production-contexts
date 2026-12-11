@@ -1,0 +1,144 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B086b-B087 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b086b-087",
+  "build_job": "P080",
+  "talking_point": "Learned from translated text; directions align; text calculator named; token space; can a phrase reach boatness",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B086b",
+   "title": "Learned from translated text",
+   "unit": "U06",
+   "start": 609.755,
+   "end": 615.655,
+   "purpose": "Learned from translated text — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "How does a model learn steps like this? Its training text holds millions of translated sentences.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 5.9 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B086c",
+   "title": "Directions alike across languages",
+   "unit": "U06",
+   "start": 615.655,
+   "end": 621.455,
+   "purpose": "Directions alike across languages — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Directions are so alike across languages that each translated pair helps line up many at once.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 5.8 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B086d",
+   "title": "The text calculator named",
+   "unit": "U06",
+   "start": 621.455,
+   "end": 627.355,
+   "purpose": "The text calculator named — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Keep the meaning, change the language. That's a text calculator, and translation is its first job.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 5.9 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B086e",
+   "title": "Token space",
+   "unit": "U06",
+   "start": 627.355,
+   "end": 633.455,
+   "purpose": "Token space — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 6.1 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B087",
+   "title": "From a word to a phrase",
+   "unit": "U07",
+   "start": 633.455,
+   "end": 639.455,
+   "purpose": "From a word to a phrase — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M02",
+    "M12"
+   ],
+   "written": {
+    "narration": "The word boat points us toward boatness. Can a phrase take us there too?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The English gold ray moves into the existing dictionary diagram. The word boat returns when the narration names it. The phrase remains covered until the next beat. Earlier cut. Gather the language map into the familiar gold boat direction, then introduce the dictionary card with boat still visible as the narration asks whether a phrase can take us there."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #31/#32 (B087 side) — deferred, out of scope",
+   "timing": "estimate 6.0 s (cut); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

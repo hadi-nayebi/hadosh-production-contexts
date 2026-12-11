@@ -26,7 +26,10 @@
  *   image: asset | sequence: frames [[t, asset], ...] | atlas: asset, grid [cols,rows], pose
  *   video: asset (may carry alpha), sourceStart, rate; frame = sourceStart + (t - time[0]) * rate
  *   views: views [[asset, x, y, w, h], ...] registered stills along a camera path; track "pose"
- *          picks one (rounded), or with interpolate "blend" cross-fades neighbours at fractional pose
+ *          picks one (rounded), or with interpolate "blend" cross-fades neighbours at fractional pose,
+ *          or with interpolate "warp" shows ONLY the nearest still, warped toward the fractional pose
+ *          by its per-view homography (still i by lerp(I, H, a) for a < 0.5, still i+1 by
+ *          lerp(inv(H), I, a) from a = 0.5): never two stills at once, so no double image
  *   mask: asset on any node; its alpha masks the node (stretched to the box)
  *   follow {views: id} on any node: the node rides the camera warp of that views layer
  *          (product of its per-view homographies from pose 0); identity while the layer is off
@@ -916,14 +919,14 @@
           Object.assign(im.style, { position: 'absolute', display: 'none', left: '0', top: '0', transformOrigin: '0 0' });
           el.append(im); await im.decode(); return [im, vx, vy, vw, vh, H];
         }));
-        const blend = n.interpolate === 'blend';
+        const blend = n.interpolate === 'blend', warpOnly = n.interpolate === 'warp';
         // optional 6th element H: 3x3 screen-space homography (row-major) carrying still i onto
         // still i+1. When present, a fractional pose warps both stills to the in-between position
         // (still i by lerp(I, H, a), still i+1 by lerp(inv(H), I, a)) before the cross-fade.
         let shown = [];
         content = t => {
           const p = Math.max(0, Math.min(vs.length - 1, sample(tr.pose, t, 0)));
-          let i = blend ? Math.floor(p) : Math.round(p), a = blend ? p - i : 0;
+          let i = blend || warpOnly ? Math.floor(p) : Math.round(p), a = blend || warpOnly ? p - i : 0;
           if (i >= vs.length - 1) { i = vs.length - 1; a = 0; }
           const H = a > 1e-4 ? vs[i][5] : null;
           if (vs[0][5]) {  // cumulative camera warp from pose 0, for layers that "follow" this one
@@ -932,7 +935,10 @@
             if (H) M = mul3(mix3(I3, H, a), M);
             this.warps[n.id] = { G: this.now, M };
           }
-          const want = a > 1e-4 ? [[i, 1, H ? mix3(I3, H, a) : null], [i + 1, a, H ? mix3(inv3(H), I3, a) : null]] : [[i, 1, null]];
+          // "warp": one still only, the nearest one, switched at a = 0.5 (both warps meet the same pose)
+          const want = !(a > 1e-4) ? [[i, 1, null]]
+            : warpOnly ? (a < 0.5 ? [[i, 1, H ? mix3(I3, H, a) : null]] : [[i + 1, 1, H ? mix3(inv3(H), I3, a) : null]])
+            : [[i, 1, H ? mix3(I3, H, a) : null], [i + 1, a, H ? mix3(inv3(H), I3, a) : null]];
           const lerp = (u, v) => u + (v - u) * a;
           const r = a > 1e-4 && !H ? vs[i].slice(1, 5).map((v, k) => lerp(v, vs[i + 1][k + 1])) : null;
           for (const [im] of shown) im.style.display = 'none';
