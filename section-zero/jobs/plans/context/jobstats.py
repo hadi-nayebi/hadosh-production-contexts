@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Job stats from front matter only (plans/jobs/ctx/*.md). No other source.
+Prints counts by stage/status/family/owner, effectiveness of reviewed jobs, ghosts
+(status running but updated > 5 min ago). --json for machine output."""
+import glob, os, re, sys, json, statistics, datetime, collections
+D = os.path.expanduser('~/workspace/section-zero/polish/plans/jobs/ctx/')
+def fm(path):
+    t = open(path).read()
+    m = re.match(r'^---\n(.*?)\n---', t, re.S)
+    out, cur = {}, None
+    for l in (m.group(1).splitlines() if m else []):
+        if l.startswith('  ') and cur:
+            k, _, v = l.strip().partition(':'); out[cur][k] = v.strip().strip('"')
+        else:
+            k, _, v = l.partition(':'); v = v.strip().strip('"')
+            if v == '': out[k] = {}; cur = k
+            else: out[k] = v; cur = None
+    return out
+jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
+now = datetime.datetime.now()
+C = collections.Counter
+res = {'total': len(jobs),
+       'status': dict(C(j.get('status') for j in jobs)),
+       'stage': dict(C(j.get('stage') for j in jobs)),
+       'owner': dict(C((j.get('owner') or 'none') for j in jobs if j.get('status') not in ('pending','skipped','duplicate'))),
+       }
+rev = [j['review'] for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective')]
+res['reviewed'] = len(rev)
+res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
+res['wrong'] = sum(int(r.get('wrong') or 0) for r in rev)
+res['checked'] = res['wrong'] + sum(int(r.get('ok') or 0) for r in rev)
+mins = [float(r['minutes']) for r in rev if re.match(r'^[\d.]+$', r.get('minutes', ''))]
+res['median_min'] = round(statistics.median(mins), 1) if mins else None
+ghosts = []
+for j in jobs:
+    if j.get('status') == 'running':
+        try:
+            u = datetime.datetime.strptime(j['updated'], '%Y-%m-%d %H:%M')
+            if (now - u).total_seconds() > 300: ghosts.append(j['id'])
+        except Exception: ghosts.append(j['id'])
+res['ghost_running'] = ghosts
+fam = collections.defaultdict(C)
+for j in jobs: fam[j.get('family')][j.get('status')] += 1
+res['family'] = {k: dict(v) for k, v in sorted(fam.items())}
+if '--json' in sys.argv: print(json.dumps(res, indent=1))
+else:
+    for k in ('total','status','stage','owner','reviewed','effective','wrong','checked','median_min','ghost_running'):
+        print(f'{k}: {res[k]}')
