@@ -27,3 +27,4 @@
 | 2026-12-11 05:05:31 | J0097 | JSON-M | none: player x/y tracks are ABSOLUTE box positions (not offsets) — worth adding to the JSON-M playbook |
 | 2026-12-11 05:08:18 | J0129 | TOOL | TOOL: a partial pull must only mark the files it actually pulled as synced (else remote doc edits get reverted); test sync tools against an in-memory fake branch for the multi-writer cases |
 | 2026-12-11 05:10:08 | J0130 | TOOL | none: tooling review |
+| 2026-12-11 05:13:56 | J0116 | TOOL | Git Data API PATCH ref force:false = first-push-wins claims without git push; partial pulls must not mark unpulled files synced (J0129 caught it); integrate needs a branch cut from live head, sync doesn't move the merge base |
