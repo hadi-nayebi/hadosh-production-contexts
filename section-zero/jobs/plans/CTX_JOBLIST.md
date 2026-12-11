@@ -286,7 +286,7 @@
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | pending |
-| 0285 | B037 | C | pending |
+| 0285 | B037 | C | RUNNING 12:21 CTX-C-B037 |
 | 0286 | B038 | C | pending |
 | 0287 | B039 | C | pending |
 | 0288 | B040 | C | pending |
@@ -1462,13 +1462,23 @@
 | 1458 | B037 | L | done 12:06 CTX-L-B037 (md, no json write) |
 | 1459 | B038 | L | done 12:15:31 CTX-L-B038 (md, no json write) |
 | 1460 | B039 | L | done 12:17 CTX-L-B039 (md, no json write) |
-| 1461 | B041 | R-clock | RUNNING 12:16 CLK-R-B041 |
+| 1461 | B041 | R-clock | done 12:19 CLK-R-B041 |
 | 1462 | B044 | R-clock | pending (re-check cut range: W used spec/HANDOFF, ~3.37 s early) |
 | 1463 | b036-040 | STYLE | done 12:07 STYLE-b036-040 |
 | 1464 | b041-045 | STYLE | done 12:12 STYLE-b041-045 |
-| 1465 | b046-050 | STYLE | RUNNING 12:16 STYLE-b046-050 |
+| 1465 | b046-050 | STYLE | done 12:19 STYLE-b046-050 |
 | 1466 | B049-B050 | CLK-2 | done 12:11 CLK-2 |
 | 1467 | B036 | G1 | done 12:11 CTX-G1-B036 |
 | 1468 | ALL | SOURCE_MAP | done 12:13:05 SRCMAP |
 | 1469 | B036 | G2 | RUNNING 12:16 CTX-G2-B036 |
 | 1470 | B038 | C | pending (fresh ffmpeg frames every 0.5 s cut 250.5–259.0; pulse check ~251.93/253.89/255.79; Hadi chat search) |
+| 1471 | ALL | FIX-MD | done 12:19:16 FIX-MD |
+| 1472 | B001-B005 | CPT | done 12:19:17 CPT-B001-B005 |
+| 1473 | B006-B010 | CPT | done 12:19:33 |
+| 1474 | B011-B015 | CPT | RUNNING 12:21 CPT-B011-B015 |
+| 1475 | B016-B020 | CPT | pending (one CPT at a time, in order) |
+| 1476 | B021-B025 | CPT | pending (one CPT at a time, in order) |
+| 1477 | B026-B031 | CPT | pending (one CPT at a time, in order) |
+| 1478 | B032-B035 | CPT | pending (one CPT at a time, in order) |
+| 1479 | B036-B039 | CPT | pending (one CPT at a time, in order) |
+| 1480 | ALL | CPT-MERGE | pending (after all CPT parts B001–B039) |
