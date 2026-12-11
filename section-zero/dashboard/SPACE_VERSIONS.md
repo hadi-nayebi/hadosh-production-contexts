@@ -2,7 +2,7 @@
 Page source is managed by the artifact builder, so its history lives here: one line per version, newest first.
 Ask: artifact_status slug section-zero-dashboard lists the full request text per version.
 
-- v5 (building 2026-12-11 15:34–) — PROGRESSIVE DISCLOSURE + VARIED TYPE rebuild (Hadi 15:34: dashboard got LESS dyslexic-friendly). Top = few big tappable tiles; tap → level → detail; type varies by role.
+- v5 (2026-12-11 15:40) — PROGRESSIVE DISCLOSURE + VARIED TYPE rebuild (Hadi 15:34: dashboard got LESS dyslexic-friendly). Top = 11 big tiles on one phone screen (one number + name, red/amber edge); tap tile → rows; tap row → detail (sentences, source, read time only there); one tile open at a time, open state remembered. Type: Baloo 2 numbers, Oswald section names, Work Sans labels, Atkinson Hyperlegible detail. Open: fonts not seen in audit captures (CDN blocked there) — confirm on Hadi's phone; 11 tiles may still be too many.
 - v4 (2026-12-11 15:17) — hourly fixes: dormant swarms fold into "N waiting" strip; header shows collector version + age; ghost jobs dashed grey "no agent"; amber "numbers disagree" on mismatch rows; amber unlabelled targets. Lesson: added strips/labels → Hadi judged it LESS readable.
 - v3 (2026-12-11 12:50) — ORIGINS section (main/context/learning/reviews/Noema) + Noema mirror block.
 - v2 (2026-12-11 12:42) — SKIPPED state shown (J 0/124 ⏭ 124, fifth job tile), lane age labels clamped, FLOW reflow < 480 px.
