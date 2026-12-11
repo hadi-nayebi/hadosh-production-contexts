@@ -27,7 +27,7 @@ body.capture #play{display:none}
   const fit = () => { const [w, h] = film.spec.size, s = Math.min(innerWidth / w, innerHeight / h); stage.style.transform = 'scale(' + s + ')'; };
   fit(); addEventListener('resize', fit);
   // Sound: compiler/v2/audio.js, the one mix implementation (the same graph capture2.py renders offline).
-  const audio = MuseAudio.create(film.spec, new URL(q.get('scene'), location.href).href);
+  const audio = MuseAudio.create(film.spec, new URL(q.get('scene'), location.href).href, { voice: q.get('voice') });
   const btn = document.getElementById('play'); btn.hidden = false;
   btn.onclick = async () => {
     btn.disabled = true;

@@ -41,6 +41,17 @@
     font:700 24px/1 Verdana,Tahoma,system-ui,sans-serif;cursor:pointer}
   #ml-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
   #ml-load.ready #ml-go{display:block} #ml-load.ready .bar,#ml-load.ready #ml-load-t{display:none}
+  /* voice-mode choice (generic: shown only when the scene declares voice_modes and clips carry voice variants) */
+  #ml-vm{display:none;margin:12px 0 0;border:0;padding:0} #ml-vm.on{display:block}
+  #ml-vm legend{font-size:17px;color:#d8ccb4;margin:0 0 6px;padding:0}
+  #ml-vm .opts{display:flex;gap:10px;flex-wrap:wrap}
+  #ml-vm button{flex:1 1 9em;min-height:56px;border:2px solid #5a5244;border-radius:12px;background:#2a2621;color:#f3ead8;
+    font:600 18px/1.3 Verdana,Tahoma,system-ui,sans-serif;padding:8px 12px;text-align:left;cursor:pointer}
+  #ml-vm button[aria-checked="true"]{border-color:#e9b35f;background:#3a3122}
+  #ml-vm button[aria-checked="true"]::before{content:"\\2713\\00a0";color:#e9b35f}
+  #ml-vm button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #ml-vm .note{display:block;margin:6px 0 0;font-size:15px;color:#b9ae98;line-height:1.4}
+  #ml-voice{display:none} #ml-voice.on{display:inline-block}
   #ml-load-s{display:block;margin:10px 0 0;color:#b9ae98;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
   #ml-log{padding:16px 18px calc(28px + env(safe-area-inset-bottom))}
   #ml-log h2{font-size:21px;font-weight:700;margin:0 0 12px}
@@ -91,6 +102,7 @@
   body.ml-land #ml-row{flex-wrap:nowrap;gap:8px}
   body.ml-land #ml-ui button,body.ml-land #ml-ui select{font-size:13px;min-height:32px;padding:4px 10px}
   body.ml-land #ml-play{min-width:72px}
+  body.ml-land #ml-voice.on{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body.ml-land #ml-beat{min-width:0}
   body.ml-land #ml-scrub{margin-bottom:0}
   /* badge (version line) */
@@ -170,13 +182,14 @@
     document.body.innerHTML = `<div id="ml-wrap"><div id="stage"></div></div>
       <div id="ml-load" role="dialog" aria-label="Loading"><div class="top"><div class="in"><div class="ver"></div><h1 id="ml-load-h"></h1>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div id="ml-load-t">&#9203; Loading 0%</div>
-        <button id="ml-go">&#9654;&nbsp; Play</button><small id="ml-load-s"></small></div></div>
+        <button id="ml-go">&#9654;&nbsp; Play</button>
+        <fieldset id="ml-vm" role="radiogroup" aria-labelledby="ml-vm-l"><legend id="ml-vm-l">Voice</legend><div class="opts"></div><small class="note"></small></fieldset><small id="ml-load-s"></small></div></div>
         <div id="ml-log"><div class="in" id="ml-log-in"></div></div></div>
       <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div>
       <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
         <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
-        <select id="ml-beats"></select><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
+        <select id="ml-beats"></select><button id="ml-voice" title="voice"></button><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
     const $ = id => document.getElementById(id);
     document.body.classList.add('ml-loading');
     const stage = $('stage'), bar = $('ml-load').querySelector('i'), loadT = $('ml-load-t'), loadS = $('ml-load-s');
@@ -260,7 +273,8 @@
       return Math.max(0, Math.min(spec.duration, e));
     })();
     const specPlay = dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
-    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href);
+    // voice mode: ?voice=<mode> or o.voice, else the scene's default (MuseAudio picks one variant per clip)
+    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href, { voice: new URLSearchParams(location.search).get('voice') || o.voice });
     prog(.9, 1, 0, 'sound');
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };
@@ -321,17 +335,55 @@
       const q = new URLSearchParams(location.search); const b = beatAt(t);
       q.set('t', b && Math.abs(b.start - t) < 0.05 ? b.id : t.toFixed(2)); history.replaceState(null, '', '?' + q.toString());
     };
+    // Play never waits on sound (generic): if the browser will not start or advance audio (no output device, blocked
+    // AudioContext, no AudioWorklet), the picture plays on the wall clock, silently, with an honest tap-to-retry notice.
+    let wall0 = 0, wallT = 0, silent = false, tok = 0;
+    const SOUND_MSG = 'Sound couldn\u2019t start in this browser \u2014 playing without sound. Tap here to try sound again.';
+    const goSilent = why => { if (silent) return; silent = true; try { audio.stop(); } catch (e) {} console.warn('muse live: playing without sound:', why);
+      msg(SOUND_MSG, () => { msg(''); if (playing) { const x = clock(); playing = false; t = x; play(); } }); };
+    const clock = () => {
+      const w = Math.min(dur, wallT + (performance.now() - wall0) / 1000);
+      if (silent) return w;
+      const a = audio.time();
+      if (a <= wallT + 1e-3 && w - wallT > 1.0) { goSilent('audio clock not advancing'); return w; }
+      return a;
+    };
+    let pending = null;                              // never stack a second audio.start on one that is still stuck
+    const startSound = (tt, my) => new Promise(res => {
+      if (pending) { res(false); return; }
+      let timedOut = false; const to = setTimeout(() => { timedOut = true; res(false); }, 1500);
+      pending = audio.start(tt).then(() => true, e => { console.warn('muse live: sound failed to start', e); return false; });
+      pending.then(ok => {
+        pending = null; clearTimeout(to);
+        if (!timedOut) { res(ok); return; }
+        // sound came up late: it was scheduled from a stale time, so stop it and, if still playing, restart in sync
+        try { audio.stop(); } catch (e) {}
+        if (!ok || my !== tok || !playing) return;
+        const x = clock();
+        audio.start(x).then(() => { if (my !== tok || !playing) { audio.stop(); return; }
+          wallT = x; wall0 = performance.now(); silent = false; msg(''); }, () => {});
+      });
+    });
     const loop = async () => {
       if (!playing) return;
-      t = audio.time(); paint();
+      t = clock(); paint();
       if (t >= dur - 1 / fps) { pause(); return; }
       await draw(t); requestAnimationFrame(loop);
     };
-    const play = async () => { if (t >= dur - 0.05) t = 0; await audio.start(t); playing = true; show(); paint(); loop(); };
-    const pause = () => { if (!playing) return; audio.stop(); t = audio.time(); playing = false; paint(); show(); setUrl(); draw(t); };
+    const play = async () => {
+      if (t >= dur - 0.05) t = 0;
+      const my = ++tok, from = t; silent = false;
+      const ok = await startSound(from, my);
+      if (my !== tok) { if (ok) audio.stop(); return; }  // a newer play/pause/seek happened while sound was starting
+      wallT = from; wall0 = performance.now(); playing = true;
+      if (!ok) goSilent('start failed or timed out');
+      else if (document.getElementById('ml-msg').textContent === SOUND_MSG) msg('');
+      show(); paint(); loop();
+    };
+    const pause = () => { if (!playing) return; t = clock(); tok++; audio.stop(); playing = false; paint(); show(); setUrl(); draw(t); };
     const seek = async (tt, keepPlaying = playing) => {
       t = Math.max(0, Math.min(dur, tt));
-      if (playing) { audio.stop(); playing = false; }
+      if (playing) { tok++; audio.stop(); playing = false; }
       paint(); await draw(t); setUrl();
       if (keepPlaying) play();
     };
@@ -368,7 +420,7 @@
     ui.addEventListener('click', () => { if (wantFs()) { enterFs(); hideHint(); } }, true);   // any control tap also enters full screen
     const fromX = x => { const r = scrub.getBoundingClientRect(); return dur * Math.min(1, Math.max(0, (x - r.left) / r.width)); };
     let dragging = false, wasPlaying = false;
-    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
+    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { tok++; audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
     scrub.addEventListener('pointermove', e => { if (!dragging) return; t = fromX(e.clientX); paint(); draw(t); show(); });
     scrub.addEventListener('pointerup', e => { if (!dragging) return; dragging = false; seek(fromX(e.clientX), wasPlaying); });
     // tap the picture: on a phone in landscape the first tap enters full screen and a tap while the controls are
@@ -387,6 +439,29 @@
       else if (e.key === 'f') $('ml-fs').onclick();
       show();
     });
+    // ---- voice-mode controls (loading page radio pair + paused-controls button); labels come from the scene JSON
+    const VM = audio.modes, vmKeys = VM && audio.voice ? Object.keys(VM.modes) : [];
+    const vmLabel = k => (VM.modes[k] && VM.modes[k].label) || k;
+    const vmNote = () => { const n = audio.fallback.length, s0 = audio.silent.length;
+      return (n ? `${n} line${n > 1 ? 's' : ''} not in this voice yet: the other voice fills in.` : '') + (s0 ? ` ${s0} line${s0 > 1 ? 's' : ''} have no take.` : ''); };
+    const vmPaint = () => {
+      const box = $('ml-vm'); if (box && vmKeys.length > 1) { box.classList.add('on');
+        box.querySelector('.opts').innerHTML = vmKeys.map(k => `<button role="radio" data-vm="${esc(k)}" aria-checked="${k === audio.voice}">${esc(vmLabel(k))}</button>`).join('');
+        box.querySelector('.note').textContent = vmNote();
+        box.querySelectorAll('button').forEach(b => b.onclick = () => setVoice(b.dataset.vm)); }
+      const vb = $('ml-voice'); if (vmKeys.length > 1) { vb.classList.add('on'); vb.textContent = '\u{1F5E3}\uFE0F ' + vmLabel(audio.voice); vb.title = 'Voice: tap to switch'; }
+    };
+    let vmBusy = false;
+    const setVoice = async (k) => {
+      if (vmBusy || !vmKeys.includes(k) || k === audio.voice) return; vmBusy = true;
+      const vb = $('ml-voice'); vb.textContent = '\u23F3 ' + vmLabel(k);
+      try { await audio.setVoice(k); } catch (e) { msg('Could not load that voice'); }
+      vmBusy = false; vmPaint();
+      const q = new URLSearchParams(location.search); q.set('voice', audio.voice); history.replaceState(null, '', '?' + q.toString());
+    };
+    $('ml-voice').onclick = () => { if (vmKeys.length > 1) setVoice(vmKeys[(vmKeys.indexOf(audio.voice) + 1) % vmKeys.length]); };
+    vmPaint();
+    window.museLive.voice = () => audio.voice; window.museLive.setVoice = setVoice;
     window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t;
     t = parseT(o.t); await draw(t); paint();
     // loading done: the page stays (cards readable) with a big Play button. Nothing plays until it is tapped.
