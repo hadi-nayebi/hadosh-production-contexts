@@ -19,3 +19,4 @@ CLK-2,B049-B050,CLK,12:10:47,12:11:44,1.0,5,5,5,0,0,1,yes,rv-c9ef56ab (all 5 ok;
 CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 event rows w/ src; 9 ⚠ gaps; authority glaze/ not opened — used cut-keys + live),0,14,3,no,n
 STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
 SRCMAP,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
+CTX-L-B038,B038,L,12:13:54,12:15:31,1.6,26,9,5,0,0,2,yes,rv-11c73bda (5/5 claims ok vs live d36ccde9 + cut-keys; report claimed sourced 24, reviewer-counted 9 per brief rule; NOT IN LIVE bullet unsourced),0,14,2,no,y
