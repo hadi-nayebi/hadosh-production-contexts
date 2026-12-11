@@ -1920,30 +1920,30 @@
         ]
        ]
       },
-      "why": "galleon arrow grows out of its two numbers: starts on \"START to point\", lands on \"di-REC-tion\" (P054b E5); dims at B029, fades at the B031 lead-in.",
+      "why": "galleon arrow grows out of its two numbers: starts on \"START to point\", lands on \"di-REC-tion\" (P054b E5); dims at B029, fades at the B031 lead-in. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched.",
       "children": [
        {
         "id": "arrow-galleon-shaft",
         "type": "path",
         "box": [
          0,
-         -9.22,
+         -11.22,
          299,
-         20
+         24
         ],
         "path": {
-         "d": "M 0 10 L 299.00 10",
+         "d": "M 0 12 L 299.00 12",
          "strokes": [
           {
            "color": "rgb(95,62,22)",
-           "width": 6,
+           "width": 10,
            "cap": "butt"
           },
           {
            "color": "rgb(166,126,76)",
-           "width": 1.6,
+           "width": 2.4,
            "cap": "butt",
-           "dy": -0.9
+           "dy": -1.5
           }
          ]
         },
@@ -1958,8 +1958,8 @@
           ],
           [
            [
-            "L-w27-direction",
-            -0.05
+            "L-w27-start",
+            0.35
            ],
            1,
            "standard"
@@ -1973,16 +1973,16 @@
         "type": "path",
         "box": [
          0,
-         -9.22,
-         16,
-         20
+         -13.22,
+         32,
+         28
         ],
         "path": {
-         "d": "M 16.00 10 L 0 3.50 L 0 16.50 Z",
+         "d": "M 32.00 14 L 0 0 L 0 28 Z",
          "strokes": [
           {
            "color": "rgb(95,62,22)",
-           "width": 1
+           "width": 1.5
           }
          ],
          "fill": {
@@ -1996,18 +1996,18 @@
             "L-w27-start",
             -0.15
            ],
-           -16
+           -32
           ],
           [
            [
-            "L-w27-direction",
-            -0.05
+            "L-w27-start",
+            0.35
            ],
-           297.0,
+           281.0,
            "standard"
           ]
          ],
-         "y": -9.22,
+         "y": -13.22,
          "opacity": [
           [
            [
@@ -2045,8 +2045,8 @@
       ],
       "time": [
        [
-        "L-w27-meanings",
-        -0.3
+        "L-w27-start",
+        0.55
        ],
        1000000000.0
       ],
@@ -2188,30 +2188,30 @@
         ]
        ]
       },
-      "why": "yacht arrow: a second word gets its direction on \"MEAN-ings\" (P054b E7); dims at B029, comes back with the yacht again.",
+      "why": "yacht arrow: a second word gets its direction on \"MEAN-ings\" (P054b E7); dims at B029, comes back with the yacht again. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched.",
       "children": [
        {
         "id": "arrow-yacht-shaft",
         "type": "path",
         "box": [
          0,
-         -8.8,
+         -10.8,
          285,
-         20
+         24
         ],
         "path": {
-         "d": "M 0 10 L 285.00 10",
+         "d": "M 0 12 L 285.00 12",
          "strokes": [
           {
            "color": "rgb(95,62,22)",
-           "width": 6,
+           "width": 10,
            "cap": "butt"
           },
           {
            "color": "rgb(166,126,76)",
-           "width": 1.6,
+           "width": 2.4,
            "cap": "butt",
-           "dy": -0.9
+           "dy": -1.5
           }
          ]
         },
@@ -2219,15 +2219,15 @@
          "draw": [
           [
            [
-            "L-w27-meanings",
-            -0.3
+            "L-w27-start",
+            0.55
            ],
            0
           ],
           [
            [
-            "L-w27-meanings",
-            0.3
+            "L-w27-start",
+            1.05
            ],
            1,
            "standard"
@@ -2241,16 +2241,16 @@
         "type": "path",
         "box": [
          0,
-         -8.8,
-         16,
-         20
+         -12.8,
+         32,
+         28
         ],
         "path": {
-         "d": "M 16.00 10 L 0 3.50 L 0 16.50 Z",
+         "d": "M 32.00 14 L 0 0 L 0 28 Z",
          "strokes": [
           {
            "color": "rgb(95,62,22)",
-           "width": 1
+           "width": 1.5
           }
          ],
          "fill": {
@@ -2261,33 +2261,33 @@
          "x": [
           [
            [
-            "L-w27-meanings",
-            -0.3
+            "L-w27-start",
+            0.55
            ],
-           -16
+           -32
           ],
           [
            [
-            "L-w27-meanings",
-            0.3
+            "L-w27-start",
+            1.05
            ],
-           283.0,
+           267.0,
            "standard"
           ]
          ],
-         "y": -8.8,
+         "y": -12.8,
          "opacity": [
           [
            [
-            "L-w27-meanings",
-            -0.3
+            "L-w27-start",
+            0.55
            ],
            0.0
           ],
           [
            [
-            "L-w27-meanings",
-            -0.233
+            "L-w27-start",
+            0.617
            ],
            1.0,
            "linear"
@@ -2313,8 +2313,8 @@
       ],
       "time": [
        [
-        "L-w27-meanings",
-        0.4
+        "L-w27-start",
+        1.25
        ],
        1000000000.0
       ],
@@ -2431,30 +2431,30 @@
         ]
        ]
       },
-      "why": "runabout arrow: every word now points somewhere (\"better than\", P054b E8), ends before the value marks step back.",
+      "why": "runabout arrow: every word now points somewhere (\"better than\", P054b E8), ends before the value marks step back. | VIS-E2b (Hadi 10:14 weak visuals): after the galleon value marks (single 171.65, two 172.55 film) the galleon arrow grows out of its two numbers on \"start\", then yacht, then runabout, 0.7 s apart, 0.5 s each, eased; shaft 10 px, head 32 px for phone; no boat names (Hadi 10:15, LBL-1); camera untouched.",
       "children": [
        {
         "id": "arrow-runabout-shaft",
         "type": "path",
         "box": [
          0,
-         -9.54,
+         -11.54,
          270,
-         20
+         24
         ],
         "path": {
-         "d": "M 0 10 L 270.00 10",
+         "d": "M 0 12 L 270.00 12",
          "strokes": [
           {
            "color": "rgb(95,62,22)",
-           "width": 6,
+           "width": 10,
            "cap": "butt"
           },
           {
            "color": "rgb(166,126,76)",
-           "width": 1.6,
+           "width": 2.4,
            "cap": "butt",
-           "dy": 0.9
+           "dy": 1.5
           }
          ]
         },
@@ -2462,15 +2462,15 @@
          "draw": [
           [
            [
-            "L-w27-meanings",
-            0.4
+            "L-w27-start",
+            1.25
            ],
            0
           ],
           [
            [
-            "L-w27-meanings",
-            1.0
+            "L-w27-start",
+            1.75
            ],
            1,
            "standard"
@@ -2484,16 +2484,16 @@
         "type": "path",
         "box": [
          0,
-         -9.54,
-         16,
-         20
+         -13.54,
+         32,
+         28
         ],
         "path": {
-         "d": "M 16.00 10 L 0 3.50 L 0 16.50 Z",
+         "d": "M 32.00 14 L 0 0 L 0 28 Z",
          "strokes": [
           {
            "color": "rgb(95,62,22)",
-           "width": 1
+           "width": 1.5
           }
          ],
          "fill": {
@@ -2504,33 +2504,33 @@
          "x": [
           [
            [
-            "L-w27-meanings",
-            0.4
+            "L-w27-start",
+            1.25
            ],
-           -16
+           -32
           ],
           [
            [
-            "L-w27-meanings",
-            1.0
+            "L-w27-start",
+            1.75
            ],
-           270.0,
+           254.0,
            "standard"
           ]
          ],
-         "y": -9.54,
+         "y": -13.54,
          "opacity": [
           [
            [
-            "L-w27-meanings",
-            0.4
+            "L-w27-start",
+            1.25
            ],
            0.0
           ],
           [
            [
-            "L-w27-meanings",
-            0.467
+            "L-w27-start",
+            1.317
            ],
            1.0,
            "linear"
