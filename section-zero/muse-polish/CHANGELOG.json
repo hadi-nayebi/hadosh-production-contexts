@@ -4,6 +4,36 @@
   "show": 5,
   "entries": [
     {
+      "version": "v78",
+      "date": "2026-12-11T07:58:00-05:00",
+      "title": "Beats 32–35: no more frozen frames",
+      "bullets": [
+        "The tray shot now drifts gently instead of freezing for 4–8 seconds",
+        "Slow push in on the arrows, a searching pan across the tray, closer on houseboat and speedboat, then back out to the whole map",
+        "The snapshot print still lands in its corner"
+      ],
+      "beats": "B031-B035",
+      "timecode": "3:17–4:00",
+      "tag": "LIVE CHANGE",
+      "commit": "8d72235",
+      "branch": "muse/sz-p126"
+    },
+    {
+      "version": "v77",
+      "date": "2026-12-11T07:40:21-05:00",
+      "title": "🎬 Beats 88–92b: phrase points to word (rough)",
+      "bullets": [
+        "The phrase 'a vessel made to travel on water' is written as it is spoken; its four words become arrows that join head to tail, and the chain points back near boatness",
+        "Boat and boatness pulse when named; the definition lands close to the word; a dictionary loop (vessel, ship, craft) shows words explained by other words; house gets its own definition arrow",
+        "A panel shows two nearly matching rows of numbers, boatness and its definition: the first 64 of about 12,000 (made-up example values)"
+      ],
+      "beats": "B088-B092b",
+      "timecode": "10:41–11:10",
+      "tag": "LIVE CHANGE",
+      "commit": "9c6a4e1",
+      "branch": "muse/sz-b088-092b-r2"
+    },
+    {
       "version": "v76",
       "date": "2026-12-11T07:27:39-05:00",
       "title": "Player: Jump list and stuck sound loading fixed",
