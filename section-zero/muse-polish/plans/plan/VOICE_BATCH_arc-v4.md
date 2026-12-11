@@ -38,7 +38,7 @@ Ready for ONE HQ request by the orchestrator (Muse (Ravi) → Codex, root HQ.jso
 | 25 | B099 | reword | Across three journeys, somebody finds the way home. That's what the book is about. | 6.0 | 14 |
 | 26 | B105 | reword | Hear the same word twice. If the words around it change, could its direction change too? | 6.0 | 16 |
 | 27 | B055 | **CHANGED P034 (reword, new take)** | This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear. | 8.7 (beat unchanged; take ≤8.4) | 26 |
-| 28 | B036 | **CHANGED P055 (Hadi 02:47, fixed part)** | You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two. | ≈7.3 speech (beat +≈2.6 s via time insert; B036-040 v3.1 §0.15) | 21 |
+| 28 | B036 | **CHANGED P055 (Hadi 02:47, fixed part)** | You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two. | ≈7.3 speech (beat +≈2.6 s via time insert; B036-040 v3.2 §0.15) | 21 |
 
 **29 lines** (#0–#28): 24 new lines (incl. B075a; 6 changed by P034), 3 reworded (B094, B099, B105), 2 rewords in the fixed part (B055; B036 added by P055 2026-12-11 02:47). Cancelled vs m-muse-007: B094k, B094l.
 
