@@ -286,7 +286,7 @@
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | pending |
-| 0285 | B037 | C | RUNNING 12:21 CTX-C-B037 |
+| 0285 | B037 | C | RUNNING 12:29 CTX-C-B037 (retry) |
 | 0286 | B038 | C | pending |
 | 0287 | B039 | C | pending |
 | 0288 | B040 | C | pending |
@@ -994,130 +994,130 @@
 | 0990 | B107 | S2 | pending |
 | 0991 | B108 | S2 | pending |
 | 0992 | B109 | S2 | pending |
-| 0993 | B001 | J | pending |
-| 0994 | B002 | J | pending |
-| 0995 | B003 | J | pending |
-| 0996 | B004 | J | pending |
-| 0997 | B005 | J | pending |
-| 0998 | B006 | J | pending |
-| 0999 | B007 | J | pending |
-| 1000 | B008 | J | pending |
-| 1001 | B009 | J | pending |
-| 1002 | B010 | J | pending |
-| 1003 | B011 | J | pending |
-| 1004 | B012 | J | pending |
-| 1005 | B013 | J | pending |
-| 1006 | B014 | J | pending |
-| 1007 | B015 | J | pending |
-| 1008 | B016 | J | pending |
-| 1009 | B017 | J | pending |
-| 1010 | B018 | J | pending |
-| 1011 | B019 | J | pending |
-| 1012 | B020 | J | pending |
-| 1013 | B021 | J | pending |
-| 1014 | B022 | J | pending |
-| 1015 | B023 | J | pending |
-| 1016 | B024 | J | pending |
-| 1017 | B025 | J | pending |
-| 1018 | B026 | J | pending |
-| 1019 | B027 | J | pending |
-| 1020 | B028 | J | pending |
-| 1021 | B029 | J | pending |
-| 1022 | B030 | J | pending |
-| 1023 | B031 | J | pending |
-| 1024 | B032 | J | pending |
-| 1025 | B033 | J | pending |
-| 1026 | B034 | J | pending |
-| 1027 | B035 | J | pending |
-| 1028 | B036 | J | pending |
-| 1029 | B037 | J | pending |
-| 1030 | B038 | J | pending |
-| 1031 | B039 | J | pending |
-| 1032 | B040 | J | pending |
-| 1033 | B041 | J | pending |
-| 1034 | B042 | J | pending |
-| 1035 | B043 | J | pending |
-| 1036 | B044 | J | pending |
-| 1037 | B045 | J | pending |
-| 1038 | B046 | J | pending |
-| 1039 | B047 | J | pending |
-| 1040 | B048 | J | pending |
-| 1041 | B049 | J | pending |
-| 1042 | B050 | J | pending |
-| 1043 | B051 | J | pending |
-| 1044 | B052 | J | pending |
-| 1045 | B053 | J | pending |
-| 1046 | B054 | J | pending |
-| 1047 | B055 | J | pending |
-| 1048 | B056 | J | pending |
-| 1049 | B057 | J | pending |
-| 1050 | B058 | J | pending |
-| 1051 | B059 | J | pending |
-| 1052 | B060 | J | pending |
-| 1053 | B061 | J | pending |
-| 1054 | B062 | J | pending |
-| 1055 | B063 | J | pending |
-| 1056 | B064 | J | pending |
-| 1057 | B065 | J | pending |
-| 1058 | B066 | J | pending |
-| 1059 | B067 | J | pending |
-| 1060 | B068 | J | pending |
-| 1061 | B071 | J | pending |
-| 1062 | B072 | J | pending |
-| 1063 | B073 | J | pending |
-| 1064 | B074 | J | pending |
-| 1065 | B075 | J | pending |
-| 1066 | B075a | J | pending |
-| 1067 | B076 | J | pending |
-| 1068 | B077 | J | pending |
-| 1069 | B078 | J | pending |
-| 1070 | B079 | J | pending |
-| 1071 | B079a | J | pending |
-| 1072 | B080 | J | pending |
-| 1073 | B081 | J | pending |
-| 1074 | B082 | J | pending |
-| 1075 | B082a | J | pending |
-| 1076 | B082b | J | pending |
-| 1077 | B082c | J | pending |
-| 1078 | B082d | J | pending |
-| 1079 | B083 | J | pending |
-| 1080 | B084 | J | pending |
-| 1081 | B085 | J | pending |
-| 1082 | B086 | J | pending |
-| 1083 | B086a | J | pending |
-| 1084 | B086b | J | pending |
-| 1085 | B086c | J | pending |
-| 1086 | B086d | J | pending |
-| 1087 | B086e | J | pending |
-| 1088 | B087 | J | pending |
-| 1089 | B088 | J | pending |
-| 1090 | B089 | J | pending |
-| 1091 | B092 | J | pending |
-| 1092 | B092a | J | pending |
-| 1093 | B092b | J | pending |
-| 1094 | B093 | J | pending |
-| 1095 | B094 | J | pending |
-| 1096 | B094a | J | pending |
-| 1097 | B094b | J | pending |
-| 1098 | B094c | J | pending |
-| 1099 | B094d | J | pending |
-| 1100 | B094e | J | pending |
-| 1101 | B094f | J | pending |
-| 1102 | B094g | J | pending |
-| 1103 | B094h | J | pending |
-| 1104 | B094i | J | pending |
-| 1105 | B094j | J | pending |
-| 1106 | B095 | J | pending |
-| 1107 | B096 | J | pending |
-| 1108 | B097 | J | pending |
-| 1109 | B097a | J | pending |
-| 1110 | B099 | J | pending |
-| 1111 | B102 | J | pending |
-| 1112 | B105 | J | pending |
-| 1113 | B106 | J | pending |
-| 1114 | B107 | J | pending |
-| 1115 | B108 | J | pending |
-| 1116 | B109 | J | pending |
+| 0993 | B001 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 0994 | B002 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 0995 | B003 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 0996 | B004 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 0997 | B005 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 0998 | B006 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 0999 | B007 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1000 | B008 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1001 | B009 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1002 | B010 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1003 | B011 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1004 | B012 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1005 | B013 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1006 | B014 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1007 | B015 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1008 | B016 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1009 | B017 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1010 | B018 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1011 | B019 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1012 | B020 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1013 | B021 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1014 | B022 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1015 | B023 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1016 | B024 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1017 | B025 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1018 | B026 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1019 | B027 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1020 | B028 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1021 | B029 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1022 | B030 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1023 | B031 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1024 | B032 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1025 | B033 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1026 | B034 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1027 | B035 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1028 | B036 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1029 | B037 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1030 | B038 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1031 | B039 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1032 | B040 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1033 | B041 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1034 | B042 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1035 | B043 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1036 | B044 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1037 | B045 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1038 | B046 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1039 | B047 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1040 | B048 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1041 | B049 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1042 | B050 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1043 | B051 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1044 | B052 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1045 | B053 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1046 | B054 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1047 | B055 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1048 | B056 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1049 | B057 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1050 | B058 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1051 | B059 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1052 | B060 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1053 | B061 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1054 | B062 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1055 | B063 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1056 | B064 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1057 | B065 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1058 | B066 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1059 | B067 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1060 | B068 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1061 | B071 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1062 | B072 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1063 | B073 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1064 | B074 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1065 | B075 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1066 | B075a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1067 | B076 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1068 | B077 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1069 | B078 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1070 | B079 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1071 | B079a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1072 | B080 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1073 | B081 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1074 | B082 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1075 | B082a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1076 | B082b | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1077 | B082c | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1078 | B082d | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1079 | B083 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1080 | B084 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1081 | B085 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1082 | B086 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1083 | B086a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1084 | B086b | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1085 | B086c | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1086 | B086d | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1087 | B086e | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1088 | B087 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1089 | B088 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1090 | B089 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1091 | B092 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1092 | B092a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1093 | B092b | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1094 | B093 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1095 | B094 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1096 | B094a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1097 | B094b | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1098 | B094c | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1099 | B094d | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1100 | B094e | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1101 | B094f | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1102 | B094g | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1103 | B094h | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1104 | B094i | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1105 | B094j | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1106 | B095 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1107 | B096 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1108 | B097 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1109 | B097a | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1110 | B099 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1111 | B102 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1112 | B105 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1113 | B106 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1114 | B107 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1115 | B108 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
+| 1116 | B109 | J | done-skip superseded: 12:00 rule, context never writes scene JSON (only PLAN→EXECUTE do) |
 | 1117 | B040 | N | pending |
 | 1118 | B041 | N | pending |
 | 1119 | B042 | N | pending |
@@ -1463,20 +1463,20 @@
 | 1459 | B038 | L | done 12:15:31 CTX-L-B038 (md, no json write) |
 | 1460 | B039 | L | done 12:17 CTX-L-B039 (md, no json write) |
 | 1461 | B041 | R-clock | done 12:19 CLK-R-B041 |
-| 1462 | B044 | R-clock | pending (re-check cut range: W used spec/HANDOFF, ~3.37 s early) |
+| 1462 | B044 | R-clock | RUNNING 12:29 CLK-R-B044 |
 | 1463 | b036-040 | STYLE | done 12:07 STYLE-b036-040 |
 | 1464 | b041-045 | STYLE | done 12:12 STYLE-b041-045 |
 | 1465 | b046-050 | STYLE | done 12:19 STYLE-b046-050 |
 | 1466 | B049-B050 | CLK-2 | done 12:11 CLK-2 |
 | 1467 | B036 | G1 | done 12:11 CTX-G1-B036 |
 | 1468 | ALL | SOURCE_MAP | done 12:13:05 SRCMAP |
-| 1469 | B036 | G2 | RUNNING 12:16 CTX-G2-B036 |
-| 1470 | B038 | C | pending (fresh ffmpeg frames every 0.5 s cut 250.5–259.0; pulse check ~251.93/253.89/255.79; Hadi chat search) |
+| 1469 | B036 | G2 | done 12:22 CTX-G2-B036 (verified by CTX-G2-B036-CLOSE, 0 wrong) |
+| 1470 | B038 | C | RUNNING 12:29 CTX-C-B038 |
 | 1471 | ALL | FIX-MD | done 12:19:16 FIX-MD |
 | 1472 | B001-B005 | CPT | done 12:19:17 CPT-B001-B005 |
 | 1473 | B006-B010 | CPT | done 12:19:33 |
-| 1474 | B011-B015 | CPT | RUNNING 12:21 CPT-B011-B015 |
-| 1475 | B016-B020 | CPT | pending (one CPT at a time, in order) |
+| 1474 | B011-B015 | CPT | done 12:24 CPT-B011-B015 |
+| 1475 | B016-B020 | CPT | RUNNING 12:29 CPT-B016-B020 |
 | 1476 | B021-B025 | CPT | pending (one CPT at a time, in order) |
 | 1477 | B026-B031 | CPT | pending (one CPT at a time, in order) |
 | 1478 | B032-B035 | CPT | pending (one CPT at a time, in order) |
