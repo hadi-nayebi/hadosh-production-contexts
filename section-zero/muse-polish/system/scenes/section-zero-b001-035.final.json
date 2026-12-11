@@ -513,7 +513,10 @@
     "draft": "needs Hadi"
    }
   ],
-  "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop."
+  "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
+  "rules": [
+   "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change."
+  ]
  },
  "units": [
   {
@@ -11832,78 +11835,49 @@
   "pulse-2-b012": {
    "type": "pulse",
    "at": [
-    55.6267
+    55.338
    ],
-   "amount": 0.14,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B012 \"numbers\""
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B012 \"numbers\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
   },
   "pulse-4-b012-13": {
    "type": "pulse",
    "at": [
-    55.6267,
-    60.5867,
-    62.6267
+    55.338,
+    60.443
    ],
-   "amount": 0.14,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B012 \"numbers\", B013 \"four\" x2"
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B012 \"numbers\"; B013 \"Look at FOUR\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
   },
   "pulse-8-b012-15": {
    "type": "pulse",
    "at": [
-    55.6267,
-    60.9467,
-    61.8667,
-    78.22
-   ],
-   "amount": 0.14,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B012 \"numbers\", B013 \"eight\" x2, B015 \"eight\""
-  },
-  "pulse-galleon-b013": {
-   "type": "pulse",
-   "at": [
-    65.2367
+    55.338,
+    61.673,
+    78.022
    ],
    "amount": 0.1,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B013 \"galleon\" (after the card lands)"
-  },
-  "pulse-yacht-b013": {
-   "type": "pulse",
-   "at": [
-    66.3234
-   ],
-   "amount": 0.1,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B013 \"yacht\""
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
   },
   "pulse-canoe-b014": {
    "type": "pulse",
    "at": [
-    70.5734,
-    73.5434
+    73.51
    ],
    "amount": 0.1,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B014 \"canoe\", \"canoes\""
-  },
-  "pulse-anything-b015": {
-   "type": "pulse",
-   "at": [
-    78.22
-   ],
-   "amount": 0.12,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B015 \"anything\" lands over eight"
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
   }
  },
  "tracks": {
@@ -121403,26 +121377,7 @@
            "bare-numbers"
           ],
           "tracks": {
-           "opacity": [
-            [
-             51.2133333333,
-             0
-            ],
-            [
-             51.3,
-             0.44
-            ],
-            [
-             51.433333,
-             1.0,
-             "smooth"
-            ],
-            [
-             51.766667,
-             0.0,
-             "smooth"
-            ]
-           ],
+           "opacity": 0,
            "y": [
             [
              "bare-suppose",
@@ -121446,7 +121401,8 @@
              0.5
             ]
            ]
-          }
+          },
+          "why": "hidden (Muse B011-015 round, 2026-12-10): the clear slip read as a grey rectangle as the cards lift away in B012"
          },
          {
           "id": "clear-key-carrier",
@@ -121501,27 +121457,9 @@
              "bare-numbers"
             ],
             "tracks": {
-             "opacity": [
-              [
-               "bare-suppose",
-               0
-              ],
-              [
-               [
-                "bare-suppose",
-                0.22
-               ],
-               0.95
-              ],
-              [
-               [
-                "bare-numbers",
-                -0.1
-               ],
-               0.95
-              ]
-             ]
-            }
+             "opacity": 0
+            },
+            "why": "hidden (Muse B011-015 round, 2026-12-10): the clear slip read as a grey rectangle as the cards lift away in B012"
            }
           ]
          },
@@ -124376,33 +124314,7 @@
              ]
             ],
             "tracks": {
-             "opacity": [
-              [
-               "bare-scan-4",
-               0
-              ],
-              [
-               [
-                "bare-scan-4",
-                0.13
-               ],
-               0.9
-              ],
-              [
-               [
-                "bare-scan-4",
-                0.24
-               ],
-               0.81
-              ],
-              [
-               [
-                "bare-scan-4",
-                0.38
-               ],
-               0
-              ]
-             ],
+             "opacity": 0,
              "sweep": [
               [
                "bare-scan-4",
@@ -124416,7 +124328,8 @@
                1.5
               ]
              ]
-            }
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
            },
            {
             "id": "inspect-4",
@@ -124436,33 +124349,7 @@
             ],
             "asset": "numbers-only-lit-4",
             "tracks": {
-             "opacity": [
-              [
-               "fold-look-four",
-               0
-              ],
-              [
-               [
-                "fold-look-four",
-                0.1
-               ],
-               0.98
-              ],
-              [
-               [
-                "fold-look-four",
-                0.26
-               ],
-               0.87
-              ],
-              [
-               [
-                "fold-look-four",
-                0.54
-               ],
-               0
-              ]
-             ],
+             "opacity": 0,
              "sweep": [
               [
                "fold-look-four",
@@ -124476,7 +124363,8 @@
                1.25
               ]
              ]
-            }
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
            },
            {
             "id": "folding-rule",
@@ -125167,33 +125055,7 @@
                ]
               ],
               "tracks": {
-               "opacity": [
-                [
-                 "swap-glint-0",
-                 0
-                ],
-                [
-                 [
-                  "swap-glint-0",
-                  0.07
-                 ],
-                 0.95
-                ],
-                [
-                 [
-                  "swap-glint-0",
-                  0.33
-                 ],
-                 0.95
-                ],
-                [
-                 [
-                  "swap-glint-0",
-                  0.43
-                 ],
-                 0
-                ]
-               ],
+               "opacity": 0,
                "sweep": [
                 [
                  "swap-glint-0",
@@ -125211,7 +125073,8 @@
               "origin": [
                0.9685714285714285,
                0
-              ]
+              ],
+              "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
              },
              {
               "id": "brass-equal-span-2",
@@ -125231,33 +125094,7 @@
                ]
               ],
               "tracks": {
-               "opacity": [
-                [
-                 "swap-glint-1",
-                 0
-                ],
-                [
-                 [
-                  "swap-glint-1",
-                  0.07
-                 ],
-                 0.95
-                ],
-                [
-                 [
-                  "swap-glint-1",
-                  0.33
-                 ],
-                 0.95
-                ],
-                [
-                 [
-                  "swap-glint-1",
-                  0.43
-                 ],
-                 0
-                ]
-               ],
+               "opacity": 0,
                "stretchX": -1,
                "sweep": [
                 [
@@ -125276,7 +125113,8 @@
               "origin": [
                0.9685714285714285,
                0
-              ]
+              ],
+              "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
              },
              {
               "id": "matching-brass-span-1",
@@ -125883,16 +125721,7 @@
                 ],
                 "asset": "yacht-print-motor",
                 "tracks": {
-                 "scale": {
-                  "base": 1,
-                  "add": [
-                   {
-                    "signal": "pulse-yacht-b013",
-                    "out": "scale",
-                    "gain": 1
-                   }
-                  ]
-                 }
+                 "scale": 1
                 },
                 "children": [],
                 "origin": [
@@ -125915,16 +125744,7 @@
                 ],
                 "asset": "yacht-stone-glazed",
                 "tracks": {
-                 "scale": {
-                  "base": 1,
-                  "add": [
-                   {
-                    "signal": "pulse-yacht-b013",
-                    "out": "scale",
-                    "gain": 1
-                   }
-                  ]
-                 }
+                 "scale": 1
                 },
                 "children": [],
                 "origin": [
@@ -126520,33 +126340,7 @@
              ]
             ],
             "tracks": {
-             "opacity": [
-              [
-               "bare-scan-2",
-               0
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.13
-               ],
-               0.9
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.24
-               ],
-               0.81
-              ],
-              [
-               [
-                "bare-scan-2",
-                0.38
-               ],
-               0
-              ]
-             ],
+             "opacity": 0,
              "sweep": [
               [
                "bare-scan-2",
@@ -126560,7 +126354,8 @@
                1.5
               ]
              ]
-            }
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
            },
            {
             "id": "two-registration-tongue",
@@ -127194,7 +126989,7 @@
                    ]
                   ],
                   "tracks": {
-                   "opacity": 0.8,
+                   "opacity": 0,
                    "sweep": [
                     [
                      "swap-canoes",
@@ -127208,7 +127003,8 @@
                      1.4
                     ]
                    ]
-                  }
+                  },
+                  "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
                  }
                 ],
                 "tracks": {
@@ -127783,33 +127579,7 @@
              ]
             ],
             "tracks": {
-             "opacity": [
-              [
-               "bare-scan-8",
-               0
-              ],
-              [
-               [
-                "bare-scan-8",
-                0.13
-               ],
-               0.9
-              ],
-              [
-               [
-                "bare-scan-8",
-                0.24
-               ],
-               0.81
-              ],
-              [
-               [
-                "bare-scan-8",
-                0.38
-               ],
-               0
-              ]
-             ],
+             "opacity": 0,
              "sweep": [
               [
                "bare-scan-8",
@@ -127823,7 +127593,8 @@
                1.5
               ]
              ]
-            }
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
            },
            {
             "id": "inspect-8",
@@ -127843,33 +127614,7 @@
             ],
             "asset": "numbers-only-lit-8",
             "tracks": {
-             "opacity": [
-              [
-               "fold-look-eight",
-               0
-              ],
-              [
-               [
-                "fold-look-eight",
-                0.1
-               ],
-               0.98
-              ],
-              [
-               [
-                "fold-look-eight",
-                0.26
-               ],
-               0.87
-              ],
-              [
-               [
-                "fold-look-eight",
-                0.54
-               ],
-               0
-              ]
-             ],
+             "opacity": 0,
              "sweep": [
               [
                "fold-look-eight",
@@ -127883,7 +127628,8 @@
                1.25
               ]
              ]
-            }
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
            },
            {
             "id": "withdraw-galleon",
@@ -128454,16 +128200,7 @@
                 ],
                 "tracks": {
                  "stretchY": 1,
-                 "scale": {
-                  "base": 1,
-                  "add": [
-                   {
-                    "signal": "pulse-galleon-b013",
-                    "out": "scale",
-                    "gain": 1
-                   }
-                  ]
-                 }
+                 "scale": 1
                 },
                 "origin": [
                  0,
@@ -129184,16 +128921,7 @@
                 ],
                 "asset": "anything-word-glazed",
                 "tracks": {
-                 "scale": {
-                  "base": 1,
-                  "add": [
-                   {
-                    "signal": "pulse-anything-b015",
-                    "out": "scale",
-                    "gain": 1
-                   }
-                  ]
-                 }
+                 "scale": 1
                 },
                 "children": [],
                 "origin": [
@@ -130077,33 +129805,7 @@
             ],
             "asset": "numbers-only-lit-8",
             "tracks": {
-             "opacity": [
-              [
-               "arithmetic-eight",
-               0
-              ],
-              [
-               [
-                "arithmetic-eight",
-                0.08
-               ],
-               0.84
-              ],
-              [
-               [
-                "arithmetic-eight",
-                0.29
-               ],
-               0.78
-              ],
-              [
-               [
-                "arithmetic-eight",
-                0.56
-               ],
-               0
-              ]
-             ],
+             "opacity": 0,
              "sweep": [
               [
                "arithmetic-eight",
@@ -130117,7 +129819,8 @@
                1.45
               ]
              ]
-            }
+            },
+            "why": "removed (emphasis rule): decorative glint, or a second cue on a moment that already has a pulse"
            }
           ]
          },
