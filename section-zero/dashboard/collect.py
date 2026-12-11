@@ -1,0 +1,676 @@
+#!/usr/bin/env python3
+"""Section Zero dashboard collector.
+Every number is read from files / GitHub at run time. Nothing typed by hand.
+Unreadable source -> that panel gets {"error": "..."} and the Space shows "no data".
+Writes snapshot.json next to this script (and prints a one-line summary).
+Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
+"""
+import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
+
+VERSION = 9
+HOME = os.path.expanduser('~')
+POL = HOME + '/workspace/section-zero/polish'
+P = POL + '/plans'; C = P + '/context'
+OUTDIR = os.path.dirname(os.path.abspath(__file__))
+REPO = 'hadi-nayebi/hadosh-production-contexts'
+VIDEO = 'muse/section-zero-polish'
+ROOT_PATH = 'section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json'
+FRAG_DIR = 'section-zero/muse-polish/system/scenes/section-zero'
+TZ = datetime.timezone(datetime.timedelta(hours=-5))
+NOW = datetime.datetime.now(TZ)
+import time as _time; T0 = _time.time()
+sys.path.insert(0, HOME + '/workspace/custom-connectors/custom.github-pat/bin')
+
+def hm(dt): return dt.strftime('%H:%M')
+def mtime(p): return datetime.datetime.fromtimestamp(os.path.getmtime(p), TZ)
+def src(path, extra=None):
+    d = {'file': path.replace(HOME + '/workspace/section-zero/polish/', '').replace(HOME, '~'), 'read_at': hm(NOW)}
+    try: d['file_changed'] = hm(mtime(path))
+    except Exception: pass
+    if extra: d.update(extra)
+    return d
+
+def gh(method, path):
+    import gh as G
+    st, body = G.call(method, path)
+    if st >= 300: raise RuntimeError(f'GitHub {st} on {path}')
+    return body
+
+def gh_all(path, pages=10):
+    out = []
+    for pg in range(1, pages + 1):
+        b = gh('GET', f'{path}&per_page=100&page={pg}')
+        out += b
+        if len(b) < 100: break
+    return out
+
+errors = []
+def panel(name, fn):
+    try: return fn()
+    except Exception as e:
+        errors.append(f'{name}: {type(e).__name__}: {e}')
+        return {'error': f'{type(e).__name__}: {e}'}
+
+# v8: the Context loop appends to CTX_JOBLIST.md / STATS.csv every few minutes,
+# so reading them separately per panel made panels disagree inside one snapshot
+# (14:41: jobs said running 2, swarms running_now said 1). Read each hot file
+# ONCE per run and share the text across panels.
+_SNAP = {}
+def read_text(path):
+    if path not in _SNAP:
+        with open(path, errors='replace') as fh:
+            _SNAP[path] = fh.read()
+    return _SNAP[path]
+def read_lines(path):
+    return read_text(path).splitlines()
+def read_csv(path):
+    return list(csv.DictReader(io.StringIO(read_text(path))))
+
+# ---------------- job list ----------------
+def joblist():
+    f = P + '/CTX_JOBLIST.md'
+    st = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}
+    by_pass = {}; done_beats = set(); running_beats = set(); noema = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0}
+    rows = []
+    for l in read_lines(f):
+        if not re.match(r'^\| \d{4}', l): continue
+        c = [x.strip() for x in l.split('|')]
+        beat, ps, s = c[2], c[3], c[4].lower()
+        k = 'skipped' if s.startswith('done-skip') else 'partial' if s.startswith('done-partial') else 'done' if s.startswith('done') else 'running' if s.startswith('running') else 'pending'
+        st[k] += 1
+        bp = by_pass.setdefault(ps, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}); bp[k] += 1
+        if 'noema' in l.lower(): noema[k] += 1
+        if k == 'done': done_beats.add(beat)
+        if k == 'running': running_beats.add(beat)
+        rows.append((beat, ps, k))
+    total = sum(st.values())
+    passes = sorted(by_pass.items(), key=lambda kv: -sum(kv[1].values()))
+    return {'counts': st, 'total': total, 'by_pass': [{'pass': k, **v} for k, v in passes],
+            'noema_rows': None, 'noema_rows_note': 'no Noema rows in CTX_JOBLIST by design (v9); Noema stats = STATS-NOEMA.csv', '_done_beats': sorted(done_beats), '_running_beats': sorted(running_beats),
+            'source': src(f)}
+
+# ---------------- STATS.csv ----------------
+def num(x):
+    x = (x or '').strip()
+    return float(x) if re.match(r'^\d+(\.\d+)?$', x) else None
+
+def stats():
+    f = C + '/STATS.csv'
+    rows = read_csv(f)
+    cols = list(rows[0].keys()) if rows else []
+    rev = [r for r in rows if (r.get('reviewer') or '').strip() not in ('', '?', '-')]
+    eff = sum((r.get('effective') or '').strip().lower() == 'yes' for r in rev)
+    ok = sum(int(num(r.get('verified_ok')) or 0) for r in rev)
+    wr = sum(int(num(r.get('verified_wrong')) or 0) for r in rev)
+    mins = [num(r.get('minutes')) for r in rows if num(r.get('minutes')) is not None]
+    jw_after = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1' and (r.get('start') or '') >= '12:01']
+    jw_all = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1']
+    pr = [r['beat'] for r in rows if (r.get('plan_ready') or '').strip().lower() == 'yes']
+    last = []
+    for r in rows[-16:]:
+        m = num(r.get('minutes'))
+        last.append({'job': r.get('job'), 'beat': r.get('beat'), 'minutes': m,
+                     'effective': (r.get('effective') or '').strip().lower() == 'yes',
+                     'reviewed': r in rev, 'noema': 'noema' in json.dumps(r).lower()})
+    nrows = [r for r in rows if 'noema' in json.dumps(r).lower()]
+    # v7: Noema's accepted rows live in a SEPARATE file since HQ 13:07
+    # (STATS-NOEMA.csv, N-100..N-104) — STATS.csv is context-loop only now.
+    nf = C + '/STATS-NOEMA.csv'
+    nfile = {'rows': 0, 'reviewed': 0, 'effective': 0, 'verified_ok': 0, 'verified_wrong': 0}
+    if os.path.exists(nf):
+        nfr = list(csv.DictReader(open(nf)))
+        nrev = [r for r in nfr if (r.get('reviewer') or '').strip() not in ('', '?', '-')]
+        nfile = {'rows': len(nfr), 'reviewed': len(nrev),
+                 'effective': sum((r.get('effective') or '').strip().lower() == 'yes' for r in nrev),
+                 'verified_ok': sum(int(num(r.get('verified_ok')) or 0) for r in nrev),
+                 'verified_wrong': sum(int(num(r.get('verified_wrong')) or 0) for r in nrev)}
+    headline = None
+    fl = C + '/STATS_LATEST.md'
+    try:
+        for l in open(fl):
+            if l.strip() and not l.startswith('#'): headline = l.strip()[:220]; break
+    except Exception: pass
+    return {'rows': len(rows), 'reviewed': len(rev), 'effective': eff, 'verified_ok': ok, 'verified_wrong': wr,
+            'median_min': round(statistics.median(mins), 2) if mins else None,
+            'avg_min': round(sum(mins) / len(mins), 2) if mins else None,
+            'over5': sum(m > 5 for m in mins), 'over10': sum(m > 10 for m in mins),
+            'plan_ready': len(pr), 'json_writes_since_1201': len(jw_after), 'json_writes_jobs': jw_after,
+            'json_writes_before_rule': len(jw_all) - len(jw_after),
+            'last_jobs': last, 'columns': cols,
+            'noema': nfile,  # v9: from STATS-NOEMA.csv (STATS.csv is context-loop only)
+            'noema_in_stats_csv': len(nrows),
+            'noema_file': nfile,
+            'latest_line': headline,
+            '_rows': rows, '_rev': rev,
+            'source': src(f, {'also': 'context/STATS_LATEST.md' + (' ' + hm(mtime(fl)) if os.path.exists(fl) else ' (missing)')})}
+
+# ---------------- beats ----------------
+def beats(jl, sx):
+    fs_path = P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'
+    fs = json.load(open(fs_path))
+    ids = [b.get('id') or b.get('beat') for b in (fs['beats'] if isinstance(fs, dict) else fs)]
+    ids = [str(b) if str(b).startswith('B') else 'B%03d' % int(b) for b in ids]
+    rows = sx.get('_rows', []) if isinstance(sx, dict) else []
+    rev = sx.get('_rev', []) if isinstance(sx, dict) else []
+    jdone = set(jl.get('_done_beats', [])) if isinstance(jl, dict) else set()
+    jrun = set(jl.get('_running_beats', [])) if isinstance(jl, dict) else set()
+    wdone = {r['beat'] for r in rows} | jdone
+    revd = {r['beat'] for r in rev}
+    ready = {r['beat'] for r in rows if (r.get('plan_ready') or '').strip().lower() == 'yes'}
+    out = []; tally = [0] * 5
+    for b in ids:
+        s = 4 if b in ready else 3 if b in revd else 2 if b in wdone else 1 if os.path.exists(f'{C}/{b}.md') else 0
+        tally[s] += 1
+        out.append({'id': b, 's': s, 'run': b in jrun})
+    return {'beats': out, 'tally': dict(zip(['none', 'file_only', 'pass_done', 'reviewed', 'plan_ready'], tally)),
+            'legend': ['none', 'file only', 'pass done', 'reviewed', 'plan-ready'],
+            'source': src(fs_path, {'also': 'context/B*.md, STATS.csv, CTX_JOBLIST.md'})}
+
+# ---------------- live film ----------------
+def live():
+    b = gh('GET', f'/repos/{REPO}/branches/{VIDEO}')
+    sha = b['commit']['sha']; cm = b['commit']['commit']
+    t = datetime.datetime.fromisoformat(cm['committer']['date'].replace('Z', '+00:00')).astimezone(TZ)
+    import gh as G, base64
+    st, cur = G.call('GET', f'/repos/{REPO}/contents/{ROOT_PATH}?ref={sha}')
+    if st != 200: raise RuntimeError(f'root json {st}')
+    root = json.loads(base64.b64decode(cur['content']))
+    dur = float(root['duration'])
+    frags = gh('GET', f'/repos/{REPO}/contents/{FRAG_DIR}?ref={sha}')
+    frags = sorted(x['name'] for x in frags if x['name'].endswith('.json'))
+    since = (NOW - datetime.timedelta(hours=24)).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    cs = gh_all(f'/repos/{REPO}/commits?sha={VIDEO}&since={since}')
+    pushes = [datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ) for c in cs]
+    return {'head': sha[:7], 'head_time': hm(t), 'head_date': t.strftime('%m-%d'), 'head_msg': cm['message'].split('\n')[0][:90],
+            'film_seconds': round(dur, 1), 'film_len': '%d:%02d' % (int(dur) // 60, int(dur) % 60),
+            'fragments': frags, 'pushes_24h': len(pushes),
+            'pushes_3h': sum(p > NOW - datetime.timedelta(hours=3) for p in pushes),
+            'last_push_min_ago': round((NOW - max(pushes)).total_seconds() / 60) if pushes else None,
+            'source': {'file': f'GitHub {VIDEO} head + {ROOT_PATH.split("/")[-1]} "duration"', 'read_at': hm(NOW)}}
+
+# ---------------- activity (TIMINGS.md + AGENT_LOG.md) ----------------
+TRE = r'(\d{1,2}:\d{2}(?::\d{2})?)'
+def parse_logs():
+    files = [POL + '/TIMINGS.md', POL + '/tldr/AGENT_LOG.md']
+    iv = []; starts = {}
+    def mk(date, t):
+        h, m, *s = [int(x) for x in t.split(':')]
+        if h > 23 or m > 59: raise ValueError('not a clock time')
+        return datetime.datetime(date.year, date.month, date.day, h, m, s[0] if s else 0, tzinfo=TZ)
+    keyre = re.compile(r'\b([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+|[0-9a-f]{8}|sub-[0-9a-f]{8}|ctx-[a-z0-9-]+)\b')
+    for f in files:
+        date = None
+        for l in open(f, errors='replace'):
+          try:
+            if not l.strip(): continue
+            md = re.search(r'(?:2026-)?12-(\d{2})\b', l)
+            if md: date = datetime.date(2026, 12, int(md.group(1)))
+            if date is None: continue
+            loose = bool(re.match(r'^\|?\s*\d{2}:\d{2}:\d{2}\b', l.strip()))
+            if not md and not (f.endswith('AGENT_LOG.md') and loose): continue
+            # agent table: | id | desc | 2026-12-11 hh:mm:ss | 2026-12-11 hh:mm:ss |
+            dts = re.findall(r'(2026-12-\d{2}) (\d{2}:\d{2}:\d{2})', l)
+            km = keyre.search(l.replace(str(date), ''))
+            key = km.group(1) if km else l.strip()[:30]
+            if len(dts) >= 2:
+                a = datetime.datetime.fromisoformat(f'{dts[0][0]} {dts[0][1]}').replace(tzinfo=TZ)
+                b = datetime.datetime.fromisoformat(f'{dts[1][0]} {dts[1][1]}').replace(tzinfo=TZ)
+                if b >= a: iv.append((key, a, b)); continue
+            body = re.sub(r'(?:2026-)?12-\d{2}', '', l)
+            rng = re.search(TRE + r'\s*(?:–|—|-|→|->|to)\s*' + TRE, body)
+            if rng:
+                a = mk(date, rng.group(1)); b = mk(date, rng.group(2))
+                if b < a: b += datetime.timedelta(days=1)
+                if (b - a).total_seconds() < 6 * 3600: iv.append((key, a, b))
+                continue
+            m2 = re.search(r'end\s+' + TRE + r'\s*\(start\s+' + TRE, body)
+            if m2:
+                b = mk(date, m2.group(1)); a = mk(date, m2.group(2)); iv.append((key, a, b)); continue
+            ts = re.findall(TRE, body)
+            if not ts: continue
+            low = l.lower()
+            if re.search(r'\b(end|finish|finished|done|killed|cancel)', low) and not re.search(r'\bstart', low):
+                b = mk(date, ts[-1] if len(ts) == 1 else ts[0])
+                a = starts.pop(key, None)
+                if a and b >= a and (b - a).total_seconds() < 6 * 3600: iv.append((key, a, b))
+            elif re.search(r'\b(start|started|spawn)', low):
+                starts[key] = mk(date, ts[0])
+          except ValueError:
+            continue
+    # dedupe: same key, starts within 90 s
+    iv.sort(key=lambda x: (x[0], x[1])); ded = []
+    for k, a, b in iv:
+        if ded and ded[-1][0] == k and abs((a - ded[-1][1]).total_seconds()) < 90:
+            if b > ded[-1][2]: ded[-1] = (k, ded[-1][1], b)
+            continue
+        ded.append((k, a, b))
+    open_starts = {k: a for k, a in starts.items() if NOW - a < datetime.timedelta(minutes=30)}
+    return ded, open_starts
+
+def activity():
+    iv, open_starts = parse_logs()
+    def win(h):
+        lo = NOW - datetime.timedelta(hours=h)
+        ended = [(k, a, b) for k, a, b in iv if lo <= b <= NOW]
+        durs = [(b - a).total_seconds() / 60 for k, a, b in ended]
+        busy = sum(max(0, (min(b, NOW) - max(a, lo)).total_seconds()) for k, a, b in iv if b > lo and a < NOW)
+        return {'jobs': len(ended),
+                'median_min': round(statistics.median(durs), 1) if durs else None,
+                'avg_min': round(sum(durs) / len(durs), 1) if durs else None,
+                'over5': sum(d > 5 for d in durs), 'over10': sum(d > 10 for d in durs),
+                'avg_agents': round(busy / (h * 3600), 2),
+                'wasted_h': round(sum(max(0, d - 5) for d in durs) / 60, 1)}
+    hours = []
+    for i in range(23, -1, -1):
+        lo = (NOW - datetime.timedelta(hours=i)).replace(minute=0, second=0, microsecond=0); hi = lo + datetime.timedelta(hours=1)
+        ended = [(b - a).total_seconds() / 60 for k, a, b in iv if lo <= b < hi]
+        hours.append({'h': lo.strftime('%H'), 'ok': sum(d <= 5 for d in ended), 'slow': sum(5 < d <= 10 for d in ended), 'over10': sum(d > 10 for d in ended)})
+    return {'m5': win(5 / 60), 'h3': win(3), 'h24': win(24), 'hours': hours,
+            'started_not_ended_30m': len(open_starts),
+            'note': 'jobs = log rows with a start and an end; finished in window',
+            'source': {'file': 'TIMINGS.md + tldr/AGENT_LOG.md', 'read_at': hm(NOW),
+                       'file_changed': hm(max(mtime(POL + '/TIMINGS.md'), mtime(POL + '/tldr/AGENT_LOG.md')))}}
+
+# ---------------- stretch board ----------------
+def stretch(lv, bt, jl):
+    live_frags = lv.get('fragments') if isinstance(lv, dict) and 'fragments' in lv else None
+    ids = [b['id'] for b in bt.get('beats', [])] if isinstance(bt, dict) else []
+    bstate = {b['id']: b for b in bt.get('beats', [])} if isinstance(bt, dict) else {}
+    groups = []
+    if live_frags:
+        for fn in live_frags:
+            m = re.match(r'b(\d{3})-(\d{3})\.json', fn)
+            if m: groups.append((int(m.group(1)), int(m.group(2)), fn))
+    last = max([g[1] for g in groups], default=0)
+    maxn = max([int(re.match(r'B(\d+)', i).group(1)) for i in ids], default=last)
+    n = last + 1
+    while n <= maxn:
+        groups.append((n, min(n + 4, maxn), None)); n += 5
+    okf = HOME + '/workspace/goals/section-zero-polish-through-language-space/hidden_files/dashboard/HADI_OK.md'
+    hadi_ok = set()
+    try:
+        for l in open(okf):
+            m = re.match(r'^- (b\d{3}-\d{3})\b', l.strip())
+            if m: hadi_ok.add(m.group(1))
+    except Exception: pass
+    plan_docs = {os.path.basename(p).lower() for p in glob.glob(P + '/plan/PLN-*.md')}
+    verify_dir = P + '/verify'
+    rows = []
+    for a, b, fn in groups:
+        name = 'b%03d-%03d' % (a, b)
+        gb = [i for i in ids if a <= int(re.match(r'B(\d+)', i).group(1)) <= b]
+        ss = [bstate[i]['s'] for i in gb if i in bstate]
+        run = any(bstate[i].get('run') for i in gb if i in bstate)
+        if ss and min(ss) >= 2: obs = 'done'
+        elif run or (ss and max(ss) >= 2): obs = 'partial'
+        else: obs = 'missing'
+        plan = 'done' if f'pln-{name}.md' in plan_docs or f'pln-b{name[1:]}.md' in plan_docs else 'missing'
+        ex = 'done' if fn else 'missing'
+        ver = 'done' if glob.glob(f'{verify_dir}/{name}*') else 'missing'
+        ok = 'done' if name in hadi_ok else 'missing'
+        rows.append({'group': name.upper().replace('B', 'B', 1), 'beats': len(gb), 'live': bool(fn),
+                     'stages': {'observe': obs, 'plan': plan, 'execute': ex, 'verify': ver, 'hadi': ok}})
+    return {'rows': rows, 'stages': ['Observe', 'Plan', 'Live', 'Verify 0.5s', 'Hadi OK'],
+            'rules': 'Observe = every beat has a context pass (some = running) · Plan = plans/plan/PLN-<group>.md · Live = fragment on live branch · Verify = plans/verify/<group>* sheet · Hadi OK = listed in HADI_OK.md from his words · unknown = missing',
+            'source': {'file': 'live fragments + context + plans/plan + plans/verify + HADI_OK.md', 'read_at': hm(NOW)}}
+
+# ---------------- Noema ----------------
+def noema(jl, sx):
+    NQ = POL + '/hq/noema'
+    pull = subprocess.run(['bash', NQ + '/pull_hq.sh'], capture_output=True, text=True, timeout=90)
+    pulled_ok = pull.returncode == 0 and os.path.exists(NQ + '/drive_fresh.json') and mtime(NQ + '/drive_fresh.json') > NOW - datetime.timedelta(minutes=3)
+    hq = json.load(open(NQ + '/drive_fresh.json')); msgs = hq.get('messages', hq) if isinstance(hq, dict) else hq
+    isn = lambda x: str(x.get('from', '')).lower().startswith('noema')
+    nm = [x for x in msgs if isn(x)]; rm = [x for x in msgs if not isn(x)]
+    today = NOW.strftime('%Y-%m-%d')
+    nl = nm[-1] if nm else {}; rl = rm[-1] if rm else {}
+    # v6: order by list position, not 'at' — Ravi replies (e.g. r-018) carry no
+    # timestamp, and comparing '' against a timestamp wrongly cleared waiting.
+    waiting = bool(msgs) and not isn(msgs[-1])
+    last_hour_noema = sum(1 for x in nm if str(x.get('at', '')).startswith(today) and str(x.get('at', ''))[11:16] >= (NOW - datetime.timedelta(hours=1)).strftime('%H:%M'))
+    # mirror: Noema reads muse/sz-jobs, where plans/ lands under section-zero/jobs/
+    import gh as G
+    mirror = {}
+    for label, p in [('CTX.md', 'section-zero/jobs/plans/playbooks/CTX.md'),
+                     ('CTX_JOBLIST.md', 'section-zero/jobs/plans/CTX_JOBLIST.md'),
+                     ('DIRECTION.md', 'section-zero/jobs/plans/context/DIRECTION.md'),
+                     ('B036.json', 'section-zero/jobs/plans/context/B036.json')]:
+        try:
+            st, _ = G.call('GET', f'/repos/{REPO}/contents/{p}?ref=muse/sz-jobs')
+            mirror[label] = (st == 200)
+        except Exception:
+            mirror[label] = None
+    mirror_ok = mirror.get('CTX.md') and mirror.get('CTX_JOBLIST.md') and mirror.get('DIRECTION.md')
+    def ago(at):
+        try:
+            t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+            return round((NOW - t).total_seconds() / 60)
+        except Exception: return None
+    # commits: Noema branches ahead of video branch (today), sz-jobs commits mentioning noema
+    since = NOW.replace(hour=0, minute=0, second=0).astimezone(datetime.timezone.utc)
+    refs = gh('GET', f'/repos/{REPO}/git/matching-refs/heads/muse/sz-')
+    nb = [r['ref'][11:] for r in refs if 'noema' in r['ref']]
+    ncom = 0; branches = []
+    for b in nb:
+        cmp_ = gh('GET', f'/repos/{REPO}/compare/{VIDEO}...{b}')
+        cs = [c for c in cmp_.get('commits', []) if datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')) >= since]
+        ncom += len(cs); branches.append({'branch': b, 'ahead_today': len(cs), 'ahead': cmp_.get('ahead_by')})
+    jobs = gh_all(f'/repos/{REPO}/commits?sha=muse/sz-jobs&since={since.strftime("%Y-%m-%dT%H:%M:%SZ")}')
+    jn = sum('noema' in c['commit']['message'].lower() for c in jobs)
+    jr = len(jobs) - jn
+    return {'pulled_fresh': pulled_ok,
+            'reports_today': sum(str(x.get('at', '')).startswith(today) for x in nm),
+            'asks_today': sum(str(x.get('at', '')).startswith(today) for x in rm),
+            'last_from_noema': {'id': nl.get('id'), 'at': str(nl.get('at', ''))[11:16], 'min_ago': ago(nl.get('at')), 'subject': str(nl.get('subject') or '')[:60]},
+            'last_ask': {'id': rl.get('id'), 'at': str(rl.get('at', ''))[11:16] or None, 'at_missing': not rl.get('at'), 'min_ago': ago(rl.get('at')), 'subject': str(rl.get('subject') or '')[:60]},
+            'waiting_on_noema': waiting, 'waiting_rule': 'last HQ message is from Ravi (position, not timestamp)',
+            'last_hour_noema': last_hour_noema,
+            'mirror': mirror, 'mirror_ok': mirror_ok,
+            'mirror_note': 'sz-jobs mirrors plans/ under section-zero/jobs/; B036.json absent by rule (beat .json is a machine copy only)',
+            'joblist_rows': None,  # v9: CTX_JOBLIST has no Noema rows by design; real Noema stats = STATS-NOEMA.csv
+
+            'stats': sx.get('noema_file') if isinstance(sx, dict) else None, 'stats_source': 'plans/context/STATS-NOEMA.csv',
+            'branch_commits_today': ncom, 'branches': branches,
+            'szjobs_commits_today': {'noema': jn, 'ravi': jr},
+            'source': {'file': 'hq/noema/drive_fresh.json (Drive HQ, pulled now) + CTX_JOBLIST + STATS + GitHub muse/sz-noema-*, muse/sz-jobs', 'read_at': hm(NOW),
+                       'file_changed': hm(mtime(NQ + '/drive_fresh.json'))}}
+
+def spawns():
+    f = OUTDIR + '/spawns.json'
+    d = json.load(open(f))
+    q = datetime.datetime.strptime(d['queried_at'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+    age = round((NOW - q).total_seconds() / 60)
+    if age > 20: raise RuntimeError(f'spawns.json is {age} min old (stale)')
+    secs = {'5m': 300, '3h': 10800, '24h': 86400}
+    out = {}
+    for r in d['rows']:
+        if str(r.get('win', '')).startswith('run|'): continue
+        out[r['win']] = {**r, 'avg_agents': round(r['agent_min'] * 60 / secs[r['win']], 2),
+                         'agent_h': round(r['agent_min'] / 60, 1)}
+    return {'windows': out, 'age_min': age,
+            'source': {'file': 'Muse agent records (spawns.sql -> spawns.json)', 'read_at': hm(NOW), 'file_changed': hm(q)}}
+
+# swarm definitions = schema from plans/playbooks/CTX.md (labels only, no numbers)
+SWARMS = [
+ ('C','cut every 0.5 s','beat file: events','observe'),
+ ('W','ChatGPT workspace','beat file: proposed','observe'),
+ ('H','Hadi chats + Doc','beat file: Hadi','observe'),
+ ('L','live film JSON','beat file: stable','observe'),
+ ('G','git history','beat file','observe'),
+ ('CLK','cut audio','clock','observe'),
+ ('STYLE','cut + live','style sheet','observe'),
+ ('SOURCE_MAP','ChatGPT folders','source map','observe'),
+ ('S','C+W+H notes','beat file: story','condense'),
+ ('N','neighbour beats','beat file: style','condense'),
+ ('A','neighbours + Hadi','beat file: options','condense'),
+ ('CPT','film + script','concept list','condense'),
+ ('FIX','beat files','beat files (cleaned)','condense'),
+ ('R','beat file claims','checked / wrong','verify'),
+ ('REVIEW','job report','stats sheet','verify'),
+ ('J','beat file','scene JSON','execute'),
+ ('P','live film (rendered frames)','beat file: P events','observe'),
+ ('AUD','cut audio + voice files','beat file: AUDIO table','observe'),
+ ('ASSET','cut frames','beat file: ASSET inventory','observe'),
+ ('HAND','neighbour beats','beat file: HANDOFF','observe'),
+ ('W2','beat file (W pass 1)','beat file: verified','observe'),
+ ('H2','beat file (H pass 1)','beat file: verified','observe'),
+ ('S2','beat file (S pass 1)','beat file: verified','observe'),
+ ('N2','beat file (N pass 1)','beat file: verified','observe'),
+ ('A2','beat file (A pass 1)','beat file: verified','observe'),
+ # v9: from playbooks/CTX.md "v15 FAMILIES CODE + DOC" (13:56)
+ ('CODE','ChatGPT code (computer/*.py, glaze/, flower/, pair/, workshop/)','beat file: PICTURE (from code)','observe'),
+ ('DOC',"Hadi's Doc (transcript + visual notes, comments)",'beat file: HADI quotes','observe'),
+]
+
+# v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
+def running_agents():
+    try:
+        d = json.load(open(OUTDIR + '/spawns.json'))
+        q = datetime.datetime.strptime(d['queried_at'], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+        if (NOW - q).total_seconds() > 20 * 60: return None
+        return [str(r['win']).split('|', 3)[3] for r in d['rows'] if str(r.get('win', '')).startswith('run|')]
+    except Exception:
+        return None
+
+def is_ghost(job, row, agents, since=None):
+    # None = unknown (no fresh agent list, or row marked running < 2 min ago: dispatch may still be starting)
+    # True = no running Muse agent's task text mentions the job id / row number
+    if agents is None: return None
+    try:
+        h, m = [int(v) for v in str(since).split(':')[:2]]
+        if (NOW - NOW.replace(hour=h, minute=m, second=0, microsecond=0)).total_seconds() < 120: return None
+    except Exception: pass
+    keys = [k for k in (job, ('row ' + row) if row else None, ('| ' + row + ' |') if row else None) if k]
+    return not any(k in p for p in agents for k in keys)
+
+def fam(ps):
+    # v7: one row per pass family. The old first-letter rule folded HAND into H,
+    # AUD + ASSET into A, and W2/H2/S2/N2/A2 into their pass-1 families — so H
+    # showed 373 rows for three families and Hadi's 13:38 "families at 0"
+    # question (S/HAND/N/A/W2/H2/S2) could not be read off the dashboard.
+    ps = (ps or '').strip().upper()
+    if ps.startswith('R-CLOCK'): return 'CLK'
+    if ps.startswith('CLK'): return 'CLK'
+    if ps.startswith('FIX'): return 'FIX'
+    if ps.startswith('CPT'): return 'CPT'
+    if ps.startswith('REVIEW'): return 'REVIEW'
+    if ps.startswith('SOURCE_MAP'): return 'SOURCE_MAP'
+    if ps.startswith('STYLE'): return 'STYLE'
+    if ps in ('G1', 'G2'): return 'G'
+    return ps
+
+def swarms():
+    f = P + '/CTX_JOBLIST.md'; sf = C + '/STATS.csv'
+    agg = {}
+    run_now = []
+    for l in read_lines(f):
+        if not re.match(r'^\| \d{4}', l): continue
+        c = [x.strip() for x in l.split('|')]
+        k0 = fam(c[3]); s_ = c[4].lower()
+        k = 'skipped' if s_.startswith('done-skip') else 'partial' if s_.startswith('done-partial') else 'done' if s_.startswith('done') else 'running' if s_.startswith('running') else 'pending'
+        a = agg.setdefault(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}); a[k] += 1
+        if k == 'running':
+            m = re.search(r'(\d{1,2}:\d{2})', c[4]); jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
+            run_now.append({'row': c[1], 'beat': c[2], 'swarm': k0, 'since': m.group(1) if m else None, 'job': jid.group(1) if jid else None,
+                            'ghost': is_ghost(jid.group(1) if jid else None, c[1], AGENTS, m.group(1) if m else None)})
+    rows = read_csv(sf)
+    one_h = (NOW - datetime.timedelta(hours=1)).strftime('%H:%M:%S')
+    per = {}
+    for r in rows:
+        k0 = fam(r.get('pass'))
+        d = per.setdefault(k0, {'n': 0, 'last_hour': 0, 'mins': [], 'eff': 0, 'rev': 0})
+        d['n'] += 1
+        if (r.get('end') or '') >= one_h: d['last_hour'] += 1
+        m = num(r.get('minutes'))
+        if m is not None: d['mins'].append(m)
+        if (r.get('reviewer') or '').strip() not in ('', '?', '-'):
+            d['rev'] += 1; d['eff'] += (r.get('effective') or '').strip().lower() == 'yes'
+    out = []
+    known = {x[0] for x in SWARMS}
+    for k0, srcl, tgt, stage in SWARMS + [(k, k, 'unlabelled', 'observe') for k in sorted(set(agg) | set(per)) if k not in known]:
+        a = agg.get(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}); d = per.get(k0)
+        tot = sum(a.values())
+        if not tot and not d: continue
+        out.append({'swarm': k0, 'from': srcl, 'to': tgt, 'stage': stage, **a, 'total': tot,
+                    'finished_last_hour': d['last_hour'] if d else 0,
+                    'median_min': round(statistics.median(d['mins']), 1) if d and d['mins'] else None,
+                    'effective': d['eff'] if d else 0, 'reviewed': d['rev'] if d else 0,
+                    'hours_left_at_rate': (round(a['pending'] / d['last_hour'], 1) if d and d['last_hour'] else None),
+                    'mismatch': ({'joblist_finished': a['done'] + a['partial'], 'stats_reviewed': d['rev'], 'stats_effective': d['eff'],
+                                  'why': 'STATS.csv has more reviewed rows than CTX_JOBLIST has done/partial rows for this family'}
+                                 if d and d['rev'] > a['done'] + a['partial'] else None),
+                    'warning': ('superseded by the 12:00 rule — context never writes scene JSON' if k0 == 'J' and a.get('skipped') else None)})
+    return {'swarms': out, 'running_now': run_now,
+            'source': src(f, {'also': 'STATS.csv ' + hm(mtime(sf)) + ' · swarm names from playbooks/CTX.md'})}
+
+def flow(bt, lv):
+    tally = bt.get('tally', {}) if isinstance(bt, dict) else {}
+    plans = glob.glob(P + '/plan/PLN-*.md')
+    verify = glob.glob(P + '/verify/*')
+    cnd = glob.glob(P + '/condensed/*.md')
+    today = NOW.date()
+    return {'stages': [
+        {'stage': 'OBSERVE', 'what': 'beat files with a pass', 'n': tally.get('pass_done', 0) + tally.get('reviewed', 0) + tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None},
+        {'stage': 'PLAN', 'what': 'plan-ready beats', 'n': tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None, 'docs': len(plans)},
+        {'stage': 'EXECUTE', 'what': 'collections live', 'n': len(lv.get('fragments', [])) if isinstance(lv, dict) and 'fragments' in lv else None},
+        {'stage': 'VERIFY', 'what': 'verify docs since 09:02 reset', 'n': sum(mtime(x) >= NOW.replace(hour=9, minute=2, second=0) for x in verify), 'all': len(verify)},
+        {'stage': 'CONDENSE', 'what': 'reports today', 'n': sum(datetime.datetime.fromtimestamp(os.path.getmtime(x), TZ).date() == today for x in cnd), 'all': len(cnd)}],
+        'source': {'file': 'beat grid + plans/plan + plans/verify + plans/condensed + live', 'read_at': hm(NOW)}}
+
+def lanes():
+    sf = C + '/STATS.csv'; f = P + '/CTX_JOBLIST.md'
+    lo = NOW - datetime.timedelta(hours=1)
+    def t(x):
+        try:
+            h, m, *ss = [int(v) for v in x.strip().split(':')]
+            return NOW.replace(hour=h, minute=m, second=ss[0] if ss else 0, microsecond=0)
+        except Exception: return None
+    bars = []
+    for r in read_csv(sf):
+        a, b = t(r.get('start') or ''), t(r.get('end') or '')
+        if a and b and b >= lo:
+            bars.append({'job': r['job'], 'swarm': fam(r.get('pass')), 'a': round((a - lo).total_seconds() / 60, 2), 'b': round((b - lo).total_seconds() / 60, 2),
+                         'state': 'effective' if (r.get('effective') or '').strip().lower() == 'yes' else 'done'})
+    for l in read_lines(f):
+        if re.match(r'^\| \d{4}', l) and 'RUNNING' in l.upper():
+            c = [x.strip() for x in l.split('|')]
+            m = re.search(r'(\d{1,2}:\d{2})', c[4]); a = t(m.group(1)) if m else None
+            if a:
+                jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
+                bars.append({'job': jid.group(1) if jid else c[2], 'swarm': fam(c[3]), 'a': round(max(0, (a - lo).total_seconds() / 60), 2), 'b': 60, 'state': 'running', 'ghost': is_ghost(jid.group(1) if jid else None, c[1], AGENTS, m.group(1)),
+                             'age_min': round((NOW - a).total_seconds() / 60, 1)})
+    return {'window_min': 60, 'start': hm(lo), 'end': hm(NOW), 'bars': bars, 'cap_min': 5,
+            'source': src(sf, {'also': 'CTX_JOBLIST.md RUNNING rows'})}
+
+# ---------------- origins (per-origin lanes: main / context / learning / reviews / Noema) ----------------
+def origins(jl, sx, nq):
+    lo = NOW - datetime.timedelta(hours=1)
+    rows = []
+    # main / HQ: QUEUE.md dispatched P jobs + HQ.json messages
+    qf = P + '/QUEUE.md'; hqf = P + '/hq/HQ.json'
+    prow = []; pheld = 0
+    try:
+        for l in open(qf):
+            m = re.match(r'\| (P\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|', l)
+            if m:
+                prow.append({'p': m.group(1), 'job': m.group(2).strip(), 'status': m.group(4).strip()})
+                if 'HELD' in m.group(4): pheld += 1
+    except Exception: pass
+    hq_open = 0; hq_acks_h = 0
+    try:
+        h = json.load(open(hqf))
+        for m in h.get('messages', []):
+            if m.get('status') == 'open': hq_open += 1
+            if m.get('kind') == 'ack':
+                try:
+                    t = datetime.datetime.strptime(str(m.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                    if t >= lo: hq_acks_h += 1
+                except Exception: pass
+    except Exception: pass
+    rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(mtime(qf)) if os.path.exists(qf) else None,
+                 'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'silent',
+                 'detail': f"{len(prow)} P jobs: " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open",
+                 'p_jobs': prow, 'source': src(qf, {'also': 'plans/hq/HQ.json'})})
+    # context: STATS rows ended last hour + joblist running
+    ctx_h = 0; ctx_last = None; ctx_run = []
+    try:
+        for r in read_csv(C + '/STATS.csv'):
+            e = r.get('end') or ''
+            if e >= lo.strftime('%H:%M:%S'):
+                ctx_h += 1; ctx_last = e[:5]
+    except Exception: pass
+    try:
+        for l in read_lines(P + '/CTX_JOBLIST.md'):
+            if re.match(r'^\| \d{4}', l) and 'RUNNING' in l.upper():
+                c = [x.strip() for x in l.split('|')]
+                m = re.search(r'(\d{1,2}:\d{2})', c[4]); jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
+                ctx_run.append(f"{jid.group(1) if jid else c[2]} since {m.group(1) if m else '?'}")
+    except Exception: pass
+    jr = len(ctx_run)
+    rows.append({'origin': 'context', 'label': 'Context side chat', 'last_activity': ctx_last,
+                 'last_hour_jobs': ctx_h, 'status': 'active' if ctx_h else 'silent',
+                 'detail': f"{ctx_h} context jobs finished last hour; {jr} running now" + (f" ({'; '.join(ctx_run)})" if ctx_run else ''),
+                 'source': src(C + '/STATS.csv', {'also': 'CTX_JOBLIST.md'})})
+    # learning: LEARNING_LOG.md last data row, or newest knowledge doc (log lags the doc)
+    lf = P + '/knowledge/LEARNING_LOG.md'; learn_last = None; learn_docs = sorted(glob.glob(P + '/knowledge/*.md'), key=os.path.getmtime)
+    learn_last_dt = None
+    try:
+        for l in read_lines(lf):
+            m = re.match(r'\| (2026-12-11 \d{2}:\d{2})', l)
+            if m:
+                learn_last = m.group(1)[11:16]
+                learn_last_dt = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+    except Exception: pass
+    doc_last = mtime(learn_docs[-1]) if learn_docs else None
+    if learn_last_dt and learn_last_dt > NOW:
+        # learning loop sometimes stamps its row a few minutes ahead; trust the file clock instead
+        learn_last_dt = None; learn_last = None
+    if doc_last and (learn_last_dt is None or doc_last > learn_last_dt):
+        learn_last = hm(doc_last); learn_last_dt = doc_last
+    lmin = max(0, round((NOW - learn_last_dt).total_seconds() / 60)) if learn_last_dt else None
+    learn_h = sum(1 for d in learn_docs if mtime(d) >= lo) if learn_docs else 0
+    rows.append({'origin': 'learning', 'label': 'Learning side chat', 'last_activity': learn_last,
+                 'last_hour_jobs': learn_h, 'status': 'active' if (lmin is not None and lmin < 70) else 'silent',
+                 'detail': f"last knowledge output {learn_last or 'none'} ({lmin} min ago); {len(learn_docs)} knowledge docs; newest {os.path.basename(learn_docs[-1]) if learn_docs else 'none'}",
+                 'source': src(lf)})
+    # reviews: last obs file + REVIEW_LOG last pass
+    obs = sorted(glob.glob(P + '/review/obs/OBS_*.md'), key=os.path.getmtime)
+    rev_last = hm(mtime(obs[-1])) if obs else None
+    rev_min = round((NOW - mtime(obs[-1])).total_seconds() / 60) if obs else None
+    rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
+                 'last_hour_jobs': 0, 'status': 'silent' if (rev_min is None or rev_min > 120) else 'active',
+                 'detail': f"last pass {rev_last or 'none'} ({rev_min} min ago); no observation file in the last hour",
+                 'source': src(obs[-1]) if obs else {'file': 'plans/review/obs/ (none)', 'read_at': hm(NOW)}})
+    # noema: from the noema panel
+    nrep = (nq or {}).get('reports_today') if isinstance(nq, dict) else None
+    nwait = (nq or {}).get('waiting_on_noema') if isinstance(nq, dict) else None
+    nlast = ((nq or {}).get('last_from_noema') or {}).get('at') if isinstance(nq, dict) else None
+    nask = ((nq or {}).get('last_ask') or {}).get('id') if isinstance(nq, dict) else None
+    rows.append({'origin': 'noema', 'label': 'Noema (Drive HQ)', 'last_activity': nlast,
+                 'last_hour_jobs': (nq or {}).get('last_hour_noema') if isinstance(nq, dict) else None,
+                 'status': 'waiting' if nwait else 'active',
+                 'detail': f"{nrep} reports today; waiting on Noema's reply to {nask}" if nwait else f"{nrep} reports today; mirror on sz-jobs OK" if (nq or {}).get('mirror_ok') else f"{nrep} reports today",
+                 'source': {'file': 'hq/noema/drive_fresh.json + GitHub muse/sz-jobs', 'read_at': hm(NOW)}})
+    return {'rows': rows, 'source': {'file': 'QUEUE.md + HQ.json + STATS.csv + LEARNING_LOG.md + review/obs + Noema HQ', 'read_at': hm(NOW)}}
+
+AGENTS = None
+def main():
+    global AGENTS
+    AGENTS = running_agents()
+    jl = panel('jobs', joblist)
+    sx = panel('stats', stats)
+    bt = panel('beats', lambda: beats(jl, sx))
+    lv = panel('live', live)
+    ac = panel('activity', activity)
+    sb = panel('stretch', lambda: stretch(lv, bt, jl))
+    nq = panel('noema', lambda: noema(jl, sx))
+    sp = panel('agents', spawns)
+    sw = panel('swarms', swarms)
+    fl = panel('flow', lambda: flow(bt, lv))
+    ln = panel('lanes', lanes)
+    og = panel('origins', lambda: origins(jl, sx, nq))
+    # Ravi side for the side-by-side
+    ravi = None
+    if isinstance(jl, dict) and 'counts' in jl and isinstance(sx, dict) and 'rows' in sx:
+        ni = sx.get('noema_in_stats_csv', 0)
+        ravi = {'joblist_done': jl['counts']['done'], 'joblist_running': jl['counts']['running'],
+                'stats_rows': sx['rows'] - ni, 'reviewed': sx['reviewed'], 'effective': sx['effective'],
+                'szjobs_commits_today': (nq.get('szjobs_commits_today') or {}).get('ravi') if isinstance(nq, dict) else None}
+    if isinstance(jl, dict) and isinstance(sw, dict):
+        rn = sw.get('running_now', [])
+        jl['ghost_running'] = None if AGENTS is None else sum(1 for r in rn if r.get('ghost'))
+        jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
+    for d in (jl, sx):
+        if isinstance(d, dict):
+            for k in [k for k in d if k.startswith('_')]: d.pop(k)
+    snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION,
+            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og,
+            'errors': errors, 'runtime_s': round(_time.time() - T0, 1)}
+    out = OUTDIR + '/snapshot.json'
+    json.dump(snap, open(out + '.tmp', 'w'), indent=1); os.replace(out + '.tmp', out)
+    with open(OUTDIR + '/collector_runs.log', 'a') as f:
+        f.write(f"{snap['generated_at']} ok={not errors} errors={errors} runtime_s={snap['runtime_s']}\n")
+    print(json.dumps({'ok': not errors, 'errors': errors, 'bytes': os.path.getsize(out)}))
+
+if __name__ == '__main__':
+    main()
