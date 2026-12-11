@@ -749,3 +749,10 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 12-11 06:00–06:03 | EXECUTE | PACING.md + Load pointers in STANDARDS §2, 5 playbooks, P105/P127 + P129 (99-word objective) | 3:00 | — | [1aa9543](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/1aa9543c3b6479e673180d17f67aea5b4018ecb0) plans/knowledge/PACING.md |
 | 12-11 06:03–06:06 | VERIFY | re-read edited files, pointer + word-count checks, P129 trim to 99 words | 3:00 | — | — |
 | 12-11 06:06–06:10 | CONDENSE | LEARNING_LOG row, QUEUE P129 row, 13 files committed to muse/sz-plans, PACING.md to Drive working/plans | 4:00 | — | [624b0eb](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/624b0eb1fc07d352500e11b2875c6ad9c5cd32a4) plans/QUEUE.md |
+| 2026-12-11 | 06:04 | 06:11 | REVIEW | sz-review-loop R2 correction: measured placed wavs (24-bit), cues ~0.5 s early, not +150 ms late; corrected OBS/P120/REVIEW_LOG/QUEUE + side-chat correction + voice note | review-0552 |
+| 2026-12-11 | 05:34 | 05:42 | JSON-M | J0171 P079 read plan/script/fragment, job start, word onsets (faster-whisper + waveform) for B083–B086a | 6fbec2e2 | — |
+| 2026-12-11 | 05:42 | 05:47 | IMG-T | J0171 typeset chips barco/casa/boat/house (B031 plate) + ink tags English/Spanish/translation | 6fbec2e2 | — |
+| 2026-12-11 | 05:47 | 06:12 | JSON-M | J0171 generator gen_b083.py (space3d s083, glass sheets, step, glide, camera spline) + JSON audit iterations ×8 (tags/overlaps/speed) | 6fbec2e2 | — |
+| 2026-12-11 | 05:52 | 05:56 | CHK | J0171 validator 0 errors (1 pre-existing voice-mode warning), smoothness 0 | 6fbec2e2 | — |
+| 2026-12-11 | 05:56 | 06:10 | RND-R | J0171 warm PNG sheets ×4 (16 frames each, 7–35 s per call); 5th call killed by fast-lane cap under load | 6fbec2e2 | — |
+| 12-11 05:58:40–06:14:11 | REVIEW | J0182 REVIEW —: Review P128 7354cf2 (reviews J0132) (fail) | 15:31 | rev-j0132p128 | [7354cf2](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/7354cf2) plans/jobs/J0132-p110/review_p128/REVIEW.md |

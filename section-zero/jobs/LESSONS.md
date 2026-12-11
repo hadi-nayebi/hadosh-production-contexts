@@ -52,3 +52,4 @@
 | 2026-12-11 05:50:54 | J0172 | TOOL | TOOL: test a ledger tool on a scratch branch with old vs new binary side by side — the old-tool run proves each test catches the bug (T3 exposed a 2nd bug: caller-side queued-row guess) |
 | 2026-12-11 05:54:13 | J0173 | REVIEW | REVIEW: JSON still detector trusted alone → confirm flagged holds with frame diffs + check 1e9 layers for leaks; clock claims settled by a frame pair (edited in place) |
 | 2026-12-11 05:56:31 | J0170 | JSON-M | none: label auto-layout (outward from ball centre, arrow-avoiding, checked over each label's visible window) lives in gen_b078.py; candidate for TOOL-3DLINE once verified |
+| 2026-12-11 06:14:11 | J0182 | REVIEW | none: leak sweeps should include every slate/build boundary frame, not only mid-beat |
