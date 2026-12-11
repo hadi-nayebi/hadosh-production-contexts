@@ -1,0 +1,443 @@
+{
+ "refreshed": "2026-12-11 18:50 EST",
+ "branches": [
+  "archer-stage3d",
+  "archer-video-study",
+  "codex/direction-decision-records",
+  "dashboard",
+  "docs/development-context",
+  "docs/song-workflow",
+  "docs/video-export-portability",
+  "handoff/explainer-content-2026-10-21",
+  "main",
+  "muse/section-zero-polish",
+  "muse/sz-b016-020",
+  "muse/sz-b021-025a",
+  "muse/sz-b021-025",
+  "muse/sz-b033-lets",
+  "muse/sz-b033-tray",
+  "muse/sz-b036-038",
+  "muse/sz-b036-040-cp",
+  "muse/sz-b036-040-sound",
+  "muse/sz-b036-040",
+  "muse/sz-b041-045-sound",
+  "muse/sz-b041-045",
+  "muse/sz-b078-082",
+  "muse/sz-b082a-b082d",
+  "muse/sz-b083-086a",
+  "muse/sz-b086b-087",
+  "muse/sz-b088-092b",
+  "muse/sz-b088-092b-r",
+  "muse/sz-b088-092b-r2",
+  "muse/sz-b093-094d",
+  "muse/sz-b093-094d-r",
+  "muse/sz-b094e-094j",
+  "muse/sz-b094e-094j-r",
+  "muse/sz-b108-109-r",
+  "muse/sz-b108-109",
+  "muse/sz-beat-B039",
+  "muse/sz-beat-B040",
+  "muse/sz-cam-lock",
+  "muse/sz-context",
+  "muse/sz-cp-b036b",
+  "muse/sz-cp-b036c",
+  "muse/sz-cut-after-b035",
+  "muse/sz-dashboard",
+  "muse/sz-fix-7",
+  "muse/sz-fix-b012",
+  "muse/sz-fix-b032",
+  "muse/sz-fix-twice",
+  "muse/sz-jobs",
+  "muse/sz-jobs-test-p134-rv2",
+  "muse/sz-lbl-1",
+  "muse/sz-music-full",
+  "muse/sz-music-merge2",
+  "muse/sz-music-merge3",
+  "muse/sz-noema-b046-050",
+  "muse/sz-noema-b051-055",
+  "muse/sz-noema-earlier-b031-035",
+  "muse/sz-p047-live",
+  "muse/sz-p048-traylabels",
+  "muse/sz-p091-galleon",
+  "muse/sz-p092-play",
+  "muse/sz-p110a",
+  "muse/sz-p110b",
+  "muse/sz-p110c",
+  "muse/sz-p110d",
+  "muse/sz-p119",
+  "muse/sz-p120",
+  "muse/sz-p122-galleon",
+  "muse/sz-p123",
+  "muse/sz-p126",
+  "muse/sz-p128",
+  "muse/sz-p135-r2",
+  "muse/sz-p135",
+  "muse/sz-p136-r",
+  "muse/sz-p136",
+  "muse/sz-p137-139",
+  "muse/sz-p141b",
+  "muse/sz-p141",
+  "muse/sz-p142",
+  "muse/sz-p143",
+  "muse/sz-plans",
+  "muse/sz-script-lock",
+  "muse/sz-split-p051",
+  "muse/sz-structure",
+  "muse/sz-test-p134-rv2-int",
+  "muse/sz-test-p134-rv2-int-b1",
+  "muse/sz-test-p134-rv2-int-b2",
+  "muse/sz-test-p134-rv2-int-b3",
+  "muse/sz-test-p134-rv2-int-b4",
+  "muse/sz-tool-3dline",
+  "muse/sz-tool-fan",
+  "muse/sz-tool-glow",
+  "muse/sz-tool-lanes",
+  "muse/sz-tool-locksafe",
+  "muse/sz-tool-p101",
+  "muse/sz-tool-p106",
+  "muse/sz-tool-p111",
+  "muse/sz-tool-p112",
+  "muse/sz-tool-p130",
+  "muse/sz-tool-p132",
+  "muse/sz-tool-p133",
+  "muse/sz-tool-plane",
+  "muse/sz-tool-space3d-cp",
+  "muse/sz-tool-sprite",
+  "muse/sz-tool-stretches",
+  "muse/sz-tool-time-insert",
+  "muse/sz-tool-viewswarp",
+  "muse/sz-tool-voicemodes",
+  "muse/sz-tool-voicemodes2",
+  "muse/sz-tool-voicemodes3",
+  "muse/sz-tool-warmpng",
+  "muse/sz-tools-p046",
+  "muse/sz-tools-p090",
+  "muse/sz-tools-p103b",
+  "muse/sz-tools-p103",
+  "muse/sz-values",
+  "muse/sz-values-voice",
+  "muse/sz-values-voice2",
+  "muse/sz-values-voice3",
+  "muse/sz-values-voice4",
+  "muse/sz-values-voice5",
+  "muse/sz-values-voice6",
+  "muse/sz-values-voice7",
+  "muse/sz-values-voice8",
+  "muse/sz-values-voice9",
+  "muse/sz-values-voice10",
+  "muse/sz-values-voice11",
+  "muse/sz-values-voice12",
+  "muse/sz-vis-b027",
+  "muse/sz-voice-placeholder",
+  "muse/sz-voice-ravi-full",
+  "muse/sz-voice-timeline",
+  "quadrillion/november-2026",
+  "quadrillion/rack-replay-dialogue",
+  "quadrillion/rebuild-2026-11-19",
+  "quadrillion/rebuild-base-2026-11-19",
+  "quadrillion/unit-one-rack-depth",
+  "quadrillion/v03-candidate-b",
+  "quadrillion/v03-candidate-m",
+  "quadrillions/claude-3d",
+  "quadrillions/claude-cut",
+  "quadrillions/film-source",
+  "quadrillions/m3-editorial-cut",
+  "rebuild/dir-01",
+  "rebuild/dir-02",
+  "rebuild/dir-03",
+  "rebuild/eo-ep1",
+  "rebuild/eo-ep2",
+  "rebuild/eo-ep3",
+  "rebuild/eo-ep4",
+  "rebuild/eo-trailer",
+  "rebuild/intro-v3",
+  "rebuild/intro-v4",
+  "rebuild/lesson1-board",
+  "rebuild/lesson1-poster",
+  "rebuild/obs-01-a",
+  "rebuild/soa-01-academy",
+  "rebuild/soa-01-lens",
+  "rebuild/soa-01-scenes",
+  "rebuild/soa-01",
+  "rebuild/soa-02",
+  "rebuild/soa-03",
+  "rebuild/soa-04",
+  "rebuild/soa-05",
+  "rebuild/teaser-print-v1",
+  "rebuild/teaser-print-v2",
+  "rebuild/teaser-speech",
+  "rebuild/vocab-v3",
+  "rebuild/wd-01",
+  "rebuild/wd-02",
+  "rebuild/wd-03",
+  "rebuild/wd-04",
+  "rebuild/wd-05",
+  "rebuild/wo-a",
+  "rebuild/wo-b",
+  "rebuild/ws01-v2",
+  "section-zero/opening-1d",
+  "section-zero/opening-camera-review",
+  "song-production",
+  "stage3d",
+  "video/dir-01",
+  "video/dir-02",
+  "video/dir-03",
+  "video/eo-ep1",
+  "video/eo-ep2",
+  "video/eo-ep3",
+  "video/eo-ep4",
+  "video/eo-trailer",
+  "video/intro-v3",
+  "video/intro-v4",
+  "video/lesson1-board",
+  "video/lesson1-poster",
+  "video/obs-01-a",
+  "video/soa-01",
+  "video/soa-02",
+  "video/soa-03",
+  "video/soa-04",
+  "video/soa-05",
+  "video/teaser-print-v1",
+  "video/teaser-print-v2",
+  "video/teaser-speech",
+  "video/vocab-v3",
+  "video/wd-01",
+  "video/wd-02",
+  "video/wd-03",
+  "video/wd-04",
+  "video/wd-05",
+  "video/wo-a",
+  "video/wo-b",
+  "video/ws01-v2",
+  "video-production",
+  "wordanim/eo-ep2-v3",
+  "wordanim/eo-trailer-v2",
+  "wordanim/intro-v3"
+ ],
+ "last": {
+  "muse/section-zero-polish": {
+   "sha": "cc698c6",
+   "date": "2026-12-11T16:02:12Z",
+   "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
+  },
+  "muse/sz-jobs": {
+   "sha": "a52e369",
+   "date": "2026-12-11T23:32:13Z",
+   "msg": "CTX-STYLE-B081-B082c observe/done-unreviewed: end (+3 -3 lines 1996.md)"
+  },
+  "muse/sz-dashboard": {
+   "sha": "c73e996",
+   "date": "2026-12-11T23:28:49Z",
+   "msg": "collector: v21 count deferred rows (1,131 triaged) as their own bucket \u2014 pipe au"
+  },
+  "muse/sz-plans": {
+   "sha": "dec7a59",
+   "date": "2026-12-11T22:54:08Z",
+   "msg": "learning-1747: TIMINGS row for this run"
+  },
+  "muse/sz-context": {
+   "sha": "adccdd0",
+   "date": "2026-12-11T17:01:21Z",
+   "msg": "CTX W B045 (CTX-W-B045)"
+  },
+  "muse/sz-noema-b046-050": {
+   "sha": "af86d98",
+   "date": "2026-12-11T10:24:04Z",
+   "msg": "P071 B046-B050 rough build (Noema): fragment in-film-9, narration type, 12 rays,"
+  },
+  "muse/sz-noema-b051-055": {
+   "sha": "7d8f36f",
+   "date": "2026-12-11T10:23:57Z",
+   "msg": "P072 rough B051-B055: self-contained void stage, 13 rays, wire procession, avera"
+  },
+  "muse/sz-noema-earlier-b031-035": {
+   "sha": "01894f1",
+   "date": "2026-12-11T10:24:01Z",
+   "msg": "B031-035 pulse retime/reshape: peak onset-20ms, drop kayak pulse, add B035 speed"
+  },
+  "muse/sz-beat-B039": {
+   "sha": "12475ae",
+   "date": "2026-12-11T15:55:01Z",
+   "msg": "BA-B039: beat-add B039 (13-ray map on the cut settled camera, thick rays like cu"
+  },
+  "muse/sz-beat-B040": {
+   "sha": "6bcf6c5",
+   "date": "2026-12-11T16:05:04Z",
+   "msg": "BA-B040c: B040 pulses visible - 'picture' print pulse on film clock (signals sam"
+  },
+  "muse/sz-split-p051": {
+   "sha": "9524541",
+   "date": "2026-12-11T16:47:43Z",
+   "msg": "SPLIT-P051-B030: B030a gets its own beat (canoe and kayak alike in size and hist"
+  },
+  "section-zero/opening-1d": {
+   "sha": "2b5818d",
+   "date": "2026-12-11T03:23:31Z",
+   "msg": "Record full Direction r1 release and measured verification"
+  }
+ },
+ "recent_jobs": [
+  {
+   "sha": "a52e369",
+   "date": "2026-12-11T23:32:13Z",
+   "who": "ravi",
+   "msg": "CTX-STYLE-B081-B082c observe/done-unreviewed: end (+3 -3 lines 1996.md)"
+  },
+  {
+   "sha": "95be8b8",
+   "date": "2026-12-11T23:32:02Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-W-B096-RW verify/done: review CTX-W-B096: block, 5/5 verified, report, B096 fli"
+  },
+  {
+   "sha": "17bb40b",
+   "date": "2026-12-11T23:31:53Z",
+   "who": "ravi",
+   "msg": "CTX-W-B009 observe/running: report written (+16 -3 lines 0009.md B009.md CTX-W-B009.md)"
+  },
+  {
+   "sha": "0f59e8b",
+   "date": "2026-12-11T23:31:44Z",
+   "who": "ravi",
+   "msg": "CTX-STYLE-B081-B082c observe/running: report written + pointer rows B082/B082a/B082b (+36 "
+  },
+  {
+   "sha": "1310600",
+   "date": "2026-12-11T23:31:35Z",
+   "who": "ravi",
+   "msg": "REVIEW-QUEUE-FILL-1821-RW verify/done: review QUEUE-FILL-1821 done 5/5 ok (+18 -6 lines 23"
+  },
+  {
+   "sha": "964c32e",
+   "date": "2026-12-11T23:31:25Z",
+   "who": "ravi",
+   "msg": "CTX-AUD-B071 observe/running: report written (STATS + 5 claims) (+16 -3 lines 2351.md B071"
+  },
+  {
+   "sha": "1461d07",
+   "date": "2026-12-11T23:31:16Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-W-B088-RW verify/done: review CTX-W-B088: 5/5 ok, 5 rows raw->checked, done (+1"
+  },
+  {
+   "sha": "d99841d",
+   "date": "2026-12-11T23:31:07Z",
+   "who": "ravi",
+   "msg": "ACT-1825 observe/running: ACT audit: playbooks + syncdiff --max-files cap (+45 -10 lines 2"
+  },
+  {
+   "sha": "5b951bf",
+   "date": "2026-12-11T23:30:58Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-W-B106-RW verify/done: review CTX-W-B106 report + 5 rows checked, done (+20 -8 "
+  },
+  {
+   "sha": "57b937d",
+   "date": "2026-12-11T23:30:49Z",
+   "who": "ravi",
+   "msg": "CTX-AUD-B071 observe/running: AUDIO table pasted into B071.md (voice, 3 pulses, music, sfx"
+  },
+  {
+   "sha": "92233d2",
+   "date": "2026-12-11T23:30:41Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-W-B088-RW verify/running: running + review block CTX-W-B088 (provisional), 0097"
+  },
+  {
+   "sha": "bdd8f1a",
+   "date": "2026-12-11T23:30:33Z",
+   "who": "ravi",
+   "msg": "CTX-STYLE-B081-B082c observe/running: running + STYLE sheet pasted (B081 primary 11 rows+4"
+  },
+  {
+   "sha": "e40d857",
+   "date": "2026-12-11T23:30:24Z",
+   "who": "ravi",
+   "msg": "CTX-AUD-B108 observe/claimed: claim (dispatcher B) (+7 -4 lines 2365.md)"
+  },
+  {
+   "sha": "8e5f057",
+   "date": "2026-12-11T23:30:16Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-W-B106-RW verify/running: review block CTX-W-B106 (5/5 ok), 0121 done (+41 -2 l"
+  },
+  {
+   "sha": "398bed2",
+   "date": "2026-12-11T23:30:04Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-W-B096-RW verify/running: start review CTX-W-B096 (+19 -0 lines 2392.md)"
+  },
+  {
+   "sha": "ce833e0",
+   "date": "2026-12-11T23:29:55Z",
+   "who": "ravi",
+   "msg": "CTX-W-B021 observe/running: paste: 9 PROPOSED raw rows + 2 OPEN gaps (B021), neighbour gap"
+  },
+  {
+   "sha": "02114ce",
+   "date": "2026-12-11T23:29:47Z",
+   "who": "ravi",
+   "msg": "CTX-W-B009 observe/running: paste: 9 PROPOSED raw rows into B009.md (+16 -3 lines 0009.md "
+  },
+  {
+   "sha": "ffdf424",
+   "date": "2026-12-11T23:29:38Z",
+   "who": "ravi",
+   "msg": "CTX-CLK-B040 observe/running: rows pasted: CLOCK block 7 rows (+12 -2 lines B040.md)"
+  },
+  {
+   "sha": "6efcac7",
+   "date": "2026-12-11T23:29:29Z",
+   "who": "ravi",
+   "msg": "CTX-CPT-B051-B055 observe/claimed: claim (dispatcher B) (+7 -4 lines 2370.md)"
+  },
+  {
+   "sha": "db33a32",
+   "date": "2026-12-11T23:29:20Z",
+   "who": "ravi",
+   "msg": "REVIEW-QUEUE-FILL-1821-RW verify/running: review block (+24 -3 lines 2388.md)"
+  }
+ ],
+ "merge": {
+  "muse/sz-plans": {
+   "only_here": 11,
+   "other_version": 22,
+   "examples": [
+    "hq/NOEMA_GUIDE.md",
+    "section-zero/muse-polish/plans/jobs/pending/P143.md",
+    "section-zero/muse-polish/plans/observe/3d-proto/data/curves_space3d.json",
+    "section-zero/muse-polish/plans/observe/3d-proto/p035/p035_portrait.json",
+    "section-zero/muse-polish/plans/observe/3d-proto/proof/proof_scene.json",
+    "section-zero/muse-polish/plans/plan/p057/p057_kf1.json",
+    "section-zero/muse-polish/plans/plan/p057/p057_kf1_halos.json",
+    "section-zero/muse-polish/plans/plan/p057/p057_kf2.json"
+   ],
+   "truncated": false
+  },
+  "muse/sz-context": {
+   "only_here": 0,
+   "other_version": 0,
+   "examples": [],
+   "truncated": false
+  },
+  "muse/sz-noema-b046-050": {
+   "only_here": 0,
+   "other_version": 2,
+   "examples": [],
+   "truncated": false
+  },
+  "muse/sz-noema-b051-055": {
+   "only_here": 0,
+   "other_version": 1,
+   "examples": [],
+   "truncated": false
+  },
+  "muse/sz-noema-earlier-b031-035": {
+   "only_here": 0,
+   "other_version": 1,
+   "examples": [],
+   "truncated": false
+  }
+ },
+ "calls": 24
+}

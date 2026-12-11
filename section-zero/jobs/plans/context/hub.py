@@ -327,8 +327,12 @@ def build():
 
 if __name__ == '__main__':
     if '--refresh' in sys.argv:
+        # GHBUDGET-1849: ~25 calls per refresh -> at most one refresh per 10 min, whoever asks
+        import time as _t
+        fresh = os.path.exists(CACHE) and _t.time() - os.path.getmtime(CACHE) < 600 and '--force' not in sys.argv
         try:
-            refresh()
+            if fresh: print('hub_cache.json refreshed <10 min ago — reusing it (0 GitHub calls; --force to override)')
+            else: refresh()
         except SystemExit as e:
             print(e)
     build()
