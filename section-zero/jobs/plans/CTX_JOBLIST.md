@@ -285,7 +285,7 @@
 | 0281 | B033 | C | pending |
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
-| 0284 | B036 | C | pending |
+| 0284 | B036 | C | RUNNING 12:58 CTX-C-B036 |
 | 0285 | B037 | C | pending (timed-out 12:39) |
 | 0286 | B038 | C | pending |
 | 0287 | B039 | C | pending |
@@ -547,7 +547,7 @@
 | 0543 | B047 | R | pending |
 | 0544 | B048 | R | pending |
 | 0545 | B049 | R | pending |
-| 0546 | B050 | R | pending |
+| 0546 | B050 | R | done 12:59 CLK-R-B050 |
 | 0547 | B051 | R | pending |
 | 0548 | B052 | R | pending |
 | 0549 | B053 | R | pending |
@@ -1494,8 +1494,511 @@
 | 1493 | B044 | REVIEW | done 12:48 REVIEW-CLK-R-B044 |
 | 1494 | B026-B031 | CPT | done 12:49 CPT-B026-B031 (row 1477 also done) |
 | 1495 | B039 | L | pending (interrupted 12:50, B039.md updated, report missing) |
-| 1496 | B037 | C | RUNNING 12:50 CTX-C-B037-FRM (split part 1) |
-| 1497 | B037 | C | pending (split part 2: CONCEPTS+PROPOSED+HADI, after FRM) |
-| 1498 | CLK-R-B041 + CPT-B001-B005 + CPT-B006-B010 | REVIEW | RUNNING 12:50 REVIEW-CLK-R-B041-CPT-B001-B005-CPT-B006-B010 |
-| 1499 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | RUNNING 12:50 REVIEW-CPT-B021-B025-CPT-B026-B031-CTX-C-B038 |
-| 1498 | B038-B044 | REVIEW | RUNNING 12:50 REVIEW-C-B038-CLK-B044 |
+| 1496 | B037 | C | done 12:55 CTX-C-B037-FRM |
+| 1497 | B037 | C | RUNNING 12:57 CTX-C-B037-CTX (split part 2) |
+| 1500 | CLK-R-B041 + CPT-B001-B005 + CPT-B006-B010 | REVIEW | pending (interrupted 12:54, claims unverified — no report/row) |
+| 1501 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | done 12:53 REVIEW-CPT-B021-B025-CPT-B026-B031 |
+| 1498 | B038-B044 | REVIEW | done 12:54 REVIEW-C-B038-CLK-B044 |
+| 1502 | B036 | P | RUNNING 12:58 CTX-P-B036 |
+| 1503 | B037 | P | pending (12:51 HQ order, P family) |
+| 1504 | B038 | P | pending (12:51 HQ order, P family) |
+| 1505 | B039 | P | pending (12:51 HQ order, P family) |
+| 1506 | B001 | P | pending (12:51 HQ order, P family) |
+| 1507 | B002 | P | pending (12:51 HQ order, P family) |
+| 1508 | B003 | P | pending (12:51 HQ order, P family) |
+| 1509 | B004 | P | pending (12:51 HQ order, P family) |
+| 1510 | B005 | P | pending (12:51 HQ order, P family) |
+| 1511 | B006 | P | pending (12:51 HQ order, P family) |
+| 1512 | B007 | P | pending (12:51 HQ order, P family) |
+| 1513 | B008 | P | pending (12:51 HQ order, P family) |
+| 1514 | B009 | P | pending (12:51 HQ order, P family) |
+| 1515 | B010 | P | pending (12:51 HQ order, P family) |
+| 1516 | B011 | P | pending (12:51 HQ order, P family) |
+| 1517 | B012 | P | pending (12:51 HQ order, P family) |
+| 1518 | B013 | P | pending (12:51 HQ order, P family) |
+| 1519 | B014 | P | pending (12:51 HQ order, P family) |
+| 1520 | B015 | P | pending (12:51 HQ order, P family) |
+| 1521 | B016 | P | pending (12:51 HQ order, P family) |
+| 1522 | B017 | P | pending (12:51 HQ order, P family) |
+| 1523 | B018 | P | pending (12:51 HQ order, P family) |
+| 1524 | B019 | P | pending (12:51 HQ order, P family) |
+| 1525 | B020 | P | pending (12:51 HQ order, P family) |
+| 1526 | B021 | P | pending (12:51 HQ order, P family) |
+| 1527 | B022 | P | pending (12:51 HQ order, P family) |
+| 1528 | B023 | P | pending (12:51 HQ order, P family) |
+| 1529 | B024 | P | pending (12:51 HQ order, P family) |
+| 1530 | B025 | P | pending (12:51 HQ order, P family) |
+| 1531 | B026 | P | pending (12:51 HQ order, P family) |
+| 1532 | B027 | P | pending (12:51 HQ order, P family) |
+| 1533 | B028 | P | pending (12:51 HQ order, P family) |
+| 1534 | B029 | P | pending (12:51 HQ order, P family) |
+| 1535 | B030 | P | pending (12:51 HQ order, P family) |
+| 1536 | B031 | P | pending (12:51 HQ order, P family) |
+| 1537 | B032 | P | pending (12:51 HQ order, P family) |
+| 1538 | B033 | P | pending (12:51 HQ order, P family) |
+| 1539 | B034 | P | pending (12:51 HQ order, P family) |
+| 1540 | B035 | P | pending (12:51 HQ order, P family) |
+| 1541 | B036 | AUD | RUNNING 12:58 CTX-AUD-B036 |
+| 1542 | B037 | AUD | pending (12:51 HQ order) |
+| 1543 | B038 | AUD | pending (12:51 HQ order) |
+| 1544 | B039 | AUD | pending (12:51 HQ order) |
+| 1545 | B040 | AUD | pending (12:51 HQ order) |
+| 1546 | B001 | AUD | pending (12:51 HQ order) |
+| 1547 | B002 | AUD | pending (12:51 HQ order) |
+| 1548 | B003 | AUD | pending (12:51 HQ order) |
+| 1549 | B004 | AUD | pending (12:51 HQ order) |
+| 1550 | B005 | AUD | pending (12:51 HQ order) |
+| 1551 | B006 | AUD | pending (12:51 HQ order) |
+| 1552 | B007 | AUD | pending (12:51 HQ order) |
+| 1553 | B008 | AUD | pending (12:51 HQ order) |
+| 1554 | B009 | AUD | pending (12:51 HQ order) |
+| 1555 | B010 | AUD | pending (12:51 HQ order) |
+| 1556 | B011 | AUD | pending (12:51 HQ order) |
+| 1557 | B012 | AUD | pending (12:51 HQ order) |
+| 1558 | B013 | AUD | pending (12:51 HQ order) |
+| 1559 | B014 | AUD | pending (12:51 HQ order) |
+| 1560 | B015 | AUD | pending (12:51 HQ order) |
+| 1561 | B016 | AUD | pending (12:51 HQ order) |
+| 1562 | B017 | AUD | pending (12:51 HQ order) |
+| 1563 | B018 | AUD | pending (12:51 HQ order) |
+| 1564 | B019 | AUD | pending (12:51 HQ order) |
+| 1565 | B020 | AUD | pending (12:51 HQ order) |
+| 1566 | B021 | AUD | pending (12:51 HQ order) |
+| 1567 | B022 | AUD | pending (12:51 HQ order) |
+| 1568 | B023 | AUD | pending (12:51 HQ order) |
+| 1569 | B024 | AUD | pending (12:51 HQ order) |
+| 1570 | B025 | AUD | pending (12:51 HQ order) |
+| 1571 | B026 | AUD | pending (12:51 HQ order) |
+| 1572 | B027 | AUD | pending (12:51 HQ order) |
+| 1573 | B028 | AUD | pending (12:51 HQ order) |
+| 1574 | B029 | AUD | pending (12:51 HQ order) |
+| 1575 | B030 | AUD | pending (12:51 HQ order) |
+| 1576 | B031 | AUD | pending (12:51 HQ order) |
+| 1577 | B032 | AUD | pending (12:51 HQ order) |
+| 1578 | B033 | AUD | pending (12:51 HQ order) |
+| 1579 | B034 | AUD | pending (12:51 HQ order) |
+| 1580 | B035 | AUD | pending (12:51 HQ order) |
+| 1581 | B041 | AUD | pending (12:51 HQ order) |
+| 1582 | B042 | AUD | pending (12:51 HQ order) |
+| 1583 | B043 | AUD | pending (12:51 HQ order) |
+| 1584 | B044 | AUD | pending (12:51 HQ order) |
+| 1585 | B045 | AUD | pending (12:51 HQ order) |
+| 1586 | B046 | AUD | pending (12:51 HQ order) |
+| 1587 | B047 | AUD | pending (12:51 HQ order) |
+| 1588 | B048 | AUD | pending (12:51 HQ order) |
+| 1589 | B049 | AUD | pending (12:51 HQ order) |
+| 1590 | B050 | AUD | pending (12:51 HQ order) |
+| 1591 | B036 | ASSET | RUNNING 12:58 CTX-ASSET-B036 |
+| 1592 | B037 | ASSET | pending (12:51 HQ order) |
+| 1593 | B038 | ASSET | pending (12:51 HQ order) |
+| 1594 | B039 | ASSET | pending (12:51 HQ order) |
+| 1595 | B040 | ASSET | pending (12:51 HQ order) |
+| 1596 | B041 | ASSET | pending (12:51 HQ order) |
+| 1597 | B042 | ASSET | pending (12:51 HQ order) |
+| 1598 | B043 | ASSET | pending (12:51 HQ order) |
+| 1599 | B044 | ASSET | pending (12:51 HQ order) |
+| 1600 | B045 | ASSET | pending (12:51 HQ order) |
+| 1601 | B046 | ASSET | pending (12:51 HQ order) |
+| 1602 | B047 | ASSET | pending (12:51 HQ order) |
+| 1603 | B048 | ASSET | pending (12:51 HQ order) |
+| 1604 | B049 | ASSET | pending (12:51 HQ order) |
+| 1605 | B050 | ASSET | pending (12:51 HQ order) |
+| 1606 | B001 | ASSET | pending (12:51 HQ order) |
+| 1607 | B002 | ASSET | pending (12:51 HQ order) |
+| 1608 | B003 | ASSET | pending (12:51 HQ order) |
+| 1609 | B004 | ASSET | pending (12:51 HQ order) |
+| 1610 | B005 | ASSET | pending (12:51 HQ order) |
+| 1611 | B006 | ASSET | pending (12:51 HQ order) |
+| 1612 | B007 | ASSET | pending (12:51 HQ order) |
+| 1613 | B008 | ASSET | pending (12:51 HQ order) |
+| 1614 | B009 | ASSET | pending (12:51 HQ order) |
+| 1615 | B010 | ASSET | pending (12:51 HQ order) |
+| 1616 | B011 | ASSET | pending (12:51 HQ order) |
+| 1617 | B012 | ASSET | pending (12:51 HQ order) |
+| 1618 | B013 | ASSET | pending (12:51 HQ order) |
+| 1619 | B014 | ASSET | pending (12:51 HQ order) |
+| 1620 | B015 | ASSET | pending (12:51 HQ order) |
+| 1621 | B016 | ASSET | pending (12:51 HQ order) |
+| 1622 | B017 | ASSET | pending (12:51 HQ order) |
+| 1623 | B018 | ASSET | pending (12:51 HQ order) |
+| 1624 | B019 | ASSET | pending (12:51 HQ order) |
+| 1625 | B020 | ASSET | pending (12:51 HQ order) |
+| 1626 | B021 | ASSET | pending (12:51 HQ order) |
+| 1627 | B022 | ASSET | pending (12:51 HQ order) |
+| 1628 | B023 | ASSET | pending (12:51 HQ order) |
+| 1629 | B024 | ASSET | pending (12:51 HQ order) |
+| 1630 | B025 | ASSET | pending (12:51 HQ order) |
+| 1631 | B026 | ASSET | pending (12:51 HQ order) |
+| 1632 | B027 | ASSET | pending (12:51 HQ order) |
+| 1633 | B028 | ASSET | pending (12:51 HQ order) |
+| 1634 | B029 | ASSET | pending (12:51 HQ order) |
+| 1635 | B030 | ASSET | pending (12:51 HQ order) |
+| 1636 | B031 | ASSET | pending (12:51 HQ order) |
+| 1637 | B032 | ASSET | pending (12:51 HQ order) |
+| 1638 | B033 | ASSET | pending (12:51 HQ order) |
+| 1639 | B034 | ASSET | pending (12:51 HQ order) |
+| 1640 | B035 | ASSET | pending (12:51 HQ order) |
+| 1641 | B051 | ASSET | pending (12:51 HQ order) |
+| 1642 | B052 | ASSET | pending (12:51 HQ order) |
+| 1643 | B053 | ASSET | pending (12:51 HQ order) |
+| 1644 | B054 | ASSET | pending (12:51 HQ order) |
+| 1645 | B055 | ASSET | pending (12:51 HQ order) |
+| 1646 | B056 | ASSET | pending (12:51 HQ order) |
+| 1647 | B057 | ASSET | pending (12:51 HQ order) |
+| 1648 | B058 | ASSET | pending (12:51 HQ order) |
+| 1649 | B059 | ASSET | pending (12:51 HQ order) |
+| 1650 | B060 | ASSET | pending (12:51 HQ order) |
+| 1651 | B061 | ASSET | pending (12:51 HQ order) |
+| 1652 | B062 | ASSET | pending (12:51 HQ order) |
+| 1653 | B063 | ASSET | pending (12:51 HQ order) |
+| 1654 | B064 | ASSET | pending (12:51 HQ order) |
+| 1655 | B065 | ASSET | pending (12:51 HQ order) |
+| 1656 | B066 | ASSET | pending (12:51 HQ order) |
+| 1657 | B067 | ASSET | pending (12:51 HQ order) |
+| 1658 | B068 | ASSET | pending (12:51 HQ order) |
+| 1659 | B071 | ASSET | pending (12:51 HQ order) |
+| 1660 | B072 | ASSET | pending (12:51 HQ order) |
+| 1661 | B073 | ASSET | pending (12:51 HQ order) |
+| 1662 | B074 | ASSET | pending (12:51 HQ order) |
+| 1663 | B075 | ASSET | pending (12:51 HQ order) |
+| 1664 | B075a | ASSET | pending (12:51 HQ order) |
+| 1665 | B076 | ASSET | pending (12:51 HQ order) |
+| 1666 | B077 | ASSET | pending (12:51 HQ order) |
+| 1667 | B078 | ASSET | pending (12:51 HQ order) |
+| 1668 | B079 | ASSET | pending (12:51 HQ order) |
+| 1669 | B079a | ASSET | pending (12:51 HQ order) |
+| 1670 | B080 | ASSET | pending (12:51 HQ order) |
+| 1671 | B081 | ASSET | pending (12:51 HQ order) |
+| 1672 | B082 | ASSET | pending (12:51 HQ order) |
+| 1673 | B082a | ASSET | pending (12:51 HQ order) |
+| 1674 | B082b | ASSET | pending (12:51 HQ order) |
+| 1675 | B082c | ASSET | pending (12:51 HQ order) |
+| 1676 | B082d | ASSET | pending (12:51 HQ order) |
+| 1677 | B083 | ASSET | pending (12:51 HQ order) |
+| 1678 | B084 | ASSET | pending (12:51 HQ order) |
+| 1679 | B085 | ASSET | pending (12:51 HQ order) |
+| 1680 | B086 | ASSET | pending (12:51 HQ order) |
+| 1681 | B086a | ASSET | pending (12:51 HQ order) |
+| 1682 | B086b | ASSET | pending (12:51 HQ order) |
+| 1683 | B086c | ASSET | pending (12:51 HQ order) |
+| 1684 | B086d | ASSET | pending (12:51 HQ order) |
+| 1685 | B086e | ASSET | pending (12:51 HQ order) |
+| 1686 | B087 | ASSET | pending (12:51 HQ order) |
+| 1687 | B088 | ASSET | pending (12:51 HQ order) |
+| 1688 | B089 | ASSET | pending (12:51 HQ order) |
+| 1689 | B092 | ASSET | pending (12:51 HQ order) |
+| 1690 | B092a | ASSET | pending (12:51 HQ order) |
+| 1691 | B092b | ASSET | pending (12:51 HQ order) |
+| 1692 | B093 | ASSET | pending (12:51 HQ order) |
+| 1693 | B094 | ASSET | pending (12:51 HQ order) |
+| 1694 | B094a | ASSET | pending (12:51 HQ order) |
+| 1695 | B094b | ASSET | pending (12:51 HQ order) |
+| 1696 | B094c | ASSET | pending (12:51 HQ order) |
+| 1697 | B094d | ASSET | pending (12:51 HQ order) |
+| 1698 | B094e | ASSET | pending (12:51 HQ order) |
+| 1699 | B094f | ASSET | pending (12:51 HQ order) |
+| 1700 | B094g | ASSET | pending (12:51 HQ order) |
+| 1701 | B094h | ASSET | pending (12:51 HQ order) |
+| 1702 | B094i | ASSET | pending (12:51 HQ order) |
+| 1703 | B094j | ASSET | pending (12:51 HQ order) |
+| 1704 | B095 | ASSET | pending (12:51 HQ order) |
+| 1705 | B096 | ASSET | pending (12:51 HQ order) |
+| 1706 | B097 | ASSET | pending (12:51 HQ order) |
+| 1707 | B097a | ASSET | pending (12:51 HQ order) |
+| 1708 | B099 | ASSET | pending (12:51 HQ order) |
+| 1709 | B102 | ASSET | pending (12:51 HQ order) |
+| 1710 | B105 | ASSET | pending (12:51 HQ order) |
+| 1711 | B106 | ASSET | pending (12:51 HQ order) |
+| 1712 | B107 | ASSET | pending (12:51 HQ order) |
+| 1713 | B108 | ASSET | pending (12:51 HQ order) |
+| 1714 | B109 | ASSET | pending (12:51 HQ order) |
+| 1715 | B035>B036 | HAND | pending (12:51 HQ order) |
+| 1716 | B036>B037 | HAND | pending (12:51 HQ order) |
+| 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
+| 1718 | B038>B039 | HAND | pending (12:51 HQ order) |
+| 1719 | B039>B040 | HAND | pending (12:51 HQ order) |
+| 1720 | B040>B041 | HAND | pending (12:51 HQ order) |
+| 1721 | B001>B002 | HAND | pending (12:51 HQ order) |
+| 1722 | B002>B003 | HAND | pending (12:51 HQ order) |
+| 1723 | B003>B004 | HAND | pending (12:51 HQ order) |
+| 1724 | B004>B005 | HAND | pending (12:51 HQ order) |
+| 1725 | B005>B006 | HAND | pending (12:51 HQ order) |
+| 1726 | B006>B007 | HAND | pending (12:51 HQ order) |
+| 1727 | B007>B008 | HAND | pending (12:51 HQ order) |
+| 1728 | B008>B009 | HAND | pending (12:51 HQ order) |
+| 1729 | B009>B010 | HAND | pending (12:51 HQ order) |
+| 1730 | B010>B011 | HAND | pending (12:51 HQ order) |
+| 1731 | B011>B012 | HAND | pending (12:51 HQ order) |
+| 1732 | B012>B013 | HAND | pending (12:51 HQ order) |
+| 1733 | B013>B014 | HAND | pending (12:51 HQ order) |
+| 1734 | B014>B015 | HAND | pending (12:51 HQ order) |
+| 1735 | B015>B016 | HAND | pending (12:51 HQ order) |
+| 1736 | B016>B017 | HAND | pending (12:51 HQ order) |
+| 1737 | B017>B018 | HAND | pending (12:51 HQ order) |
+| 1738 | B018>B019 | HAND | pending (12:51 HQ order) |
+| 1739 | B019>B020 | HAND | pending (12:51 HQ order) |
+| 1740 | B020>B021 | HAND | pending (12:51 HQ order) |
+| 1741 | B021>B022 | HAND | pending (12:51 HQ order) |
+| 1742 | B022>B023 | HAND | pending (12:51 HQ order) |
+| 1743 | B023>B024 | HAND | pending (12:51 HQ order) |
+| 1744 | B024>B025 | HAND | pending (12:51 HQ order) |
+| 1745 | B025>B026 | HAND | pending (12:51 HQ order) |
+| 1746 | B026>B027 | HAND | pending (12:51 HQ order) |
+| 1747 | B027>B028 | HAND | pending (12:51 HQ order) |
+| 1748 | B028>B029 | HAND | pending (12:51 HQ order) |
+| 1749 | B029>B030 | HAND | pending (12:51 HQ order) |
+| 1750 | B030>B031 | HAND | pending (12:51 HQ order) |
+| 1751 | B031>B032 | HAND | pending (12:51 HQ order) |
+| 1752 | B032>B033 | HAND | pending (12:51 HQ order) |
+| 1753 | B033>B034 | HAND | pending (12:51 HQ order) |
+| 1754 | B034>B035 | HAND | pending (12:51 HQ order) |
+| 1755 | B041>B042 | HAND | pending (12:51 HQ order) |
+| 1756 | B042>B043 | HAND | pending (12:51 HQ order) |
+| 1757 | B043>B044 | HAND | pending (12:51 HQ order) |
+| 1758 | B044>B045 | HAND | pending (12:51 HQ order) |
+| 1759 | B045>B046 | HAND | pending (12:51 HQ order) |
+| 1760 | B046>B047 | HAND | pending (12:51 HQ order) |
+| 1761 | B047>B048 | HAND | pending (12:51 HQ order) |
+| 1762 | B048>B049 | HAND | pending (12:51 HQ order) |
+| 1763 | B049>B050 | HAND | pending (12:51 HQ order) |
+| 1764 | B050>B051 | HAND | pending (12:51 HQ order) |
+| 1765 | B051>B052 | HAND | pending (12:51 HQ order) |
+| 1766 | B052>B053 | HAND | pending (12:51 HQ order) |
+| 1767 | B053>B054 | HAND | pending (12:51 HQ order) |
+| 1768 | B054>B055 | HAND | pending (12:51 HQ order) |
+| 1769 | B055>B056 | HAND | pending (12:51 HQ order) |
+| 1770 | B056>B057 | HAND | pending (12:51 HQ order) |
+| 1771 | B057>B058 | HAND | pending (12:51 HQ order) |
+| 1772 | B058>B059 | HAND | pending (12:51 HQ order) |
+| 1773 | B059>B060 | HAND | pending (12:51 HQ order) |
+| 1774 | B060>B061 | HAND | pending (12:51 HQ order) |
+| 1775 | B061>B062 | HAND | pending (12:51 HQ order) |
+| 1776 | B062>B063 | HAND | pending (12:51 HQ order) |
+| 1777 | B063>B064 | HAND | pending (12:51 HQ order) |
+| 1778 | B064>B065 | HAND | pending (12:51 HQ order) |
+| 1779 | B065>B066 | HAND | pending (12:51 HQ order) |
+| 1780 | B066>B067 | HAND | pending (12:51 HQ order) |
+| 1781 | B067>B068 | HAND | pending (12:51 HQ order) |
+| 1782 | B068>B071 | HAND | pending (12:51 HQ order) |
+| 1783 | B071>B072 | HAND | pending (12:51 HQ order) |
+| 1784 | B072>B073 | HAND | pending (12:51 HQ order) |
+| 1785 | B073>B074 | HAND | pending (12:51 HQ order) |
+| 1786 | B074>B075 | HAND | pending (12:51 HQ order) |
+| 1787 | B075>B075a | HAND | pending (12:51 HQ order) |
+| 1788 | B075a>B076 | HAND | pending (12:51 HQ order) |
+| 1789 | B076>B077 | HAND | pending (12:51 HQ order) |
+| 1790 | B077>B078 | HAND | pending (12:51 HQ order) |
+| 1791 | B078>B079 | HAND | pending (12:51 HQ order) |
+| 1792 | B079>B079a | HAND | pending (12:51 HQ order) |
+| 1793 | B079a>B080 | HAND | pending (12:51 HQ order) |
+| 1794 | B080>B081 | HAND | pending (12:51 HQ order) |
+| 1795 | B081>B082 | HAND | pending (12:51 HQ order) |
+| 1796 | B082>B082a | HAND | pending (12:51 HQ order) |
+| 1797 | B082a>B082b | HAND | pending (12:51 HQ order) |
+| 1798 | B082b>B082c | HAND | pending (12:51 HQ order) |
+| 1799 | B082c>B082d | HAND | pending (12:51 HQ order) |
+| 1800 | B082d>B083 | HAND | pending (12:51 HQ order) |
+| 1801 | B083>B084 | HAND | pending (12:51 HQ order) |
+| 1802 | B084>B085 | HAND | pending (12:51 HQ order) |
+| 1803 | B085>B086 | HAND | pending (12:51 HQ order) |
+| 1804 | B086>B086a | HAND | pending (12:51 HQ order) |
+| 1805 | B086a>B086b | HAND | pending (12:51 HQ order) |
+| 1806 | B086b>B086c | HAND | pending (12:51 HQ order) |
+| 1807 | B086c>B086d | HAND | pending (12:51 HQ order) |
+| 1808 | B086d>B086e | HAND | pending (12:51 HQ order) |
+| 1809 | B086e>B087 | HAND | pending (12:51 HQ order) |
+| 1810 | B087>B088 | HAND | pending (12:51 HQ order) |
+| 1811 | B088>B089 | HAND | pending (12:51 HQ order) |
+| 1812 | B089>B092 | HAND | pending (12:51 HQ order) |
+| 1813 | B092>B092a | HAND | pending (12:51 HQ order) |
+| 1814 | B092a>B092b | HAND | pending (12:51 HQ order) |
+| 1815 | B092b>B093 | HAND | pending (12:51 HQ order) |
+| 1816 | B093>B094 | HAND | pending (12:51 HQ order) |
+| 1817 | B094>B094a | HAND | pending (12:51 HQ order) |
+| 1818 | B094a>B094b | HAND | pending (12:51 HQ order) |
+| 1819 | B094b>B094c | HAND | pending (12:51 HQ order) |
+| 1820 | B094c>B094d | HAND | pending (12:51 HQ order) |
+| 1821 | B094d>B094e | HAND | pending (12:51 HQ order) |
+| 1822 | B094e>B094f | HAND | pending (12:51 HQ order) |
+| 1823 | B094f>B094g | HAND | pending (12:51 HQ order) |
+| 1824 | B094g>B094h | HAND | pending (12:51 HQ order) |
+| 1825 | B094h>B094i | HAND | pending (12:51 HQ order) |
+| 1826 | B094i>B094j | HAND | pending (12:51 HQ order) |
+| 1827 | B094j>B095 | HAND | pending (12:51 HQ order) |
+| 1828 | B095>B096 | HAND | pending (12:51 HQ order) |
+| 1829 | B096>B097 | HAND | pending (12:51 HQ order) |
+| 1830 | B097>B097a | HAND | pending (12:51 HQ order) |
+| 1831 | B097a>B099 | HAND | pending (12:51 HQ order) |
+| 1832 | B099>B102 | HAND | pending (12:51 HQ order) |
+| 1833 | B102>B105 | HAND | pending (12:51 HQ order) |
+| 1834 | B105>B106 | HAND | pending (12:51 HQ order) |
+| 1835 | B106>B107 | HAND | pending (12:51 HQ order) |
+| 1836 | B107>B108 | HAND | pending (12:51 HQ order) |
+| 1837 | B108>B109 | HAND | pending (12:51 HQ order) |
+| 1838 | B001 | L | pending (12:51 HQ order, missing row) |
+| 1839 | B002 | L | pending (12:51 HQ order, missing row) |
+| 1840 | B003 | L | pending (12:51 HQ order, missing row) |
+| 1841 | B004 | L | pending (12:51 HQ order, missing row) |
+| 1842 | B005 | L | pending (12:51 HQ order, missing row) |
+| 1843 | B006 | L | pending (12:51 HQ order, missing row) |
+| 1844 | B007 | L | pending (12:51 HQ order, missing row) |
+| 1845 | B008 | L | pending (12:51 HQ order, missing row) |
+| 1846 | B009 | L | pending (12:51 HQ order, missing row) |
+| 1847 | B010 | L | pending (12:51 HQ order, missing row) |
+| 1848 | B011 | L | pending (12:51 HQ order, missing row) |
+| 1849 | B012 | L | pending (12:51 HQ order, missing row) |
+| 1850 | B013 | L | pending (12:51 HQ order, missing row) |
+| 1851 | B014 | L | pending (12:51 HQ order, missing row) |
+| 1852 | B015 | L | pending (12:51 HQ order, missing row) |
+| 1853 | B016 | L | pending (12:51 HQ order, missing row) |
+| 1854 | B017 | L | pending (12:51 HQ order, missing row) |
+| 1855 | B018 | L | pending (12:51 HQ order, missing row) |
+| 1856 | B019 | L | pending (12:51 HQ order, missing row) |
+| 1857 | B020 | L | pending (12:51 HQ order, missing row) |
+| 1858 | B021 | L | pending (12:51 HQ order, missing row) |
+| 1859 | B022 | L | pending (12:51 HQ order, missing row) |
+| 1860 | B023 | L | pending (12:51 HQ order, missing row) |
+| 1861 | B024 | L | pending (12:51 HQ order, missing row) |
+| 1862 | B025 | L | pending (12:51 HQ order, missing row) |
+| 1863 | B026 | L | pending (12:51 HQ order, missing row) |
+| 1864 | B027 | L | pending (12:51 HQ order, missing row) |
+| 1865 | B028 | L | pending (12:51 HQ order, missing row) |
+| 1866 | B029 | L | pending (12:51 HQ order, missing row) |
+| 1867 | B030 | L | pending (12:51 HQ order, missing row) |
+| 1868 | B031 | L | pending (12:51 HQ order, missing row) |
+| 1869 | B032 | L | pending (12:51 HQ order, missing row) |
+| 1870 | B033 | L | pending (12:51 HQ order, missing row) |
+| 1871 | B034 | L | pending (12:51 HQ order, missing row) |
+| 1872 | B035 | L | pending (12:51 HQ order, missing row) |
+| 1873 | B040 | L | pending (12:51 HQ order, missing row) |
+| 1874 | B001 | CLK | pending (12:51 HQ order, missing row) |
+| 1875 | B002 | CLK | pending (12:51 HQ order, missing row) |
+| 1876 | B003 | CLK | pending (12:51 HQ order, missing row) |
+| 1877 | B004 | CLK | pending (12:51 HQ order, missing row) |
+| 1878 | B005 | CLK | pending (12:51 HQ order, missing row) |
+| 1879 | B006 | CLK | pending (12:51 HQ order, missing row) |
+| 1880 | B007 | CLK | pending (12:51 HQ order, missing row) |
+| 1881 | B008 | CLK | pending (12:51 HQ order, missing row) |
+| 1882 | B009 | CLK | pending (12:51 HQ order, missing row) |
+| 1883 | B010 | CLK | pending (12:51 HQ order, missing row) |
+| 1884 | B011 | CLK | pending (12:51 HQ order, missing row) |
+| 1885 | B012 | CLK | pending (12:51 HQ order, missing row) |
+| 1886 | B013 | CLK | pending (12:51 HQ order, missing row) |
+| 1887 | B014 | CLK | pending (12:51 HQ order, missing row) |
+| 1888 | B015 | CLK | pending (12:51 HQ order, missing row) |
+| 1889 | B016 | CLK | pending (12:51 HQ order, missing row) |
+| 1890 | B017 | CLK | pending (12:51 HQ order, missing row) |
+| 1891 | B018 | CLK | pending (12:51 HQ order, missing row) |
+| 1892 | B019 | CLK | pending (12:51 HQ order, missing row) |
+| 1893 | B020 | CLK | pending (12:51 HQ order, missing row) |
+| 1894 | B021 | CLK | pending (12:51 HQ order, missing row) |
+| 1895 | B022 | CLK | pending (12:51 HQ order, missing row) |
+| 1896 | B023 | CLK | pending (12:51 HQ order, missing row) |
+| 1897 | B024 | CLK | pending (12:51 HQ order, missing row) |
+| 1898 | B025 | CLK | pending (12:51 HQ order, missing row) |
+| 1899 | B026 | CLK | pending (12:51 HQ order, missing row) |
+| 1900 | B027 | CLK | pending (12:51 HQ order, missing row) |
+| 1901 | B028 | CLK | pending (12:51 HQ order, missing row) |
+| 1902 | B029 | CLK | pending (12:51 HQ order, missing row) |
+| 1903 | B030 | CLK | pending (12:51 HQ order, missing row) |
+| 1904 | B031 | CLK | pending (12:51 HQ order, missing row) |
+| 1905 | B032 | CLK | pending (12:51 HQ order, missing row) |
+| 1906 | B033 | CLK | pending (12:51 HQ order, missing row) |
+| 1907 | B034 | CLK | pending (12:51 HQ order, missing row) |
+| 1908 | B035 | CLK | pending (12:51 HQ order, missing row) |
+| 1909 | B051 | CLK | pending (12:51 HQ order, missing row) |
+| 1910 | B052 | CLK | pending (12:51 HQ order, missing row) |
+| 1911 | B053 | CLK | pending (12:51 HQ order, missing row) |
+| 1912 | B054 | CLK | pending (12:51 HQ order, missing row) |
+| 1913 | B055 | CLK | pending (12:51 HQ order, missing row) |
+| 1914 | B056 | CLK | pending (12:51 HQ order, missing row) |
+| 1915 | B057 | CLK | pending (12:51 HQ order, missing row) |
+| 1916 | B058 | CLK | pending (12:51 HQ order, missing row) |
+| 1917 | B059 | CLK | pending (12:51 HQ order, missing row) |
+| 1918 | B060 | CLK | pending (12:51 HQ order, missing row) |
+| 1919 | B061 | CLK | pending (12:51 HQ order, missing row) |
+| 1920 | B062 | CLK | pending (12:51 HQ order, missing row) |
+| 1921 | B063 | CLK | pending (12:51 HQ order, missing row) |
+| 1922 | B064 | CLK | pending (12:51 HQ order, missing row) |
+| 1923 | B065 | CLK | pending (12:51 HQ order, missing row) |
+| 1924 | B066 | CLK | pending (12:51 HQ order, missing row) |
+| 1925 | B067 | CLK | pending (12:51 HQ order, missing row) |
+| 1926 | B068 | CLK | pending (12:51 HQ order, missing row) |
+| 1927 | B071 | CLK | pending (12:51 HQ order, missing row) |
+| 1928 | B072 | CLK | pending (12:51 HQ order, missing row) |
+| 1929 | B073 | CLK | pending (12:51 HQ order, missing row) |
+| 1930 | B074 | CLK | pending (12:51 HQ order, missing row) |
+| 1931 | B075 | CLK | pending (12:51 HQ order, missing row) |
+| 1932 | B075a | CLK | pending (12:51 HQ order, missing row) |
+| 1933 | B076 | CLK | pending (12:51 HQ order, missing row) |
+| 1934 | B077 | CLK | pending (12:51 HQ order, missing row) |
+| 1935 | B078 | CLK | pending (12:51 HQ order, missing row) |
+| 1936 | B079 | CLK | pending (12:51 HQ order, missing row) |
+| 1937 | B079a | CLK | pending (12:51 HQ order, missing row) |
+| 1938 | B080 | CLK | pending (12:51 HQ order, missing row) |
+| 1939 | B081 | CLK | pending (12:51 HQ order, missing row) |
+| 1940 | B082 | CLK | pending (12:51 HQ order, missing row) |
+| 1941 | B082a | CLK | pending (12:51 HQ order, missing row) |
+| 1942 | B082b | CLK | pending (12:51 HQ order, missing row) |
+| 1943 | B082c | CLK | pending (12:51 HQ order, missing row) |
+| 1944 | B082d | CLK | pending (12:51 HQ order, missing row) |
+| 1945 | B083 | CLK | pending (12:51 HQ order, missing row) |
+| 1946 | B084 | CLK | pending (12:51 HQ order, missing row) |
+| 1947 | B085 | CLK | pending (12:51 HQ order, missing row) |
+| 1948 | B086 | CLK | pending (12:51 HQ order, missing row) |
+| 1949 | B086a | CLK | pending (12:51 HQ order, missing row) |
+| 1950 | B086b | CLK | pending (12:51 HQ order, missing row) |
+| 1951 | B086c | CLK | pending (12:51 HQ order, missing row) |
+| 1952 | B086d | CLK | pending (12:51 HQ order, missing row) |
+| 1953 | B086e | CLK | pending (12:51 HQ order, missing row) |
+| 1954 | B087 | CLK | pending (12:51 HQ order, missing row) |
+| 1955 | B088 | CLK | pending (12:51 HQ order, missing row) |
+| 1956 | B089 | CLK | pending (12:51 HQ order, missing row) |
+| 1957 | B092 | CLK | pending (12:51 HQ order, missing row) |
+| 1958 | B092a | CLK | pending (12:51 HQ order, missing row) |
+| 1959 | B092b | CLK | pending (12:51 HQ order, missing row) |
+| 1960 | B093 | CLK | pending (12:51 HQ order, missing row) |
+| 1961 | B094 | CLK | pending (12:51 HQ order, missing row) |
+| 1962 | B094a | CLK | pending (12:51 HQ order, missing row) |
+| 1963 | B094b | CLK | pending (12:51 HQ order, missing row) |
+| 1964 | B094c | CLK | pending (12:51 HQ order, missing row) |
+| 1965 | B094d | CLK | pending (12:51 HQ order, missing row) |
+| 1966 | B094e | CLK | pending (12:51 HQ order, missing row) |
+| 1967 | B094f | CLK | pending (12:51 HQ order, missing row) |
+| 1968 | B094g | CLK | pending (12:51 HQ order, missing row) |
+| 1969 | B094h | CLK | pending (12:51 HQ order, missing row) |
+| 1970 | B094i | CLK | pending (12:51 HQ order, missing row) |
+| 1971 | B094j | CLK | pending (12:51 HQ order, missing row) |
+| 1972 | B095 | CLK | pending (12:51 HQ order, missing row) |
+| 1973 | B096 | CLK | pending (12:51 HQ order, missing row) |
+| 1974 | B097 | CLK | pending (12:51 HQ order, missing row) |
+| 1975 | B097a | CLK | pending (12:51 HQ order, missing row) |
+| 1976 | B099 | CLK | pending (12:51 HQ order, missing row) |
+| 1977 | B102 | CLK | pending (12:51 HQ order, missing row) |
+| 1978 | B105 | CLK | pending (12:51 HQ order, missing row) |
+| 1979 | B106 | CLK | pending (12:51 HQ order, missing row) |
+| 1980 | B107 | CLK | pending (12:51 HQ order, missing row) |
+| 1981 | B108 | CLK | pending (12:51 HQ order, missing row) |
+| 1982 | B109 | CLK | pending (12:51 HQ order, missing row) |
+| 1983 | b001-005 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1984 | b006-010 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1985 | b011-015 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1986 | b016-020 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1987 | b021-025 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1988 | b026-030 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1989 | b031-035 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1990 | B051-B055 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1991 | B056-B060 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1992 | B061-B065 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1993 | B066-B072 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1994 | B073-B076 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1995 | B077-B080 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1996 | B081-B082c | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1997 | B082d-B086 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1998 | B086a-B086e | STYLE | pending (12:51 HQ order, no style sheet) |
+| 1999 | B087-B092a | STYLE | pending (12:51 HQ order, no style sheet) |
+| 2000 | B092b-B094b | STYLE | pending (12:51 HQ order, no style sheet) |
+| 2001 | B094c-B094g | STYLE | pending (12:51 HQ order, no style sheet) |
+| 2002 | B094h-B096 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 2003 | B097-B105 | STYLE | pending (12:51 HQ order, no style sheet) |
+| 2004 | B106-B109 | STYLE | pending (12:51 HQ order, no style sheet) |
