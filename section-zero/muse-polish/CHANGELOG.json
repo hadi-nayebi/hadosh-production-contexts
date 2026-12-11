@@ -4,6 +4,20 @@
   "show": 5,
   "entries": [
     {
+      "version": "v68",
+      "date": "2026-12-11T06:21:28-05:00",
+      "title": "No old tray after 9:42",
+      "bullets": [
+        "Fixed: from Beat 83 on, the old Beat 36–40 speed tray and print pictures showed under the language-space lines. Those beats now show their rough card.",
+        "Fixed: a half-second flash of the old word-map tray at 9:17, where Beat 82 hands over to Beat 82a."
+      ],
+      "beats": "B082-B083+",
+      "timecode": "9:15–end",
+      "tag": "LIVE CHANGE",
+      "commit": "ee612a2",
+      "branch": "muse/sz-p128"
+    },
+    {
       "version": "v67",
       "date": "2026-12-11T05:53:59-05:00",
       "title": "Whole film plays now — rough after 5:00",
