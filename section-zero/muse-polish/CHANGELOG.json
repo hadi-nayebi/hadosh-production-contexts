@@ -4,6 +4,19 @@
   "show": 5,
   "entries": [
     {
+      "version": "v64",
+      "date": "2026-12-11T05:30:59-05:00",
+      "title": "Pause always stops all sound",
+      "bullets": [
+        "If sound was slow to start and you retried, Pause could leave sound playing. Now Pause always silences everything."
+      ],
+      "beats": "—",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "426646f",
+      "branch": "muse/sz-tool-p112"
+    },
+    {
       "version": "v63",
       "date": "2026-12-11T05:28:17-05:00",
       "title": "\"Ravi only\" now really plays Ravi",

@@ -371,7 +371,8 @@
     // and one that finishes after its moment passed is stopped, so no sound is ever left playing that nothing can stop
     let chain = Promise.resolve();
     const queueStart = (tt, my) => { const job = chain.then(() => my !== tok ? 'stale'
-      : audio.start(tt).then(() => true, e => { console.warn('muse live: sound failed to start', e); return false; }));
+      // audio.start resolves false when the engine superseded it (it already stopped its own nodes)
+      : audio.start(tt).then(ok => ok !== false, e => { console.warn('muse live: sound failed to start', e); return false; }));
       // the next start waits for this one, but never longer than its own time-out: a start stuck forever must not block retries
       chain = Promise.race([job.then(() => {}, () => {}), new Promise(r => setTimeout(r, 1600))]); return job; };
     const startSound = (tt, my) => new Promise(res => {
@@ -382,7 +383,8 @@
         if (!done) { done = true; if (my !== tok && r) audio.stop(); res(my === tok && r); return; }
         // sound came up late (after the picture went silent, or after a newer start): it was scheduled from a stale
         // moment, so stop it; if the film is still playing, start sound again at the current moment under the newest token
-        if (!r) return; try { audio.stop(); } catch (e) {}
+        if (!r) return;                               // superseded late start: engine discarded it, current sound untouched
+        try { audio.stop(); } catch (e) {}
         if (!playing) return;
         const cur = tok, x = clock();
         queueStart(x, cur).then(ok => { if (ok !== true) return; if (cur !== tok || !playing) { audio.stop(); return; }
