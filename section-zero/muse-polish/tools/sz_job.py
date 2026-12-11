@@ -18,7 +18,7 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
                                                       (files equal to the local mirror are hard-linked/copied, the rest downloaded)
     sz_job.py status DIR                           -> files changed in DIR since its base commit
     sz_job.py sync DIR                             -> merge the integration head into DIR's branch, refresh DIR
-    sz_job.py commit DIR -m "J0001 B023 label contrast" [--job J0001]
+    sz_job.py commit DIR -m "J0001 B023 label contrast" [--job J0001] [--add plans/observe/OBS-7.md ...]
                                                    -> ONE commit of every changed file on DIR's branch (refuses if the
                                                       branch moved since DIR's base: run sync first)
   integration (integrator only, after the REVIEW job of that exact commit PASSed):
@@ -38,7 +38,8 @@ POLISH = pathlib.Path.home() / 'workspace/section-zero/polish'
 JOBS = POLISH / 'plans/JOBS.md'; TIMINGS = POLISH / 'TIMINGS.md'
 NEVER = re.compile(r'(^|/)HQ\.json$')
 SKIP_LOCAL = re.compile(r'(^|/)(_[^/]*|__pycache__/.*|.*\.pyc)$')   # scratch files never committed
-TREE_DIRS = ('system/', 'tools/')                         # what a worktree holds
+TREE_DIRS = ('system/', 'tools/')                         # what a worktree holds (mirrored, deletions tracked)
+ADD_DIRS = ('plans/',)                                     # docs a job may ADD/UPDATE in a commit (never deleted by it)
 NY = dt.timezone(dt.timedelta(hours=-5))
 try:
     from zoneinfo import ZoneInfo; NY = ZoneInfo('America/New_York')
@@ -133,7 +134,7 @@ def state_path(d): return pathlib.Path(d) / '.sz_worktree.json'
 def load_state(d): return json.loads(state_path(d).read_text())
 def local_files(d):
     d = pathlib.Path(d); out = {}
-    for top in TREE_DIRS:
+    for top in TREE_DIRS + ADD_DIRS:
         for p in (d / top).rglob('*'):
             if p.is_file():
                 rel = p.relative_to(d).as_posix()
@@ -188,7 +189,18 @@ def make_commit(branch, parent, items, deletes, msg):
     api('PATCH', f'/git/refs/heads/{branch}', {'sha': nc['sha'], 'force': False})
     return nc['sha']
 
-def commit(d, msg, job=None):
+def add_docs(d, paths):
+    """Copy plan docs (paths under plans/, absolute or relative to the polish folder) into the worktree so the
+    commit carries them. Only plans/ is accepted; other folders are owned by the film tree."""
+    for a in paths or []:
+        src = pathlib.Path(a).expanduser()
+        src = src if src.is_absolute() else POLISH / src
+        src = src.resolve(); rel = src.relative_to(POLISH.resolve()).as_posix()
+        if not rel.startswith(ADD_DIRS) or not src.is_file(): sys.exit(f'--add takes files under plans/: {a}')
+        dst = pathlib.Path(d) / rel; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(src, dst)
+
+def commit(d, msg, job=None, add=None):
+    add_docs(d, add)
     s = load_state(d); ch, gone = changes(d)
     if not ch and not gone: sys.exit('nothing changed')
     h = head(s['branch'])
@@ -253,6 +265,7 @@ def main():
     w = sp.add_parser('worktree'); w.add_argument('branch'); w.add_argument('dir')
     for nm in ('status', 'sync'): x = sp.add_parser(nm); x.add_argument('dir')
     c = sp.add_parser('commit'); c.add_argument('dir'); c.add_argument('-m', required=True); c.add_argument('--job')
+    c.add_argument('--add', nargs='+', help='plan docs to include (files under plans/, e.g. plans/observe/OBS-7.md)')
     i = sp.add_parser('integrate'); i.add_argument('branch'); i.add_argument('--review', required=True); i.add_argument('-m', required=True)
     a = ap.parse_args()
     if a.cmd == 'job':
@@ -262,7 +275,7 @@ def main():
     elif a.cmd == 'worktree': worktree(a.branch, a.dir)
     elif a.cmd == 'status': status(a.dir)
     elif a.cmd == 'sync': sync(a.dir)
-    elif a.cmd == 'commit': commit(a.dir, a.m, a.job)
+    elif a.cmd == 'commit': commit(a.dir, a.m, a.job, a.add)
     elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m)
 
 if __name__ == '__main__':
