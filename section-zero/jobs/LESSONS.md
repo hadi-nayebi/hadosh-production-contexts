@@ -108,3 +108,4 @@
 | 2026-12-11 08:48:01 | J0233 | REVIEW | REVIEW: label-offset fixes proven by live-vs-after sorted pair diff of the same audit (edited in place) |
 | 2026-12-11 08:49:17 | J0224 | JSON-M | Group opacity in the DOM player is a true layer composite: fade the INCOMING slate group over the outgoing one (identical plate) for a clean dissolve; derive windows from the JSON itself (no extra fields) so time_insert shifts stay consistent |
 | 2026-12-11 09:01:03 | J0230 | REVIEW | REVIEW: placer lesson extended in place (generic placer, no merge during a time insert, warm 5 frames/call) |
+| 2026-12-11 09:12:25 | J0243 | REVIEW | none: J0241 wt dirs are plain file copies, not git worktrees — reviewer can't confirm commit hash locally |

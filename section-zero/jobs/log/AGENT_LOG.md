@@ -328,3 +328,4 @@
 | bd207992 | FIX J0223 P137-139 (cancelled by reset, incomplete) | 2026-12-11 08:07:15 | 2026-12-11 09:01:25 |
 | 5ea22b9e | FIX J0232 P143 (cancelled by reset) | 2026-12-11 08:33:15 | 2026-12-11 09:01:23 |
 | 644401d2 | OBSERVE cut-parity J0240 | 2026-12-11 09:10:08 | done |
+| edc043f8 | FIX J0241 delete after B035 | 2026-12-11 09:03:37 | running (review 66a5440e) |
