@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v51",
+      "date": "2026-12-11T04:31:25-05:00",
+      "title": "Narration placed from 5:00 to the end",
+      "bullets": [
+        "Every line from Beat 46 to the new ending now plays, in Ravi's placeholder voice",
+        "New ending: attention, then we step out of the computer",
+        "Pictures there are still rough; Beats 36-45 and 82a-d come with their builds"
+      ],
+      "beats": "B046-B109",
+      "timecode": "4:57-13:46",
+      "tag": "LIVE CHANGE",
+      "commit": "2a3f971",
+      "branch": "muse/sz-voice-timeline"
+    },
+    {
       "version": "v50",
       "date": "2026-12-11T04:20:03-05:00",
       "title": "Beat 33: Let's keep that picture for later",
