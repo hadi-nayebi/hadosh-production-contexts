@@ -98,7 +98,12 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
             ul.append(u2)
         groups.append({'id': f'G{gi+1}', 'name': gname, 'units': gunits, 'first': gfirst, 'last': glast,
                        **agg(gids), 'unit_list': ul})
-    return {'units': unit_rows, 'groups': groups, 'video': agg(allb), 'requirements': [{'key': k, 'label': REQ_LABEL[k]} for k in REQS],
+    try:
+        import arc as ARC
+        arcl = ARC.build(beats_out, agg, coll_of, ctx_dir, LINK, now_hm)
+    except Exception as e:
+        arcl = {'error': f'arc: {e}'}
+    return {'units': unit_rows, 'groups': groups, 'arc': arcl, 'video': agg(allb), 'requirements': [{'key': k, 'label': REQ_LABEL[k]} for k in REQS],
             'sync_branch': 'muse/sz-jobs', 'sync_checked': tree_ok,
             'source': {'file': 'root JSON units (muse/section-zero-polish) + final_script.json + plans/context/B*.md + muse/sz-jobs tree',
                        'read_at': now_hm,
