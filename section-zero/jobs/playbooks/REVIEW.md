@@ -3,9 +3,11 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-Measured (CND-7, n=7 reviews 06:22–07:09): median **9:40** (p25 2:03, p75 23:09; CND-6 5:20). Pure delta/sync reviews
-0:21–2:03; pulse/music reviews 9:40–10:46; review+integrate 25:40 (J0197, incl. a fix + re-render) and 23:09+4:32 (J0181→J0204).
-Target 8–15 min per stretch. Overruns are CPU load (4 validators in parallel: one run took 7:45) and lock waits, not checking.
+Measured (CND-8, n=4 stretch reviews 06:23–07:26): median **35:46** (9:34–62:36) — lagging; J0187 62:36 and J0198 40:56
+were one agent verifying + hand-merging two stretches in one root hold (overlapping rows), J0200 30:36 rendered a build's
+never-checked frames and fixed 3 labels. CND-7: median 9:40 (n=7), pure delta/sync reviews 0:21–2:03.
+Target 8–15 min per stretch: one stretch per review job; generators re-run on a fresh live branch instead of hand-merges.
+Overruns are CPU load (4 validators in parallel: one run took 7:45) and lock waits, not checking.
 Build+review on the branch while a lock is held; take the lock only for the merge itself (`job resume` refuses a REVIEW
 job until P134: start a new REVIEW `--of <author job> --lock root` just for the merge, J0204). Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
@@ -38,6 +40,8 @@ B. **Combined state.** Load live root + EVERY pending stretch fragment together 
    only show when stretches meet: J0124 found `label-speed` in b036+b041). Rebase/sync onto the latest live head first.
    List every layer whose time end is open (1e9) and render one frame after its stretch ends: a never-ending layer
    leaks under the next stretch the moment that stretch has a gap (B040 tray under B083, J0173; word-map at 557 s, J0182).
+   Fastest way: a per-leaf visibility timeline (time × opacity × clocks) from the resolved scene
+   (`plans/jobs/J0202-backward3/vis.py`) lists never-ending layers and slate blinks in one pass (J0202 found 6 layers).
 C. **Clocks and onsets, re-measured.** Read which clock the voice clip is on first (film vs node, J0184). Node TRACK keys:
    node = film − 2.1333 s after 33.466 s. Signal `at` values (pulse/bounce) run on the global film clock G — never node
    time (J0179 wrote node times, all 5 pulses fired 2.133 s early; J0188 fixed). Re-measure every pulse against the
@@ -51,6 +55,10 @@ D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the la
    motion (hull + ring/halo), not just the extremes (J0133: hull 12 px into "Size"; J0145; J0184). A move must travel
    ≥30 px on a 412-px phone (~95 px at 720p) to read, and a highlight ring belongs on/concentric with the move's path,
    drawn in step with it (J0173: galleon loop 14×7 phone px swung out of its ring; fixed 32×13, J0184).
+   Also run the two label-placement passes the stretch audits lack: **label vs arrow shafts** (`plans/jobs/J0187-v079/
+   arrowchk.py`, 15/s) and **safe area** (label box inside 5 % title-safe, x 64–1216 / y 36–684 at 720p, and above the
+   caption band y ≤ 634; STANDARDS). Two verify passes missed B079 tags cut by the top edge and a B082b label under the
+   caption box; a phone check caught them (07:17–07:29, P141).
 
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
@@ -115,6 +123,16 @@ is now mandatory.
   on 48 kHz, joins vs score-downbeat p90, ebur128 on 32-bit files scaled −12 dB (pre-limiter peaks exceed 0 dBFS).
 - A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
   with it or flag it (J0134).
+- Label boxes vs arrow SHAFTS: now Check D (J0187). When a fix moves a label that the next stretch continues (J0177 reads
+  P079's tr-tag), apply the same offset in the next stretch's fragment AND its generator params, or the join jumps (J0198:
+  225 px at 613.0 → 0). Branch behind live: first choice is re-running the stretch's generator on a fresh branch from
+  live (J0200); if that's not possible, `sz_job sync` 409 → `plans/jobs/J0198-v080/mergestretch.py BRANCH STRETCH`
+  (merge-base diff, additive root, slates dropped, then put root includes back in story order); `sync` crash 'not valid
+  JSON' → `wtpull.py WT BRANCH`. Both scripts are stopgaps until P134.
+- A paused picture at a slate beat's exact start shows the bare room: the card fades in from the beat start (by design of
+  `gen_slates.py`, not a player bug; J0199). Check paused slate frames at start + 0.4 s; the blink between cards is P136.
+- Player/tool reviews: test every background or late path in both orders, e.g. a late sound file arriving before Play and
+  during playback (J0208 `rev_J0208_lateplay.py` proved the mid-play restart the author's test never reached).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "REVIEW: ..." --deliverable <Drive link>` (COMMON §5).

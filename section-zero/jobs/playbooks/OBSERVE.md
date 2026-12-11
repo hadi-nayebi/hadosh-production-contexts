@@ -29,7 +29,10 @@ First real OBSERVE run: the B021–035 label-fade finding (Hadi caught it at B03
 would have produced: finding "axis labels fade below 4.5:1 at 188.3–195.9 s", evidence frames, objective, → PLAN.
 
 ## Lessons (edited in place, newest wins)
-- (none yet)
+- Whole-film backward pass: build a per-leaf visibility timeline (time × opacity × clocks) from the resolved scene first
+  (`plans/jobs/J0202-backward3/vis.py`, gaps `gaps.py`); it lists never-ending layers, slate blinks and speech gaps in
+  one pass, then render only boundary frames. Fast lane held >2 min → queue on the async runner (12 frames back in <2 min,
+  J0202). JSON-only defects still need one confirming frame pair before a job is filed (P124 was a false claim).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "OBSERVE: ..." --deliverable <Drive link>` (COMMON §5).

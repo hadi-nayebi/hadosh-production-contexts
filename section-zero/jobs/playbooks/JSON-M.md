@@ -34,11 +34,14 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    One validator at a time on this VM (parallel runs starved the CPU: 7:45 per run, J0204).
 5. JSON audit first (J0115 `audit.py` pattern: redo the camera projection, sample 15×/s, check off-frame tags, label
    overlaps, key order, turn speed, stills >3 s). It cut ~330 flagged frames to 10 and needed one 5-frame render.
-   Check every moving prop's OUTLINE against nearby labels at both extremes of its motion (J0133).
+   Also in the same pass: **safe area** — every label box inside 5 % title-safe (x 64–1216, y 36–684 at 720p) and above
+   the caption band (y ≤ 634) while captions show (STANDARDS; P141: B079 tags cut by the top edge, B082b label under the
+   caption); **label vs arrow shafts** with the projected shaft pass `plans/jobs/J0187-v079/arrowchk.py` (J0187: tag on
+   three arrows 3.3 s). Check every moving prop's OUTLINE against nearby labels at both extremes of its motion (J0133).
    Put tunables (tag anchors, label offsets, camera shot distances) in a params.json the generator reads, and grid-search
    them against the audit's issue count: 8 audit runs (~3 s each) took B083–B086a from 433 flagged samples to 0 with no
    render (J0171). Translucent sheets/halos go on their own space3d canvas BEFORE the arrow canvas, or they wash the arrows.
-5b. Motion check, only for spans the audit flags or that depend on art: 30 fps frames of the move (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only <f0..f1> --png-dir plans/jobs/$J/` — warm, md5-identical to capture2, DISPATCH §3), contact sheet,
+5b. Motion check, only for spans the audit flags or that depend on art (if the job wt's player.html/player.js/audio.js differ from pipeline/wt's, warm_png falls back to a slow COLD capture that the 120 s fast cap kills — copy pipeline/wt's three player files into the job wt for the render and restore them before `commit`, J0205; a chip that fades in while its arrow is still turning gets swept by neighbours — land it after the move): 30 fps frames of the move (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only <f0..f1> --png-dir plans/jobs/$J/` — warm, md5-identical to capture2, DISPATCH §3), contact sheet,
    (check `pgrep -f render_runner` first: after a VM replacement the async runner stays stopped until
    `python3 tools/render_runner.py start`, J0192/P133)
    (a job worktree's player always differs from the warm server's, so warm_png falls back to a COLD capture: ~150 s for 17 frames + any lock wait — batch ALL frames in one call, render once after the audit is clean; J0189),
@@ -59,6 +62,7 @@ re-applied and validated in 41 s; pushed as v12 efd3d11 in 9 s.
 - `retime.py` re-runs cleanly on a new live head once non-canonical fragments are canonicalised first (J0069).
 - Size moves for the PHONE: a move must be ≥~30 px at 412-px width (≈95 px @720p) or a viewer sees only the marks around it (J0180: 44 px loop invisible, 100 px reads). A highlight ring belongs concentric with the move's path and drawn in step with it (draw = arc-length fraction at the object's angle), not around the rest spot.
 - Lock held by a long job: build + commit on the job branch and get the REVIEW meanwhile; take the lock only for integrate (J0180 waited 0 min idle this way).
+- Warm fast lane frame number = scene time × 30 (not film time); match audit times to frames with one rendered pair first. Swap two different-width text tags with sequential fades (out, then in), never a crossfade: the crossfade left ghost letters (J0185).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "JSON-M: ..." --deliverable <Drive link>` (COMMON §5).

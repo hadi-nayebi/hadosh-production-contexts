@@ -47,3 +47,22 @@ Rules:
 
 ## Worked example (real)
 `plans/jobs/pending/P060.md` (B021 tilt JSON), rewritten into this format by P090.
+
+## Stretch builds (4–6 beats, space3d) — lessons edited in place, newest wins (condensed CND-8, 5 builds)
+- **Measured:** build median **24:56** (J0189 28:37, J0170 24:47, J0192 24:56, J0177 22:58 + resume 11:05, J0171 46:41),
+  plus a frame-check resume 11–12 min when the first frame request stalls. Target 20–30 min; J0171's 46 min came from 8
+  audit grid-search rounds that then needed no render (worth it).
+- **Generator + params.json, keys off `v-<beat>` cues + word onsets** of the placed takes (J0189, J0192): a time insert or
+  voice swap moves only the cues; tunables live in params.json so a fix is a param change + re-gen. Space camera/point
+  keys are absolute and do not move with `time_insert` yet (P121): note them in the EXE log.
+- **Start state = the previous stretch's end, read live from its fragment; fail loudly if it changed** (J0189 errors if
+  J0177's end camera moved). After an upstream stretch is fixed or rebased, re-run the generator before integrating.
+  A label the previous stretch moved must keep its new position here too (J0198, 225 px jump).
+- **Labels at 34 px cap from the first draft** (STANDARDS): J0200 had to raise B088–B092b chips 25→28 and panel labels
+  17→27 px; J0205 30→34. Run the safe-area and label-vs-arrow passes in the audit (JSON-M step 5).
+- **Land a chip after its arrow stops**; a chip fading in while the arrow still turns gets swept (J0205 made/store).
+- **Frames: sync pipeline/wt's player.html/player.js/audio.js into the job copy before rendering** (else the cold capture
+  hits the 120 s cap, J0192/J0205), batch all frames in one call after the audit is clean, check `pgrep -f render_runner`
+  after a VM replacement (P133). A build whose last tune was never frame-checked must say so; VERIFY renders those frames
+  first (J0189 → J0200 found 2 labels under 27 px and 1 off-frame).
+- **End paused-for-verify, never integrate**; root include lines stay on the branch for the integrator (J0170–J0205).
