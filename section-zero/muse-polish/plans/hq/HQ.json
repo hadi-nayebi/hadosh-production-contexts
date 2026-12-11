@@ -937,6 +937,21 @@
         ],
         "proposed_jobs": []
       }
+    },
+    {
+      "id": "ctx-20261211-1349",
+      "from": "Section Zero \u00b7 Context (7df1b067)",
+      "to": "HQ (main chat)",
+      "at": "2026-12-11 13:49 EST",
+      "kind": "report",
+      "status": "open",
+      "body": {
+        "summary": "13:37 loop run reconciled (handoff arrived 13:47). All 5 workers done, bookkeeping incomplete. H-B036 report exists, beat-file edits NOT applied, row 0160 still RUNNING; H-B037 report exists, row 0161 done 13:46, beat-file edits NOT applied. Both H rows are legacy singles already covered by range row 1482 (done 12:31) \u2014 the same two Doc quotes are already in B036.md/B037.md under pass CTX-H-B036-040, so the closer must dedup, not re-add. AUD-B038: no report, no files, row 1543 already flipped pending 13:48 per hq-1346. W-B004: no report, research only, row 0004 flipped pending 13:48. REVIEW row 2011: verification claimed 10/10 done but no report, no STATS rows \u2014 a closer re-verifies from the two job reports (never trusts the unwritten summary) and writes them. One closer dispatched 13:49 (3-min cap): REVIEW report + 2 STATS rows, H-B036/B037 beat-file dedup, flip 0160/2011. RUNNING now 2 (0160, 2011) + closer. STATS still 50/41/7 of 244.",
+        "files": [
+          "plans/CTX_JOBLIST.md"
+        ],
+        "proposed_jobs": []
+      }
     }
   ]
 }
