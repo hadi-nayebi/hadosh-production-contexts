@@ -1,13 +1,13 @@
 ---
 id: SECTION-ONE-SOURCES
 job: CTX-ARC-END-1729
-updated: "2026-12-11 17:45"
+updated: "2026-12-11 17:33"
 src: hadi-chat 2026-12-11 17:29 ARC-END
 ---
 
 # Section One + previous-video sources for the Section Zero ending (ARC-END)
 
-Found 2026-12-11 17:35–17:45 by CTX-ARC-END-1729. Read the originals before quoting; lines below are short excerpts/paraphrase.
+Found 2026-12-11 17:31–17:33 by CTX-ARC-END-1729. Read the originals before quoting; lines below are short excerpts/paraphrase.
 
 ## 1. ChatGPT/Codex's plan for what comes after Section Zero — FOUND
 **DONE-Workshop-Outline-Plan.md** — Drive file `11KleXbwbWCGCePiZxZcrEZ2XdccqD8tL` (EarthOne Drive, text/markdown, 14,321 B; local copy read at /tmp/done-outline.md). Job PR: `hadi-nayebi/hadosh_academy_departments` #374 "[JOB][CORPUS] Plan the workshop outline after 3.2 Quadrillion Tokens" (branch `job/workshop-outline-after-quadrillion`). Companion PDF handoff `1Zyb_qsKc3axjLQLjOgBW_Jzs4szHnjds`, pinned spoken draft two `1XXKfr_J47bLgiuAWWH4Z_Y-yErLDwGOZ` (not yet read).
@@ -43,7 +43,7 @@ Pinned spoken draft line for Section 1: "Then we'll trace how models trained to 
 **B007** (0:23.900–0:31.333, "Words, numbers and the Transformer"): narration "…the language model that researchers at Google built." (Hadi reverted to this wording 2026-12-11 02:35); visual: existing **Transformer lettering** on the CRT (transcript Doc `1R4kEHMTSWb3mlEJ3_0LIwbmCt_YrkMTJOGH6EqW2yL0` Beat 007). → The Attention callback pays off B007: same lettering/CRT motif can return.
 
 ## 4. Previous-video link — FOUND, NOT VERIFIED
-DONE-Workshop-Outline-Plan.md: "[Watch the opening](https://youtu.be/rINiJm8GbmI?si=XEkxL_eRtPeMkZfb) · [Opening upload package](…13MrAmLReViarz6e6EGeHeQE60k_D4S8D)". So the opening (= 3.2 Quadrillion Tokens) is https://youtu.be/rINiJm8GbmI. A text fetch of that URL failed (HTTP 429) on 2026-12-11 17:44 — title/visibility unverified; check before using it in a card or description.
+DONE-Workshop-Outline-Plan.md: "[Watch the opening](https://youtu.be/rINiJm8GbmI?si=XEkxL_eRtPeMkZfb) · [Opening upload package](…13MrAmLReViarz6e6EGeHeQE60k_D4S8D)". So the opening (= 3.2 Quadrillion Tokens) is https://youtu.be/rINiJm8GbmI. A text fetch of that URL failed (HTTP 429) on 2026-12-11 17:32 — title/visibility unverified; check before using it in a card or description.
 
 ## 5. Not found
 - No file named "Section One"/"Section 1" transcript or plan beyond the outline plan + October CONTENT.json (Drive name/fullText search; branches of hadosh-production-contexts and hadosh_academy_departments listed — no section-one branch).

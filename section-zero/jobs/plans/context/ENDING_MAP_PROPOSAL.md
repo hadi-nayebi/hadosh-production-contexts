@@ -4,7 +4,7 @@ job: CTX-ARC-END-1729
 status: PROPOSED for Hadi — nothing here is approved; never written to scene JSON from here
 src: hadi-chat 2026-12-11 17:29 ARC-END; HADI_ARC_20261211-1635.md v1.2; SECTION_ONE_SOURCES.md
 pace: final_script.json (P062, 124 beats, 850.6 s = 14:10.6) — mean beat 6.86 s, new beats 6.06 s at ~4.45 syl/s (estimate; approved voice band 4.8–5.4 syl/s means real takes may run ~10% shorter)
-updated: "2026-12-11 17:48"
+updated: "2026-12-11 17:34"
 ---
 
 # Section Zero ending map: ARC-12 to ARC-19 (PROPOSED)
