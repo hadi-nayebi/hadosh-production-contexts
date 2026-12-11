@@ -3,4 +3,4 @@
 | job | family | category | stretch | agent | title | start (EST) | end (EST) | took | status | effective | commit | deliverable | note | assignee |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | J0001 | FIX | JSON-1 | — | authorA | P900 build | 2026-12-11 09:10:57 |  |  | running | — | — | — |  | ravi |
-| J0002 | REVIEW | REVIEW | — | revB | P900 review (reviews J0001) | 2026-12-11 09:11:01 |  |  | running | — | — | — |  | ravi |
+| J0002 | REVIEW | REVIEW | — | revB | P900 review (reviews J0001) | 2026-12-11 09:11:01 | 2026-12-11 09:11:06 | 0:05 | paused | — | — | — | resume: step 3 | ravi |
