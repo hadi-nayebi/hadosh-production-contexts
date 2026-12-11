@@ -32,7 +32,7 @@
       "id": "B039",
       "unit": "U04",
       "start": 273.217,
-      "end": 278.907,
+      "end": 277.907,
       "written": {
         "narration": "What would our map look like if we gave every vessel a number for speed?"
       },
@@ -45,6 +45,27 @@
           {
             "layer": "b039-map",
             "why": "13 rays grow in turn from the tray origin, as in the cut 260-266"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B040",
+      "unit": "U04",
+      "start": 277.907,
+      "end": 282.478,
+      "written": {
+        "narration": "Let’s keep a picture of this pattern, too."
+      },
+      "visual": {
+        "layers": [
+          {
+            "layer": "flash-b040",
+            "why": "camera flash, same style as B033"
+          },
+          {
+            "layer": "print-b040",
+            "why": "our own snapshot of the B039 map shrinks to the right, clear of book, chips and tray; pulses on 'picture'"
           }
         ]
       }
@@ -4272,6 +4293,697 @@
           }
         ],
         "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; no chip on speedboat/houseboat while their images show"
+      },
+      {
+        "id": "print-b040",
+        "type": "group",
+        "time": [
+          276.0667,
+          1000000000.0
+        ],
+        "box": [
+          0,
+          0,
+          1200,
+          650
+        ],
+        "origin": [
+          0,
+          0
+        ],
+        "why": "\"Let's keep a picture of this pattern, too\": the system's own snapshot of the 13-ray map appears big, then shrinks along one eased path to the right side (clear of book, chips, tray and the 5% safe edge) and stays; one pulse on 'picture'",
+        "tracks": {
+          "opacity": [
+            [
+              276.0667,
+              0.0
+            ],
+            [
+              276.3167,
+              1.0
+            ]
+          ],
+          "x": [
+            [
+              276.0667,
+              100.0
+            ],
+            [
+              276.350033,
+              100.13407,
+              "linear"
+            ],
+            [
+              276.383367,
+              101.07259,
+              "linear"
+            ],
+            [
+              276.4167,
+              103.62,
+              "linear"
+            ],
+            [
+              276.450033,
+              108.58074,
+              "linear"
+            ],
+            [
+              276.483367,
+              116.75926,
+              "linear"
+            ],
+            [
+              276.5167,
+              128.96,
+              "linear"
+            ],
+            [
+              276.550033,
+              145.98741,
+              "linear"
+            ],
+            [
+              276.583367,
+              168.64593,
+              "linear"
+            ],
+            [
+              276.6167,
+              197.74,
+              "linear"
+            ],
+            [
+              276.650033,
+              234.07407,
+              "linear"
+            ],
+            [
+              276.683367,
+              278.45259,
+              "linear"
+            ],
+            [
+              276.7167,
+              331.68,
+              "linear"
+            ],
+            [
+              276.750033,
+              394.56074,
+              "linear"
+            ],
+            [
+              276.783367,
+              467.89926,
+              "linear"
+            ],
+            [
+              276.8167,
+              552.5,
+              "linear"
+            ],
+            [
+              276.850033,
+              637.10074,
+              "linear"
+            ],
+            [
+              276.883367,
+              710.43926,
+              "linear"
+            ],
+            [
+              276.9167,
+              773.32,
+              "linear"
+            ],
+            [
+              276.950033,
+              826.54741,
+              "linear"
+            ],
+            [
+              276.983367,
+              870.92593,
+              "linear"
+            ],
+            [
+              277.0167,
+              907.26,
+              "linear"
+            ],
+            [
+              277.050033,
+              936.35407,
+              "linear"
+            ],
+            [
+              277.083367,
+              959.01259,
+              "linear"
+            ],
+            [
+              277.1167,
+              976.04,
+              "linear"
+            ],
+            [
+              277.150033,
+              988.24074,
+              "linear"
+            ],
+            [
+              277.183367,
+              996.41926,
+              "linear"
+            ],
+            [
+              277.2167,
+              1001.38,
+              "linear"
+            ],
+            [
+              277.250033,
+              1003.92741,
+              "linear"
+            ],
+            [
+              277.283367,
+              1004.86593,
+              "linear"
+            ],
+            [
+              277.3167,
+              1005.0,
+              "linear"
+            ]
+          ],
+          "y": [
+            [
+              276.0667,
+              67.5
+            ],
+            [
+              276.350033,
+              67.55074,
+              "linear"
+            ],
+            [
+              276.383367,
+              67.90593,
+              "linear"
+            ],
+            [
+              276.4167,
+              68.87,
+              "linear"
+            ],
+            [
+              276.450033,
+              70.74741,
+              "linear"
+            ],
+            [
+              276.483367,
+              73.84259,
+              "linear"
+            ],
+            [
+              276.5167,
+              78.46,
+              "linear"
+            ],
+            [
+              276.550033,
+              84.90407,
+              "linear"
+            ],
+            [
+              276.583367,
+              93.47926,
+              "linear"
+            ],
+            [
+              276.6167,
+              104.49,
+              "linear"
+            ],
+            [
+              276.650033,
+              118.24074,
+              "linear"
+            ],
+            [
+              276.683367,
+              135.03593,
+              "linear"
+            ],
+            [
+              276.7167,
+              155.18,
+              "linear"
+            ],
+            [
+              276.750033,
+              178.97741,
+              "linear"
+            ],
+            [
+              276.783367,
+              206.73259,
+              "linear"
+            ],
+            [
+              276.8167,
+              238.75,
+              "linear"
+            ],
+            [
+              276.850033,
+              270.76741,
+              "linear"
+            ],
+            [
+              276.883367,
+              298.52259,
+              "linear"
+            ],
+            [
+              276.9167,
+              322.32,
+              "linear"
+            ],
+            [
+              276.950033,
+              342.46407,
+              "linear"
+            ],
+            [
+              276.983367,
+              359.25926,
+              "linear"
+            ],
+            [
+              277.0167,
+              373.01,
+              "linear"
+            ],
+            [
+              277.050033,
+              384.02074,
+              "linear"
+            ],
+            [
+              277.083367,
+              392.59593,
+              "linear"
+            ],
+            [
+              277.1167,
+              399.04,
+              "linear"
+            ],
+            [
+              277.150033,
+              403.65741,
+              "linear"
+            ],
+            [
+              277.183367,
+              406.75259,
+              "linear"
+            ],
+            [
+              277.2167,
+              408.63,
+              "linear"
+            ],
+            [
+              277.250033,
+              409.59407,
+              "linear"
+            ],
+            [
+              277.283367,
+              409.94926,
+              "linear"
+            ],
+            [
+              277.3167,
+              410.0,
+              "linear"
+            ]
+          ],
+          "scale": {
+            "base": [
+              [
+                276.0667,
+                0.9
+              ],
+              [
+                276.350033,
+                0.89989,
+                "linear"
+              ],
+              [
+                276.383367,
+                0.89911,
+                "linear"
+              ],
+              [
+                276.4167,
+                0.897,
+                "linear"
+              ],
+              [
+                276.450033,
+                0.89289,
+                "linear"
+              ],
+              [
+                276.483367,
+                0.88611,
+                "linear"
+              ],
+              [
+                276.5167,
+                0.876,
+                "linear"
+              ],
+              [
+                276.550033,
+                0.86189,
+                "linear"
+              ],
+              [
+                276.583367,
+                0.84311,
+                "linear"
+              ],
+              [
+                276.6167,
+                0.819,
+                "linear"
+              ],
+              [
+                276.650033,
+                0.78889,
+                "linear"
+              ],
+              [
+                276.683367,
+                0.75211,
+                "linear"
+              ],
+              [
+                276.7167,
+                0.708,
+                "linear"
+              ],
+              [
+                276.750033,
+                0.65589,
+                "linear"
+              ],
+              [
+                276.783367,
+                0.59511,
+                "linear"
+              ],
+              [
+                276.8167,
+                0.525,
+                "linear"
+              ],
+              [
+                276.850033,
+                0.45489,
+                "linear"
+              ],
+              [
+                276.883367,
+                0.39411,
+                "linear"
+              ],
+              [
+                276.9167,
+                0.342,
+                "linear"
+              ],
+              [
+                276.950033,
+                0.29789,
+                "linear"
+              ],
+              [
+                276.983367,
+                0.26111,
+                "linear"
+              ],
+              [
+                277.0167,
+                0.231,
+                "linear"
+              ],
+              [
+                277.050033,
+                0.20689,
+                "linear"
+              ],
+              [
+                277.083367,
+                0.18811,
+                "linear"
+              ],
+              [
+                277.1167,
+                0.174,
+                "linear"
+              ],
+              [
+                277.150033,
+                0.16389,
+                "linear"
+              ],
+              [
+                277.183367,
+                0.15711,
+                "linear"
+              ],
+              [
+                277.2167,
+                0.153,
+                "linear"
+              ],
+              [
+                277.250033,
+                0.15089,
+                "linear"
+              ],
+              [
+                277.283367,
+                0.15011,
+                "linear"
+              ],
+              [
+                277.3167,
+                0.15,
+                "linear"
+              ]
+            ],
+            "add": [
+              {
+                "signal": "pulse-picture-b040",
+                "out": "scale",
+                "gain": 1
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "print-b040-shadow",
+            "type": "path",
+            "box": [
+              0,
+              0,
+              100,
+              100
+            ],
+            "origin": [
+              0,
+              0
+            ],
+            "path": {
+              "d": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+              "strokes": [],
+              "fill": {
+                "color": "rgb(40,44,40)"
+              }
+            },
+            "tracks": {
+              "x": [
+                [
+                  0,
+                  -27.0
+                ]
+              ],
+              "y": [
+                [
+                  0,
+                  -27.0
+                ]
+              ],
+              "stretchX": [
+                [
+                  0,
+                  12.8
+                ]
+              ],
+              "stretchY": [
+                [
+                  0,
+                  7.3
+                ]
+              ],
+              "opacity": [
+                [
+                  0,
+                  0.45
+                ]
+              ]
+            }
+          },
+          {
+            "id": "print-b040-card",
+            "type": "path",
+            "box": [
+              0,
+              0,
+              100,
+              100
+            ],
+            "origin": [
+              0,
+              0
+            ],
+            "path": {
+              "d": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+              "strokes": [],
+              "fill": {
+                "color": "rgb(232,224,210)"
+              }
+            },
+            "tracks": {
+              "x": [
+                [
+                  0,
+                  -40.0
+                ]
+              ],
+              "y": [
+                [
+                  0,
+                  -40.0
+                ]
+              ],
+              "stretchX": [
+                [
+                  0,
+                  12.8
+                ]
+              ],
+              "stretchY": [
+                [
+                  0,
+                  7.3
+                ]
+              ]
+            }
+          },
+          {
+            "id": "print-b040-photo",
+            "type": "image",
+            "asset": "b040-snapshot",
+            "box": [
+              0,
+              0,
+              1200,
+              650
+            ],
+            "why": "our own frame of the B039 map"
+          }
+        ]
+      },
+      {
+        "id": "flash-b040",
+        "type": "path",
+        "time": [
+          275.9667,
+          276.3667
+        ],
+        "path": {
+          "d": "M 0 0 L 1280 0 L 1280 720 L 0 720 Z",
+          "strokes": [],
+          "fill": {
+            "color": "rgb(255,252,246)"
+          }
+        },
+        "why": "camera flash for the B040 photo, like B033; peak just before 'Let's keep'",
+        "tracks": {
+          "opacity": [
+            [
+              275.9867,
+              0.0
+            ],
+            [
+              276.0667,
+              0.55,
+              "linear"
+            ],
+            [
+              276.09795,
+              0.5457,
+              "linear"
+            ],
+            [
+              276.1292,
+              0.5156,
+              "linear"
+            ],
+            [
+              276.16045,
+              0.434,
+              "linear"
+            ],
+            [
+              276.1917,
+              0.275,
+              "linear"
+            ],
+            [
+              276.22295,
+              0.116,
+              "linear"
+            ],
+            [
+              276.2542,
+              0.0344,
+              "linear"
+            ],
+            [
+              276.28545,
+              0.0043,
+              "linear"
+            ],
+            [
+              276.3167,
+              0.0,
+              "linear"
+            ]
+          ]
+        }
       }
     ]
   },
@@ -4299,12 +5011,21 @@
       "attack": 0.08,
       "release": 0.35,
       "mention": "B038 \"both directions on the tray\": houseboat sits on the tray directions (whisper base.en +0.10 s)"
+    },
+    "pulse-picture-b040": {
+      "type": "pulse",
+      "at": "say-picture-b040",
+      "amount": 0.15,
+      "attack": 0.15,
+      "release": 0.25,
+      "mention": "B040 \"picture\": the print is the picture being kept (peak film 279.817, 20 ms before the word)"
     }
   },
   "cues": {
     "say-speed-b038": 265.7419,
     "say-axis-b038": 267.7019,
-    "say-directions-b038": 269.6019
+    "say-directions-b038": 269.6019,
+    "say-picture-b040": 277.5337
   },
   "tracks": {},
   "assets": {
@@ -4691,6 +5412,16 @@
     "b039-chip_cutter": {
       "src": "assets/cut-parity/b036-040/chip_cutter.png",
       "sha256": "51a9bf754b0ac76e63813af9205ee6a5e79cc71fda1f41e27b2306b52fd9b6e7"
+    },
+    "b040-snapshot": {
+      "src": "assets/cut-parity/b036-040/snapshot-b040.webp",
+      "sha256": "c384f1aa32ebf963f7ebdda2754fa5e420dd6e2f59f68dbc64ab34f139be6a28",
+      "note": "B040 print photo: the system's own render of the B039 13-ray map at film 277.8 (08360.png), crop [40, 50, 1240, 700]. Made by plans/jobs/BA-B040/port_b040.py. No cut frame."
+    },
+    "ravi-b040": {
+      "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
+      "sha256": "9ea0c258916c1adb18cd246f1e42b7aed6bbdf1553edb46c122db0d7af6955ee",
+      "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let’s keep a picture of this pattern, too.\" 2.200 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
     }
   },
   "audio_runs": {
@@ -4752,6 +5483,31 @@
         "voices": {
           "hadi": null,
           "ravi": "ravi-b039",
+          "previous": null
+        }
+      },
+      {
+        "id": "sfx-shutter-b040",
+        "asset": "camera-shutter",
+        "time": [
+          278.128,
+          279.0002
+        ],
+        "gain": 0.47,
+        "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before the flash peak (BA-B040)."
+      },
+      {
+        "id": "voice-b040",
+        "asset": "ravi-b040",
+        "time": [
+          279.077466,
+          281.277883
+        ],
+        "gain": 0.891,
+        "why": "B040 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+        "voices": {
+          "hadi": null,
+          "ravi": "ravi-b040",
           "previous": null
         }
       }

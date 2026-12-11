@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 278.907,
+ "duration": 282.478,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -908,7 +908,7 @@
    "serves_objective": "Shows why more dimensions are needed and why we leave the physical room.",
    "beats": [
     "B034",
-    "B039"
+    "B040"
    ],
    "start": 230.235,
    "end": 322.365,
@@ -14954,7 +14954,7 @@
    {
     "bars": [
      1,
-     68
+     62
     ],
     "at": 0.03,
     "pre_s": 0.03,
@@ -14962,30 +14962,20 @@
    },
    {
     "bars": [
-     49,
-     54
-    ],
-    "at": 240.0523,
-    "xfade_beats": 1,
-    "seam": 0.789,
-    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
-   },
-   {
-    "bars": [
-     69,
+     56,
      74
     ],
-    "at": 261.2307,
+    "at": 218.8738,
     "xfade_beats": 2,
-    "seam": 0.109,
-    "why": "anchor: bar 69 on (end) (278.907 s, downbeat -17.676 s) - BA-B039 2026-12-11: film continues through B039 (voice ends 277.707); the score's own outro closes on its downbeat after the last line, no fade."
+    "seam": 0.309,
+    "why": "fill: loop seam 0.31 (bar 62 -> 56)"
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 278.907,
-   "closing_downbeat_s": 282.409
+   "end_s": 282.478,
+   "closing_downbeat_s": 285.939
   }
  },
  "spaces": {
