@@ -1,8 +1,9 @@
-# CTX stats 12:18 EST
-🧩 CTX 12:18 — done 20 (20 reviewed) · running 5 · median 1.4 min · effective 20/20 · items in memory 297 · wrong 2/98 (2%) · JSON writes since 12:01: 0
-Change 12:18: dispatched STYLE-b046-050 (row 1465), CTX-G2-B036 (row 1469, glaze/ authority — G1 was pre-v12, authority_read=n), CLK-R-B041 (row 1461, W used spec/HANDOFF ~3.37 s early), reviewer for CTX-L-B038 (finished 12:15:31, no STATS row yet). Running now: those 4 + CTX-L-B039 retry (started ~12:13:30). Capacity 6 after 12:15 (effective 100%, wrong 2% over 20 reviewed).
-Playbook: rv-c9ef56ab fix (SOURCE_MAP cites INTAKE match-time, not final_clock; cut-pixel claims state frame scale) already in CTX.md line 113 — no edit this run.
-Noema: no new messages since n-031 (LAST_SEEN=n-031). n-031 blocker (CTX.md / CTX_JOBLIST.md / context files not on muse/sz-jobs) still open; sync_jobs.py started in background 12:17 to address it.
-Source tally (rough src: regex over B*.md): live 110 · cut 123 · intake 27 (3/27 folders: flower, glaze, review) · git 0 · Doc 1 · chat 0 · memory 249. Git/chat/Doc undercounted by classifier (live/.json matched first); workers still cite memory pointers far more than Doc comments or chat quotes.
-Events added 14 · gaps closed 26 · plan-ready 0/15 · authority_read y:1 n:1 (most rows "?" / "na" — reviewers not filling it).
-⚠ CLOCK (from 12:11, still open): film−cut voice offsets drift 12.25 → 14.33 → 13.82 → 13.33 (B036–B039); parity sheets must align per beat on voice start. B041/B044 R-clock re-checks pending (B041 dispatched this run).
+# CTX stats 12:25 EST
+🧩 CTX 12:25 — done 25 (25 reviewed) · running 3 · median 1.4 min · effective 23/25 (92%) · wrong 2/103 (2%) · events +30 · gaps closed 116 · plan-ready 0/15 · JSON writes 0
+Change 12:25: CPT-B011-B015 done 12:24 (5 concepts C011-015-1…5, B011–B015 tagged; report awaits review). CTX-L-B039 reviewed effective=no (authority_read=n — flower/ package + Hadi chat not reopened). FIX-MD effective=yes (src:MISSING now 0 across B*.md). STYLE-b046-050 reviewed effective=yes (5/5, authority y). Running now: reviewer batch 1 (CLK-R-B041 + CPT-B001-B005/B006-B010), CTX-C-B037, CTX-G2-B036. Capacity 6 (effective 92%, wrong 2% over 25 reviewed).
+Playbook: added CTX.md 6a — sourced_items counts only rows with a real src citation; reviewer recounts, lower number stands.
+Noema: no new messages since n-031. n-031 blocker (CTX.md / CTX_JOBLIST.md / context files not on muse/sz-jobs) still open; sync_jobs.py started in background 12:21 to address it.
+⚠ AGENTS.md 12:22 (Hadi): MAIN CHAT IS HQ — side-chat loops never number/dispatch build/fix jobs; they append report/request messages with proposed_jobs to plans/hq/HQ.json and the main chat dispatches. This run already dispatched per its body before the change landed; next CTX runs should propose via HQ.json instead of dispatching directly.
+⚠ CLOCK (from 12:11, still open): film−cut voice offsets drift 12.25 → 14.33 → 13.82 → 13.33 (B036–B039); parity sheets must align per beat on voice start. B050 clock.cut_range cites spec (314.267–321.534) vs CLK-2 measured 317.62–323.60 — needs an R pass.
+Source tally (src: regex over B*.md, classifier undercounts file:line cites as "other"): live 33 · cut 43 · intake 23 (2/27 folders: flower, glaze) · git 0 · Doc 1 · chat 1 · memory 73 · missing 0 · other 1013 (mostly file:line cites).
+Concepts: parts 3/8 done (B001–B015; B011–B015 report awaits review) · concepts in parts 15 · beats tagged 15 (B001–B015) · reviewer flags 0 so far. CPT-MERGE only after all 8 parts.
