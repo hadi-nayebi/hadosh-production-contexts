@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 20:52 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 16:22 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -286,11 +286,11 @@
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | done 13:12 CTX-C-B036-R3 |
-| 0285 | B037 | C | claimed 15:45 CTX-C-B037-R0285 |
+| 0285 | B037 | C | RUNNING 16:21 CTX-C-B037-R0285 |
 | 0286 | B038 | C | done 13:16 CTX-C-B038 (STATS row exists) |
 | 0287 | B039 | C | done 13:27 CTX-C-B039 |
 | 0288 | B040 | C | duplicate-done 13:42 CTX-C-B040-R2 (dup of 13:33-closed C-B040) |
-| 0289 | B041 | C | pending |
+| 0289 | B041 | C | RUNNING 16:21 CTX-C-B041 |
 | 0290 | B042 | C | pending |
 | 0291 | B043 | C | pending |
 | 0292 | B044 | C | pending |
@@ -1480,7 +1480,7 @@
 | 1476 | B021-B025 | CPT | done 13:16 CPT-B021-B025 (STATS row exists) |
 | 1477 | B026-B031 | CPT | done 12:49 CPT-B026-B031 |
 | 1478 | B032-B035 | CPT | done 13:38 CPT-B032-B035 |
-| 1479 | B036-B039 | CPT | claimed 15:45 CTX-CPT-B036-B039 |
+| 1479 | B036-B039 | CPT | done-partial 16:02 CTX-CPT-B036-B039 |
 | 1480 | ALL | CPT-MERGE | pending (after all CPT parts B001–B039) |
 | 1482 | B036-B040 | H | done 12:31 CTX-H-B036-040 (P147 part 1) |
 | 1485 | B036 | G2 | done 12:23 CTX-G2-B036-CLOSE (closer, 0.9 min) |
@@ -1489,7 +1489,7 @@
 | 1488 | B046-B050 | H | done 12:38 CTX-H-B046-050 (P147 part 3) |
 | 1489 | B041-B050 | REVIEW | done 12:42 REVIEW-CTX-H-B041-045-CTX-H-B046-050 |
 | 1490 | B021-B025 | CPT | duplicate-done 12:43 CPT-B021-B025 |
-| 1491 | B037 | C | claimed 15:45 CTX-C-B037-R1491 |
+| 1491 | B037 | C | pending 16:02 CTX-C-B037-R1491 |
 | 1492 | B038 | C | done 12:41 CTX-C-B038-CLOSE |
 | 1493 | B044 | REVIEW | done 12:48 REVIEW-CLK-R-B044 |
 | 1494 | B026-B031 | CPT | duplicate-done 12:49 CPT-B026-B031 |
@@ -2009,7 +2009,7 @@
 | 2009 | B039 | REVIEW | done 13:38 REVIEW-C-B039-R2 |
 | 2010 | B037/HAND | REVIEW | done 13:38 REVIEW-AUD-HAND-B037 |
 | 2011 | B032-B035/C-B040 | REVIEW | done 13:53 REVIEW-CPT-B032-C-B040 |
-| 2012 | B037 | REVIEW | claimed 15:38 CTX-REVIEW-B037 |
+| 2012 | B037 | REVIEW | done-skip 15:55 CTX-REVIEW-B037 |
 | 2013 | B036/B037/HAND | REVIEW | done 13:54 CLOSE-1337 (review report + 2 STATS rows written; H-B036 dup-done; H-B037 dedup noted; 4.5 min, over 3-min cap) |
 | 2014 | B036/B037 | REVIEW | done 14:00 REVIEW-H-B036-H-B037 |
 | 2015 | B036/B037 | REVIEW | done 14:02 REVIEW-S-B036-S-B037 |
@@ -2045,7 +2045,7 @@
 | 2045 | B069 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2047 | B036-040 | DOC | done 14:06 CTX-DOC-B036-040 |
-| 2048 | B046-050 | DOC | done-partial 15:51 CTX-DOC-B046-050 |
+| 2048 | B046-050 | DOC | done 16:22 CTX-DOC-B046-050 |
 | 2049 | B051-055 | DOC | pending |
 | 2050 | B056-060 | DOC | pending |
 | 2051 | B061-065 | DOC | pending |
@@ -2189,9 +2189,9 @@
 | 2195 | b111-115 | STD-T | pending 15:26 STD-T-b111-115 |
 | 2196 | b116-120 | STD-T | pending 15:26 STD-T-b116-120 |
 | 2197 | b121-124 | STD-T | pending 15:26 STD-T-b121-124 |
-| 2198 | B074-B082 | CODE | pending 15:42 CTX-CODE-B074-B082 |
+| 2198 | B074-B082 | CODE | RUNNING 16:21 CTX-CODE-B074-B082 |
 | 2199 | B001-B020 | C | pending 15:42 CTX-C-B001-B020 |
-| 2200 | B092-B107 | CODE | pending 15:42 CTX-CODE-B092-B107 |
+| 2200 | B092-B107 | CODE | RUNNING 16:21 CTX-CODE-B092-B107 |
 | 2201 | B001 | AUD | pending 15:42 CTX-AUD-B001 |
 | 2202 | B068-B070 | DOC | pending 15:42 CTX-DOC-B068-B070 |
 | 2203 | B082-B105 | RES | pending 15:52 CTX-RES-B082-B105 |
@@ -2200,3 +2200,39 @@
 | 2206 | B045-B068 | RES | pending 15:52 CTX-RES-B045-B068 |
 | 2207 | B086-B107 | RES | pending 15:52 CTX-RES-B086-B107 |
 | 2208 | B001-B035 | RES | pending 15:52 CTX-RES-B001-B035 |
+| 2209 | ALL | TOOLS | done 15:57 CTX-TOOLS-1557 |
+| 2210 | B036 | AUD | pending 15:59 CTX-AUD-B036-PASTE |
+| 2211 | B037 | AUD | pending 15:59 CTX-AUD-B037-PASTE |
+| 2212 | B036 | P | pending 15:59 CTX-P-B036-PASTE |
+| 2213 | B030 | REVIEW | pending 16:00 REVIEW-CODE-B030-RW |
+| 2214 | B031 | REVIEW | pending 16:00 REVIEW-CODE-B031-RW |
+| 2215 | B032 | REVIEW | pending 16:00 REVIEW-CODE-B032-RW |
+| 2216 | B033 | REVIEW | pending 16:00 REVIEW-CODE-B033-RW |
+| 2217 | B046-050 | REVIEW | RUNNING 16:22 REVIEW-DOC-B046-050-RW |
+| 2218 | B048 | CODE | done 16:06 CTX-CODE-B048-FIX-CITE |
+| 2219 | ALL | RES | pending 16:06 RES-2219 |
+| 2220 | ALL | RES | pending 16:06 RES-2220 |
+| 2221 | ALL | RES | pending 16:06 RES-2221 |
+| 2222 | ALL | RES | pending 16:06 RES-2222 |
+| 2223 | ALL | RES | done 16:15 RES-SCOUT-1557 |
+| 2224 | ALL | TOOLS | done 16:14 CTX-GRAPH-1613 |
+| 2225 | B060-ALT-a | A | pending 16:14 CTX-A-B060-ALT-a |
+| 2226 | B060-ALT-b | A | pending 16:14 CTX-A-B060-ALT-b |
+| 2227 | B087-ALT-a | A | pending 16:14 CTX-A-B087-ALT-a |
+| 2228 | B087-ALT-b | A | pending 16:14 CTX-A-B087-ALT-b |
+| 2229 | B107-ALT-a | A | pending 16:14 CTX-A-B107-ALT-a |
+| 2230 | B107-ALT-b | A | pending 16:14 CTX-A-B107-ALT-b |
+| 2231 | B039 | C | pending 16:14 CTX-C-B039-PASTE |
+| 2232 | B021 | W | pending 16:14 CTX-W-TWODREV-B021-B029 |
+| 2233 | B048 | W | pending 16:14 CTX-W-ENTRY-B048-B050 |
+| 2234 | B071 | W | pending 16:14 CTX-W-GROUNDED-B071-B077 |
+| 2235 | B083 | W | pending 16:14 CTX-W-OVERLAY-B083-B091 |
+| 2236 | B092 | W | pending 16:14 CTX-W-CONTINUITY-B092-B107 |
+| 2237 | B036 | TXT | pending 16:14 CTX-TXT-B036-B040 |
+| 2238 | B036 | CAM | pending 16:14 CTX-CAM-B036-B040 |
+| 2239 | B036 | MAT | pending 16:14 CTX-MAT-B036-B040 |
+| 2240 | B035>B041 | TRN | pending 16:14 CTX-TRN-B035-B041 |
+| 2241 | B036 | AQ | pending 16:14 CTX-AQ-B036-B050 |
+| 2242 | ALL | CPT | pending 16:14 CTX-CPT-PAYOFF-ALL |
+| 2243 | B021 | CLK | pending 16:14 CTX-CLK-B021-B035-BATCH |
+| 2244 | ALL | RES | RUNNING 16:22 RES-SCOUT-1613 |
