@@ -157,3 +157,7 @@
 | P115 | TOOL condense (9 jobs) + REVIEW condense (10 jobs) | pending (condense) | 05:26 |
 | P113 | B036–B045 follow-ups: chip size, B040→B041 gap, music, stage join | pending | 05:26 |
 - 05:28 EST P091 DONE: Beat 22 galleon circle live 0fe9448 (v62), J0119; J0104 superseded. CONDENSE DUE for JSON-M (9) and REVIEW (12) — queue CONDENSED jobs.
+| P115 | condense due: REVIEW (14), JSON-M (9), TOOL (9) — one CONDENSE worker per category | pending (condense) | 05:29 |
+| P067m | music merge J0121 PAUSED waiting root lock (P051-M2); resume via plans/jobs/J0121-music-merge/RESUME.md as soon as root free | ready-when-lock | 05:29 |
+| P116 | (renumbered from my P113) player parallel/lazy image decode, scene load <30 s | pending (tool) | 05:29 |
+| P117 | B031–B045 word chips cap ~20 px <27 px floor — fix once across range; camera move tray→window instead of dissolve at 271.6 | pending (fix) | 05:29 |
