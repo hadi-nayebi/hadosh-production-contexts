@@ -80,3 +80,4 @@
 | 2026-12-11 07:25:58 | J0187 | REVIEW | REVIEW: added shaft-vs-label pass + continued-label rule + mergestretch/wtpull (edited in place) |
 | 2026-12-11 07:26:07 | J0198 | REVIEW | REVIEW: same edit as J0187 (mergestretch for 409 syncs) |
 | 2026-12-11 07:26:37 | J0208 | REVIEW | REVIEW: author's lateload let the file arrive before Play, so the restart-while-playing path was untested; add a delayed-arrival-mid-play case for any background/late path (rev_J0208_lateplay.py) |
+| 2026-12-11 07:29:31 | J0199 | TOOL | TOOL: reproduce a live-check report by the input the checker actually used (keyboard/arrows); a closed <select> fires change on every arrow key, so never reset it to a placeholder; loaders need per-file stall/decode timeouts |
