@@ -1463,7 +1463,7 @@
 | 1459 | B038 | L | done 12:15:31 CTX-L-B038 (md, no json write) |
 | 1460 | B039 | L | done 12:17 CTX-L-B039 (md, no json write) |
 | 1461 | B041 | R-clock | done 12:19 CLK-R-B041 |
-| 1462 | B044 | R-clock | RUNNING 12:29 CLK-R-B044 |
+| 1462 | B044 | R-clock | done 12:31 CLK-R-B044 |
 | 1463 | b036-040 | STYLE | done 12:07 STYLE-b036-040 |
 | 1464 | b041-045 | STYLE | done 12:12 STYLE-b041-045 |
 | 1465 | b046-050 | STYLE | done 12:19 STYLE-b046-050 |
@@ -1471,14 +1471,23 @@
 | 1467 | B036 | G1 | done 12:11 CTX-G1-B036 |
 | 1468 | ALL | SOURCE_MAP | done 12:13:05 SRCMAP |
 | 1469 | B036 | G2 | done 12:22 CTX-G2-B036 (verified by CTX-G2-B036-CLOSE, 0 wrong) |
-| 1470 | B038 | C | RUNNING 12:29 CTX-C-B038 |
+| 1470 | B038 | C | done 12:32 CTX-C-B038 |
 | 1471 | ALL | FIX-MD | done 12:19:16 FIX-MD |
 | 1472 | B001-B005 | CPT | done 12:19:17 CPT-B001-B005 |
 | 1473 | B006-B010 | CPT | done 12:19:33 |
 | 1474 | B011-B015 | CPT | done 12:24 CPT-B011-B015 |
-| 1475 | B016-B020 | CPT | RUNNING 12:29 CPT-B016-B020 |
+| 1475 | B016-B020 | CPT | done 12:31 CPT-B016-B020 |
 | 1476 | B021-B025 | CPT | pending (one CPT at a time, in order) |
 | 1477 | B026-B031 | CPT | pending (one CPT at a time, in order) |
 | 1478 | B032-B035 | CPT | pending (one CPT at a time, in order) |
 | 1479 | B036-B039 | CPT | pending (one CPT at a time, in order) |
 | 1480 | ALL | CPT-MERGE | pending (after all CPT parts B001–B039) |
+| 1481 | B036-B040 | H | done 12:31 CTX-H-B036-040 (P147a) |
+| 1481 | B036 | C | done 12:32 CTX-C-B036 (P146) |
+| 1482 | B036-B040 | H | done 12:31 CTX-H-B036-040 (P147 part 1) |
+| 1483 | B041-B045 | H | pending (P147 part 2) |
+| 1484 | B046-B050 | H | pending (P147 part 3) |
+| 1485 | B036 | G2 | done 12:23 CTX-G2-B036-CLOSE (closer, 0.9 min) |
+| 1486 | CPT-B016-B020 + CTX-C-B036 + CTX-H-B036-040 | REVIEW | RUNNING 12:34 REVIEW-CPT-B016-B020-CTX-C-B036-CTX-H-B036-040 |
+| 1487 | B041-B045 | H | RUNNING 12:34 CTX-H-B041-045 (P147 part 2) |
+| 1488 | B046-B050 | H | RUNNING 12:34 CTX-H-B046-050 (P147 part 3) |
