@@ -1,0 +1,103 @@
+{
+ "at": 171.9,
+ "delta": 1.6,
+ "requested_delta": 1.6,
+ "snap": "none",
+ "flags": [],
+ "warnings": [
+  {
+   "kind": "gain-ramp-across-T",
+   "where": "audio/score-5",
+   "detail": "158.145->179.145 ramp gets 1.6 s longer (slow level automation)"
+  }
+ ],
+ "changes": {
+  "section-zero-b001-035.final.json": {
+   "duration": 1,
+   "grade keys": 1,
+   "gain keys": 119,
+   "audio extended": 1,
+   "audio clips": 2,
+   "clock holds": 4,
+   "units times": 11
+  },
+  "b026-030.json": {
+   "audio clips": 4,
+   "beats times": 5
+  },
+  "b031-035.json": {
+   "audio clips": 10,
+   "beats times": 10,
+   "cues": 5
+  },
+  "b036-040.json": {
+   "beats times": 10
+  },
+  "b041-045.json": {
+   "beats times": 10
+  },
+  "b046-050.json": {
+   "beats times": 10
+  },
+  "b051-055.json": {
+   "beats times": 10
+  },
+  "b056-060.json": {
+   "beats times": 10
+  },
+  "b061-065.json": {
+   "beats times": 10
+  },
+  "b066-070.json": {
+   "beats times": 10
+  },
+  "b071-075.json": {
+   "beats times": 10
+  },
+  "b076-080.json": {
+   "beats times": 10
+  },
+  "b081-085.json": {
+   "beats times": 10
+  },
+  "b086-090.json": {
+   "beats times": 10
+  },
+  "b091-095.json": {
+   "beats times": 10
+  },
+  "b096-100.json": {
+   "beats times": 10
+  },
+  "b101-105.json": {
+   "beats times": 10
+  },
+  "b106-107.json": {
+   "beats times": 4
+  }
+ },
+ "files_changed": [
+  "b026-030.json",
+  "b031-035.json",
+  "b036-040.json",
+  "b041-045.json",
+  "b046-050.json",
+  "b051-055.json",
+  "b056-060.json",
+  "b061-065.json",
+  "b066-070.json",
+  "b071-075.json",
+  "b076-080.json",
+  "b081-085.json",
+  "b086-090.json",
+  "b091-095.json",
+  "b096-100.json",
+  "b101-105.json",
+  "b106-107.json",
+  "section-zero-b001-035.final.json"
+ ],
+ "non_canonical_files": [],
+ "journal": {},
+ "journal_restored": 0,
+ "written": true
+}
