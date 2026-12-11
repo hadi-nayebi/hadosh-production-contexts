@@ -1,6 +1,6 @@
 # OBS_phrase-word-chain — a phrase collapses into one word, which starts the next local space
 
-- job: P030 / J0032 · OBSERVE · agent 79fb833b · 2026-12-11 00:23– EST
+- job: P030 / J0034 · OBSERVE · agent 79fb833b · 2026-12-11 00:23– EST
 - upstream: Hadi 00:22 + 00:25 voice; OBS_ness-highway.md (Chain 1, P028); OBS_story-arc-after-concepts.md v3 (M8–M10)
 - Read-only. Nothing in the video was changed or rendered. All seconds are targets; the lines are drafts.
 
