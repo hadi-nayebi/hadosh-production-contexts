@@ -1,0 +1,2 @@
+## CTX-CODE-B048-FIX-CITE — B048 Lighting cite correction (Ravi 16:06)
+- Verified: workshop/entry.py:105 `light=unit(np.array([-.5,.86,-.41]))`; entry.py:109 `value=.69+.33*np.maximum(0,norm@light)+.095*np.maximum(0,np.sum(norm*half,axis=1))**18`. The formula in B048.md is correct; only the cite range was wrong (99-100 = warpPerspective). Source: hourly review 15:44 spot-check + re-read of the file.

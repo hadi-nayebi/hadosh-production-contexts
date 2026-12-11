@@ -55,7 +55,7 @@ for j in jobs:
 res['ghost_running'] = ghosts
 fam = collections.defaultdict(C)
 for j in jobs: fam[j.get('family')][j.get('status')] += 1
-res['family'] = {k: dict(v) for k, v in sorted(fam.items())}
+res['family'] = {k: dict(v) for k, v in sorted(fam.items(), key=lambda kv: str(kv[0]))}
 if '--json' in sys.argv or '--growth' in sys.argv:
     try:  # git-based productivity per job (jobgrowth.py, Hadi 15:44)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

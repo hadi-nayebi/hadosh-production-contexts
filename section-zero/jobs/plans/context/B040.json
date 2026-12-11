@@ -1,0 +1,148 @@
+{
+ "beat": "B040",
+ "collection": "b036-040",
+ "film_range": null,
+ "cut_range": [
+  264.867,
+  267.667
+ ],
+ "clock": {
+  "chatgpt_script_t0": 284.05,
+  "cut_t0": 264.867,
+  "film_t0": null,
+  "method": "cut_t0 = review/final_clock.json beat 40 start; chatgpt_script_t0 = final_script.json B040 start (src est>cut, so ~19.2 s off the cut clock — not comparable); film_t0 not live (B040 held on branch muse/sz-beat-B040@6bcf6c5) — gap. Workshop package clock: ending-cues.json times are relative to source frame 7970 (old master 265.667)."
+ },
+ "narration": {
+  "text": "Let’s keep a picture of this pattern, too.",
+  "src": "review/spec.json beats.40 (4:21.500–4:24.300); workshop/voice/takes.json takes[name=snapshot].text; final_script.json B040",
+  "take": "workshop/voice/snapshot.wav (fal chatterbox clone, recipe workshop/voice/takes.json: cfg .35, exaggeration .62, temperature .68)",
+  "words_src": "workshop/ending-cues.json takes.snapshot.words: let's .31, keep .46, a .62, picture .70–1.06, of 1.06, this 1.13, pattern 1.30–1.68, too 1.68–2.20 (relative to take origin 0.367)",
+  "pass": "W"
+ },
+ "story": {
+  "what": "Second keepsake: the settled 3D pattern (size, history, speed) is photographed so it can sit beside the earlier 2D radial photo; both photos are memories of the same question carried into the computer.",
+  "why_here": "Closes the 3D-room section before the search question (B041). Mirrors the first shutter at the 2D radial (B033) — setup/payoff of the 'keep a picture' motif.",
+  "payoff_later": "workshop/AGENTS.md line 3: 'Keep the two snapshot assets for recall inside the computer.'",
+  "src": [
+   "workshop/HANDOFF.md §'Final workshop sequence' row 4:21.51",
+   "workshop/HANDOFF.md para 'The two pictures are memories of the same question'",
+   "workshop/AGENTS.md L3"
+  ],
+  "pass": "W"
+ },
+ "visual": {
+  "summary": "One real camera shutter + white flash; the full-frame 3D view is captured as a framed photo that shrinks and slides to the tray's bottom-left, landing beside the small 2D radial photo card. Rays/labels/map unchanged and fully visible.",
+  "timeline_from_chatgpt_code": {
+   "flash": "flash = round((word('snapshot','picture') − 0.12)·30)/30 = 0.9333 (ending-cues.json 'flash'); shutter leads 'picture' by 4 frames (beat_notes.py 38A; timing/README.md: shutter intentionally shorter than pulses)",
+   "exposure": "white (248,251,254) overlay, strength 0.96·(1 − smoothstep(age .067→.38)) — peak right at flash, gone by +0.38 s (ending.py memories())",
+   "photo_slide": "captured frame (tail_still = flower(824)) slides from full frame (−6,−4, 1292×728) to card (210,580, 200×112) over age .12→1.35 s (ending.py memories())",
+   "2D_card_appear": "Radial-map-snapshot.png card at (26,594) 176×86 fades in over age .18→.80 (ending.py memories())",
+   "card_style": "border rect (133,139,127) outer 4 px + (224,230,226) inner 3 px mat around the photo (ending.py card())",
+   "depart": "both cards fade out from T['pair'].start − 0.66 to − 0.13 (i.e. before B042 'Look at the houseboat…'), ending.py memories()",
+   "src": "workshop/ending.py L15–31; workshop/timeline.py L26; workshop/ending-cues.json",
+   "pass": "W"
+  },
+  "cut_check": {
+   "frames": "cut 265.1 normal (mean L 123); 265.4 flash decaying (L 157, photo frame inset border visible); 265.9 photo mid-slide, large inset lower-centre; 266.6 and 267.4 two cards settled bottom-left on tray (2D radial left, 3D right). Ravi-side check via ffmpeg grabs of polish/review-cut-2e35928.mp4.",
+   "flash_cut_t": "MEASURED 265.133 (first flash frame, mean L 120.4→237.0 at 160px gray), held 3 frames to 265.200, decays to baseline by ≈265.50 (0.37 s) — matches ChatGPT exposure smoothstep .067→.38. Flash = cut_t0 + 0.267 s. Workshop clock (frame 7970 + 0.933) does not map 1:1 onto final_clock; use the measured cut time.",
+   "src": "polish/review-cut-2e35928.mp4 @265.1/265.4/265.9/266.6/267.4",
+   "pass": "W"
+  }
+ },
+ "audio": {
+  "shutter": "workshop/camera-shutter.oga, trimmed to first sample >4% peak, gain 0.27/peak, placed at flash (timeline.py L42); credit: 'Camera shutter by JanKoehl, Freesound 72714, via freedesktop sound theme' (assemble.py metadata, sound-theme-copyright.txt). Matches Hadi rule: only SFX = shutter at B033/B040.",
+  "gap_before_take": "timeline.py gaps.snapshot = 0.93 s after intro end",
+  "pass": "W"
+ },
+ "chatgpt_sources": [
+  {
+   "path": "workshop/voice/snapshot.wav",
+   "what": "clean clone take"
+  },
+  {
+   "path": "workshop/voice/takes.json",
+   "what": "take text, ASR, words, recipe"
+  },
+  {
+   "path": "workshop/timeline.py",
+   "what": "take placement, flash formula, shutter mix"
+  },
+  {
+   "path": "workshop/ending.py",
+   "what": "memories(): flash exposure, photo slide, 2D card, card style, depart"
+  },
+  {
+   "path": "workshop/ending-cues.json",
+   "what": "resolved times: flash .9333, snapshot words"
+  },
+  {
+   "path": "workshop/camera-shutter.oga",
+   "what": "the one real shutter recording"
+  },
+  {
+   "path": "workshop/Radial-3D-snapshot.png",
+   "what": "3D photo still 1280×720"
+  },
+  {
+   "path": "workshop/Radial-map-snapshot.png",
+   "what": "2D radial photo 1132×517"
+  },
+  {
+   "path": "workshop/HANDOFF.md",
+   "what": "sequence table row 4:21.51, motif paragraph"
+  },
+  {
+   "path": "workshop/beat_notes.py",
+   "what": "beat 38A note: shutter leads 'picture' by 4 frames"
+  },
+  {
+   "path": "workshop/beat-notes/Beat-40.pdf",
+   "what": "ChatGPT beat note PDF (not read yet — numbering may differ, see conflicts)"
+  },
+  {
+   "path": "workshop/verify_finish.py",
+   "what": "checks: flash luminance jump >90, shutter deviation <12 ms"
+  }
+ ],
+ "hadi_direction": [
+  "CUT-FLOOR (DIRECTION.md)",
+  "SFX rule: none except camera shutter at B033 print and B040 (MEMORY.md Preferences, Hadi 2026-12-10 21:35)",
+  "camera fixed from B032, only assets animate (AGENTS.md 10:14)"
+ ],
+ "conflicts": [
+  {
+   "what": "ChatGPT beat numbering",
+   "detail": "pair/beat40.json calls 'These two are close in size, history, and speed…' beat 40 and beat_notes.py calls the snapshot '38A'; review/spec.json + final_clock.json + our final_script call the snapshot B040. Use review/final_clock numbering.",
+   "src": [
+    "pair/beat40.json",
+    "workshop/beat_notes.py L17",
+    "review/spec.json beats.40"
+   ],
+   "pass": "W"
+  }
+ ],
+ "assets_available": [
+  "workshop/Radial-3D-snapshot.png",
+  "workshop/Radial-map-snapshot.png",
+  "workshop/camera-shutter.oga",
+  "workshop/voice/snapshot.wav",
+  "our held branch print render (BA-B040, x1005) — compare to ChatGPT's tail_still flower(824)"
+ ],
+ "open_questions": [
+  "Flash measured at cut 265.133; still to confirm 'picture' onset in the cut audio (ChatGPT rule: shutter leads 'picture' by 4 frames → 'picture' ≈265.27).",
+  "Our held B040 lands the print at +22% centred right edge 1214 (BA-B040c) — ChatGPT lands it at (210,580) 200×112 beside the 2D card at (26,594). Parity says replicate ChatGPT's place/size."
+ ],
+ "gaps": [
+  "film_range/film_t0 (not live)",
+  "Beat-40.pdf content",
+  "H pass (Hadi wording)"
+ ],
+ "passes": [
+  {
+   "pass": "W",
+   "job": "CTX-W-B040",
+   "date": "2026-12-11 11:56:57-11:59",
+   "added": "created file: narration/take/words, story+motif, ChatGPT memories() timeline, shutter mix, sources, cut 5-frame check, numbering conflict"
+  }
+ ]
+}

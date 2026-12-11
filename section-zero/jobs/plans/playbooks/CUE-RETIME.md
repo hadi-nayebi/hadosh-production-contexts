@@ -1,0 +1,32 @@
+# CUE-RETIME: move a cue / insert or remove time so picture follows a new voice take
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Load: `plans/knowledge/PACING.md` — time inserts go at pauses; when re-timing, leave the between-line gap 0.6–1.2 s (target 0.8–1.0 s), 1.5–2 s at unit boundaries; never time-stretch a take.
+Load: `plans/knowledge/SYNC.md` — when re-timing a cue, the peak stays −40..0 ms vs the waveform onset (target −20 ms); move the cue (`at` = onset − 0.17), never the voice clip; check the result with `plans/knowledge/obs/sync_census.py`.
+
+## Target
+**≤ 2:00** (measured n=2: 0:34 and 2:59, J0069 time-insert runs). One cue move without an insert: JSON-1 (0:34).
+
+## Which kind
+- **One cue** (a named cue time several keys hang off): JSON-1 on `cues.<name>`; all keys follow.
+- **Time insert/remove** (a longer/shorter take): `time_insert.py` (P014; until P021 merges, copy from
+  `plans/jobs/J0069-values/time_insert.py`) at the gap after the line: shifts later audio, music, signals, grade, beats;
+  holds clocked nodes with warp points; flags unsafe crossings. Never time-stretch a voice take.
+
+## Steps
+1. Measure the real take (speech start/end); new length − old window = insert (s).
+2. Run time_insert at the chosen point (a pause, never mid-word or mid-move); read its crossing report.
+3. Re-snap pulses in the changed lines (PULSE-ADD step 1–3) — the insert moves onsets.
+4. Validator; warm PNG at 2 frames after the insert point vs before (same picture, shifted time); listen to the join.
+
+## Done when
+No crossing flagged, validator 0/0/0, music continues on its bar line (no new jump), pulses re-snapped.
+
+## Worked example (real)
+J0069 03:21:02–03:21:36 (0:34): 19 Ravi clips placed, inserts B027 +7.7 s at 170.9 s and B030 +2.79 s at 202.4 s
+(total +10.49 s), score extended.
+
+## Lessons (edited in place, newest wins)
+- Run time inserts on the newest live head only; inserting on an old base shifts stale fragments (J0055 lesson).
+
+## Last step
+`sz_job.py job end $J --status done --effective "..." --lesson "CUE-RETIME: ..."` (COMMON §5).

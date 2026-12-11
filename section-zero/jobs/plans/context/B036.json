@@ -1,0 +1,116 @@
+{
+ "beat": "B036",
+ "collection": "b036-040",
+ "film_range": [
+  250.635,
+  258.122
+ ],
+ "cut_range_final_clock": [
+  238.0,
+  243.867
+ ],
+ "narration": {
+  "ours_live": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.",
+  "chatgpt_cut": "You guessed it. We need a third number, and its direction, straight up from the tray.",
+  "source": [
+   "~/workspace/section-zero/assets-intake/review/spec.json beat 36 (3:54.640-4:00.500)",
+   "pipeline/wt/system/scenes/section-zero/b036-040.json B036"
+  ],
+  "note": "Ours adds 'again' and 'perpendicular to the last two'. Under NEW LINE = NEW BEAT, check whether that added clause needs its own beat (B036a)."
+ },
+ "chatgpt_sources": [
+  {
+   "path": "~/workspace/section-zero/assets-intake/glaze/scene/scene.py",
+   "what": "ChatGPT's renderer for the B034-B038 camera drop + grid rise. Scene clock t; anchor t=0 \u2248 cut 238.0 (B036 start in review/final_clock.json). Consistent with cut-keys: camera tilting by cut 239.1, lift from cut 245.1.",
+   "timeline_scene_t": {
+    "0.15-1.35": "cross-blend from the exact opening frame (opening.png) into the 3D render",
+    "0.3-2.05": "old flat map (base board) fades out, smoothstep \u2192 tray empty",
+    "0.4-2.1": "'fade' in: flat grid on tray (9 x 7 lines, colour (38,95,82) a=120, 2 px), two axes through origin, Size and History arrows from origin (colour (28,79,80), 3 px) with axis plaques, boat figures + tags, origin\u2192boat arrows (cream (248,226,179) 9 px under coloured 6 px)",
+    "1.15-6.05": "camera move u=smoothstep: yaw 0\u21920.86 rad (49.27\u00b0), pitch 61\u00b0\u21925\u00b0 down, dist 8.5\u219229.45, focal 1120\u21924048, look point (-2.92,2.82,1.71)*mix; dolly keeps physical tray rim centred and inside y\u2264710",
+    "6.75-9.9 / 9.9-12.55": "speedboat arrow tip rises (blend .38/.62) to z+0.78; houseboat tip drops to z-1.14 (second phase 12.05-13.95)",
+    "6.88-10.48": "lift: grid plane rises from z=.13 to z=.13+2.08 (glowing cyan lattice replaces flat grid), dashed vertical speed axis with open ticks, 'Reference speed' plaque",
+    "8.2-11.8": "grid span grows 0.98\u21922.43 (lattice expands outward), light wave sweeps across"
+   },
+   "constants": {
+    "registration_origin_px": [
+     688,
+     489
+    ],
+    "pins_px": {
+     "speedboat": [
+      762.3,
+      567.2
+     ],
+     "houseboat": [
+      782.8,
+      571.9
+     ]
+    },
+    "boat_art": "speedboat00-18.png / houseboat00-18.png = 19 views rendered from ceramic .blend, picked by camera u (k=18u); width 157+33u px at 1280",
+    "label_font": "tags Noto Sans Regular 32 px on cream rounded box (245,235,211); axis plaques Noto Sans Bold 28 px white on dark (22,54,64) \u2014 CONFLICTS with Hadi 02:27 handwritten-no-plaque rule for tray labels"
+   }
+  },
+  {
+   "path": "~/workspace/section-zero/assets-intake/glaze/scene/README.md",
+   "quote": "camera turns toward the window before dropping to a five-degree downward pitch. Keep the tabletop near 31 percent of the frame, the tray rim between y=477 and y=697, and the floating grid centered at y=241 in a 720-pixel frame. Use separate projected layers for the workshop, table, book, tray and grid."
+  },
+  {
+   "path": "~/workspace/section-zero/assets-intake/glaze/production-notes.md",
+   "quote": "Finish the return to the registered pin before starting the single descent... Start the grid lift after camera settlement. Render the two vessels as glazed ceramics... Signed height above or below the reference plane encodes speed."
+  },
+  {
+   "path": "~/workspace/section-zero/assets-intake/glaze/checkpoint.json",
+   "what": "glaze film clock (older, 7298 frames): travel 6652-6795 (4.77 s), grid_lift_after 6819, yaw 0\u219249.27\u00b0, pitch 61\u21925\u00b0; type sizes 37/32/28 px"
+  },
+  {
+   "path": "~/workspace/section-zero/assets-intake/glaze/scene/ (assets)",
+   "what": "speedboat.blend, houseboat.blend, speedboat00-18.png, houseboat00-18.png, tray.png, workshop.png (wood), photo.png (walls/window), guide.png (book/props), opening.png, outline.npy (rim), registration.json, fonts in glaze/fonts"
+  }
+ ],
+ "hadi_direction": [
+  {
+   "date": "2026-12-11 10:14-10:21",
+   "rule": "Camera = only the cut's moves; B036 = lift up to space above the table with window behind. Replicate, add nothing.",
+   "src": "memory/2026-12-11.md#L1007"
+  },
+  {
+   "date": "2026-12-11 02:27",
+   "rule": "Tray axis/area labels handwritten on the tray, no plaque/cream box. Cut's B036 'Size'/'History' are dark plaques \u2192 decide: follow Hadi's rule (ink on lifted plane) vs cut parity. Flag, don't pick silently.",
+   "src": "memory/2026-12-11.md#L365"
+  },
+  {
+   "date": "2026-12-10 20:13-20:43",
+   "rule": "Material progression: lift into 3D = more refined objects, maybe glass-like; ChatGPT used glazed ceramic here.",
+   "src": "MEMORY.md#L37"
+  },
+  {
+   "date": "2026-12-11 11:04",
+   "rule": "Grid rise is an established cut move: replicate it, do not treat as defect.",
+   "src": "AGENTS.md EVERY HALF-SECOND rule"
+  }
+ ],
+ "visual": {
+  "from_cut_keys": "plans/jobs/CTX-B036/cut-keys.json (23 entries, cut 237.6-248.6)",
+  "summary": "map clears to empty tray (~cut 238.6) \u2192 tilting tray with clean 9x7 grid, History(up)/Size axes, both boats + tags + origin arrows, chip [6,2] (~239.6) \u2192 camera settles low 3/4 with window behind (~243) \u2192 chip [6,2,0], grid lifts as glowing lattice, boats float, dashed speed axis + 'Reference speed' (~245-248.6)."
+ },
+ "open_questions": [
+  "Our B036 narration starts film 250.635 (= cut ~240.2 at offset 10.43) while cut B036 picture starts ~237.6-238.0: which clock anchors the camera move?",
+  "Plaques vs handwritten for Size/History/Reference speed on the lifted plane.",
+  "Does 'perpendicular to the last two' become its own beat B036a?",
+  "Can glaze/scene PNG view sequences be used directly as sprite frames by camera u (19 views) in our player?"
+ ],
+ "gaps": [
+  "H pass: read main-chat messages 2026-12-10/11 about B036 beyond memory hits",
+  "W2: read glaze/spatial.py, assemble.py, source/ edit scripts, computer/ pins/world JSON for B037-038 continuity",
+  "Map exact cut-film offset per beat from final_clock vs master (748.8 vs 736.0 drift)",
+  "Render nothing yet: verify scene-t anchor against more cut-keys rows"
+ ],
+ "passes": [
+  {
+   "pass": "W",
+   "job": "0036",
+   "date": "2026-12-11 11:47:31",
+   "what": "ChatGPT glaze workspace: scene.py timeline/constants, README/production-notes/checkpoint quotes, assets list, narration diff, Hadi rules from memory, open questions"
+  }
+ ]
+}

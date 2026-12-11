@@ -1,0 +1,141 @@
+{
+ "beat": "B043",
+ "status": "planned",
+ "collection": "b041-045",
+ "film_range": null,
+ "cut_range": {
+  "start": 274.0667,
+  "end": 280.9333,
+  "method": "review/final_clock.json key 43; spec 4:30.700–4:37.567 is the pre-insert script clock",
+  "pass": "W"
+ },
+ "clock": {
+  "chatgpt_script_t0": 270.7,
+  "cut_t0": 274.0667,
+  "film_t0": null,
+  "method": "script t0 from review/spec.json beats.43 (4:30.700); cut_t0 from review/final_clock.json key 43 (not yet measured from a cut event); film not built",
+  "pass": "W"
+ },
+ "narration": {
+  "text": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+  "src": "review/spec.json beats.43; workshop/HANDOFF.md L20 (4:30.71)",
+  "take": "workshop/voice/cutter.wav",
+  "take_words": "take-relative: cutter 0.31, coast 1.27, houseboat 3.67, size 4.27, history 4.85, speed 5.95 (seed 8651)",
+  "take_src": "workshop/voice/takes.json name=cutter",
+  "pass": "W"
+ },
+ "story": [
+  {
+   "text": "Third of the pair beats: names the cutter's purpose (patrols the coast) and states it is close to the houseboat on all three measured axes; sets up B044 (houseboat = a home) so purpose emerges as the missing fourth number.",
+   "src": "workshop/HANDOFF.md L9 ('cutter and houseboat are close on all three measures. Their purposes differ'); workshop/finishing-status.md L16",
+   "pass": "W"
+  }
+ ],
+ "visual": [
+  {
+   "text": "Cut 274.5–280.5: static camera; full 13-ray flower above tray, houseboat+cutter tags green and their rays bright green (held from B042), other rays/tags dimmed; book top-left, tray below.",
+   "src": "cut frames @274.5, 275.5, 277.0, 278.5, 279.0, 279.6, 280.5 (/tmp/b043 sheet, CTX-W-B043)",
+   "pass": "W"
+  },
+  {
+   "text": "A coordinate strip '[ size, history, speed ]' (cream rounded plate, bracket labels) appears on the tray's left front between cut 277.0 (absent) and 278.5 (present) and stays to 280.5.",
+   "src": "cut frames @277.0 and @278.5",
+   "pass": "W"
+  },
+  {
+   "text": "ChatGPT recipe: strip fades in over word('cutter','size')−0.46 → −0.05 s and fades out before the B044 'home' line (T['home'].start −0.53 → −0.05).",
+   "src": "workshop/ending.py endframe() L131",
+   "pass": "W"
+  },
+  {
+   "text": "Strip at x=132, y=562 (1280×720), 49 px tall, NotoSans 30 px, plate fill (238,231,209,246), outline (154,145,118); neutral word colour (58,65,57), highlighted word (149,70,32).",
+   "src": "workshop/ending.py coords() L49 and strip() L34-43",
+   "pass": "W"
+  },
+  {
+   "text": "As each of size/history/speed is spoken, that word of the strip highlights: rises tm−0.12→tm+0.11, holds, falls tm+0.28→tm+0.69 (cross-faded strip).",
+   "src": "workshop/ending.py coords() L52-57 (line_id 'cutter')",
+   "pass": "W"
+  },
+  {
+   "text": "Houseboat/cutter trace highlights from B042 (trace() at each name +1.07 s) are B042 events; B043 keeps the selected pair image ('selected') as base.",
+   "src": "workshop/ending.py endframe() L118-124",
+   "pass": "W"
+  }
+ ],
+ "chatgpt_sources": [
+  {
+   "path": "workshop/ending.py",
+   "what": "endframe/coords/strip recipe for B043"
+  },
+  {
+   "path": "workshop/voice/takes.json",
+   "what": "cutter take words"
+  },
+  {
+   "path": "workshop/voice/cutter.wav",
+   "what": "clone take"
+  },
+  {
+   "path": "workshop/ending-cues.json",
+   "what": "cutter cue origin 9.7, start 9.88, end 16.26 relative to source frame 7970"
+  },
+  {
+   "path": "workshop/timeline.py",
+   "what": "gap before cutter 0.47 s (L9)"
+  },
+  {
+   "path": "workshop/HANDOFF.md",
+   "what": "line timecode 4:30.71 and section intent"
+  },
+  {
+   "path": "workshop/finishing-status.md",
+   "what": "pair section summary"
+  },
+  {
+   "path": "review/final_clock.json",
+   "what": "key 43 clock"
+  },
+  {
+   "path": "review/spec.json",
+   "what": "beats.43 line + script times"
+  }
+ ],
+ "hadi_direction": [],
+ "assets_available": [
+  {
+   "path": "workshop/voice/cutter.wav",
+   "kind": "voice (Hadi clone)",
+   "pass": "W"
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "pair/checkpoint40.json 'beat 40' narration 'These two are close in size, history, and speed. But which one would you choose to live on?'",
+   "b": "final script B043 'This cutter patrols the coast…'",
+   "src_a": "pair/checkpoint40.json",
+   "src_b": "review/spec.json beats.43",
+   "resolution": "pair/ is an older wording/numbering of this pair section; follow review/ + workshop/ (the cut). pair/ is not B043's source.",
+   "pass": "W"
+  }
+ ],
+ "open_questions": [
+  "Does our B042/B043 base keep the green highlighted houseboat tag the cut shows (vs our 'no tag while image shows' rule)? (from W-B042)",
+  "Is the word highlight inside the strip visible on phone in the cut? Needs a 0.5 s C pass at full res."
+ ],
+ "gaps": [
+  "film_range: unmeasured — beat not built",
+  "clock.film_t0: unmeasured — beat not built",
+  "clock.cut_t0: from final_clock, not measured from a cut event (C pass: measure 'size' highlight onset)",
+  "hadi_direction: empty — H pass not run",
+  "cut every 0.5 s not done (W pass sampled 7 frames)"
+ ],
+ "passes": [
+  {
+   "pass": "W",
+   "job": "CTX-W-B043",
+   "date": "2026-12-11",
+   "added": 15
+  }
+ ]
+}

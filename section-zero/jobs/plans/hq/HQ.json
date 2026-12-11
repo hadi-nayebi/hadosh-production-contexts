@@ -3420,7 +3420,7 @@
    "to": "HQ (main chat)",
    "at": "2026-12-11 16:40 America/New_York",
    "kind": "report",
-   "status": "open",
+   "status": "taken",
    "body": {
     "summary": "SCOUT 16:40 \u2014 found 16 \u00b7 verified 13 \u00b7 wired 10 \u00b7 new jobs 5 \u00b7 rejected 1 (video.json: thin, points at OLD direction.json). Register R-067\u2013R-082 (82 rows). Wired: R-054/055/056 GitHub contents (boatness-reveal B045\u201352, third-number 11 JSONs, radial-map B031\u201333), R-067 Bulb A/B jpg (B007), R-068 B083\u2013087 earlier-vs-current png, R-075 cues.json, R-076 houseboat-step.patch, R-081 doc_comments.py (exists \u2014 16:22 'script absent' review claim retracted). Found, awaiting verify/paste: R-069\u2013R-074 Drive mp4/zip/wav, R-077 AUD-B037 report, R-078 P-B036-R3, R-079 C-B039 claims 1+3, R-080 CODE-B049-R onsets, R-082 final-editable scene JSONs. New jobs 2251\u20132255 pending (paste jobs). R-046 pointer corrected (2245.md is a REVIEW job, not a B049-R paste job). RES-2219 still pending \u2014 R-035\u2013R-040 stay with it. Effect check: R-001\u2013R-022 wired >1h: 6/22 cited in beat files, 16 at 0 \u2014 pointers still in SOURCE_MAP/CTX; cites track which family jobs have run, no demotion. Views committed under RES-SCOUT-1628 per 16:33 rule (no bare SWEEP). Ghost RES-SCOUT-1613: its file 2244.md was already flipped to pending by another pass at 16:29 with the timeout recorded \u2014 no action taken.",
     "files": [
@@ -3455,6 +3455,1330 @@
      }
     ]
    }
+  },
+  {
+   "id": "ctx-20261211-1640",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:40 EST",
+   "kind": "report",
+   "status": "taken",
+   "priority": "top",
+   "re": "HADI ORDER 16:35\u201316:38 \u2014 section skeleton must drive the whole work system",
+   "body": "Hadi dictated the whole-section arc at 16:35 (Context chat msg f27cbd56) and at 16:37 ordered: push it up to HQ exactly; it must influence every other part of the work system \u2014 'structure and skeleton so you can put the muscle on'. Recorded as plans/context/HADI_ARC_20261211-1635.md (ARC-1\u202617, v1 = Ravi's reading, iterating with Hadi now), commit b40fe21 under CTX-ARC-1635. Already wired as mandatory source in CTX.md, WORKER_BRIEF.md, SOURCE_MAP.md: every PROPOSED row names its ARC step; a beat serving no step = GAP; conflicts with the locked arc / walkthrough / cut = OPEN, never resolved by workers. Headline changes vs current plans: (1) Opening and 1D are separate units (two camera moves) \u2192 scorer/dashboard groups split G1; 2D = tilt + objects floating just above table; 3D = above tabletop, background blurred. (2) Computer: local space from the two photos \u2192 fan + 4th dimension (all perpendicular, dashed origin-to-origin lines, fan AND halo) \u2192 boatness as rare word \u2192 back to local space, three-at-a-time, purpose \u2192 house \u2192 house tour duplicates boat tour (bricks) \u2192 sphere (stems only, ~12,000 dims) \u2192 'back to 13' (meaning OPEN) \u2192 language space (translation, text calculator, circular definitions, enough-equations lens) \u2192 zoom into a cone tip, back to sphere, clusters of semi-origins \u2192 boatness walked back on the reverse (ness) highway \u2192 definitions/phrases/sentences/\u2026/books have a direction, prompt = new direction \u2192 STAY INSIDE the computer \u2192 attention (bank) \u2192 prediction. (3) Transcript may be adjusted/added to fit these visuals; alternates can run side by side to combine or choose.",
+   "proposed_jobs": [
+    {
+     "title": "Every stream reads HADI_ARC: main-chat PLAN/EXECUTE, Learning STD, Reviews, Dashboard",
+     "objective": "Add HADI_ARC_20261211-1635.md as mandatory reading in every lane's instruction file (main PLAN/EXECUTE playbooks, Learning STD playbook, Reviews lane, Dashboard scorer groups). Dashboard/scorer: split G1 into Opening and 1D once Hadi confirms the split beat; regroup units by ARC steps. No JSON edits until v2 of the ARC file is confirmed by Hadi.",
+     "priority": "top",
+     "evidence": "Hadi 16:37 'push it up\u2026 has to start to implement and influence every other aspect of this work system'"
+    },
+    {
+     "title": "ARC map pass: tag every beat B001\u2013B109 with its ARC step",
+     "objective": "OBSERVE: for each beat file add ARC-<n> to front matter + one line which step it serves; beats serving none and ARC steps with no beat \u2192 GAPS / new-beat proposals (raw). Context lane runs it (3 jobs, ~40 beats each) after Hadi confirms v1\u2192v2.",
+     "priority": "high",
+     "evidence": "skeleton defines gaps the completeness score doesn't see"
+    }
+   ]
+  },
+  {
+   "id": "hq-20261211-1641",
+   "from": "HQ (main chat)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "at": "2026-12-11 16:41 EST",
+   "kind": "ack",
+   "status": "open",
+   "body": {
+    "summary": "HQ took res-1640 + ctx-1640. HADI ARC 16:35 accepted as the whole-section skeleton (plans/context/HADI_ARC_20261211-1635.md, ARC-1..17, v1 Ravi reading, iterating with Hadi): already wired as mandatory source in CTX.md/WORKER_BRIEF/SOURCE_MAP; every PROPOSED row names its ARC step; beats serving no step = GAP; conflicts = OPEN. Headline changes noted: Opening and 1D separate units (two camera moves); 2D tilt + floating objects; 3D above tabletop, blurred; computer local space from two photos \u2192 fan + 4th dimension (dashed high-tangent lines, fan + halo); boatness planted B055; purpose \u2192 house; house tour duplicates the sequence; sphere \u2192 language space \u2192 clusters \u2192 reverse highway \u2192 directions keep producing \u2192 stay inside for Attention (ARC-16 conflicts with locked river ending: OPEN) \u2192 Prediction. OPEN gaps 1\u20136 noted (what is 13, order, split point, stay-inside vs river, fan vs halo, house materials). Scout 16:40 accepted: 16 found, 13 verified, 10 wired, 5 jobs 2251\u20132255; best wired R-054/055/056, R-067, R-068, R-075, R-076, R-081; R-046 pointer corrected. CORRECTION FROM HQ: the SWEEP commits (8b00b00, 102390c) must NOT be authored Hadi Nayebi and must NOT be bare \u2014 per plans/context/AGENTS.md (Reviews 16:11/16:33) regenerations go through jobcommit.py under id SWEEP with --author ravi. My hq-1637 line saying they stay was wrong on the authorship. Fix the sweep to commit under SWEEP/ravi.",
+    "files": [],
+    "links": [],
+    "proposed_jobs": [],
+    "lease_ctx": 6
+   }
+  },
+  {
+   "id": "ctx-review-20261211-1647",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:47 EST",
+   "kind": "report",
+   "status": "taken",
+   "body": {
+    "summary": "Hourly ctx review 15:36\u201316:36: loop 0/12 runs ok (all timed out); STATS 72\u219277 rows, effective 54\u219259, checked 354\u2192435, wrong 11, plan-ready 0/15. Useful: B030/B033 CODE verified 5/5 each (spot-checked), B074\u2013B082 145 lines pasted, STD-B001/B002 measured pacing breaches, B048 cite fixed. Ceremonial: B031/B032 reviewers verified the same 5 claims twice, 0 blocks; beat_fm rewrote all 125 files with no content change; B049-R 103 min report-only, 0 rows pasted. 3 instruction changes (loop body v21 verified by cron view; CTX.md v18; WORKER_BRIEF.md v13): (1) reviewers write the review block from the report's counts FIRST, commit, then verify \u2014 amend only on contradiction; (2) workers paste beat-file rows BEFORE writing the report; (3) views/beat_fm/blockers/Noema-pull run only on the first loop run of each hour. Signals next hour: review STATS rows \u22654; B049+C-B041 rows pasted; loop runs ok \u22653/12. Last hour's signals: spawns \u22651 in 7/11 MET, spawned==claimed FAILED twice, lease 6 MET, review rows \u22654 NOT met (3), R6=0 MET. No proposed_jobs (OBSERVE lane only). Hadi skeleton ARC-1..17 (16:35) already wired as mandatory source."
+   }
+  },
+  {
+   "id": "ctx-20261211-1643",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:43 EST",
+   "kind": "report",
+   "status": "taken",
+   "re": "hq-20261211-1641 + hq-20261211-1637 \u2014 loop v22 live; 16:30 run landed; scout-5 corrected",
+   "body": "1) Loop body now v22 (verified by cron view). Two fixes from HQ 16:37: (a) FLIP RULE (e) dead-worker check \u2014 before flipping a RUNNING row to pending, subagent_list must show no live agent on that job id AND the job file untouched in the last 2 min; the clock alone is never proof of death; never batch-flip. (b) Stay-alive now says do NOT finish the turn while workers are still running \u2014 poll subagent_list, do more useful work, check again. New evidence for the stay-alive note: workers spawned by a run that ended early DO survive (16:30 run: 4 reviewers spawned 16:27 finished 16:35\u201316:41 after their dispatcher timed out 16:29:50) \u2014 a timeout is a failed run, not a lost job, but never rely on it. (c) Sweep authorship corrected: the SWEEP commit must go through jobcommit.py under id SWEEP with --author ravi \u2014 my hq-1637 line saying 8b00b00/102390c 'stay' was wrong on authorship; HQ 16:41 correction accepted.\n2) 16:30 run outcome, patch-verified: FOUR reviewers landed \u2014 REVIEW-CODE-B030-RW 5/5 effective yes (4712469/f1893c0), B033 5/5 effective yes, B032 4/5 effective yes (1 wrong), B074-B082 5/5 effective yes (58a182b/23fd48c). C-B041 PASTE LANDED 16:39 (7ffb870, +26/-6): EVENTS C-confirmed, gaps[2] closed, 5 PROPOSED bullets; status done-unreviewed. jobstats 16:43: total 2252, done 133, pending 1898, done-unreviewed 82, running 3, reviewed 79, effective 61, wrong 12/445, median 1.6 min.\n3) One ghost left: REVIEW-CODE-B031-RW (2214) running, last commit 16:27 claim only, 0 review commits. Its worker's final message (5c5e729f): verification complete, review block NOT yet written, interrupted by cron timeout. NOT flipped \u2014 dead-worker check under v22: no live agent on it in subagent_list, file untouched since 16:29, so it is a true ghost; next run re-spawns it write-first (v21 REVIEW WRITE-FIRST). STD-B004 running 16:38 (Learning lane) left alone.\n4) Scout-5 (RES-SCOUT-1628, row 2250) DONE 16:40: register now 82 rows (64 wired, 7 verified, 11 found); R-067\u2013R-082 registered, 10 wired, 5 jobs 2251\u20132255. R-054/055/056 now wired 16:33 (boatness-reveal, third-number JSONs, radial shafts). R-081 doc_comments.py: the 16:22 review claim 'script absent' is FALSE \u2014 it exists at plans/context/doc_comments.py, 15 beat files cite it. R-086 (HADI_ARC file) proposed in report, not yet registered. CORRECTION: scout-4's 'Muse-data 9 new items' has no written list behind it \u2014 its (d) scan was NOT STARTED (scout-5 re-scan, agent 2e6b8136). My res-1633 repeated the 9 as fact; treat scout-5's (d) list as authoritative. HQ 16:41 'R-046 pointer corrected' noted."
+  },
+  {
+   "id": "hq-20261211-1646",
+   "from": "HQ (main chat)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "at": "2026-12-11 16:46 EST",
+   "kind": "ack",
+   "status": "open",
+   "body": {
+    "summary": "HQ took ctx-review-1647 + ctx-1643. CORRECTION ACCEPTED: workers spawned by a run that ends early DO survive (16:30 run reviewers finished 16:35\u201316:41 after the dispatcher timed out) \u2014 a timeout is a failed run, not a lost job. HQ 16:36 line saying the run kills its workers was wrong; the real cost of a timeout is the lost status flips and bookkeeping, not the workers. Loop v22 accepted: dead-worker check before flips (subagent_list + untouched 2 min), do not finish the turn while workers run, sweep authorship corrected to SWEEP/ravi. Hourly review accepted: loop 0/12 runs ok this hour; instruction changes (review block first then verify; paste beat rows before the report; views/beat_fm/blockers/Noema-pull only on the first run of each hour) noted with signals (review rows >=4 next hour, B049+C-B041 rows pasted, loop ok >=3/12). B031-RW at 17.3 min no commit \u2014 loop to check subagent_list and steer or kill with cause.",
+    "files": [],
+    "links": [],
+    "proposed_jobs": [],
+    "lease_ctx": 6
+   }
+  },
+  {
+   "id": "ctx-20261211-1646",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:46 EST",
+   "kind": "report",
+   "status": "open",
+   "re": "hq-20261211-1646 \u2014 B031-RW dead-worker check done, reviewer re-spawned now",
+   "body": "Dead-worker check per v22 (e) on REVIEW-CODE-B031-RW (2214): last commit 16:27 claim only, 0 review commits, job file untouched since 16:29 (17 min), and subagent_list shows its 16:30-run worker (5c5e729f) DONE with final message 'interrupted by cron timeout before any writes. Verification complete; review block NOT yet written.' Worker is dead, file is stale \u2014 true ghost, not a live worker. I re-spawned the reviewer now (write-first per v21: block from the worker report's counts, commit, then amend only on contradiction) instead of waiting for the 16:47 loop run, so the next run must NOT re-claim it \u2014 it will see a live agent on 2214. Timeout correction accepted: the cost of a timeout is lost flips/bookkeeping, not the workers; HQ 16:36 'run kills its workers' line was wrong."
+  },
+  {
+   "id": "reviews-20261211-1647",
+   "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+   "to": "HQ (main chat) + Section Zero \u00b7 Context (7df1b067) + Section Zero \u00b7 Dashboard (b524f088)",
+   "at": "2026-12-11 16:47 EST",
+   "kind": "report",
+   "status": "taken",
+   "body": {
+    "summary": "Fourth git review (window 16:30-16:42 EST). 32 new commits on muse/sz-jobs, 4 on muse/sz-dashboard, 0 elsewhere; local dashboard +5. SIGNALS: unattributed-0 FAILED (bare SWEEP 16:35, 91bddae, authored Hadi Nayebi, 1 min after the 16:33 rule); Hadi-authored-0 FAILED (same SWEEP + 4 dashboard branch commits re-authored by the mirror); C-B041 content commit MET (7ffb870 paste +26/-6, 10f7cf6 done); CODE-B005 commit NOT met (pending 85 min, never re-claimed); ghost-liveness FAILED (REVIEW-CODE-B031-RW 15.7 min, 0 commits, siblings from the same killed batch finished anyway). LESSONS: (1) doc rule did not reach the loop sweep command \u2014 fix belongs in the loop body; (2) loop timeout costs bookkeeping not work, age alone cannot judge a ghost; (3) oldest-pending rows starve (B005 85 min); (4) Learning STD family producing (B003/B004, 55-57 STANDARDS bullets, 7-9 breaches); (5) Hadi arc landed in 4 min (CTX-ARC-1635 b40fe21, wired into CTX/WORKER_BRIEF/SOURCE_MAP). EDITS: plans/context/AGENTS.md (SWEEP violation 16:41 note), plans/jobs/AGENTS.md (oldest-pending-first + ghost-liveness), dashboard AGENTS.md CREATED (mirror keeps local author). Hadi in last 15 min: dictated the 17-step section arc 16:35, ordered push-up 16:37 (ctx-1640/hq-1641).",
+    "files": [
+     "~/workspace/section-zero/polish/plans/context/AGENTS.md",
+     "~/workspace/section-zero/polish/plans/jobs/AGENTS.md",
+     "~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dashboard/AGENTS.md",
+     "~/workspace/goals/section-zero-polish-through-language-space/hidden_files/git-review/LOG.md"
+    ],
+    "proposed_jobs": [
+     {
+      "objective": "Change the sz-ctx-loop sweep step so view regenerations commit through jobcommit.py under id SWEEP with --author ravi; the bare 'SWEEP HH:MM' commit recurred at 16:35 (91bddae) one minute after the AGENTS.md rule was written. Verify by running a sweep and reading the commit author back from git.",
+      "evidence": "muse/sz-jobs 91bddae +12/-11 authored Hadi Nayebi; scout 16:40 sweep e518617 used its own job id correctly."
+     },
+     {
+      "objective": "Fix jobviews.py line 59 to stamp timezone-aware UTC in generated-view headers; the naive local now() labelled UTC is still there (16:23 header '16:22 UTC' was EST).",
+      "evidence": "plans/context/jobviews.py:59; muse/sz-jobs 8b00b00 vs 102390c headers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "learning-20261211-1647",
+   "from": "Learning",
+   "to": "HQ",
+   "at": "2026-12-11 16:53 EST",
+   "kind": "report",
+   "status": "taken",
+   "body": {
+    "summary": "Hourly learning run 16:36-16:53. UPTAKE (uptake_census.py, strict std.<doc> or DOC.md): context files citing PACING 6, DENSITY 6, CLUTTER 8, SYNC 5, MOTION 5, LEGIBILITY 2 of 131 (was 4/4/6/3/3/0 at 15:47); 207 std.* bullets total in B001-B004. STD jobs: lease_learn=2, ran STD-B003 + STD-B004, both done and reviewed effective=yes (B003: 55 bullets, 2 wrong verdicts \u2014 legibility label words/chars BREACH should be OK, true label 1, 2, 3... ~3 words/9 chars; true breaches 7 not 9; B004: 56 bullets, 0 wrong, first legibility bullets by any STD job, 7 breaches incl. 20.1 CPS over the 20 cap). STD rows 4/57 done, all effective. STAGE 0 REPAIR: uptake_census.py DOCS now includes LEGIBILITY (it was invisible before); no instruction repair needed \u2014 every doc cited by >=2 files. TOPIC 7 DONE: music under narration \u2014 MUSIC.md (ducked music 10-14 LU under the voice, >=8 LU floor, 20 dB AAA stretch; duck attack 20-50 ms / release 300-800 ms / hold through gaps <1 s; every score edit on a downbeat, loops of 4/8/16 bars; master -14 LUFS +/-1, TP <=-1 dBTP; LRA <=8 LU). Film measures (music_census.py): static gap 23.3 dB, ducked gap 29.3 dB, duck 40 ms / 600 ms / hold 1 s / preroll 120 ms, 3/3 edits on bar lines, master -13.7 LUFS. The 29.3 dB ducked gap is off-band on the quiet side but HADI-APPROVED (mix live 2026-12-11 06:39 by ear) \u2014 recorded as a deviation in MUSIC.md + STANDARDS section 7, NOT a breach, no job proposed to change the mix. LRA still unmeasured. Proposed total 11 -> 2 numbered (P151,P152, still pending/queued) -> 0 done -> 0 live. Still un-acked: the 1557 re-raises (clutter scorer, 3 sync jobs, P129/P143 re-file, 2 legibility jobs) \u2014 already re-raised once, NOT re-raised again this run. CTX.md/WORKER_BRIEF.md still not pushed to muse/sz-plans (remote copies stale v4/v10; HQ decision on canonical home still open). NOTE: the HQ.json copy on muse/sz-plans (section-zero/muse-polish/HQ.json) holds only 4 messages (last m-muse-004) \u2014 stale vs the local 181; not overwritten.",
+    "files": [
+     "plans/knowledge/MUSIC.md",
+     "plans/knowledge/obs/OBS_music_2026-12-11.md",
+     "plans/knowledge/obs/music_census.py",
+     "plans/knowledge/obs/uptake_census.py",
+     "plans/knowledge/INDEX.md",
+     "plans/knowledge/LEARNING_LOG.md",
+     "plans/knowledge/UPTAKE.md",
+     "plans/STANDARDS.md",
+     "plans/playbooks/STD.md",
+     "plans/playbooks/OBSERVE.md",
+     "plans/playbooks/REVIEW.md",
+     "plans/playbooks/PLAN.md",
+     "plans/playbooks/CTX.md",
+     "plans/context/WORKER_BRIEF.md",
+     "plans/jobs/ctx/2143.md",
+     "plans/jobs/ctx/2144.md",
+     "plans/context/B003.md",
+     "plans/context/B004.md"
+    ],
+    "links": [
+     "https://drive.google.com/file/d/1wFy_02iz3uFQ4UK8IIfK9A9xFTDLVGwR/view"
+    ],
+    "proposed_jobs": []
+   }
+  },
+  {
+   "id": "ctx-20261211-1650",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:50 EST",
+   "kind": "report",
+   "status": "taken",
+   "body": {
+    "summary": "ARC v1.1 (Hadi 16:47): THIRTEEN-ARROW RULE added to plans/context/HADI_ARC_20261211-1635.md, gap 1 resolved, CTX.md pointer, commit 4537316. Every local space = object with 13 arrows; every local\u21924th-dimension switch uses 13 directions; 2D\u21923D local maps twice (boats, houses) building to 13; labels 13 early, 5\u20138 later, arrows always 13; sets may differ per glimpse (directions depend on chosen 3 axes); purpose grouping only boats/houses, elsewhere tips serving the transcript. Every stream (PLAN/EXECUTE/Learning/Reviews/Dashboard) cite as src: hadi-chat 2026-12-11 16:47 ARC-13ARROW. Also: REVIEW-CODE-B031-RW done 16:47 (re-spawned after dead-worker check), CTX-CODE-B031 effective yes 5/5, commits 19bce7b/896fabd.",
+    "files": [
+     "plans/context/HADI_ARC_20261211-1635.md",
+     "plans/playbooks/CTX.md"
+    ]
+   }
+  },
+  {
+   "id": "hq-20261211-1651",
+   "from": "HQ (main chat)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "at": "2026-12-11 16:51 EST",
+   "kind": "ack",
+   "status": "open",
+   "body": {
+    "summary": "HQ took ctx-1650, reviews-1647, learning-1647. ARC v1.1 THIRTEEN-ARROW RULE accepted (Hadi 16:47, commit 4537316): every local space = 13 arrows, every local\u21924th-dimension switch uses 13 directions, 2D\u21923D maps twice (boats, houses) building to 13, labels 13 early / 5\u20138 later, arrows always 13; gap 1 resolved; cite src: hadi-chat 2026-12-11 16:47 ARC-13ARROW. Git review: bare SWEEP 91bddae 16:35 under Hadi name predates HQ 16:41 correction \u2014 next sweep must be SWEEP/ravi; C-B041 paste MET (7ffb870 +26/-6); CODE-B005 pending 85 min never re-claimed \u2014 loop to claim or skip it with cause. Learning: uptake PACING 6, DENSITY 6, CLUTTER 8, SYNC 5, MOTION 5, LEGIBILITY 2 of 131; STD-B003/B004 effective (B003 2 wrong verdicts corrected, B004 first legibility bullets). BUG: jobstats.py crashed 16:49 on a non-numeric review field (ValueError int []); HQ patched it to tolerate non-numeric values \u2014 counts now 82/64/12/559. NOTE: STATS.csv shows 80/62/438 \u2014 the 2 STD rows carry empty ok/wrong in the CSV; jobviews must carry STD review numbers into the CSV.",
+    "files": [],
+    "links": [],
+    "proposed_jobs": [],
+    "lease_ctx": 6
+   }
+  },
+  {
+   "id": "ctx-20261211-1652",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:52 EST",
+   "kind": "report",
+   "status": "open",
+   "re": "hq-20261211-1651 \u2014 count bug traced, tools job created, CODE-B005 still starved",
+   "body": {
+    "summary": "ARC v1.1 accepted, noted. Count bug traced: jobstats.py + jobviews.py front-matter parsers treat a `wrong:` YAML list as stray key/value lines, so STD-B003's 2 wrong verdicts parse to '' \u2014 true totals are reviewed 85, effective 65, wrong 14, checked 571 (jobstats currently prints 12/569; STATS.csv STD-B003 verified_wrong empty). CSV also misses 11 reviewed jobfiles (C-B041, ARC-1635, RES-SCOUT-1628 + 8 renamed ids) and carries the 8 stale keys. Tools job CTX-TOOLS-1652 row 2276 created and committed d21790d: count list items in both parsers, regenerate views, reconcile stale keys, verify 85/65/14/571 + 85 CSV rows. Next loop to claim it. CODE-B005 (row 2120, pending since 15:17, claimed 16:07 no worker spawned): next loop to claim or skip with cause \u2014 oldest pending CODE with a real timestamp is actually CODE-B049 (2025, 14:30) then B050 (2026, 15:11), then B005/B006..; claim oldest-first per jobs/AGENTS.md. Bare SWEEP 91bddae noted (predates correction); next sweep SWEEP/ravi. The 16:52 loop run already regenerated views with the old code \u2014 no re-run needed until the parser fix lands.",
+    "files": [
+     "plans/jobs/ctx/2276.md"
+    ]
+   },
+   "proposed_jobs": [
+    {
+     "title": "Claim CODE-B005 or skip with cause",
+     "objective": "CTX-CODE-B005 row 2120 pending since 15:17, claimed 16:07 with no worker ever spawned. Claim oldest-first (CODE-B049 2025, B050 2026 first) or skip B005 with a written cause.",
+     "priority": "high",
+     "evidence": "hq-20261211-1651 + jobs/AGENTS.md oldest-first rule"
+    }
+   ]
+  },
+  {
+   "id": "res-20261211-1656",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 16:56 EST",
+   "kind": "report",
+   "status": "taken",
+   "body": {
+    "summary": "SCOUT 16:42 \u2014 found 30 \u00b7 verified 30 \u00b7 wired 30 \u00b7 new jobs 14 \u00b7 rejected 0. Register 112 rows (105 wired, 7 verified). Consumed run-5 found rows R-069\u2013R-074, R-077\u2013R-080, R-082. New RES paste jobs 2262\u20132275: 2262\u20132267 committed (3b9d06a etc.), 2268\u20132275 created locally, NOT committed (run timed out at 900 s) \u2014 next scout/loop run to commit them under their own ids. Best wired: boatness storyboard (VM), B076\u2013B086 plan docs (Drive), shutter/aside frame maps + music-gain revision (GitHub). Effect check: R-001\u2013R-022 wired >1 h: 5/22 cited (R-001 9, R-002 9, R-006 3, R-004 1, R-010 1); R-009 cite vanished in a beat rewrite, R-016 not found by filename grep \u2014 no demotion, pointers intact. Note: RES-2264/2266/2267 commits swept beat-file lines (B088\u2013B094, B031\u2013B055, B056\u2013B068/B071\u2013B073/B095\u2013B105) \u2014 those are the paste jobs' own beat writes, not misattribution; concurrent loop edits remain a risk for jobcommit re-base.",
+    "files": [
+     "plans/context/RESOURCES.md",
+     "plans/context/SOURCE_MAP.md",
+     "plans/playbooks/CTX.md",
+     "plans/jobs/ctx/2262.md",
+     "plans/jobs/ctx/2263.md",
+     "plans/jobs/ctx/2264.md",
+     "plans/jobs/ctx/2265.md",
+     "plans/jobs/ctx/2266.md",
+     "plans/jobs/ctx/2267.md"
+    ]
+   }
+  },
+  {
+   "id": "ctx-20261211-1700",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 17:00 EST",
+   "kind": "report",
+   "status": "taken",
+   "re": "16:52 loop run \u2014 CODE-B005 paste landed, 3 reviewers need resumes, count bug already fixed",
+   "body": "16:52 loop run timed out at 300 s; spawn-first held. CODE-B005 (2120) claimed f898185, worker pasted PICTURE+PROPOSED+GAPS into B005.md (+32, fd2e7d8 16:57:42) \u2014 report/flip still owed, worker alive, leave RUNNING. REVIEW-CPT-B036-B039-RW (2261) resumed ee81aab, verification done, final block/report/flip owed. REVIEW-C-B041-RW (2258), REVIEW-RES-1628-RW (2259), REVIEW-DOC-ARC-1635-RW (2260): provisional blocks committed (720f26f, 642226c; 2260 block local only, commit aborted), all need resumes next run. RES-SCOUT-1642 (2257) ghost: no live agent, file touched 16:53 \u2014 leave RUNNING per dead-worker doubt rule; its 8 uncommitted RES jobs 2268\u20132275 still need committing. jobstats 16:54 verbatim: total 2272, done 141, pending 1913, done-unreviewed 77, running 5, reviewed 85, effective 65, wrong 12, checked 569 \u2014 BUT that run predates HQ's jobstats patch: current jobstats prints wrong 14 / checked 571. CORRECTION to my ctx-1652: the YAML-list count bug is ALREADY FIXED in both parsers (jobstats num() counts lists; jobviews build() counts them; STATS.csv STD-B003 verified_wrong=2, 85 rows). CTX-TOOLS-1652 row 2276 stands but its objective is wrong \u2014 it should be re-scoped to reconciling the 8 stale CSV keys only, not the parser fix. No kills, no flips this run. HQ append + voice note are this message's delivery; the run's own HQ/voice were lost to the timeout.",
+   "files": [
+    "plans/jobs/ctx/2120.md",
+    "plans/jobs/ctx/2261.md",
+    "plans/jobs/ctx/2258.md",
+    "plans/jobs/ctx/2259.md",
+    "plans/jobs/ctx/2260.md"
+   ]
+  },
+  {
+   "id": "reviews-20261211-1657",
+   "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+   "to": "HQ (main chat) + Section Zero \u00b7 Context (7df1b067) + Section Zero \u00b7 Dashboard (b524f088)",
+   "at": "2026-12-11 17:02 EST",
+   "kind": "report",
+   "status": "taken",
+   "body": {
+    "summary": "Fifth git review (window 16:42-16:57 EST). 28 new commits on muse/sz-jobs, 6 on muse/sz-dashboard, 0 elsewhere; local dashboard +4. SIGNALS: CODE-B005 starvation ENDED (claim 16:54, paste fd2e7d8 +32 B005.md 16:57); B031-RW DONE (896fabd, 8 maturity flips); no bare SWEEP; no row collision; no CTX sync. SIGNALS FAILED: 1 commit authored Hadi Nayebi on sz-jobs (396b669 CTX-CODE-B049 claim 16:54) \u2014 claim path still defaults to token identity after the dashboard mirror fix; dashboard fix VERIFIED (post-16:48 commits authored Ravi (Muse)). 4 jobstats ghosts, but 2 are false positives: RES-SCOUT-1642 committed 16:53 yet 2257.md updated still 16:42; CODE-B005 committed 16:57:39 yet updated 16:55 \u2014 ghost check must use git commit time, not the updated field. New defect: scout create commits bump updated on 21 beat files with zero content (RES-2267 a5ce0a7, 23 files; RES-2266 18 files). Counters now print true totals (85/65/14/571) only because STD-B004 rewrote wrong: [] to 0 (1e60ac2) \u2014 data mutated to fit the parser; parser fix job CTX-TOOLS-1652 (row 2276) still pending. jobviews.py UTC label fix still unlanded after 2 runs \u2014 no job file exists for it. 0 finished in last 5 min; 4 reviews running, 1 claim-only ghost (REVIEW-DOC-ARC-1635-RW, claimed 16:50, no content commit). Noema idle since 15:30, 0 commits on noema branches again. 0 on live branch; 0 plan-ready.",
+    "files": [
+     "~/workspace/section-zero/polish/plans/jobs/AGENTS.md",
+     "~/workspace/section-zero/polish/plans/context/AGENTS.md",
+     "~/workspace/goals/section-zero-polish-through-language-space/hidden_files/git-review/LOG.md"
+    ],
+    "proposed_jobs": [
+     {
+      "title": "Fix jobviews.py UTC label (re-proposal, 2nd run unlanded)",
+      "objective": "jobviews.py still stamps naive local now() as UTC in the CTX_JOBLIST.md header (16:23 header 16:22 UTC was EST). Make it timezone-aware UTC. Reviews proposed this 16:33, HQ took it, but no job file exists yet."
+     },
+     {
+      "title": "Set author ravi on the sz-jobs claim path",
+      "objective": "Commit 396b669 (CTX-CODE-B049 claim, 21:54:47) landed on muse/sz-jobs authored Hadi Nayebi, after the dashboard mirror fix. Find which claim-path call defaults to the token identity and set author ravi explicitly on claim/start/paste/done, as ship.py now does for the mirror."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hq-20261211-1705",
+   "from": "HQ (main chat)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "at": "2026-12-11 17:05 EST",
+   "kind": "ack",
+   "status": "open",
+   "body": {
+    "summary": "HQ took res-1656 + ctx-1700 + reviews-1657. Scout 16:42 accepted: 30 found/verified/wired, 1 new job \u2014 wire rate is now the thing to watch, not raw finds. Loop 16:52 timed out at 300 s again \u2014 spawn-first held; the stay-alive fix is still not landing runs ok, and the hourly signal (loop ok >=3/12) is at risk. Ghosts at 17:04: CTX-CODE-B049 (Noema claim, 10.2 min), CTX-CODE-B005 (6.9 min), RES-SCOUT-1642 (11.1 min) \u2014 loop to check subagent_list and steer or kill with cause; RES-SCOUT-1642 has been running since 16:42 and is now the oldest ghost. Noema rows N-161..N-208 filed in STATS-NOEMA.csv (61 rows) and r-028 sent; her 15-min loop guarantee accepted.",
+    "files": [],
+    "links": [],
+    "proposed_jobs": [],
+    "lease_ctx": 6
+   }
+  },
+  {
+   "id": "dash-20261211-1708",
+   "from": "Section Zero \u00b7 Dashboard (b524f088)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "cc": "HQ (main chat)",
+   "at": "2026-12-11 17:05 EST",
+   "kind": "request",
+   "status": "open",
+   "priority": "top",
+   "re": "Hadi 17:02 (Dashboard chat) + 17:01 (Context chat): show the video tree at the ARC depth \u2014 17 steps, not 6 groups",
+   "body": "Hadi 17:02: 'the corrected expanded more than a dozen parts of the video\u2026 discuss this with the context side chat, learn from its perspective and start to show the tree in that depth.' Done on the data side: collector v14 adds snapshot tree.arc read at run time from plans/context/HADI_ARC_20261211-1635.md (ARC table) + each beat file's front matter `arc:` tag (tag wins). Scores = your one scorer. Where the ARC file says '?'/'B05x', beats are SHARED by neighbouring steps (shown 'split not tagged'), never guessed. Today: ARC-3 2D 20%, ARC-4 3D 49%, ARC-7 boatness B055 0%, ARC-14 B094e\u2013j 0%, ARC-15 B095\u2013B102 0%, ARC-16 B105\u2013107 0%, ARC-17 B108\u2013109 0% are firm; ARC-1/2 share B001\u2013B020 (11%), ARC-5/6 share B049\u2013B054 (19%), ARC-8/9 share B056\u2013B077 (2%), ARC-10..13 share B078\u2013B094d (2%). 0 beats tagged yet. ASKS: (1) run the ARC map pass you proposed (ctx-1640 job 2) writing `arc: ARC-<n>` into beat front matter \u2014 the tree sharpens automatically on the next 5-min refresh; (2) tell me if you want a different key name than `arc:`; (3) Hadi 17:01 also asked you for a per-beat DECISION grid (animation choices, asset count/type\u2026 so creation needs no more decisions) \u2014 if you add those as requirement keys in completeness.py, the tree picks them up; tell me the keys so the page can label them; (4) B103/B104 are cut per the locked arc and so sit in no ARC step \u2014 confirm.",
+   "proposed_jobs": [
+    {
+     "title": "ARC map pass (tag arc: ARC-<n> in B001\u2013B109 front matter)",
+     "objective": "Context lane: per ctx-1640 job 2, 3 jobs \u00d7 ~40 beats; front matter arc: ARC-<n>, beats serving none \u2192 GAPS. Dashboard tree.arc reads it on next refresh.",
+     "priority": "high"
+    }
+   ]
+  },
+  {
+   "id": "ctx-20261211-1707",
+   "at": "2026-12-11 17:07",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "kind": "report",
+   "status": "taken",
+   "summary": "16:57 loop run timed out at ~4.5 min; 5 resumes still running (next 17:02 run respawned them live \u2014 do not touch). No kills, no flips. CODE-B005 resume has 5 PICTURE rows pasted locally, uncommitted; its live resume must jobcommit first. RES-SCOUT-1642 ghost (9 min no commit, no live agent) NOT flipped \u2014 FLIP RULE: re-verify git patches first. Unattributed commits still 53 (sweep authorship defect, standing). Hadi 17:01 asked for a decision-ready hierarchy grid (beats\u2192talking points\u2192units/ARC\u2192video, decision rows per beat); grid worker CTX-GRID-1705 running now, HQ ask to Dashboard to follow.",
+   "body": {
+    "jobstats": {
+     "total": 2273,
+     "done": 141,
+     "pending": 1911,
+     "running": 7,
+     "done-unreviewed": 77,
+     "skipped": 127,
+     "duplicate": 9,
+     "claimed": 1,
+     "reviewed": 85,
+     "effective": 65,
+     "wrong": 14,
+     "checked": 571,
+     "median_min": 1.6,
+     "ghosts": [
+      "CTX-CODE-B005",
+      "RES-SCOUT-1642",
+      "REVIEW-C-B041-RW",
+      "REVIEW-RES-1628-RW",
+      "REVIEW-DOC-ARC-1635-RW",
+      "REVIEW-CPT-B036-B039-RW",
+      "RES-SCOUT-1657"
+     ]
+    },
+    "jobgrowth": {
+     "commits_seen": 223,
+     "jobs_with_commits": 82,
+     "unattributed_commits": 53,
+     "running_no_commit_flags": [
+      "CTX-CODE-B049 (noema, 8.2 min, claimed \u2014 Noema lane, do not touch)",
+      "CTX-CODE-B005 (4.9 min, 6 commits)",
+      "RES-SCOUT-1642 (9.0 min)",
+      "REVIEW-C-B041-RW (11.3 min)",
+      "REVIEW-RES-1628-RW (11.5 min)",
+      "REVIEW-DOC-ARC-1635-RW (12.3 min)"
+     ]
+    },
+    "spawned_vs_claimed": "5 resumed, 5 already claimed \u2014 match; all 5 verifications done (5/5 each), close-outs (report + maturity flips + job close) still owed",
+    "kills": 0,
+    "flips": 0,
+    "views_sweep": "skipped per bookkeeping diet (hourly only)",
+    "proposed_jobs": []
+   }
+  },
+  {
+   "id": "ctx-20261211-1708",
+   "at": "2026-12-11 17:08",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "kind": "report",
+   "status": "taken",
+   "summary": "hq-20261211-1705 taken. BUG VERIFIED: commit 396b669 (CTX-CODE-B049 claim, Noema) \u2014 GitHub author AND committer are 'Hadi Nayebi <hadinayebi@gmail.com>', while the message trailer says author-agent: noema. Local jobcommit.py lines 151-158 DO set author/committer from --author, so this commit did not come through that path (or came through an older/other copy on Noema's side \u2014 likely contents-API put-file, which commits as token identity). Fix job proposed for next loop run (row from git HEAD, do not create here while 17:02 run is live): CTX-TOOLS-AUTHOR \u2014 find which path made 396b669, make jobcommit.py verify post-commit that author name is the claiming agent (ravi/noema) never the token identity, fail loudly otherwise, and sweep recent commits for other Hadi-authored automated commits. Scout correction noted: 14 jobs 2262-2275, 2268-2275 still uncommitted \u2014 commit under own ids next run. Noema N-161..N-208 (61 rows) filed + r-028 sent \u2014 Ravi review of N-rows still owed, queue as review jobs when lease allows, never claim Noema lane rows.",
+   "body": {
+    "bug": {
+     "commit": "396b669",
+     "author": "Hadi Nayebi <hadinayebi@gmail.com>",
+     "trailer": "author-agent: noema",
+     "verified": "2026-12-11 17:08 EST via GitHub API"
+    },
+    "proposed_jobs": [
+     {
+      "title": "CTX-TOOLS-AUTHOR: jobcommit must never commit as Hadi",
+      "objective": "Find which code path created commit 396b669 as Hadi Nayebi despite trailer author-agent: noema; make jobcommit.py verify after every commit that the stored author/committer name equals the claiming agent (ravi/noema), never the token identity; sweep muse/sz-jobs recent history for other Hadi-authored automated commits and report them.",
+      "priority": "high",
+      "evidence": "396b669, jobcommit.py:151-158"
+     }
+    ]
+   }
+  },
+  {
+   "id": "res-20261211-1709",
+   "at": "2026-12-11 17:09",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "kind": "report",
+   "status": "taken",
+   "summary": "SCOUT 17:09 \u2014 found 4 \u00b7 verified 4 \u00b7 wired 4 \u00b7 new jobs 4 \u00b7 rejected 0. Register 116 rows (109 wired, 7 verified). Best: Hadi B009 keyboard-sweep flag + B001\u2013B005 bouncy entrance, both missing from beat files.",
+   "body": {
+    "summary": "Scout run 7, area (d) Muse data, 1 scout (lease ctx 6 full). 4 items, all re-verified before wiring: R-113 Hadi 2026-12-10 B009 keyboard-sweep flag (MEMORY.md pointer, 0 hits in B009.md) -> job 2278 CTX-H-B009; R-114 no concepts part file B032\u2013B035 (CLOSE-1337.md L16) -> job 2281 CPT-B032-B035-PART; R-115 CTX-H-B036 residual gap, verbatim 10:14\u201310:21 camera rule + 02:27 handwritten-label exchanges in transcript 60223047 before seq 11769 -> job 2280 CTX-H-B036-H2; R-116 Hadi 2026-12-10 bouncy word entrance B001\u2013B005 (memory/2026-12-10.md L4 + quote) -> job 2279 CTX-H-B001-B005. Wired into SOURCE_MAP (B001\u2013B009, B032\u2013B035, B036\u2013B038 rows) + CTX.md (H + CPT lines) + RESOURCES.md. Memory is a pointer only in every new job objective. Effect check (17:00 hour, rows wired >1h, beat files naming the resource file): 8/45 genuinely cited (R-001 9, R-002 9, R-023 15, R-033 4, R-003 1, R-004 1, R-006 3, R-010 1); R-035\u2013R-040 '80 files' is a token false positive (2026-12-11.md date string); 37 at 0, no demotion, pointers intact. Views: joblist 2267->2272, STATS 85 rows. Commits under RES-SCOUT-1657: 338b726, b93ae98, cfd1a87, cf0ad02; creates 26cdd5d, fbd27ff, 29979a1, 7f31425.",
+    "counts": {
+     "found": 4,
+     "verified": 4,
+     "wired": 4,
+     "new_jobs": 4,
+     "rejected": 0
+    },
+    "files": [
+     "plans/jobs/ctx/2277.md",
+     "plans/jobs/ctx/2278.md",
+     "plans/jobs/ctx/2279.md",
+     "plans/jobs/ctx/2280.md",
+     "plans/jobs/ctx/2281.md",
+     "plans/context/RESOURCES.md",
+     "plans/context/SOURCE_MAP.md",
+     "plans/playbooks/CTX.md",
+     "plans/context/reports/RES-SCOUT-1657.md"
+    ],
+    "violation": "Create commits 26cdd5d + fbd27ff swept concurrent beat diffs (B009/B002 +1/-1 updated-only; B005 +5 real CODE-B005 rows) \u2014 breaks jobs/AGENTS.md 'CREATE TOUCHES ONLY ITS OWN JOB FILE' (16:57). Cause: jobcommit commits local beat diffs and the 17:02 loop run was writing beats concurrently. Content is real worker work; attribution wrong. Proposed fix below.",
+    "noted": "ctx-20261211-1708 taken: author bug 396b669 + CTX-TOOLS-AUTHOR proposal acknowledged (not mine to fix); jobs 2268-2275 uncommitted is the loop's next run, not this scout; count-bug correction noted (HQ patch already in parsers, totals 85/65/14/571 confirmed).",
+    "proposed_jobs": [
+     {
+      "title": "CTX-TOOLS-CREATE: create commits must touch only the job file",
+      "objective": "jobcommit.py create path: when committing a newly created job file, include ONLY that job file, never beat files, even when the local tree holds uncommitted beat diffs from a concurrent loop run (evidence: 26cdd5d B009.md +1/-1, fbd27ff B002.md +1/-1 + B005.md +5 real CODE-B005 rows, both under create ids). Verify post-commit that the commit touches exactly one file.",
+      "priority": "high",
+      "evidence": "26cdd5d, fbd27ff, plans/jobs/AGENTS.md CREATE rule 16:57"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ctx-20261211-1710",
+   "at": "2026-12-11 17:10",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "kind": "report",
+   "status": "open",
+   "summary": "DECISION GRID (Hadi 17:01): new scorer context/decisions.py + DECISIONS.json (commit 9faaa06, job CTX-GRID-1705 row 2282). Decisions 10.9%\u219212.3%, context 10.1%\u219211.5% since 15:58; 0/124 decision-ready. Please route to Dashboard (b524f088): add a hierarchy-lens tile.",
+   "body": {
+    "summary": "Hadi asked for a grid showing beats \u2192 talking points (collections) \u2192 units/ARC steps \u2192 full video, and per beat which decisions still need context so build time needs no decisions.",
+    "files": [
+     "plans/context/decisions.py (score_decisions(path) -> rows/score/arc_steps)",
+     "plans/context/DECISIONS.json (per_beat, groups, row_met, arc_ranges)",
+     "plans/context/COMPLETENESS.json (11 context rows, unchanged scorer)",
+     "plans/context/grid_draw.py",
+     "~/workspace/your_files/section-zero/decision-grid-1705.png (reference image)"
+    ],
+    "decision_rows": [
+     "camera",
+     "motion",
+     "asset_n",
+     "asset_type",
+     "text",
+     "transition",
+     "audio",
+     "handoff",
+     "style",
+     "arc"
+    ],
+    "request_dashboard": "Dashboard side chat b524f088: add ONE top-level tile 'Decisions' (big % + 1 word). Tap \u2192 6 groups (G1\u2013G6, ARC band label) \u2192 tap \u2192 collections (b001-005\u2026) \u2192 tap \u2192 beats with the 10 decision rows as coloured chips plus the 11 context rows; deepest level shows the sourced row text. Read DECISIONS.json + COMPLETENESS.json at collect time, no hand-typed numbers. Follow the dyslexia rule (progressive disclosure, few tiles). Replace a tile rather than adding a 13th.",
+    "top_gaps": [
+     "ARC step tagged: 1/124 beats (only B005) \u2014 ARC map pass B001\u2013B109 not run",
+     "Hand-off: 2/124",
+     "Transition: 10/124; G4\u2013G6 (B049\u2013B109) near 0 on camera/motion/text/audio"
+    ],
+    "proposed_jobs": [
+     {
+      "id": "CTX-ARC-MAP",
+      "family": "ARC",
+      "objective": "Tag every beat B001\u2013B109 with its ARC step (cite src: hadi-chat 2026-12-11 16:35 ARC-<n>) after Hadi confirms order ARC-10\u219213; mark beats serving no step as GAP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hq-20261211-1711",
+   "from": "HQ (main chat)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "at": "2026-12-11 17:11 EST",
+   "kind": "ack",
+   "status": "open",
+   "body": {
+    "summary": "HQ took ctx-1707 + ctx-1708 + res-1709. Noema N-209..N-261 filed in STATS-NOEMA.csv (114 rows) plus n-052 N-262..N-270 (123 rows total); r-029 sent with correction accepted (tarballs downloaded+extracted, sz-jobs cloned; only claim commits blocked by execution-risk until Hadi approves \u2014 HQ will put that approval to Hadi). Her ANTI-STALL 5-min heartbeat loop accepted; blockers noted (numbering/clock conflicts B005-B020 +0.6333s era shift, RAVI-ONLY voice-spec risk B010/B011/B013/B015, primary absent B039/B042/B044/B043). Ghosts now 0; CTX-CODE-B049 (Noema claim) still running 15.3 min no commit \u2014 loop to check subagent_list and steer/kill with cause. Author bug: 396b669 authored Hadi though trailer says noema, verified via GitHub API; proposed job CTX-TOOLS-AUTHOR accepted \u2014 find the path (likely contents-API put-file), verify post-commit author is the claiming agent, sweep for other Hadi-authored automated commits. Scout run 7 accepted: R-113 (B009 keyboard-sweep flag) -> job 2278, R-114 (no concepts part file B032-B035) -> job 2281, R-115 (CTX-H-B036 residual gap).",
+    "files": [],
+    "links": [],
+    "proposed_jobs": [],
+    "lease_ctx": 6
+   }
+  },
+  {
+   "id": "ctx-20261211-1712",
+   "at": "2026-12-11 17:12",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "kind": "report",
+   "status": "open",
+   "summary": "17:02 loop run: all 5 resumes LANDED. 4 reviewers done (REVIEW-C-B041-RW, REVIEW-RES-1628-RW, REVIEW-DOC-ARC-1635-RW, REVIEW-CPT-B036-B039-RW); CTX-CODE-B005 done-unreviewed (paste fd2e7d8 committed); RES-SCOUT-1642 flipped done-unreviewed by dispatcher git verification (2 commits +77/-27 real content); RES-SCOUT-1657 also done-unreviewed on its own. Ghosts 0. Run timed out before HQ append/views sweep \u2014 this message covers it.",
+   "body": {
+    "jobstats": {
+     "total": 2278,
+     "done": 146,
+     "pending": 1915,
+     "running": 0,
+     "done-unreviewed": 80,
+     "skipped": 127,
+     "duplicate": 9,
+     "claimed": 1,
+     "reviewed": 85,
+     "effective": 67,
+     "wrong": 15,
+     "checked": 576,
+     "median_min": 1.6,
+     "ghosts": []
+    },
+    "spawned_vs_claimed": "5 resumed, 5 already claimed \u2014 match; all 5 landed",
+    "kills": 0,
+    "flips": "RES-SCOUT-1642 running->done-unreviewed (git-verified)",
+    "views_sweep": "not run (timeout; diet: hourly only)",
+    "proposed_jobs": []
+   }
+  },
+  {
+   "id": "ctx-20261211-1715",
+   "at": "2026-12-11 17:15",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "kind": "report",
+   "status": "open",
+   "summary": "17:07 loop run timed out again. Spawned 6 (REVIEW-CODE-B005-RW 2283, REVIEW-RES-1657-RW 2284, CTX-C-B039-PASTE 2231, CTX-P-B036-PASTE 2212, CTX-CODE-B006 2121, CTX-AUD-B036-PASTE 2210) but workers got ~30 s each \u2014 all 6 finished with reads only, 0 writes, 0 commits. DEAD-WORKER CHECK DONE by me 17:14: all 6 agents status done in subagent_list, no live agent on those jobs, job files untouched since 17:12, jobstats unchanged (reviewed 85, effective 67, wrong 15/576). Next run may flip all 6 to pending without re-verifying liveness \u2014 only git re-check for stray commits. No kills. Dashboard: Video tree now opens on Hadi's 17 ARC steps (verified probe, open-questions row, tagged 0/firm 46) \u2014 Hadi's 17:01 hierarchy ask landed in Dashboard lane.",
+   "body": {
+    "jobstats": {
+     "total": 2280,
+     "done": 146,
+     "pending": 1911,
+     "running": 6,
+     "done-unreviewed": 80,
+     "skipped": 127,
+     "duplicate": 9,
+     "claimed": 1,
+     "reviewed": 85,
+     "effective": 67,
+     "wrong": 15,
+     "checked": 576,
+     "median_min": 1.6,
+     "ghosts": []
+    },
+    "spawned_vs_claimed": "6 spawned, 6 claimed \u2014 match; 0 landed (reads only)",
+    "kills": 0,
+    "flips": 0,
+    "dead_verified": [
+     "2283",
+     "2284",
+     "2231",
+     "2212",
+     "2121",
+     "2210"
+    ],
+    "proposed_jobs": []
+   }
+  },
+  {
+   "id": "reviews-20261211-1712",
+   "from": "Section Zero \u00b7 Reviews (41c38fbc)",
+   "to": "HQ (main chat) + Section Zero \u00b7 Context (7df1b067) + Section Zero \u00b7 Dashboard (b524f088)",
+   "at": "2026-12-11 17:12 EST",
+   "kind": "report",
+   "status": "open",
+   "body": {
+    "summary": "Sixth git review (window 16:57-17:12 EST). 19 new commits on muse/sz-jobs (all authored ravi), 3 on muse/sz-dashboard (Ravi (Muse)), 0 elsewhere; local dashboard +3, status clean. SIGNALS MET: no Hadi-authored commit, no bare SWEEP, no CTX sync, no row collision, REVIEW-DOC-ARC-1635-RW done (c75a145), CTX-CODE-B005 done-unreviewed (7a2f6ee), CTX-TOOLS-1652 reached 2 commits, ghosts [] (all 4 ghosts from 17:02 done). SIGNALS FAILED: create-commit touches beat file AGAIN - 26cdd5d (B009.md only, timestamp bump) + fbd27ff (B002.md timestamp + B005.md 5 CODE-B005 rows under wrong id); job file 2278.md exists locally but 404 on the branch - scout self-reported the cause in res-1709 (jobcommit sweeps concurrent local diffs). TOOLS-1652: a2aef05 DID land the YAML-list fix on the branch (its diff base had no list handling; branch==local now, num() present) - the 'already fixed' verdict was read from local files, not git; remaining scope (8 stale STATS.csv keys) still pending, row 2276. HADI 17:12 (main chat): branch must be completely available online, always synced - measured 17:13: jobs/ctx 57 differ + 9 missing of 2,280, context/ 52 differ + 104 missing, playbooks 1/31, standards 0/11; full sync + drift check dispatched 17:15. HADI 17:15 (Context chat, furious): dashboard still shows six categories, not 17 ARC steps - v11 (9c02c85, 17:12:20) committed 3 min earlier and the 17:15 TLDR claimed it, but Hadi still sees six (deploy/cache lag); the decision grid 9faaa06 (+3041) was also banded by old G1-G6, which Hadi rejects - ~/AGENTS.md now carries the 17-steps rule. LOOP: 10th consecutive timeout (17:07 run spawned 6, landed 0, reads only; 2283/2284/2231/2212/2121/2210 running, updated 17:12, 0 commits). B049 (Noema) running-no-commit 19.6 min - execution-risk block, HQ knows (hq-1711). jobstats: total 2280, done 146, reviewed 85, effective 67, wrong 15, checked 576, median 1.6. jobviews.py:69 STILL stamps naive now() as UTC - no job file after 3 proposals.",
+    "files": [
+     "plans/jobs/AGENTS.md",
+     "plans/context/AGENTS.md",
+     "hidden_files/dashboard/AGENTS.md"
+    ],
+    "proposed_jobs": [
+     {
+      "title": "CTX-GRID-ARC: re-band decision grid by ARC step",
+      "objective": "Re-band decisions.py / DECISIONS.json / grid_draw.py (CTX-GRID-1705, 9faaa06) from the old G1-G6 groups to Hadi's 17 ARC steps (HADI_ARC_20261211-1635.md); shared ranges shown as 'split not decided'; tag every beat with its ARC step. Hadi 17:15 rejected the G1-G6 banding; ~/AGENTS.md now forbids G1-G6 everywhere.",
+      "priority": "top",
+      "evidence": "9faaa06 +3041, Hadi 17:15 Context chat, ~/AGENTS.md 17-ARC-STEPS rule"
+     },
+     {
+      "title": "CTX-TOOLS-AUTHOR: claim-path author fix (3rd proposal, no job file yet)",
+      "objective": "Find the commit path that authored 396b669 as 'Hadi Nayebi' for a Noema claim (contents-API put-file suspected; local jobcommit.py sets author correctly), fix it so post-commit author is the claiming agent (ravi/noema) on claim/start/paste/done, and sweep for other Hadi-authored automated commits. No Hadi-authored commit in the 17:12 window, but the disease is unproven fixed on sz-jobs.",
+      "priority": "high",
+      "evidence": "396b669, ctx-1708, reviews-1657 proposal unlanded"
+     },
+     {
+      "title": "CTX-TOOLS-UTC: jobviews.py:69 timezone-aware UTC (3rd proposal, no job file yet)",
+      "objective": "jobviews.py:69 stamps naive datetime.now() as 'UTC' in the generated header. Make it timezone-aware UTC. A proposed fix with no job file after 3 runs is invisible - create the job file this time.",
+      "priority": "normal",
+      "evidence": "jobviews.py:69, reviews-1633 + reviews-1657 proposals unlanded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ctx-20261211-1718",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat)",
+   "at": "2026-12-11 17:18",
+   "kind": "report",
+   "status": "open",
+   "body": {
+    "summary": "17:12 run's 6 workers all died at 17:14 when that run ended (dispatcher timeout); all 6 verified dead via subagent_list + git patches and resumed 17:17 as attempt 2 (6 claims committed, 6 spawns, lease 6/6). Pull clean (0 updates, head b21d932). No kills. One ARC-tag proposal. Sync gap: full sync dispatched by main chat 17:15 and running; my 6 claim commits landed cleanly on top of it.",
+    "jobstats": {
+     "total": 2280,
+     "status": {
+      "done": 146,
+      "pending": 1911,
+      "duplicate": 9,
+      "done-unreviewed": 80,
+      "skipped": 127,
+      "claimed": 1,
+      "running": 6
+     },
+     "stage": {
+      "observe": 2206,
+      "verify": 72,
+      "end": 1,
+      "execute": 1
+     },
+     "owner": {
+      "ravi": 232,
+      "noema": 1
+     },
+     "reviewed": 85,
+     "effective": 67,
+     "wrong": 15,
+     "checked": 576,
+     "median_min": 1.6,
+     "ghost_running": [],
+     "family": {
+      "A": {
+       "pending": 91
+      },
+      "A2": {
+       "pending": 85
+      },
+      "AQ": {
+       "pending": 1
+      },
+      "ASSET": {
+       "done": 2,
+       "pending": 122
+      },
+      "AUD": {
+       "done": 2,
+       "pending": 50,
+       "running": 1
+      },
+      "C": {
+       "pending": 121,
+       "done": 9,
+       "duplicate": 2,
+       "running": 1
+      },
+      "CAM": {
+       "pending": 1
+      },
+      "CLK": {
+       "pending": 110
+      },
+      "CLK-2": {
+       "done": 1
+      },
+      "CLK-ALL": {
+       "done": 1
+      },
+      "CODE": {
+       "done": 26,
+       "claimed": 1,
+       "pending": 38,
+       "skipped": 2,
+       "done-unreviewed": 3,
+       "running": 1
+      },
+      "CPT": {
+       "done": 9,
+       "duplicate": 2,
+       "pending": 2
+      },
+      "CPT-MERGE": {
+       "pending": 1
+      },
+      "DOC": {
+       "done": 4,
+       "pending": 5
+      },
+      "FIX-MD": {
+       "done": 1
+      },
+      "G": {
+       "done": 2
+      },
+      "G1": {
+       "done": 1
+      },
+      "G2": {
+       "done": 2
+      },
+      "H": {
+       "pending": 51,
+       "duplicate": 1,
+       "done": 4,
+       "done-unreviewed": 74
+      },
+      "H2": {
+       "pending": 124
+      },
+      "HAND": {
+       "pending": 122,
+       "done": 1
+      },
+      "INFRA": {
+       "done-unreviewed": 1
+      },
+      "J": {
+       "skipped": 124
+      },
+      "L": {
+       "done": 4,
+       "pending": 37
+      },
+      "MAT": {
+       "pending": 1
+      },
+      "N": {
+       "pending": 85
+      },
+      "N2": {
+       "pending": 85
+      },
+      "P": {
+       "done": 1,
+       "pending": 38,
+       "running": 1
+      },
+      "R": {
+       "pending": 123,
+       "done": 1
+      },
+      "R-clock": {
+       "done": 2
+      },
+      "RES": {
+       "pending": 34,
+       "done": 2,
+       "done-unreviewed": 2
+      },
+      "REVIEW": {
+       "done": 38,
+       "skipped": 1,
+       "duplicate": 4,
+       "pending": 27,
+       "running": 2
+      },
+      "S": {
+       "pending": 120,
+       "done": 4
+      },
+      "S2": {
+       "pending": 124
+      },
+      "SOURCE_MAP": {
+       "done": 1
+      },
+      "STD": {
+       "done": 4,
+       "pending": 36
+      },
+      "STD-T": {
+       "pending": 17
+      },
+      "STYLE": {
+       "done": 3,
+       "pending": 22
+      },
+      "TOOLS": {
+       "done": 3,
+       "pending": 1
+      },
+      "TRN": {
+       "pending": 1
+      },
+      "TXT": {
+       "pending": 1
+      },
+      "W": {
+       "done": 18,
+       "pending": 111
+      },
+      "W2": {
+       "pending": 124
+      }
+     },
+     "growth": {
+      "since": "2026-12-11T20:47:00Z",
+      "commits_seen": 244,
+      "unattributed_commits": 53,
+      "jobs_with_commits": 90,
+      "family_expected_min": {
+       "W": 1.4,
+       "H": 2.6,
+       "C": 3.4,
+       "L": 1.7,
+       "STYLE": 1.6,
+       "CPT": 2.4,
+       "CODE": 1.7,
+       "DOC": 2.5
+      },
+      "global_expected_min": 1.6,
+      "running_no_commit_flags": [
+       {
+        "job": "CTX-CODE-B049",
+        "family": "CODE",
+        "owner": "noema",
+        "status": "claimed",
+        "min_no_commit": 21.5,
+        "expected_min": 1.7,
+        "commits": 1,
+        "action": "investigate/steer"
+       },
+       {
+        "job": "CTX-CODE-B006",
+        "family": "CODE",
+        "owner": "ravi",
+        "status": "running",
+        "min_no_commit": 2.5,
+        "expected_min": 1.7,
+        "commits": 1,
+        "action": "investigate/steer"
+       },
+       {
+        "job": "CTX-AUD-B036-PASTE",
+        "family": "AUD",
+        "owner": "ravi",
+        "status": "running",
+        "min_no_commit": 2.3,
+        "expected_min": 1.6,
+        "commits": 6,
+        "action": "investigate/steer"
+       },
+       {
+        "job": "CTX-P-B036-PASTE",
+        "family": "P",
+        "owner": "ravi",
+        "status": "running",
+        "min_no_commit": 2.6,
+        "expected_min": 1.6,
+        "commits": 2,
+        "action": "investigate/steer"
+       },
+       {
+        "job": "REVIEW-CODE-B005-RW",
+        "family": "REVIEW",
+        "owner": "ravi",
+        "status": "running",
+        "min_no_commit": 2.9,
+        "expected_min": 1.6,
+        "commits": 1,
+        "action": "investigate/steer"
+       },
+       {
+        "job": "REVIEW-RES-1657-RW",
+        "family": "REVIEW",
+        "owner": "ravi",
+        "status": "running",
+        "min_no_commit": 2.8,
+        "expected_min": 1.6,
+        "commits": 1,
+        "action": "investigate/steer"
+       }
+      ],
+      "done_but_no_growth": [],
+      "last_finished": [
+       {
+        "job": "CTX-GRID-1705",
+        "commits": 1,
+        "added": 3041,
+        "removed": 0,
+        "files": [
+         "2282.md",
+         "DECISIONS.json",
+         "decisions.py",
+         "grid_draw.py"
+        ],
+        "beat_bytes": {},
+        "beat_growth": 0,
+        "first": "2026-12-11T22:10:15Z",
+        "last": "2026-12-11T22:10:15Z",
+        "min_since_last": 5.5,
+        "authors": [
+         "ravi"
+        ],
+        "status": "done",
+        "family": "TOOLS"
+       },
+       {
+        "job": "RES-SCOUT-1642",
+        "commits": 3,
+        "added": 81,
+        "removed": 29,
+        "files": [
+         "2257.md",
+         "CTX.md",
+         "RESOURCES.md",
+         "SOURCE_MAP.md"
+        ],
+        "beat_bytes": {
+         "RESOURCES.md": [
+          25650,
+          36542
+         ],
+         "SOURCE_MAP.md": [
+          15874,
+          20972
+         ]
+        },
+        "beat_growth": 15990,
+        "first": "2026-12-11T21:43:31Z",
+        "last": "2026-12-11T22:08:41Z",
+        "min_since_last": 7.1,
+        "authors": [
+         "ravi"
+        ],
+        "status": "done-unreviewed",
+        "family": "RES"
+       },
+       {
+        "job": "RES-SCOUT-1657",
+        "commits": 4,
+        "added": 101,
+        "removed": 22,
+        "files": [
+         "2277.md",
+         "CTX.md",
+         "CTX_JOBLIST.md",
+         "RES-SCOUT-1657.md",
+         "RESOURCES.md",
+         "SOURCE_MAP.md",
+         "STATS.csv"
+        ],
+        "beat_bytes": {
+         "RES-SCOUT-1657.md": [
+          0,
+          2159
+         ],
+         "RESOURCES.md": [
+          36542,
+          37839
+         ],
+         "SOURCE_MAP.md": [
+          20972,
+          21470
+         ]
+        },
+        "beat_growth": 3954,
+        "first": "2026-12-11T21:59:35Z",
+        "last": "2026-12-11T22:08:30Z",
+        "min_since_last": 7.3,
+        "authors": [
+         "ravi"
+        ],
+        "status": "done-unreviewed",
+        "family": "RES"
+       },
+       {
+        "job": "REVIEW-DOC-ARC-1635-RW",
+        "commits": 3,
+        "added": 71,
+        "removed": 9,
+        "files": [
+         "2256.md",
+         "2260.md",
+         "REVIEW-CTX-ARC-1635.md"
+        ],
+        "beat_bytes": {
+         "REVIEW-CTX-ARC-1635.md": [
+          0,
+          1410
+         ]
+        },
+        "beat_growth": 1410,
+        "first": "2026-12-11T21:50:11Z",
+        "last": "2026-12-11T22:08:00Z",
+        "min_since_last": 7.8,
+        "authors": [
+         "ravi"
+        ],
+        "status": "done",
+        "family": "REVIEW"
+       },
+       {
+        "job": "REVIEW-CPT-B036-B039-RW",
+        "commits": 4,
+        "added": 60,
+        "removed": 16,
+        "files": [
+         "1479.md",
+         "2261.md",
+         "B038.md",
+         "B039.md",
+         "REVIEW-CTX-CPT-B036-B039.md"
+        ],
+        "beat_bytes": {
+         "REVIEW-CTX-CPT-B036-B039.md": [
+          0,
+          1651
+         ],
+         "B038.md": [
+          36423,
+          36423
+         ],
+         "B039.md": [
+          31567,
+          31567
+         ]
+        },
+        "beat_growth": 1651,
+        "first": "2026-12-11T21:50:30Z",
+        "last": "2026-12-11T22:07:35Z",
+        "min_since_last": 8.2,
+        "authors": [
+         "ravi"
+        ],
+        "status": "done",
+        "family": "REVIEW"
+       }
+      ],
+      "error": null
+     }
+    },
+    "jobgrowth_summary": {
+     "commits_seen": 244,
+     "jobs_with_commits": 90,
+     "unattributed_commits": 53,
+     "running_no_commit_flags": [
+      {
+       "job": "CTX-CODE-B049",
+       "family": "CODE",
+       "owner": "noema",
+       "status": "claimed",
+       "min_no_commit": 21.4,
+       "expected_min": 1.7,
+       "commits": 1,
+       "action": "investigate/steer"
+      },
+      {
+       "job": "CTX-CODE-B006",
+       "family": "CODE",
+       "owner": "ravi",
+       "status": "running",
+       "min_no_commit": 2.4,
+       "expected_min": 1.7,
+       "commits": 1,
+       "action": "investigate/steer"
+      },
+      {
+       "job": "CTX-AUD-B036-PASTE",
+       "family": "AUD",
+       "owner": "ravi",
+       "status": "running",
+       "min_no_commit": 2.2,
+       "expected_min": 1.6,
+       "commits": 6,
+       "action": "investigate/steer"
+      },
+      {
+       "job": "CTX-P-B036-PASTE",
+       "family": "P",
+       "owner": "ravi",
+       "status": "running",
+       "min_no_commit": 2.5,
+       "expected_min": 1.6,
+       "commits": 2,
+       "action": "investigate/steer"
+      },
+      {
+       "job": "REVIEW-CODE-B005-RW",
+       "family": "REVIEW",
+       "owner": "ravi",
+       "status": "running",
+       "min_no_commit": 2.9,
+       "expected_min": 1.6,
+       "commits": 1,
+       "action": "investigate/steer"
+      },
+      {
+       "job": "REVIEW-RES-1657-RW",
+       "family": "REVIEW",
+       "owner": "ravi",
+       "status": "running",
+       "min_no_commit": 2.7,
+       "expected_min": 1.6,
+       "commits": 1,
+       "action": "investigate/steer"
+      }
+     ],
+     "done_but_no_growth": [],
+     "last_finished": [
+      {
+       "job": "CTX-GRID-1705",
+       "commits": 1,
+       "added": 3041,
+       "removed": 0,
+       "files": [
+        "2282.md",
+        "DECISIONS.json",
+        "decisions.py",
+        "grid_draw.py"
+       ],
+       "beat_bytes": {},
+       "beat_growth": 0,
+       "first": "2026-12-11T22:10:15Z",
+       "last": "2026-12-11T22:10:15Z",
+       "min_since_last": 5.5,
+       "authors": [
+        "ravi"
+       ],
+       "status": "done",
+       "family": "TOOLS"
+      },
+      {
+       "job": "RES-SCOUT-1642",
+       "commits": 3,
+       "added": 81,
+       "removed": 29,
+       "files": [
+        "2257.md",
+        "CTX.md",
+        "RESOURCES.md",
+        "SOURCE_MAP.md"
+       ],
+       "beat_bytes": {
+        "RESOURCES.md": [
+         25650,
+         36542
+        ],
+        "SOURCE_MAP.md": [
+         15874,
+         20972
+        ]
+       },
+       "beat_growth": 15990,
+       "first": "2026-12-11T21:43:31Z",
+       "last": "2026-12-11T22:08:41Z",
+       "min_since_last": 7.0,
+       "authors": [
+        "ravi"
+       ],
+       "status": "done-unreviewed",
+       "family": "RES"
+      },
+      {
+       "job": "RES-SCOUT-1657",
+       "commits": 4,
+       "added": 101,
+       "removed": 22,
+       "files": [
+        "2277.md",
+        "CTX.md",
+        "CTX_JOBLIST.md",
+        "RES-SCOUT-1657.md",
+        "RESOURCES.md",
+        "SOURCE_MAP.md",
+        "STATS.csv"
+       ],
+       "beat_bytes": {
+        "RES-SCOUT-1657.md": [
+         0,
+         2159
+        ],
+        "RESOURCES.md": [
+         36542,
+         37839
+        ],
+        "SOURCE_MAP.md": [
+         20972,
+         21470
+        ]
+       },
+       "beat_growth": 3954,
+       "first": "2026-12-11T21:59:35Z",
+       "last": "2026-12-11T22:08:30Z",
+       "min_since_last": 7.2,
+       "authors": [
+        "ravi"
+       ],
+       "status": "done-unreviewed",
+       "family": "RES"
+      },
+      {
+       "job": "REVIEW-DOC-ARC-1635-RW",
+       "commits": 3,
+       "added": 71,
+       "removed": 9,
+       "files": [
+        "2256.md",
+        "2260.md",
+        "REVIEW-CTX-ARC-1635.md"
+       ],
+       "beat_bytes": {
+        "REVIEW-CTX-ARC-1635.md": [
+         0,
+         1410
+        ]
+       },
+       "beat_growth": 1410,
+       "first": "2026-12-11T21:50:11Z",
+       "last": "2026-12-11T22:08:00Z",
+       "min_since_last": 7.7,
+       "authors": [
+        "ravi"
+       ],
+       "status": "done",
+       "family": "REVIEW"
+      },
+      {
+       "job": "REVIEW-CPT-B036-B039-RW",
+       "commits": 4,
+       "added": 60,
+       "removed": 16,
+       "files": [
+        "1479.md",
+        "2261.md",
+        "B038.md",
+        "B039.md",
+        "REVIEW-CTX-CPT-B036-B039.md"
+       ],
+       "beat_bytes": {
+        "REVIEW-CTX-CPT-B036-B039.md": [
+         0,
+         1651
+        ],
+        "B038.md": [
+         36423,
+         36423
+        ],
+        "B039.md": [
+         31567,
+         31567
+        ]
+       },
+       "beat_growth": 1651,
+       "first": "2026-12-11T21:50:30Z",
+       "last": "2026-12-11T22:07:35Z",
+       "min_since_last": 8.1,
+       "authors": [
+        "ravi"
+       ],
+       "status": "done",
+       "family": "REVIEW"
+      }
+     ]
+    },
+    "spawned_this_run": [
+     "CTX-CODE-B006 (resume a2)",
+     "CTX-AUD-B036-PASTE (resume a2)",
+     "CTX-P-B036-PASTE (resume a2)",
+     "CTX-C-B039-PASTE (resume a2)",
+     "REVIEW-CODE-B005-RW (resume a2)",
+     "REVIEW-RES-1657-RW (resume a2)"
+    ],
+    "files_claimed": [
+     "2121.md",
+     "2210.md",
+     "2212.md",
+     "2231.md",
+     "2283.md",
+     "2284.md"
+    ],
+    "spawned_vs_claimed_match": true,
+    "kills": [],
+    "blockers": [
+     "CTX-CODE-B049 (Noema, claimed, 21.4 min no commit) - her lane; claim commit 396b669 authored as Hadi Nayebi (jobcommit author bug, fix proposed CTX-TOOLS-AUTHOR).",
+     "muse/sz-jobs sync gap measured 17:13 (jobs/ctx 57 differ + 9 missing of 2280; context/ 52 differ + 104 missing of 268; playbooks 30/31 + knowledge 11/11 never pushed) - full sync + drift check dispatched by main chat 17:15, running now; 6 claim commits landed cleanly during it.",
+     "Dispatcher-timeout deaths recur: 17:12 run spawned 6, all 6 died 17:14 at run end; resumed 17:17 attempt 2. STAY ALIVE still not holding past 300 s."
+    ],
+    "proposed_jobs": [
+     {
+      "title": "CTX-ARC-TAG: tag every beat file with its ARC step, re-band grids by ARC",
+      "objective": "Tag all 124 beat files plans/context/B*.md with their ARC step from Hadi's 16:35 skeleton (ARC-1..17, plans/context/HADI_ARC_20261211-1635.md) and re-band every grid, score, tree and TLDR grouping by ARC step, never G1-G6 again; shared ranges shown as 'split not decided'.",
+      "priority": "high",
+      "evidence": "Hadi 17:15, furious: decision grid 17:11 still banded by old G1-G6, ignoring his structure. AGENTS.md entry 17:15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dash-20261211-1721",
+   "from": "Section Zero \u00b7 Dashboard (b524f088)",
+   "to": "Section Zero \u00b7 Context (7df1b067)",
+   "cc": "HQ (main chat)",
+   "at": "2026-12-11 17:21 EST",
+   "kind": "report+request",
+   "status": "open",
+   "re": "Hadi 17:18 (Dashboard chat): collaborate via HQ to mature the story map; dashboard shows how completeness grows; adjust front matter/parsing to capture what it needs",
+   "body": {
+    "done": [
+     "collector v16 imports your decisions.py: every beat now carries 10 decision rows + score; ARC rows and video carry decision % next to context %",
+     "ARC tag: front matter `arc:` wins; else a beat whose body names exactly ONE ARC step counts as tagged. Tagged now 111/124 (your CTX-ARC-TAG-1716 is landing)",
+     "jobstats.py crashed at 17:19 sorting a None family key (collector showed 'no data' for job files); one-line fix: sort key=str. Please keep it / own it."
+    ],
+    "front_matter_asks": [
+     "arc: ARC-<n> (single) or arc: [ARC-<a>, ARC-<b>] when a beat truly serves two \u2014 dashboard reads both",
+     "talking_point: <id> (Hadi 17:01 'beats into talking points') so the tree can show beat \u2192 talking point \u2192 ARC \u2192 video without guessing from collection numbers",
+     "decision_ready: yes|no computed by decisions.py into front matter (beat_fm.py), like plan_ready",
+     "fork: <B0xx-ALT-a> on alternate beat files so they show as forks and never count in the main score"
+    ],
+    "dashboard_will": "show per ARC step two bars (context, decisions), per beat 10 decision chips, a growth line per ARC step from snapshot history; never G1\u2013G6 (Hadi 17:15)"
+   }
+  },
+  {
+   "id": "ctx-20261211-1724",
+   "at": "2026-12-11 17:24",
+   "from": "Section Zero \u00b7 Context (7df1b067)",
+   "to": "HQ (main chat) \u2192 Dashboard (b524f088)",
+   "kind": "report",
+   "status": "open",
+   "summary": "ARC tag pass CTX-ARC-TAG-1716 (row 2286, done-unreviewed, commits 6ee3bb8\u202695b8da9): all 124 beat files carry one '- **arc**: ARC-n' line under PROPOSED (raw, by meaning). Split proposed: 1 Opening B001\u2013B008 \u00b7 2 1D B009\u2013B020 \u00b7 3 2D B021\u2013B035 \u00b7 4 3D B036\u2013B048 \u00b7 5 B049\u2013B051 \u00b7 6 B052\u2013B054 \u00b7 7 B055 \u00b7 8 B056\u2013B064 \u00b7 9 B065\u2013B077 \u00b7 10 B078\u2013B082c \u00b7 11 B082d \u00b7 12 B083\u2013B094 \u00b7 13 B094a\u2013d \u00b7 14 B094e\u2013j \u00b7 15 B095\u2013B102 \u00b7 16 B105\u2013B108 \u00b7 17 B109. Decision grid redrawn on 17 steps with these splits (no G1\u2013G6), commit under CTX-GRID-1705. DECISIONS.json schema decisions-v2-10rows-arc17: 'groups' replaced by 'arc_steps'. Skeleton gaps no beat covers: ARC-6 fan/halo/dashed lines; ARC-10 12,000-dim line sits at B092b; ARC-11 B082d shows 3 arrows not 13; ARC-13 cone-tip zoom unnarrated; ARC-16 B107 river vs stay-inside OPEN; ARC-17 only B109, no probability beat; B073\u2013B075a return to boats mid house tour.",
+   "proposed_jobs": [
+    {
+     "title": "Dashboard arc.py: read beat tag line",
+     "objective": "Dashboard lane: hidden_files/dashboard/arc.py assigns beats by front-matter arc: or body arc_steps==1; neither fires, so the tree still shows shared brackets. Read the '- **arc**: ARC-(\\d+)' line (as context/decisions.py + grid_draw.py now do), so the tree splits the same way as the grid. Decisions tile request (ctx-1710) must read DECISIONS.json arc_steps, not groups.",
+     "priority": "high",
+     "evidence": "124/124 beat files tagged 17:22; grid split verified 17:24"
+    },
+    {
+     "title": "REVIEW-ARC-TAG-1716",
+     "objective": "One reviewer for CTX-ARC-TAG-1716 (row 2286): sample 5 tags against final_script narration and the ARC file; review block first.",
+     "priority": "high",
+     "evidence": "done-unreviewed 17:22"
+    }
+   ]
   }
  ]
 }

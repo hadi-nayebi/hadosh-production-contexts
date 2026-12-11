@@ -1,0 +1,55 @@
+{
+ "beat": "B046",
+ "status": "planned",
+ "collection": "b046-050",
+ "film_range": null,
+ "cut_range": {"start": 291.633, "end": 295.433, "method": "review/final_clock.json key 46; cut frames 291.7–295.3 agree (slot opens ~294.0)", "src": "review/final_clock.json \"46\"", "pass": "W"},
+ "clock": {"chatgpt_script_t0": 291.633, "cut_t0": null, "film_t0": null, "method": "chatgpt_script_t0 from review/final_clock.json \"46\"; spec.json gives 4:48.267–4:52.067 (288.267, 3.37 s earlier, same drift as B041); cut_t0 not measured from a word onset; film not built", "pass": "W"},
+ "narration": {"text": "To give purpose a direction of its own, we’d need a fourth number.", "src": "plans/.sz_jobs_base/jobs/P062-full-video/final_script.json B046; review/spec.json \"46\"", "take": "workshop/voice/fourth.wav (seed 8654); word 'fourth' 2.47–2.75 s, 'number' 2.75–3.21 s in take (workshop/voice/takes.json name=fourth)", "pass": "W"},
+ "story": [
+  {"item": "Payoff of B043–B045: houseboat and cutter match on all three measures (size, history, speed) yet their purposes differ; none of the three moves (B045) reaches 'purpose', so a fourth slot is needed.", "src": "workshop/HANDOFF.md L9", "pass": "W"},
+  {"item": "Setup for B047 ('no direction left in this room perpendicular to all three') and B048 screen entry: the '?' slot stays in the bracket throughout the question.", "src": "workshop/ending.py L96 comment; workshop/HANDOFF.md L23–24", "pass": "W"},
+  {"item": "ChatGPT beat note '42 Open a fourth slot': fourth bracket slot appears as 'fourth number' is spoken; '?' holds the place of purpose while the three quantities stay visible.", "src": "workshop/beat_notes.py row '42'", "pass": "W"}
+ ],
+ "visual": [
+  {"t_cut": "291.7–293.5", "item": "Static camera, same pose as B041–B045: 13-ray flower above the tray, houseboat+cutter tags green, other tags dimmed, feature bracket '[ size, history, speed ]' on a cream rounded card bottom-left of the tray.", "src": "cut frames @291.7, 292.5, 293.5", "pass": "W"},
+  {"t_cut": "~294.0", "item": "Bracket opens: only the right edge moves, text reads '[ size, history, speed, ]'.", "src": "cut frame @294.0", "pass": "W"},
+  {"t_cut": "294.5–295.3", "item": "Rust-coloured '?' sits in the new fourth slot: '[ size, history, speed, ? ]'; nothing else moves.", "src": "cut frames @294.5, 295.3", "pass": "W"},
+  {"item": "Recipe: slot = smoothstep(word('fourth','fourth')−0.15, +0.32); left field stable, only right 24 px edge slides; '?' colour (147,67,30) BGR; labels (58,65,57); highlight (149,70,32); card fill (238,231,209,246) outline (154,145,118); NotoSans 30 px, h 49, radius 5; card at x=132,y=562.", "src": "workshop/ending.py L36–64 strip()/coords()", "pass": "W"},
+  {"item": "Camera: no move (cut static across beat; rightward turn starts only at 4:57.66 in B048).", "src": "cut frames 291.7–295.3; workshop/HANDOFF.md L25", "pass": "W"}
+ ],
+ "chatgpt_sources": [
+  {"path": "workshop/ending.py", "what": "strip(), coords(): bracket card + fourth-slot reveal timing", "pass": "W"},
+  {"path": "workshop/ending-cues.json", "what": "'fourth' line origin 27.267, start 27.427, end 30.587 in ending timeline + word times", "pass": "W"},
+  {"path": "workshop/voice/takes.json", "what": "fourth.wav text/asr/word timings, seed 8654", "pass": "W"},
+  {"path": "workshop/beat_notes.py", "what": "row '42' Open a fourth slot (ChatGPT id 42 = our B046)", "pass": "W"},
+  {"path": "workshop/HANDOFF.md", "what": "L9 story summary, L23 beat table 4:48.26", "pass": "W"},
+  {"path": "workshop/finishing-status.md", "what": "L17 'Fourth number and screen entry' row", "pass": "W"},
+  {"path": "workshop/beat-notes/Beat-42.pdf", "what": "ChatGPT beat sheet (not read this pass)", "pass": "W"},
+  {"path": "review/final_clock.json", "what": "key 46 291.633–295.433", "pass": "W"},
+  {"path": "review/spec.json", "what": "key 46 4:48.267–4:52.067 + line", "pass": "W"},
+  {"path": "spatial/script.txt", "what": "L8 older draft beat 41 'A fourth number… How could we picture it?' (superseded wording)", "pass": "W"}
+ ],
+ "hadi_direction": [],
+ "assets_available": [
+  {"item": "workshop/voice/fourth.wav (ChatGPT clone take of the exact line)", "src": "workshop/voice/takes.json", "pass": "W"},
+  {"item": "Bracket card is typeset at render time (NotoSans) — no PNG; must be rebuilt as an asset or player text layer", "src": "workshop/ending.py L34–47", "pass": "W"}
+ ],
+ "open_questions": [
+  {"q": "Our B043 bracket/tag: is the feature card already built in BA-B043 ports, so B046 only extends it?", "pass": "W"},
+  {"q": "Is the '?' pulsed or simply revealed? ChatGPT only reveals via bracket slide.", "src": "workshop/ending.py L50–64", "pass": "W"}
+ ],
+ "conflicts": [
+  {"a": "ChatGPT timeline: final_clock 291.633", "b": "spec.json 288.267", "src_a": "review/final_clock.json", "src_b": "review/spec.json", "resolution": "use final_clock per CTX v9; measure cut_t0 in C pass", "pass": "W"},
+  {"a": "beat_notes id '42'", "b": "our B046 / final_clock '46'", "src_a": "workshop/beat_notes.py", "src_b": "review/final_clock.json", "resolution": "matched by narration; ids shifted", "pass": "W"}
+ ],
+ "gaps": [
+  "film_range: unmeasured — beat not built",
+  "clock.cut_t0: unmeasured — need word onset of 'fourth' in cut audio (C pass)",
+  "clock.film_t0: unmeasured — beat not built",
+  "hadi_direction: empty — H pass needed",
+  "Beat-42.pdf not read",
+  "cut every 0.5 s not done (only 6 frames) — C pass"
+ ],
+ "passes": [{"pass": "W", "job": "CTX-W-B046", "date": "2026-12-11 11:59:45–12:01:02", "added": "created file: clock, narration+take, story x3, visual x5, sources x10, assets x2, open q x2, conflicts x2"}]
+}

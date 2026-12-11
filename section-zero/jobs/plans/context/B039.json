@@ -1,0 +1,208 @@
+{
+ "beat": "B039",
+ "collection": "b036-040",
+ "film_range": {
+  "start": 273.467,
+  "end": null,
+  "src": "live fragment b036-040.json voice start (summary/CP notes); end = B040 start, not measured this pass",
+  "pass": "W"
+ },
+ "cut_range": {
+  "start": null,
+  "end": null,
+  "note": "cut rays grow ~261.6, formed 264.6\u2013265.1 (CMP-SEC finding); exact beat bounds = C pass",
+  "pass": "W"
+ },
+ "clock": {
+  "chatgpt_script_t0": 259.933,
+  "cut_t0": null,
+  "film_t0": 273.467,
+  "method": "chatgpt_script_t0 = review/final_clock.json key '39' start 259.9333 (end 264.8667). Package clock: flower/checkpoint38.json frame_interval [7298,7517] @30fps = 243.267\u2013250.567 s inside flower/Section-Zero-Glazed-Workshop.mp4 parent. film\u221210.43 offset would give cut 263.04 \u2014 3.1 s from final_clock; cut_t0 not measured (gap).",
+  "pass": "W"
+ },
+ "narration": {
+  "text": "What would our map look like if we gave every vessel a number for speed?",
+  "src": "flower/checkpoint38.json speech; review/spec.json beats.39 (4:16.560\u20134:21.500); final_script.json B039",
+  "pass": "W"
+ },
+ "story": [
+  {
+   "text": "ChatGPT numbers this beat 38 in its flower package (checkpoint38 = this line); its 'Beat 39' = our B041/B042 houseboat-vs-cutter question. Never map by number.",
+   "src": "flower/checkpoint38.json, flower/checkpoint39.json speech",
+   "pass": "W"
+  },
+  {
+   "text": "Purpose per package: give every vessel a speed value so the 2D tray map becomes a 3D 'flower' of arrows from one origin; settles and stays visible through the following search pause (B041).",
+   "src": "flower/README.md lines 1\u20133",
+   "pass": "W"
+  },
+  {
+   "text": "Setup for B041\u2013B042: houseboat and cutter differ by ~2.20\u00b0 in 3D, closer than any other pair \u2014 the flower is built so that pair is the nearest.",
+   "src": "flower/README.md 'The houseboat and the cutter differ by about 2.20 degrees'",
+   "pass": "W"
+  },
+  {
+   "text": "Speed values are 'teaching values' (illustrative), not data.",
+   "src": "flower/README.md 'These are teaching values'",
+   "pass": "W"
+  }
+ ],
+ "visual": [
+  {
+   "text": "Beat length 219 frames = 7.30 s @30 fps; voice 38.wav (4.24 s) placed at t=0.",
+   "src": "flower/flower.py export(38,219,...,[('38.wav',0)]); ffprobe 38.wav",
+   "pass": "W"
+  },
+  {
+   "text": "Camera fixed: cam = scene.camera(1) (end pose of the B036 drop), no move in this beat.",
+   "src": "flower/flower.py cam=s.camera(1)",
+   "pass": "W"
+  },
+  {
+   "text": "Picture cross-fades from the previous state ('first' = render(14,.30,0,(0,1),1)) to the flower: reveal = ease(t, 0.28, 1.55).",
+   "src": "flower/flower.py image38 reveal=E(t,.28,1.55)",
+   "pass": "W"
+  },
+  {
+   "text": "13 arrows from one origin at height z=2.20977 above grid point gn; each tip = ground(pin,0.13) raised by speed_offset (z+offset\u00b7u).",
+   "src": "flower/flower.py origin/pt; flower/vessels.json",
+   "pass": "W"
+  },
+  {
+   "text": "Order: speedboat, houseboat present at once (u=1); then canoe, galleon, yacht, kayak, runabout, longship, coracle, carrack, trireme, hovercraft, cutter grow one by one: start = 0.65+0.315\u00b7(i\u22122) s, grow 1.05 s (canoe 0.65\u20131.70 \u2026 cutter 3.80\u20134.85).",
+   "src": "flower/flower.py names[] and start=.65+.315*max(0,i-2), E(t,start,start+1.05)",
+   "pass": "W"
+  },
+  {
+   "text": "Arrow style: cream outer stroke (248,231,198,a240) width 7 under ink core (39,83,91) width 4 (6 when selected+focused); tip dot r3; origin dot r5 (35,78,73). Speedboat core orange (147,70,31) until reveal completes.",
+   "src": "flower/flower.py s.arrow calls, ink/orange/green",
+   "pass": "W"
+  },
+  {
+   "text": "Each arrow gets a thin leader (width 2, colour of arrow, a220) from tip to its name plate once u>0.45, extending with ease(u,.45,1).",
+   "src": "flower/flower.py leader d.line",
+   "pass": "W"
+  },
+  {
+   "text": "Name plates: NotoSans Regular 32, rounded rect r5, fill (246,235,210), outline (91,95,78) 1 px, text (39,59,51); fade in from start+0.68 to start+1.20. Fixed plate centres (px, 1280\u00d7720): speedboat (344,34), houseboat (371,478), cutter (583,494), canoe (338,329), galleon (1041,350), yacht (574,153), kayak (322,259), runabout (187,104), coracle (359,387), longship (690,106), carrack (930,390), trireme (832,131), hovercraft (707,49).",
+   "src": "flower/flower.py locations{}, plate(); flower/scene/style.py namefont",
+   "pass": "W"
+  },
+  {
+   "text": "Selected style reserved for B041+: houseboat/cutter plates fill (25,77,76) text (252,247,231), arrows green (32,95,77); others dim to 26% (1\u22120.74\u00b7focus). focus=0 in B039.",
+   "src": "flower/flower.py plate(active), strength=1-focus*.74",
+   "pass": "W"
+  },
+  {
+   "text": "Speed offsets (teaching): canoe \u22120.67, kayak \u22120.40, galleon \u22120.20, yacht +0.32, runabout +0.82, coracle \u22120.95, longship +0.10, carrack \u22120.50, trireme +0.35, speedboat +1.08, houseboat \u22121.14, hovercraft +0.94, cutter \u22121.11 (cutter added, pin (789,569)).",
+   "src": "flower/vessels.json",
+   "pass": "W"
+  }
+ ],
+ "chatgpt_sources": [
+  {
+   "path": "flower/flower.py",
+   "what": "B039 picture recipe image38(t): reveal, ray order/timing, styles, plate positions",
+   "pass": "W"
+  },
+  {
+   "path": "flower/vessels.json",
+   "what": "13 pins + speed_offset",
+   "pass": "W"
+  },
+  {
+   "path": "flower/checkpoint38.json",
+   "what": "frames 7298\u20137517, speech = B039 line",
+   "pass": "W"
+  },
+  {
+   "path": "flower/README.md",
+   "what": "teaching values, 2.20\u00b0 houseboat/cutter, flower stays through search pause",
+   "pass": "W"
+  },
+  {
+   "path": "flower/38.wav",
+   "what": "B039 voice take 4.24 s (corr 0.9997)",
+   "pass": "W"
+  },
+  {
+   "path": "flower/scene/scene.py",
+   "what": "camera(), ground(), render(), arrow()/dot() helpers used by flower.py",
+   "pass": "W"
+  },
+  {
+   "path": "flower/scene/style.py",
+   "what": "namefont NotoSans Regular 32, axis NotoSans Bold 28",
+   "pass": "W"
+  },
+  {
+   "path": "flower/Beat-38.pdf",
+   "what": "ChatGPT QC sheet for this beat (not read this pass)",
+   "pass": "W"
+  },
+  {
+   "path": "review/final_clock.json",
+   "what": "key 39: 259.933\u2013264.867",
+   "pass": "W"
+  },
+  {
+   "path": "review/spec.json",
+   "what": "beats.39 4:16.560\u20134:21.500 line",
+   "pass": "W"
+  }
+ ],
+ "hadi_direction": [
+  {
+   "id": "cut-floor",
+   "text": "Replicate the cut's B039 map timing/placement; ours is late (first rays film 274.5 vs cut ~261.6) and larger/differently placed (CMP-SEC 11:04\u201311:08).",
+   "date": "2026-12-11",
+   "src": "AGENTS.md EVERY HALF-SECOND VS THE CUT; summary CMP-SEC finding 4",
+   "status": "locked",
+   "pass": "W"
+  }
+ ],
+ "assets_available": [
+  {
+   "text": "Speed values + pins for all 13 rays (vessels.json) \u2014 reusable directly as JSON keys.",
+   "src": "flower/vessels.json",
+   "pass": "W"
+  },
+  {
+   "text": "Plate style/positions reproducible as JSON node props (no image needed); font NotoSans Regular 32.",
+   "src": "flower/flower.py plate(); scene/style.py",
+   "pass": "W"
+  },
+  {
+   "text": "Our existing B039 assets live in assets/cut-parity/b036-040/ (64 assets) \u2014 not compared against flower recipe this pass.",
+   "src": "summary: World 69 prims, 64 assets",
+   "pass": "W"
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does the cut (review-cut-2e35928) show B039 exactly as flower.py renders it, or was it recut later? Compare at cut ~259.9\u2013265.",
+   "src": "review/final_clock.json vs CMP-SEC",
+   "pass": "W"
+  },
+  {
+   "text": "Our live B039 grows 13 rays all late; flower grows speedboat+houseboat instantly and 11 sequentially over 0.65\u20134.85 s \u2014 confirm on cut frames.",
+   "src": "flower/flower.py",
+   "pass": "W"
+  }
+ ],
+ "gaps": [
+  "cut_range start/end and cut_t0 not measured (C pass)",
+  "film end not read",
+  "Beat-38.pdf not read",
+  "hadi_direction from chat not checked (H pass)",
+  "comparison of our live B039 JSON keys vs flower recipe numbers (R/S pass)"
+ ],
+ "passes": [
+  {
+   "pass": "W",
+   "job": "CTX-W-B039",
+   "date": "2026-12-11 11:56\u201311:59",
+   "added": "created file: clock, story, visual recipe from flower.py/vessels.json, sources, open questions"
+  }
+ ]
+}

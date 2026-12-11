@@ -1,0 +1,52 @@
+# MOTION — motion principles (read before any move, camera, entry, exit or review job)
+Knowledge doc · source study `plans/knowledge/obs/OBS_motion_2026-12-11.md` (learning loop topic 5, 2026-12-11) · edit in place when a delivery teaches something new.
+
+Frame: the cut is 1280×720 at 30 fps, rendered with **no motion blur**. All px/frame numbers are at 1280×720. Hadi reviews on a phone (412×915 portrait) and landscape full screen.
+
+## The rules (numbers first)
+
+| # | Rule | Number |
+|---|---|---|
+| 1 | **Ease by move kind: entries decelerate (ease-out), exits accelerate (ease-in), on-screen moves ease in-out.** Player names: `decelerate` (0,0,0.2,1) for entries, `accelerate` (0.4,0,1,1) for exits, `standard` (0.4,0,0.2,1) or `smooth` (smoothstep) for moves. Never `linear` for a designed move over 0.3 s. | **entry: decelerate · exit: accelerate · move: standard/smooth** |
+| 2 | **One continuous path per move — no stop at an interior key.** A multi-key move uses `{"interp":"spline"}` (monotone cubic Hermite: speed stays non-zero through interior keys, slope 0 only at first/last key). Per-segment `smooth` easing stops dead at every interior key (zero slope at both ends of every segment) — the "anything" setting-tool defect. A `hold` ease is the only deliberate stop, and it dwells ≥0.5 s. | **spline for multi-key moves; 0 interior stops** |
+| 3 | **Duration scales sub-linearly with distance (≈ √distance), clamped.** <100 px → 0.15–0.30 s; 100–400 px → 0.30–0.60 s; >400 px or full-screen → 0.60–1.00 s; camera moves 0.80–2.00 s. Exits run 0.35–0.6× their entrance. A move under ~100 ms reads as instantaneous; past ~400 ms (non-camera) it reads as waiting. | **√distance, clamped 0.15–1.0 s (camera 0.8–2.0 s)** |
+| 4 | **Peak screen speed ≤6 px/frame for detailed content.** At 1280 px / 30 fps this is the RED 7-second rule (one frame width per 7 s) with no motion blur — the ceiling binds at the **peak** of the ease, not the average. Small tracked objects may peak higher; anything over 6 gets an eye check at phone size, frame by frame. Thin lines/type sliding linearly: whole px/frame or ease through the critical speed quickly. | **≤6 px/frame peak** |
+| 5 | **Camera: ease in AND out, never stop dead, moves are the cut's only.** First and last ~5 frames near-zero speed (B009 push: first-5 mean 0.22 px/frame, last-5 0.00). At junctions the camera eases but never stops (Hadi, ness highway). After a camera move lands, ≥1 s settled before the next narration-driven event. Camera moves follow the cut exactly — add NO other camera move. House reference (Hadi-locked): B009 push 2.40 s, scale +62.7%, peak 47.7%/s, peak translation 6.03 px/frame. **The old STANDARDS §5 "≤4 %/s" figure applies only to a slow push-in on a still, never to a dolly-zoom push.** | **ease both ends · ≥1 s settle · cut's moves only** |
+| 6 | **Follow-through: trailing parts end 0.05–0.15 s after the main body.** Loose/secondary parts keep moving after the body stops and settle at different times (overlapping action). | **trail ends +0.05–0.15 s** |
+| 7 | **Overshoot is a claim about mass: damping ratio ζ 0.7–0.8, one small overshoot ≤5% of the distance.** ζ = 1 (critically damped) for anything carrying text or changing layout — crossing the target there would be a lie. Below ζ 0.5 the wobble becomes the message. House bounce for words: gravity 2400, ratio 0.3, hops 2, dwell 0.04 = 1–2 decaying overshoots (Hadi-approved). No overshoot on text, UI or counts. | **ζ 0.7–0.8 · overshoot ≤5% · words: 1–2 hops** |
+| 8 | **Anticipation: hero moves only, a 2–4% dip opposite the move, brief.** A small opposite move before a big deliberate one. Never on small or routine moves. | **hero only · 2–4% dip** |
+| 9 | **Arcs, not straight lines, for organic moves.** Natural movement follows curved paths; mechanical parts move straight. One eased path per move — never per-axis keys that stop at different times (rule 2, per axis). | **arcs for organic · straight for mechanical** |
+| 10 | **Stagger grouped items 30–80 ms apart; the whole run within 0.5 s.** Rows of boats or labels: ~2 frames (67 ms) apart. | **30–80 ms apart · run ≤0.5 s** |
+| 11 | **Angular speed (practice, secondary sources): dialogue pans 1.2–2.4°/s; smooth-pursuit limit ~25°/s.** The binding house number is rule 4 (px/frame), not °/s. The only exception is a whip pan: fast enough to read as blur (>45°/s), never a mid-speed sweep. | **pan 1.2–2.4°/s · whip only >45°/s** |
+| 12 | **Settle before the next event on the same object: ≥0.5 s at rest before it is pulsed or moved again.** No pulse on a moving or entering object. | **≥0.5 s at rest** |
+
+## Why (one line each)
+- Real objects accelerate and decelerate; constant speed reads as a machine (S1, S2). The eye judges speed by angular velocity, so duration must grow slower than distance — √distance keeps apparent speed in a comfortable band (S3).
+- Smoothstep has zero slope at both ends, so per-segment easing re-stops at every key; spline interpolation is the player's built-in fix and it is used on only 4 tracks today (S9, player.js).
+- With no motion blur there is nothing to smear a fast move: above ~6 px/frame a detailed background strobes in discrete jumps (S4).
+- A camera that stops dead at a junction reads as a cut that forgot to cut; easing through junctions keeps one continuous shot (S6, Hadi).
+- Overshoot size is set by physics, not taste: ζ = 0.7 gives exactly 4.6% overshoot, one visible bounce and a clean settle (S5).
+- The B009 push is the proof that a fast move can be right: it eases in and out, peaks exactly at the ceiling, and Hadi locked it — so the ceiling is a peak number, and the old 4%/s push-in figure was scoped wrong (OBS §"Camera push").
+
+## How to check (before any move/camera/entry job is done)
+1. Motion census: `python3 plans/knowledge/obs/motion_census.py` (reads the live working tree `pipeline/wt`). Target: **0 non-baked tracks with interior smooth stops on position/angle tracks, 0 named-ease moves using `linear` over 0.3 s, 0 camera moves that are not the cut's, peak translation ≤6 px/frame on every designed move**. Baked/sampled tracks (keys ≤0.05 s apart, e.g. ChatGPT's per-frame camera poses, 317-key boat tracks) are exempt from the ease rules — the sampled curve IS the motion — but their peak speed still counts under rule 4.
+2. Peak speed: sample the move at ≥240 Hz through its ease (the census does this for the push); average speed (distance ÷ duration) understates the peak by ~1.5× for smoothstep, ~2× for a landing ease. A move whose average is over ~4 px/frame needs the sampled peak checked.
+3. Stop-start check: any track with ≥3 keys and per-segment `smooth`/default easing has an interior stop per key — convert it to `{"interp":"spline"}` or collapse it to two keys with one ease. `hold` segments are deliberate dwells, not stops.
+4. Camera check: first-5 and last-5 frames of any camera move must average <1 px/frame (ease in/out); the move's times must match the cut; ≥1 s of held frame after it lands before the next narration-driven event.
+5. Bounce check: words use the house bounce (gravity 2400, ratio 0.3, hops 2, dwell 0.04); no other overshoot anywhere; no overshoot on text.
+6. Fix motion in JSON placement only: change keys/ease/interp, never time-stretch a take, never move the voice clip to fit a picture.
+
+## Sources
+- Thomas & Johnston (1981), *The Illusion of Life: Disney Animation* — the 12 principles — https://en.wikipedia.org/wiki/12_basic_principles_of_animation
+- Material Design 1, *Duration & easing* — enter 225 ms, exit 195 ms, standard 300 ms, full screen 375 ms; standard (0.4,0,0.2,1), decelerate (0,0,0.2,1), accelerate (0.4,0,1,1) — https://m1.material.io/motion/duration-easing ; M3 tokens (short 50–200, medium 250–400, long 450–600, extra-long 700–1000 ms; emphasized-decelerate (0.05,0.7,0.1,1)) via https://github.com/cgallic/design-os/blob/HEAD/design_os/canon/motion-design.md
+- Duration ∝ √distance, clamp 150–450 ms; <100 ms instantaneous, 200–300 ms trackable, >400 ms a wait; exits 60–75% of enter — https://www.css-animation.com/core-css-animation-fundamentals/timing-functions-easing-curves/scaling-duration-by-distance-and-size/ ; https://skillmd.com/skills/yogvidwankhede/motion-design ; https://www.72technologies.com/blog/motion-ratios-animation-duration-scale ; cinematic camera 800–2000 ms — https://www.agskills.dev/iart-ai/motion-design-skills/animation-principles
+- RED, *Panning Speed Best Practices* — one frame width per 7 s — https://www.reddigitalcinema.com/red-101/camera-panning-speed ; Rick Gerard, *Avoiding Judder in Motion Graphics* — whole px/frame speeds — https://community.adobe.com/questions-529/avoiding-judder-in-motion-graphics-by-rick-gerard-36294
+- Spring damping: ζ = 0.7 → 4.6% overshoot; useful range 0.7–0.8; ζ = 1 critically damped — https://preetsuthar.me/writing/what-a-spring-actually-is ; https://vocab.design/damping ; https://www.framekitui.live/guides/apple-style-spring-animation-values
+- Camera paths: fewer, slower, better-eased keyframes; fast aim swings make viewers queasy — https://www.studiomatrx.org/students/architectural-visualization-rendering/camera-paths-and-walkthroughs ; Apple Motion manual (ease in/out on camera paths) — https://www.manualowl.com/m/Apple/M8987B%2FA/Manual/294593?page=806
+- Easing rules with numbers (practice): follow-through +0.05–0.15 s, anticipation 2–4% hero only, stagger 30–80 ms, exits 0.35–0.6× entrance, no linear over 0.3 s, no dead stops >0.5 s — https://vawe.dev/blog/easing
+- Angular speed (secondary): dialogue pans 1.2–2.4°/s, smooth pursuit ~25°/s — https://frameandfocal.com/camera-reviews/six-essential-camera-movements-make-your-videos-look-more-cinematic-377508 ; whip >45°/s — https://genvidatlas.com/pan-tilt/
+- Ease-in build-up 12–20 frames (practitioner) — http://www.stopmotionanimation.com/sma1/?archive=forum&topic=1&subtopic=8&message=7341
+- House measurement: motion census 2026-12-11 (B001–B040: 24,009 segments; 120 non-baked tracks with 204 interior smooth stops; spline on 4 tracks only; B009 push peak 6.03 px/frame, scale peak 47.7%/s; 3 fast moves peak 7–10 px/frame; 4 bounce signals all house-standard) — see OBS doc §"What our video actually does"
+
+## Loaded by
+STANDARDS.md §4, §5 · playbooks PLAN, OBSERVE, REVIEW, BEAT-ADD, CTX.md, WORKER_BRIEF.md · pending: eye-check of 3 fast moves + B031–035 smooth-stop tracks (proposed to HQ, 2026-12-11); motion-validator tool job (proposed to HQ, 2026-12-11).

@@ -1,0 +1,54 @@
+{
+ "beat": "B047",
+ "status": "planned",
+ "collection": "b046-050",
+ "film_range": null,
+ "cut_range": {"v": {"start": 295.43, "end": 301.0}, "src": "cut@294.0 (B046 slot still opening) … cut@301.0 (axes gone), cut@301.5 (camera turn begun = B048); agrees with review/final_clock.json \"47\" 295.433–300.9", "pass": "W"},
+ "clock": {"chatgpt_script_t0": 295.433, "cut_t0": null, "film_t0": null, "method": "chatgpt_script_t0 = review/final_clock.json \"47\"; cut frames 292–301.5 match final_clock here, NOT spec.json 4:52.067 (=292.067) / workshop/HANDOFF.md L24 4:52.06, which are 3.37 s early (at cut 294.0 the B046 fourth slot is still opening). cut_t0 from word onset not measured.", "pass": "W"},
+ "narration": {"v": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.", "src": "review/spec.json \"47\" line; plans/.sz_jobs_base/jobs/P062-full-video/final_script.json B047", "take": "workshop/voice/perpendicular.wav", "take_words": {"v": "go? 0.83–1.31; There's 1.83; perpendicular word in ending timeline 3.54–4.26 rel. to line start 31.23 (origin 31.0)", "src": "workshop/voice/takes.json name=perpendicular; workshop/ending-cues.json L443–516", "pass": "W"}, "pass": "W"},
+ "story": [
+  {"v": "Limit of the room: after B046 opens a '?' fourth slot for purpose, B047 asks where its arrow could go and shows there is no fourth perpendicular direction in 3D. Sets up B048 'step inside the computer'.", "src": "workshop/beat_notes.py:23 ('43','Reach the limit of the room'); workshop/HANDOFF.md:24–25", "pass": "W"},
+  {"v": "ChatGPT beat-note id '43' = our B047 (matched by narration keyword 'perpendicular').", "src": "workshop/beat_notes.py:23", "pass": "W"},
+  {"v": "Intent: let the question land; recall the three existing directions at their common origin on 'perpendicular to all three'. Elements: three projected axis strokes, right-angle markings, existing radial map.", "src": "workshop/beat_notes.py:23", "pass": "W"}
+ ],
+ "visual": [
+  {"t_cut": "295.5–298.5", "v": "Static camera (same pose as B041–B046). 13-ray flower above tray, houseboat+cutter tags green, others dimmed; bracket card bottom-left reads '[ size, history, speed, ? ]' with rust '?'. Nothing moves.", "src": "cut@295.0, cut@296.0, cut@297.0, cut@298.0", "pass": "W"},
+  {"t_cut": "~299.0–300.5", "v": "Axis recall at the common origin: thin green strokes grow from the origin (vertical one clearly visible) with small right-angle marks near the origin, faint (~50–70% opacity), fading out by 301.0.", "src": "cut@299.0, cut@299.5, cut@300.0, cut@300.5, cut@301.0", "pass": "W"},
+  {"t_cut": "301.5", "v": "Frame already shifting left = B048 rightward camera move begun (HANDOFF says 4:57.66 on its clock).", "src": "cut@301.5; workshop/HANDOFF.md:25", "pass": "W"},
+  {"v": "Recipe corner(): start = word('perpendicular')−0.16, end = entry_start−0.15; 3 axis strokes (axis 0 len .63, 1 len .76, 2 len .50) each draws over 0.45 s staggered 0.15 s, colour BGR (112,120,78) width 3, from origin with z=2.20977; right-angle marks for axes 0,1 (size .16) rise over start+.40→+.92, BGR (135,141,94) width 2; whole layer fades in over 0.25 s and out over last 0.65 s.", "src": "workshop/ending.py:94-113", "pass": "W"},
+  {"v": "'?' slot stays in the bracket throughout the question.", "src": "workshop/ending.py:96", "pass": "W"},
+  {"v": "Camera: no move in B047.", "src": "cut@295.0–301.0", "pass": "W"}
+ ],
+ "chatgpt_sources": [
+  {"path": "workshop/ending.py", "what": "corner() L94–113 axis recall + right angles", "pass": "W"},
+  {"path": "workshop/beat_notes.py", "what": "row '43' L23", "pass": "W"},
+  {"path": "workshop/voice/takes.json", "what": "perpendicular.wav text/words", "pass": "W"},
+  {"path": "workshop/ending-cues.json", "what": "perpendicular origin 31.0 start 31.23 end 36.04, word times L443–", "pass": "W"},
+  {"path": "workshop/timeline.py", "what": "L8–9 line order; gap .65 before perpendicular", "pass": "W"},
+  {"path": "workshop/HANDOFF.md", "what": "L24 beat table 4:52.06; L25 B048 camera 4:57.66", "pass": "W"},
+  {"path": "workshop/finishing-status.md", "what": "L17 'three workshop directions reappear as the fourth perpendicular direction is considered'", "pass": "W"},
+  {"path": "review/final_clock.json", "what": "\"47\" 295.433–300.9", "pass": "W"},
+  {"path": "review/spec.json", "what": "\"47\" 4:52.067–4:57.533 + line", "pass": "W"}
+ ],
+ "hadi_direction": [],
+ "assets_available": [
+  {"v": "workshop/voice/perpendicular.wav — ChatGPT clone take of exact line", "src": "workshop/voice/takes.json", "pass": "W"},
+  {"v": "Axis strokes/right-angle marks are drawn at render time (no PNG) — need player line layers in JSON", "src": "workshop/ending.py:94-113", "pass": "W"}
+ ],
+ "open_questions": [
+  {"q": "Axis stroke colour: recipe gives one green-grey for all three, but our live B037–B038 axes are coloured (green History, Size, Speed). Match the cut (single colour) or our axis colours?", "src": "workshop/ending.py:108; CMP-SEC findings", "pass": "W"},
+  {"q": "Does the axis recall need a pulse on 'three'?", "pass": "W"}
+ ],
+ "conflicts": [
+  {"a": "spec.json/HANDOFF B047 starts 292.067", "b": "cut frames + final_clock: 295.43", "src_a": "review/spec.json \"47\"; workshop/HANDOFF.md:24", "src_b": "cut@294.0 (slot opening, B046), cut@299–300.5 axis recall; review/final_clock.json \"47\"", "resolution": "cut wins (measured); here final_clock matches cut, spec/HANDOFF don't — CTX v9 source ranking (HANDOFF/spec above final_clock) is wrong at least for B046–B047", "pass": "W"}
+ ],
+ "gaps": [
+  "film_range: unmeasured — beat not built",
+  "clock.cut_t0: unmeasured — need onset of 'Where' in cut audio (C pass)",
+  "clock.film_t0: unmeasured — beat not built",
+  "hadi_direction: empty — H pass needed",
+  "workshop/beat-notes/Beat-43.pdf not read",
+  "cut every 0.5 s only 298–301 done; 295.5–298 at 1 s"
+ ],
+ "passes": [{"pass": "W", "job": "CTX-W-B047", "date": "2026-12-11 12:01:49–12:03:13", "added": "created file: clock, narration+take words, story x3, visual x6, sources x9, assets x2, open q x2, conflict x1"}]
+}

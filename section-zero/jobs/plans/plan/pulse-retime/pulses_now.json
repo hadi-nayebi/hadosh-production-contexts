@@ -1,0 +1,379 @@
+[
+ {
+  "sig": "pulse-numbers-b007",
+  "owner": "b006-010",
+  "at_raw": "say-numbers-b007",
+  "at": 26.115,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.14,
+  "peak": 26.195,
+  "beat": "B007",
+  "uses": [
+   [
+    "b8-numbers-shadow",
+    "scale",
+    "scale",
+    1
+   ],
+   [
+    "b8-numbers",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B007: \"numbers\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-four-b010",
+  "owner": "b006-010",
+  "at_raw": "say-four-b010",
+  "at": 47.195,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.16,
+  "peak": 47.275,
+  "beat": "B010",
+  "uses": [
+   [
+    "received-four",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B010: \"four\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-2-b012",
+  "owner": "b011-015",
+  "at_raw": 55.338,
+  "at": 55.338,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 55.488,
+  "beat": "B012",
+  "uses": [
+   [
+    "canoe-numeral",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B012 \"numbers\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-4-b012-13",
+  "owner": "b011-015",
+  "at_raw": 55.338,
+  "at": 55.338,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 55.488,
+  "beat": "B012",
+  "uses": [
+   [
+    "yacht-numeral",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B012 \"numbers\"; B013 \"Look at FOUR\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-8-b012-15",
+  "owner": "b011-015",
+  "at_raw": 55.338,
+  "at": 55.338,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 55.488,
+  "beat": "B012",
+  "uses": [
+   [
+    "galleon-numeral",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-4-b012-13",
+  "owner": "b011-015",
+  "at_raw": 60.443,
+  "at": 60.443,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 60.593,
+  "beat": "B013",
+  "uses": [
+   [
+    "yacht-numeral",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B012 \"numbers\"; B013 \"Look at FOUR\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-8-b012-15",
+  "owner": "b011-015",
+  "at_raw": 61.673,
+  "at": 61.673,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 61.823,
+  "beat": "B013",
+  "uses": [
+   [
+    "galleon-numeral",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-canoe-b014",
+  "owner": "b011-015",
+  "at_raw": 73.51,
+  "at": 73.51,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 73.66,
+  "beat": "B014",
+  "uses": [
+   [
+    "canoe-projected-slip",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-8-b012-15",
+  "owner": "b011-015",
+  "at_raw": 78.022,
+  "at": 78.022,
+  "attack": 0.15,
+  "release": 0.2,
+  "amount": 0.1,
+  "peak": 78.172,
+  "beat": "B015",
+  "uses": [
+   [
+    "galleon-numeral",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B012 \"numbers\"; B013 \"EIGHT is twice four\"; B015 \"over EIGHT\"",
+   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+  }
+ },
+ {
+  "sig": "pulse-numbers-b021",
+  "owner": "b021-025",
+  "at_raw": "say-numbers-b021",
+  "at": 127.825,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.14,
+  "peak": 127.905,
+  "beat": "B021",
+  "uses": [
+   [
+    "tag-galleon",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B021: \"numbers\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-galleon-b024",
+  "owner": "b021-025",
+  "at_raw": "say-galleon-b024",
+  "at": 150.58,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.12,
+  "peak": 150.66,
+  "beat": "B024",
+  "uses": [
+   [
+    "galleon",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B024: \"galleon\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-canoe-b032",
+  "owner": "b031-035",
+  "at_raw": "say-canoe-b032",
+  "at": 199.295,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.15,
+  "peak": 199.375,
+  "beat": "B032",
+  "uses": [
+   [
+    "chip-canoe",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B032: \"canoe\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-kayak-b032",
+  "owner": "b031-035",
+  "at_raw": "say-kayak-b032",
+  "at": 199.655,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.15,
+  "peak": 199.735,
+  "beat": "B032",
+  "uses": [
+   [
+    "chip-kayak",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B032: \"kayak\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-canoe-b032b",
+  "owner": "b031-035",
+  "at_raw": "say-canoe-b032b",
+  "at": 204.77,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.15,
+  "peak": 204.85,
+  "beat": "B032",
+  "uses": [
+   [
+    "chip-canoe",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B032: \"canoe\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-houseboat-b034",
+  "owner": "b031-035",
+  "at_raw": "say-houseboat-b034",
+  "at": 220.573,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.15,
+  "peak": 220.653,
+  "beat": "B034",
+  "uses": [
+   [
+    "chip-houseboat",
+    "scale",
+    "scale",
+    1
+   ],
+   [
+    "chip-houseboat-teal",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B034: \"houseboat\" (word onset, word_times.json)"
+  }
+ },
+ {
+  "sig": "pulse-speedboat-b034",
+  "owner": "b031-035",
+  "at_raw": "say-speedboat-b034",
+  "at": 221.383,
+  "attack": 0.08,
+  "release": 0.35,
+  "amount": 0.15,
+  "peak": 221.463,
+  "beat": "B034",
+  "uses": [
+   [
+    "chip-speedboat",
+    "scale",
+    "scale",
+    1
+   ],
+   [
+    "chip-speedboat-amber",
+    "scale",
+    "scale",
+    1
+   ]
+  ],
+  "extra": {
+   "mention": "B034: \"speedboat\" (word onset, word_times.json)"
+  }
+ }
+]
