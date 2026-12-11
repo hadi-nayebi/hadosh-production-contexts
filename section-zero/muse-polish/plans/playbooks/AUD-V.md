@@ -6,6 +6,7 @@ Median **0:01** (n=1) for the cut itself; place + listen + validator ~1–2 min.
 
 ## Rules
 **Read `plans/knowledge/VOICE_FAL.md` first** (house recipe, line-writing rules, receiving checklist). Fal (Hadi's clone) only for Hadi-approved final text; drafts/placeholders/A-B tests use Ravi's TTS (`/opt/hatch/bin/tts`), named like the real take.
+Load: `plans/knowledge/PACING.md` — placement gaps between lines 0.6–1.2 s (target 0.8–1.0 s); sentence gaps inside a take 0.4–0.7 s (VOICE_FAL); never time-stretch.
 Only clean voice-only files (one file per line, ChatGPT's cloned-voice takes from Drive Section Zero/working); never
 material cut from the old mix. New takes in Hadi's cloned voice are requested by Ravi via HQ.json, never by a worker.
 
@@ -33,3 +34,4 @@ B033 "Now, back to the tray." — line-b033b placed from the new clean take (m-m
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "AUD-V: ..." --deliverable <Drive link>` (COMMON §5).
+- Placing takes (J0107): work in a copy of pipeline/wt with a .sz_worktree.json state file (no fresh download); remove pipeline/wt untracked leftovers (old sfx/score-bed WAVs) before commit; locked builder fragments keep their windows, give them timeline.json.
