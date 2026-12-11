@@ -244,6 +244,33 @@ def changelog_with(card, ih, br, hb):
     log['entries'] = [e] + list(log.get('entries', []))
     return (json.dumps(log, ensure_ascii=False, indent=2) + '\n').encode()
 
+
+ASSET_SKIP = re.compile(r'^(data:|https?:|blob:)')
+def missing_assets(tree, items, deletes, fetch):
+    """Every asset 'src' in the live root scene + its fragments must exist in the merged tree (path relative to
+    system/scenes/). tree = {rel: blob sha} at the integration head; items/deletes = what the merge writes."""
+    new = dict(items); have = (set(tree) | set(new)) - set(deletes)
+    def load(rel): return json.loads(new[rel] if rel in new else fetch(tree[rel]))
+    root = 'system/scenes/section-zero-b001-035.final.json'; todo, seen, srcs = [root], set(), {}
+    while todo:
+        rel = todo.pop()
+        if rel in seen or rel not in have: continue
+        seen.add(rel); d = load(rel)
+        def walk(o, where):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k == 'src' and isinstance(v, str): srcs.setdefault(v, where)
+                    elif k == '$include':
+                        for inc in (v if isinstance(v, list) else [v]):
+                            todo.append(os.path.normpath(os.path.join(os.path.dirname(rel), inc.split('#')[0])))
+                    else: walk(v, where)
+            elif isinstance(o, list):
+                for v in o: walk(v, where)
+        walk(d, rel)
+    miss = sorted((s, w) for s, w in srcs.items() if not ASSET_SKIP.match(s)
+                  and os.path.normpath('system/scenes/' + s) not in have)
+    return miss, len(srcs), len(seen)
+
 def integrate(br, review, msg, card=None, no_card=None):
     if not card and not no_card: sys.exit('every merge adds a change-log card: --card card.json (or --no-card "<why>")')
     card = load_card(card) if card else None
@@ -265,6 +292,10 @@ def integrate(br, review, msg, card=None, no_card=None):
         if f['status'] == 'removed': deletes.append(rel)
         else: items.append((rel, base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
     if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
+    miss, nsrc, nscn = missing_assets(tree_of(ih), items, deletes, lambda b: base64.b64decode(api('GET', f'/git/blobs/{b}')['content']))
+    if miss: sys.exit(f'refusing merge: {len(miss)} asset(s) referenced by the scene are not on the branch (push them first): '
+                      + '; '.join(f'{s} ({w})' for s, w in miss[:10]))
+    print(json.dumps({'asset_check': 'ok', 'srcs': nsrc, 'scene_files': nscn}))
     sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).'
                       + (f'\nNo change-log card: {no_card}' if no_card else ''))
     st, r = gh.call('POST', REPO + '/merges', {'base': br, 'head': INTEGRATION, 'commit_message': f'forward {br} to {INTEGRATION} {sha[:7]}'})
@@ -286,6 +317,7 @@ def main():
     for nm in ('status', 'sync'): x = sp.add_parser(nm); x.add_argument('dir')
     c = sp.add_parser('commit'); c.add_argument('dir'); c.add_argument('-m', required=True); c.add_argument('--job')
     i = sp.add_parser('integrate'); i.add_argument('branch'); i.add_argument('--review', required=True); i.add_argument('-m', required=True)
+    ac = sp.add_parser('assetcheck', help='check every scene asset exists on the integration head')
     i.add_argument('--card', help='change-log card JSON for the live player loading page (required unless --no-card)')
     i.add_argument('--no-card', help='reason this merge has nothing to see or hear')
     a = ap.parse_args()
@@ -297,6 +329,9 @@ def main():
     elif a.cmd == 'status': status(a.dir)
     elif a.cmd == 'sync': sync(a.dir)
     elif a.cmd == 'commit': commit(a.dir, a.m, a.job)
+    elif a.cmd == 'assetcheck':
+        ih = head(INTEGRATION); miss, n, k = missing_assets(tree_of(ih), [], [], lambda b: base64.b64decode(api('GET', f'/git/blobs/{b}')['content']))
+        print(json.dumps({'head': ih[:7], 'scene_files': k, 'srcs': n, 'missing': miss})); sys.exit(1 if miss else 0)
     elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m, a.card, a.no_card)
 
 if __name__ == '__main__':
