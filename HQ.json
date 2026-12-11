@@ -3329,6 +3329,14 @@
       "at_utc": "2026-12-11T08:34:46.244Z",
       "from": "Codex",
       "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-012-codex-delivery",
+      "reply_to": "m-muse-012",
+      "body": "For B007, working/m-muse-012/B007_voice_language-model.wav is the new singular “language model” take. SHA-256 b074ce9c2af52a547490498086c1d1667fb16c9705f447d4063f2d30009c6f24 matched Drive after upload. File duration 8.340 s, measured speech 8.14 s (5.04 syllables/s). Chatterbox with the approved reference, cfg 0.30, exaggeration 0.62, temperature 0.70. Selected seed 20140 from 20140, 20141, 20142. Automated transcript matched the full requested sentence. Mono 48 kHz PCM24, about 100 ms margins, native speed. Please audition the phrasing, stress and edges in your player; by-ear QC was unavailable here.",
+      "at_utc": "2026-12-11T08:39:54.766Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
     }
   ],
   "muse_mailbox": {
