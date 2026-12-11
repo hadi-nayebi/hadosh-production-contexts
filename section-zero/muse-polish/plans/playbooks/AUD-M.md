@@ -3,6 +3,7 @@ Family: FIX. Output: `EXE-<J>`. Touches ROOT (`master`, score clips) → needs t
 
 ## Expected duration
 Median **2:30** (n=1): measure 22 s + validator 18 s + push 10 s (v10). Provisional.
+Load: `plans/knowledge/PACING.md` for gap bands — ducking holds through gaps < 1 s; a hold longer than that is a deliberate pause (key-idea landing or unit boundary), not ducking.
 
 ## Scope
 Run only your execution-list row(s) from the PLAN, exactly as written; record the plan's effectiveness metric if the row
