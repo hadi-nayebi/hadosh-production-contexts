@@ -21,11 +21,46 @@
   /* generic scene-node rules, identical to player.html: every node is absolutely placed in the frame */
   .n{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
   .n>img{width:100%;height:100%;display:block;object-fit:fill;user-select:none}
-  #ml-load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    background:#000;z-index:2147483647;font-size:16px;text-align:center;padding:20px}
-  #ml-load .bar{width:min(420px,80vw);height:8px;border-radius:4px;background:#333;overflow:hidden}
-  #ml-load .bar>i{display:block;height:100%;width:0;background:#e9b35f;transition:width .2s}
-  #ml-load small{color:#aaa;max-width:min(520px,90vw)}
+  /* loading page (generic): ONE combined progress bar, then a big Play button (never autoplays), and under it the
+     video's change-log cards (data from the branch's CHANGELOG.json). Readability follows the British Dyslexia
+     Association style guide: plain sans-serif >=18 px, left aligned, ~45-character lines, 1.5 line spacing,
+     no italics / underline / all-caps, cream text on warm dark grey, an icon at the start of each line. */
+  #ml-load{position:fixed;inset:0;z-index:2147483647;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:#1c1a17;color:#f3ead8;font:19px/1.5 Verdana,Tahoma,"Segoe UI",system-ui,sans-serif;letter-spacing:.01em;text-align:left}
+  #ml-load .top{position:sticky;top:0;z-index:2;background:#1c1a17;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
+    border-bottom:1px solid #3a352d}
+  #ml-load .in{max-width:30em;margin:0 auto}
+  #ml-load .ver>*{position:static!important;display:block!important;border-radius:8px;margin:0 0 12px;text-align:left;
+    font:600 15px/1.4 Verdana,Tahoma,system-ui,sans-serif;padding:6px 10px}
+  #ml-load h1{font-size:24px;font-weight:700;margin:0 0 10px;line-height:1.3}
+  #ml-load .bar{height:14px;border-radius:7px;background:#3a352d;overflow:hidden}
+  #ml-load .bar>i{display:block;height:100%;width:0;background:#e9b35f;transition:width .25s}
+  #ml-load-t{margin:8px 0 0;font-size:19px}
+  #ml-go{display:none;width:100%;margin:4px 0 0;min-height:64px;border:0;border-radius:14px;background:#e9b35f;color:#1c1a17;
+    font:700 24px/1 Verdana,Tahoma,system-ui,sans-serif;cursor:pointer}
+  #ml-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #ml-load.ready #ml-go{display:block} #ml-load.ready .bar,#ml-load.ready #ml-load-t{display:none}
+  #ml-load-s{display:block;margin:10px 0 0;color:#b9ae98;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  #ml-log{padding:16px 18px calc(28px + env(safe-area-inset-bottom))}
+  #ml-log h2{font-size:21px;font-weight:700;margin:0 0 12px}
+  .ml-card{background:#2a2621;border:1px solid #3f392f;border-left:6px solid #e9b35f;border-radius:12px;padding:12px 14px 12px;margin:0 0 14px}
+  .ml-card.story{border-left-color:#8fb8de} .ml-card.tool{border-left-color:#a7a097}
+  .ml-card .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:16px;color:#d8ccb4}
+  .ml-card .tag{font-weight:700;color:#f3ead8;background:#3f392f;border-radius:999px;padding:1px 10px}
+  .ml-card .tt{font-size:20px;font-weight:700;margin:6px 0 4px;line-height:1.35}
+  .ml-card ul{list-style:none;margin:0;padding:0} .ml-card li{position:relative;padding-left:1.1em;margin:2px 0}
+  .ml-card li::before{content:"\\2022";position:absolute;left:.1em;top:0}
+  .ml-card .ft{margin-top:6px;font-size:16px;color:#d8ccb4}
+  #ml-more{width:100%;min-height:48px;border:1px solid #5a5244;border-radius:12px;background:#2a2621;color:#f3ead8;
+    font:600 18px Verdana,Tahoma,system-ui,sans-serif;cursor:pointer}
+  #ml-log .none{color:#b9ae98}
+  /* short landscape screens: status + Play on the left, cards scroll on the right */
+  @media (orientation:landscape) and (max-height:600px){
+    #ml-load{display:flex;align-items:flex-start}
+    #ml-load .top{width:42%;flex:none;min-height:100%;border-bottom:0;border-right:1px solid #3a352d;padding-left:calc(18px + env(safe-area-inset-left))}
+    #ml-log{flex:1;padding-top:14px}
+    #ml-load h1{font-size:21px;margin-bottom:8px}}
+  body.ml-loading #ml-ui,body.ml-loading #ml-hint,body.ml-loading #ml-badge{display:none}
   #ml-ui{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(transparent,rgba(0,0,0,.85) 40%);transition:opacity .25s}
   #ml-ui.hide{opacity:0;pointer-events:none}
@@ -105,18 +140,59 @@
     return cues;
   }
 
+  // change-log cards (generic renderer; the words come from the video's CHANGELOG.json)
+  const TAGS = { 'LIVE CHANGE': ['live', '\u{1F3AC}', 'Live change'], STORY: ['story', '\u{1F4D6}', 'Story'], TOOL: ['tool', '\u{1F527}', 'Tool'] };
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000); if (!isFinite(m)) return '';
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.floor(m / 60);
+    if (h < 24) return h + ' h ' + (m % 60 ? (m % 60) + ' min ' : '') + 'ago'; const dd = Math.floor(h / 24); return dd === 1 ? 'yesterday' : dd + ' days ago'; };
+  const whenTxt = d => { try { return new Date(d).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' EST'; } catch (e) { return String(d); } };
+  function renderLog(cl, box) {
+    const all = (cl && Array.isArray(cl.entries)) ? cl.entries : [];
+    if (!all.length) { box.innerHTML = cl ? '<h2>Recent updates</h2><p class="none">No updates listed yet.</p>' : ''; return; }
+    const n0 = Math.max(1, +(cl.show || 5)); let n = n0;
+    const card = e => { const [cls, ic, word] = TAGS[e.tag] || ['tool', '\u{1F527}', esc(e.tag || '')];
+      const br = e.branch ? ` \u00B7 ${esc(e.branch)}` : '';
+      return `<article class="ml-card ${cls}"><div class="hd"><span class="tag">${ic} ${word}</span><b>${esc(e.version || '')}</b></div>
+        <div class="hd">\u{1F552} ${esc(whenTxt(e.date))} \u00B7 ${esc(ago(e.date))}</div>
+        <div class="tt">${esc(e.title || '')}</div>
+        <ul>${(e.bullets || []).slice(0, 3).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+        <div class="ft">\u{1F39E}\uFE0F ${esc(e.beats || '')}${e.timecode && e.timecode !== '\u2014' ? ' \u00B7 ' + esc(e.timecode) : ''}${e.commit ? ' \u00B7 ' + esc(e.commit) + br : ''}</div></article>`; };
+    const paint = () => { box.innerHTML = `<h2>\u{1F4CB} Recent updates</h2>` + all.slice(0, n).map(card).join('') +
+        (n < all.length ? `<button id="ml-more">Show older updates (${all.length - n})</button>` : '');
+      const m = box.querySelector('#ml-more'); if (m) m.onclick = () => { n = all.length; paint(); }; };
+    paint();
+  }
+
   async function start(o) {
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     document.body.innerHTML = `<div id="ml-wrap"><div id="stage"></div></div>
-      <div id="ml-load"><div id="ml-load-t">Loading the scene…</div><div class="bar"><i></i></div><small id="ml-load-s"></small></div>
+      <div id="ml-load" role="dialog" aria-label="Loading"><div class="top"><div class="in"><div class="ver"></div><h1 id="ml-load-h"></h1>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div id="ml-load-t">&#9203; Loading 0%</div>
+        <button id="ml-go">&#9654;&nbsp; Play</button><small id="ml-load-s"></small></div></div>
+        <div id="ml-log"><div class="in" id="ml-log-in"></div></div></div>
       <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div>
       <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
         <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
         <select id="ml-beats"></select><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
     const $ = id => document.getElementById(id);
+    document.body.classList.add('ml-loading');
     const stage = $('stage'), bar = $('ml-load').querySelector('i'), loadT = $('ml-load-t'), loadS = $('ml-load-s');
     loadS.textContent = o.version || '';
+    $('ml-load-h').textContent = o.title || '';
+    if (o.badge) $('ml-load').querySelector('.ver').append(o.badge);
+    // ONE combined bar: scene 0-5 %, pictures 5-85 %, building the film 85-90 %, sound 90-100 %
+    const barBox = $('ml-load').querySelector('.bar');
+    const prog = (a, b, f, what) => { const p = Math.round(100 * (a + (b - a) * Math.max(0, Math.min(1, f))));
+      bar.style.width = p + '%'; barBox.setAttribute('aria-valuenow', p); loadT.textContent = `\u23F3 Loading ${p}%` + (what ? ` \u00B7 ${what}` : ''); };
+    prog(0, .05, 0, 'scene');
+    // change log (generic): o.changelog = parsed data, or o.changelogUrl = JSON {show, entries:[{version,date,title,
+    // bullets,beats,timecode,tag,commit,branch}]}, newest first. Shown while loading; a failure only hides the cards.
+    const logReady = (async () => {
+      let cl = o.changelog;
+      if (!cl && o.changelogUrl) { try { const r = await fetch(o.changelogUrl, { cache: 'no-store' }); if (r.ok) cl = await r.json(); } catch (e) {} }
+      renderLog(cl, $('ml-log-in'));
+    })();
     const msg = s => { const m = $('ml-msg'); m.textContent = s; m.style.display = s ? 'block' : 'none'; };
     // load progress: count finished resource fetches against the asset count (no player change needed)
     // o.spec (optional): the scene already fetched and with absolute asset URLs (the launcher pins each asset
@@ -136,7 +212,8 @@
     const sceneBase = new URL(o.sceneUrl || location.href, location.href);
     const ents = Object.entries(spec0.assets || {}).filter(([, a]) => imgExt.test(a.src));
     const nAssets = ents.length; let seen = 0, failed = 0;
-    const tick = () => { seen++; bar.style.width = (100 * seen / Math.max(1, nAssets)) + '%'; loadT.textContent = `Loading pictures ${seen} / ${nAssets}`; };
+    const tick = () => { seen++; prog(.05, .85, seen / Math.max(1, nAssets), `pictures ${seen} / ${nAssets}`); };
+    prog(.05, .85, 0, `pictures 0 / ${nAssets}`);
     let next = 0;
     await Promise.all(Array.from({ length: 16 }, async () => {
       while (next < ents.length) {
@@ -152,11 +229,12 @@
     // the player resolves asset paths against the scene URL: give it the original URL, or a blob of the
     // prepared scene (its asset URLs are absolute then, so the base does not matter)
     const loadUrl = o.spec ? URL.createObjectURL(new Blob([JSON.stringify(spec0)], { type: 'application/json' })) : o.sceneUrl;
+    prog(.85, .9, 0, 'building the film');
     const film = await MuseScene.load(loadUrl, stage);
     const spec = film.spec, dur = spec.duration, fps = film.fps;
     const audio = MuseAudio.create(spec, o.sceneUrl || location.href);
-    loadT.textContent = 'Loading sound…';
-    await audio.load((d, n) => { loadT.textContent = `Loading sound ${d} / ${n}`; });
+    prog(.9, 1, 0, 'sound');
+    await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, missing };
     const beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
     const review = o.review && window.museReview;
@@ -169,7 +247,7 @@
     const [W, H] = spec.size;
     const ui = $('ml-ui'), big = $('ml-big'), scrub = $('ml-scrub'), fill = scrub.querySelector('.fill');
     const badge = $('ml-badge'), hint = $('ml-hint');
-    if (o.badge) badge.append(o.badge);
+    const mountBadge = () => { if (o.badge) badge.append(o.badge); };
     const land = () => innerWidth > innerHeight;
     const fit = () => {
       const L = land(); document.body.classList.toggle('ml-land', L); document.body.classList.toggle('ml-port', !L);
@@ -283,10 +361,20 @@
     });
     window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t;
     t = parseT(o.t); await draw(t); paint();
-    $('ml-load').remove(); ui.classList.remove('hide'); show(); fit();
-    if (wantFs()) showHint();
-    if (failed) msg(`${failed} picture(s) not on GitHub yet: shown as gaps (${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ', …' : ''})`);
-    window.museLive.ready = true;
+    // loading done: the page stays (cards readable) with a big Play button. Nothing plays until it is tapped.
+    // ?log=0 skips the page (old behaviour: paused player at once). museLive.dismiss() closes it without playing.
+    const finish = () => { const L = $('ml-load'); if (!L) return; L.remove(); document.body.classList.remove('ml-loading'); mountBadge(); ui.classList.remove('hide'); show(); fit();
+      if (wantFs()) showHint();
+      if (failed) msg(`${failed} picture(s) not on GitHub yet: shown as gaps (${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ', …' : ''})`); };
+    window.museLive.dismiss = finish;
+    const skip = new URLSearchParams(location.search).get('log') === '0';
+    if (skip) finish();
+    else {
+      prog(0, 1, 1, ''); $('ml-load').classList.add('ready'); $('ml-load-t').textContent = '';
+      const go = $('ml-go'); go.focus({ preventScroll: true });
+      go.onclick = async () => { if (touch && land()) enterFs(); finish(); await play(); flash(); };
+    }
+    window.museLive.ready = true; window.museLive.waitingForPlay = !skip;
   }
   window.MuseLive = { start, captions };
 })();
