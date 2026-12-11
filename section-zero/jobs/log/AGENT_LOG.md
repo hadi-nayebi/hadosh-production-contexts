@@ -190,3 +190,4 @@
 | eb433472 | J0115 P078-R resume B082a-d | 2026-12-11 04:55:05 | done (31b071f, ready for P086) |
 | 2026-12-11 04:58:02 | 8d67b836 | TOOL | J0087 done: live 7b9932f two voice modes; pipeline/wt = 7b9932f | end |
 | cc4ddc8d | P069 J0097 b036-040 rough build | 2026-12-11 05:06 | done (ffe4fa4) |
+| 931f828d | J0121 P067m merge full score | 2026-12-11 04:49:28 | running (waiting root lock J0128; whole-mix renders) |
