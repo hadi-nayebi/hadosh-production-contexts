@@ -1,0 +1,29 @@
+PASS fast order: fast-blocker fast-job1 fast-job2 fast-job3 fast-job4 
+PASS fast queue empty after run
+PASS fast stale tickets (dead pid + reused pid) removed
+PASS heavy order: heavy-blocker heavy-job1 heavy-job2 heavy-job3 heavy-job4 
+PASS heavy queue empty after run
+PASS heavy stale tickets (dead pid + reused pid) removed
+PASS killed waiter removed its ticket
+PASS fast refuses >40 frames
+PASS fast kills past hold limit (rc 124, HOLD_MAX=2 for test)
+PASS heavy logs OVER-HOLD (HOLD_MAX=1 for test)
+--- log (/tmp/p044.a3bW/render_slot.log)
+2026-12-11 01:59:17 | fast | 1 | - | - | - | - | STALE-TICKET removed 00000000.1
+2026-12-11 01:59:17 | fast | 999999 | - | - | - | - | STALE-TICKET removed 00000000.999999
+2026-12-11 01:59:17 | fast | 61629 | 0 | 2 | 0 | 1 | T1 bash -c echo fast-blocker >> /tmp/p044.a3bW/order; sleep 2
+2026-12-11 01:59:19 | fast | 61665 | 2 | 1 | 0 | 1 | T2 bash -c echo fast-job1 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:21 | fast | 61696 | 3 | 1 | 0 | 1 | T3 bash -c echo fast-job2 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:22 | fast | 61730 | 4 | 1 | 0 | 1 | T4 bash -c echo fast-job3 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:23 | fast | 61758 | 5 | 1 | 0 | 1 | T5 bash -c echo fast-job4 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:24 | heavy | 1 | - | - | - | - | STALE-TICKET removed 00000000.1
+2026-12-11 01:59:24 | heavy | 999999 | - | - | - | - | STALE-TICKET removed 00000000.999999
+2026-12-11 01:59:25 | heavy | 62107 | 0 | 3 | 0 | 1 | T1 bash -c echo heavy-blocker >> /tmp/p044.a3bW/order; sleep 2
+2026-12-11 01:59:27 | heavy | 62141 | 2 | 0 | 0 | 1 | T2 bash -c echo heavy-job1 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:28 | heavy | 62154 | 3 | 0 | 0 | 1 | T3 bash -c echo heavy-job2 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:29 | heavy | 62179 | 4 | 1 | 0 | 1 | T4 bash -c echo heavy-job3 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:30 | heavy | 62202 | 4 | 1 | 0 | 1 | T5 bash -c echo heavy-job4 >> /tmp/p044.a3bW/order; sleep 0.7
+2026-12-11 01:59:32 | heavy | 62496 | 0 | 2 | 0 | 1 | T6 sleep 2
+2026-12-11 01:59:34 | fast | 62570 | 0 | 0 | 64 | 41 | REFUSED true
+2026-12-11 01:59:34 | fast | 62572 | 0 | 2 | 124 | 1 | T6 sleep 10
+2026-12-11 01:59:37 | heavy | 62616 | 1 | 2 | 0 | 1 | OVER-HOLD(chunk it) T8 sleep 2

@@ -91,8 +91,14 @@ One canonical queue, outside every worktree; worktree copies of `tools/render_sl
 RENDER_LANE=fast ~/workspace/section-zero/polish/tools/render_slot.sh <≤40-frame command>     # e.g. review.py --time A B --fps F
 ~/workspace/section-zero/polish/tools/render_slot.sh <heavy chunk>                           # e.g. blender -b … -s 1 -e 24
 ```
-Every hold is logged to `plans/render_slot.log` (EST start | lane | pid | wait s | hold s | rc | frames | cmd); the holder is in
-`<lock>.owner`. Put the job id in the command's paths (e.g. `plans/jobs/J0033-…/`) so waits are attributed to the job.
+**FIFO, strictly in arrival order (P044, 02:00 EST 2026-12-11):** every call takes a numbered ticket in
+`plans/render_queue/<lane>/` and only the lowest ticket(s) (1, or `RENDER_SLOTS` on heavy) may try the lock — no more "whoever
+wakes first wins" (before: J0051 waited 4:25 and never got the heavy lock; J0053 waited 343 s on fast). Tickets of dead callers
+(pid gone or reused) are removed by the next waiter and logged `STALE-TICKET`; a killed waiter's trap removes its own ticket. A
+chunked heavy render re-queues at the BACK after each chunk, so other jobs interleave. `jobwatch.py` prints `queue <lane>: #1 T12
+pid… (J0059) → …` and tags a job `[queued fast#1]`. Tests: `plans/jobs/J0059-slot-fifo/test_fifo.sh`.
+Every hold is logged to `plans/render_slot.log` (EST start | lane | pid | wait s | hold s | rc | frames | T<ticket> cmd); the holder
+is in `<lock>.owner`. Put the job id in the command's paths (e.g. `plans/jobs/J0033-…/`) so waits are attributed to the job.
 - **Chunking (heavy):** a Blender/sequence render is called once per chunk sized so one hold ≤ 120 s (measure s/frame on the
   first chunk, then chunk = 120 s ÷ s/frame), re-queuing between chunks so fast checks and other jobs slip in. A hold over 120 s
   is logged `OVER-HOLD` and is a defect in that job's instruction.

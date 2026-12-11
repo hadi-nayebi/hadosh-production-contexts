@@ -1,0 +1,4 @@
+J0059  TOOL        6:15   25:11      2:47    6:15  SLOT   [queued fast#1,fast#2] P044 render-slot FIFO fairness (ticket queue per lane, stale cleanup, 
+slot render.fast.lock: 71172 2026-12-11 02:04:22 [fast] T11 /home/hatch/workspace/tools/venv-capture/bin/python system/capture/capture2.py system/scenes/tests/space3d-style-test.json - --only 82,83,84
+queue fast: #1 T12 pid71666 (J0059) → #2 T13 pid71691 (J0059)
+queue heavy: empty
