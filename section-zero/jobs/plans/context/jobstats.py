@@ -17,7 +17,8 @@ def fm(path):
             else: out[k] = v; cur = None
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
-now = datetime.datetime.now()
+from zoneinfo import ZoneInfo
+now = datetime.datetime.now(ZoneInfo('America/New_York')).replace(tzinfo=None)  # job times are EST; VM clock is UTC
 C = collections.Counter
 res = {'total': len(jobs),
        'status': dict(C(j.get('status') for j in jobs)),
@@ -35,7 +36,7 @@ ghosts = []
 for j in jobs:
     if j.get('status') == 'running':
         try:
-            u = datetime.datetime.strptime(j['updated'], '%Y-%m-%d %H:%M')
+            u = datetime.datetime.strptime(j['updated'].replace(' EST', '').strip()[:16], '%Y-%m-%d %H:%M')
             if (now - u).total_seconds() > 300: ghosts.append(j['id'])
         except Exception: ghosts.append(j['id'])
 res['ghost_running'] = ghosts

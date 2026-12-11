@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 20:27 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 20:32 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -52,9 +52,9 @@
 | 0048 | B048 | W | done 12:03 CTX-W-B048 (md, no json write) |
 | 0049 | B049 | W | done 12:06 CTX-W-B049 (md, no json write) |
 | 0050 | B050 | W | done 12:05 CTX-W-B050 (md, no json write) |
-| 0051 | B051 | W | pending |
-| 0052 | B052 | W | pending |
-| 0053 | B053 | W | pending |
+| 0051 | B051 | W | claimed by noema 2026-12-11 15:24 EST (r-021/r-022 lane CODE/DOC/W B049-B068) |
+| 0052 | B052 | W | claimed by noema 2026-12-11 15:24 EST (r-021/r-022 lane CODE/DOC/W B049-B068) |
+| 0053 | B053 | W | claimed by noema 2026-12-11 15:24 EST (r-021/r-022 lane CODE/DOC/W B049-B068) |
 | 0054 | B054 | W | pending |
 | 0055 | B055 | W | pending |
 | 0056 | B056 | W | pending |
@@ -2132,3 +2132,60 @@
 | 2138 | B034 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2139 | B035 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2140 | B046 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
+| 2141 | B001 | STD | pending 15:26 STD-B001 |
+| 2142 | B002 | STD | pending 15:26 STD-B002 |
+| 2143 | B003 | STD | pending 15:26 STD-B003 |
+| 2144 | B004 | STD | pending 15:26 STD-B004 |
+| 2145 | B005 | STD | pending 15:26 STD-B005 |
+| 2146 | B006 | STD | pending 15:26 STD-B006 |
+| 2147 | B007 | STD | pending 15:26 STD-B007 |
+| 2148 | B008 | STD | pending 15:26 STD-B008 |
+| 2149 | B009 | STD | pending 15:26 STD-B009 |
+| 2150 | B010 | STD | pending 15:26 STD-B010 |
+| 2151 | B011 | STD | pending 15:26 STD-B011 |
+| 2152 | B012 | STD | pending 15:26 STD-B012 |
+| 2153 | B013 | STD | pending 15:26 STD-B013 |
+| 2154 | B014 | STD | pending 15:26 STD-B014 |
+| 2155 | B015 | STD | pending 15:26 STD-B015 |
+| 2156 | B016 | STD | pending 15:26 STD-B016 |
+| 2157 | B017 | STD | pending 15:26 STD-B017 |
+| 2158 | B018 | STD | pending 15:26 STD-B018 |
+| 2159 | B019 | STD | pending 15:26 STD-B019 |
+| 2160 | B020 | STD | pending 15:26 STD-B020 |
+| 2161 | B021 | STD | pending 15:26 STD-B021 |
+| 2162 | B022 | STD | pending 15:26 STD-B022 |
+| 2163 | B023 | STD | pending 15:26 STD-B023 |
+| 2164 | B024 | STD | pending 15:26 STD-B024 |
+| 2165 | B025 | STD | pending 15:26 STD-B025 |
+| 2166 | B026 | STD | pending 15:26 STD-B026 |
+| 2167 | B027 | STD | pending 15:26 STD-B027 |
+| 2168 | B028 | STD | pending 15:26 STD-B028 |
+| 2169 | B029 | STD | pending 15:26 STD-B029 |
+| 2170 | B030 | STD | pending 15:26 STD-B030 |
+| 2171 | B031 | STD | pending 15:26 STD-B031 |
+| 2172 | B032 | STD | pending 15:26 STD-B032 |
+| 2173 | B033 | STD | pending 15:26 STD-B033 |
+| 2174 | B034 | STD | pending 15:26 STD-B034 |
+| 2175 | B035 | STD | pending 15:26 STD-B035 |
+| 2176 | B036 | STD | pending 15:26 STD-B036 |
+| 2177 | B037 | STD | pending 15:26 STD-B037 |
+| 2178 | B038 | STD | pending 15:26 STD-B038 |
+| 2179 | B039 | STD | pending 15:26 STD-B039 |
+| 2180 | B040 | STD | pending 15:26 STD-B040 |
+| 2181 | b041-045 | STD-T | pending 15:26 STD-T-b041-045 |
+| 2182 | b046-050 | STD-T | pending 15:26 STD-T-b046-050 |
+| 2183 | b051-055 | STD-T | pending 15:26 STD-T-b051-055 |
+| 2184 | b056-060 | STD-T | pending 15:26 STD-T-b056-060 |
+| 2185 | b061-065 | STD-T | pending 15:26 STD-T-b061-065 |
+| 2186 | b066-070 | STD-T | pending 15:26 STD-T-b066-070 |
+| 2187 | b071-075 | STD-T | pending 15:26 STD-T-b071-075 |
+| 2188 | b076-080 | STD-T | pending 15:26 STD-T-b076-080 |
+| 2189 | b081-085 | STD-T | pending 15:26 STD-T-b081-085 |
+| 2190 | b086-090 | STD-T | pending 15:26 STD-T-b086-090 |
+| 2191 | b091-095 | STD-T | pending 15:26 STD-T-b091-095 |
+| 2192 | b096-100 | STD-T | pending 15:26 STD-T-b096-100 |
+| 2193 | b101-105 | STD-T | pending 15:26 STD-T-b101-105 |
+| 2194 | b106-110 | STD-T | pending 15:26 STD-T-b106-110 |
+| 2195 | b111-115 | STD-T | pending 15:26 STD-T-b111-115 |
+| 2196 | b116-120 | STD-T | pending 15:26 STD-T-b116-120 |
+| 2197 | b121-124 | STD-T | pending 15:26 STD-T-b121-124 |

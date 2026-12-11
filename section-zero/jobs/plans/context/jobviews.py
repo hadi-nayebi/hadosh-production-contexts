@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Generated views from job files (HQ order hq-20261211-1524, Hadi 15:19).
+The job FILE (plans/jobs/ctx/*.md front matter) is the only state. This script regenerates
+  plans/CTX_JOBLIST.md   (one row per job file with a row number, ordered by row)
+  plans/context/STATS.csv (one row per review: block, all 19 columns)
+so the dashboard keeps working until the Space collector reads jobstats.py --json.
+Nobody edits those two files by hand any more.
+  --check  : compare with the current files, print differences, write nothing
+  (default): write both views (backs up the old ones under hidden_files/ctx-views-backup/)"""
+import csv, glob, io, os, re, sys, shutil, datetime
+P = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+D = P + 'jobs/ctx/'
+COLS = ['job', 'beat', 'pass', 'start', 'end', 'minutes', 'new_items', 'sourced_items', 'verified_ok',
+        'verified_wrong', 'duplicates', 'playbook_defects', 'effective', 'reviewer', 'json_writes',
+        'events_added', 'gaps_closed', 'plan_ready', 'authority_read']
+BACK = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/ctx-views-backup/')
+WORD = {'done': 'done', 'done-unreviewed': 'done-partial', 'skipped': 'done-skip', 'duplicate': 'duplicate-done',
+        'running': 'RUNNING', 'claimed': 'claimed', 'pending': 'pending'}
+
+def parse(path):
+    t = open(path).read()
+    m = re.match(r'^---\n(.*?)\n---\n?(.*)$', t, re.S)
+    fm, cur = {}, None
+    for l in (m.group(1).splitlines() if m else []):
+        if l.startswith('  ') and cur:
+            k, _, v = l.strip().partition(':'); fm[cur][k] = v.strip().strip('"')
+        else:
+            k, _, v = l.partition(':'); v = v.strip().strip('"')
+            if v == '' and k in ('review',): fm[k] = {}; cur = k
+            else: fm[k] = v; cur = None
+    return fm, (m.group(2) if m else t)
+
+def state_text(fm, body):
+    note = next((l.strip() for l in body.splitlines() if l.strip()), '')
+    st = fm.get('status', 'pending')
+    first = note.split()[0] if note else ''
+    want = WORD.get(st, st)
+    if note and (first == want or (st == 'skipped' and first.startswith('skip')) or
+                 (st == 'pending' and first == 'pending')):
+        return note
+    hhmm = (fm.get('updated') or '')[-5:]
+    return f"{want} {hhmm} {fm.get('id', '')}".replace('  ', ' ').strip()
+
+def build():
+    jobs = [parse(p) + (os.path.basename(p),) for p in sorted(glob.glob(D + '*.md'))]
+    rows, stats = [], []
+    for fm, body, name in jobs:
+        if fm.get('row', 'none') not in ('', 'none'):
+            rows.append((int(fm['row']), f"| {fm['row'].zfill(4)} | {fm.get('beat', '')} | {fm.get('family', '')} | {state_text(fm, body)} |"))
+        r = fm.get('review')
+        if isinstance(r, dict) and r.get('effective'):
+            s = {k: r.get(k, '') for k in COLS}
+            s['job'] = r.get('job') or fm.get('id', ''); s['verified_ok'] = r.get('verified_ok', r.get('ok', ''))
+            s['verified_wrong'] = r.get('verified_wrong', r.get('wrong', ''))
+            s['beat'] = s['beat'] or fm.get('beat', ''); s['pass'] = s['pass'] or fm.get('family', '')
+            stats.append(s)
+    rows.sort()
+    head = ('# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py '
+            f"({datetime.datetime.now().strftime('%Y-%m-%d %H:%M')} UTC). Do not edit; edit the job file.\n"
+            '| # | beat | pass | state |\n|---|---|---|---|\n')
+    jl = head + '\n'.join(r for _, r in rows) + '\n'
+    stats.sort(key=lambda s: (s['start'] or '99', s['job']))
+    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=COLS, quoting=csv.QUOTE_MINIMAL, lineterminator='\n')
+    w.writeheader(); w.writerows(stats)
+    return jl, buf.getvalue(), rows, stats
+
+def main():
+    # TRANSITION BRIDGE (remove once no worker briefed before 15:26 is alive): pull old-style
+    # list flips and STATS rows into the job files before regenerating the views.
+    if '--check' not in sys.argv and '--no-bridge' not in sys.argv:
+        import subprocess
+        subprocess.run([sys.executable, P + 'context/jobs_repair.py', '--from-list', '--import-stats'], check=True)
+    jl, sc, rows, stats = build()
+    old_rows = set(l.strip() for l in open(P + 'CTX_JOBLIST.md') if re.match(r'^\|\s*\d{3,4}\s*\|', l))
+    old_stats = [dict(r) for r in csv.DictReader(open(P + 'context/STATS.csv'))]
+    key = lambda s: (s['job'], s['effective'], s['verified_ok'], s['verified_wrong'], s['minutes'])
+    so, sn = sorted(map(key, old_stats)), sorted(map(key, stats))
+    rn = set(r for _, r in rows)
+    print(f'joblist rows: old {len(old_rows)} new {len(rows)} · state text changed {len(rn - old_rows)}')
+    print(f'STATS rows: old {len(old_stats)} new {len(stats)} · identical key fields: {so == sn}')
+    if so != sn:
+        print('  only old:', [k for k in so if k not in sn][:10]); print('  only new:', [k for k in sn if k not in so][:10])
+    if '--check' in sys.argv: return
+    lost = [k for k in so if k not in sn]
+    if lost or len(rows) < len(old_rows):
+        print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first', lost[:5]); sys.exit(1)
+    os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now().strftime('%H%M%S')
+    shutil.copy(P + 'CTX_JOBLIST.md', f'{BACK}CTX_JOBLIST-{ts}.md'); shutil.copy(P + 'context/STATS.csv', f'{BACK}STATS-{ts}.csv')
+    open(P + 'CTX_JOBLIST.md', 'w').write(jl); open(P + 'context/STATS.csv', 'w').write(sc)
+    # keep each file's body note equal to its view line, so the bridge never mistakes a stale
+    # view line for a newer state (front matter always wins)
+    for path in glob.glob(D + '*.md'):
+        t = open(path).read(); m = re.match(r'^(---\n.*?\n---\n?)(.*)$', t, re.S)
+        if not m: continue
+        fm, body = parse(path); line = state_text(fm, body)
+        lines = body.splitlines(); i = next((k for k, l in enumerate(lines) if l.strip()), None)
+        if i is None: open(path, 'w').write(m.group(1) + f'\n{line}\n'); continue
+        if lines[i].strip() == line: continue
+        # replace ONLY a status-note first line; a body that starts with an objective keeps it and gets the note prepended
+        if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|skip-\S+)\b', lines[i].strip()):
+            lines[i] = line
+        else:
+            lines = [line, ''] + lines
+        open(path, 'w').write(m.group(1) + '\n' + '\n'.join(lines).lstrip('\n') + '\n')
+    print('wrote both views')
+
+if __name__ == '__main__':
+    main()
