@@ -448,7 +448,10 @@
 
   // space3d node: draws "prims" of one space on a canvas the size of its box (DPR-aware).
   // Projected points are in the PARENT's px (the frame for top-level nodes); the canvas is offset by the box.
-  // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
+  // Glow (TOOL-GLOW, default off): any stroked prim may carry glow {blur px (6), alpha (0.5), width px (3x width), color?} = additive blurred halo
+  // under its strokes; prim kind "dots" may carry glow {blur (6), alpha (0.6), scale (2.5x radius), color?} = glowing dot (e.g. origin).
+  // Fan's own glow is a NUMBER (blur px for its fill); an object glow on a fan also gives its strokes the TOOL-GLOW halo.
+  // Prim kinds: line, arrow, polyline, fan, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader, sprite.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
   // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
   // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
@@ -486,6 +489,7 @@
     };
     // polyline-set assets are fetched once at build (see build: scene.json3d)
     for (const q of prims) if (q.p.kind === 'polylineSet') q.asset = scene.json3d.get(q.p.asset);
+    for (const q of prims) if (q.p.kind === 'plane') q.img = scene.planeImgs.get(q.p.asset);
     // tips of arrows/lines, for "tip:<id>" refs (current drawn end, world units)
     const lineEnds = (q, G, t) => {
       const p = q.p;
@@ -519,6 +523,13 @@
       const passes = st.strokes ? st.strokes.map(x => Object.assign({ color: st.color }, x)) : [{ color: st.color, width: st.width, dash: st.dash, cap: st.cap }];
       if (st.edge) passes.unshift({ color: st.edge.color, width: (st.width || passes[0].width) + 2 * (st.edge.width || 1), cap: st.cap, dash: st.dash });
       let wmax = 0;
+      if (st.glow) {  // TOOL-GLOW: additive blurred halo under the normal passes; prim option glow {blur, alpha, width?, color?}; off when absent
+        const g = st.glow, gw = Math.max(floor, (g.width === undefined ? (st.width || passes[0].width || 1.5) * 3 : g.width) * k);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = st.alpha * (g.alpha === undefined ? 0.5 : g.alpha);
+        ctx.filter = 'blur(' + ((g.blur === undefined ? 6 : g.blur) * k) + 'px)'; ctx.lineCap = st.cap || 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dashArr(st.dash));
+        ctx.beginPath(); ctx.moveTo(pts2[0][0], pts2[0][1]); for (let i = 1; i < pts2.length; i++) ctx.lineTo(pts2[i][0], pts2[i][1]);
+        ctx.strokeStyle = g.color || passes[passes.length - 1].color || st.color; ctx.lineWidth = gw; ctx.stroke(); ctx.restore();
+      }
       for (const ps of passes) {
         const P = offsetPath(pts2, (ps.dy || 0) * k), wpx = Math.max(floor, (ps.width === undefined ? 1.5 : ps.width) * k); wmax = Math.max(wmax, wpx);
         ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
@@ -594,6 +605,44 @@
     const pivotScale = (pts, piv, s) => s === 1 ? pts : pts.map(z => [piv[0] + (z[0] - piv[0]) * s, piv[1] + (z[1] - piv[1]) * s, z[2]]);
 
     // one prim -> list of draw items {depth, fn}
+    // T5: non-even atlas view pick. atlas {frames[], atlasAz[], atlasEl[], pick:"nearest", hysteresisDeg};
+    // view from tracks viewAz/viewEl (prim tracks or top-level) else from the scene camera (eye seen from the point,
+    // relative to az0 * azDir). Distance sqrt((daz*cos el)^2 + del^2), daz wrapped to +-180. Hysteresis is a pure
+    // function of frame time: replay the choice on a fixed 1/fps grid from (t - window) forward, starting from plain
+    // nearest, so a frame never depends on what was drawn before it (identity renders stay pixel-identical).
+    const atlasView = (q, P, t, G) => {
+      const p = q.p, ta = q.tr.viewAz || (p.viewAz !== undefined ? (q._vaz = q._vaz || scene.track(p.viewAz)) : undefined);
+      const te = q.tr.viewEl || (p.viewEl !== undefined ? (q._vel = q._vel || scene.track(p.viewEl)) : undefined);
+      let az, el;
+      if (ta === undefined || te === undefined) {
+        const C = space.camera(G, scene.spec.size), e = V3.sub(C.eye, P);
+        az = (Math.atan2(e[1], e[0]) * 180 / Math.PI - (p.az0 || 0)) * (p.azDir || 1);
+        el = Math.atan2(e[2], Math.hypot(e[0], e[1])) * 180 / Math.PI;
+      }
+      if (ta !== undefined) az = sample(ta, t, az || 0);
+      if (te !== undefined) el = sample(te, t, el || 0);
+      return [az, el];
+    };
+    const atlasDist = (A, i, az, el) => {
+      const da = ((((A.atlasAz[i] - az) % 360) + 540) % 360) - 180, de = A.atlasEl[i] - el;
+      return Math.hypot(da * Math.cos(el * Math.PI / 180), de);
+    };
+    const atlasNearest = (A, az, el) => { let b = 0, bd = Infinity; for (let i = 0; i < A.atlasAz.length; i++) { const d = atlasDist(A, i, az, el); if (d < bd) { bd = d; b = i; } } return b; };
+    function atlasPick(q, A, P, t, G) {
+      const N = Math.min(A.atlasAz.length, A.atlasEl.length, (q.p._imgs || []).length), h = A.hysteresisDeg || 0;
+      if (!N) return 0;
+      const [az, el] = atlasView(q, P, t, G);
+      if (!(h > 0)) return Math.min(atlasNearest(A, az, el), N - 1);
+      const dt = 1 / (scene.spec.fps || 30), W = A.hysteresisWindow === undefined ? 2 : A.hysteresisWindow;
+      const steps = Math.round(W / dt);
+      let cur = -1;
+      for (let k = steps; k >= 0; k--) {  // grid anchored to t's frame index so neighbouring frames agree
+        const tk = Math.round(t / dt) * dt - k * dt, off = tk - t, [a, e] = k ? atlasView(q, P, t + off, G + off) : [az, el];
+        const b = atlasNearest(A, a, e);
+        if (cur < 0 || atlasDist(A, b, a, e) < atlasDist(A, cur, a, e) - h) cur = b;
+      }
+      return Math.min(cur, N - 1);
+    }
     function items(q, C, t, G) {
       const p = q.p, out = [];
       const alpha = clamp01(val(q, 'opacity', t, G, p.opacity === undefined ? 1 : p.opacity));
@@ -604,7 +653,7 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
         strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
       // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
       const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
@@ -631,6 +680,22 @@
       } else if (p.kind === 'polyline') {
         const P3 = trim3(p.points.map(r => space.point(r, G)), clamp01(val(q, 'draw', t, G, 1)));
         if (P3.length > 1) push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, st); });
+      } else if (p.kind === 'fan') {  // T3: translucent triangle fan from a tip toward 3D points (glow-ready)
+        // {tip, points:[...], fill?, fillOpacity? (0.18), glow? (blur px), edges? "rays"|"outer"|"all"|"none" ("all"), closed?}
+        // track "draw" grows every ray from the tip (0..1); stroke style = the common prim fields (color, width, edge, strokes)
+        const d = clamp01(val(q, 'draw', t, G, 1)), T = space.point(p.tip, G);
+        const P3 = p.points.map(r => { const P = space.point(r, G); return V3.add(T, V3.mul(V3.sub(P, T), d)); });
+        if (d > 0 && P3.length > 1) push([T].concat(P3), () => {
+          const T2 = space.project(C, T), P2 = P3.map(P => space.project(C, P));
+          if (T2[2] <= C.near || P2.some(z => z[2] <= C.near)) return;
+          const fc = p.fill || color, fa = (p.fillOpacity === undefined ? 0.18 : p.fillOpacity) * alpha;
+          const n2 = P2.length - (p.closed ? 0 : 1);
+          for (let i = 0; i < n2; i++) { const tri = [T2, P2[i], P2[(i + 1) % P2.length]];
+            if (p.glow) fillPoly(tri, fc, fa * 0.6, p.glow); fillPoly(tri, fc, fa); }
+          const ed = p.edges || 'all';
+          if (ed === 'all' || ed === 'rays') for (const z of P2) strokePath([T2, z], st);
+          if (ed === 'all' || ed === 'outer') strokePath(p.closed ? P2.concat([P2[0]]) : P2, st);
+        });
       } else if (p.kind === 'rightAngle') {
         const at = space.point(p.at, G), [u, v] = p.axes.map(V3.norm), z = p.size || 0.15;
         const P3 = trim3([V3.add(at, V3.mul(u, z)), V3.add(at, V3.add(V3.mul(u, z), V3.mul(v, z))), V3.add(at, V3.mul(v, z))], clamp01(val(q, 'draw', t, G, 1)));
@@ -725,6 +790,9 @@
         const r0 = p.dotPx || 3;
         for (const nm of p.names) { const P = space.point(nm, G);
           push([P], () => { const z = space.project(C, P); if (z[2] <= C.near) return; const rr = r0 * s * (st.k || 1);
+            if (p.glow && typeof p.glow === 'object') { const g = p.glow; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = alpha * (g.alpha === undefined ? 0.6 : g.alpha);
+              ctx.filter = 'blur(' + ((g.blur === undefined ? 6 : g.blur) * (st.k || 1)) + 'px)'; ctx.fillStyle = g.color || p.fill || color; ctx.beginPath();
+              ctx.arc(z[0], z[1], rr * (g.scale === undefined ? 2.5 : g.scale), 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }  // TOOL-GLOW dot halo; off when absent
             ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = p.fill || color; ctx.beginPath(); ctx.arc(z[0], z[1], rr, 0, 2 * Math.PI); ctx.fill();
             if (p.ring) { ctx.lineWidth = p.ring.width || 1; ctx.strokeStyle = p.ring.color; ctx.stroke(); } ctx.restore(); }); }
       } else if (p.kind === 'curve' || p.kind === 'bundle') {  // R43-family roads (see curveSamples / bundleRoads)
@@ -741,6 +809,59 @@
           if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
             push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
         }
+      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12), layer:"ground" (T10: draw under all depth-sorted prims)}
+        // subdivided N x N; each cell = two affine-mapped image triangles. T8: cells are drawn at alpha 1 into an offscreen
+        // canvas sized to the plane's device bounding box (cell clips overlap ~0.6px there, hiding AA seams), the result is
+        // trimmed to the exact plane outline, then composited ONCE with the prim opacity (no double-blending in overlaps).
+        const im = q.img, N = Math.max(1, Math.round(p.subdiv || 12)), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+        const K = p.corners.map(r => space.point(r, G));
+        const W3 = (u, v) => V3.add(V3.lerp(K[0], K[1], u), V3.mul(V3.sub(V3.lerp(K[3], K[2], u), V3.lerp(K[0], K[1], u)), v));
+        const front = P => C.affine || V3.dot(V3.sub(P, C.eye), C.view) > C.near;
+        const cells = [], all3 = [];
+        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+          const uv = [[i / N, j / N], [(i + 1) / N, j / N], [(i + 1) / N, (j + 1) / N], [i / N, (j + 1) / N]];
+          const P3 = uv.map(([u, v]) => W3(u, v));
+          if (!P3.every(front)) continue;  // cell behind near plane
+          cells.push({ uv, P3 }); for (const P of P3) all3.push(P);
+        }
+        if (cells.length) push(all3, () => {
+          const M = ctx.getTransform(), dev = S => [M.a * S[0] + M.c * S[1] + M.e, M.b * S[0] + M.d * S[1] + M.f];
+          for (const c of cells) c.S = c.P3.map(P => space.project(C, P));
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          for (const c of cells) for (const S of c.S) { const d = dev(S); x0 = Math.min(x0, d[0]); y0 = Math.min(y0, d[1]); x1 = Math.max(x1, d[0]); y1 = Math.max(y1, d[1]); }
+          x0 = Math.max(Math.floor(x0) - 2, -4096); y0 = Math.max(Math.floor(y0) - 2, -4096);
+          x1 = Math.min(Math.ceil(x1) + 2, ctx.canvas.width + 4096); y1 = Math.min(Math.ceil(y1) + 2, ctx.canvas.height + 4096);
+          // only the part on the target canvas matters
+          x0 = Math.max(x0, 0); y0 = Math.max(y0, 0); x1 = Math.min(x1, ctx.canvas.width); y1 = Math.min(y1, ctx.canvas.height);
+          const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0) return;
+          const oc = q.planeCv || (q.planeCv = document.createElement('canvas')); oc.width = w; oc.height = h;  // resize also clears
+          const o = oc.getContext('2d'); o.imageSmoothingEnabled = ctx.imageSmoothingEnabled;
+          const base = [M.a, M.b, M.c, M.d, M.e - x0, M.f - y0];
+          const tri = (s0, s1, s2, t0, t1, t2) => {  // screen pts s*, image pts t*
+            const d = (t1[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (t1[1] - t0[1]); if (Math.abs(d) < 1e-9) return;
+            const ex = [s1[0] - s0[0], s2[0] - s0[0]], ey = [s1[1] - s0[1], s2[1] - s0[1]];
+            const ux = [t1[0] - t0[0], t2[0] - t0[0]], uy = [t1[1] - t0[1], t2[1] - t0[1]];
+            const a = (ex[0] * uy[1] - ex[1] * uy[0]) / d, c = (ex[1] * ux[0] - ex[0] * ux[1]) / d;
+            const b = (ey[0] * uy[1] - ey[1] * uy[0]) / d, dd = (ey[1] * ux[0] - ey[0] * ux[1]) / d;
+            const cx = (s0[0] + s1[0] + s2[0]) / 3, cy = (s0[1] + s1[1] + s2[1]) / 3;  // expand clip ~0.6px (safe: alpha 1, trimmed below)
+            const g = P => { const dx = P[0] - cx, dy = P[1] - cy, l = Math.hypot(dx, dy) || 1; return [P[0] + dx / l * 0.6, P[1] + dy / l * 0.6]; };
+            const A = g(s0), B = g(s1), Cc = g(s2);
+            o.save(); o.setTransform(...base); o.beginPath(); o.moveTo(A[0], A[1]); o.lineTo(B[0], B[1]); o.lineTo(Cc[0], Cc[1]); o.closePath(); o.clip();
+            o.transform(a, b, c, dd, s0[0] - a * t0[0] - c * t0[1], s0[1] - b * t0[0] - dd * t0[1]);
+            o.drawImage(im, 0, 0); o.restore();
+          };
+          for (const c of cells) {
+            const T = c.uv.map(([u, v]) => [u * iw, v * ih]);
+            tri(c.S[0], c.S[1], c.S[2], T[0], T[1], T[2]); tri(c.S[0], c.S[2], c.S[3], T[0], T[2], T[3]);
+          }
+          // fill any residual sub-pixel AA gaps inside the plane: self-composite (same pixels, alpha a -> 1-(1-a)^4)
+          o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.drawImage(oc, 0, 0); o.drawImage(oc, 0, 0); o.restore();
+          // trim the expansion back to the exact outline of the visible cells (union of their quads)
+          o.save(); o.setTransform(...base); o.globalCompositeOperation = 'destination-in'; o.beginPath();
+          for (const c of cells) { o.moveTo(c.S[0][0], c.S[0][1]); for (let k = 1; k < 4; k++) o.lineTo(c.S[k][0], c.S[k][1]); o.closePath(); }
+          o.fillStyle = '#000'; o.fill('nonzero'); o.restore();
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(oc, x0, y0); ctx.restore();
+        });
       } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
         const P = space.point(p.from, G);
         push([P], () => {
@@ -748,14 +869,37 @@
           const [fx, fy] = p.to.attach || [0.5, 0.5], tx = box[0] + box[2] * fx, ty = box[1] + box[3] * fy;
           strokePath([a, [tx, ty]], st);
         });
+      } else if (p.kind === 'sprite') {  // T2: image billboard at a 3D point, scaled by depth; atlas picks a view by camera azimuth
+        // {at (point name | [x,y,z]), asset | atlas [ids...], size (world width at the point, default 1),
+        //  anchor [ax, ay] (0..1 of image, default [0.5, 1] bottom centre), az0 (deg, azimuth of atlas[0]), azDir (+1 | -1)}
+        // atlas may also be {frames, atlasAz, atlasEl, pick:'nearest', hysteresisDeg} (T5, non-even views; see atlasPick)
+        // tracks: opacity, scale. Atlas view i covers azimuth az0 + i*360/N (nearest), azimuth = eye seen from the point.
+        const P = Array.isArray(p.at) ? p.at : space.point(p.at, G), imgs = p._imgs || [];
+        push([P], () => {
+          const z = space.project(C, P); if (z[2] <= C.near || !imgs.length) return;
+          let im = imgs[0];
+          const A = p.atlas && !Array.isArray(p.atlas) ? p.atlas : null;
+          if (A && A.atlasAz && A.atlasEl && imgs.length > 1) im = imgs[atlasPick(q, A, P, t, G)];
+          else if (imgs.length > 1 && !C.affine) {
+            const e = V3.sub(C.eye, P), az = Math.atan2(e[1], e[0]) * 180 / Math.PI;
+            const rel = ((((az - (p.az0 || 0)) * (p.azDir || 1)) % 360) + 360) % 360;
+            im = imgs[Math.round(rel / (360 / imgs.length)) % imgs.length];
+          }
+          const R = C.right || [1, 0, 0], z2 = space.project(C, V3.add(P, V3.mul(R, p.size || 1)));
+          const wpx = (Math.abs(z2[0] - z[0]) || im.naturalWidth) * s, hpx = wpx * im.naturalHeight / im.naturalWidth;
+          const [ax, ay] = p.anchor || [0.5, 1];
+          ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, z[0] - ax * wpx, z[1] - ay * hpx, wpx, hpx); ctx.restore();
+        });
       } else throw Error('space3d ' + n.id + ': unknown prim kind ' + p.kind);
       return out;
     }
 
     function drawAt(G, t) {
       const C = space.camera(G, scene.spec.size); let all = [];
-      for (const q of prims) all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j })));
-      if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
+      // T10: prims with layer:"ground" (e.g. a table/floor plane) draw first, in declaration order, under every depth-sorted prim
+      for (const q of prims) { const gr = q.p.layer === 'ground' ? 1 : 0; all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j, gr }))); }
+      if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.gr - a.gr) || (a.gr ? a.o - b.o : 0) || (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
+      else if (all.some(it => it.gr)) all.sort((a, b) => (b.gr - a.gr) || (a.o - b.o));
       for (const it of all) it.fn();
     }
     const mb = n.motionBlur, tmp = mb ? document.createElement('canvas') : null;
@@ -1021,6 +1165,10 @@
         };
       } else if (n.type === 'space3d') {
         for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
+        for (const pr of n.prims || []) if (pr.kind === 'sprite') {  // preload sprite images (asset or atlas views)
+          pr._imgs = await Promise.all((pr.atlas ? (Array.isArray(pr.atlas) ? pr.atlas : pr.atlas.frames) : [pr.asset]).map(async id => { const im = new Image(); im.src = (await this.image(id)).src; await im.decode(); return im; }));
+        }
+        for (const pr of n.prims || []) if (pr.kind === 'plane') { const im = await this.image(pr.asset); (this.planeImgs = this.planeImgs || new Map()).set(pr.asset, im); }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
