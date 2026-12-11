@@ -1,0 +1,123 @@
+{
+ "9c49d79": {
+  "time": "22:42:00",
+  "files": [
+   "section-zero/muse-polish/system/capture/capture2.py",
+   "section-zero/muse-polish/system/capture/review.py",
+   "section-zero/muse-polish/system/capture/scene_include.py",
+   "section-zero/muse-polish/system/compiler/v2/live.js",
+   "section-zero/muse-polish/system/compiler/v2/player.js",
+   "section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b001-005.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b006-010.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b011-015.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b016-020.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b021-025.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b026-030.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b031-035.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b036-040.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b041-045.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b046-050.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b051-055.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b056-060.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b061-065.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b066-070.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b071-075.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b076-080.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b081-085.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b086-090.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b091-095.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b096-100.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b101-105.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b106-107.json",
+   "section-zero/muse-polish/tools/measure_mix.py",
+   "section-zero/muse-polish/tools/render_slot.sh",
+   "section-zero/muse-polish/tools/scene_motion.py",
+   "section-zero/muse-polish/tools/split_config.section-zero.json",
+   "section-zero/muse-polish/tools/split_scene.py",
+   "section-zero/muse-polish/tools/sz_job.py",
+   "section-zero/muse-polish/tools/validate_scene.py"
+  ],
+  "msg": "v19: scene split into a root + one fragment per five-beat stretch (no picture or sound change), generic $include, pipeline tools\n\nHadi 2026-12-10 21:43: parallel pipeline, so workers can improve different parts of the video at the same time.\n- Generic, video-agnostic includes: MuseScene.resolveIncludes in compiler/v2/player.js (load() uses it; live.js and the\n  capture audio page too), mirrored in system/capture/scene_include.py for review.py, capture2.py, validate_scene.py,\n  measure_mix.py, scene_motion.py. {\"$include\":\"file#/ptr\"} in an array splices that array in place; \"$include\" in an\n  object merges keys (a key defined twice is an error = one owner per entry).\n- system/scenes/section-zero-b001-035.final.json is now the ROOT (497 KB: objective, story, units, set, grade, warps,\n  cameras, master, score, shared assets/cues/tracks, room/table, shell groups); system/scenes/section-zero/bNNN-MMM.json\n  are 22 fragments (beats, owned render subtrees, voice clips, -bNNN signals/cues). Made by tools/split_scene.py with\n  tools/split_config.section-zero.json (ownership table).\n- Proof (on a7e1b7a): joined film == monolith (deep equal); 105 frames incl. every beat start/mid/end B001-B035\n  md5-identical to a second monolith render (the monolith itself varies run to run in 5 frames >= 223.4 s, <= 8/255,\n  pre-existing); full 240 s audio within the monolith's own run-to-run noise (<= 1.8e-7, -135 dBFS); validator 0/0/0.\n- review.py warm server fixed: it now renders each job's own scene from any worktree (/fs/<path>), rebuilds #stage after a\n  failed load and drops a broken page (was: every job fell back to ~85 s cold renders). MUSE_REVIEW_PORTFILE for tests.\n- capture2.py: page load waits up to 15 min (renders queue on a busy VM).\n- tools/sz_job.py (job ledger plans/JOBS.md, real-clock timing, file locks, API worktrees, one-commit jobs, guarded\n  integration after a REVIEW PASS) and tools/render_slot.sh (one render at a time on this VM). Rules: plans/DISPATCH.md."
+ },
+ "0b7cf67": {
+  "time": "22:05:29",
+  "files": [
+   "section-zero/muse-polish/plans/PIPELINE_LESSONS.md"
+  ],
+  "msg": "plans: PIPELINE_LESSONS.md \u2014 OPEVC/Condense lessons from Luna's job system (RES, 112132f5)"
+ },
+ "edf7f23": {
+  "time": "22:13:14",
+  "files": [
+   "section-zero/muse-polish/section-zero/muse-polish/plans/observe/OBS_motion-meaning_B001-035.md",
+   "section-zero/muse-polish/section-zero/muse-polish/plans/observe/motion-meaning/assets_size-trials.png",
+   "section-zero/muse-polish/section-zero/muse-polish/plans/observe/motion-meaning/evidence_B018-019_stamp_sequence_v16.jpg",
+   "section-zero/muse-polish/section-zero/muse-polish/plans/observe/motion-meaning/evidence_chatgpt_cut_B018.jpg",
+   "section-zero/muse-polish/section-zero/muse-polish/plans/observe/motion-meaning/hadi_crop_marks.png"
+  ],
+  "msg": "J0003 OBSERVE: motion-meaning audit B001-035 + B018 stamp answer (Hadi 21:59)"
+ },
+ "cde2be9": {
+  "time": "22:51:59",
+  "files": [
+   "section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b011-015.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b016-020.json",
+   "section-zero/muse-polish/system/scenes/section-zero/b031-035.json"
+  ],
+  "msg": "J0005 B016-020: PLN-b016-020 steps 1-17 (EXE-J0005)"
+ },
+ "04f9675": {
+  "time": "22:46:10",
+  "files": [
+   "section-zero/muse-polish/plans/observe/DEFECTS_B001-035.md",
+   "section-zero/muse-polish/plans/observe/defects/ev_B021_128s.jpg",
+   "section-zero/muse-polish/plans/observe/defects/ev_label_size_B035.jpg",
+   "section-zero/muse-polish/plans/observe/defects/pulse_align.json",
+   "section-zero/muse-polish/plans/observe/defects/pulse_align_b010_b021.json"
+  ],
+  "msg": "OBSERVE job: DEFECTS_B001-035 (live v18 a7e1b7a) \u2014 11 defects, pulse alignment, evidence [agent 40045842]"
+ },
+ "c58a579": {
+  "time": "22:55:14",
+  "files": [
+   "section-zero/muse-polish/plans/observe/OBS_values-vs-directions.md"
+  ],
+  "msg": "OBSERVE J0007: values vs directions (Hadi idea 22:21, confirmed 22:51)"
+ },
+ "46e622b": {
+  "time": "22:59:13",
+  "files": [
+   "section-zero/muse-polish/plans/observe/OBS_concept-ladder.md",
+   "section-zero/muse-polish/plans/observe/concept-ladder/concept_ladder.png",
+   "section-zero/muse-polish/plans/observe/concept-ladder/make_ladder.py"
+  ],
+  "msg": "J0009 OBS-P006 concept ladder + concept sphere observation (P006)"
+ },
+ "a82e042": {
+  "time": "23:02:13",
+  "files": [
+   "section-zero/muse-polish/plans/plan/PLN-values-vs-directions.md"
+  ],
+  "msg": "PLN-values-vs-directions: wording L1-L3, slots, execution + verification lists (J0011, P013)"
+ },
+ "2bd5997": {
+  "time": "23:01:39",
+  "files": [
+   "HQ.json"
+  ],
+  "msg": "HQ: m-muse-006 voice-take request, values vs directions (PLN-values-vs-directions, J0011)"
+ },
+ "e04c1fb": {
+  "time": "23:13:21",
+  "files": [
+   "section-zero/muse-polish/plans/observe/OBS_language-transition.md",
+   "section-zero/muse-polish/plans/observe/language-transition/OBS_language-transition_infographic.png",
+   "section-zero/muse-polish/plans/observe/language-transition/crop_B085m.png",
+   "section-zero/muse-polish/plans/observe/language-transition/crop_B086z.png",
+   "section-zero/muse-polish/plans/observe/language-transition/infographic.py"
+  ],
+  "msg": "J0015 OBS-P007 language-space transition (Sheets proposal)"
+ }
+}
