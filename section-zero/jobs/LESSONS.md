@@ -37,3 +37,4 @@
 | 2026-12-11 05:25:55 | J0145 | REVIEW | none: brief's 1065 limit used hull rest 1062; sail tip at rest is 1067 but above label rows; future clearance checks should measure in label rows |
 | 2026-12-11 05:27:15 | J0124 | REVIEW | REVIEW: add 'combined include load' check — load live root + every pending stretch fragment together before PASS (asset-id collision label-speed only showed when b036+b041 met) (edited in place) |
 | 2026-12-11 05:27:23 | J0131 | REVIEW | REVIEW: sync onto live with a 2-parent merge commit + additive root includes when GitHub merge 409s on the root (syncmerge.py in J0131) (edited in place) |
+| 2026-12-11 05:27:36 | J0119 | JSON-M | JSON-M: none → film/node clock conversion + moving-outline label check (edited in place) |
