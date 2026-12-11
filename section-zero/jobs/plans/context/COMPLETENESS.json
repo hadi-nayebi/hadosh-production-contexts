@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11 16:11 EST",
+ "generated": "2026-12-11 17:33 EST",
  "beats": 124,
- "overall": 10.5,
+ "overall": 11.6,
  "schema": "v2-11rows",
  "req_keys": [
   "clock",
@@ -17,17 +17,17 @@
   "handoff"
  ],
  "plan_ready": 0,
- "all_rows_met": 0,
+ "all_rows_met": 1,
  "req_overall": {
   "clock": 7.3,
   "cut": 11.3,
-  "frames": 0.0,
+  "frames": 2.5,
   "live": 10.3,
-  "chatgpt": 17.7,
+  "chatgpt": 26.6,
   "hadi": 21.0,
   "style": 11.3,
   "concepts": 32.3,
-  "audio": 0.0,
+  "audio": 0.8,
   "assets": 1.6,
   "handoff": 1.6
  },
@@ -43,8 +43,8 @@
    "na": 0
   },
   "frames": {
-   "met": 0,
-   "not_met": 40,
+   "met": 1,
+   "not_met": 39,
    "na": 84
   },
   "live": {
@@ -53,8 +53,8 @@
    "na": 85
   },
   "chatgpt": {
-   "met": 22,
-   "not_met": 102,
+   "met": 33,
+   "not_met": 91,
    "na": 0
   },
   "hadi": {
@@ -73,8 +73,8 @@
    "na": 0
   },
   "audio": {
-   "met": 0,
-   "not_met": 124,
+   "met": 1,
+   "not_met": 123,
    "na": 0
   },
   "assets": {
@@ -89,12 +89,12 @@
   }
  },
  "weakest": [
-  "frames",
   "audio",
-  "assets"
+  "assets",
+  "handoff"
  ],
- "gaps_open": 230,
- "checked_rows": 281,
+ "gaps_open": 234,
+ "checked_rows": 354,
  "units": [
   {
    "name": "Opening + one number",
@@ -102,7 +102,7 @@
    "first": "B001",
    "last": "B020",
    "beats": 20,
-   "score": 10.5,
+   "score": 11.4,
    "live_beats": 20,
    "status": "live",
    "gaps_open": 10,
@@ -118,7 +118,7 @@
     "cut": 0,
     "frames": 0,
     "live": 0,
-    "chatgpt": 15,
+    "chatgpt": 25,
     "hadi": 0,
     "style": 0,
     "concepts": 100,
@@ -136,8 +136,8 @@
    "score": 19.6,
    "live_beats": 13,
    "status": "live",
-   "gaps_open": 50,
-   "checked": 11,
+   "gaps_open": 54,
+   "checked": 35,
    "collections": [
     "b021-025",
     "b026-030",
@@ -163,11 +163,11 @@
    "first": "B034",
    "last": "B048",
    "beats": 15,
-   "score": 48.5,
+   "score": 49.7,
    "live_beats": 6,
    "status": "part live",
    "gaps_open": 151,
-   "checked": 219,
+   "checked": 228,
    "collections": [
     "b031-035",
     "b036-040",
@@ -177,13 +177,13 @@
    "req": {
     "clock": 47,
     "cut": 80,
-    "frames": 0,
+    "frames": 14,
     "live": 67,
     "chatgpt": 87,
     "hadi": 87,
     "style": 80,
     "concepts": 47,
-    "audio": 0,
+    "audio": 7,
     "assets": 13,
     "handoff": 13
    }
@@ -194,11 +194,11 @@
    "first": "B049",
    "last": "B077",
    "beats": 28,
-   "score": 4.0,
+   "score": 5.6,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 19,
-   "checked": 46,
+   "checked": 66,
    "collections": [
     "b046-050",
     "b051-055",
@@ -213,7 +213,7 @@
     "cut": 7,
     "frames": null,
     "live": null,
-    "chatgpt": 7,
+    "chatgpt": 21,
     "hadi": 7,
     "style": 7,
     "concepts": 0,
@@ -228,11 +228,11 @@
    "first": "B078",
    "last": "B086",
    "beats": 19,
-   "score": 0.0,
+   "score": 2.9,
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 0,
-   "checked": 0,
+   "checked": 20,
    "collections": [
     "b076-080",
     "b081-085",
@@ -243,7 +243,7 @@
     "cut": 0,
     "frames": null,
     "live": null,
-    "chatgpt": 0,
+    "chatgpt": 26,
     "hadi": 0,
     "style": 0,
     "concepts": 0,
@@ -317,8 +317,8 @@
     "B019",
     "B020"
    ],
-   "score": 0.105,
-   "score_pct": 10.5,
+   "score": 0.114,
+   "score_pct": 11.4,
    "status": "live"
   },
   {
@@ -373,8 +373,8 @@
     "B047",
     "B048"
    ],
-   "score": 0.485,
-   "score_pct": 48.5,
+   "score": 0.497,
+   "score_pct": 49.7,
    "status": "part live"
   },
   {
@@ -415,8 +415,8 @@
     "B076",
     "B077"
    ],
-   "score": 0.04,
-   "score_pct": 4.0,
+   "score": 0.056,
+   "score_pct": 5.6,
    "status": "not built"
   },
   {
@@ -448,8 +448,8 @@
     "B086d",
     "B086e"
    ],
-   "score": 0.0,
-   "score_pct": 0.0,
+   "score": 0.029,
+   "score_pct": 2.9,
    "status": "not built"
   },
   {
@@ -602,14 +602,14 @@
    "beat": "B005",
    "n": 5,
    "collection": "b001-005",
-   "score": 9.1,
-   "score01": 0.091,
+   "score": 18.2,
+   "score01": 0.182,
    "met": {
     "clock": false,
     "cut": false,
     "frames": false,
     "live": false,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": true,
@@ -627,14 +627,14 @@
    "beat": "B006",
    "n": 6,
    "collection": "b006-010",
-   "score": 9.1,
-   "score01": 0.091,
+   "score": 18.2,
+   "score01": 0.182,
    "met": {
     "clock": false,
     "cut": false,
     "frames": false,
     "live": false,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": true,
@@ -1242,9 +1242,9 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 4,
+   "gaps_open": 6,
    "plan_ready": false,
-   "checked": 1,
+   "checked": 6,
    "live": true,
    "built": true
   },
@@ -1267,9 +1267,9 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 4,
+   "gaps_open": 5,
    "plan_ready": false,
-   "checked": 1,
+   "checked": 9,
    "live": true,
    "built": true
   },
@@ -1292,9 +1292,9 @@
     "assets": false,
     "handoff": false
    },
-   "gaps_open": 3,
+   "gaps_open": 4,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 6,
    "live": true,
    "built": true
   },
@@ -1319,7 +1319,7 @@
    },
    "gaps_open": 3,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 5,
    "live": true,
    "built": true
   },
@@ -1377,18 +1377,18 @@
    "beat": "B036",
    "n": 36,
    "collection": "b036-040",
-   "score": 81.8,
-   "score01": 0.818,
+   "score": 100.0,
+   "score01": 1.0,
    "met": {
     "clock": true,
     "cut": true,
-    "frames": false,
+    "frames": true,
     "live": true,
     "chatgpt": true,
     "hadi": true,
     "style": true,
     "concepts": true,
-    "audio": false,
+    "audio": true,
     "assets": true,
     "handoff": true
    },
@@ -1519,7 +1519,7 @@
    },
    "gaps_open": 6,
    "plan_ready": false,
-   "checked": 47,
+   "checked": 52,
    "live": false,
    "built": false
   },
@@ -1644,7 +1644,7 @@
    },
    "gaps_open": 7,
    "plan_ready": false,
-   "checked": 2,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -1669,7 +1669,7 @@
    },
    "gaps_open": 10,
    "plan_ready": false,
-   "checked": 20,
+   "checked": 21,
    "live": false,
    "built": false
   },
@@ -1694,7 +1694,7 @@
    },
    "gaps_open": 9,
    "plan_ready": false,
-   "checked": 13,
+   "checked": 14,
    "live": false,
    "built": false
   },
@@ -1719,7 +1719,7 @@
    },
    "gaps_open": 10,
    "plan_ready": false,
-   "checked": 21,
+   "checked": 23,
    "live": false,
    "built": false
   },
@@ -1744,7 +1744,7 @@
    },
    "gaps_open": 9,
    "plan_ready": false,
-   "checked": 25,
+   "checked": 27,
    "live": false,
    "built": false
   },
@@ -2277,14 +2277,14 @@
    "beat": "B074",
    "n": 74,
    "collection": "b071-075",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2294,7 +2294,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2302,14 +2302,14 @@
    "beat": "B075",
    "n": 75,
    "collection": "b071-075",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2319,7 +2319,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2352,14 +2352,14 @@
    "beat": "B076",
    "n": 76,
    "collection": "b076-080",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2369,7 +2369,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2377,14 +2377,14 @@
    "beat": "B077",
    "n": 77,
    "collection": "b076-080",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2394,7 +2394,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2402,14 +2402,14 @@
    "beat": "B078",
    "n": 78,
    "collection": "b076-080",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2419,7 +2419,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2427,14 +2427,14 @@
    "beat": "B079",
    "n": 79,
    "collection": "b076-080",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2444,7 +2444,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2477,14 +2477,14 @@
    "beat": "B080",
    "n": 80,
    "collection": "b076-080",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2494,7 +2494,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2502,14 +2502,14 @@
    "beat": "B081",
    "n": 81,
    "collection": "b081-085",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2519,7 +2519,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
@@ -2527,14 +2527,14 @@
    "beat": "B082",
    "n": 82,
    "collection": "b081-085",
-   "score": 0.0,
-   "score01": 0.0,
+   "score": 11.1,
+   "score01": 0.111,
    "met": {
     "clock": false,
     "cut": false,
     "frames": null,
     "live": null,
-    "chatgpt": false,
+    "chatgpt": true,
     "hadi": false,
     "style": false,
     "concepts": false,
@@ -2544,7 +2544,7 @@
    },
    "gaps_open": 0,
    "plan_ready": false,
-   "checked": 0,
+   "checked": 4,
    "live": false,
    "built": false
   },
