@@ -12,3 +12,4 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v3 (2026-12-11 12:50) — ORIGINS section (main/context/learning/reviews/Noema) + Noema mirror block.
 - v2 (2026-12-11 12:42) — SKIPPED state shown (J 0/124 ⏭ 124, fifth job tile), lane age labels clamped, FLOW reflow < 480 px.
 - v1 (2026-12-11 12:34) — create: FLOW, SWARMS, LANES, film, jobs, quality, agents, stretch board, beat grid, Ravi vs Noema; push_snapshot/get_latest actions.
+- **v11** (2026-12-11 17:12 EST) — Video tree first level = 17 ARC steps from tree.arc (collector v14+): number, short name, bar %, beats; shared ranges (1/2, 5/6, 8/9, 10–13) dashed amber + bracket 'split not decided'; 6 groups behind Groups toggle; tap step → Hadi sentence/camera/hint → collections → beats (chips, link, sync); deepest 'Open questions': status, tagged/firm, gaps, rule, ARC link. Landscape two columns. Builder probe phone width, no clipping. Not checked on Hadi's phone.
