@@ -3,10 +3,11 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-Measured (CND-6, n=7 single-change reviews 05:26–06:23): median **5:20** (p25 3:19, p75 7:02; CND-3 was 2:52, n=14).
-Stretch verify (+ integrate): **23:09** (J0181, paused on the root lock) after 19:34 / 31:08 in CND-3, against an 8–15 min
-target; the overrun is render-queue load and lock waits, not checking. Build+review on the branch while a lock is held;
-take the lock only for the merge itself (`job resume` refuses a REVIEW job — no `--of`; start a new REVIEW `--of <author job> --lock root` just for the merge, J0204). Check JSON first (P099 rule), render only flagged spots. Log each check row.
+Measured (CND-7, n=7 reviews 06:22–07:09): median **9:40** (p25 2:03, p75 23:09; CND-6 5:20). Pure delta/sync reviews
+0:21–2:03; pulse/music reviews 9:40–10:46; review+integrate 25:40 (J0197, incl. a fix + re-render) and 23:09+4:32 (J0181→J0204).
+Target 8–15 min per stretch. Overruns are CPU load (4 validators in parallel: one run took 7:45) and lock waits, not checking.
+Build+review on the branch while a lock is held; take the lock only for the merge itself (`job resume` refuses a REVIEW
+job until P134: start a new REVIEW `--of <author job> --lock root` just for the merge, J0204). Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
 - **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
@@ -37,13 +38,15 @@ B. **Combined state.** Load live root + EVERY pending stretch fragment together 
    only show when stretches meet: J0124 found `label-speed` in b036+b041). Rebase/sync onto the latest live head first.
    List every layer whose time end is open (1e9) and render one frame after its stretch ends: a never-ending layer
    leaks under the next stretch the moment that stretch has a gap (B040 tray under B083, J0173; word-map at 557 s, J0182).
-C. **Clocks and onsets, re-measured.** Convert word/film times to the node clock (node = film − 2.1333 s after 33.466 s)
-   for node TRACK keys only — signal `at` values are film time (G), J0188; prove a pulse with a pre/peak frame pair diff.
-   before judging any key, after reading which clock the voice clip itself is on (film vs node, J0184); re-measure every
-   pulse against the waveform onset (energy rise / fricative ZCR), never whisper word starts (70–180 ms off, J0124/J0179); onset = first frame ≥ gap floor + 20 dB after the inter-word gap
-   (a %-of-peak rise lands mid-nasal on /m/, 35 ms late, J0194). Signals run on the global film clock G (J0188).
-   Render the FIRST frame of each slate/edit/build boundary, not only mid-beat; leak sweeps use the same boundary frames
-   (J0167 slates 2.13 s late, J0182 557 s leak).
+C. **Clocks and onsets, re-measured.** Read which clock the voice clip is on first (film vs node, J0184). Node TRACK keys:
+   node = film − 2.1333 s after 33.466 s. Signal `at` values (pulse/bounce) run on the global film clock G — never node
+   time (J0179 wrote node times, all 5 pulses fired 2.133 s early; J0188 fixed). Re-measure every pulse against the
+   waveform onset: first frame ≥ gap floor + 20 dB after the inter-word gap (a %-of-peak rise lands mid-/m/, 35 ms late,
+   J0194); never whisper word starts (70–180 ms off, J0124/J0179). **A pulse is proven only by a before/peak frame pair
+   that visibly differs at phone size** — timing right is not enough: on a dotted ball (sphereDots) the pulse scales each
+   dot, not the ball, so +10% (2.4→2.64 px) was invisible; it needs ~1.5× dots + opacity lift (J0197: dark px
+   11,026→23,230). Render the FIRST frame of each slate/edit/build boundary, not only mid-beat; leak sweeps use the same
+   boundary frames (J0167 slates 2.13 s late, J0182 557 s leak).
 D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the label's own rows across ALL frames of the
    motion (hull + ring/halo), not just the extremes (J0133: hull 12 px into "Size"; J0145; J0184). A move must travel
    ≥30 px on a 412-px phone (~95 px at 720p) to read, and a highlight ring belongs on/concentric with the move's path,
@@ -51,7 +54,10 @@ D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the la
 
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
-2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line.
+2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line. Run ONE validator at a time on this VM
+   (1.5 CPU): four in parallel took 7:45 for one run and one was killed (J0204); check `pgrep -f validate_scene` first.
+   Before any frame request: `pgrep -f render_runner` and the warm server must be up — a VM replacement (~06:36) left
+   the async runner stopped and J0192's frames waited on nothing (start: `python3 tools/render_runner.py start`; P133).
 3. Motion, frame by frame: 30 fps frames of every changed range (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only f0,...,f1 --png-dir` — warm, md5-identical to capture2; >40 frames: split calls, DISPATCH §3),
    **as JPEG or half-size frames** (CND-1: 1,400 full-size PNGs took 38 min and ~2 GB on this VM); full-size PNG only for the
    few frames that need an exact md5 identity match (step 9). Delete full-size frames after the verdict; keep sheets/crops.
@@ -84,7 +90,7 @@ v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps mo
 (149 s load, 1629 assets, 0 failed) + 14 screenshots. Gap it missed: faded axis labels at B030 (caught by Hadi) → step 5
 is now mandatory.
 
-## Lessons (edited in place, newest wins; condensed CND-6)
+## Lessons (edited in place, newest wins; condensed CND-7)
 - Root sync 409 → 2-parent merge commit = live tree + stretch files + live root with only that stretch's `$include`
   lines added (`plans/jobs/J0131-v036/syncmerge.py`); the diff must show only the includes. Live moves every few
   minutes: re-read live inside the script, refuse only if live touched your files, then integrate at once
@@ -101,6 +107,8 @@ is now mandatory.
 - Reusable checkers beat re-writing: slates/tree `plans/jobs/J0132-p110/review_d/check.py`, camera
   `plans/jobs/J0125-p086v082/audit2.py` (after a time insert, patch its sampling start to the film clock, J0128).
 - Tool reviews: re-run the author's scratch-branch tests plus one pure-function test of your own (J0176 7/7 dedupe).
+- After integrate, `refresh_wt.py` updates changed files but does NOT delete files removed on live (J0204 deleted 6
+  slate PNGs by hand): list `git ls-tree` live vs wt and remove extras until P134 lands.
 - `pipeline/wt` is not always clean live: hash-object it against the base AND current live trees before diffing
   (J0186: it held live 21f1423 + an unpushed P122 edit in a file the reviewed commit also touched). Name the overlap in
   the verdict so the integrator 3-way merges instead of copying files. Audio reviews: own stems (stem.py/voicesim.py)

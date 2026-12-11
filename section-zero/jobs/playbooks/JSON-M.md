@@ -23,12 +23,15 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    times, the ring drew 2.1 s late and looked "invisible"; J0119 fixed it). `x`/`y` tracks are ABSOLUTE box positions,
    not offsets (J0097 labels landed top-left). EXCEPTION: `signals` (pulse/bounce `at`) run on the GLOBAL film clock G
    (player.js pulse(p,G)), NOT the node clock: write signal `at` in film time (or a film cue). J0179 wrote node times and
-   every pulse fired 2.133 s early, invisible at the checked frames (J0188 fixed it).
+   every pulse fired 2.133 s early, invisible at the checked frames (J0188 fixed it). Size the pulse to what it scales:
+   on a sphereDots ball it grows each dot, not the ball, so +10% is invisible; use ~1.5× dots + opacity 0.85→1.0 and
+   note why in `why_scale` (J0197). Prove every pulse with a before/peak frame pair at phone size.
 2b. Before scoping to an existing apply/retime script or one "part" of it, read what that part actually changes
    (docstring, computed keys). J0118: "unhold only" added no motion and would have frozen B027 for 6.5 s.
 3. Write the keys with a script (assert old keys first). Prefer few keys + named easing over many linear keys.
    Props on a moving surface: parent them to the surface group, never animate them separately.
 4. `python3 tools/validate_scene.py <root>`: smoothness hits must be 0 (stop-start, axis stop, back-steps, pops).
+   One validator at a time on this VM (parallel runs starved the CPU: 7:45 per run, J0204).
 5. JSON audit first (J0115 `audit.py` pattern: redo the camera projection, sample 15×/s, check off-frame tags, label
    overlaps, key order, turn speed, stills >3 s). It cut ~330 flagged frames to 10 and needed one 5-frame render.
    Check every moving prop's OUTLINE against nearby labels at both extremes of its motion (J0133).
@@ -36,6 +39,8 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    them against the audit's issue count: 8 audit runs (~3 s each) took B083–B086a from 433 flagged samples to 0 with no
    render (J0171). Translucent sheets/halos go on their own space3d canvas BEFORE the arrow canvas, or they wash the arrows.
 5b. Motion check, only for spans the audit flags or that depend on art: 30 fps frames of the move (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only <f0..f1> --png-dir plans/jobs/$J/` — warm, md5-identical to capture2, DISPATCH §3), contact sheet,
+   (check `pgrep -f render_runner` first: after a VM replacement the async runner stays stopped until
+   `python3 tools/render_runner.py start`, J0192/P133)
    (a job worktree's player always differs from the warm server's, so warm_png falls back to a COLD capture: ~150 s for 17 frames + any lock wait — batch ALL frames in one call, render once after the audit is clean; J0189),
    track the prop centre vs its surface (must move together), and rim crossings (exits must not slide over the tray rim).
 6. RND-R proxy of the range ±1 s; watch it. Commit; execution log with sheet + proxy links.
