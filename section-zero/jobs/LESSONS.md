@@ -42,3 +42,4 @@
 | 2026-12-11 05:30:14 | J0168 | REVIEW | none: review followed VER-J0126 criteria; new concern filed in VER-J0138 as follow-up |
 | 2026-12-11 05:31:36 | J0138 | TOOL | Async engine start must carry a generation and check it after every await; stopping before the awaits is not enough |
 | 2026-12-11 05:31:52 | CND-3 | REVIEW | CONDENSED by CND-3 |
+| 2026-12-11 05:31:59 | CND-4 | JSON-M | CONDENSED by CND-4 |
