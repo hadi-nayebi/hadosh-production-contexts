@@ -1,5 +1,18 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 15:46 batch (hourly improve)
+### Collector (data) — v10
+- [x] 2026-12-11 15:46 duplicate-done rows (9) counted as pending — new 'duplicate' bucket in joblist + swarms; matches jobstats.py taxonomy (duplicate 9)
+- [x] 2026-12-11 15:46 Noema pending-review rows counted reviewed-not-effective — reviewed = verdict yes/no only; pending_review bucket (STATS-NOEMA 16 rows: 7 reviewed / 4 effective / 9 pending; STATS.csv has 0 pending, unchanged)
+- [x] 2026-12-11 15:46 STD / STD-T swarms showed to:'unlabelled' (40 + 17 rows, all pending) — real labels from playbooks/STD.md (STD → beat file STANDARDS; STD-T → STANDARDS TARGETS)
+- [x] 2026-12-11 15:46 spawns.sql LEFT JOIN running=1 on an empty 5m window — guard `s.spawn_id IS NOT NULL` (empty-window test: old 1, fixed 0)
+- [ ] STD reviews live in job files, not STATS.csv — STD-B001/B002 reviewed (jobstats reviewed 74 / effective 56 vs STATS.csv 72 / 54); quality panel can't see STD effectiveness yet. Future: read review blocks or jobstats.py --json
+- [ ] Job files vs generated view drift — jobstats total 2198 / done 119 / running 1 / claimed 12 vs CTX_JOBLIST.md 2193 / done 114 / running 8; view lags while the ctx loop times out; dashboard reads the view. Future: read job files directly or surface view staleness
+### Page (Space) — v5 inspected this run
+- [ ] Duplicate tile (new bucket) + Noema "9 pending" display — page edit this run
+- [ ] v5 kept the v4 items? (version label in header, ghost dashed-grey style, dormant-swarm collapse, amber mismatch / amber unlabelled) — verify by inspection
+- [ ] Job-type view: single vs composite, beat create/update/improve/review, asset, JSON (needs a job-type source; JOB-TYPES.md/COMPOSITE.md rows not yet in any job list)
+
 ## 2026-12-11 15:11 batch (Hadi: "5+ dashboard problems fixed every hour")
 ### Page (Space) — artifact edit running in parallel, 15:13
 - [ ] Job-type view: single vs composite, beat create/update/improve/review, asset, JSON (needs a job-type source; JOB-TYPES.md/COMPOSITE.md rows not yet in any job list)

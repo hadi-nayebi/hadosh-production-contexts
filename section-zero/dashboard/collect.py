@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 9
+VERSION = 11
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -69,16 +69,18 @@ def read_csv(path):
 # ---------------- job list ----------------
 def joblist():
     f = P + '/CTX_JOBLIST.md'
-    st = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}
-    by_pass = {}; done_beats = set(); running_beats = set(); noema = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0}
+    st = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}
+    by_pass = {}; done_beats = set(); running_beats = set(); noema = {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'duplicate': 0}
     rows = []
     for l in read_lines(f):
         if not re.match(r'^\| \d{4}', l): continue
         c = [x.strip() for x in l.split('|')]
         beat, ps, s = c[2], c[3], c[4].lower()
-        k = 'skipped' if s.startswith('done-skip') else 'partial' if s.startswith('done-partial') else 'done' if s.startswith('done') else 'running' if s.startswith('running') else 'pending'
+        # v10: 'duplicate-done' is its own bucket (jobstats.py has it too, 9 rows).
+        # The old rule counted them as pending — 9 rows that will never run.
+        k = 'skipped' if s.startswith('done-skip') else 'partial' if s.startswith('done-partial') else 'duplicate' if s.startswith('duplicate-done') else 'done' if s.startswith('done') else 'running' if s.startswith('running') else 'pending'
         st[k] += 1
-        bp = by_pass.setdefault(ps, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}); bp[k] += 1
+        bp = by_pass.setdefault(ps, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); bp[k] += 1
         if 'noema' in l.lower(): noema[k] += 1
         if k == 'done': done_beats.add(beat)
         if k == 'running': running_beats.add(beat)
@@ -98,8 +100,14 @@ def stats():
     f = C + '/STATS.csv'
     rows = read_csv(f)
     cols = list(rows[0].keys()) if rows else []
-    rev = [r for r in rows if (r.get('reviewer') or '').strip() not in ('', '?', '-')]
-    eff = sum((r.get('effective') or '').strip().lower() == 'yes' for r in rev)
+    # v10: reviewed = a verdict exists (effective yes/no). Rows with
+    # effective='pending-review' have a reviewer named but no verdict yet —
+    # the old reviewer-non-empty rule counted them reviewed-but-not-effective
+    # (Noema: 4/16 read as 12 failed; really 4 yes / 3 no / 9 pending).
+    _verdict = lambda r: (r.get('effective') or '').strip().lower()
+    rev = [r for r in rows if _verdict(r) in ('yes', 'no')]
+    pend_rev = [r for r in rows if _verdict(r) == 'pending-review']
+    eff = sum(_verdict(r) == 'yes' for r in rev)
     ok = sum(int(num(r.get('verified_ok')) or 0) for r in rev)
     wr = sum(int(num(r.get('verified_wrong')) or 0) for r in rev)
     mins = [num(r.get('minutes')) for r in rows if num(r.get('minutes')) is not None]
@@ -116,12 +124,14 @@ def stats():
     # v7: Noema's accepted rows live in a SEPARATE file since HQ 13:07
     # (STATS-NOEMA.csv, N-100..N-104) — STATS.csv is context-loop only now.
     nf = C + '/STATS-NOEMA.csv'
-    nfile = {'rows': 0, 'reviewed': 0, 'effective': 0, 'verified_ok': 0, 'verified_wrong': 0}
+    nfile = {'rows': 0, 'reviewed': 0, 'pending_review': 0, 'effective': 0, 'verified_ok': 0, 'verified_wrong': 0}
     if os.path.exists(nf):
         nfr = list(csv.DictReader(open(nf)))
-        nrev = [r for r in nfr if (r.get('reviewer') or '').strip() not in ('', '?', '-')]
-        nfile = {'rows': len(nfr), 'reviewed': len(nrev),
-                 'effective': sum((r.get('effective') or '').strip().lower() == 'yes' for r in nrev),
+        nverdict = lambda r: (r.get('effective') or '').strip().lower()
+        nrev = [r for r in nfr if nverdict(r) in ('yes', 'no')]
+        npend = [r for r in nfr if nverdict(r) == 'pending-review']
+        nfile = {'rows': len(nfr), 'reviewed': len(nrev), 'pending_review': len(npend),
+                 'effective': sum(nverdict(r) == 'yes' for r in nrev),
                  'verified_ok': sum(int(num(r.get('verified_ok')) or 0) for r in nrev),
                  'verified_wrong': sum(int(num(r.get('verified_wrong')) or 0) for r in nrev)}
     headline = None
@@ -130,7 +140,7 @@ def stats():
         for l in open(fl):
             if l.strip() and not l.startswith('#'): headline = l.strip()[:220]; break
     except Exception: pass
-    return {'rows': len(rows), 'reviewed': len(rev), 'effective': eff, 'verified_ok': ok, 'verified_wrong': wr,
+    return {'rows': len(rows), 'reviewed': len(rev), 'pending_review': len(pend_rev), 'effective': eff, 'verified_ok': ok, 'verified_wrong': wr,
             'median_min': round(statistics.median(mins), 2) if mins else None,
             'avg_min': round(sum(mins) / len(mins), 2) if mins else None,
             'over5': sum(m > 5 for m in mins), 'over10': sum(m > 10 for m in mins),
@@ -420,6 +430,9 @@ SWARMS = [
  # v9: from playbooks/CTX.md "v15 FAMILIES CODE + DOC" (13:56)
  ('CODE','ChatGPT code (computer/*.py, glaze/, flower/, pair/, workshop/)','beat file: PICTURE (from code)','observe'),
  ('DOC',"Hadi's Doc (transcript + visual notes, comments)",'beat file: HADI quotes','observe'),
+ # v10: Learning STD family (playbooks/STD.md, HQ lease_learn 15:26, rows 2141-2197)
+ ('STD','knowledge docs (standards + bands)','beat file: STANDARDS','observe'),
+ ('STD-T','knowledge docs (bands)','beat file: STANDARDS TARGETS','observe'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
@@ -467,8 +480,8 @@ def swarms():
         if not re.match(r'^\| \d{4}', l): continue
         c = [x.strip() for x in l.split('|')]
         k0 = fam(c[3]); s_ = c[4].lower()
-        k = 'skipped' if s_.startswith('done-skip') else 'partial' if s_.startswith('done-partial') else 'done' if s_.startswith('done') else 'running' if s_.startswith('running') else 'pending'
-        a = agg.setdefault(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}); a[k] += 1
+        k = 'skipped' if s_.startswith('done-skip') else 'partial' if s_.startswith('done-partial') else 'duplicate' if s_.startswith('duplicate-done') else 'done' if s_.startswith('done') else 'running' if s_.startswith('running') else 'pending'
+        a = agg.setdefault(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); a[k] += 1
         if k == 'running':
             m = re.search(r'(\d{1,2}:\d{2})', c[4]); jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
             run_now.append({'row': c[1], 'beat': c[2], 'swarm': k0, 'since': m.group(1) if m else None, 'job': jid.group(1) if jid else None,
@@ -483,12 +496,12 @@ def swarms():
         if (r.get('end') or '') >= one_h: d['last_hour'] += 1
         m = num(r.get('minutes'))
         if m is not None: d['mins'].append(m)
-        if (r.get('reviewer') or '').strip() not in ('', '?', '-'):
+        if (r.get('effective') or '').strip().lower() in ('yes', 'no'):  # v10: verdict = reviewed
             d['rev'] += 1; d['eff'] += (r.get('effective') or '').strip().lower() == 'yes'
     out = []
     known = {x[0] for x in SWARMS}
     for k0, srcl, tgt, stage in SWARMS + [(k, k, 'unlabelled', 'observe') for k in sorted(set(agg) | set(per)) if k not in known]:
-        a = agg.get(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0}); d = per.get(k0)
+        a = agg.get(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); d = per.get(k0)
         tot = sum(a.values())
         if not tot and not d: continue
         out.append({'swarm': k0, 'from': srcl, 'to': tgt, 'stage': stage, **a, 'total': tot,
@@ -633,6 +646,23 @@ def origins(jl, sx, nq):
                  'source': {'file': 'hq/noema/drive_fresh.json + GitHub muse/sz-jobs', 'read_at': hm(NOW)}})
     return {'rows': rows, 'source': {'file': 'QUEUE.md + HQ.json + STATS.csv + LEARNING_LOG.md + review/obs + Noema HQ', 'read_at': hm(NOW)}}
 
+# ---------------- v11: video tree (Hadi 15:51) — units > collections > beats, completeness, links, sync ----------------
+def video_tree():
+    import base64, tree as TR
+    rj = gh('GET', f'/repos/{REPO}/contents/{ROOT_PATH}?ref={VIDEO}')
+    root = json.loads(base64.b64decode(rj['content'])) if rj.get('content') else json.loads(gh('GET', rj['download_url']))
+    fs = json.load(open(P + '/.sz_jobs_base/jobs/P062-full-video/final_script.json'))
+    rt = None
+    try:
+        ref = gh('GET', f'/repos/{REPO}/git/ref/heads/muse/sz-jobs')
+        cm = gh('GET', f"/repos/{REPO}/git/commits/{ref['object']['sha']}")
+        tr = gh('GET', f"/repos/{REPO}/git/trees/{cm['tree']['sha']}?recursive=1")
+        if not tr.get('truncated'):
+            rt = {e['path']: e['sha'] for e in tr['tree'] if e['type'] == 'blob' and e['path'].startswith(TR.PRE)}
+    except Exception as e:
+        errors.append(f'tree sync: {e}')
+    return TR.build(C, root, fs, rt, hm(NOW))
+
 AGENTS = None
 def main():
     global AGENTS
@@ -649,6 +679,7 @@ def main():
     fl = panel('flow', lambda: flow(bt, lv))
     ln = panel('lanes', lanes)
     og = panel('origins', lambda: origins(jl, sx, nq))
+    vt = panel('tree', video_tree)
     # Ravi side for the side-by-side
     ravi = None
     if isinstance(jl, dict) and 'counts' in jl and isinstance(sx, dict) and 'rows' in sx:
@@ -664,7 +695,7 @@ def main():
         if isinstance(d, dict):
             for k in [k for k in d if k.startswith('_')]: d.pop(k)
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION,
-            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og,
+            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
             'errors': errors, 'runtime_s': round(_time.time() - T0, 1)}
     out = OUTDIR + '/snapshot.json'
     json.dump(snap, open(out + '.tmp', 'w'), indent=1); os.replace(out + '.tmp', out)
