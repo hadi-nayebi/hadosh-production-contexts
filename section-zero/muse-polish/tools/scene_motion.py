@@ -33,9 +33,40 @@ FLOOR = {'xy': 0.12, 'x': 0.12, 'y': 0.12, 'scale': 0.0008, 'angle': 0.04, 'stre
          'stretchY': 0.0008, 'turn': 0.08, 'pitch': 0.08}
 
 
+def _spline_m(K):
+    # monotone cubic Hermite tangents (Fritsch-Butland), slope 0 at first/last key - same as player.js splineSample
+    n = len(K); d = [(K[i + 1][1] - K[i][1]) / (K[i + 1][0] - K[i][0]) for i in range(n - 1)]; m = [0.0] * n
+    for i in range(1, n - 1):
+        if d[i - 1] * d[i] <= 0: continue
+        h0, h1 = K[i][0] - K[i - 1][0], K[i + 1][0] - K[i][0]; w1, w2 = 2 * h1 + h0, h1 + 2 * h0
+        m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
+    return m
+
+
+def sample_spline(K, t):
+    if t <= K[0][0]: return K[0][1]
+    if t >= K[-1][0]: return K[-1][1]
+    if isinstance(K[0][1], list):
+        return [sample_spline([[k[0], k[1][c]] for k in K], t) for c in range(len(K[0][1]))]
+    m = _spline_m(K); i = 1
+    while t > K[i][0]: i += 1
+    t0, t1 = K[i - 1][0], K[i][0]; h = t1 - t0; u = (t - t0) / h
+    return ((2 * u**3 - 3 * u**2 + 1) * K[i - 1][1] + (u**3 - 2 * u**2 + u) * h * m[i - 1]
+            + (-2 * u**3 + 3 * u**2) * K[i][1] + (u**3 - u**2) * h * m[i])
+
+
+def is_track(x):
+    # a keyed track: [[t, v, ease], ...] or {"keys": [...], "interp": "spline"|"log"}
+    if isinstance(x, dict): x = x.get('keys')
+    return isinstance(x, list) and len(x) >= 2 and isinstance(x[0], list)
+
+
 def sample(track, t, fallback):
     if track is None: return fallback
     if isinstance(track, (int, float)): return float(track)
+    if isinstance(track, dict):
+        if track.get('interp') == 'spline': return sample_spline(track['keys'], t) if track.get('keys') else fallback
+        track = track.get('keys')   # interp "log" sampled linearly here: close enough for motion checks
     if not track: return fallback
     if t <= track[0][0]: return track[0][1]
     for i in range(1, len(track)):
@@ -72,6 +103,7 @@ class Scene:
     def track(self, v):
         if isinstance(v, dict) and 'use' in v: return self.track(self.shared[v['use']])
         if isinstance(v, dict) and 'base' in v: return self.track(v['base'])  # signals ignored (deliberate procedural motion)
+        if isinstance(v, dict) and 'keys' in v: return {'interp': v.get('interp'), 'keys': self.track(v['keys'])}
         if not isinstance(v, list): return v
         return [[self.time(k[0]), k[1]] + ([k[2]] if len(k) > 2 else []) for k in v]
 
@@ -115,7 +147,7 @@ def channels(scene, n, tr, ck_self, frames):
     ts = [local_time(ck_self, f / scene.fps) for f in frames]
     has_mp = bool(n.get('motionPath')) and isinstance(n.get('motionPath'), list)
     for k in MOTION:
-        if k in tr and isinstance(tr[k], list) and len(tr[k]) >= 2:
+        if k in tr and is_track(tr[k]):
             out[k] = [sample(tr[k], t, 0) for t in ts]
     if has_mp and isinstance(tr.get('pathProgress'), list):
         pts = [seg_path(n['motionPath'], sample(tr['pathProgress'], t, 0)) for t in ts]
@@ -183,9 +215,9 @@ def check(spec, t_from=None, t_to=None, max_dwell=0.2, verbose=False):
     f0 = int(round((t_from or 0) * fps)); f1 = min(F - 1, int(round(t_to * fps)) if t_to else F - 1)
     hits = []
     for path, n, tr, ck_parent, ck_self, vis in sc.nodes():
-        motion_keys = [k for k in MOTION + ['pathProgress'] if isinstance(tr.get(k), list) and len(tr[k]) >= 2]
+        motion_keys = [k for k in MOTION + ['pathProgress'] if is_track(tr.get(k))]
         op = tr.get('opacity')
-        if not motion_keys and not (isinstance(op, list) and len(op) >= 2): continue
+        if not motion_keys and not is_track(op): continue
         fr = [f for f in vis if f0 <= f <= f1]
         if not fr: continue
         for run in runs(fr):
@@ -218,7 +250,7 @@ def check(spec, t_from=None, t_to=None, max_dwell=0.2, verbose=False):
                             if abs(d[i]) < 0.15 * max(abs(d[i - 3]), abs(d[i + 3])) and d[i - 3] * d[i + 3] > 0 \
                                     and min(abs(d[i - 3]), abs(d[i + 3])) >= FLOOR['xy'] and abs(do[i]) >= 0.5 and abs(do[i]) > 3 * abs(d[i]):
                                 hits.append(('KINK', path, ax, run[i], run[i] / fps, f'{ax} stops ({d[i]:.3g}) while the other axis moves {do[i]:.3g}/frame'))
-            if isinstance(op, list) and len(op) >= 2 and not n.get('deliberateCut'):
+            if is_track(op) and not n.get('deliberateCut'):
                 ts = [local_time(ck_self, f / fps) for f in run]
                 ov = [sample(op, t, 1) for t in ts]
                 for i in range(len(ov) - 1):
