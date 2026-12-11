@@ -54,3 +54,4 @@
 | 2026-12-11 05:56:31 | J0170 | JSON-M | none: label auto-layout (outward from ball centre, arrow-avoiding, checked over each label's visible window) lives in gen_b078.py; candidate for TOOL-3DLINE once verified |
 | 2026-12-11 06:14:11 | J0182 | REVIEW | none: leak sweeps should include every slate/build boundary frame, not only mid-beat |
 | 2026-12-11 06:20:33 | J0183 | REVIEW | none: fix matched J0182 diagnosis; FU = slate dissolve instead of card-fade+hard cut |
+| 2026-12-11 06:21:52 | J0171 | JSON-M | JSON-M: audit step 5 → adds params.json grid-search against audit issue count + glass on its own canvas behind arrows (edited in place) |
