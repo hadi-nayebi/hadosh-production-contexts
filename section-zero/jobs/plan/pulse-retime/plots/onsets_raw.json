@@ -1,0 +1,110 @@
+[
+ {
+  "beat": "B007",
+  "word": "numbers",
+  "clip": "voice-07",
+  "clip_start": 23.565,
+  "vosk": 26.115,
+  "prev": [
+   "words",
+   "and"
+  ],
+  "png": "B007_numbers.png"
+ },
+ {
+  "beat": "B009",
+  "word": "canoe",
+  "clip": "voice-09",
+  "clip_start": 38.2117,
+  "vosk": 42.353,
+  "prev": [
+   "word",
+   "say"
+  ],
+  "png": "B009_canoe.png"
+ },
+ {
+  "beat": "B009",
+  "word": "yacht",
+  "clip": "voice-09",
+  "clip_start": 38.2117,
+  "vosk": 43.462,
+  "prev": [
+   "canoe",
+   "to"
+  ],
+  "png": "B009_yacht.png"
+ },
+ {
+  "beat": "B009",
+  "word": "galleon",
+  "clip": "voice-09",
+  "clip_start": 38.2117,
+  "vosk": 44.692,
+  "prev": [
+   "for",
+   "and"
+  ],
+  "png": "B009_galleon.png"
+ },
+ {
+  "beat": "B010",
+  "word": "four",
+  "clip": "voice-10",
+  "clip_start": 46.0567,
+  "vosk": 47.195,
+  "prev": [
+   "computer",
+   "of"
+  ],
+  "png": "B010_four.png"
+ },
+ {
+  "beat": "B010",
+  "word": "yacht",
+  "clip": "voice-10",
+  "clip_start": 46.0567,
+  "vosk": 50.197,
+  "prev": [
+   "the",
+   "word"
+  ],
+  "png": "B010_yacht.png"
+ },
+ {
+  "beat": "B017",
+  "word": "galleon",
+  "clip": "voice-17",
+  "clip_start": 91.811667,
+  "vosk": 92.142,
+  "prev": [
+   "but",
+   "a"
+  ],
+  "png": "B017_galleon.png"
+ },
+ {
+  "beat": "B017",
+  "word": "size",
+  "clip": "voice-17",
+  "clip_start": 91.811667,
+  "vosk": 95.802,
+  "prev": [
+   "and",
+   "this"
+  ],
+  "png": "B017_size.png"
+ },
+ {
+  "beat": "B020",
+  "word": "galleon",
+  "clip": "voice-20",
+  "clip_start": 114.745,
+  "vosk": 119.305,
+  "prev": [
+   "represent",
+   "the"
+  ],
+  "png": "B020_galleon.png"
+ }
+]
