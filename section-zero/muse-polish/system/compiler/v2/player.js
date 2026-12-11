@@ -448,7 +448,7 @@
 
   // space3d node: draws "prims" of one space on a canvas the size of its box (DPR-aware).
   // Projected points are in the PARENT's px (the frame for top-level nodes); the canvas is offset by the box.
-  // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
+  // Prim kinds: line, arrow, polyline, fan, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
   // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
   // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
@@ -631,6 +631,22 @@
       } else if (p.kind === 'polyline') {
         const P3 = trim3(p.points.map(r => space.point(r, G)), clamp01(val(q, 'draw', t, G, 1)));
         if (P3.length > 1) push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, st); });
+      } else if (p.kind === 'fan') {  // T3: translucent triangle fan from a tip toward 3D points (glow-ready)
+        // {tip, points:[...], fill?, fillOpacity? (0.18), glow? (blur px), edges? "rays"|"outer"|"all"|"none" ("all"), closed?}
+        // track "draw" grows every ray from the tip (0..1); stroke style = the common prim fields (color, width, edge, strokes)
+        const d = clamp01(val(q, 'draw', t, G, 1)), T = space.point(p.tip, G);
+        const P3 = p.points.map(r => { const P = space.point(r, G); return V3.add(T, V3.mul(V3.sub(P, T), d)); });
+        if (d > 0 && P3.length > 1) push([T].concat(P3), () => {
+          const T2 = space.project(C, T), P2 = P3.map(P => space.project(C, P));
+          if (T2[2] <= C.near || P2.some(z => z[2] <= C.near)) return;
+          const fc = p.fill || color, fa = (p.fillOpacity === undefined ? 0.18 : p.fillOpacity) * alpha;
+          const n2 = P2.length - (p.closed ? 0 : 1);
+          for (let i = 0; i < n2; i++) { const tri = [T2, P2[i], P2[(i + 1) % P2.length]];
+            if (p.glow) fillPoly(tri, fc, fa * 0.6, p.glow); fillPoly(tri, fc, fa); }
+          const ed = p.edges || 'all';
+          if (ed === 'all' || ed === 'rays') for (const z of P2) strokePath([T2, z], st);
+          if (ed === 'all' || ed === 'outer') strokePath(p.closed ? P2.concat([P2[0]]) : P2, st);
+        });
       } else if (p.kind === 'rightAngle') {
         const at = space.point(p.at, G), [u, v] = p.axes.map(V3.norm), z = p.size || 0.15;
         const P3 = trim3([V3.add(at, V3.mul(u, z)), V3.add(at, V3.add(V3.mul(u, z), V3.mul(v, z))), V3.add(at, V3.mul(v, z))], clamp01(val(q, 'draw', t, G, 1)));
