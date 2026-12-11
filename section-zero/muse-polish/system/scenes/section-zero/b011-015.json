@@ -175,7 +175,7 @@
    "purpose": "Anything over eight — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
+    "narration": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words.",
     "on_screen_text": [
      "galleon",
      "yacht",
@@ -9116,7 +9116,20 @@
  },
  "cues": {},
  "tracks": {},
- "assets": {},
+ "assets": {
+  "ravi-b013": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-13.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 5.681 s vs 5.784 s); HADI variant = asset 'fold-voice-13' (assets/opening/assets/twice-four/voice-13.wav), clip window [60.078333, 66.308333]. P063 voice modes convert this to variants."
+  },
+  "ravi-b014": {
+   "src": "assets/voice/lines/placeholder-ravi/voice-14.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.006 s vs 6.976 s); HADI variant = asset 'swap-voice-14' (assets/opening/assets/trade-labels/voice-14.wav), clip window [66.945, 74.075]. P063 voice modes convert this to variants."
+  },
+  "ravi-b015": {
+   "src": "assets/voice/lines/placeholder-ravi/B015_anything-twice.wav",
+   "note": "RAVI-ONLY: wording changed (Hadi 02:41-02:43, P062 final_script); Hadi clone take pending. Ravi TTS placeholder, never ships."
+  }
+ },
  "audio_runs": {
   "audio-3": [
    {
@@ -9143,39 +9156,42 @@
    },
    {
     "id": "voice-13",
-    "asset": "fold-voice-13",
+    "asset": "ravi-b013",
     "time": [
-     60.078333,
-     66.308333
+     60.2185,
+     65.8992
     ],
-    "gain": 0.8741,
-    "why": "B013 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeCurve": "linear"
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B013 Ravi placeholder take (tts speed 125, 5.13 syl/s), speech onset 60.218 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-14",
-    "asset": "swap-voice-14",
+    "asset": "ravi-b014",
     "time": [
-     66.945,
-     74.075
+     67.0987,
+     74.1048
     ],
-    "gain": 0.8705,
-    "why": "B014 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeCurve": "linear"
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B014 Ravi placeholder take (tts speed 106, 5.06 syl/s), speech onset 67.099 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-15",
-    "asset": "arithmetic-voice-15",
+    "asset": "ravi-b015",
     "time": [
-     74.911667,
-     83.031667
+     75.0371,
+     80.9858
     ],
-    "gain": 0.8759,
-    "why": "B015 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeCurve": "linear"
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B015 Ravi placeholder take (tts speed 130, 5.35 syl/s), speech onset 75.037 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    }
   ]
  }
