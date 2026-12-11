@@ -4,6 +4,34 @@
   "show": 5,
   "entries": [
     {
+      "version": "v84",
+      "date": "2026-12-11T08:48:48-05:00",
+      "title": "Beats 79–87: labels inside the frame",
+      "bullets": [
+        "Spanish words barco and casa, the Spanish tag, the token tag and the text calculator caption stay inside the frame and clear of the captions",
+        "barco no longer jumps at the start of Beat 86b, and the things people make tags no longer sit on arrows or read as boat things people make"
+      ],
+      "beats": "B078-B087",
+      "timecode": "8:46–10:41",
+      "tag": "LIVE CHANGE",
+      "commit": "0cc4f56",
+      "branch": "muse/sz-p141b"
+    },
+    {
+      "version": "v83",
+      "date": "2026-12-11T08:48:28-05:00",
+      "title": "🎬 Rough cards no longer blink between lines",
+      "bullets": [
+        "Where the picture isn't built yet, each rough card now dissolves straight into the next one instead of dropping to an empty room between lines",
+        "At 8:34, the last rough card before Beats 78–82 now holds the room until the new picture is fully in, then dissolves into it, so the old tray no longer shows through"
+      ],
+      "beats": "B046-B109 (rough cards)",
+      "timecode": "4:57–13:50",
+      "tag": "LIVE CHANGE",
+      "commit": "6ba58c3",
+      "branch": "muse/sz-p136-r"
+    },
+    {
       "version": "v82",
       "date": "2026-12-11T08:23:08-05:00",
       "title": "🎬 Beats 93–94d: six branches burst out (rough)",

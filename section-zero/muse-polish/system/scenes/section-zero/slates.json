@@ -18,7 +18,7 @@
       "type": "group",
       "time": [
        294.851667,
-       299.147667
+       299.447667
       ],
       "stretch": "b046-050",
       "why": "Rough placeholder so the whole film plays: B046 has narration but its picture is not built yet (stretch b046-050). Remove with tools/slate_drop.py b046-050 when that build lands.",
@@ -67,18 +67,13 @@
            "smooth"
           ],
           [
-           295.20166700000004,
+           295.201667,
            1,
            "smooth"
           ],
           [
-           298.797667,
+           299.447667,
            1,
-           "smooth"
-          ],
-          [
-           299.147667,
-           0,
            "smooth"
           ]
          ]
@@ -91,7 +86,7 @@
       "type": "group",
       "time": [
        299.147667,
-       305.245667
+       305.545667
       ],
       "stretch": "b046-050",
       "why": "Rough placeholder so the whole film plays: B047 has narration but its picture is not built yet (stretch b046-050). Remove with tools/slate_drop.py b046-050 when that build lands.",
@@ -136,35 +131,40 @@
          "opacity": [
           [
            299.147667,
-           0,
-           "smooth"
-          ],
-          [
-           299.49766700000004,
            1,
            "smooth"
           ],
           [
-           304.895667,
+           305.545667,
            1,
-           "smooth"
-          ],
-          [
-           305.245667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         299.147667,
+         0,
+         "smooth"
+        ],
+        [
+         299.447667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B048",
       "type": "group",
       "time": [
        305.245667,
-       309.741667
+       310.041667
       ],
       "stretch": "b046-050",
       "why": "Rough placeholder so the whole film plays: B048 has narration but its picture is not built yet (stretch b046-050). Remove with tools/slate_drop.py b046-050 when that build lands.",
@@ -209,35 +209,40 @@
          "opacity": [
           [
            305.245667,
-           0,
-           "smooth"
-          ],
-          [
-           305.59566700000005,
            1,
            "smooth"
           ],
           [
-           309.391667,
+           310.041667,
            1,
-           "smooth"
-          ],
-          [
-           309.741667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         305.245667,
+         0,
+         "smooth"
+        ],
+        [
+         305.545667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B049",
       "type": "group",
       "time": [
        309.741667,
-       318.757667
+       319.057667
       ],
       "stretch": "b046-050",
       "why": "Rough placeholder so the whole film plays: B049 has narration but its picture is not built yet (stretch b046-050). Remove with tools/slate_drop.py b046-050 when that build lands.",
@@ -282,35 +287,40 @@
          "opacity": [
           [
            309.741667,
-           0,
-           "smooth"
-          ],
-          [
-           310.09166700000003,
            1,
            "smooth"
           ],
           [
-           318.407667,
+           319.057667,
            1,
-           "smooth"
-          ],
-          [
-           318.757667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         309.741667,
+         0,
+         "smooth"
+        ],
+        [
+         310.041667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B050",
       "type": "group",
       "time": [
        318.757667,
-       326.957667
+       327.257667
       ],
       "stretch": "b046-050",
       "why": "Rough placeholder so the whole film plays: B050 has narration but its picture is not built yet (stretch b046-050). Remove with tools/slate_drop.py b046-050 when that build lands.",
@@ -355,35 +365,40 @@
          "opacity": [
           [
            318.757667,
-           0,
-           "smooth"
-          ],
-          [
-           319.10766700000005,
            1,
            "smooth"
           ],
           [
-           326.607667,
+           327.257667,
            1,
-           "smooth"
-          ],
-          [
-           326.957667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         318.757667,
+         0,
+         "smooth"
+        ],
+        [
+         319.057667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B051",
       "type": "group",
       "time": [
        326.957667,
-       334.454667
+       334.754667
       ],
       "stretch": "b051-055",
       "why": "Rough placeholder so the whole film plays: B051 has narration but its picture is not built yet (stretch b051-055). Remove with tools/slate_drop.py b051-055 when that build lands.",
@@ -428,35 +443,40 @@
          "opacity": [
           [
            326.957667,
-           0,
-           "smooth"
-          ],
-          [
-           327.30766700000004,
            1,
            "smooth"
           ],
           [
-           334.10466699999995,
+           334.754667,
            1,
-           "smooth"
-          ],
-          [
-           334.454667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         326.957667,
+         0,
+         "smooth"
+        ],
+        [
+         327.257667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B052",
       "type": "group",
       "time": [
        334.454667,
-       340.310667
+       340.610667
       ],
       "stretch": "b051-055",
       "why": "Rough placeholder so the whole film plays: B052 has narration but its picture is not built yet (stretch b051-055). Remove with tools/slate_drop.py b051-055 when that build lands.",
@@ -501,35 +521,40 @@
          "opacity": [
           [
            334.454667,
-           0,
-           "smooth"
-          ],
-          [
-           334.804667,
            1,
            "smooth"
           ],
           [
-           339.960667,
+           340.610667,
            1,
-           "smooth"
-          ],
-          [
-           340.310667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         334.454667,
+         0,
+         "smooth"
+        ],
+        [
+         334.754667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B053",
       "type": "group",
       "time": [
        340.310667,
-       348.005667
+       348.305667
       ],
       "stretch": "b051-055",
       "why": "Rough placeholder so the whole film plays: B053 has narration but its picture is not built yet (stretch b051-055). Remove with tools/slate_drop.py b051-055 when that build lands.",
@@ -574,35 +599,40 @@
          "opacity": [
           [
            340.310667,
-           0,
-           "smooth"
-          ],
-          [
-           340.66066700000005,
            1,
            "smooth"
           ],
           [
-           347.655667,
+           348.305667,
            1,
-           "smooth"
-          ],
-          [
-           348.005667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         340.310667,
+         0,
+         "smooth"
+        ],
+        [
+         340.610667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B054",
       "type": "group",
       "time": [
        348.005667,
-       354.876667
+       355.176667
       ],
       "stretch": "b051-055",
       "why": "Rough placeholder so the whole film plays: B054 has narration but its picture is not built yet (stretch b051-055). Remove with tools/slate_drop.py b051-055 when that build lands.",
@@ -647,35 +677,40 @@
          "opacity": [
           [
            348.005667,
-           0,
-           "smooth"
-          ],
-          [
-           348.35566700000004,
            1,
            "smooth"
           ],
           [
-           354.526667,
+           355.176667,
            1,
-           "smooth"
-          ],
-          [
-           354.876667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         348.005667,
+         0,
+         "smooth"
+        ],
+        [
+         348.305667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B055",
       "type": "group",
       "time": [
        354.876667,
-       364.310667
+       364.610667
       ],
       "stretch": "b051-055",
       "why": "Rough placeholder so the whole film plays: B055 has narration but its picture is not built yet (stretch b051-055). Remove with tools/slate_drop.py b051-055 when that build lands.",
@@ -720,35 +755,40 @@
          "opacity": [
           [
            354.876667,
-           0,
-           "smooth"
-          ],
-          [
-           355.226667,
            1,
            "smooth"
           ],
           [
-           363.960667,
+           364.610667,
            1,
-           "smooth"
-          ],
-          [
-           364.310667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         354.876667,
+         0,
+         "smooth"
+        ],
+        [
+         355.176667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B056",
       "type": "group",
       "time": [
        364.310667,
-       371.351667
+       371.651667
       ],
       "stretch": "b056-060",
       "why": "Rough placeholder so the whole film plays: B056 has narration but its picture is not built yet (stretch b056-060). Remove with tools/slate_drop.py b056-060 when that build lands.",
@@ -793,35 +833,40 @@
          "opacity": [
           [
            364.310667,
-           0,
-           "smooth"
-          ],
-          [
-           364.66066700000005,
            1,
            "smooth"
           ],
           [
-           371.001667,
+           371.651667,
            1,
-           "smooth"
-          ],
-          [
-           371.351667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         364.310667,
+         0,
+         "smooth"
+        ],
+        [
+         364.610667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B057",
       "type": "group",
       "time": [
        371.351667,
-       377.648667
+       377.948667
       ],
       "stretch": "b056-060",
       "why": "Rough placeholder so the whole film plays: B057 has narration but its picture is not built yet (stretch b056-060). Remove with tools/slate_drop.py b056-060 when that build lands.",
@@ -866,35 +911,40 @@
          "opacity": [
           [
            371.351667,
-           0,
-           "smooth"
-          ],
-          [
-           371.70166700000004,
            1,
            "smooth"
           ],
           [
-           377.29866699999997,
+           377.948667,
            1,
-           "smooth"
-          ],
-          [
-           377.648667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         371.351667,
+         0,
+         "smooth"
+        ],
+        [
+         371.651667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B058",
       "type": "group",
       "time": [
        377.648667,
-       385.054667
+       385.354667
       ],
       "stretch": "b056-060",
       "why": "Rough placeholder so the whole film plays: B058 has narration but its picture is not built yet (stretch b056-060). Remove with tools/slate_drop.py b056-060 when that build lands.",
@@ -939,35 +989,40 @@
          "opacity": [
           [
            377.648667,
-           0,
-           "smooth"
-          ],
-          [
-           377.998667,
            1,
            "smooth"
           ],
           [
-           384.704667,
+           385.354667,
            1,
-           "smooth"
-          ],
-          [
-           385.054667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         377.648667,
+         0,
+         "smooth"
+        ],
+        [
+         377.948667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B059",
       "type": "group",
       "time": [
        385.054667,
-       392.331667
+       392.631667
       ],
       "stretch": "b056-060",
       "why": "Rough placeholder so the whole film plays: B059 has narration but its picture is not built yet (stretch b056-060). Remove with tools/slate_drop.py b056-060 when that build lands.",
@@ -1012,35 +1067,40 @@
          "opacity": [
           [
            385.054667,
-           0,
-           "smooth"
-          ],
-          [
-           385.404667,
            1,
            "smooth"
           ],
           [
-           391.98166699999996,
+           392.631667,
            1,
-           "smooth"
-          ],
-          [
-           392.331667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         385.054667,
+         0,
+         "smooth"
+        ],
+        [
+         385.354667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B060",
       "type": "group",
       "time": [
        392.331667,
-       400.381667
+       400.681667
       ],
       "stretch": "b056-060",
       "why": "Rough placeholder so the whole film plays: B060 has narration but its picture is not built yet (stretch b056-060). Remove with tools/slate_drop.py b056-060 when that build lands.",
@@ -1085,35 +1145,40 @@
          "opacity": [
           [
            392.331667,
-           0,
-           "smooth"
-          ],
-          [
-           392.681667,
            1,
            "smooth"
           ],
           [
-           400.03166699999997,
+           400.681667,
            1,
-           "smooth"
-          ],
-          [
-           400.381667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         392.331667,
+         0,
+         "smooth"
+        ],
+        [
+         392.631667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B061",
       "type": "group",
       "time": [
        400.381667,
-       409.018667
+       409.318667
       ],
       "stretch": "b061-065",
       "why": "Rough placeholder so the whole film plays: B061 has narration but its picture is not built yet (stretch b061-065). Remove with tools/slate_drop.py b061-065 when that build lands.",
@@ -1158,35 +1223,40 @@
          "opacity": [
           [
            400.381667,
-           0,
-           "smooth"
-          ],
-          [
-           400.731667,
            1,
            "smooth"
           ],
           [
-           408.66866699999997,
+           409.318667,
            1,
-           "smooth"
-          ],
-          [
-           409.018667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         400.381667,
+         0,
+         "smooth"
+        ],
+        [
+         400.681667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B062",
       "type": "group",
       "time": [
        409.018667,
-       415.995667
+       416.295667
       ],
       "stretch": "b061-065",
       "why": "Rough placeholder so the whole film plays: B062 has narration but its picture is not built yet (stretch b061-065). Remove with tools/slate_drop.py b061-065 when that build lands.",
@@ -1231,35 +1301,40 @@
          "opacity": [
           [
            409.018667,
-           0,
-           "smooth"
-          ],
-          [
-           409.368667,
            1,
            "smooth"
           ],
           [
-           415.645667,
+           416.295667,
            1,
-           "smooth"
-          ],
-          [
-           415.995667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         409.018667,
+         0,
+         "smooth"
+        ],
+        [
+         409.318667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B063",
       "type": "group",
       "time": [
        415.995667,
-       423.321667
+       423.621667
       ],
       "stretch": "b061-065",
       "why": "Rough placeholder so the whole film plays: B063 has narration but its picture is not built yet (stretch b061-065). Remove with tools/slate_drop.py b061-065 when that build lands.",
@@ -1304,35 +1379,40 @@
          "opacity": [
           [
            415.995667,
-           0,
-           "smooth"
-          ],
-          [
-           416.34566700000005,
            1,
            "smooth"
           ],
           [
-           422.97166699999997,
+           423.621667,
            1,
-           "smooth"
-          ],
-          [
-           423.321667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         415.995667,
+         0,
+         "smooth"
+        ],
+        [
+         416.295667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B064",
       "type": "group",
       "time": [
        423.321667,
-       429.857667
+       430.157667
       ],
       "stretch": "b061-065",
       "why": "Rough placeholder so the whole film plays: B064 has narration but its picture is not built yet (stretch b061-065). Remove with tools/slate_drop.py b061-065 when that build lands.",
@@ -1377,35 +1457,40 @@
          "opacity": [
           [
            423.321667,
-           0,
-           "smooth"
-          ],
-          [
-           423.671667,
            1,
            "smooth"
           ],
           [
-           429.50766699999997,
+           430.157667,
            1,
-           "smooth"
-          ],
-          [
-           429.857667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         423.321667,
+         0,
+         "smooth"
+        ],
+        [
+         423.621667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B065",
       "type": "group",
       "time": [
        429.857667,
-       437.627667
+       437.927667
       ],
       "stretch": "b061-065",
       "why": "Rough placeholder so the whole film plays: B065 has narration but its picture is not built yet (stretch b061-065). Remove with tools/slate_drop.py b061-065 when that build lands.",
@@ -1450,35 +1535,40 @@
          "opacity": [
           [
            429.857667,
-           0,
-           "smooth"
-          ],
-          [
-           430.207667,
            1,
            "smooth"
           ],
           [
-           437.27766699999995,
+           437.927667,
            1,
-           "smooth"
-          ],
-          [
-           437.627667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         429.857667,
+         0,
+         "smooth"
+        ],
+        [
+         430.157667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B066",
       "type": "group",
       "time": [
        437.627667,
-       444.804667
+       445.104667
       ],
       "stretch": "b066-072",
       "why": "Rough placeholder so the whole film plays: B066 has narration but its picture is not built yet (stretch b066-072). Remove with tools/slate_drop.py b066-072 when that build lands.",
@@ -1523,35 +1613,40 @@
          "opacity": [
           [
            437.627667,
-           0,
-           "smooth"
-          ],
-          [
-           437.977667,
            1,
            "smooth"
           ],
           [
-           444.454667,
+           445.104667,
            1,
-           "smooth"
-          ],
-          [
-           444.804667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         437.627667,
+         0,
+         "smooth"
+        ],
+        [
+         437.927667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B067",
       "type": "group",
       "time": [
        444.804667,
-       450.580667
+       450.880667
       ],
       "stretch": "b066-072",
       "why": "Rough placeholder so the whole film plays: B067 has narration but its picture is not built yet (stretch b066-072). Remove with tools/slate_drop.py b066-072 when that build lands.",
@@ -1596,35 +1691,40 @@
          "opacity": [
           [
            444.804667,
-           0,
-           "smooth"
-          ],
-          [
-           445.154667,
            1,
            "smooth"
           ],
           [
-           450.230667,
+           450.880667,
            1,
-           "smooth"
-          ],
-          [
-           450.580667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         444.804667,
+         0,
+         "smooth"
+        ],
+        [
+         445.104667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B068",
       "type": "group",
       "time": [
        450.580667,
-       456.558667
+       456.858667
       ],
       "stretch": "b066-072",
       "why": "Rough placeholder so the whole film plays: B068 has narration but its picture is not built yet (stretch b066-072). Remove with tools/slate_drop.py b066-072 when that build lands.",
@@ -1669,35 +1769,40 @@
          "opacity": [
           [
            450.580667,
-           0,
-           "smooth"
-          ],
-          [
-           450.930667,
            1,
            "smooth"
           ],
           [
-           456.208667,
+           456.858667,
            1,
-           "smooth"
-          ],
-          [
-           456.558667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         450.580667,
+         0,
+         "smooth"
+        ],
+        [
+         450.880667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B071",
       "type": "group",
       "time": [
        456.558667,
-       463.145667
+       463.445667
       ],
       "stretch": "b066-072",
       "why": "Rough placeholder so the whole film plays: B071 has narration but its picture is not built yet (stretch b066-072). Remove with tools/slate_drop.py b066-072 when that build lands.",
@@ -1742,35 +1847,40 @@
          "opacity": [
           [
            456.558667,
-           0,
-           "smooth"
-          ],
-          [
-           456.90866700000004,
            1,
            "smooth"
           ],
           [
-           462.795667,
+           463.445667,
            1,
-           "smooth"
-          ],
-          [
-           463.145667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         456.558667,
+         0,
+         "smooth"
+        ],
+        [
+         456.858667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B072",
       "type": "group",
       "time": [
        463.145667,
-       472.745667
+       473.045667
       ],
       "stretch": "b066-072",
       "why": "Rough placeholder so the whole film plays: B072 has narration but its picture is not built yet (stretch b066-072). Remove with tools/slate_drop.py b066-072 when that build lands.",
@@ -1815,35 +1925,40 @@
          "opacity": [
           [
            463.145667,
-           0,
-           "smooth"
-          ],
-          [
-           463.495667,
            1,
            "smooth"
           ],
           [
-           472.395667,
+           473.045667,
            1,
-           "smooth"
-          ],
-          [
-           472.745667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         463.145667,
+         0,
+         "smooth"
+        ],
+        [
+         463.445667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B073",
       "type": "group",
       "time": [
        472.745667,
-       479.002667
+       479.302667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B073 has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -1888,35 +2003,40 @@
          "opacity": [
           [
            472.745667,
-           0,
-           "smooth"
-          ],
-          [
-           473.09566700000005,
            1,
            "smooth"
           ],
           [
-           478.65266699999995,
+           479.302667,
            1,
-           "smooth"
-          ],
-          [
-           479.002667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         472.745667,
+         0,
+         "smooth"
+        ],
+        [
+         473.045667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B074",
       "type": "group",
       "time": [
        479.002667,
-       485.458667
+       485.758667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B074 has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -1961,35 +2081,40 @@
          "opacity": [
           [
            479.002667,
-           0,
-           "smooth"
-          ],
-          [
-           479.352667,
            1,
            "smooth"
           ],
           [
-           485.10866699999997,
+           485.758667,
            1,
-           "smooth"
-          ],
-          [
-           485.458667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         479.002667,
+         0,
+         "smooth"
+        ],
+        [
+         479.302667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B075",
       "type": "group",
       "time": [
        485.458667,
-       491.085667
+       491.385667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B075 has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -2034,35 +2159,40 @@
          "opacity": [
           [
            485.458667,
-           0,
-           "smooth"
-          ],
-          [
-           485.808667,
            1,
            "smooth"
           ],
           [
-           490.735667,
+           491.385667,
            1,
-           "smooth"
-          ],
-          [
-           491.085667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         485.458667,
+         0,
+         "smooth"
+        ],
+        [
+         485.758667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B075a",
       "type": "group",
       "time": [
        491.085667,
-       496.577667
+       496.877667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B075a has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -2107,35 +2237,40 @@
          "opacity": [
           [
            491.085667,
-           0,
-           "smooth"
-          ],
-          [
-           491.435667,
            1,
            "smooth"
           ],
           [
-           496.227667,
+           496.877667,
            1,
-           "smooth"
-          ],
-          [
-           496.577667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         491.085667,
+         0,
+         "smooth"
+        ],
+        [
+         491.385667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B076",
       "type": "group",
       "time": [
        496.577667,
-       503.743667
+       504.043667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B076 has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -2180,35 +2315,40 @@
          "opacity": [
           [
            496.577667,
-           0,
-           "smooth"
-          ],
-          [
-           496.92766700000004,
            1,
            "smooth"
           ],
           [
-           503.393667,
+           504.043667,
            1,
-           "smooth"
-          ],
-          [
-           503.743667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         496.577667,
+         0,
+         "smooth"
+        ],
+        [
+         496.877667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B077",
       "type": "group",
       "time": [
        503.743667,
-       512.083667
+       512.983667
       ],
       "stretch": "b073-077",
       "why": "Rough placeholder so the whole film plays: B077 has narration but its picture is not built yet (stretch b073-077). Remove with tools/slate_drop.py b073-077 when that build lands.",
@@ -2236,8 +2376,20 @@
          },
          "scale": {
           "use": "slate-drift-scale"
-         }
-        }
+         },
+         "opacity": [
+          [
+           512.583667,
+           1
+          ],
+          [
+           512.983667,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "why_out": "P135/P136: holds until the next built stretch's bg is opaque (its start + 0.5 s), then dissolves out 0.4 s, so nothing beneath the film (room / old tray) shows through that stretch's fade-in."
        },
        {
         "id": "slate-B077-card",
@@ -2253,16 +2405,11 @@
          "opacity": [
           [
            503.743667,
-           0,
-           "smooth"
-          ],
-          [
-           504.09366700000004,
            1,
            "smooth"
           ],
           [
-           511.73366699999997,
+           511.733667,
            1,
            "smooth"
           ],
@@ -2274,14 +2421,29 @@
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         503.743667,
+         0,
+         "smooth"
+        ],
+        [
+         504.043667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B094e",
       "type": "group",
       "time": [
        703.934667,
-       710.467667
+       710.767667
       ],
       "stretch": "b094e-094j",
       "why": "Rough placeholder so the whole film plays: B094e has narration but its picture is not built yet (stretch b094e-094j). Remove with tools/slate_drop.py b094e-094j when that build lands.",
@@ -2335,13 +2497,8 @@
            "smooth"
           ],
           [
-           710.117667,
+           710.767667,
            1,
-           "smooth"
-          ],
-          [
-           710.467667,
-           0,
            "smooth"
           ]
          ]
@@ -2354,7 +2511,7 @@
       "type": "group",
       "time": [
        710.467667,
-       715.455667
+       715.755667
       ],
       "stretch": "b094e-094j",
       "why": "Rough placeholder so the whole film plays: B094f has narration but its picture is not built yet (stretch b094e-094j). Remove with tools/slate_drop.py b094e-094j when that build lands.",
@@ -2399,35 +2556,40 @@
          "opacity": [
           [
            710.467667,
-           0,
-           "smooth"
-          ],
-          [
-           710.817667,
            1,
            "smooth"
           ],
           [
-           715.1056669999999,
+           715.755667,
            1,
-           "smooth"
-          ],
-          [
-           715.455667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         710.467667,
+         0,
+         "smooth"
+        ],
+        [
+         710.767667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B094g",
       "type": "group",
       "time": [
        715.455667,
-       721.312667
+       721.612667
       ],
       "stretch": "b094e-094j",
       "why": "Rough placeholder so the whole film plays: B094g has narration but its picture is not built yet (stretch b094e-094j). Remove with tools/slate_drop.py b094e-094j when that build lands.",
@@ -2472,35 +2634,40 @@
          "opacity": [
           [
            715.455667,
-           0,
-           "smooth"
-          ],
-          [
-           715.805667,
            1,
            "smooth"
           ],
           [
-           720.962667,
+           721.612667,
            1,
-           "smooth"
-          ],
-          [
-           721.312667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         715.455667,
+         0,
+         "smooth"
+        ],
+        [
+         715.755667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B094h",
       "type": "group",
       "time": [
        721.312667,
-       727.591667
+       727.891667
       ],
       "stretch": "b094e-094j",
       "why": "Rough placeholder so the whole film plays: B094h has narration but its picture is not built yet (stretch b094e-094j). Remove with tools/slate_drop.py b094e-094j when that build lands.",
@@ -2545,35 +2712,40 @@
          "opacity": [
           [
            721.312667,
-           0,
-           "smooth"
-          ],
-          [
-           721.662667,
            1,
            "smooth"
           ],
           [
-           727.241667,
+           727.891667,
            1,
-           "smooth"
-          ],
-          [
-           727.591667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         721.312667,
+         0,
+         "smooth"
+        ],
+        [
+         721.612667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B094i",
       "type": "group",
       "time": [
        727.591667,
-       733.437667
+       733.737667
       ],
       "stretch": "b094e-094j",
       "why": "Rough placeholder so the whole film plays: B094i has narration but its picture is not built yet (stretch b094e-094j). Remove with tools/slate_drop.py b094e-094j when that build lands.",
@@ -2618,35 +2790,40 @@
          "opacity": [
           [
            727.591667,
-           0,
-           "smooth"
-          ],
-          [
-           727.941667,
            1,
            "smooth"
           ],
           [
-           733.087667,
+           733.737667,
            1,
-           "smooth"
-          ],
-          [
-           733.437667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         727.591667,
+         0,
+         "smooth"
+        ],
+        [
+         727.891667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B094j",
       "type": "group",
       "time": [
        733.437667,
-       740.886667
+       741.186667
       ],
       "stretch": "b094e-094j",
       "why": "Rough placeholder so the whole film plays: B094j has narration but its picture is not built yet (stretch b094e-094j). Remove with tools/slate_drop.py b094e-094j when that build lands.",
@@ -2691,35 +2868,40 @@
          "opacity": [
           [
            733.437667,
-           0,
-           "smooth"
-          ],
-          [
-           733.787667,
            1,
            "smooth"
           ],
           [
-           740.536667,
+           741.186667,
            1,
-           "smooth"
-          ],
-          [
-           740.886667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         733.437667,
+         0,
+         "smooth"
+        ],
+        [
+         733.737667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B095",
       "type": "group",
       "time": [
        740.886667,
-       748.006667
+       748.306667
       ],
       "stretch": "b095-099",
       "why": "Rough placeholder so the whole film plays: B095 has narration but its picture is not built yet (stretch b095-099). Remove with tools/slate_drop.py b095-099 when that build lands.",
@@ -2764,35 +2946,40 @@
          "opacity": [
           [
            740.886667,
-           0,
-           "smooth"
-          ],
-          [
-           741.236667,
            1,
            "smooth"
           ],
           [
-           747.656667,
+           748.306667,
            1,
-           "smooth"
-          ],
-          [
-           748.006667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         740.886667,
+         0,
+         "smooth"
+        ],
+        [
+         741.186667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B096",
       "type": "group",
       "time": [
        748.006667,
-       754.845667
+       755.145667
       ],
       "stretch": "b095-099",
       "why": "Rough placeholder so the whole film plays: B096 has narration but its picture is not built yet (stretch b095-099). Remove with tools/slate_drop.py b095-099 when that build lands.",
@@ -2837,35 +3024,40 @@
          "opacity": [
           [
            748.006667,
-           0,
-           "smooth"
-          ],
-          [
-           748.356667,
            1,
            "smooth"
           ],
           [
-           754.495667,
+           755.145667,
            1,
-           "smooth"
-          ],
-          [
-           754.845667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         748.006667,
+         0,
+         "smooth"
+        ],
+        [
+         748.306667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B097",
       "type": "group",
       "time": [
        754.845667,
-       763.445667
+       763.745667
       ],
       "stretch": "b095-099",
       "why": "Rough placeholder so the whole film plays: B097 has narration but its picture is not built yet (stretch b095-099). Remove with tools/slate_drop.py b095-099 when that build lands.",
@@ -2910,35 +3102,40 @@
          "opacity": [
           [
            754.845667,
-           0,
-           "smooth"
-          ],
-          [
-           755.1956670000001,
            1,
            "smooth"
           ],
           [
-           763.0956669999999,
+           763.745667,
            1,
-           "smooth"
-          ],
-          [
-           763.445667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         754.845667,
+         0,
+         "smooth"
+        ],
+        [
+         755.145667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B097a",
       "type": "group",
       "time": [
        763.445667,
-       771.919667
+       772.219667
       ],
       "stretch": "b095-099",
       "why": "Rough placeholder so the whole film plays: B097a has narration but its picture is not built yet (stretch b095-099). Remove with tools/slate_drop.py b095-099 when that build lands.",
@@ -2983,35 +3180,40 @@
          "opacity": [
           [
            763.445667,
-           0,
-           "smooth"
-          ],
-          [
-           763.795667,
            1,
            "smooth"
           ],
           [
-           771.569667,
+           772.219667,
            1,
-           "smooth"
-          ],
-          [
-           771.919667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         763.445667,
+         0,
+         "smooth"
+        ],
+        [
+         763.745667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B099",
       "type": "group",
       "time": [
        771.919667,
-       780.404667
+       780.704667
       ],
       "stretch": "b095-099",
       "why": "Rough placeholder so the whole film plays: B099 has narration but its picture is not built yet (stretch b095-099). Remove with tools/slate_drop.py b095-099 when that build lands.",
@@ -3056,35 +3258,40 @@
          "opacity": [
           [
            771.919667,
-           0,
-           "smooth"
-          ],
-          [
-           772.269667,
            1,
            "smooth"
           ],
           [
-           780.054667,
+           780.704667,
            1,
-           "smooth"
-          ],
-          [
-           780.404667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         771.919667,
+         0,
+         "smooth"
+        ],
+        [
+         772.219667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B102",
       "type": "group",
       "time": [
        780.404667,
-       789.062667
+       789.362667
       ],
       "stretch": "b102-107",
       "why": "Rough placeholder so the whole film plays: B102 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
@@ -3129,35 +3336,40 @@
          "opacity": [
           [
            780.404667,
-           0,
-           "smooth"
-          ],
-          [
-           780.754667,
            1,
            "smooth"
           ],
           [
-           788.712667,
+           789.362667,
            1,
-           "smooth"
-          ],
-          [
-           789.062667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         780.404667,
+         0,
+         "smooth"
+        ],
+        [
+         780.704667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B105",
       "type": "group",
       "time": [
        789.062667,
-       793.823667
+       794.123667
       ],
       "stretch": "b102-107",
       "why": "Rough placeholder so the whole film plays: B105 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
@@ -3202,35 +3414,40 @@
          "opacity": [
           [
            789.062667,
-           0,
-           "smooth"
-          ],
-          [
-           789.412667,
            1,
            "smooth"
           ],
           [
-           793.473667,
+           794.123667,
            1,
-           "smooth"
-          ],
-          [
-           793.823667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         789.062667,
+         0,
+         "smooth"
+        ],
+        [
+         789.362667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B106",
       "type": "group",
       "time": [
        793.823667,
-       799.103667
+       799.403667
       ],
       "stretch": "b102-107",
       "why": "Rough placeholder so the whole film plays: B106 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
@@ -3275,35 +3492,40 @@
          "opacity": [
           [
            793.823667,
-           0,
-           "smooth"
-          ],
-          [
-           794.173667,
            1,
            "smooth"
           ],
           [
-           798.753667,
+           799.403667,
            1,
-           "smooth"
-          ],
-          [
-           799.103667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         793.823667,
+         0,
+         "smooth"
+        ],
+        [
+         794.123667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B107",
       "type": "group",
       "time": [
        799.103667,
-       804.503667
+       804.803667
       ],
       "stretch": "b102-107",
       "why": "Rough placeholder so the whole film plays: B107 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
@@ -3348,35 +3570,40 @@
          "opacity": [
           [
            799.103667,
-           0,
-           "smooth"
-          ],
-          [
-           799.453667,
            1,
            "smooth"
           ],
           [
-           804.1536669999999,
+           804.803667,
            1,
-           "smooth"
-          ],
-          [
-           804.503667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         799.103667,
+         0,
+         "smooth"
+        ],
+        [
+         799.403667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B108",
       "type": "group",
       "time": [
        804.503667,
-       814.097667
+       814.397667
       ],
       "stretch": "b102-107",
       "why": "Rough placeholder so the whole film plays: B108 has narration but its picture is not built yet (stretch b102-107). Remove with tools/slate_drop.py b102-107 when that build lands.",
@@ -3421,28 +3648,33 @@
          "opacity": [
           [
            804.503667,
-           0,
-           "smooth"
-          ],
-          [
-           804.853667,
            1,
            "smooth"
           ],
           [
-           813.747667,
+           814.397667,
            1,
-           "smooth"
-          ],
-          [
-           814.097667,
-           0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         804.503667,
+         0,
+         "smooth"
+        ],
+        [
+         804.803667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      },
      {
       "id": "slate-B109",
@@ -3494,11 +3726,6 @@
          "opacity": [
           [
            814.097667,
-           0,
-           "smooth"
-          ],
-          [
-           814.447667,
            1,
            "smooth"
           ],
@@ -3515,7 +3742,22 @@
          ]
         }
        }
-      ]
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         814.097667,
+         0,
+         "smooth"
+        ],
+        [
+         814.397667,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "xfade": "P136: fades in as one layer over the previous slate (identical drifting plate); card dissolves old text -> new text"
      }
     ]
    }
