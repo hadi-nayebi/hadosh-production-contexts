@@ -9,5 +9,5 @@ Worker job CTX-CODE-B083-087-LANG (row 2326), CODE, ARC-12, B083–B087. Sources
 
 Rows in beat files: 18 PICTURE rows present (B083 5, B084 4, B085 4, B086 3, B087 2) + 1 OPEN per beat, matches report.
 verified_ok 5 · verified_wrong 0 · effective: yes (CODE rule: 0 wrong, rows in beat files).
-Flipped raw→checked (claim-backed): code_beat ×5, events B083–B086, objects B084, unused_code B087 (10 rows). camera/colours/emphasis rows + OPEN gaps stay raw (not verified by these claims).
+Flipped raw→checked (claim-backed): code_beat ×5, events B083–B086, objects B084, unused_code B087 (11 rows). camera/colours/emphasis rows + OPEN gaps stay raw (not verified by these claims).
 playbook fix: CTX.md CODE line — add "map code beat → our beat by matching review-clock.json durations to INTAKE cut-start deltas; record Δ and flag ⚠ >0.1 s" (worker's defect, confirmed useful: 3 of 4 exact, B084 Δ0.267).
