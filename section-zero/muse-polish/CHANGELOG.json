@@ -4,6 +4,18 @@
   "show": 5,
   "entries": [
     {
+      "version": "v89",
+      "date": "Fri, Dec 11, 10:39 AM EST",
+      "title": "🔧 B020: cards stay in frame",
+      "bullets": [
+        "Leaf and key cards no longer slip off the left edge"
+      ],
+      "beats": "B020",
+      "timecode": "1:55–2:05",
+      "tag": "LIVE CHANGE",
+      "commit": "a18efaa"
+    },
+    {
       "version": "v88",
       "date": "Fri, Dec 11, 10:30 AM EST",
       "title": "🔧 Camera stays fixed from B032",
