@@ -1,0 +1,13 @@
+# CTX-CPT-B071-B075 (row 2374) — 18:52–18:59 EST, owner ravi, OBSERVE only, ARC-9
+Added `## CONCEPTS` to B071–B075a: 6 new ids C071-075-1…6 (no existing C### fit), TEACHES/RELIES ON/SETS UP per beat, all ARC-9; reuses C061-065-1/-2/-3/-4/-5, C056-060-2/-3, C051-055-2/-3/-4/-5. 17 rows (6 concept, 6 teaches, 5 OPEN gaps).
+Chain: house family converges on pull-back (B071) → homes and boats share ONE origin (B072) → each boat's step points to its purpose; cutter? (B073) → cutter step = patrol, a difference is a direction its job explains (B074, pays off B058) → every boat has its own purpose step: sport, transport (B075) → sub-directions sort a category into kinds (B075a, ladder rung 1) → B076 cabin/manor share "house".
+Cut wording = final_script for B071–B075 (AUD rows); B075a not in the cut (Ravi TTS only). B070/B069 do not exist in final_script (B068→B071).
+5 OPEN gaps: house map (B066–B068) never ends at 13 arrows / purpose grouping before pull-back; origin wording drift (starting point / common / same origin); ARC-9 is house tour but B073–B075a return to boats, walkthrough has no Hadi words past B066; purpose set drift B061 (goods, cruise) vs B075 (transport); B075a has no picture and is not in the cut.
+Concept register knowledge/concepts/ not updated (CPT B051–B065 also kept ids in beat files only) — CPT-MERGE owes it.
+STATS new_items=17 sourced_items=17 events_added=0 gaps_closed=6 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. B071 "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view." — src: .sz_jobs_base/jobs/P062-full-video/final_script.json:685; ARC-9 "The sequence duplicates itself once with the house." — src: context/HADI_ARC_20261211-1635.md:32
+2. B072 "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats." — src: final_script.json:695
+3. B073 "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?" — src: final_script.json:705; Hadi "the direction that they get organized for the purpose it is in the direction of the house" — src: context/HADI_WALKTHROUGH_20261211-1352.md:22
+4. B074 "At the same starting point, the cutter's step points toward patrol. Its job explains the difference." — src: final_script.json:715; pays off "One was designed to be a home. The other was built to patrol." — src: final_script.json:575
+5. B075a "So even inside one category, like boats, smaller directions sort them into kinds." — src: final_script.json:735; not in the cut — src: context/B075a.md:33; purpose grouping only boats/houses — src: HADI_ARC_20261211-1635.md:52
