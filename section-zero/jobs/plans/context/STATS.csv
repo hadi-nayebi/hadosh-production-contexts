@@ -3,69 +3,69 @@ CTX-W-B040,B040,W,11:56:57,11:58:32,1.6,9,9,5,0,0,3,yes,rv-a71618af,1,?,?,no,?
 CTX-W-B039,B039,W,11:56:58,11:58:20,1.4,21,21,5,0,0,2,yes,reviewer-b5e883b3,1,?,?,no,?
 CTX-W-B041,B041,W,11:56:59,11:58:18,1.3,17,17,5,0,0,2,yes,rv-156cae9e (cutter chip at 264.5 is a faint ghost fading in; 'no chip yet' ok as fully-formed),1,?,?,no,?
 CTX-W-B042,B042,W,11:57:00,11:58:25,1.4,21,21,5,0,1,3,yes,rv-f9fe6e93,1,?,?,no,?
-CTX-W-B046,B046,W,11:59:45,12:01:02,1.3,24,13,5,0,0,2,yes,rv-fda779b8 (counted 13 src keys vs 22 claimed),1,?,?,no,?
 CTX-W-B044,B044,W,11:59:43,12:00:52,1.2,18,18,5,0,0,2,yes,rv-53a18fc8 (tag sits left on tray near back edge not frame-bottom; coracle label also gone at 281.5),1,?,?,no,?
-CTX-W-B043,B043,W,11:59:48,12:01:19,1.5,15,8,5,0,0,2,yes,"rv-28933e61 (counted 8 literal src keys vs 15 claimed; report said ~3.5 min, start/end give 1.5)",1,?,?,no,?
 CTX-W-B045,B045,W,11:59:43,12:01:35,2.5,24,21,5,0,0,2,yes,rv-58061799 (counted 21 src; claim5 286.5 'size' rust not resolvable vs wood tone; pre-12:00 commit adccdd0),1,?,?,no,?
+CTX-W-B046,B046,W,11:59:45,12:01:02,1.3,24,13,5,0,0,2,yes,rv-fda779b8 (counted 13 src keys vs 22 claimed),1,?,?,no,?
+CTX-W-B043,B043,W,11:59:48,12:01:19,1.5,15,8,5,0,0,2,yes,"rv-28933e61 (counted 8 literal src keys vs 15 claimed; report said ~3.5 min, start/end give 1.5)",1,?,?,no,?
 CTX-W-B047,B047,W,12:01:49,12:03:13,1.4,18,8,4,0,0,2,yes,rv-58061799 (md has 8 sourced bullets vs 14 claimed; claim2 green axis strokes 299–300.5 unresolved at review res),0,?,?,no,?
 CTX-W-B048,B048,W,12:01:50,12:03:32,1.7,26,10,5,0,0,3,yes,rv-58061799 (md has 10 bullets vs 26 claimed; rest only in B048.json; camera move onset 301.03–301.07 confirmed),0,?,?,no,?
-CTX-L-B036,B036,L,12:04:43,12:05:34,0.9,14,13,5,0,0,2,yes,rv-c827bd79 (L pass: 13 cited STABLE lines counted; all 5 checked vs live b036-040.json),0,0,0,no,?
 CTX-W-B049,B049,W,12:04:40,12:06:02,1.2,20,20,4,1,0,2,yes,rv-c827bd79 (claim5 wrong: chips not identity-coloured at 313.5; colours by ~316.3; claim4 ok though CRT bezel still at frame edge 305.5),0,0,0,no,?
-CTX-W-B050,B050,W,12:04:41,12:05:46,1.1,20,22,5,0,0,2,yes,rv-c827bd79 (claim5 above/below are in entry [2] (beat 46) not [1]; values correct),0,0,0,no,?
 CTX-L-B037,B037,L,12:04:41,12:06:26,1.8,14,17,5,0,0,2,yes,rv-9658aad8 (all 5 live-JSON claims ok; STABLE replaces TO SYNC = gap closed),0,0,1,no,?
+CTX-W-B050,B050,W,12:04:41,12:05:46,1.1,20,22,5,0,0,2,yes,rv-c827bd79 (claim5 above/below are in entry [2] (beat 46) not [1]; values correct),0,0,0,no,?
+CTX-L-B036,B036,L,12:04:43,12:05:34,0.9,14,13,5,0,0,2,yes,rv-c827bd79 (L pass: 13 cited STABLE lines counted; all 5 checked vs live b036-040.json),0,0,0,no,?
 STYLE-b036-040,b036-040,STYLE,12:06:49,12:07:56,1.1,16,18,5,0,0,2,yes,rv-9658aad8 (claim4 values ok but line flower.py:18 not :23; 5 parity gaps named),0,0,5,no,?
 CLK-ALL,B036-B050,CLK,12:06:51,12:08:58,2.1,15,14,5,0,0,2,yes,rv-9658aad8 (waveform onsets confirm B036 238.58/B041 267.68 within 0.1 s; 14 beats clock measured; B049 end/B050 open),0,0,14,no,?
-CLK-2,B049-B050,CLK,12:10:47,12:11:44,1.0,5,5,5,0,0,1,yes,rv-c9ef56ab (all 5 ok; values re-measured),0,0,3,no,na
 CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 event rows w/ src; 9 ⚠ gaps; authority glaze/ not opened — used cut-keys + live),0,14,3,no,n
 STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
+CLK-2,B049-B050,CLK,12:10:47,12:11:44,1.0,5,5,5,0,0,1,yes,rv-c9ef56ab (all 5 ok; values re-measured),0,0,3,no,na
 SRCMAP,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
 CTX-L-B038,B038,L,12:13:54,12:15:31,1.6,26,9,5,0,0,2,yes,"rv-11c73bda (5/5 claims ok vs live d36ccde9 + cut-keys; report claimed sourced 24, reviewer-counted 9 per brief rule; NOT IN LIVE bullet unsourced)",0,14,2,no,y
-STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f428 (5/5 claims ok vs workshop/ending.py entry.py timeline.py computer/identities.py; 19 cited rows; STYLE reference file for PLAN),0,0,0,no,y
 CTX-L-B039,B039,L,12:13:57,12:15:48,1.9,26,22,5,0,0,2,no,rv-6df1f428 (5/5 claims ok vs B039.md STABLE/EVENTS + 15 cut frames present; live-fragment re-fetch not done in cap — local wt copy is a different format; authority flower/ NOT reopened per report — effective=no),0,16,2,no,n
-FIX-MD,ALL,FIX,12:18:06,12:19:16,1.2,0,653,5,0,1231,3,yes,"rv-6df1f428 (5/5 sample lines verbatim in B039/B055/B045.md; src:MISSING now 0 across B*.md; claim3 src is memory pointers only — H-pass gap, noted)",0,0,88,no,na
 REVIEW-rv-c9ef56ab,REVIEW,REVIEW,12:13:58,12:14:45,0.8,0,4,4,0,0,1,yes,"rv-6df1f428 (summary matches STATS.csv rows: CLK-2 5/5, G1-B036 5/5, STYLE 4/1 unverified, SRCMAP 4/1 wrong; authority note on G1 matches row)",0,0,0,no,na
+CLK-R-B041,B041,CLK,12:17:15,12:19:24,2.2,0,5,5,0,0,3,yes,rv-1500,0,0,1,no,na
+STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f428 (5/5 claims ok vs workshop/ending.py entry.py timeline.py computer/identities.py; 19 cited rows; STYLE reference file for PLAN),0,0,0,no,y
+FIX-MD,ALL,FIX,12:18:06,12:19:16,1.2,0,653,5,0,1231,3,yes,"rv-6df1f428 (5/5 sample lines verbatim in B039/B055/B045.md; src:MISSING now 0 across B*.md; claim3 src is memory pointers only — H-pass gap, noted)",0,0,88,no,na
+CPT-B006-B010,B006-B010,CPT,12:18:07,12:19:33,1.4,12,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
+CPT-B001-B005,B001-B005,CPT,12:18:08,12:19:17,1.2,13,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
 CPT-B011-B015,B011-B015,CPT,12:22:25,12:24:55,2.5,10,10,5,0,0,2,no,rv-ctx1228,0,0,0,no,n
 CTX-G2-B036,B036,G2,12:22:34,12:23:30,0.9,0,7,5,0,0,2,yes,rv-ctx1228,0,6,2,no,y
-CPT-B016-B020,B016-B020,CPT,12:30:08,12:31:22,1.2,5,5,5,0,0,3,no,rv-ctx1486 (5/5 ok vs final_script.json:155/165/175/185/195; live fragment 404 not read; Hadi chat unread; no maturity fields on concept bullets to flip),0,0,0,no,n
-CTX-C-B036,B036,C,12:29:39,12:33:00,3.4,4,4,5,0,0,0,no,rv-ctx1486 (5/5 ok; frames f244.0-245.0 + sheet.jpg present; scene.py:117-139 verified in assets-intake glaze; SOURCE_MAP not cited so authority n),0,3,1,no,n
 CTX-H-B036-040,B036-B040,H,12:29:37,12:31:00,1.4,7,7,5,0,0,1,no,rv-ctx1486 (5/5 ok; Doc quotes verified via doc_comments.py perpendicular; 3 extra pass-tagged gaps bullets carry src none and were not counted as sourced),0,0,0,no,na
-CTX-H-B041-045,B041-B045,H,12:34:22,12:38:00,3.6,15,49,5,0,0,2,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:57; strip 277.0/278.5 per B043 visual[1]; glow smooth(2.37,2.82) pair/beat41.py:79 math checks; ending.py gestures .52/.52/.43; report claimed sourced 60 counting EVENTS rows, bullets counted 49)",0,45,11,no,na
-CTX-H-B046-050,B046-B050,H,12:34:00,12:38:00,4.0,12,12,5,0,0,0,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:01/03:54; B048 picture to 307.933 vs narration 303.98; B050 spec 3.35s early, dissolve 315.3 in B049 range; authority pkg files not re-opened, na per v13 H-job rule)",0,26,3,no,na
-CLK-R-B044,B044,CLK-R,12:45:46,12:47:42,2.2,0,5,5,0,0,2,yes,"rv-review (5/5 ok; but 280.64/up? 283.92 in words.json; silence ends 280.96 per silencedetect -40dB; silence from 284.06; final_clock 280.933; spec 4:37.567; HANDOFF 4:37.58/4:41.79; CLOCK B044 280.74-284.02, B045 284.94)",0,0,2,no,na
-CPT-B021-B025,B021-B025,CPT,12:40:38,12:43:00,2.4,25,20,5,0,0,1,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; (8,-5) Doc note verified at source 2026-12-07T03:48:34Z; live fragment unopened, gap; concept bullets lack per-bullet pass tags)",0,0,0,no,na
-CPT-B026-B031,B026-B031,CPT,12:46:00,12:49:00,3.0,30,24,5,0,0,0,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; SOURCE_MAP radial/ for B031 verified; arrow symbol-change B014->B027 flagged; live fragment 404, gap)",0,0,0,no,na
+CTX-C-B036,B036,C,12:29:39,12:33:00,3.4,4,4,5,0,0,0,no,rv-ctx1486 (5/5 ok; frames f244.0-245.0 + sheet.jpg present; scene.py:117-139 verified in assets-intake glaze; SOURCE_MAP not cited so authority n),0,3,1,no,n
 CTX-C-B038,B038,C,12:30:06,12:32:31,2.4,15,8,1,4,0,0,no,"rv-1498 (claims 1-3 WRONG: sampled times are not the cut word onsets per CLK-ALL words.json — speed 254.24/axis 256.14/directions 257.9; triplet1 frames differ max delta 194; triplets 2-3 near-identical so no-pulse-at-sampled-time true but mislabeled. Claim 4 ok via cut-keys i23. Claim 5 WRONG src: glaze/spatial.py does not exist, actual glaze/scene/scene.py:180. 10 event rows + 3 gaps verified in B038.md; total event rows 24 not 23 as reported)",0,10,3,no,y
-CLK-R-B041,B041,CLK,12:17:15,12:19:24,2.2,0,5,5,0,0,3,yes,rv-1500,0,0,1,no,na
-CPT-B001-B005,B001-B005,CPT,12:18:08,12:19:17,1.2,13,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
-CPT-B006-B010,B006-B010,CPT,12:18:07,12:19:33,1.4,12,5,5,0,0,2,yes,rv-1500,0,0,0,no,y
-CTX-ASSET-B036-R2,B036,ASSET,13:04:25,13:06:00,1.6,6,6,5,0,0,1,yes,rv-2005,0,0,2,no,y
-CLK-R-B050,B050,CLK,12:56:55,12:58:58,2.1,0,5,5,0,0,0,yes,rv-2005,0,0,1,no,na
+CPT-B016-B020,B016-B020,CPT,12:30:08,12:31:22,1.2,5,5,5,0,0,3,no,rv-ctx1486 (5/5 ok vs final_script.json:155/165/175/185/195; live fragment 404 not read; Hadi chat unread; no maturity fields on concept bullets to flip),0,0,0,no,n
+CTX-H-B046-050,B046-B050,H,12:34:00,12:38:00,4.0,12,12,5,0,0,0,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:01/03:54; B048 picture to 307.933 vs narration 303.98; B050 spec 3.35s early, dissolve 315.3 in B049 range; authority pkg files not re-opened, na per v13 H-job rule)",0,26,3,no,na
+CTX-H-B041-045,B041-B045,H,12:34:22,12:38:00,3.6,15,49,5,0,0,2,yes,"rv-ctx1489 (5/5 ok; Doc quotes verified via doc_comments.py 04:07/04:57; strip 277.0/278.5 per B043 visual[1]; glow smooth(2.37,2.82) pair/beat41.py:79 math checks; ending.py gestures .52/.52/.43; report claimed sourced 60 counting EVENTS rows, bullets counted 49)",0,45,11,no,na
+CPT-B021-B025,B021-B025,CPT,12:40:38,12:43:00,2.4,25,20,5,0,0,1,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; (8,-5) Doc note verified at source 2026-12-07T03:48:34Z; live fragment unopened, gap; concept bullets lack per-bullet pass tags)",0,0,0,no,na
+CLK-R-B044,B044,CLK-R,12:45:46,12:47:42,2.2,0,5,5,0,0,2,yes,"rv-review (5/5 ok; but 280.64/up? 283.92 in words.json; silence ends 280.96 per silencedetect -40dB; silence from 284.06; final_clock 280.933; spec 4:37.567; HANDOFF 4:37.58/4:41.79; CLOCK B044 280.74-284.02, B045 284.94)",0,0,2,no,na
+CPT-B026-B031,B026-B031,CPT,12:46:00,12:49:00,3.0,30,24,5,0,0,0,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; SOURCE_MAP radial/ for B031 verified; arrow symbol-change B014->B027 flagged; live fragment 404, gap)",0,0,0,no,na
 CTX-C-B037-FRM,B037,C,12:50:22,12:55:40,5.3,15,15,4,1,0,1,yes,rv-2005,0,15,1,no,y
+CLK-R-B050,B050,CLK,12:56:55,12:58:58,2.1,0,5,5,0,0,0,yes,rv-2005,0,0,1,no,na
 CTX-C-B037-CTX,B037,C,12:57:34,13:02:40,5.1,9,9,5,0,0,1,yes,rv-2006,0,0,1,no,y
-CTX-P-B036-R3,B036,P,13:17:38,13:20:04,2.4,15,15,5,0,0,0,yes,REVIEW-3-DONE,0,0,1,no,y
-CTX-AUD-B036-ONS,B036,AUD,13:17:41,13:19:40,2.0,22,22,5,0,0,0,no,REVIEW-3-DONE,0,0,1,no,y
-CTX-ASSET-B037-R2,B037,ASSET,13:17:40,13:19,1.5,5,5,5,0,0,0,yes,REVIEW-3-DONE,0,0,2,no,y
+CTX-ASSET-B036-R2,B036,ASSET,13:04:25,13:06:00,1.6,6,6,5,0,0,1,yes,rv-2005,0,0,2,no,y
 CTX-C-B036-R3,B036,C,13:10:27,13:12:00,1.6,9,9,5,0,0,2,yes,REVIEW-C-B036-R3-R2,0,5,1,no,y
+CTX-P-B036-R3,B036,P,13:17:38,13:20:04,2.4,15,15,5,0,0,0,yes,REVIEW-3-DONE,0,0,1,no,y
+CTX-ASSET-B037-R2,B037,ASSET,13:17:40,13:19,1.5,5,5,5,0,0,0,yes,REVIEW-3-DONE,0,0,2,no,y
+CTX-AUD-B036-ONS,B036,AUD,13:17:41,13:19:40,2.0,22,22,5,0,0,0,no,REVIEW-3-DONE,0,0,1,no,y
 CTX-C-B039,B039,C,13:23:35,13:27:00,3.4,4,0,2,0,0,0,no,REVIEW-C-B039-R2,0,2,0,no,n
-CTX-AUD-B037,B037,AUD,13:29:57,13:31,1,0,0,5,0,0,0,no,REVIEW-AUD-HAND-B037,0,0,0,no,n
-CTX-HAND-B036-B037,B036-B037,HAND,13:29:54,13:32,2,6,6,5,0,0,0,yes,REVIEW-AUD-HAND-B037,0,0,2,no,y
-CPT-B032-B035,B032-B035,CPT,13:35:34,13:38:00,2.5,4,4,5,0,0,0,no,REVIEW-CPT-B032-C-B040,0,0,0,no,n
 CTX-C-B040,B040,C,13:29:52,13:31:40,1.8,5,9,5,0,0,0,yes,REVIEW-CPT-B032-C-B040,0,5,2,no,y
-CTX-H-B036,B036,H,13:44:19,13:46:55,2.6,1,1,5,0,4,0,no,REVIEW-H-B036-H-B037,0,0,0,no,na
+CTX-HAND-B036-B037,B036-B037,HAND,13:29:54,13:32,2,6,6,5,0,0,0,yes,REVIEW-AUD-HAND-B037,0,0,2,no,y
+CTX-AUD-B037,B037,AUD,13:29:57,13:31,1,0,0,5,0,0,0,no,REVIEW-AUD-HAND-B037,0,0,0,no,n
+CPT-B032-B035,B032-B035,CPT,13:35:34,13:38:00,2.5,4,4,5,0,0,0,no,REVIEW-CPT-B032-C-B040,0,0,0,no,n
 CTX-H-B037,B037,H,13:44:18,13:46:30,2.2,2,2,5,0,3,0,no,REVIEW-H-B036-H-B037,0,0,0,no,na
-CTX-S-B036,B036,S,13:51:40,13:53:00,1.3,0,0,5,0,0,0,no,REVIEW-S-B036-S-B037,0,0,0,no,n
+CTX-H-B036,B036,H,13:44:19,13:46:55,2.6,1,1,5,0,4,0,no,REVIEW-H-B036-H-B037,0,0,0,no,na
 CTX-S-B037,B037,S,13:51:00,13:54:00,3.0,0,0,5,0,0,1,no,REVIEW-S-B036-S-B037,0,0,0,no,n
+CTX-S-B036,B036,S,13:51:40,13:53:00,1.3,0,0,5,0,0,0,no,REVIEW-S-B036-S-B037,0,0,0,no,n
+CTX-CODE-B044,B044,CODE,13:59,14:00,1,10,5,2,3,0,0,no,REVIEW-CODE-DOC-B041-045,0,0,1,no,n
+CTX-DOC-B041-045,B041-B045,DOC,13:59,14:00,1,11,0,0,0,0,0,no,REVIEW-CODE-DOC-B041-045,0,0,0,no,n
 CTX-CODE-B041,B041,CODE,13:59:09,14:00:00,0.9,10,10,5,0,0,0,yes,REVIEW-CODE-B041-B042,0,0,2,no,y
 CTX-CODE-B042,B042,CODE,13:59:10,13:59:45,0.6,0,0,5,0,0,0,no,REVIEW-CODE-B041-B042,0,0,0,no,y
 CTX-CODE-B043,B043,CODE,13:59:10,14:01,1.8,8,8,5,0,0,0,yes,REVIEW-CODE-DOC-B041-045,0,0,2,no,y
-CTX-CODE-B044,B044,CODE,13:59,14:00,1,10,5,2,3,0,0,no,REVIEW-CODE-DOC-B041-045,0,0,1,no,n
-CTX-DOC-B041-045,B041-B045,DOC,13:59,14:00,1,11,0,0,0,0,0,no,REVIEW-CODE-DOC-B041-045,0,0,0,no,n
-CTX-CODE-B036,B036,CODE,14:03:57,14:06,2.1,22,22,5,0,0,0,yes,REVIEW-CODE-B036-B039-B045,0,0,2,no,y
 CTX-CODE-B037,B037,CODE,14:03,14:07,4.0,8,10,5,0,0,0,yes,REVIEW-CODE-B036-B039-B045,0,0,1,no,y
 CTX-CODE-B038,B038,CODE,14:03:55,14:06,2.1,14,19,5,0,0,0,yes,REVIEW-CODE-B036-B039-B045,0,0,3,no,y
+CTX-DOC-B036-040,B036-B040,DOC,14:03:55,14:07:00,3.1,8,9,5,0,3,0,yes,REVIEW-DOC-B036-040,0,0,2,no,y
+CTX-CODE-B036,B036,CODE,14:03:57,14:06,2.1,22,22,5,0,0,0,yes,REVIEW-CODE-B036-B039-B045,0,0,2,no,y
 CTX-CODE-B039,B039,CODE,14:03:57,14:05,1.1,10,2,5,0,0,0,no,REVIEW-CODE-B036-B039-B045,0,0,0,no,y
 CTX-CODE-B045,B045,CODE,14:03:58,14:05,1.0,10,11,5,0,0,0,yes,REVIEW-CODE-B036-B039-B045,0,0,0,no,y
-CTX-DOC-B036-040,B036-B040,DOC,14:03:55,14:07:00,3.1,8,9,5,0,3,0,yes,REVIEW-DOC-B036-040,0,0,2,no,y
 CLOSE-CODE-B042,B042,REVIEW,14:18:00,14:19:00,1.0,12,12,5,0,0,0,yes,REVIEW-CLOSE-G-B042-B036-B037,0,0,1,no,y
 CTX-G-B036-VIS,B036,G,14:19:04,14:20:00,0.9,6,6,5,0,0,0,yes,REVIEW-CLOSE-G-B042-B036-B037,0,0,1,no,y
 CTX-G-B037-VIS,B037,G,14:19:04,14:20:27,1.4,5,5,5,0,0,0,yes,REVIEW-CLOSE-G-B042-B036-B037,0,0,1,no,y
