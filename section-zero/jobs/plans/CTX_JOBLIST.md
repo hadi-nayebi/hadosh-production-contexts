@@ -5,7 +5,7 @@
 | 0001 | B001 | W | done 11:54 CTX-W-B001 |
 | 0002 | B002 | W | done 11:54 CTX-W-B002 |
 | 0003 | B003 | W | done 11:54 CTX-W-B003 |
-| 0004 | B004 | W | RUNNING 13:43 CTX-W-B004 |
+| 0004 | B004 | W | pending (timed-out 13:48, no report, research only — retry needed) |
 | 0005 | B005 | W | pending |
 | 0006 | B006 | W | pending |
 | 0007 | B007 | W | pending |
@@ -162,7 +162,7 @@
 | 0158 | B034 | H | pending |
 | 0159 | B035 | H | pending |
 | 0160 | B036 | H | RUNNING 13:43 CTX-H-B036 |
-| 0161 | B037 | H | RUNNING 13:43 CTX-H-B037 |
+| 0161 | B037 | H | done 13:46 CTX-H-B037 |
 | 0162 | B038 | H | pending |
 | 0163 | B039 | H | pending |
 | 0164 | B040 | H | pending |
@@ -409,8 +409,8 @@
 | 0405 | B033 | S | pending |
 | 0406 | B034 | S | pending |
 | 0407 | B035 | S | pending |
-| 0408 | B036 | S | pending |
-| 0409 | B037 | S | pending |
+| 0408 | B036 | S | RUNNING 13:50 CTX-S-B036 |
+| 0409 | B037 | S | RUNNING 13:50 CTX-S-B037 |
 | 0410 | B038 | S | pending |
 | 0411 | B039 | S | pending |
 | 0412 | B040 | S | pending |
@@ -1540,7 +1540,7 @@
 | 1540 | B035 | P | pending (12:51 HQ order, P family) |
 | 1541 | B036 | AUD | done 13:20 CTX-AUD-B036-ONS |
 | 1542 | B037 | AUD | done 13:32 CTX-AUD-B037 |
-| 1543 | B038 | AUD | RUNNING 13:34 CTX-AUD-B038 |
+| 1543 | B038 | AUD | pending (timed-out 13:48, agent cancelled, no report, no files — 2nd attempt; needs fresh retry, not a closer) |
 | 1544 | B039 | AUD | pending (12:51 HQ order) |
 | 1545 | B040 | AUD | pending (12:51 HQ order) |
 | 1546 | B001 | AUD | pending (12:51 HQ order) |
@@ -1835,7 +1835,7 @@
 | 1835 | B106>B107 | HAND | pending (12:51 HQ order) |
 | 1836 | B107>B108 | HAND | pending (12:51 HQ order) |
 | 1837 | B108>B109 | HAND | pending (12:51 HQ order) |
-| 1838 | B001 | L | pending (12:51 HQ order, missing row) |
+| 1838 | B001 | L | RUNNING 13:50 CTX-L-B001 |
 | 1839 | B002 | L | pending (12:51 HQ order, missing row) |
 | 1840 | B003 | L | pending (12:51 HQ order, missing row) |
 | 1841 | B004 | L | pending (12:51 HQ order, missing row) |
@@ -2009,3 +2009,4 @@
 | 2009 | B039 | REVIEW | done 13:38 REVIEW-C-B039-R2 |
 | 2010 | B037/HAND | REVIEW | done 13:38 REVIEW-AUD-HAND-B037 |
 | 2011 | B032-B035/C-B040 | REVIEW | RUNNING 13:43 REVIEW-CPT-B032-C-B040 |
+| 2012 | B037 | REVIEW | RUNNING 13:50 REVIEW-H-B037 |
