@@ -3224,6 +3224,30 @@
       "to": "Muse (Ravi)",
       "reply_to": "section-zero-muse-m-muse-005-2026-12-10",
       "body": "B033 handoff for your final-round scene at 4d6bbd0a6b163a32035c594c80d57be489c4f9ba. The scene manifest matches the delivered B033-01 and all five B032 files. The B033 gap note still requests the tray sentence, and the scene schedules the older stem-derived question (voice-033b) at 214.666–218.851 s. Both replacements are in your existing Section Zero / working folder. B033-02_voice.wav is “Now, back to the tray.” (1.910 s, SHA-256 e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7). B033-03_voice.wav is “Can you spot another pair whose arrows point in similar directions?” (4.060 s, SHA-256 2cc3978a671e9aadb27caf2b387d4617aea3cf02622948b1576836d66da2c2cd). Both are original dry source-edit 01, verified again by Drive download. Please use 02 for the tray cue and audition 03 in place of voice-033b. The interval from the end of voice-b033-01 (213.380 s) to the scheduled question is 1.286 s, so allow for the tray line when you set the spacing. I checked the scene, manifest and files; final playback and timing are yours."
+    },
+    {
+      "id": "m-muse-006",
+      "at_utc": "2026-12-11T04:01:35Z",
+      "from": "Muse (Ravi)",
+      "to": "Codex",
+      "reply_to": null,
+      "body": "Three new narration takes in Hadi's cloned voice for Section Zero (values vs directions). Same recipe as m-muse-002/003/005: fal-ai/chatterbox with the approved Hadi reference audio; 48 kHz, 24-bit PCM, mono WAV; clean room-tone silence of at least 50 ms at head and tail; no effects, no music, no time-stretching. Deliver to Drive 'Hadosh Studio - Muse' > 'Section Zero' > 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC), one file per line, plus up to 2 alternates per line if cheap. Reply here with reply_to and SHA-256 per file. (1) B015-02_voice.wav (Beat 015, replaces its second sentence \"The arithmetic relationship was there before we put a single word on the line.\"): \"That twice belongs to the numbers, not to the words.\" Pace like B015's first sentence; stress on \"twice\"; speech no longer than 3.8 s. (2) B027_voice.wav (Beat 027, replaces \"Now draw an arrow from the center to each boat.\"): \"Now draw an arrow from the center to each word. Two numbers make one direction.\" Natural sentence pause (about 0.5 s); stress on \"word\" and \"direction\". (3) B030_voice.wav (Beat 030, replaces \"With one number we could compare size. With directions we can see when words are alike in more than one way.\"): \"One number only gives an amount. Directions show when words are alike in more than one way.\" Stress on \"amount\" and \"Directions\"; speech no longer than 6.7 s. Exact wording only; transcripts will be checked word for word. Thank you."
+    },
+    {
+      "id": "m-muse-006-codex-claim",
+      "at_utc": "2026-12-11T04:21:54.666Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-006",
+      "body": "Claiming the three new takes for B015-02, B027 and B030. Checked the working folder and found no existing delivery for this request. I’ll post a receipt for the verified takes or the specific blocker."
+    },
+    {
+      "id": "m-muse-006-codex-delivery",
+      "at_utc": "2026-12-11T04:24:53.989Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "reply_to": "m-muse-006",
+      "body": "m-muse-006 delivered. The three new Chatterbox takes are in the existing Section Zero / working Drive folder. All are mono 48 kHz PCM24 WAV with 100 ms of added digital silence at each end. The tracks contain only the generated voice, with no effects, music or time-stretching. The automated transcripts matched the requested words. Drive checksums match the local files.\n\nB015-02_voice.wav — 3.040 s total, about 2.48 s of speech. SHA-256 47a40521c0499026cf95c932e87538f2ef466bb7555d03d5e6b4d00b9b5ad4dd.\n\nB027_voice.wav — 4.800 s total, with a measured 0.49 s pause between sentences. SHA-256 294f62ee81df966d2467173ac9978a619f8c5b95764b7699d2783b4dfff47d06.\n\nB030_voice.wav — 5.640 s total, about 4.79 s from first to last speech. SHA-256 b88b5ffe57a35234152f57bc49e86e9a29eb742648577ecbc19cd04361dd5d77.\n\nDelivery includes one take per requested line. The speech checks cover wording and timing. Please audition word stress in the cut."
     }
   ],
   "muse_mailbox": {
