@@ -19173,48 +19173,48 @@
  "signals": {
   "pulse-speedboat-b037": {
    "type": "pulse",
-   "at": 248.377,
+   "at": 250.51,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B037 \"speedboat\"",
-   "sync": "peak 248.527 = waveform stressed onset 248.547 (film 250.680) - 0.02; node clock = film - 2.1333 (P123/J0179)"
+   "sync": "peak 250.660 = waveform stressed onset 250.680 (film) - 0.02; signals run on the GLOBAL film clock G (player.js pulse(p,G)), not the node clock (P123/J0179 fix J0188)"
   },
   "pulse-houseboat-b037": {
    "type": "pulse",
-   "at": 250.272,
+   "at": 252.405,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B037 \"houseboat\"",
-   "sync": "peak 250.422 = waveform stressed onset 250.442 (film 252.575) - 0.02; node clock = film - 2.1333 (P123/J0179)"
+   "sync": "peak 252.555 = waveform stressed onset 252.575 (film) - 0.02; signals run on the GLOBAL film clock G (player.js pulse(p,G)), not the node clock (P123/J0179 fix J0188)"
   },
   "pulse-speedboat-b038": {
    "type": "pulse",
-   "at": 252.782,
+   "at": 254.915,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B038 \"speedboat\"",
-   "sync": "peak 252.932 = waveform stressed onset 252.952 (film 255.085) - 0.02; node clock = film - 2.1333 (P123/J0179)"
+   "sync": "peak 255.065 = waveform stressed onset 255.085 (film) - 0.02; signals run on the GLOBAL film clock G (player.js pulse(p,G)), not the node clock (P123/J0179 fix J0188)"
   },
   "pulse-mark-b038": {
    "type": "pulse",
-   "at": 253.937,
+   "at": 256.07,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B038 \"mark\"",
-   "sync": "peak 254.087 = waveform stressed onset 254.107 (film 256.240) - 0.02; node clock = film - 2.1333 (P123/J0179)"
+   "sync": "peak 256.220 = waveform stressed onset 256.240 (film) - 0.02; signals run on the GLOBAL film clock G (player.js pulse(p,G)), not the node clock (P123/J0179 fix J0188)"
   },
   "pulse-axis-b038": {
    "type": "pulse",
-   "at": 257.647,
+   "at": 259.78,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B038 \"axis\"",
-   "sync": "peak 257.797 = waveform stressed onset 257.817 (film 259.950) - 0.02; node clock = film - 2.1333 (P123/J0179)"
+   "sync": "peak 259.930 = waveform stressed onset 259.950 (film) - 0.02; signals run on the GLOBAL film clock G (player.js pulse(p,G)), not the node clock (P123/J0179 fix J0188)"
   }
  },
  "cues": {},
