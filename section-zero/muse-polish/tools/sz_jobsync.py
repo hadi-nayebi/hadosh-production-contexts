@@ -37,6 +37,7 @@ def lpath(rel): return EXTRA.get(rel) or PL / rel
 def keep(rel, size):
     """Which local files belong on the job branch (text, small, not film copies or scratch)."""
     if rel.startswith('.') or not rel.endswith(EXT) or EX.search('/' + rel): return False
+    if re.search(r'(^|/)HQ[^/]*\.json$', rel) and rel != 'HQ-noema.json': return False   # mailbox copies never go up (review J0129)
     if rel.startswith(('render_queue/', 'locks/')) or rel.endswith('.lock'): return False
     if rel.endswith('.json') and size > 100_000: return False
     return size <= 300_000
@@ -94,7 +95,7 @@ def pull(rels=None):
     """Bring remote changes into the local copy. rels=None: every file on the branch. Returns (head, remote map)."""
     s = load_state()
     h = call('GET', f'/git/ref/heads/{BRANCH}')['object']['sha']
-    if h == s['head'] and rels is not None: return h, s['files']
+    if h == s['head'] and rels is not None and not set(rels) & set(s.get('lag', ())): return h, s['files']
     rf = remote_files(h); old = s['files']
     want = set(rf) | {r for r in old if r.startswith('locks/')} if rels is None else (set(rels) | {r for r in set(rf) | set(old) if r.startswith('locks/')})
     for rel in sorted(want):
@@ -116,11 +117,23 @@ def pull(rels=None):
                 base = _base(rel)
                 if bsha(base) != o_sha: base = blob(o_sha)
                 rdata = _merge(ldata, base, rraw)
-            elif o_sha is None and lsha != r_sha:                        # new on both sides
-                rdata = _merge(ldata, b'', rraw)
+            elif o_sha is None and lsha != r_sha:                        # new on both sides: shared leading lines are the
+                rdata = _merge(ldata, _common_prefix(ldata, rraw), rraw)  # base, so a common file is never doubled (review J0129)
         _write_local(rel, rdata); _set_base(rel, rraw)
-    s = {'head': h, 'files': rf}; save_state(s)
-    return h, rf
+    if rels is None: files, lag = rf, set()
+    else:                                         # partial pull: only the files actually brought in count as synced;
+        files = dict(old)                         # the rest keep their old sha (listed in 'lag') so the next pull of
+        for rel in want:                          # them still fetches the remote change (review J0129)
+            if rel in rf: files[rel] = rf[rel]
+            else: files.pop(rel, None)
+        lag = (set(s.get('lag', ())) | {r for r in set(rf) | set(old) if rf.get(r) != old.get(r)}) - set(want)
+    save_state({'head': h, 'files': files, 'lag': sorted(lag)})
+    return h, files
+
+def _common_prefix(a, b):
+    la, lb = a.splitlines(keepends=True), b.splitlines(keepends=True); n = 0
+    while n < min(len(la), len(lb)) and la[n] == lb[n]: n += 1
+    return b''.join(la[:n])
 
 def _rmdir(d):
     with contextlib.suppress(OSError): d.rmdir()
@@ -155,7 +168,7 @@ def _after_push(sha, items, deletes, rf):
     rf = dict(rf)
     for rel, data in items: rf[rel] = bsha(data); _set_base(rel, data)
     for rel in deletes: rf.pop(rel, None)
-    save_state({'head': sha, 'files': rf})
+    save_state({'head': sha, 'files': rf, 'lag': load_state().get('lag', [])})
 
 @contextlib.contextmanager
 def _local_lock():
