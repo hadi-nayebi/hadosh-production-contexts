@@ -448,6 +448,8 @@
 
   // space3d node: draws "prims" of one space on a canvas the size of its box (DPR-aware).
   // Projected points are in the PARENT's px (the frame for top-level nodes); the canvas is offset by the box.
+  // Glow (TOOL-GLOW, default off): any stroked prim may carry glow {blur px (6), alpha (0.5), width px (3x width), color?} = additive blurred halo
+  // under its strokes; prim kind "dots" may carry glow {blur (6), alpha (0.6), scale (2.5x radius), color?} = glowing dot (e.g. origin).
   // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
   // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
@@ -519,6 +521,13 @@
       const passes = st.strokes ? st.strokes.map(x => Object.assign({ color: st.color }, x)) : [{ color: st.color, width: st.width, dash: st.dash, cap: st.cap }];
       if (st.edge) passes.unshift({ color: st.edge.color, width: (st.width || passes[0].width) + 2 * (st.edge.width || 1), cap: st.cap, dash: st.dash });
       let wmax = 0;
+      if (st.glow) {  // TOOL-GLOW: additive blurred halo under the normal passes; prim option glow {blur, alpha, width?, color?}; off when absent
+        const g = st.glow, gw = Math.max(floor, (g.width === undefined ? (st.width || passes[0].width || 1.5) * 3 : g.width) * k);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = st.alpha * (g.alpha === undefined ? 0.5 : g.alpha);
+        ctx.filter = 'blur(' + ((g.blur === undefined ? 6 : g.blur) * k) + 'px)'; ctx.lineCap = st.cap || 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dashArr(st.dash));
+        ctx.beginPath(); ctx.moveTo(pts2[0][0], pts2[0][1]); for (let i = 1; i < pts2.length; i++) ctx.lineTo(pts2[i][0], pts2[i][1]);
+        ctx.strokeStyle = g.color || passes[passes.length - 1].color || st.color; ctx.lineWidth = gw; ctx.stroke(); ctx.restore();
+      }
       for (const ps of passes) {
         const P = offsetPath(pts2, (ps.dy || 0) * k), wpx = Math.max(floor, (ps.width === undefined ? 1.5 : ps.width) * k); wmax = Math.max(wmax, wpx);
         ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
@@ -604,7 +613,7 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
         strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
       // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
       const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
@@ -725,6 +734,9 @@
         const r0 = p.dotPx || 3;
         for (const nm of p.names) { const P = space.point(nm, G);
           push([P], () => { const z = space.project(C, P); if (z[2] <= C.near) return; const rr = r0 * s * (st.k || 1);
+            if (p.glow && typeof p.glow === 'object') { const g = p.glow; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = alpha * (g.alpha === undefined ? 0.6 : g.alpha);
+              ctx.filter = 'blur(' + ((g.blur === undefined ? 6 : g.blur) * (st.k || 1)) + 'px)'; ctx.fillStyle = g.color || p.fill || color; ctx.beginPath();
+              ctx.arc(z[0], z[1], rr * (g.scale === undefined ? 2.5 : g.scale), 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }  // TOOL-GLOW dot halo; off when absent
             ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = p.fill || color; ctx.beginPath(); ctx.arc(z[0], z[1], rr, 0, 2 * Math.PI); ctx.fill();
             if (p.ring) { ctx.lineWidth = p.ring.width || 1; ctx.strokeStyle = p.ring.color; ctx.stroke(); } ctx.restore(); }); }
       } else if (p.kind === 'curve' || p.kind === 'bundle') {  // R43-family roads (see curveSamples / bundleRoads)
