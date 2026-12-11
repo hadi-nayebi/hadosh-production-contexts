@@ -47,6 +47,16 @@ Purpose: make each beat PLAN-READY. The consumer is the PLAN job: it turns `read
 7. PLAN-READY: `plan_ready: yes` at the top only when the event table covers the whole beat at 0.5 s, clock comes from CLOCK.md, style sheet cited, Hadi direction checked. Otherwise `plan_ready: no — missing: <list>`.
 File layout of <BEAT>.md: `plan_ready:` line · ## CLOCK · ## STABLE · ## EVENTS · ## PROPOSED · ## HADI · ## GAPS / OPEN QUESTIONS · ## PASSES.
 
+## v12 SOURCES (Hadi via main chat 12:08–12:10; audit: 2,881 cites = memory notes 346, intake only 6/27 folders, live JSON 17, git 0, Doc comments 0, chats 0)
+Memory notes are Ravi's second-hand summaries: POINTERS ONLY, never the cited source. EVERY pass opens, in this order, and fills `## SOURCES READ` (| source | read y/n | what it gave |):
+1. Live fragment JSON for STABLE (gh.py GET .../section-zero/scenes/section-zero/<frag>.json?ref=muse/section-zero-polish).
+2. Cut MP4 frames every 0.5 s over the beat's cut range from CLOCK.md (ffmpeg -ss on ~/workspace/section-zero/polish/review-cut-2e35928.mp4).
+3. The beat's AUTHORITY package from plans/context/SOURCE_MAP.md (match by speech text, never ChatGPT beat numbers). glaze/ is the B036 camera source.
+4. Fragment history: `python3 plans/context/frag_log.py <frag>.json` (why things changed; add `gh.py GET /repos/.../commits/<sha>` for the diff of a relevant commit).
+5. Hadi's Doc comments: `python3 plans/context/doc_comments.py <beat words>` (Doc 1R4kEHMT…, 33 comments, quotes Hadi verbatim with date).
+6. Hadi's own chat words: memory_search for pointers, then chat_read_messages to quote the original with date/time. "none found" stated explicitly.
+Reviewer column `authority_read` (y/n): a pass that did not open its SOURCE_MAP authority package is NOT effective.
+
 ## v10 OUTPUT = WORKING MEMORY, NEVER THE JSON (Hadi 12:00, firm — supersedes v8)
 - Context jobs are OBSERVE. They NEVER write the scene JSON, any fragment, or any branch (ctx_write.py is disabled). `json_writes` must be 0.
 - Deliverable per beat: plans/context/<BEAT>.md, one growing working-memory file:
@@ -55,13 +65,14 @@ File layout of <BEAT>.md: `plan_ready:` line · ## CLOCK · ## STABLE · ## EVEN
   - Maturity: raw (found) → checked (a reviewer opened the src and it holds) → ready (consistent with neighbours/Hadi, PLAN can use). Passes APPEND and PROMOTE; never delete, mark wrong items `— WRONG: <why>`.
   - `## PASSES`: one line per pass {pass, job, start, end, added}.
 - <BEAT>.json stays only as a machine copy in plans/context/ (outside the video). The .md is the source of truth for context.
-- Pass L = live sync: describe each live node of the beat (what it shows, when, where) into STABLE.
+- Pass L = live sync: describe each live node of the beat (what it shows, when, where) into STABLE. State the beat's node→film offset (flat rule: nodes = film − 2.1333; verify it from a camera/voice key and record the key); screen-pixel positions come from rendered frames only where the JSON can't say, else list as gap.
+- `json_writes` counts scene JSON / fragment / branch writes only (must be 0). Updating the context .md or its .json machine copy is not a JSON write; reviewers record 0 for it.
 - Nothing reaches the JSON until a PLAN job turns `ready` items into instruction + execution list + verification list, and EXECUTE applies it.
 - Report format (last lines, exactly): `STATS new_items=<n> sourced_items=<n> duplicates=<n> playbook_defects=<n> json_writes=0`, then `CLAIMS:` 5 numbered claims with exact src. Write the report to plans/context/reports/<JOB>.md.
 - REVIEW (separate agent, every job): check 5 claims at their src, ok/wrong; count `src:` on the job's new bullets yourself; promote verified bullets raw→checked; effective = sourced ≥3 and wrong ≤1 of 5 and json_writes = 0.
 
 ## v9 lessons (11:59, from W-B039..B042 reports) — apply on every pass
-- CLOCK: beat IDS key on `review/final_clock.json`/`review/spec.json` keys (never package/checkpoint numbers). CUT TIMES rank (corrected 12:06 from B045/B047/B048 measurements): 1) measured cut event (flash, camera-move onset, word onset), 2) `review/final_clock.json` (matched the cut within 0.2 s at B045/B047/B048), 3) `workshop/HANDOFF.md` / `review/spec.json` LAST: they are timed to the older 5:04 workshop video and run ~3.37 s EARLY from about B041 on. Workshop-file times → cut: add 264.20 (anchor: B040 flash, cut 265.133 − workshop 0.933). B041 and B044 W passes used spec/HANDOFF times: re-check them (R pass). Never key on package numbers (flower 38 = our B039, flower 39 = B041+B042, pair/ and beat_notes number differently). The film−10.43 offset is measured at B036 only and DRIFTS later (B041: film 282.558 → 272.1 vs spec 264.3–268.5): every C pass measures the offset at its own beat from a visible event (flash, word onset) and records it. Unbuilt/held beats: film_range null + gap; cut_range from measurement or final_clock with method stated.
+- CLOCK: beat IDS key on `review/final_clock.json`/`review/spec.json` keys (never package/checkpoint numbers). CUT TIMES rank (corrected 12:06 from B045/B047/B048 measurements): 1) measured cut event (flash, camera-move onset, word onset), 2) `review/final_clock.json` (matched the cut within 0.2 s at B045/B047/B048), 3) `workshop/HANDOFF.md` / `review/spec.json` LAST: they are timed to the older 5:04 workshop video and run 3.1–3.8 s EARLY on every beat from B036 (CLK-ALL 12:09). Workshop-file times → cut: add 264.20 (anchor: B040 flash, cut 265.133 − workshop 0.933). B041 and B044 W passes used spec/HANDOFF times: re-check them (R pass). Never key on package numbers (flower 38 = our B039, flower 39 = B041+B042, pair/ and beat_notes number differently). The film−10.43 picture offset is WRONG for timing: voice offsets film−cut are B036 12.25, B037 14.33, B038 13.82, B039 13.33 (CLOCK.md). Time every live event against its OWN beat's voice start, never one global offset; it DRIFTS (B041: film 282.558 → 272.1 vs spec 264.3–268.5): every C pass measures the offset at its own beat from a visible event (flash, word onset) and records it. Unbuilt/held beats: film_range null + gap; cut_range from measurement or final_clock with method stated.
 - SCHEMA additions (fixed): `status` (built | held | planned | retired) and `conflicts[]` {a, b, src_a, src_b, resolution}.
 - Unbuilt/held beats (B040 held, B041+ unbuilt, B027a/B030a on the split branch): STABLE says "not in the live video"; everything goes in PROPOSED.
 - INTAKE_MAP.md keeps a table `ChatGPT id → our beat` (package, file, their number, our id, matched by narration).
@@ -84,3 +95,21 @@ File layout of <BEAT>.md: `plan_ready:` line · ## CLOCK · ## STABLE · ## EVEN
 - WORKER SELF-COUNT: before writing STATS, count your own new bullets/items that carry `src:` (grep) and report that number; `minutes` = end − start from the real clock, never an estimate.
 - STABLE / live node ids: fetch the live fragment for the beat's collection (gh.py GET contents ?ref=muse/section-zero-polish), take nodes whose time overlaps the beat (node clock may be film−2.1333), and inside 3D spaces list prims by index. Cite `<fragment> nodes.film[id=<id>].prims[<i>]`.
 - No cut-keys exist past B039: grab cut frames with `ffmpeg -ss <t> -i ~/workspace/section-zero/polish/review-cut-2e35928.mp4 -frames:v 1`.
+- CLOCK RULE (flat): beats, audio, cues and signals = film time; nodes, prims and camera keys = film − 2.1333. Event table live t is always converted to film time.
+- L pass: JSON first; render frames only where the JSON can't say (screen position, draw order); else list as gap.
+- STATE CHANGES (colour, fade, tint) are a range: last frame before + first frame fully changed ("tint starts ~313.5, full by 316.3"). Never call an onset finished.
+- SOURCES (Hadi 12:08): each pass opens the live fragment, the cut every 0.5 s, the beat's authority package from plans/context/SOURCE_MAP.md, git log of the fragment, Hadi's Doc comments, his own chat words; memory notes are pointers only.
+- Cite list entries by content key (entry with beat "46"), never by list position.
+- Every claimed item must be a bullet in <BEAT>.md (source of truth); bullet tag is `pass: <JOB id>` (not the letter) so reviewers can count/promote per job. Reviewers promote ONLY the bullets they actually checked.
+- Style passes check label/plate colours by pixel (they live inside image assets, not the JSON).
+- Computer section (B048+) lives in assets-intake/computer/ (not workshop/flower). Whisper: ~/workspace/tools/whisper-venv (faster_whisper), pass audio as an array.
+- CLOCK first-word onset moves ~0.2 s with the ASR window: use the mean of two runs, or the workshop-take cross-check (take start + 264.20) where one exists.
+- C-pass sample phase: cut-keys are at x.1/x.6 (±0.25 s); new samples state their exact seconds.
+- ChatGPT OpenCV code stores colours as BGR: convert to RGB before comparing with cut pixels. Cite the exact line (grep -n) a value sits on.
+- STABLE lines and table rows get reviewed via a `reviewed <JOB> <n>/5` note (no maturity tags there); PROPOSED bullets carry maturity.
+- Style jobs get a frame list per property from CLOCK.md; screen-position rows need player frames (render only those).
+- SOURCE_MAP key: assets-intake/INTAKE.md §3 (B001–B035) and §3b (B036–B107) give each voice take's position in the cut (cross-correlation); the folder holding a beat's take is its authority package. entry/ and voidblend/ are SECONDARY (earlier versions of computer/ lines).
+- L-pass jobs from the cron died at its timeout (12:12): only spawn L/C passes as standalone agents, never inside the cron's own run budget.
+- SOURCE_MAP rows cite INTAKE's match-time column (where the take sits in the cut), not final_clock. Cut-pixel claims state frame scale (640 or 1280 wide).
+- L pass = live JSON + events live column + frag_log/Doc only; cut frames at exact half-seconds and the Hadi chat search go in a separate C/H pass (5-min cap can't hold all).
+- Fetch big fragments with gh.call (python import) or the git blobs API; the gh.py command line truncates output at 20 kB.
