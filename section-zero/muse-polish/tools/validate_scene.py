@@ -258,7 +258,18 @@ def main():
             if not d.get('depth_db', 0) < 0: E('music.duck.depth_db must be negative')
             for k in ('attack_s', 'release_s', 'preroll_s'):
                 if not (isinstance(d.get(k), (int, float)) and d[k] >= 0): E(f'music.duck.{k} missing or negative')
-        if any(c.get('asset') == m.get('asset') for c in s.get('audio', [])): Wn('music asset also placed as a clip in "audio"')
+        for k, e in enumerate(E_[1:], 1):
+            if e.get('xfade_beats', 1) < 1: E(f'music.edits[{k}]: crossfade {e.get("xfade_beats")} beat < 1 beat')
+        if any(c.get('asset') == m.get('asset') for c in s.get('audio', [])): E('music asset also placed as a clip in "audio" (one continuous bed only)')
+        gen = m.get('generated') or {}
+        if m.get('plan'):                                  # edits are generated, never hand-written: stale = error
+            if str(gen.get('times', '')).startswith('scene'):
+                import subprocess
+                r_ = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music_fill.py'), a.scene, '--check'],
+                                    capture_output=True, text=True)
+                if r_.returncode: E('music.edits stale against the beat clock: run tools/music_fill.py ROOT --write')
+            else:
+                Wn(f'music.edits generated from {gen.get("times")} (not the scene beat clock): re-run tools/music_fill.py ROOT --write once beats are placed')
     ms = s.get('master')
     if ms:
         if 'gain_db' not in ms or 'target' not in ms: E('master: gain_db / target missing')
