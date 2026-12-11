@@ -162,3 +162,4 @@
 | J0177 | EXECUTE | COMPOSITE | b086b-087 | 3220471d | P080 BUILD B086b-B087 rough (space3d) (branch muse/sz-b086b-087) | 2026-12-11 05:53:26 |  |  | running | — | — | — |  | ravi |
 | J0178 | FIX | AUD-M | all | 6f1f1ad6 | resumes J0121: P067m merge full-length score (music_fill on live beat clock, gain 0.060, duck -6) (branch muse/sz-music-merge) (branch muse/sz-music-merge) | 2026-12-11 05:54:06 |  |  | running | — | — | — |  | ravi |
 | J0179 | FIX | JSON-P | b036-040 | a1403189 | P123 pulses B036-B040 (branch muse/sz-p123) | 2026-12-11 05:55:45 |  |  | running | — | — | — |  | ravi |
+| J0180 | FIX | JSON-M | b021-025 | c7e31d6d | P122 B022 galleon loop bigger (branch muse/sz-p122-galleon) | 2026-12-11 05:56:45 |  |  | queued | — | — | — | b021-025 is held by J0178 2026-12-11 05:54:20: queue this job | ravi |

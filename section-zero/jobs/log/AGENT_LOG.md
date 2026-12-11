@@ -226,3 +226,4 @@
 | 2026-12-11 05:54:12 | J0173 | 57711e41 | REVIEW | 05:39→05:54 done — OBS-backward2, jobs P122 P123 P126 P127 P128 |
 2026-12-11 05:55:52 | J0132 | p110-0b597ff4 | INTEGRATE B 526124d live (review J0175)
 | a1403189 | FIX P123 J0179 | 2026-12-11 05:55:53 | running |
+| 2026-12-11 05:56:45 | J0170 | ae18c5e3 | JSON-M | 05:31→05:56 paused-for-verify — P077 B078–B082 rough build @ f30b5ea (muse/sz-b078-082), 20 frames checked; needs verify + integrate |
