@@ -1,0 +1,137 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B073-077 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B073",
+   "title": "Ask about the cutter",
+   "unit": "U05",
+   "start": 470.345,
+   "end": 477.945,
+   "purpose": "Ask about the cutter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M10"
+   ],
+   "written": {
+    "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Come back to the local boats and the cutter question. The offset is legible against the houseboat comparison already in the film."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B074",
+   "title": "Toward patrol",
+   "unit": "U05",
+   "start": 477.945,
+   "end": 483.778,
+   "purpose": "Toward patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M10"
+   ],
+   "written": {
+    "narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Carry the cutter offset back to the shared origin. It points toward the patrol neighborhood while retaining its direction."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B075",
+   "title": "Sport and transport",
+   "unit": "U05",
+   "start": 483.778,
+   "end": 489.045,
+   "purpose": "Sport and transport — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep patrol in view while smaller transfers open the sport and transport groups from the other boat purposes."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+  },
+  {
+   "id": "B076",
+   "title": "Cabin and manor",
+   "unit": "U05",
+   "start": 489.045,
+   "end": 495.945,
+   "purpose": "Cabin and manor — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the timber cabin and stone manor at the house tip. Both belong to the same house direction while their local positions remain distinct."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B077",
+   "title": "Wood, brick and stone",
+   "unit": "U05",
+   "start": 495.945,
+   "end": 502.845,
+   "purpose": "Wood, brick and stone — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Trace the separate material directions for wood, brick and stone out of the house neighborhood in a stagger."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

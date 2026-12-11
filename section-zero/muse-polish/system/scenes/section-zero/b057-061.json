@@ -1,35 +1,9 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B056-060 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B057-061 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
-  {
-   "id": "B056",
-   "title": "Look down the shared shaft",
-   "unit": "U05",
-   "start": 365.012,
-   "end": 373.045,
-   "purpose": "Look down the shared shaft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [
-    "M08"
-   ],
-   "written": {
-    "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Look down the average shaft. The projected pattern aligns with the 3D workshop photograph, recovering the older picture through a change of view."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
-  },
   {
    "id": "B057",
    "title": "Return to the measured pair",
@@ -129,6 +103,30 @@
     "sfx_note": "not inventoried"
    },
    "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B061",
+   "title": "Life aboard",
+   "unit": "U05",
+   "start": 399.812,
+   "end": 408.478,
+   "purpose": "Life aboard — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Show the ceramic cruise ship and houseboat next to the purpose cluster, with space to read their shared live-aboard use."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
   }
  ],
  "nodes": {},

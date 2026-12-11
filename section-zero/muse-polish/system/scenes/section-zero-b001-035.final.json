@@ -19,7 +19,7 @@
   "Track keys are [time, value, ease]; ease names how the motion ARRIVES at that key: smooth (default), linear, hold.",
   "Edit rule: every change is made either here (JSON) or by re-rendering an asset. Nothing about this video lives in the HTML.",
   "Camera: a \"views\" layer holds registered stills along a camera path; its pose track is the camera. Layers with follow {views: id} ride that camera. Any asset marked STAND-IN in its note is a placeholder lifted from the review cut and must be replaced by a rendered asset.",
-  "SPLIT (2026-12-10): this ROOT file holds the film-wide parts (objective, story, units, set, grade, warps, cameras, master, score, shared assets/cues/tracks, the shared room/table and the shell groups). Each five-beat stretch lives in section-zero/<stretch>.json (its beats, the render subtrees it owns, its voice clips, its signals/cues, and NEW assets/cues/tracks it adds). The generic $include (player.js MuseScene.resolveIncludes; system/capture/scene_include.py) joins them into one film. Ownership: tools/split_config.section-zero.json."
+  "SPLIT (2026-12-10): this ROOT file holds the film-wide parts (objective, story, units, set, grade, warps, cameras, master, score, shared assets/cues/tracks, the shared room/table and the shell groups). Each stretch (a run of beats around one talking point, usually 4-6 beats; list and talking points in the split config) lives in section-zero/<stretch>.json (its beats, the render subtrees it owns, its voice clips, its signals/cues, and NEW assets/cues/tracks it adds). The generic $include (player.js MuseScene.resolveIncludes; system/capture/scene_include.py) joins them into one film. Ownership: tools/split_config.section-zero.json."
  ],
  "format": "muse-scene/2",
  "fps": 30,
@@ -762,46 +762,49 @@
    "$include": "section-zero/b036-040.json#/beats"
   },
   {
-   "$include": "section-zero/b041-045.json#/beats"
+   "$include": "section-zero/b041-044.json#/beats"
   },
   {
-   "$include": "section-zero/b046-050.json#/beats"
+   "$include": "section-zero/b045-048.json#/beats"
   },
   {
-   "$include": "section-zero/b051-055.json#/beats"
+   "$include": "section-zero/b049-052.json#/beats"
   },
   {
-   "$include": "section-zero/b056-060.json#/beats"
+   "$include": "section-zero/b053-056.json#/beats"
   },
   {
-   "$include": "section-zero/b061-065.json#/beats"
+   "$include": "section-zero/b057-061.json#/beats"
   },
   {
-   "$include": "section-zero/b066-070.json#/beats"
+   "$include": "section-zero/b062-065.json#/beats"
   },
   {
-   "$include": "section-zero/b071-075.json#/beats"
+   "$include": "section-zero/b066-072.json#/beats"
   },
   {
-   "$include": "section-zero/b076-080.json#/beats"
+   "$include": "section-zero/b073-077.json#/beats"
   },
   {
-   "$include": "section-zero/b081-085.json#/beats"
+   "$include": "section-zero/b078-082.json#/beats"
   },
   {
-   "$include": "section-zero/b086-090.json#/beats"
+   "$include": "section-zero/b083-086.json#/beats"
   },
   {
-   "$include": "section-zero/b091-095.json#/beats"
+   "$include": "section-zero/b087-090.json#/beats"
   },
   {
-   "$include": "section-zero/b096-100.json#/beats"
+   "$include": "section-zero/b091-094.json#/beats"
   },
   {
-   "$include": "section-zero/b101-105.json#/beats"
+   "$include": "section-zero/b095-099.json#/beats"
   },
   {
-   "$include": "section-zero/b106-107.json#/beats"
+   "$include": "section-zero/b100-104.json#/beats"
+  },
+  {
+   "$include": "section-zero/b105-107.json#/beats"
   }
  ],
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -8110,20 +8113,21 @@
    "section-zero/b026-030.json#/assets",
    "section-zero/b031-035.json#/assets",
    "section-zero/b036-040.json#/assets",
-   "section-zero/b041-045.json#/assets",
-   "section-zero/b046-050.json#/assets",
-   "section-zero/b051-055.json#/assets",
-   "section-zero/b056-060.json#/assets",
-   "section-zero/b061-065.json#/assets",
-   "section-zero/b066-070.json#/assets",
-   "section-zero/b071-075.json#/assets",
-   "section-zero/b076-080.json#/assets",
-   "section-zero/b081-085.json#/assets",
-   "section-zero/b086-090.json#/assets",
-   "section-zero/b091-095.json#/assets",
-   "section-zero/b096-100.json#/assets",
-   "section-zero/b101-105.json#/assets",
-   "section-zero/b106-107.json#/assets"
+   "section-zero/b041-044.json#/assets",
+   "section-zero/b045-048.json#/assets",
+   "section-zero/b049-052.json#/assets",
+   "section-zero/b053-056.json#/assets",
+   "section-zero/b057-061.json#/assets",
+   "section-zero/b062-065.json#/assets",
+   "section-zero/b066-072.json#/assets",
+   "section-zero/b073-077.json#/assets",
+   "section-zero/b078-082.json#/assets",
+   "section-zero/b083-086.json#/assets",
+   "section-zero/b087-090.json#/assets",
+   "section-zero/b091-094.json#/assets",
+   "section-zero/b095-099.json#/assets",
+   "section-zero/b100-104.json#/assets",
+   "section-zero/b105-107.json#/assets"
   ]
  },
  "cues": {
@@ -8336,20 +8340,21 @@
    "section-zero/b026-030.json#/cues",
    "section-zero/b031-035.json#/cues",
    "section-zero/b036-040.json#/cues",
-   "section-zero/b041-045.json#/cues",
-   "section-zero/b046-050.json#/cues",
-   "section-zero/b051-055.json#/cues",
-   "section-zero/b056-060.json#/cues",
-   "section-zero/b061-065.json#/cues",
-   "section-zero/b066-070.json#/cues",
-   "section-zero/b071-075.json#/cues",
-   "section-zero/b076-080.json#/cues",
-   "section-zero/b081-085.json#/cues",
-   "section-zero/b086-090.json#/cues",
-   "section-zero/b091-095.json#/cues",
-   "section-zero/b096-100.json#/cues",
-   "section-zero/b101-105.json#/cues",
-   "section-zero/b106-107.json#/cues"
+   "section-zero/b041-044.json#/cues",
+   "section-zero/b045-048.json#/cues",
+   "section-zero/b049-052.json#/cues",
+   "section-zero/b053-056.json#/cues",
+   "section-zero/b057-061.json#/cues",
+   "section-zero/b062-065.json#/cues",
+   "section-zero/b066-072.json#/cues",
+   "section-zero/b073-077.json#/cues",
+   "section-zero/b078-082.json#/cues",
+   "section-zero/b083-086.json#/cues",
+   "section-zero/b087-090.json#/cues",
+   "section-zero/b091-094.json#/cues",
+   "section-zero/b095-099.json#/cues",
+   "section-zero/b100-104.json#/cues",
+   "section-zero/b105-107.json#/cues"
   ]
  },
  "signals": {
@@ -8362,20 +8367,21 @@
    "section-zero/b026-030.json#/signals",
    "section-zero/b031-035.json#/signals",
    "section-zero/b036-040.json#/signals",
-   "section-zero/b041-045.json#/signals",
-   "section-zero/b046-050.json#/signals",
-   "section-zero/b051-055.json#/signals",
-   "section-zero/b056-060.json#/signals",
-   "section-zero/b061-065.json#/signals",
-   "section-zero/b066-070.json#/signals",
-   "section-zero/b071-075.json#/signals",
-   "section-zero/b076-080.json#/signals",
-   "section-zero/b081-085.json#/signals",
-   "section-zero/b086-090.json#/signals",
-   "section-zero/b091-095.json#/signals",
-   "section-zero/b096-100.json#/signals",
-   "section-zero/b101-105.json#/signals",
-   "section-zero/b106-107.json#/signals"
+   "section-zero/b041-044.json#/signals",
+   "section-zero/b045-048.json#/signals",
+   "section-zero/b049-052.json#/signals",
+   "section-zero/b053-056.json#/signals",
+   "section-zero/b057-061.json#/signals",
+   "section-zero/b062-065.json#/signals",
+   "section-zero/b066-072.json#/signals",
+   "section-zero/b073-077.json#/signals",
+   "section-zero/b078-082.json#/signals",
+   "section-zero/b083-086.json#/signals",
+   "section-zero/b087-090.json#/signals",
+   "section-zero/b091-094.json#/signals",
+   "section-zero/b095-099.json#/signals",
+   "section-zero/b100-104.json#/signals",
+   "section-zero/b105-107.json#/signals"
   ]
  },
  "tracks": {
@@ -9671,20 +9677,21 @@
    "section-zero/b026-030.json#/tracks",
    "section-zero/b031-035.json#/tracks",
    "section-zero/b036-040.json#/tracks",
-   "section-zero/b041-045.json#/tracks",
-   "section-zero/b046-050.json#/tracks",
-   "section-zero/b051-055.json#/tracks",
-   "section-zero/b056-060.json#/tracks",
-   "section-zero/b061-065.json#/tracks",
-   "section-zero/b066-070.json#/tracks",
-   "section-zero/b071-075.json#/tracks",
-   "section-zero/b076-080.json#/tracks",
-   "section-zero/b081-085.json#/tracks",
-   "section-zero/b086-090.json#/tracks",
-   "section-zero/b091-095.json#/tracks",
-   "section-zero/b096-100.json#/tracks",
-   "section-zero/b101-105.json#/tracks",
-   "section-zero/b106-107.json#/tracks"
+   "section-zero/b041-044.json#/tracks",
+   "section-zero/b045-048.json#/tracks",
+   "section-zero/b049-052.json#/tracks",
+   "section-zero/b053-056.json#/tracks",
+   "section-zero/b057-061.json#/tracks",
+   "section-zero/b062-065.json#/tracks",
+   "section-zero/b066-072.json#/tracks",
+   "section-zero/b073-077.json#/tracks",
+   "section-zero/b078-082.json#/tracks",
+   "section-zero/b083-086.json#/tracks",
+   "section-zero/b087-090.json#/tracks",
+   "section-zero/b091-094.json#/tracks",
+   "section-zero/b095-099.json#/tracks",
+   "section-zero/b100-104.json#/tracks",
+   "section-zero/b105-107.json#/tracks"
   ]
  },
  "audio": [

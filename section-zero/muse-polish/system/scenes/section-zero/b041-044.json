@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B041-045 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B041-044 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
@@ -97,30 +97,6 @@
    },
    "visual": {
     "notes": "Bring back the ceramic houseboat and warm a cabin window on “home.” Keep the cutter and houseboat endpoints available for comparison."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
-  },
-  {
-   "id": "B045",
-   "title": "Try the three existing moves",
-   "unit": "U04",
-   "start": 287.312,
-   "end": 293.778,
-   "purpose": "Try the three existing moves — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [],
-   "written": {
-    "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Move the houseboat on one coordinate for each example and return it to the original position afterward. The cutter stays as the fixed comparison."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",

@@ -1,0 +1,111 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B049-052 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "beats": [
+  {
+   "id": "B049",
+   "title": "Recall the workshop photograph",
+   "unit": "U05",
+   "start": 310.078,
+   "end": 319.778,
+   "purpose": "Recall the workshop photograph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the workshop photograph. The original vessel rays remain, and the narration names the word as the thing the two numbers give a direction to."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow → word — done in B049"
+  },
+  {
+   "id": "B050",
+   "title": "Speed gets an axis",
+   "unit": "U05",
+   "start": 319.778,
+   "end": 327.045,
+   "purpose": "Speed gets an axis — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The projected arrows rotate around their fixed junction. The workshop’s speed photograph supplies the comparison with the original plane."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B051",
+   "title": "What makes them boats?",
+   "unit": "U05",
+   "start": 327.045,
+   "end": 334.778,
+   "purpose": "What makes them boats? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall size, history and speed on their reference axes. The cues recede while the narrator asks what the boats share."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off — rewritten, close after Hadi agrees"
+  },
+  {
+   "id": "B052",
+   "title": "Move the origin back",
+   "unit": "U05",
+   "start": 334.778,
+   "end": 341.245,
+   "purpose": "Move the origin back — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep the differences at the tips legible while the common starting point recedes. The spoken line gives the viewer those two simultaneous references. Begin the visible retreat of the shared starting point at about 5:35.35. The tips hold their positions until the following side-view move."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

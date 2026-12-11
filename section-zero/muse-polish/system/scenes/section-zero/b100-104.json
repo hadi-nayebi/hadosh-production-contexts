@@ -1,9 +1,37 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B101-105 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B100-104 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
+  {
+   "id": "B100",
+   "title": "Return to the original map",
+   "unit": "U08",
+   "start": 672.245,
+   "end": 680.412,
+   "purpose": "Return to the original map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M02",
+    "M09",
+    "M14"
+   ],
+   "written": {
+    "narration": "Our tray gave us three ways to compare boats. A houseboat gives us something else to ask about. It's a boat and it's a home.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Let the book withdraw. Carry the boatness reference shaft from its calculator position into the shared origin of the earlier concept map. The original colored rays and faceted neighborhoods come back into view."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Flagged for the next review."
+  },
   {
    "id": "B101",
    "title": "Boat and house neighborhoods",
@@ -106,32 +134,6 @@
     "sfx_note": "not inventoried"
    },
    "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review."
-  },
-  {
-   "id": "B105",
-   "title": "Could context change the direction?",
-   "unit": "U08",
-   "start": 714.845,
-   "end": 722.378,
-   "purpose": "Could context change the direction? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [
-    "M16"
-   ],
-   "written": {
-    "narration": "Imagine hearing the same word twice. If the words around it change, could its direction change too?",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Hold the recap graphic. The question about the same word in two contexts plays over the settled drawing."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Weak. Flagged for the next review.. Open: Hadi comment #21 don't start with \"Imagine\" — deferred, out of scope"
   }
  ],
  "nodes": {},

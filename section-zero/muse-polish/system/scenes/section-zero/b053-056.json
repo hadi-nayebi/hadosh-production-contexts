@@ -1,57 +1,9 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B051-055 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B053-056 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
-  {
-   "id": "B051",
-   "title": "What makes them boats?",
-   "unit": "U05",
-   "start": 327.045,
-   "end": 334.778,
-   "purpose": "What makes them boats? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [],
-   "written": {
-    "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Recall size, history and speed on their reference axes. The cues recede while the narrator asks what the boats share."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off — rewritten, close after Hadi agrees"
-  },
-  {
-   "id": "B052",
-   "title": "Move the origin back",
-   "unit": "U05",
-   "start": 334.778,
-   "end": 341.245,
-   "purpose": "Move the origin back — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [],
-   "written": {
-    "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Keep the differences at the tips legible while the common starting point recedes. The spoken line gives the viewer those two simultaneous references. Begin the visible retreat of the shared starting point at about 5:35.35. The tips hold their positions until the following side-view move."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
-  },
   {
    "id": "B053",
    "title": "See what the arrows share",
@@ -120,6 +72,32 @@
    },
    "visual": {
     "notes": "Dim the individual shafts as the thicker average grows from their shared origin. “Boatness” names its direction while the original rays stay visible."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B056",
+   "title": "Look down the shared shaft",
+   "unit": "U05",
+   "start": 365.012,
+   "end": 373.045,
+   "purpose": "Look down the shared shaft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Look down the average shaft. The projected pattern aligns with the 3D workshop photograph, recovering the older picture through a change of view."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",

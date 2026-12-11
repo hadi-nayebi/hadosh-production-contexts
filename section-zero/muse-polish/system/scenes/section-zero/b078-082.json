@@ -1,57 +1,9 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B076-080 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B078-082 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
-  {
-   "id": "B076",
-   "title": "Cabin and manor",
-   "unit": "U05",
-   "start": 489.045,
-   "end": 495.945,
-   "purpose": "Cabin and manor — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [],
-   "written": {
-    "narration": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Recall the timber cabin and stone manor at the house tip. Both belong to the same house direction while their local positions remain distinct."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
-  },
-  {
-   "id": "B077",
-   "title": "Wood, brick and stone",
-   "unit": "U05",
-   "start": 495.945,
-   "end": 502.845,
-   "purpose": "Wood, brick and stone — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [],
-   "written": {
-    "narration": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Trace the separate material directions for wood, brick and stone out of the house neighborhood in a stagger."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
-  },
   {
    "id": "B078",
    "title": "Properties also have directions",
@@ -128,6 +80,54 @@
     "sfx_note": "not inventoried"
    },
    "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B081",
+   "title": "Families of concepts",
+   "unit": "U06",
+   "start": 525.212,
+   "end": 532.678,
+   "purpose": "Families of concepts — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Fade the outgoing detailed house and boatness callouts before the compact tip labels take over, then rotate the existing rays into families."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #26 useless sentence — removed"
+  },
+  {
+   "id": "B082",
+   "title": "Things people do",
+   "unit": "U06",
+   "start": 532.678,
+   "end": 539.045,
+   "purpose": "Things people do — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Complete the activity group with patrol, sport and transport. Hold the four families together before changing the scale."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Weak. Open for review."
   }
  ],
  "nodes": {},

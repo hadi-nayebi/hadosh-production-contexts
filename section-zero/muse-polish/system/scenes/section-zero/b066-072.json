@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B066-070 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B066-072 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
@@ -125,6 +125,54 @@
     "sfx_note": "not inventoried"
    },
    "status": "archived: removed from current cut (Archived · removed at 7:32.600); zero length at the cut point. Doc verdict: Mixed. Flagged for the next review.. Open: Hadi comment #24 — archived"
+  },
+  {
+   "id": "B071",
+   "title": "Pull back from the homes",
+   "unit": "U05",
+   "start": 455.812,
+   "end": 462.212,
+   "purpose": "Pull back from the homes — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Restore the house fan’s prior orientation and pull back. Its many local directions contract around their shared mean."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+  },
+  {
+   "id": "B072",
+   "title": "A shared origin",
+   "unit": "U05",
+   "start": 462.212,
+   "end": 470.345,
+   "purpose": "A shared origin — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Continue pulling back until house and boatness can be traced toward the shared origin in one view."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
   }
  ],
  "nodes": {},

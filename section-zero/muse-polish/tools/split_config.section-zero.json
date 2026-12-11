@@ -1,29 +1,227 @@
 {
   "_readme": [
-    "How tools/split_scene.py splits section-zero-b001-035.final.json into a ROOT file + one FRAGMENT per five-beat stretch.",
+    "How tools/split_scene.py splits section-zero-b001-035.final.json into a ROOT file + one FRAGMENT per stretch.",
     "The joined film (root + fragments, generic $include in player.js / scene_include.py) is identical to the monolith.",
     "nodes: top-level render subtree id -> stretch that OWNS it (where it first acts / is edited most). A subtree that lives on",
     "into later stretches (e.g. the motor yacht B021-B035) stays with its owner; a later stretch's job that must change it edits",
     "the owner's fragment through the dispatcher (one owner per fragment at a time).",
     "shells: groups kept in the root whose CHILDREN are distributed to stretches (their own time/tracks stay in the root).",
-    "Unlisted root-level nodes stay inline in the root (the shared set: room, table)."
+    "Unlisted root-level nodes stay inline in the root (the shared set: room, table).",
+    "stretches: ordered list {id, from, to, talking_point[, size_reason]} covering every beat once. A stretch groups the beats of one",
+    "talking point, usually 4-6 (size_range); outside that range needs a size_reason. Membership is by position between from and to,",
+    "so inserted beats (B042a) join their stretch automatically; ids and fragment file names never change once created; a deleted",
+    "beat id is never reused. Display order = order of beats in the joined film. See plans/observe/OBS_stretches.md (P017)."
   ],
   "dir": "section-zero",
-  "stretch_size": 5,
   "nodes": {
-    "title": "b001-005", "computer": "b001-005", "crt-text": "b001-005", "crt-light": "b001-005", "book": "b001-005",
-    "words": "b001-005", "numbers": "b001-005", "english": "b001-005", "count": "b001-005", "arrow": "b001-005", "writing": "b001-005",
-    "camera-room": "b006-010", "camera-props": "b006-010", "lamp": "b006-010", "tray": "b006-010",
-    "equal-unit-rule": "b011-015", "clear-key-cast-shadow": "b011-015", "clear-key-carrier": "b011-015",
-    "station-yacht": "b011-015", "station-canoe": "b011-015", "station-galleon": "b011-015",
-    "ordinal-guide": "b016-020", "size-station-canoe": "b016-020", "size-station-yacht": "b016-020", "size-station-galleon": "b016-020", "closing-atlas": "b016-020",
-    "tilt-set": "b021-025", "plane-marks": "b021-025", "history-axis": "b021-025", "plane-labels": "b021-025", "coordinate-tags": "b021-025",
-    "two-canoe": "b021-025", "two-galleon": "b021-025", "galleon": "b021-025", "motor-yacht-set": "b021-025", "runabout-set": "b021-025",
-    "arrows": "b026-030", "pulses": "b026-030", "kayak-set": "b026-030", "canoe-set": "b026-030",
-    "wordmap-names": "b031-035", "word-map": "b031-035", "snapshot": "b031-035"
+    "title": "b001-005",
+    "computer": "b001-005",
+    "crt-text": "b001-005",
+    "crt-light": "b001-005",
+    "book": "b001-005",
+    "words": "b001-005",
+    "numbers": "b001-005",
+    "english": "b001-005",
+    "count": "b001-005",
+    "arrow": "b001-005",
+    "writing": "b001-005",
+    "camera-room": "b006-010",
+    "camera-props": "b006-010",
+    "lamp": "b006-010",
+    "tray": "b006-010",
+    "equal-unit-rule": "b011-015",
+    "clear-key-cast-shadow": "b011-015",
+    "clear-key-carrier": "b011-015",
+    "station-yacht": "b011-015",
+    "station-canoe": "b011-015",
+    "station-galleon": "b011-015",
+    "ordinal-guide": "b016-020",
+    "size-station-canoe": "b016-020",
+    "size-station-yacht": "b016-020",
+    "size-station-galleon": "b016-020",
+    "closing-atlas": "b016-020",
+    "tilt-set": "b021-025",
+    "plane-marks": "b021-025",
+    "history-axis": "b021-025",
+    "plane-labels": "b021-025",
+    "coordinate-tags": "b021-025",
+    "two-canoe": "b021-025",
+    "two-galleon": "b021-025",
+    "galleon": "b021-025",
+    "motor-yacht-set": "b021-025",
+    "runabout-set": "b021-025",
+    "arrows": "b026-030",
+    "pulses": "b026-030",
+    "kayak-set": "b026-030",
+    "canoe-set": "b026-030",
+    "wordmap-names": "b031-035",
+    "word-map": "b031-035",
+    "snapshot": "b031-035"
   },
-  "shells": ["teaching-handoff", "teaching", "teaching-surface", "two-numbers", "vessels"],
-  "root_audio_assets": ["workshop-score"],
-  "keyed_by_beat_suffix": ["signals", "cues"],
-  "signals_extra": {"words-bounce": "b001-005", "numbers-bounce": "b001-005", "english-bounce": "b001-005", "count-bounce": "b001-005"}
+  "shells": [
+    "teaching-handoff",
+    "teaching",
+    "teaching-surface",
+    "two-numbers",
+    "vessels"
+  ],
+  "root_audio_assets": [
+    "workshop-score"
+  ],
+  "keyed_by_beat_suffix": [
+    "signals",
+    "cues"
+  ],
+  "signals_extra": {
+    "words-bounce": "b001-005",
+    "numbers-bounce": "b001-005",
+    "english-bounce": "b001-005",
+    "count-bounce": "b001-005"
+  },
+  "size_range": [
+    4,
+    6
+  ],
+  "stretches": [
+    {
+      "id": "b001-005",
+      "from": "B001",
+      "to": "B005",
+      "talking_point": "The opening question: how would you turn words into numbers?"
+    },
+    {
+      "id": "b006-010",
+      "from": "B006",
+      "to": "B010",
+      "talking_point": "The promise, then one number per word (canoe 2, yacht 4)"
+    },
+    {
+      "id": "b011-015",
+      "from": "B011",
+      "to": "B015",
+      "talking_point": "A number is a name tag; its arithmetic belongs to the numbers, not the words"
+    },
+    {
+      "id": "b016-020",
+      "from": "B016",
+      "to": "B020",
+      "talking_point": "Order by size: what one number can and cannot carry"
+    },
+    {
+      "id": "b021-025",
+      "from": "B021",
+      "to": "B025",
+      "talking_point": "A second number: placing boats on a plane (size x history)"
+    },
+    {
+      "id": "b026-030",
+      "from": "B026",
+      "to": "B030",
+      "talking_point": "Arrows from one center: direction shows likeness"
+    },
+    {
+      "id": "b031-035",
+      "from": "B031",
+      "to": "B035",
+      "talking_point": "More vessel words, then what the plane is missing (speed)"
+    },
+    {
+      "id": "b036-040",
+      "from": "B036",
+      "to": "B040",
+      "talking_point": "A third direction: speed"
+    },
+    {
+      "id": "b041-044",
+      "from": "B041",
+      "to": "B044",
+      "talking_point": "Houseboat and cutter: close on the map, different in purpose"
+    },
+    {
+      "id": "b045-048",
+      "from": "B045",
+      "to": "B048",
+      "talking_point": "No direction left in the room: step inside the computer"
+    },
+    {
+      "id": "b049-052",
+      "from": "B049",
+      "to": "B052",
+      "talking_point": "Recap in concept space: what makes them all boats?"
+    },
+    {
+      "id": "b053-056",
+      "from": "B053",
+      "to": "B056",
+      "talking_point": "Boatness: the direction the arrows share"
+    },
+    {
+      "id": "b057-061",
+      "from": "B057",
+      "to": "B061",
+      "talking_point": "Purpose: home versus patrol, regroup by purpose"
+    },
+    {
+      "id": "b062-065",
+      "from": "B062",
+      "to": "B065",
+      "talking_point": "The houseboat's little step points toward house"
+    },
+    {
+      "id": "b066-072",
+      "from": "B066",
+      "to": "B072",
+      "talking_point": "The house local map (area, age, materials), then pull back",
+      "size_reason": "7 ids but only 5 timed beats: B069 and B070 are zero-length placeholders (455.81 s); the talking point ends at B072 and splitting it would leave a 2-beat stretch"
+    },
+    {
+      "id": "b073-077",
+      "from": "B073",
+      "to": "B077",
+      "talking_point": "Other boats, other steps: patrol, sport, transport; cabin versus manor"
+    },
+    {
+      "id": "b078-082",
+      "from": "B078",
+      "to": "B082",
+      "talking_point": "Concept space: directions learned from text, families of concepts"
+    },
+    {
+      "id": "b083-086",
+      "from": "B083",
+      "to": "B086",
+      "talking_point": "Same idea, another language: boat to barco"
+    },
+    {
+      "id": "b087-090",
+      "from": "B087",
+      "to": "B090",
+      "talking_point": "From a word to a phrase to tokens"
+    },
+    {
+      "id": "b091-094",
+      "from": "B091",
+      "to": "B094",
+      "talking_point": "boat + ness; change the job: the text calculator"
+    },
+    {
+      "id": "b095-099",
+      "from": "B095",
+      "to": "B099",
+      "talking_point": "Sentence, paragraph, chapter, book"
+    },
+    {
+      "id": "b100-104",
+      "from": "B100",
+      "to": "B104",
+      "talking_point": "Back to the map: more directions than we can show (12,288)"
+    },
+    {
+      "id": "b105-107",
+      "from": "B105",
+      "to": "B107",
+      "talking_point": "Context changes direction: the word bank",
+      "size_reason": "3 beats: last talking point of the film, ending under redesign (ending options A/B/C, P016); regroup when the ending is decided"
+    }
+  ]
 }

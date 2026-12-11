@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B091-095 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B091-094 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
  "beats": [
@@ -97,30 +97,6 @@
    },
    "visual": {
     "notes": "“Text calculator” appears above the example. Reuse the input words, the combined direction and the contrasting result as the narrator explains what can change when the inputs change."
-   },
-   "audio": {
-    "voice": "Hadi cloned-voice take as recorded in the cut",
-    "music": "score bed as mixed in the cut (not inventoried per beat)",
-    "sfx": [],
-    "sfx_note": "not inventoried"
-   },
-   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review."
-  },
-  {
-   "id": "B095",
-   "title": "Two phrases become a sentence",
-   "unit": "U07",
-   "start": 629.978,
-   "end": 637.712,
-   "purpose": "Two phrases become a sentence — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
-   "motifs": [],
-   "written": {
-    "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
-   },
-   "visual": {
-    "notes": "Keep the plot on the right. Reveal “The boat” and “crossed the lake” as separate phrase groups on the left, with a direction under each word and then one below each phrase. Both phrase directions meet at a single sentence sphere and a new plotted ray."
    },
    "audio": {
     "voice": "Hadi cloned-voice take as recorded in the cut",
