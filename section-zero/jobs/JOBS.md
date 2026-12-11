@@ -208,3 +208,4 @@
 | J0223 | FIX | JSON-M | b036-040 | bd207992 | P137+P138+P139 B036–B038: ink tray labels (no plaque/doubling), ring on cue, houseboat chip off rim (branch muse/sz-p137-139) | 2026-12-11 08:06:13 |  |  | running | — | — | — |  | ravi |
 | J0224 | FIX | JSON-M | slates | a258b3b2 | P136 slate cards cross-fade (no blink) (branch muse/sz-p136) | 2026-12-11 08:06:40 |  |  | running | — | — | — |  | ravi |
 | J0225 | REVIEW | REVIEW | b093-094d | 41ec4a99 | V082 review of rebuilt B093-B094d on live v77 (joint to P081) (reviews J0205) (branch muse/sz-b093-094d-r) | 2026-12-11 08:13:54 |  |  | running | — | — | — |  | ravi |
+| J0226 | EXECUTE | COMPOSITE | b108-109 | ravi-p089-builder | P089 ending B108-B109: attention threads + pull-out of CRT (rough) (branch muse/sz-b108-109) | 2026-12-11 08:14:00 |  |  | running | — | — | — |  | ravi |
