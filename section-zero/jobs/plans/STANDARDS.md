@@ -140,6 +140,18 @@ Load: `plans/knowledge/ATTENTION.md` (condensed rules + attention-census method;
 | End screen | Last 5–20 s (target 15 s); 2 elements (1 specific next video + subscribe); clean plate; voice through first 10 s | YouTube Help (5–20 s, ≤4 elements, ≥25 s video); practice (2 elements, 15 s sweet spot) | No end-screen zone exists in the live JSON yet — PLAN target for the ending beats (ARC-16..19). |
 | Cards | ≤5 hard, ≤2 target; teaser ~5 s; fire within 5 s of the spoken mention; never in hook, mid-payoff or final 20 s | YouTube Help (≤5 cards); practice (within 5 s of mention, 1–2 per video) | Callback card fires at the Attention beat when the paper is named; B007 (23.9 s) is the setup and stays uncarded. |
 
+## 10. Transitions and holds at scene changes
+
+Load: `plans/knowledge/TRANSITIONS.md` (condensed rules + transitions-census method; learning topic 8, 2026-12-11) — hard cut is the default (cut on motion / 1–2 frames before the blink, Murch); dissolve 0.5–2 s standard, <0.33 s presented as a dissolve reads as a mistake (a sub-0.33 s ramp is a pop-in, i.e. a cut); fade to/from black 1–2 s, structural only, never mid-scene; beat 2–10 s target, >10 s flag unless it has an internal camera/visual change; ≥0.5 s without a new event on at least one side of a boundary, both sides <0.5 s = flag; J-cut audio ~2 s before the picture.
+
+| Rule | Number | Source | Apply here |
+|---|---|---|---|
+| Cut vs dissolve | Hard cut default; dissolve only for time passage or comparison | Murch (2001) Rule of Six; Smith & Henderson (2008) edit blindness | Film: 36 hard cuts / 2 dissolves of 38 boundaries, both in-band — no breach. |
+| Dissolve duration | 0.5–2 s standard; 1.5–3 s memory/emotion; >3 s once per film; <0.33 s as a dissolve = mistake | Practice guides (12–48 frames @24 fps; <8 frames = mistake) | Opacity ramps (transitions_census.py): 56 in-band, 120 pop-like <0.33 s (pop-ins, not dissolves). |
+| Fade to black | 1–2 s, unit/act break only | Practice (fade = structural punctuation) | No fade to black in live B001–B039 — decide at the arc, do not add one now. |
+| Beat duration | 2–10 s target; >10 s flag without an internal camera/visual change | ASL context: Cutting 4.3 s / Follows ~4.7 s modern median; one beat = one idea here | Film median 7.47 s; >10 s: B035 13.10 s, B027 12.33 s, B032 11.23 s, B030 10.42 s — check each for an internal change. |
+| Hold at a scene change | ≥0.5 s event-free on at least one side of the boundary; both <0.5 s = flag | DENSITY ≥0.5 s spacing, applied across the boundary | Cue-based (B001–B020): 6 of 20 fail — B009, B012, B013, B016, B017, B019. |
+
 ---
 
 ## Checklist for a stretch plan (4–6 beats) (one page)

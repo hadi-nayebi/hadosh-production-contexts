@@ -42,18 +42,33 @@ def fm(path):
     return out
 
 
+LIST_TTL = 600      # GHBUDGET-1849: commit list fetched at most once per 10 min, whoever calls
+MAX_NEW = 60        # at most 60 per-commit detail calls per run; the rest next run
+LISTF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.jobgrowth_list.json')
+GITQ_STATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/state.json')
+
+
 def fetch(cache):
-    import gh
-    shas, page = [], 1
-    while page < 30:
+    import gh, time
+    try:  # pusher paused on quota -> no calls at all
+        if json.load(open(GITQ_STATE)).get('paused_until', 0) > time.time(): return [], 0
+    except Exception: pass
+    shas, page, listed = [], 1, False
+    try:
+        L = json.load(open(LISTF))
+        if time.time() - L['ts'] < LIST_TTL: shas, listed = L['shas'], True
+    except Exception: pass
+    while not listed and page < 30:
         st, cs = gh.call('GET', R + f'/commits?sha={BR}&since={SINCE}&per_page=100&page={page}')
         if st != 200 or not cs: break
         shas += [c['sha'] for c in cs]
         if len(cs) < 100: break
         page += 1
+    if shas and not listed: json.dump({'ts': time.time(), 'shas': shas}, open(LISTF, 'w'))
     new = 0
     for s in shas:
         if s in cache: continue
+        if new >= MAX_NEW: break
         st, c = gh.call('GET', R + '/commits/' + s)
         if st != 200: continue
         cache[s] = {'msg': c['commit']['message'], 'date': c['commit']['author']['date'],
