@@ -809,7 +809,7 @@
           if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
             push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
         }
-      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12)}
+      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12), layer:"ground" (T10: draw under all depth-sorted prims)}
         // subdivided N x N; each cell = two affine-mapped image triangles. T8: cells are drawn at alpha 1 into an offscreen
         // canvas sized to the plane's device bounding box (cell clips overlap ~0.6px there, hiding AA seams), the result is
         // trimmed to the exact plane outline, then composited ONCE with the prim opacity (no double-blending in overlaps).
@@ -896,8 +896,10 @@
 
     function drawAt(G, t) {
       const C = space.camera(G, scene.spec.size); let all = [];
-      for (const q of prims) all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j })));
-      if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
+      // T10: prims with layer:"ground" (e.g. a table/floor plane) draw first, in declaration order, under every depth-sorted prim
+      for (const q of prims) { const gr = q.p.layer === 'ground' ? 1 : 0; all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j, gr }))); }
+      if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.gr - a.gr) || (a.gr ? a.o - b.o : 0) || (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
+      else if (all.some(it => it.gr)) all.sort((a, b) => (b.gr - a.gr) || (a.o - b.o));
       for (const it of all) it.fn();
     }
     const mb = n.motionBlur, tmp = mb ? document.createElement('canvas') : null;
