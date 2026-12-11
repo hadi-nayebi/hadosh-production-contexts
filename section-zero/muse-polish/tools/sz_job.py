@@ -199,6 +199,13 @@ def job_pause(jid, wait, resume, note=None):
     _state(jid, pauses=d['pauses'])
     job_update(jid, f'paused({wait})', note=f'RESUME: {resume}' + (f' | {note}' if note else ''))
     print(f'{jid} paused ({wait}); worker released. Resume step saved in plans/jobs/state/{jid}.json')
+    if wait == 'render':   # renders already finished before the pause (runner's `job ready` saw it running): ready now (J0127 R1)
+        q = pathlib.Path(os.environ.get('RENDER_REQ_DIR') or POLISH / 'plans/render_requests'); left = False
+        for d in ('pending', 'running'):
+            for f in (q / d).glob('*.json'):
+                try: left = left or json.loads(f.read_text()).get('job') == jid
+                except Exception: left = True
+        if not left: job_ready(jid, 'no render requests left at pause time')
 
 def job_ready(jid, note=None):
     r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
