@@ -3,7 +3,9 @@ Family: FIX (EXECUTE). Output: `EXE-<J>`. Commit on `muse/sz-<stretch>`.
 
 ## Expected duration
 Edit median **0:22** (n=4, IQR 0:11–0:33); plus a proxy RND-R 1:06 and a motion check (CHK median 1:29, n=16).
-Real jobs including the look: 2–5 min.
+Real jobs including the look: 2–5 min. CND-4: the 7 jobs logged as JSON-M tonight took median **67:59** (16:54–127:32)
+because whole stretch builds and merges were filed here. A stretch build or merge is a COMPOSITE job (COMPOSITE.md), not
+JSON-M; JSON-M is one motion rewrite. A JSON-M job that waits >2 min on a render pauses (COMMON).
 
 ## Scope
 Run only your execution-list row(s) from the PLAN, exactly as written; record the plan's effectiveness metric if the row
@@ -16,11 +18,19 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
 ## Steps
 1. Job start + worktree (COMMON §1).
 2. Read the node's clock chain (film → group clocks): times in keys are FILM-LOCAL, scene time = mapClock. Use
-   `tools/scene_motion.py` helpers or `MuseScene.sample` rather than guessing.
+   `tools/scene_motion.py` helpers or `MuseScene.sample` rather than guessing. Root node tracks run on the `film` clock:
+   node = film − 2.1333 s after 33.466 s; audio/word times are film time. Convert before writing keys (J0104 wrote film
+   times, the ring drew 2.1 s late and looked "invisible"; J0119 fixed it). `x`/`y` tracks are ABSOLUTE box positions,
+   not offsets (J0097 labels landed top-left).
+2b. Before scoping to an existing apply/retime script or one "part" of it, read what that part actually changes
+   (docstring, computed keys). J0118: "unhold only" added no motion and would have frozen B027 for 6.5 s.
 3. Write the keys with a script (assert old keys first). Prefer few keys + named easing over many linear keys.
    Props on a moving surface: parent them to the surface group, never animate them separately.
 4. `python3 tools/validate_scene.py <root>`: smoothness hits must be 0 (stop-start, axis stop, back-steps, pops).
-5. Motion check: 30 fps frames of the move (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only <f0..f1> --png-dir plans/jobs/$J/` — warm, md5-identical to capture2, DISPATCH §3), contact sheet,
+5. JSON audit first (J0115 `audit.py` pattern: redo the camera projection, sample 15×/s, check off-frame tags, label
+   overlaps, key order, turn speed, stills >3 s). It cut ~330 flagged frames to 10 and needed one 5-frame render.
+   Check every moving prop's OUTLINE against nearby labels at both extremes of its motion (J0133).
+5b. Motion check, only for spans the audit flags or that depend on art: 30 fps frames of the move (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only <f0..f1> --png-dir plans/jobs/$J/` — warm, md5-identical to capture2, DISPATCH §3), contact sheet,
    track the prop centre vs its surface (must move together), and rim crossings (exits must not slide over the tray rim).
 6. RND-R proxy of the range ±1 s; watch it. Commit; execution log with sheet + proxy links.
 
@@ -32,8 +42,9 @@ moving object stay legible; untouched beats identical.
 19:51:22–19:52:03 d072cf9d: lowered the swap-arc apexes in B011–015 so the boats clear the tray rim (`b011-015/apply.py`),
 re-applied and validated in 41 s; pushed as v12 efd3d11 in 9 s.
 
-## Lessons (edited in place, newest wins)
-- (none yet)
+## Lessons (edited in place, newest wins; condensed CND-4)
+- Clock conversion, absolute x/y, read-the-script-first and audit-before-render are now steps 2, 2b and 5 above.
+- `retime.py` re-runs cleanly on a new live head once non-canonical fragments are canonicalised first (J0069).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "JSON-M: ..." --deliverable <Drive link>` (COMMON §5).

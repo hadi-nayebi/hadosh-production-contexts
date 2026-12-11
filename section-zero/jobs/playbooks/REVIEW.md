@@ -3,8 +3,9 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-CHK median **1:29** (n=16, IQR 0:43–3:27) per check; a full stretch review = RND-R + 30 fps motion frames + sheets,
-expect 8–15 min. Log each check row.
+Measured (CND-3, n=14 REVIEW jobs 04:14–05:27): single-change review median **2:52** (p25 1:34, p75 8:26). Stretch
+review + sync + integrate: **19:34 / 31:08** (n=2) against an 8–15 min target; the overrun was render-queue load and
+root merge conflicts, not checking. Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
 - **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
@@ -22,6 +23,20 @@ finding; do not improvise it into the verdict. Steps below are the methods those
 
 ## Inputs
 The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. The reviewer is never the executor.
+Work from a copy of `pipeline/wt` (= live) plus the branch's changed files; never a fresh full download.
+
+## Four checks every review runs first (CND-3: each one caught a defect the author's own checks missed)
+A. **The label's promise, per item.** For any user-facing switch, mode, button or card, prove what the user gets in EACH
+   state, item by item (e.g. per voice line: which file plays in mixed and in ravi mode, and whose voice it is). Three
+   reviews passed P063 "Ravi only" while it still played Hadi on all 20 converted lines; Hadi caught it (05:05).
+   Mechanism working ≠ feature working.
+B. **Combined state.** Load live root + EVERY pending stretch fragment together before PASS (asset/cue id collisions
+   only show when stretches meet: J0124 found `label-speed` in b036+b041). Rebase/sync onto the latest live head first.
+C. **Clocks and onsets, re-measured.** Convert word/film times to the node clock (node = film − 2.1333 s after 33.466 s)
+   before judging any key; re-measure every pulse against the waveform onset (energy rise / fricative ZCR), never
+   whisper word starts (up to 150 ms off, J0124).
+D. **Moving outlines vs labels** at both extremes of every motion, measured in the label's own rows (J0133: hull swung
+   12 px into "Size"; J0145).
 
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
@@ -48,16 +63,23 @@ The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. Th
 11. Upload evidence (sheets, crops, clip) to Drive working/verify/<J>/; verdict doc with the checks table and links.
 12. **PASS** only if every check passes. FAIL → list each failing item as an instruction for a fix job (it goes back to
     the same stretch owner). Story-leading observations go in a separate "for Hadi" list and never block PASS.
-13. `sz_job.py job end $J --status pass|fail --commit <reviewed sha> --deliverable <verdict link>` (the integrator requires
-    the reviewed sha in the commit column).
+13. `sz_job.py job end $J --status pass|fail --commit <reviewed sha> --deliverable <verdict link>` (status lowercase;
+    the integrator requires the reviewed sha in the commit column). `--effective` is the change's BEFORE→AFTER metric
+    you measured (e.g. "galleon edge 1086→1061 px"); bare "n/a" is not allowed for a PASS (5 of 14 reviews logged
+    "n/a", so nobody could tell whether the change helped).
 
 ## Worked example (real)
 v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps motion of 5 clips + sheets; live player 412×915
 (149 s load, 1629 assets, 0 failed) + 14 screenshots. Gap it missed: faded axis labels at B030 (caught by Hadi) → step 5
 is now mandatory.
 
-## Lessons (edited in place, newest wins)
-- (none yet)
+## Lessons (edited in place, newest wins; condensed CND-3)
+- Root sync 409 → 2-parent merge commit = live tree + stretch files + live root with only that stretch's `$include`
+  lines added (`plans/jobs/J0131-v036/syncmerge.py`); the diff must show only the includes.
+- Prove "local = pushed" with `git hash-object` vs the GitHub contents sha; `gh.py GET` truncates at 20k chars and
+  `get-file` fails over 1 MB (use the blobs API) (J0112, J0136).
+- A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
+  with it or flag it (J0134).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "REVIEW: ..." --deliverable <Drive link>` (COMMON §5).
