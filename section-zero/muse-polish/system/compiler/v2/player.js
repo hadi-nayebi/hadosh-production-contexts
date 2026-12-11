@@ -742,34 +742,59 @@
           if (rd.road.head && d > 0) { const tip = P3[P3.length - 1], back = P3[Math.max(0, P3.length - 3)];
             push([tip], () => head(C, Object.assign({}, q, { p: rd.road }), tip, back, rst, t, G, 1)); }
         }
-      } else if (p.kind === 'plane') {  // T6: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12)}
-        // subdivided N x N; each cell = two affine-mapped image triangles (clip + transform), depth-sorted per cell
+      } else if (p.kind === 'plane') {  // T6/T8: textured 3D quad {asset, corners:[TL,TR,BR,BL] (point refs), opacity, subdiv (default 12)}
+        // subdivided N x N; each cell = two affine-mapped image triangles. T8: cells are drawn at alpha 1 into an offscreen
+        // canvas sized to the plane's device bounding box (cell clips overlap ~0.6px there, hiding AA seams), the result is
+        // trimmed to the exact plane outline, then composited ONCE with the prim opacity (no double-blending in overlaps).
         const im = q.img, N = Math.max(1, Math.round(p.subdiv || 12)), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
         const K = p.corners.map(r => space.point(r, G));
         const W3 = (u, v) => V3.add(V3.lerp(K[0], K[1], u), V3.mul(V3.sub(V3.lerp(K[3], K[2], u), V3.lerp(K[0], K[1], u)), v));
-        const tri = (s0, s1, s2, t0, t1, t2) => {  // screen pts s*, image pts t*
-          const d = (t1[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (t1[1] - t0[1]); if (Math.abs(d) < 1e-9) return;
-          const ex = [s1[0] - s0[0], s2[0] - s0[0]], ey = [s1[1] - s0[1], s2[1] - s0[1]];
-          const ux = [t1[0] - t0[0], t2[0] - t0[0]], uy = [t1[1] - t0[1], t2[1] - t0[1]];
-          const a = (ex[0] * uy[1] - ex[1] * uy[0]) / d, c = (ex[1] * ux[0] - ex[0] * ux[1]) / d;
-          const b = (ey[0] * uy[1] - ey[1] * uy[0]) / d, dd = (ey[1] * ux[0] - ey[0] * ux[1]) / d;
-          // expand the clip triangle ~0.5px about its centroid to hide AA seams between cells
-          const cx = (s0[0] + s1[0] + s2[0]) / 3, cy = (s0[1] + s1[1] + s2[1]) / 3;
-          const g = P => { const dx = P[0] - cx, dy = P[1] - cy, l = Math.hypot(dx, dy) || 1; return [P[0] + dx / l * 0.6, P[1] + dy / l * 0.6]; };
-          const A = g(s0), B = g(s1), Cc = g(s2);
-          ctx.save(); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(Cc[0], Cc[1]); ctx.closePath(); ctx.clip();
-          ctx.globalAlpha = alpha; ctx.transform(a, b, c, dd, s0[0] - a * t0[0] - c * t0[1], s0[1] - b * t0[0] - dd * t0[1]);
-          ctx.drawImage(im, 0, 0); ctx.restore();
-        };
+        const front = P => C.affine || V3.dot(V3.sub(P, C.eye), C.view) > C.near;
+        const cells = [], all3 = [];
         for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
           const uv = [[i / N, j / N], [(i + 1) / N, j / N], [(i + 1) / N, (j + 1) / N], [i / N, (j + 1) / N]];
           const P3 = uv.map(([u, v]) => W3(u, v));
-          if (!C.affine && P3.some(P => V3.dot(V3.sub(P, C.eye), C.view) <= C.near)) continue;  // cell behind near plane
-          push(P3, () => {
-            const S = P3.map(P => space.project(C, P)), T = uv.map(([u, v]) => [u * iw, v * ih]);
-            tri(S[0], S[1], S[2], T[0], T[1], T[2]); tri(S[0], S[2], S[3], T[0], T[2], T[3]);
-          });
+          if (!P3.every(front)) continue;  // cell behind near plane
+          cells.push({ uv, P3 }); for (const P of P3) all3.push(P);
         }
+        if (cells.length) push(all3, () => {
+          const M = ctx.getTransform(), dev = S => [M.a * S[0] + M.c * S[1] + M.e, M.b * S[0] + M.d * S[1] + M.f];
+          for (const c of cells) c.S = c.P3.map(P => space.project(C, P));
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          for (const c of cells) for (const S of c.S) { const d = dev(S); x0 = Math.min(x0, d[0]); y0 = Math.min(y0, d[1]); x1 = Math.max(x1, d[0]); y1 = Math.max(y1, d[1]); }
+          x0 = Math.max(Math.floor(x0) - 2, -4096); y0 = Math.max(Math.floor(y0) - 2, -4096);
+          x1 = Math.min(Math.ceil(x1) + 2, ctx.canvas.width + 4096); y1 = Math.min(Math.ceil(y1) + 2, ctx.canvas.height + 4096);
+          // only the part on the target canvas matters
+          x0 = Math.max(x0, 0); y0 = Math.max(y0, 0); x1 = Math.min(x1, ctx.canvas.width); y1 = Math.min(y1, ctx.canvas.height);
+          const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0) return;
+          const oc = q.planeCv || (q.planeCv = document.createElement('canvas')); oc.width = w; oc.height = h;  // resize also clears
+          const o = oc.getContext('2d'); o.imageSmoothingEnabled = ctx.imageSmoothingEnabled;
+          const base = [M.a, M.b, M.c, M.d, M.e - x0, M.f - y0];
+          const tri = (s0, s1, s2, t0, t1, t2) => {  // screen pts s*, image pts t*
+            const d = (t1[0] - t0[0]) * (t2[1] - t0[1]) - (t2[0] - t0[0]) * (t1[1] - t0[1]); if (Math.abs(d) < 1e-9) return;
+            const ex = [s1[0] - s0[0], s2[0] - s0[0]], ey = [s1[1] - s0[1], s2[1] - s0[1]];
+            const ux = [t1[0] - t0[0], t2[0] - t0[0]], uy = [t1[1] - t0[1], t2[1] - t0[1]];
+            const a = (ex[0] * uy[1] - ex[1] * uy[0]) / d, c = (ex[1] * ux[0] - ex[0] * ux[1]) / d;
+            const b = (ey[0] * uy[1] - ey[1] * uy[0]) / d, dd = (ey[1] * ux[0] - ey[0] * ux[1]) / d;
+            const cx = (s0[0] + s1[0] + s2[0]) / 3, cy = (s0[1] + s1[1] + s2[1]) / 3;  // expand clip ~0.6px (safe: alpha 1, trimmed below)
+            const g = P => { const dx = P[0] - cx, dy = P[1] - cy, l = Math.hypot(dx, dy) || 1; return [P[0] + dx / l * 0.6, P[1] + dy / l * 0.6]; };
+            const A = g(s0), B = g(s1), Cc = g(s2);
+            o.save(); o.setTransform(...base); o.beginPath(); o.moveTo(A[0], A[1]); o.lineTo(B[0], B[1]); o.lineTo(Cc[0], Cc[1]); o.closePath(); o.clip();
+            o.transform(a, b, c, dd, s0[0] - a * t0[0] - c * t0[1], s0[1] - b * t0[0] - dd * t0[1]);
+            o.drawImage(im, 0, 0); o.restore();
+          };
+          for (const c of cells) {
+            const T = c.uv.map(([u, v]) => [u * iw, v * ih]);
+            tri(c.S[0], c.S[1], c.S[2], T[0], T[1], T[2]); tri(c.S[0], c.S[2], c.S[3], T[0], T[2], T[3]);
+          }
+          // fill any residual sub-pixel AA gaps inside the plane: self-composite (same pixels, alpha a -> 1-(1-a)^4)
+          o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.drawImage(oc, 0, 0); o.drawImage(oc, 0, 0); o.restore();
+          // trim the expansion back to the exact outline of the visible cells (union of their quads)
+          o.save(); o.setTransform(...base); o.globalCompositeOperation = 'destination-in'; o.beginPath();
+          for (const c of cells) { o.moveTo(c.S[0][0], c.S[0][1]); for (let k = 1; k < 4; k++) o.lineTo(c.S[k][0], c.S[k][1]); o.closePath(); }
+          o.fillStyle = '#000'; o.fill('nonzero'); o.restore();
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(oc, x0, y0); ctx.restore();
+        });
       } else if (p.kind === 'leader') {  // R27: from a 3D point to an anchored node's attach point (screen)
         const P = space.point(p.from, G);
         push([P], () => {
