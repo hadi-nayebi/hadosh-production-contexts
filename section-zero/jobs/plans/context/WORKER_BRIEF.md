@@ -10,7 +10,7 @@ and `CLAIMS:` 5 numbered claims each with exact src). Set `report:` and `updated
 5. Set `status: done-unreviewed`, `updated:`. Never `done`. Do not touch CTX_JOBLIST.md or STATS.csv (generated views).
 Cites: `wc -l` and `sed -n '<n>p'` every file:line before writing it. B036–B070: quote B/context/HADI_WALKTHROUGH_20261211-1352.md (`src: hadi-chat 2026-12-11 13:52`); conflicts = OPEN in GAPS.
 C jobs: you are ONE part (FRM1 / FRM2 / CTX); start from the beat's `## PICTURE (from code)` predicted times.
-Loads: plans/knowledge/CLUTTER.md, SYNC.md, MOTION.md — breaks become PROPOSED raw.
+Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md — breaks become PROPOSED raw.
 
 # Reviewer brief v11 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, 2.5-min cap
 1. Set your own REVIEW job file `status: running`, `updated:`.
