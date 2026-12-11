@@ -282,3 +282,4 @@
 | 4e89ca01 | BROWSER phone check live v70+ | 2026-12-11 07:17:00 | 2026-12-11 07:29:00 (done) |
 | fe0e3707 | REVIEW J0219 J0212 P133+P134 tooling | 2026-12-11 07:52:19 | running |
 | 21b4f17c | P083 build B094e–j (J0206) | ended 2026-12-11 07:57:47 | paused-for-verify, 6f8ac76 |
+| 2026-12-11 07:01 → 07:59 | 525e6128 | J0203 P126 B031–B035 drift camera (FIX JSON-M) | merged live a5b6c60; reviews J0215 (2b92c8bd) + delta J0218 (59d9face) |
