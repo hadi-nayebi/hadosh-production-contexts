@@ -1,0 +1,147 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B095-B099 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b095-099",
+  "build_job": "P084",
+  "talking_point": "Sentences and paragraphs: crossing, purpose, three sentences, prompt is a direction, book in one line",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B095",
+   "title": "Two phrases become a sentence",
+   "unit": "U07",
+   "start": 747.655,
+   "end": 755.455,
+   "purpose": "Two phrases become a sentence — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep the plot on the right. Reveal “The boat” and “crossed the lake” as separate phrase groups on the left, with a direction under each word and then one below each phrase. Both phrase directions meet at a single sentence sphere and a new plotted ray."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 7.8 s (est>cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B096",
+   "title": "Add time and purpose",
+   "unit": "U07",
+   "start": 755.455,
+   "end": 763.055,
+   "purpose": "Add time and purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The crossing remains on its original line. Add “before dawn to bring the keeper home” below it, word by word, and trace those contributions into the new direction. The graphic adds time and purpose to the same crossing."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 7.6 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B097",
+   "title": "Three sentences become a paragraph",
+   "unit": "U07",
+   "start": 763.055,
+   "end": 772.055,
+   "purpose": "Three sentences become a paragraph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Show the lantern sentence above the crossing and the keeper’s arrival below it. Give each sentence its own sphere on the right of the card. Send their contributions into a single paragraph direction."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 9.0 s (est>cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B097a",
+   "title": "A prompt is a direction too",
+   "unit": "U07",
+   "start": 772.055,
+   "end": 780.755,
+   "purpose": "A prompt is a direction too — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 8.7 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B099",
+   "title": "Three journeys become a book",
+   "unit": "U07",
+   "start": 780.755,
+   "end": 789.455,
+   "purpose": "Three journeys become a book — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M02",
+    "M15"
+   ],
+   "written": {
+    "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Move the established chapters into a physical book on the left. Its pages, colored tabs and closing cover remain visible next to the calculator plot. The cover reads “Finding our way home.” The book has its own sphere and plotted direction."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 8.7 s (est); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

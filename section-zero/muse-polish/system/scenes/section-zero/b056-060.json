@@ -1,15 +1,22 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B056-060 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B056-B060 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
+ "stretch": {
+  "id": "b056-060",
+  "build_job": "P073",
+  "talking_point": "Look back along boatness; workshop limit; many properties, choose a view by purpose",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
  "beats": [
   {
    "id": "B056",
    "title": "Look down the shared shaft",
    "unit": "U05",
-   "start": 365.012,
-   "end": 373.045,
+   "start": 370.555,
+   "end": 378.585,
    "purpose": "Look down the shared shaft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
@@ -28,14 +35,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 8.03 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B057",
    "title": "Return to the measured pair",
    "unit": "U05",
-   "start": 373.045,
-   "end": 379.278,
+   "start": 378.585,
+   "end": 384.815,
    "purpose": "Return to the measured pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -52,14 +60,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 6.23 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B058",
    "title": "Home and patrol",
    "unit": "U05",
-   "start": 379.278,
-   "end": 386.745,
+   "start": 384.815,
+   "end": 392.615,
    "purpose": "Home and patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
@@ -78,14 +87,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 7.8 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B059",
    "title": "Three chosen properties",
    "unit": "U05",
-   "start": 386.745,
-   "end": 393.412,
+   "start": 392.615,
+   "end": 399.515,
    "purpose": "Three chosen properties — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
@@ -104,14 +114,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Weak. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Weak. Open for review.",
+   "timing": "estimate 6.9 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B060",
    "title": "Regroup by purpose",
    "unit": "U05",
-   "start": 393.412,
-   "end": 399.812,
+   "start": 399.515,
+   "end": 406.615,
    "purpose": "Regroup by purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -128,7 +139,8 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 7.1 s (est>cut); P068 replaces with the measured Ravi take"
   }
  ],
  "nodes": {},

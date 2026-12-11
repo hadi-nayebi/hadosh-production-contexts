@@ -1,15 +1,22 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B036-040 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B036-B040 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
+ "stretch": {
+  "id": "b036-040",
+  "build_job": "P069",
+  "talking_point": "Third number: speed axis, speedboat rises, mark stays put, 3D radial map, 2nd photo (shutter)",
+  "kind": "workshop",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
  "beats": [
   {
    "id": "B036",
    "title": "A third direction",
    "unit": "U04",
    "start": 240.145,
-   "end": 246.012,
+   "end": 247.645,
    "purpose": "A third direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -30,14 +37,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #15 camera sloppy — monotone camera clock proposed"
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #15 camera sloppy — monotone camera clock proposed",
+   "timing": "estimate 7.5 s (est); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B037",
    "title": "Above and below a reference speed",
    "unit": "U04",
-   "start": 246.012,
-   "end": 252.878,
+   "start": 247.645,
+   "end": 254.515,
    "purpose": "Above and below a reference speed — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -54,14 +62,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #16 grid ripple — visible plane + ripple proposed"
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #16 grid ripple — visible plane + ripple proposed",
+   "timing": "estimate 6.87 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B038",
    "title": "The mark stays put",
    "unit": "U04",
-   "start": 252.878,
-   "end": 262.078,
+   "start": 254.515,
+   "end": 263.715,
    "purpose": "The mark stays put — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -78,14 +87,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #17 mark entry — pulse + hold mark proposed (mock ready)"
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #17 mark entry — pulse + hold mark proposed (mock ready)",
+   "timing": "estimate 9.2 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B039",
    "title": "Give every vessel a speed number",
    "unit": "U04",
-   "start": 262.078,
-   "end": 267.012,
+   "start": 263.715,
+   "end": 268.645,
    "purpose": "Give every vessel a speed number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -102,14 +112,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Locked workshop beat."
+   "status": "cut only (polish scope). Doc verdict: Mixed. Locked workshop beat.",
+   "timing": "estimate 4.93 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B040",
    "title": "Keep the spatial map",
    "unit": "U04",
-   "start": 267.012,
-   "end": 269.812,
+   "start": 268.645,
+   "end": 271.645,
    "purpose": "Keep the spatial map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
@@ -128,7 +139,8 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "estimate 3.0 s (est>cut); P068 replaces with the measured Ravi take"
   }
  ],
  "nodes": {},

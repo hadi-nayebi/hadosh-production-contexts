@@ -1,0 +1,145 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B066-B072 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b066-072",
+  "build_job": "P075",
+  "talking_point": "Home local map: floor area, age, material; pull back to shared direction",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B066",
+   "title": "Area and age",
+   "unit": "U05",
+   "start": 444.685,
+   "end": 451.685,
+   "purpose": "Area and age — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Use named home examples in the local map. Floor area and age occupy distinct directions in the flat comparison."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 7.0 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B067",
+   "title": "What third property?",
+   "unit": "U05",
+   "start": 451.685,
+   "end": 457.755,
+   "purpose": "What third property? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Speed helped us tell boats apart. What third property would help us tell homes apart?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Hold the local house fan and keep floor area and age legible while the narrator asks about a third property. Let the question breathe. Material appears with the answer in the next beat."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #24 materials sorted by cost — done; splice glitch at 7:27.4",
+   "timing": "estimate 6.07 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B068",
+   "title": "Choose a property of the materials",
+   "unit": "U05",
+   "start": 457.755,
+   "end": 463.885,
+   "purpose": "Choose a property of the materials — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Wood, brick, and stone can be sorted by price or by how long they last.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The existing arrows and their origin carry through the turn. Material colors identify wood, brick and stone, then a single continuous cost axis rises on “price.” The colors overlap in the plotted space. Earlier cut. Keep the house rays visible and introduce the material colors in the legend as wood, brick, and stone are named."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #24 done (price/durability)",
+   "timing": "estimate 6.13 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B071",
+   "title": "Pull back from the homes",
+   "unit": "U05",
+   "start": 463.885,
+   "end": 470.785,
+   "purpose": "Pull back from the homes — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Restore the house fan’s prior orientation and pull back. Its many local directions contract around their shared mean."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 6.9 s (est>cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B072",
+   "title": "A shared origin",
+   "unit": "U05",
+   "start": 470.785,
+   "end": 479.085,
+   "purpose": "A shared origin — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Continue pulling back until house and boatness can be traced toward the shared origin in one view."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 8.3 s (est>cut); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

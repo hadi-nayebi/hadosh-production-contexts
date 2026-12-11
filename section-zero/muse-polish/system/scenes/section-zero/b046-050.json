@@ -1,15 +1,22 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B046-050 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B046-B050 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
+ "stretch": {
+  "id": "b046-050",
+  "build_job": "P071",
+  "talking_point": "Fourth number has no room; step inside the computer (CRT push); photographs recalled",
+  "kind": "workshop→computer",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
  "beats": [
   {
    "id": "B046",
    "title": "A fourth slot",
    "unit": "U04",
-   "start": 293.778,
-   "end": 297.578,
+   "start": 296.985,
+   "end": 301.385,
    "purpose": "A fourth slot — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
@@ -28,14 +35,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "estimate 4.4 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B047",
    "title": "The limit of the room",
    "unit": "U04",
-   "start": 297.578,
-   "end": 303.045,
+   "start": 301.385,
+   "end": 307.885,
    "purpose": "The limit of the room — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M06",
@@ -55,14 +63,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "estimate 6.5 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B048",
    "title": "Inside the computer",
    "unit": "U04",
-   "start": 303.045,
-   "end": 310.078,
+   "start": 307.885,
+   "end": 314.915,
    "purpose": "Inside the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03",
@@ -82,14 +91,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat."
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "estimate 7.03 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B049",
    "title": "Recall the workshop photograph",
    "unit": "U05",
-   "start": 310.078,
-   "end": 319.778,
+   "start": 314.915,
+   "end": 324.615,
    "purpose": "Recall the workshop photograph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
@@ -108,14 +118,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow → word — done in B049"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow → word — done in B049",
+   "timing": "estimate 9.7 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B050",
    "title": "Speed gets an axis",
    "unit": "U05",
-   "start": 319.778,
-   "end": 327.045,
+   "start": 324.615,
+   "end": 331.885,
    "purpose": "Speed gets an axis — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -132,7 +143,8 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 7.27 s (cut); P068 replaces with the measured Ravi take"
   }
  ],
  "nodes": {},
