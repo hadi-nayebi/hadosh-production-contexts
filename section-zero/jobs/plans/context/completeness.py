@@ -26,10 +26,19 @@ SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (eve
     assets    ASSETS section with >=3 rows
     handoff   HANDOFF section with >=2 rows
   Beat score = met / applicable (0-1). Unit/group score = mean of its beats. Overall = mean of all beats.
-  plan_ready = the beat file's own front matter 'plan_ready: yes' (beat_fm.py); 'all rows met' shown separately.
+  plan_ready = COMPUTED here (GATE-1854, 2026-12-11): every NEEDED row met AND no needed gap open.
+    NEEDED vs CEREMONY is explicit in needed_rows(n):
+      built beats (<= B040, parity plan of something already built): clock, cut, frames, live, chatgpt,
+        hadi, style, audio are NEEDED; concepts (final C### ids), assets, handoff = CEREMONY (GAP-1848).
+      unbuilt beats (> B040, the plan builds them): every applicable row is NEEDED.
+    needed gap = an open GAPS bullet saying it blocks the plan ('BLOCKS PLAN' / 'before PLAN' /
+      'needs Hadi decision'), unless the beat has a '## STATE' section with a DECIDED line (the condense
+      pass is where such decisions are recorded). H2 re-reads and EVENTS ⚠ deltas are not blockers.
+    beat_fm.py writes this computed value into each beat's front matter and body 'plan_ready:' line.
   Quality bonus (shown, NOT added to the score): rows marked 'maturity: checked' (reviewer-verified).
 API (stable, importable):  from completeness import score_beat
-  score_beat(path) -> {'rows': {key: True|False|None}, 'score': float 0-1, 'plan_ready': bool, 'gaps_open': int}
+  score_beat(path_or_id) -> {'rows': {key: True|False|None}, 'score': float 0-1, 'plan_ready': bool, 'gaps_open': int,
+                             'needed_missing': [keys], 'needed_gaps': int}   ('B036' or a path both work)
 UNITS: the root scene JSON has 8 filled units (U01-U08) + 2 empty placeholders; merged to 6
   talking-point units: U01+U02, U03, U04, U05, U06, U07+U08 (B108-B109 sit after U08's range -> unit 6).
   Live film = B001-B039 (muse/section-zero-polish cc698c6); B040 built and held.
@@ -111,7 +120,32 @@ def _rowlines(lines):
     return out
 
 
+CEREMONY_BUILT = {'concepts', 'assets', 'handoff'}
+BLOCK_RX = re.compile(r'BLOCKS PLAN|before PLAN|needs Hadi decision', re.I)
+CLOSED_RX = re.compile(r'closed|resolved|✅|DECIDED', re.I)
+
+
+def resolve(path_or_id):
+    p = str(path_or_id)
+    if not p.endswith('.md') and re.match(r'^B\d', os.path.basename(p)):
+        p = CTX + os.path.basename(p) + '.md'
+    return p
+
+
+def needed_rows(n):
+    """Rows a PLAN genuinely needs. Built beats: a parity fix of what is live/built; unbuilt: all applicable."""
+    return [k for k in REQS if not (n <= BUILT_LAST and k in CEREMONY_BUILT)]
+
+
+def needed_gaps(text, sec):
+    if any(re.match(r'^-?\s*DECIDED', l.strip()) for l in sec.get('STATE', [])):
+        return 0
+    return sum(1 for l in sec.get('GAPS', []) if l.strip().startswith(('-', '*'))
+               and BLOCK_RX.search(l) and not CLOSED_RX.search(l))
+
+
 def detail(path):
+    path = resolve(path)
     beat = os.path.basename(path)[:-3]
     n = num(beat)
     text = open(path, encoding='utf-8', errors='replace').read()
@@ -148,8 +182,12 @@ def detail(path):
         gaps = int(fm.get('gaps_open', 0))
     except ValueError:
         gaps = 0
+    need_missing = [k for k in needed_rows(n) if met[k] is False]
+    ngaps = needed_gaps(text, sec)
     return {'beat': beat, 'n': n, 'collection': coll, 'score': round(100 * sc, 1), 'score01': round(sc, 3), 'met': met,
-            'gaps_open': gaps, 'plan_ready': fm.get('plan_ready', 'no').lower().startswith('yes'),
+            'gaps_open': gaps, 'plan_ready': not need_missing and ngaps == 0,
+            'needed_missing': need_missing, 'needed_gaps': ngaps,
+            'ceremony_missing': [k for k in REQS if met[k] is False and k not in need_missing],
             'checked': len(re.findall(r'maturity:\s*checked', text)),
             'live': n <= LIVE_LAST, 'built': n <= BUILT_LAST}
 
@@ -157,7 +195,8 @@ def detail(path):
 def score_beat(path):
     """Stable API for the Dashboard: rows keyed exactly like tree.py REQ, score 0-1."""
     d = detail(path)
-    return {'rows': dict(d['met']), 'score': d['score01'], 'plan_ready': d['plan_ready'], 'gaps_open': d['gaps_open']}
+    return {'rows': dict(d['met']), 'score': d['score01'], 'plan_ready': d['plan_ready'], 'gaps_open': d['gaps_open'],
+            'needed_missing': d['needed_missing'], 'needed_gaps': d['needed_gaps']}
 
 
 def unit_of(n):

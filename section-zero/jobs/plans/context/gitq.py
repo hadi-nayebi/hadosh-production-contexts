@@ -49,6 +49,8 @@ def take_all():
         if not os.path.exists(QUEUE):
             return []
         lines = open(QUEUE).read().splitlines()
+        # crash safety: keep a copy until the pusher confirms the cycle (done_inflight)
+        with open(QD + 'INFLIGHT.jsonl', 'a') as f: f.write(''.join(l + '\n' for l in lines))
         os.remove(QUEUE)
     out = []
     for l in lines:
@@ -80,3 +82,20 @@ def queued_paths():
 def depth():
     if not os.path.exists(QUEUE): return 0
     return sum(1 for _ in open(QUEUE))
+
+
+def done_inflight():
+    with locked():
+        if os.path.exists(QD + 'INFLIGHT.jsonl'): os.remove(QD + 'INFLIGHT.jsonl')
+
+
+def recover_inflight():
+    """On pusher start: entries taken by a killed cycle go back to the queue (re-push is idempotent:
+    files already equal to the branch are dropped)."""
+    p = QD + 'INFLIGHT.jsonl'
+    if not os.path.exists(p): return 0
+    es = []
+    for l in open(p):
+        try: es.append(json.loads(l))
+        except Exception: pass
+    put_back(es); os.remove(p); return len(es)
