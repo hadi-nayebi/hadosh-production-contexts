@@ -1,0 +1,1222 @@
+[
+ {
+  "id": "B001",
+  "kind": "same",
+  "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+  "syl": 26,
+  "speech": 5.2,
+  "dur": 6.0,
+  "start": 0.0,
+  "src": "est>cut"
+ },
+ {
+  "id": "B002",
+  "kind": "same",
+  "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+  "syl": 20,
+  "speech": 4.0,
+  "dur": 4.8,
+  "start": 6.0,
+  "src": "est>cut"
+ },
+ {
+  "id": "B003",
+  "kind": "same",
+  "text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+  "syl": 23,
+  "speech": 4.6,
+  "dur": 5.4,
+  "start": 10.8,
+  "src": "est>cut"
+ },
+ {
+  "id": "B004",
+  "kind": "same",
+  "text": "Where would you begin?",
+  "syl": 5,
+  "speech": 1.0,
+  "dur": 2.17,
+  "start": 16.2,
+  "src": "cut"
+ },
+ {
+  "id": "B005",
+  "kind": "same",
+  "text": "At a few points, we will stop just where that idea runs into trouble.",
+  "syl": 17,
+  "speech": 3.4,
+  "dur": 4.2,
+  "start": 18.37,
+  "src": "est>cut"
+ },
+ {
+  "id": "B006",
+  "kind": "same",
+  "text": "Before the answer appears, try to find the next move.",
+  "syl": 13,
+  "speech": 2.6,
+  "dur": 3.6,
+  "start": 22.57,
+  "src": "cut"
+ },
+ {
+  "id": "B007",
+  "kind": "changed",
+  "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+  "syl": 41,
+  "speech": 8.2,
+  "dur": 9.0,
+  "start": 26.17,
+  "src": "est"
+ },
+ {
+  "id": "B008",
+  "kind": "same",
+  "text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+  "syl": 23,
+  "speech": 4.6,
+  "dur": 5.4,
+  "start": 35.17,
+  "src": "est>cut"
+ },
+ {
+  "id": "B009",
+  "kind": "same",
+  "text": "Let\u2019s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+  "syl": 27,
+  "speech": 6.4,
+  "dur": 7.53,
+  "start": 40.57,
+  "src": "cut"
+ },
+ {
+  "id": "B010",
+  "kind": "same",
+  "text": "Give the computer a four and this list, and it can look up the word yacht.",
+  "syl": 18,
+  "speech": 3.6,
+  "dur": 4.7,
+  "start": 48.1,
+  "src": "cut"
+ },
+ {
+  "id": "B011",
+  "kind": "same",
+  "text": "So one number can serve as a name tag.",
+  "syl": 10,
+  "speech": 2.0,
+  "dur": 3.47,
+  "start": 52.8,
+  "src": "cut"
+ },
+ {
+  "id": "B012",
+  "kind": "same",
+  "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 56.27,
+  "src": "est>cut"
+ },
+ {
+  "id": "B013",
+  "kind": "same",
+  "text": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
+  "syl": 24,
+  "speech": 5.8,
+  "dur": 7.3,
+  "start": 62.17,
+  "src": "cut"
+ },
+ {
+  "id": "B014",
+  "kind": "same",
+  "text": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
+  "syl": 30,
+  "speech": 7.0,
+  "dur": 8.13,
+  "start": 69.47,
+  "src": "cut"
+ },
+ {
+  "id": "B015",
+  "kind": "changed",
+  "text": "We could give anything twice yacht's number by putting its name over eight. That \"twice\" belongs to the numbers, not to the words.",
+  "syl": 30,
+  "speech": 6.5,
+  "dur": 7.3,
+  "start": 77.6,
+  "src": "est"
+ },
+ {
+  "id": "B016",
+  "kind": "same",
+  "text": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
+  "syl": 32,
+  "speech": 7.4,
+  "dur": 8.37,
+  "start": 84.9,
+  "src": "cut"
+ },
+ {
+  "id": "B017",
+  "kind": "same",
+  "text": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
+  "syl": 26,
+  "speech": 5.7,
+  "dur": 7.1,
+  "start": 93.27,
+  "src": "cut"
+ },
+ {
+  "id": "B018",
+  "kind": "same",
+  "text": "Move it left and the size number gets smaller. Move it right and it gets larger. Both moves change what we\u2019re saying about size.",
+  "syl": 30,
+  "speech": 7.0,
+  "dur": 7.97,
+  "start": 100.37,
+  "src": "cut"
+ },
+ {
+  "id": "B019",
+  "kind": "same",
+  "text": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
+  "syl": 33,
+  "speech": 7.1,
+  "dur": 7.9,
+  "start": 108.34,
+  "src": "est>cut"
+ },
+ {
+  "id": "B020",
+  "kind": "same",
+  "text": "We want to build a map of meaning for all words. What could we add to represent the galleon\u2019s size and era independently?",
+  "syl": 33,
+  "speech": 7.1,
+  "dur": 8.97,
+  "start": 116.24,
+  "src": "cut"
+ },
+ {
+  "id": "B021",
+  "kind": "same",
+  "text": "You guessed it right. You can add one more number to every word. With two numbers, we can now place every word at a point on a plane.",
+  "syl": 35,
+  "speech": 8.0,
+  "dur": 8.8,
+  "start": 125.21,
+  "src": "est>cut"
+ },
+ {
+  "id": "B022",
+  "kind": "same",
+  "text": "Think about the galleon. On our line, we had a place for it among the larger boats. Where could we move it to show its history?",
+  "syl": 32,
+  "speech": 7.4,
+  "dur": 8.2,
+  "start": 134.01,
+  "src": "est>cut"
+ },
+ {
+  "id": "B023",
+  "kind": "same",
+  "text": "Let\u2019s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
+  "syl": 30,
+  "speech": 6.0,
+  "dur": 7.5,
+  "start": 142.21,
+  "src": "cut"
+ },
+ {
+  "id": "B024",
+  "kind": "same",
+  "text": "What about a yacht? Picture one with a modern design, about as big as the galleon. Where would it go?",
+  "syl": 26,
+  "speech": 6.2,
+  "dur": 7.0,
+  "start": 149.71,
+  "src": "est>cut"
+ },
+ {
+  "id": "B025",
+  "kind": "same",
+  "text": "And where would you put a runabout? It\u2019s a small motorboat, so it belongs on the modern side with the yacht, over toward the smaller boats.",
+  "syl": 36,
+  "speech": 7.7,
+  "dur": 8.5,
+  "start": 156.71,
+  "src": "est>cut"
+ },
+ {
+  "id": "B026",
+  "kind": "same",
+  "text": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
+  "syl": 27,
+  "speech": 5.9,
+  "dur": 7.1,
+  "start": 165.21,
+  "src": "cut"
+ },
+ {
+  "id": "B027",
+  "kind": "changed",
+  "text": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+  "syl": 48,
+  "speech": 10.6,
+  "dur": 11.4,
+  "start": 172.31,
+  "src": "est"
+ },
+ {
+  "id": "B028",
+  "kind": "same",
+  "text": "Think about a canoe and a kayak. Both are small boats with long histories. Which way would their arrows point?",
+  "syl": 24,
+  "speech": 5.8,
+  "dur": 7.07,
+  "start": 183.71,
+  "src": "cut"
+ },
+ {
+  "id": "B029",
+  "kind": "same",
+  "text": "They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way.",
+  "syl": 33,
+  "speech": 8.1,
+  "dur": 9.33,
+  "start": 190.78,
+  "src": "cut"
+ },
+ {
+  "id": "B030",
+  "kind": "changed",
+  "text": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+  "syl": 42,
+  "speech": 9.4,
+  "dur": 10.2,
+  "start": 200.11,
+  "src": "est"
+ },
+ {
+  "id": "B031",
+  "kind": "same",
+  "text": "Let\u2019s add a few more vessel words.",
+  "syl": 9,
+  "speech": 1.8,
+  "dur": 2.77,
+  "start": 210.31,
+  "src": "cut"
+ },
+ {
+  "id": "B032",
+  "kind": "recorded",
+  "text": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
+  "syl": 47,
+  "speech": 11.4,
+  "dur": 12.2,
+  "start": 213.08,
+  "src": "est>cut"
+ },
+ {
+  "id": "B033",
+  "kind": "recorded",
+  "text": "Keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+  "syl": 30,
+  "speech": 7.0,
+  "dur": 9.87,
+  "start": 225.28,
+  "src": "cut"
+ },
+ {
+  "id": "B034",
+  "kind": "same",
+  "text": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+  "syl": 27,
+  "speech": 6.4,
+  "dur": 7.3,
+  "start": 235.15,
+  "src": "cut"
+ },
+ {
+  "id": "B035",
+  "kind": "same",
+  "text": "They\u2019re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+  "syl": 46,
+  "speech": 10.7,
+  "dur": 13.1,
+  "start": 242.45,
+  "src": "cut"
+ },
+ {
+  "id": "B036",
+  "kind": "changed",
+  "text": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.",
+  "syl": 31,
+  "speech": 6.7,
+  "dur": 7.5,
+  "start": 255.55,
+  "src": "est"
+ },
+ {
+  "id": "B037",
+  "kind": "same",
+  "text": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+  "syl": 25,
+  "speech": 6.0,
+  "dur": 6.87,
+  "start": 263.05,
+  "src": "cut"
+ },
+ {
+  "id": "B038",
+  "kind": "same",
+  "text": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+  "syl": 34,
+  "speech": 7.8,
+  "dur": 9.2,
+  "start": 269.92,
+  "src": "cut"
+ },
+ {
+  "id": "B039",
+  "kind": "same",
+  "text": "What would our map look like if we gave every vessel a number for speed?",
+  "syl": 19,
+  "speech": 3.8,
+  "dur": 4.93,
+  "start": 279.12,
+  "src": "cut"
+ },
+ {
+  "id": "B040",
+  "kind": "same",
+  "text": "Let\u2019s keep a picture of this pattern, too.",
+  "syl": 11,
+  "speech": 2.2,
+  "dur": 3.0,
+  "start": 284.05,
+  "src": "est>cut"
+ },
+ {
+  "id": "B041",
+  "kind": "same",
+  "text": "Which two arrows still point almost the same way?",
+  "syl": 11,
+  "speech": 2.2,
+  "dur": 4.17,
+  "start": 287.05,
+  "src": "cut"
+ },
+ {
+  "id": "B042",
+  "kind": "same",
+  "text": "Look at the houseboat and the cutter.",
+  "syl": 10,
+  "speech": 2.0,
+  "dur": 2.8,
+  "start": 291.22,
+  "src": "est>cut"
+ },
+ {
+  "id": "B043",
+  "kind": "same",
+  "text": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+  "syl": 26,
+  "speech": 5.7,
+  "dur": 6.87,
+  "start": 294.02,
+  "src": "cut"
+ },
+ {
+  "id": "B044",
+  "kind": "same",
+  "text": "But the houseboat was designed to be a home. Where does that show up?",
+  "syl": 18,
+  "speech": 4.1,
+  "dur": 4.9,
+  "start": 300.89,
+  "src": "est>cut"
+ },
+ {
+  "id": "B045",
+  "kind": "same",
+  "text": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+  "syl": 24,
+  "speech": 5.8,
+  "dur": 6.6,
+  "start": 305.79,
+  "src": "est>cut"
+ },
+ {
+  "id": "B046",
+  "kind": "same",
+  "text": "To give purpose a direction of its own, we\u2019d need a fourth number.",
+  "syl": 18,
+  "speech": 3.6,
+  "dur": 4.4,
+  "start": 312.39,
+  "src": "est>cut"
+ },
+ {
+  "id": "B047",
+  "kind": "same",
+  "text": "Where could its arrow go? There\u2019s no direction left in this room that\u2019s perpendicular to all three.",
+  "syl": 26,
+  "speech": 5.7,
+  "dur": 6.5,
+  "start": 316.79,
+  "src": "est>cut"
+ },
+ {
+  "id": "B048",
+  "kind": "same",
+  "text": "Let\u2019s step inside the computer and look at our map another way.",
+  "syl": 18,
+  "speech": 3.6,
+  "dur": 7.03,
+  "start": 323.29,
+  "src": "cut"
+ },
+ {
+  "id": "B049",
+  "kind": "same",
+  "text": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+  "syl": 34,
+  "speech": 8.3,
+  "dur": 9.7,
+  "start": 330.32,
+  "src": "cut"
+ },
+ {
+  "id": "B050",
+  "kind": "same",
+  "text": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+  "syl": 28,
+  "speech": 6.1,
+  "dur": 7.27,
+  "start": 340.02,
+  "src": "cut"
+ },
+ {
+  "id": "B051",
+  "kind": "same",
+  "text": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
+  "syl": 27,
+  "speech": 5.9,
+  "dur": 7.73,
+  "start": 347.29,
+  "src": "cut"
+ },
+ {
+  "id": "B052",
+  "kind": "same",
+  "text": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
+  "syl": 20,
+  "speech": 4.5,
+  "dur": 6.47,
+  "start": 355.02,
+  "src": "cut"
+ },
+ {
+  "id": "B053",
+  "kind": "same",
+  "text": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
+  "syl": 27,
+  "speech": 5.9,
+  "dur": 8.57,
+  "start": 361.49,
+  "src": "cut"
+ },
+ {
+  "id": "B054",
+  "kind": "same",
+  "text": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
+  "syl": 30,
+  "speech": 6.5,
+  "dur": 7.3,
+  "start": 370.06,
+  "src": "est>cut"
+ },
+ {
+  "id": "B055",
+  "kind": "changed",
+  "text": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear.",
+  "syl": 34,
+  "speech": 7.8,
+  "dur": 8.6,
+  "start": 377.36,
+  "src": "est"
+ },
+ {
+  "id": "B056",
+  "kind": "same",
+  "text": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+  "syl": 29,
+  "speech": 6.3,
+  "dur": 8.03,
+  "start": 385.96,
+  "src": "cut"
+ },
+ {
+  "id": "B057",
+  "kind": "same",
+  "text": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 6.23,
+  "start": 393.99,
+  "src": "cut"
+ },
+ {
+  "id": "B058",
+  "kind": "same",
+  "text": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+  "syl": 30,
+  "speech": 7.0,
+  "dur": 7.8,
+  "start": 400.22,
+  "src": "est>cut"
+ },
+ {
+  "id": "B059",
+  "kind": "same",
+  "text": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+  "syl": 28,
+  "speech": 6.1,
+  "dur": 6.9,
+  "start": 408.02,
+  "src": "est>cut"
+ },
+ {
+  "id": "B060",
+  "kind": "same",
+  "text": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.",
+  "syl": 29,
+  "speech": 6.3,
+  "dur": 7.1,
+  "start": 414.92,
+  "src": "est>cut"
+ },
+ {
+  "id": "B061",
+  "kind": "same",
+  "text": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+  "syl": 32,
+  "speech": 7.4,
+  "dur": 8.67,
+  "start": 422.02,
+  "src": "cut"
+ },
+ {
+  "id": "B062",
+  "kind": "same",
+  "text": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+  "syl": 28,
+  "speech": 6.6,
+  "dur": 7.9,
+  "start": 430.69,
+  "src": "cut"
+ },
+ {
+  "id": "B063",
+  "kind": "same",
+  "text": "Let\u2019s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+  "syl": 30,
+  "speech": 6.5,
+  "dur": 7.3,
+  "start": 438.59,
+  "src": "est>cut"
+ },
+ {
+  "id": "B064",
+  "kind": "same",
+  "text": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+  "syl": 28,
+  "speech": 6.1,
+  "dur": 6.9,
+  "start": 445.89,
+  "src": "est>cut"
+ },
+ {
+  "id": "B065",
+  "kind": "same",
+  "text": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+  "syl": 30,
+  "speech": 6.5,
+  "dur": 7.3,
+  "start": 452.79,
+  "src": "est>cut"
+ },
+ {
+  "id": "B066",
+  "kind": "same",
+  "text": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.",
+  "syl": 28,
+  "speech": 6.1,
+  "dur": 7.0,
+  "start": 460.09,
+  "src": "cut"
+ },
+ {
+  "id": "B067",
+  "kind": "same",
+  "text": "Speed helped us tell boats apart. What third property would help us tell homes apart?",
+  "syl": 21,
+  "speech": 4.7,
+  "dur": 6.07,
+  "start": 467.09,
+  "src": "cut"
+ },
+ {
+  "id": "B068",
+  "kind": "same",
+  "text": "Wood, brick, and stone can be sorted by price or by how long they last.",
+  "syl": 16,
+  "speech": 3.2,
+  "dur": 6.13,
+  "start": 473.16,
+  "src": "cut"
+ },
+ {
+  "id": "B071",
+  "kind": "same",
+  "text": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.",
+  "syl": 28,
+  "speech": 6.1,
+  "dur": 6.9,
+  "start": 479.29,
+  "src": "est>cut"
+ },
+ {
+  "id": "B072",
+  "kind": "same",
+  "text": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
+  "syl": 35,
+  "speech": 7.5,
+  "dur": 8.3,
+  "start": 486.19,
+  "src": "est>cut"
+ },
+ {
+  "id": "B073",
+  "kind": "same",
+  "text": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?",
+  "syl": 28,
+  "speech": 6.6,
+  "dur": 7.6,
+  "start": 494.49,
+  "src": "cut"
+ },
+ {
+  "id": "B074",
+  "kind": "same",
+  "text": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 502.09,
+  "src": "est>cut"
+ },
+ {
+  "id": "B075",
+  "kind": "same",
+  "text": "The other boats give us steps of their own. Some point toward sport, others toward transport.",
+  "syl": 21,
+  "speech": 4.7,
+  "dur": 5.5,
+  "start": 507.99,
+  "src": "est>cut"
+ },
+ {
+  "id": "B075a",
+  "kind": "new",
+  "text": "So even inside one category, like boats, smaller directions sort them into kinds.",
+  "syl": 22,
+  "speech": 4.4,
+  "dur": 5.2,
+  "start": 513.49,
+  "src": "est"
+ },
+ {
+  "id": "B076",
+  "kind": "same",
+  "text": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
+  "syl": 27,
+  "speech": 5.9,
+  "dur": 6.9,
+  "start": 518.69,
+  "src": "cut"
+ },
+ {
+  "id": "B077",
+  "kind": "same",
+  "text": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
+  "syl": 27,
+  "speech": 5.9,
+  "dur": 6.9,
+  "start": 525.59,
+  "src": "cut"
+ },
+ {
+  "id": "B078",
+  "kind": "same",
+  "text": "Size and age can have directions too. So can location, or speed, the third number we gave each boat.",
+  "syl": 24,
+  "speech": 5.3,
+  "dur": 6.67,
+  "start": 532.49,
+  "src": "cut"
+ },
+ {
+  "id": "B079",
+  "kind": "same",
+  "text": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.",
+  "syl": 29,
+  "speech": 6.8,
+  "dur": 7.6,
+  "start": 539.16,
+  "src": "est>cut"
+ },
+ {
+  "id": "B079a",
+  "kind": "new",
+  "text": "Now add every concept we know. Keep only where each arrow points: the tips cover a ball.",
+  "syl": 23,
+  "speech": 5.6,
+  "dur": 6.4,
+  "start": 546.76,
+  "src": "est"
+ },
+ {
+  "id": "B080",
+  "kind": "tight",
+  "text": "These are a few examples from English. A language model learns directions like these from patterns in its training text.",
+  "syl": 29,
+  "speech": 6.3,
+  "dur": 7.5,
+  "start": 553.16,
+  "src": "cut"
+ },
+ {
+  "id": "B081",
+  "kind": "tight",
+  "text": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things.",
+  "syl": 23,
+  "speech": 5.6,
+  "dur": 6.5,
+  "start": 560.66,
+  "src": "cut"
+ },
+ {
+  "id": "B082",
+  "kind": "tight",
+  "text": "Patrol, sport, and transport cluster together, too. Each describes something people do.",
+  "syl": 22,
+  "speech": 4.9,
+  "dur": 5.7,
+  "start": 567.16,
+  "src": "est>cut"
+ },
+ {
+  "id": "B082a",
+  "kind": "new",
+  "text": "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen.",
+  "syl": 32,
+  "speech": 6.9,
+  "dur": 7.7,
+  "start": 572.86,
+  "src": "est"
+ },
+ {
+  "id": "B082b",
+  "kind": "new",
+  "text": "Others do too: one boat to many boats, sail to sailed.",
+  "syl": 14,
+  "speech": 3.3,
+  "dur": 4.1,
+  "start": 580.56,
+  "src": "est"
+ },
+ {
+  "id": "B082c",
+  "kind": "new",
+  "text": "Each step is one direction, shared by many words.",
+  "syl": 13,
+  "speech": 2.6,
+  "dur": 3.4,
+  "start": 584.66,
+  "src": "est"
+ },
+ {
+  "id": "B082d",
+  "kind": "new",
+  "text": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.",
+  "syl": 22,
+  "speech": 5.4,
+  "dur": 6.2,
+  "start": 588.06,
+  "src": "est"
+ },
+ {
+  "id": "B083",
+  "kind": "same",
+  "text": "We\u2019ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+  "syl": 27,
+  "speech": 5.9,
+  "dur": 7.0,
+  "start": 594.26,
+  "src": "cut"
+ },
+ {
+  "id": "B084",
+  "kind": "same",
+  "text": "In English, it\u2019s boat. In Spanish, it\u2019s barco. See where the Spanish example lands.",
+  "syl": 22,
+  "speech": 5.4,
+  "dur": 6.67,
+  "start": 601.26,
+  "src": "cut"
+ },
+ {
+  "id": "B085",
+  "kind": "same",
+  "text": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages.",
+  "syl": 29,
+  "speech": 6.3,
+  "dur": 7.33,
+  "start": 607.93,
+  "src": "cut"
+ },
+ {
+  "id": "B086",
+  "kind": "trimmed",
+  "text": "That gives us a way to follow one meaning from one language to another.",
+  "syl": 20,
+  "speech": 4.0,
+  "dur": 4.8,
+  "start": 615.26,
+  "src": "est>cut"
+ },
+ {
+  "id": "B086a",
+  "kind": "new",
+  "text": "That step is a translation. Take the same step from house, and you land on casa.",
+  "syl": 19,
+  "speech": 4.3,
+  "dur": 5.1,
+  "start": 620.06,
+  "src": "est"
+ },
+ {
+  "id": "B086b",
+  "kind": "new",
+  "text": "How does a model learn steps like this? Its training text holds millions of translated sentences.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 625.16,
+  "src": "est"
+ },
+ {
+  "id": "B086c",
+  "kind": "new",
+  "text": "Directions are so alike across languages that each translated pair helps line up many at once.",
+  "syl": 25,
+  "speech": 5.0,
+  "dur": 5.8,
+  "start": 631.06,
+  "src": "est"
+ },
+ {
+  "id": "B086d",
+  "kind": "new",
+  "text": "Keep the meaning, change the language. That's a text calculator, and translation is its first job.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 636.86,
+  "src": "est"
+ },
+ {
+  "id": "B086e",
+  "kind": "new",
+  "text": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space.",
+  "syl": 24,
+  "speech": 5.3,
+  "dur": 6.1,
+  "start": 642.76,
+  "src": "est"
+ },
+ {
+  "id": "B087",
+  "kind": "tight",
+  "text": "The word boat points us toward boatness. Can a phrase take us there too?",
+  "syl": 16,
+  "speech": 3.7,
+  "dur": 6.0,
+  "start": 648.86,
+  "src": "cut"
+ },
+ {
+  "id": "B088",
+  "kind": "tight",
+  "text": "A vessel made to travel on water. Each word brings its own direction.",
+  "syl": 18,
+  "speech": 4.1,
+  "dur": 5.5,
+  "start": 654.86,
+  "src": "cut"
+ },
+ {
+  "id": "B089",
+  "kind": "tight",
+  "text": "Together, they point back toward the same idea.",
+  "syl": 12,
+  "speech": 2.4,
+  "dur": 5.0,
+  "start": 660.36,
+  "src": "cut"
+ },
+ {
+  "id": "B092",
+  "kind": "same",
+  "text": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.",
+  "syl": 30,
+  "speech": 7.0,
+  "dur": 7.8,
+  "start": 665.36,
+  "src": "cut"
+ },
+ {
+  "id": "B092a",
+  "kind": "new",
+  "text": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.",
+  "syl": 32,
+  "speech": 6.9,
+  "dur": 7.7,
+  "start": 673.16,
+  "src": "est"
+ },
+ {
+  "id": "B092b",
+  "kind": "new",
+  "text": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 680.86,
+  "src": "est"
+ },
+ {
+  "id": "B093",
+  "kind": "same",
+  "text": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.",
+  "syl": 34,
+  "speech": 8.3,
+  "dur": 9.1,
+  "start": 686.76,
+  "src": "est>cut"
+ },
+ {
+  "id": "B094",
+  "kind": "changed",
+  "text": "That's the calculator again. Change what goes in, and the direction that comes out changes.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 695.86,
+  "src": "est"
+ },
+ {
+  "id": "B094a",
+  "kind": "new",
+  "text": "Back to our ball. This time, give every arrow its length back, and it bursts open.",
+  "syl": 20,
+  "speech": 4.5,
+  "dur": 5.3,
+  "start": 701.76,
+  "src": "est"
+ },
+ {
+  "id": "B094b",
+  "kind": "new",
+  "text": "Some directions hold whole categories of finer directions inside them, and their tips lead on to others.",
+  "syl": 28,
+  "speech": 5.6,
+  "dur": 6.4,
+  "start": 707.06,
+  "src": "est"
+ },
+ {
+  "id": "B094c",
+  "kind": "new",
+  "text": "The deeper you go into a category, the more directions there are.",
+  "syl": 19,
+  "speech": 3.8,
+  "dur": 4.6,
+  "start": 713.46,
+  "src": "est"
+ },
+ {
+  "id": "B094d",
+  "kind": "new",
+  "text": "It's a sketch: each category gets its own starting point. A real model uses one.",
+  "syl": 21,
+  "speech": 5.2,
+  "dur": 6.0,
+  "start": 718.06,
+  "src": "est"
+ },
+ {
+  "id": "B094e",
+  "kind": "new",
+  "text": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add.",
+  "syl": 27,
+  "speech": 6.4,
+  "dur": 7.2,
+  "start": 724.06,
+  "src": "est"
+ },
+ {
+  "id": "B094f",
+  "kind": "new",
+  "text": "Take boat away, and the ness step is left. Move that step to house: houseness.",
+  "syl": 18,
+  "speech": 4.6,
+  "dur": 5.4,
+  "start": 731.26,
+  "src": "est"
+ },
+ {
+  "id": "B094g",
+  "kind": "new",
+  "text": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way.",
+  "syl": 21,
+  "speech": 5.2,
+  "dur": 6.0,
+  "start": 736.66,
+  "src": "est"
+ },
+ {
+  "id": "B094h",
+  "kind": "new",
+  "text": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions.",
+  "syl": 24,
+  "speech": 5.8,
+  "dur": 6.6,
+  "start": 742.66,
+  "src": "est"
+ },
+ {
+  "id": "B094i",
+  "kind": "new",
+  "text": "An invention is something new. One word carries it, new, and new plus ness is a real word.",
+  "syl": 23,
+  "speech": 5.1,
+  "dur": 5.9,
+  "start": 749.26,
+  "src": "est"
+ },
+ {
+  "id": "B094j",
+  "kind": "new",
+  "text": "Small and quick join too. Every ness points one far way: the quality of being. That's where boatness pointed all along.",
+  "syl": 28,
+  "speech": 7.1,
+  "dur": 7.9,
+  "start": 755.16,
+  "src": "est"
+ },
+ {
+  "id": "B095",
+  "kind": "tight",
+  "text": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
+  "syl": 30,
+  "speech": 7.0,
+  "dur": 7.8,
+  "start": 763.06,
+  "src": "est>cut"
+ },
+ {
+  "id": "B096",
+  "kind": "same",
+  "text": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
+  "syl": 28,
+  "speech": 6.1,
+  "dur": 7.6,
+  "start": 770.86,
+  "src": "cut"
+ },
+ {
+  "id": "B097",
+  "kind": "tight",
+  "text": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.",
+  "syl": 36,
+  "speech": 8.2,
+  "dur": 9.0,
+  "start": 778.46,
+  "src": "est>cut"
+ },
+ {
+  "id": "B097a",
+  "kind": "new",
+  "text": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.",
+  "syl": 37,
+  "speech": 7.9,
+  "dur": 8.7,
+  "start": 787.46,
+  "src": "est"
+ },
+ {
+  "id": "B099",
+  "kind": "changed",
+  "text": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey.",
+  "syl": 37,
+  "speech": 7.9,
+  "dur": 8.7,
+  "start": 796.16,
+  "src": "est"
+ },
+ {
+  "id": "B102",
+  "kind": "tight",
+  "text": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions.",
+  "syl": 38,
+  "speech": 8.1,
+  "dur": 8.9,
+  "start": 804.86,
+  "src": "est>cut"
+ },
+ {
+  "id": "B105",
+  "kind": "changed",
+  "text": "Hear the same word twice. If the words around it change, could its direction change too?",
+  "syl": 19,
+  "speech": 4.3,
+  "dur": 5.1,
+  "start": 813.76,
+  "src": "est"
+ },
+ {
+  "id": "B106",
+  "kind": "tight",
+  "text": "Take the word bank. On its own, you might picture a place where you keep your money.",
+  "syl": 19,
+  "speech": 4.3,
+  "dur": 6.5,
+  "start": 818.86,
+  "src": "cut"
+ },
+ {
+  "id": "B107",
+  "kind": "same",
+  "text": "Meet me at the bank. If you heard that here by the river, where would you go?",
+  "syl": 18,
+  "speech": 4.1,
+  "dur": 8.4,
+  "start": 825.36,
+  "src": "cut"
+ }
+]
