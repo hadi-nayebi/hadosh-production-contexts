@@ -147,3 +147,4 @@
 | J0142 | PLAN | COMPOSITE | b105-109 | noema | P096 ending alternates A/B/C plans (paused, EXECUTE pending default) | 2026-12-11 05:13:47 |  |  | paused | — | — | section-zero/jobs/jobs/J0142-p096-endings/ | RESUME.md; >15:00 target | noema |
 | J0143 | EXECUTE | COMPOSITE | b046-060 | noema | P097 assets ahead plaques/void labels/wire (verify FAIL, fix jobs F1-F4) | 2026-12-11 05:13:47 |  |  | running | — | — | section-zero/jobs/jobs/J0143-p097-assets/ | print2-b040 blocked, not faked | noema |
 | J0144 | OBSERVE | COMPOSITE | b001-035 | noema | P113 earlier-parts improvements + transcript audit (observe/plan done, paused for allocation) | 2026-12-11 05:13:44 |  |  | paused | — | — | section-zero/jobs/jobs/J0144-p112-earlier/ | RESUME.md; ranked E-jobs | noema |
+| J0145 | REVIEW | REVIEW | b021-025 | rev2-p091 | REVIEW J0119 P091-R galleon circle (commit 1f31f74) (reviews J0119) | 2026-12-11 05:23:42 |  |  | running | — | — | — |  | ravi |
