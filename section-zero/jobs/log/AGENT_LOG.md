@@ -298,3 +298,5 @@
 | b7d4be50 | CONDENSE CND-9 (J0231) | 2026-12-11 08:33:01 | 2026-12-11 08:35:25 |
 | 5ea22b9e | FIX P143 J0232 | 2026-12-11 08:33:15 | running |
 | 2026-12-11 08:34:12 | a7dfcdc1 | J0227 P141 part2 paused-for-verify fbe8b8f |
+| 2b66d046 | TOOL P130 root-lock | 2026-12-11 08:37:18 | running |
+| 2026-12-11 08:31:56 | 21b4f17c | P083 build B094e–j (J0206) ERRORED after ~30 min silence; build output 6f8ac76 already paused-for-verify 07:57 |
