@@ -1,0 +1,1007 @@
+[
+ {
+  "id": "B001",
+  "file": "voice-01.wav",
+  "text": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/voice-01.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B002",
+  "file": "voice-02.wav",
+  "text": "Suppose I gave you every word in English, and asked you to do one thing.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/voice-02.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B003",
+  "file": "voice-03.wav",
+  "text": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/voice-03.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B004",
+  "file": "voice-04.wav",
+  "text": "Where would you begin?",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/voice-04.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B005",
+  "file": "voice-05.wav",
+  "text": "At a few points, we will stop just where that idea runs into trouble.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/voice-05.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B006",
+  "file": "B006_find-the-next-move.wav",
+  "text": "Before the answer appears, try to find the next move.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B006_find-the-next-move.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B007",
+  "file": "B007_voice_language-model.wav",
+  "text": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+  "clone": "/home/hatch/workspace/section-zero/polish/plans/jobs/J0107-voice-timeline/hadi/B007_voice_language-model.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": "matched to Hadi final-wording take (m-muse-012, Drive working)"
+ },
+ {
+  "id": "B008",
+  "file": "voice-08.wav",
+  "text": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/voice-08.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B009",
+  "file": "voice-09.wav",
+  "text": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/one-number/voice-09.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B010",
+  "file": "voice-10-revised.wav",
+  "text": "Give the computer a four and this list, and it can look up the word yacht.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/review-source/voice-10-revised.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B011",
+  "file": "voice-11-revised.wav",
+  "text": "So one number can serve as a name tag.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/review-source/voice-11-revised.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B012",
+  "file": "voice-12.wav",
+  "text": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/assets/numbers-only/voice-12.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B032-01",
+  "file": "B032-01_voice.wav",
+  "text": "The canoe and kayak pointed almost the same way.",
+  "clone": "/home/hatch/workspace/section-zero/polish/plans/jobs/J0107-voice-timeline/hadi/B032-01_voice.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": "matched to Hadi final-wording take (m-muse-011, Drive working)"
+ },
+ {
+  "id": "B032-02",
+  "file": "B032-02_voice.wav",
+  "text": "Their direction gave us a clue to their meaning.",
+  "clone": "/home/hatch/workspace/section-zero/polish/plans/jobs/J0107-voice-timeline/hadi/B032-02_voice.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": "matched to Hadi final-wording take (m-muse-011, Drive working)"
+ },
+ {
+  "id": "B032-03",
+  "file": "B032-03_voice.wav",
+  "text": "Now look at the canoe and the hovercraft.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B032-03_voice.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B032-04",
+  "file": "B032-04_voice.wav",
+  "text": "Their arrows point almost opposite ways.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B032-04_voice.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B032-05",
+  "file": "B032-05_voice.wav",
+  "text": "Yet both are boats.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B032-05_voice.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B033-01",
+  "file": "B033-01_voice.wav",
+  "text": "Let's keep that picture for later.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new wording Hadi 03:50 (P093); clone pending m-muse-013"
+ },
+ {
+  "id": "B033-02",
+  "file": "B033-02_voice.wav",
+  "text": "Now, back to the tray.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B033-02_voice.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B033b",
+  "file": "B033b_back-to-the-tray.wav",
+  "text": "Can you spot another pair whose arrows point in similar directions?",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B033b_back-to-the-tray.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B034",
+  "file": "B034_houseboat-and-speedboat.wav",
+  "text": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B034_houseboat-and-speedboat.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B035",
+  "file": "B035_slide-the-speedboat.wav",
+  "text": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/voice/lines/B035_slide-the-speedboat.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B036",
+  "file": "B036_voice.wav",
+  "text": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "changed"
+ },
+ {
+  "id": "B037",
+  "file": "B037_voice.wav",
+  "text": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/workshop-mix-source/voicework/clean-dialogue.wav",
+  "clone_seg": [
+   229.53,
+   236.4
+  ],
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B038",
+  "file": "B038_voice.wav",
+  "text": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+  "clone": "/home/hatch/workspace/section-zero/polish/pipeline/wt/system/scenes/assets/opening/workshop-mix-source/voicework/clean-dialogue.wav",
+  "clone_seg": [
+   236.4,
+   245.6
+  ],
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B039",
+  "file": "B039_voice.wav",
+  "text": "What would our map look like if we gave every vessel a number for speed?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/flower/38.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B040",
+  "file": "B040_voice.wav",
+  "text": "Let’s keep a picture of this pattern, too.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/snapshot.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B041",
+  "file": "B041_voice.wav",
+  "text": "Which two arrows still point almost the same way?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/flower/39-search.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B042",
+  "file": "B042_voice.wav",
+  "text": "Look at the houseboat and the cutter.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/flower/39-pair.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B043",
+  "file": "B043_voice.wav",
+  "text": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/cutter.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B044",
+  "file": "B044_voice.wav",
+  "text": "But the houseboat was designed to be a home. Where does that show up?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/home.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B045",
+  "file": "B045_voice.wav",
+  "text": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/moves.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B046",
+  "file": "B046_voice.wav",
+  "text": "To give purpose a direction of its own, we’d need a fourth number.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/fourth.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B047",
+  "file": "B047_voice.wav",
+  "text": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/perpendicular.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B048",
+  "file": "B048_voice.wav",
+  "text": "Let’s step inside the computer and look at our map another way.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/workshop/voice/entry.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B049",
+  "file": "B049_voice.wav",
+  "text": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/49.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B050",
+  "file": "B050_voice.wav",
+  "text": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice46.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B051",
+  "file": "B051_voice.wav",
+  "text": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/51.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B052",
+  "file": "B052_voice.wav",
+  "text": "Look at the tips. Keep them where they are, and move the shared starting point farther back.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/52.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B053",
+  "file": "B053_voice.wav",
+  "text": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/five/five/assets/053.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B054",
+  "file": "B054_voice.wav",
+  "text": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice49a.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B055",
+  "file": "B055_voice.wav",
+  "text": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "changed"
+ },
+ {
+  "id": "B056",
+  "file": "B056_voice.wav",
+  "text": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice51.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B057",
+  "file": "B057_voice.wav",
+  "text": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice52.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B058",
+  "file": "B058_voice.wav",
+  "text": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice53.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B059",
+  "file": "B059_voice.wav",
+  "text": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice53a.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B060",
+  "file": "B060_voice.wav",
+  "text": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice54.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B061",
+  "file": "B061_voice.wav",
+  "text": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice54a.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B062",
+  "file": "B062_voice.wav",
+  "text": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/62.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B063",
+  "file": "B063_voice.wav",
+  "text": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice56.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B064",
+  "file": "B064_voice.wav",
+  "text": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice57.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B065",
+  "file": "B065_voice.wav",
+  "text": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice58.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B066",
+  "file": "B066_voice.wav",
+  "text": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice59.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B067",
+  "file": "B067_voice.wav",
+  "text": "Speed helped us tell boats apart. What third property would help us tell homes apart?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice60.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B068",
+  "file": "B068_voice.wav",
+  "text": "Wood, brick, and stone can be sorted by price or by how long they last.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/comment/cont-takes/68.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B071",
+  "file": "B071_voice.wav",
+  "text": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice63.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B072",
+  "file": "B072_voice.wav",
+  "text": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice63a.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B073",
+  "file": "B073_voice.wav",
+  "text": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice64.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B074",
+  "file": "B074_voice.wav",
+  "text": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice65.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B075",
+  "file": "B075_voice.wav",
+  "text": "The other boats give us steps of their own. Some point toward sport, others toward transport.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice65a.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B075a",
+  "file": "B075a_voice.wav",
+  "text": "So even inside one category, like boats, smaller directions sort them into kinds.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B076",
+  "file": "B076_voice.wav",
+  "text": "We can read the house map the same way. A timber cabin and a stone manor both share the direction for house.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice66.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B077",
+  "file": "B077_voice.wav",
+  "text": "The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice66a.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B078",
+  "file": "B078_voice.wav",
+  "text": "Size and age can have directions too. So can location, or speed, the third number we gave each boat.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice67.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B079",
+  "file": "B079_voice.wav",
+  "text": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/selected_dry_079/selected_dry_079.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B079a",
+  "file": "B079a_voice.wav",
+  "text": "Now add every concept we know. Keep only where each arrow points: the tips cover a ball.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B080",
+  "file": "B080_voice.wav",
+  "text": "These are a few examples from English. A language model learns directions like these from patterns in its training text.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice167.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B081",
+  "file": "B081_voice.wav",
+  "text": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice68.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B082",
+  "file": "B082_voice.wav",
+  "text": "Patrol, sport, and transport cluster together, too. Each describes something people do.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/computer/voice69.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B082a",
+  "file": "B082a_voice.wav",
+  "text": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B082b",
+  "file": "B082b_voice.wav",
+  "text": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B082c",
+  "file": "B082c_voice.wav",
+  "text": "Each step is one direction, shared by many pairs of words, all over the ball.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B082d",
+  "file": "B082d_voice.wav",
+  "text": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B083",
+  "file": "B083_voice.wav",
+  "text": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/83.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B084",
+  "file": "B084_voice.wav",
+  "text": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/84.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B085",
+  "file": "B085_voice.wav",
+  "text": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/review/voice/85.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B086",
+  "file": "B086_voice.wav",
+  "text": "That gives us a way to follow one meaning from one language to another.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "trimmed (trimmed: clone has extra sentence)"
+ },
+ {
+  "id": "B086a",
+  "file": "B086a_voice.wav",
+  "text": "That step is a translation. Take the same step from house, and you land on casa.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B086b",
+  "file": "B086b_voice.wav",
+  "text": "How does a model learn steps like this? Its training text holds millions of translated sentences.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B086c",
+  "file": "B086c_voice.wav",
+  "text": "Directions are so alike across languages that each translated pair helps line up many at once.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B086d",
+  "file": "B086d_voice.wav",
+  "text": "Keep the meaning, change the language. That's a text calculator, and translation is its first job.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B086e",
+  "file": "B086e_voice.wav",
+  "text": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B087",
+  "file": "B087_voice.wav",
+  "text": "The word boat points us toward boatness. Can a phrase take us there too?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/comment/cont-takes/87.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B088",
+  "file": "B088_voice.wav",
+  "text": "A vessel made to travel on water. Each word brings its own direction.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/comment/cont-takes/88.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B089",
+  "file": "B089_voice.wav",
+  "text": "Together, they point back toward the same idea.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/comment/cont-takes/89.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B092",
+  "file": "B092_voice.wav",
+  "text": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/five/five/assets/092.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B092a",
+  "file": "B092a_voice.wav",
+  "text": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B092b",
+  "file": "B092b_voice.wav",
+  "text": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B093",
+  "file": "B093_voice.wav",
+  "text": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice80.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B094",
+  "file": "B094_voice.wav",
+  "text": "That's the calculator again. Change what goes in, and the direction that comes out changes.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "changed"
+ },
+ {
+  "id": "B094a",
+  "file": "B094a_voice.wav",
+  "text": "Back to our ball. This time, give every arrow its length back, and it bursts open.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094b",
+  "file": "B094b_voice.wav",
+  "text": "Some directions hold whole categories of finer directions inside them, and their tips lead on to others.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094c",
+  "file": "B094c_voice.wav",
+  "text": "The deeper you go into a category, the more directions there are.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094d",
+  "file": "B094d_voice.wav",
+  "text": "It's a sketch: each category gets its own starting point. A real model uses one.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094e",
+  "file": "B094e_voice.wav",
+  "text": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094f",
+  "file": "B094f_voice.wav",
+  "text": "Take boat away, and the ness part is left. Move that part to house: houseness.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094g",
+  "file": "B094g_voice.wav",
+  "text": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094h",
+  "file": "B094h_voice.wav",
+  "text": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094i",
+  "file": "B094i_voice.wav",
+  "text": "An invention is something new. One word carries it, new, and new plus ness is a real word.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B094j",
+  "file": "B094j_voice.wav",
+  "text": "Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B095",
+  "file": "B095_voice.wav",
+  "text": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice82.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B096",
+  "file": "B096_voice.wav",
+  "text": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice83.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B097",
+  "file": "B097_voice.wav",
+  "text": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice84.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B097a",
+  "file": "B097a_voice.wav",
+  "text": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new"
+ },
+ {
+  "id": "B099",
+  "file": "B099_voice.wav",
+  "text": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "changed"
+ },
+ {
+  "id": "B102",
+  "file": "B102_voice.wav",
+  "text": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/continuity/rel/assets/wood.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B105",
+  "file": "B105_voice.wav",
+  "text": "Hear the same word twice. If the words around it change, could its direction change too?",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "changed"
+ },
+ {
+  "id": "B106",
+  "file": "B106_voice.wav",
+  "text": "Take the word bank. On its own, you might picture a place where you keep your money.",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice92.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B107",
+  "file": "B107_voice.wav",
+  "text": "Meet me at the bank. If you heard that here by the river, where would you go?",
+  "clone": "/home/hatch/workspace/section-zero/assets-intake/grounded/takes/voice93.wav",
+  "clone_seg": null,
+  "mode": "match",
+  "why": ""
+ },
+ {
+  "id": "B108",
+  "file": "B108_voice.wav",
+  "text": "So a word's direction is never quite pure. The model has also learned an attention space: how much of every earlier word each new word should carry.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new ending (Hadi 03:30, P089)"
+ },
+ {
+  "id": "B109",
+  "file": "B109_voice.wav",
+  "text": "It learned that the same way it learned everything else, by getting a little better, again and again, at predicting the next word. To see how, let's step back out of the computer.",
+  "clone": null,
+  "clone_seg": null,
+  "mode": "pace",
+  "why": "new ending (Hadi 03:30, P089)"
+ }
+]

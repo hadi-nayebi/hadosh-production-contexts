@@ -1,0 +1,574 @@
+{
+ "B001": {
+  "asr": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B002": {
+  "asr": "Suppose I gave you every word in English and asked you to do one thing.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B003": {
+  "asr": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B004": {
+  "asr": "Where would you begin?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B005": {
+  "asr": "At a few points, we will stop just where that idea runs into trouble.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B006": {
+  "asr": "Before the answer appears, try to find the next move.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B007": {
+  "asr": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B008": {
+  "asr": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B009": {
+  "asr": "Let's try the simplest thing. One number for every word. Say, canoe is 2, yacht is 4, and galleon is 8.",
+  "ratio": 0.923,
+  "missing": [
+   "two",
+   "four",
+   "eight"
+  ]
+ },
+ "B010": {
+  "asr": "Give the computer a four and this list and it can look up the word yacht.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B011": {
+  "asr": "So, one number can serve as a name tag.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B012": {
+  "asr": "But, suppose you only had the numbers. What could they tell you about the meanings of the words?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B032-01": {
+  "asr": "The canoe and kayak pointed almost the same way.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B032-02": {
+  "asr": "Their direction gave us a clue to their meaning.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B032-03": {
+  "asr": "Now, look at the canoe and the hovercraft.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B032-04": {
+  "asr": "Their arrows point almost opposite ways.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B032-05": {
+  "asr": "Yet, both are boats.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B033-01": {
+  "asr": "Let's keep that picture for later.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B033-02": {
+  "asr": "Now back to the tray.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B033b": {
+  "asr": "Can you spot another pair whose arrows point in similar directions?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B034": {
+  "asr": "Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B035": {
+  "asr": "They're similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray, its size, or its history changes.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B036": {
+  "asr": "You guessed it again. We need a third number and its direction straight up from the tray perpendicular to the last two.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B037": {
+  "asr": "Let this grid mark a reference speed, the speedboat points above it, the slower houseboat points below.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B038": {
+  "asr": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B039": {
+  "asr": "What would our map look like if we gave every vessel a number for speed?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B040": {
+  "asr": "Let's keep a picture of this pattern too.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B041": {
+  "asr": "Which two arrows still point almost the same way?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B042": {
+  "asr": "Look at the houseboat and the cutter.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B043": {
+  "asr": "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B044": {
+  "asr": "But the houseboat was designed to be a home. Where does that show up?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B045": {
+  "asr": "Move it this way, and its size changes. This way changes its history, lift it, and its speed changes.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B046": {
+  "asr": "To give purpose a direction of its own, we'd need a fourth number.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B047": {
+  "asr": "Where could its arrow go? There's no direction left in this room that's perpendicular to all three",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B048": {
+  "asr": "Let's step inside the computer and look at our map another way",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B049": {
+  "asr": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B050": {
+  "asr": "Then, we gave speed its own access. That third number lifted some arrows above the plane and sent others below it.",
+  "ratio": 0.952,
+  "missing": [
+   "axis"
+  ]
+ },
+ "B051": {
+  "asr": "Those three properties help us tell boats apart, so wherein these directions is the part they all have in common.",
+  "ratio": 0.927,
+  "missing": [
+   "where"
+  ]
+ },
+ "B052": {
+  "asr": "Look at the tips, keep them where they are, and move the shared starting point farther back.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B053": {
+  "asr": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B054": {
+  "asr": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B055": {
+  "asr": "This middle arrow is their average. Here in Concept Space, it stands for what these boats share. We'll call it boatness. A word you rarely hear.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B056": {
+  "asr": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B057": {
+  "asr": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B058": {
+  "asr": "One was designed to be a home, the other was built to patrol. Where could we put that difference on our three axes?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B059": {
+  "asr": "But we could describe these boats with many more properties. We chose three because we can picture three dimensions at once.",
+  "ratio": 0.976,
+  "missing": []
+ },
+ "B060": {
+  "asr": "Here, we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B061": {
+  "asr": "Some boats carry goods, others are built for sport or patrol, a cruise ship and a houseboat both make room for people to stay aboard.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B062": {
+  "asr": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B063": {
+  "asr": "Let's take a copy of that little step back to the common origin. As the copy grows, it still points the same way.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B064": {
+  "asr": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B065": {
+  "asr": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B066": {
+  "asr": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B067": {
+  "asr": "Speed helped us tell boats apart. What third property would help us tell homes apart?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B068": {
+  "asr": "Wood, brick, and stone can be sorted by price or by how long they last.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B071": {
+  "asr": "Pull back from the homes, their arrows draw together again, and the direction they share comes back into view.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B072": {
+  "asr": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B073": {
+  "asr": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B074": {
+  "asr": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B075": {
+  "asr": "The other boats give us steps of their own, some point toward sport, others toward transport.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B075a": {
+  "asr": "So, even inside one category, like boats, smaller directions sort them into kinds.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B076": {
+  "asr": "We can read the house map the same way. A timber cabin and a stone manner both share the direction for house.",
+  "ratio": 0.955,
+  "missing": [
+   "manor"
+  ]
+ },
+ "B077": {
+  "asr": "The materials set them apart. Follow those small differences, and we find directions for wood, brick, and stone.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B078": {
+  "asr": "Size and age can have directions too, so can location or speed, the third number we gave each boat.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B079": {
+  "asr": "This is our concept space. We chose three directions for this view of the houses. The concept space has room for many more.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B079a": {
+  "asr": "Now, add every concept we know. Keep only where each arrow points. The tips cover a ball.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B080": {
+  "asr": "These are a few examples from English. A language model learns directions like these from patterns in its training text.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B081": {
+  "asr": "Wood and stone come from nature. We make houses and bricks size and speed give us ways to describe things",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B082": {
+  "asr": "Patrol, sport, and transport cluster together too. Each describes something people do.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B082a": {
+  "asr": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister and even king to queen.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B082b": {
+  "asr": "Other steps do the same. Among things people make, boat to boats. Among things people do, sail becomes sailed.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B082c": {
+  "asr": "Each step is one direction, shared by many pairs of words all over the ball.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B082d": {
+  "asr": "Let's thin it out. Hundreds of thousands of arrows, then just a handful. Boat, house, boat, house.",
+  "ratio": 0.909,
+  "missing": [
+   "houseboat"
+  ]
+ },
+ "B083": {
+  "asr": "We've been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B084": {
+  "asr": "In English it's boat, in Spanish it's barco, see where the Spanish example lands.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B085": {
+  "asr": "The name changes, the idea of a vessel that travels on water is still recognizable in both languages.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B086": {
+  "asr": "That gives us a way to follow one meaning from one language to another.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B086a": {
+  "asr": "That step is a translation. Take the same step from house and you land on Casa.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B086b": {
+  "asr": "How does a model learn steps like this? Its training text holds millions of translated sentences? . . . . . . . . . . . .",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B086c": {
+  "asr": "Directions are so alike across languages that each translated pair helps line up many at once.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B086d": {
+  "asr": "Keep the meaning, change the language. That's a text calculator, and translation is its first job.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B086e": {
+  "asr": "Back in concept space, a model reads pieces of text called tokens, so let's call this token space.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B087": {
+  "asr": "The word boat points us toward boatness. Can a phrase take us there too?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B088": {
+  "asr": "A vessel made to travel on water. Each word brings its own direction.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B089": {
+  "asr": "Together, they point back toward the same idea.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B092": {
+  "asr": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B092a": {
+  "asr": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B092b": {
+  "asr": "Different words, same meaning. In about 12,000 directions, they point nearly the same way.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B093": {
+  "asr": "Now, give the vessel a different job, a vessel made to store water. Same vessel, same water, this time we're describing a container.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094": {
+  "asr": "That's the calculator again. Change what goes in, and the direction that comes out changes.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094a": {
+  "asr": "Back to our ball, this time give every arrow its length back and it bursts open.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094b": {
+  "asr": "Some directions hold whole categories of finer directions inside them, and their tips lead on to others.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094c": {
+  "asr": "The deeper you go into a category, the more directions there are.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094d": {
+  "asr": "It's a sketch. Each category gets its own starting point. A real model uses one.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094e": {
+  "asr": "Remember, Boatness, a rare word, but Boat is a token, Ness is a token, and their directions simply add.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094f": {
+  "asr": "Take boat away and the nest part is left. Move that part to house, houseness.",
+  "ratio": 0.933,
+  "missing": [
+   "ness"
+  ]
+ },
+ "B094g": {
+  "asr": "In plain words, what makes a boat a boat, or a house a house, each phrase points the same way.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094h": {
+  "asr": "The roads join things people make, sort them by how new the idea is, and they lean toward inventions.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094i": {
+  "asr": "An invention is something new, one word carries it, new, and new plus ness is a real word.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B094j": {
+  "asr": "Small and quick join too, every ness arrow points one far away, the quality of being. That's where Boettness pointed all along.",
+  "ratio": 0.909,
+  "missing": [
+   "way",
+   "boatness"
+  ]
+ },
+ "B095": {
+  "asr": "The boat crossed the lake. Now, the boat has done something. A direction for that sentence has to carry the crossing, too.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B096": {
+  "asr": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B097": {
+  "asr": "A lantern was waiting on the far shore, the keeper saw it and knew where to land, the three sentences together tell us how the keeper got home.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B097a": {
+  "asr": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B099": {
+  "asr": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B102": {
+  "asr": "A wooden boat shares something with other boats and something with other things made of wood. Its arrow can borrow a little from both directions.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B105": {
+  "asr": "Hear the same word twice. If the words around it change, could its direction change too?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B106": {
+  "asr": "Take the word bank. On its own, you might picture a place where you keep your money.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B107": {
+  "asr": "Meet me at the bank. If you heard that here by the river, where would you go?",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B108": {
+  "asr": "So, a word's direction is never quite pure. The model has also learned an attention space, how much of every earlier word each new word should carry.",
+  "ratio": 1.0,
+  "missing": []
+ },
+ "B109": {
+  "asr": "It learned that the same way it learned everything else, by getting a little better, again and again, at predicting the next word, to see how let's step back out of the computer.",
+  "ratio": 1.0,
+  "missing": []
+ }
+}
