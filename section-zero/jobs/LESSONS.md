@@ -67,3 +67,4 @@
 | 2026-12-11 06:39:42 | J0178 | AUD-M | music_fill DP can only see self-similarity; always measure the ending join (joins.py) — a clock shift of ~1 bar moved the ending entry to 62->69 (spectral 14.8 dB); fix by moving plan.ending start (63), never hand edits. Use cp -al copy of pipeline/wt + .sz_worktree.json instead of sz_job worktree (API blob download >6 min); strip local-only sfx/score-bed wavs before commit. /tmp tmpfs fills — render stems in the job folder. |
 | 2026-12-11 06:40:24 | J0194 | REVIEW | REVIEW.md: onset by whisper/%-rise -> first frame >= gap floor+20 dB; signals on global film clock (edited in place) |
 | 2026-12-11 06:52:27 | J0189 | COMPOSITE | JSON-M: step 5b 'warm' -> job wt always cold (~150 s/17 frames): batch frames once after audit is clean (edited in place) |
+| 2026-12-11 06:58:41 | J0201 | REVIEW | none: delta review matched expected scope; structural JSON diff vs live suffices |
