@@ -187,3 +187,4 @@
 | 2026-12-11 04:40:49 | end c4cc1ecd J0107 merged 428dd9e |
 | bf8634c0 | J0069 worker P054b+c | 2026-12-11 04:42:05 | done (apply_p054bc.py, partial frames) |
 | 72a28068 | J0069 worker P054a | 2026-12-11 04:22:00 | done (apply_p054a.py, V8 open) |
+| eb433472 | J0115 P078-R resume B082a-d | 2026-12-11 04:55:05 | done (31b071f, ready for P086) |

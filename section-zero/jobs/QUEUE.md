@@ -1,91 +1,91 @@
 # Pending job queue (Hadi 22:53): every pending job has a 50–100 word objective doc; Ravi keeps ~9 (never 10+) running across stages, picks the next pending job as slots clear.
 
-| id | stage | stretch | title | status | doc |
-|---|---|---|---|---|---|
-| P001 | EXECUTE | b021-025 | Run B021–025 plan v2.2 end to end | split 01:29: finished items → Ravi VERIFY/merge; tilt #16b/#10 open (J0041 loops orphaned), see execute/HANDOFF-P001.md | jobs/pending/P001.md |
-| P002 | EXECUTE | b026-030 | Run B026–030 plan v2.1 end to end | pending | jobs/pending/P002.md |
-| P003 | EXECUTE | b031-035 | Run B031–035 plan v2.1 end to end | pending | jobs/pending/P003.md |
-| P004 | PLAN→EXECUTE | b001-010 | Pulse retime outside B011–015, incl. Beat 7 | pending | jobs/pending/P004.md |
-| P005 | PLAN→EXECUTE | root | Continuous music across all score joins | pending | jobs/pending/P005.md |
-| P006 | OBSERVE | b049-107 | Concept ladder and concept sphere (Hadi idea 22:40) | done J0009 (ac57510b) → OBS-P006, awaits Hadi placement + prompt choice | plans/observe/OBS_concept-ladder.md |
-| P007 | OBSERVE | b083-086 | Language-space transition visuals | done J0015 (4a9d8f55) → OBS-P007 "Sheets", commit e04c1fb | jobs/pending/P007.md |
-| P008 | OBSERVE | b021-035 | Yacht mismatch from B021 onward | done (J0020, 6e70de3) | jobs/pending/P008.md |
-| P009 | OBSERVE | tools | Renderer not fully deterministic | pending | jobs/pending/P009.md |
-| P010 | EXECUTE | b036-040 | Cut B037–038 voice lines from clean dialogue | pending | jobs/pending/P010.md |
-| P011 | REVIEW | all | Fakery and effectiveness audit of finished jobs | recurring — last run 23:24 (J0022, 0 faked), next ≈23:50 | jobs/pending/P011.md |
-| P012 | OBSERVE | b036-086 | Score source after 4:00 | done (J0024, 76a25a4) | jobs/pending/P012.md |
-| P013 | PLAN | b011-035 | Values vs directions: plan + voice-take request | done (J0011, a82e042; HQ m-muse-006) | jobs/pending/P013.md |
-| P014 | PLAN→EXECUTE | tools | Generic time-insert tool | done 2026-12-10 23:52 (J0018, fe2c7b8) | jobs/pending/P014.md |
-| P015 | EXECUTE | b011-035 | Place values-vs-directions takes | pending | jobs/pending/P015.md |
-| P016 | OBSERVE | b049-107 | Story arc after concept space (Hadi 23:07) | done — waiting on Hadi (story questions) | jobs/pending/P016.md |
-| P017 | RES→PLAN→TOOL | tools | Variable 4–6 beat stretches by talking point | done (J0021; tool bf01ed1 awaiting integration) | jobs/pending/P017.md |
-| P018 | FIX | muse/sz-plans | Repo organisation fixes from audit J0022 | done (J0023, acb8c52) | jobs/pending/P018.md |
-| P019 | TOOL→VERIFY | root | Integrate variable stretches (waits root lock) | pending | jobs/pending/P019.md |
-| P020 | TOOL | split config | Regroup B078–B107 after story decisions | proposal done in P033 (plans/plan/split_config.arc-v4.proposal.json); apply after P019 + inserts | jobs/pending/P020.md |
-| P021 | TOOL→VERIFY | tools | Merge time-insert tool + sz_job --add | pending | jobs/pending/P021.md |
-| P022 | RES→OBSERVE art | none | Void-space art direction + concept frames | done (J0028, b329a91; awaiting Hadi pick) | jobs/pending/P022.md |
-| P023 | OBSERVE | none | Story arc revision (Hadi 23:57) | done (J0025 v2 30b03b0, v3 fd0488f) — 5 story questions + runtime open | jobs/pending/P023.md |
-| P024 | PLAN→EXECUTE | b016-020 + b021-025 | Remove register/keeper/ribbon from B019–021 | pending | jobs/pending/P024.md |
-| P025 | PLAN→EXECUTE | b031-035 + b016-020 | Small JSON tidy from CND-1 | pending | jobs/pending/P025.md |
-| P026 | OBSERVE | none | Observe date-tag clock skip ~93.5 s + speedboat ring nondeterminism | pending | jobs/pending/P026.md |
-| P027 | PIPELINE | plans | Edit CND-1 lessons into playbooks + housekeeping | done (J0029, 0e4140b) | jobs/pending/P027.md |
-| P028 | OBSERVE+art | none | Ness highway: word chain + wagon frames | done — awaiting Hadi style pick | jobs/pending/P028.md |
-| P029 | ART/TOOL | render slot | Real 3D motion prototype, nested local spaces (rescoped 00:53 → data sets + curve spec + player proof; J0032 8f1f7c9) | done | jobs/pending/P029.md |
-| P030 | OBSERVE | none | Phrase→word chain | done | jobs/pending/P030.md |
-| P031 | PIPELINE | render_slot | Fast lane + chunking + watchdog | done J0035 (8cb4ce1, 60ac466) | jobs/pending/P031.md |
-| P032 | TOOL | after P031 | TOOL-3DLINE re-dispatch | VER-P032 FAIL (5a51ebf) → P032-F J0053 fixed @ca5884a → needs re-review items 2+5, then integrator merge; R43–R49 partly (curve/bundle/wiggle) | jobs/pending/P032.md |
-| P033 | PLAN | arc docs, plans B076+ | Lock B078–B107 to Hadi's answers | done J0037 00:45 ([67b0781](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/67b0781547f607b3fd71cbfcebb0e5a48edf83e2)) | jobs/pending/P033.md |
-| P034 | OBSERVE/PLAN | arc v4 doc, VOICE_BATCH | Boatness possible-word arc + definition chain to -ness | done J0043 8c0dd53 | jobs/pending/P034.md |
-| P037 | PIPELINE | VER-P032 PASS | TOOL-3DLINE R43–R49 + T6–T8 + probes | pending | jobs/pending/P037.md |
-| P038 | OBSERVE→CONDENSE | — | fal.ai voice study + VOICE_FAL knowledge doc + playbook pointers | done (ead80dc) | J0050 |
-| P041 | PLAN→FIX | P001-V merged | B021 tilt re-plan | done 02:55 J0063 → plan/PLN-P041-tilt.md; spawned P058–P061 | plan/PLN-P041-tilt.md |
-| P035 | EXECUTE | — | nested-spaces proof iteration | done 01:49 · 762ab88 · prototype v5 | jobs/pending/P035.md |
-| P043 | GEN | P032-F merged | nested-spaces proof v6 | pending | jobs/pending/P043.md |
-| P044 | TOOL | — | render-slot FIFO fairness | done J0059 cf36679 | plans/jobs/J0059-slot-fifo/EXE-P044.md |
-| P045 | TOOL | — | fast checks via warm server | done 02:26 J0060 192bd3b; ACTIVE 02:31 (J0067: live 9a6f50d, wt refreshed, server restarted, repeat hold 8 s) | jobs/pending/P045.md |
-| P040 | TOOL | — | Live player loading page: one bar, last-5 change-log cards, Play (no autoplay) | done 02:16:08 (J0056) | jobs/J0056-changelog-ui/ |
-| P047 | FIX | J0066 | live.js retry failed pictures + honest message | done v44 dcef584 | jobs/pending/P047.md |
-| P048 | FIX | J0065 | tray axis/area labels handwritten in ink on the tray (no plaque) | done 03:38 live v45 93bcb51 (reviews J0076 FAIL → J0089 PASS, merge J0095 PASS); proxy Drive 12AkTMrPCUJBuhSqJuAIDOZ3v1vgyMzqg | jobs/J0065-traylabels/ |
-| P052c | FIX | Codex m-muse-012 reply | B007 back to original line: place cloned take, sign, time removal, card | pending | jobs/pending/P052c.md |
-| P052b | AUDIO | — | B007 original-line take requested HQ m-muse-012 (9416a41); DECISIONS voice-07 note corrected | done | jobs/pending/P052c.md |
-| P050 | FIX | Codex m-muse-011 reply | B032/B033 slower takes (B033-02 tray line already placed by P053, live v37) | pending | jobs/pending/P050.md |
-| P049 | AUDIO | — | B032/B033 too-fast takes: measured, HQ m-muse-011 (f9e2e19), P050 | done | jobs/J0064-voice-pace/MEASURE.md |
+| id | stage | stretch | title | status | doc | assignee |
+|---|---|---|---|---|---|---|
+| P001 | EXECUTE | b021-025 | Run B021–025 plan v2.2 end to end | split 01:29: finished items → Ravi VERIFY/merge; tilt #16b/#10 open (J0041 loops orphaned), see execute/HANDOFF-P001.md | jobs/pending/P001.md | ravi |
+| P002 | EXECUTE | b026-030 | Run B026–030 plan v2.1 end to end | pending | jobs/pending/P002.md | ravi |
+| P003 | EXECUTE | b031-035 | Run B031–035 plan v2.1 end to end | pending | jobs/pending/P003.md | ravi |
+| P004 | PLAN→EXECUTE | b001-010 | Pulse retime outside B011–015, incl. Beat 7 | pending | jobs/pending/P004.md | ravi |
+| P005 | PLAN→EXECUTE | root | Continuous music across all score joins | pending | jobs/pending/P005.md | ravi |
+| P006 | OBSERVE | b049-107 | Concept ladder and concept sphere (Hadi idea 22:40) | done J0009 (ac57510b) → OBS-P006, awaits Hadi placement + prompt choice | plans/observe/OBS_concept-ladder.md | ravi |
+| P007 | OBSERVE | b083-086 | Language-space transition visuals | done J0015 (4a9d8f55) → OBS-P007 "Sheets", commit e04c1fb | jobs/pending/P007.md | ravi |
+| P008 | OBSERVE | b021-035 | Yacht mismatch from B021 onward | done (J0020, 6e70de3) | jobs/pending/P008.md | ravi |
+| P009 | OBSERVE | tools | Renderer not fully deterministic | pending | jobs/pending/P009.md | ravi |
+| P010 | EXECUTE | b036-040 | Cut B037–038 voice lines from clean dialogue | pending | jobs/pending/P010.md | ravi |
+| P011 | REVIEW | all | Fakery and effectiveness audit of finished jobs | recurring — last run 23:24 (J0022, 0 faked), next ≈23:50 | jobs/pending/P011.md | ravi |
+| P012 | OBSERVE | b036-086 | Score source after 4:00 | done (J0024, 76a25a4) | jobs/pending/P012.md | ravi |
+| P013 | PLAN | b011-035 | Values vs directions: plan + voice-take request | done (J0011, a82e042; HQ m-muse-006) | jobs/pending/P013.md | ravi |
+| P014 | PLAN→EXECUTE | tools | Generic time-insert tool | done 2026-12-10 23:52 (J0018, fe2c7b8) | jobs/pending/P014.md | ravi |
+| P015 | EXECUTE | b011-035 | Place values-vs-directions takes | pending | jobs/pending/P015.md | ravi |
+| P016 | OBSERVE | b049-107 | Story arc after concept space (Hadi 23:07) | done — waiting on Hadi (story questions) | jobs/pending/P016.md | ravi |
+| P017 | RES→PLAN→TOOL | tools | Variable 4–6 beat stretches by talking point | done (J0021; tool bf01ed1 awaiting integration) | jobs/pending/P017.md | ravi |
+| P018 | FIX | muse/sz-plans | Repo organisation fixes from audit J0022 | done (J0023, acb8c52) | jobs/pending/P018.md | ravi |
+| P019 | TOOL→VERIFY | root | Integrate variable stretches (waits root lock) | pending | jobs/pending/P019.md | ravi |
+| P020 | TOOL | split config | Regroup B078–B107 after story decisions | proposal done in P033 (plans/plan/split_config.arc-v4.proposal.json); apply after P019 + inserts | jobs/pending/P020.md | ravi |
+| P021 | TOOL→VERIFY | tools | Merge time-insert tool + sz_job --add | pending | jobs/pending/P021.md | ravi |
+| P022 | RES→OBSERVE art | none | Void-space art direction + concept frames | done (J0028, b329a91; awaiting Hadi pick) | jobs/pending/P022.md | ravi |
+| P023 | OBSERVE | none | Story arc revision (Hadi 23:57) | done (J0025 v2 30b03b0, v3 fd0488f) — 5 story questions + runtime open | jobs/pending/P023.md | ravi |
+| P024 | PLAN→EXECUTE | b016-020 + b021-025 | Remove register/keeper/ribbon from B019–021 | pending | jobs/pending/P024.md | ravi |
+| P025 | PLAN→EXECUTE | b031-035 + b016-020 | Small JSON tidy from CND-1 | pending | jobs/pending/P025.md | ravi |
+| P026 | OBSERVE | none | Observe date-tag clock skip ~93.5 s + speedboat ring nondeterminism | pending | jobs/pending/P026.md | ravi |
+| P027 | PIPELINE | plans | Edit CND-1 lessons into playbooks + housekeeping | done (J0029, 0e4140b) | jobs/pending/P027.md | ravi |
+| P028 | OBSERVE+art | none | Ness highway: word chain + wagon frames | done — awaiting Hadi style pick | jobs/pending/P028.md | ravi |
+| P029 | ART/TOOL | render slot | Real 3D motion prototype, nested local spaces (rescoped 00:53 → data sets + curve spec + player proof; J0032 8f1f7c9) | done | jobs/pending/P029.md | ravi |
+| P030 | OBSERVE | none | Phrase→word chain | done | jobs/pending/P030.md | ravi |
+| P031 | PIPELINE | render_slot | Fast lane + chunking + watchdog | done J0035 (8cb4ce1, 60ac466) | jobs/pending/P031.md | ravi |
+| P032 | TOOL | after P031 | TOOL-3DLINE re-dispatch | VER-P032 FAIL (5a51ebf) → P032-F J0053 fixed @ca5884a → needs re-review items 2+5, then integrator merge; R43–R49 partly (curve/bundle/wiggle) | jobs/pending/P032.md | ravi |
+| P033 | PLAN | arc docs, plans B076+ | Lock B078–B107 to Hadi's answers | done J0037 00:45 ([67b0781](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/67b0781547f607b3fd71cbfcebb0e5a48edf83e2)) | jobs/pending/P033.md | ravi |
+| P034 | OBSERVE/PLAN | arc v4 doc, VOICE_BATCH | Boatness possible-word arc + definition chain to -ness | done J0043 8c0dd53 | jobs/pending/P034.md | ravi |
+| P037 | PIPELINE | VER-P032 PASS | TOOL-3DLINE R43–R49 + T6–T8 + probes | pending | jobs/pending/P037.md | ravi |
+| P038 | OBSERVE→CONDENSE | — | fal.ai voice study + VOICE_FAL knowledge doc + playbook pointers | done (ead80dc) | J0050 | ravi |
+| P041 | PLAN→FIX | P001-V merged | B021 tilt re-plan | done 02:55 J0063 → plan/PLN-P041-tilt.md; spawned P058–P061 | plan/PLN-P041-tilt.md | ravi |
+| P035 | EXECUTE | — | nested-spaces proof iteration | done 01:49 · 762ab88 · prototype v5 | jobs/pending/P035.md | ravi |
+| P043 | GEN | P032-F merged | nested-spaces proof v6 | pending | jobs/pending/P043.md | ravi |
+| P044 | TOOL | — | render-slot FIFO fairness | done J0059 cf36679 | plans/jobs/J0059-slot-fifo/EXE-P044.md | ravi |
+| P045 | TOOL | — | fast checks via warm server | done 02:26 J0060 192bd3b; ACTIVE 02:31 (J0067: live 9a6f50d, wt refreshed, server restarted, repeat hold 8 s) | jobs/pending/P045.md | ravi |
+| P040 | TOOL | — | Live player loading page: one bar, last-5 change-log cards, Play (no autoplay) | done 02:16:08 (J0056) | jobs/J0056-changelog-ui/ | ravi |
+| P047 | FIX | J0066 | live.js retry failed pictures + honest message | done v44 dcef584 | jobs/pending/P047.md | ravi |
+| P048 | FIX | J0065 | tray axis/area labels handwritten in ink on the tray (no plaque) | done 03:38 live v45 93bcb51 (reviews J0076 FAIL → J0089 PASS, merge J0095 PASS); proxy Drive 12AkTMrPCUJBuhSqJuAIDOZ3v1vgyMzqg | jobs/J0065-traylabels/ | ravi |
+| P052c | FIX | Codex m-muse-012 reply | B007 back to original line: place cloned take, sign, time removal, card | pending | jobs/pending/P052c.md | ravi |
+| P052b | AUDIO | — | B007 original-line take requested HQ m-muse-012 (9416a41); DECISIONS voice-07 note corrected | done | jobs/pending/P052c.md | ravi |
+| P050 | FIX | Codex m-muse-011 reply | B032/B033 slower takes (B033-02 tray line already placed by P053, live v37) | pending | jobs/pending/P050.md | ravi |
+| P049 | AUDIO | — | B032/B033 too-fast takes: measured, HQ m-muse-011 (f9e2e19), P050 | done | jobs/J0064-voice-pace/MEASURE.md | ravi |
 | P054a | PLAN | B013–B015 quoted "twice" token (green number ink, born at hinge, stays through label trade, seats on 4→8 span; names fade) | done 02:53 J0073, plan 6b814c1 → EXECUTE via P054 combine (lock b011-015; rebase on P051 Ravi takes, re-measure onsets) |
 | P054b | PLAN | B026–B027 richer direction animation (new B027 line) | done 02:48 J0074, plan c16454b → EXECUTE via P054 combine after P051+P048 merge (lock b026-030) |
 | P054c | PLAN | B029–B030 richer animation (yacht components, 1D echo, pair size/history) | done 02:50 J0075, plan 9f6db46 → EXECUTE via P054 combine after P051+P048 merge (lock b026-030) |
-| P053 | FIX | — | B033 'Now, back to the tray.' restored (B033-02) | done J0071 live v37 73e332b | jobs/J0071-b033-tray/ |
-| P058 | TOOL | root/player | views interpolate:"warp" (nearest still warped, no cross-fade) for B021 tilt | done 03:26 J0082 → live 7321ad8 (review J0094 PASS) | jobs/J0082-viewswarp/EXE-P058.md |
-| P059 | EXECUTE (BL-S heavy) | b021-025 | B021 tilt renders: proxies, tray 12–40, book 37–40, boat views after the flip | PAUSED 04:04 (J0083): tray proxies 29/29 + book done; tray finals 0/29, boats 0/78 — resume notes in P059.md | jobs/pending/P059.md |
-| P060 | EXECUTE | b021-025 | B021 tilt JSON: pose table, warps, lift+flip, finals swap | pending — P059 proxies READY (J0083 out/tray-px, HANDOFF-P060.md) | jobs/pending/P060.md |
-| P061 | VERIFY | b021-025 | Verify B021 tilt V1–V14 | pending (after P060) | jobs/pending/P061.md |
+| P053 | FIX | — | B033 'Now, back to the tray.' restored (B033-02) | done J0071 live v37 73e332b | jobs/J0071-b033-tray/ | ravi |
+| P058 | TOOL | root/player | views interpolate:"warp" (nearest still warped, no cross-fade) for B021 tilt | done 03:26 J0082 → live 7321ad8 (review J0094 PASS) | jobs/J0082-viewswarp/EXE-P058.md | ravi |
+| P059 | EXECUTE (BL-S heavy) | b021-025 | B021 tilt renders: proxies, tray 12–40, book 37–40, boat views after the flip | PAUSED 04:04 (J0083): tray proxies 29/29 + book done; tray finals 0/29, boats 0/78 — resume notes in P059.md | jobs/pending/P059.md | ravi |
+| P060 | EXECUTE | b021-025 | B021 tilt JSON: pose table, warps, lift+flip, finals swap | pending — P059 proxies READY (J0083 out/tray-px, HANDOFF-P060.md) | jobs/pending/P060.md | ravi |
+| P061 | VERIFY | b021-025 | Verify B021 tilt V1–V14 | pending (after P060) | jobs/pending/P061.md | ravi |
 | ravi-sub | P056 family→category + B075a (J0080) | 2026-12-11 02:55:14 | done (e2f6a48) |
-| P062 | PLAN | — | full-video overnight build plan (Ravi voice, ≤15:00) | done 03:03 J0086 → plan/PLN-P062-full-video.md; spawned P065–P088 | plan/PLN-P062-full-video.md |
-| P065 | FIX | — | script lock: final narration into JSON/VOICE_BATCH/Doc | done J0088 (cc1c9b2) | jobs/pending/P065.md |
-| P066 | TOOL | P019/P021 | structure: fragments for all stretches, playUntil prefix rule | done J0090 (live 9fc5e35) | jobs/pending/P066.md |
-| P067 | AUDIO | P066 | one continuous score full length + auto-duck | pending | jobs/pending/P067.md |
-| P068 | AUDIO | P064 (+P063) | place all Ravi takes, write beat clock | pending | jobs/pending/P068.md | done J0107 428dd9e
-| P069 | EXECUTE | P066/P064/P068 | P069 — BUILD B036–B040 (workshop) | pending (prep may start now) | jobs/pending/P069.md |
-| P070 | EXECUTE | P066/P064/P068 | P070 — BUILD B041–B045 (workshop) | pending (prep may start now) | jobs/pending/P070.md |
-| P071 | EXECUTE | P066/P064/P068 | P071 — BUILD B046–B050 (workshop→computer) | pending (prep may start now) | jobs/pending/P071.md |
-| P072 | EXECUTE | P066/P064/P068 | P072 — BUILD B051–B055 (space3d) | pending (prep may start now) | jobs/pending/P072.md |
-| P073 | EXECUTE | P066/P064/P068 | P073 — BUILD B056–B060 (space3d) | pending (prep may start now) | jobs/pending/P073.md |
-| P074 | EXECUTE | P066/P064/P068 | P074 — BUILD B061–B065 (space3d) | pending (prep may start now) | jobs/pending/P074.md |
-| P075 | EXECUTE | P066/P064/P068 | P075 — BUILD B066–B072 (space3d) | pending (prep may start now) | jobs/pending/P075.md |
-| P076 | EXECUTE | P066/P064/P068 | P076 — BUILD B073–B077 (space3d) | pending (prep may start now) | jobs/pending/P076.md |
-| P077 | EXECUTE | P066/P064/P068 | P077 — BUILD B078–B082 (space3d) | pending (prep may start now) | jobs/pending/P077.md |
-| P078 | EXECUTE | P066/P064/P068 | P078 — BUILD B082a–B082d (space3d) | pending (prep may start now) | jobs/pending/P078.md |
-| P079 | EXECUTE | P066/P064/P068 | P079 — BUILD B083–B086a (space3d) | pending (prep may start now) | jobs/pending/P079.md |
-| P080 | EXECUTE | P066/P064/P068 | P080 — BUILD B086b–B087 (space3d) | pending (prep may start now) | jobs/pending/P080.md |
-| P081 | EXECUTE | P066/P064/P068 | P081 — BUILD B088–B092b (space3d) | pending (prep may start now) | jobs/pending/P081.md |
-| P082 | EXECUTE | P066/P064/P068 | P082 — BUILD B093–B094d (space3d) | pending (prep may start now) | jobs/pending/P082.md |
-| P083 | EXECUTE | P066/P064/P068 | P083 — BUILD B094e–B094j (space3d) | pending (prep may start now) | jobs/pending/P083.md |
-| P084 | EXECUTE | P066/P064/P068 | P084 — BUILD B095–B099 (space3d) | pending (prep may start now) | jobs/pending/P084.md |
-| P085 | EXECUTE | P066/P064/P068 | P085 — BUILD B102–B107 (space3d) | pending (prep may start now) | jobs/pending/P085.md |
-| P086 | VERIFY | each build | verify template, one per P069–P085 | pending | jobs/pending/P086.md |
-| P087 | VERIFY | merges / 06:30 | full-length check both modes + morning review proxy | pending | jobs/pending/P087.md |
-| P088 | DOC | P065/P068 | whole-narration Doc = built script + new timecodes | pending | jobs/pending/P088.md |
-| P057 | PLAN | — | P057 — B082a–d visual story in local maps (J0079, sz-plans 00092ac) | done | plan/PLN-P057-b082-visual-story.md |
-| P057x | EXECUTE | P057, P037, P043 | P057x — build B082a–d local maps per PLN-P057 §6 (into the B081-086 build / P062 full video) | pending | jobs/pending/P057x.md |
+| P062 | PLAN | — | full-video overnight build plan (Ravi voice, ≤15:00) | done 03:03 J0086 → plan/PLN-P062-full-video.md; spawned P065–P088 | plan/PLN-P062-full-video.md | ravi |
+| P065 | FIX | — | script lock: final narration into JSON/VOICE_BATCH/Doc | done J0088 (cc1c9b2) | jobs/pending/P065.md | ravi |
+| P066 | TOOL | P019/P021 | structure: fragments for all stretches, playUntil prefix rule | done J0090 (live 9fc5e35) | jobs/pending/P066.md | ravi |
+| P067 | AUDIO | P066 | one continuous score full length + auto-duck | pending | jobs/pending/P067.md | ravi |
+| P068 | AUDIO | P064 (+P063) | place all Ravi takes, write beat clock | pending | jobs/pending/P068.md | done J0107 428dd9e ravi |
+| P069 | EXECUTE | P066/P064/P068 | P069 — BUILD B036–B040 (workshop) | pending (prep may start now) | jobs/pending/P069.md | ravi |
+| P070 | EXECUTE | P066/P064/P068 | P070 — BUILD B041–B045 (workshop) | PAUSED — built J0100 (muse/sz-b041-045@5dcc3c3), awaiting P086 verify | jobs/pending/P070.md | ravi |
+| P071 | EXECUTE | P066/P064/P068 | P071 — BUILD B046–B050 (workshop→computer) | pending (prep may start now) | jobs/pending/P071.md | noema |
+| P072 | EXECUTE | P066/P064/P068 | P072 — BUILD B051–B055 (space3d) | pending (prep may start now) | jobs/pending/P072.md | noema |
+| P073 | EXECUTE | P066/P064/P068 | P073 — BUILD B056–B060 (space3d) | pending (prep may start now) | jobs/pending/P073.md | ravi |
+| P074 | EXECUTE | P066/P064/P068 | P074 — BUILD B061–B065 (space3d) | pending (prep may start now) | jobs/pending/P074.md | ravi |
+| P075 | EXECUTE | P066/P064/P068 | P075 — BUILD B066–B072 (space3d) | pending (prep may start now) | jobs/pending/P075.md | ravi |
+| P076 | EXECUTE | P066/P064/P068 | P076 — BUILD B073–B077 (space3d) | pending (prep may start now) | jobs/pending/P076.md | ravi |
+| P077 | EXECUTE | P066/P064/P068 | P077 — BUILD B078–B082 (space3d) | pending (prep may start now) | jobs/pending/P077.md | ravi |
+| P078 | EXECUTE | P066/P064/P068 | P078 — BUILD B082a–B082d (space3d) | pending (prep may start now) | jobs/pending/P078.md | ravi |
+| P079 | EXECUTE | P066/P064/P068 | P079 — BUILD B083–B086a (space3d) | pending (prep may start now) | jobs/pending/P079.md | ravi |
+| P080 | EXECUTE | P066/P064/P068 | P080 — BUILD B086b–B087 (space3d) | pending (prep may start now) | jobs/pending/P080.md | ravi |
+| P081 | EXECUTE | P066/P064/P068 | P081 — BUILD B088–B092b (space3d) | pending (prep may start now) | jobs/pending/P081.md | ravi |
+| P082 | EXECUTE | P066/P064/P068 | P082 — BUILD B093–B094d (space3d) | pending (prep may start now) | jobs/pending/P082.md | ravi |
+| P083 | EXECUTE | P066/P064/P068 | P083 — BUILD B094e–B094j (space3d) | pending (prep may start now) | jobs/pending/P083.md | ravi |
+| P084 | EXECUTE | P066/P064/P068 | P084 — BUILD B095–B099 (space3d) | pending (prep may start now) | jobs/pending/P084.md | ravi |
+| P085 | EXECUTE | P066/P064/P068 | P085 — BUILD B102–B107 (space3d) | pending (prep may start now) | jobs/pending/P085.md | ravi |
+| P086 | VERIFY | each build | verify template, one per P069–P085 | pending | jobs/pending/P086.md | ravi |
+| P087 | VERIFY | merges / 06:30 | full-length check both modes + morning review proxy | pending | jobs/pending/P087.md | ravi |
+| P088 | DOC | P065/P068 | whole-narration Doc = built script + new timecodes | pending | jobs/pending/P088.md | ravi |
+| P057 | PLAN | — | P057 — B082a–d visual story in local maps (J0079, sz-plans 00092ac) | done | plan/PLN-P057-b082-visual-story.md | ravi |
+| P057x | EXECUTE | P057, P037, P043 | P057x — build B082a–d local maps per PLN-P057 §6 (into the B081-086 build / P062 full video) | pending | jobs/pending/P057x.md | ravi |
 | P089 | ending B108–B109 attention, leave computer | pending | 03:31 |
 | P090 | job composition layer (atomic + composite playbooks) | done J0099 03:42 (sz-plans 6e93c9c; sz_job.py reviewed J0102 PASS + fix de1529d, live 8699f9c 03:49) | 03:31 |
 | P067m | merge full-length score, gain −3 dB, after P068 | pending | 03:35 |
@@ -103,6 +103,9 @@
 | P101 | warm-server reload per branch scene kills fast checks (12/53 since 03:00) | RUNNING inside P100 job 04:24 | 04:24 |
 | P102 | B032 canoe/kayak pulses 0.36 s apart | pending — next free slot (before P097) | 04:24 |
 | P094 | backward review pass 1 | paused J0109 (0:00–1:20 pictures + all audio done); 1:20–4:00 pictures → review loop | 04:24 |
+| P107 | FIX | b011-015 | B015 "anything" chip clipped at right frame edge (review OBS 0448 R2) | pending — coordinate with P054a rebuild; fast lane | jobs/pending/P107.md | ravi |
+| P108 | VERIFY→FIX | b031-035 | B034 houseboat/speedboat pulses: do they still fire? (review OBS 0448 R7) | pending — verify-first, fast lane | jobs/pending/P108.md | ravi |
+| P109 | FIX | b011-015 | B012 triple simultaneous pulse at 55.338 s (review OBS 0448 R1) | pending — fast lane | jobs/pending/P109.md | ravi |
 
 - 04:34 EST J0113 (P101): shared warm review server RESTARTING with the P101 cache version (runs from plans/jobs/J0113-p101-renderinfra/wt; same player). Expect one slow first load; if checks fail it is rolled back to pipeline/wt at once.
 - 04:37 EST: VM restarted ~04:35 (uptime reset, /tmp wiped, warm server gone). J0113 starting the shared warm server now (P101 version from plans/jobs/J0113-p101-renderinfra/wt).
@@ -115,3 +118,17 @@
 | P051 | B013–B031 values lines | J0069 paused, committed e250857, reviewer died; MERGE job P051-M (b21ec2f4) 04:44 with hold-removal first (no frozen B027/B030) | 04:44 |
 | P054x | richer animation B013–B030 (apply_p054a/bc after P051-M) | pending | 04:44 |
 | P091 | B022 galleon circle | J0104 paused 04:43 (920f684, ring not rendering); RESUMED P091-R 04:45 | 04:45 |
+- 04:44 EST J0113: warm server swapped to the P101 cache version for its 5-check test (~5 min). PLEASE do not restart it meanwhile; J0113 puts the pipeline/wt version back if the test fails.
+| P092 | Play button | LIVE a3dda9b 04:47 (sound-start timeout fallback) — live phone check dispatched | 04:48 |
+| P106 | Play follow-ups (5 small) | pending fast fix | 04:48 |
+| P107 | REVIEW condense (CONDENSE DUE, 5 reviews) | pending | 04:48 |
+| P071 | build b046-050 | ASSIGNED to Noema via Drive hq/HQ.json r-001 04:55 | 04:55 |
+| P072 | build b051-055 | ASSIGNED to Noema (after/parallel P071) | 04:55 |
+| P106 | Play follow-ups + FALLBACK CLOCK 1.5x FAST (live check 04:51) | pending — next fast-fix slot | 04:56 |
+| P073 | build b056-060 | ASSIGNED Noema r-003 | 04:58 |
+| P074 | build b061-065 | ASSIGNED Noema r-003 | 04:58 |
+| P096 | ending alternates plan | ASSIGNED Noema r-003 | 04:58 |
+| P097 | assets ahead B046–060 | ASSIGNED Noema r-003 | 04:58 |
+| P070 | build b041-045 | built 5dcc3c3, J0100 paused; verify P086-V041 dispatched 04:59 | 04:59 |
+| P078 | B082a–d maps | P078-R done 31b071f 04:55 (JSON audit fixes); verify P086-V082 dispatched 04:57 (incl. +3.54 s insert at B083) | 04:57 |
+| P108 | JSON-M condense (CONDENSE DUE) | pending | 04:57 |

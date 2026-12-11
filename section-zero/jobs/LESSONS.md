@@ -16,3 +16,7 @@
 | 2026-12-11 04:38:11 | J0098 | JSON-M | none: build steps fine; render wait handled by pause rule (P100) |
 | 2026-12-11 04:40:50 | J0103 | TOOL | none: new failure class (audio start blocking Play); lesson goes to a live-player check step after review |
 | 2026-12-11 04:43:42 | J0104 | JSON-M | none: paused on render queue; resume step in plans/jobs/pending/P091.md |
+| 2026-12-11 04:46:03 | J0117 | REVIEW | none: review only |
+| 2026-12-11 04:51:36 | J0120 | REVIEW | none: review |
+| 2026-12-11 04:54:09 | J0122 | REVIEW | none: review |
+| 2026-12-11 04:55:05 | J0115 | JSON-M | JSON-M: render-check only after a JSON audit (projection+overlap+key order) — added audit.py pattern; one 5-frame render sufficed |

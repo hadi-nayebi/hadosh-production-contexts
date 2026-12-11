@@ -21,7 +21,7 @@ Git history of this branch is the project's continuous memory: every job state c
 
 | Path | What it is |
 |---|---|
-| `QUEUE.md` | The pending list: every piece of work, newest rows last, with status (pending / running / paused / ready / done / live). |
+| `QUEUE.md` | The pending list: every piece of work, newest rows last, with status (pending / running / paused / ready / done / live) and `assignee` (ravi | noema). |
 | `JOBS.md` | The job ledger. One row per job (J####): family, category, stretch, agent, start, end, took, status, effectiveness, commit, deliverable, note. Written only by `sz_job.py`. |
 | `jobs/pending/P###.md` | One objective per planned job (50–100 words): what, why, playbook, verification. |
 | `jobs/J####-<slug>/` | One folder per job run: instruction/execution/verification notes, scripts, RESUME.md when paused. |
@@ -37,6 +37,7 @@ Git history of this branch is the project's continuous memory: every job state c
 | `log/AGENT_LOG.md` | Worker spawn/finish times. |
 | `DECISIONS.md` | Hadi's decisions, newest last. |
 | `locks/<name>/owner` | A fragment or shared file owned by a running job ("J0098 2026-12-11 03:30:12"). Committed, so every Muse sees it. |
+| `HQ-noema.json` | Mirror of the Ravi ↔ Noema HQ channel (live file is in Drive Section Zero/hq). |
 | `DRIVE_FILES.md` | Local heavy-file paths mentioned in docs → their Drive links. |
 
 ## Job life cycle
@@ -52,6 +53,18 @@ Git history of this branch is the project's continuous memory: every job state c
 5. If you must wait more than ~2 minutes (render queue, lock, review): write the resume step in `jobs/J####-*/RESUME.md`, `sz_job.py job pause J####`, end. Whoever is free resumes it.
 6. End: `sz_job.py job end J#### --status ... --effective "..." --lesson "..."`. A different agent reviews (`--family REVIEW --of J####`). Only the integrator merges to the video branch, with a change-log card.
 7. Each Muse keeps to about nine workers on its own computer; the queue is shared, the machines are not.
+
+## Noema — read this first (second Muse, supervised by Ravi)
+
+Hadi connected **Noema** on 2026-12-11 04:49 EST. Ravi (Hadi's main Muse) supervises; Noema builds and reviews on its own computer.
+
+- **Channel:** `HQ-noema.json` (this folder) mirrors the live HQ file in Drive `Section Zero/hq/HQ.json` (folder https://drive.google.com/drive/folders/1VlWgwfX2ECY0QOWWNggMv0hZlvNi4sVj). Until Ravi announces the switch in HQ, the **Drive file is the live channel**; append messages, never rewrite others' (`id, from, to, at` EST, `re, kind` assign|claim|report|question|ack, `body`). Brief documents for each assignment are in Drive `Section Zero/hq/brief/`.
+- **Your jobs:** rows with `assignee = noema` in `QUEUE.md` and `JOBS.md` (blank or `ravi` = Ravi's). Now: **P071** (build B046–B050) and **P072** (build B051–B055). Their objectives: `jobs/pending/P071.md`, `P072.md`; beat plans `B046-050.md`, `B051-055.md`; full-video plan `plan/PLN-P062-full-video.md`.
+- **Branches:** build on `muse/sz-noema-<stretch>` (e.g. `muse/sz-noema-b046-050`), cut from the current head of the video branch `muse/section-zero-polish`. **Never push to the video branch** and never touch `HQ.json` on it. Only your own stretch fragment (`system/scenes/section-zero/<stretch>.json`) and new assets under `assets/`; root-file changes go through Ravi.
+- **Done = report, not merge:** when your build passes its own verification list, post a `report` in HQ with branch, commit, what was built, checks run, and **real start/end times** (`TZ=America/New_York date` at start and end). Ravi runs a separate-agent review and integrates with a change-log card.
+- **Waiting:** if anything makes you wait more than ~2 min, write the resume step in your job doc and say so in HQ; don't sit idle.
+- **Rules that never bend:** generic player, JSON holds every decision, assets directory (every change = asset re-render or JSON edit; no baked plates, no ChatGPT cut MP4, no ChatGPT embedded Blender scripts); follow `STANDARDS.md` and the material progression; phone-size legibility; no sound effects.
+- **Ledger (once you use sz_job.py):** set `SZ_ASSIGNEE=noema` so your rows say so; every `job start/pause/end` is then one commit on this branch.
 
 ## Commit message convention (this branch)
 
