@@ -93,21 +93,77 @@
 'use strict';
 (function () {
   const clamp01 = v => Math.max(0, Math.min(1, v));
+  // cubic-bezier(x1,y1,x2,y2) as in CSS Easing Functions Level 1: solve x(u)=v by Newton, bisection fallback
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = u => ((ax * u + bx) * u + cx) * u, Y = u => ((ay * u + by) * u + cy) * u, dX = u => (3 * ax * u + 2 * bx) * u + cx;
+    return v => {
+      if (v <= 0) return 0; if (v >= 1) return 1;
+      let u = v;
+      for (let i = 0; i < 8; i++) { const e = X(u) - v; if (Math.abs(e) < 1e-7) return Y(u); const d = dX(u); if (Math.abs(d) < 1e-6) break; u -= e / d; }
+      let lo = 0, hi = 1; u = v;
+      for (let i = 0; i < 40; i++) { const x = X(u); if (Math.abs(x - v) < 1e-7) break; if (x < v) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return Y(u);
+    };
+  }
+  // trapezoid velocity profile: accelerate over `r` of the time, constant speed, decelerate over the last `r`
+  function trapezoid(r) {
+    r = Math.max(1e-6, Math.min(0.5, r === undefined ? 0.25 : r));
+    const vmax = 1 / (1 - r);
+    return v => {
+      if (v <= 0) return 0; if (v >= 1) return 1;
+      if (v < r) return vmax * v * v / (2 * r);
+      if (v <= 1 - r) return vmax * (r / 2 + (v - r));
+      const w = 1 - v; return 1 - vmax * w * w / (2 * r);
+    };
+  }
   const EASE = {
     linear: v => v,
     hold: v => (v >= 1 ? 1 : 0),
     smooth: v => v * v * (3 - 2 * v),
+    standard: bezier(0.4, 0, 0.2, 1),      // Material standard
+    decelerate: bezier(0, 0, 0.2, 1),
+    accelerate: bezier(0.4, 0, 1, 1),
+    emphasized: bezier(0.05, 0.7, 0.1, 1), // Material 3 emphasized (decelerate)
   };
+  const easeCache = new Map();
+  function easeFn(mode) {
+    if (mode === undefined || mode === null) return EASE.smooth;
+    if (typeof mode === 'string') return EASE[mode] || EASE.smooth;
+    if (Array.isArray(mode)) {
+      const k = JSON.stringify(mode);
+      if (!easeCache.has(k)) {
+        if (mode[0] === 'bezier') easeCache.set(k, bezier(mode[1], mode[2], mode[3], mode[4]));
+        else if (mode[0] === 'trapezoid') easeCache.set(k, trapezoid(mode[1]));
+        else throw Error('unknown ease ' + k);
+      }
+      return easeCache.get(k);
+    }
+    throw Error('unknown ease ' + mode);
+  }
   const MOTION = ['x', 'y', 'angle', 'scale', 'stretchX', 'stretchY', 'turn', 'pitch'];
 
+  // interpolate one segment: numbers, or vectors (arrays of numbers, element-wise); interp "log" = equal ratios
+  function lerpVal(v0, v1, e, log) {
+    if (Array.isArray(v0)) return v0.map((a, k) => lerpVal(a, v1[k], e, log));
+    if (log) return Math.exp(Math.log(v0) + (Math.log(v1) - Math.log(v0)) * e);
+    return v0 + (v1 - v0) * e;
+  }
   function sample(track, t, fallback) {
     if (track === undefined) return fallback;
     if (typeof track === 'number') return track;
-    if (!track.length) return fallback;
+    let log = false;
+    if (track && !Array.isArray(track) && track.keys) { log = track.interp === 'log'; track = track.keys; }
+    if (!Array.isArray(track) || !track.length) return fallback;
+    if (!Array.isArray(track[0])) return track;          // a constant vector, e.g. [x, y, z]
     if (t <= track[0][0]) return track[0][1];
     for (let i = 1; i < track.length; i++) {
       const [t1, v1, mode] = track[i], [t0, v0] = track[i - 1];
-      if (t <= t1) return v0 + (v1 - v0) * (EASE[mode || 'smooth'] || EASE.smooth)(clamp01((t - t0) / (t1 - t0)));
+      if (t <= t1) {
+        if (!log && typeof v0 === 'number' && (mode === undefined || typeof mode === 'string'))   // the v2 path, unchanged
+          return v0 + (v1 - v0) * (EASE[mode || 'smooth'] || EASE.smooth)(clamp01((t - t0) / (t1 - t0)));
+        return lerpVal(v0, v1, easeFn(mode)(clamp01((t - t0) / (t1 - t0))), log);
+      }
     }
     return track[track.length - 1][1];
   }
@@ -218,7 +274,10 @@
       }
       if (v && typeof v === 'object' && !Array.isArray(v) && v.base !== undefined)
         return { base: this.track(v.base), add: (v.add || []).map(a => Object.assign({ gain: 1 }, a)) };
+      if (v && typeof v === 'object' && !Array.isArray(v) && v.keys !== undefined)
+        return { keys: this.track(v.keys), interp: v.interp };
       if (!Array.isArray(v)) return v;
+      if (v.length && !Array.isArray(v[0])) return v;     // constant vector
       return v.map(([w, val, mode]) => [this.time(w), val, mode]);
     }
     url(id) {
