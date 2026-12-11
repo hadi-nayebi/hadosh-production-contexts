@@ -1,4 +1,4 @@
-# CTX job list (generated 11:46, 2–3 at a time, pass order across all beats)
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 20:27 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1471,7 +1471,7 @@
 | 1467 | B036 | G1 | done 12:11 CTX-G1-B036 |
 | 1468 | ALL | SOURCE_MAP | done 12:13:05 SRCMAP |
 | 1469 | B036 | G2 | done 12:22 CTX-G2-B036 (verified by CTX-G2-B036-CLOSE, 0 wrong) |
-| 1470 | B038 | C | done 12:32 CTX-C-B038 |
+| 1470 | B038 | C | duplicate-done 12:32 CTX-C-B038 |
 | 1471 | ALL | FIX-MD | done 12:19:16 FIX-MD |
 | 1472 | B001-B005 | CPT | done 12:19:17 CPT-B001-B005 |
 | 1473 | B006-B010 | CPT | done 12:19:33 |
@@ -1488,17 +1488,17 @@
 | 1487 | B041-B045 | H | done 12:38 CTX-H-B041-045 (P147 part 2) |
 | 1488 | B046-B050 | H | done 12:38 CTX-H-B046-050 (P147 part 3) |
 | 1489 | B041-B050 | REVIEW | done 12:42 REVIEW-CTX-H-B041-045-CTX-H-B046-050 |
-| 1490 | B021-B025 | CPT | done 12:43 CPT-B021-B025 |
+| 1490 | B021-B025 | CPT | duplicate-done 12:43 CPT-B021-B025 |
 | 1491 | B037 | C | pending (interrupted 12:44, 3rd attempt, no B037.md writes) |
 | 1492 | B038 | C | done 12:41 CTX-C-B038-CLOSE |
 | 1493 | B044 | REVIEW | done 12:48 REVIEW-CLK-R-B044 |
-| 1494 | B026-B031 | CPT | done 12:49 CPT-B026-B031 (row 1477 also done) |
+| 1494 | B026-B031 | CPT | duplicate-done 12:49 CPT-B026-B031 |
 | 1495 | B039 | L | pending (interrupted 12:50, B039.md updated, report missing) |
 | 1496 | B037 | C | done 12:55 CTX-C-B037-FRM |
 | 1497 | B037 | C | done 13:02 CTX-C-B037-CTX |
+| 1498 | B038-B044 | REVIEW | done 12:54 REVIEW-C-B038-CLK-B044 |
 | 1500 | CLK-R-B041 + CPT-B001-B005 + CPT-B006-B010 | REVIEW | done 13:02 REVIEW-CLK-R-B041-CPT-B001-B005-CPT-B006-B010 |
 | 1501 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | done 12:53 REVIEW-CPT-B021-B025-CPT-B026-B031 |
-| 1498 | B038-B044 | REVIEW | done 12:54 REVIEW-C-B038-CLK-B044 |
 | 1502 | B036 | P | done 13:20 CTX-P-B036-R3 |
 | 1503 | B037 | P | pending (timed-out 13:42, no report; 12 frames in jobs/CTX-P-B037, closer needed) |
 | 1504 | B038 | P | pending (12:51 HQ order, P family) |
@@ -1713,7 +1713,7 @@
 | 1713 | B108 | ASSET | pending (12:51 HQ order) |
 | 1714 | B109 | ASSET | pending (12:51 HQ order) |
 | 1715 | B035>B036 | HAND | pending (12:51 HQ order) |
-|1716 | B036>B037 | HAND | done 13:32 CTX-HAND-B036-B037 |
+| 1716 | B036>B037 | HAND | done 13:32 CTX-HAND-B036-B037 |
 | 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
 | 1718 | B038>B039 | HAND | pending (12:51 HQ order) |
 | 1719 | B039>B040 | HAND | pending (12:51 HQ order) |
@@ -2015,7 +2015,7 @@
 | 2015 | B036/B037 | REVIEW | done 14:02 REVIEW-S-B036-S-B037 |
 | 2016 | B041 | CODE | done 14:05 CTX-CODE-B041 |
 | 2017 | B042 | CODE | done 14:08 CTX-CODE-B042 (reviewed, effective no — STATS row exists) |
-| 2018 | B043 | CODE | done-partial 14:03 CTX-CODE-B043 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2018 | B043 | CODE | done 14:03 CTX-CODE-B043 |
 | 2019 | B044 | CODE | done 14:10 CTX-CODE-B044 (cites corrected by CLOSE-CODE-B044; STATS row from REVIEW-CODE-DOC-B041-045) |
 | 2020 | B041-045 | DOC | done 14:11 CTX-DOC-B041-045 (STATS row exists; 7 HADI bullets now in beat files via CLOSE-DOC-B041-045) |
 | 2021 | B045 | CODE | done 14:10 CTX-CODE-B045 |
@@ -2071,10 +2071,10 @@
 | 2071 | B037 | G | done 14:20 CTX-G-B037-VIS (5 VISUAL bullets added, 1 gap closed) |
 | 2072 | B043 | REVIEW | duplicate-done 14:20 (STATS row already exists from REVIEW-CODE-DOC-B041-045; review NOT owed — dispatcher error, no spawn) |
 | 2073 | B042/B036/B037 | REVIEW | done 14:27 REVIEW-CLOSE-G-B042-B036-B037 (B042 yes, B036 yes, B037 yes — 3 STATS rows) |
-| 2074 | B039/B044 | REVIEW | pending (timed-out 14:59)|
-| 2075 | B041-045/B036/B037 | REVIEW | pending (timed-out 14:59)|
-| 2076 | B038/B039 | REVIEW | pending (timed-out 14:59)|
-| 2077 | B036 | REVIEW | pending (timed-out 14:59)|
+| 2074 | B039/B044 | REVIEW | pending (timed-out 14:59) |
+| 2075 | B041-045/B036/B037 | REVIEW | pending (timed-out 14:59) |
+| 2076 | B038/B039 | REVIEW | pending (timed-out 14:59) |
+| 2077 | B036 | REVIEW | pending (timed-out 14:59) |
 | 2084 | B040 | CODE | done 14:38 CTX-CODE-B040-R (report only; W half row 2085 pastes PICTURE) |
 | 2085 | B040 | CODE | done 14:41 CTX-CODE-B040-W (13 PICTURE bullets pasted from R report; parent row 2057 done) |
 | 2086 | B046 | CODE | done 14:37 CTX-CODE-B046-R (report only, 11 PICTURE claims; WRITE half row 2087 pastes them) |
@@ -2082,11 +2082,11 @@
 | 2088 | B047 | CODE | done 14:36 CTX-CODE-B047-R (report only, READ half; W half row 2089 pastes PICTURE) |
 | 2089 | B047 | CODE | done 14:41 CTX-CODE-B047-W (PICTURE x10 pasted from CTX-CODE-B047-R; parent row 2023 done) |
 | 2090 | B048 | CODE | done 14:44 CTX-CODE-B048-R (report only, 12 PICTURE claims; WRITE half row 2091 pastes them) |
-| 2091 | B048 | CODE | done-partial 14:59 CTX-CODE-B048-W|
-| 2092 | B040 | REVIEW | pending (timed-out 14:59)|
-| 2093 | B046 | REVIEW | pending (timed-out 14:59)|
+| 2091 | B048 | CODE | done-partial 14:59 CTX-CODE-B048-W |
+| 2092 | B040 | REVIEW | pending (timed-out 14:59) |
+| 2093 | B046 | REVIEW | pending (timed-out 14:59) |
 | 2094 | B047 | REVIEW | done 14:50 REVIEW-CODE-B047-RW |
-| 2095 | B049 | CODE | done-partial 14:59 CTX-CODE-B049-R|
+| 2095 | B049 | CODE | done-partial 14:59 CTX-CODE-B049-R |
 | 2096 | B039/B044 | REVIEW | pending (timed-out 15:05) |
 | 2097 | B041-045/B036/B037 | REVIEW | pending (timed-out 15:05) |
 | 2098 | B038/B039 | REVIEW | pending (timed-out 15:05) |
@@ -2099,18 +2099,18 @@
 | 2105 | B036 | REVIEW | pending (timed-out 15:11) |
 | 2106 | B040 | REVIEW | pending (timed-out 15:11) |
 | 2107 | B046 | REVIEW | pending (timed-out 15:11) |
-| 2108 | B039 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-CODE-B039-R4 |
-| 2109 | B044 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-CODE-B044-R4 |
-| 2110 | B041-045 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-DOC-B041-045-R4 |
-| 2111 | B036/B037 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-S-B036-B037-R4 |
-| 2112 | B038 | REVIEW | RUNNING 15:13 REVIEW-S-B038-R4 |
-| 2113 | B039 | REVIEW | RUNNING 15:13 REVIEW-S-B039-R4 |
-| 2114 | B036 | REVIEW | RUNNING 15:13 REVIEW-CLOSE-1337-R4 |
-| 2115 | B040 | REVIEW | RUNNING 15:13 REVIEW-CODE-B040-R-R4 |
-| 2116 | B001 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
-| 2117 | B002 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
-| 2118 | B003 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
-| 2119 | B004 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
+| 2108 | B039 | REVIEW | RUNNING 15:22 REVIEW-CLOSE-CODE-B039-B044-R5 |
+| 2109 | B044 | REVIEW | RUNNING 15:22 REVIEW-CLOSE-CODE-B039-B044-R5 |
+| 2110 | B041-045 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
+| 2111 | B036/B037 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
+| 2112 | B038 | REVIEW | RUNNING 15:22 REVIEW-S-B038-B039-R5 |
+| 2113 | B039 | REVIEW | RUNNING 15:22 REVIEW-S-B038-B039-R5 |
+| 2114 | B036 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
+| 2115 | B040 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
+| 2116 | B001 | CODE | RUNNING 15:22 CTX-CODE-B001 |
+| 2117 | B002 | CODE | RUNNING 15:22 CTX-CODE-B002 |
+| 2118 | B003 | CODE | RUNNING 15:22 CTX-CODE-B003 |
+| 2119 | B004 | CODE | RUNNING 15:22 CTX-CODE-B004 |
 | 2120 | B005 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
 | 2121 | B006 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
 | 2122 | B007 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
@@ -2131,4 +2131,4 @@
 | 2137 | B033 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2138 | B034 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2139 | B035 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
-| 2140 | B046 | REVIEW | RUNNING 15:19 REVIEW-CODE-B046-RW-R5 |
+| 2140 | B046 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
