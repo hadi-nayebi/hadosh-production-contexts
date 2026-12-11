@@ -161,7 +161,7 @@
 | 0157 | B033 | H | pending |
 | 0158 | B034 | H | pending |
 | 0159 | B035 | H | pending |
-| 0160 | B036 | H | RUNNING 13:43 CTX-H-B036 |
+| 0160 | B036 | H | duplicate-done 13:53 CTX-H-B036 (H for B036-B040 already done via range row 1482; 1 new bullet hadi_direction[4], rest duplicates) |
 | 0161 | B037 | H | done 13:46 CTX-H-B037 |
 | 0162 | B038 | H | pending |
 | 0163 | B039 | H | pending |
@@ -409,8 +409,8 @@
 | 0405 | B033 | S | pending |
 | 0406 | B034 | S | pending |
 | 0407 | B035 | S | pending |
-| 0408 | B036 | S | RUNNING 13:50 CTX-S-B036 |
-| 0409 | B037 | S | RUNNING 13:50 CTX-S-B037 |
+| 0408 | B036 | S | done 13:53 CTX-S-B036 |
+| 0409 | B037 | S | done-partial 13:57 CTX-S-B037 (report written; beat-file STORY/VISUAL not yet written) |
 | 0410 | B038 | S | pending |
 | 0411 | B039 | S | pending |
 | 0412 | B040 | S | pending |
@@ -1835,7 +1835,7 @@
 | 1835 | B106>B107 | HAND | pending (12:51 HQ order) |
 | 1836 | B107>B108 | HAND | pending (12:51 HQ order) |
 | 1837 | B108>B109 | HAND | pending (12:51 HQ order) |
-| 1838 | B001 | L | RUNNING 13:50 CTX-L-B001 |
+| 1838 | B001 | L | pending (timed-out 13:57) |
 | 1839 | B002 | L | pending (12:51 HQ order, missing row) |
 | 1840 | B003 | L | pending (12:51 HQ order, missing row) |
 | 1841 | B004 | L | pending (12:51 HQ order, missing row) |
@@ -2008,5 +2008,50 @@
 | 2008 | B036/B037 | REVIEW | done 13:31 REVIEW-3-DONE |
 | 2009 | B039 | REVIEW | done 13:38 REVIEW-C-B039-R2 |
 | 2010 | B037/HAND | REVIEW | done 13:38 REVIEW-AUD-HAND-B037 |
-| 2011 | B032-B035/C-B040 | REVIEW | RUNNING 13:43 REVIEW-CPT-B032-C-B040 |
-| 2012 | B037 | REVIEW | RUNNING 13:50 REVIEW-H-B037 |
+| 2011 | B032-B035/C-B040 | REVIEW | done 13:53 REVIEW-CPT-B032-C-B040 |
+| 2012 | B037 | REVIEW | pending (timed-out 13:57) |
+| 2013 | B036/B037/HAND | REVIEW | done 13:54 CLOSE-1337 (review report + 2 STATS rows written; H-B036 dup-done; H-B037 dedup noted; 4.5 min, over 3-min cap) |
+| 2014 | B036/B037 | REVIEW | RUNNING 13:57 REVIEW-H-B036-H-B037 |
+| 2015 | B036/B037 | REVIEW | RUNNING 13:57 REVIEW-S-B036-S-B037 |
+| 2016 | B041 | CODE | RUNNING 13:57 CTX-CODE-B041 |
+| 2017 | B042 | CODE | RUNNING 13:57 CTX-CODE-B042 |
+| 2018 | B043 | CODE | RUNNING 13:57 CTX-CODE-B043 |
+| 2019 | B044 | CODE | RUNNING 13:57 CTX-CODE-B044 |
+| 2020 | B041-045 | DOC | RUNNING 13:57 CTX-DOC-B041-045 |
+| 2021 | B045 | CODE | pending |
+| 2022 | B046 | CODE | pending |
+| 2023 | B047 | CODE | pending |
+| 2024 | B048 | CODE | pending |
+| 2025 | B049 | CODE | pending |
+| 2026 | B050 | CODE | pending |
+| 2027 | B051 | CODE | pending |
+| 2028 | B052 | CODE | pending |
+| 2029 | B053 | CODE | pending |
+| 2030 | B054 | CODE | pending |
+| 2031 | B055 | CODE | pending |
+| 2032 | B056 | CODE | pending |
+| 2033 | B057 | CODE | pending |
+| 2034 | B058 | CODE | pending |
+| 2035 | B059 | CODE | pending |
+| 2036 | B060 | CODE | pending |
+| 2037 | B061 | CODE | pending |
+| 2038 | B062 | CODE | pending |
+| 2039 | B063 | CODE | pending |
+| 2040 | B064 | CODE | pending |
+| 2041 | B065 | CODE | pending |
+| 2042 | B066 | CODE | pending |
+| 2043 | B067 | CODE | pending |
+| 2044 | B068 | CODE | pending |
+| 2045 | B069 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
+| 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
+| 2047 | B036-040 | DOC | pending |
+| 2048 | B046-050 | DOC | pending |
+| 2049 | B051-055 | DOC | pending |
+| 2050 | B056-060 | DOC | pending |
+| 2051 | B061-065 | DOC | pending |
+| 2052 | B066-070 | DOC | pending |
+| 2053 | B036 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
+| 2054 | B037 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
+| 2055 | B038 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
+| 2056 | B039 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
+| 2057 | B040 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
