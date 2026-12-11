@@ -1,0 +1,180 @@
+{
+ "_readme": "B036–B040 fragment (F1, 2026-12-11): narration, Ravi placeholder voice, shutter. Picture TEMP pending cut-parity build.",
+ "beats": [
+  {
+   "id": "B036",
+   "unit": "U04",
+   "start": 250.635,
+   "end": 258.122,
+   "written": {
+    "narration": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two."
+   },
+   "TEMP": true,
+   "temp_why": "F1: sound + timeline only. Picture for B036–B040 comes from the cut-parity build (PLN-B036-040: camera drop, tray/book planes, ceramic boats, SPEED axis). Not for live until that picture lands."
+  },
+  {
+   "id": "B037",
+   "unit": "U04",
+   "start": 258.122,
+   "end": 264.205,
+   "written": {
+    "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below."
+   },
+   "TEMP": true,
+   "temp_why": "F1: sound + timeline only. Picture for B036–B040 comes from the cut-parity build (PLN-B036-040: camera drop, tray/book planes, ceramic boats, SPEED axis). Not for live until that picture lands."
+  },
+  {
+   "id": "B038",
+   "unit": "U04",
+   "start": 264.205,
+   "end": 273.217,
+   "written": {
+    "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray."
+   },
+   "TEMP": true,
+   "temp_why": "F1: sound + timeline only. Picture for B036–B040 comes from the cut-parity build (PLN-B036-040: camera drop, tray/book planes, ceramic boats, SPEED axis). Not for live until that picture lands."
+  },
+  {
+   "id": "B039",
+   "unit": "U04",
+   "start": 273.217,
+   "end": 277.907,
+   "written": {
+    "narration": "What would our map look like if we gave every vessel a number for speed?"
+   },
+   "TEMP": true,
+   "temp_why": "F1: sound + timeline only. Picture for B036–B040 comes from the cut-parity build (PLN-B036-040: camera drop, tray/book planes, ceramic boats, SPEED axis). Not for live until that picture lands."
+  },
+  {
+   "id": "B040",
+   "unit": "U04",
+   "start": 277.907,
+   "end": 281.478,
+   "written": {
+    "narration": "Let’s keep a picture of this pattern, too."
+   },
+   "TEMP": true,
+   "temp_why": "F1: sound + timeline only. Picture for B036–B040 comes from the cut-parity build (PLN-B036-040: camera drop, tray/book planes, ceramic boats, SPEED axis). Not for live until that picture lands."
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b036": {
+   "src": "assets/audio/voice/placeholder-ravi/B036_ravi.wav",
+   "sha256": "54378db6d5df5e621128d607867a6c88010dc77d43e0a0d2d8ef1b17a36ffd9b",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B036: \"You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.\" 7.189 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b037": {
+   "src": "assets/audio/voice/placeholder-ravi/B037_ravi.wav",
+   "sha256": "c254df0ca7f9f527c92ae9fd021fe618fdc195b9fb678f69f7c136218fdedbad",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B037: \"Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.\" 5.633 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b038": {
+   "src": "assets/audio/voice/placeholder-ravi/B038_ravi.wav",
+   "sha256": "6a415bb845acb45e750ec26ee7822bc082aefe5cd41ea1d06091d595ed5baa5a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B038: \"Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.\" 8.562 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b039": {
+   "src": "assets/audio/voice/placeholder-ravi/B039_ravi.wav",
+   "sha256": "658f3a1eec2dcd406a2323e7167f03e0f92a7161b232c10fc59fdb17b0d38077",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B039: \"What would our map look like if we gave every vessel a number for speed?\" 4.240 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  },
+  "ravi-b040": {
+   "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
+   "sha256": "9ea0c258916c1adb18cd246f1e42b7aed6bbdf1553edb46c122db0d7af6955ee",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B040: \"Let’s keep a picture of this pattern, too.\" 2.200 s. Source plans J0084-voice-ravi-full. One-for-one swap when the final clone take exists."
+  }
+ },
+ "audio_runs": {
+  "audio-8": [
+   {
+    "id": "voice-b036",
+    "asset": "ravi-b036",
+    "time": [
+     250.733342,
+     257.922425
+    ],
+    "gain": 0.891,
+    "why": "B036 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b036",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b037",
+    "asset": "ravi-b037",
+    "time": [
+     258.372425,
+     264.005175
+    ],
+    "gain": 0.891,
+    "why": "B037 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b037",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b038",
+    "asset": "ravi-b038",
+    "time": [
+     264.455175,
+     273.017133
+    ],
+    "gain": 0.891,
+    "why": "B038 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b038",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b039",
+    "asset": "ravi-b039",
+    "time": [
+     273.467133,
+     277.707466
+    ],
+    "gain": 0.891,
+    "why": "B039 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b039",
+     "previous": null
+    }
+   },
+   {
+    "id": "sfx-shutter-b040",
+    "asset": "camera-shutter",
+    "time": [
+     278.1075,
+     278.9797
+    ],
+    "gain": 0.47,
+    "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35), in the gap before 'Let's keep a picture'. TEMP: re-sync first click 10 ms before the flash frame when the B040 picture lands."
+   },
+   {
+    "id": "voice-b040",
+    "asset": "ravi-b040",
+    "time": [
+     279.077466,
+     281.277883
+    ],
+    "gain": 0.891,
+    "why": "B040 line, Ravi placeholder, back-to-back after the previous line with a natural gap (F1). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b040",
+     "previous": null
+    }
+   }
+  ]
+ }
+}
