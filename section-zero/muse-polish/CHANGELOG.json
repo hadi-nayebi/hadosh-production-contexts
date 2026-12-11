@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v65",
+      "date": "2026-12-11T05:33:03-05:00",
+      "title": "🎬 Beats 82a–d: steps across the ball (rough)",
+      "bullets": [
+        "After 'Patrol, sport, transport', four new lines in Ravi's voice: the same step works across the ball (man→woman, brother→sister, king→queen; boat→boats; sail→sailed)",
+        "Rough local maps open per branch, then a pull-back to a dozen maps and a thin-out to boat, houseboat, house",
+        "Everything from B083 on moves 3.9 s later to fit the new lines"
+      ],
+      "beats": "B082a-B082d",
+      "timecode": "9:17–9:43",
+      "tag": "LIVE CHANGE",
+      "commit": "d3f84a2",
+      "branch": "muse/sz-b082a-b082d"
+    },
+    {
       "version": "v64",
       "date": "2026-12-11T05:30:59-05:00",
       "title": "Pause always stops all sound",
