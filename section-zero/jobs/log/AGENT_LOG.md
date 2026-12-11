@@ -238,7 +238,7 @@
 | 562120a | P081 build B088-B092b (J0189) | 2026-12-11 06:24:00 | running |
 | 7d665f6a | OBSERVE P131/J0191 | 2026-12-11 06:23:49 | 2026-12-11 06:25:39 |
 | c7e31d6d | FIX J0180/J0190 P122 galleon loop | 2026-12-11 05:55:20 | 2026-12-11 06:27:03 |
-| 3a0076db | P082 build B093–B094d (J0192) | 2026-12-11 06:27:28 | running |
+| 3a0076db | P082 build B093–B094d (J0192) | 2026-12-11 06:27:28 → 2026-12-11 06:52:19 | paused (render wait) |
 2026-12-11 06:31 | 21b04b0e | J0193 CND-6 CONDENSE REVIEW | finished: REVIEW.md checks A-D edited in place, ledger fixes J0134/J0175
 | 3d3ffc19 | RESUME P080 B086b-087 (J0185) | 2026-12-11 06:21:17 | 2026-12-11 06:32:22 |
 | 698d9e3a | REVIEW J0186 music merge c5e3b6a | 2026-12-11 06:22:09 | running |
