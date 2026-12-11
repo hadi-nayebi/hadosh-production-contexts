@@ -12,9 +12,9 @@
 | 12 | B092b | new | Different words, same meaning: in about twelve thousand directions, they point nearly the same way. | 6.0 | 15 |
 | 13 | B094 | reword | That's the calculator again. Change what goes in, and the direction that comes out changes. | 6.0 | 15 |
 | 14 | B094a | new | Back to our ball. This time, give every arrow its length back, and it bursts open. | 5.0 | 16 |
-| 15 | B094b | new | Some directions hold whole families of finer directions inside them, and their tips lead on to others. | 6.0 | 17 |
-| 16 | B094c | new | The deeper you go into a family, the more directions there are. | 4.5 | 12 |
-| 17 | B094d | new | It's a sketch: each family gets its own starting point. A real model uses one. | 5.0 | 15 |
+| 15 | B094b | new | Some directions hold whole categories of finer directions inside them, and their tips lead on to others. | 6.0 | 17 |
+| 16 | B094c | new | The deeper you go into a category, the more directions there are. | 4.5 | 12 |
+| 17 | B094d | new | It's a sketch: each category gets its own starting point. A real model uses one. | 5.0 | 15 |
 | 18 | B094e | new | Boatness is two tokens, boat and ness. Ride the boat road, ness on top. House joins: things people make. | 6.5 | 19 |
 | 19 | B094f | new | Tree joins: things in the world. Each carries its own ness. | 3.5 | 11 |
 | 20 | B094g | new | Down to thing: nouns. Thingness is a real word. | 3.5 | 9 |
