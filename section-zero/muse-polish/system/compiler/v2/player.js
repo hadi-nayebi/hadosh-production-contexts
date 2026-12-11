@@ -448,7 +448,7 @@
 
   // space3d node: draws "prims" of one space on a canvas the size of its box (DPR-aware).
   // Projected points are in the PARENT's px (the frame for top-level nodes); the canvas is offset by the box.
-  // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
+  // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader, sprite.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
   // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
   // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
@@ -748,6 +748,24 @@
           const [fx, fy] = p.to.attach || [0.5, 0.5], tx = box[0] + box[2] * fx, ty = box[1] + box[3] * fy;
           strokePath([a, [tx, ty]], st);
         });
+      } else if (p.kind === 'sprite') {  // T2: image billboard at a 3D point, scaled by depth; atlas picks a view by camera azimuth
+        // {at (point name | [x,y,z]), asset | atlas [ids...], size (world width at the point, default 1),
+        //  anchor [ax, ay] (0..1 of image, default [0.5, 1] bottom centre), az0 (deg, azimuth of atlas[0]), azDir (+1 | -1)}
+        // tracks: opacity, scale. Atlas view i covers azimuth az0 + i*360/N (nearest), azimuth = eye seen from the point.
+        const P = Array.isArray(p.at) ? p.at : space.point(p.at, G), imgs = p._imgs || [];
+        push([P], () => {
+          const z = space.project(C, P); if (z[2] <= C.near || !imgs.length) return;
+          let im = imgs[0];
+          if (imgs.length > 1 && !C.affine) {
+            const e = V3.sub(C.eye, P), az = Math.atan2(e[1], e[0]) * 180 / Math.PI;
+            const rel = ((((az - (p.az0 || 0)) * (p.azDir || 1)) % 360) + 360) % 360;
+            im = imgs[Math.round(rel / (360 / imgs.length)) % imgs.length];
+          }
+          const R = C.right || [1, 0, 0], z2 = space.project(C, V3.add(P, V3.mul(R, p.size || 1)));
+          const wpx = (Math.abs(z2[0] - z[0]) || im.naturalWidth) * s, hpx = wpx * im.naturalHeight / im.naturalWidth;
+          const [ax, ay] = p.anchor || [0.5, 1];
+          ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, z[0] - ax * wpx, z[1] - ay * hpx, wpx, hpx); ctx.restore();
+        });
       } else throw Error('space3d ' + n.id + ': unknown prim kind ' + p.kind);
       return out;
     }
@@ -1021,6 +1039,9 @@
         };
       } else if (n.type === 'space3d') {
         for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
+        for (const pr of n.prims || []) if (pr.kind === 'sprite') {  // preload sprite images (asset or atlas views)
+          pr._imgs = await Promise.all((pr.atlas || [pr.asset]).map(async id => { const im = new Image(); im.src = (await this.image(id)).src; await im.decode(); return im; }));
+        }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
