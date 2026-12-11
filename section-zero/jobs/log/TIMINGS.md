@@ -698,3 +698,6 @@ Categories:
 | 12-11 04:52:00–04:52:30 | TOOL | J0087 sync branch with live (live.js moved again) → merge 2c04733 | 0:30 | 8d67b836 | reviews J0120, J0122 PASS |
 | 12-11 04:54:30–04:56:00 | PUSH | J0087 integrate → live 7b9932f with 🔧 card "Pick the voice: yours or Ravi only" | 1:30 | 8d67b836 | [7b9932f](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/7b9932fd40a30560e74d69f449700d38328ff612) |
 | 12-11 04:56:30–04:58:30 | PIPELINE | pipeline/wt refreshed to live 7b9932f (16 blobs, sha-verified, atomic) | 2:00 | 8d67b836 | recheck diff 0 |
+| 12-11 04:55:56–04:58:11 | TOOL | J0123 REVIEW tools: review P101+P100 render infra (reviews J0113) (pass) | 2:15 | 3eb49fff | — plans/jobs/J0113-p101-renderinfra/REVIEW.md |
+| 12-11 04:43:44–05:01:26 | JSON-M | J0118 FIX b026-030: P051-M values/directions lines to live: rebase e250857 onto 428dd9e + unhold B027/B030 picture (branch muse/sz-values-voice2) (branch muse/sz-values-voice2) (paused) | 17:42 | b21ec2f4 | — plans/jobs/J0118-values-merge/RESUME.md |
+| 12-11 05:00:33–05:02:02 | TOOL | J0127 REVIEW tools: re-review J0113 fixes fee240c (reviews J0113) (pass) | 1:29 | 17374782 | [fee240c](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/fee240c2c78121b3696347af956f4c8b04ae819a) plans/jobs/J0113-p101-renderinfra/REVIEW.md |

@@ -21,3 +21,6 @@
 | 2026-12-11 04:54:09 | J0122 | REVIEW | none: review |
 | 2026-12-11 04:55:05 | J0115 | JSON-M | JSON-M: render-check only after a JSON audit (projection+overlap+key order) — added audit.py pattern; one 5-frame render sufficed |
 | 2026-12-11 04:57:53 | J0087 | TOOL | none: tool job, no playbook (TOOL is legacy cat) |
+| 2026-12-11 04:58:11 | J0123 | TOOL | none: tooling review |
+| 2026-12-11 05:01:26 | J0118 | JSON-M | JSON-M: check what a 'partial' step of an apply script actually changes (read its docstring/compute keys) before scoping a job to it |
+| 2026-12-11 05:02:02 | J0127 | TOOL | none: tooling review |

@@ -132,3 +132,8 @@
 | P070 | build b041-045 | built 5dcc3c3, J0100 paused; verify P086-V041 dispatched 04:59 | 04:59 |
 | P078 | B082a–d maps | P078-R done 31b071f 04:55 (JSON audit fixes); verify P086-V082 dispatched 04:57 (incl. +3.54 s insert at B083) | 04:57 |
 | P108 | JSON-M condense (CONDENSE DUE) | pending | 04:57 |
+| P063 | two voice modes | LIVE 7b9932f 04:58 (J0087, reviews J0111/J0120/J0122) | 04:59 |
+| P109 | REVIEW condense (7 since last) — merge with P107 | pending | 04:59 |
+- 05:00 EST J0113: local tools updated (reviewed J0123 PASS): warm_png no longer goes COLD when only live.js differs (compares capture files with the server's real root); render_slot runs a 2nd heavy slot when free mem >1.5 GB. Rollback copies in plans/jobs/J0113-p101-renderinfra/rollback/.
+| P051 | values lines merge | J0118 paused: unhold-only still froze B027 6.5 s; Ravi chose full P054b+c (minus b021-025 dims) → P051-M2 dispatched 05:03 | 05:03 |
+| P103 | job system on GitHub (muse/sz-jobs) + assignee + pause/resume | CUT-OVER 05:03: plans/ synced to muse/sz-jobs (seed 77 commits); new sz_job.py on muse/sz-tools-p103 dc274af awaiting review; until merged, old-tool edits stay local and are pushed by the next new-tool call | 05:03 |
