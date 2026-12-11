@@ -124,7 +124,7 @@
 | P107 | REVIEW condense (CONDENSE DUE, 5 reviews) | pending | 04:48 |
 | P071 | build b046-050 | ASSIGNED to Noema via Drive hq/HQ.json r-001 04:55 | 04:55 |
 | P072 | build b051-055 | ASSIGNED to Noema (after/parallel P071) | 04:55 |
-| P106 | Play follow-ups + FALLBACK CLOCK 1.5x FAST (live check 04:51) | pending — next fast-fix slot | 04:56 |
+| P106 | Play follow-ups + FALLBACK CLOCK 1.5x FAST (live check 04:51) | done — live 937520c v59 (J0126, review J0135) | 05:20 |
 | P073 | build b056-060 | ASSIGNED Noema r-003 | 04:58 |
 | P074 | build b061-065 | ASSIGNED Noema r-003 | 04:58 |
 | P096 | ending alternates plan | ASSIGNED Noema r-003 | 04:58 |
@@ -142,3 +142,4 @@
 - 05:11 EST J0113: P101/P100 MERGED (b5710e3). Warm server restarting from pipeline/wt (same code as the test server); async render runner starting (tools/render_runner.py). New: tools/render_request.sh + sz_job job pause/ready/resume/waiting (COMMON.md rule).
 | P110 | CONDENSED | tools | TOOL condense due (J0129 printed CONDENSE DUE: 5 TOOL jobs incl. J0113/J0116/J0129) | pending | — | ravi |
 | P111 | sz_job fixes: no commit on failed job end; dedupe rows by id after merge; README path jobs/jobs; hourly jobs push in TLDR | pending (tool) | 05:18 |
+| P112 | audio.js overlapping starts → unstoppable sound (J0135 concern) | pending — fast-fix/tool | 05:20 |

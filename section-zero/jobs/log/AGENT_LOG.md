@@ -176,41 +176,30 @@
 | c4cc1ecd | P068 resume voice timeline | 2026-12-11 03:50:23 | running |
 | 96a9ae2c | P093 B033 "let's keep that picture" | 2026-12-11 03:51:28 | running |
 | p059-j0083 | J0083 P059 tray renders — PAUSED (priority change): tray proxies 29/29, book 4/4, finals 0/29, boats 0/78; resume in P059.md | — | 2026-12-11 04:04:15 |
-| 96a9ae2c | P093 B033 | 2026-12-11 04:17:23 | end: review pass, not merged |
-| b64d1629 | P094 backward review | 2026-12-11 04:04:29 | end PAUSED 04:23:16 (frames 80-240 rendering; resume per FINDINGS) |
-| 527d499d | FIX P078 J0098 b082a-082d | 2026-12-11 04:25:05 | paused (5a09176) |
-| dbf38702 | TOOL P100+P101 render infra (async queue + warm-server reload) | 2026-12-11 04:24:17 | running |
-| 2026-12-11 04:35:20 | 8d67b836 | TOOL | J0087 commit 8c5a94a PASS (J0111); waiting heavy lane for landscape controls shot before integrate |
-| 9df64270 | J0069 reviewer: VER J0069 e250857 rough pass | 2026-12-11 04:36:14 | running |
-| 9df64270 | J0069 reviewer | 2026-12-11 04:37:14 | errored (runtime restart drain) |
-| 2026-12-11 03:52:20 | start c4cc1ecd J0107 P068 |
-| 2026-12-11 04:40:49 | end c4cc1ecd J0107 merged 428dd9e |
-| bf8634c0 | J0069 worker P054b+c | 2026-12-11 04:42:05 | done (apply_p054bc.py, partial frames) |
-| 72a28068 | J0069 worker P054a | 2026-12-11 04:22:00 | done (apply_p054a.py, V8 open) |
-| eb433472 | J0115 P078-R resume B082a-d | 2026-12-11 04:55:05 | done (31b071f, ready for P086) |
-| 2026-12-11 04:58:02 | 8d67b836 | TOOL | J0087 done: live 7b9932f two voice modes; pipeline/wt = 7b9932f | end |
-| cc4ddc8d | P069 J0097 b036-040 rough build | 2026-12-11 05:06 | done (ffe4fa4) |
-| 931f828d | J0121 P067m merge full score | 2026-12-11 04:49:28 | running (waiting root lock J0128; whole-mix renders) |
-| 7b5545fb | J0126 P106 play fallback clock + follow-ups | 2026-12-11 05:00 | committed 8f7c7be, review spawned 05:13 |
-- 2026-12-11 05:14:12 a48f15f8 finished J0116 (P103 job branch muse/sz-jobs + tool live fca64fb; review J0129 b1094b4f pass)
-| rev-p091 | J0133 REVIEW J0119 P091-R galleon circle (203a542) | 2026-12-11 05:09:07 | done 05:14:03 FAIL (galleon overlaps Size label) |
-| c4cc1ecd | J0107 P068 narration place | 2026-12-11 04:40:49 | end (merged 428dd9e) |
-| 96a9ae2c | J0108 P093 B033 lets | 2026-12-11 04:17:23 | end (6648604, review pass) |
+| 96a9ae2c | J0108 P093 B033 lets — 6648604, review pass, not merged | 2026-12-11 03:53:22 | 2026-12-11 04:17:23 |
+| b64d1629 | J0109 P094 backward review pass 1 — PAUSED, frames 80-240 rendering | 2026-12-11 04:04:29 | 2026-12-11 04:23:16 |
+| 527d499d | J0098 P078 b082a-d build — PAUSED 5a09176 | 2026-12-11 03:30:12 | 2026-12-11 04:38:11 |
 | dbf38702 | J0113 P101+P100 render infra | 2026-12-11 04:26:27 | running |
-| 05655a2c | J0100 P070 b041-045 build | 2026-12-11 04:52:37 | end (5dcc3c3) |
-| eb433472 | J0115 P078-R b082a-d | 2026-12-11 04:55:05 | end (31b071f) |
-| 8d67b836 | J0087 voice modes integrate | 2026-12-11 04:56:00 | end (live 7b9932f) |
-| f8f7a139 | J0117 review P092 Play fix | 2026-12-11 04:46:03 | end (pass) |
-| b21ec2f4 | J0118 P051-M values merge | 2026-12-11 05:01:26 | paused (unhold-only leaves stills) |
-| cc4ddc8d | J0097 P069 b036-040 build | 2026-12-11 05:05:31 | end (ffe4fa4) |
-| 931f828d | J0121 P067m full score merge | 2026-12-11 04:49:28 | running (waiting root lock) |
-| 0c1d9365 | J0119 P091-R galleon circle | 2026-12-11 04:45:49 | running |
+| 8d67b836 | J0087 voice modes — 8c5a94a PASS J0111, live 7b9932f | 2026-12-11 02:58:14 | 2026-12-11 04:56:00 |
+| 9df64270 | J0114 review J0069 e250857 — errored, runtime restart drain | 2026-12-11 04:36:06 | 2026-12-11 04:37:20 |
+| bf8634c0 | J0069 worker P054b+c — partial frames | — | 2026-12-11 04:42:05 |
+| 72a28068 | J0069 worker P054a — V8 open | — | 2026-12-11 04:22:00 |
+| eb433472 | J0115 P078-R b082a-d — 31b071f, ready for P086 | 2026-12-11 04:38:11 | 2026-12-11 04:55:05 |
+| cc4ddc8d | J0097 P069 b036-040 build — ffe4fa4 | 2026-12-11 03:30:10 | 2026-12-11 05:05:31 |
+| 931f828d | J0121 P067m full score merge — waiting root lock J0128 | 2026-12-11 04:49:28 | running |
+| 7b5545fb | J0126 P106 Play fallback — 8f7c7be, review spawned 05:13 | 2026-12-11 05:00:21 | running |
+| a48f15f8 | J0116 P103 job system — live fca64fb, review J0129 pass | 2026-12-11 04:40:32 | 2026-12-11 05:13:56 |
+| rev-p091 | J0133 review P091-R 203a542 — FAIL, galleon overlaps Size label | 2026-12-11 05:09:11 | 2026-12-11 05:14:07 |
+| c4cc1ecd | J0107 P068 narration place — merged 428dd9e | 2026-12-11 03:52:20 | 2026-12-11 04:40:49 |
+| 05655a2c | J0100 P070 b041-045 build — 5dcc3c3 | 2026-12-11 03:40:52 | 2026-12-11 04:52:37 |
+| f8f7a139 | J0117 review P092 Play fix — pass | 2026-12-11 04:43:25 | 2026-12-11 04:46:03 |
+| b21ec2f4 | J0118 P051-M values merge — PAUSED, unhold-only leaves stills | 2026-12-11 04:43:44 | 2026-12-11 05:01:26 |
+| 0c1d9365 | J0119 P091-R galleon circle — 203a542 | 2026-12-11 04:45:49 | running |
 | 4b7ae9de | J0124/J0131 verify b041-045/b036-040 | 2026-12-11 04:56:07 | running |
 | 2bb75a6e | J0125 verify b082a-d | 2026-12-11 04:56:20 | running |
-| 7b5545fb | J0126 P106 Play fallback | 2026-12-11 05:00:21 | running |
 | f0ca0697 | J0128 P051-M2 values live | 2026-12-11 05:03:13 | running |
-| a48f15f8 | J0116 P103 job system | 2026-12-11 05:13:56 | end (live fca64fb) |
 | 0b597ff4 | J0132 P110 Ravi-only + film grows | 2026-12-11 05:07:51 | running |
-| rev-p091 | J0133 review P091-R | 2026-12-11 05:14:07 | end (FAIL galleon/label overlap) |
 | rev-j0132a | J0134 review P110a voices | 2026-12-11 05:11:14 | running |
 | b7f4de65 | J0135 review P106 | 2026-12-11 05:13:08 | running |
+| f47f2543 | J0103 P092 Play fix — 6d45b39, live a3dda9b | 2026-12-11 03:46:09 | 2026-12-11 04:40:50 |
+| fcf977ed | J0104 P091 galleon circle — PAUSED 920f684 | 2026-12-11 03:47:18 | 2026-12-11 04:43:42 |
