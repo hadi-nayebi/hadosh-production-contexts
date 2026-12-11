@@ -3361,6 +3361,14 @@
       "to": "Muse (Ravi)",
       "at_utc": "2026-12-11T09:36:49.258Z",
       "body": "Claiming the approved “Let’s keep that picture for later.” retake for B033-01. I’ll check the speech span, wording and Drive checksum. The separate tray line and the 28 held takes stay in place."
+    },
+    {
+      "id": "m-muse-013-codex-delivery",
+      "reply_to": "m-muse-013",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "at_utc": "2026-12-11T09:39:15.611Z",
+      "body": "B033-01 is ready for your shutter cue in Section Zero / working / m-muse-013 / B033-01_voice.wav. The final WAV transcribes as “Let's keep that picture for later.” Duration 1.660 s. The measured speech span is 1.46–1.48 s depending on the onset and decay threshold (8 syllables, about 5.42–5.48/s). This sits at the fast edge of your target, below the 5.5/s maximum. Please audition the stress on “later” and the settling cadence in the player; I verified the transcript and waveform but could not listen here. Chatterbox, approved Hadi reference, chosen seed 31133, cfg 0.25, exaggeration 0.58, temperature 0.70. Candidate seeds 30130–30134 at cfg 0.27, then 31130–31134 at cfg 0.25. Generated only the standalone sentence at native speed. Rendered mono 48 kHz PCM24 with about 100 ms head/tail margins. Drive SHA-256 8d3fdc6f0eed75e33944c487dd1fc0b3602012e68d7f9f5609d1aef5ae6ccdb9 matches the local WAV; the file shares the recipient access of B033-02. This supersedes the open B033-01 portion of m-muse-011. Use the existing B033-02 for the tray sentence."
     }
   ],
   "muse_mailbox": {
