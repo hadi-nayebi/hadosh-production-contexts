@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 818.355,
+ "duration": 825.768,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -605,7 +605,7 @@
     "B048"
    ],
    "start": 219.745,
-   "end": 314.915,
+   "end": 311.875,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -626,8 +626,8 @@
     "B049",
     "B077"
    ],
-   "start": 314.915,
-   "end": 517.085,
+   "start": 311.875,
+   "end": 514.217,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -648,8 +648,8 @@
     "B078",
     "B086e"
    ],
-   "start": 517.085,
-   "end": 633.455,
+   "start": 514.217,
+   "end": 631.836,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -670,8 +670,8 @@
     "B087",
     "B099"
    ],
-   "start": 633.455,
-   "end": 789.455,
+   "start": 631.836,
+   "end": 778.595,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -690,10 +690,10 @@
    "serves_objective": "Closes this section and hands off to the next one with an open question.",
    "beats": [
     "B102",
-    "B107"
+    "B109"
    ],
-   "start": 789.455,
-   "end": 818.355,
+   "start": 778.595,
+   "end": 825.768,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -9724,6 +9724,48 @@
    "$include": "section-zero/b031-035.json#/audio_runs/audio-7"
   },
   {
+   "$include": "section-zero/b046-050.json#/audio_runs/voice-b046-050"
+  },
+  {
+   "$include": "section-zero/b051-055.json#/audio_runs/voice-b051-055"
+  },
+  {
+   "$include": "section-zero/b056-060.json#/audio_runs/voice-b056-060"
+  },
+  {
+   "$include": "section-zero/b061-065.json#/audio_runs/voice-b061-065"
+  },
+  {
+   "$include": "section-zero/b066-072.json#/audio_runs/voice-b066-072"
+  },
+  {
+   "$include": "section-zero/b073-077.json#/audio_runs/voice-b073-077"
+  },
+  {
+   "$include": "section-zero/b078-082.json#/audio_runs/voice-b078-082"
+  },
+  {
+   "$include": "section-zero/b083-086a.json#/audio_runs/voice-b083-086a"
+  },
+  {
+   "$include": "section-zero/b086b-087.json#/audio_runs/voice-b086b-087"
+  },
+  {
+   "$include": "section-zero/b088-092b.json#/audio_runs/voice-b088-092b"
+  },
+  {
+   "$include": "section-zero/b093-094d.json#/audio_runs/voice-b093-094d"
+  },
+  {
+   "$include": "section-zero/b094e-094j.json#/audio_runs/voice-b094e-094j"
+  },
+  {
+   "$include": "section-zero/b095-099.json#/audio_runs/voice-b095-099"
+  },
+  {
+   "$include": "section-zero/b102-107.json#/audio_runs/voice-b102-107"
+  },
+  {
    "id": "score-1",
    "asset": "workshop-score",
    "time": [
@@ -10786,6 +10828,9 @@
    "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 17.227 (old 15.082 + delta): back on the clean-dialogue clock for B033b-B035 (cut = stem + 14.733 s), like the cut's music from 217 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
   },
   {
+   "$include": "section-zero/b036-040.json#/audio_runs/audio-8"
+  },
+  {
    "$include": "section-zero/b041-045.json#/audio_runs/audio-b041"
   }
  ],
@@ -11511,6 +11556,9 @@
     "$include": "section-zero/b031-035.json#/nodes/in-film-7"
    },
    {
+    "$include": "section-zero/b036-040.json#/nodes/in-film-8"
+   },
+   {
     "$include": "section-zero/b041-045.json#/nodes/in-film-b041"
    }
   ],
@@ -11968,7 +12016,7 @@
   ],
   "playUntil": "B035",
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
-  "timeline": "B036+ beat times are estimates from plans/jobs/P062-full-video/final_script.json (syllables/5.0 + pauses); P068 rewrites them once from the measured Ravi takes.",
+  "timeline": "B046-B082 and B083-B109 timed from the measured Ravi takes (P068/J0107, MANIFEST J0084): line + 0.6 s gap (0.9 s at a stretch boundary); B046-B082 spread their spare time over the gaps (more at stretch boundaries) because b041-045 and b082a-082d are fixed anchors while their builders work. B036-B045 and B082a-B082d keep their P066 windows; their builders place the takes (plans/jobs/J0107-voice-timeline/timeline.json). B001-B035 unchanged.",
   "retired_beats": [
    "B069",
    "B070",
@@ -14399,6 +14447,30 @@
     ]
    },
    "tilt_why": "tilt-room-x/y: the B021 tilt stills were drawn for ChatGPT's 1.0 tray; under the shared push camera the room behind is shifted so the physical tray stays put on the table while the camera lowers"
+  }
+ },
+ "voice_modes": {
+  "default": "mixed",
+  "why": "Hadi 2026-12-11 02:57: two voice modes on the live player. MIXED = Hadi's cloned voice wherever a take of the CURRENT wording exists, Ravi's voice where it doesn't. RAVI ONLY = Ravi's voice for every line. 'previous' = an older take of different wording, played only until a current take exists in either voice. One timeline serves both modes: Ravi takes are length-matched to the Hadi take (±3 %), never time-stretched (compiler/v2/VOICE_MODES.md).",
+  "modes": {
+   "mixed": {
+    "label": "My voice + Ravi",
+    "order": [
+     "hadi",
+     "ravi",
+     "previous"
+    ],
+    "expect": "hadi"
+   },
+   "ravi": {
+    "label": "Ravi only",
+    "order": [
+     "ravi",
+     "hadi",
+     "previous"
+    ],
+    "expect": "ravi"
+   }
   }
  },
  "spaces": {

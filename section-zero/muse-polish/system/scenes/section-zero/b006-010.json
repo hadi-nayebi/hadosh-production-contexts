@@ -5341,7 +5341,12 @@
      33.325
     ],
     "gain": 0.8509,
-    "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": null,
+     "ravi": null,
+     "previous": "voice-07-take"
+    }
    },
    {
     "id": "voice-08",
@@ -5354,7 +5359,12 @@
     "why": "B008 line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
     "fadeOut": 0.02,
-    "fadeCurve": "linear"
+    "fadeCurve": "linear",
+    "voices": {
+     "hadi": "voice-08",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-09",
@@ -5364,7 +5374,12 @@
      45.605
     ],
     "gain": 0.8821,
-    "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "voice-09",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-10",
@@ -5376,7 +5391,12 @@
     "gain": 0.695,
     "why": "B010 line (revised take that is in the cut). Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeIn": 0.01,
-    "fadeCurve": "linear"
+    "fadeCurve": "linear",
+    "voices": {
+     "hadi": "voice-10-revised",
+     "ravi": null,
+     "previous": null
+    }
    }
   ]
  }

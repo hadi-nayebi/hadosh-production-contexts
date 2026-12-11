@@ -135,7 +135,7 @@
     "M14"
    ],
    "written": {
-    "narration": "Keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
+    "narration": "Let's keep that picture for later. Now, back to the tray. Can you spot another pair whose arrows point in similar directions?",
     "on_screen_text": [
      "(word map as in B031)"
     ],
@@ -153,7 +153,7 @@
      },
      {
       "layer": "snapshot",
-      "why": "\"Keep that picture for later\": shutter flash, a print of the map shrinks to the upper-left corner and stays",
+      "why": "\"Let's keep that picture for later\": shutter flash, a print of the map shrinks to the upper-left corner and stays",
       "props": [
        "flash",
        "print"
@@ -162,7 +162,7 @@
     ]
    },
    "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B033-01_voice.wav, assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
+    "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
@@ -5729,7 +5729,7 @@
      208.633333,
      219.266667
     ],
-    "why": "B033: \"Keep that picture for later\" - shutter flash and a print of the flat word map",
+    "why": "B033: \"Let's keep that picture for later\" - shutter flash and a print of the flat word map",
     "children": [
      {
       "id": "print",
@@ -5738,7 +5738,7 @@
        208.65,
        219.233333
       ],
-      "why": "\"Keep that picture for later\": a snapshot print of the map shrinks to the upper-left corner and stays through B033; it slides away at the start of B034",
+      "why": "\"Let's keep that picture for later\": a snapshot print of the map shrinks to the upper-left corner and stays through B033; it slides away at the start of B034",
       "children": [
        {
         "id": "print-shadow",
@@ -23443,6 +23443,11 @@
    "src": "assets/voice/lines/B033-02_voice.wav",
    "sha256": "e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7",
    "note": "\"Now, back to the tray.\" 48 kHz 24-bit mono, cloned voice. Codex delivery m-muse-005 (2026-12-10 17:53), Drive Hadosh Studio - Muse/Section Zero/working; checksum matches Codex note. Placed by P053 (J0071)."
+  },
+  "line-b033-01-ravi": {
+   "src": "assets/audio/voice/placeholder-ravi/B033-01_voice.wav",
+   "sha256": "faf6698967e31eef7725762e3fadc7f51637b1d9149c97e62324c65685454656",
+   "note": "B033-01 \"Let's keep that picture for later.\" Ravi TTS placeholder (P093/J0108, Hadi final wording 2026-12-11 03:50); 1.755 s, speech 1.655 s, 4.83 syl/s, -20.1 LUFS. Swap for Hadi's clone (HQ m-muse-013) when it arrives."
   }
  },
  "audio_runs": {
@@ -23455,7 +23460,12 @@
      201.625
     ],
     "gain": 0.9436,
-    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-01",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-02",
@@ -23465,7 +23475,12 @@
      203.915
     ],
     "gain": 0.9017,
-    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-02",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-03",
@@ -23475,7 +23490,12 @@
      206.75
     ],
     "gain": 0.9115,
-    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-03",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-04",
@@ -23485,7 +23505,12 @@
      209.43
     ],
     "gain": 0.7582,
-    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-04",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-05",
@@ -23495,27 +23520,42 @@
      210.79
     ],
     "gain": 0.7413,
-    "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-05",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b033-01",
-    "asset": "line-b033-01",
+    "asset": "line-b033-01-ravi",
     "time": [
-     210.7,
-     213.38
+     211.01,
+     212.765
     ],
-    "gain": 1.1761,
-    "why": "B033 sentence: speech starts 208.915, just after the shutter flash (208.633), 0.40 s after S5 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.861,
+    "why": "B033 sentence 1 \"Let's keep that picture for later.\" (Ravi placeholder, P093): speech 211.06-212.715 (file 0.05-1.705 s), same speech start as the old take (just after the shutter flash 210.80); gain -> -21.4 LUFS like B033-02 (incl. -1 dB rule).",
+    "voices": {
+     "hadi": "line-b033-01-ravi",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b033-02",
     "asset": "line-b033-02",
     "time": [
-     212.682,
-     214.592
+     212.982,
+     214.892
     ],
     "gain": 0.7852,
-    "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.031-214.298 (file speech 0.349-1.616 s), 0.65 s before B033b's question (speech from 214.948) so the two read as one turn back to the tray; 0.92 s after \"Keep that picture for later.\" (speech ends 212.113) as a topic turn, about 0.6 s once the slower B033-01 re-take (P050) lands. Gain 0.7852 brings the file (-19.3 LUFS) to -21.4 LUFS like B032-01..05, incl. the -1 dB voice rule."
+    "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.331-214.598 (file 0.349-1.616 s); 0.62 s after \"Let's keep that picture for later.\" (speech ends 212.715) and 0.65 s before B033b's question. Shifted +0.30 s by P093 (longer sentence 1), absorbed in the 1.79 s pause before B034, no global time insert.",
+    "voices": {
+     "hadi": "line-b033-02",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "sfx-shutter-b033",
@@ -23531,11 +23571,16 @@
     "id": "voice-033b",
     "asset": "line-b033b",
     "time": [
-     214.665842,
-     218.850842
+     214.965842,
+     219.150842
     ],
     "gain": 0.8702,
-    "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. Shifted +0.30 s by P093 with B033-02 (keeps the 0.65 s turn); speech now ends 218.694, 1.49 s before B034 speech (220.181).",
+    "voices": {
+     "hadi": "line-b033b",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-034",
@@ -23545,7 +23590,12 @@
      226.933342
     ],
     "gain": 0.8685,
-    "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b034",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-035",
@@ -23555,7 +23605,12 @@
      239.793342
     ],
     "gain": 0.8523,
-    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b035",
+     "ravi": null,
+     "previous": null
+    }
    }
   ]
  }

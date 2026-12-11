@@ -41,6 +41,17 @@
     font:700 24px/1 Verdana,Tahoma,system-ui,sans-serif;cursor:pointer}
   #ml-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
   #ml-load.ready #ml-go{display:block} #ml-load.ready .bar,#ml-load.ready #ml-load-t{display:none}
+  /* voice-mode choice (generic: shown only when the scene declares voice_modes and clips carry voice variants) */
+  #ml-vm{display:none;margin:12px 0 0;border:0;padding:0} #ml-vm.on{display:block}
+  #ml-vm legend{font-size:17px;color:#d8ccb4;margin:0 0 6px;padding:0}
+  #ml-vm .opts{display:flex;gap:10px;flex-wrap:wrap}
+  #ml-vm button{flex:1 1 9em;min-height:56px;border:2px solid #5a5244;border-radius:12px;background:#2a2621;color:#f3ead8;
+    font:600 18px/1.3 Verdana,Tahoma,system-ui,sans-serif;padding:8px 12px;text-align:left;cursor:pointer}
+  #ml-vm button[aria-checked="true"]{border-color:#e9b35f;background:#3a3122}
+  #ml-vm button[aria-checked="true"]::before{content:"\\2713\\00a0";color:#e9b35f}
+  #ml-vm button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #ml-vm .note{display:block;margin:6px 0 0;font-size:15px;color:#b9ae98;line-height:1.4}
+  #ml-voice{display:none} #ml-voice.on{display:inline-block}
   #ml-load-s{display:block;margin:10px 0 0;color:#b9ae98;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
   #ml-log{padding:16px 18px calc(28px + env(safe-area-inset-bottom))}
   #ml-log h2{font-size:21px;font-weight:700;margin:0 0 12px}
@@ -91,6 +102,7 @@
   body.ml-land #ml-row{flex-wrap:nowrap;gap:8px}
   body.ml-land #ml-ui button,body.ml-land #ml-ui select{font-size:13px;min-height:32px;padding:4px 10px}
   body.ml-land #ml-play{min-width:72px}
+  body.ml-land #ml-voice.on{max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body.ml-land #ml-beat{min-width:0}
   body.ml-land #ml-scrub{margin-bottom:0}
   /* badge (version line) */
@@ -105,7 +117,8 @@
     background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:20px;font:600 14px system-ui;display:none}
   #ml-msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(160,60,20,.9);
     padding:6px 12px;border-radius:6px;font-size:13px;display:none;max-width:92vw;box-sizing:border-box;text-align:center}
-  #ml-msg.tap{cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.5)}`;
+  #ml-msg .note+.note{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3)}
+  #ml-msg .note.tap{cursor:pointer;text-decoration:none;outline:1px solid rgba(255,255,255,.5);outline-offset:3px;border-radius:3px}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -170,13 +183,14 @@
     document.body.innerHTML = `<div id="ml-wrap"><div id="stage"></div></div>
       <div id="ml-load" role="dialog" aria-label="Loading"><div class="top"><div class="in"><div class="ver"></div><h1 id="ml-load-h"></h1>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div id="ml-load-t">&#9203; Loading 0%</div>
-        <button id="ml-go">&#9654;&nbsp; Play</button><small id="ml-load-s"></small></div></div>
+        <button id="ml-go">&#9654;&nbsp; Play</button>
+        <fieldset id="ml-vm" role="radiogroup" aria-labelledby="ml-vm-l"><legend id="ml-vm-l">Voice</legend><div class="opts"></div><small class="note"></small></fieldset><small id="ml-load-s"></small></div></div>
         <div id="ml-log"><div class="in" id="ml-log-in"></div></div></div>
       <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div>
       <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
         <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
-        <select id="ml-beats"></select><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
+        <select id="ml-beats"></select><button id="ml-voice" title="voice"></button><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
     const $ = id => document.getElementById(id);
     document.body.classList.add('ml-loading');
     const stage = $('stage'), bar = $('ml-load').querySelector('i'), loadT = $('ml-load-t'), loadS = $('ml-load-s');
@@ -195,8 +209,13 @@
       if (!cl && o.changelogUrl) { try { const r = await fetch(o.changelogUrl, { cache: 'no-store' }); if (r.ok) cl = await r.json(); } catch (e) {} }
       renderLog(cl, $('ml-log-in'));
     })();
-    const msg = (s, onTap) => { const m = $('ml-msg'); m.textContent = s; m.style.display = s ? 'block' : 'none';
-      m.classList.toggle('tap', !!onTap); m.onclick = onTap ? (e => { e.stopPropagation(); onTap(); }) : null;
+    // notices stack: each source (picture loading, sound, voice) keeps its own line, so one never hides another
+    const notes = new Map();
+    const msg = (s, onTap, key = 'pic') => { const m = $('ml-msg'); if (s) notes.set(key, { s, onTap }); else notes.delete(key);
+      m.textContent = ''; m.classList.remove('tap'); m.onclick = null;
+      for (const [k, n] of notes) { const d = document.createElement('div'); d.className = 'note' + (n.onTap ? ' tap' : ''); d.dataset.key = k; d.textContent = n.s;
+        if (n.onTap) d.onclick = e => { e.stopPropagation(); n.onTap(); }; m.append(d); }
+      m.style.display = notes.size ? 'block' : 'none';
       // sit just under the version header so it is never hidden behind it
       let top = 12; for (const b of [$('ml-badge'), o.badge]) if (b && b.getBoundingClientRect) { const r = b.getBoundingClientRect(); if (r.height && r.top < innerHeight / 3) top = Math.max(top, r.bottom + 8); }
       m.style.top = Math.round(top) + 'px'; };
@@ -260,7 +279,8 @@
       return Math.max(0, Math.min(spec.duration, e));
     })();
     const specPlay = dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
-    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href);
+    // voice mode: ?voice=<mode> or o.voice, else the scene's default (MuseAudio picks one variant per clip)
+    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href, { voice: new URLSearchParams(location.search).get('voice') || o.voice });
     prog(.9, 1, 0, 'sound');
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };
@@ -321,22 +341,99 @@
       const q = new URLSearchParams(location.search); const b = beatAt(t);
       q.set('t', b && Math.abs(b.start - t) < 0.05 ? b.id : t.toFixed(2)); history.replaceState(null, '', '?' + q.toString());
     };
+    // Play never waits on sound (generic): if the browser will not start or advance audio (no output device, blocked
+    // AudioContext, no AudioWorklet), the picture plays on the wall clock, silently, with an honest tap-to-retry notice.
+    // The clock is always anchored to performance.now(): wallT = film time at the anchor, wall0 = performance.now() then.
+    // Sound, when it runs, drives the picture via audio.time(), but only while that clock keeps real time: if it stalls
+    // or runs off-rate (seen live 04:51: a phone browser's audio clock ran ~1.5x with no audible output), the picture
+    // falls back to the wall clock, 1:1 with real time, with the tap-to-retry notice.
+    let wall0 = 0, wallT = 0, silent = false, tok = 0, starting = 0, rateA = null, lastT = 0, vmBusy = false;
+    const SOUND_MSG = 'Sound couldn\u2019t start in this browser \u2014 playing without sound. Tap here to try sound again.';
+    const anchor = x => { wallT = x; wall0 = performance.now(); rateA = null; };
+    const goSilent = why => { if (silent) return; silent = true; try { audio.stop(); } catch (e) {} console.warn('muse live: playing without sound:', why);
+      msg(SOUND_MSG, () => retrySound(), 'sound'); };
+    const clock = () => {
+      const now = performance.now(), el = (now - wall0) / 1000, w = Math.min(dur, wallT + el);
+      if (silent) return (lastT = w);
+      const a = audio.time();
+      if (a <= wallT + 1e-3) { if (el > 1.0) { goSilent('audio clock not advancing'); return (lastT = w); } return (lastT = a); }
+      if (!vmBusy) {                                  // rate check from the first moment the audio clock moved (any re-anchor resets it)
+        if (!rateA) rateA = { a, now };
+        else { const span = (now - rateA.now) / 1000;
+          if (span > 2.0) { const r = (a - rateA.a) / span;
+            // only a FAST clock is wrong: real sound cannot play faster than real time. A slow one (busy device)
+            // is real sound running late, and the picture stays with the sound.
+            if (r > 1.10) { const keep = lastT; goSilent('audio clock runs at ' + r.toFixed(2) + 'x real time'); anchor(keep); return (lastT = keep); } } }
+      }
+      return (lastT = a);
+    };
+    // audio.start calls run one at a time, in order; a start whose play/seek/pause is already stale is skipped,
+    // and one that finishes after its moment passed is stopped, so no sound is ever left playing that nothing can stop
+    let chain = Promise.resolve();
+    const queueStart = (tt, my) => { const job = chain.then(() => my !== tok ? 'stale'
+      : audio.start(tt).then(() => true, e => { console.warn('muse live: sound failed to start', e); return false; }));
+      // the next start waits for this one, but never longer than its own time-out: a start stuck forever must not block retries
+      chain = Promise.race([job.then(() => {}, () => {}), new Promise(r => setTimeout(r, 1600))]); return job; };
+    const startSound = (tt, my) => new Promise(res => {
+      let done = false; const to = setTimeout(() => { done = true; res(false); }, 1500);
+      queueStart(tt, my).then(r => {
+        clearTimeout(to);
+        if (r === 'stale') { if (!done) { done = true; res(false); } return; }
+        if (!done) { done = true; if (my !== tok && r) audio.stop(); res(my === tok && r); return; }
+        // sound came up late (after the picture went silent, or after a newer start): it was scheduled from a stale
+        // moment, so stop it; if the film is still playing, start sound again at the current moment under the newest token
+        if (!r) return; try { audio.stop(); } catch (e) {}
+        if (!playing) return;
+        const cur = tok, x = clock();
+        queueStart(x, cur).then(ok => { if (ok !== true) return; if (cur !== tok || !playing) { audio.stop(); return; }
+          anchor(x); silent = false; msg('', null, 'sound'); });
+      });
+    });
+    // retry from the notice: the picture keeps playing silently while sound tries again; one tap is enough
+    const retrySound = () => {
+      if (!playing) { msg('', null, 'sound'); return; }
+      const my = ++tok; const x = clock(); msg('Trying sound\u2026', null, 'sound');
+      startSound(x, my).then(ok => {
+        if (my !== tok || !playing) { if (ok) audio.stop(); return; }
+        if (!ok) { silent = false; goSilentNow(); return; }
+        const w = clock();                            // picture moved on while sound started: bring sound to the picture
+        if (w - x > 0.25) queueStart(w, my).then(ok2 => { if (my !== tok || !playing) { if (ok2 === true) audio.stop(); return; }
+          if (ok2 === true) { anchor(w); silent = false; msg('', null, 'sound'); } else goSilentNow(); });
+        else { anchor(x); silent = false; msg('', null, 'sound'); }
+      });
+    };
+    const goSilentNow = () => { silent = false; goSilent('retry failed'); };
     const loop = async () => {
       if (!playing) return;
-      t = audio.time(); paint();
+      t = clock(); paint();
       if (t >= dur - 1 / fps) { pause(); return; }
       await draw(t); requestAnimationFrame(loop);
     };
-    const play = async () => { if (t >= dur - 0.05) t = 0; await audio.start(t); playing = true; show(); paint(); loop(); };
-    const pause = () => { if (!playing) return; audio.stop(); t = audio.time(); playing = false; paint(); show(); setUrl(); draw(t); };
-    const seek = async (tt, keepPlaying = playing) => {
+    const play = async () => {
+      if (playing || starting) return;                // a second tap while sound is starting does nothing
+      if (t >= dur - 0.05) t = 0;
+      const my = ++tok, from = t; silent = false; starting = my;
+      $('ml-play').innerHTML = '&#8987; Starting';
+      const ok = await startSound(from, my);
+      if (starting === my) starting = 0;
+      if (my !== tok) { paint(); return; }            // a newer play/pause/seek happened while sound was starting
+      anchor(from); lastT = from; playing = true;
+      if (!ok) goSilent('start failed or timed out');
+      else msg('', null, 'sound');
+      show(); paint(); loop();
+    };
+    const cancelStart = () => { if (!starting) return false; tok++; starting = 0; return true; };
+    const pause = () => { if (cancelStart()) { audio.stop(); paint(); return; }
+      if (!playing) return; t = clock(); tok++; audio.stop(); playing = false; paint(); show(); setUrl(); draw(t); };
+    const seek = async (tt, keepPlaying = playing || !!starting) => {
       t = Math.max(0, Math.min(dur, tt));
-      if (playing) { audio.stop(); playing = false; }
+      cancelStart();                                  // a seek during sound start restarts from the new moment
+      if (playing) { tok++; audio.stop(); playing = false; }
       paint(); await draw(t); setUrl();
       if (keepPlaying) play();
     };
     const flash = () => { big.innerHTML = playing ? '&#9654;' : '&#10074;&#10074;'; big.classList.remove('flash'); void big.offsetWidth; big.classList.add('flash'); };
-    const toggle = async () => { if (playing) pause(); else await play(); flash(); };
+    const toggle = async () => { if (playing) pause(); else if (!starting) await play(); flash(); };
     const parseT = v => { if (v == null || v === '') return 0; const b = beats.find(x => x.id.toUpperCase() === String(v).toUpperCase()); return b ? b.start : (parseFloat(v) || 0); };
     $('ml-play').onclick = toggle;
     $('ml-prev').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[Math.max(0, (t - (beats[i] || {}).start > 1 ? i : i - 1))]; if (b) seek(b.start); };
@@ -368,7 +465,7 @@
     ui.addEventListener('click', () => { if (wantFs()) { enterFs(); hideHint(); } }, true);   // any control tap also enters full screen
     const fromX = x => { const r = scrub.getBoundingClientRect(); return dur * Math.min(1, Math.max(0, (x - r.left) / r.width)); };
     let dragging = false, wasPlaying = false;
-    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
+    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing || !!starting; if (cancelStart()) audio.stop(); if (playing) { tok++; audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
     scrub.addEventListener('pointermove', e => { if (!dragging) return; t = fromX(e.clientX); paint(); draw(t); show(); });
     scrub.addEventListener('pointerup', e => { if (!dragging) return; dragging = false; seek(fromX(e.clientX), wasPlaying); });
     // tap the picture: on a phone in landscape the first tap enters full screen and a tap while the controls are
@@ -387,7 +484,30 @@
       else if (e.key === 'f') $('ml-fs').onclick();
       show();
     });
-    window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t;
+    // ---- voice-mode controls (loading page radio pair + paused-controls button); labels come from the scene JSON
+    const VM = audio.modes, vmKeys = VM && audio.voice ? Object.keys(VM.modes) : [];
+    const vmLabel = k => (VM.modes[k] && VM.modes[k].label) || k;
+    const vmNote = () => { const n = audio.fallback.length, s0 = audio.silent.length;
+      return (n ? `${n} line${n > 1 ? 's' : ''} not in this voice yet: the other voice fills in.` : '') + (s0 ? ` ${s0} line${s0 > 1 ? 's' : ''} have no take.` : ''); };
+    const vmPaint = () => {
+      const box = $('ml-vm'); if (box && vmKeys.length > 1) { box.classList.add('on');
+        box.querySelector('.opts').innerHTML = vmKeys.map(k => `<button role="radio" data-vm="${esc(k)}" aria-checked="${k === audio.voice}">${esc(vmLabel(k))}</button>`).join('');
+        box.querySelector('.note').textContent = vmNote();
+        box.querySelectorAll('button').forEach(b => b.onclick = () => setVoice(b.dataset.vm)); }
+      const vb = $('ml-voice'); if (vmKeys.length > 1) { vb.classList.add('on'); vb.textContent = '\u{1F5E3}\uFE0F ' + vmLabel(audio.voice); vb.title = 'Voice: tap to switch'; }
+    };
+    vmBusy = false;
+    const setVoice = async (k) => {
+      if (vmBusy || !vmKeys.includes(k) || k === audio.voice) return; vmBusy = true;
+      const vb = $('ml-voice'); vb.textContent = '\u23F3 ' + vmLabel(k);
+      try { await audio.setVoice(k); } catch (e) { msg('Could not load that voice', null, 'voice'); }
+      vmBusy = false; rateA = null; vmPaint();
+      const q = new URLSearchParams(location.search); q.set('voice', audio.voice); history.replaceState(null, '', '?' + q.toString());
+    };
+    $('ml-voice').onclick = () => { if (vmKeys.length > 1) setVoice(vmKeys[(vmKeys.indexOf(audio.voice) + 1) % vmKeys.length]); };
+    vmPaint();
+    window.museLive.voice = () => audio.voice; window.museLive.setVoice = setVoice;
+    window.museLive.seek = seek; window.museLive.play = play; window.museLive.pause = pause; window.museLive.time = () => t; window.museLive.clock = () => playing ? clock() : t;
     t = parseT(o.t); await draw(t); paint();
     // loading done: the page stays (cards readable) with a big Play button. Nothing plays until it is tapped.
     // ?log=0 skips the page (old behaviour: paused player at once). museLive.dismiss() closes it without playing.

@@ -4,6 +4,95 @@
   "show": 5,
   "entries": [
     {
+      "version": "v60",
+      "date": "2026-12-11T05:21:29-05:00",
+      "title": "Beats 036–040 rough build",
+      "bullets": [
+        "The third number: Speed joins the tray, the speedboat rises, the full map appears, second photo with shutter (my voice)",
+        "Rough visuals; no music under 4:00–5:00 yet (music job running)"
+      ],
+      "beats": "B036-B040",
+      "timecode": "4:00-4:32",
+      "tag": "LIVE CHANGE",
+      "commit": "9f22bb7",
+      "branch": "muse/sz-b036-040"
+    },
+    {
+      "version": "v59",
+      "date": "2026-12-11T05:17:38-05:00",
+      "title": "Silent playback keeps real time",
+      "bullets": [
+        "Without sound, the timer runs at real speed",
+        "One tap on the notice tries sound again",
+        "Notices no longer hide each other"
+      ],
+      "beats": "all",
+      "timecode": "0:00–4:00",
+      "tag": "TOOL",
+      "commit": "8f7c7be",
+      "branch": "muse/sz-tool-p106"
+    },
+    {
+      "version": "v55",
+      "date": "2026-12-11T04:55:39-05:00",
+      "title": "Pick the voice: yours or Ravi only",
+      "bullets": [
+        "Two voice buttons under Play.",
+        "Your voice + Ravi: Ravi fills gaps.",
+        "Voice button in controls switches it."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "2c04733",
+      "branch": "muse/sz-tool-voicemodes3"
+    },
+    {
+      "version": "v54",
+      "date": "2026-12-11T04:46:50-05:00",
+      "title": "Play button fixed",
+      "bullets": [
+        "Play no longer waits for sound to start.",
+        "If a browser blocks sound, the picture still plays and a note says so.",
+        "Tap the note to try sound again."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "6d45b39",
+      "branch": "muse/sz-p092-play"
+    },
+    {
+      "version": "v51",
+      "date": "2026-12-11T04:31:25-05:00",
+      "title": "Narration placed from 5:00 to the end",
+      "bullets": [
+        "Every line from Beat 46 to the new ending now plays, in Ravi's placeholder voice",
+        "New ending: attention, then we step out of the computer",
+        "Pictures there are still rough; Beats 36-45 and 82a-d come with their builds"
+      ],
+      "beats": "B046-B109",
+      "timecode": "4:57-13:46",
+      "tag": "LIVE CHANGE",
+      "commit": "2a3f971",
+      "branch": "muse/sz-voice-timeline"
+    },
+    {
+      "version": "v50",
+      "date": "2026-12-11T04:20:03-05:00",
+      "title": "Beat 33: Let's keep that picture for later",
+      "bullets": [
+        "New wording at the photo moment, as you asked",
+        "Plays in Ravi's voice until your cloned take arrives",
+        "\"Now, back to the tray.\" follows after a natural pause"
+      ],
+      "beats": "B033",
+      "timecode": "3:30-3:39",
+      "tag": "LIVE CHANGE",
+      "commit": "6648604",
+      "branch": "muse/sz-b033-lets"
+    },
+    {
       "version": "v45",
       "date": "2026-12-11T03:38:34-05:00",
       "title": "Tray labels now handwritten on the tray",
