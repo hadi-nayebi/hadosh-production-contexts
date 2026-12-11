@@ -1,0 +1,21 @@
+joined film (all keys except root _readme) byte-identical: True d0a29db362003f9f d0a29db362003f9f 3552468
+root _readme: only the SPLIT line text changed: True True
+key order equal: True
+fragment b001-005 bytes unchanged: True
+fragment b006-010 bytes unchanged: True
+fragment b011-015 bytes unchanged: True
+fragment b016-020 bytes unchanged: True
+fragment b021-025 bytes unchanged: True
+fragment b026-030 bytes unchanged: True
+fragment b031-035 bytes unchanged: True
+fragment b036-040 bytes unchanged: True
+beats 107 ['B001', 'B002', 'B003'] ... B107
+INFO    296 fields marked "draft: needs Hadi"
+SUMMARY 0 errors, 0 warnings; 107 beats, 10 units, 16 motifs, 23 root layers; smoothness hits 0
+BASE: SUMMARY 1671 errors, 0 warnings; 107 beats, 10 units, 16 motifs, 23 root layers
+player.js resolveIncludes: joined film identical (excl. root _readme): true c041ff06e2d2df5b beats 107
+INSERT TEST split rc 0 
+INSERT TEST b041-044 beats: ['B041', 'B042', 'B042a', 'B043', 'B044']
+INSERT TEST signal -b042a -> True | -b031b (no B031b) falls back to b031-035: True
+INSERT TEST rejoin equals edited monolith: True
+GAP TEST refused: True b045-048: starts at B045 but the previous stretch ended before B044 (gap or overlap)

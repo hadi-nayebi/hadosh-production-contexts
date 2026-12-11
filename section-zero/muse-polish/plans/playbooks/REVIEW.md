@@ -1,0 +1,58 @@
+# REVIEW / VERIFY: objective defect review of one commit → PASS / FAIL with evidence
+Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on the job branch: the verdict + evidence
+index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
+
+## Expected duration
+CHK median **1:29** (n=16, IQR 0:43–3:27) per check; a full stretch review = RND-R + 30 fps motion frames + sheets,
+expect 8–15 min. Log each check row.
+
+## Scope (PIPELINE_LESSONS §3.6)
+- **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
+  player), as Hadi will see them, **plus** only the checks the change touches (e.g. a JSON-P job: sync + pulse rule; a label
+  job: legibility over time; a motion job: motion f-by-f + rim) + validator + identity outside the range.
+- **Full panel** (steps 3–10 all) once per finished unit (a whole stretch before it is called done).
+- Grade against the professional reference / standard, never against our own previous version.
+- A FAIL never blocks other work: write the failing items as the next fix instruction (same run). A verdict is a signal; if it
+  is wrong, fix this playbook. Integration into the live branch still needs PASS (Hadi: only verified changes go live).
+
+## You run the plan's verification list
+Run exactly the PLAN's verification list for this change (+ validator + identity outside the range) and measure the plan's
+effectiveness metric AFTER with the same command; record BEFORE and AFTER. A check you think is missing goes to PLAN as a
+finding; do not improvise it into the verdict. Steps below are the methods those list rows refer to.
+
+## Inputs
+The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. The reviewer is never the executor.
+
+## Steps
+1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
+2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line.
+3. Motion, frame by frame: 30 fps PNGs of every changed range (`tools/render_slot.sh $PY system/capture/capture2.py <root> - --only f0,...,f1 --png-dir`),
+   contact sheets (≤ 24 frames/sheet). For every moving object: centroid track vs its surface (locked), arcs smooth,
+   no one-frame pops (opacity/brightness step > 0.25 in one frame), no back-steps.
+4. Rim crossings: objects exiting the tray never slide over the rim (check masks at the rim line).
+5. Label legibility over time: for every text/label on screen in the range, sample each 0.5 s; contrast vs its local
+   background ≥ 4.5:1 (WCAG) and no fade below that while the narration refers to it; grade keys included.
+6. Sync: pulses peak within 45 ms of the stressed onset (JSON-P table); voice clips aligned to the beat text; shutter only
+   at photo moments.
+7. Pulse rule: one per spoken mention, ≥ 0.5 s apart, never two objects at once, none decorative.
+8. Material progression: 1D = die-cut stickers, 2D = 3D objects, lift = refined 3D, inside the computer = alternating forms.
+9. Identity outside the change (known player nondeterminism, measured 22:40 by 718cb489: the same monolith rendered twice
+   gives 5 of 105 frames ≥ 223.4 s that differ by ≤ 8/255 in a 168×95 px box around the word-map halos, depending on render
+   history; audio renders differ by ≤ 1.8e-7 (−135 dBFS) inside the score crossfades. So: compare against TWO baseline
+   renders, and treat a frame as changed only if it differs from both; treat audio as identical below −120 dBFS.
+   An OBSERVE job should find the cause; the player should be deterministic.)
+   Identity outside the change: frames at every beat boundary outside the changed range md5-equal to the integration head.
+10. Audio: `--audio-only` of the changed range; listen; no ghost words, no clicks.
+11. Upload evidence (sheets, crops, clip) to Drive working/verify/<J>/; verdict doc with the checks table and links.
+12. **PASS** only if every check passes. FAIL → list each failing item as an instruction for a fix job (it goes back to
+    the same stretch owner). Story-leading observations go in a separate "for Hadi" list and never block PASS.
+13. `sz_job.py job end $J --status pass|fail --commit <reviewed sha> --deliverable <verdict link>` (the integrator requires
+    the reviewed sha in the commit column).
+
+## Worked example (real)
+v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps motion of 5 clips + sheets; live player 412×915
+(149 s load, 1629 assets, 0 failed) + 14 screenshots. Gap it missed: faded axis labels at B030 (caught by Hadi) → step 5
+is now mandatory.
+
+## Last step
+Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.

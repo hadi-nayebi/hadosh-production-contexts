@@ -1,0 +1,184 @@
+# Section Zero dispatch rules (parallel, document-driven pipeline)
+
+Written 2026-12-10 22:0x EST by 718cb489 for Ravi (orchestrator), from Hadi's requests 21:43–22:00.
+Tools: `tools/sz_job.py` (ledger, timing, locks, branches, API worktrees, commits, integration),
+`tools/render_slot.sh` (render queue), `tools/split_scene.py` + `tools/split_config.section-zero.json` (scene split),
+`system/capture/scene_include.py` / `MuseScene.resolveIncludes` (generic includes). Playbooks: `playbooks/*.md`
+(start with `playbooks/COMMON.md`).
+
+## 1. The flow: five document-driven stages
+```
+OBSERVE ──observation doc OBS-n──▶ PLAN ──instruction doc PLN-n + execution list──▶ EXECUTE (FIX family, 1 job per row)
+   ▲                                                                                    │ execution log EXE-J + commit on muse/sz-<stretch>
+   │                                                                                    ▼
+ Hadi flags / any job's finding ◀── CONDENSED doc CND-n ◀── integrator merge ◀── VERIFY (REVIEW family) verdict VER-J: PASS/FAIL
+```
+- Four job families (Hadi 21:49): **FIX** (EXECUTE: JSON edits, asset create/remove, audio, integration), **REVIEW/VERIFY**,
+  **PLAN** (incl. CONDENSED), **OBSERVE** (find problems, gather context, explore options e.g. the ending).
+- Plan types: a stretch plan (one talking point, usually 4–6 beats) (planning coordinator, `plans/INDEX.md`) or an improvement plan spawned by any
+  observation (a single defect, a cross-stretch theme, a generic tool change).
+- Every job has its own instruction doc (the upstream doc, or a per-row `PLN-n-<step>`), writes one output doc and makes one
+  commit. Docs carry upstream/downstream links (template: `playbooks/COMMON.md` §4).
+- Docs: local `plans/{observe,plan,execute,verify,condensed}/`, Drive `Section Zero/working/<stage>/`:
+  observe `1U-qvzfs9XowYifD3nuWVcyx-yzNdsZAc` · plan `1fys6iQKMUP1asivREnngJvySJCk8Y-xN` ·
+  execute `1YnWuV2Bf1t0mgqRcTsly4hOnK6SQHERg` · verify `1p8UUg7D7dBuMEMXBCZWJaBA7D3Ul6Ghf` ·
+  condensed `1qmwtinO0fLGJkKUwd4KKhtgBo0twbl0C` · playbooks (in working/plans) `1jZZEI7ZjNXiiL-0sTUoJ27_jWLJZIcbn`.
+  Upload: `/opt/hatch/bin/hatch_gws_cli drive +upload <ABS_PATH> --parent <ID>` (path first).
+- CONDENSE (from `plans/PIPELINE_LESSONS.md`): the only stage that shows Hadi anything, one screen, seven parts (shown to Hadi;
+  effectiveness verdict, "no effective change" forces an instruction fix in the same run; lessons edited IN PLACE into
+  playbooks/STANDARDS/plans; next-run checks; time vs medians; new jobs started; taste items for Hadi), ending
+  `CONDENSE GATE — PASS`. Sent to Hadi by the main chat once per merge, only after VERIFY fully passed. Template: COMMON §4.
+- Adopted rules (COMMON §4b): each job is a real folder `plans/jobs/<J>-<slug>/` (objective, instruction, timestamped run
+  records, done.md); docs short (job summaries < 600 words), stale state replaced not stacked; OBSERVE ends with a blind-spot
+  check and Hadi's flags enter as observations; PLAN writes success checks before execution; deviations go back to PLAN in
+  writing; VERIFY per change = owner's-eye (phone size, in motion) + touched checks, full panel per finished unit; a FAIL never
+  blocks, it becomes the next fix in the same run; verdicts are signals, not gates; no gates/scores/kill rules Hadi didn't ask
+  for; retire a job whose objective is wrong.
+
+## 2. Independent parts: who owns which file
+The scene is a ROOT file plus one FRAGMENT per stretch (4–6 beats around one talking point; list in the split config) (built by `tools/split_scene.py`, joined by the generic
+`$include`, proven frame- and sample-identical to the monolith):
+- `system/scenes/section-zero-b001-035.final.json` = **root**: objective, story, units, set, grade, warps, cameras, master,
+  score clips, shared assets/cues/tracks (everything that existed before the split), room + table, shell groups.
+- `system/scenes/section-zero/bNNN-MMM.json` = **fragment** (22 on v19: b001-005 … b106-107; 23 after P017 integrates: b001-005 … b036-040, b041-044, b045-048 … b105-107, see `plans/observe/OBS_stretches.md`): its beats, the render subtrees it
+  owns, its voice clips, its `-bNNN` signals/cues, and new assets/cues/tracks/signals it adds.
+- Subtree ownership is in `tools/split_config.section-zero.json`. Objects that live across stretches are owned where they
+  start (motor yacht, runabout: b021-025; arrows/pulses/kayak/canoe sets: b026-030). A B031 job that moves the motor yacht
+  locks **b021-025**. That is the one honest limit of a per-stretch split: list such cross-stretch rows in the plan so the
+  dispatcher serialises them.
+
+Rules:
+1. **One owner per file at a time.** A FIX job declares the files it edits: `sz_job.py job start ... --lock b021-025[,root]`.
+   The lock is an atomic directory `plans/locks/<name>`; a second job asking for it is refused and its JOBS row is marked
+   `queued`. `job end` releases it. Root edits (grade, master, score, shared assets) lock `root` and are rare.
+2. **One branch per stretch** `muse/sz-<stretch>` (plans/observe/verify docs: `muse/sz-plans`), created from the integration
+   branch by `sz_job.py branch`. A job works in an API worktree (`sz_job.py worktree <branch> <dir>`: the film tree at that
+   branch head; identical files come from the local mirror, the rest is downloaded) and commits with `sz_job.py commit`
+   (refuses if the branch moved: `sync` first). This is the git flow without a local clone (the token connector is API-only;
+   the existing push helpers already used the git data API). Never force, never HQ.json/main/opening-1d/dashboard.
+3. **Asset files are namespaced**: `system/scenes/assets/opening/muse/<stretch>/<job>-<name>.<ext>`; registered in that
+   stretch's fragment `assets`. Never overwrite a shared asset file in place.
+4. **Shared assets are made once by one job** (the plan names it; others depend on it). If two stretches need the same new
+   asset, it goes in the root (`root` lock) or in the earlier stretch's fragment.
+5. **Generic player/tool changes** (anything under `system/compiler`, `system/capture`, `tools/`) are their own PLAN →
+   EXECUTE → VERIFY with an identity proof (frames + audio unchanged where intended), integrated alone.
+
+## 3. How many workers at once (measured, this VM)
+Measured basis:
+- cgroup: **1.5 CPU, 6 GB** (VM shows 4 nproc / 8 GB; the cgroup is the real limit).
+- 21:46: 441 MB available, swap in use, 3–4 Chromium renderers of other workers at 0.4–0.75 GB each.
+- 21:59: 36 Chromium processes, 3.5 GB RSS; one capture/review Chromium with the film decoded ≈ 0.7–0.8 GB.
+- **22:00 (Ravi): load average 51 (1 min) / 43 (5 min) with ~10 workers; a 247-frame render took 6:00 instead of ~1:10 (×5).**
+- 22:01: load 44 / 43 / 26 (1/5/15 min).
+- Blender: scene peak ≈ 240 MB (logs), but CPU-bound: a 1.5-CPU box is saturated by one Cycles render
+  (stickers ~106–155 s per image alone).
+- Conclusion: renders do not run faster in parallel here; two concurrent renders each run ≥ 2× slower and push memory into
+  swap, and three or more stall everything (the 22:00 measurement). Throughput is best with **one render at a time**.
+
+- **/tmp is a 512 MB tmpfs** since the 22:10 VM restart (it was disk before): frame dumps, WAVs and clips must go under
+  `~/workspace/...` (e.g. the job folder), never /tmp. A full /tmp killed a capture (`OSError: No space left on device`) at 22:30;
+  the review audio cache `/tmp/muse-review-cache` also lives there (88 MB at 22:30).
+
+Caps:
+| kind | examples | max at once |
+|---|---|---|
+| **render slot** | Chromium capture/review (`capture2.py`, `review.py`), Blender, ffmpeg encodes, `--audio-only` mixes, live-page screenshots | **1** (`RENDER_SLOTS=2` only when `free -m` available > 2 GB and load(1 min) < 3) |
+| light | reading, planning, doc writing, JSON edits by script, validator (~18 s CPU), git API, Drive uploads | the rest, up to **12 workers total** |
+Every render-heavy command runs through the queue:
+```
+~/workspace/section-zero/polish/pipeline/wt/tools/render_slot.sh <command ...>     # (after the split lands: tools/render_slot.sh)
+```
+It waits for `plans/render.lock` (flock), runs niced, records the holder in `plans/render.lock.owner`. The warm review server
+(`review.py serve`) holds a Chromium permanently: only Ravi starts it, one per VM, and jobs submitted to it still take the slot.
+Ravi keeps ≤ 12 workers, prefers ≤ 2 FIX jobs that need renders queued at a time, and moves light jobs (OBSERVE reading, PLAN,
+docs) forward while the slot is busy. If load(5 min) > 6 or available memory < 900 MB, start no new worker.
+
+## 4. Review before merge
+- A FIX job's own checks never count as the verdict. A **different** worker runs REVIEW on the exact commit
+  (`playbooks/REVIEW.md`), writes `VER-<J>`, and ends with `--status pass|fail --commit <sha>`.
+- FAIL never blocks: the failing items become the instruction of a new FIX job on the same stretch, started in the same run
+  (same lock rules). A wrong verdict means the REVIEW playbook gets fixed.
+- Scope: per change = owner's-eye check at 412×915 in motion + the checks the change touches; full panel per finished stretch.
+- Only the integrator (Ravi, or one named worker; one integration at a time) runs `sz_job.py integrate muse/sz-<stretch>
+  --review <J>`. It refuses unless that REVIEW passed on the branch head, and unless the live branch has not touched the same
+  files since the fork. It makes ONE squashed commit on `muse/section-zero-polish` (one version step on Hadi's live player),
+  then forwards the stretch branch. Then the live page is checked at 412×915 (PUSH-INTEGRATE playbook). Hadi's live player
+  only ever gets reviewed changes.
+
+## 5. Who decides what (Hadi 22:15)
+- **The plan decides every minor/standard choice** from `plans/STANDARDS.md` (easing, pulse timing, contrast, pauses, loudness,
+  motion arcs, label placement, shadow/material per the progression rule, fixing any defect, matching the approved Doc text).
+  These are not sent to Hadi as taste; the plan cites the standard and they run automatically.
+- **Only story-leading-edge decisions go to Hadi**: the ending, the text-calculator landing, the Attention and Prediction
+  sections, wording/story changes, new directions for a unit. The plan lists them as proposals; Ravi brings them to Hadi one at a
+  time; only his approved answer becomes execution-list rows.
+- Beats 021+ work still waits for Hadi's go per stretch (his consolidation of the stretch plan); plans can be ready earlier.
+
+## 6. Job ledger and timing (every job)
+`plans/JOBS.md` (written only by `sz_job.py`, file-locked):
+```
+| job | family | category | stretch | agent | title | start (EST) | end (EST) | took | status | effective | commit | deliverable | note |
+| J0007 | REVIEW | REVIEW | b021-025 | 1a2b3c4d | verify J0005 label contrast | 2026-12-10 22:40:01 | 2026-12-10 22:51:13 | 11:12 | pass | effective: min contrast 2.1→6.3 | [abc1234](https://github.com/.../commit/abc1234…) | [VER-J0007](drive link) | |
+```
+- family ∈ FIX, REVIEW, PLAN, OBSERVE; category = playbook name (JSON-1, JSON-M, JSON-P, IMG-T, IMG-C, BL-S, BL-SEQ,
+  ASSET-REMOVE, AUD-V, AUD-M, RND-R, REVIEW, OBSERVE, PLAN, CONDENSED, PUSH-INTEGRATE).
+- status: queued → running → done (FIX) / pass / fail (REVIEW) / blocked → merged (integrator sets it on the FIX and REVIEW rows).
+- effective = set by CONDENSE (and corrected by Ravi's audit): `effective: <metric before→after>` | `no effect` | `faked`.
+- commit = the job's commit link (REVIEW: the commit it reviewed); deliverable = Drive link of its output doc.
+- `job start` / `job end` take the real EST clock; `job end` appends the matching TIMINGS.md row
+  (`| MM-DD HH:MM:SS–HH:MM:SS | <category> | J… family stretch: title (status) | took | id8 | commit deliverable |`).
+  Sub-steps worth their own median (each RND-R render, each Blender run) are logged as extra TIMINGS rows with
+  `TZ=America/New_York date` taken at start and end.
+- Workers also log spawn/finish in `tldr/AGENT_LOG.md` (`| id8 | role | YYYY-MM-DD HH:MM:SS | running |`).
+- The TLDR reads JOBS.md for workers by family (running/queued per family, pass/fail counts, lag vs the category median).
+- Every playbook ends with: **append/update your JOBS.md row.**
+
+## 7. Plan owns both lists; effectiveness is measured (Hadi 22:15)
+- **PLAN writes the EXECUTION LIST and the VERIFICATION LIST** (plus the context each job needs). EXECUTE jobs only run their
+  execution-list rows: they never invent steps or write their own checks (a step that cannot be done as written goes back to
+  PLAN in writing). VERIFY jobs only run the verification list (plus the universal validator/identity checks); a check they
+  think is missing is reported to PLAN as a finding, not improvised into the verdict.
+- **Every plan defines before/after numbers** that prove its observation is resolved: the metric, how it is measured
+  (script/command), the BEFORE value measured now, and the target AFTER (e.g. "min label contrast B030 188.2–195.9 s:
+  2.1:1 → ≥ 4.5:1, `tools/contrast_probe.py`"; "pulse peak − onset: 120 ms → ≤ 45 ms"; "one-frame pops: 3 → 0").
+- VERIFY measures the AFTER with the same command and records both numbers with evidence. CONDENSE marks each job
+  **effective** (metric met, observation resolved), **no effect** (metric unchanged or observation still visible) or
+  **faked** (claimed but evidence missing/contradicting), and writes it to the `effective` column. "No effect" forces an
+  instruction fix in the same run; "faked" also triggers the audit below on that agent's other jobs.
+
+## 8. Fakery audit (Ravi, regularly)
+Every ~30 min while jobs run, and before each CONDENSE is sent to Hadi, Ravi (or a REVIEW worker he names, never the job's
+own agent) samples finished jobs (all jobs since the last audit when ≤ 5, else 5 incl. every PASS that is about to merge):
+1. **Evidence exists**: every claim in the EXE/VER doc links a file/frame/clip/commit that exists (open it; Drive link resolves,
+   commit sha is on the branch via `gh.py`, PNG/clip is not empty and shows the claimed beat/time).
+2. **Checks actually ran**: the command output quoted in the doc can be reproduced: rerun the cheapest check (validator
+   SUMMARY line, one metric probe, md5 of 2 identity frames) and compare. A quoted number that does not reproduce = faked.
+3. **Clock is real**: JOBS/TIMINGS start/end agree with git commit times and Drive upload times (no future or back-filled times).
+4. **Numbers moved**: the plan's BEFORE/AFTER metric values are measured, not copied from the target.
+5. **Diff matches the instruction**: the commit's changed files/keys equal the execution-list rows (no extra edits, no missing rows).
+Result per job: OK / FAKED (+ which item). FAKED → `effective` set to `faked`, the job's commit is reverted on its stretch branch
+by a new FIX job (never force-push), the agent is not reused, and the audit line goes into the next CONDENSE and the TLDR.
+Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
+
+## 9. Dispatch procedure (Ravi)
+1. Take the next approved PLN doc; for each execution-list row in dependency order: check its lock is free and the render
+   queue length; spawn a worker with the row as instruction (playbook name, lock list, branch, upstream doc link).
+2. When a FIX row ends `done`, spawn its REVIEW worker (different agent).
+3. On PASS, integrate (one at a time), check live at 412×915, then a CONDENSE job writes CND-n; the main chat sends Hadi that CND
+   (one screen + voice). Nothing else is shown to Hadi as progress.
+4. Keep OBSERVE workers sweeping integrated ranges (fresh eyes on legibility, motion, sync) so Hadi only flags taste.
+
+## 10. Pending queue and running mix (Hadi 22:53)
+- New work becomes a PENDING job immediately: `plans/jobs/pending/P###.md` with a 50–100 word objective, stage, stretch/lock, upstream link; listed in `plans/QUEUE.md`.
+- Ravi keeps about 9 jobs running at all times (never 10+), spread across stages: some big PLAN/OBSERVE, some EXECUTE, some VERIFY/REVIEW, 1–2 specific tool jobs. Render cap (§ caps) still holds: render jobs queue on the slot.
+- When a job finishes, Ravi picks the next pending job that has its locks and inputs free, marks it running in QUEUE.md, and spawns it. No asking Hadi.
+
+## 11. Stretches are 4–6 beats by talking point (Hadi 23:17)
+- A stretch = consecutive beats around ONE talking point; 4–6 beats is the starting distribution (3 or 7 only with a written
+  `size_reason`). Source of truth: `tools/split_config.section-zero.json` → `stretches: [{id, from, to, talking_point}]`;
+  `tools/split_scene.py` refuses gaps, overlaps and out-of-range sizes. Evidence and the B001–107 grouping: `plans/observe/OBS_stretches.md`.
+- Beat ids are stable: never renumber. A new beat takes the previous id plus a letter (B042a, B042b); a deleted id is never reused;
+  display order = order in the joined beats. Membership is positional (between `from` and `to`), so an inserted beat joins its stretch
+  and the stretch id / fragment file name never change. Plans, jobs, branches and locks use the stretch id (`muse/sz-b041-044`).
+- Regrouping touches the root include lists, so it lands as one integration holding the `root` lock while no job holds an affected
+  fragment. Finished/in-flight stretches keep their ids.

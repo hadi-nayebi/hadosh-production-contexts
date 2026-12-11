@@ -1,0 +1,33 @@
+# PLAN: observation or stretch (4–6 beats, one talking point) → instruction doc + execution list
+Family: PLAN. Output: `PLN-<n>` (Drive working/plan/, mirror `plans/plan/`), commit on `muse/sz-plans`. Light.
+
+## Expected duration
+Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no median yet. Stretch plans are iterated
+≥ 2× against STANDARDS.md plus a cross-plan review (AGENTS 21:38).
+
+## Steps
+1. Job start (`--family PLAN --cat PLAN`). Read the upstream (observation or stretch brief `plans/BRIEF.md`,
+   `plans/CONTEXT.md`, `plans/STANDARDS.md`), ChatGPT's version of the stretch, Hadi's decisions (DECISIONS.md).
+2. Write the instruction doc (COMMON §4 PLAN template). Split every change into execution-list rows, one job category
+   each (this folder's playbooks), naming the fragment/asset each row OWNS. Rows that touch the same fragment are
+   sequential (depends-on), rows on different fragments run in parallel. Shared assets: exactly one row makes them.
+2a. **Effectiveness metric**: the before/after numbers that prove the observation is resolved (metric, command, BEFORE
+   measured now, target AFTER). No plan without one.
+2c. **Verification list**: the checks VERIFY will run (method, pass condition, evidence). EXECUTE and VERIFY only run your lists.
+2b. Write each row's **success check now, before execution** (what VERIFY looks at, on the rendered thing at 412×915, in motion).
+3. Decide minor/standard choices yourself from STANDARDS.md (cite the clause); they auto-run. Only story-leading-edge choices
+   (ending, text calculator, Attention, Prediction, wording/story) become proposals for Hadi.
+4. Review criteria for VERIFY (which checks matter most here).
+5. Iterate (≥ 2 passes against STANDARDS.md), write `plans/plan/PLN-<n>.md`, upload, commit, add rows to the dispatcher
+   queue (JOBS.md rows with status `queued`, one per execution-list row: `sz_job.py job start` is done by the worker; the
+   planner lists them in the doc's execution list with their playbook names).
+
+## Deviations
+An EXECUTE job that cannot follow a row writes why in its log and stops that row; the planner amends the doc (revision
+PLN-n.r2, old → new row) the same run, then the row continues.
+
+## Worked example
+`plans/` B021–025 v1 by 388d4c1e (planning coordinator 42e986f8): plan compared with ChatGPT's version and STANDARDS.md.
+
+## Last step
+Append/update your JOBS.md row: `sz_job.py job end $J --status ... --deliverable <Drive link of output doc>` (see COMMON.md §5), and link your doc downstream of its instruction.
