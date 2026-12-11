@@ -5356,7 +5356,7 @@
   "audio-2": [
    {
     "id": "voice-07",
-    "asset": "voice-07-take",
+    "asset": "ravi-b007",
     "time": [
      23.565,
      33.325
@@ -5367,7 +5367,8 @@
      "hadi": null,
      "ravi": "ravi-b007",
      "previous": "voice-07-take"
-    }
+    },
+    "why_voice": "P110: B007 wording is final (\"…the language model that researchers at Google built.\"); the only Hadi recording says the rejected \"transformers\" line, so both modes play the Ravi take until Hadi's clone of the ticked wording arrives (HQ m-muse-012)."
    },
    {
     "id": "voice-08",
