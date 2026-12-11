@@ -211,3 +211,5 @@
 2026-12-11 05:29:58 | J0132 | p110-0b597ff4 | INTEGRATE A 13977da live (review J0136)
 - 05:31 b828e30f J0138 P112 done → live a246ed6 v64 (review J0168 pass)
 2026-12-11 05:32:17 | J0132 | p110-0b597ff4 | pipeline/wt refreshed to 13977da (36 files, blob-verified)
+| 2026-12-11 05:33 | 8cf4a05e | P115/J0169 CONDENSE REVIEW+JSON-M+TOOL | finished: CND-3/4/5, playbooks edited, new TOOL.md |
+| 2bb75a6e | J0125 review P086-V082 B082a-d | 2026-12-11 04:56:20 | running |
