@@ -4,6 +4,36 @@
   "show": 5,
   "entries": [
     {
+      "version": "v55",
+      "date": "2026-12-11T04:55:39-05:00",
+      "title": "Pick the voice: yours or Ravi only",
+      "bullets": [
+        "Two voice buttons under Play.",
+        "Your voice + Ravi: Ravi fills gaps.",
+        "Voice button in controls switches it."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "2c04733",
+      "branch": "muse/sz-tool-voicemodes3"
+    },
+    {
+      "version": "v54",
+      "date": "2026-12-11T04:46:50-05:00",
+      "title": "Play button fixed",
+      "bullets": [
+        "Play no longer waits for sound to start.",
+        "If a browser blocks sound, the picture still plays and a note says so.",
+        "Tap the note to try sound again."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "6d45b39",
+      "branch": "muse/sz-p092-play"
+    },
+    {
       "version": "v51",
       "date": "2026-12-11T04:31:25-05:00",
       "title": "Narration placed from 5:00 to the end",
