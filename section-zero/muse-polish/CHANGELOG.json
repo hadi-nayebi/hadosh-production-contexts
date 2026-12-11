@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v85",
+      "date": "2026-12-11T09:13:15-05:00",
+      "title": "🎬 Removed everything after 4:00 for rebuild",
+      "bullets": [
+        "Beats 36 onward taken out",
+        "Will be rebuilt from ChatGPT's original assets",
+        "The film now ends at 4:01, the music closing on its resolving bar"
+      ],
+      "beats": "B036-B109",
+      "timecode": "4:00–end",
+      "tag": "LIVE CHANGE",
+      "commit": "a66e914",
+      "branch": "muse/sz-cut-after-b035"
+    },
+    {
       "version": "v84",
       "date": "2026-12-11T08:48:48-05:00",
       "title": "Beats 79–87: labels inside the frame",
