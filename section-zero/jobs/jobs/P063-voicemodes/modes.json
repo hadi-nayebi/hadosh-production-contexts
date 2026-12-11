@@ -1,0 +1,5 @@
+{"default": "mixed",
+ "why": "Hadi 2026-12-11 02:57: two voice modes on the live player. MIXED = Hadi's cloned voice wherever a take of the CURRENT wording exists, Ravi's voice where it doesn't. RAVI ONLY = Ravi's voice for every line. 'previous' = an older take of different wording, played only until a current take exists in either voice. One timeline serves both modes: Ravi takes are length-matched to the Hadi take (±3 %), never time-stretched (compiler/v2/VOICE_MODES.md).",
+ "modes": {
+  "mixed": {"label": "My voice + Ravi", "order": ["hadi", "ravi", "previous"], "expect": "hadi"},
+  "ravi": {"label": "Ravi only", "order": ["ravi", "hadi", "previous"], "expect": "ravi"}}}
