@@ -102,7 +102,7 @@ class Renderer:
     def render(self, job, log=print):
         scene = pathlib.Path(job['scene']).resolve(); spec = scene_include.load(scene)
         W, H = spec['size']; s = job['scale']; vp = (int(W * s) // 2 * 2, int(H * s) // 2 * 2)
-        t0 = time.time(); page = self._page(scene, vp)
+        t0 = time.time(); page = self._page(scene, vp); self.png_key = None
         self.rev += 1
         try:
             if self.fresh and self.first_scene == scene: info = page.evaluate('window.museReady')   # just loaded by goto
@@ -126,6 +126,44 @@ class Renderer:
             ff.stdin.write(page.screenshot(type='jpeg', quality=job['quality']))
         ff.stdin.close(); ff.wait()
         log(f'{n} frames in {time.time() - t1:.1f}s ({(time.time() - t1) / max(1, n):.3f}s/frame)')
+        return info
+
+    def png(self, job, log=print):
+        """P045: full-size PNG check frames on the SAME warm page (no 2nd browser = no extra RAM). Pixel-identical to
+        capture2 --only: viewport = scene size, dpr 1, stage unscaled, review overlay hidden, museFilm.renderFrame(f),
+        clipped PNG screenshot. The page is put back to its review size afterwards."""
+        scene = pathlib.Path(job['scene']).resolve(); spec = scene_include.load(scene); W, H = spec['size']
+        vp = self.vp or (int(W * 0.5) // 2 * 2, int(H * 0.5) // 2 * 2)
+        # film already on the page from the same files (scene + fragments + every asset, by mtime)? keep it: no reload
+        files = [pathlib.Path(x) for x in scene_include.fragment_files(scene)] + [
+            (scene.parent / a['src'].split('?')[0]) for a in (spec.get('assets') or {}).values() if isinstance(a, dict) and a.get('src') and '://' not in a['src']]
+        key = (str(scene), tuple((str(f), f.stat().st_mtime_ns if f.exists() else 0) for f in files))
+        t0 = time.time(); page = self._page(scene, vp)
+        if self.fresh: self.png_key = None
+        if getattr(self, 'png_key', None) == key:
+            info = page.evaluate('window.museFilm && {fps: museFilm.fps, frames: museFilm.frames, size: museFilm.spec.size}')
+            log('scene unchanged: reused loaded film')
+        else:
+            self.rev += 1
+            try:
+                if self.fresh and self.first_scene == scene: info = page.evaluate('window.museReady')
+                else: info = page.evaluate(LOAD_JS, scene_url(scene, self.rev))
+            except Exception:
+                self.page.close(); self.page = None; self.png_key = None; raise
+            self.png_key = key
+            log(f'scene loaded in {time.time() - t0:.1f}s')
+        page.set_viewport_size({'width': W, 'height': H})
+        page.evaluate("""() => { document.getElementById('stage').style.transform = 'none';
+            document.querySelectorAll('body>div[style*="z-index: 2147483647"]').forEach(e => e.style.visibility = 'hidden'); }""")
+        out = pathlib.Path(job['png_dir']); out.mkdir(parents=True, exist_ok=True); t1 = time.time()
+        try:
+            for f in job['frames']:
+                page.evaluate('f => window.museFilm.renderFrame(f)', f)
+                (out / f'{f:05d}.png').write_bytes(page.screenshot(clip={'x': 0, 'y': 0, 'width': W, 'height': H}, type='png'))
+        finally:
+            page.set_viewport_size({'width': vp[0], 'height': vp[1]})
+            page.evaluate("""() => document.querySelectorAll('body>div[style*="z-index: 2147483647"]').forEach(e => e.style.visibility = '')""")
+        log(f'{len(job["frames"])} png frames in {time.time() - t1:.1f}s')
         return info
 
 # ---------------------------------------------------------------- audio (same JSON mix as the final render, cached)
@@ -230,7 +268,27 @@ def run_job(job, renderer=None, log=print):
         try: return r.render(job, log)
         finally: r.b.close(); r.pw.stop()
 
+def _drop_render_locks():
+    """J0081: a long-lived server must never hold a render-queue lock (plans/render*.lock). If it was started inside a
+    render_slot hold it inherits that lock's fd and blocks every render for as long as it lives (02:31 EST 2026-12-11,
+    ~8 min). Close every such fd first, then refuse to start, so the caller restarts it outside the slot."""
+    found = []
+    for fd in os.listdir('/proc/self/fd'):
+        try: tgt = os.readlink(f'/proc/self/fd/{fd}')
+        except OSError: continue
+        if os.path.basename(tgt).startswith('render') and '.lock' in os.path.basename(tgt) and not tgt.endswith('.owner'):
+            found.append((int(fd), tgt))
+    for fd, _ in found:
+        try: os.close(fd)
+        except OSError: pass
+    return found
+
 def serve_forever():
+    held = _drop_render_locks()
+    if held:
+        print('review server REFUSED: started holding render lock fd(s) ' + ', '.join(f'{fd}->{t}' for fd, t in held)
+              + ' (closed). Start it OUTSIDE render_slot: bash plans/jobs/J0067-warm-activate/restart.sh', file=sys.stderr, flush=True)
+        sys.exit(3)
     r = Renderer(); lock = threading.Lock()
     srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(4)
     PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid()}))
@@ -242,7 +300,7 @@ def serve_forever():
             try:
                 job = json.loads(f.readline())
                 send = lambda m: (f.write(json.dumps(m) + '\n'), f.flush())
-                info = r.render(job, lambda s: send({'log': s}))
+                info = (r.png if job.get('kind') == 'png' else r.render)(job, lambda s: send({'log': s}))
                 send({'done': True, 'info': info})
             except Exception as e:
                 try: f.write(json.dumps({'done': False, 'error': repr(e)}) + '\n'); f.flush()

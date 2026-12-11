@@ -162,18 +162,19 @@
     ]
    },
    "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-05_voice.wav, assets/voice/lines/B033-01_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav",
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B033-01_voice.wav, assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
     "clips": [
      "voice-b032-05",
      "voice-b033-01",
+     "voice-b033-02",
      "voice-033b",
      "score-6",
      "score-7"
     ],
-    "missing": "\"Now, back to the tray.\" has no clean take yet (requested from ChatGPT); its slot is left free (about 212.9-214.1 s). The B033b file holds only \"Can you spot another pair whose arrows point in similar directions?\"."
+    "voice_note": "\"Now, back to the tray.\" restored 2026-12-11 (P053): Codex take B033-02 (m-muse-005). B033b holds only \"Can you spot another pair whose arrows point in similar directions?\". B033-01 re-take pending (P050)."
    },
    "status": "built in system (batch 7, section-zero-b001-035.json; awaiting Hadi review)"
   },
@@ -23437,6 +23438,11 @@
    "src": "assets/opening/muse/b031-035/J0065-snapshot-6322.webp",
    "sha256": "dab18bd7829ba110df1f1523425ce12de8fbe492fae49693606eaf7edf0c34c3",
    "note": "B033 print picture remade (P048/J0065, 2026-12-11): the system's own render of frame 6322 with the handwritten tray labels, same crop [86,145,1134,532] via tools/snapshot_b031_035.py; replaces snapshot-6322 (which still showed the old label look), so the photo matches the tray it was taken of."
+  },
+  "line-b033-02": {
+   "src": "assets/voice/lines/B033-02_voice.wav",
+   "sha256": "e33a3326cd0977cc92c59265319f1f41de41f2f444e6fc3cf89012c9f0abd5d7",
+   "note": "\"Now, back to the tray.\" 48 kHz 24-bit mono, cloned voice. Codex delivery m-muse-005 (2026-12-10 17:53), Drive Hadosh Studio - Muse/Section Zero/working; checksum matches Codex note. Placed by P053 (J0071)."
   }
  },
  "audio_runs": {
@@ -23500,6 +23506,16 @@
     ],
     "gain": 1.1761,
     "why": "B033 sentence: speech starts 208.915, just after the shutter flash (208.633), 0.40 s after S5 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+   },
+   {
+    "id": "voice-b033-02",
+    "asset": "line-b033-02",
+    "time": [
+     212.682,
+     214.592
+    ],
+    "gain": 0.7852,
+    "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.031-214.298 (file speech 0.349-1.616 s), 0.65 s before B033b's question (speech from 214.948) so the two read as one turn back to the tray; 0.92 s after \"Keep that picture for later.\" (speech ends 212.113) as a topic turn, about 0.6 s once the slower B033-01 re-take (P050) lands. Gain 0.7852 brings the file (-19.3 LUFS) to -21.4 LUFS like B032-01..05, incl. the -1 dB voice rule."
    },
    {
     "id": "sfx-shutter-b033",

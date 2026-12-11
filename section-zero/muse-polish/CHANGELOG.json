@@ -4,6 +4,20 @@
   "show": 5,
   "entries": [
     {
+      "version": "v37",
+      "date": "2026-12-11T02:48:10-05:00",
+      "title": "Beat 33: 'Now, back to the tray.' restored",
+      "bullets": [
+        "The missing line is back in your voice",
+        "It sits between the photo and the question"
+      ],
+      "beats": "B033",
+      "timecode": "3:32–3:36",
+      "tag": "LIVE CHANGE",
+      "commit": "4ff0594",
+      "branch": "muse/sz-b033-tray"
+    },
+    {
       "version": "v32",
       "date": "2026-12-11T02:09:10-05:00",
       "title": "New 3D line tool for later scenes",
