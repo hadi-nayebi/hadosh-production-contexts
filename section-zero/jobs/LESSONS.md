@@ -55,3 +55,4 @@
 | 2026-12-11 06:14:11 | J0182 | REVIEW | none: leak sweeps should include every slate/build boundary frame, not only mid-beat |
 | 2026-12-11 06:20:33 | J0183 | REVIEW | none: fix matched J0182 diagnosis; FU = slate dissolve instead of card-fade+hard cut |
 | 2026-12-11 06:21:52 | J0171 | JSON-M | JSON-M: audit step 5 → adds params.json grid-search against audit issue count + glass on its own canvas behind arrows (edited in place) |
+| 2026-12-11 06:22:25 | J0132 | COMPOSITE | Nodes under root film clock are film-local (T-2.1333): generate slate times through the clock; a slate must outlast the next built stretch's bg fade-in; layers ending at 1e9 leak wherever a later stretch has a gap — end every stretch layer at its hand-over |
