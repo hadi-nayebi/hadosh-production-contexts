@@ -1,5 +1,20 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 16:36 batch (hourly improve, collector v13 + page v10)
+### Collector (data) — v13 (4 fixes, all verified in pushed snapshot id 63, 16:43:35 EST)
+- [x] 2026-12-11 16:36 skip-nobeat rows (B069/B070 CODE, "no B069/B070 in final_script") counted as pending — classifier in joblist() + swarms() now treats any 'skip-*' as skipped; skipped 125 -> 127, matches jobstats.py; pending no longer inflated
+- [x] 2026-12-11 16:36 5 new 'unlabelled' swarm rows (TXT/CAM/MAT/TRN/AQ, pilot kinds from Hadi 16:05 context-space work, rows 2244+) — registered in SWARMS with real from/to labels; zero 'unlabelled' rows remain. INFRA (GIT-WORKFLOW job, job files only, no view row yet) labelled too so it never shows unlabelled when it lands
+- [x] 2026-12-11 16:36 Reviews origin read "silent since 08:53" (465 min) while the new sz-reviews-git-memory loop was running — source switched to hidden_files/git-review/LOG.md (runs 16:20, 16:33 + 1 earlier); Reviews now active, 3 runs last hour. Old obs files kept as fallback only
+- [x] 2026-12-11 16:36 Main origin last_activity was QUEUE.md mtime 12:46 — read as quiet for 4 h while 15–17 HQ acks landed in the last hour. Now the latest of QUEUE mtime and latest HQ message time (16:47 at verification)
+- [ ] Tree groups still the pre-ARC 6 groups (G1–G6, 00:33 locked arc) — Hadi dictated the whole-section skeleton 16:35 (ARC-1…17, plans/context/HADI_ARC_20261211-1635.md, "drives the whole work system"); scorer groups live in completeness.py UNITS, a Context decision — dashboard cannot remap unilaterally. Carry over until Context maps ARC steps to groups
+- [ ] Snapshot size 367 KB and growing (tree beat_list carries full narration text + long GitHub links per beat, ~209 KB). Pushes every 5 min; consider a slim snapshot for the 5-min push (drop 'text'? page use unknown — check before cutting)
+- [ ] Claimed bucket: 2 claimed rows counted as pending (jobstats.py has claimed as its own status; jobfiles panel shows it separately). Decide: own Jobs tile, or keep in pending — page tiles must still sum to total either way
+- [ ] Ghost semantics: collector ghost (no live agent mentions the job id) vs jobstats ghost (front-matter age) disagree — 16:37 snapshot ghost_running 5, jobstats ghost list 3. RES-SCOUT-1613 was a false positive: productive work (created RES rows) under other ids while its own file stayed silent. A ghost check that also looks at recent commits/rows by family would fix it; too deep for this hour
+- [ ] Job-files drift still growing: files 2253/135 vs view 2246/125 (lag 7 rows, done lag 10); reviewed 79 in job files vs 77 STATS rows. View regenerates via SWEEP; footnote shows it, but the lag keeps growing while the ctx loop times out
+### Page (Space) — v10 (edit dispatched 16:44, building)
+- [ ] Versus "no data" for Noema jobs-done/running (noema.joblist_rows null by design) — v10 edit: drop those two rows for Noema, show noema.stats instead (16 rows / 7 reviewed / 4 effective / 9 pending-review). Verify on the page once the build lands; 412×915 capture still missing (probe presets are 390 px only)
+- [ ] Job-type view: single vs composite, beat create/update/improve/review, asset, JSON (needs a job-type source; JOB-TYPES.md/COMPOSITE.md rows not yet in any job list)
+
 ## 2026-12-11 15:46 batch (hourly improve)
 ### Collector (data) — v10 (committed 1ec1a47) + v10 second batch (this run, 16:0x)
 - [x] 2026-12-11 15:46 duplicate-done rows (9) counted as pending — new 'duplicate' bucket in joblist + swarms; matches jobstats.py taxonomy (duplicate 9)
