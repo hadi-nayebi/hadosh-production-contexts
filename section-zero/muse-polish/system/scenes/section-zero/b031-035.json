@@ -249,10 +249,9 @@
     "layers": [
      {
       "layer": "word-map",
-      "why": "dashed guides from the size axis to both points, the speedboat's point pulses, then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
+      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"speedboat\", then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
       "props": [
        "size-guides",
-       "speedboat-ring-pulse",
        "word-chips/speedboat-set",
        "ray-speedboat-amber"
       ]
@@ -2764,13 +2763,7 @@
          ],
          "scale": {
           "base": 1,
-          "add": [
-           {
-            "signal": "pulse-kayak-b032",
-            "out": "scale",
-            "gain": 1
-           }
-          ]
+          "add": []
          }
         },
         "why": "the \"kayak\" word chip. Remade asset (final round 2026-12-10).",
@@ -3539,6 +3532,11 @@
               "signal": "pulse-speedboat-b034",
               "out": "scale",
               "gain": 1
+             },
+             {
+              "signal": "pulse-speedboat-b035",
+              "out": "scale",
+              "gain": 1
              }
             ]
            }
@@ -3630,6 +3628,11 @@
             "add": [
              {
               "signal": "pulse-speedboat-b034",
+              "out": "scale",
+              "gain": 1
+             },
+             {
+              "signal": "pulse-speedboat-b035",
               "out": "scale",
               "gain": 1
              }
@@ -23387,50 +23390,50 @@
   "pulse-canoe-b032": {
    "type": "pulse",
    "at": "say-canoe-b032",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B032: \"canoe\" (word onset, word_times.json)"
-  },
-  "pulse-kayak-b032": {
-   "type": "pulse",
-   "at": "say-kayak-b032",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B032: \"kayak\" (word onset, word_times.json)"
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B032: \"canoe\" stressed onset 199.230 (DEFECTS_B001-035 energy onset); cue = onset - 0.17, peak = onset - 0.02"
   },
   "pulse-canoe-b032b": {
    "type": "pulse",
    "at": "say-canoe-b032b",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B032: \"canoe\" (word onset, word_times.json)"
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B032: \"canoe\" (2) stressed onset 204.865 (DEFECTS_B001-035 energy onset); cue = onset - 0.17, peak = onset - 0.02"
   },
   "pulse-houseboat-b034": {
    "type": "pulse",
    "at": "say-houseboat-b034",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B034: \"houseboat\" (word onset, word_times.json)"
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B034: \"houseboat\" stressed onset 220.408 (DEFECTS_B001-035 energy onset); cue = onset - 0.17, peak = onset - 0.02"
   },
   "pulse-speedboat-b034": {
    "type": "pulse",
    "at": "say-speedboat-b034",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B034: \"speedboat\" (word onset, word_times.json)"
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B034: \"speedboat\" stressed onset 221.243 (DEFECTS_B001-035 energy onset); cue = onset - 0.17, peak = onset - 0.02"
+  },
+  "pulse-speedboat-b035": {
+   "type": "pulse",
+   "at": "say-speedboat-b035",
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B035: \"speedboat\" word start 229.818 (VER-J0008 F1); cue = start - 0.17, peak = start - 0.02; applied to chip-speedboat + chip-speedboat-amber (origin [0.5, 0.5], at rest until 233.5) because ray-speedboat-amber-ring opacity is 0 from 222.3, so scaling it would be invisible"
   }
  },
  "cues": {
-  "say-canoe-b032": 199.295,
-  "say-kayak-b032": 199.655,
-  "say-canoe-b032b": 204.77,
-  "say-houseboat-b034": 220.573,
-  "say-speedboat-b034": 221.383
+  "say-canoe-b032": 199.06,
+  "say-canoe-b032b": 204.695,
+  "say-houseboat-b034": 220.238,
+  "say-speedboat-b034": 221.073,
+  "say-speedboat-b035": 229.648
  },
  "tracks": {},
  "assets": {
