@@ -10784,6 +10784,9 @@
    "fadeIn": 1.0,
    "fadeCurve": "equalPower",
    "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 17.227 (old 15.082 + delta): back on the clean-dialogue clock for B033b-B035 (cut = stem + 14.733 s), like the cut's music from 217 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+  },
+  {
+   "$include": "section-zero/b041-045.json#/audio_runs/audio-b041"
   }
  ],
  "master": {
@@ -11506,6 +11509,9 @@
    },
    {
     "$include": "section-zero/b031-035.json#/nodes/in-film-7"
+   },
+   {
+    "$include": "section-zero/b041-045.json#/nodes/in-film-b041"
    }
   ],
   "clock": [
@@ -14394,5 +14400,15 @@
    },
    "tilt_why": "tilt-room-x/y: the B021 tilt stills were drawn for ChatGPT's 1.0 tray; under the shared push camera the room behind is shifted so the physical tray stays put on the table while the camera lowers"
   }
+ },
+ "spaces": {
+  "$include": [
+   "section-zero/b041-045.json#/spaces"
+  ]
+ },
+ "styles": {
+  "$include": [
+   "section-zero/b041-045.json#/styles"
+  ]
  }
 }
