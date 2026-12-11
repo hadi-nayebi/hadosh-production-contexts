@@ -51,6 +51,8 @@ Purpose: make each beat PLAN-READY. The consumer is the PLAN job: it turns `read
 File layout of <BEAT>.md: `plan_ready:` line · ## CLOCK · ## STABLE · ## EVENTS · ## PROPOSED · ## HADI · ## GAPS / OPEN QUESTIONS · ## PASSES.
 
 ## v12 SOURCES (Hadi via main chat 12:08–12:10; audit: 2,881 cites = memory notes 346, intake only 6/27 folders, live JSON 17, git 0, Doc comments 0, chats 0)
+> HQ hq-20261211-1356: for every pass on B036-B070, plans/context/HADI_WALKTHROUGH_20261211-1352.md is a MANDATORY source — quote the matching step (src: hadi-chat 2026-12-11 13:52); log any conflict with cut/transcript as an OPEN item, never resolve it.
+
 Memory notes are Ravi's second-hand summaries: POINTERS ONLY, never the cited source. EVERY pass opens, in this order, and fills `## SOURCES READ` (| source | read y/n | what it gave |):
 1. Live fragment JSON for STABLE (gh.py GET .../section-zero/scenes/section-zero/<frag>.json?ref=muse/section-zero-polish).
 2. Cut MP4 frames every 0.5 s over the beat's cut range from CLOCK.md (ffmpeg -ss on ~/workspace/section-zero/polish/review-cut-2e35928.mp4).
