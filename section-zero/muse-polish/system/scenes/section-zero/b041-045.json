@@ -2,6 +2,187 @@
  "_readme": "Context-only collection: beats planned, not built. Not included by the root until built.",
  "beats": [
   {
+   "id": "B041",
+   "status": "planned",
+   "context": {
+    "beat": "B041",
+    "collection": "b041-045",
+    "status": "planned",
+    "film_range": {
+     "value": null,
+     "note": "not built; planned word times film 'arrows' 282.558, 'same' 284.158",
+     "src": "polish plans/jobs/B41-J1/timeline.json word_times_film",
+     "pass": "W"
+    },
+    "cut_range": {
+     "value": [
+      264.3,
+      268.467
+     ],
+     "src": "review/spec.json beats.41 start 4:24.300 end 4:28.467",
+     "pass": "W"
+    },
+    "clock": {
+     "chatgpt_script_t0": {
+      "value": 267.6667,
+      "src": "review/final_clock.json '41' start 267.6667 end 271.8333",
+      "pass": "W"
+     },
+     "cut_t0": {
+      "value": 264.3,
+      "src": "review/spec.json beats.41 + workshop/HANDOFF.md table row 4:24.30",
+      "pass": "W"
+     },
+     "film_t0": null,
+     "method": "spec.json and workshop/HANDOFF.md agree (4:24.30); final_clock.json is 3.37 s later (its total runs 748.8 vs 736.0). Film offset NOT measured here: B036 offset cut=film-10.43 would put 'arrows' (film 282.558) at cut 272.1, which contradicts spec 264.3-268.5 -> offset at B041 unverified (gap).",
+     "pass": "W"
+    },
+    "narration": {
+     "value": "Which two arrows still point almost the same way?",
+     "src": "review/spec.json beats.41.line; flower/checkpoint39.json speech; workshop/beat_notes.py L14 prose search=",
+     "pass": "W"
+    },
+    "story": [
+     {
+      "value": "Search pause: after the B040 photo, the viewer is asked to find the closest pair among 13 rays in the 3D (size, history, speed) map. ChatGPT note: 'The full pattern stays visible while the viewer searches.'",
+      "src": "workshop/HANDOFF.md table row 4:24.30",
+      "pass": "W"
+     },
+     {
+      "value": "Setup for B042 payoff 'Look at the houseboat and the cutter.' (spec beats.42 4:28.467-4:30.700) and B043 cutter patrols the coast / close in size, history, speed; B044 purpose (home) not on any axis -> fourth number.",
+      "src": "review/spec.json beats.42; workshop/HANDOFF.md rows 4:28.48, 4:30.71, 4:37.58, 4:48.26",
+      "pass": "W"
+     },
+     {
+      "value": "'still' callbacks earlier same-direction pairs: canoe/kayak (spec beats.29, beats.32) and houseboat/speedboat (spec beats.34 'Their arrows point almost the same way') - in 3D with speed, houseboat/speedboat no longer do.",
+      "src": "review/spec.json beats.29, .32, .34",
+      "pass": "W"
+     }
+    ],
+    "visual": [
+     {
+      "value": "Cut 264.5: 13-ray 'flower' from one origin floating above the green tray, low camera, window behind; chips: speedboat, hovercraft, runabout, longship, yacht, trireme, kayak, canoe, coracle, galleon, carrack, houseboat. Speedboat ray brown pointing up, houseboat ray green pointing down. Cutter chip NOT yet shown at 264.5.",
+      "src": "cut frame review-cut-2e35928.mp4 @264.5 (this pass)",
+      "pass": "W"
+     },
+     {
+      "value": "Cut 266.5: 'cutter' chip present right of houseboat chip; two photo thumbnails bottom-left (2D tray photo + 3D map photo from B040). Cut 271.5: thumbnails faded to translucent outlines; map unchanged, camera unchanged (static).",
+      "src": "cut frames @266.5, @271.5 (this pass)",
+      "pass": "W"
+     },
+     {
+      "value": "Settled flower stays visible during the whole search pause; continue after the selection for the houseboat question.",
+      "src": "flower/README.md L3",
+      "pass": "W"
+     },
+     {
+      "value": "Geometry: houseboat and cutter differ by about 2.20 degrees in 3D, closer than any other pair; both have separate pins, leaders, endpoints and tags. vessels.json = 12 inherited planar pins + added cutter + illustrative speed offsets (teaching values): houseboat pin [782.8,571.9] speed -1.14; cutter pin [789,569] speed -1.11; speedboat [762.3,567.2] +1.08.",
+      "src": "flower/README.md L3; flower/vessels.json",
+      "pass": "W"
+     }
+    ],
+    "chatgpt_sources": [
+     {
+      "path": "review/spec.json",
+      "use": "beats.41 line + times; beats.29/32/34 callbacks",
+      "pass": "W"
+     },
+     {
+      "path": "review/final_clock.json",
+      "use": "'41' 267.667-271.833 (ChatGPT clock)",
+      "pass": "W"
+     },
+     {
+      "path": "workshop/HANDOFF.md",
+      "use": "final workshop sequence table, B041 row + B042-B047 rows",
+      "pass": "W"
+     },
+     {
+      "path": "workshop/beat_notes.py",
+      "use": "L14 prose search/pair keys",
+      "pass": "W"
+     },
+     {
+      "path": "flower/README.md",
+      "use": "Beats 38-39 (ChatGPT numbering) = our B039-B042; settled flower, cutter 2.20 deg",
+      "pass": "W"
+     },
+     {
+      "path": "flower/checkpoint39.json",
+      "use": "ChatGPT 'beat 39' = our B041+B042 speech, frames 7517-7790 @30fps (250.57-259.67 s on its own clock)",
+      "pass": "W"
+     },
+     {
+      "path": "flower/vessels.json",
+      "use": "13 pins + speed offsets",
+      "pass": "W"
+     },
+     {
+      "path": "flower/qc.py",
+      "use": "L20 text for beat 39 check",
+      "pass": "W"
+     },
+     {
+      "path": "flower/pair.py",
+      "use": "builds the pair highlight (not read yet)",
+      "pass": "W"
+     },
+     {
+      "path": "flower/39-search.wav",
+      "use": "B041 take (per INTAKE_MAP)",
+      "pass": "W"
+     },
+     {
+      "path": "pair/",
+      "use": "ChatGPT 'Beats 40-41' production (40-picture.mp4, beat41.json, visual41.json) - numbering vs ours unverified",
+      "pass": "W"
+     }
+    ],
+    "hadi_direction": [],
+    "assets_available": [
+     {
+      "value": "B041 voice take flower/39-search.wav",
+      "src": "INTAKE_MAP.md flower/ line",
+      "pass": "W"
+     },
+     {
+      "value": "Our map prims + overlay keys planned in polish plans/jobs/B41-J1/timeline.json (sweep pulses film 280.42+), port script plans/jobs/BA-B041/port_b041.py",
+      "src": "polish plans/jobs/B41-J1, BA-B041",
+      "pass": "W"
+     }
+    ],
+    "open_questions": [
+     {
+      "value": "When does the cutter chip appear in the cut (between 264.5 and 266.5)? In B041 (before it's named in B042) or end of B040? Needs C pass at 0.5 s.",
+      "pass": "W"
+     },
+     {
+      "value": "Does the cut show any search motion (sweep/glint across rays) during B041, or is it a pure still ~4 s? ChatGPT note says pattern 'stays visible'; our plan adds a sweep - check vs cut and Hadi rule (still <=3 s).",
+      "pass": "W"
+     },
+     {
+      "value": "ChatGPT beat numbering: flower 'beat 39' and pair 'Beats 40-41' map to which of our ids?",
+      "pass": "W"
+     }
+    ],
+    "gaps": [
+     "film_t0 / film-cut offset at B041 not measured",
+     "hadi_direction (H pass)",
+     "C pass cut-keys every 0.5 s 264.3-268.5",
+     "flower/pair.py, pair/visual41.json, pair/beat41.json not read",
+     "photo thumbnails timing/fade keys"
+    ],
+    "passes": [
+     {
+      "pass": "W",
+      "job": "CTX-W-B041",
+      "date": "2026-12-11 11:56-11:59 EST",
+      "added": "file created: narration, clock (3 sources), story, visual from 3 cut frames + flower README/vessels, sources, open questions"
+     }
+    ]
+   }
+  },
+  {
    "id": "B042",
    "status": "planned",
    "context": {
