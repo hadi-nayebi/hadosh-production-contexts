@@ -222,7 +222,7 @@
 | rev-p111 | REVIEW P111 | 05:46 | 05:49 |
 | 21faaf35 | P111 sz_job fixes (J0172) | 2026-12-11 05:34:44 | 2026-12-11 05:50:59 |
 | 2026-12-11 05:52:32 | J0128 | paused for P067m music merge; root (05:28) + b026-030 released; resume in pending/P051.md |
-| 3220471d | P080 build b086b-087 | 2026-12-11 05:53:31 | running |
+| 3220471d | P080 build b086b-087 | 2026-12-11 05:53:31 | paused (render request) 2026-12-11 06:16:33 |
 | 2026-12-11 05:54:12 | J0173 | 57711e41 | REVIEW | 05:39→05:54 done — OBS-backward2, jobs P122 P123 P126 P127 P128 |
 2026-12-11 05:55:52 | J0132 | p110-0b597ff4 | INTEGRATE B 526124d live (review J0175)
 | a1403189 | FIX P123 J0179 | 2026-12-11 05:55:53 | paused 2026-12-11 06:15:14 (wait render) |
