@@ -24,6 +24,10 @@ Checks and reports violations (exit code 1 if any ERROR):
               segments cover the timeline (last end >= fadeOut end, or >= duration); fadeOut starts on a timeline
               downbeat; duck parameters present (depth_db < 0, attack/release/preroll >= 0)
   master      target / gain_db / limiter ceiling present; ceiling below the true-peak target
+  voices      (compiler/v2/VOICE_MODES.md) voice_modes: default names a mode; every mode has an order of known keys;
+              every clip variant asset exists (ERROR); a clip whose variants are all empty WARNs; per mode, clips that
+              fall back to another key than the mode's `expect` are counted in ONE warning; a variant whose take is
+              longer than its clip window by >0.15 s (would be cut) or more than 3 % shorter than it (timeline mismatch) WARNs
 Anything marked "draft: needs Hadi" is counted and listed as INFO (not an error).
 """
 import json, sys, os, argparse
@@ -166,6 +170,41 @@ def main():
     walk(s['root'], '')
     for c in s.get('audio', []):
         if c.get('asset') not in assets: E(f'audio {c.get("id")}: asset {c.get("asset")} missing')
+
+    # ---- voice modes (generic; compiler/v2/VOICE_MODES.md)
+    vm = s.get('voice_modes'); vclips = [c for c in s.get('audio', []) if c.get('voices')]
+    if vclips and not (vm and vm.get('modes')): Wn('audio clips carry voices but there is no voice_modes: players use each clip asset')
+    if vm and vm.get('modes'):
+        modes = vm['modes']; keys = set()
+        if vm.get('default') not in modes: E(f'voice_modes.default {vm.get("default")} is not a mode')
+        for mk, M in modes.items():
+            if not M.get('order'): E(f'voice_modes.{mk}: order missing')
+            keys |= set(M.get('order') or [])
+            if not M.get('label'): Wn(f'voice_modes.{mk}: no label')
+        def wav_len(aid):
+            try:
+                import wave
+                with wave.open(os.path.join(base, assets[aid]['src'])) as w: return w.getnframes() / w.getframerate()
+            except Exception: return None
+        for c in vclips:
+            v = c['voices']
+            for k in v:
+                if k not in keys: Wn(f'audio {c.get("id")}: voice key {k} used by no mode')
+            if not any(v.values()): Wn(f'audio {c.get("id")}: no voice variant at all (silent in every mode)')
+            for k, x in v.items():
+                if not x: continue
+                o = {'asset': x} if isinstance(x, str) else x
+                if o.get('asset') not in assets: E(f'audio {c.get("id")}: voices.{k} asset {o.get("asset")} missing'); continue
+                t = o.get('time') or c.get('time'); L = wav_len(o['asset'])
+                if L and t:
+                    win = t[1] - t[0]; take = L - o.get('sourceStart', c.get('sourceStart', 0) if o['asset'] == c.get('asset') else 0)
+                    if take > win + 0.15: Wn(f'audio {c.get("id")}: voices.{k} take {take:.2f}s longer than its window {win:.2f}s (end cut)')
+                    elif take < win * 0.97: Wn(f'audio {c.get("id")}: voices.{k} take {take:.2f}s >3% shorter than window {win:.2f}s')
+        for mk, M in modes.items():
+            exp = M.get('expect')
+            if not exp: continue
+            fb = [c.get('id') for c in vclips if not c['voices'].get(exp)]
+            if fb: Wn(f'voice mode {mk}: {len(fb)} clip(s) have no "{exp}" take yet and fall back ({", ".join(fb[:6])}{", ..." if len(fb) > 6 else ""})')
 
     m = s.get('music')
     if m:
