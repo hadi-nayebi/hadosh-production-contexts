@@ -756,3 +756,4 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 2026-12-11 | 05:52 | 05:56 | CHK | J0171 validator 0 errors (1 pre-existing voice-mode warning), smoothness 0 | 6fbec2e2 | — |
 | 2026-12-11 | 05:56 | 06:10 | RND-R | J0171 warm PNG sheets ×4 (16 frames each, 7–35 s per call); 5th call killed by fast-lane cap under load | 6fbec2e2 | — |
 | 12-11 05:58:40–06:14:11 | REVIEW | J0182 REVIEW —: Review P128 7354cf2 (reviews J0132) (fail) | 15:31 | rev-j0132p128 | [7354cf2](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/7354cf2) plans/jobs/J0132-p110/review_p128/REVIEW.md |
+| 12-11 05:55:45–06:15:05 | JSON-P | J0179 FIX b036-040: P123 pulses B036-B040 (branch muse/sz-p123) (paused) | 19:20 | a1403189 | [b301920](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/b301920c22f953c903dee0f761e9e671287215de) — |
