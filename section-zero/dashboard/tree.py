@@ -9,39 +9,24 @@ Sources (read at run time, nothing typed):
   collection : beat number → b001-005 … (suffix beats join their number's group, so groups grow to 6+)
   context    : plans/context/<BEAT>.md (body sections + cited pass ids) and plans/context/<coll>.style.md
   sync       : local file git-blob sha == blob sha at section-zero/jobs/plans/context/<file> on muse/sz-jobs
-Completeness = the 11 requirement rows Hadi set 2026-12-11 12:47 (+ plan-ready shown separately):
-  clock, cut every 0.5 s (EVENTS), our frames (P), live sync (STABLE), ChatGPT files (PICTURE/PROPOSED from W/CODE),
-  Hadi words, style, concepts, audio/pulses, assets, hand-off. A row counts when the beat file has that section
-  with at least one non-empty line, or cites a pass of that family (CLK-, CTX-C-, CTX-P-, …). Style counts when the
-  collection's style sheet exists. Score = rows present / 11.
+Scoring is ONE source (HQ decision 15:59, from Context ctx-20261211-1600): score_beat(path) from
+plans/context/completeness.py. A row counts only on real content (clock = measured time, cut >=5 EVENTS
+rows, concepts = C### id, Hadi = dated quote or 'none found', AUD/ASSET >=3 rows, HAND >=2, ...);
+a heading alone NEVER counts. Rows can be None = not applicable (frames after B040, live after B039).
+Score = met / applicable. This module only builds the hierarchy: groups > units > collections > beats,
+links, and the sync check. Groups = Context's 6 talking-point units (completeness.py UNITS).
 """
 import os, re, glob, json, hashlib
 
-REQ = [  # key, label, section headings, pass-family regex
-    ('clock',    'Clock',         ['CLOCK'],                      r'\bCLK-'),
-    ('cut',      'Cut 0.5 s',     ['EVENTS'],                     r'\bCTX-C-'),
-    ('frames',   'Our frames',    ['FRAMES', 'OUR FRAMES'],       r'\bCTX-P-'),
-    ('live',     'Live sync',     ['STABLE'],                     r'\bCTX-L-'),
-    ('chatgpt',  'ChatGPT files', ['PICTURE', 'PROPOSED'],        r'\bCTX-(W2?|CODE)-'),
-    ('hadi',     'Hadi words',    ['HADI'],                       r'\bCTX-(H2?|DOC)-'),
-    ('style',    'Style',         ['STYLE'],                      r'\bSTYLE-'),
-    ('concepts', 'Concepts',      ['CONCEPTS'],                   r'\bCPT-'),
-    ('audio',    'Audio',         ['AUDIO', 'AUD', 'PULSES'],     r'\bCTX-AUD-'),
-    ('assets',   'Assets',        ['ASSETS', 'ASSET'],            r'\bCTX-ASSET-'),
-    ('handoff',  'Hand-off',      ['HANDOFF', 'HAND-OFF'],        r'\bCTX-HAND-'),
-]
+REQ_LABEL = {}
+import sys
+sys.path.insert(0, os.path.expanduser('~/workspace/section-zero/polish/plans/context'))
+from completeness import score_beat, REQS, REQ_LABEL, UNITS, unit_of
+REQ = [(k, REQ_LABEL[k], [], None) for k in REQS]
 LINK = 'https://github.com/hadi-nayebi/hadosh-production-contexts/blob/muse/sz-jobs/section-zero/jobs/plans/context/'
 PRE = 'section-zero/jobs/plans/context/'
 
 def blob_sha(b): return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
-
-def sections(body):
-    out = {}
-    for m in re.finditer(r'^## ([^\n]*)\n(.*?)(?=^## |\Z)', body, re.S | re.M):
-        name = re.split(r'[\s(—]', m.group(1).strip().upper().replace('HAND-OFF', 'HANDOFF'), 1)[0]
-        if any(l.strip() and not re.match(r'^\|?\s*-{3}', l) for l in m.group(2).splitlines()):
-            out[name] = out.get(name, 0) + len(m.group(2))
-    return out
 
 def coll_of(beat):
     n = int(re.match(r'B(\d+)', beat).group(1)); lo = (n - 1) // 5 * 5 + 1
@@ -60,20 +45,14 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
         d = {'id': bid, 'unit': uid, 'collection': coll_of(bid), 'start': s, 'text': (b.get('text') or '')[:160],
              'file': bid + '.md', 'link': LINK + bid + '.md'}
         if not os.path.exists(p):
-            d.update({'exists': False, 'rows': {k: False for k, *_ in REQ}, 'score': 0, 'synced': None if not tree_ok else False})
+            d.update({'exists': False, 'rows': {k: False for k in REQS}, 'score': 0, 'synced': None if not tree_ok else False})
         else:
-            raw = open(p, 'rb').read(); t = raw.decode('utf-8', 'replace')
-            m = re.match(r'^---\n(.*?)\n---\n', t, re.S); fm = m.group(1) if m else ''; body = t[m.end():] if m else t
-            sec = sections(body)
-            rows = {}
-            for k, _, heads, rx in REQ:
-                rows[k] = any(h in sec for h in heads) or bool(re.search(rx, body))
-            rows['style'] = rows['style'] or os.path.exists(os.path.join(ctx_dir, coll_of(bid) + '.style.md'))
-            g = lambda k: (re.search(rf'^{k}:\s*"?([^"\n]*)', fm, re.M) or [None, None])[1]
-            pr = (g('plan_ready') or 'no').strip().lower().startswith('yes')
-            d.update({'exists': True, 'rows': rows, 'score': round(sum(rows.values()) / len(REQ), 2), 'plan_ready': pr,
-                      'passes_done': int(g('passes_done') or 0), 'gaps_open': int(g('gaps_open') or 0),
-                      'updated': g('updated'), 'bytes': len(raw),
+            raw = open(p, 'rb').read()
+            sc = score_beat(p)
+            fm = dict(re.findall(r'^(\w+):\s*"?([^"\n]*)', raw.decode('utf-8', 'replace').split('---\n', 2)[1] if raw.decode('utf-8', 'replace').startswith('---') else '', re.M))
+            d.update({'exists': True, 'rows': sc['rows'], 'score': sc['score'], 'plan_ready': sc['plan_ready'],
+                      'passes_done': int(fm.get('passes_done') or 0), 'gaps_open': sc['gaps_open'],
+                      'updated': fm.get('updated'), 'bytes': len(raw),
                       'synced': None if not tree_ok else remote_tree.get(PRE + bid + '.md') == blob_sha(raw)})
         beats_out[bid] = d; order.append(bid)
     def agg(ids):
@@ -81,7 +60,7 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
         syn = [b['synced'] for b in bs]
         return {'beats': len(bs), 'score': round(sum(b['score'] for b in bs) / len(bs), 2) if bs else 0,
                 'plan_ready': sum(1 for b in bs if b.get('plan_ready')),
-                'rows': {k: sum(1 for b in bs if b['rows'][k]) for k, *_ in REQ},
+                'rows': {k: {'met': sum(1 for b in bs if b['rows'].get(k) is True), 'na': sum(1 for b in bs if b['rows'].get(k) is None)} for k in REQS},
                 'synced': None if any(s is None for s in syn) else sum(1 for s in syn if s)}
     colls = {}
     for bid in order:
@@ -103,8 +82,24 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
                           'built': bool(u.get('beats')), **(agg(ids) if ids else {'beats': 0, 'score': 0, 'plan_ready': 0, 'synced': None, 'rows': {}}),
                           'collections': cl})
     allb = list(beats_out)
-    return {'units': unit_rows, 'video': agg(allb), 'requirements': [{'key': k, 'label': l} for k, l, *_ in REQ],
+    groups = []
+    for gi, (gname, gunits, gfirst, glast) in enumerate(UNITS):
+        gids = [i for i in allb if gfirst <= int(re.match(r'B(\d+)', i).group(1)) <= glast]
+        # unit_list: units clipped to this group's beat range (a unit straddling a boundary shows only its beats here)
+        ul = []
+        for u in unit_rows:
+            gb = [b for c in u['collections'] for b in c['beat_list'] if b['id'] in gids]
+            if not gb: continue
+            u2 = dict(u); u2['collections'] = []
+            for c in u['collections']:
+                cc = dict(c); cc['beat_list'] = [b for b in c['beat_list'] if b['id'] in gids]
+                if cc['beat_list']: u2['collections'].append(cc)
+            u2.update(agg([b['id'] for b in gb])); u2['beats'] = len(gb)
+            ul.append(u2)
+        groups.append({'id': f'G{gi+1}', 'name': gname, 'units': gunits, 'first': gfirst, 'last': glast,
+                       **agg(gids), 'unit_list': ul})
+    return {'units': unit_rows, 'groups': groups, 'video': agg(allb), 'requirements': [{'key': k, 'label': REQ_LABEL[k]} for k in REQS],
             'sync_branch': 'muse/sz-jobs', 'sync_checked': tree_ok,
             'source': {'file': 'root JSON units (muse/section-zero-polish) + final_script.json + plans/context/B*.md + muse/sz-jobs tree',
                        'read_at': now_hm,
-                       'rule': "completeness = Hadi's 11 requirement rows (12:47); synced = same bytes as muse/sz-jobs"}}
+                       'rule': "ONE scorer: completeness.score_beat (heading alone never counts; None = not applicable); synced = same bytes as muse/sz-jobs"}}

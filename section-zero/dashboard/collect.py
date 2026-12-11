@@ -91,10 +91,36 @@ def joblist():
             'noema_rows': None, 'noema_rows_note': 'no Noema rows in CTX_JOBLIST by design (v9); Noema stats = STATS-NOEMA.csv', '_done_beats': sorted(done_beats), '_running_beats': sorted(running_beats),
             'source': src(f)}
 
+# ---------------- job files (one-file-per-job state) ----------------
+def jobfiles():
+    # v10: jobstats.py --json reads the job files, the state since HQ 1524.
+    # CTX_JOBLIST.md is a generated view that lags while the ctx loop times out
+    # (15:53: files 2205 vs view 2199, a 6-row lag). Show both so the drift is
+    # visible instead of hidden; the page shows it as a deepest-level footnote.
+    r = subprocess.run([sys.executable, C + '/jobstats.py', '--json'], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0: raise RuntimeError('jobstats.py rc=%d: %s' % (r.returncode, r.stderr[-200:]))
+    d = json.loads(r.stdout)
+    st = d.get('status', {})
+    return {'total': d.get('total'), 'done': st.get('done'), 'partial': st.get('done-unreviewed'),
+            'pending': st.get('pending'), 'skipped': st.get('skipped'), 'duplicate': st.get('duplicate'),
+            'claimed': st.get('claimed', 0), 'running': st.get('running', 0),
+            'reviewed': d.get('reviewed'), 'effective': d.get('effective'), 'wrong': d.get('wrong'),
+            'source': {'file': 'plans/context/jobstats.py --json (job files)', 'read_at': hm(NOW)}}
+
 # ---------------- STATS.csv ----------------
 def num(x):
     x = (x or '').strip()
     return float(x) if re.match(r'^\d+(\.\d+)?$', x) else None
+
+def hhmmss(x):
+    # v10: STATS rows now come in two time formats — 'HH:MM:SS' (context loop)
+    # and 'YYYY-MM-DD HH:MM' (STD reviewers). Normalize to 'HH:MM:SS' so
+    # string comparisons (last hour, since 12:01) and HH:MM slices are right.
+    # Without this, origins showed last_activity '2026-' and any dated end
+    # counted as "last hour" regardless of its date.
+    m = re.search(r'(\d{1,2}):(\d{2})(?::(\d{2}))?', (x or '').strip())
+    if not m: return ''
+    return '%02d:%02d:%02d' % (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0))
 
 def stats():
     f = C + '/STATS.csv'
@@ -111,7 +137,7 @@ def stats():
     ok = sum(int(num(r.get('verified_ok')) or 0) for r in rev)
     wr = sum(int(num(r.get('verified_wrong')) or 0) for r in rev)
     mins = [num(r.get('minutes')) for r in rows if num(r.get('minutes')) is not None]
-    jw_after = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1' and (r.get('start') or '') >= '12:01']
+    jw_after = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1' and hhmmss(r.get('start')) >= '12:01:00']
     jw_all = [r['job'] for r in rows if (r.get('json_writes') or '').strip() == '1']
     pr = [r['beat'] for r in rows if (r.get('plan_ready') or '').strip().lower() == 'yes']
     last = []
@@ -464,6 +490,8 @@ def fam(ps):
     ps = (ps or '').strip().upper()
     if ps.startswith('R-CLOCK'): return 'CLK'
     if ps.startswith('CLK'): return 'CLK'
+    if ps.startswith('STD-T'): return 'STD-T'  # v10: STATS pass 'STD-T-b041-045'
+    if ps.startswith('STD'): return 'STD'  # v10: STATS pass 'STD-B001' (joblist pass is 'STD')
     if ps.startswith('FIX'): return 'FIX'
     if ps.startswith('CPT'): return 'CPT'
     if ps.startswith('REVIEW'): return 'REVIEW'
@@ -493,7 +521,7 @@ def swarms():
         k0 = fam(r.get('pass'))
         d = per.setdefault(k0, {'n': 0, 'last_hour': 0, 'mins': [], 'eff': 0, 'rev': 0})
         d['n'] += 1
-        if (r.get('end') or '') >= one_h: d['last_hour'] += 1
+        if hhmmss(r.get('end')) >= one_h: d['last_hour'] += 1
         m = num(r.get('minutes'))
         if m is not None: d['mins'].append(m)
         if (r.get('effective') or '').strip().lower() in ('yes', 'no'):  # v10: verdict = reviewed
@@ -534,6 +562,7 @@ def lanes():
     sf = C + '/STATS.csv'; f = P + '/CTX_JOBLIST.md'
     lo = NOW - datetime.timedelta(hours=1)
     def t(x):
+        x = hhmmss(x)
         try:
             h, m, *ss = [int(v) for v in x.strip().split(':')]
             return NOW.replace(hour=h, minute=m, second=ss[0] if ss else 0, microsecond=0)
@@ -588,8 +617,8 @@ def origins(jl, sx, nq):
     ctx_h = 0; ctx_last = None; ctx_run = []
     try:
         for r in read_csv(C + '/STATS.csv'):
-            e = r.get('end') or ''
-            if e >= lo.strftime('%H:%M:%S'):
+            e = hhmmss(r.get('end'))
+            if e and e >= lo.strftime('%H:%M:%S'):
                 ctx_h += 1; ctx_last = e[:5]
     except Exception: pass
     try:
@@ -668,6 +697,7 @@ def main():
     global AGENTS
     AGENTS = running_agents()
     jl = panel('jobs', joblist)
+    jf = panel('jobfiles', jobfiles)
     sx = panel('stats', stats)
     bt = panel('beats', lambda: beats(jl, sx))
     lv = panel('live', live)
@@ -687,6 +717,8 @@ def main():
         ravi = {'joblist_done': jl['counts']['done'], 'joblist_running': jl['counts']['running'],
                 'stats_rows': sx['rows'] - ni, 'reviewed': sx['reviewed'], 'effective': sx['effective'],
                 'szjobs_commits_today': (nq.get('szjobs_commits_today') or {}).get('ravi') if isinstance(nq, dict) else None}
+    if isinstance(jl, dict) and isinstance(jf, dict) and 'error' not in jf:
+        jl['jobfiles'] = jf
     if isinstance(jl, dict) and isinstance(sw, dict):
         rn = sw.get('running_now', [])
         jl['ghost_running'] = None if AGENTS is None else sum(1 for r in rn if r.get('ghost'))
