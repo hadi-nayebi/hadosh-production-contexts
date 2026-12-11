@@ -1,0 +1,346 @@
+{
+ "_note": "FABRICATED, ILLUSTRATIVE data (P029 prototype). Plausible orderings only; not measured, not real embeddings.",
+ "seed": 29,
+ "space": "inventions",
+ "props": [
+  "novelty",
+  "usefulness",
+  "complexity"
+ ],
+ "scale": 2.2,
+ "labelled": [
+  "inventions",
+  "things people make"
+ ],
+ "members": [
+  {
+   "id": "inventions",
+   "values": [
+    0.8,
+    0.8,
+    0.6
+   ],
+   "local": [
+    0.66,
+    0.66,
+    0.22
+   ]
+  },
+  {
+   "id": "things people make",
+   "values": [
+    0.7,
+    0.82,
+    0.55
+   ],
+   "local": [
+    0.44,
+    0.704,
+    0.11
+   ]
+  },
+  {
+   "id": "wheel",
+   "values": [
+    0.3,
+    0.95,
+    0.15
+   ],
+   "local": [
+    -0.44,
+    0.99,
+    -0.77
+   ]
+  },
+  {
+   "id": "printing press",
+   "values": [
+    0.55,
+    0.9,
+    0.55
+   ],
+   "local": [
+    0.11,
+    0.88,
+    0.11
+   ]
+  },
+  {
+   "id": "telephone",
+   "values": [
+    0.7,
+    0.88,
+    0.7
+   ],
+   "local": [
+    0.44,
+    0.836,
+    0.44
+   ]
+  },
+  {
+   "id": "engine",
+   "values": [
+    0.65,
+    0.9,
+    0.85
+   ],
+   "local": [
+    0.33,
+    0.88,
+    0.77
+   ]
+  },
+  {
+   "id": "lightbulb",
+   "values": [
+    0.6,
+    0.85,
+    0.45
+   ],
+   "local": [
+    0.22,
+    0.77,
+    -0.11
+   ]
+  },
+  {
+   "id": "computer",
+   "values": [
+    0.95,
+    0.95,
+    0.98
+   ],
+   "local": [
+    0.99,
+    0.99,
+    1.056
+   ]
+  },
+  {
+   "id": "inventions~00",
+   "near": "inventions",
+   "values": [
+    0.849,
+    0.826,
+    0.544
+   ],
+   "local": [
+    0.7678,
+    0.7172,
+    0.0968
+   ]
+  },
+  {
+   "id": "things people make~01",
+   "near": "things people make",
+   "values": [
+    0.862,
+    0.692,
+    0.553
+   ],
+   "local": [
+    0.7964,
+    0.4224,
+    0.1166
+   ]
+  },
+  {
+   "id": "wheel~02",
+   "near": "wheel",
+   "values": [
+    0.377,
+    1.0,
+    0.204
+   ],
+   "local": [
+    -0.2706,
+    1.1,
+    -0.6512
+   ]
+  },
+  {
+   "id": "printing press~03",
+   "near": "printing press",
+   "values": [
+    0.469,
+    1.0,
+    0.494
+   ],
+   "local": [
+    -0.0682,
+    1.1,
+    -0.0132
+   ]
+  },
+  {
+   "id": "telephone~04",
+   "near": "telephone",
+   "values": [
+    0.698,
+    0.882,
+    0.701
+   ],
+   "local": [
+    0.4356,
+    0.8404,
+    0.4422
+   ]
+  },
+  {
+   "id": "engine~05",
+   "near": "engine",
+   "values": [
+    0.608,
+    1.0,
+    0.858
+   ],
+   "local": [
+    0.2376,
+    1.1,
+    0.7876
+   ]
+  },
+  {
+   "id": "lightbulb~06",
+   "near": "lightbulb",
+   "values": [
+    0.684,
+    0.723,
+    0.501
+   ],
+   "local": [
+    0.4048,
+    0.4906,
+    0.0022
+   ]
+  },
+  {
+   "id": "computer~07",
+   "near": "computer",
+   "values": [
+    0.935,
+    0.985,
+    1.0
+   ],
+   "local": [
+    0.957,
+    1.067,
+    1.1
+   ]
+  },
+  {
+   "id": "inventions~08",
+   "near": "inventions",
+   "values": [
+    0.839,
+    0.795,
+    0.609
+   ],
+   "local": [
+    0.7458,
+    0.649,
+    0.2398
+   ]
+  },
+  {
+   "id": "things people make~09",
+   "near": "things people make",
+   "values": [
+    0.714,
+    0.841,
+    0.557
+   ],
+   "local": [
+    0.4708,
+    0.7502,
+    0.1254
+   ]
+  },
+  {
+   "id": "wheel~10",
+   "near": "wheel",
+   "values": [
+    0.271,
+    0.988,
+    0.083
+   ],
+   "local": [
+    -0.5038,
+    1.0736,
+    -0.9174
+   ]
+  },
+  {
+   "id": "printing press~11",
+   "near": "printing press",
+   "values": [
+    0.721,
+    0.973,
+    0.678
+   ],
+   "local": [
+    0.4862,
+    1.0406,
+    0.3916
+   ]
+  },
+  {
+   "id": "telephone~12",
+   "near": "telephone",
+   "values": [
+    0.692,
+    0.777,
+    0.578
+   ],
+   "local": [
+    0.4224,
+    0.6094,
+    0.1716
+   ]
+  },
+  {
+   "id": "engine~13",
+   "near": "engine",
+   "values": [
+    0.587,
+    0.851,
+    0.82
+   ],
+   "local": [
+    0.1914,
+    0.7722,
+    0.704
+   ]
+  },
+  {
+   "id": "lightbulb~14",
+   "near": "lightbulb",
+   "values": [
+    0.571,
+    0.903,
+    0.258
+   ],
+   "local": [
+    0.1562,
+    0.8866,
+    -0.5324
+   ]
+  },
+  {
+   "id": "computer~15",
+   "near": "computer",
+   "values": [
+    1.0,
+    0.923,
+    0.994
+   ],
+   "local": [
+    1.1,
+    0.9306,
+    1.0868
+   ]
+  }
+ ],
+ "cos_things_people_make_vs_inventions": 0.97
+}
