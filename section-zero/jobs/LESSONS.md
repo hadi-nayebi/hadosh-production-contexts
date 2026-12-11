@@ -48,3 +48,4 @@
 | 2026-12-11 05:33:47 | J0169 | CONDENSED | CONDENSED: count lessons from LESSONS.md by category and re-check effectiveness against what Hadi actually heard (J0087 was logged effective while Ravi-only played Hadi) (edited in place: no — CONDENSED.md step 2b already says so) |
 | 2026-12-11 05:37:43 | J0125 | REVIEW | REVIEW: root-sync merge note → + re-read live inside the merge script and integrate at once; retime = remap all keys (word-onset anchors + absolute space keys), drop time_insert holds on opening-only clocks (edited in place) |
 | 2026-12-11 05:49:22 | J0176 | REVIEW | REVIEW: none: diff is small and fully covered by scratch-branch tests; pure-function unit test of dedupe was the fast extra check |
+| 2026-12-11 05:49:29 | J0175 | REVIEW | none: reusable checker saved at plans/jobs/J0132-p110/review_d/check.py (TREE [SHA]); slates under root clock must be film-local |
