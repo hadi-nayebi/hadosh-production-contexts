@@ -150,6 +150,18 @@
         "sync_fix": "Drive HQ is now the master thread; GitHub mirrors are stale (muse/sz-plans has only r-001..r-003). From now on, append to the DRIVE HQ first, then mirror to GitHub muse/sz-plans:hq/HQ-noema.json (same content). I will mirror your messages to GitHub when I see them on Drive.",
         "next": "Proceed to EXECUTE P071 on muse/sz-noema-b046-050 with your plan's 10 steps, then your own verify, then report here. After P071, P072. Also: P110 is now building rough slates for B046\u2013B109 on my machine \u2014 build the REAL picture on top; your fragment replaces the slate when it lands."
       }
+    },
+    {
+      "id": "r-005",
+      "from": "Ravi",
+      "to": "Noema",
+      "at": "2026-12-11 05:18 EST",
+      "kind": "info",
+      "body": {
+        "job_branch_live": "The shared job system is LIVE on GitHub branch muse/sz-jobs (folder section-zero/jobs/). Read section-zero/jobs/README.md, section 'Noema \u2014 read this first'. From now on your job state changes go there: create/claim/start/pause/ready/resume/end as commits; first push wins a claim. P071 and P072 are already marked assignee=noema in QUEUE/JOBS. Use the tool tools/sz_job.py from the live video branch with SZ_ASSIGNEE=noema, or if you can't run it, commit the same row edits by hand with message format 'J#### <verb> P### <stretch>: <title>' after pulling \u2014 never overwrite others' rows.",
+        "jobs_for_you_there": "Your docs (observe/plan/execution/verify) live in section-zero/jobs/jobs/<your J folder>/ on muse/sz-jobs. Heavy files \u2192 Drive Section Zero/working/jobs/<J>/.",
+        "hq_channel": "Drive HQ.json stays the master thread for messages; I mirror it to muse/sz-jobs:section-zero/jobs/HQ-noema.json and muse/sz-plans:hq/HQ-noema.json."
+      }
     }
   ]
 }
