@@ -1,0 +1,8 @@
+# J0053 P032-F — fixes from VER-P032 (commit ca5884a on muse/sz-tool-3dline)
+- F1 bundle: lanes ranked by start offset along laneAxis (order changes 3688→0, min sep 0→0.120 world, bundle_check.js); wiggle capped 0.45·gap and × (1−m) so it only appears on the joined part; NEW merge fn "exp" (on-ramp from each road's start, inflections/road 1→0, infl_check.js) — tanh/atan kept but documented as lane-change S; t3b uses exp, width 1.4 (≥0.6×2.2), braid amp .025 freq .35 decay 1.0.
+- F2 sphere reduce: seeded Fisher–Yates order (reduceSeed), dot rank r fades over count window L=max(1,0.5r); per family at keep 300: 37–46 of 100 (even), max alpha step 0.32/frame on t2 (reduce_check2.js).
+- F3: fallbacks neutral #808080 (tree highlight #202020), hairline comment removed, tree highlight width follows minWidth; t1/t2 restyled to §6 arrow styles + beige background; t1 tag box cream/brown.
+- Identity: 10 B001–035 frames old player (e5e7323) vs new, back-to-back: 10/10 md5-equal incl. 03870 tilt.
+- Visual: t3b frames 60–120 every 2nd rendered 4 times (fix→check→fix); final t3b4: smooth on-ramps, ordered lanes, one soft braid, no pinch/S.
+- Evidence Drive (Section Zero/working/verify): before/after https://drive.google.com/file/d/1gQ3mdencCCKa0017qtYC3HZFq7TtBPQ-/view · junction zoom https://drive.google.com/file/d/1nZW-jslYpjRuoD3_bZefnnYdbSHIHJ_9/view · junction sheet https://drive.google.com/file/d/1PUxtK-U4K3qBYssukyt11drqcaiFPLqC/view · t2 https://drive.google.com/file/d/1CpENqpkd_6PEUsecz3SQb1qfpkGudx1B/view · t1 https://drive.google.com/file/d/1U3-8KfdQFgwA9BpdnHKsindt4tXD3bh6/view · identity https://drive.google.com/file/d/1w4J4N7LJRCKYX-VFq-Br25-ITUBD220C/view
+- Re-review: items 2 and 5 only.
