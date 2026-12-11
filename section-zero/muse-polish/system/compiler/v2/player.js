@@ -448,7 +448,10 @@
 
   // space3d node: draws "prims" of one space on a canvas the size of its box (DPR-aware).
   // Projected points are in the PARENT's px (the frame for top-level nodes); the canvas is offset by the box.
-  // Prim kinds: line, arrow, polyline, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader.
+  // Glow (TOOL-GLOW, default off): any stroked prim may carry glow {blur px (6), alpha (0.5), width px (3x width), color?} = additive blurred halo
+  // under its strokes; prim kind "dots" may carry glow {blur (6), alpha (0.6), scale (2.5x radius), color?} = glowing dot (e.g. origin).
+  // Fan's own glow is a NUMBER (blur px for its fill); an object glow on a fan also gives its strokes the TOOL-GLOW halo.
+  // Prim kinds: line, arrow, polyline, fan, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader, sprite.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
   // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
   // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
@@ -519,6 +522,13 @@
       const passes = st.strokes ? st.strokes.map(x => Object.assign({ color: st.color }, x)) : [{ color: st.color, width: st.width, dash: st.dash, cap: st.cap }];
       if (st.edge) passes.unshift({ color: st.edge.color, width: (st.width || passes[0].width) + 2 * (st.edge.width || 1), cap: st.cap, dash: st.dash });
       let wmax = 0;
+      if (st.glow) {  // TOOL-GLOW: additive blurred halo under the normal passes; prim option glow {blur, alpha, width?, color?}; off when absent
+        const g = st.glow, gw = Math.max(floor, (g.width === undefined ? (st.width || passes[0].width || 1.5) * 3 : g.width) * k);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = st.alpha * (g.alpha === undefined ? 0.5 : g.alpha);
+        ctx.filter = 'blur(' + ((g.blur === undefined ? 6 : g.blur) * k) + 'px)'; ctx.lineCap = st.cap || 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dashArr(st.dash));
+        ctx.beginPath(); ctx.moveTo(pts2[0][0], pts2[0][1]); for (let i = 1; i < pts2.length; i++) ctx.lineTo(pts2[i][0], pts2[i][1]);
+        ctx.strokeStyle = g.color || passes[passes.length - 1].color || st.color; ctx.lineWidth = gw; ctx.stroke(); ctx.restore();
+      }
       for (const ps of passes) {
         const P = offsetPath(pts2, (ps.dy || 0) * k), wpx = Math.max(floor, (ps.width === undefined ? 1.5 : ps.width) * k); wmax = Math.max(wmax, wpx);
         ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
@@ -604,7 +614,7 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
         strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
       // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
       const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
@@ -631,6 +641,22 @@
       } else if (p.kind === 'polyline') {
         const P3 = trim3(p.points.map(r => space.point(r, G)), clamp01(val(q, 'draw', t, G, 1)));
         if (P3.length > 1) push(P3, () => { for (const seg of proj3(C, P3)) strokePath(seg, st); });
+      } else if (p.kind === 'fan') {  // T3: translucent triangle fan from a tip toward 3D points (glow-ready)
+        // {tip, points:[...], fill?, fillOpacity? (0.18), glow? (blur px), edges? "rays"|"outer"|"all"|"none" ("all"), closed?}
+        // track "draw" grows every ray from the tip (0..1); stroke style = the common prim fields (color, width, edge, strokes)
+        const d = clamp01(val(q, 'draw', t, G, 1)), T = space.point(p.tip, G);
+        const P3 = p.points.map(r => { const P = space.point(r, G); return V3.add(T, V3.mul(V3.sub(P, T), d)); });
+        if (d > 0 && P3.length > 1) push([T].concat(P3), () => {
+          const T2 = space.project(C, T), P2 = P3.map(P => space.project(C, P));
+          if (T2[2] <= C.near || P2.some(z => z[2] <= C.near)) return;
+          const fc = p.fill || color, fa = (p.fillOpacity === undefined ? 0.18 : p.fillOpacity) * alpha;
+          const n2 = P2.length - (p.closed ? 0 : 1);
+          for (let i = 0; i < n2; i++) { const tri = [T2, P2[i], P2[(i + 1) % P2.length]];
+            if (p.glow) fillPoly(tri, fc, fa * 0.6, p.glow); fillPoly(tri, fc, fa); }
+          const ed = p.edges || 'all';
+          if (ed === 'all' || ed === 'rays') for (const z of P2) strokePath([T2, z], st);
+          if (ed === 'all' || ed === 'outer') strokePath(p.closed ? P2.concat([P2[0]]) : P2, st);
+        });
       } else if (p.kind === 'rightAngle') {
         const at = space.point(p.at, G), [u, v] = p.axes.map(V3.norm), z = p.size || 0.15;
         const P3 = trim3([V3.add(at, V3.mul(u, z)), V3.add(at, V3.add(V3.mul(u, z), V3.mul(v, z))), V3.add(at, V3.mul(v, z))], clamp01(val(q, 'draw', t, G, 1)));
@@ -725,6 +751,9 @@
         const r0 = p.dotPx || 3;
         for (const nm of p.names) { const P = space.point(nm, G);
           push([P], () => { const z = space.project(C, P); if (z[2] <= C.near) return; const rr = r0 * s * (st.k || 1);
+            if (p.glow && typeof p.glow === 'object') { const g = p.glow; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = alpha * (g.alpha === undefined ? 0.6 : g.alpha);
+              ctx.filter = 'blur(' + ((g.blur === undefined ? 6 : g.blur) * (st.k || 1)) + 'px)'; ctx.fillStyle = g.color || p.fill || color; ctx.beginPath();
+              ctx.arc(z[0], z[1], rr * (g.scale === undefined ? 2.5 : g.scale), 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }  // TOOL-GLOW dot halo; off when absent
             ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = p.fill || color; ctx.beginPath(); ctx.arc(z[0], z[1], rr, 0, 2 * Math.PI); ctx.fill();
             if (p.ring) { ctx.lineWidth = p.ring.width || 1; ctx.strokeStyle = p.ring.color; ctx.stroke(); } ctx.restore(); }); }
       } else if (p.kind === 'curve' || p.kind === 'bundle') {  // R43-family roads (see curveSamples / bundleRoads)
@@ -747,6 +776,24 @@
           const a = space.project(C, P), box = scene.anchorBox(p.to.node, G); if (!box || a[2] <= C.near) return;
           const [fx, fy] = p.to.attach || [0.5, 0.5], tx = box[0] + box[2] * fx, ty = box[1] + box[3] * fy;
           strokePath([a, [tx, ty]], st);
+        });
+      } else if (p.kind === 'sprite') {  // T2: image billboard at a 3D point, scaled by depth; atlas picks a view by camera azimuth
+        // {at (point name | [x,y,z]), asset | atlas [ids...], size (world width at the point, default 1),
+        //  anchor [ax, ay] (0..1 of image, default [0.5, 1] bottom centre), az0 (deg, azimuth of atlas[0]), azDir (+1 | -1)}
+        // tracks: opacity, scale. Atlas view i covers azimuth az0 + i*360/N (nearest), azimuth = eye seen from the point.
+        const P = Array.isArray(p.at) ? p.at : space.point(p.at, G), imgs = p._imgs || [];
+        push([P], () => {
+          const z = space.project(C, P); if (z[2] <= C.near || !imgs.length) return;
+          let im = imgs[0];
+          if (imgs.length > 1 && !C.affine) {
+            const e = V3.sub(C.eye, P), az = Math.atan2(e[1], e[0]) * 180 / Math.PI;
+            const rel = ((((az - (p.az0 || 0)) * (p.azDir || 1)) % 360) + 360) % 360;
+            im = imgs[Math.round(rel / (360 / imgs.length)) % imgs.length];
+          }
+          const R = C.right || [1, 0, 0], z2 = space.project(C, V3.add(P, V3.mul(R, p.size || 1)));
+          const wpx = (Math.abs(z2[0] - z[0]) || im.naturalWidth) * s, hpx = wpx * im.naturalHeight / im.naturalWidth;
+          const [ax, ay] = p.anchor || [0.5, 1];
+          ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, z[0] - ax * wpx, z[1] - ay * hpx, wpx, hpx); ctx.restore();
         });
       } else throw Error('space3d ' + n.id + ': unknown prim kind ' + p.kind);
       return out;
@@ -1021,6 +1068,9 @@
         };
       } else if (n.type === 'space3d') {
         for (const pr of n.prims || []) if (pr.kind === 'polylineSet') await this.loadJson3d(pr.asset, 'muse-polylines/1');
+        for (const pr of n.prims || []) if (pr.kind === 'sprite') {  // preload sprite images (asset or atlas views)
+          pr._imgs = await Promise.all((pr.atlas || [pr.asset]).map(async id => { const im = new Image(); im.src = (await this.image(id)).src; await im.decode(); return im; }));
+        }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
