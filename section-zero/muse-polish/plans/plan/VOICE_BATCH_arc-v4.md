@@ -1,4 +1,4 @@
-# VOICE BATCH — arc v4 FINAL (P033 / J0037, 2026-12-11 00:50 EST)
+# VOICE BATCH — arc v4 FINAL (P033 / J0037, 2026-12-11 00:44 EST)
 Ready for ONE HQ request by the orchestrator (Muse (Ravi) → Codex, root HQ.json on muse/section-zero-polish). **Not posted** by this job.
 - Voice: Hadi's cloned voice, same recipe as earlier deliveries (fal-ai/chatterbox/text-to-speech with the approved Hadi reference; workshop archive voice/takes.json). 48 kHz 24-bit WAV, one file per line, file name = beat id (e.g. `B094e.wav`), transcript must match the text below word for word. No music, no effects, ≤ 0.15 s silence at head and tail.
 - Target s = beat length in the plan (arc v4 §2); the spoken line should run ≈ 0.3–1.0 s shorter (natural pace ≈ 3.6 words/s like the neighbouring takes). If a take runs long, keep it (do not speed up); the plan absorbs it.
