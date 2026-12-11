@@ -111,7 +111,7 @@ def push(head, base_tree, loc, diff, miss, job_id, author, dry, settle=120):
     head_t = None
     st, hc = gh.call('GET', R + '/git/commits/' + head)
     if st == 200:
-        head_t = datetime.datetime.fromisoformat(hc['commit']['committer']['date'].replace('Z', '+00:00')).timestamp()
+        head_t = datetime.datetime.fromisoformat(hc['committer']['date'].replace('Z', '+00:00')).timestamp()
     for rel in diff:
         mt = os.path.getmtime(loc[rel])
         if head_t and mt > head_t + 1:
@@ -170,6 +170,9 @@ def push(head, base_tree, loc, diff, miss, job_id, author, dry, settle=120):
 
 
 def main(a):
+    if '--push' in a and '--i-know-direct' not in a:
+        print('syncdiff: --push is DISABLED (GITQ-1837). The pusher (context/pusher.py) sweeps drift every cycle; '
+              'agents enqueue via jobcommit.py. Read-only modes still work.'); return 1
     head, tree, rem, loc, res, diff, miss = compare()
     if '--push' in a:
         job_id = a[a.index('--id') + 1] if '--id' in a else 'SWEEP-SYNC'

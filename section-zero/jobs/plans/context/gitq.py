@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Shared queue for muse/sz-jobs commits (GITQ-1837, Hadi 18:36: "schedule pushes so you don't hit
+the GitHub limits"). Agents NEVER call GitHub to commit: they append an entry here and return.
+One serialized pusher (pusher.py) drains the queue.
+
+Queue file: plans/context/gitq/QUEUE.jsonl, one JSON object per line:
+  {"ts": epoch, "job_id": "CTX-W-B036", "msg": "...", "author": "ravi", "files": ["context/B036.md", ...]}
+files are paths relative to plans/. The pusher reads file CONTENT at push time (latest state wins).
+"""
+import os, json, time, fcntl, contextlib
+
+L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+QD = L + 'context/gitq/'
+QUEUE = QD + 'QUEUE.jsonl'
+LOCK = QD + 'QUEUE.lock'
+
+
+@contextlib.contextmanager
+def locked():
+    os.makedirs(QD, exist_ok=True)
+    with open(LOCK, 'a') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
+
+
+def rel(p):
+    p = os.path.realpath(p if p.startswith('/') else (L + p[len('plans/'):] if p.startswith('plans/') else L + p))
+    base = os.path.realpath(L)
+    if not p.startswith(base + '/'):
+        raise ValueError(f'outside plans/: {p}')
+    return os.path.relpath(p, base)
+
+
+def enqueue(job_id, msg, author, files):
+    e = {'ts': time.time(), 'job_id': job_id, 'msg': msg, 'author': author,
+         'files': sorted({rel(f) for f in files})}
+    with locked():
+        with open(QUEUE, 'a') as f:
+            f.write(json.dumps(e) + '\n')
+    return e
+
+
+def take_all():
+    """Atomically take every queued entry (new enqueues go to a fresh QUEUE.jsonl)."""
+    with locked():
+        if not os.path.exists(QUEUE):
+            return []
+        lines = open(QUEUE).read().splitlines()
+        os.remove(QUEUE)
+    out = []
+    for l in lines:
+        try: out.append(json.loads(l))
+        except Exception: pass
+    return out
+
+
+def put_back(entries):
+    if not entries: return
+    with locked():
+        old = open(QUEUE).read() if os.path.exists(QUEUE) else ''
+        with open(QUEUE + '.tmp', 'w') as f:
+            f.write(''.join(json.dumps(e) + '\n' for e in entries) + old)
+        os.replace(QUEUE + '.tmp', QUEUE)
+
+
+def queued_paths():
+    """Paths sitting in unpushed entries (drift sweep must skip these)."""
+    s = set()
+    with locked():
+        if os.path.exists(QUEUE):
+            for l in open(QUEUE):
+                try: s.update(json.loads(l).get('files', []))
+                except Exception: pass
+    return s
+
+
+def depth():
+    if not os.path.exists(QUEUE): return 0
+    return sum(1 for _ in open(QUEUE))
