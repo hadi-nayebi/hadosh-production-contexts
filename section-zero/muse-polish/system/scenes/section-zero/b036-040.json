@@ -194,7 +194,7 @@
      {
       "id": "b36-clear-plate",
       "type": "image",
-      "asset": "b036-tray-clear",
+      "asset": "j0223-tray-clear",
       "box": [
        0,
        0,
@@ -236,38 +236,143 @@
         ]
        ]
       },
-      "why": "B036 \"You guessed it again\": the flat word map clears so only speedboat and houseboat stay. The plate is our own scene rendered at 240.0 s with the map layers removed (no cut pixels); its grade undoes the stage grade the render already carries, so it matches the live tray exactly."
+      "why": "B036 \"You guessed it again\": the flat word map clears so only speedboat and houseboat stay. The plate is our own scene rendered at 240.0 s with the map layers removed (no cut pixels); its grade undoes the stage grade the render already carries, so it matches the live tray exactly. J0223/P138: plate swapped for J0223-tray-clear (same plate, the old baked cream Size plaque replaced by the clean tray from our own render, so Size continues as the hand-inked label above it)."
+     },
+     {
+      "id": "b36-label-cover",
+      "type": "image",
+      "asset": "j0223-label-cover",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "grade": [
+       1.002004,
+       0,
+       0,
+       0,
+       0.046593,
+       0,
+       0.995124,
+       0,
+       0,
+       0.043387,
+       0,
+       0,
+       0.983961,
+       0,
+       0.069664,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "why": "J0223/P138: from B036's first frame, the clean tray (cut from the plate, label footprints +4 px only) covers the B031-035 ink labels underneath, so the same ink labels drawn above at full opacity are the only copy: no doubled or darker label during the cross-fade"
      },
      {
       "id": "b36-label-longer-history",
       "type": "image",
-      "asset": "label-longer-history",
+      "asset": "j0065-ink-longer-history",
       "box": [
-       241.5,
-       201.0,
-       425.5,
-       87.75
+       306.25,
+       256.0,
+       251.25,
+       47.0
       ],
-      "why": "copy of wordmap-label-longer-history at its settled place: the tray axis name stays when the map clears"
+      "why": "J0223/P138: the SAME hand-inked tray label as B031-035 (asset j0065-ink-longer-history, same box), so the axis name carries straight through the B036 cross-fade with nothing doubled; ink on the tray, no plaque (Hadi 02:27)",
+      "grade": [
+       1.0142,
+       0.0,
+       0.0,
+       0.0,
+       0.0446,
+       0.0,
+       1.0041,
+       0.0,
+       0.0,
+       0.0449,
+       0.0,
+       0.0,
+       1.007,
+       0.0,
+       0.0621,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
      },
      {
       "id": "b36-label-more-recent",
       "type": "image",
-      "asset": "label-more-recent",
+      "asset": "j0065-ink-more-recent-designs",
       "box": [
-       255.62,
-       574.5,
-       567.25,
-       87.75
+       233.75,
+       570.0,
+       374.25,
+       46.25
       ],
-      "origin": [
-       0,
-       0
+      "why": "J0223/P138: the SAME hand-inked label as B031-035 (j0065-ink-more-recent-designs, same box); no plaque",
+      "grade": [
+       1.0142,
+       0.0,
+       0.0,
+       0.0,
+       0.0446,
+       0.0,
+       1.0041,
+       0.0,
+       0.0,
+       0.0449,
+       0.0,
+       0.0,
+       1.007,
+       0.0,
+       0.0621,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "id": "b36-label-size",
+      "type": "image",
+      "asset": "j0065-ink-size",
+      "box": [
+       1073.75,
+       443.0,
+       85.0,
+       36.75
       ],
-      "tracks": {
-       "scale": 0.75
-      },
-      "why": "copy of wordmap-label-more-recent at its settled place"
+      "why": "J0223/P138: Size continues as the same hand-inked label as B031-035 (j0065-ink-size, same box); the plate no longer bakes a plaque",
+      "grade": [
+       1.0142,
+       0.0,
+       0.0,
+       0.0,
+       0.0446,
+       0.0,
+       1.0041,
+       0.0,
+       0.0,
+       0.0449,
+       0.0,
+       0.0,
+       1.007,
+       0.0,
+       0.0621,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
      },
      {
       "id": "b36-boat-speedboat",
@@ -6572,122 +6677,122 @@
           ],
           [
            250.7,
-           793.792,
+           794.01,
            "linear"
           ],
           [
            250.733334,
-           793.193,
+           794.039,
            "linear"
           ],
           [
            250.766667,
-           792.238,
+           794.086,
            "linear"
           ],
           [
            250.8,
-           790.962,
+           794.148,
            "linear"
           ],
           [
            250.833334,
-           789.402,
+           794.224,
            "linear"
           ],
           [
            250.866667,
-           787.592,
+           794.312,
            "linear"
           ],
           [
            250.9,
-           785.569,
+           794.411,
            "linear"
           ],
           [
            250.933334,
-           783.367,
+           794.519,
            "linear"
           ],
           [
            250.966667,
-           781.023,
+           794.633,
            "linear"
           ],
           [
            251.0,
-           778.573,
+           794.752,
            "linear"
           ],
           [
            251.033334,
-           776.051,
+           794.875,
            "linear"
           ],
           [
            251.066667,
-           773.494,
+           795.0,
            "linear"
           ],
           [
            251.1,
-           770.937,
+           795.125,
            "linear"
           ],
           [
            251.133334,
-           768.415,
+           795.248,
            "linear"
           ],
           [
            251.166667,
-           765.964,
+           795.367,
            "linear"
           ],
           [
            251.2,
-           763.621,
+           795.481,
            "linear"
           ],
           [
            251.233334,
-           761.419,
+           795.589,
            "linear"
           ],
           [
            251.266667,
-           759.396,
+           795.688,
            "linear"
           ],
           [
            251.3,
-           757.586,
+           795.776,
            "linear"
           ],
           [
            251.333334,
-           756.026,
+           795.852,
            "linear"
           ],
           [
            251.366667,
-           754.75,
+           795.914,
            "linear"
           ],
           [
            251.4,
-           753.795,
+           795.961,
            "linear"
           ],
           [
            251.433334,
-           753.195,
+           795.99,
            "linear"
           ],
           [
            251.466667,
-           752.988,
+           796.0,
            "linear"
           ]
          ],
@@ -6823,122 +6928,122 @@
           ],
           [
            250.7,
-           589.208,
+           588.954,
            "linear"
           ],
           [
            250.733334,
-           589.807,
+           588.822,
            "linear"
           ],
           [
            250.766667,
-           590.762,
+           588.613,
            "linear"
           ],
           [
            250.8,
-           592.038,
+           588.333,
            "linear"
           ],
           [
            250.833334,
-           593.598,
+           587.991,
            "linear"
           ],
           [
            250.866667,
-           595.408,
+           587.594,
            "linear"
           ],
           [
            250.9,
-           597.431,
+           587.15,
            "linear"
           ],
           [
            250.933334,
-           599.633,
+           586.667,
            "linear"
           ],
           [
            250.966667,
-           601.977,
+           586.153,
            "linear"
           ],
           [
            251.0,
-           604.427,
+           585.614,
            "linear"
           ],
           [
            251.033334,
-           606.949,
+           585.061,
            "linear"
           ],
           [
            251.066667,
-           609.506,
+           584.5,
            "linear"
           ],
           [
            251.1,
-           612.063,
+           583.939,
            "linear"
           ],
           [
            251.133334,
-           614.585,
+           583.386,
            "linear"
           ],
           [
            251.166667,
-           617.036,
+           582.847,
            "linear"
           ],
           [
            251.2,
-           619.379,
+           582.333,
            "linear"
           ],
           [
            251.233334,
-           621.581,
+           581.85,
            "linear"
           ],
           [
            251.266667,
-           623.604,
+           581.406,
            "linear"
           ],
           [
            251.3,
-           625.414,
+           581.009,
            "linear"
           ],
           [
            251.333334,
-           626.974,
+           580.667,
            "linear"
           ],
           [
            251.366667,
-           628.25,
+           580.387,
            "linear"
           ],
           [
            251.4,
-           629.205,
+           580.178,
            "linear"
           ],
           [
            251.433334,
-           629.805,
+           580.046,
            "linear"
           ],
           [
            251.466667,
-           630.012,
+           580.0,
            "linear"
           ]
          ],
@@ -6954,7 +7059,7 @@
           ]
          }
         },
-        "why": "the houseboat chip sits beside its point and rides with it"
+        "why": "the houseboat chip sits beside its point and rides with it J0223/P139: settles with its box at 796-962 x 580-619 (x/y = top-left), right of its arrow head and clear of the amber ring, 16 px inside the inner front rim (y 635), same sink timing; was resting across the rim."
        }
       ]
      },
@@ -7148,12 +7253,12 @@
        {
         "id": "b36-speed-label",
         "type": "image",
-        "asset": "label-speed",
+        "asset": "j0223-ink-speed",
         "box": [
-         919.5170631985087,
-         179.63293680149133,
-         192.75,
-         87.75
+         932.5,
+         256.0,
+         116.25,
+         48.25
         ],
         "origin": [
          0,
@@ -7192,7 +7297,29 @@
           ]
          }
         },
-        "why": "the new axis is named \"Speed\" (STANDARDS §6 typeset, cap 36 px at 720p)"
+        "why": "the new axis is named \"Speed\" (STANDARDS §6 typeset, cap 36 px at 720p) J0223/P138: hand-inked on the tray (J0065 recipe: Kalam Bold, ink 34,24,13, tray homography, cap 34 px), just right of the axis tip inside the tray; was a cream plaque across the rim.",
+        "grade": [
+         1.0142,
+         0.0,
+         0.0,
+         0.0,
+         0.0446,
+         0.0,
+         1.0041,
+         0.0,
+         0.0,
+         0.0449,
+         0.0,
+         0.0,
+         1.007,
+         0.0,
+         0.0621,
+         0.0,
+         0.0,
+         0.0,
+         1.0,
+         0.0
+        ]
        }
       ]
      },
@@ -7393,11 +7520,11 @@
       "tracks": {
        "opacity": [
         [
-         252.616667,
+         253.286667,
          0.0
         ],
         [
-         252.966667,
+         253.516667,
          1.0,
          "smooth"
         ],
@@ -7414,11 +7541,11 @@
        "scale": {
         "base": [
          [
-          252.616667,
+          253.286667,
           0.6
          ],
          [
-          252.966667,
+          253.516667,
           1.0,
           "smooth"
          ]
@@ -7432,7 +7559,7 @@
         ]
        }
       },
-      "why": "B038 \"Its mark stays put\": a big amber ring on the speedboat's place on the tray (>= 34 px minor axis, 6 px ring, dark keyline) that never moves while the boat rises",
+      "why": "B038 \"Its mark stays put\": a big amber ring on the speedboat's place on the tray (>= 34 px minor axis, 6 px ring, dark keyline) that never moves while the boat rises J0223/P137: ring fades/scales in at film 255.42-255.65 (node 253.287-253.517), after the speedboat pulse (peak 255.065) and fully in before its own \"mark\" pulse (peak 256.185).",
       "children": [
        {
         "id": "b38-mark-ring",
@@ -19251,6 +19378,18 @@
   "b040-print-3d": {
    "src": "assets/opening/muse/b036-040/b040-print-3d.webp",
    "note": "B040 print: our own render of the settled 3D speed map at 267.95 s, crop [83,142,1134,532] (frame 8034 = 267.8 s, before the B036 houseboat-chip offset tweak)"
+  },
+  "j0223-tray-clear": {
+   "src": "assets/opening/muse/b036-040/J0223-tray-clear.webp",
+   "note": "J0223/P138: b036-tray-clear with the baked Size plaque (x1066-1218, y406-495) replaced, feathered 3 px, by our own scene rendered at frame 7200 with word-map/vessels/arrows/pulses/plane-labels removed (scratch scene, not in branch); rest identical. Script plans/jobs/J0223-p137/tools/"
+  },
+  "j0223-ink-speed": {
+   "src": "assets/opening/muse/b036-040/J0223-ink-speed.webp",
+   "note": "J0223/P138: \"Speed\" hand-inked on the tray plane, J0065 recipe (plans/jobs/J0065-traylabels/make_ink.py make(\"speed\",\"Speed\",934,292,34,1.0,-1.0,4)); Kalam Bold SIL OFL 1.1"
+  },
+  "j0223-label-cover": {
+   "src": "assets/opening/muse/b036-040/J0223-label-cover.webp",
+   "note": "J0223/P138: J0223-tray-clear RGB with alpha = the three J0065 ink-label footprints (same boxes) dilated 4 px, feather 1.5 px; script plans/jobs/J0223-p137/tools/apply4.py"
   }
  },
  "audio_runs": {
