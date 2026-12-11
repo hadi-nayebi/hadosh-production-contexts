@@ -161,7 +161,7 @@
 | 0157 | B033 | H | pending |
 | 0158 | B034 | H | pending |
 | 0159 | B035 | H | pending |
-| 0160 | B036 | H | pending |
+| 0160 | B036 | H | RUNNING 13:10 CTX-HAND-B036 |
 | 0161 | B037 | H | pending |
 | 0162 | B038 | H | pending |
 | 0163 | B039 | H | pending |
@@ -285,7 +285,7 @@
 | 0281 | B033 | C | pending |
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
-| 0284 | B036 | C | RUNNING 13:03 CTX-C-B036-R2 |
+| 0284 | B036 | C | RUNNING 13:09 CTX-C-B036-R3 |
 | 0285 | B037 | C | pending (timed-out 12:39) |
 | 0286 | B038 | C | pending |
 | 0287 | B039 | C | pending |
@@ -1499,7 +1499,7 @@
 | 1500 | CLK-R-B041 + CPT-B001-B005 + CPT-B006-B010 | REVIEW | done 13:02 REVIEW-CLK-R-B041-CPT-B001-B005-CPT-B006-B010 |
 | 1501 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | done 12:53 REVIEW-CPT-B021-B025-CPT-B026-B031 |
 | 1498 | B038-B044 | REVIEW | done 12:54 REVIEW-C-B038-CLK-B044 |
-| 1502 | B036 | P | pending (timed-out 13:03) |
+| 1502 | B036 | P | RUNNING 13:09 CTX-P-B036-R2 |
 | 1503 | B037 | P | pending (12:51 HQ order, P family) |
 | 1504 | B038 | P | pending (12:51 HQ order, P family) |
 | 1505 | B039 | P | pending (12:51 HQ order, P family) |
@@ -1538,7 +1538,7 @@
 | 1538 | B033 | P | pending (12:51 HQ order, P family) |
 | 1539 | B034 | P | pending (12:51 HQ order, P family) |
 | 1540 | B035 | P | pending (12:51 HQ order, P family) |
-| 1541 | B036 | AUD | RUNNING 13:03 CTX-AUD-B036-R2 |
+| 1541 | B036 | AUD | RUNNING 13:09 CTX-AUD-B036-R3 |
 | 1542 | B037 | AUD | pending (12:51 HQ order) |
 | 1543 | B038 | AUD | pending (12:51 HQ order) |
 | 1544 | B039 | AUD | pending (12:51 HQ order) |
@@ -1588,8 +1588,8 @@
 | 1588 | B048 | AUD | pending (12:51 HQ order) |
 | 1589 | B049 | AUD | pending (12:51 HQ order) |
 | 1590 | B050 | AUD | pending (12:51 HQ order) |
-| 1591 | B036 | ASSET | RUNNING 13:03 CTX-ASSET-B036-R2 |
-| 1592 | B037 | ASSET | pending (12:51 HQ order) |
+| 1591 | B036 | ASSET | done 13:06 CTX-ASSET-B036-R2 |
+| 1592 | B037 | ASSET | RUNNING 13:09 CTX-ASSET-B037 |
 | 1593 | B038 | ASSET | pending (12:51 HQ order) |
 | 1594 | B039 | ASSET | pending (12:51 HQ order) |
 | 1595 | B040 | ASSET | pending (12:51 HQ order) |
@@ -2002,4 +2002,4 @@
 | 2002 | B094h-B096 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 2003 | B097-B105 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 2004 | B106-B109 | STYLE | pending (12:51 HQ order, no style sheet) |
-| 2005 | CLK-R-B050 + CTX-C-B037-FRM + REVIEW-C-B038-CLK-B044 | REVIEW | RUNNING 13:03 REVIEW-CLK-R-B050-CTX-C-B037-FRM-REVIEW-C-B038-CLK-B044 |
+| 2005 | CLK-R-B050 + CTX-C-B037-FRM + REVIEW-C-B038-CLK-B044 | REVIEW | RUNNING 13:08 REVIEW-ASSET-B036-CLK-B050-FRM (redo) |
