@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 21:25 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 16:34 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -290,7 +290,7 @@
 | 0286 | B038 | C | done 13:16 CTX-C-B038 (STATS row exists) |
 | 0287 | B039 | C | done 13:27 CTX-C-B039 |
 | 0288 | B040 | C | duplicate-done 13:42 CTX-C-B040-R2 (dup of 13:33-closed C-B040) |
-| 0289 | B041 | C | RUNNING 16:21 CTX-C-B041 |
+| 0289 | B041 | C | claimed 16:27 CTX-C-B041 |
 | 0290 | B042 | C | pending |
 | 0291 | B043 | C | pending |
 | 0292 | B044 | C | pending |
@@ -2204,10 +2204,10 @@
 | 2210 | B036 | AUD | pending 15:59 CTX-AUD-B036-PASTE |
 | 2211 | B037 | AUD | pending 15:59 CTX-AUD-B037-PASTE |
 | 2212 | B036 | P | pending 15:59 CTX-P-B036-PASTE |
-| 2213 | B030 | REVIEW | pending 16:00 REVIEW-CODE-B030-RW |
-| 2214 | B031 | REVIEW | pending 16:00 REVIEW-CODE-B031-RW |
-| 2215 | B032 | REVIEW | pending 16:00 REVIEW-CODE-B032-RW |
-| 2216 | B033 | REVIEW | pending 16:00 REVIEW-CODE-B033-RW |
+| 2213 | B030 | REVIEW | claimed 16:27 REVIEW-CODE-B030-RW |
+| 2214 | B031 | REVIEW | RUNNING 16:29 REVIEW-CODE-B031-RW |
+| 2215 | B032 | REVIEW | claimed 16:27 REVIEW-CODE-B032-RW |
+| 2216 | B033 | REVIEW | claimed 16:27 REVIEW-CODE-B033-RW |
 | 2217 | B046-050 | REVIEW | done 16:23 REVIEW-DOC-B046-050-RW |
 | 2218 | B048 | CODE | done 16:06 CTX-CODE-B048-FIX-CITE |
 | 2219 | ALL | RES | pending 16:06 RES-2219 |
@@ -2235,9 +2235,10 @@
 | 2241 | B036 | AQ | pending 16:14 CTX-AQ-B036-B050 |
 | 2242 | ALL | CPT | pending 16:14 CTX-CPT-PAYOFF-ALL |
 | 2243 | B021 | CLK | pending 16:14 CTX-CLK-B021-B035-BATCH |
-| 2244 | ALL | RES | RUNNING 16:22 RES-SCOUT-1613 |
-| 2245 | B049 | RES | pending 16:23 RES-2245 |
+| 2244 | ALL | RES | pending 16:29 RES-SCOUT-1613 |
+| 2245 | B074-B082 | REVIEW | RUNNING 16:29 REVIEW-CODE-B074-B082-RW |
 | 2246 | ALL | RES | pending 16:23 RES-2246 |
 | 2247 | ALL | RES | pending 16:23 RES-2247 |
 | 2248 | ALL | RES | pending 16:23 RES-2248 |
 | 2249 | B108 | RES | pending 16:23 RES-2249 |
+| 2250 | ALL | RES | RUNNING 16:31 RES-SCOUT-1628 |
