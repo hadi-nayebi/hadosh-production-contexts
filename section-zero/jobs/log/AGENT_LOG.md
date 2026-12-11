@@ -235,10 +235,10 @@
 | f1a2cfd0 | REVIEW V077/J0181 | 2026-12-11 05:57:46 | 2026-12-11 06:20:55 |
 | 6fbec2e2 | P079 BUILD b083-086a (J0171) | 2026-12-11 05:35:11 | 2026-12-11 06:21:52 |
 2026-12-11 06:22:19 | J0132 | p110-0b597ff4 | INTEGRATE P128 21f1423 (review J0183); job end done
-| 562120a | P081 build B088-B092b (J0189) | 2026-12-11 06:24:00 | paused-for-verify 06:52 (097ea19) |
+| 562120a | P081 build B088-B092b (J0189) | 2026-12-11 06:24:00 | 2026-12-11 06:52:27 |
 | 7d665f6a | OBSERVE P131/J0191 | 2026-12-11 06:23:49 | 2026-12-11 06:25:39 |
 | c7e31d6d | FIX J0180/J0190 P122 galleon loop | 2026-12-11 05:55:20 | 2026-12-11 06:27:03 |
-| 3a0076db | P082 build B093–B094d (J0192) | 2026-12-11 06:27:28 → 2026-12-11 06:52:19 | paused (render wait) |
+| 3a0076db | P082 build B093–B094d (J0192) | 2026-12-11 06:27:28 | 2026-12-11 06:52:19 |
 2026-12-11 06:31 | 21b04b0e | J0193 CND-6 CONDENSE REVIEW | finished: REVIEW.md checks A-D edited in place, ledger fixes J0134/J0175
 | 3d3ffc19 | RESUME P080 B086b-087 (J0185) | 2026-12-11 06:21:17 | 2026-12-11 06:32:22 |
 | 698d9e3a | REVIEW J0186 music merge c5e3b6a | 2026-12-11 06:22:09 | running |
@@ -248,42 +248,43 @@
 | 21b04b0e | CONDENSE CND-6 (J0193) | 2026-12-11 06:29:10 | 2026-12-11 06:31:01 |
 | 698d9e3a | REVIEW J0178 music merge c5e3b6a (J0186) PASS | 2026-12-11 06:22:07 | 2026-12-11 06:32:55 |
 | b4626aa9 | REVIEW delta J0178 rebuild 6c18b1f (J0195) PASS | 2026-12-11 06:35:21 | 2026-12-11 06:37:31 |
-| 6f1f1ad6 | P067m music merge J0178 | 2026-12-11 06:39:47 | end (merged b56a5e2) |
+| 6f1f1ad6 | P067m music merge J0178 | 2026-12-11 06:39:47 | 2026-12-11 06:39:42 |
 | 93343ae2 | REVIEW J0188 P123 pulses B036-040 @23ddb85 (J0194) PASS | 2026-12-11 06:30:36 | 2026-12-11 06:40:23 |
 | 06c7f848 | V077/J0181 resume integrate | 2026-12-11 06:50:54 | running |
 | f63a29b5 | DELTA REVIEW J0188 P123 @6d7f0c5 (J0201) PASS | 2026-12-11 06:56:42 | 2026-12-11 06:58:54 |
-| 23a4a8c0 | FIX P123 resume (J0188) | 2026-12-11 07:00:52 | end merged 8bd1588 |
-| c20454c9 | V079/V080 verify B083–B086a (J0187) + B086b–087 (J0198) | 2026-12-11 06:23:04 | 2026-12-11 07:26:23 (PASS both, live b51895d) |
-| 06c7f848 | V077/J0204 integrate B078-082 live a99033f | 2026-12-11 07:09:44 | end |
+| 23a4a8c0 | FIX P123 resume (J0188) | 2026-12-11 07:00:52 | 2026-12-11 07:00:52 |
+| c20454c9 | V079/V080 verify B083–B086a (J0187) + B086b–087 (J0198) | 2026-12-11 06:23:04 | 2026-12-11 07:26:23 |
+| 06c7f848 | V077/J0204 integrate B078-082 live a99033f | 2026-12-11 07:09:44 | 2026-12-11 07:09:11 |
 | 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) | 2026-12-11 06:43:05 | running |
-| 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) live v73 e7f7fff | 2026-12-11 07:10:58 | end |
+| 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) live v73 e7f7fff | 2026-12-11 07:10:58 | 2026-12-11 07:10:58 |
 | 21b4f17c | P083 build B094e–j (J0206) | 2026-12-11 07:13:33 | running |
 | 3a818cc7 | FIX J0196 P051-M2 resume values/directions lines live | 2026-12-11 06:41:39 | running |
 | ec9b1200 | FIX J0199 P132 player jump-to-beat/paused seek/sound load | 2026-12-11 06:48:43 | running |
 | dfe31e13 | VERIFY J0200 V081 B088-092b | 2026-12-11 06:54:34 | running |
 | 36c73732 | OBSERVE J0202 backward review pass 3 | 2026-12-11 07:02:17 | running |
-| 525e6128 | FIX J0203 P126 B032-035 stills over 3 s | 2026-12-11 07:02:49 | 2026-12-11 07:59:33 (merged live a5b6c60) |
+| 525e6128 | FIX J0203 P126 B032-035 stills over 3 s | 2026-12-11 07:02:49 | 2026-12-11 07:59:33 |
 | 17de11ec | EXECUTE J0205 P082 resume B093-094d | 2026-12-11 07:08:20 | running |
 | 21b4f17c | EXECUTE J0206 P083 build B094e-094j boatness ride | 2026-12-11 07:13:07 | running |
-| cda726a2 | CONDENSE CND-7 (J0207) | 2026-12-11 07:12:46 | done 07:16:21 |
+| cda726a2 | CONDENSE CND-7 (J0207) | 2026-12-11 07:12:46 | 2026-12-11 07:16:21 |
 | 36c73732 | OBSERVE J0202 backward3 | 2026-12-11 07:01:56 | 2026-12-11 07:19:00 |
-| 17de11ec | RESUME P082/J0205 frames+fixes b093-094d | 2026-12-11 06:53:51 | 2026-12-11 07:20:45 paused-for-verify 55fd716 |
+| 17de11ec | RESUME P082/J0205 frames+fixes b093-094d | 2026-12-11 06:53:51 | 2026-12-11 07:20:45 |
 | cdb1e81f | REVIEW J0208 of J0199/P132 f7fa285 (pass) | 2026-12-11 07:17:01 | 2026-12-11 07:26:31 |
-| 12-11 07:28:24 | a41dd203 | spawn | J0212 TOOL P133+P134 (Ravi tool lane) | running |
+| a41dd203 | TOOL J0212 P133+P134 | 2026-12-11 07:28:12 | 2026-12-11 08:03:21 |
 | ec9b1200 | FIX TOOL P132/J0199 | 2026-12-11 06:46:56 | 2026-12-11 07:28:40 |
-| 26ff8856 | CONDENSE CND-8 (J0214) | 2026-12-11 07:31:22 | done 07:35:25 |
+| 26ff8856 | CONDENSE CND-8 (J0214) | 2026-12-11 07:31:22 | 2026-12-11 07:35:25 |
 | 9136f20c | P135 FIX J0210 | 2026-12-11 07:20:07 | running |
-| dfe31e13 | V081 REVIEW J0200 | 2026-12-11 06:54:34 | done 07:42:21 |
-| 4aa9b8a4 | FIX P142 outline pop | 2026-12-11 07:44:15 → 08:03:23 | done (review spawned) |
+| dfe31e13 | V081 REVIEW J0200 | 2026-12-11 06:54:34 | 2026-12-11 07:42:21 |
+| 4aa9b8a4 | FIX P142 outline pop | 2026-12-11 07:44:15 | 2026-12-11 08:03:23 |
 | 41ec4a99 | VERIFY J0211 V082 B093-094d | 2026-12-11 07:22:03 | running |
 | 6ebbaaef | FIX J0213 P141 safe-area B079/B082b | 2026-12-11 07:30:27 | running |
-| 2b92c8bd | REVIEW J0215 P126 drift camera B031-035 | 2026-12-11 07:36:40 | 2026-12-11 07:43:33 (pass) |
+| 2b92c8bd | REVIEW J0215 P126 drift camera B031-035 | 2026-12-11 07:36:40 | 2026-12-11 07:43:33 |
 | b6619fe7 | REVIEW J0216 P135 + B077 seam | 2026-12-11 07:39:10 | running |
-| 4e89ca01 | BROWSER phone check live v70+ | 2026-12-11 07:17:00 | 2026-12-11 07:29:00 (done) |
-| fe0e3707 | REVIEW J0219 J0212 P133+P134 tooling | 2026-12-11 07:52:19 | 2026-12-11 08:01:56 (pass) |
-| 21b4f17c | P083 build B094e–j (J0206) | ended 2026-12-11 07:57:47 | paused-for-verify, 6f8ac76 |
+| 4e89ca01 | BROWSER phone check live v70+ | 2026-12-11 07:17:00 | 2026-12-11 07:29:00 |
+| fe0e3707 | REVIEW J0219 J0212 P133+P134 tooling | 2026-12-11 07:52:19 | 2026-12-11 08:01:56 |
+| 21b4f17c | P083 build B094e–j (J0206) | 2026-12-11 07:13:07 | 2026-12-11 07:57:47 |
 | fff166ee | V071 verify P071 | 2026-12-11 08:02:04 | running |
 | 59d9face | DELTA REVIEW J0203 sync 666110d->8d72235 (J0218) PASS | 2026-12-11 07:50:14 | 2026-12-11 07:56:04 |
 | b6619fe7 | REVIEW J0216 P135 + B077 seam (pass) | 2026-12-11 07:39:10 | 2026-12-11 08:00:07 |
-| 12-11 08:03:24 | a41dd203 | finish | J0212 TOOL P133+P134 integrated live 0a2b214 (review J0219 pass), 35:09 | done |
 | 30ac2d17 | REVIEW J0221 (P142/J0217) | 2026-12-11 08:03:34 | running |
+| a258b3b2 | P136 slate xfade | 2026-12-11 08:06:46 | running |
+| bd207992 | FIX P137-139 J0223 | 2026-12-11 08:07:15 | running |
