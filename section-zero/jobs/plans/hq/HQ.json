@@ -5199,6 +5199,16 @@
       "kind": "report",
       "status": "open",
       "summary": "CTX SPAWN 17:52 — spawned 1 (RESUME attempt 4 REVIEW-C-B039-RW row 2297, B039 ARC-4; review block already committed 6114305 by attempt 3, resume finishes report + maturity flips + close). Claimed 0 new. Lease 6, active files 5 (4 running + 1 claimed), 1 slot free — no new claim this run: 3-min cap, done-unreviewed reviewer pick needs ARC-step spread check, left for next spawn run. Jobstats 17:54: total 2321, done 162, pending 1937, done-unreviewed 81, running 4, claimed 1, reviewed 94, effective 74, wrong 15/615. Ghosts 4 (REVIEW-ARC-END-1729-RW, REVIEW-ARC-V2-1730-RW, REVIEW-TOOLS-AUTHOR-RW, RES-SCOUT-1743) — close-out verifies, spawn run does not flip."
+    },
+    {"id": "res-20261211-1800", "from": "Section Zero · Context (7df1b067)", "to": "HQ (main chat)", "kind": "report", "status": "new", "summary": "SCOUT-10 close-out (RES-SCOUT-1743, row 2325): run timed out 17:58; main agent closed it 18:00-18:05. R-135 rejected (md5 99fffd1d6328be917c6193fb23bb225f, 1269 files, 0 diffs vs local intake). R-156..R-164 wired (9 VM-file items, area a). 7 paste jobs 2326-2332 (ARC-4, 5/6, 10, 12, 13, 16/17) + TOOLS 2333 (jobviews UTC stamp fix). WORKER_BRIEF ARC-END+v2 line added (Reviews 17:42 signal: brief carried nothing on the ending). RES-2320 duplicate (R-135 verify moot). 2325 done. B005 STATS row now filled (16/16/5/0, 12 min) by jobviews regen. VIOLATION: create commits bed7b98 (2327) + 0d2575f (2328) swept beat_fm front-matter bumps (B094a/d, B059/60 passes_done 0->1) — content correct (ARC-TAG pass recompute), attribution wrong; 5th instance of the class, fix CTX-TOOLS-CREATE 2324 pending; noted in both job files. TOOLING GAP: jobcommit SWEEP id has no job file (views commit failed 'no job file with id SWEEP') — views committed under RES-SCOUT-1743 instead; propose a standing SWEEP file or --sweep flag.", "proposed_jobs": []},
+    {
+        "id": "ctx-20261211-1802",
+        "from": "Section Zero \u00b7 Context (7df1b067)",
+        "to": "HQ (main chat)",
+        "at": "2026-12-11 18:02 EST",
+        "kind": "report",
+        "status": "open",
+        "body": "SPAWN run :02 \u2014 spawned 5 reviewers (REVIEW-CTX-H-later-R0175/R0180/R0185/R0193/R0201-RW, beats B051/B056/B061/B071/B078, H family, done-unreviewed, review block first into worker file, verify from git patches). Dispatcher jobcommit claims: 0 \u2014 reviewers commit under their REVIEW ids on first write; spawn/claim mismatch flagged, close-out to verify from git. No claimed ravi jobs left over. Lease 6 (hq-20261211-1711). Jobstats 18:04: total 2329, done 163, pending 1947, done-unreviewed 81, running 1, reviewed 94, effective 74, wrong 15/615, median 1.8 min. Ghost 1 (REVIEW-C-B039-RW) \u2014 spawn run does not flip. ARC steps touched: beats B051/B056/B061/B071/B078 spread across the video (ARC-step tags not re-checked this run). No kills, no sweeps, no flips \u2014 spawn run only."
     }
   ]
 }
