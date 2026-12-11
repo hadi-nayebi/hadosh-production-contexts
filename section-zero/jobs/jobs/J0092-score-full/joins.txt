@@ -1,0 +1,8 @@
+baseline downbeats n=225 |level| p50 3.12 p90 8.24 dB ; spectral p50 3.64 p90 10.10 dB
+join 1 at  225.933 bars 64->57 seam 0.491 xf 1b level -7.13 dB spectral 8.12 dB click no grid_err 0.00 ms
+join 2 at  268.290 bars 68->49 seam 0.789 xf 1b level -6.91 dB spectral 5.93 dB click no grid_err 0.04 ms
+join 3 at  331.825 bars 66->1 seam 0.415 xf 2b level -0.82 dB spectral 6.01 dB click no grid_err 0.03 ms
+join 4 at  533.021 bars 57->45 seam -0.092 xf 2b level +0.55 dB spectral 6.36 dB click no grid_err 0.01 ms
+join 5 at  589.496 bars 60->29 seam 0.637 xf 1b level -3.61 dB spectral 1.77 dB click no grid_err 0.01 ms
+join 6 at  649.502 bars 45->13 seam 0.108 xf 2b level -1.90 dB spectral 6.07 dB click no grid_err 0.02 ms
+join 7 at  829.519 bars 63->69 seam -0.2 xf 2b level +2.46 dB spectral 12.79 dB click no grid_err 0.03 ms
