@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 22:25 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 23:05 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2022,7 +2022,7 @@
 | 2022 | B046 | CODE | done 14:41 CTX-CODE-B046 (split roll-up: STATS in half-rows 2086/2087, no parent STATS row per HQ 14:53) |
 | 2023 | B047 | CODE | done 14:41 CTX-CODE-B047 (split roll-up: STATS in half-rows 2088/2089, both yes, per HQ 14:53) |
 | 2024 | B048 | CODE | done 15:01 CTX-CODE-B048 (split roll-up: R row 2090 done 14:44 + W row 2091 done-partial 14:59; STATS in half-rows, no parent STATS row per HQ 14:53) |
-| 2025 | B049 | CODE | claimed 2 EST CTX-CODE-B049 |
+| 2025 | B049 | CODE | pending 8 EST CTX-CODE-B049 |
 | 2026 | B050 | CODE | pending (timed-out 15:11) |
 | 2027 | B051 | CODE | pending |
 | 2028 | B052 | CODE | pending |
@@ -2111,7 +2111,7 @@
 | 2117 | B002 | CODE | pending 15:34 CTX-CODE-B002 |
 | 2118 | B003 | CODE | pending 15:34 CTX-CODE-B003 |
 | 2119 | B004 | CODE | pending 15:34 CTX-CODE-B004 |
-| 2120 | B005 | CODE | done-partial 17:07 CTX-CODE-B005 |
+| 2120 | B005 | CODE | done 17:52 CTX-CODE-B005 |
 | 2121 | B006 | CODE | done-partial 17:25 CTX-CODE-B006 |
 | 2122 | B007 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
 | 2123 | B008 | CODE | pending (added 15:17 hq-20261211-1516; scripts opening/axes/labels.py, opening/mix.py, opening/pages/render.py, opening/screen/render.py) |
@@ -2136,8 +2136,8 @@
 | 2142 | B002 | STD | done 15:42 STD-B002 |
 | 2143 | B003 | STD | done 16:44 STD-B003 |
 | 2144 | B004 | STD | done 16:42 STD-B004 |
-| 2145 | B005 | STD | pending 15:26 STD-B005 |
-| 2146 | B006 | STD | pending 15:26 STD-B006 |
+| 2145 | B005 | STD | done 17:44 STD-B005 |
+| 2146 | B006 | STD | done 17:44 STD-B006 |
 | 2147 | B007 | STD | pending 15:26 STD-B007 |
 | 2148 | B008 | STD | pending 15:26 STD-B008 |
 | 2149 | B009 | STD | pending 15:26 STD-B009 |
@@ -2201,9 +2201,9 @@
 | 2207 | B086-B107 | RES | pending 15:52 CTX-RES-B086-B107 |
 | 2208 | B001-B035 | RES | pending 15:52 CTX-RES-B001-B035 |
 | 2209 | ALL | TOOLS | done 15:57 CTX-TOOLS-1557 |
-| 2210 | B036 | AUD | done-partial 17:23 CTX-AUD-B036-PASTE |
+| 2210 | B036 | AUD | done 17:34 CTX-AUD-B036-PASTE |
 | 2211 | B037 | AUD | pending 15:59 CTX-AUD-B037-PASTE |
-| 2212 | B036 | P | done-partial 17:23 CTX-P-B036-PASTE |
+| 2212 | B036 | P | done 17:32 CTX-P-B036-PASTE |
 | 2213 | B030 | REVIEW | done 16:35 REVIEW-CODE-B030-RW |
 | 2214 | B031 | REVIEW | done 16:47 REVIEW-CODE-B031-RW |
 | 2215 | B032 | REVIEW | done 16:42 REVIEW-CODE-B032-RW |
@@ -2222,7 +2222,7 @@
 | 2228 | B087-ALT-b | A | pending 16:14 CTX-A-B087-ALT-b |
 | 2229 | B107-ALT-a | A | pending 16:14 CTX-A-B107-ALT-a |
 | 2230 | B107-ALT-b | A | pending 16:14 CTX-A-B107-ALT-b |
-| 2231 | B039 | C | RUNNING 17:25 CTX-C-B039-PASTE |
+| 2231 | B039 | C | done 17:41 CTX-C-B039-PASTE |
 | 2232 | B021 | W | pending 16:14 CTX-W-TWODREV-B021-B029 |
 | 2233 | B048 | W | pending 16:14 CTX-W-ENTRY-B048-B050 |
 | 2234 | B071 | W | pending 16:14 CTX-W-GROUNDED-B071-B077 |
@@ -2269,14 +2269,14 @@
 | 2275 | B046-B086 | RES | pending 16:52 RES-2275 |
 | 2276 | ALL | TOOLS | pending 16:52 CTX-TOOLS-1652 |
 | 2277 | ALL | RES | done 17:22 RES-SCOUT-1657 |
-| 2278 | B009 | H | pending 17:04 CTX-H-B009 |
+| 2278 | B009 | H | pending 17:04 CTX-H-B009-R113 |
 | 2279 | B001-B005 | H | pending 17:04 CTX-H-B001-B005 |
 | 2280 | B036 | H | pending 17:04 CTX-H-B036-H2 |
 | 2281 | B032-B035 | CPT | pending 17:04 CPT-B032-B035-PART |
 | 2282 | ALL | TOOLS | done 17:20 CTX-GRID-1705 |
-| 2283 | B005 | REVIEW | RUNNING 17:17 REVIEW-CODE-B005-RW |
+| 2283 | B005 | REVIEW | done-partial 17:26 REVIEW-CODE-B005-RW |
 | 2284 | ALL | REVIEW | done 17:24 REVIEW-RES-1657-RW |
-| 2285 | ALL | RES | RUNNING 17:15 RES-SCOUT-1712 |
+| 2285 | ALL | RES | done 17:34 RES-SCOUT-1712 |
 | 2286 | ALL | ARC | done-partial 17:21 CTX-ARC-TAG-1716 |
 | 2287 | B083-B086 | RES | pending 17:20 RES-2287 |
 | 2288 | B009-B035 | RES | pending 17:20 RES-2288 |
@@ -2286,3 +2286,42 @@
 | 2292 | B046-B050 | RES | pending 17:21 RES-2292 |
 | 2293 | B021-B035 | RES | pending 17:21 RES-2293 |
 | 2294 | B030 | RES | pending 17:21 RES-2294 |
+| 2295 | ALL | RES | done 17:48 RES-SCOUT-1727 |
+| 2296 | B087-B109 | ARC | done 17:41 CTX-ARC-END-1729 |
+| 2297 | B039 | REVIEW | RUNNING 17:57 REVIEW-C-B039-RW attempt 4 |
+| 2298 | B036 | REVIEW | done 5 EST REVIEW-AUD-B036-RW |
+| 2299 | B036 | REVIEW | done 4 EST REVIEW-P-B036-RW |
+| 2300 | ALL | REVIEW | done 2 EST REVIEW-RES-1712-RW |
+| 2301 | B109 | DOC | pending 17:50 CTX-S1-SOURCES |
+| 2302 | B107 | CODE | pending 17:35 CTX-CALLBACK-2017 |
+| 2303 | B108 | S | pending 17:35 CTX-ATTN-DEPTH |
+| 2304 | B109 | S | pending 17:35 CTX-TEASER-ENDCARD |
+| 2305 | B105-B109 | H | pending 17:35 CTX-ENDING-LINES-RAVI |
+| 2306 | ALL | ARC | done 5 EST CTX-ARC-V2-1730 |
+| 2307 | B087-B109 | REVIEW | pending 18:02 REVIEW-ARC-END-1729-RW |
+| 2308 | B078-B094 | RES | pending 17:38 RES-2308 |
+| 2309 | ALL | RES | pending 17:38 RES-2309 |
+| 2310 | B015-B051 | RES | pending 17:38 RES-2310 |
+| 2311 | B007-B035 | RES | pending 17:38 RES-2311 |
+| 2312 | B078-B087 | RES | pending 17:38 RES-2312 |
+| 2313 | B092-B107 | RES | pending 17:38 RES-2313 |
+| 2314 | B045-B058 | RES | pending 17:38 RES-2314 |
+| 2315 | B049-B077 | RES | pending 17:38 RES-2315 |
+| 2316 | B068-B089 | RES | pending 17:38 RES-2316 |
+| 2317 | B001-B020 | RES | pending 17:38 RES-2317 |
+| 2318 | B049-B107 | RES | pending 17:38 RES-2318 |
+| 2319 | B005-B048 | RES | pending 17:38 RES-2319 |
+| 2320 | B001-B035 | RES | duplicate-done 18:00 RES-2320 |
+| 2321 | ALL | TOOLS | done 17:45 CTX-TOOLS-AUTHOR |
+| 2322 | ALL | REVIEW | pending 18:02 REVIEW-ARC-V2-1730-RW |
+| 2323 | ALL | REVIEW | pending 18:02 REVIEW-TOOLS-AUTHOR-RW |
+| 2324 | ALL | TOOLS | pending 17:48 CTX-TOOLS-CREATE |
+| 2325 | ALL | RES | done 18:00 RES-SCOUT-1743 |
+| 2326 | B083-B087 | CODE | pending 18:00 CTX-CODE-B083-087-LANG |
+| 2327 | B094a-B094d | CODE | pending 18:00 CTX-CODE-B094-CONCEPT |
+| 2328 | B055-B060 | CODE | pending 18:00 CTX-CODE-B055-060-DIR |
+| 2329 | B039 | CODE | pending 18:00 CTX-CODE-B039-PDF |
+| 2330 | B038 | C | pending 18:00 CTX-C-B038-SHEET |
+| 2331 | B105-B109 | S | pending 18:00 CTX-S-B105-109-ATTN |
+| 2332 | B078-B082 | S | pending 18:00 CTX-S-B078-082-PROTO |
+| 2333 | ALL | TOOLS | pending 18:00 CTX-TOOLS-JOBVIEWS-UTC |
