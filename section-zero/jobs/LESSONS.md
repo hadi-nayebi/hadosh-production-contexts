@@ -83,3 +83,4 @@
 | 2026-12-11 07:29:31 | J0199 | TOOL | TOOL: reproduce a live-check report by the input the checker actually used (keyboard/arrows); a closed <select> fires change on every arrow key, so never reset it to a placeholder; loaders need per-file stall/decode timeouts |
 | 2026-12-11 07:34:59 | CND-8 | REVIEW | CONDENSED by CND-8 |
 | 2026-12-11 07:35:08 | CND-8 | COMPOSITE | CONDENSED by CND-8 |
+| 2026-12-11 07:35:18 | J0214 | CONDENSED | CONDENSED: builds filed as JSON-M condense with COMPOSITE; check STANDARDS for a missing rule before writing a playbook-only number (safe area was in no doc) |
