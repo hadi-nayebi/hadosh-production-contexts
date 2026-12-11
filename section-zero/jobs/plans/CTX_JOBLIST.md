@@ -1835,7 +1835,7 @@
 | 1835 | B106>B107 | HAND | pending (12:51 HQ order) |
 | 1836 | B107>B108 | HAND | pending (12:51 HQ order) |
 | 1837 | B108>B109 | HAND | pending (12:51 HQ order) |
-| 1838 | B001 | L | pending (timed-out 13:57) |
+| 1838 | B001 | L | pending (interrupted 14:01, no work committed; retry) |
 | 1839 | B002 | L | pending (12:51 HQ order, missing row) |
 | 1840 | B003 | L | pending (12:51 HQ order, missing row) |
 | 1841 | B004 | L | pending (12:51 HQ order, missing row) |
@@ -2011,14 +2011,14 @@
 | 2011 | B032-B035/C-B040 | REVIEW | done 13:53 REVIEW-CPT-B032-C-B040 |
 | 2012 | B037 | REVIEW | pending (timed-out 13:57) |
 | 2013 | B036/B037/HAND | REVIEW | done 13:54 CLOSE-1337 (review report + 2 STATS rows written; H-B036 dup-done; H-B037 dedup noted; 4.5 min, over 3-min cap) |
-| 2014 | B036/B037 | REVIEW | RUNNING 13:57 REVIEW-H-B036-H-B037 |
-| 2015 | B036/B037 | REVIEW | RUNNING 13:57 REVIEW-S-B036-S-B037 |
-| 2016 | B041 | CODE | RUNNING 13:57 CTX-CODE-B041 |
-| 2017 | B042 | CODE | RUNNING 13:57 CTX-CODE-B042 |
-| 2018 | B043 | CODE | RUNNING 13:57 CTX-CODE-B043 |
-| 2019 | B044 | CODE | RUNNING 13:57 CTX-CODE-B044 |
-| 2020 | B041-045 | DOC | RUNNING 13:57 CTX-DOC-B041-045 |
-| 2021 | B045 | CODE | pending |
+| 2014 | B036/B037 | REVIEW | done 14:00 REVIEW-H-B036-H-B037 |
+| 2015 | B036/B037 | REVIEW | done 14:02 REVIEW-S-B036-S-B037 |
+| 2016 | B041 | CODE | done-partial 14:03 CTX-CODE-B041 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2017 | B042 | CODE | pending (report written 14:01, needs review; worker interrupted) |
+| 2018 | B043 | CODE | done-partial 14:03 CTX-CODE-B043 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2019 | B044 | CODE | done-partial 14:03 CTX-CODE-B044 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2020 | B041-045 | DOC | done-partial 14:03 CTX-DOC-B041-045 (report written; NO STATS row — self-marked, review owed) |
+| 2021 | B045 | CODE | RUNNING 14:04 CTX-CODE-B045 |
 | 2022 | B046 | CODE | pending |
 | 2023 | B047 | CODE | pending |
 | 2024 | B048 | CODE | pending |
@@ -2044,14 +2044,17 @@
 | 2044 | B068 | CODE | pending |
 | 2045 | B069 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
-| 2047 | B036-040 | DOC | pending |
+| 2047 | B036-040 | DOC | RUNNING 14:03 CTX-DOC-B036-040 |
 | 2048 | B046-050 | DOC | pending |
 | 2049 | B051-055 | DOC | pending |
 | 2050 | B056-060 | DOC | pending |
 | 2051 | B061-065 | DOC | pending |
 | 2052 | B066-070 | DOC | pending |
-| 2053 | B036 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
-| 2054 | B037 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
-| 2055 | B038 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
-| 2056 | B039 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
+| 2053 | B036 | CODE | RUNNING 14:04 CTX-CODE-B036 |
+| 2054 | B037 | CODE | RUNNING 14:04 CTX-CODE-B037 |
+| 2055 | B038 | CODE | RUNNING 14:02 CTX-CODE-B038 |
+| 2056 | B039 | CODE | RUNNING 14:03 CTX-CODE-B039 |
 | 2057 | B040 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
+| 2058 | B036/B037 | REVIEW | RUNNING 14:02 CLOSE-S-B036-S-B037 |
+| 2059 | B041/B042 | REVIEW | pending |
+| 2059 | B041/B043/B044/DOC | REVIEW | RUNNING 14:03 REVIEW-CODE-DOC-B041-045 |
