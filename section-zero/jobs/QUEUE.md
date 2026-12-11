@@ -200,3 +200,4 @@
 | P135-R | RESUME J0210 after P051-M2 lands (plans/jobs/J0210-p135/RESUME.md) — 8:34 old-tray leak is LIVE | ready-on-P051 | 08:10 |
 | P143 | B094b label crossings / safe dip (gen_b093 change) | pending | 08:26 |
 | P144 | B078–B087 remaining label-vs-arrow pairs | pending | 08:35 |
+| P145 | VERIFY→FIX | b082a-082d | B082a/B082c ball pulse amount 0.5 vs +10% standard (validator warns; timing correct) | pending — verify-first, fast lane | jobs/pending/P145.md | ravi |
