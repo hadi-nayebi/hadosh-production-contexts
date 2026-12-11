@@ -30,3 +30,24 @@
 - t3b sheet https://drive.google.com/file/d/1VnTlI_64u7MDmJ4tBgoFpeeT-ITIiGZs/view · t2 https://drive.google.com/file/d/1UmkE4EXxSgTPBipHQXSaKaXlaaOgj1H9/view · t1 https://drive.google.com/file/d/11nq6xHLtgGAIS3FSqOD5n24osAICcJVt/view
 - Identity frames sheet (new1) https://drive.google.com/file/d/1J5kcGXdm7JbpjpHvxm8Dsjchys_89BMO/view
 - Local: `plans/jobs/J0049-ver-p032/` (id/base1,new1,base2,new2; t1,t2,t3b,t3b_dense; proj_test.js, ease_test.js, bundle_test.js, cmpdir.py; player.diff)
+
+## R2 — re-review of the fix ca5884a (J0058, reviewer de35081f, 2026-12-11 01:57:46–02:1x EST)
+- Scope: items 2 and 5 only (per fix list). Trees built independently: **base** = `pipeline/wt` (refreshed to live e5e7323 by J0054; player.js git-sha = e5e7323 blob), **new** = same tree with the 7 changed files fetched as blobs from `ca5884a` (each git-sha verified). Builder's worktree player is byte-equal to ca5884a.
+- Live head since the fork is f7d212f (v30, P040: HQ.json, CHANGELOG.json, live.js, tools/sz_job.py) — **no overlap** with the 7 tool files.
+- **VERDICT R2: PASS (items 2, 5)** → merge-ready. One generic limitation carried to P037 as must-fix (F4 below); it does not affect any test scene or the live video (no live scene uses `space3d`).
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 2 | Identity B001–035 old (e5e7323) vs new (ca5884a), same scene files | **PASS** | 10 frames chosen differently from the builder's: 45, 900, 1800, 2700, 3300, 3870 (tilt), 4200, 5400, 6600, 7000; cold capture2, fast lane. **10/10 md5-equal.** Looked at all 10: real v23 picture (room, sign LANGUAGE MODELS, 2/4/8 strip, tray with galleon/yacht/canoe, word map). |
+| 5a | t3b bundle: lane order, no crossing / pinch / S-bend | **PASS** | t3b frames 60–116 every 4th + every frame 82–96 + 8 overview frames, rendered myself. Four roads on-ramp in start order into four parallel lanes, smooth curvature, no pinch point, no S. Junction zoom at f96 checked by eye. Numeric (player code in vm, my verified ca5884a player): order changes **0**, min lane separation **0.120** (= gap), direction flips/road **0,0,0,0** without wiggle. The orange S-curve beside the bundle is the separate `curve` atan test (intended lane-change S, documented). |
+| 5b | Wiggle < half lane gap | **PASS** | t3b amp 0.025 vs gap 0.12 (cap 0.054); forcing amp 0.5 → capped, order changes 0, min sep 0.109. Wiggle × (1−m) so it appears only on the joined part. |
+| 5c | Sphere reduce thins evenly with fades | **PASS** | t2 frames 90–129 every 3rd (reduce 600→40 over 3.0–4.3 s): ball thins evenly over the whole surface; the red family stays present in proportion (no wedge/sector loss); no frame-to-frame pops seen across the 14 dense frames. Code: seeded Fisher–Yates order, per-dot fade window L = max(1, 0.5·rank). |
+| 5d | Existing arrow look | **PASS** | t1/t2/t3b on beige, brown `#5f3e16`/`#604e2d` shafts with highlight, amber accent, cream/brown tag box — matches SPACE3D §6 measured style; no hairline fallback colours visible. (t1's tag is an empty anchored box by design — it tests anchoring, carries no text.) |
+
+### Carried to P037 (must-fix before any staggered on-ramp use, e.g. the ness highway)
+- **F4 — staggered starts can still cross.** Lane rank uses the start offset only, and the `exp` on-ramp decays from each road's *own* start. When roads start at very different depths, an early road can already sit in its lane while a later road starts outside it and must cross it. Reproduced in vm with the ca5884a player: roads from [-6,-2.0], [-1.0,-1.6], [-3,1] → **3,741 order changes, min sep 0**. t3b is unaffected (starts within 0.8 of each other). Fix idea: rank by lateral position evaluated at the latest road start (later joiners take the outer lane on their side), or validate and refuse with a clear error; add this case to `bundle_check.js`.
+- Minor: the anchored tag in t1 could carry a label so the test also proves text in anchored boxes.
+
+### Evidence
+- Sheets (identity 10, t3b, t3b junction zoom, t2 reduce, t1): https://drive.google.com/file/d/1zxjz0D8n6_HHcyR-mBlRtLiPP_829Eae/view
+- Local: `plans/jobs/J0058-ver-p032-r2/` (id/base, id/new, t3b, t3bz, t3bs, t2, t1, run.sh, times.txt, bc.js)
