@@ -13,13 +13,15 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
       job end also needs --effective (effective|no effect|faked|pending|n/a: ...) and --lesson ("<playbook>: old → new" | "none: why");
       it logs plans/LESSONS.md and prints CONDENSE DUE after 5 jobs of one category (P090)
     sz_job.py job start --family REVIEW --of J0001 ...   -> refused if the reviewer is the agent that did J0001
-    sz_job.py job pause J0001 --wait render|lock|review|input --resume "step 7: ..."   (P100, Hadi 04:16)
-                                                   -> a job that must wait >2 min releases its worker: status paused(<wait>),
-                                                      RESUME step in the note + plans/jobs/state/J0001.json; the worker ENDS
-    sz_job.py job ready J0001 [--note ...]               -> wait over (render_runner does this for render waits): status ready
-    sz_job.py job resume J0001 --agent 5e6f7a8b          -> a free worker takes it back: status running, prints the RESUME step
-    sz_job.py job waiting                                -> READY jobs first (hand these to free workers), then PAUSED ones
     sz_job.py job audit                                  -> duplicate ids, short rows, missing effectiveness, self-reviews, stale running
+    sz_job.py job pause J0001 --resume "next step (also in the job's RESUME.md)"   -> waiting >2 min: status paused,
+                                                      worker released, locks KEPT for the resumer, TIMINGS row for the session
+    sz_job.py job ready J0001 [--note "render done"]     -> the wait cleared: any free worker may resume it
+    sz_job.py job resume J0001 --agent 5e6f7a8b         -> new row J0002 "resumes J0001", locks move to J0002, prints J0002
+  shared job branch (P103): plans/ is a synced copy of muse/sz-jobs/section-zero/jobs; every job/lesson command above is
+  one commit there ("J0123 start P078-R b082a-082d: <title>"), pulled and pushed fast-forward only: first push wins a
+  claim, a refused push re-runs the command on the fresh state. See plans/README.md and tools/sz_jobsync.py.
+    sz_job.py jobs status | jobs pull | jobs push -m "J0123 doc P078 b082a-082d: RESUME + checks" [paths...]
     sz_job.py lesson-condensed JSON-1 CND-3              -> CONDENSED job marks its category's lessons as condensed
     sz_job.py job set J0001 --status merged --commit SHA     (integrator)
     sz_job.py job set J0001 --status merged --effective "effective: contrast 2.1→6.3"   (CONDENSE / audit: effective|no effect|faked)
@@ -52,7 +54,7 @@ REPO = '/repos/hadi-nayebi/hadosh-production-contexts'
 INTEGRATION = 'muse/section-zero-polish'
 PREFIX = 'section-zero/muse-polish/'                       # film tree inside the repo
 MIRROR = pathlib.Path.home() / 'workspace/section-zero/polish/push/section-zero/muse-polish'  # read-only source of identical files
-POLISH = pathlib.Path.home() / 'workspace/section-zero/polish'
+POLISH = pathlib.Path(os.environ.get('SZ_POLISH', pathlib.Path.home() / 'workspace/section-zero/polish'))   # tests: a scratch copy
 JOBS = POLISH / 'plans/JOBS.md'; TIMINGS = POLISH / 'TIMINGS.md'
 NEVER = re.compile(r'(^|/)HQ\.json$')
 SKIP_LOCAL = re.compile(r'(^|/)(_[^/]*|__pycache__/.*|.*\.pyc)$')   # scratch files never committed
@@ -64,6 +66,11 @@ except Exception: pass
 
 _spec = importlib.util.spec_from_file_location('gh', str(pathlib.Path.home() / 'workspace/custom-connectors/custom.github-pat/bin/gh.py'))
 gh = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(gh)
+
+_js = importlib.util.spec_from_file_location('sz_jobsync', str(pathlib.Path(__file__).resolve().parent / 'sz_jobsync.py'))
+jobsync = importlib.util.module_from_spec(_js); _js.loader.exec_module(jobsync); jobsync.gh = gh
+ASSIGNEE = os.environ.get('SZ_ASSIGNEE', 'ravi')        # which Muse runs the job: ravi | noema (blank = ravi)
+JOBSYNC = os.environ.get('SZ_JOBSYNC', '1') != '0'       # SZ_JOBSYNC=0: local only (tests, offline)
 
 def now(): return dt.datetime.now(NY)
 def api(method, path, body=None, ok=(200, 201)):
@@ -80,8 +87,8 @@ def tree_of(commit):
     return {x['path'][len(PREFIX):]: x['sha'] for x in t['tree'] if x['type'] == 'blob' and x['path'].startswith(PREFIX)}
 
 # ------------------------------------------------------------------ ledger + timing
-HDR = ('| job | family | category | stretch | agent | title | start (EST) | end (EST) | took | status | effective | commit | deliverable | note |\n'
-       '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n')
+HDR = ('| job | family | category | stretch | agent | title | start (EST) | end (EST) | took | status | effective | commit | deliverable | note | assignee |\n'
+       '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n')
 def _ledger(fn):
     JOBS.parent.mkdir(parents=True, exist_ok=True)
     with open(str(JOBS) + '.lock', 'w') as lk:
@@ -133,14 +140,14 @@ def job_start(a):
         ids = [int(m.group(1)) for l in lines for m in [re.match(r'\| J(\d+) ', l)] if m]
         jid = 'J%04d' % (max(ids, default=0) + 1); res['id'] = jid
         lines.append(_row([jid, a.family, a.cat, a.stretch, a.agent, a.title + (f' (branch {a.branch})' if a.branch else ''),
-                           now().strftime('%Y-%m-%d %H:%M:%S'), '', '', 'running', '—', '—', '—', '']))
+                           now().strftime('%Y-%m-%d %H:%M:%S'), '', '', 'running', '—', '—', '—', '', ASSIGNEE]))
         return lines
     _ledger(f)
     if a.lock:
         try: lock(a.lock.split(','), res['id'])
         except SystemExit as e:
             job_update(res['id'], 'queued', note=str(e)); raise
-    print(res['id'])
+    return res['id']
 
 def job_update(jid, status, commit=None, deliverable=None, note=None, end=False, effective=None, lesson=None):
     done = {}
@@ -152,7 +159,7 @@ def job_update(jid, status, commit=None, deliverable=None, note=None, end=False,
     if end and grace and (not effective or not EFFECTIVE_RE.match(effective) or not lesson):
         print(f'WARNING: {jid} started before P090 rules ({ENFORCE_FROM:%H:%M} EST): closing it, but give --effective and '
               '--lesson next time; `job audit` will list it', file=sys.stderr)
-    elif end and status not in ('blocked', 'queued', 'superseded'):
+    elif end and status not in ('blocked', 'queued', 'superseded', 'paused', 'ready'):
         if not effective or not EFFECTIVE_RE.match(effective):
             sys.exit('job end needs --effective "effective: <metric before→after>" | "no effect: ..." | "faked: ..." | '
                      '"pending: <metric> BEFORE <n>, VERIFY measures AFTER" | "n/a: <why>" (P090: every row)')
@@ -178,63 +185,32 @@ def job_update(jid, status, commit=None, deliverable=None, note=None, end=False,
     _ledger(f)
     if end and lesson: log_lesson(jid, done['cells'], lesson)
     if end:   # the TIMINGS row comes from the same clock readings
-        unlock(jid); c = done['cells']
+        if status != 'paused': unlock(jid)      # a paused job keeps its fragments for whoever resumes it
+        c = done['cells']
         with open(TIMINGS, 'a') as fh:
             fh.write(f"| {done['start']:%m-%d %H:%M:%S}–{done['end']:%H:%M:%S} | {c[2]} | {jid} {c[1]} {c[3]}: {c[5]} ({status}) | "
                      f"{done['took']} | {c[4]} | {c[11]} {c[12]} |\n")
 
-STATE = POLISH / 'plans/jobs/state'
-def _state(jid, **kw):
-    STATE.mkdir(parents=True, exist_ok=True); f = STATE / f'{jid}.json'
-    d = json.loads(f.read_text()) if f.exists() else {'job': jid, 'pauses': []}
-    d.update(kw); f.write_text(json.dumps(d, indent=1)); return d
+def job_resume(old, agent, title=None):
+    r = _jobrow(JOBS.read_text().splitlines(), old)
+    if r is None: sys.exit(f'{old} not in ledger')
+    if r[9] not in ('paused', 'ready', 'stopped', 'queued'): sys.exit(f'{old} is {r[9]}: only paused/ready jobs are resumed')
+    class A: pass
+    a = A(); a.family, a.cat, a.stretch, a.agent = r[1], r[2], r[3], agent
+    a.title = title or f'resumes {old}: ' + re.sub(r'^resumes J\d+: ', '', r[5]); a.branch = None; a.lock = None; a.new_cat = True
+    new = job_start(a)
+    for d in LOCKS.glob('*') if LOCKS.exists() else []:
+        o = d / 'owner'
+        if o.exists() and o.read_text().split()[0] == old: o.write_text(f'{new} {now():%Y-%m-%d %H:%M:%S} (from {old})\n')
+    job_update(old, f'resumed→{new}')
+    return new
 
-def job_pause(jid, wait, resume, note=None):
-    if wait not in ('render', 'lock', 'review', 'input'): sys.exit('--wait render|lock|review|input')
-    if not resume: sys.exit('job pause needs --resume "<exact next step to continue from>" (it is all the next worker gets)')
+def _msg(jid, verb, extra=''):
     r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
-    if r is None: sys.exit(f'{jid} not in ledger')
-    if r[9] not in ('running', 'ready') and not r[9].startswith('paused'): sys.exit(f'{jid} is {r[9]}: only running jobs pause')
-    d = _state(jid, wait=wait, resume=resume); d['pauses'].append({'paused': now().strftime('%Y-%m-%d %H:%M:%S'), 'wait': wait})
-    _state(jid, pauses=d['pauses'])
-    job_update(jid, f'paused({wait})', note=f'RESUME: {resume}' + (f' | {note}' if note else ''))
-    print(f'{jid} paused ({wait}); worker released. Resume step saved in plans/jobs/state/{jid}.json')
-    if wait == 'render':   # renders already finished before the pause (runner's `job ready` saw it running): ready now (J0127 R1)
-        q = pathlib.Path(os.environ.get('RENDER_REQ_DIR') or POLISH / 'plans/render_requests'); left = False
-        for d in ('pending', 'running'):
-            for f in (q / d).glob('*.json'):
-                try: left = left or json.loads(f.read_text()).get('job') == jid
-                except Exception: left = True
-        if not left: job_ready(jid, 'no render requests left at pause time')
-
-def job_ready(jid, note=None):
-    r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
-    if r is None: sys.exit(f'{jid} not in ledger')
-    if not r[9].startswith('paused'): print(f'{jid} is {r[9]}, not paused: unchanged'); return
-    d = _state(jid); 
-    if d['pauses']: d['pauses'][-1]['ready'] = now().strftime('%Y-%m-%d %H:%M:%S'); _state(jid, pauses=d['pauses'])
-    job_update(jid, 'ready', note=f"RESUME: {d.get('resume', '?')}" + (f' | {note}' if note else ''))
-    print(f'{jid} ready')
-
-def job_resume(jid, agent):
-    r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
-    if r is None: sys.exit(f'{jid} not in ledger')
-    if not (r[9] == 'ready' or r[9].startswith('paused')): sys.exit(f'{jid} is {r[9]}: only ready/paused jobs resume')
-    d = _state(jid)
-    if d['pauses']: d['pauses'][-1]['resumed'] = now().strftime('%Y-%m-%d %H:%M:%S'); d['pauses'][-1]['agent'] = agent; _state(jid, pauses=d['pauses'])
-    def f(lines):
-        for i, l in enumerate(lines):
-            if l.startswith(f'| {jid} '):
-                c = _cells(l); c[4] = (c[4] + ' ' + agent).strip() if agent not in c[4] else c[4]; c[9] = 'running'; lines[i] = _row(c)
-        return lines
-    _ledger(f); print(f"{jid} resumed by {agent}. RESUME: {d.get('resume', '(none saved: read the job doc)')}")
-
-def job_waiting():
-    rows = [_cells(l) for l in JOBS.read_text().splitlines() if l.startswith('| J')] if JOBS.exists() else []
-    rd = [r for r in rows if len(r) > 9 and r[9] == 'ready']; pz = [r for r in rows if len(r) > 9 and r[9].startswith('paused')]
-    for tag, rs in (('READY (give to a free worker first)', rd), ('PAUSED (waiting)', pz)):
-        print(f'{tag}: {len(rs)}')
-        for r in rs: print(f'  {r[0]} {r[2]} {r[3]} {r[5][:60]} | {r[13][:160] if len(r) > 13 else ""}')
+    r = r or []
+    title = r[5] if len(r) > 5 else ''
+    m = re.search(r'\bP\d{3}[\w-]*', title)
+    return f"{jid} {verb} {m.group(0) if m else '—'} {r[3] if len(r) > 3 else '—'}: {extra or title}"[:240]
 
 LESSONS = POLISH / 'plans/LESSONS.md'
 def log_lesson(jid, c, lesson):
@@ -348,8 +324,8 @@ def commit(d, msg, job=None):
     files = dict(s['files']); files.update({r: bsha(p.read_bytes()) for r, p in ch.items()})
     for r in gone: files.pop(r, None)
     state_path(d).write_text(json.dumps({'branch': s['branch'], 'base': sha, 'files': files}))
-    if job: job_update(job, 'running', commit=sha)
     print(json.dumps({'commit': sha, 'branch': s['branch'], 'files': sorted(ch), 'deleted': gone}))
+    return sha
 
 def sync(d):
     s = load_state(d); ch, gone = changes(d)
@@ -426,10 +402,14 @@ def main():
     s1.add_argument('--lock', help='comma list of files this job owns, e.g. b021-025,root (one owner at a time)')
     s1.add_argument('--of', help='REVIEW only: the job id being reviewed (reviewer must be a different agent)')
     s1.add_argument('--new-cat', action='store_true', help='category whose playbook this job creates')
-    js.add_parser('audit'); js.add_parser('waiting')
-    pz = js.add_parser('pause'); pz.add_argument('id'); pz.add_argument('--wait', required=True); pz.add_argument('--resume', required=True); pz.add_argument('--note')
+    js.add_parser('audit')
+    pz = js.add_parser('pause'); pz.add_argument('id'); pz.add_argument('--resume', required=True, help='the exact next step')
     rd = js.add_parser('ready'); rd.add_argument('id'); rd.add_argument('--note')
-    rs = js.add_parser('resume'); rs.add_argument('id'); rs.add_argument('--agent', required=True)
+    rs = js.add_parser('resume'); rs.add_argument('id'); rs.add_argument('--agent', required=True); rs.add_argument('--title')
+    jb = sp.add_parser('jobs'); jbs = jb.add_subparsers(dest='jbc', required=True)
+    jbs.add_parser('status'); jbs.add_parser('pull')
+    jp = jbs.add_parser('push'); jp.add_argument('-m', required=True); jp.add_argument('paths', nargs='*')
+    ja = jbs.add_parser('adopt'); ja.add_argument('head')
     lc = sp.add_parser('lesson-condensed'); lc.add_argument('cat'); lc.add_argument('cnd')
     for nm in ('end', 'set'):
         s2 = js.add_parser(nm); s2.add_argument('id'); s2.add_argument('--status', required=True)
@@ -444,21 +424,50 @@ def main():
     i.add_argument('--card', help='change-log card JSON for the live player loading page (required unless --no-card)')
     i.add_argument('--no-card', help='reason this merge has nothing to see or hear')
     a = ap.parse_args()
+    run = (lambda edit: jobsync.txn(edit)) if JOBSYNC else (lambda edit: edit())
     if a.cmd == 'job':
-        if a.jc == 'start': job_start(a)
+        out = {}
+        if a.jc == 'start':
+            def edit():
+                try: out['id'] = jid = job_start(a)
+                except SystemExit as e:          # lock held: the row was written as queued; say so in the commit
+                    q = [c[0] for c in map(_cells, JOBS.read_text().splitlines()) if c and c[0].startswith('J') and len(c) > 9 and c[9] == 'queued' and c[4] == a.agent]
+                    if q: e.commit_msg = _msg(q[-1], 'queued', str(e))
+                    raise
+                return _msg(jid, 'review' if a.family == 'REVIEW' else 'start')
+            run(edit); print(out['id'])
         elif a.jc == 'audit': job_audit()
-        elif a.jc == 'waiting': job_waiting()
-        elif a.jc == 'pause': job_pause(a.id, a.wait, a.resume, a.note)
-        elif a.jc == 'ready': job_ready(a.id, a.note)
-        elif a.jc == 'resume': job_resume(a.id, a.agent)
-        else: job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective,
-                         lesson=a.lesson)
-    elif a.cmd == 'lesson-condensed': lesson_condensed(a.cat, a.cnd)
+        elif a.jc == 'pause':
+            run(lambda: (job_update(a.id, 'paused', note=f'resume: {a.resume}', end=True), _msg(a.id, 'pause', a.resume))[1])
+        elif a.jc == 'ready':
+            run(lambda: (job_update(a.id, 'ready', note=a.note), _msg(a.id, 'ready', a.note or ''))[1])
+        elif a.jc == 'resume':
+            def edit():
+                out['id'] = n = job_resume(a.id, a.agent, a.title)
+                return _msg(n, 'resume', f'resumes {a.id}')
+            run(edit); print(out['id'])
+        else:
+            def edit():
+                job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective, lesson=a.lesson)
+                eff = (a.effective or '').split(':')[0].strip()
+                return _msg(a.id, f'end {a.status}' + (f' eff={eff}' if eff else '') if a.jc == 'end' else f'set {a.status}',
+                            (a.lesson or a.note or '') if a.jc == 'end' else (a.note or a.effective or ''))
+            run(edit)
+    elif a.cmd == 'jobs':
+        if a.jbc == 'status': jobsync.status()
+        elif a.jbc == 'pull':
+            with jobsync._local_lock(): h, rf = jobsync.pull()
+            print(json.dumps({'pulled': h[:7], 'files': len(rf)}))
+        elif a.jbc == 'push': print(jobsync.push_docs(a.m, a.paths or None))
+        elif a.jbc == 'adopt': jobsync.adopt(a.head)
+    elif a.cmd == 'lesson-condensed': run(lambda: (lesson_condensed(a.cat, a.cnd), f'{a.cnd} condense {a.cat}: lessons condensed')[1])
     elif a.cmd == 'branch': branch(a.name, a.frm)
     elif a.cmd == 'worktree': worktree(a.branch, a.dir)
     elif a.cmd == 'status': status(a.dir)
     elif a.cmd == 'sync': sync(a.dir)
-    elif a.cmd == 'commit': commit(a.dir, a.m, a.job)
+    elif a.cmd == 'commit':      # the film commit happens once; only the ledger update is a job-branch transaction
+        sha = commit(a.dir, a.m, a.job)
+        if a.job: run(lambda: (job_update(a.job, 'running', commit=sha), _msg(a.job, 'commit', f'{sha[:7]} {a.m}'))[1])
     elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m, a.card, a.no_card)
 
 if __name__ == '__main__':
