@@ -29,9 +29,9 @@ S=[
  ('B094','reword',6.0,"That's the calculator again. Change what goes in, and the direction that comes out changes.")]),
 ('b094a-094d','The sphere bursts into a tree',[
  ('B094a','new',5.0,"Back to our ball. This time, give every arrow its length back, and it bursts open."),
- ('B094b','new',6.0,"Some directions hold whole families of finer directions inside them, and their tips lead on to others."),
- ('B094c','new',4.5,"The deeper you go into a family, the more directions there are."),
- ('B094d','new',5.0,"It's a sketch: each family gets its own starting point. A real model uses one.")]),
+ ('B094b','new',6.0,"Some directions hold whole categories of finer directions inside them, and their tips lead on to others."),
+ ('B094c','new',4.5,"The deeper you go into a category, the more directions there are."),
+ ('B094d','new',5.0,"It's a sketch: each category gets its own starting point. A real model uses one.")]),
 ('b094e-094j','Boatness, a possible word (P034: merged ness highway + phrase chain)',[
  ('B094e','new',6.0,"Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add."),
  ('B094f','new',5.0,"Take boat away, and the ness step is left. Move that step to house: houseness."),
