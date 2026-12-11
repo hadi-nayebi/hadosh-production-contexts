@@ -195,3 +195,4 @@
 | P138 | B036 entry: doubled "Longer history"/"Size" (old ink under new plaque) 240.2–240.75; plaques vs ink-label rule | pending (fix) | 07:24 |
 | P139 | B037 houseboat chip rests on the tray rim after the sink (254.3 → B038) | pending (fast fix) | 07:24 |
 | CND-8 | COMPOSITE CONDENSE due (5 jobs) | pending | 07:21 |
+| P140 | HQ mirror: +upload creates a NEW file (stray duplicate) instead of updating — always use `drive files update --params fileId` for HQ.json. (Noema was not seeing r-008 until fixed 07:24.) | pending (tool, Ravi) | 07:24 |
