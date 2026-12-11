@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Per-job productivity from git history of muse/sz-jobs (Hadi 15:44: a job is judged by its commits).
+
+  jobgrowth.py            table: last finished jobs + running jobs flagged
+  jobgrowth.py --json     machine output (also merged into jobstats.py --json under "growth")
+  jobgrowth.py --job ID   one job's commits
+
+Per job id (first token of a commit message written by jobcommit.py, `job:` trailer wins):
+  commits, lines added/removed, files touched, beat-file bytes before->after (from the
+  `beat-bytes:` trailers), first/last commit time, minutes since last commit.
+Flags: running/claimed job whose last commit (or claim time) is older than its FAMILY'S
+expected time = measured median minutes of reviewed jobs of that family (review blocks in
+job files; global median when a family has <3 reviewed). Flag = investigate the worker,
+not kill (kill only if lost with no commit at 10 min - AGENTS.md 15:44).
+A job whose status is done/done-unreviewed with 0 commits or 0 added lines = NOT DONE.
+Commit details are cached (commits never change): context/.jobgrowth_cache.json
+"""
+import sys, os, re, json, glob, statistics, datetime, collections
+sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
+from zoneinfo import ZoneInfo
+
+R = '/repos/hadi-nayebi/hadosh-production-contexts'
+BR = 'muse/sz-jobs'
+L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+CACHE = L + 'context/.jobgrowth_cache.json'
+SINCE = '2026-12-11T20:50:00Z'   # jobcommit.py went live ~15:50 EST; earlier commits are batch mirrors
+EST = ZoneInfo('America/New_York')
+JOBRE = re.compile(r'^([A-Z][A-Za-z0-9_.-]*[A-Za-z0-9])\s+([a-z?]+)/([a-z?-]+):')
+
+
+def fm(path):
+    t = open(path).read()
+    m = re.match(r'^---\n(.*?)\n---', t, re.S)
+    out, cur = {}, None
+    for l in (m.group(1).splitlines() if m else []):
+        if l.startswith('  ') and cur:
+            k, _, v = l.strip().partition(':'); out[cur][k] = v.strip().strip('"')
+        else:
+            k, _, v = l.partition(':'); v = v.strip().strip('"')
+            if v == '': out[k] = {}; cur = k
+            else: out[k] = v; cur = None
+    return out
+
+
+def fetch(cache):
+    import gh
+    shas, page = [], 1
+    while page < 30:
+        st, cs = gh.call('GET', R + f'/commits?sha={BR}&since={SINCE}&per_page=100&page={page}')
+        if st != 200 or not cs: break
+        shas += [c['sha'] for c in cs]
+        if len(cs) < 100: break
+        page += 1
+    new = 0
+    for s in shas:
+        if s in cache: continue
+        st, c = gh.call('GET', R + '/commits/' + s)
+        if st != 200: continue
+        cache[s] = {'msg': c['commit']['message'], 'date': c['commit']['author']['date'],
+                    'author': c['commit']['author']['name'],
+                    'files': [[f['filename'], f.get('additions', 0), f.get('deletions', 0)] for f in c.get('files', [])]}
+        new += 1
+    return shas, new
+
+
+def family_expected(jobs):
+    fam = collections.defaultdict(list); allm = []
+    for j in jobs:
+        r = j.get('review')
+        if isinstance(r, dict) and re.match(r'^[\d.]+$', r.get('minutes', '') or ''):
+            m = float(r['minutes']); fam[j.get('family') or '?'].append(m); allm.append(m)
+    g = statistics.median(allm) if allm else 2.0
+    return {f: round(statistics.median(v), 1) for f, v in fam.items() if len(v) >= 3}, round(g, 1)
+
+
+def fam_key(f):  # CTX-C-B038 family names vary; collapse to the pass letter group
+    return f
+
+
+def build(offline=False):
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    err = None
+    try:
+        shas, new = ([], 0) if offline else fetch(cache)
+        if not offline: json.dump(cache, open(CACHE, 'w'))
+    except Exception as e:
+        shas, new, err = [], 0, str(e)
+    if not shas: shas = sorted(cache, key=lambda s: cache[s]['date'], reverse=True)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    per = collections.defaultdict(lambda: {'commits': 0, 'added': 0, 'removed': 0, 'files': set(),
+                                           'beat_bytes': {}, 'first': None, 'last': None, 'authors': set(), 'steps': []})
+    unattributed = 0
+    for s in shas:
+        c = cache.get(s)
+        if not c: continue
+        m = JOBRE.match(c['msg']); tr = re.search(r'^job: (\S+)', c['msg'], re.M)
+        jid = tr.group(1) if tr else (m.group(1) if m else None)
+        if not jid: unattributed += 1; continue
+        p = per[jid]; p['commits'] += 1; p['authors'].add(c['author'])
+        for fn, a, d in c['files']:
+            p['files'].add(fn.split('/')[-1]); p['added'] += a; p['removed'] += d
+        for bb in re.findall(r'^beat-bytes: (\S+) (\d+)->(\d+)', c['msg'], re.M):
+            f, b0, b1 = bb[0], int(bb[1]), int(bb[2])
+            cur = p['beat_bytes'].get(f)
+            p['beat_bytes'][f] = [min(b0, cur[0]) if cur else b0, max(b1, cur[1]) if cur else b1]
+        t = c['date']; p['first'] = min(p['first'] or t, t); p['last'] = max(p['last'] or t, t)
+        if m: p['steps'].append(f'{m.group(2)}/{m.group(3)}')
+    jobs = {}
+    for path in glob.glob(L + 'jobs/ctx/*.md'):
+        j = fm(path); jobs[j.get('id') or os.path.basename(path)] = j
+    fexp, gexp = family_expected(jobs.values())
+    out = {}
+    for jid, p in per.items():
+        last = datetime.datetime.strptime(p['last'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+        j = jobs.get(jid, {})
+        out[jid] = {'commits': p['commits'], 'added': p['added'], 'removed': p['removed'],
+                    'files': sorted(p['files']), 'beat_bytes': p['beat_bytes'],
+                    'beat_growth': sum(b1 - b0 for b0, b1 in p['beat_bytes'].values()),
+                    'first': p['first'], 'last': p['last'], 'min_since_last': round((now - last).total_seconds() / 60, 1),
+                    'authors': sorted(p['authors']), 'status': j.get('status'), 'family': j.get('family')}
+    flags, notdone = [], []
+    nowest = datetime.datetime.now(EST).replace(tzinfo=None)
+    for jid, j in jobs.items():
+        st = j.get('status'); fam = j.get('family') or '?'
+        exp = fexp.get(fam, gexp)
+        g = out.get(jid)
+        if st in ('running', 'claimed'):
+            if g: age = g['min_since_last']
+            else:
+                try: age = round((nowest - datetime.datetime.strptime(j.get('updated', '')[:16], '%Y-%m-%d %H:%M')).total_seconds() / 60, 1)
+                except Exception: age = None
+            if age is None or age > exp:
+                flags.append({'job': jid, 'family': fam, 'owner': j.get('owner'), 'status': st,
+                              'min_no_commit': age, 'expected_min': exp, 'commits': g['commits'] if g else 0,
+                              'action': 'kill+write cause' if (age or 99) >= 10 and not g else 'investigate/steer'})
+        if st in ('done', 'done-unreviewed') and g is not None and g['added'] == 0:
+            notdone.append(jid)
+    # done jobs since jobcommit went live with 0 commits
+    for jid, j in jobs.items():
+        if j.get('status') in ('done', 'done-unreviewed') and jid not in out:
+            u = j.get('updated', '')
+            if u >= '2026-12-11 15:50': notdone.append(jid)
+    fin = sorted([(v['last'], k) for k, v in out.items() if v['status'] in ('done', 'done-unreviewed')], reverse=True)
+    return {'since': SINCE, 'commits_seen': len(shas), 'new_fetched': new, 'unattributed_commits': unattributed,
+            'jobs_with_commits': len(out), 'family_expected_min': fexp, 'global_expected_min': gexp,
+            'running_no_commit_flags': flags, 'done_but_no_growth': sorted(set(notdone)),
+            'last_finished': [dict(job=k, **out[k]) for _, k in fin[:5]], 'per_job': out, 'error': err}
+
+
+if __name__ == '__main__':
+    res = build('--offline' in sys.argv)
+    if '--job' in sys.argv:
+        print(json.dumps(res['per_job'].get(sys.argv[sys.argv.index('--job') + 1]), indent=1)); sys.exit()
+    if '--json' in sys.argv:
+        print(json.dumps(res, indent=1, default=list)); sys.exit()
+    print(f"commits since {res['since']}: {res['commits_seen']} ({res['unattributed_commits']} without a job id)")
+    print('family expected minutes (measured medians):', res['family_expected_min'], 'global', res['global_expected_min'])
+    print('LAST FINISHED (git):')
+    for r in res['last_finished']:
+        print(f"  {r['job']:<28} {r['commits']} commits +{r['added']} -{r['removed']} beat +{r['beat_growth']} B  {','.join(r['files'])[:60]}")
+    print('RUNNING WITH NO COMMIT PAST FAMILY TIME:')
+    for f in res['running_no_commit_flags']:
+        print(f"  {f['job']:<28} {f['owner']} {f['status']} {f['min_no_commit']} min (expected {f['expected_min']}) -> {f['action']}")
+    print('DONE BUT NO GROWTH (= not done):', res['done_but_no_growth'])
+    if res['error']: print('ERROR:', res['error'])
