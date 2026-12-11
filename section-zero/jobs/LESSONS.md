@@ -44,3 +44,4 @@
 | 2026-12-11 05:31:52 | CND-3 | REVIEW | CONDENSED by CND-3 |
 | 2026-12-11 05:31:59 | CND-4 | JSON-M | CONDENSED by CND-4 |
 | 2026-12-11 05:32:13 | CND-5 | TOOL | CONDENSED by CND-5 |
+| 2026-12-11 05:32:20 | J0167 | REVIEW | REVIEW: nodes under root film clock use film-local time (T-2.1333); check a frame at each first slate/edit boundary, not only mid-beat (edited in place) |
