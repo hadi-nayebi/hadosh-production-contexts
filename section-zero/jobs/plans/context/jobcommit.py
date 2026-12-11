@@ -60,7 +60,7 @@ def normalize(job_path, beat_paths):
             if i is None: new = m.group(1) + f'\n{line}\n'
             elif lines[i].strip() == line: new = t
             else:
-                if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|skip-\S+)\b', lines[i].strip()):
+                if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|deferred|skip-\S+)\b', lines[i].strip()):
                     lines[i] = line
                 else:
                     lines = [line, ''] + lines

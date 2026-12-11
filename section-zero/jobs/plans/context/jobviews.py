@@ -15,7 +15,7 @@ COLS = ['job', 'beat', 'pass', 'start', 'end', 'minutes', 'new_items', 'sourced_
         'events_added', 'gaps_closed', 'plan_ready', 'authority_read']
 BACK = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/ctx-views-backup/')
 WORD = {'done': 'done', 'done-unreviewed': 'done-partial', 'skipped': 'done-skip', 'duplicate': 'duplicate-done',
-        'running': 'RUNNING', 'claimed': 'claimed', 'pending': 'pending'}
+        'running': 'RUNNING', 'claimed': 'claimed', 'pending': 'pending', 'deferred': 'deferred'}
 
 def parse(path):
     t = open(path).read()
@@ -107,7 +107,7 @@ def main():
         if i is None: open(path, 'w').write(m.group(1) + f'\n{line}\n'); continue
         if lines[i].strip() == line: continue
         # replace ONLY a status-note first line; a body that starts with an objective keeps it and gets the note prepended
-        if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|skip-\S+)\b', lines[i].strip()):
+        if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|deferred|skip-\S+)\b', lines[i].strip()):
             lines[i] = line
         else:
             lines = [line, ''] + lines

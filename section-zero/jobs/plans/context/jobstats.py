@@ -32,7 +32,7 @@ C = collections.Counter
 res = {'total': len(jobs),
        'status': dict(C(j.get('status') for j in jobs)),
        'stage': dict(C(j.get('stage') for j in jobs)),
-       'owner': dict(C((j.get('owner') or 'none') for j in jobs if j.get('status') not in ('pending','skipped','duplicate'))),
+       'owner': dict(C((j.get('owner') or 'none') for j in jobs if j.get('status') not in ('pending','skipped','duplicate','deferred'))),
        }
 def num(v):
     if isinstance(v, list): return len(v)
