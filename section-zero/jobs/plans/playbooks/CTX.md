@@ -1,4 +1,4 @@
-# CTX playbook v19 — one screen (Hadi 15:19 job files; 15:44 git is the workplace; 16:36 paste-before-report, write-first review; 17:36 run-split, paste-only resumes, review template)
+# CTX playbook v20 — one screen (Hadi 15:19 job files; 15:44 git is the workplace; 16:36 paste-before-report, write-first review; 17:36 run-split, paste-only resumes, review template; 18:23 ACT RULE: every instruction is TRIGGER → FIX → REPORT — a step that only checks or reports is forbidden, it must name the number, the threshold, and the fix applied in the same run)
 Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. Read it only to trace a rule's history.
 
 ## BREADTH FIRST, NEIGHBOURS TOGETHER (Hadi 2026-12-11 17:30/17:32)
@@ -14,7 +14,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 - Noema's lane: pending CODE/DOC/W for B049–B068. Ravi: everything else.
 
 ## LIFECYCLE (a kill must leave the file truthful)
-1. Dispatcher (loop body v24, evidence 0/10 runs ok 16:37–17:37): SPAWN runs (:02/:12/:22/:32/:42/:52) spawn only, never wait, end by 3 min; CLOSE-OUT runs (:07/:17/:27/:37/:47/:57) verify + flip only, never spawn. Spawn claimed jobs FIRST (backlog from prior runs before new claims), claim + spawn in the FIRST 60 s of a loop run; reconciliation (ghosts, pull/push, views) only AFTER every spawn is out. One job per worker, sized for 2.5 min.
+1. Dispatcher (long-lived subagent, replaces loop body v24 — evidence 0/10 runs ok 16:37–17:37, 64 timeouts, disabled 18:11): spawns its 6 workers in its FIRST 60 s, never waits on a cron clock; claim + spawn first, reconciliation (ghosts, views) only AFTER every spawn is out. One job per worker, sized for 2.5 min. TRIGGER: a worker past its family's expected time with no commit → FIX: investigate first (agent alive? last tool call? lost?): productive-but-slow → leave; lost → steer back with subagent_send; still lost with no commit at 10 min → kill, status pending, cause in the job file, jobcommit. Third failure = split, never a third identical retry.
 2. Worker at start: status running, updated now. Before any long step and after every write: updated now (+ `report:` path once the report exists).
 3. Worker end: beat-file rows written FIRST, then the report, then status done-unreviewed. Never `done`. RESUME with a report already written and rows unpasted = PASTE-ONLY: paste the report's rows, commit, end — no re-reading sources, no re-verification (P-B036 attempt 2 verified but pasted nothing; C-B039 attempt 2 timed out before any write; B049-R sat 2.5 h then was killed with 0 growth).
 4. Reviewer (one job each): writes `review:` block FIRST in the exact template shape in WORKER_BRIEF step 2 (numeric verified_ok/verified_wrong keys — prose `verified:`/`checked:` fields are not parsed and left B005's STATS row count-less), jobcommits it, THEN verifies 5 claims (amend only on contradiction); then its report, then maturity edits; sets status done.
@@ -42,7 +42,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 ## PLAN-READY
 EVENTS whole beat at 0.5 s (cut AND our P frames) · CLOCK.md clock · style cited · CONCEPTS ids · Hadi checked · AUD · ASSET · HAND both edges. Plan-ready = status line to HQ only; P148/P150 stay HELD.
 
-## DISPATCH
-- Lease from HQ (current 6: 2 slow C/P/S + 4 fast, ≥4 fast on CODE/DOC; HQ 1526b moved 2 to Learning — re-read the newest HQ lease each run, never assume 8). Count running job files, not spawned agents.
-- One dispatcher: flock `plans/CTX_JOBLIST.lock`; each run owns its own 5-min slot; other chats never dispatch inside it.
-- Never more than 6 running; no PLAN/EXECUTE/JSON work here — propose to HQ.- Graph-gap jobs: CONTEXT_SPACE.md (R-046) — 0-cite packages, paste-only reports, leverage points; re-run ctxgraph.py hourly.
+## DISPATCH (one long-lived dispatcher, not cron children)
+- Dispatcher: ONE long-lived subagent (replaces the 5-min cron loop sz-ctx-loop, disabled 18:11 after 64 consecutive timeouts — cron children die at the timeout and kill their workers). It keeps 6 workers (3 reviewers clearing done-unreviewed oldest first + 3 breadth-first workers, ≤1 per ARC step), logs every 10 min to hidden_files/dispatcher/LOG.md, commits every step via jobcommit.py, diagnoses before any kill. TRIGGER: dispatcher log stale >15 min or dispatcher subagent missing → FIX: HQ respawns it with the same brief (never re-enable sz-ctx-loop).
+- HQ keeps ~9 workers busy in total across lanes (dispatcher 6 + Learning lease 2 + scout 1); the Context lane is the dispatcher's 6. Count running job files, not spawned agents. One dispatcher only: it holds plans/CTX_JOBLIST.lock while claiming; other chats never dispatch context rows.
+- Never more than 6 running in the dispatcher lane; no PLAN/EXECUTE/JSON work here — propose to HQ.- Graph-gap jobs: CONTEXT_SPACE.md (R-046) — 0-cite packages, paste-only reports, leverage points; re-run ctxgraph.py hourly. TRIGGER: ctxgraph.py finds a package with 0 cites → FIX: create one RES job file for it (family RES, status pending, ≤100-word objective) in the same run and commit it under that job id; report the count.

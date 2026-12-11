@@ -3,11 +3,14 @@
 
   syncdiff.py                 per-folder counts: same / different / missing (local vs GitHub)
   syncdiff.py --list          also print every differing / missing path
-  syncdiff.py --push [--id SWEEP-SYNC] [--author ravi|noema] [--dry]
+  syncdiff.py --push [--id SWEEP-SYNC] [--author ravi|noema] [--dry] [--max-files N]
                               push every differing + missing file in ONE commit (Git Data API,
                               non-force). A differing file whose LAST REMOTE COMMIT is newer than
                               the local file's mtime is NOT overwritten (someone else wrote it
                               after us, e.g. Noema) - it is reported as REMOTE-NEWER and kept.
+                              --max-files N caps the push to the N oldest drift files (by mtime);
+                              the rest drains on the next run. A file edited after the last branch
+                              commit skips the per-file lookup (one call saved per file).
   syncdiff.py --json          machine output (for TLDR / dashboard)
 
 Scope (text only; heavy files belong on Drive):
@@ -102,9 +105,18 @@ def push(head, base_tree, loc, diff, miss, job_id, author, dry, settle=120):
     inflight = [r for r in diff + miss if now_ts - os.path.getmtime(loc[r]) < settle]
     for rel in inflight: kept.append((rel, '-', 'in-flight', f'touched <{settle}s ago; its own job commits it'))
     diff = [r for r in diff if r not in inflight]; miss = [r for r in miss if r not in inflight]
+    # One call: last branch commit time. A local file edited after it is newer than
+    # anything remote can hold, so it needs no per-file lookup (ACT-1825: 18:17 run
+    # timed out at 400s doing one lookup per drift file).
+    head_t = None
+    st, hc = gh.call('GET', R + '/git/commits/' + head)
+    if st == 200:
+        head_t = datetime.datetime.fromisoformat(hc['commit']['committer']['date'].replace('Z', '+00:00')).timestamp()
     for rel in diff:
-        rt, rsha = last_remote_commit_time(rel)
         mt = os.path.getmtime(loc[rel])
+        if head_t and mt > head_t + 1:
+            send.append(rel); continue
+        rt, rsha = last_remote_commit_time(rel)
         if rt and rt > mt + 1:
             kept.append((rel, rsha, datetime.datetime.fromtimestamp(rt, datetime.timezone.utc).strftime('%H:%M:%SZ'),
                          datetime.datetime.fromtimestamp(mt, datetime.timezone.utc).strftime('%H:%M:%SZ')))
@@ -162,6 +174,11 @@ def main(a):
     if '--push' in a:
         job_id = a[a.index('--id') + 1] if '--id' in a else 'SWEEP-SYNC'
         author = a[a.index('--author') + 1] if '--author' in a else 'ravi'
+        if '--max-files' in a:   # ACT-1825: cap the batch so the push fits the 400s cron cap;
+            n = int(a[a.index('--max-files') + 1])   # oldest drift first, rest drains next run
+            capped = sorted(diff + miss, key=lambda r: os.path.getmtime(loc[r]))[:n]
+            diff = [r for r in capped if r in diff]; miss = [r for r in capped if r in miss]
+            print(f'push: capped to {n} oldest drift files this run')
         done, send, kept = push(head, tree, loc, diff, miss, job_id, author, '--dry' in a)
         print(f'push: {"DRY " if "--dry" in a else ""}{len(send)} files' + (f' -> commit {done[0][:7]} author {done[1]} committer {done[2]}' if done else ''))
         for k in kept: print(f'  KEPT REMOTE: {k[0]} ({k[1]} {k[2]} | {k[3]})')
