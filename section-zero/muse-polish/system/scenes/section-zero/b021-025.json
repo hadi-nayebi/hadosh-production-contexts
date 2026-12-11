@@ -4503,15 +4503,15 @@
         }
        ]
       },
-      "why": "the galleon's size is traced along the axis from the origin (B022)",
+      "why": "the galleon's size is traced along the axis from the origin (B022) Draws on \"we had a place for it\" (P091/J0119), landing before the galleon circle on \"among the larger boats\".",
       "tracks": {
        "draw": [
         [
-         132.817,
+         131.956667,
          0
         ],
         [
-         133.417,
+         132.556667,
          1,
          "smooth"
         ]
@@ -4574,7 +4574,7 @@
        ]
       },
       "time": [
-       132.8003,
+       131.939667,
        1000000000.0
       ]
      },
@@ -4598,15 +4598,15 @@
         }
        ]
       },
-      "why": "a dashed column at the galleon's size: every point on it has the same size, any history (B022) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
+      "why": "a dashed column at the galleon's size: every point on it has the same size, any history (B022) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
       "tracks": {
        "revealUp": [
         [
-         136.317,
+         134.517,
          0
         ],
         [
-         137.350334,
+         135.550334,
          1,
          "linear"
         ]
@@ -4649,7 +4649,7 @@
        ]
       },
       "time": [
-       136.300334,
+       134.500334,
        1000000000.0
       ]
      },
@@ -4673,15 +4673,15 @@
         }
        ]
       },
-      "why": "the column continues below the line; it fades while the galleon rises and returns when the yacht drops onto it (B022, B024) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names). Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
+      "why": "the column continues below the line; it fades while the galleon rises and returns when the yacht drops onto it (B022, B024) Fades out at the B031 lead-in (the word map keeps only the grid, axes and names).",
       "tracks": {
        "revealDown": [
         [
-         136.417,
+         134.617,
          0
         ],
         [
-         137.100334,
+         135.300334,
          1,
          "linear"
         ]
@@ -4740,7 +4740,7 @@
        ]
       },
       "time": [
-       136.400334,
+       134.600334,
        1000000000.0
       ]
      },
@@ -4764,15 +4764,15 @@
         }
        ]
       },
-      "why": "the lower end of the column, with its end ring (B022) Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
+      "why": "the lower end of the column, with its end ring (B022)",
       "tracks": {
        "revealDown": [
         [
-         137.100334,
+         135.300334,
          0
         ],
         [
-         137.283667,
+         135.483667,
          1,
          "linear"
         ]
@@ -4790,7 +4790,7 @@
        ]
       },
       "time": [
-       137.083667,
+       135.283667,
        140.033333
       ]
      },
@@ -4798,11 +4798,11 @@
       "id": "galleon-circle",
       "type": "path",
       "time": [
-       134.78,
-       136.5
+       132.646667,
+       134.346667
       ],
       "path": {
-       "d": "M 972.00 517.00 a 76.00 27.00 0 1 0 0 -54.00 a 76.00 27.00 0 1 0 0 54.00",
+       "d": "M 980.00 517.00 a 76.00 27.00 0 1 0 0 -54.00 a 76.00 27.00 0 1 0 0 54.00",
        "strokes": [
         {
          "color": "rgb(40,16,4)",
@@ -4810,7 +4810,7 @@
          "cap": "round"
         },
         {
-         "color": "rgb(128,58,24)",
+         "color": "rgb(100,42,14)",
          "width": 6,
          "cap": "round"
         }
@@ -4819,26 +4819,26 @@
       "tracks": {
        "draw": [
         [
-         134.78,
+         132.646667,
          0
         ],
         [
-         135.78,
+         133.646667,
          1,
          "smooth"
         ]
        ],
        "opacity": [
         [
-         134.78,
+         132.646667,
          1.0
         ],
         [
-         136.1,
+         133.946667,
          1.0
         ],
         [
-         136.45,
+         134.296667,
          0.0,
          "smooth"
         ]
@@ -4858,9 +4858,9 @@
         }
        ]
       },
-      "why": "a ring marks where the galleon's column crosses the line Draws on \"Where could we move it\" (P091: moved +1.80 s, after the galleon circle).",
+      "why": "a ring marks where the galleon's column crosses the line",
       "time": [
-       136.300334,
+       134.500334,
        150.666667
       ]
      },
@@ -6667,157 +6667,157 @@
        912.98
       ],
       [
-       134.78,
+       132.646667,
        912.98,
        "linear"
       ],
       [
-       134.813333,
+       132.68,
        912.533,
        "linear"
       ],
       [
-       134.846667,
+       132.713334,
        911.196,
        "linear"
       ],
       [
-       134.88,
+       132.746667,
        908.998,
        "linear"
       ],
       [
-       134.913333,
+       132.78,
        906.005,
        "linear"
       ],
       [
-       134.946667,
+       132.813334,
        902.357,
        "linear"
       ],
       [
-       134.98,
+       132.846667,
        898.299,
        "linear"
       ],
       [
-       135.013333,
+       132.88,
        894.204,
        "linear"
       ],
       [
-       135.046667,
+       132.913334,
        890.565,
        "linear"
       ],
       [
-       135.08,
+       132.946667,
        887.962,
        "linear"
       ],
       [
-       135.113333,
+       132.98,
        886.98,
        "linear"
       ],
       [
-       135.146667,
+       133.013334,
        888.088,
        "linear"
       ],
       [
-       135.18,
+       133.046667,
        891.521,
        "linear"
       ],
       [
-       135.213333,
+       133.08,
        897.18,
        "linear"
       ],
       [
-       135.246667,
+       133.113334,
        904.595,
        "linear"
       ],
       [
-       135.28,
+       133.146667,
        912.98,
        "linear"
       ],
       [
-       135.313333,
+       133.18,
        921.365,
        "linear"
       ],
       [
-       135.346667,
+       133.213334,
        928.78,
        "linear"
       ],
       [
-       135.38,
+       133.246667,
        934.439,
        "linear"
       ],
       [
-       135.413333,
+       133.28,
        937.872,
        "linear"
       ],
       [
-       135.446667,
+       133.313334,
        938.98,
        "linear"
       ],
       [
-       135.48,
+       133.346667,
        937.998,
        "linear"
       ],
       [
-       135.513333,
+       133.38,
        935.395,
        "linear"
       ],
       [
-       135.546667,
+       133.413334,
        931.756,
        "linear"
       ],
       [
-       135.58,
+       133.446667,
        927.661,
        "linear"
       ],
       [
-       135.613333,
+       133.48,
        923.603,
        "linear"
       ],
       [
-       135.646667,
+       133.513334,
        919.955,
        "linear"
       ],
       [
-       135.68,
+       133.546667,
        916.962,
        "linear"
       ],
       [
-       135.713333,
+       133.58,
        914.764,
        "linear"
       ],
       [
-       135.746667,
+       133.613334,
        913.427,
        "linear"
       ],
       [
-       135.78,
+       133.646667,
        912.98,
        "linear"
       ],
@@ -7413,157 +7413,157 @@
        319.98
       ],
       [
-       134.78,
+       132.646667,
        319.98,
        "linear"
       ],
       [
-       134.813333,
+       132.68,
        319.982,
        "linear"
       ],
       [
-       134.846667,
+       132.713334,
        320.006,
        "linear"
       ],
       [
-       134.88,
+       132.746667,
        320.11,
        "linear"
       ],
       [
-       134.913333,
+       132.78,
        320.383,
        "linear"
       ],
       [
-       134.946667,
+       132.813334,
        320.94,
        "linear"
       ],
       [
-       134.98,
+       132.846667,
        321.901,
        "linear"
       ],
       [
-       135.013333,
+       132.88,
        323.371,
        "linear"
       ],
       [
-       135.046667,
+       132.913334,
        325.406,
        "linear"
       ],
       [
-       135.08,
+       132.946667,
        327.985,
        "linear"
       ],
       [
-       135.113333,
+       132.98,
        330.98,
        "linear"
       ],
       [
-       135.146667,
+       133.013334,
        334.157,
        "linear"
       ],
       [
-       135.18,
+       133.046667,
        337.191,
        "linear"
       ],
       [
-       135.213333,
+       133.08,
        339.716,
        "linear"
       ],
       [
-       135.246667,
+       133.113334,
        341.392,
        "linear"
       ],
       [
-       135.28,
+       133.146667,
        341.98,
        "linear"
       ],
       [
-       135.313333,
+       133.18,
        341.392,
        "linear"
       ],
       [
-       135.346667,
+       133.213334,
        339.716,
        "linear"
       ],
       [
-       135.38,
+       133.246667,
        337.191,
        "linear"
       ],
       [
-       135.413333,
+       133.28,
        334.157,
        "linear"
       ],
       [
-       135.446667,
+       133.313334,
        330.98,
        "linear"
       ],
       [
-       135.48,
+       133.346667,
        327.985,
        "linear"
       ],
       [
-       135.513333,
+       133.38,
        325.406,
        "linear"
       ],
       [
-       135.546667,
+       133.413334,
        323.371,
        "linear"
       ],
       [
-       135.58,
+       133.446667,
        321.901,
        "linear"
       ],
       [
-       135.613333,
+       133.48,
        320.94,
        "linear"
       ],
       [
-       135.646667,
+       133.513334,
        320.383,
        "linear"
       ],
       [
-       135.68,
+       133.546667,
        320.11,
        "linear"
       ],
       [
-       135.713333,
+       133.58,
        320.006,
        "linear"
       ],
       [
-       135.746667,
+       133.613334,
        319.982,
        "linear"
       ],
       [
-       135.78,
+       133.646667,
        319.98,
        "linear"
       ],
