@@ -1,0 +1,10 @@
+# CTX-L-B036 report  start=12:04:43 end=12:05:34 minutes=0.9  json_writes=0
+Filled ## STABLE in plans/context/B036.md from LIVE muse/section-zero-polish @ cc698c6, b036-040.json (blob d36ccde): clock rule (node = film − 2.1333), beat window, narration/voice placeholder, b036-world node, camera 21-key move film 250.733→255.503 then fixed, room/book/card/tray prims 0–26, B035 frame dissolve, 12 name chips staggered fade, grid + size/history axes (no text labels), houseboat/speedboat sprites, [6,2]→[6,2,…]→[6,2,0] chip sequence, what starts later (speed axis/label/lift), no signals in B036, known cut gaps. JSON only; no frames rendered.
+playbook defects: 1) brief says "many nodes use film−2.1333" — should state flatly: beats[]/audio/cues/signals = film time, nodes/prims/camera = film−2.1333 (verified: b036-world 248.5997 + 2.1333 = voice 250.733); 2) L pass has no rule on rendering frames — say "JSON first; frames only if the JSON is ambiguous".
+STATS new_items=14 sourced_items=14 duplicates=0 playbook_defects=2 json_writes=0
+CLAIMS:
+1. Camera moves on 21 spline keys from node 248.5997 to 253.3697 (film 250.733→255.503), f 1120→4048, center y 360→247.146, then fixed. src: live b036-040.json spaces.b036.camera.tracks (eye/target/f/center keys)
+2. B035 last-frame plane b036-b035 dissolves opacity 1→0 over node 248.8997–250.6497 (film 251.033–252.783). src: live b036-040.json nodes.film[b036-world].prims[27].tracks.opacity
+3. Chip sequence: c62 [6,2] out node 249.90–250.10, c62e [6,2,…] node 249.90–253.80, c620 [6,2,0] from node 253.60 to 265.38. src: prims[65], [66], [67].tracks.opacity; assets b036-c62/c62e/c620
+4. No History/Size label sprites live; only label asset is b036-lblSpeed; axes are polylines prims 46–48. src: live b036-040.json assets keys; prims[46–48]
+5. Houseboat sprite prim 63 at hbBase [1.67488,−0.88082,0.13] stays on the tray (_why "houseboat stays on the tray (cut defect: it floated)"), fades in node 248.7997–249.0997. src: prims[63]; spaces.b036.points.hbBase
