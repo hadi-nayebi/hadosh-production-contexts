@@ -114,7 +114,7 @@ def unlock(jid):
         if o.exists() and o.read_text().split()[0] == jid: shutil.rmtree(d, ignore_errors=True)
 
 PLAYBOOKS = POLISH / 'plans/playbooks'
-LEGACY_CATS = {'TOOL', 'PIPELINE', 'RES', 'CHK', 'PUSH', 'AUDIT', 'BUILD', 'ART', 'HQ'}   # no playbook yet (P090)
+LEGACY_CATS = {'PIPELINE', 'RES', 'CHK', 'PUSH', 'AUDIT', 'BUILD', 'ART', 'HQ'}   # no playbook yet (P090); TOOL has plans/playbooks/TOOL.md since CND-5 (P111)
 ENFORCE_FROM = dt.datetime(2026, 12, 11, 3, 45, 0, tzinfo=dt.timezone(dt.timedelta(hours=-5)))   # P090 merge (EST)
 EFFECTIVE_RE = re.compile(r'^(effective|no effect|faked|pending|n/a)\b', re.I)
 
@@ -146,7 +146,7 @@ def job_start(a):
     if a.lock:
         try: lock(a.lock.split(','), res['id'])
         except SystemExit as e:
-            job_update(res['id'], 'queued', note=str(e)); raise
+            job_update(res['id'], 'queued', note=str(e)); e.commit_msg = _msg(res['id'], 'queued', str(e)); raise
     return res['id']
 
 def job_update(jid, status, commit=None, deliverable=None, note=None, end=False, effective=None, lesson=None):
@@ -429,11 +429,8 @@ def main():
         out = {}
         if a.jc == 'start':
             def edit():
-                try: out['id'] = jid = job_start(a)
-                except SystemExit as e:          # lock held: the row was written as queued; say so in the commit
-                    q = [c[0] for c in map(_cells, JOBS.read_text().splitlines()) if c and c[0].startswith('J') and len(c) > 9 and c[9] == 'queued' and c[4] == a.agent]
-                    if q: e.commit_msg = _msg(q[-1], 'queued', str(e))
-                    raise
+                out['id'] = jid = job_start(a)   # lock held: job_start writes the row as queued and tags the exit with
+                                                 # commit_msg so that row is committed; any other refusal commits nothing (P111)
                 return _msg(jid, 'review' if a.family == 'REVIEW' else 'start')
             run(edit); print(out['id'])
         elif a.jc == 'audit': job_audit()

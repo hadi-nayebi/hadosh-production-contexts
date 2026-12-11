@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 825.768,
+ "duration": 829.711,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -649,7 +649,7 @@
     "B086e"
    ],
    "start": 514.217,
-   "end": 631.836,
+   "end": 635.779,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -670,8 +670,8 @@
     "B087",
     "B099"
    ],
-   "start": 631.836,
-   "end": 778.595,
+   "start": 635.779,
+   "end": 782.538,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -692,8 +692,8 @@
     "B102",
     "B109"
    ],
-   "start": 778.595,
-   "end": 825.768,
+   "start": 782.538,
+   "end": 829.711,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -8131,7 +8131,8 @@
    "section-zero/b093-094d.json#/assets",
    "section-zero/b094e-094j.json#/assets",
    "section-zero/b095-099.json#/assets",
-   "section-zero/b102-107.json#/assets"
+   "section-zero/b102-107.json#/assets",
+   "section-zero/slates.json#/assets"
   ]
  },
  "cues": {
@@ -9698,7 +9699,8 @@
    "section-zero/b093-094d.json#/tracks",
    "section-zero/b094e-094j.json#/tracks",
    "section-zero/b095-099.json#/tracks",
-   "section-zero/b102-107.json#/tracks"
+   "section-zero/b102-107.json#/tracks",
+   "section-zero/slates.json#/tracks"
   ]
  },
  "audio": [
@@ -9743,6 +9745,9 @@
   },
   {
    "$include": "section-zero/b078-082.json#/audio_runs/voice-b078-082"
+  },
+  {
+   "$include": "section-zero/b082a-082d.json#/audio_runs/voice-b082a-082d"
   },
   {
    "$include": "section-zero/b083-086a.json#/audio_runs/voice-b083-086a"
@@ -10832,6 +10837,9 @@
   },
   {
    "$include": "section-zero/b041-045.json#/audio_runs/audio-b041"
+  },
+  {
+   "$include": "section-zero/slates.json#/audio_runs/slate-voice"
   }
  ],
  "master": {
@@ -11563,6 +11571,12 @@
    },
    {
     "$include": "section-zero/b078-082.json#/nodes/in-film-b078"
+   },
+   {
+    "$include": "section-zero/b082a-082d.json#/nodes/in-film-b082a"
+   },
+   {
+    "$include": "section-zero/slates.json#/nodes/slates"
    }
   ],
   "clock": [
@@ -12017,8 +12031,9 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": "B045",
+  "playUntil": "B109",
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
+  "playUntil_note_p110": "Hadi 2026-12-11 05:06: the live film must play to the end. Unbuilt beats after B045 show rough moving slates (section-zero/slates.json) until their stretch build lands (tools/slate_drop.py <stretch>); ?full=1 still works.",
   "timeline": "B046-B082 and B083-B109 timed from the measured Ravi takes (P068/J0107, MANIFEST J0084): line + 0.6 s gap (0.9 s at a stretch boundary); B046-B082 spread their spare time over the gaps (more at stretch boundaries) because b041-045 and b082a-082d are fixed anchors while their builders work. B036-B045 and B082a-B082d keep their P066 windows; their builders place the takes (plans/jobs/J0107-voice-timeline/timeline.json). B001-B035 unchanged.",
   "retired_beats": [
    "B069",
@@ -14479,13 +14494,15 @@
  "spaces": {
   "$include": [
    "section-zero/b041-045.json#/spaces",
-   "section-zero/b078-082.json#/spaces"
+   "section-zero/b078-082.json#/spaces",
+   "section-zero/b082a-082d.json#/spaces"
   ]
  },
  "styles": {
   "$include": [
    "section-zero/b041-045.json#/styles",
-   "section-zero/b078-082.json#/styles"
+   "section-zero/b078-082.json#/styles",
+   "section-zero/b082a-082d.json#/styles"
   ]
  }
 }

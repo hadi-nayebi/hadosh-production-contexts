@@ -4,6 +4,36 @@
   "show": 5,
   "entries": [
     {
+      "version": "v67",
+      "date": "2026-12-11T05:53:59-05:00",
+      "title": "Whole film plays now — rough after 5:00",
+      "bullets": [
+        "The video now runs to the end (~13:48) instead of stopping. Beats without a picture yet show a rough moving card: the workshop drifting behind, the beat title and its narration in large text, tagged \"rough — picture coming\".",
+        "Each card is replaced automatically when that stretch's real picture lands.",
+        "Also live: \"Ravi only\" now plays Ravi in Beats 1–10 and 32–35 (11–31 next)."
+      ],
+      "beats": "B046-B109",
+      "timecode": "4:57–13:48",
+      "tag": "LIVE CHANGE",
+      "commit": "7e9aeeb",
+      "branch": "muse/sz-p110d"
+    },
+    {
+      "version": "v65",
+      "date": "2026-12-11T05:33:03-05:00",
+      "title": "🎬 Beats 82a–d: steps across the ball (rough)",
+      "bullets": [
+        "After 'Patrol, sport, transport', four new lines in Ravi's voice: the same step works across the ball (man→woman, brother→sister, king→queen; boat→boats; sail→sailed)",
+        "Rough local maps open per branch, then a pull-back to a dozen maps and a thin-out to boat, houseboat, house",
+        "Everything from B083 on moves 3.9 s later to fit the new lines"
+      ],
+      "beats": "B082a-B082d",
+      "timecode": "9:17–9:43",
+      "tag": "LIVE CHANGE",
+      "commit": "d3f84a2",
+      "branch": "muse/sz-b082a-b082d"
+    },
+    {
       "version": "v64",
       "date": "2026-12-11T05:30:59-05:00",
       "title": "Pause always stops all sound",
