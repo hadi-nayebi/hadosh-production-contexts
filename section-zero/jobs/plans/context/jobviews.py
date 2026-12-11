@@ -20,14 +20,23 @@ WORD = {'done': 'done', 'done-unreviewed': 'done-partial', 'skipped': 'done-skip
 def parse(path):
     t = open(path).read()
     m = re.match(r'^---\n(.*?)\n---\n?(.*)$', t, re.S)
-    fm, cur = {}, None
+    fm, cur, sub = {}, None, None
     for l in (m.group(1).splitlines() if m else []):
+        ls = l.strip()
+        if ls.startswith('- ') and cur and sub is not None:
+            v = ls[2:].strip().strip('"')
+            if isinstance(fm[cur].get(sub), list): fm[cur][sub].append(v)
+            else: fm[cur][sub] = [v]
+            continue
         if l.startswith('  ') and cur:
-            k, _, v = l.strip().partition(':'); fm[cur][k] = v.strip().strip('"')
+            k, _, v = l.strip().partition(':'); v = v.strip().strip('"')
+            if v == '': fm[cur][k] = []; sub = k
+            else: fm[cur][k] = v; sub = None
         else:
             k, _, v = l.partition(':'); v = v.strip().strip('"')
             if v == '' and k in ('review',): fm[k] = {}; cur = k
             else: fm[k] = v; cur = None
+            sub = None
     return fm, (m.group(2) if m else t)
 
 def state_text(fm, body):
@@ -49,9 +58,10 @@ def build():
             rows.append((int(fm['row']), f"| {fm['row'].zfill(4)} | {fm.get('beat', '')} | {fm.get('family', '')} | {state_text(fm, body)} |"))
         r = fm.get('review')
         if isinstance(r, dict) and r.get('effective'):
-            s = {k: r.get(k, '') for k in COLS}
-            s['job'] = r.get('job') or fm.get('id', ''); s['verified_ok'] = r.get('verified_ok', r.get('ok', ''))
-            s['verified_wrong'] = r.get('verified_wrong', r.get('wrong', ''))
+            s = {k: (len(v) if isinstance(v, list) else v) for k, v in ((k, r.get(k, '')) for k in COLS)}
+            s['job'] = r.get('job') or fm.get('id', '')
+            _ok = r.get('verified_ok', r.get('ok', '')); s['verified_ok'] = len(_ok) if isinstance(_ok, list) else _ok
+            _wr = r.get('verified_wrong', r.get('wrong', '')); s['verified_wrong'] = len(_wr) if isinstance(_wr, list) else _wr
             s['beat'] = s['beat'] or fm.get('beat', ''); s['pass'] = s['pass'] or fm.get('family', '')
             stats.append(s)
     rows.sort()
@@ -81,7 +91,7 @@ def main():
     if so != sn:
         print('  only old:', [k for k in so if k not in sn][:10]); print('  only new:', [k for k in sn if k not in so][:10])
     if '--check' in sys.argv: return
-    lost = [k for k in so if k not in sn]
+    lost = [k for k in so if k[0] not in {n[0] for n in sn}]
     if lost or len(rows) < len(old_rows):
         print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first', lost[:5]); sys.exit(1)
     os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now().strftime('%H%M%S')

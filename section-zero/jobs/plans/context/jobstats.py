@@ -7,14 +7,23 @@ D = os.path.expanduser('~/workspace/section-zero/polish/plans/jobs/ctx/')
 def fm(path):
     t = open(path).read()
     m = re.match(r'^---\n(.*?)\n---', t, re.S)
-    out, cur = {}, None
+    out, cur, sub = {}, None, None
     for l in (m.group(1).splitlines() if m else []):
+        ls = l.strip()
+        if ls.startswith('- ') and cur and sub is not None:
+            v = ls[2:].strip().strip('"')
+            if isinstance(out[cur].get(sub), list): out[cur][sub].append(v)
+            else: out[cur][sub] = [v]
+            continue
         if l.startswith('  ') and cur:
-            k, _, v = l.strip().partition(':'); out[cur][k] = v.strip().strip('"')
+            k, _, v = l.strip().partition(':'); v = v.strip().strip('"')
+            if v == '': out[cur][k] = []; sub = k
+            else: out[cur][k] = v; sub = None
         else:
             k, _, v = l.partition(':'); v = v.strip().strip('"')
             if v == '': out[k] = {}; cur = k
             else: out[k] = v; cur = None
+            sub = None
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
 from zoneinfo import ZoneInfo
@@ -25,11 +34,15 @@ res = {'total': len(jobs),
        'stage': dict(C(j.get('stage') for j in jobs)),
        'owner': dict(C((j.get('owner') or 'none') for j in jobs if j.get('status') not in ('pending','skipped','duplicate'))),
        }
+def num(v):
+    if isinstance(v, list): return len(v)
+    try: return int(str(v).strip())
+    except Exception: return 0
 rev = [j['review'] for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective')]
 res['reviewed'] = len(rev)
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
-res['wrong'] = sum(int(r.get('wrong') or r.get('verified_wrong') or 0) for r in rev)
-res['checked'] = res['wrong'] + sum(int(r.get('ok') or r.get('verified_ok') or 0) for r in rev)
+res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
+res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)
 mins = [float(r['minutes']) for r in rev if re.match(r'^[\d.]+$', r.get('minutes', ''))]
 res['median_min'] = round(statistics.median(mins), 1) if mins else None
 ghosts = []
