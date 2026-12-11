@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v61",
+      "date": "2026-12-11T05:24:18-05:00",
+      "title": "Video now runs to about 5:00",
+      "bullets": [
+        "New: Beats 041–045, houseboat vs cutter, the [Size, History, Speed] tag and three moves of the houseboat (my voice)",
+        "Normal playback now continues through 4:57 instead of stopping at 4:00",
+        "Rough visuals; no music after 4:00 yet (music job running)"
+      ],
+      "beats": "B041-B045",
+      "timecode": "4:32-4:57",
+      "tag": "LIVE CHANGE",
+      "commit": "8708776",
+      "branch": "muse/sz-b041-045"
+    },
+    {
       "version": "v60",
       "date": "2026-12-11T05:21:29-05:00",
       "title": "Beats 036–040 rough build",
