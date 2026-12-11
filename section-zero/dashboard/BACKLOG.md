@@ -65,3 +65,4 @@
 - [ ] Phone check at exactly 412×915 (last two checks were 390 px)
 - [ ] Future stretch groups are numeric 5-beat ranges; switch to real talking-point collections when they exist
 - [ ] Refresh-job tail timeouts (14:12, 14:27): body proposal to drop extra GitHub spot-check pending Hadi's yes
+- v11 (building, started 2026-12-11 17:06) — Video tree first level = 17 ARC steps from tree.arc (Hadi 17:02); groups behind a toggle; shared bands dashed + bracketed; open questions at deepest level.

@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 14
+VERSION = 15
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -769,6 +769,12 @@ def main():
                 'szjobs_commits_today': (nq.get('szjobs_commits_today') or {}).get('ravi') if isinstance(nq, dict) else None}
     if isinstance(jl, dict) and isinstance(jf, dict) and 'error' not in jf:
         jl['jobfiles'] = jf
+        # v15 (Hadi 17:08 'is it ceremony or fake?'): headline counts = job files (the only state since 15:19),
+        # the generated view is kept as view_counts so its lag stays visible
+        jl['view_counts'] = dict(jl['counts']); jl['view_total'] = jl.get('total')
+        jl['counts'] = {'done': jf['done'], 'partial': jf['partial'], 'running': jf.get('running', 0) + jf.get('claimed', 0),
+                        'pending': jf['pending'], 'skipped': jf['skipped'], 'duplicate': jf['duplicate']}
+        jl['total'] = jf['total']; jl['counts_source'] = 'job files front matter (jobstats.py); partial = done-unreviewed'
     if isinstance(jl, dict) and isinstance(sw, dict):
         rn = sw.get('running_now', [])
         jl['ghost_running'] = None if AGENTS is None else sum(1 for r in rn if r.get('ghost'))
