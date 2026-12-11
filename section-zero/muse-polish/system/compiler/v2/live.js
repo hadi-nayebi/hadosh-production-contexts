@@ -330,6 +330,7 @@
       const p = 100 * t / dur; fill.style.width = p + '%'; knob.style.left = p + '%';
       $('ml-time').textContent = fmt(t) + ' / ' + fmt(dur); const b = beatAt(t);
       $('ml-beat').textContent = b ? b.id + '  ' + (b.title || '') : '';
+      if (b && sel.value !== b.id && document.activeElement !== sel) sel.value = b.id;
       $('ml-play').innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
     };
     const draw = async (tt) => {                     // never overlap two renders; keep only the latest request
@@ -405,6 +406,17 @@
       });
     };
     const goSilentNow = () => { silent = false; goSilent('retry failed'); };
+    // a sound file that timed out while loading (stalled download / slow decode) can still arrive later: the notice
+    // updates, and if the film is playing with sound, sound restarts at the current moment so the new line is heard
+    const sndNote = () => { const n = audio.missing.length;
+      msg(n ? `${n} sound file${n > 1 ? 's' : ''} couldn\u2019t load \u2014 the film plays without ${n > 1 ? 'them' : 'it'}. Tap to reload.` : '',
+        n ? () => location.reload() : null, 'sndload'); };
+    audio.onlate = () => {
+      if (!document.body.classList.contains('ml-loading')) sndNote();
+      if (!playing || silent || starting || vmBusy) return;
+      const x = clock(); silent = true; try { audio.stop(); } catch (e) {} anchor(x);   // picture on the wall clock while sound restarts
+      retrySound();
+    };
     const loop = async () => {
       if (!playing) return;
       t = clock(); paint();
@@ -440,7 +452,10 @@
     $('ml-play').onclick = toggle;
     $('ml-prev').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[Math.max(0, (t - (beats[i] || {}).start > 1 ? i : i - 1))]; if (b) seek(b.start); };
     $('ml-next').onclick = () => { const i = beats.indexOf(beatAt(t)); const b = beats[i + 1]; if (b) seek(b.start); };
-    sel.onchange = () => { if (sel.value) seek(parseT(sel.value)); sel.value = ''; };
+    // the list shows the beat on screen (not the "Jump to beat…" placeholder): a closed <select> fires `change` on every
+    // arrow key, so after a reset to the placeholder each arrow press jumped to the first beat (live check 06:4x: the
+    // film went back to B001 twice); now an arrow key moves one beat from the current one
+    sel.onchange = () => { if (sel.value) seek(parseT(sel.value)); };
     // full screen: touch devices go full screen in landscape and leave it in portrait. Browsers only allow entering
     // full screen from a tap, so a rotation tries once and, if refused, the next tap in landscape enters it.
     const touch = matchMedia('(pointer: coarse)').matches;
@@ -514,8 +529,10 @@
     // loading done: the page stays (cards readable) with a big Play button. Nothing plays until it is tapped.
     // ?log=0 skips the page (old behaviour: paused player at once). museLive.dismiss() closes it without playing.
     const finish = () => { const L = $('ml-load'); if (!L) return; L.remove(); document.body.classList.remove('ml-loading'); mountBadge(); ui.classList.remove('hide'); show(); fit();
+      if (!playing && !starting) draw(t);              // paint the paused frame again once the loading page is gone and the stage is fitted
       if (wantFs()) showHint();
       const few = l => l.slice(0, 3).join(', ') + (l.length > 3 ? ', …' : '');
+      if (audio.missing.length) sndNote();
       if (notLoaded.length) msg(`${notLoaded.length} picture(s) couldn't load (network) \u2014 tap to reload` + (missing.length ? ` \u00B7 ${missing.length} missing on GitHub` : ''), () => location.reload());
       else if (missing.length) msg(`${missing.length} picture(s) missing on GitHub: shown as gaps (${few(missing)})`); };
     window.museLive.dismiss = finish;
