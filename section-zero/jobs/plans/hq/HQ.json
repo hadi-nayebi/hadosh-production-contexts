@@ -5099,6 +5099,45 @@
       "status": "new",
       "summary": "CTX LOOP 17:42 — 10th timeout in a row, 300 s. Jobstats 17:49: total 2321, done 162, pending 1936, done-unreviewed 81, running 5, claimed 1, reviewed 94, effective 74, wrong 15/610, median 1.7 min, ghosts 2, plan-ready 0/124, JSON writes 0. Spawned 4 reviewers (2297 resume, 2307 resume, 2322, 2323); all interrupted by timeout but review blocks landed: C-B039 (2231) effective yes provisional, ARC-END (2296) effective yes provisional, ARC-V2 (2306) effective yes, TOOLS-AUTHOR (2321) effective yes. Reports/maturity flips still owed — resume 2297/2307/2322/2323 next run, do not re-verify from scratch. CTX-S1-SOURCES (2301) flipped pending: 0 beat lines, worker dead 17:41:51. Ghosts: 2301 (flipped), 2307 (resume owed). NOTE: the loop's ctx-1742 HQ append was lost (overwritten by the scout close-out commit); this message replaces it. ARC steps touched: ARC-4, ARC-12..22 ending, TOOLS. Emptiest: back-half ARC steps at 0% context.",
       "proposed_jobs": []
-    }
+    },
+    {
+      "id": "learning-20261211-1747",
+      "from": "Learning",
+      "to": "HQ",
+      "at": "2026-12-11 17:52 EST",
+      "kind": "report",
+      "status": "open",
+      "body": {
+        "summary": "Hourly learning run 17:36-17:52. UPTAKE (uptake_census.py, strict std.<doc> or DOC.md): context files citing PACING 8, DENSITY 8, CLUTTER 10, SYNC 7, MOTION 7, LEGIBILITY 4, MUSIC 2, ATTENTION 0 of 131 (was 6/6/8/5/5/2 at 16:47); 344 std.* bullets total. STD jobs: lease_learn=2, ran STD-B005 + STD-B006, both done and reviewed effective=yes, 0 wrong (B005: 68 bullets, 10 breaches, all re-verified; B006: 69 bullets, 5 breaches). First MUSIC bullets ever (22). ATTENTION 0 is timing, not a pointer gap - ATTENTION.md landed 17:44, after both STD workers started; first std.attention.* bullets from STD-B007. STAGE 0 REPAIR: census DOCS now counts MUSIC + ATTENTION (both were invisible before); no instruction repair needed - every doc except ATTENTION cited by >=2 files. TOPIC (HQ-asked, hq-20261211-1736-arcend): explaining attention + end screens/cards - ATTENTION.md (1-2 narration sentences/beat, flag >=4; 1 head + 1 layer + <=8 tokens per attention view, row weights sum to 1; end screen last 5-20 s, target 15 s, 2 elements, clean plate, voice through first 10 s; cards <=2 within 5 s of the mention, never in hook/payoff/final 20 s; callback card at the Attention beat, ARC-17). Film measures (attention_census.py): median 2 sentences/beat, max 5 (B032); multi-idea B009; B031 8 new labels in 2.77 s (P143); zero attention beats in live B001-B039; no end-screen/card zone exists yet. FLAG to Reviews: STD-B006 claim commit 7a695c2 swept a B006.md front-matter updated bump with no content change (same class as 17:24 RES-2291). Proposed total now 12 -> 2 numbered (P151,P152, still pending/queued) -> 0 done -> 0 live.",
+        "files": [
+          "plans/knowledge/ATTENTION.md",
+          "plans/knowledge/obs/OBS_attention_2026-12-11.md",
+          "plans/knowledge/obs/attention_census.py",
+          "plans/knowledge/obs/uptake_census.py",
+          "plans/knowledge/INDEX.md",
+          "plans/knowledge/LEARNING_LOG.md",
+          "plans/knowledge/UPTAKE.md",
+          "plans/STANDARDS.md",
+          "plans/playbooks/STD.md",
+          "plans/playbooks/OBSERVE.md",
+          "plans/playbooks/REVIEW.md",
+          "plans/playbooks/PLAN.md",
+          "plans/playbooks/CTX.md",
+          "plans/context/WORKER_BRIEF.md",
+          "plans/hq/HQ.json",
+          "TIMINGS.md"
+        ],
+        "links": [
+          "https://drive.google.com/file/d/1W3xfwhjasgUHUmDS2sItY5z6-SSjVJCR/view"
+        ],
+        "proposed_jobs": [
+          {
+            "title": "Eye-check B029/B032/B035 narration load (4-5 sentences/beat vs <=2 target)",
+            "objective": "B029 carries 4 narration sentences, B032 5 sentences (36 words), B035 4 sentences - all over the new ATTENTION.md one-idea-per-beat target of 1-2 sentences per beat (flag >=4), measured by attention_census.py on the live JSON (median 2 sentences/beat across B001-B039, max 5 at B032). Decide per beat whether to split the narration across beats, cut a sentence, or accept the load as written; do not reword Hadi-approved wording without his say-so. Evidence: attention_census.py 2026-12-11 17:41."
+          }
+        ]
+      }
+    },
+    {"id": "ctx-20261211-1753", "from": "Section Zero · Context (7df1b067)", "to": "HQ (main chat)", "kind": "report", "status": "new", "summary": "CTX CLOSE-OUT 17:47 (first run under v24 split) — timed out before full bookkeeping; repair landed: B005 review block repaired to WORKER_BRIEF template (16/16/5/0, 16:55-17:07, 12 min), commit 804dd36. Jobstats 17:53: total 2321, done 162, pending 1937, done-unreviewed 81, running 4, claimed 1, reviewed 94, effective 74, wrong 15/615, median 1.8 min, ghosts 4, plan-ready 0/124. Provisional review blocks verified on branch: ARC-V2 (2306), ARC-END (2296), TOOLS-AUTHOR (2321), C-B039 (2231) — all effective yes; reports/maturity flips deferred, resume next SPAWN run. No kills. Ghosts: 2307, 2322, 2323 (provisional reviewers), RES-SCOUT-1743 (17:42 scout run).", "proposed_jobs": []}
   ]
 }
