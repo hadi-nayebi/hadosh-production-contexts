@@ -1,0 +1,44 @@
+# PLAN: observation or stretch (4–6 beats, one talking point) → instruction doc + execution list
+Family: PLAN. Output: `PLN-<n>` (Drive working/plan/, mirror `plans/plan/`), commit on `muse/sz-plans`. Light.
+
+## Expected duration
+Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no median yet. Stretch plans are iterated
+≥ 2× against STANDARDS.md plus a cross-plan review (AGENTS 21:38).
+
+## Steps
+1. Job start (`--family PLAN --cat PLAN`). Read the upstream (observation or stretch brief `plans/BRIEF.md`,
+   `plans/CONTEXT.md`, `plans/STANDARDS.md`), ChatGPT's version of the stretch, Hadi's decisions (DECISIONS.md).
+1a. **Clock check (CND-1):** for every node you will time, find which clock it runs on (film, camera `push`, warp
+   `table-top`/`computer-front`, teaching clock, or the node's own local clock) and convert voice-time onsets into THAT clock
+   New or reworded narration: write each line by `plans/knowledge/VOICE_FAL.md` (target s, stress note, per-line settings) — fal only after Hadi approves the text; until then plan with Ravi-TTS placeholders.
+   before writing a time. Example: the B035 word map runs 2.133 s behind film; B035 pulse times written in film time missed.
+1b. **Baked-asset check (CND-1):** before deciding to remove or change any prop/motion, list the later pre-rendered assets
+   (stills, frame sequences, video clips) that already contain it. If one does, the plan must re-render that asset in the same
+   run or keep the prop as one clean motion; never remove it in JSON while it stays baked downstream. Example: B021 3D frames
+   contain the register/keeper/ribbon/atlas, so B019–020 removals had to wait for a B021 re-render.
+2. Write the instruction doc (COMMON §4 PLAN template). Split every change into execution-list rows, one job category
+   each (this folder's playbooks), naming the fragment/asset each row OWNS. Rows that touch the same fragment are
+   sequential (depends-on), rows on different fragments run in parallel. Shared assets: exactly one row makes them.
+2a. **Effectiveness metric**: the before/after numbers that prove the observation is resolved (metric, command, BEFORE
+   measured now, target AFTER). No plan without one.
+2c. **Verification list**: the checks VERIFY will run (method, pass condition, evidence). EXECUTE and VERIFY only run your lists.
+2b. Write each row's **success check now, before execution** (what VERIFY looks at, on the rendered thing at 412×915, in motion).
+3. Decide minor/standard choices yourself from STANDARDS.md (cite the clause); they auto-run. Only story-leading-edge choices
+   (ending, text calculator, Attention, Prediction, wording/story) become proposals for Hadi.
+4. Review criteria for VERIFY (which checks matter most here).
+5. Iterate (≥ 2 passes against STANDARDS.md), write `plans/plan/PLN-<n>.md`, upload, commit, add rows to the dispatcher
+   queue (JOBS.md rows with status `queued`, one per execution-list row: `sz_job.py job start` is done by the worker; the
+   planner lists them in the doc's execution list with their playbook names).
+
+## Deviations
+An EXECUTE job that cannot follow a row writes why in its log and stops that row; the planner amends the doc (revision
+PLN-n.r2, old → new row) the same run, then the row continues.
+
+## Worked example
+`plans/` B021–025 v1 by 388d4c1e (planning coordinator 42e986f8): plan compared with ChatGPT's version and STANDARDS.md.
+
+## Lessons (edited in place, newest wins)
+- (none yet)
+
+## Last step
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "PLAN: ..." --deliverable <Drive link>` (COMMON §5).

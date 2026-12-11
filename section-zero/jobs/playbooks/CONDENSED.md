@@ -1,0 +1,20 @@
+# CONDENSED: verified results → one condensed doc
+Family: PLAN (light). Output: `CND-<n>` (Drive working/condensed/, mirror `plans/condensed/`), commit on `muse/sz-plans`.
+
+Format: the seven-part CND in COMMON §4 (from `plans/PIPELINE_LESSONS.md` §4). One screen. Only after VERIFY fully passed and
+the integrator merged. It is the one thing the main chat sends Hadi per merge.
+
+## Steps
+1. Job start (`--family PLAN --cat CONDENSED`). Read JOBS.md rows with status `merged` since the last CND doc.
+2. Fill the seven parts. Part 3 is done, not described: edit the playbook/STANDARDS/plan passage in place (old → new), read it
+   back, and name file + line. NO EFFECTIVE CHANGE in part 2 → fix the instruction that produced it now, in this run.
+2b. Mark every merged job effective | no effect | faked from the VERIFY before/after numbers and its evidence:
+   `sz_job.py job set <J> --status merged --effective "effective: <metric> <before>→<after>"`.
+3. Part 6: create the OBS/PLN jobs this taught (JOBS.md rows) or write "none: <reason>".
+4. End with `CONDENSE GATE — PASS`, write, upload to Drive working/condensed, commit, job end; hand the CND link to Ravi.
+
+## Lessons (edited in place, newest wins)
+- (none yet)
+
+## Last step
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "CONDENSED: ..." --deliverable <Drive link>` (COMMON §5).

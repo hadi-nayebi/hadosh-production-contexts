@@ -1,0 +1,35 @@
+# OBSERVE: find problems / improvements, gather context, explore options
+Family: OBSERVE. Output: observation doc `OBS-<n>` (Drive working/observe/, mirror `plans/observe/`). Commit on
+`muse/sz-plans`. Light (no edits to the scene); may run proxies (render slot) or frames.
+
+## Expected duration
+No rows yet (RES/PLAN rows exist only as planning). Log yours; target 10–20 min per stretch (4–6 beats).
+
+## Inputs
+Scope (stretch, theme, or open question such as the ending), the instruction that asked for it, what to compare against
+(ChatGPT's cut frames in `plans/frames/`, the Doc transcript, Hadi's comments, STANDARDS.md).
+
+## Steps
+1. Job start (`--family OBSERVE --cat OBSERVE`). Read the scope's fragment(s) via the joined scene (read-only).
+2. Look: frames every 0.5 s of the range (`tools/warm_png.py … --only` on the fast lane, DISPATCH §3), proxy if motion matters, the audio of the range.
+3. Findings table (COMMON §4 OBSERVE template), each with an evidence image and its label: objective defect / standard choice (plan decides) / story-leading (Hadi).
+   Objective = measurable against a standard (pop, rim crossing, contrast < 4.5:1, sync > 45 ms, stop-start, defect copied
+   from ChatGPT). Standard choices are decided by the plan from STANDARDS.md; only story-leading-edge questions (ending, text calculator,
+   Attention, Prediction, wording/story) are for Hadi.
+4. Context and options (for exploration jobs: 2–3 options with pros/cons and references).
+5. Recommended plans: each a one-paragraph instruction the PLAN job can take.
+5b. **Blind-spot check** (last section of every OBS): what was NOT looked at (ranges, audio, phone size, motion, legibility
+   over time, ChatGPT comparison) and why. Hadi's flags are added as findings with his words and time.
+6. Write the doc to `plans/observe/OBS-<n>.md`, upload to Drive working/observe, commit via `sz_job.py commit` on a
+   `muse/sz-plans` worktree (plans tree), job end.
+
+## Worked example
+First real OBSERVE run: the B021–035 label-fade finding (Hadi caught it at B030; worker 450be33a fixed it). An OBSERVE job
+would have produced: finding "axis labels fade below 4.5:1 at 188.3–195.9 s", evidence frames, objective, → PLAN.
+
+## Lessons (edited in place, newest wins)
+- (none yet)
+
+## Last step
+Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "OBSERVE: ..." --deliverable <Drive link>` (COMMON §5).
+- Backward pass (J0109): scan audio/pulses from JSON first (seconds, no render); full-range 1-fps frames cost ~2–4 min per 40 frames behind the fast queue — render only flagged spans, then pause instead of waiting.

@@ -1,0 +1,38 @@
+# JSON-1: one value / one track change (gain, time, opacity, position, colour key)
+Family: FIX (EXECUTE). Output doc: execution log `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+
+## Target
+Edit + validator **≤ 0:35** (measured median 0:34, n=4, p25–p75 0:27–0:35). Standalone: + one warm PNG frame (8 s hold);
+a review proxy (RND-R 1:23) only when it ends a composite or the plan asks.
+
+## Scope
+Run only your execution-list row(s) from the PLAN, exactly as written; record the plan's effectiveness metric if the row
+asks you to. Anything you cannot do as written: stop that row and write why to PLAN (deviation), never improvise.
+
+## Inputs
+Instruction doc row: node id (or clip / signal id), track/key, old value, new value, why (one line, goes into the JSON `why`).
+
+## Steps
+1. `sz_job.py job start --family FIX --cat JSON-1 ...`; `sz_job.py worktree muse/sz-<stretch> ~/workspace/section-zero/jobs/$J`.
+2. Find the owner fragment: `grep -l '"id": "<node>"' system/scenes/section-zero/*.json` (or root for set/grade/master).
+3. Edit with a small script, never by hand-typing JSON: load the fragment, find the node, assert the OLD value equals the
+   instruction's old value (stops if someone changed it), set the new value and its `why`, dump with `indent=1`.
+4. Universal verification (COMMON §3): validator 0/0/0, proxy of the beat ±1 s, look at it.
+5. `sz_job.py commit <wt> -m "<beat> <node>.<track> old→new (<PLN id>)" --job $J`.
+6. Execution log: old/new values, validator line, proxy link (Drive review-clips), commit link.
+
+## Verification before done
+Old value asserted, validator `0 errors, 0 warnings`, smoothness 0, proxy watched, untouched beats identical.
+
+## Timing rows
+Written by `sz_job.py job end` (category JSON-1). If you also render, log the RND-R separately (own start/end).
+
+## Worked example (real)
+v10, 19:07–19:09 ravi: music ×0.5 on 7 score clips. `audio-fix/apply.py IN OUT GAIN_DB` asserted
+`c['gain']==0.194` before writing `0.097` and wrote the `why` with Hadi's words; validator 18 s, push 10 s.
+
+## Lessons (edited in place, newest wins)
+- Assert the old value first: it is what stops an edit on a head someone else just changed.
+
+## Last step
+`sz_job.py job end $J --status done --effective "..." --lesson "JSON-1: ..."` (COMMON §5).
