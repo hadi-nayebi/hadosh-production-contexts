@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 254.171,
+ "duration": 274.217,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -908,7 +908,7 @@
    "serves_objective": "Shows why more dimensions are needed and why we leave the physical room.",
    "beats": [
     "B034",
-    "B035"
+    "B038"
    ],
    "start": 230.235,
    "end": 322.365,
@@ -2149,6 +2149,9 @@
   },
   {
    "$include": "section-zero/b031-035.json#/beats"
+  },
+  {
+   "$include": "section-zero/b036-040.json#/beats"
   }
  ],
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9455,7 +9458,8 @@
    "section-zero/b016-020.json#/assets",
    "section-zero/b021-025.json#/assets",
    "section-zero/b026-030.json#/assets",
-   "section-zero/b031-035.json#/assets"
+   "section-zero/b031-035.json#/assets",
+   "section-zero/b036-040.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -9670,7 +9674,8 @@
    "section-zero/b016-020.json#/cues",
    "section-zero/b021-025.json#/cues",
    "section-zero/b026-030.json#/cues",
-   "section-zero/b031-035.json#/cues"
+   "section-zero/b031-035.json#/cues",
+   "section-zero/b036-040.json#/cues"
   ]
  },
  "signals": {
@@ -9681,7 +9686,8 @@
    "section-zero/b016-020.json#/signals",
    "section-zero/b021-025.json#/signals",
    "section-zero/b026-030.json#/signals",
-   "section-zero/b031-035.json#/signals"
+   "section-zero/b031-035.json#/signals",
+   "section-zero/b036-040.json#/signals"
   ]
  },
  "tracks": {
@@ -10999,6 +11005,9 @@
   },
   {
    "$include": "section-zero/b031-035.json#/audio_runs/audio-7"
+  },
+  {
+   "$include": "section-zero/b036-040.json#/audio_runs/audio-8"
   }
  ],
  "master": {
@@ -11854,32 +11863,7 @@
     ]
    },
    {
-    "id": "film-end-fade",
-    "type": "path",
-    "time": [
-     250.77,
-     1000000000.0
-    ],
-    "path": {
-     "d": "M 0 0 L 1280 0 L 1280 720 L 0 720 Z",
-     "fill": {
-      "color": "rgb(0,0,0)"
-     }
-    },
-    "tracks": {
-     "opacity": [
-      [
-       250.838,
-       0.0
-      ],
-      [
-       252.038,
-       1.0,
-       "smooth"
-      ]
-     ]
-    },
-    "why": "P051 V6/V9b (keys in root JSON time = film - 2.1333): the film ends on a 1.2 s picture fade to black that lands on the score's closing downbeat (254.171), so the last frame is covered and the ending is not a hard cut"
+    "$include": "section-zero/b036-040.json#/nodes/film"
    }
   ],
   "clock": [
@@ -12334,7 +12318,7 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": 254.171,
+  "playUntil": 274.217,
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
   "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
   "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
@@ -14932,9 +14916,9 @@
    "ending": {
     "bars": [
      69,
-     69
+     74
     ],
-    "why": "Film ends after B035 (Hadi 09:02 deletion of everything after 4:00, pending rebuild from ChatGPT's original assets). The score plays straight from bar 1 with no edits; B035's build phrase (bars 65-68) resolves on the downbeat of bar 69 (the score's own outro section) at 240.052 s and fades out over one beat."
+    "why": "F-MERGE3 2026-12-11: film continues through B038 (voice ends 273.017); the score's own outro closes on its downbeat after the last line, no fade."
    },
    "xfade": {
     "seam_hi": 0.7,
@@ -14970,7 +14954,7 @@
    {
     "bars": [
      1,
-     62
+     64
     ],
     "at": 0.03,
     "pre_s": 0.03,
@@ -14978,26 +14962,23 @@
    },
    {
     "bars": [
-     60,
-     69
+     61,
+     74
     ],
-    "at": 218.8738,
-    "xfade_beats": 2,
-    "seam": 0.375,
-    "why": "fill: loop seam 0.37 (bar 62 -> 60)"
+    "at": 225.9333,
+    "xfade_beats": 1,
+    "seam": 0.791,
+    "why": "fill: loop seam 0.79 (bar 64 -> 61)"
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 254.171,
-   "closing_downbeat_s": 254.171
-  },
-  "fadeOut": {
-   "at": 250.641,
-   "dur": 3.53,
-   "keep": true,
-   "why": "Temporary film end after B035: music fades to silence from the bar-69 downbeat (250.641) to the film end 254.171, landing with the picture fade (252.971-254.171); keep=true so music_fill --write preserves it."
+   "end_s": 274.217,
+   "closing_downbeat_s": 275.35
   }
+ },
+ "spaces": {
+  "$include": "section-zero/b036-040.json#/spaces"
  }
 }
