@@ -70,3 +70,4 @@
 | 2026-12-11 06:58:41 | J0201 | REVIEW | none: delta review matched expected scope; structural JSON diff vs live suffices |
 | 2026-12-11 07:00:35 | J0188 | JSON-P | JSON-M: signal 'at' assumed node clock → signals run on global film clock G (edited in place) |
 | 2026-12-11 07:00:44 | J0179 | JSON-P | none: covered by J0188 lesson |
+| 2026-12-11 07:08:57 | J0197 | REVIEW | REVIEW: check what a signal actually drives in the player (sphereDots scale = dot size, not radius) and measure the peak frame against its neighbour before PASS |
