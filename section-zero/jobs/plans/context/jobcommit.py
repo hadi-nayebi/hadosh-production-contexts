@@ -15,7 +15,10 @@ Concurrency: if the branch moved, re-base on the new head. A job file that someo
 claimed in between is NOT overwritten (first commit wins): their copy is written locally and
 the step is reported LOST. A beat file changed remotely is 3-way merged (union of both sides'
 added lines), so nobody's sourced lines are lost. Never touches any other branch.
-Exit 0 = committed (prints sha), 2 = nothing changed, 3 = lost to first-commit-wins, 1 = failed.
+Before committing it runs the jobviews body-note and beat_fm front-matter rewrites for this job's
+files, so helper rewrites land in the job's own commit (no local-only drift).
+Exit 0 = committed (prints sha), 2 = nothing changed, 3 = lost to first-commit-wins, 1 = failed,
+4 = refused: two or more job files share this id.
 """
 import sys, os, re, glob, base64, hashlib, difflib, subprocess, tempfile, datetime
 sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
@@ -34,12 +37,54 @@ def blob_sha(data): return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdige
 def fmval(t, k):
     m = re.search(rf'^{k}: ?"?([^"\n]*)', t, re.M); return m.group(1).strip() if m else ''
 
+def find_jobs(job_id):
+    hits = [p for p in sorted(glob.glob(L + 'jobs/ctx/*.md')) if fmval(open(p).read(3000), 'id') == job_id]
+    if not hits:
+        p = L + 'jobs/ctx/' + job_id + '.md'
+        if os.path.exists(p): hits = [p]
+    return hits
+
 def find_job(job_id):
-    for p in glob.glob(L + 'jobs/ctx/*.md'):
-        t = open(p).read(3000)
-        if fmval(t, 'id') == job_id: return p
-    p = L + 'jobs/ctx/' + job_id + '.md'
-    return p if os.path.exists(p) else None
+    h = find_jobs(job_id); return h[0] if h else None
+
+def normalize(job_path, beat_paths):
+    """Run the helper rewrites (jobviews body note, beat_fm front matter) for THIS job's files
+    before committing, so they land in the job's own commit instead of drifting locally."""
+    sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+    try:
+        import jobviews
+        t = open(job_path).read(); m = re.match(r'^(---\n.*?\n---\n?)(.*)$', t, re.S)
+        if m:
+            fm, body = jobviews.parse(job_path); line = jobviews.state_text(fm, body)
+            lines = body.splitlines(); i = next((k for k, l in enumerate(lines) if l.strip()), None)
+            if i is None: new = m.group(1) + f'\n{line}\n'
+            elif lines[i].strip() == line: new = t
+            else:
+                if re.match(r'^(done|done-partial|done-skip|duplicate-done|RUNNING|claimed|pending|skip-\S+)\b', lines[i].strip()):
+                    lines[i] = line
+                else:
+                    lines = [line, ''] + lines
+                new = m.group(1) + '\n' + '\n'.join(lines).lstrip('\n') + '\n'
+            if new != t: open(job_path, 'w').write(new)
+    except Exception as e:
+        print(f'jobcommit: jobviews normalize skipped ({e})')
+    try:
+        import beat_fm
+        from zoneinfo import ZoneInfo as _Z
+        for bp in beat_paths:
+            if '-ALT-' in bp or not re.match(r'B\d', os.path.basename(bp)): continue
+            v, t, b = beat_fm.compute(bp)
+            m = re.match(r'^---\n(.*?)\n---\n', t, re.S)
+            cur = {}
+            if m:
+                for l in m.group(1).splitlines():
+                    k, _, x = l.partition(':'); cur[k.strip()] = x.strip().strip('"')
+            if all(str(cur.get(k)) == str(x) for k, x in v.items()): continue  # only refresh on a real change
+            now = datetime.datetime.now(_Z('America/New_York')).strftime('%Y-%m-%d %H:%M')
+            fm = '---\n' + '\n'.join(f'{k}: {x}' for k, x in v.items()) + f'\nupdated: "{now}"\n---\n'
+            tmp = bp + '.fmtmp'; open(tmp, 'w').write(fm + b); os.replace(tmp, bp)
+    except Exception as e:
+        print(f'jobcommit: beat_fm normalize skipped ({e})')
 
 def beat_files(beat):
     out = []
@@ -96,8 +141,13 @@ def main(argv):
             continue
         if argv[i] == '--author': author = argv[i + 1]; i += 2; continue
         i += 1
-    jp = find_job(job_id)
-    if not jp: print(f'jobcommit: no job file with id {job_id}'); return 1
+    hits = find_jobs(job_id)
+    if not hits: print(f'jobcommit: no job file with id {job_id}'); return 1
+    if len(hits) > 1:
+        print(f'jobcommit: REFUSED - {len(hits)} job files share id {job_id}: '
+              + ', '.join(os.path.relpath(h, L) for h in hits) + ' - give one a unique id first'); return 4
+    jp = hits[0]
+    normalize(jp, beat_files(fmval(open(jp).read(), 'beat')))
     jt = open(jp).read()
     stage, status = fmval(jt, 'stage') or '?', fmval(jt, 'status') or '?'
     paths = [jp] + beat_files(fmval(jt, 'beat')) + [p for p in extra if os.path.exists(p)]
