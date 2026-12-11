@@ -4152,7 +4152,7 @@
        138.0,
        49.25
       ],
-      "why": "the word \"galleon\" written on the tray beside its boat, on \"to each WORD\" (P054b E2: left-to-right wipe 0.35 s, 67 ms stagger); follows its arrow (B029 dim, B031 fade)",
+      "why": "the word \"galleon\" written on the tray beside its boat, on \"to each WORD\" (P054b E2: left-to-right wipe 0.35 s, 67 ms stagger); follows its arrow (fades fully out with its arrow's dim at 184.7–185.5: galleon is not named in B028–B030; a dimmed label is unreadable, FIX-7)",
       "tracks": {
        "opacity": [
         [
@@ -4171,82 +4171,13 @@
          "decelerate"
         ],
         [
-         184.666667,
-         1
-        ],
-        [
          184.7,
-         1.0,
-         "linear"
-        ],
-        [
-         184.833333,
-         0.986,
-         "linear"
-        ],
-        [
-         184.966667,
-         0.891,
-         "linear"
-        ],
-        [
-         185.166667,
-         0.641,
-         "linear"
-        ],
-        [
-         185.233333,
-         0.533,
-         "linear"
-        ],
-        [
-         185.366667,
-         0.377,
-         "linear"
+         1.0
         ],
         [
          185.5,
-         0.321,
-         "linear"
-        ],
-        [
-         194.3,
-         0.256,
-         "linear"
-        ],
-        [
-         204.19,
-         0.256
-        ],
-        [
-         204.356667,
-         0.239,
-         "linear"
-        ],
-        [
-         204.59,
-         0.166,
-         "linear"
-        ],
-        [
-         204.756667,
-         0.086,
-         "linear"
-        ],
-        [
-         204.923333,
-         0.024,
-         "linear"
-        ],
-        [
-         205.056667,
-         0.005,
-         "linear"
-        ],
-        [
-         205.19,
          0.0,
-         "linear"
+         "standard"
         ]
        ],
        "revealRight": [
@@ -4421,7 +4352,7 @@
         }
        ]
       },
-      "why": "ink underline drawn from the arrow tip under \"galleon\" on \"fits WORDS\": the direction belongs to the word (P054b E6); follows the galleon tag",
+      "why": "ink underline drawn from the arrow tip under \"galleon\" on \"fits WORDS\": the direction belongs to the word (P054b E6); follows the galleon tag; fades fully out 184.7–185.5 with its arrow dim (galleon not named B028–B030; FIX-7)",
       "tracks": {
        "draw": [
         [
@@ -4449,82 +4380,13 @@
          1.0
         ],
         [
-         184.666667,
-         1
-        ],
-        [
          184.7,
-         1.0,
-         "linear"
-        ],
-        [
-         184.833333,
-         0.986,
-         "linear"
-        ],
-        [
-         184.966667,
-         0.891,
-         "linear"
-        ],
-        [
-         185.166667,
-         0.641,
-         "linear"
-        ],
-        [
-         185.233333,
-         0.533,
-         "linear"
-        ],
-        [
-         185.366667,
-         0.377,
-         "linear"
+         1.0
         ],
         [
          185.5,
-         0.321,
-         "linear"
-        ],
-        [
-         194.3,
-         0.256,
-         "linear"
-        ],
-        [
-         204.19,
-         0.256
-        ],
-        [
-         204.356667,
-         0.239,
-         "linear"
-        ],
-        [
-         204.59,
-         0.166,
-         "linear"
-        ],
-        [
-         204.756667,
-         0.086,
-         "linear"
-        ],
-        [
-         204.923333,
-         0.024,
-         "linear"
-        ],
-        [
-         205.056667,
-         0.005,
-         "linear"
-        ],
-        [
-         205.19,
          0.0,
-         "linear"
+         "standard"
         ]
        ]
       }
