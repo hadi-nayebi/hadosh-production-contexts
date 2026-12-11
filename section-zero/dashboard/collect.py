@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 16
+VERSION = 17
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -591,11 +591,24 @@ def lanes():
         if a and b and b >= lo:
             bars.append({'job': r['job'], 'swarm': fam(r.get('pass')), 'a': round((a - lo).total_seconds() / 60, 2), 'b': round((b - lo).total_seconds() / 60, 2),
                          'state': 'effective' if (r.get('effective') or '').strip().lower() == 'yes' else 'done'})
+    jf_status = {}
+    try:
+        import glob as _g
+        for _f in _g.glob(P + '/jobs/ctx/*.md'):
+            _h = open(_f, errors='ignore').read(1200)
+            _i = re.search(r'^id:\s*(\S+)', _h, re.M); _s = re.search(r'^status:\s*(\S+)', _h, re.M)
+            if _i and _s: jf_status[_i.group(1)] = _s.group(1)
+    except Exception: jf_status = {}
     for l in read_lines(f):
         if re.match(r'^\| \d{4}', l) and 'RUNNING' in l.upper():
             c = [x.strip() for x in l.split('|')]
             m = re.search(r'(\d{1,2}:\d{2})', c[4]); a = t(m.group(1)) if m else None
             if a:
+                jid0 = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
+                # v17: generated view goes stale — a job whose front matter says done/done-unreviewed
+                # is not running; drop it (pipe audit 17:24: 3 ghost bars for jobs finished 17:08-17:09)
+                if jid0 and jf_status.get(jid0.group(1)) in ('done', 'done-unreviewed'):
+                    continue
                 jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
                 bars.append({'job': jid.group(1) if jid else c[2], 'swarm': fam(c[3]), 'a': round(max(0, (a - lo).total_seconds() / 60), 2), 'b': 60, 'state': 'running', 'ghost': is_ghost(jid.group(1) if jid else None, c[1], AGENTS, m.group(1)),
                              'age_min': round((NOW - a).total_seconds() / 60, 1)})
