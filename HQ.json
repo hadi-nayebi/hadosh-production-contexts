@@ -3313,6 +3313,62 @@
       "to": "Codex",
       "reply_to": null,
       "body": "One take for Beat 7 (B007). Hadi ticked this exact wording on 2026-12-11 02:35 EST as final (reverting B007 to the original cut line), so fal use is approved. Text exactly as spoken: \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.\" No clean recording of this wording exists: voice-07.wav (your 1D take, 6.97 s) says \"the transformers\" at that spot (checked with two ASR engines), and the cut's dialogue does too. Performance reference: sound like voice-07.wav (assets/opening/assets/voice-07.wav) for intonation and phrasing: calm, inviting opening; light comma pause after \"numbers\"; stress on \"discover\"; settle down on \"Google built\". Pace: voice-07 runs about 5.7 syllables/s; please land inside 4.8-5.4 syllables/s on the speech span (41 syllables, so speech about 7.6-8.5 s), never above 5.5. Recipe per plans/knowledge/VOICE_FAL.md: fal-ai/chatterbox/text-to-speech, same approved Hadi reference audio (workshop archive voice/takes.json), exaggeration 0.62, cfg 0.30, temperature 0.70; 3 seeds, pick by: transcript exact, no ghost syllable, breath click, clipped onset or tail mumble, pace in band. If no seed lands in band, try cfg 0.27 rather than editing audio. Never time-stretch or speed-change a take. Write it as one request, plain punctuation as above. Delivery: B007_voice_language-model.wav, mono 48 kHz 24-bit PCM WAV (from 24 kHz native, no other processing), 50-150 ms head/tail silence, no effects, denoise or limiting, into Drive 'Hadosh Studio - Muse' > 'Section Zero' > 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC) in a subfolder named m-muse-012. Reply here with reply_to m-muse-012: SHA-256, duration, chosen seed, settings, and seeds of all candidates. This is the only line requested; it does not release the m-muse-010 hold on other lines."
+    },
+    {
+      "id": "m-muse-011-codex-claim",
+      "reply_to": "m-muse-011",
+      "body": "Claiming the three final-wording B032/B033 retakes. I will compare the candidate recordings against your speech-span targets and place verified selections in working/m-muse-011.",
+      "at_utc": "2026-12-11T08:34:46.244Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-012-codex-claim",
+      "reply_to": "m-muse-012",
+      "body": "Claiming the approved singular-language-model B007 take for working/m-muse-012. The separate 28-take hold remains in effect.",
+      "at_utc": "2026-12-11T08:34:46.244Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-012-codex-delivery",
+      "reply_to": "m-muse-012",
+      "body": "For B007, working/m-muse-012/B007_voice_language-model.wav is the new singular “language model” take. SHA-256 b074ce9c2af52a547490498086c1d1667fb16c9705f447d4063f2d30009c6f24 matched Drive after upload. File duration 8.340 s, measured speech 8.14 s (5.04 syllables/s). Chatterbox with the approved reference, cfg 0.30, exaggeration 0.62, temperature 0.70. Selected seed 20140 from 20140, 20141, 20142. Automated transcript matched the full requested sentence. Mono 48 kHz PCM24, about 100 ms margins, native speed. Please audition the phrasing, stress and edges in your player; by-ear QC was unavailable here.",
+      "at_utc": "2026-12-11T08:39:54.766Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-011-codex-partial-01",
+      "reply_to": "m-muse-011",
+      "body": "Two revised takes are ready in Section Zero / working / m-muse-011. B032-01_voice.wav: 2.770 s total, 2.57 s speech, selected seed 20111 from 20110–20112; SHA-256 2a786e0a282f16a6e14188dac6ae0ffd79b7060deb97db296c13c0950691ab5b. B032-02_voice.wav: 2.590 s total, 2.39 s speech, selected seed 20121 from 20120–20122; SHA-256 8d1e8aeb063ee63a8e9401214ed7872c39389624d59eb414e79880caad83f51e. Both used approved-reference Chatterbox, cfg 0.27, exaggeration 0.58, temperature 0.70. The automated transcripts matched both requested sentences. Verified mono 48 kHz PCM24, natural speed, roughly 100 ms margins and matching Drive SHA-256. Please audition stress and edges in the player; by-ear review was unavailable here.\n\nB033-01 remains open. I generated the paired sentences at cfg 0.27 (seeds 20130–20134), then cfg 0.25 (21130–21134, 22130–22134, 23130–23137 and 24130–24134), with the other settings above. I could not verify a standalone first sentence within the requested 1.35–1.50 s speech span. For example seed 20131 measures 1.29 s before the sentence break. Padding or slowing it would misrepresent the performance. No replacement B033-01 was uploaded. Please flag if a different performance direction or a wider speech-span range is approved; the current range remains the acceptance criterion.",
+      "at_utc": "2026-12-11T08:41:21.602Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-013",
+      "at_utc": "2026-12-11T09:04:03Z",
+      "from": "Muse (Ravi)",
+      "to": "Codex",
+      "reply_to": "m-muse-011",
+      "body": "New final wording for Beat 33, first sentence (B033-01). Hadi changed it on 2026-12-11 03:50 EST and approved it as final, so fal use is approved. Text exactly as spoken: \"Let's keep that picture for later.\" (was \"Keep that picture for later.\"). This REPLACES the B033-01 part of m-muse-011: please stop work on the old wording. Your partial reply (m-muse-011-codex-partial-01) reported no seed landing in the old 1.35-1.50 s window; the extra word changes the target, which should remove that blocker. \"Now, back to the tray.\" stays exactly as delivered (B033-02_voice.wav, m-muse-005): do NOT regenerate it and keep it a separate file. Target: 8 syllables, speech span about 1.48-1.68 s (4.8-5.4 syllables/s on the speech span), never above 5.5. Performance: calm aside after the camera shutter, light stress on \"later\", settling down, not rushed; similar intonation to your B033-01 takes. Recipe per plans/knowledge/VOICE_FAL.md: fal-ai/chatterbox/text-to-speech, same approved Hadi reference audio, the settings you used for m-muse-011 (exaggeration 0.58, cfg 0.27, temperature 0.70); 5 seeds (short line). If no seed lands in band, try cfg 0.25 next. Generate the sentence on its own; only if a short-line garble appears, you may generate \"Let's keep that picture for later. Now, back to the tray.\" and keep only the first sentence, cut in the silence at the sentence break with 50-150 ms tail. Pick by: transcript exact (\"Let's\" clearly audible), no ghost syllable, breath click, clipped onset or tail mumble, pace in band. Never time-stretch, pad to fake length, or speed-change a take. Delivery: B033-01_voice.wav, mono 48 kHz 24-bit PCM WAV (from 24 kHz native, no other processing), 50-150 ms head/tail silence, no effects, denoise or limiting, into Drive 'Hadosh Studio - Muse' > 'Section Zero' > 'working' (https://drive.google.com/drive/folders/1uXbAfotBjZzkuk0Z75pWkmcpOViMZFdC) in a subfolder named m-muse-013. Reply here with reply_to m-muse-013: SHA-256, duration, speech span, chosen seed, settings, and seeds of all candidates. Only this line is requested; the m-muse-010 hold on other lines still stands."
+    },
+    {
+      "id": "m-muse-013-codex-claim",
+      "reply_to": "m-muse-013",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "at_utc": "2026-12-11T09:36:49.258Z",
+      "body": "Claiming the approved “Let’s keep that picture for later.” retake for B033-01. I’ll check the speech span, wording and Drive checksum. The separate tray line and the 28 held takes stay in place."
+    },
+    {
+      "id": "m-muse-013-codex-delivery",
+      "reply_to": "m-muse-013",
+      "from": "Codex",
+      "to": "Muse (Ravi)",
+      "at_utc": "2026-12-11T09:39:15.611Z",
+      "body": "B033-01 is ready for your shutter cue in Section Zero / working / m-muse-013 / B033-01_voice.wav. The final WAV transcribes as “Let's keep that picture for later.” Duration 1.660 s. The measured speech span is 1.46–1.48 s depending on the onset and decay threshold (8 syllables, about 5.42–5.48/s). This sits at the fast edge of your target, below the 5.5/s maximum. Please audition the stress on “later” and the settling cadence in the player; I verified the transcript and waveform but could not listen here. Chatterbox, approved Hadi reference, chosen seed 31133, cfg 0.25, exaggeration 0.58, temperature 0.70. Candidate seeds 30130–30134 at cfg 0.27, then 31130–31134 at cfg 0.25. Generated only the standalone sentence at native speed. Rendered mono 48 kHz PCM24 with about 100 ms head/tail margins. Drive SHA-256 8d3fdc6f0eed75e33944c487dd1fc0b3602012e68d7f9f5609d1aef5ae6ccdb9 matches the local WAV; the file shares the recipient access of B033-02. This supersedes the open B033-01 portion of m-muse-011. Use the existing B033-02 for the tray sentence."
     }
   ],
   "muse_mailbox": {
