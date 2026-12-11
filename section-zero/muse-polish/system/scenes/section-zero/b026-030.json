@@ -10,7 +10,7 @@
    "unit": "U03",
    "start": 160.112,
    "end": 167.212,
-   "purpose": "From a line to a plane — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "From a line to a plane \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "On the line, we could arrange these boats by size. On the plane, we can see how they compare both size and history.",
@@ -67,39 +67,71 @@
    "title": "Draw from one center",
    "unit": "U03",
    "start": 167.212,
-   "end": 179.545,
-   "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "end": 171.0457,
+   "purpose": "Draw from one center \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
     "M07"
    ],
    "written": {
-    "narration": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
-    "on_screen_text": [
-     "galleon",
-     "yacht",
-     "runabout"
-    ],
-    "on_screen_text_note": "word tags handwritten on the tray in P048 ink (p054bc); no other text"
+    "narration": "Now draw an arrow from the center to each word.",
+    "on_screen_text": [],
+    "on_screen_text_note": "no text: boat images on the tray, so no word labels (Hadi 10:15)"
    },
    "visual": {
-    "notes": "Draw the shafts from the same center toward the marked vessel positions. Their endpoints stay registered to the objects.",
+    "notes": "Hold the plane with the galleon, yacht and runabout where B026 left them. The center dot is named on \"center\" (cue w27-center). No arrows draw yet: they belong to B027a.",
     "layers": [
      {
       "layer": "two-numbers",
-      "why": "an arrow is drawn from the centre to each boat: galleon, yacht, runabout - draft: needs Hadi",
+      "by": "p054bc",
+      "why": "centre named on \"center\" (w27-center, film 169.71)",
       "props": [
-       "arrows/arrow-galleon",
-       "arrows/arrow-yacht",
-       "arrows/arrow-runabout"
+       "arrows/origin-dot"
       ]
-     },
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B026_size-and-history.wav (tail), assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav 0-2.8 s",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "voice-026",
+     "voice-027"
+    ]
+   },
+   "status": "live (P051, cc698c6); split from B027a by SPLIT-P051",
+   "story": {
+    "teaches": "Set up the move: every word gets an arrow that starts at one shared center.",
+    "why_here": "B026 placed the boats on a plane by size and history; one shared starting point is what turns a position into something that can point.",
+    "source": "Cut line B027 (\"...to each boat\"), reworded boat->word by P051 (Hadi 2026-12-11)."
+   }
+  },
+  {
+   "id": "B027a",
+   "title": "Two numbers point in a direction",
+   "unit": "U03",
+   "start": 171.0457,
+   "end": 179.545,
+   "purpose": "New (P051, Hadi 2026-12-11): name the difference between a value and a direction.",
+   "motifs": [
+    "M04",
+    "M07"
+   ],
+   "written": {
+    "narration": "Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+    "on_screen_text": [],
+    "on_screen_text_note": "no text: boat images on the tray, so no word labels (Hadi 10:15)"
+   },
+   "visual": {
+    "notes": "The galleon's single value shows first (size run on \"single\"), then its second value (history); its arrow grows out of the two numbers on \"direction\"; then the yacht and runabout arrows grow one by one; the value marks step back on \"single value\". Everything outside the tray holds still while the inserted line plays.",
+    "layers": [
      {
       "layer": "two-numbers",
       "by": "p054bc",
-      "why": "P054b: centre named -> (no word labels while boat images show, Hadi 10:15) -> the galleon's single value, then its second value -> its arrow grows out of the two numbers on 'direction' -> yacht and runabout arrows -> the value marks step back on 'single value'",
+      "why": "galleon single value (w27-single 171.65) -> second value -> arrow grows on \"direction\" (w27-direction 174.11) -> yacht and runabout arrows -> value marks step back on \"single value\" (w27-value 177.92)",
       "props": [
-       "arrows/origin-dot",
        "value-marks/comp-galleon-size",
        "value-marks/run-size-col",
        "value-marks/comp-galleon-history",
@@ -112,26 +144,30 @@
      {
       "layer": "held-opening",
       "by": "p054bc",
-      "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+      "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert)"
      },
      {
       "layer": "held-after-two-numbers",
       "by": "p054bc",
-      "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
+      "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 insert)"
      }
     ]
    },
    "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/voice/lines/B026_size-and-history.wav, assets/voice/lines/B027_draw-an-arrow.wav",
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav from 2.8 s (Ravi placeholder; clone pending)",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
     "clips": [
-     "voice-026",
-     "voice-027"
+     "voice-027a"
     ]
    },
-   "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)"
+   "status": "live (P051, cc698c6); own beat since SPLIT-P051",
+   "story": {
+    "teaches": "One number is only a value (bigger/smaller). Two numbers together start to point: a direction. A direction fits words and their meanings better than a single value.",
+    "why_here": "The arrows just got a shared center (B027); this is the moment they first point, so the value-vs-direction idea lands on the picture. It pays off in B030 (alike in more than one way).",
+    "source": "P051 value-vs-direction insert (+7.70 s at film 170.9), Hadi 2026-12-11 09:24; wording Hadi 02:41-02:43 (P062 final_script). Ravi voice until the clone swap."
+   }
   },
   {
    "id": "B028",
@@ -139,7 +175,7 @@
    "unit": "U03",
    "start": 179.545,
    "end": 186.612,
-   "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Canoe and kayak \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -185,10 +221,10 @@
    "unit": "U03",
    "start": 186.612,
    "end": 195.945,
-   "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Two arrows point almost alike \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They point almost the same way. Now look at the yacht. It’s larger, and its design is more recent. Its arrow points a different way.",
+    "narration": "They point almost the same way. Now look at the yacht. It\u2019s larger, and its design is more recent. Its arrow points a different way.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
@@ -241,7 +277,7 @@
    "unit": "U03",
    "start": 195.945,
    "end": 206.368,
-   "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "purpose": "Why directions help \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
@@ -16420,7 +16456,7 @@
      160.825,
      167.79
     ],
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B026 Ravi placeholder take (tts speed 124, 4.8 syl/s), speech onset 161.120 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B026 Ravi placeholder take (tts speed 124, 4.8 syl/s), speech onset 161.120 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8696,
     "voices": {
      "hadi_held": "line-b026",
@@ -16444,18 +16480,35 @@
     "asset": "ravi-b027",
     "time": [
      168.2457,
-     178.4561
+     171.0457
     ],
     "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "B027 Ravi placeholder take (tts speed 117, 5.14 syl/s), speech onset 168.246 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+    "why": "B027 Ravi placeholder take (tts speed 117, 5.14 syl/s), speech onset 168.246 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists. SPLIT-P051: first sentence only (B027); continues as voice-027a with no fade at the split (in silence), so the sound is unchanged.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b027",
      "previous": null
     }
+   },
+   {
+    "id": "voice-027a",
+    "asset": "ravi-b027",
+    "time": [
+     171.0457,
+     178.4561
+    ],
+    "gain": 0.871,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B027a: sentences 2-3 of the same Ravi take (ravi-b027 from 2.8000 s). Split in the 0.32 s silence; no fade at the split, original 20 ms fade-out at the end.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b027",
+     "previous": null
+    },
+    "sourceStart": 2.8
    },
    {
     "id": "voice-028",
@@ -16464,7 +16517,7 @@
      179.685,
      186.265
     ],
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8745,
     "voices": {
      "hadi_held": "line-b028",
@@ -16490,7 +16543,7 @@
      186.6925,
      195.5225
     ],
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8737,
     "voices": {
      "hadi_held": "line-b029",
@@ -16534,7 +16587,7 @@
      206.203342,
      208.355842
     ],
-    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched \u00b13% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.877,
     "voices": {
      "hadi_held": "line-b031",
