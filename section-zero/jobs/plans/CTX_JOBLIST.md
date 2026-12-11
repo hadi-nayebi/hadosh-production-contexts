@@ -288,8 +288,8 @@
 | 0284 | B036 | C | done 13:12 CTX-C-B036-R3 |
 | 0285 | B037 | C | pending (13:23 correction: row was flipped done in error 13:16 — original CTX-C-B037 interrupted 3x, no STATS row for it; covered only by split rows 1496/1497) |
 | 0286 | B038 | C | done 13:16 CTX-C-B038 (STATS row exists) |
-| 0287 | B039 | C | pending (interrupted 13:23, frames 259.6–265.1 extracted only, no report) |
-| 0288 | B040 | C | pending (interrupted 13:23, frames 264.6–266.5 grabbed only, no report) |
+| 0287 | B039 | C | done 13:27 CTX-C-B039 |
+| 0288 | B040 | C | RUNNING 13:28 CTX-C-B040 |
 | 0289 | B041 | C | pending |
 | 0290 | B042 | C | pending |
 | 0291 | B043 | C | pending |
@@ -1539,7 +1539,7 @@
 | 1539 | B034 | P | pending (12:51 HQ order, P family) |
 | 1540 | B035 | P | pending (12:51 HQ order, P family) |
 | 1541 | B036 | AUD | done 13:20 CTX-AUD-B036-ONS |
-| 1542 | B037 | AUD | pending (interrupted 13:23, pace ~4.70 provisional only, no AUDIO section/report) |
+| 1542 | B037 | AUD | RUNNING 13:28 CTX-AUD-B037 |
 | 1543 | B038 | AUD | pending (12:51 HQ order) |
 | 1544 | B039 | AUD | pending (12:51 HQ order) |
 | 1545 | B040 | AUD | pending (12:51 HQ order) |
@@ -1713,7 +1713,7 @@
 | 1713 | B108 | ASSET | pending (12:51 HQ order) |
 | 1714 | B109 | ASSET | pending (12:51 HQ order) |
 | 1715 | B035>B036 | HAND | pending (12:51 HQ order) |
-| 1716 | B036>B037 | HAND | pending (interrupted 13:23, frames 243.6/244.0 only; chip [6,2,0] at 244.0 tightens 244.1 claim) |
+| 1716 | B036>B037 | HAND | RUNNING 13:28 CTX-HAND-B036-B037 |
 | 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
 | 1718 | B038>B039 | HAND | pending (12:51 HQ order) |
 | 1719 | B039>B040 | HAND | pending (12:51 HQ order) |
@@ -2004,5 +2004,6 @@
 | 2004 | B106-B109 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 2005 | CLK-R-B050 + CTX-C-B037-FRM + REVIEW-C-B038-CLK-B044 | REVIEW | done 13:12 REVIEW-ASSET-B036-CLK-B050-FRM |
 | 2006 | B037 | REVIEW | done 13:16 REVIEW-C-B037-CTX |
-| 2007 | B036 | REVIEW | pending (interrupted 13:23, reviewer flagged 2 claims wrong — uncommitted, no report/row) |
-| 2008 | B036/B037 | REVIEW | RUNNING 13:22 REVIEW-ASSET-B037-R2-AUD-B036-ONS-P-B036-R3 |
+| 2007 | B036 | REVIEW | RUNNING 13:28 REVIEW-CTX-C-B036-R3 |
+| 2008 | B036/B037 | REVIEW | RUNNING 13:29 REVIEW-3-DONE (redo: prior attempt timed out, markers only, no report/rows) |
+| 2009 | B039 | REVIEW | RUNNING 13:28 REVIEW-CTX-C-B039 |
