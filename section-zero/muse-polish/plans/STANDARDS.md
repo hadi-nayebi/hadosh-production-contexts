@@ -8,9 +8,12 @@ Video facts used below: the cut is 1280×720 at 30 fps, and the player renders w
 
 ## 1. Pulses and cues (signalling)
 
+Load: `plans/knowledge/SYNC.md` (condensed rules per event type + sync-census method; learning loop topic 4, 2026-12-11).
+
 | Rule | Number | Source | Apply here |
 |---|---|---|---|
 | Sound/picture timing: detectable when sound **leads** picture by more than +45 ms or **lags** by more than −125 ms. Acceptable limits are +90 / −185 ms. Producer zone: +25 / −100 ms. | +45 / −125 ms (detect); +90 / −185 ms (accept) | ITU-R BT.1359-1 (1998), *Relative timing of sound and vision for broadcasting*, https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf | The pulse peak must land 0 to 40 ms **before** the stressed-syllable onset. The picture must never trail the sound by more than 45 ms. That keeps the JSON rule of −40..0 ms. Take onsets from the placed clean voice clip and refine them to the waveform onset. |
+| Impact SFX (the shutter) vs its flash: a predictable impact is caught sooner than speech — audio-lead detected at 75 ms, audio-lag at 188 ms. | **click within ±33 ms (±1 frame) of the flash; audio-lead ≤75 ms** | Dixon & Spitz (1980), *Perception* 9(6), 719–721, https://psycnet.apa.org/record/1981-31739-001 | **Measured here:** B033 click 10 ms before the flash (221.280 vs 221.290) — inside, with margin. Full rules: `plans/knowledge/SYNC.md`. |
 | Signalling (cueing) helps learning. | Retention g+ = 0.53 [0.42, 0.64]; transfer g+ = 0.33 [0.22, 0.43]; 103 studies, N = 12,201; cognitive load reduced | Schneider, Beege, Nebel & Rey (2018), *Educational Research Review* 23, 1–24, doi 10.1016/j.edurev.2017.11.001 (abstract quoted at https://www.scribd.com/document/505402442/1-s2-0-S1747938X17300581-main) | Cue only what the narration is talking about at that moment: one pulse per mention of an on-screen object. |
 | Signalling principle (Mayer): highlight the essential material. | d = 0.46 (18 of 20 tests, 2017); 0.69 (16 tests, 2021 ed.) | Mayer (2017), *J. Computer Assisted Learning* 33, 403–423, https://onlinelibrary.wiley.com/doi/10.1111/jcal.12197?cookieSet=1 ; 2021 figures via https://www.coursebox.ai/blog/mayers-cognitive-theory-of-multimedia-learning | Same rule as the row above. |
 | Coherence: leave out extraneous material. | d = 0.70 (12 of 12 tests, 2017); 0.86 (2021) | Mayer 2017 (same link) | No decorative glints, no unmotivated motion, no SFX beyond the shutter. |
@@ -127,7 +130,7 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 
 **Pulses (§1)**
 - [ ] Each pulse is tied to one spoken mention of an on-screen object. No decorative glints.
-- [ ] Peak at −40..0 ms before the stressed-syllable onset (never > 45 ms after the sound; ITU-R BT.1359-1). Onset = first consonant of the **stressed** syllable, measured on the waveform/spectrogram of the placed clip, not the Vosk word start (Vosk word starts were 0–35 ms off here, and it cannot see stress, e.g. ca-NOE: /n/ is 55–70 ms after the word start; see observe/PULSE_ONSETS_B021-035.md). Cue `at` = onset − 0.17 with attack 0.15 (peak = at + attack = onset − 0.02).
+- [ ] Peak at −40..0 ms before the stressed-syllable onset (never > 45 ms after the sound; ITU-R BT.1359-1). Onset = first consonant of the **stressed** syllable, measured on the waveform/spectrogram of the placed clip, not the Vosk word start (Vosk word starts were 0–35 ms off here, and it cannot see stress, e.g. ca-NOE: /n/ is 55–70 ms after the word start; see observe/PULSE_ONSETS_B021-035.md). Cue `at` = onset − 0.17 with attack 0.15 (peak = at + attack = onset − 0.02). Run the sync census (`plans/knowledge/obs/sync_census.py`) — 0 measured pulses outside −40..0 ms, 0 signals off the 0.10/0.15/0.20 shape. Full rules: `plans/knowledge/SYNC.md`.
 - [ ] Pulses ≥ 0.5 s apart; none on moving or entering objects; object at rest ≥ 0.83 s before it is pulsed.
 - [ ] Shape: +10 % scale, 0.15 s attack, 0.20 s release, no colour change.
 
@@ -161,7 +164,7 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 **Audio (§7)**
 - [ ] Final −14 LUFS ±1, TP ≤ −1 dBTP (BS.1770 meter); LRA ≤ 8 LU.
 - [ ] Ducked music 10–14 LU under the voice (≥ 10 LU, Torcoli 2019); duck attack about 40 ms, release 500–750 ms; no pumping.
-- [ ] No SFX except the shutter (B033 / B040). Clean voice only; no ghost fragments.
+- [ ] No SFX except the shutter (B033 / B040). Clean voice only; no ghost fragments. Shutter click within ±33 ms of its flash, on the early side by ≤10 ms (SYNC.md rule 5; measured B033: click 10 ms before the flash).
 
 **Visual consistency (§8)**
 - [ ] Material stage correct for the unit (1D stickers → 2D 3D objects → refined 3D).

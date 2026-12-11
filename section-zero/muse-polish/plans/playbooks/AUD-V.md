@@ -7,6 +7,7 @@ Median **0:01** (n=1) for the cut itself; place + listen + validator ~1–2 min.
 ## Rules
 **Read `plans/knowledge/VOICE_FAL.md` first** (house recipe, line-writing rules, receiving checklist). Fal (Hadi's clone) only for Hadi-approved final text; drafts/placeholders/A-B tests use Ravi's TTS (`/opt/hatch/bin/tts`), named like the real take.
 Load: `plans/knowledge/PACING.md` — placement gaps between lines 0.6–1.2 s (target 0.8–1.0 s); sentence gaps inside a take 0.4–0.7 s (VOICE_FAL); never time-stretch.
+Load: `plans/knowledge/SYNC.md` — a placed line's word onsets are the sync reference for its beat's pulses: measure them on the waveform (first consonant of the stressed syllable) and hand them to the pulse job; never shift a clip to fit a picture.
 Only clean voice-only files (one file per line, ChatGPT's cloned-voice takes from Drive Section Zero/working); never
 material cut from the old mix. New takes in Hadi's cloned voice are requested by Ravi via HQ.json, never by a worker.
 

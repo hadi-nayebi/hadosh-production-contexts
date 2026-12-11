@@ -1,6 +1,7 @@
 # CUE-RETIME: move a cue / insert or remove time so picture follows a new voice take
 Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
 Load: `plans/knowledge/PACING.md` — time inserts go at pauses; when re-timing, leave the between-line gap 0.6–1.2 s (target 0.8–1.0 s), 1.5–2 s at unit boundaries; never time-stretch a take.
+Load: `plans/knowledge/SYNC.md` — when re-timing a cue, the peak stays −40..0 ms vs the waveform onset (target −20 ms); move the cue (`at` = onset − 0.17), never the voice clip; check the result with `plans/knowledge/obs/sync_census.py`.
 
 ## Target
 **≤ 2:00** (measured n=2: 0:34 and 2:59, J0069 time-insert runs). One cue move without an insert: JSON-1 (0:34).

@@ -7,6 +7,7 @@ Full method and rules: `JSON-P.md` (this is its one-pulse atomic form).
 
 ## Inputs
 Object node id, spoken word + clip id, stressed syllable (1 or 2).
+Load `plans/knowledge/SYNC.md`: peak −40..0 ms vs the waveform onset of the stressed syllable (target −20 ms); `at` = onset − 0.17, attack 0.15, release 0.20, amount 0.10, no colour change; one pulse per mention, peaks ≥0.5 s apart.
 
 ## Steps
 1. Word time from `align.json` of the PLACED clip (or align it); onset refined to the waveform (JSON-P step 3).
