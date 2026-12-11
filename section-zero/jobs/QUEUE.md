@@ -181,3 +181,4 @@
 | P129 | Tighten uncovered long voice gaps + check butted lines (learning loop topic 1, PACING.md) | pending (fix) | 06:06 |
 | P129 | Warm review server goes stale/stuck after many wt refreshes (06:05–06:16 every fast hold killed at 120 s; restart fixed it: load 13.7 s, frame 0.9 s). Add health probe in render_slot/warm_png: if a png job exceeds 60 s or server older than live head by >N refreshes, auto-run J0067 restart.sh outside the lock; log restarts. | pending (tool) | 06:21 |
 | P130 | Root-lock contention: root held 05:03–05:28 (P051-M2), 05:54→06:21+ (music). Rule+tool: take root ONLY for commit+integrate (≤2 min); builds/reviews never hold it; sz_job warns at 5 min hold and auto-flags in status. Consider making include lines in root auto-merged (additive) so integrates do not need root at all. | pending (tool) | 06:22 |
+| P131 | Ravi-only B036–B045 — premise false, already Ravi in both modes (J0191, FINDING.md) | done (no effect) | 06:25 |

@@ -236,3 +236,5 @@
 | 6fbec2e2 | P079 BUILD b083-086a (J0171) | 2026-12-11 06:22 | paused-for-verify (463b0d9) |
 2026-12-11 06:22:19 | J0132 | p110-0b597ff4 | INTEGRATE P128 21f1423 (review J0183); job end done
 | 562120a | P081 build B088-B092b (J0189) | 2026-12-11 06:24:00 | running |
+| 7d665f6a | OBSERVE P131/J0191 | 2026-12-11 06:23:49 | end 06:25:39 |
+| c7e31d6d | FIX J0180/J0190 P122 galleon loop | 2026-12-11 05:55:20 | 2026-12-11 06:27:03 merged 16c396e |
