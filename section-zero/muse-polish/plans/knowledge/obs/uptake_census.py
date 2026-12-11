@@ -7,7 +7,7 @@ Usage: python3 plans/knowledge/obs/uptake_census.py
 import glob, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-DOCS = ["PACING", "DENSITY", "CLUTTER", "SYNC", "MOTION"]
+DOCS = ["PACING", "DENSITY", "CLUTTER", "SYNC", "MOTION", "LEGIBILITY"]
 
 def read(p):
     try:
