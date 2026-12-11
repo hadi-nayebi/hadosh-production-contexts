@@ -19,6 +19,8 @@ EXTRA = ['context/jobs_migrate.py', 'context/jobstats.py', 'context/jobviews.py'
          'context/beat_fm.py', 'context/push_jobs.py', 'playbooks/CTX.md', 'context/WORKER_BRIEF.md',
          'CTX_JOBLIST.md', 'context/STATS.csv']
 
+VIEWS = ['CTX_JOBLIST.md', 'context/STATS.csv', 'context/STATS_LATEST.md', 'context/BLOCKERS.md']
+
 def blob_sha(data): return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
 
 def fmval(t, k):
@@ -71,7 +73,10 @@ def push(msg):
         head, base, tree = remote_tree()
         only = changed_since(head)
         changes, lost = [], []
-        locs = sorted(glob.glob(L + 'jobs/ctx/*.md')) + [L + f for f in EXTRA if os.path.exists(L + f)]
+        if '--views-only' in sys.argv:  # HQ 15:53: sweep = generated views only, never job/beat files
+            locs = [L + f for f in VIEWS if os.path.exists(L + f)]
+        else:
+            locs = sorted(glob.glob(L + 'jobs/ctx/*.md')) + [L + f for f in EXTRA if os.path.exists(L + f)]
         for loc in locs:
             rel = PRE + os.path.relpath(loc, L); data = open(loc, 'rb').read()
             if tree.get(rel) == blob_sha(data): continue
@@ -103,4 +108,4 @@ def push(msg):
 
 if __name__ == '__main__':
     if 'pull' in sys.argv: pull()
-    if 'push' in sys.argv: push(' '.join(a for a in sys.argv[1:] if a not in ('pull', 'push')) or 'CTX job files')
+    if 'push' in sys.argv: push(' '.join(a for a in sys.argv[1:] if a not in ('pull', 'push', '--views-only')) or 'CTX job files')
