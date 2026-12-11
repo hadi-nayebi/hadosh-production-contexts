@@ -1,0 +1,189 @@
+# Agent log (Section
+
+| ravi | Ravi, main chat (always on) | — | — |
+| 245cabd8 | Beats 009–010 finish (cancelled, superseded) | 2026-12-10 17:27:18 | 2026-12-10 19:01:25 |
+| d1327537 | Beat 009 asset task (book / wood plates) | 2026-12-10 17:35:14 | 2026-12-10 18:11:07 |
+| 18ff3789 | Beats 001–008: v6 render drift + v7 book close | 2026-12-10 17:44:25 | 2026-12-10 18:39:56 |
+| a063450f | Live player phone layout (v5) | 2026-12-10 17:52:28 | 2026-12-10 18:19:20 |
+| 2aa63758 | Live player version line (launcher cd37060) | 2026-12-10 18:19:49 | 2026-12-10 19:06:20 |
+| c2ebbd10 | Music halved + master loudness (v9) | 2026-12-10 18:54:57 | 2026-12-10 19:02:37 |
+| b4a248ab | Recorder uses player audio (v11) | 2026-12-10 19:03:40 | 2026-12-10 19:19:29 |
+| d072cf9d | Beats 011–015 swap/pulses (v12–v14) | 2026-12-10 19:46:40 | 2026-12-10 20:06:37 |
+| e8cc290b | Beats 011–015 sticker shadows (v15) | 2026-12-10 20:08:32 | 2026-12-10 20:26:58 |
+| 48a309fc | Material-progression audit (read-only) | 2026-12-10 20:14:22 | 2026-12-10 20:19:49 |
+| 5339e98b | Thick die-cut stickers B009–B020 (v16) | 2026-12-10 20:43:59 | 2026-12-10 21:25:09 |
+| ae9ab34d | Activity timeline chart (this tool) | 2026-12-10 21:23:08 | 2026-12-10 21:28:22 |
+| 450be33a | B021–B035 axis-label fade fix (Hadi 21:31) | 2026-12-10 21:32:01 | 2026-12-10 22:19:17 |
+| 2d684f7d | Beats 016–020 read-only plan | 2026-12-10 21:33:00 | 2026-12-10 21:59:40 |
+| 325d1ef2 | Running averages + error bars + lag flags (stats.py) | 2026-12-10 21:34:40 | 2026-12-10 21:39:00 |
+| ebe6255d | Shutter sound back at the two photo moments (Hadi 21:35) | 2026-12-10 21:35:26 | 2026-12-10 22:16:04 |
+| 42e986f8 | planning coordinator | 2026-12-10 21:40:00 | running |
+| b76c4c72 | plan worker: CONTEXT.md | 2026-12-10 21:41:31 | 2026-12-10 21:46:59 |
+| d39cbcba | plan worker: STANDARDS.md | 2026-12-10 21:41:31 | 2026-12-10 21:45:13 |
+| 388d4c1e | plan worker: B021-025 v1 | 2026-12-10 21:41:31 | 2026-12-10 22:04:18 |
+| 718cb489 | parallel pipeline setup (playbooks, scene split, dispatch) | 2026-12-10 21:44:04 | 2026-12-10 22:47:23 |
+| 4bbe2b99 | plan worker: B026-030 v1 | 2026-12-10 21:45:21 | 2026-12-10 22:15:33 |
+| 42587b1a | plan worker: B031-035 v1 | 2026-12-10 21:47:06 | 2026-12-10 22:10:54 |
+| 3a02fc84 | observe B001-035 defects | 2026-12-10 21:50:32 | 2026-12-10 22:57:51 |
+| bc36d5ac | observe ChatGPT match B036–086 | 2026-12-10 21:50:34 | 2026-12-10 22:18:55 |
+| f9184ea9 | observe: ending exploration A/B/C infographics | 2026-12-10 21:50:36 | 2026-12-10 22:02:08 |
+| 112132f5 | RES pipeline lessons (muse repos) | 2026-12-10 21:54:36 | 2026-12-10 22:05:41 |
+| 4a84922b | OBSERVE motion-meaning B001-035 | 2026-12-10 22:00:58 | 2026-12-10 22:13:45 |
+| e2e42937 | plan reviewer: B021-025 v2 (no renders) | 2026-12-10 22:04:32 | 2026-12-10 22:14:40 |
+| c946f494 | plan worker: B031-035 frames + v2 review | 2026-12-10 22:11:30 | 2026-12-10 22:35:39 |
+| 880683d2 | plan worker: B036-040 v1 | 2026-12-10 22:14:56 | 2026-12-10 22:37:27 |
+| c04dcb0f | plan reviewer: B026-030 v2 (no renders) | 2026-12-10 22:15:37 | 2026-12-10 22:22:57 |
+| 8565e53a | coordinator B016-020 PLAN→EXECUTE→VERIFY→CONDENSE | 2026-12-10 22:17:57 | 2026-12-11 00:04:12 |
+| c1639f51 | PLAN B016-020 | 2026-12-10 22:18:50 | 2026-12-10 22:43:16 |
+| d0ad2aa9 | plan worker: B041-045 v1 | 2026-12-10 22:23:13 | 2026-12-10 22:36:36 |
+| a0bf4e3f | plan worker: B046-050 v1 | 2026-12-10 22:35:56 | 2026-12-10 22:51:41 |
+| ea263697 | plan worker: B051-055 v1 | 2026-12-10 22:36:40 | 2026-12-10 22:48:40 |
+| bea83d69 | plan reviewer: B036-040 + B041-045 v2 (no renders) | 2026-12-10 22:37:32 | 2026-12-10 22:47:41 |
+| 40045842 | observe-defects-B001-035 (cont) | 2026-12-10 22:38:30 | 2026-12-10 22:46:23 |
+| f0a1e613 | plan worker: label standard + pulse alignment B021-035 (v2.1) | 2026-12-10 22:38:40 | 2026-12-10 22:52:24 |
+| a81cfa16 | EXECUTE B016-020 | 2026-12-10 22:44:35 | 2026-12-10 22:52:47 |
+| 9fcd9d2f | plan worker: PLN-PULSE-RETIME | 2026-12-10 22:48:10 | 2026-12-10 22:57:19 |
+| ecc67495 | plan worker: MUSIC-EXT | 2026-12-10 22:48:10 | 2026-12-10 23:12:15 |
+| 24c6f232 | plan worker: TOOL-3DLINE | 2026-12-10 22:48:45 | 2026-12-11 00:30:44 |
+| bd09dc70 | plan reviewer: B046-050 + B051-055 v2 (no renders) | 2026-12-10 22:51:48 | 2026-12-10 23:01:53 |
+| 4674eaa5 | OBSERVE values-vs-directions | 2026-12-10 22:52:02 | 2026-12-10 22:55:21 |
+| 271e9d26 | plan worker: B056-060 v1 | 2026-12-10 22:52:45 | 2026-12-10 23:03:44 |
+| 8c7a8543 | VERIFY B016-020 | 2026-12-10 22:53:42 | 2026-12-10 23:56:42 |
+| ac57510b | OBSERVE P006 concept ladder | 2026-12-10 22:55:10 | 2026-12-10 22:59:22 |
+| c1f0fe92 | coordinator P001 B021-025 EXE→VER→CND | 2026-12-10 22:55:10 | 2026-12-11 01:32:35 |
+| 8f802110 | PLAN P013 values-vs-directions | 2026-12-10 22:56:22 | 2026-12-10 23:02:27 |
+| af27e3ff | EXE-A P001 B021-025 rows 1,1b,8,9,17,16,2,22 (J0012,J0026,J0033,J0039) | 2026-12-10 22:57:28 | 2026-12-11 00:41:52 |
+| ee50de6f | EXE-B P001 B021-025 labels 5,5b,6 | 2026-12-10 22:57:28 | 2026-12-11 00:03:03 |
+| 1d172343 | EXE-C P001 B021-025 Blender 3,4,18,19 | 2026-12-10 22:57:28 | 2026-12-11 00:26:11 |
+| 4a9d8f55 | OBSERVE P007 language-space transition B083-086 | 2026-12-10 23:00:17 | 2026-12-10 23:13:35 |
+| 4868387b | plan worker: B061-065 v1 | 2026-12-10 23:02:26 | 2026-12-10 23:21:41 |
+| f689db56 | plan reviewer: B056-060 v2 (no renders) | 2026-12-10 23:04:08 | 2026-12-10 23:11:28 |
+| 544f1f6d | OBSERVE P016 story arc after concepts | 2026-12-10 23:08:11 | 2026-12-10 23:19:21 |
+| 3d7d7b66 | plan worker: B066-070 v1 | 2026-12-10 23:11:49 | 2026-12-10 23:29:38 |
+| 43d656e8 | plan worker: B071-075 v1 | 2026-12-10 23:12:35 | 2026-12-10 23:26:54 |
+| de2151cc | TOOL P014 time-insert | 2026-12-10 23:15:09 | 2026-12-10 23:52:27 |
+| 071b591c | OBSERVE P008 yacht mismatch | 2026-12-10 23:18:22 | 2026-12-10 23:25:15 |
+| e2338826 | P017 stretches RES→PLAN→TOOL | 2026-12-10 23:18:46 | 2026-12-10 23:27:13 |
+| 51414144 | plan reviewer: B061-065 v2 + B056-060 BGR colour fix v2.1 | 2026-12-10 23:22:01 | 2026-12-10 23:33:22 |
+| 388195e3 | REVIEW P011 audit J0001–J0015 | 2026-12-10 23:18:07 | 2026-12-10 23:24:33 |
+| 36deace2 | OBSERVE P012 score after 4:00 | 2026-12-10 23:25:33 | 2026-12-10 23:35:23 |
+| c05e39ba | FIX P018 repo organisation | 2026-12-10 23:25:35 | 2026-12-10 23:26:54 |
+| 7cf0bdf4 | plan worker: B076-080 v1 | 2026-12-10 23:27:19 | 2026-12-10 23:39:12 |
+| bfc3eb5b | plan reviewer: B066-070 + B071-075 v2 (no renders) | 2026-12-10 23:29:59 | 2026-12-10 23:37:31 |
+| daa769f1 | plan worker: B081-086 v1 | 2026-12-10 23:33:51 | 2026-12-10 23:50:05 |
+| a9abc8ce | plan worker: B087-107 exploration v1 | 2026-12-10 23:38:17 | 2026-12-10 23:45:12 |
+| d3f59eb4 | plan reviewer: B076-080 v2 (no renders) | 2026-12-10 23:39:34 | 2026-12-10 23:48:20 |
+| 8ff7507b | plan reviewer: B087-107 exploration v2 | 2026-12-10 23:45:33 | 2026-12-10 23:51:34 |
+| 8e4959fe | plan reviewer: B036-040 + B041-045 second pass v3 | 2026-12-10 23:48:55 | 2026-12-11 00:00:42 |
+| 02abdf35 | plan reviewer: B081-086 v2 (+B076-080 R1 note) | 2026-12-10 23:50:26 | 2026-12-10 23:59:40 |
+| 4011e49f | plan reviewer: B046-050 + B051-055 v3, MUSIC-EXT v2 | 2026-12-10 23:51:57 | 2026-12-11 00:05:43 |
+| ec44cec9 | ART P022 | 2026-12-10 23:59:03 | running |
+| 7e0dc1ee | cross-plan reviewer: CROSS_REVIEW.md v1 | 2026-12-11 00:00:08 | 2026-12-11 00:10:30 |
+| 677dfc13 | OBSERVE P023 arc v3 (Hadi 00:03) | 2026-12-10 23:58:58 | 2026-12-11 00:05:46 |
+| 8bf5a96a | EXE-D P001 rows 20,21 (word-map + kayak/canoe after label enlargement) | 2026-12-11 00:04:13 | 2026-12-11 00:31:24 |
+| ec44cec9 | ART P022 | 2026-12-10 23:58:58 | 2026-12-11 00:08:55 |
+| 06c8118e | PIPELINE P027 | 2026-12-11 00:05:47 | running |
+| 06c8118e | PIPELINE P027 | 2026-12-11 00:05:47 | 2026-12-11 00:09:51 |
+| 4e8348fd | OBSERVE+ART P028 ness highway | 2026-12-11 00:12:13 | running |
+| 4e8348fd | OBSERVE+ART P028 | 2026-12-11 00:12:13 | 2026-12-11 00:20:43 |
+| 79fb833b | OBSERVE P030 phrase→word chain | 2026-12-11 00:23:53 | running |
+| f7fb9109 | P029/J0032 real-3D nested-spaces prototype | 2026-12-11 00:24:00 | 2026-12-11 01:02:24 |
+| 79fb833b | OBSERVE P030 | 2026-12-11 00:23:53 | 2026-12-11 00:27:58 |
+| 24c6f232 | TOOL-3DLINE | — | 2026-12-11 00:31:08 |
+| 42e986f8 | planning coordinator | — | 2026-12-11 00:31:08 |
+| 9be092c7 | PIPELINE P031 J0035 | 2026-12-11 00:31:46 | running |
+| ee436b1a | EXE-E P001 row 20b (word-map More recent designs, option A) | 2026-12-11 00:32:32 | 2026-12-11 00:34:20 |
+| 60e64b2e | EXE-E2 P001 row 20b (retry after restart) | 2026-12-11 00:34:35 | 2026-12-11 00:46:10 |
+| 03f3841a | PLAN P033 J0037 | 2026-12-11 00:34:42 | 2026-12-11 00:45:20 |
+| 9be092c7 | PIPELINE P031 J0035 | 2026-12-11 00:31:46 | 2026-12-11 00:39:54 |
+| b45dfdb6 | TOOL-3DLINE P032 | 2026-12-11 00:41:27 | 2026-12-11 01:06:42 |
+| af0cb72d | P001 EXE-F #10+#19b | 2026-12-11 00:43 | 2026-12-11 00:59:16 |
+| 99156251 | P001 EXE-G #16b tilt stills + #10a views (tray 12/41, book 30/41, room 41/41, flat 82/82, boat end-pose tests 3/3; TIMINGS current via chunk_logger) | 2026-12-11 00:43 | 2026-12-11 01:32:03 |
+| 7422f8d5 | HQ post m-muse-007 | 2026-12-11 00:47:16 | 2026-12-11 00:48:30 |
+| 3b6aeac7 | J0045 HQ+takes | 2026-12-11 00:49:24 | 2026-12-11 00:58:19 |
+| 2d5bd4e3 | P032 review J0049 | 2026-12-11 01:07:52 | 2026-12-11 01:23:42 |
+| 88731e6d | P039 takes review clip | 2026-12-11 01:15:45 | 2026-12-11 02:02:58 |
+| 97a90a5c | PIPELINE J0052 HQ hold | 2026-12-11 01:17:51 | 2026-12-11 01:18:40 |
+| 704e85ed | P035 proto | 2026-12-11 01:03:15 | 2026-12-11 01:23:07 |
+| 05b0384c | P035 continuation (J0047) | 2026-12-11 01:23:28 | 2026-12-11 01:49:23 |
+| 096628a9 | J0053 P032-F fix list F1–F3 | 2026-12-11 01:24:32 | 2026-12-11 01:56:48 |
+| 8565a95b | J0054 wt refresh to live head | 2026-12-11 01:25:30 | 2026-12-11 01:33:05 |
+| ad74810e | P001-V verify+merge (fd2c6e7 v31 live; proxy+live shots) | 2026-12-11 01:30:20 | 2026-12-11 02:29:27 |
+| 429c9965 | P036 J0048 placeholder voice | 2026-12-11 01:04:51 | 2026-12-11 01:31:00 |
+| 721744ff | P040 player UI changelog (J0056) | 2026-12-11 01:32:52 | 2026-12-11 02:16:08 |
+| 41dbeb0a | P038 fal voice OBSERVE | 2026-12-11 01:13:57 | 2026-12-11 01:36:24 |
+| 621d3a3f | P042/J0057 wording review in context | 2026-12-11 01:41:19 | 2026-12-11 02:17:56 |
+| de35081f | P032-R2 re-review | 2026-12-11 01:57:46 | 2026-12-11 02:17:29 |
+| 65ec6210 | TOOL P044 render-slot fairness | 2026-12-11 01:57:32 | 2026-12-11 02:05:52 |
+| fe70798d | P045 fast-lane warm PNG (J0060) | 2026-12-11 02:06:51 | 2026-12-11 02:26:07 |
+| cae1409c | P042b finish wording review in context (J0061) | 2026-12-11 02:18:37 | running |
+| 08a16a6c | P046 missing-pictures diagnosis (J0062) | 2026-12-11 02:17:14 | 2026-12-11 02:24:52 |
+| 0482c1a3 | P041 tilt re-plan (J0063) | 2026-12-11 02:27:08 | 2026-12-11 02:55:28 |
+| f0e42a3b | P045-A J0067 (+REVIEW J0068) | 2026-12-11 02:27:14 | 2026-12-11 02:33:03 |
+| 96bdfb1d | P049 voice pace | 2026-12-11 02:28:18 | 2026-12-11 02:35:27 |
+| 2e026734 | P047 live.js retry (merged v44 dcef584) | 2026-12-11 02:28:38 | 2026-12-11 03:38:40 |
+| ad74810e | J0055 P001-V done (fd2c6e7 merged; CND-2 c611219) | 2026-12-11 02:29:27 | 2026-12-11 02:29:27 |
+| ec70fc11 | P051 values live (J0069) | 2026-12-11 02:29:53 | running |
+| f0e42a3b | P045-A J0067 (+REVIEW J0068) | 2026-12-11 02:33:03 | 2026-12-11 02:33:03 |
+| 96bdfb1d | P049 voice pace | 2026-12-11 02:35:27 | 2026-12-11 02:35:27 |
+| e194b7f9 | P048 tray labels handwritten (J0065) | 2026-12-11 02:28:32 | running |
+| da17b283 | P052 revert B007 (J0070) — blocked, no clean take | 2026-12-11 02:35:52 | 2026-12-11 02:37:36 |
+| 24fcbbbe | P053 place B033-02 (J0071) — live v37 73e332b | 2026-12-11 02:36:52 | 2026-12-11 02:50:27 |
+| 6a80fdf2 | P052b HQ m-muse-012 B007 take request (J0072) | 2026-12-11 02:38:27 | 2026-12-11 02:39:39 |
+| c7066c47 | P054a twice-token OBSERVE+PLAN (J0073) | 2026-12-11 02:42:27 | running |
+| cf02e6dd | P054b B026–027 OBSERVE+PLAN (J0074) | 2026-12-11 02:42:35 | running |
+| 73d5dda3 | P054c B029–030 OBSERVE+PLAN (J0075) | 2026-12-11 02:42:47 | running |
+| 6aea9021 | REVIEW VER-J0065 | 2026-12-11 02:43:24 | 2026-12-11 02:57:53 |
+- 2026-12-11 02:48:36 J0074 P054b done (ravi-sub P054b): PLN-P054b-direction.md c16454b
+| ravi-sub P055 | P055 B036/B038 plan update (J0078) | 2026-12-11 02:48:50 | running |
+- 2026-12-11 02:50:22 J0075 P054c end (done, 9f6db46)
+| ravi-sub P057 | J0079 P057 B082a-d visual story plan | 2026-12-11 02:53:28 | 2026-12-11 03:18:04 |
+- 2026-12-11 02:54:01 J0073 END P054a done (11:29) plan 6b814c1 (commit message mislabelled as P054c text, content correct)
+- 2026-12-11 02:50:21 J0080 START P056 family→category
+- 2026-12-11 02:55:14 J0080 END P056 done (4:53)
+| ravi-sub lockleak | J0081 render-lock leak fix | 2026-12-11 02:56:13 | 2026-12-11 03:00:23 |
+- 2026-12-11 02:56:33 J0078 P055 done (ravi-sub P055): B036-040 v3.2 2918ade
+| ravi-sub P058 | J0082 views interpolate:warp | 2026-12-11 02:56:44 | 2026-12-11 03:26:54 |
+| f821c07a | P064 ravi-full-voice | 2026-12-11 02:58:34 | 2026-12-11 03:43:34 |
+| 0fbee71e | P059 heavy renders (29 tray stills) | 2026-12-11 02:55:55 | running |
+| 068bb396 | P062 full-video plan (J0086) | 2026-12-11 02:58:25 | 2026-12-11 03:02:53 |
+| 90834217 | P065 script lock J0088 | 2026-12-11 03:03:52 | 2026-12-11 03:11:26 |
+- 2026-12-11 03:06:10 RE-REVIEW VER-J0065b spawned by e194b7f9 (P048) on 25af794
+| 9d4bcd6a | VER J0065b tray ink labels re-review (25af794) | 2026-12-11 03:06:13 | 2026-12-11 03:13:51 |
+| ravi-sub P066 | J0090 structure (122 beats, playUntil=B035) | 2026-12-11 03:03:32 | 2026-12-11 03:28:19 |
+| ravi-sub P067 | J0092 score (full-length) | 2026-12-11 03:12:32 | 2026-12-11 03:34:42 |
+- 2026-12-11 03:22:37 VER-J0065c (merge check) spawned by e194b7f9 on 8df0c2a
+| 113b1077 | VER J0065c merge check J0095 | 2026-12-11 03:22:37 | running |
+| 113b1077 | VER J0065c merge check (8df0c2a) | 2026-12-11 03:22:37 | 2026-12-11 03:23:58 |
+- 2026-12-11 03:24:01 VER-P047 (J0096) spawned, reviewing e90e670
+| ravi-sub P058-R | REVIEW J0094 views warp (26f22cf) | 2026-12-11 03:21:15 | 2026-12-11 03:25:13 |
+- 2026-12-11 03:26:54 J0082 END P058 merged live 7321ad8 (views interpolate:warp, review J0094 PASS)
+| 72a28068 | J0069 worker: P054a twice token apply script | 2026-12-11 03:26:59 | running |
+| bf8634c0 | J0069 worker: P054b+c direction/alike apply script | 2026-12-11 03:26:59 | running |
+| cc4ddc8d | P069 build b036-040 | 2026-12-11 03:30:10 | running |
+| 527d499d | FIX P078 J0098 b082a-082d | 2026-12-11 03:30:15 | running |
+| 8d67b836 | P063 two voice modes (MIXED/RAVI ONLY) | 2026-12-11 02:58:14 | running |
+- 2026-12-11 03:35:54 VER-P047 (J0096) done: PASS e33f052
+| f3983cc8 | P090 composition (TOOL) | 2026-12-11 03:36:06 | 2026-12-11 03:42:17 |
+| e194b7f9 | P048 tray labels (J0065) | 2026-12-11 02:27:55 | 2026-12-11 03:39:40 |
+| 599be008 | P068 voice timeline (paused: worktree flagged, needs OK) | 2026-12-11 03:45:19 | 2026-12-11 03:49:46 |
+| 2e026734 | P047 live v44 (watchdog reply) (end time not logged) | 2026-12-11 03:38:57 | 2026-12-11 03:38:57 |
+| 1d22e5cd | browser live check 412x915 (Play never starts — P092) | 2026-12-11 03:39:16 | 2026-12-11 03:45:13 |
+| fcf977ed | P091 fast fix B022 galleon circle | 2026-12-11 03:42:06 | running |
+| 7c294305 | P090-R review sz-tools-p090 (J0102 PASS, live 8699f9c, ledger cleaned) | 2026-12-11 03:43:01 | 2026-12-11 03:49:13 |
+| 05655a2c | P070 build b041-045 | 2026-12-11 03:39:12 | running |
+| f47f2543 | P092 URGENT FIX player Play | 2026-12-11 03:45:36 | running |
+| c4cc1ecd | P068 resume voice timeline | 2026-12-11 03:50:23 | running |
+| 96a9ae2c | P093 B033 "let's keep that picture" | 2026-12-11 03:51:28 | running |
+| 2026-12-11 04:04:15 | ravi-sub P059 | end J0083 PAUSED (priority change): tray proxies 29/29, book 4/4, tray finals 0/29, boats 0/78; resume notes in P059.md |
+| 96a9ae2c | P093 B033 | 2026-12-11 04:17:23 | end: review pass, not merged |
+| b64d1629 | P094 backward review | 2026-12-11 04:04:29 | end PAUSED 04:23:16 (frames 80-240 rendering; resume per FINDINGS) |
+| 527d499d | FIX P078 J0098 b082a-082d | 2026-12-11 04:25:05 | paused (5a09176) |
+| dbf38702 | TOOL P100+P101 render infra (async queue + warm-server reload) | 2026-12-11 04:24:17 | running |
+| 2026-12-11 04:35:20 | 8d67b836 | TOOL | J0087 commit 8c5a94a PASS (J0111); waiting heavy lane for landscape controls shot before integrate |
+| 9df64270 | J0069 reviewer: VER J0069 e250857 rough pass | 2026-12-11 04:36:14 | running |
+| 9df64270 | J0069 reviewer | 2026-12-11 04:37:14 | errored (runtime restart drain) |
+| 2026-12-11 03:52:20 | start c4cc1ecd J0107 P068 |
+| 2026-12-11 04:40:49 | end c4cc1ecd J0107 merged 428dd9e |
+| bf8634c0 | J0069 worker P054b+c | 2026-12-11 04:42:05 | done (apply_p054bc.py, partial frames) |
+| 72a28068 | J0069 worker P054a | 2026-12-11 04:22:00 | done (apply_p054a.py, V8 open) |

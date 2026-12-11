@@ -1,0 +1,18 @@
+# Lesson ledger (sz_job.py job end --lesson; CONDENSE every 5 jobs per category, P090)
+
+| when (EST) | job | category | lesson (playbook edit in place, or none: why) |
+|---|---|---|---|
+| 2026-12-11 03:52:19 | J0101 | AUD-V | AUD-V: use pipeline/wt copy, never a fresh worktree download |
+| 2026-12-11 04:04:07 | J0083 | BL-S | none: queue — heavy lane held 5–8 min per hold by browser screenshot jobs (OVER-HOLD), render job got 1 hold per 6–10 min; adaptive chunking keeps own holds ≤~100 s |
+| 2026-12-11 04:14:40 | J0111 | REVIEW | none: review |
+| 2026-12-11 04:16:55 | J0110 | REVIEW | none: all checks passed first time, no instruction gap |
+| 2026-12-11 04:17:23 | J0108 | LABEL-EDIT | LABEL-EDIT: absorb small line growth inside the beat's own pause instead of a global time insert when root/audio locks are held (edited in place: no) |
+| 2026-12-11 04:23:16 | J0109 | OBSERVE | OBSERVE: full-range frames -> JSON-first + flagged spans only (edited in place) |
+| 2026-12-11 04:28:22 | J0112 | REVIEW | REVIEW: prove local wt = pushed commit with git hash-object vs GitHub contents sha (no clone); gh.py truncates at 20k chars, so page commit files with per_page=1 |
+| 2026-12-11 04:37:14 | J0069 | JSON-M | none: paused waiting for review; retime.py re-runs cleanly on a new live head (canonicalize non-canonical fragments first) |
+| 2026-12-11 04:37:15 | J0107 | AUD-V | AUD-V: worktree = copy of pipeline/wt + state file, and drop pipeline/wt's untracked stale WAVs before commit (edited in EXE-J0107) |
+| 2026-12-11 04:37:20 | J0114 | REVIEW | none: runtime restart drain killed reviewer |
+| 2026-12-11 04:37:25 | J0069 | JSON-M | none: x |
+| 2026-12-11 04:38:11 | J0098 | JSON-M | none: build steps fine; render wait handled by pause rule (P100) |
+| 2026-12-11 04:40:50 | J0103 | TOOL | none: new failure class (audio start blocking Play); lesson goes to a live-player check step after review |
+| 2026-12-11 04:43:42 | J0104 | JSON-M | none: paused on render queue; resume step in plans/jobs/pending/P091.md |
