@@ -466,6 +466,16 @@ SWARMS = [
  ('RES','VM + Drive + GitHub + chats (uncited sources)','plans/context/RESOURCES.md','observe'),
  # v10: Tools family (Hadi 15:44 git-workplace build, row 2209, done 15:57)
  ('TOOLS','Hadi instruction: git is the workplace','plans/context/jobcommit.py + jobgrowth.py','observe'),
+ # v13: pilot context kinds (Hadi 16:05 context-space kinds, rows 2244+, B036-B040)
+ # — without labels they fell through to the 'unlabelled' fallback (5 rows)
+ ('TXT','cut frames + live film','beat file: on-screen text','observe'),
+ ('CAM','cut camera moves + live camera','beat file: camera path','observe'),
+ ('MAT','cut frames','beat file: material / colour','observe'),
+ ('TRN','cut splices','beat file: transitions','observe'),
+ ('AQ','narration questions','beat file: audience question','observe'),
+ # v13: INFRA family (GIT-WORKFLOW job, Hadi 15:44 git-workplace rule; in job
+ # files only so far, no view row yet — labelled now so it never shows unlabelled)
+ ('INFRA','job files + git history','plans/context/GIT_WORKFLOW.md','execute'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
