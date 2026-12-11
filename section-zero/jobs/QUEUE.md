@@ -196,3 +196,5 @@
 | P139 | B037 houseboat chip rests on the tray rim after the sink (254.3 → B038) | pending (fast fix) | 07:24 |
 | CND-8 | COMPOSITE CONDENSE due (5 jobs) | pending | 07:21 |
 | P140 | HQ mirror: +upload creates a NEW file (stray duplicate) instead of updating — always use `drive files update --params fileId` for HQ.json. (Noema was not seeing r-008 until fixed 07:24.) | pending (tool, Ravi) | 07:24 |
+| P143 | B041 word map dumps 13 labels at once; B031 7 plaques in 2.77 s — stagger in groups of ~4 (learning loop topic 2, DENSITY.md) | pending (fix) | 08:10 |
+| P135-R | RESUME J0210 after P051-M2 lands (plans/jobs/J0210-p135/RESUME.md) — 8:34 old-tray leak is LIVE | ready-on-P051 | 08:10 |
