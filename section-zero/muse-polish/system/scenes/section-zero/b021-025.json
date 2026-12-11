@@ -68359,10 +68359,10 @@
       "type": "image",
       "asset": "j0065-ink-size",
       "box": [
-       1095.75,
-       445.0,
-       80.25,
-       34.75
+        1073.75,
+        443.0,
+        85.0,
+        36.75
       ],
       "tracks": {
        "opacity": [
@@ -68377,7 +68377,7 @@
         ]
        ]
       },
-      "why": "the horizontal axis is named: size (B022). Handwritten in ink ON the tray (P048/J0065, Hadi 2026-12-11 02:27): no plaque, projected onto the tray floor so it keystones with the grid; one fixed place for B022/B023 through the B031-B035 word map (no copy, no glide: ink does not slide), placed clear of every boat, chip, ray and leader. Cap 34 px at 1280x720; fades in as it is named (unchanged timing)."
+      "why": "the horizontal axis is named: size (B022). Handwritten in ink ON the tray (P048/J0065, Hadi 2026-12-11 02:27): no plaque, projected onto the tray floor so it keystones with the grid; one fixed place for B022/B023 through the B031-B035 word map (no copy, no glide: ink does not slide), placed clear of every boat, chip, ray and leader. Cap measured 34-35 px at 1280x720, >= 8 px clear of the rim wall (VER-J0065 fix); fades in as it is named (unchanged timing)."
      },
      {
       "id": "label-longer-history",
@@ -68402,7 +68402,7 @@
         ]
        ]
       },
-      "why": "the upper half is named (B023). Handwritten in ink ON the tray (P048/J0065, Hadi 2026-12-11 02:27): no plaque, projected onto the tray floor so it keystones with the grid; one fixed place for B022/B023 through the B031-B035 word map (no copy, no glide: ink does not slide), placed clear of every boat, chip, ray and leader. Cap 32 px at 1280x720 (STANDARDS WARN band 27-33: 34 does not fit between the word-map chips at a fixed place; P003 re-spaces the word map); fades in as it is named (unchanged timing)."
+      "why": "the upper half is named (B023). Handwritten in ink ON the tray (P048/J0065, Hadi 2026-12-11 02:27): no plaque, projected onto the tray floor so it keystones with the grid; one fixed place for B022/B023 through the B031-B035 word map (no copy, no glide: ink does not slide), placed clear of every boat, chip, ray and leader. Cap measured 31 px at 1280x720 (STANDARDS WARN band 27-33: 34 does not fit between the word-map chips at a fixed place; P003 re-spaces the word map); fades in as it is named (unchanged timing)."
      },
      {
       "id": "label-more-recent",
@@ -68427,7 +68427,7 @@
         ]
        ]
       },
-      "why": "the lower half is named (B023). Handwritten in ink ON the tray (P048/J0065, Hadi 2026-12-11 02:27): no plaque, projected onto the tray floor so it keystones with the grid; one fixed place for B022/B023 through the B031-B035 word map (no copy, no glide: ink does not slide), placed clear of every boat, chip, ray and leader. Cap 32 px at 1280x720 (STANDARDS WARN band 27-33: 34 does not fit between the word-map chips at a fixed place; P003 re-spaces the word map); fades in as it is named (unchanged timing)."
+      "why": "the lower half is named (B023). Handwritten in ink ON the tray (P048/J0065, Hadi 2026-12-11 02:27): no plaque, projected onto the tray floor so it keystones with the grid; one fixed place for B022/B023 through the B031-B035 word map (no copy, no glide: ink does not slide), placed clear of every boat, chip, ray and leader. Cap measured 30 px at 1280x720 (STANDARDS WARN band 27-33: 34 does not fit between the word-map chips at a fixed place; P003 re-spaces the word map); fades in as it is named (unchanged timing)."
      }
     ]
    }
@@ -72030,7 +72030,7 @@
   },
   "j0065-ink-size": {
    "src": "assets/opening/muse/b021-025/J0065-ink-size.webp",
-   "sha256": "d17e157341bdf40b16b64b923481019d33cba4b1fcd34fcb7455fab086a7e240",
+   "sha256": "b97529e8f7829c8137610dd95a792c4a0335219374a15c05fc0879f593650893",
    "note": "P048 (J0065, Hadi 2026-12-11 02:27: 'make them handwritten on the tray, no white background, part of the tray'): Kalam Bold (SIL OFL 1.1, google/fonts ofl/kalam), dark-brown ink (34,24,13) with slight pressure variation, no backing; lettering elongated along the tray's depth like pavement word markings (MUTCD §3B.20) and projected through the tray-floor homography fitted to the B021 grid, so it keystones with the grid and reads as written on the tray. Asset 4x. Script: plans/jobs/J0065-traylabels/make_ink.py. Replaces the J0013 cream plaque. Cap 34 px at 1280x720."
   },
   "j0065-ink-longer-history": {
