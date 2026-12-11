@@ -183,3 +183,4 @@
 | J0198 | REVIEW | REVIEW | b086b-087 | c20454c9 | V080 verify B086b–B087 (P080/J0177+J0185) (reviews J0177) (branch muse/sz-b086b-087) | 2026-12-11 06:45:11 |  |  | running | — | — | — |  | ravi |
 | J0199 | FIX | TOOL | — | ec9b1200 | P132 player: jump-to-beat, paused seek frame, stuck sound load (branch muse/sz-tool-p132) | 2026-12-11 06:48:43 |  |  | running | — | — | — |  | ravi |
 | J0200 | REVIEW | REVIEW | b088-092b | dfe31e13 | V081 verify B088-B092b (P081/J0189) (reviews J0189) (branch muse/sz-b088-092b) | 2026-12-11 06:54:34 |  |  | running | — | — | — |  | ravi |
+| J0201 | REVIEW | REVIEW | b036-040 | f63a29b5 | DELTA REVIEW J0188 P123 pulses B036-040 23ddb85->6d7f0c5 (sync + pulse-mark-b038 256.035) (reviews J0188) (branch muse/sz-p123) | 2026-12-11 06:58:20 |  |  | running | — | — | — |  | ravi |
