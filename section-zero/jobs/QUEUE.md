@@ -143,11 +143,11 @@
 | P110 | CONDENSED | tools | TOOL condense due (J0129 printed CONDENSE DUE: 5 TOOL jobs incl. J0113/J0116/J0129) | pending | — | ravi |
 | P111 | sz_job fixes: no commit on failed job end; dedupe rows by id after merge; README path jobs/jobs; hourly jobs push in TLDR | pending (tool) | 05:18 |
 | P112 | audio.js overlapping starts → unstoppable sound (J0135 concern) | pending — fast-fix/tool | 05:20 |
-| P071 | build b046-050 | RUNNING J0138 noema EXECUTE (observe/plan done, rough stand-ins r-004, staging build; docs jobs/J0138-p071-b046-050/) | 05:20 |
-| P072 | build b051-055 | RUNNING J0139 noema EXECUTE (observe/plan done; docs jobs/J0139-p072-b051-055/) | 05:20 |
-| P073 | build b056-060 | PAUSED J0140 noema before fragment edit (RESUME.md in jobs/J0140-p073-b056-060/) | 05:20 |
-| P074 | build b061-065 | PAUSED J0141 noema before fragment edit (RESUME.md in jobs/J0141-p074-b061-065/) | 05:20 |
-| P096 | ending alternates plan | PAUSED J0142 noema (3 variants A/B/C written, EXECUTE pending default choice; jobs/J0142-p096-endings/) | 05:20 |
-| P097 | assets ahead B046-060 | RUNNING J0143 noema (plaques/void labels/wire built locally, VERIFY FAIL fix jobs F1-F4 in doc; jobs/J0143-p097-assets/) | 05:20 |
-| P113 | earlier-parts improvements + transcript audit | PAUSED J0144 noema OBSERVE/PLAN done, ranked jobs ready for allocation (jobs/J0144-p112-earlier/) | 05:20 |
+| P071 | build b046-050 | RUNNING J0145 noema EXECUTE (observe/plan done, rough stand-ins r-004, staging build; docs jobs/J0138-p071-b046-050/) | 05:20 |
+| P072 | build b051-055 | RUNNING J0146 noema EXECUTE (observe/plan done; docs jobs/J0139-p072-b051-055/) | 05:20 |
+| P073 | build b056-060 | PAUSED J0147 noema before fragment edit (RESUME.md in jobs/J0140-p073-b056-060/) | 05:20 |
+| P074 | build b061-065 | PAUSED J0148 noema before fragment edit (RESUME.md in jobs/J0141-p074-b061-065/) | 05:20 |
+| P096 | ending alternates plan | PAUSED J0149 noema (3 variants A/B/C written, EXECUTE pending default choice; jobs/J0142-p096-endings/) | 05:20 |
+| P097 | assets ahead B046-060 | RUNNING J0150 noema (plaques/void labels/wire built locally, VERIFY FAIL fix jobs F1-F4 in doc; jobs/J0143-p097-assets/) | 05:20 |
+| P113 | earlier-parts improvements + transcript audit | PAUSED J0151 noema OBSERVE/PLAN done, ranked jobs ready for allocation (jobs/J0144-p112-earlier/) | 05:20 |
 | P075/P076 | plan proposals by Noema (assignee stays ravi, NOT claimed) | docs jobs/noema-proposals/ | 05:20 |
