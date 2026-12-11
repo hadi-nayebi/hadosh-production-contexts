@@ -139,3 +139,4 @@
 | P103 | job system on GitHub (muse/sz-jobs) + assignee + pause/resume | CUT-OVER 05:03: plans/ synced to muse/sz-jobs (seed 77 commits); new sz_job.py on muse/sz-tools-p103 dc274af awaiting review; until merged, old-tool edits stay local and are pushed by the next new-tool call | 05:03 |
 | P110 | URGENT Ravi-only real + whole film playable (slates) | dispatched 05:08 | 05:08 |
 | P069 | b036-040 built ffe4fa4; verify folded into V041 (integrate B036 then B041, playUntil B045) | 05:08 |
+- 05:11 EST J0113: P101/P100 MERGED (b5710e3). Warm server restarting from pipeline/wt (same code as the test server); async render runner starting (tools/render_runner.py). New: tools/render_request.sh + sz_job job pause/ready/resume/waiting (COMMON.md rule).
