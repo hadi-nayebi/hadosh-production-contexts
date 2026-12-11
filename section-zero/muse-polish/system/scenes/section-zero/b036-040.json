@@ -19200,12 +19200,12 @@
   },
   "pulse-mark-b038": {
    "type": "pulse",
-   "at": 256.07,
+   "at": 256.035,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B038 \"mark\"",
-   "sync": "peak 256.220 = waveform stressed onset 256.240 (film) - 0.02; signals run on the GLOBAL film clock G (player.js pulse(p,G)), not the node clock (P123/J0179 fix J0188)"
+   "sync": "peak 256.185 = 20 ms before waveform onset 256.205 (start of /m/, -20 dB rule, J0194); signals run on the GLOBAL film clock G (J0188)"
   },
   "pulse-axis-b038": {
    "type": "pulse",
