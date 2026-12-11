@@ -5,3 +5,7 @@
 - CPT: 5/8 parts done (B001–B025) · concept id mentions 106 · beats with `## CONCEPTS` 36
 - This run: spawned 3 agents, added 3 job-list rows (1493–1495) — match. Running 4/4 lease (CTX-C-B037 12:39 + 3 new). No stale rows. No new Noema n-03x (N-CTX-2 still unanswered). Mirror sync started in background.
 - Playbook: no edit — STYLE-b041-045 defects already in CTX.md (BGR→RGB line 110, frame list from CLOCK.md line 112).
+
+## 12:56 reviewer verdicts (REVIEW-C-B038-CLK-B044, 36 reviewed, 30 effective)
+- CTX-C-B038 effective=NO: 1/5 ok, 4/5 wrong. Pulse triplets mislabeled (live-relative times, not cut word onsets); foot-line src path does not exist; B038.md has 24 event rows (not 23); reviewer-counted sourced 8 (worker claimed 15). B038 plan_ready still no. G-pass re-check at correct cut onsets (254.14/254.24/254.34, 256.04/256.14/256.24, 257.8/257.9/258.0) is a new C/G row, not a re-review.
+- CLK-R-B044: already reviewed (row 33, effective=yes); reviewer re-verified 5/5 independently, no second row added.
