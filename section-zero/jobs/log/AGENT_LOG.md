@@ -308,3 +308,6 @@
 | 44fea251 | REVIEW V137-139 J0238 (reviews J0223) | 2026-12-11 08:55:41 | running |
 | 2026-12-11 09:01:08 | 51b4468c | end | V083/J0230 PASS 0a64a5c, integrate after P051 (RESUME.md) |
 | 644401d2 | OBSERVE cut-parity J0240 | 2026-12-11 09:02:04 | running |
+
+| df52a6a8 | REVIEW V089 J0239 (reviews J0226 P089) | 2026-12-11 08:56:10 | running |
+| 51b4468c | VERIFY V083 J0230 P083 B094e-j (PASS, not integrated — root held) | 2026-12-11 08:23:53 | 2026-12-11 09:01:03 |

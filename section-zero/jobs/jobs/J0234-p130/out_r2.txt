@@ -1,0 +1,67 @@
+A1 job lock root without a reason: refused, nothing changed
+  $ job start --family FIX --cat -> rc 0 | J0001 | 
+  $ job lock J0001 --lock root -> rc 1 |  | ntegrate takes root itself and auto-merges additive root/slates changes (include line, slate drop). If you truly must hold root outside integrate: --force-reason "<why>" (logged in plans/LOCKS_LOG.md)
+A2 job start --lock root without a reason: refused before any row is written
+  $ job start --family FIX --cat -> rc 1 |  | ntegrate takes root itself and auto-merges additive root/slates changes (include line, slate drop). If you truly must hold root outside integrate: --force-reason "<why>" (logged in plans/LOCKS_LOG.md)
+A3 non-root locks unchanged
+  $ job lock J0001 --lock b950-955 -> rc 0 |  | 
+A4 --force-reason: taken, logged, visible
+  $ job lock J0001 --lock root -> rc 0 |  | 
+  $ job unlock J0001 --lock root -> rc 0 |  | 
+A5 legacy hold (taken before P130, 15 min ago, holder no commits): warned on every call, STALE, still respected
+  $ job start --family FIX --cat -> rc 0 | J0002 | 
+  $ job audit -> rc 0 | ws 0 []
+finished without effectiveness 0 []
+self-reviews 0 []
+running > 2 h (close or re-queue) 0 [] | WARNING root held by J0002 for 15:00 (P130: root only inside integrate, <= 2 min; `sz_job.py locks` for STALE check)
+  $ locks -> rc 0 |      J0002            since 08:32:52  age  15:01  holder running    last commit 08:47:51  OVER 2 MIN | 
+  $ locks -> rc 0 | 7777            since 08:32:54  age  15:00  holder ?          last commit none      OVER 2 MIN STALE | 
+  $ job lock J0001 --lock root -> rc 1 |  | WARNING root held by J0002 for 15:00 (P130: root only inside integrate, <= 2 min; `sz_job.py locks` for STALE check)
+root is held by J0002 2026-12-11 08:32:55: queue this job
+  $ locks root -> rc 0 | root         J0002            since 08:47:26  age   0:30  holder running    last commit - | 
+B1 two stretches forked from the same base integrate back to back
+  $ integrate muse/sz-test-p130-r2-int-s1 --review J9001 -m -> rc 0 | ", "files": 2, "deleted": 0, "forward_merge": 201, "auto_merged": [], "root_lock": "taken+released"} | 
+  $ integrate muse/sz-test-p130-r2-int-s2 --review J9002 -m -> rc 0 | rge": 201, "auto_merged": ["system/scenes/section-zero/slates.json"], "root_lock": "taken+released"} | 
+B2 root held by another job: refused with holder + age, live untouched
+  $ integrate muse/sz-test-p130-r2-int-s3 --review J9003 -m -> rc 1 |  | root is held by J8888 for 0:03: integrate after it releases (pause your job if the wait is over 2 min; a STALE hold goes to Ravi)
+B3 --job = the holder (legacy hold): allowed, the hold stays
+  $ integrate muse/sz-test-p130-r2-int-s3 --review J9003 -m -> rc 0 | 7", "files": 1, "deleted": 0, "forward_merge": 201, "auto_merged": [], "root_lock": "held by J8888"} | 
+B4 stretch touching neither root nor slates needs no lock
+  $ integrate muse/sz-test-p130-r2-int-s4 --review J9004 -m -> rc 0 | 2372", "files": 1, "deleted": 0, "forward_merge": 201, "auto_merged": [], "root_lock": "not needed"} | 
+B5 real conflict (same slate value both sides): refused, live untouched, lock released
+  $ integrate muse/sz-test-p130-r2-int-s5 --review J9005 -m -> rc 1 |  | nce the fork (sync the stretch first): section-zero/muse-polish/system/scenes/section-zero/slates.json (/nodes/slates[slates]/children[slate-B052]/time: list changed on both sides (items without ids))
+B6 time insert onto a moved root: refused
+  $ integrate muse/sz-test-p130-r2-int-s6 --review J9006 -m -> rc 1 |  |  (sync the stretch first): section-zero/muse-polish/system/scenes/section-zero-b001-035.final.json (branch changes the film duration (time insert): sync onto live and re-run the shift, then integrate)
+scratch refs deleted: True
+RESULTS
+  PASS  U1 both added an include: live first then branch, before the shared successor
+  PASS  U1 output keeps live formatting (indent 1, raw unicode, newline)
+  PASS  U2 adjacent slate drops on both sides merge
+  PASS  U3 same value changed on both sides -> refused
+  PASS  U4 branch drops a slate live changed -> refused
+  PASS  U5 time insert (duration change) never auto-merged in integrate
+  PASS  U5 ...but sync may merge it structurally
+  PASS  A1 refused, points to integrate
+  PASS  A1 ledger + job branch untouched
+  PASS  A2 refused, no row, no partial lock
+  PASS  A3 fragment lock still taken without a reason
+  PASS  A4 forced root taken + owner says forced
+  PASS  A4 LOCKS_LOG row + FORCED in the job-branch commit
+  PASS  A5 any sz_job call warns (holder + age)
+  PASS  A5 locks: holder + OVER 2 MIN; not STALE (holder committed on the job branch just now)
+  PASS  A5 holder with no commit for 10 min: STALE
+  PASS  A5 legacy hold respected (another job refused)
+  PASS  A5 fresh hold: no flags
+  PASS  B1 first integrate ok, lock taken + released
+  PASS  B1 second integrate auto-merged (no conflict)
+  PASS  B1 live has both slate drops
+  PASS  B1 live root has the new include in story order
+  PASS  B1 both fragments on live
+  PASS  B1 root lock free afterwards
+  PASS  B1 forward merge done (branch contains live)
+  PASS  B2 refused naming the holder
+  PASS  B3 integrated, J8888 still holds root
+  PASS  B4 integrated while root held elsewhere
+  PASS  B5 refused with the path named
+  PASS  B6 refused (duration)
+30/30 PASS

@@ -50,7 +50,13 @@ The scene is a ROOT file plus one FRAGMENT per stretch (4–6 beats around one t
 Rules:
 1. **One owner per file at a time.** A FIX job declares the files it edits: `sz_job.py job start ... --lock b021-025[,root]`.
    The lock is an atomic directory `plans/locks/<name>`; a second job asking for it is refused and its JOBS row is marked
-   `queued`. `job end` releases it. Root edits (grade, master, score, shared assets) lock `root` and are rare.
+   `queued`. `job end` releases it. **Root is never locked by a build or review (P130):** `job start/resume/lock --lock root`
+   is refused unless `--force-reason "<why>"` (logged in `plans/LOCKS_LOG.md`). Commit root edits (grade, master, score,
+   shared assets, include lines, slate drops) on your branch; `sz_job.py integrate` takes root itself for the merge step only
+   (seconds), re-reads live at commit time and structurally merges root/slates.json changes that don't touch the same value
+   (include added, slate dropped), so stretches integrate back to back. A legacy holder integrates with `--job <its id>`.
+   A time insert (root `duration` changed) is never auto-merged: sync, re-run the shift, integrate. Any sz_job call warns when
+   root is held >2 min; `sz_job.py locks` shows holder, age, last commit and OVER 2 MIN / STALE (>10 min, no commit) flags.
 2. **One branch per stretch** `muse/sz-<stretch>` (plans/observe/verify docs: `muse/sz-plans`), created from the integration
    branch by `sz_job.py branch`. A job works in an API worktree (`sz_job.py worktree <branch> <dir>`: the film tree at that
    branch head; identical files come from the local mirror, the rest is downloaded) and commits with `sz_job.py commit`
@@ -60,7 +66,7 @@ Rules:
 3. **Asset files are namespaced**: `system/scenes/assets/opening/muse/<stretch>/<job>-<name>.<ext>`; registered in that
    stretch's fragment `assets`. Never overwrite a shared asset file in place.
 4. **Shared assets are made once by one job** (the plan names it; others depend on it). If two stretches need the same new
-   asset, it goes in the root (`root` lock) or in the earlier stretch's fragment.
+   asset, it goes in the root (committed on the branch, merged by integrate) or in the earlier stretch's fragment.
 5. **Generic player/tool changes** (anything under `system/compiler`, `system/capture`, `tools/`) are their own PLAN →
    EXECUTE → VERIFY with an identity proof (frames + audio unchanged where intended), integrated alone.
 
@@ -225,8 +231,8 @@ Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
 - Beat ids are stable: never renumber. A new beat takes the previous id plus a letter (B042a, B042b); a deleted id is never reused;
   display order = order in the joined beats. Membership is positional (between `from` and `to`), so an inserted beat joins its stretch
   and the stretch id / fragment file name never change. Plans, jobs, branches and locks use the stretch id (`muse/sz-b041-044`).
-- Regrouping touches the root include lists, so it lands as one integration holding the `root` lock while no job holds an affected
-  fragment. Finished/in-flight stretches keep their ids.
+- Regrouping touches the root include lists, so it lands as one integration (integrate takes `root` for the merge) while no job
+  holds an affected fragment. Finished/in-flight stretches keep their ids.
 
 - Watchdog nudge lesson (01:23 EST 2026-12-11): a nudge to log a row can make a worker end its job; nudges must say "log the row, then CONTINUE your job".
 

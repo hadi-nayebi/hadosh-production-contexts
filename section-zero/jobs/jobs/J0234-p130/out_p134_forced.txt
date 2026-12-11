@@ -1,0 +1,52 @@
+A1 REVIEW job paused then resumed by another agent keeps its --of
+  $ job start --family FIX -> rc 0 | J0001 | 
+  $ job start --family REVIEW -> rc 0 | J0002 | 
+  $ job pause J0002 --resume -> rc 0 |  | 
+  $ job resume J0002 --agent -> rc 0 | J0003 | 
+A2 the author of the reviewed job cannot resume its review; nothing changes
+  $ job pause J0003 --resume -> rc 0 |  | 
+  $ job resume J0003 --agent -> rc 1 |  | authorA did J0001 and cannot review it: ask Ravi for a separate reviewer
+A3 job lock / unlock on running jobs
+  $ job resume J0003 --agent -> rc 0 | J0004 | 
+  $ job start --family FIX -> rc 0 | J0005 | 
+  $ job lock J0004 --lock -> rc 0 |  | 
+  $ job lock J0005 --lock -> rc 1 |  | root is held by J0004 2026-12-11 08:59:22 (forced: test): queue this job
+  $ job unlock J0005 --lock -> rc 1 |  | root is held by J0004 2026-12-11 08:59:22 (forced: test), not J0005
+  $ job unlock J0004 --lock -> rc 0 |  | 
+  $ job lock J0005 --lock -> rc 0 |  | 
+A4 resume --lock with the lock held elsewhere: refused, ledger/branch untouched
+  $ job pause J0004 --resume -> rc 0 |  | 
+  $ job resume J0004 --agent -> rc 1 |  | root is held by J0005 2026-12-11 08:59:38 (forced: test): queue this job
+  $ job unlock J0005 --lock -> rc 0 |  | 
+  $ job resume J0004 --agent -> rc 0 | J0006 | 
+B1 branch already contains the integration head: no crash, no-op
+  $ sync /tmp/p134/p130f/b1 -> rc 0 | {"synced": "2263ae4", "merge": "already contained", "downloaded": 0} | 
+B2 both sides insert an include line at the same place (GitHub 409) -> local merge keeps both
+  $ sync /tmp/p134/p130f/b2 -> rc 0 | {"synced": "0ce74a8", "merge": "local 3-way", "downloaded": 1} | {"local_merge": "0ce74a8", "merged_files": {"system/root.json": "insert-insert hunk kept live then branch (1+1 lines)"}}
+B3 both sides change the same value -> refused, nothing written
+  $ sync /tmp/p134/p130f/b3 -> rc 1 |  |  written): system/root.json (both sides changed the same lines) -- resolve by hand in the worktree (pattern: plans/jobs/J0198-v080/mergestretch.py), or ask Ravi
+B4 clean, non-overlapping change -> merged by GitHub
+  $ sync /tmp/p134/p130f/b4 -> rc 0 | {"synced": "fdc9a9e", "merge": "merged", "downloaded": 1} | WARNING root held by J0006 for 2:11 (P130: root only inside integrate, <= 2 min; `sz_job.py locks` for STALE check)
+scratch refs deleted: True
+RESULTS
+  PASS  A1 REVIEW resume accepted
+  PASS  A1 new row reviews the same job, once
+  PASS  A1 old row marked resumed
+  PASS  A2 author refused
+  PASS  A2 ledger + branch untouched
+  PASS  A3 lock added to a running job
+  PASS  A3 held lock refused, other job stays running, no partial lock
+  PASS  A3 non-owner cannot unlock
+  PASS  A3 released lock can be taken
+  PASS  A3 lock commits on the job branch
+  PASS  A4 refused
+  PASS  A4 ledger + branch untouched
+  PASS  A4 resume --lock ok once free
+  PASS  B1 already-contained sync ok
+  PASS  B2 local merge succeeded
+  PASS  B2 both lines kept, JSON valid
+  PASS  B2 merge commit has branch + live parents
+  PASS  B3 refused with the file named
+  PASS  B3 branch + worktree untouched
+  PASS  B4 GitHub merge + worktree has both
+20/20 PASS

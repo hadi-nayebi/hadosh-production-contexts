@@ -24,7 +24,10 @@ Video-agnostic only: nothing about Section Zero goes in the tool (that's JSON/as
    command/function removed or changed; a merge that replaces another job's work must carry it forward (P103's
    `sz_job.py` replaced P100's `--wait`/`job waiting`/ready-if-renders-done without anyone noticing).
 6. Multi-writer tools (sync, claims, locks): test against an in-memory fake branch with two writers; a partial pull may
-   mark only the files it actually pulled as synced (J0129 caught a data-loss bug in J0116).
+   mark only the files it actually pulled as synced (J0129 caught a data-loss bug in J0116). A new rule that refuses an old
+   command (P130: root lock outside integrate) breaks older tests that used it: run them unchanged, list the refusals as
+   by-design, and run a copy with the new flag to prove the rest still passes. Scratch integration branches have no v1
+   commit, so test integrate with `--no-card`.
 7. Measure the job's target under real load (load average ≥7), not only on a quiet machine (J0137: <30 s met quiet,
    kills came back under load).
 8. Separate REVIEW (`--of`), reviewed sha in its row (status lowercase `pass`), integrate, refresh `pipeline/wt`.
