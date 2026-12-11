@@ -61,3 +61,4 @@
 | 2026-12-11 06:27:25 | J0190 | JSON-M | JSON-M: moves must be >=30 phone px (~95 @720p) to read; highlight ring concentric with the path, drawn in step; build+review on branch while lock held, lock only for integrate |
 | 2026-12-11 06:30:49 | CND-6 | REVIEW | CONDENSED by CND-6 |
 | 2026-12-11 06:31:01 | J0193 | CONDENSED | CONDENSED: when a review FAIL leads to a fixed, merged change, count it effective (CND-3 counted J0133 no effect, J0134 effective — inconsistent); ledger titles need a job set --title (edited by hand) (edited in place: no — noted in CND-6) |
+| 2026-12-11 06:32:22 | J0185 | COMPOSITE | Warm fast lane: frame number = scene time x30 (not film); match audit times to frames by one rendered pair first. Use sequential fades, not crossfades, when swapping two different-width text tags. |
