@@ -32,7 +32,7 @@
  *    stay in sync in both the live player and the render.
  *
  *   Live:    const eng = MuseAudio.create(spec, sceneUrl, {voice?}); await eng.load(onProgress?); await eng.setVoice(mode);
- *            await eng.start(T); eng.time(); eng.stop(); eng.playing
+ *            await eng.start(T) (true; false if superseded); eng.time(); eng.stop(); eng.playing
  *   Offline: const buf = await MuseAudio.renderOffline(spec, sceneUrl, {from?, to?, sampleRate?, voice?});  // AudioBuffer
  *            MuseAudio.wav(buf) -> ArrayBuffer (32-bit float WAV)
  */
@@ -266,6 +266,8 @@
   function create(spec0, sceneUrl, opt = {}) {
     const dur = spec0.duration;
     let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
+    let gen = 0;                                       // start generation (see eng.start)
+    const kill = ns => { for (const n of ns) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } };
     let R = applyVoiceMode(spec0, opt.voice), spec = R.spec;
     const eng = { playing: false, count: assetIds(spec).length, missing: [], voice: R.mode, fallback: R.fallback, silent: R.silent,
       modes: voiceModes(spec0) };
@@ -286,19 +288,26 @@
       if (was) await eng.start(T); else T0 = T;
       return eng.voice;
     };
+    // Every start gets a generation number; stop() and any newer start supersede it. A start that finishes after it was
+    // superseded (e.g. resume() stuck, then resolved late) stops its own nodes and resolves false instead of storing them,
+    // so the nodes in `live` are always the only ones sounding and stop() always silences everything.
     eng.start = async (T) => {
-      eng.stop(); const c = context(); if (c.state !== 'running') await c.resume();
+      eng.stop(); const my = ++gen, c = context();
+      if (c.state !== 'running') await c.resume();
+      if (my !== gen) return false;
       T = Math.max(0, Math.min(dur, T)); T0 = T;
       if (spec.master && spec.master.limiter) await addLimiter(c);
-      c0 = c.currentTime + 0.15;                        // lead so every node is scheduled in time (> limiter latency)
-      live = (await buildGraph(c, spec, buffers, T, c0, c.destination)).nodes;
-      eng.playing = true;
+      if (my !== gen) return false;
+      const cs = c.currentTime + 0.15;                  // lead so every node is scheduled in time (> limiter latency)
+      const nodes = (await buildGraph(c, spec, buffers, T, cs, c.destination)).nodes;
+      if (my !== gen) { kill(nodes); return false; }
+      kill(live); live = nodes; c0 = cs; eng.playing = true;
+      return true;
     };
     eng.time = () => !ctx || !eng.playing ? T0 : Math.min(dur, T0 + Math.max(0, ctx.currentTime - c0));
     eng.stop = () => {
       if (eng.playing) T0 = eng.time();
-      for (const n of live) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }
-      live = []; eng.playing = false;
+      gen++; kill(live); live = []; eng.playing = false;   // also supersedes any start still in flight
     };
     return eng;
   }
