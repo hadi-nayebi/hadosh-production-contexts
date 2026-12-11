@@ -1,0 +1,219 @@
+{
+  "_readme": "Change log shown as cards on the live player's loading page (newest first). DATA, not code: the generic launcher/live.js only renders it. Every merge to the live branch adds one entry in the same commit (plans/DISPATCH.md §12). Fields: version (e.g. 'v23' or 'v24–v29'), date (ISO 8601 with offset, time of the push), title (plain words, max 8 words), bullets (1–3 short lines: what Hadi will see or hear), beats, timecode (m:ss–m:ss or '—'), tag ('LIVE CHANGE' = picture/sound changed, 'STORY' = script/voice/story decision, 'TOOL' = how it is built, nothing to see), commit (short sha), branch (only when not muse/section-zero-polish).",
+  "schema": "muse-changelog/1",
+  "show": 5,
+  "entries": [
+    {
+      "version": "v45",
+      "date": "2026-12-11T03:38:34-05:00",
+      "title": "Tray labels now handwritten on the tray",
+      "bullets": [
+        "Size, Longer history and More recent designs are written in dark ink on the tray",
+        "No white boxes; the writing lies flat with the grid and stays put",
+        "The photo at Beat 33 shows the same handwriting"
+      ],
+      "beats": "B021-B035",
+      "timecode": "2:11-4:00",
+      "tag": "LIVE CHANGE",
+      "commit": "8df0c2a",
+      "branch": "muse/sz-p048-traylabels"
+    },
+    {
+      "version": "v44",
+      "date": "2026-12-11T03:37:31-05:00",
+      "title": "Pictures retry; clearer loading warnings",
+      "bullets": [
+        "A picture that fails to load is tried again.",
+        "Real missing files now say: missing on GitHub.",
+        "A network hiccup says: tap to reload."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "e33f052",
+      "branch": "muse/sz-p047-live"
+    },
+    {
+      "version": "v42",
+      "date": "2026-12-11T03:25:51-05:00",
+      "title": "Player can turn the camera without double images",
+      "bullets": [
+        "Camera views now show one picture at a time, gently warped between angles.",
+        "Nothing in the current video changes yet.",
+        "It is the base for fixing the double image at the camera lift (around 2:08)."
+      ],
+      "beats": "Beat 21 tilt (coming)",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "26f22cf",
+      "branch": "muse/sz-tool-viewswarp"
+    },
+    {
+      "version": "v37",
+      "date": "2026-12-11T02:48:10-05:00",
+      "title": "Beat 33: 'Now, back to the tray.' restored",
+      "bullets": [
+        "The missing line is back in your voice",
+        "It sits between the photo and the question"
+      ],
+      "beats": "B033",
+      "timecode": "3:32–3:36",
+      "tag": "LIVE CHANGE",
+      "commit": "4ff0594",
+      "branch": "muse/sz-b033-tray"
+    },
+    {
+      "version": "v32",
+      "date": "2026-12-11T02:09:10-05:00",
+      "title": "New 3D line tool for later scenes",
+      "bullets": [
+        "The player can now draw thick 3D arrows, curved roads that merge, and the word sphere.",
+        "Nothing in the current video changes yet.",
+        "It will build the sphere, tree and boatness scenes."
+      ],
+      "beats": "Later story (B078 onward)",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "ca5884a",
+      "branch": "muse/sz-tool-3dline"
+    },
+    {
+      "version": "v31",
+      "date": "2026-12-11T02:06:18-05:00",
+      "title": "Beats 21–25: clearer labels, smoother slides",
+      "bullets": [
+        "Axis labels are bigger and easy to read.",
+        "The yacht and runabout slide in one smooth move.",
+        "Numbers and boats pulse as they are named."
+      ],
+      "beats": "B021–B025",
+      "timecode": "2:04–2:40",
+      "tag": "LIVE CHANGE",
+      "commit": "fd2c6e7"
+    },
+    {
+      "version": "v30",
+      "date": "2026-12-11T01:47:46-05:00",
+      "title": "Loading page: updates and a Play button",
+      "bullets": [
+        "One bar shows all loading.",
+        "The last five updates appear as cards.",
+        "Nothing plays until you tap Play."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL"
+    },
+    {
+      "version": "v24–v29",
+      "date": "2026-12-11T01:19:25-05:00",
+      "title": "Voice lines for the later story",
+      "bullets": [
+        "Asked ChatGPT for 28 new lines in your voice.",
+        "Then put them on hold until you approve the words.",
+        "Nothing you see or hear has changed."
+      ],
+      "beats": "B055, B075a–B105",
+      "timecode": "—",
+      "tag": "STORY",
+      "commit": "4105928"
+    },
+    {
+      "version": "plan",
+      "date": "2026-12-11T00:54:10-05:00",
+      "title": "Story locked: boatness ride to the end",
+      "bullets": [
+        "Six branches, then the sphere, then languages.",
+        "Boatness comes back as a word you rarely hear.",
+        "Target length about 13 minutes 18 seconds."
+      ],
+      "beats": "B055, B078–B107",
+      "timecode": "—",
+      "tag": "STORY",
+      "commit": "8c0dd53",
+      "branch": "muse/sz-plans"
+    },
+    {
+      "version": "v23",
+      "date": "2026-12-10T23:58:03-05:00",
+      "title": "Beats 16–20: smoother, cleaner moves",
+      "bullets": [
+        "Brass ruler and numbers fade out in place.",
+        "Galleon dents, punch and glints are gone.",
+        "\"Move it right\" lands right, then slides back."
+      ],
+      "beats": "B016–B020",
+      "timecode": "1:23–2:04",
+      "tag": "LIVE CHANGE",
+      "commit": "e5e7323"
+    },
+    {
+      "version": "v20–v22",
+      "date": "2026-12-10T23:24:54-05:00",
+      "title": "Three new values lines requested",
+      "bullets": [
+        "New lines for Beats 15, 27 and 30.",
+        "They explain values first, then directions.",
+        "Waiting for your ear check before going in."
+      ],
+      "beats": "B015, B027, B030",
+      "timecode": "—",
+      "tag": "STORY",
+      "commit": "d8bc173"
+    },
+    {
+      "version": "v19",
+      "date": "2026-12-10T22:42:00-05:00",
+      "title": "Scene file split into parts",
+      "bullets": [
+        "One small file per group of beats.",
+        "Workers can fix beats side by side.",
+        "Nothing you see or hear has changed."
+      ],
+      "beats": "B001–B107",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "9c49d79"
+    },
+    {
+      "version": "v18",
+      "date": "2026-12-10T22:05:12-05:00",
+      "title": "Beat 33: camera shutter at the photo",
+      "bullets": [
+        "A soft shutter click on the print flash.",
+        "The only sound effect in the video."
+      ],
+      "beats": "B033",
+      "timecode": "3:30–3:32",
+      "tag": "LIVE CHANGE",
+      "commit": "a7e1b7a"
+    },
+    {
+      "version": "v17",
+      "date": "2026-12-10T21:51:22-05:00",
+      "title": "Beat 30: axis labels stay clear",
+      "bullets": [
+        "Labels no longer dim for a moment.",
+        "Same words, same place, full strength."
+      ],
+      "beats": "B030",
+      "timecode": "3:08–3:16",
+      "tag": "LIVE CHANGE",
+      "commit": "edff31f"
+    },
+    {
+      "version": "v16",
+      "date": "2026-12-10T21:18:55-05:00",
+      "title": "Boats become thick die-cut stickers",
+      "bullets": [
+        "Each boat is a sticker with a cream edge.",
+        "Each sticker has its own soft shadow.",
+        "Boats now enter inside the tray."
+      ],
+      "beats": "B013–B020",
+      "timecode": "0:59–2:04",
+      "tag": "LIVE CHANGE",
+      "commit": "e98bb61"
+    }
+  ]
+}
