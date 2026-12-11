@@ -20,7 +20,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 - Sections: CLOCK · SOURCES READ · STABLE · EVENTS (`event | cut t | live t | delta | src`, cut every 0.5 s, each side aligned on its own voice start, >0.25 s or missing = ⚠) · PICTURE (from code) · CONCEPTS · AUDIO · ASSETS · HANDOFF · PROPOSED (`- **field**: text — src — pass — maturity raw|checked|ready`) · HADI · GAPS · PASSES.
 - Mandatory sources: live fragment (`section-zero/muse-polish/system/scenes/section-zero/<frag>.json` on muse/section-zero-polish), cut every 0.5 s, SOURCE_MAP authority package (match by speech), `frag_log.py`, `doc_comments.py`, Hadi's own chat words (memory search → chat_read_messages, quote with date), B036–B070: `HADI_WALKTHROUGH_20261211-1352.md` (conflict = OPEN gap, never resolved). Clock only from CLOCK.md. Memory notes = pointers.
 - Cites: `wc -l` + `sed -n` the line before citing; nonexistent or off-by-a-few = WRONG. BGR→RGB. Fades are ranges. Pulses checked at cut word onsets (CLK-ALL).
-- Load: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%) · DENSITY.md (≤3–4 new/beat, ≥0.5 s apart) · CLUTTER.md (≤4 at a glance, ≤8 chunks, ≤6 labels) · SYNC.md (pulse −40..0 ms) · MOTION.md (spline, peak ≤6 px/frame) — record breaks as PROPOSED raw.
+- Load: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%) · DENSITY.md (≤3–4 new/beat, ≥0.5 s apart) · CLUTTER.md (≤4 at a glance, ≤8 chunks, ≤6 labels) · SYNC.md (pulse −40..0 ms) · MOTION.md (spline, peak ≤6 px/frame) · LEGIBILITY.md (captions ≤17 CPS target / 20 cap, labels ≤3 words, cap ≥34 px) — record breaks as PROPOSED raw.
 
 ## FAMILIES (one beat per job; pair for HAND; collection for DOC/STYLE)
 - **CODE** — ChatGPT scripts (SOURCE_MAP) → `## PICTURE (from code)`: objects, camera, colours, scene t→cut t, every line file:line. Code vs cut: cut wins, conflict to GAPS. Rows B001–B009, B021–B035, B036–B068. B010–B020: no script exists. Effective: ≤1/5 wrong + PICTURE rows in file + cites verified.
@@ -29,7 +29,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 - **S** — story/visual rows. Needs C+W+H (B041+: CODE+DOC+H may stand in for C). B091: also plans/observe/OBS_ness-highway.md (Muse design doc — verify vs cut).
 - **W / H / L / CLK / STYLE / G** — workspace / Hadi direction (range rows cover their beats) / live sync / clock / style sheet / gap passes. Close ≥2 gaps.
 - **P** — our player frames every 0.5 s via warm review server, ≤40 frames, ours|cut sheet under plans/jobs/<JOB>/.
-- **AUD / ASSET / HAND** — audio+pulse table / asset inventory / hand-off A>B (needs C both beats). Effective: ≤1/5 wrong + table rows in file.
+- **AUD / ASSET / HAND** — audio+pulse table / asset inventory / hand-off A>B (needs C both beats). Effective: ≤1/5 wrong + table rows in file. B055–B105: HOLD doc (Drive working/, R-012) gives retained-take durations — cite durations, takes on hold, never approved wording.
 - **CPT** — concept ids + TEACHES/RELIES ON/SETS UP per beat, 5/5 ok. CPT-MERGE only after every part file + review.
 - **REVIEW** — one job per reviewer; samples 5 claims counted from the REPORT FILE (not the summary); review block first.
 - General effective: reviewer-counted sourced ≥3 + ≥1 event/gap + wrong ≤1/5 + json_writes 0 + authority read.

@@ -11,7 +11,7 @@ and `CLAIMS:` 5 numbered claims each with exact src). Set `report:` and `updated
 5. Set `status: done-unreviewed`, `updated:`. jobcommit "end". Never `done`. Do not touch CTX_JOBLIST.md or STATS.csv (generated views).
 Cites: `wc -l` and `sed -n '<n>p'` every file:line before writing it. B036–B070: quote B/context/HADI_WALKTHROUGH_20261211-1352.md (`src: hadi-chat 2026-12-11 13:52`); conflicts = OPEN in GAPS.
 C jobs: you are ONE part (FRM1 / FRM2 / CTX); start from the beat's `## PICTURE (from code)` predicted times.
-Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md — breaks become PROPOSED raw.
+Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md, LEGIBILITY.md (captions ≤17 CPS target / 20 cap, labels ≤3 words, cap ≥34 px) — breaks become PROPOSED raw.
 
 # Reviewer brief v11 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, 2.5-min cap
 RETRY (attempts ≥2, or the brief says a prior attempt already verified): do NOT re-read sources or re-verify. The brief pastes the prior attempt's verified counts — write the `review:` block into the WORKER's job file FIRST from those counts, then the report, then maturity flips. Re-verifying an already-verified job is the defect that killed review batches R2–R5 (rows 2108–2119): verified 4 times, 0 writes, 0 STATS rows.
