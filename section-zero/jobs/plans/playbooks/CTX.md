@@ -1,6 +1,11 @@
 # CTX playbook v18 — one screen (Hadi 15:19 job files; 15:44 git is the workplace; 16:36 paste-before-report, write-first review)
 Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. Read it only to trace a rule's history.
 
+## BREADTH FIRST, NEIGHBOURS TOGETHER (Hadi 2026-12-11 17:30/17:32)
+- Build most of the video layer by layer, never one beat deep. Same layer across many ARC steps before any beat gets a deeper pass; emptiest ARC steps first (DECISIONS.json arc_steps).
+- Every worker reads its previous + next beat files and ARC-step siblings first, stays consistent (arrow style, material stage, camera unit, concept set-ups/pay-offs, 13 arrows), writes one NEIGHBOURS line per edge with src; mismatch = OPEN GAP in both files.
+- Prefer collection-range jobs (4–6 neighbours, one layer) over single-beat jobs.
+
 ## STATE = THE JOB FILE (only source of truth)
 - One file per job: `plans/jobs/ctx/<row>.md`, YAML front matter: id, row, beat, family, stage, status (pending/claimed/running/done-unreviewed/done/skipped/duplicate), owner (ravi|noema), updated ("YYYY-MM-DD HH:MM" EST), attempts, report, review{…}.
 - Nobody edits `CTX_JOBLIST.md` or appends `STATS.csv`. Both are views: `python3 context/jobviews.py` regenerates them. Counts: `python3 context/jobstats.py [--json]` (ghost = running, updated > 5 min ago).
