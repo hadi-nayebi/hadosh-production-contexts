@@ -191,3 +191,4 @@
 | 2026-12-11 04:58:02 | 8d67b836 | TOOL | J0087 done: live 7b9932f two voice modes; pipeline/wt = 7b9932f | end |
 | cc4ddc8d | P069 J0097 b036-040 rough build | 2026-12-11 05:06 | done (ffe4fa4) |
 | 931f828d | J0121 P067m merge full score | 2026-12-11 04:49:28 | running (waiting root lock J0128; whole-mix renders) |
+| 7b5545fb | J0126 P106 play fallback clock + follow-ups | 2026-12-11 05:00 | committed 8f7c7be, review spawned 05:13 |
