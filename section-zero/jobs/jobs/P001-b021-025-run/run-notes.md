@@ -1,0 +1,5 @@
+- 2026-12-10 23:26:08 P008/Y2 yacht shadow added (#3s/#4s, VER §10.9), sent to EXE-C
+- 2026-12-11 00:04:13 EXE-B done (J0013, 9ece51e). Findings → rows #20 (b031-035) #21 (b026-030) added; EXE-D 8bf5a96a spawned. P002/P003 must know b026-030/b031-035 fragments were touched by P001.
+- 2026-12-11 00:27:27 EXE-C done (J0014/J0019/J0029; 429f26c, 930405f). Coordinator viewed look_v3 + sheet_rest: yacht/runabout look consistent ceramic; yacht touches Size at 152 s → row #22 to EXE-A. Tool defects → pending P024. Remaining: EXE-A (#1,#1b,#8,#9,#17,#16,#2,#22), EXE-D (#20,#21), then #10 (after B016-020 merge), render #12, VERIFY, integrate, CONDENSE.
+- 2026-12-11 00:32:32 EXE-D done (J0027, 62f47fa: #21 done, #20 Longer history done, More recent sent back). Decided #20b=Option A (STANDARDS §6 27px with layout reason) → EXE-E ee436b1a. EXE-A on #16 (J0033), render running, active — not stuck.
+- 00:46 notes for VERIFY/CND: run capture2 with ~/workspace/tools/venv-capture/bin/python (J0038 lost a 4:16 slot wait to plain python3); wordmap-label-more-recent `why` text is stale (one-line fix, P001 follow-up); render_slot.sh 2-line wrapper in worktrees is expected (P031).
