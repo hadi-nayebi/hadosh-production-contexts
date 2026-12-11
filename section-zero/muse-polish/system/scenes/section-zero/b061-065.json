@@ -1,15 +1,22 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B061-065 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B061-B065 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
+ "stretch": {
+  "id": "b061-065",
+  "build_job": "P074",
+  "talking_point": "Purposes; houseboat step copied to origin points toward house; house cluster",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
  "beats": [
   {
    "id": "B061",
    "title": "Life aboard",
    "unit": "U05",
-   "start": 399.812,
-   "end": 408.478,
+   "start": 406.615,
+   "end": 415.285,
    "purpose": "Life aboard — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -26,14 +33,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.",
+   "timing": "estimate 8.67 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B062",
    "title": "Where the houseboat differs",
    "unit": "U05",
-   "start": 408.478,
-   "end": 416.378,
+   "start": 415.285,
+   "end": 423.185,
    "purpose": "Where the houseboat differs — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
@@ -52,14 +60,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #22 \"Look at the houseboat\" — done"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #22 \"Look at the houseboat\" — done",
+   "timing": "estimate 7.9 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B063",
    "title": "Copy the step",
    "unit": "U05",
-   "start": 416.378,
-   "end": 423.578,
+   "start": 423.185,
+   "end": 430.485,
    "purpose": "Copy the step — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -76,14 +85,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 common origin with higher dims — answered, close after Hadi agrees"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 common origin with higher dims — answered, close after Hadi agrees",
+   "timing": "estimate 7.3 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B064",
    "title": "Toward house",
    "unit": "U05",
-   "start": 423.578,
-   "end": 430.412,
+   "start": 430.485,
+   "end": 437.385,
    "purpose": "Toward house — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
@@ -102,14 +112,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 (see B063)"
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #23 (see B063)",
+   "timing": "estimate 6.9 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B065",
    "title": "The house cluster",
    "unit": "U05",
-   "start": 430.412,
-   "end": 436.612,
+   "start": 437.385,
+   "end": 444.685,
    "purpose": "The house cluster — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -126,7 +137,8 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 7.3 s (est>cut); P068 replaces with the measured Ravi take"
   }
  ],
  "nodes": {},

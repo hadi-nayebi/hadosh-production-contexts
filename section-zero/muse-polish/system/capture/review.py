@@ -268,7 +268,27 @@ def run_job(job, renderer=None, log=print):
         try: return r.render(job, log)
         finally: r.b.close(); r.pw.stop()
 
+def _drop_render_locks():
+    """J0081: a long-lived server must never hold a render-queue lock (plans/render*.lock). If it was started inside a
+    render_slot hold it inherits that lock's fd and blocks every render for as long as it lives (02:31 EST 2026-12-11,
+    ~8 min). Close every such fd first, then refuse to start, so the caller restarts it outside the slot."""
+    found = []
+    for fd in os.listdir('/proc/self/fd'):
+        try: tgt = os.readlink(f'/proc/self/fd/{fd}')
+        except OSError: continue
+        if os.path.basename(tgt).startswith('render') and '.lock' in os.path.basename(tgt) and not tgt.endswith('.owner'):
+            found.append((int(fd), tgt))
+    for fd, _ in found:
+        try: os.close(fd)
+        except OSError: pass
+    return found
+
 def serve_forever():
+    held = _drop_render_locks()
+    if held:
+        print('review server REFUSED: started holding render lock fd(s) ' + ', '.join(f'{fd}->{t}' for fd, t in held)
+              + ' (closed). Start it OUTSIDE render_slot: bash plans/jobs/J0067-warm-activate/restart.sh', file=sys.stderr, flush=True)
+        sys.exit(3)
     r = Renderer(); lock = threading.Lock()
     srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('127.0.0.1', 0)); srv.listen(4)
     PORTFILE.write_text(json.dumps({'port': srv.getsockname()[1], 'pid': os.getpid()}))

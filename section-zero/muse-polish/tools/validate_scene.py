@@ -90,6 +90,16 @@ def main():
     if a.film_end and beats and abs(beats[-1]['end'] - a.film_end) > 1e-3:
         E(f'beats end at {beats[-1]["end"]}, film ends at {a.film_end}')
 
+    pu = (s.get('integration') or {}).get('playUntil')   # live plays only the verified prefix (beat id or seconds)
+    if pu is not None:
+        if isinstance(pu, str):
+            if pu not in bid: E(f'integration.playUntil: beat {pu} does not exist')
+        elif isinstance(pu, (int, float)) and not isinstance(pu, bool):
+            if not (0 < pu <= s.get('duration', 0) + 1e-6): E(f'integration.playUntil {pu} is outside 0..duration')
+            elif not any(abs(b['end'] - pu) < 1e-3 for b in beats): Wn(f'integration.playUntil {pu} is not a beat end')
+        else: E('integration.playUntil: must be a beat id or a number of seconds')
+    if beats and s.get('duration') is not None and beats[-1]['end'] > s['duration'] + 1e-3:
+        E(f'beats end at {beats[-1]["end"]}, after the film duration {s["duration"]}')
     root_ids = {p.get('id') for p in s['root'].get('children', [])}
     def _all_ids(n):  # a beat may name any layer of the tree (e.g. a root layer that now sits inside a wrapper)
         yield n.get('id')

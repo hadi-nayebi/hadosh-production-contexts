@@ -263,7 +263,10 @@ def integrate(br, review, msg, card=None, no_card=None):
         rel = f['filename'][len(PREFIX):]
         if NEVER.search(rel): continue
         if f['status'] == 'removed': deletes.append(rel)
-        else: items.append((rel, base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
+        else:
+            # a rename must also delete the old path (J0090: 6 renamed fragments stayed behind as orphans)
+            if f['status'] == 'renamed' and f.get('previous_filename', '').startswith(PREFIX): deletes.append(f['previous_filename'][len(PREFIX):])
+            items.append((rel, base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
     if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
     sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).'
                       + (f'\nNo change-log card: {no_card}' if no_card else ''))
