@@ -35,3 +35,4 @@
 | 2026-12-11 05:18:42 | J0126 | TOOL | none: live.js tool fix; lesson for TOOL: when a clock runs off-rate, test with a mock clock on performance.now (VM headless audio runs slow, masks fast-clock bugs) |
 | 2026-12-11 05:25:01 | J0137 | TOOL | COMMON: waits >2 min -> render_request.sh + job pause + end (edited in place) |
 | 2026-12-11 05:25:55 | J0145 | REVIEW | none: brief's 1065 limit used hull rest 1062; sail tip at rest is 1067 but above label rows; future clearance checks should measure in label rows |
+| 2026-12-11 05:27:15 | J0124 | REVIEW | REVIEW: add 'combined include load' check — load live root + every pending stretch fragment together before PASS (asset-id collision label-speed only showed when b036+b041 met) (edited in place) |
