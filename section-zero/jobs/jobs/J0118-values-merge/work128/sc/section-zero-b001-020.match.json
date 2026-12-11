@@ -1,0 +1,103 @@
+{
+ "scene": "section-zero-b001-020.json",
+ "batch": 4,
+ "beats": "B016-B020",
+ "cut": "review-cut-2e35928.mp4 frames 2438-3642",
+ "picture_psnr": {
+  "B016": {
+   "avg": 34.38,
+   "worst": 29.35,
+   "worst_frames": [
+    2555,
+    2548,
+    2547
+   ],
+   "n": 251
+  },
+  "B017": {
+   "avg": 33.3,
+   "worst": 30.28,
+   "worst_frames": [
+    2766,
+    2767,
+    2770
+   ],
+   "n": 213
+  },
+  "B018": {
+   "avg": 31.94,
+   "worst": 31.16,
+   "worst_frames": [
+    3004,
+    3012,
+    3021
+   ],
+   "n": 239
+  },
+  "B019": {
+   "avg": 33.27,
+   "worst": 31.73,
+   "worst_frames": [
+    3227,
+    3226,
+    3175
+   ],
+   "n": 233
+  },
+  "B020": {
+   "avg": 33.83,
+   "worst": 30.81,
+   "worst_frames": [
+    3642,
+    3641,
+    3640
+   ],
+   "n": 269
+  }
+ },
+ "audio_snr_db": {
+  "B016": 80.82,
+  "B017": 67.94,
+  "B018": 67.74,
+  "B019": 61.64,
+  "B020": 73.71
+ },
+ "voice_ncc": {
+  "voice-16": 0.998,
+  "voice-17": 0.998,
+  "voice-18-revised": 0.985,
+  "voice-19": 0.997,
+  "voice-20": 0.996
+ },
+ "identity_b001_015": {
+  "frames_checked": 813,
+  "first_pass_identical": 792,
+  "rechecked_same_batch": 21,
+  "rechecked_identical": 21,
+  "rechecked_frames": [
+   1122,
+   1125,
+   1143,
+   1158,
+   1541,
+   1544,
+   1547,
+   1550,
+   1553,
+   1556,
+   1559,
+   1562,
+   1565,
+   1568,
+   1571,
+   1574,
+   1577,
+   1874,
+   1877,
+   2042,
+   2372
+  ],
+  "audio": "bit-identical 0-81.2667 s"
+ },
+ "b018_label_track": "system within 0-1 px of the cut at every 6th frame 2914-3136 (scratch-b4/gtrack.json)"
+}

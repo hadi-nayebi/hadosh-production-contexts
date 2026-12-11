@@ -1,0 +1,151 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B036-B040 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b036-040",
+  "build_job": "P069",
+  "talking_point": "Third number: speed axis, speedboat rises, mark stays put, 3D radial map, 2nd photo (shutter)",
+  "kind": "workshop",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B036",
+   "title": "A third direction",
+   "unit": "U04",
+   "start": 250.635,
+   "end": 258.135,
+   "purpose": "A third direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M01",
+    "M06",
+    "M14"
+   ],
+   "written": {
+    "narration": "You guessed it again. We need a third number, and its direction, straight up from the tray, perpendicular to the last two.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The earlier chart clears from the same moving tray before the three-dimensional graph and the two highlighted boats appear. Earlier cut. Use the existing camera move into the speed view with revised easing. The tray and vessels retain their original projection and placements. Smooth the change in camera velocity through the original orbit, keeping the grid and vessel positions registered. The walls and floor stay fixed in the set as the camera lowers and turns toward the tray."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #15 camera sloppy — monotone camera clock proposed",
+   "timing": "estimate 7.5 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B037",
+   "title": "Above and below a reference speed",
+   "unit": "U04",
+   "start": 258.135,
+   "end": 265.005,
+   "purpose": "Above and below a reference speed — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Let this grid mark a reference speed. The speedboat points above it. The slower houseboat points below.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Reveal a narrow pulse on the existing reference grid. Mark the speedboat’s fixed point on the tray while its speed coordinate is still zero, before it rises relative to the grid. Carry a short wave across the projected tray grid. Replace the overlapping bracket values with one clean change to [6, 2, 0]."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #16 grid ripple — visible plane + ripple proposed",
+   "timing": "estimate 6.87 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B038",
+   "title": "The mark stays put",
+   "unit": "U04",
+   "start": 265.005,
+   "end": 274.205,
+   "purpose": "The mark stays put — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Watch the speedboat rise. Its mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. An amber ring and a matching dashed guide make the speedboat’s unchanged point readable while it rises. Earlier cut. Keep the speedboat’s amber footprint visible in the same place as the boat rises. The teal houseboat point stays distinct. Let the highlight clear after the viewer has had time to compare."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Revised in this cut. Open for review.. Open: Hadi comment #17 mark entry — pulse + hold mark proposed (mock ready)",
+   "timing": "estimate 9.2 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B039",
+   "title": "Give every vessel a speed number",
+   "unit": "U04",
+   "start": 274.205,
+   "end": 279.135,
+   "purpose": "Give every vessel a speed number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "What would our map look like if we gave every vessel a number for speed?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Build out from the example pair to the full spatial radial map. Restore the vessel nameplates around the common origin and let the pattern settle."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Locked workshop beat.",
+   "timing": "estimate 4.93 s (cut); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B040",
+   "title": "Keep the spatial map",
+   "unit": "U04",
+   "start": 279.135,
+   "end": 282.135,
+   "purpose": "Keep the spatial map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "Let’s keep a picture of this pattern, too.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "A shutter and short flash capture the full 3D pattern. The second photograph settles beside the earlier 2D print."
+   },
+   "audio": {
+    "voice": "Hadi cloned-voice take as recorded in the cut",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "estimate 3.0 s (est>cut); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

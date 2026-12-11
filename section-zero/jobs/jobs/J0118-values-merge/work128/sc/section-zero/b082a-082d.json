@@ -1,0 +1,116 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B082a-B082d and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b082a-082d",
+  "build_job": "P078",
+  "talking_point": "Shared steps in LOCAL MAPS (man→woman, brother→sister, king→queen, boat→boats, sail→sailed); thin to boat/houseboat/house (per PLN-P057)",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B082a",
+   "title": "One step across the ball: man to woman",
+   "unit": "U06",
+   "start": 567.945,
+   "end": 575.645,
+   "purpose": "One step across the ball: man to woman — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Some directions run right across the ball. The step from man to woman also takes brother to sister, and even king to queen.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 7.7 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B082b",
+   "title": "Other shared steps: plural, past",
+   "unit": "U06",
+   "start": 575.645,
+   "end": 579.745,
+   "purpose": "Other shared steps: plural, past — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Others do too: one boat to many boats, sail to sailed.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 4.1 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B082c",
+   "title": "One direction, many words",
+   "unit": "U06",
+   "start": 579.745,
+   "end": 583.145,
+   "purpose": "One direction, many words — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Each step is one direction, shared by many words.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 3.4 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B082d",
+   "title": "Thin it out to a handful",
+   "unit": "U06",
+   "start": 583.145,
+   "end": 589.345,
+   "purpose": "Thin it out to a handful — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 6.2 s (est); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

@@ -1,0 +1,935 @@
+[
+ {
+  "fix": "F01",
+  "path": "computer.tracks.x/y/scale/angle",
+  "what": "keys after local 37.3 (scene 38.067) replaced: velocity continued, +1600/-700 px/s^2 exit acceleration right/up, roll eased to a stop over 0.3s (angle holds ~14.9 deg)",
+  "why": "old keys were extrapolated (scale 5.8, angle 27 deg) and swung the keyboard over the tray"
+ },
+ {
+  "fix": "F01",
+  "path": "root.children: camera -> camera-room + camera-props",
+  "what": "camera layer split; order room, table, camera-room, title, computer, camera-props, ...",
+  "why": "the computer must pass behind the tray during the push"
+ },
+ {
+  "fix": "F02",
+  "path": "teaching-handoff/teaching.clock",
+  "what": "hold 56.13->56.30 s (local 55.20); skip 63.97->63.55 s (local 62.15-62.32); hold 79.77->80.10 s (local 78.67, skip at 81.25 s now over a still stretch); skip 96.93->96.43 s (local 95.0-95.2)",
+  "why": "freezes/skips that landed mid-move made props stutter; moved to still moments"
+ },
+ {
+  "fix": "F03",
+  "path": "clear-key-carrier.tracks.opacity",
+  "what": "fade 1->0 over frames 1576-1586 (52.533-52.867 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "clear-key-cast-shadow.tracks.opacity",
+  "what": "fade 1->0 over frames 1576-1586 (52.533-52.867 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "illustrated-key-canoe.tracks.opacity",
+  "what": "fade 1->0 over frames 1581-1590 (52.700-53.000 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "illustrated-key-yacht.tracks.opacity",
+  "what": "fade 1->0 over frames 1581-1590 (52.700-53.000 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "illustrated-key-galleon.tracks.opacity",
+  "what": "fade 1->0 over frames 1581-1590 (52.700-53.000 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "withdraw-yacht.tracks.opacity",
+  "what": "fade 1->0 over frames 2368-2378 (78.933-79.267 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "withdraw-galleon.tracks.opacity",
+  "what": "fade 1->0 over frames 2370-2380 (79.000-79.333 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "arbitrary-word-and-slip.tracks.opacity",
+  "what": "fade 1->0 over frames 2374-2384 (79.133-79.467 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "setting-tool.tracks.opacity",
+  "what": "fade 1->0 over frames 2292-2302 (76.400-76.733 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F03",
+  "path": "setting-tool-shadow.tracks.opacity",
+  "what": "fade 1->0 over frames 2292-2302 (76.400-76.733 s)",
+  "why": "exits faded before the tray rim instead of sliding over it"
+ },
+ {
+  "fix": "F02",
+  "path": "setting-tool.motionPath + tracks.pathProgress/x/y/angle",
+  "what": "per-axis eased keys -> one cubic path, one smooth pathProgress (same points, same 0.83 s)",
+  "why": "the exit stopped at every in-between key and the axes stopped at different moments"
+ },
+ {
+  "fix": "F02",
+  "path": "setting-tool-shadow.motionPath + tracks.pathProgress/x/y/angle",
+  "what": "per-axis eased keys -> one cubic path, one smooth pathProgress (same points, same 0.83 s)",
+  "why": "the exit stopped at every in-between key and the axes stopped at different moments"
+ },
+ {
+  "fix": "F07",
+  "path": "label-size/label-longer-history/label-more-recent/wordmap-label-*.tracks.opacity",
+  "what": "one-frame steps at 193.75 s -> cross-fade 193.733-194.7 s",
+  "why": "D2 one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "wordmap-label-longer-history/wordmap-label-more-recent.tracks.x/y",
+  "what": "per-frame glide -> two keys per axis, smooth",
+  "why": "D3 hard start/stop + 0.2 px zig-zag"
+ },
+ {
+  "fix": "F07",
+  "path": "capsule-kayak/capsule-canoe.tracks.opacity",
+  "what": "fade tails end at 0 by 202.2 s (frame 6066)",
+  "why": "D4 ghost traces at 13% / 2.5%"
+ },
+ {
+  "fix": "F07",
+  "path": "flash.tracks.opacity",
+  "what": "rise straight to the 0.916 peak, then the same decay",
+  "why": "D7 second-frame rise"
+ },
+ {
+  "fix": "F07",
+  "path": "words-dot.tracks.opacity",
+  "what": "one-frame drop -> smooth fade over its last frames",
+  "why": "one-frame pop at 1.8 s"
+ },
+ {
+  "fix": "F07",
+  "path": "size-axis-galleon.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "pulse-origin.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "pulse-yacht.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "pulse-kayak.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "pulse-canoe.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "clear-key-cast-shadow.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-speedboat.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-houseboat.tracks.opacity",
+  "what": "opacity steps of >= 0.3 within one frame -> 4-frame smooth fades ending at the same time",
+  "why": "one-frame pop"
+ },
+ {
+  "fix": "F07",
+  "path": "speedboat-set.tracks.x/y",
+  "what": "four moves 7007-7036, 7052-7071, 7072-7090, 7101-7123 -> one smooth two-key move each",
+  "why": "D5 1-2-3 px stepping slide"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-speedboat-amber.tracks.angle",
+  "what": "four moves 7007-7036, 7052-7071, 7072-7090, 7101-7123 -> one smooth two-key move each",
+  "why": "D5 1-2-3 px stepping slide"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-speedboat-amber-halo.tracks.stretchX",
+  "what": "four moves 7007-7036, 7052-7071, 7072-7090, 7101-7123 -> one smooth two-key move each",
+  "why": "D5 1-2-3 px stepping slide"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-speedboat-amber-core.tracks.stretchX",
+  "what": "four moves 7007-7036, 7052-7071, 7072-7090, 7101-7123 -> one smooth two-key move each",
+  "why": "D5 1-2-3 px stepping slide"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-speedboat-amber-ring.tracks.x",
+  "what": "four moves 7007-7036, 7052-7071, 7072-7090, 7101-7123 -> one smooth two-key move each",
+  "why": "D5 1-2-3 px stepping slide"
+ },
+ {
+  "fix": "F07",
+  "path": "ray-speedboat-amber-head.tracks.x",
+  "what": "four moves 7007-7036, 7052-7071, 7072-7090, 7101-7123 -> one smooth two-key move each",
+  "why": "D5 1-2-3 px stepping slide"
+ },
+ {
+  "fix": "F08",
+  "path": "runabout-set.tracks.y = -4; runabout-pin-dot.path (fill -> stroke ring)",
+  "what": "runabout 4 px up; pin head drawn as a ring",
+  "why": "batch-5 leftover: 4 px low, filled dot"
+ },
+ {
+  "fix": "F08",
+  "path": "size-axis-galleon.tracks.opacity",
+  "what": "full strength -> 0.33 from the draw; hold step at 157.96 s removed",
+  "why": "batch-5 leftover: highlight ~30% in the cut"
+ },
+ {
+  "fix": "F04",
+  "path": "grade.keys",
+  "what": "35 keys -> 6 keys (one grade per shot, two smooth transitions)",
+  "why": "splice brightness steps/flickers copied from the cut"
+ },
+ {
+  "fix": "F04",
+  "path": "two-numbers.grade",
+  "what": "node grade re-expressed for the held stage grade (avg old stage over 127.67-238.00 s)",
+  "why": "keeps this element's look now that the stage grade has no steps"
+ },
+ {
+  "fix": "F04",
+  "path": "coordinate-tags.grade",
+  "what": "node grade re-expressed for the held stage grade (avg old stage over 127.67-142.90 s)",
+  "why": "keeps this element's look now that the stage grade has no steps"
+ },
+ {
+  "fix": "F04",
+  "path": "wordmap-names.grade",
+  "what": "node grade re-expressed for the held stage grade (avg old stage over 193.74-238.00 s)",
+  "why": "keeps this element's look now that the stage grade has no steps"
+ },
+ {
+  "fix": "F04",
+  "path": "word-map.grade",
+  "what": "node grade re-expressed for the held stage grade (avg old stage over 193.73-238.00 s)",
+  "why": "keeps this element's look now that the stage grade has no steps"
+ },
+ {
+  "fix": "F04",
+  "path": "print-photo.grade",
+  "what": "node grade re-expressed for the held stage grade (avg old stage over 208.65-219.23 s)",
+  "why": "keeps this element's look now that the stage grade has no steps"
+ },
+ {
+  "fix": "F06",
+  "path": "received-counter.tracks.x/y/angle (motionPath/pathProgress removed)",
+  "what": "arc + keyed moves baked to one smooth per-frame curve per axis (same start, end, timing)",
+  "why": "stop-start at every key; arc started from rest while the keys were still moving"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-numbers-b007 + cues.say-numbers-b007 + b8-numbers.tracks.scale,b8-numbers-shadow.tracks.scale",
+  "what": "pulse x1.14 at 26.115 s (B007 \"numbers\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-four-b010 + cues.say-four-b010 + received-four.tracks.scale",
+  "what": "pulse x1.16 at 45.050 s (B010 \"four\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-numbers-b021 + cues.say-numbers-b021 + tag-galleon.tracks.scale",
+  "what": "pulse x1.14 at 125.680 s (B021 \"numbers\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-galleon-b024 + cues.say-galleon-b024 + galleon.tracks.scale",
+  "what": "pulse x1.12 at 148.435 s (B024 \"galleon\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-canoe-b032 + cues.say-canoe-b032 + chip-canoe.tracks.scale",
+  "what": "pulse x1.15 at 197.150 s (B032 \"canoe\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-kayak-b032 + cues.say-kayak-b032 + chip-kayak.tracks.scale",
+  "what": "pulse x1.15 at 197.510 s (B032 \"kayak\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-canoe-b032b + cues.say-canoe-b032b + chip-canoe.tracks.scale",
+  "what": "pulse x1.15 at 202.625 s (B032 \"canoe\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-houseboat-b034 + cues.say-houseboat-b034 + chip-houseboat.tracks.scale,chip-houseboat-teal.tracks.scale",
+  "what": "pulse x1.15 at 218.428 s (B034 \"houseboat\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "signals.pulse-speedboat-b034 + cues.say-speedboat-b034 + chip-speedboat.tracks.scale,chip-speedboat-amber.tracks.scale",
+  "what": "pulse x1.15 at 219.238 s (B034 \"speedboat\")",
+  "why": "emphasis on spoken mention"
+ },
+ {
+  "fix": "F09",
+  "path": "story.emphasis_rule + units[*].theme_rules.emphasis",
+  "what": "rule added",
+  "why": "Hadi: things pulse when the narration mentions them"
+ },
+ {
+  "fix": "F99",
+  "path": "english-shadow-silhouette.tracks.scale:through",
+  "what": "one continuous move, local 6.890-7.555 (scene 6.264-6.989)",
+  "why": "STOP-START at 6.400s (speed 0.0129/frame vs 0.0502 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "english-label.tracks.x:fit,y:fit,scale:through",
+  "what": "one continuous move, local 6.890-7.567 (scene 6.264-7.000)",
+  "why": "STOP-START at 6.400s (speed 0.0129/frame vs 0.0502 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "junction-ring.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 16.256-19.600 (scene 16.718-19.713)",
+  "why": "STOP-START at 17.267s (speed 0/frame vs 4.59 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "pencil-flight-2.tracks.x:through,y:through",
+  "what": "one continuous move, local 15.147-16.591 (scene 15.147-17.158)",
+  "why": "STOP-START at 15.700s (speed 0.434/frame vs 1.75 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "arrow-yacht-head.tracks.x:fit",
+  "what": "one continuous move, local 168.400-169.267 (scene 168.400-169.267)",
+  "why": "STOP-START at 168.967s (speed 6/frame vs 21 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "arrow-runabout-head.tracks.x:fit",
+  "what": "one continuous move, local 169.067-170.000 (scene 169.067-170.000)",
+  "why": "STOP-START at 169.800s (speed 0/frame vs 2 around it, 5 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "arrow-kayak-head.tracks.x:fit",
+  "what": "one continuous move, local 177.267-179.000 (scene 177.267-179.000)",
+  "why": "STOP-START at 177.367s (speed 3/frame vs 12 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "arrow-yacht-again-head.tracks.x:fit",
+  "what": "one continuous move, local 183.800-185.067 (scene 183.800-185.067)",
+  "why": "STOP-START at 184.767s (speed 1/frame vs 8 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "galleon.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 132.067-141.367 (scene 132.067-141.367)",
+  "why": "KINK at 133.400s (y stops (-1e-05) while the other axis moves 1/frame)"
+ },
+ {
+  "fix": "F99",
+  "path": "motor-yacht-shadow.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 125.900-157.967 (scene 125.900-157.967)",
+  "why": "STOP-START at 127.133s (speed 0.06/frame vs 0.79 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "motor-yacht-pin.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 125.900-157.967 (scene 125.900-157.967)",
+  "why": "STOP-START at 127.133s (speed 0.07/frame vs 0.85 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "motor-yacht.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 125.900-181.667 (scene 125.900-181.667)",
+  "why": "STOP-START at 127.133s (speed 0.07/frame vs 0.85 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout-shadow.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 153.200-159.667 (scene 153.200-159.667)",
+  "why": "STOP-START at 155.833s (speed 0/frame vs 0.995 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout-pin.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 151.500-155.933 (scene 151.500-155.933)",
+  "why": "STOP-START at 154.233s (speed 0/frame vs 0.0273 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 151.500-155.933 (scene 151.500-155.933)",
+  "why": "STOP-START at 155.833s (speed 0/frame vs 0.995 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "kayak-shadow.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 171.100-174.233 (scene 171.100-174.233)",
+  "why": "STOP-START at 173.000s (speed 0.03/frame vs 0.99 around it, 2 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "kayak-leader.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 171.100-174.233 (scene 171.100-174.233)",
+  "why": "STOP-START at 173.000s (speed 0.03/frame vs 0.99 around it, 2 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "kayak-pin.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 171.100-174.233 (scene 171.100-174.233)",
+  "why": "STOP-START at 173.000s (speed 0.03/frame vs 0.99 around it, 2 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "kayak.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 171.100-174.233 (scene 171.100-174.233)",
+  "why": "STOP-START at 173.000s (speed 0.03/frame vs 0.99 around it, 2 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-shadow.tracks.x:through,y:through",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-leader.tracks.x:through,y:through",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-pin.tracks.x:through,y:through",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe.tracks.x:through,y:through",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "withdraw-canoe.tracks.x:through,y:through",
+  "what": "one continuous move, local 71.533-72.333 (scene 72.967-73.767)",
+  "why": "STOP-START at 73.100s (speed 1.49/frame vs 5.18 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "comparison-canoe.tracks.x:through,y:through",
+  "what": "one continuous move, local 65.263-66.803 (scene 66.530-68.070)",
+  "why": "KINK at 67.367s (y stops (0) while the other axis moves 9.25/frame)"
+ },
+ {
+  "fix": "F99",
+  "path": "comparison-canoe.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 64.653-66.803 (scene 65.920-68.070)",
+  "why": "KINK at 67.400s (y stops (0) while the other axis moves 5.91/frame)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-fired-edge.tracks.stretchY:through",
+  "what": "one continuous move, local 64.653-65.563 (scene 65.920-66.830)",
+  "why": "STOP-START at 66.433s (speed 0.00328/frame vs 0.0121 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-fired-edge.tracks.stretchY:through",
+  "what": "one continuous move, local 65.913-66.803 (scene 67.180-68.070)",
+  "why": "STOP-START at 67.467s (speed 0.00241/frame vs 0.0159 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "received-counter.tracks.x:fit,y:fit,angle:fit",
+  "what": "one continuous move, local 48.200-50.567 (scene 49.300-51.667)",
+  "why": "STOP-START at 50.500s (speed 0.0557/frame vs 0.504 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "received-contact-shadow.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 48.193-50.573 (scene 49.293-51.673)",
+  "why": "STOP-START at 49.567s (speed 0.0278/frame vs 0.156 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "folding-rule.tracks.x:through,y:through",
+  "what": "one continuous move, local 80.953-81.953 (scene 82.387-83.387)",
+  "why": "STOP-START at 82.800s (speed 0.0793/frame vs 0.792 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "withdraw-yacht.tracks.x:through,y:through",
+  "what": "one continuous move, local 77.463-78.463 (scene 78.897-79.897)",
+  "why": "STOP-START at 79.033s (speed 1.15/frame vs 5.12 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "withdraw-galleon.tracks.x:through,y:through",
+  "what": "one continuous move, local 77.373-78.403 (scene 78.807-79.837)",
+  "why": "STOP-START at 78.933s (speed 1.23/frame vs 5.24 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "galleon-fired-edge.tracks.stretchY:through",
+  "what": "one continuous move, local 64.733-65.563 (scene 66.000-66.830)",
+  "why": "STOP-START at 66.500s (speed 0.00254/frame vs 0.0155 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "galleon-fired-edge.tracks.stretchY:through",
+  "what": "one continuous move, local 65.913-66.863 (scene 67.180-68.130)",
+  "why": "STOP-START at 67.533s (speed 0.00177/frame vs 0.0131 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "galleon-projected-slip.tracks.stretchY:through",
+  "what": "one continuous move, local 64.733-65.563 (scene 66.000-66.830)",
+  "why": "STOP-START at 66.533s (speed 0/frame vs 0.0607 around it, 4 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ordinal-index.tracks.x:fit",
+  "what": "one continuous move, local 85.483-86.967 (scene 86.917-88.400)",
+  "why": "STOP-START at 87.533s (speed 0.00209/frame vs 18.1 around it, 4 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "era-travel-right.tracks.stretchX:through",
+  "what": "one continuous move, local 93.193-93.993 (scene 94.627-95.427)",
+  "why": "STOP-START at 95.067s (speed 0.00609/frame vs 0.0229 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "era-travel-left.tracks.stretchX:through",
+  "what": "one continuous move, local 93.193-93.993 (scene 94.627-95.427)",
+  "why": "STOP-START at 95.067s (speed 0.00609/frame vs 0.0229 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ordinal-index-grow.tracks.scale:fit",
+  "what": "one continuous move, local 85.483-86.967 (scene 86.917-88.400)",
+  "why": "STOP-START at 87.533s (speed 4.11e-06/frame vs 0.0361 around it, 4 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "recap-reader-index.tracks.x:fit",
+  "what": "one continuous move, local 108.583-110.400 (scene 109.317-111.133)",
+  "why": "STOP-START at 109.967s (speed 7.68e-05/frame vs 13.9 around it, 6 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "closing-keeper-shadow.tracks.y:through,pitch:through",
+  "what": "one continuous move, local 117.413-117.813 (scene 117.780-118.180)",
+  "why": "STOP-START at 117.933s (speed 1.72/frame vs 9 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "closing-keeper.tracks.pitch:fit",
+  "what": "one continuous move, local 117.413-117.813 (scene 117.780-118.180)",
+  "why": "STOP-START at 117.933s (speed 1.72/frame vs 9 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "recap-yacht-tag.tracks.x:through,y:through,angle:through",
+  "what": "one continuous move, local 104.393-105.093 (scene 105.127-105.827)",
+  "why": "STOP-START at 105.433s (speed 2.91/frame vs 26.5 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "era-folio-carrier.tracks.y:through",
+  "what": "one continuous move, local 88.633-89.533 (scene 90.067-90.967)",
+  "why": "STOP-START at 90.800s (speed 0.494/frame vs 1.84 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "closing-ribbon-shadow.tracks.stretchY:through",
+  "what": "one continuous move, local 118.033-118.473 (scene 118.400-118.840)",
+  "why": "STOP-START at 118.667s (speed 0.0136/frame vs 0.0463 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "closing-ribbon.tracks.stretchY:through",
+  "what": "one continuous move, local 118.033-118.473 (scene 118.400-118.840)",
+  "why": "STOP-START at 118.667s (speed 0.0136/frame vs 0.0463 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "era-folio-shadow.tracks.y:through,turn:through",
+  "what": "one continuous move, local 90.253-91.133 (scene 91.396-91.933)",
+  "why": "STOP-START at 91.733s (speed 1.62/frame vs 7.5 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "era-dated-leaf.tracks.turn:through",
+  "what": "one continuous move, local 90.253-91.133 (scene 91.396-91.933)",
+  "why": "STOP-START at 91.733s (speed 1.62/frame vs 7.5 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "closing-atlas.tracks.x:through,y:through,angle:through",
+  "what": "one continuous move, local 112.853-113.583 (scene 113.220-113.950)",
+  "why": "STOP-START at 113.567s (speed 2.14/frame vs 14.3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "closing-moving-shadow.tracks.x:through,y:through,turn:through",
+  "what": "one continuous move, local 113.173-114.303 (scene 113.540-114.670)",
+  "why": "STOP-START at 114.067s (speed 0.999/frame vs 8.42 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "tag-galleon.tracks.x:through,y:through",
+  "what": "one continuous move, local 121.058-127.758 (scene 121.058-127.758)",
+  "why": "STOP-START at 125.733s (speed 0/frame vs 1 around it, 2 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "tag-galleon-risen.tracks.x:through,y:fit",
+  "what": "one continuous move, local 137.692-141.225 (scene 137.692-141.225)",
+  "why": "STOP-START at 139.200s (speed 0/frame vs 1 around it, 2 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-halo.tracks.stretchX:through",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 2.2e-13/frame vs 0.0197 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-core.tracks.stretchX:through",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 2.2e-13/frame vs 0.0197 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-ring.tracks.x:through",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 7e-06/frame vs 2.1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-head.tracks.x:through",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 7e-06/frame vs 2.1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "print-shadow.tracks.x:through,y:through,stretchX:through,stretchY:through",
+  "what": "one continuous move, local 208.667-219.200 (scene 208.667-219.200)",
+  "why": "STOP-START at 208.900s (speed 0.17/frame vs 3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "print-card.tracks.x:through,y:through,stretchX:through,stretchY:through",
+  "what": "one continuous move, local 208.667-219.200 (scene 208.667-219.200)",
+  "why": "STOP-START at 208.900s (speed 0.17/frame vs 3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "print-picture.tracks.x:through,y:through,scale:through",
+  "what": "one continuous move, local 208.667-219.200 (scene 208.667-219.200)",
+  "why": "STOP-START at 208.900s (speed 0.17/frame vs 3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "pencil-flight-2.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 15.147-16.591 (scene 15.147-17.158)",
+  "why": "STOP-START at 15.700s (speed 0.384/frame vs 2.01 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "arrow-kayak-head.tracks.x:fit",
+  "what": "one continuous move, local 177.267-179.000 (scene 177.267-179.000)",
+  "why": "STOP-START at 177.633s (speed 2.98/frame vs 11.1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "motor-yacht-shadow.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 125.900-157.967 (scene 125.900-157.967)",
+  "why": "STOP-START at 127.133s (speed 0.06/frame vs 0.79 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "motor-yacht-pin.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 125.900-157.967 (scene 125.900-157.967)",
+  "why": "STOP-START at 127.133s (speed 0.07/frame vs 0.85 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "motor-yacht.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 125.900-181.667 (scene 125.900-181.667)",
+  "why": "STOP-START at 127.133s (speed 0.07/frame vs 0.85 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout-shadow.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 153.200-159.667 (scene 153.200-159.667)",
+  "why": "STOP-START at 155.833s (speed 0/frame vs 0.995 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout-pin.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 151.500-157.567 (scene 151.500-157.567)",
+  "why": "STOP-START at 155.833s (speed 0/frame vs 0.995 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout-pin.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 151.500-159.667 (scene 151.500-159.667)",
+  "why": "JUMP at 154.667s (step 0.99 vs neighbours <= 0.243)"
+ },
+ {
+  "fix": "F99",
+  "path": "runabout.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 151.500-155.933 (scene 151.500-155.933)",
+  "why": "STOP-START at 155.833s (speed 0/frame vs 0.995 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-shadow.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-leader.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe-pin.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "canoe.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 170.400-176.667 (scene 170.400-176.667)",
+  "why": "STOP-START at 173.067s (speed 1e-05/frame vs 1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "comparison-canoe.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 64.653-66.803 (scene 65.920-68.070)",
+  "why": "STOP-START at 66.533s (speed 1.6/frame vs 6.02 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "received-counter.tracks.x:fit,y:fit,angle:fit",
+  "what": "one continuous move, local 48.200-50.567 (scene 49.300-51.667)",
+  "why": "STOP-START at 49.567s (speed 0.00288/frame vs 0.926 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "galleon-projected-slip.tracks.stretchY:fit",
+  "what": "one continuous move, local 64.733-65.563 (scene 66.000-66.830)",
+  "why": "STOP-START at 66.533s (speed 0/frame vs 0.0607 around it, 4 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ordinal-index.tracks.x:fit",
+  "what": "one continuous move, local 85.483-86.967 (scene 86.917-88.400)",
+  "why": "STOP-START at 87.600s (speed 2.92/frame vs 16.7 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ordinal-index-grow.tracks.scale:fit",
+  "what": "one continuous move, local 85.483-86.967 (scene 86.917-88.400)",
+  "why": "STOP-START at 87.600s (speed 0.00585/frame vs 0.0334 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "recap-reader-index.tracks.x:fit",
+  "what": "one continuous move, local 108.583-110.400 (scene 109.317-111.133)",
+  "why": "STOP-START at 110.067s (speed 1.06/frame vs 13.3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-halo.tracks.stretchX:fit",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 2.12e-08/frame vs 0.0197 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-core.tracks.stretchX:fit",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 2.12e-08/frame vs 0.0197 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-ring.tracks.x:fit",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 9.26e-06/frame vs 2.1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "ray-speedboat-amber-head.tracks.x:fit",
+  "what": "one continuous move, local 235.067-236.333 (scene 235.067-236.333)",
+  "why": "STOP-START at 235.700s (speed 9.26e-06/frame vs 2.1 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "print-shadow.tracks.x:fit,y:fit,stretchX:fit,stretchY:fit",
+  "what": "one continuous move, local 208.667-219.200 (scene 208.667-219.200)",
+  "why": "STOP-START at 208.900s (speed 0.17/frame vs 3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "print-card.tracks.x:fit,y:fit,stretchX:fit,stretchY:fit",
+  "what": "one continuous move, local 208.667-219.200 (scene 208.667-219.200)",
+  "why": "STOP-START at 208.900s (speed 0.17/frame vs 3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "print-picture.tracks.x:fit,y:fit,scale:fit",
+  "what": "one continuous move, local 208.667-219.200 (scene 208.667-219.200)",
+  "why": "STOP-START at 208.900s (speed 0.17/frame vs 3 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "pencil-flight-2.tracks.x:fit,y:fit",
+  "what": "one continuous move, local 15.147-16.591 (scene 15.147-17.158)",
+  "why": "STOP-START at 16.533s (speed 0.417/frame vs 1.82 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "received-counter.tracks.x:fit,y:fit,angle:fit",
+  "what": "one continuous move, local 48.200-50.567 (scene 49.300-51.667)",
+  "why": "STOP-START at 49.600s (speed 0.017/frame vs 0.885 around it, 3 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "galleon-projected-slip.tracks.stretchY:fit",
+  "what": "one continuous move, local 64.733-65.563 (scene 66.000-66.830)",
+  "why": "STOP-START at 66.567s (speed 0.013/frame vs 0.0516 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "recap-reader-index.tracks.x:fit",
+  "what": "one continuous move, local 108.583-110.400 (scene 109.317-111.133)",
+  "why": "STOP-START at 110.100s (speed 2.5/frame vs 12.7 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "received-counter.tracks.x:fit,y:fit,angle:fit",
+  "what": "one continuous move, local 48.200-50.567 (scene 49.300-51.667)",
+  "why": "STOP-START at 49.600s (speed 0.0983/frame vs 0.811 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F99",
+  "path": "received-counter.tracks.x:fit,y:fit,angle:fit",
+  "what": "one continuous move, local 48.200-50.567 (scene 49.300-51.667)",
+  "why": "STOP-START at 49.533s (speed 0.173/frame vs 0.739 around it, 1 frame(s), same direction)"
+ },
+ {
+  "fix": "F10",
+  "path": "audio[score-1..7] + beats[].audio.clips",
+  "what": "removed 7 per-clip score pieces and their gainKeys",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F10",
+  "path": "music.grid",
+  "what": "measured bar grid 67.994 BPM, 4/4, bar 3.529739 s, first downbeat 0.03 s, 4-bar phrases",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F10",
+  "path": "music.edits",
+  "what": "played straight, no edits (bars 1-68 from t=0)",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F10",
+  "path": "music.fadeOut",
+  "what": "two-bar equal-power fade ending on the downbeat that closes the last phrase",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F10",
+  "path": "music.duck",
+  "what": "sidechain-style auto-duck from every audio clip: -10 dB, attack 0.12 s, release 0.5 s, pre-roll 0.1 s, hold 0.8 s",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F10",
+  "path": "master",
+  "what": "static gain to -14 LUFS integrated + 4x oversampled limiter, true peak <= -1 dBTP",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F10",
+  "path": "system/compiler/v2/player.html, system/capture/capture2.py, tools/validate_scene.py",
+  "what": "generic music bus + duck + master (identical maths), validator checks the edit grid",
+  "why": "Hadi 2026-12-10 13:55 + 13:58: one continuous music track for continuity; edits only on the bar grid; ducking computed from the dialogue (no hand-typed volume keys); professional practice, not home-made."
+ },
+ {
+  "fix": "F11",
+  "path": "section-zero-b001-035.final.json: top-level warps.table-top / warps.computer-front; root>computer.tracks (removed); restage-handoff-* .follow; system/compiler/v2/player.js (generic follow {warp})",
+  "what": "B009 camera push: the computer no longer has its own x/y/scale/angle keys (they were fitted to the cut and slid the computer across the table, up to ~11 px against the table grain). Every computer part now rides the push camera: keyboard and shadows on the table-top plane, desktop and screen on an upright card through the chassis base, both computed from the same camera (ChatGPT camera.json, 56 poses) that rendered the room, tray and book stills. Measured slide vs table now <=4 px (pose-0 px) through pose 28, residual = real 3D height of the keys.",
+  "why": "Hadi 2026-12-10 14:56: computer sliding on the table during the push is objectively wrong. Professional standard: 2.5D layer parenting, everything resting on a surface is locked to that surface's camera transform.",
+  "still_open": "Book flip (baked 12-frame dissolve inside book-rise-38..49 between two inconsistent book models) and tray growing 61%->100% on the table during the push: both come from ChatGPT's wide shot and top-down shot disagreeing; fix needs a decision (see report)."
+ },
+ {
+  "fix": "F-B009-CAM",
+  "path": "section-zero-b001-035.final.json: top-level cameras.push; camera:'push' on every filmed root layer; camera-props>tray-pass/tray-shadow-pass tracks; book-pass/book-shadow-pass/book-soft-shadow-pass; camera-room>room-pass views; tracks tilt-room-x/y; two-numbers>tilt-set>two-workshop/two-cover/two-dictionary; book-settled/tray-settled time; assets b009-remake/*; system/compiler/v2/player.js (generic named cameras); book-b008 untouched (rests on polish-book-rise-00, which is book-pass pose 0)",
+  "what": "B009 push = ONE shared camera zoom (scale 1 -> 1/0.6145, eased with the approved push pose track, same timing) applied to everything filmed: room, table, computer, keyboard, book, tray, sign. The tray now has one constant physical size on the table (no own grow/slide keys) and lands at 871x643 at (262,44) so B010-B021 tray content lines up; it never touches the keyboard (min gap 46 px, measured every frame). One book model from wide shot to overhead and through the B021 tilt (no swap to ChatGPT's second model), one constant scale, with a soft shadow matching the tray's. Clean tabletop plates (poses 30-55) and sharp tabletop (poses 8-29) re-projected from the wide workshop plate replace the smeared/streaked plates incl. room-55. One-frame drop-out of book+tray at 38.733 s closed. B021 tilt keeps the zoomed framing (room shifted so the tray stays put on the table).",
+  "why": "Hadi 17:27 2026-12-10: 'Yes, use the shared camera zoom' - one shared transform for everything in the shot; tray constant relative to table; landing framing kept for B010-B021.",
+  "verify": "every frame 36.0-48.0 s rendered at 1280x720 + spot frames to 200 s; validator 0 errors; identity re-render 0 px difference; gap check every push frame"
+ },
+ {
+  "fix": "F-B008-LAND",
+  "path": "section-zero-b001-035.final.json: tray>tray-landing-b008>tray-landing (sequence -> views)",
+  "what": "B008 tray landing: the six landing stills now advance as one continuous pose every frame (neighbour cross-fade) with the fall, instead of a stepped sequence holding each still 2-3 frames (repeated frame 1134 at 37.8 s).",
+  "why": "Hadi: no repeated/stuck frames; smooth motion everywhere.",
+  "verify": "every frame 36.0-48.0 s rendered; validator 0 errors"
+ }
+]

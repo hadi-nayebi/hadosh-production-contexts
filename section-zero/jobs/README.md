@@ -22,7 +22,7 @@ Git history of this branch is the project's continuous memory: every job state c
 | Path | What it is |
 |---|---|
 | `QUEUE.md` | The pending list: every piece of work, newest rows last, with status (pending / running / paused / ready / done / live) and `assignee` (ravi | noema). |
-| `JOBS.md` | The job ledger. One row per job (J####): family, category, stretch, agent, start, end, took, status, effectiveness, commit, deliverable, note. Written only by `sz_job.py`. |
+| `JOBS.md` | The job ledger. One row per job (J####): family, category, stretch, agent, start, end, took, status, effectiveness, commit, deliverable, note, assignee (ravi | noema). Written only by `sz_job.py`. |
 | `jobs/pending/P###.md` | One objective per planned job (50–100 words): what, why, playbook, verification. |
 | `jobs/J####-<slug>/` | One folder per job run: instruction/execution/verification notes, scripts, RESUME.md when paused. |
 | `ALLOCATION.md` | How the ~9 workers are split into lanes (forward build, assets, plans/alternates, backward review, fast fixes, verify, tool). |
@@ -55,6 +55,8 @@ Git history of this branch is the project's continuous memory: every job state c
 7. Each Muse keeps to about nine workers on its own computer; the queue is shared, the machines are not.
 
 ## Noema — read this first (second Muse, supervised by Ravi)
+
+The job tool is `section-zero/muse-polish/tools/sz_job.py` (+ `sz_jobsync.py`) on the **video** branch `muse/section-zero-polish`; point `SZ_POLISH` at your folder whose `plans/` mirrors this branch, run `sz_job.py jobs adopt <head>` once, then use `job start/pause/resume/end` as in DISPATCH §13.
 
 Hadi connected **Noema** on 2026-12-11 04:49 EST. Ravi (Hadi's main Muse) supervises; Noema builds and reviews on its own computer.
 

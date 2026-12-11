@@ -1,0 +1,240 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B046-B050 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b046-050",
+  "build_job": "P071",
+  "talking_point": "Fourth number has no room; step inside the computer (CRT push); photographs recalled",
+  "kind": "workshop→computer",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B046",
+   "title": "A fourth slot",
+   "unit": "U04",
+   "start": 307.475,
+   "end": 311.771,
+   "purpose": "A fourth slot — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M11"
+   ],
+   "written": {
+    "narration": "To give purpose a direction of its own, we’d need a fourth number.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Expand the feature bracket by one slot. A question mark holds the proposed purpose coordinate next to size, history and speed."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/workshop/voice/fourth.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "measured: line 3.40 s + 0.90 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B047",
+   "title": "The limit of the room",
+   "unit": "U04",
+   "start": 311.771,
+   "end": 317.869,
+   "purpose": "The limit of the room — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M06",
+    "M11"
+   ],
+   "written": {
+    "narration": "Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the three workshop axes at their common origin and emphasize their perpendicular geometry while the question hangs."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/workshop/voice/perpendicular.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "measured: line 5.20 s + 0.90 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B048",
+   "title": "Inside the computer",
+   "unit": "U04",
+   "start": 317.869,
+   "end": 322.365,
+   "purpose": "Inside the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M03",
+    "M11"
+   ],
+   "written": {
+    "narration": "Let’s step inside the computer and look at our map another way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Pan right toward the original tray-facing CRT. Leave the map behind as the computer comes forward. Continue through the glass into the dark volume and settle on one centered dot at the end of the workshop master."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/workshop/voice/entry.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.",
+   "timing": "measured: line 3.60 s + 0.90 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B049",
+   "title": "Recall the workshop photograph",
+   "unit": "U05",
+   "start": 322.365,
+   "end": 331.381,
+   "purpose": "Recall the workshop photograph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M08"
+   ],
+   "written": {
+    "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Recall the workshop photograph. The original vessel rays remain, and the narration names the word as the thing the two numbers give a direction to."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/review/voice/49.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #19 arrow → word — done in B049",
+   "timing": "measured: line 8.12 s + 0.90 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B050",
+   "title": "Speed gets an axis",
+   "unit": "U05",
+   "start": 331.381,
+   "end": 339.581,
+   "purpose": "Speed gets an axis — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The projected arrows rotate around their fixed junction. The workshop’s speed photograph supplies the comparison with the original plane."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/computer/voice46.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "measured: line 6.00 s + 2.20 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b046": {
+   "src": "assets/audio/voice/placeholder-ravi/B046_voice.wav",
+   "sha256": "090009c9fb89e87b526e7b5d18d4e4b32ed79c6468ed4aecc438f5da1cc7de47",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B046: \"To give purpose a direction of its own, we’d need a fourth number.\" 3.400 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b047": {
+   "src": "assets/audio/voice/placeholder-ravi/B047_voice.wav",
+   "sha256": "82e38adcf195d44da20998957c1277d21152067f4a9ee72276b6ed7b9f243b13",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B047: \"Where could its arrow go? There’s no direction left in this room that’s perpendicular to all three.\" 5.201 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b048": {
+   "src": "assets/audio/voice/placeholder-ravi/B048_voice.wav",
+   "sha256": "9a32657129818bf42ca571fbd8ab3449e2c4344a9528e1d15c7451f416493e1f",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B048: \"Let’s step inside the computer and look at our map another way.\" 3.600 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b049": {
+   "src": "assets/audio/voice/placeholder-ravi/B049_voice.wav",
+   "sha256": "efbc0afd756627f1ad0addbdd764091b08435a6caca6d9251abbdf6610663659",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B049: \"Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction.\" 8.119 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b050": {
+   "src": "assets/audio/voice/placeholder-ravi/B050_voice.wav",
+   "sha256": "49fceb3b137dd23f242d5c25a7f97968986f0105ae351e4b775fb89eccafcb49",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B050: \"Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it.\" 6.000 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b046-050": [
+   {
+    "id": "voice-b046",
+    "asset": "ravi-b046",
+    "time": [
+     307.575,
+     310.975
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B046 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+   },
+   {
+    "id": "voice-b047",
+    "asset": "ravi-b047",
+    "time": [
+     311.871,
+     317.072
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B047 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+   },
+   {
+    "id": "voice-b048",
+    "asset": "ravi-b048",
+    "time": [
+     317.969,
+     321.569
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B048 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+   },
+   {
+    "id": "voice-b049",
+    "asset": "ravi-b049",
+    "time": [
+     322.465,
+     330.584
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B049 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+   },
+   {
+    "id": "voice-b050",
+    "asset": "ravi-b050",
+    "time": [
+     331.481,
+     337.481
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B050 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+   }
+  ]
+ }
+}

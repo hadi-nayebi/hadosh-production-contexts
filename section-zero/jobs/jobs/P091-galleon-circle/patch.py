@@ -15,7 +15,7 @@ LAR = VOICE0 + 3.82                # "LAR-ger" vowel onset from waveform (3.82 s
 CLK = 2.133333                     # root "film" clock: node time = film - 2.1333 after 33.466 s (J0119; J0104 put film times on node tracks)
 FAR = LAR - 0.02 - CLK                   # loop far point 20 ms before the stressed onset (pulse rule)
 T0, T1 = FAR - 0.50, FAR + 0.50    # one loop, 1.0 s, over "among the larger boats"
-RX, RY = 26.0, 11.0                # loop size on the tilted tray (px at 720p); v19 nudge was ~13 px
+RX, RY = 22.0, 11.0                  # loop size on the tilted tray (px at 720p); v19 nudge was ~13 px
 X0, Y0 = 912.98, 319.98            # galleon rest position (box top-left track)
 
 def find(n, nid, path=()):
@@ -42,8 +42,10 @@ n = int(round((T1 - T0) / fr))
 for i in range(n + 1):
     t = round(T0 + i * fr, 6)
     th = 2 * math.pi * ease(i / n)
-    keys_x.append([t, round(X0 - RX * math.sin(th), 3), 'linear'])
-    keys_y.append([t, round(Y0 + RY * (1 - math.cos(th)), 3), 'linear'])
+    # J0119 fix (REVIEW J0133 D1): the loop stays entirely LEFT of the rest position, so the hull never reaches "Size";
+    # leftmost point (theta = pi) = far point, 20 ms before "LAR-ger"
+    keys_x.append([t, round(X0 - RX * (1 - math.cos(th)), 3), 'linear'])
+    keys_y.append([t, round(Y0 + RY * math.sin(th), 3), 'linear'])
 for k, new in (('x', keys_x), ('y', keys_y)):
     tr = g['tracks'][k]
     assert not any(isinstance(p[0], (int, float)) and T0 - 0.01 <= p[0] <= T1 + 0.01 for p in tr), 'keys already in window'
@@ -56,7 +58,7 @@ g['why'] = ("the galleon circles once on the tray over \"among the larger boats\
 
 # 2. amber ring around the galleon ---------------------------------------
 ring_parent = find(d['nodes'], 'size-column-ring')[1][-1]   # the plane-marks group
-CX, CY, ERX, ERY = 972.0, 490.0, 76.0, 27.0
+CX, CY, ERX, ERY = 980.0, 490.0, 76.0, 27.0   # J0119: centred nearer the pin (988), right edge ~13 px clear of "Size"
 # start at the front of the ellipse, go round counter-clockwise on screen (same sense as the loop: left first, away from the Size label)
 dpath = (f"M {CX:.2f} {CY+ERY:.2f} a {ERX:.2f} {ERY:.2f} 0 1 0 0 {-2*ERY:.2f} "
          f"a {ERX:.2f} {ERY:.2f} 0 1 0 0 {2*ERY:.2f}")
@@ -66,7 +68,7 @@ ring = {
     "time": [round(T0, 6), round(T1 + 0.70, 6)],
     "path": {"d": dpath, "strokes": [
         {"color": "rgb(40,16,4)", "width": 9, "cap": "round"},      # thin dark outline under the amber (amber = the project arrow amber #803a18, 4.6:1 on the tray)
-        {"color": "rgb(128,58,24)", "width": 6, "cap": "round"}]},
+        {"color": "rgb(100,42,14)", "width": 6, "cap": "round"}]},   # J0119: darker amber, measured >=4.5:1 on the graded tray (project amber rendered 3.7:1)
     "tracks": {
         "draw": [[round(T0, 6), 0], [round(T1, 6), 1, "smooth"]],
         "opacity": [[round(T0, 6), 1.0], [round(T1 + 0.30, 6), 1.0], [round(T1 + 0.65, 6), 0.0, "smooth"]]},

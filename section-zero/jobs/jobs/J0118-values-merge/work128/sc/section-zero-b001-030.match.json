@@ -1,0 +1,78 @@
+{
+ "B026": {
+  "time": [
+   157.967,
+   165.067
+  ],
+  "frames": [
+   4739,
+   4952
+  ],
+  "psnr_mean": 31.95,
+  "psnr_min": 31.78,
+  "worst_frame": 4837,
+  "frames_below_28": 0,
+  "audio_snr_db": 66.6
+ },
+ "B027": {
+  "time": [
+   165.067,
+   169.7
+  ],
+  "frames": [
+   4952,
+   5091
+  ],
+  "psnr_mean": 31.93,
+  "psnr_min": 31.41,
+  "worst_frame": 5086,
+  "frames_below_28": 0,
+  "audio_snr_db": 65.3
+ },
+ "B028": {
+  "time": [
+   169.7,
+   176.767
+  ],
+  "frames": [
+   5091,
+   5303
+  ],
+  "psnr_mean": 31.23,
+  "psnr_min": 31.15,
+  "worst_frame": 5195,
+  "frames_below_28": 0,
+  "audio_snr_db": 75.1
+ },
+ "B029": {
+  "time": [
+   176.767,
+   186.1
+  ],
+  "frames": [
+   5303,
+   5583
+  ],
+  "psnr_mean": 31.28,
+  "psnr_min": 31.07,
+  "worst_frame": 5536,
+  "frames_below_28": 0,
+  "audio_snr_db": 74.8
+ },
+ "B030": {
+  "time": [
+   186.1,
+   193.733
+  ],
+  "frames": [
+   5583,
+   5812
+  ],
+  "psnr_mean": 30.83,
+  "psnr_min": 30.69,
+  "worst_frame": 5725,
+  "frames_below_28": 0,
+  "audio_snr_db": 59.2
+ },
+ "_about": "PSNR on full 1280x720 frames, every frame 4739-5811, cut vs system render (scratch-b6/r1). Audio SNR of the system mix vs the cut soundtrack per beat (stand-in bed = cut minus voice, so high by construction); voice fit ncc 0.996-0.998."
+}

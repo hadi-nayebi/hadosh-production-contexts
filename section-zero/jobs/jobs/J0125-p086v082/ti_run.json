@@ -1,0 +1,59 @@
+{
+ "at": 578.855,
+ "delta": 3.943,
+ "requested_delta": 3.943,
+ "snap": "none",
+ "flags": [],
+ "warnings": [],
+ "changes": {
+  "section-zero-b001-035.final.json": {
+   "duration": 1,
+   "clock holds": 4,
+   "units times": 5
+  },
+  "b083-086a.json": {
+   "audio clips": 5,
+   "beats times": 10
+  },
+  "b086b-087.json": {
+   "audio clips": 5,
+   "beats times": 10
+  },
+  "b088-092b.json": {
+   "audio clips": 5,
+   "beats times": 10
+  },
+  "b093-094d.json": {
+   "audio clips": 6,
+   "beats times": 12
+  },
+  "b094e-094j.json": {
+   "audio clips": 6,
+   "beats times": 12
+  },
+  "b095-099.json": {
+   "audio clips": 5,
+   "beats times": 10
+  },
+  "b102-107.json": {
+   "audio clips": 6,
+   "beats times": 12
+  }
+ },
+ "files_changed": [
+  "b083-086a.json",
+  "b086b-087.json",
+  "b088-092b.json",
+  "b093-094d.json",
+  "b094e-094j.json",
+  "b095-099.json",
+  "b102-107.json",
+  "section-zero-b001-035.final.json"
+ ],
+ "non_canonical_files": [
+  "/home/hatch/workspace/section-zero/polish/plans/jobs/J0125-p086v082/wt2/system/scenes/section-zero/b021-025.json"
+ ],
+ "journal": {},
+ "journal_restored": 0,
+ "written": true
+}
