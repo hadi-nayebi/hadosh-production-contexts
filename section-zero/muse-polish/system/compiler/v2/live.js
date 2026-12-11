@@ -1,6 +1,7 @@
 /* Muse LIVE player (generic, video-agnostic): plays a muse-scene/2 film straight from its HTML player + JSON +
  * assets, in the browser, no MP4. Full-window stage, play/pause, scrub bar with beat markers, jump-to-beat list,
  * keyboard (space, arrows +-5 s, [ ] previous/next beat, f fullscreen), shareable ?t= (seconds or beat id).
+ * integration.playUntil (scene JSON, beat id or seconds) ends live playback at the verified prefix; ?full=1 ignores it.
  * Phone layout: PORTRAIT = optional badge strip on top, picture, control bar always visible underneath.
  * LANDSCAPE = picture fills the screen (Fullscreen API on touch devices: tried on rotation, else the first tap),
  * controls overlay the bottom and auto-hide while playing (tap shows them), badge becomes a small corner chip.
@@ -103,7 +104,8 @@
   #ml-hint{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:2147483647;pointer-events:none;
     background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:20px;font:600 14px system-ui;display:none}
   #ml-msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(160,60,20,.9);
-    padding:6px 12px;border-radius:6px;font-size:13px;display:none}`;
+    padding:6px 12px;border-radius:6px;font-size:13px;display:none;max-width:92vw;box-sizing:border-box;text-align:center}
+  #ml-msg.tap{cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.5)}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -193,7 +195,11 @@
       if (!cl && o.changelogUrl) { try { const r = await fetch(o.changelogUrl, { cache: 'no-store' }); if (r.ok) cl = await r.json(); } catch (e) {} }
       renderLog(cl, $('ml-log-in'));
     })();
-    const msg = s => { const m = $('ml-msg'); m.textContent = s; m.style.display = s ? 'block' : 'none'; };
+    const msg = (s, onTap) => { const m = $('ml-msg'); m.textContent = s; m.style.display = s ? 'block' : 'none';
+      m.classList.toggle('tap', !!onTap); m.onclick = onTap ? (e => { e.stopPropagation(); onTap(); }) : null;
+      // sit just under the version header so it is never hidden behind it
+      let top = 12; for (const b of [$('ml-badge'), o.badge]) if (b && b.getBoundingClientRect) { const r = b.getBoundingClientRect(); if (r.height && r.top < innerHeight / 3) top = Math.max(top, r.bottom + 8); }
+      m.style.top = Math.round(top) + 'px'; };
     // load progress: count finished resource fetches against the asset count (no player change needed)
     // o.spec (optional): the scene already fetched and with absolute asset URLs (the launcher pins each asset
     // to an immutable commit URL); otherwise the scene is fetched from o.sceneUrl.
@@ -204,38 +210,60 @@
     spec0 = await MuseScene.resolveIncludes(spec0, o.sceneUrl || location.href);
     if (o.spec) for (const a of Object.values(spec0.assets || {})) if (a && a.src) a.src = new URL(a.src, new URL(o.sceneUrl || location.href, location.href)).href;
     const t0load = performance.now();
-    // Preload every image in parallel (the player builds node by node, so without this the first open would
-    // fetch ~1,300 files one after another). Decoded images stay in the browser's memory cache, so the
-    // player's own loads are instant. A file that fails is replaced by a transparent pixel and listed, so a
-    // missing asset shows as a gap with a warning instead of stopping the whole film.
-    const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)(\?|$)/i, keep = [], missing = [];
+    // Preload every image (the player builds node by node, so without this the first open would fetch ~1,300
+    // files one after another). Decoded images stay in the browser's memory cache, so the player's own loads are
+    // instant. Pass 1 uses 8 parallel downloads; a picture that fails is retried twice (after 0.5 s and 2 s) at
+    // lower concurrency (4), because a short network or rate-limit blip fails several neighbours at once. A picture
+    // that still fails is asked for once more with a HEAD request: a real 404 means "missing on GitHub", anything
+    // else means "could not load" (reload helps). Either way it becomes a transparent pixel, so the film still plays.
+    const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)(\?|$)/i, keep = [], missing = [], notLoaded = [];
     const sceneBase = new URL(o.sceneUrl || location.href, location.href);
     const ents = Object.entries(spec0.assets || {}).filter(([, a]) => imgExt.test(a.src));
-    const nAssets = ents.length; let seen = 0, failed = 0;
+    const nAssets = ents.length; let seen = 0, failed = 0, retried = 0;
     const tick = () => { seen++; prog(.05, .85, seen / Math.max(1, nAssets), `pictures ${seen} / ${nAssets}`); };
     prog(.05, .85, 0, `pictures 0 / ${nAssets}`);
-    let next = 0;
-    await Promise.all(Array.from({ length: 16 }, async () => {
-      while (next < ents.length) {
-        const [id, a] = ents[next++]; const im = new Image(); im.decoding = 'async';
-        im.src = new URL(a.src, sceneBase).href;
-        try { await im.decode(); keep.push(im); }
-        catch (e) { failed++; missing.push(id); a.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='; }
-        tick();
-      }
-    }));
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const tryImg = async url => { const im = new Image(); im.decoding = 'async'; im.src = url; await im.decode(); return im; };
+    const pool = async (list, n, fn) => { let i = 0; await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) await fn(list[i++]); })); };
+    const urlOf = a => new URL(a.src, sceneBase).href, again = [];
+    await pool(ents, 8, async e => { try { keep.push(await tryImg(urlOf(e[1]))); tick(); } catch (x) { again.push(e); } });
+    await pool(again, 4, async ([id, a]) => {
+      const url = urlOf(a);
+      for (const wait of [500, 2000]) { await sleep(wait); retried++;
+        try { keep.push(await tryImg(url)); tick(); return; } catch (x) {} }
+      let st = 0; try { st = (await fetch(url, { method: 'HEAD', cache: 'no-store' })).status; } catch (x) {}
+      failed++; (st === 404 ? missing : notLoaded).push(id);
+      a.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+      tick();
+    });
     window.museLiveKeep = keep;
-    if (missing.length) console.warn('muse live: missing assets', missing);
+    if (again.length) console.warn('muse live: pictures retried', again.length, 'still failing', failed);
+    if (missing.length) console.warn('muse live: missing on GitHub (404)', missing);
+    if (notLoaded.length) console.warn('muse live: could not load (not a 404)', notLoaded);
     // the player resolves asset paths against the scene URL: give it the original URL, or a blob of the
     // prepared scene (its asset URLs are absolute then, so the base does not matter)
-    const loadUrl = o.spec ? URL.createObjectURL(new Blob([JSON.stringify(spec0)], { type: 'application/json' })) : o.sceneUrl;
+    // A failed picture was swapped for a transparent pixel in spec0; without o.spec the player would re-fetch the scene
+    // and decode the broken file again (which stops the film), so then the prepared scene is handed over as well,
+    // with every asset path made absolute first.
+    if (!o.spec && failed) for (const a of Object.values(spec0.assets || {})) if (a && a.src) a.src = new URL(a.src, sceneBase).href;
+    const loadUrl = (o.spec || failed) ? URL.createObjectURL(new Blob([JSON.stringify(spec0)], { type: 'application/json' })) : o.sceneUrl;
     prog(.85, .9, 0, 'building the film');
     const film = await MuseScene.load(loadUrl, stage);
-    const spec = film.spec, dur = spec.duration, fps = film.fps;
-    const audio = MuseAudio.create(spec, o.sceneUrl || location.href);
+    const spec = film.spec, fps = film.fps;
+    // integration.playUntil (generic): the live page plays only the verified prefix of a longer timeline.
+    // A beat id = that beat's end (follows time-inserts), a number = seconds; ?full=1 plays the whole timeline.
+    const dur = (() => {
+      const pu = (spec.integration || {}).playUntil, full = new URLSearchParams(location.search).get('full') === '1';
+      if (full || pu == null) return spec.duration;
+      const b = typeof pu === 'string' ? (spec.beats || []).find(x => x.id === pu) : null;
+      const e = b ? b.end : (typeof pu === 'number' ? pu : spec.duration);
+      return Math.max(0, Math.min(spec.duration, e));
+    })();
+    const specPlay = dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
+    const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href);
     prog(.9, 1, 0, 'sound');
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
-    window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, missing };
+    window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };
     const beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
     const review = o.review && window.museReview;
     let capEl = null;
@@ -365,7 +393,9 @@
     // ?log=0 skips the page (old behaviour: paused player at once). museLive.dismiss() closes it without playing.
     const finish = () => { const L = $('ml-load'); if (!L) return; L.remove(); document.body.classList.remove('ml-loading'); mountBadge(); ui.classList.remove('hide'); show(); fit();
       if (wantFs()) showHint();
-      if (failed) msg(`${failed} picture(s) not on GitHub yet: shown as gaps (${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ', …' : ''})`); };
+      const few = l => l.slice(0, 3).join(', ') + (l.length > 3 ? ', …' : '');
+      if (notLoaded.length) msg(`${notLoaded.length} picture(s) couldn't load (network) \u2014 tap to reload` + (missing.length ? ` \u00B7 ${missing.length} missing on GitHub` : ''), () => location.reload());
+      else if (missing.length) msg(`${missing.length} picture(s) missing on GitHub: shown as gaps (${few(missing)})`); };
     window.museLive.dismiss = finish;
     const skip = new URLSearchParams(location.search).get('log') === '0';
     if (skip) finish();

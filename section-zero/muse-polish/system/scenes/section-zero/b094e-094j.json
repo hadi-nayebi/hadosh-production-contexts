@@ -1,0 +1,164 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B094e-B094j and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b094e-094j",
+  "build_job": "P083",
+  "talking_point": "Boatness ride / ness highway: boat+ness, houseness, phrases, things people make → inventions → newness → quality of being",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B094e",
+   "title": "Boatness: tokens add",
+   "unit": "U07",
+   "start": 708.655,
+   "end": 715.855,
+   "purpose": "Boatness: tokens add — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 7.2 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094f",
+   "title": "The ness step moves to house",
+   "unit": "U07",
+   "start": 715.855,
+   "end": 721.255,
+   "purpose": "The ness step moves to house — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Take boat away, and the ness step is left. Move that step to house: houseness.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 5.4 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094g",
+   "title": "What makes a boat a boat",
+   "unit": "U07",
+   "start": 721.255,
+   "end": 727.255,
+   "purpose": "What makes a boat a boat — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 6.0 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094h",
+   "title": "Roads join: things people make",
+   "unit": "U07",
+   "start": 727.255,
+   "end": 733.855,
+   "purpose": "Roads join: things people make — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 6.6 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094i",
+   "title": "New plus ness",
+   "unit": "U07",
+   "start": 733.855,
+   "end": 739.755,
+   "purpose": "New plus ness — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 5.9 s (est); P068 replaces with the measured Ravi take"
+  },
+  {
+   "id": "B094j",
+   "title": "The quality of being",
+   "unit": "U07",
+   "start": 739.755,
+   "end": 747.655,
+   "purpose": "The quality of being — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Small and quick join too. Every ness points one far way: the quality of being. That's where boatness pointed all along.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder until Hadi approves the wording (P064/P068)",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "estimate 7.9 s (est); P068 replaces with the measured Ravi take"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {}
+}

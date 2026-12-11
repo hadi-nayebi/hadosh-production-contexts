@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 240.145,
+ "duration": 818.355,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -81,8 +81,8 @@
       "how": "A third number, straight up from the tray."
      },
      {
-      "beat": "B104",
-      "how": "GPT-3 uses 12,288 coordinates per position."
+      "beat": "B092b",
+      "how": "GPT-3 uses 12,288 coordinates per position. (was B104, retired in arc v4; carried by B092b)"
      }
     ],
     "draft": "needs Hadi"
@@ -111,8 +111,8 @@
       "how": "\"That's what the book is about\": the text calculator builds a whole book from one crossing."
      },
      {
-      "beat": "B100",
-      "how": "Doc lists Beat 100 as \"book to houseboat\" (open)."
+      "beat": "B099",
+      "how": "Doc lists Beat 100 as \"book to houseboat\" (open). (was B100, retired in arc v4; carried by B099)"
      }
     ],
     "draft": "needs Hadi"
@@ -317,8 +317,8 @@
       "how": "That step points toward the idea of a house."
      },
      {
-      "beat": "B100",
-      "how": "\"It's a boat and it's a home.\""
+      "beat": "B099",
+      "how": "\"It's a boat and it's a home.\" (was B100, retired in arc v4; carried by B099)"
      }
     ],
     "draft": "needs Hadi"
@@ -381,12 +381,12 @@
       "how": "The concept space has room for many more."
      },
      {
-      "beat": "B103",
-      "how": "The model has many more coordinates than we can show."
+      "beat": "B102",
+      "how": "The model has many more coordinates than we can show. (was B103, retired in arc v4; carried by B102)"
      },
      {
-      "beat": "B104",
-      "how": "12,288 dimensions."
+      "beat": "B092b",
+      "how": "12,288 dimensions. (was B104, retired in arc v4; carried by B092b)"
      }
     ],
     "draft": "needs Hadi"
@@ -407,8 +407,8 @@
       "how": "The word boat points us toward boatness."
      },
      {
-      "beat": "B090",
-      "how": "Split boatness into tokens: boat + ness."
+      "beat": "B092",
+      "how": "Split boatness into tokens: boat + ness. (was B090, retired in arc v4; carried by B092)"
      },
      {
       "beat": "B092",
@@ -467,8 +467,8 @@
       "how": "Third direction straight up from the tray."
      },
      {
-      "beat": "B100",
-      "how": "\"Our tray gave us three ways to compare boats.\""
+      "beat": "B099",
+      "how": "\"Our tray gave us three ways to compare boats.\" (was B100, retired in arc v4; carried by B099)"
      }
     ],
     "draft": "needs Hadi"
@@ -605,7 +605,7 @@
     "B048"
    ],
    "start": 219.745,
-   "end": 310.078,
+   "end": 314.915,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -626,8 +626,8 @@
     "B049",
     "B077"
    ],
-   "start": 310.078,
-   "end": 502.845,
+   "start": 314.915,
+   "end": 517.085,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -646,10 +646,10 @@
    "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
    "beats": [
     "B078",
-    "B086"
+    "B086e"
    ],
-   "start": 502.845,
-   "end": 565.978,
+   "start": 517.085,
+   "end": 633.455,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -670,8 +670,8 @@
     "B087",
     "B099"
    ],
-   "start": 565.978,
-   "end": 672.245,
+   "start": 633.455,
+   "end": 789.455,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -689,11 +689,11 @@
    "purpose": "Return to the concept map (houseboat as boat and home, a wooden boat borrowing two directions), admit there are more directions than we can show (12,288 in the largest GPT-3), then pose the next problem: can context change a word's direction (bank at the computer vs by the river).",
    "serves_objective": "Closes this section and hands off to the next one with an open question.",
    "beats": [
-    "B100",
+    "B102",
     "B107"
    ],
-   "start": 672.245,
-   "end": 738.178,
+   "start": 789.455,
+   "end": 818.355,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -777,31 +777,37 @@
    "$include": "section-zero/b061-065.json#/beats"
   },
   {
-   "$include": "section-zero/b066-070.json#/beats"
+   "$include": "section-zero/b066-072.json#/beats"
   },
   {
-   "$include": "section-zero/b071-075.json#/beats"
+   "$include": "section-zero/b073-077.json#/beats"
   },
   {
-   "$include": "section-zero/b076-080.json#/beats"
+   "$include": "section-zero/b078-082.json#/beats"
   },
   {
-   "$include": "section-zero/b081-085.json#/beats"
+   "$include": "section-zero/b082a-082d.json#/beats"
   },
   {
-   "$include": "section-zero/b086-090.json#/beats"
+   "$include": "section-zero/b083-086a.json#/beats"
   },
   {
-   "$include": "section-zero/b091-095.json#/beats"
+   "$include": "section-zero/b086b-087.json#/beats"
   },
   {
-   "$include": "section-zero/b096-100.json#/beats"
+   "$include": "section-zero/b088-092b.json#/beats"
   },
   {
-   "$include": "section-zero/b101-105.json#/beats"
+   "$include": "section-zero/b093-094d.json#/beats"
   },
   {
-   "$include": "section-zero/b106-107.json#/beats"
+   "$include": "section-zero/b094e-094j.json#/beats"
+  },
+  {
+   "$include": "section-zero/b095-099.json#/beats"
+  },
+  {
+   "$include": "section-zero/b102-107.json#/beats"
   }
  ],
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -8115,15 +8121,17 @@
    "section-zero/b051-055.json#/assets",
    "section-zero/b056-060.json#/assets",
    "section-zero/b061-065.json#/assets",
-   "section-zero/b066-070.json#/assets",
-   "section-zero/b071-075.json#/assets",
-   "section-zero/b076-080.json#/assets",
-   "section-zero/b081-085.json#/assets",
-   "section-zero/b086-090.json#/assets",
-   "section-zero/b091-095.json#/assets",
-   "section-zero/b096-100.json#/assets",
-   "section-zero/b101-105.json#/assets",
-   "section-zero/b106-107.json#/assets"
+   "section-zero/b066-072.json#/assets",
+   "section-zero/b073-077.json#/assets",
+   "section-zero/b078-082.json#/assets",
+   "section-zero/b082a-082d.json#/assets",
+   "section-zero/b083-086a.json#/assets",
+   "section-zero/b086b-087.json#/assets",
+   "section-zero/b088-092b.json#/assets",
+   "section-zero/b093-094d.json#/assets",
+   "section-zero/b094e-094j.json#/assets",
+   "section-zero/b095-099.json#/assets",
+   "section-zero/b102-107.json#/assets"
   ]
  },
  "cues": {
@@ -8341,15 +8349,17 @@
    "section-zero/b051-055.json#/cues",
    "section-zero/b056-060.json#/cues",
    "section-zero/b061-065.json#/cues",
-   "section-zero/b066-070.json#/cues",
-   "section-zero/b071-075.json#/cues",
-   "section-zero/b076-080.json#/cues",
-   "section-zero/b081-085.json#/cues",
-   "section-zero/b086-090.json#/cues",
-   "section-zero/b091-095.json#/cues",
-   "section-zero/b096-100.json#/cues",
-   "section-zero/b101-105.json#/cues",
-   "section-zero/b106-107.json#/cues"
+   "section-zero/b066-072.json#/cues",
+   "section-zero/b073-077.json#/cues",
+   "section-zero/b078-082.json#/cues",
+   "section-zero/b082a-082d.json#/cues",
+   "section-zero/b083-086a.json#/cues",
+   "section-zero/b086b-087.json#/cues",
+   "section-zero/b088-092b.json#/cues",
+   "section-zero/b093-094d.json#/cues",
+   "section-zero/b094e-094j.json#/cues",
+   "section-zero/b095-099.json#/cues",
+   "section-zero/b102-107.json#/cues"
   ]
  },
  "signals": {
@@ -8367,15 +8377,17 @@
    "section-zero/b051-055.json#/signals",
    "section-zero/b056-060.json#/signals",
    "section-zero/b061-065.json#/signals",
-   "section-zero/b066-070.json#/signals",
-   "section-zero/b071-075.json#/signals",
-   "section-zero/b076-080.json#/signals",
-   "section-zero/b081-085.json#/signals",
-   "section-zero/b086-090.json#/signals",
-   "section-zero/b091-095.json#/signals",
-   "section-zero/b096-100.json#/signals",
-   "section-zero/b101-105.json#/signals",
-   "section-zero/b106-107.json#/signals"
+   "section-zero/b066-072.json#/signals",
+   "section-zero/b073-077.json#/signals",
+   "section-zero/b078-082.json#/signals",
+   "section-zero/b082a-082d.json#/signals",
+   "section-zero/b083-086a.json#/signals",
+   "section-zero/b086b-087.json#/signals",
+   "section-zero/b088-092b.json#/signals",
+   "section-zero/b093-094d.json#/signals",
+   "section-zero/b094e-094j.json#/signals",
+   "section-zero/b095-099.json#/signals",
+   "section-zero/b102-107.json#/signals"
   ]
  },
  "tracks": {
@@ -9676,15 +9688,17 @@
    "section-zero/b051-055.json#/tracks",
    "section-zero/b056-060.json#/tracks",
    "section-zero/b061-065.json#/tracks",
-   "section-zero/b066-070.json#/tracks",
-   "section-zero/b071-075.json#/tracks",
-   "section-zero/b076-080.json#/tracks",
-   "section-zero/b081-085.json#/tracks",
-   "section-zero/b086-090.json#/tracks",
-   "section-zero/b091-095.json#/tracks",
-   "section-zero/b096-100.json#/tracks",
-   "section-zero/b101-105.json#/tracks",
-   "section-zero/b106-107.json#/tracks"
+   "section-zero/b066-072.json#/tracks",
+   "section-zero/b073-077.json#/tracks",
+   "section-zero/b078-082.json#/tracks",
+   "section-zero/b082a-082d.json#/tracks",
+   "section-zero/b083-086a.json#/tracks",
+   "section-zero/b086b-087.json#/tracks",
+   "section-zero/b088-092b.json#/tracks",
+   "section-zero/b093-094d.json#/tracks",
+   "section-zero/b094e-094j.json#/tracks",
+   "section-zero/b095-099.json#/tracks",
+   "section-zero/b102-107.json#/tracks"
   ]
  },
  "audio": [
@@ -11945,7 +11959,22 @@
     "path": "print-photo",
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
-  ]
+  ],
+  "playUntil": "B035",
+  "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
+  "timeline": "B036+ beat times are estimates from plans/jobs/P062-full-video/final_script.json (syllables/5.0 + pauses); P068 rewrites them once from the measured Ravi takes.",
+  "retired_beats": [
+   "B069",
+   "B070",
+   "B090",
+   "B091",
+   "B098",
+   "B100",
+   "B101",
+   "B103",
+   "B104"
+  ],
+  "fragments": "B001-B035: original five-beat fragments; B036 on: one fragment per PLN-P062 stretch (P069-P085), named first-last beat id."
  },
  "warps": {
   "_readme": "Camera homographies per pose of the B009 push camera (ChatGPT camera.json, 56 poses, the same camera that rendered the room, tray and book stills). mats[i] carries a point of that plane from its pose-0 screen position to pose i. Layers set follow {warp} to stay locked to the plane they rest on (2.5D parenting).",

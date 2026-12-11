@@ -4,6 +4,51 @@
   "show": 5,
   "entries": [
     {
+      "version": "v45",
+      "date": "2026-12-11T03:38:34-05:00",
+      "title": "Tray labels now handwritten on the tray",
+      "bullets": [
+        "Size, Longer history and More recent designs are written in dark ink on the tray",
+        "No white boxes; the writing lies flat with the grid and stays put",
+        "The photo at Beat 33 shows the same handwriting"
+      ],
+      "beats": "B021-B035",
+      "timecode": "2:11-4:00",
+      "tag": "LIVE CHANGE",
+      "commit": "8df0c2a",
+      "branch": "muse/sz-p048-traylabels"
+    },
+    {
+      "version": "v44",
+      "date": "2026-12-11T03:37:31-05:00",
+      "title": "Pictures retry; clearer loading warnings",
+      "bullets": [
+        "A picture that fails to load is tried again.",
+        "Real missing files now say: missing on GitHub.",
+        "A network hiccup says: tap to reload."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "e33f052",
+      "branch": "muse/sz-p047-live"
+    },
+    {
+      "version": "v42",
+      "date": "2026-12-11T03:25:51-05:00",
+      "title": "Player can turn the camera without double images",
+      "bullets": [
+        "Camera views now show one picture at a time, gently warped between angles.",
+        "Nothing in the current video changes yet.",
+        "It is the base for fixing the double image at the camera lift (around 2:08)."
+      ],
+      "beats": "Beat 21 tilt (coming)",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "26f22cf",
+      "branch": "muse/sz-tool-viewswarp"
+    },
+    {
       "version": "v37",
       "date": "2026-12-11T02:48:10-05:00",
       "title": "Beat 33: 'Now, back to the tray.' restored",
