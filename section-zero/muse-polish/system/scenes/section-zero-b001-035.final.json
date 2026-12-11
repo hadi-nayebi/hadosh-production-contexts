@@ -8131,7 +8131,8 @@
    "section-zero/b093-094d.json#/assets",
    "section-zero/b094e-094j.json#/assets",
    "section-zero/b095-099.json#/assets",
-   "section-zero/b102-107.json#/assets"
+   "section-zero/b102-107.json#/assets",
+   "section-zero/slates.json#/assets"
   ]
  },
  "cues": {
@@ -9698,7 +9699,8 @@
    "section-zero/b093-094d.json#/tracks",
    "section-zero/b094e-094j.json#/tracks",
    "section-zero/b095-099.json#/tracks",
-   "section-zero/b102-107.json#/tracks"
+   "section-zero/b102-107.json#/tracks",
+   "section-zero/slates.json#/tracks"
   ]
  },
  "audio": [
@@ -10826,6 +10828,9 @@
    "fadeIn": 1.0,
    "fadeCurve": "equalPower",
    "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 17.227 (old 15.082 + delta): back on the clean-dialogue clock for B033b-B035 (cut = stem + 14.733 s), like the cut's music from 217 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
+  },
+  {
+   "$include": "section-zero/slates.json#/audio_runs/slate-voice"
   }
  ],
  "master": {
@@ -11548,6 +11553,9 @@
    },
    {
     "$include": "section-zero/b031-035.json#/nodes/in-film-7"
+   },
+   {
+    "$include": "section-zero/slates.json#/nodes/slates"
    }
   ],
   "clock": [
@@ -12002,7 +12010,7 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": "B035",
+  "playUntil": "B109",
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
   "timeline": "B046-B082 and B083-B109 timed from the measured Ravi takes (P068/J0107, MANIFEST J0084): line + 0.6 s gap (0.9 s at a stretch boundary); B046-B082 spread their spare time over the gaps (more at stretch boundaries) because b041-045 and b082a-082d are fixed anchors while their builders work. B036-B045 and B082a-B082d keep their P066 windows; their builders place the takes (plans/jobs/J0107-voice-timeline/timeline.json). B001-B035 unchanged.",
   "retired_beats": [
@@ -12016,7 +12024,8 @@
    "B103",
    "B104"
   ],
-  "fragments": "B001-B035: original five-beat fragments; B036 on: one fragment per PLN-P062 stretch (P069-P085), named first-last beat id."
+  "fragments": "B001-B035: original five-beat fragments; B036 on: one fragment per PLN-P062 stretch (P069-P085), named first-last beat id.",
+  "playUntil_note_p110": "Hadi 2026-12-11 05:06: the live film must play to the end. Unbuilt beats after B035 show rough moving slates (section-zero/slates.json) until their stretch build lands; ?full=1 still works."
  },
  "warps": {
   "_readme": "Camera homographies per pose of the B009 push camera (ChatGPT camera.json, 56 poses, the same camera that rendered the room, tray and book stills). mats[i] carries a point of that plane from its pose-0 screen position to pose i. Layers set follow {warp} to stay locked to the plane they rest on (2.5D parenting).",
