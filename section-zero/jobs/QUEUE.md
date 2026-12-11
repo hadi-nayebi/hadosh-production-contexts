@@ -190,7 +190,7 @@
 | P134 | sz_job.py: job resume must work for REVIEW jobs (keeps --of); refresh_wt.py must delete files removed on live. (Renumbered from V077 report "P132" — collision with player fix P132.) | pending (tool) | 07:13 |
 | CND-7 | REVIEW CONDENSE due (6 jobs since CND-6) | pending | 07:13 |
 | P135 | End table/camera-room/camera-props/two-numbers/word-map/wordmap-names at film 240.75 (B036 opaque plate in) — latent leak under any stretch fade without slate (B078 dissolve after V077) | pending (fix, root) — do before/with V077 integrate | 07:17 |
-| P136 | Slate cards blink to bare room ~0.2 s at every one of ~74 switches — cross-fade cards in gen_slates.py | pending (fix) | 07:17 |
+| P136 | Slate cards blink to bare room ~0.2 s at every one of ~74 switches — cross-fade cards in gen_slates.py | DONE J0224 live be319ab v83 | 07:17 |
 | P137 | B038 amber ring enters during the speedboat pulse (254.75–255.10 film) — move entry to 255.42–255.65 | pending (fast fix) | 07:17 |
 | P138 | B036 entry: doubled "Longer history"/"Size" (old ink under new plaque) 240.2–240.75; plaques vs ink-label rule | pending (fix) | 07:24 |
 | P139 | B037 houseboat chip rests on the tray rim after the sink (254.3 → B038) | pending (fast fix) | 07:24 |

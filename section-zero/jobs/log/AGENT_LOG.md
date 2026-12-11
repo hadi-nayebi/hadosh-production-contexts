@@ -301,3 +301,5 @@
 | 2b66d046 | TOOL P130 root-lock | 2026-12-11 08:37:18 | running |
 | 2026-12-11 08:31:56 | 21b4f17c | P083 build B094e–j (J0206) ERRORED after ~30 min silence; build output 6f8ac76 already paused-for-verify 07:57 |
 | 2026-12-11 08:47:23 | 345bfd50 | J0235 REVIEW delta P136 on live (of J0224) PASS 6ba58c3 — tools identical, slates.json byte-reproduced, 0/1426 frames <0.9, diff = 3 files |
+| 2026-12-11 08:49:36 | a258b3b2 | J0224 P136 slate xfade DONE live be319ab v83 (reviews J0229, J0235) |
+| a352fd70 | REVIEW+INTEGRATE V141b J0233 (P141b) | 2026-12-11 08:35:44 | 2026-12-11 08:49:50 |
