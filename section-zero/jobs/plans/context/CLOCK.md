@@ -17,13 +17,15 @@ Method: cut audio 230–312 s from review-cut-2e35928.mp4 → faster-whisper bas
 | B047 | 295.46 | 300.10 | "Where" 295.36 → "three." 300.00 | — | — | 295.433 (−0.03) | 292.067 (−3.39) | |
 | B048 | 300.96 | 303.98 | "Let's" 300.86 → "way." 303.88 | — | — | 300.900 (−0.06) | 297.533 (−3.43) | camera move onset 301.07 (W-B048) |
 | B049 | 307.68 (CLK-ALL) / 307.90 (CLK-2) | 315.40 | "Remember" 307.58 / 307.80 → "direction." end 315.30 (CLK-2) | — | — | 307.933 (+0.25 / +0.03) | 304.567 (−3.11) | start differs 0.22 s between runs (segment-initial word); no black frame at 314.2: mean luma 68→67→63 (314.5)→49 (315.0), a gradual darkening |
-| B050 | 317.62 | 323.60 | "Then" 317.52 → "it." end 323.50 (CLK-2) | — | — | 317.633 (+0.01) | 314.267 (−3.35) | B051 "Those" starts 324.90 = final_clock "51" 324.900 |
+| B050 | 317.62 | 323.60 | "Then" mean 317.63 (CLK-2 317.62, CLK-R-B050 runs 317.60/317.66) → "it." end 323.60 (both runs, CLK-2 323.60) | — | — | 317.633 (+0.01) | 314.267 (−3.35) | B051 "Those" mean 324.90 = final_clock "51" 324.900 |
 
 Cross-check vs ChatGPT workshop takes (ending-cues.json take start + first word + 264.20): search 267.77 vs 267.66 (+0.11); cutter 274.26 vs 274.06 (+0.20); moves 285.32 vs 284.94 (+0.38); fourth 291.76 vs 291.76 (0.00); perpendicular 295.64 vs 295.46 (+0.18); entry 301.27 vs 300.96 (+0.31).
 
 - **Which ChatGPT clock tracks the cut:** final_clock.json, within ±0.5 s on every beat B036–B049 (it marks the beat window incl. lead-in, so small ± is expected). spec.json / HANDOFF are **3.1–3.8 s early on EVERY beat from B036**, not only from B041 — never use them for cut time.
 - **Drift:** film−cut is not constant. By voice: 12.25 (B036) → 14.33 (B037) → 13.82 (B038) → 13.33 (B039). The 10.43 offset (picture match) ≠ the voice offset (~12.2–14.3), i.e. our picture events are ~1.8–3.9 s earlier relative to our voice than the cut's are — every B036–B039 event must be timed per beat against its own voice, never with one global offset.
 - **Caveats:** whisper onsets of segment-initial words can be ~0.1–0.4 s early (workshop-take cross-check is +0.0…+0.38 later); film voice runs are Ravi placeholder takes whose leading silence is unmeasured, so film−cut by voice is ±0.3 s; B049 end and B050 not measured (outside 230–312 window).
+
+**CLK-R-B050 (2026-12-11 12:56:55–12:59 EST):** fresh independent re-verification of the B050 clock. Cut audio 313–328 s and 314–328 s (second run, shifted window) → faster-whisper base.en, +0.10 s. Raw words: plans/jobs/CLK-R-B050/words.json and words2.json. "Then" 317.60 / 317.66 (mean 317.63), "it." end 323.60 both runs, "Those" 324.88 / 324.92 (mean 324.90). CLK-2: "Then" 317.62, "it." 323.60, "Those" 324.90. All three agree within 0.04 s. Measured 317.62 stands; no CLOCK.md number changed. final_clock "50" start 317.633 = mean of the two fresh runs to 0.00 s; spec "50" start 314.267 is −3.35 s (spec is early, as on every B036–B050 beat).
 
 > reviewed 12:12 rv-9658aad8: words.json matches claims (You 238.38, Let 243.94, Which 267.56, To 291.66); waveform onsets cut 238.58 (B036, ASR 238.48: within 0.1) and 267.68 (B041, ASR 267.66) confirm; spec B036 234.64 (−3.84) ok; fourth take 27.427+0.13+264.20=291.76 ok. Status: checked.
 
