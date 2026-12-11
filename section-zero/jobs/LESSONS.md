@@ -69,3 +69,4 @@
 | 2026-12-11 06:52:27 | J0189 | COMPOSITE | JSON-M: step 5b 'warm' -> job wt always cold (~150 s/17 frames): batch frames once after audit is clean (edited in place) |
 | 2026-12-11 06:58:41 | J0201 | REVIEW | none: delta review matched expected scope; structural JSON diff vs live suffices |
 | 2026-12-11 07:00:35 | J0188 | JSON-P | JSON-M: signal 'at' assumed node clock → signals run on global film clock G (edited in place) |
+| 2026-12-11 07:00:44 | J0179 | JSON-P | none: covered by J0188 lesson |
