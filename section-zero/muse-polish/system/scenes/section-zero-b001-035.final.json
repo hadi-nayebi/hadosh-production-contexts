@@ -8133,7 +8133,11 @@
    "section-zero/b095-099.json#/assets",
    "section-zero/b102-107.json#/assets",
    "section-zero/slates.json#/assets"
-  ]
+  ],
+  "workshop-score-analysis": {
+   "src": "assets/audio/score/workshop-score.analysis.json",
+   "note": "Bar analysis of workshop-score (measured grid, reserved outro bars, bar self-similarity). Data read by tools/music_fill.py to generate music.edits; the player never loads it."
+  }
  },
  "cues": {
   "question-start": 14.5667,
@@ -9771,1068 +9775,6 @@
    "$include": "section-zero/b102-107.json#/audio_runs/voice-b102-107"
   },
   {
-   "id": "score-1",
-   "asset": "workshop-score",
-   "time": [
-    0.0,
-    31.3
-   ],
-   "sourceStart": 0.0,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeOut": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Score at offset 0 through B006 and the first part of B007. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top."
-  },
-  {
-   "id": "score-2",
-   "asset": "workshop-score",
-   "time": [
-    30.3,
-    73.905
-   ],
-   "sourceStart": 28.15714,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeIn": 1.0,
-   "fadeOut": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Extension inside B007: the score repeats 2.14286 s of itself from a matching point (crossfade at 30.8 s), so the music gains the 2.145 s the longer B007 take needs without a jump. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
-  },
-  {
-   "id": "score-3",
-   "asset": "workshop-score",
-   "time": [
-    72.905,
-    122.525
-   ],
-   "sourceStart": 72.52374,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeIn": 1.0,
-   "fadeOut": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 0.381 (old -1.764 + delta): covers the cut's -1.267 and -2.2 s stretches (within 0.47 s of both). gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
-  },
-  {
-   "id": "score-4",
-   "asset": "workshop-score",
-   "time": [
-    121.525,
-    170.545
-   ],
-   "sourceStart": 122.70708,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeIn": 1.0,
-   "fadeOut": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset -1.182 (old -3.327 + delta): covers the cut's -2.9 and -3.5 s stretches. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
-  },
-  {
-   "id": "score-5",
-   "asset": "workshop-score",
-   "time": [
-    169.545,
-    192.645
-   ],
-   "sourceStart": 171.44466,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeIn": 1.0,
-   "fadeOut": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset -1.9 (old -4.045 + delta): covers the cut's -3.9 and -4.4 s stretches. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
-  },
-  {
-   "id": "score-6",
-   "asset": "workshop-score",
-   "time": [
-    191.645,
-    213.245
-   ],
-   "sourceStart": 191.1031,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeIn": 1.0,
-   "fadeOut": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 0.542 (old -1.603 + delta): plays the score straight on through the B031 line and the B032 window (score 191.1-212.7 s, the passage's own continuation, no loop), matching the cut's music at 192-216 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
-  },
-  {
-   "id": "score-7",
-   "asset": "workshop-score",
-   "time": [
-    212.245,
-    240.145
-   ],
-   "sourceStart": 195.01792,
-   "gain": 0.0485,
-   "gainKeys": [
-    [
-     3.0,
-     1.0
-    ],
-    [
-     113.145,
-     0.993
-    ],
-    [
-     116.145,
-     0.965
-    ],
-    [
-     119.145,
-     0.949
-    ],
-    [
-     122.145,
-     0.924
-    ],
-    [
-     125.145,
-     0.861
-    ],
-    [
-     128.145,
-     0.766
-    ],
-    [
-     131.145,
-     0.728
-    ],
-    [
-     134.145,
-     0.82
-    ],
-    [
-     137.145,
-     0.89
-    ],
-    [
-     140.145,
-     0.849
-    ],
-    [
-     143.145,
-     0.738
-    ],
-    [
-     146.145,
-     0.695
-    ],
-    [
-     149.145,
-     0.761
-    ],
-    [
-     152.145,
-     0.87
-    ],
-    [
-     155.145,
-     0.954
-    ],
-    [
-     158.145,
-     0.999
-    ],
-    [
-     179.145,
-     1.0
-    ],
-    [
-     182.145,
-     0.957
-    ],
-    [
-     185.145,
-     0.892
-    ],
-    [
-     188.145,
-     0.852
-    ],
-    [
-     203.145,
-     0.841
-    ],
-    [
-     206.145,
-     0.886
-    ],
-    [
-     209.145,
-     0.926
-    ],
-    [
-     212.145,
-     0.934
-    ],
-    [
-     215.145,
-     0.882
-    ],
-    [
-     218.145,
-     0.826
-    ],
-    [
-     221.145,
-     0.83
-    ],
-    [
-     224.145,
-     0.882
-    ],
-    [
-     227.145,
-     0.953
-    ],
-    [
-     230.145,
-     0.935
-    ],
-    [
-     233.145,
-     0.86
-    ],
-    [
-     236.145,
-     0.805
-    ],
-    [
-     242.145,
-     0.83
-    ]
-   ],
-   "fadeIn": 1.0,
-   "fadeCurve": "equalPower",
-   "why": "Music halved again (x0.5, now 0.0485 = -12 dB from the original 0.194) at Hadi's request 2026-12-10 19:07: the first halving was mostly undone by the +4.8 dB master gain, so the music still sounded loud. Music bed level halved (x0.5 = -6 dB vs voice) at Hadi's request 2026-12-10 18:54 ('the background music is too loud, cut it in half'). gainKeys unchanged (relative shape). Offset 17.227 (old 15.082 + delta): back on the clean-dialogue clock for B033b-B035 (cut = stem + 14.733 s), like the cut's music from 217 s. gainKeys: slow levelling (max -3.2 dB) where the score swells, so the voice stays ~12 dB on top. Splice: 1.0 s equal-power crossfade at a matching point."
-  },
-  {
    "$include": "section-zero/b036-040.json#/audio_runs/audio-8"
   },
   {
@@ -10850,7 +9792,7 @@
   },
   "gain_db": 4.8,
   "limiter": {
-   "ceiling_db": -1.2,
+   "ceiling_db": -1.5,
    "attack_ms": 5,
    "release_ms": 50,
    "oversample": 4
@@ -11568,6 +10510,9 @@
    },
    {
     "$include": "section-zero/b041-045.json#/nodes/in-film-b041"
+   },
+   {
+    "$include": "section-zero/b078-082.json#/nodes/in-film-b078"
    },
    {
     "$include": "section-zero/b082a-082d.json#/nodes/in-film-b082a"
@@ -14494,6 +13439,7 @@
  "spaces": {
   "$include": [
    "section-zero/b041-045.json#/spaces",
+   "section-zero/b078-082.json#/spaces",
    "section-zero/b082a-082d.json#/spaces",
    "section-zero/b083-086a.json#/spaces"
   ]
@@ -14501,8 +13447,166 @@
  "styles": {
   "$include": [
    "section-zero/b041-045.json#/styles",
+   "section-zero/b078-082.json#/styles",
    "section-zero/b082a-082d.json#/styles",
    "section-zero/b083-086a.json#/styles"
   ]
+ },
+ "music": {
+  "asset": "workshop-score",
+  "gain": 0.06,
+  "grid": {
+   "bpm": 67.994,
+   "beats_per_bar": 4,
+   "beat_s": 0.882435,
+   "bar_s": 3.529739,
+   "downbeat_s": 0.03,
+   "phrase_bars": 4,
+   "sections_at_bars": [
+    9,
+    45,
+    65,
+    69
+   ],
+   "measured_by": "tools/measure_music_grid.py (spectral-flux onsets, autocorrelation tempo, least-squares bar-line fit; 63 bars, offset IQR -10.0..+3.6 ms, drift -6.3 ms)"
+  },
+  "plan": {
+   "analysis": "workshop-score-analysis",
+   "start_bar": 1,
+   "anchors": [
+    {
+     "beat": "B036",
+     "bar": 65,
+     "why": "U04 lift into the third number: the score's section change (bar 65) opens the new space, as in MUSIC-EXT §2."
+    },
+    {
+     "beat": "B049",
+     "bar": 1,
+     "why": "U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
+    },
+    {
+     "beat": "B078",
+     "bar": 45,
+     "why": "U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
+    },
+    {
+     "beat": "B087",
+     "bar": 13,
+     "why": "U07 dictionary, text calculator, tree and the boatness ride: section B from its second phrase."
+    }
+   ],
+   "ending": {
+    "bars": [
+     63,
+     74
+    ],
+    "why": "The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
+   },
+   "xfade": {
+    "seam_hi": 0.7,
+    "seam_lo": 0.4,
+    "beats": [
+     1,
+     1,
+     2
+    ]
+   },
+   "fill": {
+    "jump": 0.25,
+    "off_phrase": 0.6,
+    "backward": 0.15,
+    "prefer_late": 0.5,
+    "cue_seam_weight": 1.0
+   },
+   "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits."
+  },
+  "duck": {
+   "source": "voice",
+   "depth_db": -6,
+   "attack_s": 0.04,
+   "preroll_s": 0.12,
+   "release_s": 0.6,
+   "hold_s": 1.0,
+   "rate_hz": 100,
+   "why": "Player-computed sidechain duck from the clip spans (no hand keys). STANDARDS §7: attack 20-50 ms, release 500-750 ms, hold through gaps < 1 s; preroll so the first syllable is clean. Voice already sits ~25 dB over the music, so -6 dB only lets the music breathe in pauses."
+  },
+  "why": "ONE continuous score for the whole film (Hadi 13:55 2026-12-10: one music bed, edits only on bar lines / phrase boundaries, short equal-power crossfades, auto-duck). Replaces the 7 hand-placed clips that copied ChatGPT's sub-bar retimes and its off-grid 4.73-bar jump at 212.2 s. workshop-score.mp3 is the only score (no stems, no lossless), so the extension past 4:22 reuses its own bars on its own grid.",
+  "edits": [
+   {
+    "bars": [
+     1,
+     64
+    ],
+    "at": 0.03,
+    "pre_s": 0.03,
+    "why": "score from its first bar on the film grid"
+   },
+   {
+    "bars": [
+     61,
+     68
+    ],
+    "at": 225.9333,
+    "xfade_beats": 1,
+    "seam": 0.791,
+    "why": "fill: loop seam 0.79 (bar 64 -> 61)"
+   },
+   {
+    "bars": [
+     49,
+     64
+    ],
+    "at": 254.1712,
+    "xfade_beats": 1,
+    "seam": 0.789,
+    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
+   },
+   {
+    "bars": [
+     1,
+     58
+    ],
+    "at": 310.647,
+    "xfade_beats": 2,
+    "seam": 0.318,
+    "why": "anchor: bar 1 on B049 (311.875 s, downbeat -1.228 s) - U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
+   },
+   {
+    "bars": [
+     45,
+     66
+    ],
+    "at": 515.3719,
+    "xfade_beats": 2,
+    "seam": -0.138,
+    "why": "anchor: bar 45 on B078 (514.217 s, downbeat +1.155 s) - U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
+   },
+   {
+    "bars": [
+     1,
+     56
+    ],
+    "at": 593.0262,
+    "xfade_beats": 1,
+    "seam": 0.415,
+    "why": "fill: loop seam 0.41 (bar 66 -> 1)"
+   },
+   {
+    "bars": [
+     63,
+     74
+    ],
+    "at": 790.6915,
+    "xfade_beats": 2,
+    "seam": 0.284,
+    "why": "anchor: bar 63 on (end) (829.711 s, downbeat -39.019 s) - The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
+   }
+  ],
+  "generated": {
+   "by": "tools/music_fill.py",
+   "times": "scene",
+   "end_s": 829.711,
+   "closing_downbeat_s": 833.048
+  }
  }
 }
