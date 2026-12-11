@@ -11911,7 +11911,38 @@
  },
  "cues": {},
  "tracks": {},
- "assets": {},
+ "assets": {
+  "ravi-b001": {
+   "src": "assets/audio/voice/placeholder-ravi/B001_ravi.wav",
+   "sha256": "b3ac9fdd8a8173406dbd912cd1a5252d7c184f9d88353f5b96b641f577dbcf11",
+   "note": "Ravi TTS take (not Hadi's voice) for B001: \"Have you ever wondered how a language model turns words into numbers without losing their meaning?\" 4.908 s (take 4.908 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b002": {
+   "src": "assets/audio/voice/placeholder-ravi/B002_ravi.wav",
+   "sha256": "7f82045ff8eef996a48843f0c4d34457428929d7c04affa37de7285010bc5dce",
+   "note": "Ravi TTS take (not Hadi's voice) for B002: \"Suppose I gave you every word in English, and asked you to do one thing.\" 3.820 s (take 3.820 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b003": {
+   "src": "assets/audio/voice/placeholder-ravi/B003_ravi.wav",
+   "sha256": "6f61318e83765adf5c5163ad588c9e39a365ae3c023247ccacccc2dea830d37b",
+   "note": "Ravi TTS take (not Hadi's voice) for B003: \"Turn each word into numbers in such a way that a computer could understand what they mean.\" 4.807 s (take 4.807 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b004": {
+   "src": "assets/audio/voice/placeholder-ravi/B004_ravi.wav",
+   "sha256": "8bb81dc925101e68c441f1aec31c3fb74fea39c734b8d87c2ac2825e6c2dc4f7",
+   "note": "Ravi TTS take (not Hadi's voice) for B004: \"Where would you begin?\" 1.090 s (take 1.090 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b005": {
+   "src": "assets/audio/voice/placeholder-ravi/B005_ravi.wav",
+   "sha256": "0fb49165a37240edba7f9a5c3bc65b8534aada69deeabeed2626060e61dd2819",
+   "note": "Ravi TTS take (not Hadi's voice) for B005: \"At a few points, we will stop just where that idea runs into trouble.\" 3.176 s (take 3.176 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b006": {
+   "src": "assets/audio/voice/placeholder-ravi/B006_ravi.wav",
+   "sha256": "d30848da6bdbd12780aece81a3c5b9d8b8a91ad4ca5573a850617e66ef713064",
+   "note": "Ravi TTS take (not Hadi's voice) for B006: \"Before the answer appears, try to find the next move.\" 3.680 s (take 3.680 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  }
+ },
  "audio_runs": {
   "audio-1": [
    {
@@ -11928,7 +11959,7 @@
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-01",
-     "ravi": null,
+     "ravi": "ravi-b001",
      "previous": null
     }
    },
@@ -11945,7 +11976,7 @@
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-02",
-     "ravi": null,
+     "ravi": "ravi-b002",
      "previous": null
     }
    },
@@ -11963,7 +11994,7 @@
     "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-03",
-     "ravi": null,
+     "ravi": "ravi-b003",
      "previous": null
     }
    },
@@ -11980,7 +12011,7 @@
     "fadeCurve": "linear",
     "voices": {
      "hadi": "voice-04",
-     "ravi": null,
+     "ravi": "ravi-b004",
      "previous": null
     }
    },
@@ -11995,7 +12026,7 @@
     "why": "Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-05",
-     "ravi": null,
+     "ravi": "ravi-b005",
      "previous": null
     }
    },
@@ -12010,7 +12041,7 @@
     "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "line-b006",
-     "ravi": null,
+     "ravi": "ravi-b006",
      "previous": null
     }
    }
