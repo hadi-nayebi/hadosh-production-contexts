@@ -2,6 +2,7 @@
 Page source is managed by the artifact builder, so its history lives here: one line per version, newest first.
 Ask: artifact_status slug section-zero-dashboard lists the full request text per version.
 
+- v6 (2026-12-11 15:49) — branch links, top screen untouched (Hadi 15:47): Live film tile → Watch live + Video branch (muse/section-zero-polish); Jobs tile → Job branch (muse/sz-jobs); small History link under tiles → muse/sz-dashboard.
 - v5 (2026-12-11 15:40) — PROGRESSIVE DISCLOSURE + VARIED TYPE rebuild (Hadi 15:34: dashboard got LESS dyslexic-friendly). Top = 11 big tiles on one phone screen (one number + name, red/amber edge); tap tile → rows; tap row → detail (sentences, source, read time only there); one tile open at a time, open state remembered. Type: Baloo 2 numbers, Oswald section names, Work Sans labels, Atkinson Hyperlegible detail. Open: fonts not seen in audit captures (CDN blocked there) — confirm on Hadi's phone; 11 tiles may still be too many.
 - v4 (2026-12-11 15:17) — hourly fixes: dormant swarms fold into "N waiting" strip; header shows collector version + age; ghost jobs dashed grey "no agent"; amber "numbers disagree" on mismatch rows; amber unlabelled targets. Lesson: added strips/labels → Hadi judged it LESS readable.
 - v3 (2026-12-11 12:50) — ORIGINS section (main/context/learning/reviews/Noema) + Noema mirror block.
