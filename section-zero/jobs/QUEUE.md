@@ -151,3 +151,7 @@
 | P097 | assets ahead B046-060 | RUNNING J0165 noema (plaques/void labels/wire built locally, VERIFY FAIL fix jobs F1-F4 in doc; jobs/J0143-p097-assets/) | 05:20 |
 | P113 | earlier-parts improvements + transcript audit | PAUSED J0166 noema OBSERVE/PLAN done, ranked jobs ready for allocation (jobs/J0144-p112-earlier/) | 05:20 |
 | P075/P076 | plan proposals by Noema (assignee stays ravi, NOT claimed) | docs jobs/noema-proposals/ | 05:20 |
+- 05:25 EST J0113/J0137 DONE: P101 asset cache + P100 runner live (b5710e3); runner pid in plans/render_requests/runner.pid. Loads still 32-41 s idle / 90-120 s under load (player decode-bound): follow-ups in plans/jobs/J0113-p101-renderinfra/REPORT.md.
+| P113 | Player: parallel/lazy image decode so scene load <30 s (generic live.js/player.js; PLAN+REVIEW) | pending (tool) | 05:26 |
+| P114 | Render infra follow-ups: scene load outside fast cap, reuse one browser context, restore P100 pause extras lost in P103 merge (--wait reason, ready-if-renders-done), runner stop kills renders | pending (tool) | 05:26 |
+| P115 | TOOL condense (9 jobs) + REVIEW condense (10 jobs) | pending (condense) | 05:26 |

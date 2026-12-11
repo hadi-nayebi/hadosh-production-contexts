@@ -179,7 +179,7 @@
 | 96a9ae2c | J0108 P093 B033 lets — 6648604, review pass, not merged | 2026-12-11 03:53:22 | 2026-12-11 04:17:23 |
 | b64d1629 | J0109 P094 backward review pass 1 — PAUSED, frames 80-240 rendering | 2026-12-11 04:04:29 | 2026-12-11 04:23:16 |
 | 527d499d | J0098 P078 b082a-d build — PAUSED 5a09176 | 2026-12-11 03:30:12 | 2026-12-11 04:38:11 |
-| dbf38702 | J0113 P101+P100 render infra | 2026-12-11 04:26:27 | running |
+| dbf38702 | J0113 P101+P100 render infra | 2026-12-11 04:26:27 | 2026-12-11 05:25:15 done (J0137, merged b5710e3) |
 | 8d67b836 | J0087 voice modes — 8c5a94a PASS J0111, live 7b9932f | 2026-12-11 02:58:14 | 2026-12-11 04:56:00 |
 | 9df64270 | J0114 review J0069 e250857 — errored, runtime restart drain | 2026-12-11 04:36:06 | 2026-12-11 04:37:20 |
 | bf8634c0 | J0069 worker P054b+c — partial frames | — | 2026-12-11 04:42:05 |
