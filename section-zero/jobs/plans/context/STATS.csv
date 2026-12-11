@@ -20,3 +20,9 @@ CTX-G1-B036,B036,G1,12:10:40,12:11:38,1.0,20,14,5,0,0,2,yes,rv-c9ef56ab (14 even
 STYLE-b041-045,b041-045,STYLE,12:10:46,12:12:20,1.6,13,11,4,0,0,2,yes,rv-c9ef56ab (claim4 pixel unverified; 11 cited rows),0,0,0,no,y
 SRCMAP,ALL,SOURCE_MAP,12:12:12,12:13:05,0.9,19,17,4,1,0,2,yes,rv-c9ef56ab (claim4 cites final_clock time as match time; mapping holds),0,0,0,no,na
 CTX-L-B038,B038,L,12:13:54,12:15:31,1.6,26,9,5,0,0,2,yes,rv-11c73bda (5/5 claims ok vs live d36ccde9 + cut-keys; report claimed sourced 24, reviewer-counted 9 per brief rule; NOT IN LIVE bullet unsourced),0,14,2,no,y
+STYLE-b046-050,b046-050,STYLE,12:17:24,12:19:53,2.5,19,19,5,0,0,0,yes,rv-6df1f428 (5/5 claims ok vs workshop/ending.py entry.py timeline.py computer/identities.py; 19 cited rows; STYLE reference file for PLAN),0,0,0,no,y
+CTX-L-B039,B039,L,12:13:57,12:15:48,1.9,26,22,5,0,0,2,no,rv-6df1f428 (5/5 claims ok vs B039.md STABLE/EVENTS + 15 cut frames present; live-fragment re-fetch not done in cap — local wt copy is a different format; authority flower/ NOT reopened per report — effective=no),0,16,2,no,n
+FIX-MD,ALL,FIX,12:18:06,12:19:16,1.2,0,653,5,0,1231,3,yes,rv-6df1f428 (5/5 sample lines verbatim in B039/B055/B045.md; src:MISSING now 0 across B*.md; claim3 src is memory pointers only — H-pass gap, noted),0,0,88,no,na
+REVIEW-rv-c9ef56ab,REVIEW,REVIEW,12:13:58,12:14:45,0.8,0,4,4,0,0,1,yes,rv-6df1f428 (summary matches STATS.csv rows: CLK-2 5/5, G1-B036 5/5, STYLE 4/1 unverified, SRCMAP 4/1 wrong; authority note on G1 matches row),0,0,0,no,na
+CPT-B011-B015,B011-B015,CPT,12:22:25,12:24:55,2.5,10,10,5,0,0,2,no,rv-ctx1228,0,0,0,no,n
+CTX-G2-B036,B036,G2,12:22:34,12:23:30,0.9,0,7,5,0,0,2,yes,rv-ctx1228,0,6,2,no,y
