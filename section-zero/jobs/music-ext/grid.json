@@ -1,0 +1,36 @@
+{
+ "bpm": 67.994,
+ "beats_per_bar": 4,
+ "beat_s": 0.882435,
+ "bar_s": 3.529739,
+ "downbeat_s": 0.03,
+ "phrase_bars": 4,
+ "sections_at_bars": [
+  9,
+  45,
+  65,
+  69
+ ],
+ "check": {
+  "bars_measured": 63,
+  "method": "onset peaks at the bar lines, least-squares line fit",
+  "offset_iqr_ms": [
+   -10.0,
+   3.6
+  ],
+  "drift_ms_first_last10": -6.3,
+  "bar_lag_similarity": {
+   "1": 0.348,
+   "2": 0.25,
+   "4": 0.594,
+   "8": 0.344,
+   "16": 0.235
+  },
+  "low_band_strength_by_beat": [
+   0.865,
+   0.768,
+   0.559,
+   0.539
+  ]
+ }
+}

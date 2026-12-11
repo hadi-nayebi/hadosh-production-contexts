@@ -1,0 +1,283 @@
+{
+ "music": {
+  "asset": "workshop-score",
+  "gain": "<<EXECUTE: 0.0485 x loudness-match factor, see AUD-M row 4>>",
+  "grid": {
+   "bpm": 67.994,
+   "beats_per_bar": 4,
+   "beat_s": 0.882435,
+   "bar_s": 3.529739,
+   "downbeat_s": 0.03,
+   "phrase_bars": 4,
+   "sections_at_bars": [
+    9,
+    45,
+    65,
+    69
+   ],
+   "measured_by": "tools/measure_music_grid.py (spectral-flux onsets, autocorrelation tempo, least-squares bar-line fit; 63 bars, offset IQR -10.0..+3.6 ms, drift -6.3 ms)"
+  },
+  "edits": [
+   {
+    "bars": [
+     1,
+     64
+    ],
+    "at": 0.03,
+    "pre_s": 0.03,
+    "unit": "U01-U04",
+    "why": "Score from its first bar, played straight (no edit) through B001-B034: the old joins at 30.3, 72.9, 121.5, 169.5 and 191.6 s were sub-bar retimes copied from the cut; whole-bar rounding of each is 0 bars, so they disappear."
+   },
+   {
+    "bars": [
+     61,
+     68
+    ],
+    "at": 225.9333,
+    "xfade_beats": 0.5,
+    "unit": "U04",
+    "why": "One 4-bar phrase repeat (bars 61-64 again; loop seam 0.79, best phrase seam in section C) replaces the off-grid 4.73-bar jump-back at 212.2 s, so the section change at bar 65 lands on the B035/B036 boundary (240.052 vs 240.145 s)."
+   },
+   {
+    "bars": [
+     53,
+     68
+    ],
+    "at": 254.1712,
+    "xfade_beats": 1,
+    "unit": "U04",
+    "why": "Extension: 16-bar loop back to bar 53 (seam 0.76) carries U04 (camera lift, computer entry) to the U05 boundary."
+   },
+   {
+    "bars": [
+     1,
+     4
+    ],
+    "at": 310.647,
+    "xfade_beats": 2,
+    "unit": "U05",
+    "why": "New cue for \"inside the computer\": the score restarts from its opening (sparse intro texture, bar self-similarity 0.83)."
+   },
+   {
+    "bars": [
+     1,
+     6
+    ],
+    "at": 324.766,
+    "xfade_beats": 1,
+    "unit": "U05",
+    "why": "Intro ostinato extended in place (seam 0.99)."
+   },
+   {
+    "bars": [
+     1,
+     56
+    ],
+    "at": 345.9444,
+    "xfade_beats": 1,
+    "unit": "U05-U06",
+    "why": "Opening -> section B -> section C (bar 45 = the map section, first heard at B025) arrives at the U06 concept-map boundary (k=142)."
+   },
+   {
+    "bars": [
+     59,
+     64
+    ],
+    "at": 543.6098,
+    "xfade_beats": 1,
+    "unit": "U06",
+    "why": "Skip bars 57-58 (seam 0.44) so U06 ends on the phrase end (bar 64) at the U07 boundary."
+   },
+   {
+    "bars": [
+     13,
+     35
+    ],
+    "at": 564.7882,
+    "xfade_beats": 2,
+    "unit": "U07",
+    "why": "New cue for the dictionary / text calculator: section B from its second phrase."
+   },
+   {
+    "bars": [
+     30,
+     36
+    ],
+    "at": 645.9722,
+    "xfade_beats": 1,
+    "unit": "U07",
+    "why": "Fit to U07 length (seam 0.59); ends on a phrase end."
+   },
+   {
+    "bars": [
+     1,
+     12
+    ],
+    "at": 670.6804,
+    "xfade_beats": 2,
+    "unit": "U08",
+    "why": "Return to the workshop: the opening material again (story payoff of the workshop motif)."
+   },
+   {
+    "bars": [
+     69,
+     74
+    ],
+    "at": 713.0373,
+    "xfade_beats": 1,
+    "unit": "U08-end",
+    "why": "The score's own outro (bars 69-73) and decay (bar 74 at -42 dB, file ends 262.03 s) close the film; seam 0.42."
+   }
+  ],
+  "fadeOut": {
+   "at": 236.5225,
+   "dur": 3.529739,
+   "why": "TEMPORARY: the built film ends at 240.145 s (B035). One-bar equal-power fade from the downbeat at 236.523 s (bar 64, second time) to the bar-65 downbeat at 240.052 s. Delete when the duration extends past 240.145 s."
+  },
+  "duck": {
+   "source": "audio clips (all; shutter lies inside voice-b033-01)",
+   "depth_db": -6,
+   "attack_s": 0.04,
+   "preroll_s": 0.12,
+   "release_s": 0.6,
+   "hold_s": 1.0,
+   "rate_hz": 100
+  },
+  "why": "ONE continuous score (Hadi 13:55): one bar grid for the whole film, edits only on downbeats (phrase boundaries preferred), short equal-power crossfades, auto-duck computed by the player from the voice clips (no hand-typed duck keys), a new cue only at a unit boundary. Replaces the 7 score clips score-1..7."
+ },
+ "table": [
+  [
+   1,
+   [
+    1,
+    64
+   ],
+   0.03,
+   225.933,
+   64,
+   null,
+   "U01-U04"
+  ],
+  [
+   2,
+   [
+    61,
+    68
+   ],
+   225.933,
+   254.171,
+   8,
+   0.5,
+   "U04"
+  ],
+  [
+   3,
+   [
+    53,
+    68
+   ],
+   254.171,
+   310.647,
+   16,
+   1,
+   "U04"
+  ],
+  [
+   4,
+   [
+    1,
+    4
+   ],
+   310.647,
+   324.766,
+   4,
+   2,
+   "U05"
+  ],
+  [
+   5,
+   [
+    1,
+    6
+   ],
+   324.766,
+   345.944,
+   6,
+   1,
+   "U05"
+  ],
+  [
+   6,
+   [
+    1,
+    56
+   ],
+   345.944,
+   543.61,
+   56,
+   1,
+   "U05-U06"
+  ],
+  [
+   7,
+   [
+    59,
+    64
+   ],
+   543.61,
+   564.788,
+   6,
+   1,
+   "U06"
+  ],
+  [
+   8,
+   [
+    13,
+    35
+   ],
+   564.788,
+   645.972,
+   23,
+   2,
+   "U07"
+  ],
+  [
+   9,
+   [
+    30,
+    36
+   ],
+   645.972,
+   670.68,
+   7,
+   1,
+   "U07"
+  ],
+  [
+   10,
+   [
+    1,
+    12
+   ],
+   670.68,
+   713.037,
+   12,
+   2,
+   "U08"
+  ],
+  [
+   11,
+   [
+    69,
+    74
+   ],
+   713.037,
+   734.216,
+   6,
+   1,
+   "U08-end"
+  ]
+ ],
+ "end_bar_time": 734.216
+}
