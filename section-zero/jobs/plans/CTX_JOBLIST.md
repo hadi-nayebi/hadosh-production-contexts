@@ -410,7 +410,7 @@
 | 0406 | B034 | S | pending |
 | 0407 | B035 | S | pending |
 | 0408 | B036 | S | done 13:53 CTX-S-B036 |
-| 0409 | B037 | S | done-partial 13:57 CTX-S-B037 (report written; beat-file STORY/VISUAL not yet written) |
+| 0409 | B037 | S | done 14:04 CTX-S-B037 |
 | 0410 | B038 | S | pending |
 | 0411 | B039 | S | pending |
 | 0412 | B040 | S | pending |
@@ -2013,15 +2013,15 @@
 | 2013 | B036/B037/HAND | REVIEW | done 13:54 CLOSE-1337 (review report + 2 STATS rows written; H-B036 dup-done; H-B037 dedup noted; 4.5 min, over 3-min cap) |
 | 2014 | B036/B037 | REVIEW | done 14:00 REVIEW-H-B036-H-B037 |
 | 2015 | B036/B037 | REVIEW | done 14:02 REVIEW-S-B036-S-B037 |
-| 2016 | B041 | CODE | done-partial 14:03 CTX-CODE-B041 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
-| 2017 | B042 | CODE | pending (report written 14:01, needs review; worker interrupted) |
+| 2016 | B041 | CODE | done 14:05 CTX-CODE-B041 |
+| 2017 | B042 | CODE | done 14:08 CTX-CODE-B042 (reviewed, effective no — STATS row exists) |
 | 2018 | B043 | CODE | done-partial 14:03 CTX-CODE-B043 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
 | 2019 | B044 | CODE | done-partial 14:03 CTX-CODE-B044 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
 | 2020 | B041-045 | DOC | done-partial 14:03 CTX-DOC-B041-045 (report written; NO STATS row — self-marked, review owed) |
-| 2021 | B045 | CODE | RUNNING 14:04 CTX-CODE-B045 |
-| 2022 | B046 | CODE | pending |
-| 2023 | B047 | CODE | pending |
-| 2024 | B048 | CODE | pending |
+| 2021 | B045 | CODE | done-partial 14:07 CTX-CODE-B045 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2022 | B046 | CODE | RUNNING 14:08 CTX-CODE-B046 |
+| 2023 | B047 | CODE | RUNNING 14:08 CTX-CODE-B047 |
+| 2024 | B048 | CODE | RUNNING 14:08 CTX-CODE-B048 |
 | 2025 | B049 | CODE | pending |
 | 2026 | B050 | CODE | pending |
 | 2027 | B051 | CODE | pending |
@@ -2044,17 +2044,23 @@
 | 2044 | B068 | CODE | pending |
 | 2045 | B069 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
-| 2047 | B036-040 | DOC | RUNNING 14:03 CTX-DOC-B036-040 |
+| 2047 | B036-040 | DOC | done 14:06 CTX-DOC-B036-040 |
 | 2048 | B046-050 | DOC | pending |
 | 2049 | B051-055 | DOC | pending |
 | 2050 | B056-060 | DOC | pending |
 | 2051 | B061-065 | DOC | pending |
 | 2052 | B066-070 | DOC | pending |
-| 2053 | B036 | CODE | RUNNING 14:04 CTX-CODE-B036 |
-| 2054 | B037 | CODE | RUNNING 14:04 CTX-CODE-B037 |
-| 2055 | B038 | CODE | RUNNING 14:02 CTX-CODE-B038 |
-| 2056 | B039 | CODE | RUNNING 14:03 CTX-CODE-B039 |
-| 2057 | B040 | CODE | pending (HQ hq-20261211-1356; B036-B040 missing from 13:57 rows) |
-| 2058 | B036/B037 | REVIEW | RUNNING 14:02 CLOSE-S-B036-S-B037 |
-| 2059 | B041/B042 | REVIEW | pending |
-| 2059 | B041/B043/B044/DOC | REVIEW | RUNNING 14:03 REVIEW-CODE-DOC-B041-045 |
+| 2053 | B036 | CODE | done-partial 14:07 CTX-CODE-B036 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2054 | B037 | CODE | done-partial 14:07 CTX-CODE-B037 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2055 | B038 | CODE | done-partial 14:07 CTX-CODE-B038 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2056 | B039 | CODE | done-partial 14:07 CTX-CODE-B039 (report + PICTURE in file; NO STATS row — self-marked, review owed) |
+| 2057 | B040 | CODE | RUNNING 14:08 CTX-CODE-B040 |
+| 2058 | B036/B037 | REVIEW | done 14:04 CLOSE-S-B036-S-B037 |
+| 2059 | B042 | REVIEW | done 14:08 REVIEW-CODE-B042 |
+| 2060 | B041/B043/B044/DOC | REVIEW | done 14:05 REVIEW-CODE-DOC-B041-045 (CODE-B041 yes, CODE-B043 yes, CODE-B044 no — bad pair/beat41.py line cites, closer owed; DOC-B041-045 no — 0 of 11 HADI bullets in beat files, closer owed) |
+| 2061 | B036/B037/B038/B039/B045 | REVIEW | done 14:10 REVIEW-CODE-B036-B039-B045 (B036 yes, B037 yes, B038 yes, B039 no — PICTURE table untagged, closer owed; B045 yes) |
+| 2062 | B044 | REVIEW | RUNNING 14:08 CLOSE-CODE-B044 |
+| 2063 | B041-045 | REVIEW | RUNNING 14:08 CLOSE-DOC-B041-045 |
+| 2064 | B036/B037 | REVIEW | duplicate-done 14:08 (dup of row 2061, other dispatcher) |
+| 2065 | B038/B039 | REVIEW | duplicate-done 14:08 (dup of row 2061, other dispatcher) |
+| 2066 | B045/DOC-B036-040 | REVIEW | duplicate-done 14:08 (dup of rows 2061/2063, other dispatcher) |
