@@ -673,14 +673,34 @@ def origins(jl, sx, nq):
                  'last_hour_jobs': learn_h, 'status': 'active' if (lmin is not None and lmin < 70) else 'silent',
                  'detail': f"last knowledge output {learn_last or 'none'} ({lmin} min ago); {len(learn_docs)} knowledge docs; newest {os.path.basename(learn_docs[-1]) if learn_docs else 'none'}",
                  'source': src(lf)})
-    # reviews: last obs file + REVIEW_LOG last pass
-    obs = sorted(glob.glob(P + '/review/obs/OBS_*.md'), key=os.path.getmtime)
-    rev_last = hm(mtime(obs[-1])) if obs else None
-    rev_min = round((NOW - mtime(obs[-1])).total_seconds() / 60) if obs else None
-    rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
-                 'last_hour_jobs': 0, 'status': 'silent' if (rev_min is None or rev_min > 120) else 'active',
-                 'detail': f"last pass {rev_last or 'none'} ({rev_min} min ago); no observation file in the last hour",
-                 'source': src(obs[-1]) if obs else {'file': 'plans/review/obs/ (none)', 'read_at': hm(NOW)}})
+    # reviews: v13 — the new loop sz-reviews-git-memory (Hadi 15:58) writes
+    # hidden_files/git-review/LOG.md (runs 16:20, 16:33); the old obs files in
+    # plans/review/obs/ stopped at 08:53, so the origin read "silent" for 7 h
+    # while the new loop was working. Read the LOG first, obs only as fallback.
+    glog = os.path.normpath(os.path.join(OUTDIR, '..', 'git-review', 'LOG.md'))
+    rev_times = []
+    try:
+        for l in read_lines(glog):
+            m = re.match(r'## (\d{4}-\d{2}-\d{2} \d{2}:\d{2})', l)
+            if m: rev_times.append(datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ))
+    except Exception: pass
+    if rev_times:
+        rev_last_dt = max(rev_times)
+        rev_last = hm(rev_last_dt)
+        rev_min = round((NOW - rev_last_dt).total_seconds() / 60)
+        rev_h = sum(1 for t in rev_times if t >= lo)
+        rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
+                     'last_hour_jobs': rev_h, 'status': 'active' if rev_min < 70 else 'silent',
+                     'detail': f"last run {rev_last} ({rev_min} min ago); {rev_h} runs last hour; sz-reviews-git-memory loop",
+                     'source': src(glog, {'also': 'plans/review/obs/ (stale since 08:53)'})})
+    else:
+        obs = sorted(glob.glob(P + '/review/obs/OBS_*.md'), key=os.path.getmtime)
+        rev_last = hm(mtime(obs[-1])) if obs else None
+        rev_min = round((NOW - mtime(obs[-1])).total_seconds() / 60) if obs else None
+        rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
+                     'last_hour_jobs': 0, 'status': 'silent' if (rev_min is None or rev_min > 120) else 'active',
+                     'detail': f"last pass {rev_last or 'none'} ({rev_min} min ago); no observation file in the last hour",
+                     'source': src(obs[-1]) if obs else {'file': 'plans/review/obs/ (none)', 'read_at': hm(NOW)}})
     # noema: from the noema panel
     nrep = (nq or {}).get('reports_today') if isinstance(nq, dict) else None
     nwait = (nq or {}).get('waiting_on_noema') if isinstance(nq, dict) else None
