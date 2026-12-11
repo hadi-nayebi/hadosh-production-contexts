@@ -168,3 +168,5 @@
 | P122 | B022 galleon loop too small on phone (44×22 px @720p, 1.0 s) — make it orbit visibly (Hadi 03:41) | pending (fix) | 05:42 |
 | P123 | B038 ring draws 4:14.75–4:15.1 (not missing); add pulse on "mark" per P055 | pending (fast fix) | 05:42 |
 | P119 | sz_jobsync.txn docstring stale (says every SystemExit is committed; now only commit_msg exits) — one-line doc fix next time the file is touched (review J0176 note) | pending (tool, tiny) | 05:51 | ravi |
+| P121 | (update 05:53) time_insert.py does NOT shift fragment spaces keys — confirmed by J0128 (shift_spaces.py workaround in J0118-values-merge/work128); fold into tool + also presplit for dual-clock cues | pending (tool) | 05:53 |
+| P122a | B033-01 "hadi" variant points to line-b033-01-ravi — fix mapping (check after P110) | pending (fast fix) | 05:53 |
