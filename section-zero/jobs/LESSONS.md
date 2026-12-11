@@ -96,3 +96,4 @@
 | 2026-12-11 08:11:51 | J0222 | REVIEW | REVIEW: safe_audit.py + anchor→ink gap table is the fast JSON-first label review; also check moved labels vs arrow shafts (tag-c-make still crossed) — none edited in place |
 | 2026-12-11 08:13:12 | J0213 | JSON-M | JSON-M: safe area = ink bbox, top≥58 / sides≥64 / ≤624 in caption column 300-980 via safe_audit.py; leaders ignore x/y tracks; same label offset across fragment hard switches (edited in place) |
 | 2026-12-11 08:14:06 | J0225 | REVIEW | REVIEW: pulse on an arrow with pivot tip scales only the head and dots scale dot size; gain must reach >=+40% to read at phone size (edited in place) |
+| 2026-12-11 08:20:07 | J0221 | REVIEW | none: REVIEW.md already covers combined-state + cut-boundary frames; noted fast lane kills 20-frame calls under load (split to 10) |
