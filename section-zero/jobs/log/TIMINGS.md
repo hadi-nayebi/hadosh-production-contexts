@@ -4,7 +4,7 @@ Rule: every asset creation, JSON edit, render and check gets start/end times log
 (one line per activity, wall-clock, America/New_York). Estimates = median of this category.
 Every log row MUST name its agent (agent column: `ravi` for the main chat, else the worker's short id from tldr/AGENT_LOG.md). Row format: | 12-10 HH:MM:SS–HH:MM:SS | CAT | activity | took | agent | note |
 
-## Medians by category (measured rows only, updated 2026-12-11 05:22 EST from STATS.md — 549 verified rows, 42 excluded, 58 untimed)
+## Medians by category (measured rows only, updated 2026-12-11 06:34 EST from STATS.md — 588 verified rows, 42 excluded, 80 untimed)
 
 | category | n | median | p25–p75 | min | max |
 |---|---|---|---|---|---|
@@ -24,13 +24,13 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | ART | 2 | 29:02 | 24:21–33:43 | 19:40 | 38:24 |
 | STATUS | 1 | 0:00 | 0:00–0:00 | 0:00 | 0:00 |
 | GEN | 2 | 11:40 | 11:22–11:59 | 11:04 | 12:17 |
-| OBSERVE | 9 | 4:04 | 3:08–9:42 | 2:12 | 18:47 |
+| OBSERVE | 11 | 4:04 | 2:54–8:18 | 0:15 | 18:47 |
 | FIX/TOOL | 1 | 7:38 | 7:38–7:38 | 7:38 | 7:38 |
 | CHECK | 1 | 2:42 | 2:42–2:42 | 2:42 | 2:42 |
 | FIX | 4 | 1:18 | 1:13–5:24 | 1:02 | 17:40 |
 | VER | 1 | 1:13 | 1:13–1:13 | 1:13 | 1:13 |
-| TOOL | 34 | 4:20 | 2:18–17:01 | 0:03 | 1h57m |
-| REVIEW | 25 | 3:19 | 1:20–8:26 | 0:00 | 1h03m |
+| TOOL | 37 | 5:03 | 2:22–15:26 | 0:03 | 1h57m |
+| REVIEW | 39 | 4:56 | 2:26–13:11 | 0:00 | 1h03m |
 | PUSH-INTEGRATE | 1 | 2h36m | 2h36m–2h36m | 2h36m | 2h36m |
 | RND-C | 2 | 6:40 | 6:39–6:40 | 6:39 | 6:40 |
 | TOOL/PUSH | 1 | 2:53 | 2:53–2:53 | 2:53 | 2:53 |
@@ -51,6 +51,23 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | PIPELINE | 5 | 2:00 | 1:30–4:04 | 0:54 | 6:12 |
 | RES/DOC | 1 | 3:37 | 3:37–3:37 | 3:37 | 3:37 |
 | BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
+| AUD-M audio mix | 5 | 2:30 | 0:57–2:49 | 0:27 | 20:27 |
+| AUD-V voice cut | 23 | 1:51 | 0:32–3:32 | 0:00 | 44:55 |
+| BL-S Blender stills | 57 | 2:25 | 0:45–4:06 | 0:03 | 1h10m |
+| BL-SEQ Blender sequence | 1 | 1h27m | 1h27m–1h27m | 1h27m | 1h27m |
+| CHK check | 94 | 2:46 | 1:16–5:25 | 0:00 | 1h00m |
+| COMPOSITE | 4 | 23:29 | 20:00–36:38 | 11:05 | 1h14m |
+| CONDENSE | 1 | 4:00 | 4:00–4:00 | 4:00 | 4:00 |
+| CONDENSED | 3 | 2:10 | 2:00–3:17 | 1:51 | 4:24 |
+| EXECUTE | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
+| IMG-C image cleanup | 3 | 1:00 | 1:00–2:00 | 1:00 | 3:00 |
+| IMG-T typeset image | 3 | 2:10 | 1:35–33:40 | 1:00 | 1h05m |
+| JSON-1 JSON value | 4 | 0:34 | 0:27–0:35 | 0:08 | 0:38 |
+| JSON-M JSON motion | 45 | 8:33 | 1:00–46:41 | 0:00 | 2h07m |
+| JSON-P JSON pulses | 4 | 3:31 | 0:56–9:13 | 0:13 | 19:20 |
+| PUSH GitHub push | 30 | 0:46 | 0:29–1:26 | 0:05 | 6:25 |
+| RND-R review render | 53 | 1:23 | 0:54–5:07 | 0:03 | 38:14 |
+| VERIFY | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
 
 ## Measured so far (from this project's records; approximate where noted)
 | date | category | activity | wall time | source |

@@ -177,3 +177,4 @@
 | J0192 | EXECUTE | COMPOSITE | b093-094d | 3a0076db | P082 build B093-B094d (calculator store/container, ball bursts to tree, categories) (branch muse/sz-b093-094d) | 2026-12-11 06:27:17 |  |  | running | — | — | — |  | ravi |
 | J0193 | PLAN | CONDENSED | — | 21b04b0e | CND-6 CONDENSE REVIEW lessons (J0167–J0191) | 2026-12-11 06:29:10 | 2026-12-11 06:31:01 | 1:51 | done | effective: REVIEW lessons open 11→0 folded into checks A–D in place; ledger fixes 2 (J0134 19→0, J0175 title 7e9aeeb); effective rate 57%→82% | — | https://drive.google.com/file/d/1TP5okx8CI-lnxulpa4P99vdr4WySXFRc/view |  | ravi |
 | J0194 | REVIEW | REVIEW | b036-040 | 93343ae2 | REVIEW J0188 pulses B036-B040 @23ddb85 (reviews J0188) (branch muse/sz-p123) | 2026-12-11 06:30:44 |  |  | running | — | — | — |  | ravi |
+| J0195 | REVIEW | REVIEW | all | b4626aa9 | delta review J0178 rebuild 6c18b1f (reviews J0178) | 2026-12-11 06:35:33 |  |  | running | — | — | — |  | ravi |
