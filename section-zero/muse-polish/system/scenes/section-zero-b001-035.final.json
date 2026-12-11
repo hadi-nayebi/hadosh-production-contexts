@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 829.711,
+ "duration": 840.201,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -583,7 +583,7 @@
     "B033"
    ],
    "start": 123.578,
-   "end": 219.745,
+   "end": 230.235,
    "theme_rules": {
     "motion_style": "tabletop-physical; arrows draw from a shared center",
     "entrance_ease": "bounce for prop entrances; plaques arrive one by one (#14)",
@@ -604,8 +604,8 @@
     "B034",
     "B048"
    ],
-   "start": 219.745,
-   "end": 311.875,
+   "start": 230.235,
+   "end": 322.365,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -626,8 +626,8 @@
     "B049",
     "B077"
    ],
-   "start": 311.875,
-   "end": 514.217,
+   "start": 322.365,
+   "end": 524.707,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -648,8 +648,8 @@
     "B078",
     "B086e"
    ],
-   "start": 514.217,
-   "end": 635.779,
+   "start": 524.707,
+   "end": 646.269,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -670,8 +670,8 @@
     "B087",
     "B099"
    ],
-   "start": 635.779,
-   "end": 782.538,
+   "start": 646.269,
+   "end": 793.028,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -692,8 +692,8 @@
     "B102",
     "B109"
    ],
-   "start": 782.538,
-   "end": 829.711,
+   "start": 793.028,
+   "end": 840.201,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -1061,7 +1061,7 @@
     ]
    ],
    [
-    240.145,
+    250.635,
     [
      0.998,
      0.0,
@@ -9804,60 +9804,85 @@
   "type": "group",
   "children": [
    {
-    "id": "room",
-    "why": "Back plate: walls, windows, shelves and floor, with no work table (clean plate). Never moves in this batch.",
-    "type": "image",
-    "asset": "room",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "camera": "push"
-   },
-   {
-    "id": "table",
-    "why": "The big work table as its own prop, so it can later move or parallax by JSON alone. x/y/scale here move it.",
+    "id": "held-opening",
     "type": "group",
-    "tracks": {
-     "x": 0,
-     "y": 0,
-     "scale": 1
-    },
-    "origin": [
-     0,
-     0
+    "clock": [
+     [
+      168.766667,
+      168.766667
+     ],
+     [
+      176.466667,
+      168.766667
+     ],
+     [
+      200.266667,
+      192.566667
+     ],
+     [
+      203.056667,
+      192.566667
+     ]
     ],
+    "why": "hold wrapper (p054bc): keeps the opening, tray and teaching subtrees frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
     "children": [
      {
-      "id": "table-cutout",
+      "id": "room",
+      "why": "Back plate: walls, windows, shelves and floor, with no work table (clean plate). Never moves in this batch.",
       "type": "image",
-      "asset": "table",
+      "asset": "room",
       "box": [
        0,
        0,
        1280,
        720
-      ]
+      ],
+      "camera": "push"
+     },
+     {
+      "id": "table",
+      "why": "The big work table as its own prop, so it can later move or parallax by JSON alone. x/y/scale here move it.",
+      "type": "group",
+      "tracks": {
+       "x": 0,
+       "y": 0,
+       "scale": 1
+      },
+      "origin": [
+       0,
+       0
+      ],
+      "children": [
+       {
+        "id": "table-cutout",
+        "type": "image",
+        "asset": "table",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ]
+       }
+      ],
+      "camera": "push"
+     },
+     {
+      "$include": "section-zero/b006-010.json#/nodes/in-film-1"
+     },
+     {
+      "$include": "section-zero/b001-005.json#/nodes/in-film-2"
+     },
+     {
+      "$include": "section-zero/b006-010.json#/nodes/in-film-3"
+     },
+     {
+      "$include": "section-zero/b001-005.json#/nodes/in-film-4"
+     },
+     {
+      "$include": "section-zero/b006-010.json#/nodes/in-film-5"
      }
-    ],
-    "camera": "push"
-   },
-   {
-    "$include": "section-zero/b006-010.json#/nodes/in-film-1"
-   },
-   {
-    "$include": "section-zero/b001-005.json#/nodes/in-film-2"
-   },
-   {
-    "$include": "section-zero/b006-010.json#/nodes/in-film-3"
-   },
-   {
-    "$include": "section-zero/b001-005.json#/nodes/in-film-4"
-   },
-   {
-    "$include": "section-zero/b006-010.json#/nodes/in-film-5"
+    ]
    },
    {
     "id": "two-numbers",
@@ -9891,647 +9916,752 @@
     "why": "Unit 3 opens: the tray tilts toward the viewer and becomes a plane with two axes, size and history (B021-B025). Everything in this group is authored in final screen colours: its grade undoes the stage grade.",
     "children": [
      {
-      "$include": "section-zero/b021-025.json#/nodes/in-two-numbers-1"
+      "id": "held-plane-1",
+      "type": "group",
+      "clock": [
+       [
+        168.766667,
+        168.766667
+       ],
+       [
+        176.466667,
+        168.766667
+       ],
+       [
+        200.266667,
+        192.566667
+       ],
+       [
+        203.056667,
+        192.566667
+       ]
+      ],
+      "why": "hold wrapper (p054bc): keeps the plane, labels and vessels frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
+      "children": [
+       {
+        "$include": "section-zero/b021-025.json#/nodes/in-two-numbers-1"
+       }
+      ]
      },
      {
       "$include": "section-zero/b026-030.json#/nodes/in-two-numbers-2"
      },
      {
-      "id": "vessels",
+      "id": "held-plane-2",
       "type": "group",
-      "grade": [
-       0.9221,
-       0.1611,
-       -0.106,
-       0,
-       -0.0548,
-       -0.0253,
-       1.0387,
-       -0.0314,
-       0,
-       -0.04962,
-       -0.0101,
-       0.0633,
-       0.9057,
-       0,
-       -0.05823,
-       0,
-       0,
-       0,
-       1,
-       0
+      "clock": [
+       [
+        168.766667,
+        168.766667
+       ],
+       [
+        176.466667,
+        168.766667
+       ],
+       [
+        200.266667,
+        192.566667
+       ],
+       [
+        203.056667,
+        192.566667
+       ]
       ],
-      "why": "the ceramic vessels standing on the plane, each at its coordinates Fades out at the B031 lead-in (5812-5841) as the word map takes over.",
+      "why": "hold wrapper (p054bc): keeps the plane, labels and vessels frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
       "children": [
        {
-        "$include": "section-zero/b021-025.json#/nodes/in-vessels-1"
+        "id": "vessels",
+        "type": "group",
+        "grade": [
+         0.9221,
+         0.1611,
+         -0.106,
+         0,
+         -0.0548,
+         -0.0253,
+         1.0387,
+         -0.0314,
+         0,
+         -0.04962,
+         -0.0101,
+         0.0633,
+         0.9057,
+         0,
+         -0.05823,
+         0,
+         0,
+         0,
+         1,
+         0
+        ],
+        "why": "the ceramic vessels standing on the plane, each at its coordinates Fades out at the B031 lead-in (5812-5841) as the word map takes over.",
+        "children": [
+         {
+          "$include": "section-zero/b021-025.json#/nodes/in-vessels-1"
+         },
+         {
+          "$include": "section-zero/b026-030.json#/nodes/in-vessels-2"
+         }
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "O-w30-one",
+            -0.2
+           ],
+           1.0
+          ],
+          [
+           [
+            "O-w30-one",
+            0.25
+           ],
+           0.55,
+           "standard"
+          ],
+          [
+           [
+            "O-w30-direction",
+            -0.47
+           ],
+           0.55
+          ],
+          [
+           [
+            "O-w30-direction",
+            -0.02
+           ],
+           1.0,
+           "standard"
+          ],
+          [
+           193.7,
+           1.0
+          ],
+          [
+           193.866667,
+           0.933,
+           "linear"
+          ],
+          [
+           194.1,
+           0.649,
+           "linear"
+          ],
+          [
+           194.266667,
+           0.334,
+           "linear"
+          ],
+          [
+           194.433333,
+           0.094,
+           "linear"
+          ],
+          [
+           194.566667,
+           0.021,
+           "linear"
+          ],
+          [
+           194.7,
+           0.0,
+           "linear"
+          ]
+         ]
+        }
        },
        {
-        "$include": "section-zero/b026-030.json#/nodes/in-vessels-2"
+        "$include": "section-zero/b021-025.json#/nodes/in-two-numbers-3"
        }
-      ],
-      "tracks": {
-       "opacity": [
-        [
-         193.7,
-         1.0
-        ],
-        [
-         193.866667,
-         0.933,
-         "linear"
-        ],
-        [
-         194.1,
-         0.649,
-         "linear"
-        ],
-        [
-         194.266667,
-         0.334,
-         "linear"
-        ],
-        [
-         194.433333,
-         0.094,
-         "linear"
-        ],
-        [
-         194.566667,
-         0.021,
-         "linear"
-        ],
-        [
-         194.7,
-         0.0,
-         "linear"
-        ]
-       ]
-      }
-     },
-     {
-      "$include": "section-zero/b021-025.json#/nodes/in-two-numbers-3"
+      ]
      }
     ],
     "camera": "drift-b031"
    },
    {
-    "id": "teaching-handoff",
+    "id": "held-after-two-numbers",
     "type": "group",
-    "time": [
-     38.96666666666667,
-     126.2
-    ],
-    "tracks": {
-     "opacity": [
-      [
-       125.866667,
-       1.0
-      ],
-      [
-       125.9,
-       0.92,
-       "linear"
-      ],
-      [
-       125.933333,
-       0.84,
-       "linear"
-      ],
-      [
-       125.966667,
-       0.61,
-       "linear"
-      ],
-      [
-       126.0,
-       0.39,
-       "linear"
-      ],
-      [
-       126.033333,
-       0.18,
-       "linear"
-      ],
-      [
-       126.066667,
-       0.1,
-       "linear"
-      ],
-      [
-       126.1,
-       0.06,
-       "linear"
-      ],
-      [
-       126.133333,
-       0.03,
-       "linear"
-      ],
-      [
-       126.166667,
-       0.0,
-       "linear"
-      ]
+    "clock": [
+     [
+      168.766667,
+      168.766667
+     ],
+     [
+      176.466667,
+      168.766667
+     ],
+     [
+      200.266667,
+      192.566667
+     ],
+     [
+      203.056667,
+      192.566667
      ]
-    },
-    "why": "hands the overhead teaching tray over to the tilting camera: it fades exactly as ChatGPT's handoff still fades along the pose (B021)",
+    ],
+    "why": "hold wrapper (p054bc): keeps the later film subtrees frozen while the inserted Ravi narration plays (P051 inserts: holds at film-local 168.766667 for 7.7 s, 200.266667 for 2.79 s); frames are exactly the pre-insert frames shifted, as time_insert made them",
     "children": [
      {
-      "id": "teaching",
+      "id": "teaching-handoff",
       "type": "group",
-      "clock": [
-       [
-        23.9,
-        23.3333
-       ],
-       [
-        31.1333,
-        30.5667
-       ],
-       [
-        31.3333,
-        30.5667
-       ],
-       [
-        36.8667,
-        36.1
-       ],
-       [
-        36.9,
-        36.1333
-       ],
-       [
-        36.9333,
-        36.1668
-       ],
-       [
-        36.9667,
-        36.2005
-       ],
-       [
-        37.0,
-        36.2345
-       ],
-       [
-        37.0333,
-        36.269
-       ],
-       [
-        37.0667,
-        36.304
-       ],
-       [
-        37.1,
-        36.3397
-       ],
-       [
-        37.1333,
-        36.376
-       ],
-       [
-        37.1667,
-        36.4131
-       ],
-       [
-        37.2,
-        36.4509
-       ],
-       [
-        37.2333,
-        36.4894
-       ],
-       [
-        37.2667,
-        36.5287
-       ],
-       [
-        37.3,
-        36.5686
-       ],
-       [
-        37.3333,
-        36.6091
-       ],
-       [
-        37.3667,
-        36.6502
-       ],
-       [
-        37.4,
-        36.6916
-       ],
-       [
-        37.4333,
-        36.7333
-       ],
-       [
-        37.4667,
-        36.7752
-       ],
-       [
-        37.5,
-        36.817
-       ],
-       [
-        37.5333,
-        36.8587
-       ],
-       [
-        37.5667,
-        36.9
-       ],
-       [
-        37.6,
-        36.9408
-       ],
-       [
-        37.6333,
-        36.9809
-       ],
-       [
-        37.6667,
-        37.0202
-       ],
-       [
-        37.7,
-        37.0586
-       ],
-       [
-        37.7333,
-        37.0958
-       ],
-       [
-        37.7667,
-        37.1317
-       ],
-       [
-        37.8,
-        37.1663
-       ],
-       [
-        37.8333,
-        37.1995
-       ],
-       [
-        37.8667,
-        37.2312
-       ],
-       [
-        37.9,
-        37.2614
-       ],
-       [
-        37.9333,
-        37.29
-       ],
-       [
-        37.9667,
-        37.3171
-       ],
-       [
-        38.0,
-        37.3428
-       ],
-       [
-        38.0333,
-        37.367
-       ],
-       [
-        38.0667,
-        37.39
-       ],
-       [
-        38.1,
-        37.4117
-       ],
-       [
-        38.1333,
-        37.4325
-       ],
-       [
-        38.1667,
-        37.4523
-       ],
-       [
-        38.2,
-        37.4714
-       ],
-       [
-        38.2333,
-        37.49
-       ],
-       [
-        38.2667,
-        37.5083
-       ],
-       [
-        38.3,
-        37.5265
-       ],
-       [
-        38.3333,
-        37.5447
-       ],
-       [
-        38.3667,
-        37.5633
-       ],
-       [
-        38.4,
-        37.5824
-       ],
-       [
-        38.4333,
-        37.6021
-       ],
-       [
-        38.4667,
-        37.6227
-       ],
-       [
-        38.5,
-        37.6444
-       ],
-       [
-        38.5333,
-        37.6672
-       ],
-       [
-        38.5667,
-        37.6913
-       ],
-       [
-        38.6,
-        37.7168
-       ],
-       [
-        38.6333,
-        37.7438
-       ],
-       [
-        38.6667,
-        37.7723
-       ],
-       [
-        38.7,
-        37.8023
-       ],
-       [
-        38.7333,
-        37.8338
-       ],
-       [
-        38.7667,
-        37.8669
-       ],
-       [
-        38.8,
-        37.9014
-       ],
-       [
-        38.8333,
-        37.9372
-       ],
-       [
-        38.8667,
-        37.9743
-       ],
-       [
-        38.9,
-        38.0125
-       ],
-       [
-        38.9333,
-        38.0517
-       ],
-       [
-        38.9667,
-        38.0918
-       ],
-       [
-        39.0,
-        38.1325
-       ],
-       [
-        39.0333,
-        38.1738
-       ],
-       [
-        39.0667,
-        38.2154
-       ],
-       [
-        39.1,
-        38.2573
-       ],
-       [
-        39.1333,
-        38.2991
-       ],
-       [
-        39.1667,
-        38.3408
-       ],
-       [
-        39.2,
-        38.3823
-       ],
-       [
-        39.2333,
-        38.4234
-       ],
-       [
-        39.2667,
-        38.464
-       ],
-       [
-        39.3,
-        38.5039
-       ],
-       [
-        39.3333,
-        38.5433
-       ],
-       [
-        39.3667,
-        38.5819
-       ],
-       [
-        39.4,
-        38.6198
-       ],
-       [
-        39.4333,
-        38.6569
-       ],
-       [
-        39.4667,
-        38.6933
-       ],
-       [
-        39.5,
-        38.729
-       ],
-       [
-        39.5333,
-        38.7641
-       ],
-       [
-        39.5667,
-        38.7987
-       ],
-       [
-        39.6,
-        38.8327
-       ],
-       [
-        39.6333,
-        38.8665
-       ],
-       [
-        39.6667,
-        38.8999
-       ],
-       [
-        39.7,
-        38.9333
-       ],
-       [
-        39.7333,
-        38.9666
-       ],
-       [
-        48.3333,
-        47.5667
-       ],
-       [
-        48.6667,
-        47.5667
-       ],
-       [
-        56.3,
-        55.2
-       ],
-       [
-        56.6,
-        55.2
-       ],
-       [
-        63.55,
-        62.15
-       ],
-       [
-        63.5833,
-        62.3167
-       ],
-       [
-        64.0,
-        62.7333
-       ],
-       [
-        71.6667,
-        70.4
-       ],
-       [
-        71.8333,
-        70.4
-       ],
-       [
-        80.1,
-        78.6667
-       ],
-       [
-        95.5167,
-        94.0834
-       ],
-       [
-        96.9167,
-        95.65
-       ],
-       [
-        102.7167,
-        101.45
-       ],
-       [
-        105.0167,
-        104.2834
-       ],
-       [
-        111.4333,
-        110.7
-       ],
-       [
-        113.1667,
-        112.8
-       ],
-       [
-        120.8,
-        120.433333
-       ],
-       [
-        126.2,
-        120.433333
-       ]
-      ],
       "time": [
        38.96666666666667,
-       1000000000.0
+       126.2
       ],
-      "why": "The overhead tray as a teaching surface: equal-unit rule, canoe/yacht/galleon with plaques, numerals 2/4/8, then the counter \"4\" that looks up yacht (B009-B010).",
+      "tracks": {
+       "opacity": [
+        [
+         125.866667,
+         1.0
+        ],
+        [
+         125.9,
+         0.92,
+         "linear"
+        ],
+        [
+         125.933333,
+         0.84,
+         "linear"
+        ],
+        [
+         125.966667,
+         0.61,
+         "linear"
+        ],
+        [
+         126.0,
+         0.39,
+         "linear"
+        ],
+        [
+         126.033333,
+         0.18,
+         "linear"
+        ],
+        [
+         126.066667,
+         0.1,
+         "linear"
+        ],
+        [
+         126.1,
+         0.06,
+         "linear"
+        ],
+        [
+         126.133333,
+         0.03,
+         "linear"
+        ],
+        [
+         126.166667,
+         0.0,
+         "linear"
+        ]
+       ]
+      },
+      "why": "hands the overhead teaching tray over to the tilting camera: it fades exactly as ChatGPT's handoff still fades along the pose (B021)",
       "children": [
        {
-        "id": "teaching-surface",
+        "id": "teaching",
         "type": "group",
-        "time": [
-         "rule-start",
-         "closing-cut"
+        "clock": [
+         [
+          23.9,
+          23.3333
+         ],
+         [
+          31.1333,
+          30.5667
+         ],
+         [
+          31.3333,
+          30.5667
+         ],
+         [
+          36.8667,
+          36.1
+         ],
+         [
+          36.9,
+          36.1333
+         ],
+         [
+          36.9333,
+          36.1668
+         ],
+         [
+          36.9667,
+          36.2005
+         ],
+         [
+          37.0,
+          36.2345
+         ],
+         [
+          37.0333,
+          36.269
+         ],
+         [
+          37.0667,
+          36.304
+         ],
+         [
+          37.1,
+          36.3397
+         ],
+         [
+          37.1333,
+          36.376
+         ],
+         [
+          37.1667,
+          36.4131
+         ],
+         [
+          37.2,
+          36.4509
+         ],
+         [
+          37.2333,
+          36.4894
+         ],
+         [
+          37.2667,
+          36.5287
+         ],
+         [
+          37.3,
+          36.5686
+         ],
+         [
+          37.3333,
+          36.6091
+         ],
+         [
+          37.3667,
+          36.6502
+         ],
+         [
+          37.4,
+          36.6916
+         ],
+         [
+          37.4333,
+          36.7333
+         ],
+         [
+          37.4667,
+          36.7752
+         ],
+         [
+          37.5,
+          36.817
+         ],
+         [
+          37.5333,
+          36.8587
+         ],
+         [
+          37.5667,
+          36.9
+         ],
+         [
+          37.6,
+          36.9408
+         ],
+         [
+          37.6333,
+          36.9809
+         ],
+         [
+          37.6667,
+          37.0202
+         ],
+         [
+          37.7,
+          37.0586
+         ],
+         [
+          37.7333,
+          37.0958
+         ],
+         [
+          37.7667,
+          37.1317
+         ],
+         [
+          37.8,
+          37.1663
+         ],
+         [
+          37.8333,
+          37.1995
+         ],
+         [
+          37.8667,
+          37.2312
+         ],
+         [
+          37.9,
+          37.2614
+         ],
+         [
+          37.9333,
+          37.29
+         ],
+         [
+          37.9667,
+          37.3171
+         ],
+         [
+          38.0,
+          37.3428
+         ],
+         [
+          38.0333,
+          37.367
+         ],
+         [
+          38.0667,
+          37.39
+         ],
+         [
+          38.1,
+          37.4117
+         ],
+         [
+          38.1333,
+          37.4325
+         ],
+         [
+          38.1667,
+          37.4523
+         ],
+         [
+          38.2,
+          37.4714
+         ],
+         [
+          38.2333,
+          37.49
+         ],
+         [
+          38.2667,
+          37.5083
+         ],
+         [
+          38.3,
+          37.5265
+         ],
+         [
+          38.3333,
+          37.5447
+         ],
+         [
+          38.3667,
+          37.5633
+         ],
+         [
+          38.4,
+          37.5824
+         ],
+         [
+          38.4333,
+          37.6021
+         ],
+         [
+          38.4667,
+          37.6227
+         ],
+         [
+          38.5,
+          37.6444
+         ],
+         [
+          38.5333,
+          37.6672
+         ],
+         [
+          38.5667,
+          37.6913
+         ],
+         [
+          38.6,
+          37.7168
+         ],
+         [
+          38.6333,
+          37.7438
+         ],
+         [
+          38.6667,
+          37.7723
+         ],
+         [
+          38.7,
+          37.8023
+         ],
+         [
+          38.7333,
+          37.8338
+         ],
+         [
+          38.7667,
+          37.8669
+         ],
+         [
+          38.8,
+          37.9014
+         ],
+         [
+          38.8333,
+          37.9372
+         ],
+         [
+          38.8667,
+          37.9743
+         ],
+         [
+          38.9,
+          38.0125
+         ],
+         [
+          38.9333,
+          38.0517
+         ],
+         [
+          38.9667,
+          38.0918
+         ],
+         [
+          39.0,
+          38.1325
+         ],
+         [
+          39.0333,
+          38.1738
+         ],
+         [
+          39.0667,
+          38.2154
+         ],
+         [
+          39.1,
+          38.2573
+         ],
+         [
+          39.1333,
+          38.2991
+         ],
+         [
+          39.1667,
+          38.3408
+         ],
+         [
+          39.2,
+          38.3823
+         ],
+         [
+          39.2333,
+          38.4234
+         ],
+         [
+          39.2667,
+          38.464
+         ],
+         [
+          39.3,
+          38.5039
+         ],
+         [
+          39.3333,
+          38.5433
+         ],
+         [
+          39.3667,
+          38.5819
+         ],
+         [
+          39.4,
+          38.6198
+         ],
+         [
+          39.4333,
+          38.6569
+         ],
+         [
+          39.4667,
+          38.6933
+         ],
+         [
+          39.5,
+          38.729
+         ],
+         [
+          39.5333,
+          38.7641
+         ],
+         [
+          39.5667,
+          38.7987
+         ],
+         [
+          39.6,
+          38.8327
+         ],
+         [
+          39.6333,
+          38.8665
+         ],
+         [
+          39.6667,
+          38.8999
+         ],
+         [
+          39.7,
+          38.9333
+         ],
+         [
+          39.7333,
+          38.9666
+         ],
+         [
+          48.3333,
+          47.5667
+         ],
+         [
+          48.6667,
+          47.5667
+         ],
+         [
+          56.3,
+          55.2
+         ],
+         [
+          56.6,
+          55.2
+         ],
+         [
+          63.55,
+          62.15
+         ],
+         [
+          63.5833,
+          62.3167
+         ],
+         [
+          64.0,
+          62.7333
+         ],
+         [
+          71.6667,
+          70.4
+         ],
+         [
+          71.8333,
+          70.4
+         ],
+         [
+          80.1,
+          78.6667
+         ],
+         [
+          95.5167,
+          94.0834
+         ],
+         [
+          96.9167,
+          95.65
+         ],
+         [
+          102.7167,
+          101.45
+         ],
+         [
+          105.0167,
+          104.2834
+         ],
+         [
+          111.4333,
+          110.7
+         ],
+         [
+          113.1667,
+          112.8
+         ],
+         [
+          120.8,
+          120.433333
+         ],
+         [
+          126.2,
+          120.433333
+         ]
         ],
+        "time": [
+         38.96666666666667,
+         1000000000.0
+        ],
+        "why": "The overhead tray as a teaching surface: equal-unit rule, canoe/yacht/galleon with plaques, numerals 2/4/8, then the counter \"4\" that looks up yacht (B009-B010).",
         "children": [
          {
-          "$include": "section-zero/b011-015.json#/nodes/in-teaching-surface-1"
-         },
-         {
-          "$include": "section-zero/b016-020.json#/nodes/in-teaching-surface-2"
+          "id": "teaching-surface",
+          "type": "group",
+          "time": [
+           "rule-start",
+           "closing-cut"
+          ],
+          "children": [
+           {
+            "$include": "section-zero/b011-015.json#/nodes/in-teaching-surface-1"
+           },
+           {
+            "$include": "section-zero/b016-020.json#/nodes/in-teaching-surface-2"
+           }
+          ]
          }
         ]
        }
       ]
+     },
+     {
+      "$include": "section-zero/b021-025.json#/nodes/in-film-6"
+     },
+     {
+      "$include": "section-zero/b031-035.json#/nodes/in-film-7"
+     },
+     {
+      "$include": "section-zero/b036-040.json#/nodes/in-film-8"
+     },
+     {
+      "$include": "section-zero/b041-045.json#/nodes/in-film-b041"
+     },
+     {
+      "$include": "section-zero/b078-082.json#/nodes/in-film-b078"
+     },
+     {
+      "$include": "section-zero/b082a-082d.json#/nodes/in-film-b082a"
+     },
+     {
+      "$include": "section-zero/b083-086a.json#/nodes/in-film-b083"
+     },
+     {
+      "$include": "section-zero/b086b-087.json#/nodes/in-film-b086b"
+     },
+     {
+      "$include": "section-zero/b088-092b.json#/nodes/in-film-b088"
+     },
+     {
+      "$include": "section-zero/b093-094d.json#/nodes/in-film-b093"
+     },
+     {
+      "$include": "section-zero/slates.json#/nodes/slates"
      }
     ]
-   },
-   {
-    "$include": "section-zero/b021-025.json#/nodes/in-film-6"
-   },
-   {
-    "$include": "section-zero/b031-035.json#/nodes/in-film-7"
-   },
-   {
-    "$include": "section-zero/b036-040.json#/nodes/in-film-8"
-   },
-   {
-    "$include": "section-zero/b041-045.json#/nodes/in-film-b041"
-   },
-   {
-    "$include": "section-zero/b078-082.json#/nodes/in-film-b078"
-   },
-   {
-    "$include": "section-zero/b082a-082d.json#/nodes/in-film-b082a"
-   },
-   {
-    "$include": "section-zero/b083-086a.json#/nodes/in-film-b083"
-   },
-   {
-    "$include": "section-zero/b086b-087.json#/nodes/in-film-b086b"
-   },
-   {
-    "$include": "section-zero/b088-092b.json#/nodes/in-film-b088"
-   },
-   {
-    "$include": "section-zero/b093-094d.json#/nodes/in-film-b093"
-   },
-   {
-    "$include": "section-zero/slates.json#/nodes/slates"
    }
   ],
   "clock": [
@@ -10552,7 +10682,7 @@
     31.333
    ]
   ],
-  "clock_why": "B007 has a longer take (+2.145 s). The film clock holds the still moment after LANGUAGE MODELS lights up, so the sign/lamp land on \"language models\" and Google on \"Google\"; every later visual runs at T - 2.1333 s (delta rounded to whole frames), in step with the voice. Node times below the root are film-local (the batch-7 timeline)."
+  "clock_why": "un-held film clock (p054bc): the P051 inserts are holds INSIDE the held-* wrappers, so the b026-030 plane groups animated by P054b/P054c can move during the new narration"
  },
  "integration": {
   "by": "tools/integrate_final.py",
@@ -11026,6 +11156,22 @@
     [
      33.466333,
      31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
     ]
    ],
    "mats": [
@@ -11668,6 +11814,22 @@
     [
      33.466333,
      31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
     ]
    ],
    "mats": [
@@ -12310,6 +12472,22 @@
     [
      33.466333,
      31.333
+    ],
+    [
+     170.9,
+     168.766667
+    ],
+    [
+     178.6,
+     168.766667
+    ],
+    [
+     202.4,
+     192.566667
+    ],
+    [
+     205.19,
+     192.566667
     ]
    ],
    "centre": [
@@ -18779,8 +18957,9 @@
     "jump": 0.25,
     "off_phrase": 0.6,
     "backward": 0.15,
-    "prefer_late": 0.5,
-    "cue_seam_weight": 1.0
+    "prefer_late": 1.0,
+    "cue_seam_weight": 1.0,
+    "why": "J0196 (P051-M2 +10.49 s at B027/B030): with the default 0.5 the fill put the 3 extra bars as a bar 7->1 loop at 0:24.7, re-cutting the music under approved Beats 1-5. 1.0 keeps bars 1-62 straight exactly as before and takes the repeat late (bar 62->56, ~3:39), where the new lines added time."
    },
    "rule": "Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits."
   },
@@ -18799,7 +18978,7 @@
    {
     "bars": [
      1,
-     64
+     62
     ],
     "at": 0.03,
     "pre_s": 0.03,
@@ -18807,20 +18986,20 @@
    },
    {
     "bars": [
-     61,
+     56,
      68
     ],
-    "at": 225.9333,
-    "xfade_beats": 1,
-    "seam": 0.791,
-    "why": "fill: loop seam 0.79 (bar 64 -> 61)"
+    "at": 218.8738,
+    "xfade_beats": 2,
+    "seam": 0.309,
+    "why": "fill: loop seam 0.31 (bar 62 -> 56)"
    },
    {
     "bars": [
      49,
      64
     ],
-    "at": 254.1712,
+    "at": 264.7604,
     "xfade_beats": 1,
     "seam": 0.789,
     "why": "fill: loop seam 0.79 (bar 68 -> 49)"
@@ -18830,27 +19009,27 @@
      1,
      58
     ],
-    "at": 310.647,
+    "at": 321.2362,
     "xfade_beats": 2,
     "seam": 0.318,
-    "why": "anchor: bar 1 on B049 (311.875 s, downbeat -1.228 s) - U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
+    "why": "anchor: bar 1 on B049 (322.365 s, downbeat -1.129 s) - U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
    },
    {
     "bars": [
      45,
      66
     ],
-    "at": 515.3719,
+    "at": 525.9611,
     "xfade_beats": 2,
     "seam": -0.138,
-    "why": "anchor: bar 45 on B078 (514.217 s, downbeat +1.155 s) - U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
+    "why": "anchor: bar 45 on B078 (524.707 s, downbeat +1.254 s) - U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
    },
    {
     "bars": [
      1,
      56
     ],
-    "at": 593.0262,
+    "at": 603.6154,
     "xfade_beats": 1,
     "seam": 0.415,
     "why": "fill: loop seam 0.41 (bar 66 -> 1)"
@@ -18860,17 +19039,17 @@
      63,
      74
     ],
-    "at": 790.6915,
+    "at": 801.2808,
     "xfade_beats": 2,
     "seam": 0.284,
-    "why": "anchor: bar 63 on (end) (829.711 s, downbeat -39.019 s) - The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
+    "why": "anchor: bar 63 on (end) (840.201 s, downbeat -38.920 s) - The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 829.711,
-   "closing_downbeat_s": 833.048
+   "end_s": 840.201,
+   "closing_downbeat_s": 843.638
   }
  }
 }

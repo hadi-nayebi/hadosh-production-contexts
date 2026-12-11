@@ -16,8 +16,8 @@
    "id": "B102",
    "title": "What a wooden boat borrows",
    "unit": "U08",
-   "start": 782.538,
-   "end": 791.196,
+   "start": 793.028,
+   "end": 801.686,
    "purpose": "What a wooden boat borrows — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -41,8 +41,8 @@
    "id": "B105",
    "title": "Could context change the direction?",
    "unit": "U08",
-   "start": 791.196,
-   "end": 795.957,
+   "start": 801.686,
+   "end": 806.447,
    "purpose": "Could context change the direction? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M16"
@@ -68,8 +68,8 @@
    "id": "B106",
    "title": "Bank at the computer",
    "unit": "U08",
-   "start": 795.957,
-   "end": 801.237,
+   "start": 806.447,
+   "end": 811.727,
    "purpose": "Bank at the computer — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M03"
@@ -95,8 +95,8 @@
    "id": "B107",
    "title": "Bank by the river",
    "unit": "U08",
-   "start": 801.237,
-   "end": 806.637,
+   "start": 811.727,
+   "end": 817.127,
    "purpose": "Bank by the river — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M16"
@@ -122,8 +122,8 @@
    "id": "B108",
    "title": "Not quite pure: attention",
    "unit": "U08",
-   "start": 806.637,
-   "end": 816.231,
+   "start": 817.127,
+   "end": 826.721,
    "purpose": "Ending (Hadi 2026-12-11 03:30): leave the computer on attention. Not quite pure: attention",
    "motifs": [],
    "written": {
@@ -146,8 +146,8 @@
    "id": "B109",
    "title": "Learned by predicting the next word; step out of the computer",
    "unit": "U08",
-   "start": 816.231,
-   "end": 829.711,
+   "start": 826.721,
+   "end": 840.201,
    "purpose": "Ending (Hadi 2026-12-11 03:30): leave the computer on attention. Learned by predicting the next word; step out of the computer",
    "motifs": [],
    "written": {
@@ -209,8 +209,8 @@
     "id": "voice-b102",
     "asset": "ravi-b102",
     "time": [
-     782.638,
-     790.696
+     793.128,
+     801.186
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -225,8 +225,8 @@
     "id": "voice-b105",
     "asset": "ravi-b105",
     "time": [
-     791.296,
-     795.457
+     801.786,
+     805.947
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -241,8 +241,8 @@
     "id": "voice-b106",
     "asset": "ravi-b106",
     "time": [
-     796.057,
-     800.737
+     806.547,
+     811.227
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -257,8 +257,8 @@
     "id": "voice-b107",
     "asset": "ravi-b107",
     "time": [
-     801.337,
-     806.137
+     811.827,
+     816.627
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -273,8 +273,8 @@
     "id": "voice-b108",
     "asset": "ravi-b108",
     "time": [
-     806.737,
-     815.731
+     817.227,
+     826.221
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -289,8 +289,8 @@
     "id": "voice-b109",
     "asset": "ravi-b109",
     "time": [
-     816.331,
-     826.811
+     826.821,
+     837.301
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
