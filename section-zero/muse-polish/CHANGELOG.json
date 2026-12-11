@@ -4,6 +4,35 @@
   "show": 5,
   "entries": [
     {
+      "version": "v74",
+      "date": "2026-12-11T07:21:10-05:00",
+      "title": "🎬 Beats 83–86a: two languages, one step (rough)",
+      "bullets": [
+        "The B082d ball hands over: boat sits on an English glass sheet, and a parallel Spanish sheet appears with barco",
+        "The camera orbits until both sheets read parallel; a teal step crosses from boat to barco",
+        "The same step glides to house → casa: translation is one step. Rough visuals"
+      ],
+      "beats": "B083-B086a",
+      "timecode": "9:43–10:13",
+      "tag": "LIVE CHANGE",
+      "commit": "7d41803",
+      "branch": "muse/sz-b083-086a"
+    },
+    {
+      "version": "v73",
+      "date": "2026-12-11T07:09:37-05:00",
+      "title": "Beats 82a–d: pulses + clearer 'houseboat'",
+      "bullets": [
+        "The dotted ball swells gently each time the narration says \"the ball\" (9:18.9 and 9:36.4).",
+        "The last line now says \"houseboat\" as one word, not \"house, boat\"."
+      ],
+      "beats": "B082a-B082d",
+      "timecode": "9:17-9:42",
+      "tag": "LIVE CHANGE",
+      "commit": "6759d7c",
+      "branch": "muse/sz-p119"
+    },
+    {
       "version": "v72",
       "date": "2026-12-11T07:06:33-05:00",
       "title": "🎬 Beats 78–82: graph to sphere (rough)",
