@@ -1,8 +1,8 @@
 {
  "beats": 124,
  "pending": 1944,
- "keep": 751,
- "defer": 1138,
+ "keep": 758,
+ "defer": 1131,
  "untouched": {
   "owner noema": 4,
   "Learning lane (own lease) - untouched": 51
@@ -45,6 +45,8 @@
   "jobs/ctx/2276.md",
   "jobs/ctx/2307.md",
   "jobs/ctx/2309.md",
+  "jobs/ctx/2313.md",
+  "jobs/ctx/2318.md",
   "jobs/ctx/2322.md",
   "jobs/ctx/2323.md",
   "jobs/ctx/2324.md",
@@ -608,6 +610,7 @@
   "jobs/ctx/0158.md",
   "jobs/ctx/0159.md",
   "jobs/ctx/2242.md",
+  "jobs/ctx/2305.md",
   "jobs/ctx/0249.md",
   "jobs/ctx/0250.md",
   "jobs/ctx/0251.md",
@@ -758,7 +761,11 @@
   "jobs/ctx/1540.md",
   "jobs/ctx/2027.md",
   "jobs/ctx/2028.md",
-  "jobs/ctx/2029.md"
+  "jobs/ctx/2029.md",
+  "jobs/ctx/2049.md",
+  "jobs/ctx/2050.md",
+  "jobs/ctx/2051.md",
+  "jobs/ctx/2052.md"
  ],
  "defer_files": [
   "jobs/ctx/0373.md",
@@ -1768,12 +1775,10 @@
   "jobs/ctx/2310.md",
   "jobs/ctx/2311.md",
   "jobs/ctx/2312.md",
-  "jobs/ctx/2313.md",
   "jobs/ctx/2314.md",
   "jobs/ctx/2315.md",
   "jobs/ctx/2316.md",
   "jobs/ctx/2317.md",
-  "jobs/ctx/2318.md",
   "jobs/ctx/2319.md",
   "jobs/ctx/2331.md",
   "jobs/ctx/2332.md",
@@ -1841,7 +1846,6 @@
   "jobs/ctx/2279.md",
   "jobs/ctx/2280.md",
   "jobs/ctx/2281.md",
-  "jobs/ctx/2305.md",
   "jobs/ctx/0285.md",
   "jobs/ctx/0290.md",
   "jobs/ctx/0291.md",
@@ -1894,10 +1898,6 @@
   "jobs/ctx/2328.md",
   "jobs/ctx/2329.md",
   "jobs/ctx/1480.md",
-  "jobs/ctx/2049.md",
-  "jobs/ctx/2050.md",
-  "jobs/ctx/2051.md",
-  "jobs/ctx/2052.md",
   "jobs/ctx/2202.md"
  ],
  "keep_detail": [
@@ -2083,6 +2083,16 @@
   ],
   [
    "RES-2309",
+   "RES",
+   "RES paste fills hadi"
+  ],
+  [
+   "RES-2313",
+   "RES",
+   "RES paste fills hadi"
+  ],
+  [
+   "RES-2318",
    "RES",
    "RES paste fills hadi"
   ],
@@ -4902,6 +4912,11 @@
    "concepts for B040,B041,B042,B043,B044,B045\u2026"
   ],
   [
+   "CTX-ENDING-LINES-RAVI",
+   "H",
+   "hadi for B105,B106,B107,B108"
+  ],
+  [
    "CTX-C-B001",
    "C",
    "cut for B001"
@@ -5655,15 +5670,35 @@
    "CTX-CODE-B053",
    "CODE",
    "chatgpt for B053"
+  ],
+  [
+   "CTX-DOC-B051-055",
+   "DOC",
+   "hadi for B051,B052,B053,B054,B055"
+  ],
+  [
+   "CTX-DOC-B056-060",
+   "DOC",
+   "hadi for B056,B057,B058,B059,B060"
+  ],
+  [
+   "CTX-DOC-B061-065",
+   "DOC",
+   "hadi for B061,B062,B063,B064,B065"
+  ],
+  [
+   "CTX-DOC-B066-070",
+   "DOC",
+   "hadi for B066,B067,B068"
   ]
  ],
  "defer_reasons": {
   "story pass": 124,
   "old 9-pass family": 299,
   "second pass": 542,
-  "RES": 46,
+  "RES": 44,
   "pilot/other family": 5,
-  "duplicate": 122
+  "duplicate": 117
  },
  "uncovered": [
   [
@@ -5763,8 +5798,8 @@
    "audio"
   ]
  ],
- "need": 964,
- "inflight": 88,
+ "need": 1037,
+ "inflight": 12,
  "arc": {
   "1": {
    "beats": 8,
@@ -5800,8 +5835,8 @@
   },
   "5": {
    "beats": 3,
-   "kept": 12,
-   "minutes": 24.5,
+   "kept": 14,
+   "minutes": 30.0,
    "missing": 17,
    "uncovered": 0,
    "ready_if_done": 3
@@ -5824,16 +5859,16 @@
   },
   "8": {
    "beats": 9,
-   "kept": 47,
-   "minutes": 97.70000000000005,
+   "kept": 49,
+   "minutes": 102.70000000000005,
    "missing": 81,
    "uncovered": 0,
    "ready_if_done": 9
   },
   "9": {
    "beats": 12,
-   "kept": 59,
-   "minutes": 125.20000000000007,
+   "kept": 60,
+   "minutes": 127.70000000000007,
    "missing": 104,
    "uncovered": 8,
    "ready_if_done": 4
@@ -5856,8 +5891,8 @@
   },
   "12": {
    "beats": 17,
-   "kept": 79,
-   "minutes": 172.5000000000001,
+   "kept": 80,
+   "minutes": 175.5000000000001,
    "missing": 153,
    "uncovered": 0,
    "ready_if_done": 17
@@ -5882,14 +5917,14 @@
    "beats": 6,
    "kept": 30,
    "minutes": 63.19999999999999,
-   "missing": 54,
+   "missing": 53,
    "uncovered": 0,
    "ready_if_done": 6
   },
   "16": {
    "beats": 3,
-   "kept": 16,
-   "minutes": 33.099999999999994,
+   "kept": 17,
+   "minutes": 35.49999999999999,
    "missing": 27,
    "uncovered": 2,
    "ready_if_done": 1
@@ -7541,11 +7576,10 @@
   },
   "B095": {
    "arc": 15,
-   "score": 0.0,
+   "score": 0.111,
    "missing": [
     "clock",
     "cut",
-    "chatgpt",
     "hadi",
     "style",
     "concepts",
