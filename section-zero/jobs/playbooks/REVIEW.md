@@ -35,6 +35,7 @@ B. **Combined state.** Load live root + EVERY pending stretch fragment together 
 C. **Clocks and onsets, re-measured.** Convert word/film times to the node clock (node = film − 2.1333 s after 33.466 s)
    before judging any key; re-measure every pulse against the waveform onset (energy rise / fricative ZCR), never
    whisper word starts (up to 150 ms off, J0124).
+   Render a frame at the FIRST frame of each new slate/edit boundary, not only mid-beat (J0167).
 D. **Moving outlines vs labels** at both extremes of every motion, measured in the label's own rows (J0133: hull swung
    12 px into "Size"; J0145).
 
