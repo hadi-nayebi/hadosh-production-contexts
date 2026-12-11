@@ -175,7 +175,7 @@
 | f47f2543 | P092 URGENT FIX player Play | 2026-12-11 03:45:36 | running |
 | c4cc1ecd | P068 resume voice timeline | 2026-12-11 03:50:23 | running |
 | 96a9ae2c | P093 B033 "let's keep that picture" | 2026-12-11 03:51:28 | running |
-| 2026-12-11 04:04:15 | ravi-sub P059 | end J0083 PAUSED (priority change): tray proxies 29/29, book 4/4, tray finals 0/29, boats 0/78; resume notes in P059.md |
+| p059-j0083 | J0083 P059 tray renders — PAUSED (priority change): tray proxies 29/29, book 4/4, finals 0/29, boats 0/78; resume in P059.md | — | 2026-12-11 04:04:15 |
 | 96a9ae2c | P093 B033 | 2026-12-11 04:17:23 | end: review pass, not merged |
 | b64d1629 | P094 backward review | 2026-12-11 04:04:29 | end PAUSED 04:23:16 (frames 80-240 rendering; resume per FINDINGS) |
 | 527d499d | FIX P078 J0098 b082a-082d | 2026-12-11 04:25:05 | paused (5a09176) |

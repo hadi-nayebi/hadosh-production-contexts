@@ -31,3 +31,4 @@
 | 2026-12-11 05:14:07 | J0133 | REVIEW | none: REVIEW playbook should add 'moving prop bbox vs labels at loop extremes' (author checked ring clearance only) |
 | 2026-12-11 05:14:33 | J0134 | REVIEW | none: reviewer finding for author — adding voices.ravi to a clip whose only take is 'previous' changes the mixed pick, so the clip asset must move with it (or the change is flagged) |
 | 2026-12-11 05:16:14 | J0135 | REVIEW | none: tests matched claims; overlapping-start orphan risk in audio.js flagged as follow-up |
+| 2026-12-11 05:18:00 | J0136 | REVIEW | none: fix matched J0134's recommendation; note gh.py get-file can't fetch >1 MB files (use git/blobs via gh.call) |

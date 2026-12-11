@@ -141,3 +141,4 @@
 | P069 | b036-040 built ffe4fa4; verify folded into V041 (integrate B036 then B041, playUntil B045) | 05:08 |
 - 05:11 EST J0113: P101/P100 MERGED (b5710e3). Warm server restarting from pipeline/wt (same code as the test server); async render runner starting (tools/render_runner.py). New: tools/render_request.sh + sz_job job pause/ready/resume/waiting (COMMON.md rule).
 | P110 | CONDENSED | tools | TOOL condense due (J0129 printed CONDENSE DUE: 5 TOOL jobs incl. J0113/J0116/J0129) | pending | — | ravi |
+| P111 | sz_job fixes: no commit on failed job end; dedupe rows by id after merge; README path jobs/jobs; hourly jobs push in TLDR | pending (tool) | 05:18 |
