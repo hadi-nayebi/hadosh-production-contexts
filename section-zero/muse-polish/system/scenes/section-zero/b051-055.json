@@ -1,15 +1,22 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B051-055 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B051-B055 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
+ "stretch": {
+  "id": "b051-055",
+  "build_job": "P072",
+  "talking_point": "Shared part: tips held, origin pulled back, arrows travel together, boatness average (planted)",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
  "beats": [
   {
    "id": "B051",
    "title": "What makes them boats?",
    "unit": "U05",
-   "start": 327.045,
-   "end": 334.778,
+   "start": 331.885,
+   "end": 339.615,
    "purpose": "What makes them boats? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -26,14 +33,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off — rewritten, close after Hadi agrees"
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #20 recall feels off — rewritten, close after Hadi agrees",
+   "timing": "estimate 7.73 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B052",
    "title": "Move the origin back",
    "unit": "U05",
-   "start": 334.778,
-   "end": 341.245,
+   "start": 339.615,
+   "end": 346.085,
    "purpose": "Move the origin back — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -50,14 +58,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 6.47 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B053",
    "title": "See what the arrows share",
    "unit": "U05",
-   "start": 341.245,
-   "end": 349.812,
+   "start": 346.085,
+   "end": 354.655,
    "purpose": "See what the arrows share — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -74,14 +83,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Revised in the current computer cut. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Revised in the current computer cut. Open for review.",
+   "timing": "estimate 8.57 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B054",
    "title": "The tip spread and shared travel",
    "unit": "U05",
-   "start": 349.812,
-   "end": 356.312,
+   "start": 354.655,
+   "end": 361.955,
    "purpose": "The tip spread and shared travel — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
@@ -100,14 +110,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 7.3 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B055",
    "title": "The boatness direction",
    "unit": "U05",
-   "start": 356.312,
-   "end": 365.012,
+   "start": 361.955,
+   "end": 370.555,
    "purpose": "The boatness direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07",
@@ -127,7 +138,8 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Open for review."
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.",
+   "timing": "estimate 8.6 s (est); P068 replaces with the measured Ravi take"
   }
  ],
  "nodes": {},

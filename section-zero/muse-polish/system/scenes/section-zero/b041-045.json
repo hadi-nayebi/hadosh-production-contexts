@@ -1,15 +1,22 @@
 {
  "_readme": [
-  "Fragment of section-zero-b001-035.final.json: beats B041-045 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Fragment of section-zero-b001-035.final.json: beats B041-B045 and the render subtrees / clips / signals / cues this stretch owns.",
   "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
  ],
+ "stretch": {
+  "id": "b041-045",
+  "build_job": "P070",
+  "talking_point": "Houseboat and cutter: close in size/history/speed, home purpose, moves along each axis",
+  "kind": "workshop",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
  "beats": [
   {
    "id": "B041",
    "title": "Find the neighboring arrows",
    "unit": "U04",
-   "start": 269.812,
-   "end": 273.978,
+   "start": 271.645,
+   "end": 275.815,
    "purpose": "Find the neighboring arrows — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -26,14 +33,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 richer motion near cutter (B041–045) — options a–d proposed"
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 richer motion near cutter (B041–045) — options a–d proposed",
+   "timing": "estimate 4.17 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B042",
    "title": "Reveal the pair",
    "unit": "U04",
-   "start": 273.978,
-   "end": 276.212,
+   "start": 275.815,
+   "end": 278.615,
    "purpose": "Reveal the pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
@@ -52,14 +60,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)",
+   "timing": "estimate 2.8 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B043",
    "title": "Meet the cutter",
    "unit": "U04",
-   "start": 276.212,
-   "end": 283.078,
+   "start": 278.615,
+   "end": 285.485,
    "purpose": "Meet the cutter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
@@ -78,14 +87,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #18 richer motion near cutter — picture polish proposed"
+   "status": "cut only (polish scope). Doc verdict: Mixed. Revised in this cut. Open for review.. Open: Hadi comment #18 richer motion near cutter — picture polish proposed",
+   "timing": "estimate 6.87 s (cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B044",
    "title": "What the map misses",
    "unit": "U04",
-   "start": 283.078,
-   "end": 287.312,
+   "start": 285.485,
+   "end": 290.385,
    "purpose": "What the map misses — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
@@ -104,14 +114,15 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)",
+   "timing": "estimate 4.9 s (est>cut); P068 replaces with the measured Ravi take"
   },
   {
    "id": "B045",
    "title": "Try the three existing moves",
    "unit": "U04",
-   "start": 287.312,
-   "end": 293.778,
+   "start": 290.385,
+   "end": 296.985,
    "purpose": "Try the three existing moves — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -128,7 +139,8 @@
     "sfx": [],
     "sfx_note": "not inventoried"
    },
-   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)"
+   "status": "cut only (polish scope). Doc verdict: Strong. Locked workshop beat.. Open: Hadi comment #18 (see B041)",
+   "timing": "estimate 6.6 s (est>cut); P068 replaces with the measured Ravi take"
   }
  ],
  "nodes": {},
