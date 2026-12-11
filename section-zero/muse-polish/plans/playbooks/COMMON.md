@@ -45,7 +45,7 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
 2. Look at the result: RND-R proxy of the changed beats (+1 s each side) and a contact sheet; motion props checked
    against their surface frame by frame (AGENTS: "WATCH EVERY CLIP BEFORE SENDING").
 3. Label legibility across the changed range (AGENTS 21:33): every text/label readable at every sampled frame.
-4. Untouched ranges unchanged: identity frames outside your range (`capture2.py --only` before vs after, md5 equal).
+4. Untouched ranges unchanged: identity frames outside your range (`tools/warm_png.py … --only` before vs after on the fast lane, md5 equal — DISPATCH §3).
 The REVIEW job repeats all of this independently; your own check is not the verdict.
 
 ## 4. Doc templates (one per stage; local mirror `plans/<stage>/`, Drive `Section Zero/working/<stage>/`)

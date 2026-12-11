@@ -102,9 +102,17 @@ is in `<lock>.owner`. Put the job id in the command's paths (e.g. `plans/jobs/J0
 - **Chunking (heavy):** a Blender/sequence render is called once per chunk sized so one hold ≤ 120 s (measure s/frame on the
   first chunk, then chunk = 120 s ÷ s/frame), re-queuing between chunks so fast checks and other jobs slip in. A hold over 120 s
   is logged `OVER-HOLD` and is a defect in that job's instruction.
-- The warm review server (`review.py serve`, one per VM, Ravi starts it — §9.0; a VM restart kills it) keeps fast checks at
-  ~10–15 s. Measured 00:37 EST: with a heavy hold active, a 5-frame check waited **0 s** and finished in **14.8 s** on the fast
-  lane vs **120 s wait, 152.4 s total** on the old single lock.
+- **Full-size PNG checks go through the warm review server (P045):** never call `capture2.py --only` cold for a check; call
+  `RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root scene> - --only f1,f2 --png-dir <job dir>`
+  (same arguments as capture2). It sends a `png` job to the warm `review.py serve` page (one browser, no extra RAM), which draws
+  with capture2's exact draw + screenshot: **md5-identical to cold capture2** on 5 frames incl. the B021 tilt (proof
+  `plans/jobs/J0060-fast-warm/PROOF.md`). Measured holds, 5 frames: cold **57–69 s**; warm, scene unchanged since the last check
+  **8–10 s**; warm after a JSON/asset edit (scene reloads, images stay decoded) **~21–31 s**; first job after a server start ~50 s.
+  It falls back to cold capture2 by itself when the server is down/too old, when the job's player code differs from wt's
+  (player edits must render with their own player), or with `RENDER_COLD=1`. Batch your frames into one call (reload once).
+  Warm server = `pipeline/wt/system/capture/review.py serve` (root wt = live head, §9.0); a VM restart kills it — Ravi restarts
+  it (render_slot warns). Measured 00:37 EST: with a heavy hold active, a 5-frame check waited **0 s** on the fast lane vs
+  **120 s** on the old single lock.
 - Machine guard: if load(5 min) > 6 or available memory < 900 MB, start no new worker; /tmp is a 512 MB tmpfs — frames go under
   the job folder.
 

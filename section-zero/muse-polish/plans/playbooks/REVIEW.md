@@ -26,7 +26,7 @@ The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. Th
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
 2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line.
-3. Motion, frame by frame: 30 fps frames of every changed range (`tools/render_slot.sh $PY system/capture/capture2.py <root> - --only f0,...,f1 --png-dir`),
+3. Motion, frame by frame: 30 fps frames of every changed range (`RENDER_LANE=fast RENDER_FRAMES=<n> tools/render_slot.sh $PY ~/workspace/section-zero/polish/tools/warm_png.py <root> - --only f0,...,f1 --png-dir` — warm, md5-identical to capture2; >40 frames: split calls, DISPATCH §3),
    **as JPEG or half-size frames** (CND-1: 1,400 full-size PNGs took 38 min and ~2 GB on this VM); full-size PNG only for the
    few frames that need an exact md5 identity match (step 9). Delete full-size frames after the verdict; keep sheets/crops.
    Contact sheets (≤ 24 frames/sheet). For every moving object: centroid track vs its surface (locked), arcs smooth,

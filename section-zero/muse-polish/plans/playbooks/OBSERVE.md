@@ -11,7 +11,7 @@ Scope (stretch, theme, or open question such as the ending), the instruction tha
 
 ## Steps
 1. Job start (`--family OBSERVE --cat OBSERVE`). Read the scope's fragment(s) via the joined scene (read-only).
-2. Look: frames every 0.5 s of the range (`capture2.py --only`), proxy if motion matters, the audio of the range.
+2. Look: frames every 0.5 s of the range (`tools/warm_png.py … --only` on the fast lane, DISPATCH §3), proxy if motion matters, the audio of the range.
 3. Findings table (COMMON §4 OBSERVE template), each with an evidence image and its label: objective defect / standard choice (plan decides) / story-leading (Hadi).
    Objective = measurable against a standard (pop, rim crossing, contrast < 4.5:1, sync > 45 ms, stop-start, defect copied
    from ChatGPT). Standard choices are decided by the plan from STANDARDS.md; only story-leading-edge questions (ending, text calculator,
