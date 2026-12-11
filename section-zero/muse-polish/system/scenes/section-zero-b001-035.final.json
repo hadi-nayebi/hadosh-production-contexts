@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 829.711,
+ "duration": 240.952,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -75,7 +75,10 @@
      {
       "beat": "B021",
       "how": "Two numbers place every word at a point on a plane."
-     },
+     }
+    ],
+    "draft": "needs Hadi",
+    "payoffs_planned": [
      {
       "beat": "B036",
       "how": "A third number, straight up from the tray."
@@ -85,67 +88,7 @@
       "how": "GPT-3 uses 12,288 coordinates per position. (was B104, retired in arc v4; carried by B092b)"
      }
     ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M02",
-    "name": "The book / dictionary",
-    "description": "The leather dictionary stands for \"every word in English\" and later for definitions and whole texts.",
-    "setups": [
-     {
-      "beat": "B001",
-      "how": "The dictionary opens in the first shot."
-     },
-     {
-      "beat": "B002",
-      "how": "Leaves turn on \"every word in English\"."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B087",
-      "how": "The dictionary test (doc: starts at 9:23.833): a definition phrase reaches the same idea as the word."
-     },
-     {
-      "beat": "B099",
-      "how": "\"That's what the book is about\": the text calculator builds a whole book from one crossing."
-     },
-     {
-      "beat": "B099",
-      "how": "Doc lists Beat 100 as \"book to houseboat\" (open). (was B100, retired in arc v4; carried by B099)"
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
-    "id": "M03",
-    "name": "The computer / CRT / LLM",
-    "description": "The CRT on the bench is the language model the viewer will eventually step inside.",
-    "setups": [
-     {
-      "beat": "B001",
-      "how": "A reflection sweeps across the CRT on \"language model\" and reveals LLM."
-     },
-     {
-      "beat": "B007",
-      "how": "Transformer lettering and the bulb on the computer lid."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B048",
-      "how": "\"Let's step inside the computer.\""
-     },
-     {
-      "beat": "B080",
-      "how": "\"A language model learns directions like these from patterns in its training text.\""
-     },
-     {
-      "beat": "B106",
-      "how": "Bank at the computer: the camera pulls back from the screen into the computer room."
-     }
-    ],
-    "draft": "needs Hadi"
+    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
    },
    {
     "id": "M04",
@@ -221,7 +164,10 @@
      {
       "beat": "B021",
       "how": "\"You guessed it right.\""
-     },
+     }
+    ],
+    "draft": "needs Hadi",
+    "payoffs_planned": [
      {
       "beat": "B036",
       "how": "\"You guessed it. We need a third number.\""
@@ -231,7 +177,7 @@
       "how": "No direction left in the room."
      }
     ],
-    "draft": "needs Hadi"
+    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
    },
    {
     "id": "M07",
@@ -251,7 +197,10 @@
      {
       "beat": "B030",
       "how": "Directions show when words are alike in more than one way."
-     },
+     }
+    ],
+    "draft": "needs Hadi",
+    "payoffs_planned": [
      {
       "beat": "B055",
       "how": "The average direction is boatness."
@@ -259,6 +208,103 @@
      {
       "beat": "B089",
       "how": "A phrase points back toward the same idea."
+     }
+    ],
+    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
+   },
+   {
+    "id": "M14",
+    "name": "The tray",
+    "description": "The ceramic tray is the workshop's map surface.",
+    "setups": [
+     {
+      "beat": "B008",
+      "how": "The small ceramic tray enters beside the CRT."
+     }
+    ],
+    "payoffs": [
+     {
+      "beat": "B033",
+      "how": "\"Now, back to the tray.\""
+     }
+    ],
+    "draft": "needs Hadi",
+    "payoffs_planned": [
+     {
+      "beat": "B036",
+      "how": "Third direction straight up from the tray."
+     },
+     {
+      "beat": "B099",
+      "how": "\"Our tray gave us three ways to compare boats.\" (was B100, retired in arc v4; carried by B099)"
+     }
+    ],
+    "status": "Hadi 09:02: beats after B035 removed for rebuild; *_planned items return when rebuilt."
+   }
+  ],
+  "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
+  "rules": [
+   "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change.",
+   "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage.",
+   "Sound effects: none, except the camera shutter at the photo moments (B033 print; later the second photograph). Hadi 2026-12-10 21:35."
+  ],
+  "motifs_planned": [
+   {
+    "id": "M02",
+    "name": "The book / dictionary",
+    "description": "The leather dictionary stands for \"every word in English\" and later for definitions and whole texts.",
+    "setups": [
+     {
+      "beat": "B001",
+      "how": "The dictionary opens in the first shot."
+     },
+     {
+      "beat": "B002",
+      "how": "Leaves turn on \"every word in English\"."
+     }
+    ],
+    "payoffs": [
+     {
+      "beat": "B087",
+      "how": "The dictionary test (doc: starts at 9:23.833): a definition phrase reaches the same idea as the word."
+     },
+     {
+      "beat": "B099",
+      "how": "\"That's what the book is about\": the text calculator builds a whole book from one crossing."
+     },
+     {
+      "beat": "B099",
+      "how": "Doc lists Beat 100 as \"book to houseboat\" (open). (was B100, retired in arc v4; carried by B099)"
+     }
+    ],
+    "draft": "needs Hadi"
+   },
+   {
+    "id": "M03",
+    "name": "The computer / CRT / LLM",
+    "description": "The CRT on the bench is the language model the viewer will eventually step inside.",
+    "setups": [
+     {
+      "beat": "B001",
+      "how": "A reflection sweeps across the CRT on \"language model\" and reveals LLM."
+     },
+     {
+      "beat": "B007",
+      "how": "Transformer lettering and the bulb on the computer lid."
+     }
+    ],
+    "payoffs": [
+     {
+      "beat": "B048",
+      "how": "\"Let's step inside the computer.\""
+     },
+     {
+      "beat": "B080",
+      "how": "\"A language model learns directions like these from patterns in its training text.\""
+     },
+     {
+      "beat": "B106",
+      "how": "Bank at the computer: the camera pulls back from the screen into the computer room."
      }
     ],
     "draft": "needs Hadi"
@@ -448,32 +494,6 @@
     "draft": "needs Hadi"
    },
    {
-    "id": "M14",
-    "name": "The tray",
-    "description": "The ceramic tray is the workshop's map surface.",
-    "setups": [
-     {
-      "beat": "B008",
-      "how": "The small ceramic tray enters beside the CRT."
-     }
-    ],
-    "payoffs": [
-     {
-      "beat": "B033",
-      "how": "\"Now, back to the tray.\""
-     },
-     {
-      "beat": "B036",
-      "how": "Third direction straight up from the tray."
-     },
-     {
-      "beat": "B099",
-      "how": "\"Our tray gave us three ways to compare boats.\" (was B100, retired in arc v4; carried by B099)"
-     }
-    ],
-    "draft": "needs Hadi"
-   },
-   {
     "id": "M15",
     "name": "Text calculator",
     "description": "Change what goes in, and the direction that comes out changes; text builds up to a book.",
@@ -514,12 +534,7 @@
     "draft": "needs Hadi"
    }
   ],
-  "emphasis_rule": "emphasis = pulse on spoken mention: when the narration names a prop that is on screen and not already moving or landing, it swells once (signal type \"pulse\", x1.12-1.18, attack ~0.08 s, release ~0.35 s) at the word onset (cue say-<word>-<beat>). A pulse never replaces an entrance and never overlaps a bounce or a move of the same prop.",
-  "rules": [
-   "EMPHASIS RULE (Hadi 2026-12-10 20:00, applies to every unit): pulse ONLY when the narration names an object that is on screen and the viewer must look at it now (Mayer signaling/coherence; Schneider et al. 2018: cue what the narration points to, decoration hurts). One pulse per mention; never two cues on one moment; no pulse on an object that is moving/entering; pulses >= 0.5 s apart, else only the object the sentence is about. Timing (ITU-R BT.1359-1: sound leading >45 ms / lagging >125 ms is detectable): pulse PEAK on the stressed-syllable onset, -40..0 ms (picture never later than sound), rise ~150 ms before. Onsets from forced alignment of the placed clean voice clip refined to the waveform onset. Shape: scale +10 %, attack 0.15 s, release 0.20 s, eased, no colour change.",
-   "MATERIAL PROGRESSION (Hadi 2026-12-10 20:16, story level, governs every unit): 1D (one number) = flat sticker images with tight sticker shadows; 2D (two numbers, from the B021 camera lift) = 3D objects; 3D (lift into the third dimension) = more refined, higher-quality 3D objects, possibly glass-like; inside the computer = forms may alternate (e.g. wireframe), decided per unit later. Assets in every unit must match their stage.",
-   "Sound effects: none, except the camera shutter at the photo moments (B033 print; later the second photograph). Hadi 2026-12-10 21:35."
-  ]
+  "motifs_planned_why": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets. Motifs that set up or pay off only in removed beats wait here unchanged until those beats return."
  },
  "units": [
   {
@@ -602,7 +617,7 @@
    "serves_objective": "Shows why more dimensions are needed and why we leave the physical room.",
    "beats": [
     "B034",
-    "B048"
+    "B035"
    ],
    "start": 219.745,
    "end": 311.875,
@@ -615,17 +630,19 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B034",
+    "B048"
+   ],
+   "status": "Hadi 09:02: B036-B048 removed for rebuild from ChatGPT's original assets (matched to the cut); only B034-B035 are in the film."
   },
   {
    "id": "U05",
    "name": "Inside the computer: boatness and house",
    "purpose": "In concept space, recall the workshop maps, find what the boat arrows share (boatness), and read the steps off its tip: house (houseboat) and patrol (cutter), then the house cluster and its own local properties (area, age, materials).",
    "serves_objective": "Shows that shared meaning is a direction and differences are small steps toward other concepts.",
-   "beats": [
-    "B049",
-    "B077"
-   ],
+   "beats": [],
    "start": 311.875,
    "end": 514.217,
    "theme_rules": {
@@ -637,17 +654,19 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B049",
+    "B077"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut)."
   },
   {
    "id": "U06",
    "name": "The concept map and language space",
    "purpose": "Name the concept space, say a language model learns these directions from text, group concept families, then show the same idea is found from another language (boat to barco).",
    "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
-   "beats": [
-    "B078",
-    "B086e"
-   ],
+   "beats": [],
    "start": 514.217,
    "end": 635.779,
    "theme_rules": {
@@ -659,17 +678,19 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "polish pass (0:00–9:23.833)",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B078",
+    "B086e"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut)."
   },
   {
    "id": "U07",
    "name": "The dictionary and text calculator",
    "purpose": "Show that a phrase can reach the same direction as a word (dictionary test), introduce tokens (boat + ness), and build up the text calculator from phrase to sentence to paragraph to chapter to book.",
    "serves_objective": "Generalises word directions to text of any length. Hadi is not yet convinced this concept lands; open for later iteration.",
-   "beats": [
-    "B087",
-    "B099"
-   ],
+   "beats": [],
    "start": 635.779,
    "end": 782.538,
    "theme_rules": {
@@ -681,17 +702,19 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "rebuild as-is, open for later iteration",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B087",
+    "B099"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut)."
   },
   {
    "id": "U08",
    "name": "The concept map, workshop and river (context question)",
    "purpose": "Return to the concept map (houseboat as boat and home, a wooden boat borrowing two directions), admit there are more directions than we can show (12,288 in the largest GPT-3), then pose the next problem: can context change a word's direction (bank at the computer vs by the river).",
    "serves_objective": "Closes this section and hands off to the next one with an open question.",
-   "beats": [
-    "B102",
-    "B109"
-   ],
+   "beats": [],
    "start": 782.538,
    "end": 829.711,
    "theme_rules": {
@@ -703,7 +726,12 @@
     "emphasis": "pulse on spoken mention (see story.emphasis_rule)"
    },
    "scope": "rebuild as-is, open for later iteration",
-   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)"
+   "draft": "needs Hadi (theme_rules partly from ChatGPT motion text / REBUILD_PLAN classes; purposes are Muse's reading)",
+   "beats_planned": [
+    "B102",
+    "B109"
+   ],
+   "status": "Hadi 09:02: removed for rebuild from ChatGPT's original assets (matched to the cut)."
   },
   {
    "id": "U09",
@@ -757,57 +785,6 @@
   },
   {
    "$include": "section-zero/b031-035.json#/beats"
-  },
-  {
-   "$include": "section-zero/b036-040.json#/beats"
-  },
-  {
-   "$include": "section-zero/b041-045.json#/beats"
-  },
-  {
-   "$include": "section-zero/b046-050.json#/beats"
-  },
-  {
-   "$include": "section-zero/b051-055.json#/beats"
-  },
-  {
-   "$include": "section-zero/b056-060.json#/beats"
-  },
-  {
-   "$include": "section-zero/b061-065.json#/beats"
-  },
-  {
-   "$include": "section-zero/b066-072.json#/beats"
-  },
-  {
-   "$include": "section-zero/b073-077.json#/beats"
-  },
-  {
-   "$include": "section-zero/b078-082.json#/beats"
-  },
-  {
-   "$include": "section-zero/b082a-082d.json#/beats"
-  },
-  {
-   "$include": "section-zero/b083-086a.json#/beats"
-  },
-  {
-   "$include": "section-zero/b086b-087.json#/beats"
-  },
-  {
-   "$include": "section-zero/b088-092b.json#/beats"
-  },
-  {
-   "$include": "section-zero/b093-094d.json#/beats"
-  },
-  {
-   "$include": "section-zero/b094e-094j.json#/beats"
-  },
-  {
-   "$include": "section-zero/b095-099.json#/beats"
-  },
-  {
-   "$include": "section-zero/b102-107.json#/beats"
   }
  ],
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -8114,25 +8091,7 @@
    "section-zero/b016-020.json#/assets",
    "section-zero/b021-025.json#/assets",
    "section-zero/b026-030.json#/assets",
-   "section-zero/b031-035.json#/assets",
-   "section-zero/b036-040.json#/assets",
-   "section-zero/b041-045.json#/assets",
-   "section-zero/b046-050.json#/assets",
-   "section-zero/b051-055.json#/assets",
-   "section-zero/b056-060.json#/assets",
-   "section-zero/b061-065.json#/assets",
-   "section-zero/b066-072.json#/assets",
-   "section-zero/b073-077.json#/assets",
-   "section-zero/b078-082.json#/assets",
-   "section-zero/b082a-082d.json#/assets",
-   "section-zero/b083-086a.json#/assets",
-   "section-zero/b086b-087.json#/assets",
-   "section-zero/b088-092b.json#/assets",
-   "section-zero/b093-094d.json#/assets",
-   "section-zero/b094e-094j.json#/assets",
-   "section-zero/b095-099.json#/assets",
-   "section-zero/b102-107.json#/assets",
-   "section-zero/slates.json#/assets"
+   "section-zero/b031-035.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -8347,24 +8306,7 @@
    "section-zero/b016-020.json#/cues",
    "section-zero/b021-025.json#/cues",
    "section-zero/b026-030.json#/cues",
-   "section-zero/b031-035.json#/cues",
-   "section-zero/b036-040.json#/cues",
-   "section-zero/b041-045.json#/cues",
-   "section-zero/b046-050.json#/cues",
-   "section-zero/b051-055.json#/cues",
-   "section-zero/b056-060.json#/cues",
-   "section-zero/b061-065.json#/cues",
-   "section-zero/b066-072.json#/cues",
-   "section-zero/b073-077.json#/cues",
-   "section-zero/b078-082.json#/cues",
-   "section-zero/b082a-082d.json#/cues",
-   "section-zero/b083-086a.json#/cues",
-   "section-zero/b086b-087.json#/cues",
-   "section-zero/b088-092b.json#/cues",
-   "section-zero/b093-094d.json#/cues",
-   "section-zero/b094e-094j.json#/cues",
-   "section-zero/b095-099.json#/cues",
-   "section-zero/b102-107.json#/cues"
+   "section-zero/b031-035.json#/cues"
   ]
  },
  "signals": {
@@ -8375,24 +8317,7 @@
    "section-zero/b016-020.json#/signals",
    "section-zero/b021-025.json#/signals",
    "section-zero/b026-030.json#/signals",
-   "section-zero/b031-035.json#/signals",
-   "section-zero/b036-040.json#/signals",
-   "section-zero/b041-045.json#/signals",
-   "section-zero/b046-050.json#/signals",
-   "section-zero/b051-055.json#/signals",
-   "section-zero/b056-060.json#/signals",
-   "section-zero/b061-065.json#/signals",
-   "section-zero/b066-072.json#/signals",
-   "section-zero/b073-077.json#/signals",
-   "section-zero/b078-082.json#/signals",
-   "section-zero/b082a-082d.json#/signals",
-   "section-zero/b083-086a.json#/signals",
-   "section-zero/b086b-087.json#/signals",
-   "section-zero/b088-092b.json#/signals",
-   "section-zero/b093-094d.json#/signals",
-   "section-zero/b094e-094j.json#/signals",
-   "section-zero/b095-099.json#/signals",
-   "section-zero/b102-107.json#/signals"
+   "section-zero/b031-035.json#/signals"
   ]
  },
  "tracks": {
@@ -9686,25 +9611,7 @@
    "section-zero/b016-020.json#/tracks",
    "section-zero/b021-025.json#/tracks",
    "section-zero/b026-030.json#/tracks",
-   "section-zero/b031-035.json#/tracks",
-   "section-zero/b036-040.json#/tracks",
-   "section-zero/b041-045.json#/tracks",
-   "section-zero/b046-050.json#/tracks",
-   "section-zero/b051-055.json#/tracks",
-   "section-zero/b056-060.json#/tracks",
-   "section-zero/b061-065.json#/tracks",
-   "section-zero/b066-072.json#/tracks",
-   "section-zero/b073-077.json#/tracks",
-   "section-zero/b078-082.json#/tracks",
-   "section-zero/b082a-082d.json#/tracks",
-   "section-zero/b083-086a.json#/tracks",
-   "section-zero/b086b-087.json#/tracks",
-   "section-zero/b088-092b.json#/tracks",
-   "section-zero/b093-094d.json#/tracks",
-   "section-zero/b094e-094j.json#/tracks",
-   "section-zero/b095-099.json#/tracks",
-   "section-zero/b102-107.json#/tracks",
-   "section-zero/slates.json#/tracks"
+   "section-zero/b031-035.json#/tracks"
   ]
  },
  "audio": [
@@ -9728,60 +9635,6 @@
   },
   {
    "$include": "section-zero/b031-035.json#/audio_runs/audio-7"
-  },
-  {
-   "$include": "section-zero/b046-050.json#/audio_runs/voice-b046-050"
-  },
-  {
-   "$include": "section-zero/b051-055.json#/audio_runs/voice-b051-055"
-  },
-  {
-   "$include": "section-zero/b056-060.json#/audio_runs/voice-b056-060"
-  },
-  {
-   "$include": "section-zero/b061-065.json#/audio_runs/voice-b061-065"
-  },
-  {
-   "$include": "section-zero/b066-072.json#/audio_runs/voice-b066-072"
-  },
-  {
-   "$include": "section-zero/b073-077.json#/audio_runs/voice-b073-077"
-  },
-  {
-   "$include": "section-zero/b078-082.json#/audio_runs/voice-b078-082"
-  },
-  {
-   "$include": "section-zero/b082a-082d.json#/audio_runs/voice-b082a-082d"
-  },
-  {
-   "$include": "section-zero/b083-086a.json#/audio_runs/voice-b083-086a"
-  },
-  {
-   "$include": "section-zero/b086b-087.json#/audio_runs/voice-b086b-087"
-  },
-  {
-   "$include": "section-zero/b088-092b.json#/audio_runs/voice-b088-092b"
-  },
-  {
-   "$include": "section-zero/b093-094d.json#/audio_runs/voice-b093-094d"
-  },
-  {
-   "$include": "section-zero/b094e-094j.json#/audio_runs/voice-b094e-094j"
-  },
-  {
-   "$include": "section-zero/b095-099.json#/audio_runs/voice-b095-099"
-  },
-  {
-   "$include": "section-zero/b102-107.json#/audio_runs/voice-b102-107"
-  },
-  {
-   "$include": "section-zero/b036-040.json#/audio_runs/audio-8"
-  },
-  {
-   "$include": "section-zero/b041-045.json#/audio_runs/audio-b041"
-  },
-  {
-   "$include": "section-zero/slates.json#/audio_runs/slate-voice"
   }
  ],
  "master": {
@@ -10505,33 +10358,6 @@
    },
    {
     "$include": "section-zero/b031-035.json#/nodes/in-film-7"
-   },
-   {
-    "$include": "section-zero/b036-040.json#/nodes/in-film-8"
-   },
-   {
-    "$include": "section-zero/b041-045.json#/nodes/in-film-b041"
-   },
-   {
-    "$include": "section-zero/b078-082.json#/nodes/in-film-b078"
-   },
-   {
-    "$include": "section-zero/b082a-082d.json#/nodes/in-film-b082a"
-   },
-   {
-    "$include": "section-zero/b083-086a.json#/nodes/in-film-b083"
-   },
-   {
-    "$include": "section-zero/b086b-087.json#/nodes/in-film-b086b"
-   },
-   {
-    "$include": "section-zero/b088-092b.json#/nodes/in-film-b088"
-   },
-   {
-    "$include": "section-zero/b093-094d.json#/nodes/in-film-b093"
-   },
-   {
-    "$include": "section-zero/slates.json#/nodes/slates"
    }
   ],
   "clock": [
@@ -10986,10 +10812,10 @@
     "what": "asset snapshot-6258 -> snapshot-6322; grade = T_print . inv(G_stage)"
    }
   ],
-  "playUntil": "B109",
+  "playUntil": 240.952,
   "playUntil_why": "Live plays only the verified CONTIGUOUS prefix (PLN-P062 §5): a beat id = play to that beat's end (follows time-inserts), a number = seconds. The integrator moves it to the last beat of the newest stretch whose earlier stretches are all verified. Builders/previews open the live page with ?full=1.",
-  "playUntil_note_p110": "Hadi 2026-12-11 05:06: the live film must play to the end. Unbuilt beats after B045 show rough moving slates (section-zero/slates.json) until their stretch build lands (tools/slate_drop.py <stretch>); ?full=1 still works.",
-  "timeline": "B046-B082 and B083-B109 timed from the measured Ravi takes (P068/J0107, MANIFEST J0084): line + 0.6 s gap (0.9 s at a stretch boundary); B046-B082 spread their spare time over the gaps (more at stretch boundaries) because b041-045 and b082a-082d are fixed anchors while their builders work. B036-B045 and B082a-B082d keep their P066 windows; their builders place the takes (plans/jobs/J0107-voice-timeline/timeline.json). B001-B035 unchanged.",
+  "playUntil_note_p110": "Hadi 2026-12-11 09:02: everything after B035 removed from the film for rebuild from ChatGPT's original assets; the film ends at 4:00.95 (B035 + score resolution). Slates removed.",
+  "timeline": "Hadi 2026-12-11 09:02: everything after B035 removed (B036-B109 pictures, voice and slates) for rebuild from ChatGPT's original assets, matched to the cut. B001-B035 unchanged.",
   "retired_beats": [
    "B069",
    "B070",
@@ -11001,7 +10827,7 @@
    "B103",
    "B104"
   ],
-  "fragments": "B001-B035: original five-beat fragments; B036 on: one fragment per PLN-P062 stretch (P069-P085), named first-last beat id."
+  "fragments": "B001-B035: original five-beat fragments. Later stretches will return as new fragments when rebuilt."
  },
  "warps": {
   "_readme": "Camera homographies per pose of the B009 push camera (ChatGPT camera.json, 56 poses, the same camera that rendered the room, tray and book stills). mats[i] carries a point of that plane from its pose-0 screen position to pose i. Layers set follow {warp} to stay locked to the plane they rest on (2.5D parenting).",
@@ -18694,28 +18520,6 @@
    }
   }
  },
- "spaces": {
-  "$include": [
-   "section-zero/b041-045.json#/spaces",
-   "section-zero/b078-082.json#/spaces",
-   "section-zero/b082a-082d.json#/spaces",
-   "section-zero/b083-086a.json#/spaces",
-   "section-zero/b086b-087.json#/spaces",
-   "section-zero/b088-092b.json#/spaces",
-   "section-zero/b093-094d.json#/spaces"
-  ]
- },
- "styles": {
-  "$include": [
-   "section-zero/b041-045.json#/styles",
-   "section-zero/b078-082.json#/styles",
-   "section-zero/b082a-082d.json#/styles",
-   "section-zero/b083-086a.json#/styles",
-   "section-zero/b086b-087.json#/styles",
-   "section-zero/b088-092b.json#/styles",
-   "section-zero/b093-094d.json#/styles"
-  ]
- },
  "music": {
   "asset": "workshop-score",
   "gain": 0.06,
@@ -18737,34 +18541,13 @@
   "plan": {
    "analysis": "workshop-score-analysis",
    "start_bar": 1,
-   "anchors": [
-    {
-     "beat": "B036",
-     "bar": 65,
-     "why": "U04 lift into the third number: the score's section change (bar 65) opens the new space, as in MUSIC-EXT §2."
-    },
-    {
-     "beat": "B049",
-     "bar": 1,
-     "why": "U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
-    },
-    {
-     "beat": "B078",
-     "bar": 45,
-     "why": "U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
-    },
-    {
-     "beat": "B087",
-     "bar": 13,
-     "why": "U07 dictionary, text calculator, tree and the boatness ride: section B from its second phrase."
-    }
-   ],
+   "anchors": [],
    "ending": {
     "bars": [
-     63,
-     74
+     69,
+     69
     ],
-    "why": "The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
+    "why": "Film ends after B035 (Hadi 09:02 deletion of everything after 4:00, pending rebuild from ChatGPT's original assets). The score plays straight from bar 1 with no edits; B035's build phrase (bars 65-68) resolves on the downbeat of bar 69 (the score's own outro section) at 240.052 s and fades out over one beat."
    },
    "xfade": {
     "seam_hi": 0.7,
@@ -18799,78 +18582,23 @@
    {
     "bars": [
      1,
-     64
+     69
     ],
     "at": 0.03,
     "pre_s": 0.03,
     "why": "score from its first bar on the film grid"
-   },
-   {
-    "bars": [
-     61,
-     68
-    ],
-    "at": 225.9333,
-    "xfade_beats": 1,
-    "seam": 0.791,
-    "why": "fill: loop seam 0.79 (bar 64 -> 61)"
-   },
-   {
-    "bars": [
-     49,
-     64
-    ],
-    "at": 254.1712,
-    "xfade_beats": 1,
-    "seam": 0.789,
-    "why": "fill: loop seam 0.79 (bar 68 -> 49)"
-   },
-   {
-    "bars": [
-     1,
-     58
-    ],
-    "at": 310.647,
-    "xfade_beats": 2,
-    "seam": 0.318,
-    "why": "anchor: bar 1 on B049 (311.875 s, downbeat -1.228 s) - U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat)."
-   },
-   {
-    "bars": [
-     45,
-     66
-    ],
-    "at": 515.3719,
-    "xfade_beats": 2,
-    "seam": -0.138,
-    "why": "anchor: bar 45 on B078 (514.217 s, downbeat +1.155 s) - U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."
-   },
-   {
-    "bars": [
-     1,
-     56
-    ],
-    "at": 593.0262,
-    "xfade_beats": 1,
-    "seam": 0.415,
-    "why": "fill: loop seam 0.41 (bar 66 -> 1)"
-   },
-   {
-    "bars": [
-     63,
-     74
-    ],
-    "at": 790.6915,
-    "xfade_beats": 2,
-    "seam": 0.284,
-    "why": "anchor: bar 63 on (end) (829.711 s, downbeat -39.019 s) - The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 829.711,
-   "closing_downbeat_s": 833.048
+   "end_s": 240.952,
+   "closing_downbeat_s": 243.582
+  },
+  "fadeOut": {
+   "at": 240.052,
+   "dur": 0.9,
+   "why": "Hadi 09:02 cut: film ends after B035. The score lands on the bar-69 downbeat (start of its own outro) and fades over ~one beat (quarter-sine), ending with the film; B035's last line ends 239.79 s."
   }
  }
 }
