@@ -411,8 +411,8 @@
 | 0407 | B035 | S | pending |
 | 0408 | B036 | S | done 13:53 CTX-S-B036 |
 | 0409 | B037 | S | done 14:04 CTX-S-B037 |
-| 0410 | B038 | S | RUNNING 14:16 CTX-S-B038 |
-| 0411 | B039 | S | RUNNING 14:16 CTX-S-B039 |
+| 0410 | B038 | S | pending (interrupted 14:20, no report, start logged only — retry) |
+| 0411 | B039 | S | pending (interrupted 14:20, no report, start logged only — retry) |
 | 0412 | B040 | S | pending |
 | 0413 | B041 | S | pending |
 | 0414 | B042 | S | pending |
@@ -2022,7 +2022,7 @@
 | 2022 | B046 | CODE | pending (interrupted 14:15, no report, no files — retry) |
 | 2023 | B047 | CODE | pending (interrupted 14:15, no report, no files — retry) |
 | 2024 | B048 | CODE | pending (interrupted 14:15, no report, no files — retry) |
-| 2025 | B049 | CODE | RUNNING 14:16 CTX-CODE-B049 |
+| 2025 | B049 | CODE | pending (interrupted 14:20, no report, start logged only — retry) |
 | 2026 | B050 | CODE | pending |
 | 2027 | B051 | CODE | pending |
 | 2028 | B052 | CODE | pending |
@@ -2065,4 +2065,8 @@
 | 2065 | B038/B039 | REVIEW | duplicate-done 14:08 (dup of row 2061, other dispatcher) |
 | 2066 | B045/DOC-B036-040 | REVIEW | duplicate-done 14:08 (dup of rows 2061/2063, other dispatcher) |
 | 2067 | B039 | REVIEW | done 14:13 CLOSE-CODE-B039 (15 PICTURE rows tagged; no STATS row — CODE-B039 row exists) |
-| 2068 | B036-040 | REVIEW | RUNNING 14:16 REVIEW-DOC-B036-040 |
+| 2068 | B036-040 | REVIEW | pending (interrupted 14:20, no report, no STATS row — retry) |
+| 2069 | B042 | REVIEW | done 14:20 CLOSE-CODE-B042 (12 PICTURE bullets added; open_questions[1] closed; cites verified) |
+| 2070 | B036 | G | done 14:20 CTX-G-B036-VIS (6 VISUAL bullets added to B036.md; ## VISUAL now 8 bullets) |
+| 2071 | B037 | G | done 14:20 CTX-G-B037-VIS (5 VISUAL bullets added, 1 gap closed) |
+| 2072 | B043 | REVIEW | duplicate-done 14:20 (STATS row already exists from REVIEW-CODE-DOC-B041-045; review NOT owed — dispatcher error, no spawn) |
