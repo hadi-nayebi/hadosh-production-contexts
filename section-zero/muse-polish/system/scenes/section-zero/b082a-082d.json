@@ -298,38 +298,52 @@
         "spread": 0.62,
         "dotPx": 2.4,
         "tracks": {
-         "opacity": [
-          [
+         "opacity": {
+          "base": [
            [
-            "f-B082a",
-            -0.45
+            [
+             "f-B082a",
+             -0.45
+            ],
+            0
            ],
-           0
+           [
+            [
+             "f-B082a",
+             0.05
+            ],
+            0.85,
+            "standard"
+           ],
+           [
+            [
+             "f-B082d",
+             2.736
+            ],
+            0.85
+           ],
+           [
+            [
+             "f-B082d",
+             3.307
+            ],
+            0.35,
+            "standard"
+           ]
           ],
-          [
-           [
-            "f-B082a",
-            0.05
-           ],
-           0.85,
-           "standard"
-          ],
-          [
-           [
-            "f-B082d",
-            2.736
-           ],
-           0.85
-          ],
-          [
-           [
-            "f-B082d",
-            3.307
-           ],
-           0.35,
-           "standard"
+          "add": [
+           {
+            "signal": "pulse-ball-b082a",
+            "out": "glow",
+            "gain": 0.15
+           },
+           {
+            "signal": "pulse-ball-b082c",
+            "out": "glow",
+            "gain": 0.15
+           }
           ]
-         ],
+         },
          "lift": [
           [
            [
@@ -395,7 +409,7 @@
           ]
          }
         },
-        "why_scale": "P119: dots swell to 1.10 on the two spoken mentions of \"the ball\" (B082a, B082c); ball at rest (opacity 0.85, no lift/reduce) at both. Signals run on audio time, so cues key off v- cues."
+        "why_scale": "P119 (+J0197 review fix): on the two spoken mentions of \"the ball\" (B082a, B082c) the dots swell 1.5x in size and brighten 0.85->1.0, peak 20 ms before the stressed onset; ball at rest at both. sphereDots 'scale' scales DOT size, not the radius, so the original +10% (2.4->2.64 px) was invisible. Signals run on audio time, so cues key off v- cues."
        },
        {
         "id": "halos",
@@ -5866,7 +5880,7 @@
   "pulse-ball-b082a": {
    "type": "pulse",
    "at": "say-ball-b082a",
-   "amount": 0.1,
+   "amount": 0.5,
    "attack": 0.15,
    "release": 0.35,
    "mention": "B082a \"ball\" (stressed onset 1.400 s into ravi-b082a; peak 20 ms before; P119)"
@@ -5874,7 +5888,7 @@
   "pulse-ball-b082c": {
    "type": "pulse",
    "at": "say-ball-b082c",
-   "amount": 0.1,
+   "amount": 0.5,
    "attack": 0.15,
    "release": 0.35,
    "mention": "B082c \"ball\" (stressed onset 3.865 s into ravi-b082c; peak 20 ms before; P119)"
