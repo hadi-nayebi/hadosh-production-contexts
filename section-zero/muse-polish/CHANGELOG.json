@@ -4,6 +4,19 @@
  "show": 5,
  "entries": [
   {
+   "version": "v87",
+   "date": "Fri, Dec 11, 10:25 AM EST",
+   "title": "🔧 No boat names over boat pictures",
+   "bullets": [
+    "B027–B030: yacht, galleon, runabout labels removed while their pictures show"
+   ],
+   "beats": "B027-B030",
+   "timecode": "2:47–3:29",
+   "tag": "LIVE CHANGE",
+   "commit": "944ebce",
+   "branch": "muse/sz-lbl-1"
+  },
+  {
    "version": "v86",
    "date": "2026-12-11T10:04:07-05:00",
    "title": "🎬 Value vs direction lines now in video",
