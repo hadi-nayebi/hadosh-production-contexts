@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 16:34 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 16:37 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2125,10 +2125,10 @@
 | 2131 | B027 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
 | 2132 | B028 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
 | 2133 | B029 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
-| 2134 | B030 | CODE | done-partial 15:51 CTX-CODE-B030 |
+| 2134 | B030 | CODE | done 16:34 CTX-CODE-B030 |
 | 2135 | B031 | CODE | done-partial 15:52 CTX-CODE-B031 |
 | 2136 | B032 | CODE | done-partial 15:51 CTX-CODE-B032 |
-| 2137 | B033 | CODE | done-partial 15:51 CTX-CODE-B033 |
+| 2137 | B033 | CODE | done 16:34 CTX-CODE-B033 |
 | 2138 | B034 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2139 | B035 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2140 | B046 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
@@ -2204,10 +2204,10 @@
 | 2210 | B036 | AUD | pending 15:59 CTX-AUD-B036-PASTE |
 | 2211 | B037 | AUD | pending 15:59 CTX-AUD-B037-PASTE |
 | 2212 | B036 | P | pending 15:59 CTX-P-B036-PASTE |
-| 2213 | B030 | REVIEW | claimed 16:27 REVIEW-CODE-B030-RW |
+| 2213 | B030 | REVIEW | done 16:35 REVIEW-CODE-B030-RW |
 | 2214 | B031 | REVIEW | RUNNING 16:29 REVIEW-CODE-B031-RW |
 | 2215 | B032 | REVIEW | claimed 16:27 REVIEW-CODE-B032-RW |
-| 2216 | B033 | REVIEW | claimed 16:27 REVIEW-CODE-B033-RW |
+| 2216 | B033 | REVIEW | done 16:35 REVIEW-CODE-B033-RW |
 | 2217 | B046-050 | REVIEW | done 16:23 REVIEW-DOC-B046-050-RW |
 | 2218 | B048 | CODE | done 16:06 CTX-CODE-B048-FIX-CITE |
 | 2219 | ALL | RES | pending 16:06 RES-2219 |
@@ -2242,3 +2242,8 @@
 | 2248 | ALL | RES | pending 16:23 RES-2248 |
 | 2249 | B108 | RES | pending 16:23 RES-2249 |
 | 2250 | ALL | RES | RUNNING 16:31 RES-SCOUT-1628 |
+| 2251 | B007 | RES | pending 16:41 RES-2251 |
+| 2252 | B083-B087 | RES | pending 16:41 RES-2252 |
+| 2253 | B037 | RES | pending 16:39 RES-2253 |
+| 2254 | B036 | RES | pending 16:39 RES-2254 |
+| 2255 | B049 | RES | pending 16:39 RES-2255 |
