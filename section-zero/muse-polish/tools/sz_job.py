@@ -21,8 +21,12 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
                                                    -> new row J0002 "resumes J0001", locks move to J0002, prints J0002;
                                                       REVIEW rows keep their --of (read from the title; reviewer check
                                                       still applies); --lock adds locks to the resumed job (P134)
-    sz_job.py job lock J0001 --lock root[,b021-025]     -> add locks to a running/paused job (refused, nothing changed, if
-                                                      another job holds one); take root only for the merge step (P130)
+    sz_job.py job lock J0001 --lock b021-025            -> add locks to a running/paused job (refused, nothing changed, if
+                                                      another job holds one). `root` is refused outside integrate unless
+                                                      --force-reason "<why>" (logged, plans/LOCKS_LOG.md) (P130)
+    sz_job.py locks [root] [--json]                     -> every lock: holder, since, age, holder status, last commit;
+                                                      flags OVER 2 MIN (root) and STALE (root >10 min, no commit 10 min);
+                                                      every other sz_job call warns when root is held >2 min (P130)
     sz_job.py job unlock J0001 --lock root              -> release one lock early (the rest stay until job end)
   shared job branch (P103): plans/ is a synced copy of muse/sz-jobs/section-zero/jobs; every job/lesson command above is
   one commit there ("J0123 start P078-R b082a-082d: <title>"), pulled and pushed fast-forward only: first push wins a
@@ -56,7 +60,11 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
                                                    -> ONE squashed commit on the integration branch (so the live
                                                       player's version goes up by exactly one), then the stretch branch
                                                       is merged forward to it (no force). Refuses if the integration
-                                                      branch changed any of the same files since the stretch forked.
+                                                      branch changed any of the same files since the stretch forked,
+                                                      EXCEPT root + slates.json (P130): integrate takes root itself for
+                                                      the merge, re-reads live and merges them structurally (include
+                                                      added, slate dropped; same value changed on both sides or a time
+                                                      insert = refused). --job J: J already holds root (legacy hold).
 """
 import argparse, base64, datetime as dt, fcntl, hashlib, json, os, pathlib, re, shutil, sys, importlib.util
 
@@ -139,6 +147,182 @@ def job_lock(jid, names, add=True):
     mine = [n for n in names if (LOCKS / n / 'owner').exists() and (LOCKS / n / 'owner').read_text().split()[0] == jid]
     if add: lock([n for n in names if n not in mine], jid)
     else: unlock_names(jid, names)
+
+# ------------------------------------------------------------------ P130 root-lock rule
+# Root is taken ONLY inside `integrate` (merge step, seconds). Builds/reviews commit to their own branch; integrate
+# re-reads live at commit time and merges additive root/slates changes (new include, slate drop) structurally, so two
+# stretches can integrate back to back. `job start/resume/lock --lock root` is refused unless --force-reason (logged).
+# Holds older than 2 min are warned on every sz_job call; `sz_job.py locks` shows holder + age and flags STALE holds
+# (>10 min, no commit from the holder for 10 min). Holds taken before P130 (e.g. J0196) are left as they are.
+ROOT_LOCKS = ('root',)
+AUTO_MERGE = ('system/scenes/section-zero-b001-035.final.json', 'system/scenes/section-zero/slates.json')
+ROOT_FILE = AUTO_MERGE[0]
+ROOT_WARN_S, STALE_S = 120, 600
+LOCKLOG = POLISH / 'plans/LOCKS_LOG.md'
+
+def lock_info(name):
+    o = LOCKS / name / 'owner'
+    if not o.exists(): return None
+    t = o.read_text().split(); at = None
+    try: at = dt.datetime.strptime(t[1] + ' ' + t[2], '%Y-%m-%d %H:%M:%S').replace(tzinfo=NY)
+    except Exception: pass
+    return {'name': name, 'holder': t[0] if t else '?', 'since': at, 'age': (now() - at).total_seconds() if at else None,
+            'raw': o.read_text().strip()}
+
+def _mmss(s): s = int(s or 0); return f'{s // 60}:{s % 60:02d}'
+
+def root_warning():
+    for n in ROOT_LOCKS:
+        li = lock_info(n)
+        if li and li['age'] and li['age'] > ROOT_WARN_S:
+            print(f'WARNING {n} held by {li["holder"]} for {_mmss(li["age"])} (P130: root only inside integrate, <= 2 min; '
+                  '`sz_job.py locks` for STALE check)', file=sys.stderr)
+
+def _iso(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+def last_activity(holder):
+    """Newest commit attributable to the holder: its film branch head (branch named in its ledger title) and any job-branch
+    commit whose message starts with its job id. None if nothing found."""
+    jid = holder.split('INTEGRATE-')[-1]; times = []
+    r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
+    m = re.search(r'\(branch ([^)\s]+)\)', r[5]) if r and len(r) > 5 else None
+    if m:
+        st, c = gh.call('GET', REPO + f'/commits?sha={m.group(1)}&per_page=1')
+        if st == 200 and c: times.append(_iso(c[0]['commit']['committer']['date']))
+    st, cs = gh.call('GET', REPO + f'/commits?sha={jobsync.BRANCH}&per_page=60')
+    if st == 200: times += [_iso(c['commit']['committer']['date']) for c in cs if c['commit']['message'].startswith(jid + ' ')]
+    return (max(times), (r[9] if r and len(r) > 9 else '?')) if times else (None, (r[9] if r and len(r) > 9 else '?'))
+
+def lock_report(name=None, api_ok=True):
+    out = []
+    for d in sorted(LOCKS.glob('*')) if LOCKS.exists() else []:
+        if name and d.name != name: continue
+        li = lock_info(d.name)
+        if not li: continue
+        flags, last, rs = [], None, '?'
+        if d.name in ROOT_LOCKS and (li['age'] or 0) > ROOT_WARN_S: flags.append('OVER 2 MIN')
+        if api_ok and d.name in ROOT_LOCKS and (li['age'] or 0) > STALE_S:   # fragment locks are held for a whole build
+            last, rs = last_activity(li['holder'])
+            if last is None or (now() - last).total_seconds() > STALE_S: flags.append('STALE')
+        elif JOBS.exists():
+            r = _jobrow(JOBS.read_text().splitlines(), li['holder'].split('INTEGRATE-')[-1]); rs = r[9] if r and len(r) > 9 else '?'
+        if not li['holder'].startswith('INTEGRATE-') and rs not in ('running', 'paused', 'ready', '?'): flags.append(f'ORPHAN (holder is {rs})')
+        out.append({'lock': d.name, 'holder': li['holder'], 'since': f'{li["since"]:%H:%M:%S}' if li['since'] else '?',
+                    'age': _mmss(li['age']), 'holder_status': rs,
+                    'last_commit': f'{last.astimezone(NY):%H:%M:%S}' if last else ('none' if d.name in ROOT_LOCKS and (li['age'] or 0) > STALE_S else '-'),
+                    'flags': flags})
+    return out
+
+def print_locks(name=None):
+    rows = lock_report(name)
+    if not rows: print('no locks held'); return
+    for r in rows:
+        print(f"{r['lock']:<12} {r['holder']:<16} since {r['since']}  age {r['age']:>6}  holder {r['holder_status']:<10} "
+              f"last commit {r['last_commit']:<9} {' '.join(r['flags'])}".rstrip())
+
+def root_guard(names, reason, who):
+    """P130 rule 2: refuse root outside integrate unless a reason is given; a forced hold is logged (plans/LOCKS_LOG.md)."""
+    hit = [n for n in names if n in ROOT_LOCKS]
+    if not hit: return ''
+    if not reason:
+        sys.exit('root is taken only inside `sz_job.py integrate` (P130: merge step only, <= 2 min). Build and review on your '
+                 'branch; integrate takes root itself and auto-merges additive root/slates changes (include line, slate '
+                 'drop). If you truly must hold root outside integrate: --force-reason "<why>" (logged in plans/LOCKS_LOG.md)')
+    if not LOCKLOG.exists(): LOCKLOG.write_text('# Forced root holds (P130: root is normally taken only inside integrate)\n\n'
+                                                '| when (EST) | job | locks | reason |\n|---|---|---|---|\n')
+    with open(LOCKLOG, 'a') as fh: fh.write(_row([now().strftime('%Y-%m-%d %H:%M:%S'), who, ','.join(hit), reason]))
+    return f' FORCED root ({reason})'[:120]
+
+def _mark_forced(jid, names, reason):
+    for n in names:
+        o = LOCKS / n / 'owner'
+        if n in ROOT_LOCKS and o.exists() and o.read_text().split()[0] == jid: o.write_text(o.read_text().rstrip('\n') + f' (forced: {reason})\n')
+
+def jobsync_run_extra(run, edit, extra):
+    return jobsync.txn(edit, extra) if JOBSYNC else edit()
+
+def _txn(edit, extra=()):
+    return jobsync.txn(edit, extra) if JOBSYNC else edit()
+
+# ---- structural JSON 3-way merge for AUTO_MERGE files (rule 3)
+class MergeConflict(Exception): pass
+def _key(x):
+    if isinstance(x, dict):
+        if isinstance(x.get('id'), str): return ('id', x['id'])
+        if '$include' in x: return ('inc', json.dumps(x['$include'], sort_keys=True))
+        return None
+    if isinstance(x, str): return ('s', x)
+    return None
+def _keyed(lst):
+    ks = [_key(x) for x in lst]
+    return ks if None not in ks and len(set(ks)) == len(ks) else None
+
+def j3(b, o, l, path, notes):
+    """base / ours (branch) / live. Disjoint changes merge; the same value changed differently on both sides, or an item
+    one side deleted while the other changed it, is a MergeConflict. Lists merge item-wise when every item has an id /
+    $include / is a string (an item the branch adds goes before its successor in the branch list, else after its
+    predecessor: live's own additions stay first, story order kept)."""
+    if o == b: return l
+    if l == b or l == o: return o
+    if isinstance(b, dict) and isinstance(o, dict) and isinstance(l, dict):
+        out = {}
+        for k in list(l) + [k for k in o if k not in l]:
+            inb, ino, inl = k in b, k in o, k in l
+            if inb and ino and inl: out[k] = j3(b[k], o[k], l[k], f'{path}/{k}', notes)
+            elif inb and not ino and inl:
+                if l[k] != b[k]: raise MergeConflict(f'{path}/{k}: branch deleted it, live changed it')
+                notes.append(f'-{path}/{k}')
+            elif inb and ino and not inl:
+                if o[k] != b[k]: raise MergeConflict(f'{path}/{k}: live deleted it, branch changed it')
+            elif not inb and ino and inl:
+                if o[k] != l[k]: raise MergeConflict(f'{path}/{k}: added differently on both sides')
+                out[k] = l[k]
+            elif ino: out[k] = o[k]; notes.append(f'+{path}/{k}')
+            elif inl: out[k] = l[k]
+        return out
+    if all(isinstance(x, list) for x in (b, o, l)):
+        kb, ko, kl = _keyed(b), _keyed(o), _keyed(l)
+        if kb is None or ko is None or kl is None: raise MergeConflict(f'{path}: list changed on both sides (items without ids)')
+        B, O, L = dict(zip(kb, b)), dict(zip(ko, o)), dict(zip(kl, l))
+        res = []
+        for k in kl:
+            if k in B and k not in O:
+                if L[k] != B[k]: raise MergeConflict(f'{path}[{k[1]}]: branch deleted it, live changed it')
+                notes.append(f'-{path}[{k[1]}]'); continue
+            res.append((k, j3(B[k], O[k], L[k], f'{path}[{k[1]}]', notes) if k in B and k in O else L[k]))
+        for k in ko:
+            if k in B and k not in L:
+                if O[k] != B[k]: raise MergeConflict(f'{path}[{k[1]}]: live deleted it, branch changed it')
+        added = [k for k in ko if k not in B and k not in L]
+        for k in ko:
+            if k not in B and k in L and O[k] != L[k]: raise MergeConflict(f'{path}[{k[1]}]: added differently on both sides')
+        for k in added:
+            i = ko.index(k); keys = [x for x, _ in res]
+            succ = next((s for s in ko[i + 1:] if s in keys and s not in added), None)
+            if succ is not None: pos = keys.index(succ)
+            else:
+                pred = next((p for p in reversed(ko[:i]) if p in keys), None)
+                pos = keys.index(pred) + 1 if pred is not None else len(res)
+            res.insert(pos, (k, O[k])); notes.append(f'+{path}[{k[1]}]')
+        return [v for _, v in res]
+    raise MergeConflict(f'{path}: changed on both sides')
+
+def _fmt_like(obj, live_text):
+    for ind, ea in ((1, False), (2, False), (1, True), (2, True)):
+        if json.dumps(json.loads(live_text), indent=ind, ensure_ascii=ea) + '\n' == live_text:
+            return (json.dumps(obj, indent=ind, ensure_ascii=ea) + '\n').encode('utf-8')
+    return (json.dumps(obj, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+
+def json_merge(base, ours, live, rel, integrating=True):
+    """-> (bytes, note) or (None, why). integrating: a branch that changes the root's film duration (a time insert) is
+    never auto-merged onto a moved root (its shift would miss live's new keys): sync and re-run the shift instead."""
+    try: b, o, l = (json.loads(x.decode('utf-8')) for x in (base, ours, live))
+    except Exception as e: return None, f'not JSON ({e})'
+    if integrating and rel == ROOT_FILE and isinstance(o, dict) and o.get('duration') != b.get('duration'):
+        return None, 'branch changes the film duration (time insert): sync onto live and re-run the shift, then integrate'
+    notes = []
+    try: m = j3(b, o, l, '', notes)
+    except MergeConflict as e: return None, str(e)
+    return _fmt_like(m, live.decode('utf-8')), f'structural merge ({len(notes)} changes: ' + ', '.join(notes[:8]) + (' ...' if len(notes) > 8 else '') + ')'
 
 PLAYBOOKS = POLISH / 'plans/playbooks'
 LEGACY_CATS = {'PIPELINE', 'RES', 'CHK', 'PUSH', 'AUDIT', 'BUILD', 'ART', 'HQ'}   # no playbook yet (P090); TOOL has plans/playbooks/TOOL.md since CND-5 (P111)
@@ -426,6 +610,9 @@ def local_merge(branch):
         if NEVER.search(rel): continue
         if b is None or l is None or m is None: bad.append(f'{rel} (added/deleted on one side, changed on the other)'); continue
         data, why = merge3(blob(b), blob(m), blob(l), rel)
+        if data is None and rel in AUTO_MERGE:   # P130: root/slates line merge failed -> structural JSON merge
+            data, why2 = json_merge(blob(m), blob(b), blob(l), rel, integrating=False)
+            why = why2 if data is not None else f'{why}; {why2}'
         if data is None: bad.append(f'{rel} ({why})'); continue
         nb = api('POST', '/git/blobs', {'content': base64.b64encode(data).decode(), 'encoding': 'base64'})['sha']
         ent.append((rel, nb)); notes[rel] = why or 'clean line merge'
@@ -476,34 +663,87 @@ def changelog_with(card, ih, br, hb):
     log['entries'] = [e] + list(log.get('entries', []))
     return (json.dumps(log, ensure_ascii=False, indent=2) + '\n').encode()
 
-def integrate(br, review, msg, card=None, no_card=None):
+def forward_merge(br, live_sha):
+    """After a squash integrate, the integration commit already holds everything the branch had: a 409 on the forward
+    merge (e.g. root merged structurally) is settled by a merge commit whose tree is live's tree (parents: branch, live)."""
+    st = gh_merge(br, INTEGRATION, f'forward {br} to {INTEGRATION} {live_sha[:7]}')
+    if st != 409: return st
+    bh = head(br); tree = api('GET', f'/git/commits/{live_sha}')['tree']['sha']
+    nc = api('POST', '/git/commits', {'message': f'forward {br} to {INTEGRATION} {live_sha[:7]} (integrated: tree = live)',
+                                      'tree': tree, 'parents': [bh, live_sha]})
+    api('PATCH', f'/git/refs/heads/{br}', {'sha': nc['sha'], 'force': False})
+    return 'tree=live'
+
+def integrate(br, review, msg, card=None, no_card=None, job=None):
     if not card and not no_card: sys.exit('every merge adds a change-log card: --card card.json (or --no-card "<why>")')
     card = load_card(card) if card else None
     rows = [_cells(l) for l in JOBS.read_text().splitlines() if l.startswith(f'| {review} ')]
     hb = head(br)
     if not rows or rows[0][1] != 'REVIEW' or rows[0][9] != 'pass' or hb[:7] not in rows[0][11] + ' ' + rows[0][13]:
         sys.exit(f'{review} must be a REVIEW job with status pass naming commit {hb[:7]} (commit or note column)')
-    cmp = api('GET', f'/compare/{INTEGRATION}...{br}')
-    mb = cmp['merge_base_commit']['sha']; files = [f for f in cmp.get('files', []) if f['filename'].startswith(PREFIX)]
-    if len(cmp.get('files', [])) >= 300: sys.exit('more than 300 files changed: integrate in parts')
-    moved = {f['filename'] for f in api('GET', f'/compare/{mb}...{INTEGRATION}').get('files', [])}
-    clash = sorted(f['filename'] for f in files if f['filename'] in moved or f.get('previous_filename') in moved)
-    if clash: sys.exit('integration branch changed the same files since the fork (sync the stretch first): ' + ', '.join(clash))
-    if card and any(f['filename'] == PREFIX + 'CHANGELOG.json' for f in files): sys.exit('the stretch branch must not edit CHANGELOG.json; pass --card')
-    ih = head(INTEGRATION); tbr = tree_of(hb); items, deletes = [], []
-    for f in files:
-        rel = f['filename'][len(PREFIX):]
-        if NEVER.search(rel): continue
-        if f['status'] == 'removed': deletes.append(rel)
-        else:
-            # a rename must also delete the old path (J0090: 6 renamed fragments stayed behind as orphans)
-            if f['status'] == 'renamed' and f.get('previous_filename', '').startswith(PREFIX): deletes.append(f['previous_filename'][len(PREFIX):])
-            items.append((rel, base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
-    if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
-    sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).'
-                      + (f'\nNo change-log card: {no_card}' if no_card else ''))
-    st = gh_merge(br, INTEGRATION, f'forward {br} to {INTEGRATION} {sha[:7]}')
-    print(json.dumps({'integrated': sha, 'files': len(items), 'deleted': len(deletes), 'forward_merge': st}))
+    cmp0 = api('GET', f'/compare/{INTEGRATION}...{br}')
+    if len(cmp0.get('files', [])) >= 300: sys.exit('more than 300 files changed: integrate in parts')
+    if card and any(f['filename'] == PREFIX + 'CHANGELOG.json' for f in cmp0.get('files', [])):
+        sys.exit('the stretch branch must not edit CHANGELOG.json; pass --card')
+    touched = {f['filename'][len(PREFIX):] for f in cmp0.get('files', []) if f['filename'].startswith(PREFIX)}
+    need_root = bool(touched & set(AUTO_MERGE))
+    owner, took = None, False
+    if need_root:   # P130: root is held only for this merge step
+        li = lock_info('root')
+        if li and li['holder'] not in (job, f'INTEGRATE-{review}'):
+            rep = (lock_report('root') or [{}])[0]
+            sys.exit(f'root is held by {li["holder"]} for {_mmss(li["age"])} {" ".join(rep.get("flags", []))}'.rstrip()
+                     + ': integrate after it releases (pause your job if the wait is over 2 min; a STALE hold goes to Ravi)')
+        if not li:
+            owner = f'INTEGRATE-{review}'
+            _txn(lambda: (lock(['root'], owner), f'{owner} lock root: integrate {br} (P130)')[1]); took = True
+    try:
+        for attempt in range(3):
+            ih = head(INTEGRATION)
+            cmp = api('GET', f'/compare/{ih}...{br}')
+            mb = cmp['merge_base_commit']['sha']; files = [f for f in cmp.get('files', []) if f['filename'].startswith(PREFIX)]
+            moved = {f['filename'] for f in api('GET', f'/compare/{mb}...{ih}').get('files', [])}
+            clash = sorted(f['filename'] for f in files if f['filename'] in moved or f.get('previous_filename') in moved)
+            merged, notes, bad = {}, [], []
+            if clash:
+                tb, tm, tl = tree_of(hb), tree_of(mb), tree_of(ih)
+                def blob(sha): return base64.b64decode(api('GET', f'/git/blobs/{sha}')['content'])
+                for fn in clash:
+                    rel = fn[len(PREFIX):]
+                    if rel not in AUTO_MERGE or not (tb.get(rel) and tm.get(rel) and tl.get(rel)): bad.append(fn); continue
+                    data, why = json_merge(blob(tm[rel]), blob(tb[rel]), blob(tl[rel]), rel)
+                    if data is None: bad.append(f'{fn} ({why})'); continue
+                    merged[rel] = data; notes.append(f'{rel}: {why}')
+            if bad: sys.exit('integration branch changed the same files since the fork (sync the stretch first): ' + ', '.join(bad))
+            tbr = tree_of(hb); items, deletes = [], []
+            for f in files:
+                rel = f['filename'][len(PREFIX):]
+                if NEVER.search(rel): continue
+                if f['status'] == 'removed': deletes.append(rel)
+                else:
+                    # a rename must also delete the old path (J0090: 6 renamed fragments stayed behind as orphans)
+                    if f['status'] == 'renamed' and f.get('previous_filename', '').startswith(PREFIX): deletes.append(f['previous_filename'][len(PREFIX):])
+                    items.append((rel, merged.get(rel) or base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
+            if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
+            body = (msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).' + (f'\nNo change-log card: {no_card}' if no_card else '')
+                    + ('\nAuto-merged with live (P130): ' + '; '.join(notes) if notes else ''))
+            base_tree = api('GET', f'/git/commits/{ih}')['tree']['sha']; tree = []
+            for rel, data in items:
+                bl = api('POST', '/git/blobs', {'content': base64.b64encode(data).decode(), 'encoding': 'base64'})
+                tree.append({'path': PREFIX + rel, 'mode': '100644', 'type': 'blob', 'sha': bl['sha']})
+            for rel in deletes: tree.append({'path': PREFIX + rel, 'mode': '100644', 'type': 'blob', 'sha': None})
+            t = api('POST', '/git/trees', {'base_tree': base_tree, 'tree': tree})
+            nc = api('POST', '/git/commits', {'message': body, 'tree': t['sha'], 'parents': [ih]})
+            st, r = gh.call('PATCH', REPO + f'/git/refs/heads/{INTEGRATION}', {'sha': nc['sha'], 'force': False})
+            if st == 200: sha = nc['sha']; break
+            if st != 422: sys.exit(f'GitHub PATCH integration ref -> {st}: {json.dumps(r)[:300]}')
+            print(f'live moved during integrate (attempt {attempt + 1}): re-reading live and merging again', file=sys.stderr)
+        else: sys.exit('live kept moving during 3 integrate attempts: try again in a minute')
+    finally:
+        if took: _txn(lambda: (unlock_names(owner, ['root']), f'{owner} unlock root: integrate {br} done (P130)')[1])
+    fm = forward_merge(br, sha)
+    print(json.dumps({'integrated': sha, 'files': len(items), 'deleted': len(deletes), 'forward_merge': fm,
+                      'auto_merged': list(merged), 'root_lock': 'taken+released' if took else ('held by ' + job if job and need_root else 'not needed')}))
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
@@ -514,14 +754,19 @@ def main():
     s1.add_argument('--lock', help='comma list of files this job owns, e.g. b021-025,root (one owner at a time)')
     s1.add_argument('--of', help='REVIEW only: the job id being reviewed (reviewer must be a different agent)')
     s1.add_argument('--new-cat', action='store_true', help='category whose playbook this job creates')
+    s1.add_argument('--force-reason', help='P130: why this job must hold root outside integrate (logged)')
     js.add_parser('audit')
     pz = js.add_parser('pause'); pz.add_argument('id'); pz.add_argument('--resume', required=True, help='the exact next step')
     rd = js.add_parser('ready'); rd.add_argument('id'); rd.add_argument('--note')
     rs = js.add_parser('resume'); rs.add_argument('id'); rs.add_argument('--agent', required=True); rs.add_argument('--title')
     rs.add_argument('--of', help='REVIEW resume: the job being reviewed (default: read from the old title)')
     rs.add_argument('--lock', help='comma list of locks to add to the resumed job')
+    rs.add_argument('--force-reason', help='P130: why root is needed outside integrate (logged)')
     for nm in ('lock', 'unlock'):
-        lk = js.add_parser(nm); lk.add_argument('id'); lk.add_argument('--lock', required=True, help='comma list, e.g. root')
+        lk = js.add_parser(nm); lk.add_argument('id'); lk.add_argument('--lock', required=True, help='comma list, e.g. b021-025')
+        lk.add_argument('--force-reason', help='P130: why root is needed outside integrate (logged)')
+    lo = sp.add_parser('locks', help='P130: every lock with holder, age, holder status, last commit, OVER 2 MIN / STALE flags')
+    lo.add_argument('name', nargs='?'); lo.add_argument('--json', action='store_true')
     jb = sp.add_parser('jobs'); jbs = jb.add_subparsers(dest='jbc', required=True)
     jbs.add_parser('status'); jbs.add_parser('pull')
     jp = jbs.add_parser('push'); jp.add_argument('-m', required=True); jp.add_argument('paths', nargs='*')
@@ -539,16 +784,21 @@ def main():
     i = sp.add_parser('integrate'); i.add_argument('branch'); i.add_argument('--review', required=True); i.add_argument('-m', required=True)
     i.add_argument('--card', help='change-log card JSON for the live player loading page (required unless --no-card)')
     i.add_argument('--no-card', help='reason this merge has nothing to see or hear')
+    i.add_argument('--job', help='P130: your job id if it already holds root (legacy hold); otherwise integrate takes root itself')
     a = ap.parse_args()
+    if a.cmd != 'locks': root_warning()
+    LX = ('LOCKS_LOG.md',)
     run = (lambda edit: jobsync.txn(edit)) if JOBSYNC else (lambda edit: edit())
     if a.cmd == 'job':
         out = {}
         if a.jc == 'start':
             def edit():
-                out['id'] = jid = job_start(a)   # lock held: job_start writes the row as queued and tags the exit with
+                forced = root_guard(a.lock.split(',') if a.lock else [], a.force_reason, f'(new {a.agent})')
+                out['id'] = jid = job_start(a)
+                if forced: _mark_forced(jid, a.lock.split(','), a.force_reason)   # lock held: job_start writes the row as queued and tags the exit with
                                                  # commit_msg so that row is committed; any other refusal commits nothing (P111)
                 return _msg(jid, 'review' if a.family == 'REVIEW' else 'start')
-            run(edit); print(out['id'])
+            run(edit) if not a.force_reason else jobsync_run_extra(run, edit, LX); print(out['id'])
         elif a.jc == 'audit': job_audit()
         elif a.jc == 'pause':
             run(lambda: (job_update(a.id, 'paused', note=f'resume: {a.resume}', end=True), _msg(a.id, 'pause', a.resume))[1])
@@ -556,11 +806,18 @@ def main():
             run(lambda: (job_update(a.id, 'ready', note=a.note), _msg(a.id, 'ready', a.note or ''))[1])
         elif a.jc == 'resume':
             def edit():
+                forced = root_guard(a.lock.split(',') if a.lock else [], a.force_reason, f'(resume of {a.id})')
                 out['id'] = n = job_resume(a.id, a.agent, a.title, a.of, a.lock)
-                return _msg(n, 'resume', f'resumes {a.id}' + (f' +lock {a.lock}' if a.lock else ''))
-            run(edit); print(out['id'])
+                if forced: _mark_forced(n, a.lock.split(','), a.force_reason)
+                return _msg(n, 'resume', f'resumes {a.id}' + (f' +lock {a.lock}' if a.lock else '') + forced)
+            run(edit) if not a.force_reason else jobsync_run_extra(run, edit, LX); print(out['id'])
         elif a.jc in ('lock', 'unlock'):
-            run(lambda: (job_lock(a.id, a.lock.split(','), add=(a.jc == 'lock')), _msg(a.id, a.jc, a.lock))[1])
+            def edit():
+                forced = root_guard(a.lock.split(','), a.force_reason, a.id) if a.jc == 'lock' else ''
+                job_lock(a.id, a.lock.split(','), add=(a.jc == 'lock'))
+                if forced: _mark_forced(a.id, a.lock.split(','), a.force_reason)
+                return _msg(a.id, a.jc, a.lock + forced)
+            run(edit) if not a.force_reason else jobsync_run_extra(run, edit, LX)
         else:
             def edit():
                 job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective, lesson=a.lesson)
@@ -568,6 +825,8 @@ def main():
                 return _msg(a.id, f'end {a.status}' + (f' eff={eff}' if eff else '') if a.jc == 'end' else f'set {a.status}',
                             (a.lesson or a.note or '') if a.jc == 'end' else (a.note or a.effective or ''))
             run(edit)
+    elif a.cmd == 'locks':
+        print(json.dumps(lock_report(a.name), indent=1)) if a.json else print_locks(a.name)
     elif a.cmd == 'jobs':
         if a.jbc == 'status': jobsync.status()
         elif a.jbc == 'pull':
@@ -583,7 +842,7 @@ def main():
     elif a.cmd == 'commit':      # the film commit happens once; only the ledger update is a job-branch transaction
         sha = commit(a.dir, a.m, a.job)
         if a.job: run(lambda: (job_update(a.job, 'running', commit=sha), _msg(a.job, 'commit', f'{sha[:7]} {a.m}'))[1])
-    elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m, a.card, a.no_card)
+    elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m, a.card, a.no_card, a.job)
 
 if __name__ == '__main__':
     main()
