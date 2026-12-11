@@ -44,6 +44,7 @@ Purpose: make each beat PLAN-READY. The consumer is the PLAN job: it turns `read
 4. STYLE SHEET per collection: plans/context/<collection>.style.md (e.g. b036-040.style.md) — arrow widths/heads, label font/size/colour, chip style, palette, camera pose, motion timing — read from the actual live/neighbour beats (cite node ids). Future/undecided beats must cite it in a `style:` line.
 5. HADI DIRECTION: every pass runs memory_search (+ chat_read_messages to verify wording) for the beat's topic and quotes Hadi with date/time under `## HADI`. If nothing: write `HADI: none found (<queries>, <time>)` explicitly.
 6. EFFECTIVE (reviewer decides, never self-counted): reviewer-counted sourced items ≥3 AND ≥1 event-table row added or gap closed AND wrong ≤1/5 AND json_writes = 0.
+6a. SOURCED COUNT: count sourced_items only for rows/bullets carrying a real src citation; the reviewer recounts and the lower number stands (reports kept over-claiming: 24 claimed vs 9 and 22 counted).
 7. PLAN-READY: `plan_ready: yes` at the top only when the event table covers the whole beat at 0.5 s, clock comes from CLOCK.md, style sheet cited, Hadi direction checked. Otherwise `plan_ready: no — missing: <list>`.
 File layout of <BEAT>.md: `plan_ready:` line · ## CLOCK · ## STABLE · ## EVENTS · ## PROPOSED · ## HADI · ## GAPS / OPEN QUESTIONS · ## PASSES.
 
@@ -122,3 +123,4 @@ Reviewer column `authority_read` (y/n): a pass that did not open its SOURCE_MAP 
 - Converters write one bullet per item, never one per sub-field. 445 PROPOSED items are `src: none` after FIX-MD (12:19): gaps for later passes, never invented sources.
 - H pass (own job, ≤5 min): replace every memory-note src (MEMORY.md#…, memory/…) with Hadi's original words via chat_read_messages / doc_comments.py, quoted with date; chat-quote search doesn't fit inside L/C/CPT passes.
 - CPT parts run ONE AT A TIME in order (each reuses earlier parts' concept names); never two CPT parts at once. Symbols: cite the layer where the prop actually lives — grep all live fragments AND the root section-zero-b001-035.final.json (tabletop props B009–B020 may live in root or a neighbour fragment), never only the beat's own fragment.
+- HQ ack 12:26: P146/P147 dispatched as context passes; P148 PLAN B036 HELD until B036 plan-ready. CTX-L-B039 effective=no (authority_read=n) — next B039 L pass reopens flower/ + Hadi chat. Lease: no lease_ctx in ack → default 4.
