@@ -32,6 +32,11 @@ def coll_of(beat):
     n = int(re.match(r'B(\d+)', beat).group(1)); lo = (n - 1) // 5 * 5 + 1
     return f'b{lo:03d}-{lo + 4:03d}'
 
+try:
+    from decisions import score_decisions as _sd, DKEYS as _DK, DLABEL as _DL
+except Exception:
+    _sd = None; _DK = []; _DL = {}
+
 def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
     units = [u for u in root_json.get('units', []) if u.get('start') is not None]
     tree_ok = remote_tree is not None
@@ -49,16 +54,24 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
         else:
             raw = open(p, 'rb').read()
             sc = score_beat(p)
+            try:
+                dc = _sd(p)
+            except Exception as e:
+                dc = None
             fm = dict(re.findall(r'^(\w+):\s*"?([^"\n]*)', raw.decode('utf-8', 'replace').split('---\n', 2)[1] if raw.decode('utf-8', 'replace').startswith('---') else '', re.M))
             d.update({'exists': True, 'rows': sc['rows'], 'score': sc['score'], 'plan_ready': sc['plan_ready'],
                       'passes_done': int(fm.get('passes_done') or 0), 'gaps_open': sc['gaps_open'],
                       'updated': fm.get('updated'), 'bytes': len(raw),
-                      'synced': None if not tree_ok else remote_tree.get(PRE + bid + '.md') == blob_sha(raw)})
+                      'synced': None if not tree_ok else remote_tree.get(PRE + bid + '.md') == blob_sha(raw),
+                      'dec': dc and {'rows': dc['rows'], 'score': dc['score'], 'arc_steps': dc.get('arc_steps', [])}})
         beats_out[bid] = d; order.append(bid)
     def agg(ids):
         bs = [beats_out[i] for i in ids]
         syn = [b['synced'] for b in bs]
-        return {'beats': len(bs), 'score': round(sum(b['score'] for b in bs) / len(bs), 2) if bs else 0,
+        dsc = [b['dec']['score'] for b in bs if b.get('dec')]
+        return {'dec_score': round(sum(dsc) / len(bs), 2) if bs and dsc else None,
+                'dec_rows': {k: sum(1 for b in bs if (b.get('dec') or {}).get('rows', {}).get(k)) for k in _DK},
+                'beats': len(bs), 'score': round(sum(b['score'] for b in bs) / len(bs), 2) if bs else 0,
                 'plan_ready': sum(1 for b in bs if b.get('plan_ready')),
                 'rows': {k: {'met': sum(1 for b in bs if b['rows'].get(k) is True), 'na': sum(1 for b in bs if b['rows'].get(k) is None)} for k in REQS},
                 'synced': None if any(s is None for s in syn) else sum(1 for s in syn if s)}
@@ -103,7 +116,7 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
         arcl = ARC.build(beats_out, agg, coll_of, ctx_dir, LINK, now_hm)
     except Exception as e:
         arcl = {'error': f'arc: {e}'}
-    return {'units': unit_rows, 'groups': groups, 'arc': arcl, 'video': agg(allb), 'requirements': [{'key': k, 'label': REQ_LABEL[k]} for k in REQS],
+    return {'units': unit_rows, 'groups': groups, 'arc': arcl, 'video': agg(allb), 'requirements': [{'key': k, 'label': REQ_LABEL[k]} for k in REQS], 'decision_keys': [{'key': k, 'label': _DL[k]} for k in _DK],
             'sync_branch': 'muse/sz-jobs', 'sync_checked': tree_ok,
             'source': {'file': 'root JSON units (muse/section-zero-polish) + final_script.json + plans/context/B*.md + muse/sz-jobs tree',
                        'read_at': now_hm,

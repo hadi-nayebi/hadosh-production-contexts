@@ -71,7 +71,10 @@ def build(beats_out, agg, coll_of, ctx_dir, link, now_hm):
         if os.path.exists(p):
             head = open(p, encoding='utf-8', errors='replace').read(1500)
             m = re.search(r'^arc:\s*"?ARC-?(\d+)', head.split('---\n', 2)[1] if head.startswith('---') else '', re.M)
-            if m: tags[bid] = int(m.group(1))
+            if m: tags[bid] = int(m.group(1)); continue
+        st = ((beats_out[bid].get('dec') or {}).get('arc_steps') or [])
+        st = sorted({int(x) for x in st if str(x).isdigit()})
+        if len(st) == 1: tags[bid] = st[0]   # beat body names exactly one ARC step (decisions.py arc row)
     asg = assign(steps, list(beats_out), tags)
     rows = []
     for s in steps:
