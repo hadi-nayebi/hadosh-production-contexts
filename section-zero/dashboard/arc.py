@@ -65,16 +65,19 @@ def build(beats_out, agg, coll_of, ctx_dir, link, now_hm):
     fm = text.split('---\n', 2)[1] if text.startswith('---') else ''
     status = (re.search(r'^status:\s*(.+)$', fm, re.M) or [None, ''])[1]
     steps = parse_table(text)
-    tags = {}
+    tags = {}; tag_kind = {}
     for bid in beats_out:
         p = os.path.join(ctx_dir, bid + '.md')
         if os.path.exists(p):
             head = open(p, encoding='utf-8', errors='replace').read(1500)
             m = re.search(r'^arc:\s*"?ARC-?(\d+)', head.split('---\n', 2)[1] if head.startswith('---') else '', re.M)
-            if m: tags[bid] = int(m.group(1)); continue
+            if m: tags[bid] = int(m.group(1)); tag_kind[bid] = 'front matter'; continue
+            body = open(p, encoding='utf-8', errors='replace').read()
+            m2 = re.search(r'^- \*\*arc\*\*:\s*ARC-(\d+)', body, re.M)   # Context's ARC tag pass 17:24 (PROPOSED, raw)
+            if m2: tags[bid] = int(m2.group(1)); tag_kind[bid] = 'proposed (raw)'; continue
         st = ((beats_out[bid].get('dec') or {}).get('arc_steps') or [])
         st = sorted({int(x) for x in st if str(x).isdigit()})
-        if len(st) == 1: tags[bid] = st[0]   # beat body names exactly one ARC step (decisions.py arc row)
+        if len(st) == 1: tags[bid] = st[0]; tag_kind[bid] = 'mention'   # beat body names exactly one ARC step (decisions.py arc row)
     asg = assign(steps, list(beats_out), tags)
     rows = []
     for s in steps:
@@ -86,11 +89,15 @@ def build(beats_out, agg, coll_of, ctx_dir, link, now_hm):
         for b in ids: colls.setdefault(coll_of(b), []).append(b)
         rows.append({'id': s['id'], 'n': s['n'], 'unit': s['unit'], 'what': s['what'], 'camera': s['camera'], 'hint': s['hint'],
                      'firm': bool(ids) and len(firm_ids) == len(ids), 'tagged': sum(1 for b in ids if b in tags),
+                     'proposed_only': bool(ids) and all(tag_kind.get(b) != 'front matter' for b in ids),
                      'shared_with': [f'ARC-{n}' for n in shared],
                      'range': f"{ids[0]}–{ids[-1]}" if ids else None,
                      **(agg(ids) if ids else {'beats': 0, 'score': 0, 'plan_ready': 0, 'synced': None, 'rows': {}}),
                      'collections': [{'id': c, **agg(v), 'beat_ids': v} for c, v in colls.items()]})
-    return {'steps': rows, 'open_gaps': open_gaps(text), 'status': status.strip(),
+    me = re.search(r'^## ENDING EXPANSION.*?\n(.*?)(?=^## )', text, re.M | re.S)
+    ending = [l[2:].strip()[:240] for l in (me.group(1).splitlines() if me else []) if l.startswith('- ')]
+    return {'steps': rows, 'open_gaps': open_gaps(text), 'ending_expansion': ending,
+            'tag_kinds': {k: sum(1 for v in tag_kind.values() if v == k) for k in ('front matter', 'proposed (raw)', 'mention')}, 'status': status.strip(),
             'tagged_beats': len(tags), 'firm_beats': sum(1 for b, (ns, f) in asg.items() if f),
             'source': {'file': 'plans/context/HADI_ARC_20261211-1635.md (ARC table) + beat front matter arc:', 'link': link + 'HADI_ARC_20261211-1635.md',
                        'read_at': now_hm,
