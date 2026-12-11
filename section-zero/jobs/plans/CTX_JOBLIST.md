@@ -286,10 +286,10 @@
 | 0282 | B034 | C | pending |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | done 13:12 CTX-C-B036-R3 |
-| 0285 | B037 | C | done 13:16 CTX-C-B037-CTX (STATS rows CTX-C-B037-CTX+FRM already cover it) |
+| 0285 | B037 | C | pending (13:23 correction: row was flipped done in error 13:16 — original CTX-C-B037 interrupted 3x, no STATS row for it; covered only by split rows 1496/1497) |
 | 0286 | B038 | C | done 13:16 CTX-C-B038 (STATS row exists) |
-| 0287 | B039 | C | RUNNING 13:16 CTX-C-B039 |
-| 0288 | B040 | C | RUNNING 13:16 CTX-C-B040 |
+| 0287 | B039 | C | pending (interrupted 13:23, frames 259.6–265.1 extracted only, no report) |
+| 0288 | B040 | C | pending (interrupted 13:23, frames 264.6–266.5 grabbed only, no report) |
 | 0289 | B041 | C | pending |
 | 0290 | B042 | C | pending |
 | 0291 | B043 | C | pending |
@@ -1499,7 +1499,7 @@
 | 1500 | CLK-R-B041 + CPT-B001-B005 + CPT-B006-B010 | REVIEW | done 13:02 REVIEW-CLK-R-B041-CPT-B001-B005-CPT-B006-B010 |
 | 1501 | CPT-B021-B025 + CPT-B026-B031 + CTX-C-B038 | REVIEW | done 12:53 REVIEW-CPT-B021-B025-CPT-B026-B031 |
 | 1498 | B038-B044 | REVIEW | done 12:54 REVIEW-C-B038-CLK-B044 |
-| 1502 | B036 | P | RUNNING 13:17 CTX-P-B036-R3 |
+| 1502 | B036 | P | done 13:20 CTX-P-B036-R3 |
 | 1503 | B037 | P | pending (12:51 HQ order, P family) |
 | 1504 | B038 | P | pending (12:51 HQ order, P family) |
 | 1505 | B039 | P | pending (12:51 HQ order, P family) |
@@ -1538,8 +1538,8 @@
 | 1538 | B033 | P | pending (12:51 HQ order, P family) |
 | 1539 | B034 | P | pending (12:51 HQ order, P family) |
 | 1540 | B035 | P | pending (12:51 HQ order, P family) |
-| 1541 | B036 | AUD | RUNNING 13:17 CTX-AUD-B036-ONS (split part 1) |
-| 1542 | B037 | AUD | RUNNING 13:16 CTX-AUD-B037 |
+| 1541 | B036 | AUD | done 13:20 CTX-AUD-B036-ONS |
+| 1542 | B037 | AUD | pending (interrupted 13:23, pace ~4.70 provisional only, no AUDIO section/report) |
 | 1543 | B038 | AUD | pending (12:51 HQ order) |
 | 1544 | B039 | AUD | pending (12:51 HQ order) |
 | 1545 | B040 | AUD | pending (12:51 HQ order) |
@@ -1589,7 +1589,7 @@
 | 1589 | B049 | AUD | pending (12:51 HQ order) |
 | 1590 | B050 | AUD | pending (12:51 HQ order) |
 | 1591 | B036 | ASSET | done 13:06 CTX-ASSET-B036-R2 |
-| 1592 | B037 | ASSET | RUNNING 13:17 CTX-ASSET-B037-R2 |
+| 1592 | B037 | ASSET | done 13:19 CTX-ASSET-B037-R2 |
 | 1593 | B038 | ASSET | pending (12:51 HQ order) |
 | 1594 | B039 | ASSET | pending (12:51 HQ order) |
 | 1595 | B040 | ASSET | pending (12:51 HQ order) |
@@ -1713,7 +1713,7 @@
 | 1713 | B108 | ASSET | pending (12:51 HQ order) |
 | 1714 | B109 | ASSET | pending (12:51 HQ order) |
 | 1715 | B035>B036 | HAND | pending (12:51 HQ order) |
-| 1716 | B036>B037 | HAND | RUNNING 13:16 CTX-HAND-B036-B037 |
+| 1716 | B036>B037 | HAND | pending (interrupted 13:23, frames 243.6/244.0 only; chip [6,2,0] at 244.0 tightens 244.1 claim) |
 | 1717 | B037>B038 | HAND | pending (12:51 HQ order) |
 | 1718 | B038>B039 | HAND | pending (12:51 HQ order) |
 | 1719 | B039>B040 | HAND | pending (12:51 HQ order) |
@@ -2004,4 +2004,5 @@
 | 2004 | B106-B109 | STYLE | pending (12:51 HQ order, no style sheet) |
 | 2005 | CLK-R-B050 + CTX-C-B037-FRM + REVIEW-C-B038-CLK-B044 | REVIEW | done 13:12 REVIEW-ASSET-B036-CLK-B050-FRM |
 | 2006 | B037 | REVIEW | done 13:16 REVIEW-C-B037-CTX |
-| 2007 | B036 | REVIEW | RUNNING 13:16 REVIEW-CTX-C-B036-R3 |
+| 2007 | B036 | REVIEW | pending (interrupted 13:23, reviewer flagged 2 claims wrong — uncommitted, no report/row) |
+| 2008 | B036/B037 | REVIEW | RUNNING 13:22 REVIEW-ASSET-B037-R2-AUD-B036-ONS-P-B036-R3 |
