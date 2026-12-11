@@ -273,16 +273,16 @@
   },
   {
    "id": "B030",
-   "title": "Why directions help",
+   "title": "One number: only bigger or smaller",
    "unit": "U03",
    "start": 195.945,
-   "end": 206.368,
+   "end": 199.2523,
    "purpose": "Why directions help \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
    "written": {
-    "narration": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+    "narration": "With one number, we could only say bigger or smaller.",
     "on_screen_text": [
      "Size",
      "Longer history",
@@ -291,13 +291,84 @@
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
    "visual": {
-    "notes": "Hold the canoe and kayak directions through the approved comparison. The next beat brings in coracle first.",
+    "notes": "On \"one number\" the boats drop as ghosts onto the size line (history axis, boats and bright arrows step back); the order chevron points right on \"bigger\" and left on \"smaller\". Plane labels stay as they are.",
     "layers": [
      {
       "layer": "two-numbers",
-      "why": "the kayak and canoe points pulse and a dashed ring gathers them: alike in more than one way",
+      "by": "p054bc",
+      "why": "P054c 2b: 'one number' (w30-one 196.48) = ghosts drop onto the size line; chevron right on 'bigger' (w30-bigger 197.72), left on 'smaller' (w30-smaller 198.64)",
       "props": [
-       "pulses/pair-ellipse"
+       "value-marks/size-line-echo",
+       "value-marks/ghost-canoe",
+       "value-marks/ghost-kayak",
+       "value-marks/ghost-yacht",
+       "value-marks/comp-canoe-size",
+       "value-marks/comp-kayak-size",
+       "value-marks/comp-yacht-size",
+       "value-marks/order-chevron"
+      ]
+     },
+     {
+      "layer": "held-opening",
+      "by": "p054bc",
+      "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+     },
+     {
+      "layer": "held-after-two-numbers",
+      "by": "p054bc",
+      "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
+     }
+    ]
+   },
+   "audio": {
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/placeholder-ravi/B030_alike-v3.wav 0-2.82 s (Ravi placeholder; clone pending)",
+    "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
+    "sfx": [],
+    "sfx_note": "no sound effects (Hadi, 2026-12-10)",
+    "clips": [
+     "take-30"
+    ]
+   },
+   "status": "live (P051, cc698c6); split from B030a by SPLIT-P051-B030",
+   "story": {
+    "teaches": "Recall the limit of one number: it only orders things, bigger or smaller.",
+    "why_here": "Sets up the contrast for B030a: after B027a named direction, go back for a moment to what a single value could and could not say.",
+    "source": "Cut line B030 sentence 1 (\"With one number we could compare size.\"), reworded by P051 (Hadi 02:41-02:43, P062 final_script). Ravi voice until the clone swap."
+   }
+  },
+  {
+   "id": "B030a",
+   "title": "Alike in more than one way",
+   "unit": "U03",
+   "start": 199.2523,
+   "end": 206.368,
+   "purpose": "New material (P051, Hadi 2026-12-11): a direction shows two words alike in more than one way at once.",
+   "motifs": [
+    "M07"
+   ],
+   "written": {
+    "narration": "With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
+    "on_screen_text": [
+     "Size",
+     "Longer history",
+     "More recent designs"
+    ],
+    "on_screen_text_note": "plane direction labels only (Size / Longer history / More recent designs); no boat-name words while boat images are on screen (Hadi 10:15)"
+   },
+   "visual": {
+    "notes": "On \"direction\" the plane comes back; one pulse on the canoe/kayak pair at \"kayak\"; a dashed ring gathers them on \"alike\"; size components and an amber bar on \"size\", history components and an amber bar on \"history\"; plane names dim at the end, leading into B031.",
+    "layers": [
+     {
+      "layer": "two-numbers",
+      "by": "p054bc",
+      "why": "P054c 2c: 'direction' (w30-direction 199.77) restores the plane; ONE pulse on the pair at 'kayak' (signal p054c-pulse-pair, w30-kayak 201.58); ring on 'alike' (w30-alike 202.14); size components + amber bar on 'size' (203.77); history components + amber bar on 'history' (204.64)",
+      "props": [
+       "signal p054c-pulse-pair (kayak, canoe)",
+       "pulses/pair-ellipse",
+       "value-marks/bar-pair-size",
+       "value-marks/comp-canoe-history",
+       "value-marks/comp-kayak-history",
+       "value-marks/bar-pair-history"
       ]
      },
      {
@@ -316,41 +387,25 @@
       "layer": "held-after-two-numbers",
       "by": "p054bc",
       "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
-     },
-     {
-      "layer": "two-numbers",
-      "by": "p054bc",
-      "why": "P054c 2b-2c: 'one number' = ghosts drop onto the size line (history axis, boats and bright arrows step back), chevron right on 'bigger' and left on 'smaller'; 'direction' restores the plane; one pulse on the pair at 'kayak'; ring on 'alike'; size components + amber bar on 'size'; history components + amber bar on 'history'",
-      "props": [
-       "value-marks/size-line-echo",
-       "value-marks/ghost-canoe",
-       "value-marks/ghost-kayak",
-       "value-marks/ghost-yacht",
-       "value-marks/comp-canoe-size",
-       "value-marks/comp-kayak-size",
-       "value-marks/comp-yacht-size",
-       "value-marks/order-chevron",
-       "signal p054c-pulse-pair (kayak, canoe)",
-       "pulses/pair-ellipse",
-       "value-marks/bar-pair-size",
-       "value-marks/comp-canoe-history",
-       "value-marks/comp-kayak-history",
-       "value-marks/bar-pair-history"
-      ]
      }
     ]
    },
    "audio": {
-    "voice": "clean voice-only file(s), one per line: assets/opening/cost-and-phrase-source/cont-takes/30.wav, assets/voice/lines/B031_add-more-vessel-words.wav",
+    "voice": "clean voice-only file(s), one per line: assets/voice/lines/placeholder-ravi/B030_alike-v3.wav from 2.82 s (Ravi placeholder; clone pending), then assets/voice/lines/B031_add-more-vessel-words.wav (head overlaps the beat end)",
     "music": "the real score (assets/audio/score/workshop-score.mp3); no stand-in beds",
     "sfx": [],
     "sfx_note": "no sound effects (Hadi, 2026-12-10)",
     "clips": [
-     "take-30",
+     "take-30a",
      "voice-031"
     ]
    },
-   "status": "built in system (batch 6, section-zero-b001-030.json; awaiting Hadi review)"
+   "status": "live (P051, cc698c6); own beat since SPLIT-P051-B030",
+   "story": {
+    "teaches": "Pay off value vs direction: with two numbers, canoe and kayak are seen to be alike in BOTH size and history, not just one ordering.",
+    "why_here": "Answers B030 (one number only orders) using the direction idea planted in B027a; the concrete pair makes \"alike in more than one way\" visible before B031 adds more vessel words.",
+    "source": "P051 rewrite of cut B030 sentence 2 adding canoe/kayak + \"in size and in history\" (+2.79 s at film 202.4), Hadi 2026-12-11; wording P062 final_script. Ravi voice until the clone swap."
+   }
   }
  ],
  "nodes": {
@@ -16567,18 +16622,35 @@
     "asset": "ravi-b030",
     "time": [
      196.4323,
-     205.0585
+     199.2523
     ],
     "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "B030 Ravi placeholder take (tts speed 121, 5.1 syl/s), speech onset 196.432 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+    "why": "B030 Ravi placeholder take (tts speed 121, 5.1 syl/s), speech onset 196.432 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists. SPLIT-P051-B030: sentence 1 only (B030); continues as take-30a with no fade at the split (in silence), so the sound is unchanged.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b030",
      "previous": null
     }
+   },
+   {
+    "id": "take-30a",
+    "asset": "ravi-b030",
+    "time": [
+     199.2523,
+     205.0585
+    ],
+    "gain": 0.871,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B030a: sentence 2 of the same Ravi take (ravi-b030 from 2.82 s). Split in the 0.37 s silence; no fade at the split, original 20 ms fade-out at the end.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b030",
+     "previous": null
+    },
+    "sourceStart": 2.82
    },
    {
     "id": "voice-031",
