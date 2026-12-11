@@ -152,11 +152,42 @@
     if (log) return Math.exp(Math.log(v0) + (Math.log(v1) - Math.log(v0)) * e);
     return v0 + (v1 - v0) * e;
   }
+  // {"interp":"spline","keys":[[t,v],...]}: monotone cubic Hermite (Fritsch–Carlson) through every key.
+  // No overshoot, speed stays non-zero through interior keys; slope 0 only at the first and last key (ease in/out).
+  // Vector values are splined per component. Per-key ease modes are ignored. Tangents are derived from the keys only
+  // (cached on the track object), so frames stay identical however they are rendered.
+  function splineTangents(K, c) {
+    const n = K.length, d = [], m = new Array(n).fill(0), v = k => (c < 0 ? K[k][1] : K[k][1][c]);
+    for (let i = 0; i < n - 1; i++) d.push((v(i + 1) - v(i)) / (K[i + 1][0] - K[i][0]));
+    for (let i = 1; i < n - 1; i++) {
+      if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
+      const h0 = K[i][0] - K[i - 1][0], h1 = K[i + 1][0] - K[i][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
+      m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);   // weighted harmonic mean (Fritsch–Butland), monotone
+    }
+    return m;
+  }
+  function splineSample(track, t, fallback) {
+    const K = track.keys;
+    if (!Array.isArray(K) || !K.length) return fallback;
+    if (K.length === 1 || t <= K[0][0]) return K[0][1];
+    if (t >= K[K.length - 1][0]) return K[K.length - 1][1];
+    const vec = Array.isArray(K[0][1]);
+    if (!track._m) track._m = vec ? K[0][1].map((_, c) => splineTangents(K, c)) : splineTangents(K, -1);
+    let i = 1; while (t > K[i][0]) i++;
+    const t0 = K[i - 1][0], t1 = K[i][0], h = t1 - t0, u = (t - t0) / h, u2 = u * u, u3 = u2 * u;
+    const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    const f = (a, b, ma, mb) => h00 * a + h10 * h * ma + h01 * b + h11 * h * mb;
+    if (!vec) return f(K[i - 1][1], K[i][1], track._m[i - 1], track._m[i]);
+    return K[i - 1][1].map((a, c) => f(a, K[i][1][c], track._m[c][i - 1], track._m[c][i]));
+  }
   function sample(track, t, fallback) {
     if (track === undefined) return fallback;
     if (typeof track === 'number') return track;
     let log = false;
-    if (track && !Array.isArray(track) && track.keys) { log = track.interp === 'log'; track = track.keys; }
+    if (track && !Array.isArray(track) && track.keys) {
+      if (track.interp === 'spline') return splineSample(track, t, fallback);
+      log = track.interp === 'log'; track = track.keys;
+    }
     if (!Array.isArray(track) || !track.length) return fallback;
     if (!Array.isArray(track[0])) return track;          // a constant vector, e.g. [x, y, z]
     if (t <= track[0][0]) return track[0][1];
