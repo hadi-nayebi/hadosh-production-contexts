@@ -205,3 +205,4 @@
 | J0220 | REVIEW | REVIEW | b046-050 | fff166ee | V071 verify+integrate Noema P071 B046-B050 (af86d98) (reviews J0160) (branch muse/sz-noema-b046-050) | 2026-12-11 08:01:59 |  |  | running | — | — | — |  | ravi |
 | J0221 | REVIEW | REVIEW | b086b-087 | 30ac2d17 | review P142 outline fade (reviews J0217) | 2026-12-11 08:03:29 |  |  | running | — | — | — |  | ravi |
 | J0222 | REVIEW | REVIEW | b078-082 | REVIEW-c9a4 | VER P141 J0213 safe-area labels B078–B082d (reviews J0213) (branch muse/sz-p141) | 2026-12-11 08:04:04 |  |  | running | — | — | — |  | ravi |
+| J0223 | FIX | JSON-M | b036-040 | bd207992 | P137+P138+P139 B036–B038: ink tray labels (no plaque/doubling), ring on cue, houseboat chip off rim (branch muse/sz-p137-139) | 2026-12-11 08:06:13 |  |  | running | — | — | — |  | ravi |
