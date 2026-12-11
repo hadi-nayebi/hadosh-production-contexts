@@ -68,3 +68,4 @@
 | 2026-12-11 06:40:24 | J0194 | REVIEW | REVIEW.md: onset by whisper/%-rise -> first frame >= gap floor+20 dB; signals on global film clock (edited in place) |
 | 2026-12-11 06:52:27 | J0189 | COMPOSITE | JSON-M: step 5b 'warm' -> job wt always cold (~150 s/17 frames): batch frames once after audit is clean (edited in place) |
 | 2026-12-11 06:58:41 | J0201 | REVIEW | none: delta review matched expected scope; structural JSON diff vs live suffices |
+| 2026-12-11 07:00:35 | J0188 | JSON-P | JSON-M: signal 'at' assumed node clock → signals run on global film clock G (edited in place) |
