@@ -46,3 +46,4 @@
 | 2026-12-11 05:32:13 | CND-5 | TOOL | CONDENSED by CND-5 |
 | 2026-12-11 05:32:20 | J0167 | REVIEW | REVIEW: nodes under root film clock use film-local time (T-2.1333); check a frame at each first slate/edit boundary, not only mid-beat (edited in place) |
 | 2026-12-11 05:33:47 | J0169 | CONDENSED | CONDENSED: count lessons from LESSONS.md by category and re-check effectiveness against what Hadi actually heard (J0087 was logged effective while Ravi-only played Hadi) (edited in place: no — CONDENSED.md step 2b already says so) |
+| 2026-12-11 05:37:43 | J0125 | REVIEW | REVIEW: root-sync merge note → + re-read live inside the merge script and integrate at once; retime = remap all keys (word-onset anchors + absolute space keys), drop time_insert holds on opening-only clocks (edited in place) |
