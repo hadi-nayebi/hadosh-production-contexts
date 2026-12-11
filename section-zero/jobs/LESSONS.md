@@ -98,3 +98,4 @@
 | 2026-12-11 08:14:06 | J0225 | REVIEW | REVIEW: pulse on an arrow with pivot tip scales only the head and dots scale dot size; gain must reach >=+40% to read at phone size (edited in place) |
 | 2026-12-11 08:20:07 | J0221 | REVIEW | none: REVIEW.md already covers combined-state + cut-boundary frames; noted fast lane kills 20-frame calls under load (split to 10) |
 | 2026-12-11 08:21:44 | J0228 | REVIEW | none: sync merge clean, same verdict as J0225 |
+| 2026-12-11 08:25:08 | J0211 | REVIEW | REVIEW: space3d pulse gains + placer for label vs arrow/safe (edited in place) |
