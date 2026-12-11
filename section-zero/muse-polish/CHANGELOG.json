@@ -3,6 +3,7 @@
  "schema": "muse-changelog/1",
  "show": 5,
  "entries": [
+  {"version": "v94", "date": "Fri, Dec 11, 11:02 AM EST", "title": "🔧 B020: booklet back beside the tray", "bullets": ["Leaf and key booklet sits beside the tray again, not on its rim"], "beats": "B020", "timecode": "1:53–2:06", "tag": "LIVE CHANGE", "commit": "pending"},
   {"version": "v93", "date": "Fri, Dec 11, 10:57 AM EST", "title": "🎬 B039: the map lifts above the tray", "bullets": ["Thirteen arrows grow from one point"], "beats": "B039", "timecode": "4:33–4:39", "tag": "LIVE CHANGE", "commit": "12475ae"},
   {"version": "v92", "date": "Fri, Dec 11, 10:55 AM EST", "title": "🎬 B036–B038: lift to the table, speedboat rises", "bullets": ["Camera drops to the low view, window behind", "Speedboat rises on the Speed axis"], "beats": "B036–B038", "timecode": "4:10–4:34", "tag": "LIVE CHANGE", "commit": "baa9857"},
   {"version": "v91", "date": "Fri, Dec 11, 10:49 AM EST", "title": "🎬 B027: arrows grow to each word", "bullets": ["Thicker arrows grow from the centre one at a time"], "beats": "B027", "timecode": "2:48–2:58", "tag": "LIVE CHANGE", "commit": "9b5fc62"},
