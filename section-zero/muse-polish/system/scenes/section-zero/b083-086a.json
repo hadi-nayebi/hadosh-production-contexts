@@ -1243,8 +1243,8 @@
        "space": "s083",
        "point": "barco",
        "offset": [
-        160,
-        40
+        170,
+        -40
        ]
       },
       "tracks": {
@@ -1266,7 +1266,8 @@
         ]
        ]
       },
-      "why": "word chip on a dashed leader beside its arrow tip"
+      "why": "word chip on a dashed leader beside its arrow tip",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels; [170,-40] (not [140,-40]) keeps it off the casa arrow and the step copy at 610.6-614.6"
      },
      {
       "id": "b083-lab-casa",
@@ -1287,7 +1288,7 @@
        "point": "casa",
        "offset": [
         100,
-        -30
+        -70
        ]
       },
       "tracks": {
@@ -1309,7 +1310,8 @@
         ]
        ]
       },
-      "why": "word chip on a dashed leader beside its arrow tip"
+      "why": "word chip on a dashed leader beside its arrow tip",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b083-tag-english",
@@ -1388,7 +1390,7 @@
        "point": "tagS",
        "offset": [
         0,
-        0
+        -70
        ]
       },
       "tracks": {
@@ -1425,7 +1427,8 @@
         ]
        ]
       },
-      "why": "ink caption (no plate): names the language sheet / the step"
+      "why": "ink caption (no plate): names the language sheet / the step",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b083-tag-translation",

@@ -3376,8 +3376,8 @@
        "space": "s086b",
        "point": "barco",
        "offset": [
-        110,
-        50
+        170,
+        -40
        ]
       },
       "tracks": {
@@ -3399,7 +3399,8 @@
         ]
        ]
       },
-      "why": "word chip anchored to its point (leader to arrow tips)"
+      "why": "word chip anchored to its point (leader to arrow tips)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels; equals b083-lab-barco so the 613.0 switch does not jump; [170,-40] (not [140,-40]) keeps it off the casa arrow and the step copy at 610.6-614.6"
      },
      {
       "id": "b086b-lab-casa",
@@ -3420,7 +3421,7 @@
        "point": "casa",
        "offset": [
         100,
-        -30
+        -70
        ]
       },
       "tracks": {
@@ -3442,7 +3443,8 @@
         ]
        ]
       },
-      "why": "word chip anchored to its point (leader to arrow tips)"
+      "why": "word chip anchored to its point (leader to arrow tips)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b086b-lab-sent-en",
@@ -3964,7 +3966,7 @@
        "point": "tagC",
        "offset": [
         0,
-        0
+        28
        ]
       },
       "tracks": {
@@ -4001,7 +4003,8 @@
         ]
        ]
       },
-      "why": "ink caption (no plate) anchored in the space"
+      "why": "ink caption (no plate) anchored in the space",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b086b-tag-question",
@@ -4051,8 +4054,8 @@
       "type": "image",
       "asset": "J0177-tag-text-calculator",
       "box": [
-       460.4,
-       34.0,
+       460,
+       50,
        359.1,
        72
       ],
@@ -4094,7 +4097,8 @@
         ]
        ]
       },
-      "why": "the text calculator, named: screen-fixed ink caption above the space (no plate)"
+      "why": "the text calculator, named: screen-fixed ink caption above the space (no plate)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b086b-cap-calc-row",

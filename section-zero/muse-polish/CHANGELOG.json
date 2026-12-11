@@ -4,6 +4,20 @@
   "show": 5,
   "entries": [
     {
+      "version": "v84",
+      "date": "2026-12-11T08:48:48-05:00",
+      "title": "Beats 79–87: labels inside the frame",
+      "bullets": [
+        "Spanish words barco and casa, the Spanish tag, the token tag and the text calculator caption stay inside the frame and clear of the captions",
+        "barco no longer jumps at the start of Beat 86b, and the things people make tags no longer sit on arrows or read as boat things people make"
+      ],
+      "beats": "B078-B087",
+      "timecode": "8:46–10:41",
+      "tag": "LIVE CHANGE",
+      "commit": "0cc4f56",
+      "branch": "muse/sz-p141b"
+    },
+    {
       "version": "v83",
       "date": "2026-12-11T08:48:28-05:00",
       "title": "🎬 Rough cards no longer blink between lines",
