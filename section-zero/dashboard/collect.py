@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 12
+VERSION = 13
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -78,7 +78,10 @@ def joblist():
         beat, ps, s = c[2], c[3], c[4].lower()
         # v10: 'duplicate-done' is its own bucket (jobstats.py has it too, 9 rows).
         # The old rule counted them as pending — 9 rows that will never run.
-        k = 'skipped' if s.startswith('done-skip') else 'partial' if s.startswith('done-partial') else 'duplicate' if s.startswith('duplicate-done') else 'done' if s.startswith('done') else 'running' if s.startswith('running') else 'pending'
+        # v13: 'skip-nobeat' (B069/B070 CODE — no such beats in final_script) is a
+        # skip too; the old rule counted it pending, so skipped read 125 vs 127
+        # in jobstats.py and pending was inflated by 2.
+        k = 'skipped' if s.startswith('done-skip') or s.startswith('skip-') else 'partial' if s.startswith('done-partial') else 'duplicate' if s.startswith('duplicate-done') else 'done' if s.startswith('done') else 'running' if s.startswith('running') else 'pending'
         st[k] += 1
         bp = by_pass.setdefault(ps, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); bp[k] += 1
         if 'noema' in l.lower(): noema[k] += 1
@@ -512,7 +515,8 @@ def swarms():
         if not re.match(r'^\| \d{4}', l): continue
         c = [x.strip() for x in l.split('|')]
         k0 = fam(c[3]); s_ = c[4].lower()
-        k = 'skipped' if s_.startswith('done-skip') else 'partial' if s_.startswith('done-partial') else 'duplicate' if s_.startswith('duplicate-done') else 'done' if s_.startswith('done') else 'running' if s_.startswith('running') else 'pending'
+        # v13: same skip-nobeat fix as joblist() — 'skip-*' is skipped, not pending
+        k = 'skipped' if s_.startswith('done-skip') or s_.startswith('skip-') else 'partial' if s_.startswith('done-partial') else 'duplicate' if s_.startswith('duplicate-done') else 'done' if s_.startswith('done') else 'running' if s_.startswith('running') else 'pending'
         a = agg.setdefault(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); a[k] += 1
         if k == 'running':
             m = re.search(r'(\d{1,2}:\d{2})', c[4]); jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
