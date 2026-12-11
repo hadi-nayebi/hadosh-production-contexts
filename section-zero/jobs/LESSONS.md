@@ -50,3 +50,4 @@
 | 2026-12-11 05:49:22 | J0176 | REVIEW | REVIEW: none: diff is small and fully covered by scratch-branch tests; pure-function unit test of dedupe was the fast extra check |
 | 2026-12-11 05:49:29 | J0175 | REVIEW | none: reusable checker saved at plans/jobs/J0132-p110/review_d/check.py (TREE [SHA]); slates under root clock must be film-local |
 | 2026-12-11 05:50:54 | J0172 | TOOL | TOOL: test a ledger tool on a scratch branch with old vs new binary side by side — the old-tool run proves each test catches the bug (T3 exposed a 2nd bug: caller-side queued-row guess) |
+| 2026-12-11 05:54:13 | J0173 | REVIEW | REVIEW: JSON still detector trusted alone → confirm flagged holds with frame diffs + check 1e9 layers for leaks; clock claims settled by a frame pair (edited in place) |
