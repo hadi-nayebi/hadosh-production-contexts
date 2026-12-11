@@ -262,7 +262,7 @@
 | ec9b1200 | FIX J0199 P132 player jump-to-beat/paused seek/sound load | 2026-12-11 06:48:43 | running |
 | dfe31e13 | VERIFY J0200 V081 B088-092b | 2026-12-11 06:54:34 | running |
 | 36c73732 | OBSERVE J0202 backward review pass 3 | 2026-12-11 07:02:17 | running |
-| 525e6128 | FIX J0203 P126 B032-035 stills over 3 s | 2026-12-11 07:02:49 | running |
+| 525e6128 | FIX J0203 P126 B032-035 stills over 3 s | 2026-12-11 07:02:49 | 2026-12-11 07:59:33 (merged live a5b6c60) |
 | 17de11ec | EXECUTE J0205 P082 resume B093-094d | 2026-12-11 07:08:20 | running |
 | 21b4f17c | EXECUTE J0206 P083 build B094e-094j boatness ride | 2026-12-11 07:13:07 | running |
 | cda726a2 | CONDENSE CND-7 (J0207) | 2026-12-11 07:12:46 | done 07:16:21 |
@@ -282,8 +282,6 @@
 | 4e89ca01 | BROWSER phone check live v70+ | 2026-12-11 07:17:00 | 2026-12-11 07:29:00 (done) |
 | fe0e3707 | REVIEW J0219 J0212 P133+P134 tooling | 2026-12-11 07:52:19 | 2026-12-11 08:01:56 (pass) |
 | 21b4f17c | P083 build B094e–j (J0206) | ended 2026-12-11 07:57:47 | paused-for-verify, 6f8ac76 |
-| 2026-12-11 07:01 → 07:59 | 525e6128 | J0203 P126 B031–B035 drift camera (FIX JSON-M) | merged live a5b6c60; reviews J0215 (2b92c8bd) + delta J0218 (59d9face) |
 | fff166ee | V071 verify P071 | 2026-12-11 08:02:04 | running |
 | 59d9face | DELTA REVIEW J0203 sync 666110d->8d72235 (J0218) PASS | 2026-12-11 07:50:14 | 2026-12-11 07:56:04 |
 | b6619fe7 | REVIEW J0216 P135 + B077 seam (pass) | 2026-12-11 07:39:10 | 2026-12-11 08:00:07 |
-| 525e6128 | FIX J0203 P126 B032-035 stills (merged a5b6c60) | 2026-12-11 07:02:49 | 2026-12-11 07:59:33 |

@@ -90,3 +90,4 @@
 | 2026-12-11 07:59:33 | J0203 | JSON-M | JSON-M: a shared drift camera with per-channel Catmull-Rom (offset turns) designed numerically kills stills in one render batch; slow push alone (~4 px/s) still reads frozen; J0173 still detector ignores cameras (use stills_cam.py) |
 | 2026-12-11 08:00:07 | J0216 | REVIEW | Frame 7215 differs 19px/max2 between two renders of the SAME scene: compare against two baselines before calling a frame changed |
 | 2026-12-11 08:01:51 | J0219 | REVIEW | REVIEW: for tooling branches, fetch the touched files at the reviewed sha AND at current live head; if live moved those files the forward merge needs checking before integrate |
+| 2026-12-11 08:02:55 | J0217 | JSON-M | JSON-M: polylineSet lines need their own opacity track (edited in place) |
