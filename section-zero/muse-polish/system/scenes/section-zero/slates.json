@@ -2646,7 +2646,7 @@
       "type": "group",
       "time": [
        547.620667,
-       554.9217
+       555.4217
       ],
       "stretch": "b078-082",
       "why": "Rough placeholder so the whole film plays: B082 has narration but its picture is not built yet (stretch b078-082). Remove with tools/slate_drop.py b078-082 when that build lands.",
@@ -2700,19 +2700,20 @@
            "smooth"
           ],
           [
-           554.5717,
+           555.0717,
            1,
            "smooth"
           ],
           [
-           554.9217,
+           555.4217,
            0,
            "smooth"
           ]
          ]
         }
        }
-      ]
+      ],
+      "why_end": "J0182: holds 0.5 s past b082-in so b082-bg fades in UNDER the slate (else the never-ending B021-035 tray shows through at 557.06-557.55 s)."
      },
      {
       "id": "slate-B086b",
