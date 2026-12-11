@@ -10,6 +10,11 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
                                                    refused while another job holds one: the row is marked queued)
     sz_job.py job end J0001 --status pass|fail|done|blocked [--commit SHA] [--deliverable URL] [--note "..."]
                                                    -> fills end time + took, appends the TIMINGS.md row
+      job end also needs --effective (effective|no effect|faked|pending|n/a: ...) and --lesson ("<playbook>: old → new" | "none: why");
+      it logs plans/LESSONS.md and prints CONDENSE DUE after 5 jobs of one category (P090)
+    sz_job.py job start --family REVIEW --of J0001 ...   -> refused if the reviewer is the agent that did J0001
+    sz_job.py job audit                                  -> duplicate ids, short rows, missing effectiveness, self-reviews, stale running
+    sz_job.py lesson-condensed JSON-1 CND-3              -> CONDENSED job marks its category's lessons as condensed
     sz_job.py job set J0001 --status merged --commit SHA     (integrator)
     sz_job.py job set J0001 --status merged --effective "effective: contrast 2.1→6.3"   (CONDENSE / audit: effective|no effect|faked)
   branches / worktrees:
@@ -95,8 +100,28 @@ def unlock(jid):
         o = d / 'owner'
         if o.exists() and o.read_text().split()[0] == jid: shutil.rmtree(d, ignore_errors=True)
 
+PLAYBOOKS = POLISH / 'plans/playbooks'
+LEGACY_CATS = {'TOOL', 'PIPELINE', 'RES', 'CHK', 'PUSH', 'AUDIT', 'BUILD', 'ART', 'HQ'}   # no playbook yet (P090)
+EFFECTIVE_RE = re.compile(r'^(effective|no effect|faked|pending|n/a)\b', re.I)
+
+def _jobrow(lines, jid):
+    for l in lines:
+        if l.startswith(f'| {jid} '): return _cells(l)
+    return None
+
 def job_start(a):
     res = {}
+    cats = ({p.stem for p in PLAYBOOKS.glob('*.md')} - {'COMMON', 'ATOMIC_MEDIANS'}) | LEGACY_CATS
+    if a.cat not in cats and not getattr(a, 'new_cat', False):
+        sys.exit(f'category {a.cat!r} has no playbook in plans/playbooks/ (known: {", ".join(sorted(cats))}); '
+                 'use the playbook name, or --new-cat if this job writes that playbook')
+    if a.family == 'REVIEW':      # Hadi/DISPATCH section 4: the reviewer is never the agent that did the work
+        if not getattr(a, 'of', None): sys.exit('REVIEW jobs need --of J00NN (the job being reviewed)')
+        rv = _jobrow(JOBS.read_text().splitlines(), a.of) if JOBS.exists() else None
+        if rv is None: sys.exit(f'{a.of} not in ledger')
+        if rv[4].split()[0] == a.agent.split()[0]:
+            sys.exit(f'{a.agent} did {a.of} and cannot review it: ask Ravi for a separate reviewer')
+        a.title = f'{a.title} (reviews {a.of})'
     def f(lines):
         ids = [int(m.group(1)) for l in lines for m in [re.match(r'\| J(\d+) ', l)] if m]
         jid = 'J%04d' % (max(ids, default=0) + 1); res['id'] = jid
@@ -110,8 +135,14 @@ def job_start(a):
             job_update(res['id'], 'queued', note=str(e)); raise
     print(res['id'])
 
-def job_update(jid, status, commit=None, deliverable=None, note=None, end=False, effective=None):
+def job_update(jid, status, commit=None, deliverable=None, note=None, end=False, effective=None, lesson=None):
     done = {}
+    if end and status not in ('blocked', 'queued', 'superseded'):
+        if not effective or not EFFECTIVE_RE.match(effective):
+            sys.exit('job end needs --effective "effective: <metric before→after>" | "no effect: ..." | "faked: ..." | '
+                     '"pending: <metric> BEFORE <n>, VERIFY measures AFTER" | "n/a: <why>" (P090: every row)')
+        if not lesson:
+            sys.exit('job end needs --lesson "<playbook>: <old → new, edited in place>" or "none: <why>" (P090 lesson step)')
     def f(lines):
         for i, l in enumerate(lines):
             if l.startswith(f'| {jid} '):
@@ -121,6 +152,7 @@ def job_update(jid, status, commit=None, deliverable=None, note=None, end=False,
                     s = int((en - st).total_seconds()); c[7] = en.strftime('%Y-%m-%d %H:%M:%S'); c[8] = f'{s // 60}:{s % 60:02d}'
                     done.update(start=st, end=en, took=c[8], cells=c)
                 if len(c) == 13: c.insert(10, '—')        # rows written before the effective column
+                while len(c) < 14: c.append('')            # hand-written short rows (P090 audit)
                 c[9] = status
                 if effective: c[10] = effective
                 if commit: c[11] = commit_link(commit)
@@ -129,11 +161,55 @@ def job_update(jid, status, commit=None, deliverable=None, note=None, end=False,
                 lines[i] = _row(c); done.setdefault('cells', c); return lines
         sys.exit(f'{jid} not in ledger')
     _ledger(f)
+    if end and lesson: log_lesson(jid, done['cells'], lesson)
     if end:   # the TIMINGS row comes from the same clock readings
         unlock(jid); c = done['cells']
         with open(TIMINGS, 'a') as fh:
             fh.write(f"| {done['start']:%m-%d %H:%M:%S}–{done['end']:%H:%M:%S} | {c[2]} | {jid} {c[1]} {c[3]}: {c[5]} ({status}) | "
                      f"{done['took']} | {c[4]} | {c[11]} {c[12]} |\n")
+
+LESSONS = POLISH / 'plans/LESSONS.md'
+def log_lesson(jid, c, lesson):
+    """One line per finished job; counts jobs per category since that category's last CONDENSE line."""
+    cat = c[2]
+    if not LESSONS.exists():
+        LESSONS.write_text('# Lesson ledger (sz_job.py job end --lesson; CONDENSE every 5 jobs per category, P090)\n\n'
+                           '| when (EST) | job | category | lesson (playbook edit in place, or none: why) |\n|---|---|---|---|\n')
+    with open(LESSONS, 'a') as fh: fh.write(_row([now().strftime('%Y-%m-%d %H:%M:%S'), jid, cat, lesson]))
+    rows = [_cells(l) for l in LESSONS.read_text().splitlines() if l.startswith('| 20')]
+    n = 0
+    for r in reversed(rows):
+        if r[2] != cat: continue
+        if r[3].startswith('CONDENSED'): break
+        n += 1
+    if n >= 5 and cat != 'CONDENSED':
+        print(f'CONDENSE DUE: {cat} has {n} jobs since its last condense: queue a CONDENSED job for {cat} '
+              f'(then: sz_job.py lesson-condensed {cat} CND-<n>)', file=sys.stderr)
+
+def lesson_condensed(cat, cnd):
+    with open(LESSONS, 'a') as fh: fh.write(_row([now().strftime('%Y-%m-%d %H:%M:%S'), cnd, cat, f'CONDENSED by {cnd}']))
+
+def job_audit():
+    """Ledger health: duplicate ids, short rows, finished rows without effectiveness, self-reviews, stale running."""
+    lines = JOBS.read_text().splitlines(); rows = [_cells(l) for l in lines if re.match(r'\| J\d+ ', l)]
+    ids = [r[0] for r in rows]; agent = {r[0]: r[4].split()[0] if len(r) > 4 and r[4] else '' for r in rows}
+    dup = sorted({i for i in ids if ids.count(i) > 1}); short = [r[0] for r in rows if len(r) < 14]
+    noeff = [r[0] for r in rows if len(r) >= 14 and r[9].split()[:1] and r[9].split()[0] in ('done', 'pass', 'fail', 'merged')
+             and not EFFECTIVE_RE.match(r[10] or '')]
+    selfrev = []
+    for r in rows:
+        m = re.search(r'reviews (J\d+)', r[5]) if len(r) > 5 else None
+        if m and agent.get(m.group(1)) and agent[m.group(1)] == agent[r[0]]: selfrev.append(f'{r[0]}→{m.group(1)}')
+    stale = []
+    for r in rows:
+        if len(r) > 9 and r[9] == 'running':
+            try:
+                st = dt.datetime.strptime(r[6], '%Y-%m-%d %H:%M:%S').replace(tzinfo=NY)
+                if (now() - st).total_seconds() > 7200: stale.append(r[0])
+            except Exception: stale.append(r[0] + '(no start)')
+    print(f'rows {len(rows)} | duplicate ids {len(dup)} {dup} | short rows {len(short)} {short}\n'
+          f'finished without effectiveness {len(noeff)} {noeff}\nself-reviews {len(selfrev)} {selfrev}\n'
+          f'running > 2 h (close or re-queue) {len(stale)} {stale}')
 
 # ------------------------------------------------------------------ worktrees
 def state_path(d): return pathlib.Path(d) / '.sz_worktree.json'
@@ -276,14 +352,19 @@ def integrate(br, review, msg, card=None, no_card=None):
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     j = sp.add_parser('job'); js = j.add_subparsers(dest='jc', required=True)
-    s1 = js.add_parser('start'); s1.add_argument('--family', required=True, choices=['FIX', 'REVIEW', 'PLAN', 'OBSERVE'])
+    s1 = js.add_parser('start'); s1.add_argument('--family', required=True, choices=['FIX', 'EXECUTE', 'REVIEW', 'PLAN', 'OBSERVE'])
     s1.add_argument('--cat', required=True); s1.add_argument('--stretch', default='—'); s1.add_argument('--agent', required=True)
     s1.add_argument('--title', required=True); s1.add_argument('--branch')
     s1.add_argument('--lock', help='comma list of files this job owns, e.g. b021-025,root (one owner at a time)')
+    s1.add_argument('--of', help='REVIEW only: the job id being reviewed (reviewer must be a different agent)')
+    s1.add_argument('--new-cat', action='store_true', help='category whose playbook this job creates')
+    js.add_parser('audit')
+    lc = sp.add_parser('lesson-condensed'); lc.add_argument('cat'); lc.add_argument('cnd')
     for nm in ('end', 'set'):
         s2 = js.add_parser(nm); s2.add_argument('id'); s2.add_argument('--status', required=True)
         s2.add_argument('--commit'); s2.add_argument('--deliverable'); s2.add_argument('--note')
         s2.add_argument('--effective', help='effective | no effect | faked (+ before→after number), set by CONDENSE / the audit')
+        s2.add_argument('--lesson', help='job end: "<playbook>: old → new (edited in place)" or "none: <why>"')
     b = sp.add_parser('branch'); b.add_argument('name'); b.add_argument('--from', dest='frm', default=INTEGRATION)
     w = sp.add_parser('worktree'); w.add_argument('branch'); w.add_argument('dir')
     for nm in ('status', 'sync'): x = sp.add_parser(nm); x.add_argument('dir')
@@ -294,7 +375,10 @@ def main():
     a = ap.parse_args()
     if a.cmd == 'job':
         if a.jc == 'start': job_start(a)
-        else: job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective)
+        elif a.jc == 'audit': job_audit()
+        else: job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective,
+                         lesson=a.lesson)
+    elif a.cmd == 'lesson-condensed': lesson_condensed(a.cat, a.cnd)
     elif a.cmd == 'branch': branch(a.name, a.frm)
     elif a.cmd == 'worktree': worktree(a.branch, a.dir)
     elif a.cmd == 'status': status(a.dir)
