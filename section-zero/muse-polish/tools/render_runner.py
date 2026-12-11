@@ -48,7 +48,7 @@ def alive(pid):
 
 def chunks(cmd):
     """split --only a,b,c,... into ≤CHUNK-frame commands (warm_png.py / capture2.py style); else one command"""
-    if '--only' not in cmd: return [cmd]
+    if '--only' not in cmd or cmd.index('--only') + 1 >= len(cmd): return [cmd]
     i = cmd.index('--only'); fr = [x for x in cmd[i + 1].split(',') if x]
     if len(fr) <= CHUNK: return [cmd]
     return [cmd[:i + 1] + [','.join(fr[k:k + CHUNK])] + cmd[i + 2:] for k in range(0, len(fr), CHUNK)]
@@ -57,31 +57,44 @@ def chunks(cmd):
 def take(lane):
     with _take:
         for p in sorted((Q / 'pending').glob('*.json')):
-            r = json.loads(p.read_text())
-            if r.get('lane', 'heavy') != lane: continue
+            r = _read(p)
+            if not r or r.get('lane', 'heavy') != lane: continue
             dst = Q / 'running' / p.name
             try: p.rename(dst)
             except FileNotFoundError: continue
-            r['runner'] = os.getpid(); r['started'] = est(); dst.write_text(json.dumps(r))
+            r['runner'] = os.getpid(); r['started'] = est(); _write(dst, r)
             return dst, r
     return None, None
 
 
+def _read(p):
+    try: return json.loads(p.read_text())
+    except Exception: return None          # moved by another thread, or (never, now: atomic writes) half-written
+
+
+def _write(p, r):
+    t = p.with_suffix('.tmp'); t.write_text(json.dumps(r)); os.replace(t, p)
+
+
 def job_left(job):
-    return any(json.loads(p.read_text()).get('job') == job for d in ('pending', 'running') for p in (Q / d).glob('*.json'))
+    with _take:
+        return any((_read(p) or {}).get('job') == job for d in ('pending', 'running') for p in (Q / d).glob('*.json'))
 
 
 def run(path, r):
-    rid = path.stem; out = open(Q / 'logs' / f'{rid}.log', 'a'); rc = 0; t0 = time.time()
-    env = dict(os.environ, RENDER_LANE=r.get('lane', 'heavy'))
-    for k, c in enumerate(chunks(r['cmd'])):
-        if '--only' in c: env['RENDER_FRAMES'] = str(len(c[c.index('--only') + 1].split(',')))
-        out.write(f'--- {est()} chunk {k + 1}: {" ".join(c)[:300]}\n'); out.flush()
-        rc = subprocess.call([SLOT] + c, cwd=r.get('cwd') or None, env=env, stdout=out, stderr=subprocess.STDOUT, pass_fds=())
-        if rc: break
-    out.close()
+    rid = path.stem; rc = 0; t0 = time.time()
+    with open(Q / 'logs' / f'{rid}.log', 'a') as out:
+        try:                                   # every request ends in done/ and the READY check always runs (review J0123)
+            env = dict(os.environ, RENDER_LANE=r.get('lane', 'heavy'))
+            for k, c in enumerate(chunks(r['cmd'])):
+                if '--only' in c and c.index('--only') + 1 < len(c): env['RENDER_FRAMES'] = str(len(c[c.index('--only') + 1].split(',')))
+                out.write(f'--- {est()} chunk {k + 1}: {" ".join(c)[:300]}\n'); out.flush()
+                rc = subprocess.call([SLOT] + c, cwd=r.get('cwd') or None, env=env, stdout=out, stderr=subprocess.STDOUT)
+                if rc: break
+        except Exception as e:
+            out.write(f'--- {est()} runner error {e!r}\n'); rc = 99
     r.update(rc=rc, finished=est(), took_s=round(time.time() - t0, 1))
-    (Q / 'done' / path.name).write_text(json.dumps(r)); path.unlink(missing_ok=True)
+    _write(Q / 'done' / path.name, r); path.unlink(missing_ok=True)
     log(f'{rid} {r.get("job")} rc={rc} {r["took_s"]}s')
     job = r.get('job')
     if job and not job_left(job):
@@ -102,7 +115,7 @@ def lane_loop(lane):
 
 def recover():
     for p in (Q / 'running').glob('*.json'):
-        r = json.loads(p.read_text())
+        r = _read(p) or {}
         if not alive(r.get('runner', 0)) or r.get('runner') == os.getpid():
             p.rename(Q / 'pending' / p.name); log(f'recovered {p.stem} to pending')
 

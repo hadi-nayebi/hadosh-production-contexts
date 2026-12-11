@@ -61,7 +61,7 @@ def _digest_of(p):
         with open(p, 'rb') as fh:
             for chunk in iter(lambda: fh.read(1 << 20), b''): h.update(chunk)
         d = _digest[k] = h.hexdigest()[:20]
-    _cas[d] = p
+    _cas[d] = (p, k)
     return d
 
 FS_ROOTS = [pathlib.Path.home().resolve(), pathlib.Path(tempfile.gettempdir()).resolve()]   # where job scenes may live
@@ -75,8 +75,10 @@ def scene_url(scene, rev):
 def serve(route):
     u = urlparse(route.request.url); path = unquote(u.path).lstrip('/')
     if path.startswith('cas/'):
-        d = path[4:].split('.')[0]; f = _cas.get(d)
+        d = path[4:].split('.')[0]; f, k = _cas.get(d, (None, None))
         if not (f and f.is_file()): return route.fulfill(status=404, body='not found')
+        st = f.stat()   # rewritten in place since the scene load? then these bytes are not <d> any more (review J0123)
+        if (st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size) != k: return route.fulfill(status=409, body='asset changed: reload')
         body = _cached(('cas', d), f.read_bytes); STATS['cas'] += 1; STATS['bytes'] += len(body)
         return route.fulfill(status=200, body=body, headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream',
                                                              'cache-control': 'public, max-age=31536000, immutable'})

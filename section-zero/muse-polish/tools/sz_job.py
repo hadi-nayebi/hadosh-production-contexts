@@ -192,6 +192,9 @@ def _state(jid, **kw):
 def job_pause(jid, wait, resume, note=None):
     if wait not in ('render', 'lock', 'review', 'input'): sys.exit('--wait render|lock|review|input')
     if not resume: sys.exit('job pause needs --resume "<exact next step to continue from>" (it is all the next worker gets)')
+    r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
+    if r is None: sys.exit(f'{jid} not in ledger')
+    if r[9] not in ('running', 'ready') and not r[9].startswith('paused'): sys.exit(f'{jid} is {r[9]}: only running jobs pause')
     d = _state(jid, wait=wait, resume=resume); d['pauses'].append({'paused': now().strftime('%Y-%m-%d %H:%M:%S'), 'wait': wait})
     _state(jid, pauses=d['pauses'])
     job_update(jid, f'paused({wait})', note=f'RESUME: {resume}' + (f' | {note}' if note else ''))
