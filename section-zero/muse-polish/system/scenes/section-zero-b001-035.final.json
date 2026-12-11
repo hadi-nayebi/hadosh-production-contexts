@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 825.768,
+ "duration": 829.711,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -649,7 +649,7 @@
     "B086e"
    ],
    "start": 514.217,
-   "end": 631.836,
+   "end": 635.779,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -670,8 +670,8 @@
     "B087",
     "B099"
    ],
-   "start": 631.836,
-   "end": 778.595,
+   "start": 635.779,
+   "end": 782.538,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -692,8 +692,8 @@
     "B102",
     "B109"
    ],
-   "start": 778.595,
-   "end": 825.768,
+   "start": 782.538,
+   "end": 829.711,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -9743,6 +9743,9 @@
   },
   {
    "$include": "section-zero/b078-082.json#/audio_runs/voice-b078-082"
+  },
+  {
+   "$include": "section-zero/b082a-082d.json#/audio_runs/voice-b082a-082d"
   },
   {
    "$include": "section-zero/b083-086a.json#/audio_runs/voice-b083-086a"

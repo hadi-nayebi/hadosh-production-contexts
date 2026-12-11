@@ -15,8 +15,8 @@
    "id": "B093",
    "title": "Change the vessel’s job",
    "unit": "U07",
-   "start": 666.57,
-   "end": 675.169,
+   "start": 670.513,
+   "end": 679.112,
    "purpose": "Change the vessel’s job — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M15"
@@ -42,8 +42,8 @@
    "id": "B094",
    "title": "The text calculator",
    "unit": "U07",
-   "start": 675.169,
-   "end": 680.695,
+   "start": 679.112,
+   "end": 684.638,
    "purpose": "The text calculator — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M15"
@@ -69,8 +69,8 @@
    "id": "B094a",
    "title": "The ball bursts open",
    "unit": "U07",
-   "start": 680.695,
-   "end": 685.679,
+   "start": 684.638,
+   "end": 689.622,
    "purpose": "The ball bursts open — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
@@ -93,8 +93,8 @@
    "id": "B094b",
    "title": "Categories inside directions",
    "unit": "U07",
-   "start": 685.679,
-   "end": 692.183,
+   "start": 689.622,
+   "end": 696.126,
    "purpose": "Categories inside directions — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
@@ -117,8 +117,8 @@
    "id": "B094c",
    "title": "Deeper means more",
    "unit": "U07",
-   "start": 692.183,
-   "end": 696.674,
+   "start": 696.126,
+   "end": 700.617,
    "purpose": "Deeper means more — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
@@ -141,8 +141,8 @@
    "id": "B094d",
    "title": "It is a sketch",
    "unit": "U07",
-   "start": 696.674,
-   "end": 702.125,
+   "start": 700.617,
+   "end": 706.068,
    "purpose": "It is a sketch — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
@@ -204,8 +204,8 @@
     "id": "voice-b093",
     "asset": "ravi-b093",
     "time": [
-     666.67,
-     674.669
+     670.613,
+     678.612
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -215,8 +215,8 @@
     "id": "voice-b094",
     "asset": "ravi-b094",
     "time": [
-     675.269,
-     680.195
+     679.212,
+     684.138
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -226,8 +226,8 @@
     "id": "voice-b094a",
     "asset": "ravi-b094a",
     "time": [
-     680.795,
-     685.179
+     684.738,
+     689.122
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -237,8 +237,8 @@
     "id": "voice-b094b",
     "asset": "ravi-b094b",
     "time": [
-     685.779,
-     691.683
+     689.722,
+     695.626
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -248,8 +248,8 @@
     "id": "voice-b094c",
     "asset": "ravi-b094c",
     "time": [
-     692.283,
-     696.174
+     696.226,
+     700.117
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -259,8 +259,8 @@
     "id": "voice-b094d",
     "asset": "ravi-b094d",
     "time": [
-     696.774,
-     701.325
+     700.717,
+     705.268
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
