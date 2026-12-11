@@ -214,3 +214,8 @@
 | 2026-12-11 05:33 | 8cf4a05e | P115/J0169 CONDENSE REVIEW+JSON-M+TOOL | finished: CND-3/4/5, playbooks edited, new TOOL.md |
 | 2bb75a6e | J0125 review P086-V082 B082a-d | 2026-12-11 04:56:20 | running |
 | 2bb75a6e | J0125 review P086-V082 B082a-d | 2026-12-11 05:37:49 | end (PASS, live bb8c755) |
+| ae18c5e3 | P077 BUILD b078-082 graph→sphere | 2026-12-11 05:28:43 | running |
+| 6fbec2e2 | P079 BUILD b083-086a language space | 2026-12-11 05:34:35 | running |
+| 21faaf35 | P111 TOOL sz_job.py fixes | 2026-12-11 05:34:35 | running |
+| 033f96f8 | P119 FAST-FIX b082a-d pulses | 2026-12-11 05:38:40 | running |
+| 57711e41 | live phone check v65 bb8c755 (B038 ring) | 2026-12-11 05:38:40 | running |

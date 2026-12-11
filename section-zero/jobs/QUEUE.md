@@ -165,3 +165,5 @@
 | P118 | (agent-created as P113) setVoice generation check: pause during voice-switch load must not restart sound — see jobs/pending/P113.md | pending (fast fix) | 05:32 |
 | P119 | B082a–d follow-ups: pulses on spoken nouns, S6 make-arrows end-on, S7 arrows ~200 px, B082d Ravi take re-say "houseboat" (ASR hears house, boat) | pending (fix) | 05:38 |
 | P121 | time_insert.py must shift absolute keys inside fragment spaces/camera blocks (B082 risk) + test | pending (tool) | 05:38 |
+| P122 | B022 galleon loop too small on phone (44×22 px @720p, 1.0 s) — make it orbit visibly (Hadi 03:41) | pending (fix) | 05:42 |
+| P123 | B038 ring draws 4:14.75–4:15.1 (not missing); add pulse on "mark" per P055 | pending (fast fix) | 05:42 |
