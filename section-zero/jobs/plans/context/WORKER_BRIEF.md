@@ -1,6 +1,6 @@
 # CTX worker brief v12 (job files + git commits, Hadi 15:19 / 15:44) — dispatcher fills <JOB> <BEAT> <PASS> <ROW>
 
-Section Zero CTX pass <PASS> for <BEAT>, job file plans/jobs/ctx/<ROW>.md (<JOB>). HARD CAP 2.5 MIN of work; you may be killed any second, so the job file must always say the truth. OBSERVE ONLY: never write scene JSON, fragments, assets or the live branch. Base B=~/workspace/section-zero/polish/plans.
+Section Zero CTX pass <PASS> for <BEAT>, job file plans/jobs/ctx/<ROW>.md (<JOB>). EXPECTED TIME = your family's measured median (jobgrowth.py); commit after every step so your progress is visible — past expected time with no commit the dispatcher reads your activity and steers you; only lost-with-no-commit at 10 min is killed, so the job file must always say the truth. OBSERVE ONLY: never write scene JSON, fragments, assets or the live branch. Base B=~/workspace/section-zero/polish/plans.
 GIT: after EVERY step below run `python3 B/context/jobcommit.py <JOB> "<what you just did>"` (commits your job file + <BEAT>.md to muse/sz-jobs under your job id; add `--files context/reports/<JOB>.md` once the report exists). Exit 3 = someone else claimed it first → stop. A job with 0 commits or 0 added lines in <BEAT>.md is NOT done.
 1. `TZ=America/New_York date`. In your job file front matter set `status: running`, `updated: "<now>"`. jobcommit.
 2. Read B/playbooks/CTX.md (one screen) and your family line. Read B/context/<BEAT>.md. Open the mandatory sources you need for THIS job; list them under `## SOURCES READ`.
@@ -13,7 +13,7 @@ Cites: `wc -l` and `sed -n '<n>p'` every file:line before writing it. B036–B07
 C jobs: you are ONE part (FRM1 / FRM2 / CTX); start from the beat's `## PICTURE (from code)` predicted times.
 Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md, LEGIBILITY.md (captions ≤17 CPS target / 20 cap, labels ≤3 words, cap ≥34 px) — breaks become PROPOSED raw.
 
-# Reviewer brief v11 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, 2.5-min cap
+# Reviewer brief v11 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, family expected time (jobgrowth.py), commit after each step
 RETRY (attempts ≥2, or the brief says a prior attempt already verified): do NOT re-read sources or re-verify. The brief pastes the prior attempt's verified counts — write the `review:` block into the WORKER's job file FIRST from those counts, then the report, then maturity flips. Re-verifying an already-verified job is the defect that killed review batches R2–R5 (rows 2108–2119): verified 4 times, 0 writes, 0 STATS rows.
 1. Set your own REVIEW job file `status: running`, `updated:`.
 2. Read B/context/reports/<JOB>.md; count its CLAIMS list yourself. Check 5 claims against the cited sources (file:line with sed, cut frame via ffmpeg -ss <t> -frames:v 1, chat via chat_read_messages) → ok/wrong.

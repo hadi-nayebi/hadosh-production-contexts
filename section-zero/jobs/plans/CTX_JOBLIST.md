@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 15:49 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 15:52 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -52,9 +52,9 @@
 | 0048 | B048 | W | done 12:03 CTX-W-B048 (md, no json write) |
 | 0049 | B049 | W | done 12:06 CTX-W-B049 (md, no json write) |
 | 0050 | B050 | W | done 12:05 CTX-W-B050 (md, no json write) |
-| 0051 | B051 | W | claimed by noema 2026-12-11 15:24 EST (r-021/r-022 lane CODE/DOC/W B049-B068) |
-| 0052 | B052 | W | claimed by noema 2026-12-11 15:24 EST (r-021/r-022 lane CODE/DOC/W B049-B068) |
-| 0053 | B053 | W | claimed by noema 2026-12-11 15:24 EST (r-021/r-022 lane CODE/DOC/W B049-B068) |
+| 0051 | B051 | W | pending 15:53 CTX-W-B051 |
+| 0052 | B052 | W | pending 15:53 CTX-W-B052 |
+| 0053 | B053 | W | pending 15:53 CTX-W-B053 |
 | 0054 | B054 | W | pending |
 | 0055 | B055 | W | pending |
 | 0056 | B056 | W | pending |
@@ -2045,7 +2045,7 @@
 | 2045 | B069 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2046 | B070 | CODE | skip-nobeat 13:58 (no B069/B070 in final_script — beats run B068 → B071; Context ctx-1358) |
 | 2047 | B036-040 | DOC | done 14:06 CTX-DOC-B036-040 |
-| 2048 | B046-050 | DOC | RUNNING 15:49 CTX-DOC-B046-050 |
+| 2048 | B046-050 | DOC | done-partial 15:51 CTX-DOC-B046-050 |
 | 2049 | B051-055 | DOC | pending |
 | 2050 | B056-060 | DOC | pending |
 | 2051 | B061-065 | DOC | pending |
@@ -2125,10 +2125,10 @@
 | 2131 | B027 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
 | 2132 | B028 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
 | 2133 | B029 | CODE | pending (added 15:17 hq-20261211-1516; scripts twodrev/fabrication/remap/build.py, twodrev/export.py) |
-| 2134 | B030 | CODE | RUNNING 15:49 CTX-CODE-B030 |
-| 2135 | B031 | CODE | RUNNING 15:49 CTX-CODE-B031 |
-| 2136 | B032 | CODE | RUNNING 15:49 CTX-CODE-B032 |
-| 2137 | B033 | CODE | RUNNING 15:49 CTX-CODE-B033 |
+| 2134 | B030 | CODE | done-partial 15:51 CTX-CODE-B030 |
+| 2135 | B031 | CODE | done-partial 15:52 CTX-CODE-B031 |
+| 2136 | B032 | CODE | done-partial 15:51 CTX-CODE-B032 |
+| 2137 | B033 | CODE | done-partial 15:51 CTX-CODE-B033 |
 | 2138 | B034 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2139 | B035 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2140 | B046 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
@@ -2194,3 +2194,9 @@
 | 2200 | B092-B107 | CODE | pending 15:42 CTX-CODE-B092-B107 |
 | 2201 | B001 | AUD | pending 15:42 CTX-AUD-B001 |
 | 2202 | B068-B070 | DOC | pending 15:42 CTX-DOC-B068-B070 |
+| 2203 | B082-B105 | RES | pending 15:52 CTX-RES-B082-B105 |
+| 2204 | B001-B107 | RES | pending 15:52 CTX-RES-B001-B107 |
+| 2205 | B001-B035 | RES | pending 15:52 CTX-RES-B001-B035 |
+| 2206 | B045-B068 | RES | pending 15:52 CTX-RES-B045-B068 |
+| 2207 | B086-B107 | RES | pending 15:52 CTX-RES-B086-B107 |
+| 2208 | B001-B035 | RES | pending 15:52 CTX-RES-B001-B035 |
