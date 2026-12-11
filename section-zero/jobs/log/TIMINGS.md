@@ -4,12 +4,12 @@ Rule: every asset creation, JSON edit, render and check gets start/end times log
 (one line per activity, wall-clock, America/New_York). Estimates = median of this category.
 Every log row MUST name its agent (agent column: `ravi` for the main chat, else the worker's short id from tldr/AGENT_LOG.md). Row format: | 12-10 HH:MM:SS–HH:MM:SS | CAT | activity | took | agent | note |
 
-## Medians by category (measured rows only, updated 2026-12-11 08:10 EST from STATS.md — 626 verified rows, 42 excluded, 80 untimed)
+## Medians by category (measured rows only, updated 2026-12-11 09:09 EST from STATS.md — 657 verified rows, 42 excluded, 82 untimed)
 
 | category | n | median | p25–p75 | min | max |
 |---|---|---|---|---|---|
 | JSON-1 | 4 | 0:34 | 0:27–0:35 | 0:08 | 0:38 |
-| JSON-M | 48 | 10:22 | 1:32–47:40 | 0:00 | 2h07m |
+| JSON-M | 54 | 16:40 | 2:15–48:23 | 0:00 | 2h23m |
 | JSON-P | 6 | 12:36 | 2:21–32:34 | 0:13 | 1h04m |
 | IMG-T | 3 | 2:10 | 1:35–33:40 | 1:00 | 1h05m |
 | IMG-C | 3 | 1:00 | 1:00–2:00 | 1:00 | 3:00 |
@@ -17,45 +17,52 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | BL-SEQ | 1 | 1h27m | 1h27m–1h27m | 1h27m | 1h27m |
 | AUD-V | 23 | 1:51 | 0:32–3:32 | 0:00 | 44:55 |
 | AUD-M | 6 | 2:40 | 1:20–16:02 | 0:27 | 45:36 |
-| RND-R | 53 | 1:23 | 0:54–5:07 | 0:03 | 38:14 |
+| RND-R | 55 | 1:23 | 0:54–4:42 | 0:01 | 38:14 |
 | CHK | 94 | 2:46 | 1:16–5:25 | 0:00 | 1h00m |
 | PUSH | 31 | 0:49 | 0:30–1:28 | 0:05 | 12:05 |
-| ORCH | 7 | 0:25 | 0:14–0:31 | 0:07 | 2:06 |
-| ART | 2 | 29:02 | 24:21–33:43 | 19:40 | 38:24 |
-| STATUS | 1 | 0:00 | 0:00–0:00 | 0:00 | 0:00 |
-| GEN | 2 | 11:40 | 11:22–11:59 | 11:04 | 12:17 |
-| OBSERVE | 12 | 5:02 | 3:01–10:28 | 0:15 | 18:47 |
-| FIX/TOOL | 1 | 7:38 | 7:38–7:38 | 7:38 | 7:38 |
-| CHECK | 1 | 2:42 | 2:42–2:42 | 2:42 | 2:42 |
-| FIX | 4 | 1:18 | 1:13–5:24 | 1:02 | 17:40 |
-| VER | 1 | 1:13 | 1:13–1:13 | 1:13 | 1:13 |
-| TOOL | 40 | 6:18 | 2:27–19:16 | 0:03 | 1h57m |
-| REVIEW | 57 | 7:02 | 3:05–19:34 | 0:00 | 1h03m |
-| PUSH-INTEGRATE | 1 | 2h36m | 2h36m–2h36m | 2h36m | 2h36m |
-| RND-C | 2 | 6:40 | 6:39–6:40 | 6:39 | 6:40 |
-| TOOL/PUSH | 1 | 2:53 | 2:53–2:53 | 2:53 | 2:53 |
-| CHK/COMMIT | 1 | 10:03 | 10:03–10:03 | 10:03 | 10:03 |
-| RND-W | 6 | 8:48 | 6:27–17:55 | 4:14 | 22:52 |
+| COMPOSITE | 10 | 26:46 | 23:14–43:44 | 11:05 | 1h31m |
 | ASSET/BL-S | 1 | 11:28 | 11:28–11:28 | 11:28 | 11:28 |
 | RES | 53 | 2:55 | 1:28–5:40 | 0:07 | 14:30 |
-| HQ | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
-| JSON-C | 1 | 11:00 | 11:00–11:00 | 11:00 | 11:00 |
-| WASTE | 2 | 5:58 | 5:11–6:44 | 4:25 | 7:30 |
-| CHK/RND-R | 1 | 13:57 | 13:57–13:57 | 13:57 | 13:57 |
-| LABEL-EDIT | 2 | 15:34 | 11:21–19:48 | 7:08 | 24:01 |
-| PLAN | 61 | 3:50 | 1:45–7:57 | 0:04 | 26:56 |
-| IMG | 4 | 1:03 | 0:44–1:24 | 0:39 | 1:34 |
+| ART | 2 | 29:02 | 24:21–33:43 | 19:40 | 38:24 |
+| BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
 | AUDIT | 2 | 3:45 | 2:24–5:06 | 1:04 | 6:26 |
-| DOC | 1 | 5:30 | 5:30–5:30 | 5:30 | 5:30 |
-| MERGE | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
+| CONDENSE | 2 | 4:00 | 4:00–4:00 | 4:00 | 4:00 |
+| J0204 | 1 | 28:26 | 28:26–28:26 | 28:26 | 28:26 |
+| FIX | 4 | 1:18 | 1:13–5:24 | 1:02 | 17:40 |
+| EXECUTE (J0196 P051-M2) | 1 | 2h22m | 2h22m–2h22m | 2h22m | 2h22m |
+| REVIEW | 71 | 7:38 | 3:06–18:06 | 0:00 | 1h03m |
+| FIX/TOOL | 1 | 7:38 | 7:38–7:38 | 7:38 | 7:38 |
+| CONDENSED | 6 | 2:32 | 2:14–3:43 | 1:51 | 4:24 |
+| CHK/RND-R | 1 | 13:57 | 13:57–13:57 | 13:57 | 13:57 |
 | PIPELINE | 5 | 2:00 | 1:30–4:04 | 0:54 | 6:12 |
 | RES/DOC | 1 | 3:37 | 3:37–3:37 | 3:37 | 3:37 |
-| BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
-| COMPOSITE | 9 | 24:56 | 22:58–44:49 | 11:05 | 1h31m |
-| CONDENSE | 1 | 4:00 | 4:00–4:00 | 4:00 | 4:00 |
-| CONDENSED | 5 | 2:39 | 2:10–4:04 | 1:51 | 4:24 |
-| EXECUTE | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
-| VERIFY | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
+| RND-C | 2 | 6:40 | 6:39–6:40 | 6:39 | 6:40 |
+| CHECK | 1 | 2:42 | 2:42–2:42 | 2:42 | 2:42 |
+| RND-W | 6 | 8:48 | 6:27–17:55 | 4:14 | 22:52 |
+| STATUS | 1 | 0:00 | 0:00–0:00 | 0:00 | 0:00 |
+| PLAN | 61 | 3:50 | 1:45–7:57 | 0:04 | 26:56 |
+| P131 | 1 | 1:50 | 1:50–1:50 | 1:50 | 1:50 |
+| JSON-C | 1 | 11:00 | 11:00–11:00 | 11:00 | 11:00 |
+| HQ | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
+| GEN | 2 | 11:40 | 11:22–11:59 | 11:04 | 12:17 |
+| ORCH | 7 | 0:25 | 0:14–0:31 | 0:07 | 2:06 |
+| IMG | 4 | 1:03 | 0:44–1:24 | 0:39 | 1:34 |
+| VER | 1 | 1:13 | 1:13–1:13 | 1:13 | 1:13 |
+| MERGE | 1 | 2:40 | 2:40–2:40 | 2:40 | 2:40 |
+| OBSERVE | 13 | 6:00 | 3:08–12:47 | 0:15 | 18:47 |
+| WASTE | 2 | 5:58 | 5:11–6:44 | 4:25 | 7:30 |
+| DOC | 1 | 5:30 | 5:30–5:30 | 5:30 | 5:30 |
+| CHK/COMMIT | 1 | 10:03 | 10:03–10:03 | 10:03 | 10:03 |
+| LABEL-EDIT | 2 | 15:34 | 11:21–19:48 | 7:08 | 24:01 |
+| TOOL/PUSH | 1 | 2:53 | 2:53–2:53 | 2:53 | 2:53 |
+| EXECUTE | 2 | 3:30 | 3:15–3:45 | 3:00 | 4:00 |
+| VERIFY | 2 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
+| REVIEW (J0196 wt10) | 1 | 9:00 | 9:00–9:00 | 9:00 | 9:00 |
+| EXECUTE (composite, J0196 P051-M2) | 1 | 1h50m | 1h50m–1h50m | 1h50m | 1h50m |
+| TOOL | 40 | 6:18 | 2:27–19:16 | 0:03 | 1h57m |
+| PUSH-INTEGRATE | 1 | 2h36m | 2h36m–2h36m | 2h36m | 2h36m |
+| Diagnose fast-lane kills, restart warm server, test frame | 1 | 4:30 | 4:30–4:30 | 4:30 | 4:30 |
+| Backward review pass 3 (whole film, live 8bd1588) — OBS-backward3, P135–P139 | 1 | 17:04 | 17:04–17:04 | 17:04 | 17:04 |
 
 ## Measured so far (from this project's records; approximate where noted)
 | date | category | activity | wall time | source |
@@ -855,3 +862,4 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 2026-12-11 09:02:04 | 2026-12-11 09:10:08 | OBSERVE+PLAN | J0240 cut-parity: 63 beat pairs ours-vs-cut (8 sheets), cut map, intake inventory, PLN-CUTPARITY.md | 644401d2 | plans/plan/PLN-CUTPARITY.md |
 | 2026-12-11 09:05:39 | 2026-12-11 09:10:33 | FIX JSON-M | J0241 Hadi-ordered deletion after B035: root includes, units/motifs planned, music straight bars 1-69 + fade, 259 assets + 18 fragments deleted, validator 0 err, frames identical, commit a66e914 (branch muse/sz-cut-after-b035) | ravi-delete-0903 (edc043f8) | plans/jobs/J0241-cut/ |
 | 12-11 09:10:52–09:12:25 | REVIEW | J0243 REVIEW root: review J0241 cut after B035 (reviews J0241) (pass) | 1:33 | review-66a5440e | [a66e914](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/a66e914) — |
+| 12-11 09:05:40–09:13:52 | JSON-M | J0241 FIX root: Hadi 09:02: remove everything after B035, film ends at 4:00 (branch muse/sz-cut-after-b035) (done) | 8:12 | ravi-delete-0903 | [188243d](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/188243d) — |
