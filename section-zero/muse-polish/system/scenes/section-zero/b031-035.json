@@ -309,37 +309,27 @@
       "type": "image",
       "asset": "label-longer-history",
       "box": [
-       282,
-       250,
-       254,
-       76
+       241.5,
+       201.0,
+       425.5,
+       87.75
       ],
       "tracks": {
        "opacity": 1,
-       "x": [
-        [
-         193.733333,
-         282.07
-        ],
-        [
-         194.633333,
-         308.96,
-         "smooth"
-        ]
-       ],
+       "x": 241.5,
        "y": [
         [
          193.733333,
-         250.0
+         246.0
         ],
         [
          194.633333,
-         237.97,
+         201.0,
          "smooth"
         ]
        ]
       },
-      "why": "The \"longer-history\" name on the word map: from frame 5813 it takes over from the plane name on the very next frame at full strength (no cross-fade; Hadi 2026-12-10 21:31) and glides to its word-map place (measured per frame). A copy, so the original node stays unchanged before 193.733 s.",
+      "why": "The \"Longer history\" name on the word map. J0027 (P001 #20): uses the J0013 plaque box (425.5x87.75, same as the plane label), starts exactly at the plane box [241.5, 246] on the hand-off frame (no jump, no squash) and glides straight up 45 px in one eased move to its word-map place: visible plaque 250-661 x 207-283, 8 px above the longship chip and 28 px above coracle. Takes over at full strength (no cross-fade; Hadi 2026-12-10 21:31). A copy, so the plane node stays unchanged before 193.742 s.",
       "time": [
        193.741667,
        1000000000.0
