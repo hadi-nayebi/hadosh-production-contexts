@@ -1,0 +1,10 @@
+check 1: render_slot[fast]: ticket 134 waited 74s for render.fast.lock
+check 1: [warm] scene loaded in 37.3s
+check 1: [warm] 2 png frames in 3.1s
+plans/jobs/J0113-p101-renderinfra/verify_p101.sh: line 14: bc: command not found
+check 1 wall  s  scene=pipeline/wt/system/scenes/section-zero-b001-035.final.json
+check 2: render_slot[fast]: ticket 137 waited 121s for render.fast.lock
+check 2: [warm] scene loaded in 40.0s
+check 2: [warm] 2 png frames in 5.4s
+plans/jobs/J0113-p101-renderinfra/verify_p101.sh: line 14: bc: command not found
+check 2 wall  s  scene=plans/jobs/J0100-b041-045/wt/system/scenes/section-zero-b001-035.final.json
