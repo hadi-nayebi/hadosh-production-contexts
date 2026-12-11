@@ -23538,7 +23538,12 @@
      201.625
     ],
     "gain": 0.9436,
-    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-01",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-02",
@@ -23548,7 +23553,12 @@
      203.915
     ],
     "gain": 0.9017,
-    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-02",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-03",
@@ -23558,7 +23568,12 @@
      206.75
     ],
     "gain": 0.9115,
-    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-03",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-04",
@@ -23568,7 +23583,12 @@
      209.43
     ],
     "gain": 0.7582,
-    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-04",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b032-05",
@@ -23578,7 +23598,12 @@
      210.79
     ],
     "gain": 0.7413,
-    "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b032-05",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b033-01",
@@ -23588,7 +23613,12 @@
      213.38
     ],
     "gain": 1.1761,
-    "why": "B033 sentence: speech starts 208.915, just after the shutter flash (208.633), 0.40 s after S5 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B033 sentence: speech starts 208.915, just after the shutter flash (208.633), 0.40 s after S5 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b033-01",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-b033-02",
@@ -23598,7 +23628,12 @@
      214.592
     ],
     "gain": 0.7852,
-    "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.031-214.298 (file speech 0.349-1.616 s), 0.65 s before B033b's question (speech from 214.948) so the two read as one turn back to the tray; 0.92 s after \"Keep that picture for later.\" (speech ends 212.113) as a topic turn, about 0.6 s once the slower B033-01 re-take (P050) lands. Gain 0.7852 brings the file (-19.3 LUFS) to -21.4 LUFS like B032-01..05, incl. the -1 dB voice rule."
+    "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.031-214.298 (file speech 0.349-1.616 s), 0.65 s before B033b's question (speech from 214.948) so the two read as one turn back to the tray; 0.92 s after \"Keep that picture for later.\" (speech ends 212.113) as a topic turn, about 0.6 s once the slower B033-01 re-take (P050) lands. Gain 0.7852 brings the file (-19.3 LUFS) to -21.4 LUFS like B032-01..05, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": "line-b033-02",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "sfx-shutter-b033",
@@ -23618,7 +23653,12 @@
      218.850842
     ],
     "gain": 0.8702,
-    "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b033b",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-034",
@@ -23628,7 +23668,12 @@
      226.933342
     ],
     "gain": 0.8685,
-    "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b034",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-035",
@@ -23638,7 +23683,12 @@
      239.793342
     ],
     "gain": 0.8523,
-    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b035",
+     "ravi": null,
+     "previous": null
+    }
    }
   ]
  }
