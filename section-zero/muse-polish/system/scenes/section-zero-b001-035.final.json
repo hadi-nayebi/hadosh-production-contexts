@@ -11506,6 +11506,9 @@
    },
    {
     "$include": "section-zero/b031-035.json#/nodes/in-film-7"
+   },
+   {
+    "$include": "section-zero/b082a-082d.json#/nodes/in-film-b082a"
    }
   ],
   "clock": [
@@ -14394,5 +14397,15 @@
    },
    "tilt_why": "tilt-room-x/y: the B021 tilt stills were drawn for ChatGPT's 1.0 tray; under the shared push camera the room behind is shifted so the physical tray stays put on the table while the camera lowers"
   }
+ },
+ "spaces": {
+  "$include": [
+   "section-zero/b082a-082d.json#/spaces"
+  ]
+ },
+ "styles": {
+  "$include": [
+   "section-zero/b082a-082d.json#/styles"
+  ]
  }
 }
