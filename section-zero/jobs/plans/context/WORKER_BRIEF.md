@@ -13,6 +13,7 @@ C jobs: you are ONE part (FRM1 / FRM2 / CTX); start from the beat's `## PICTURE 
 Loads: plans/knowledge/PACING.md (gaps 0.6–1.2 s, target 0.8–1.0 s; density ≤75%), DENSITY.md (≤3–4 new/beat, ≥0.5 s apart), CLUTTER.md, SYNC.md, MOTION.md — breaks become PROPOSED raw.
 
 # Reviewer brief v11 (<JOB> <BEAT> <PASS>, job file plans/jobs/ctx/<ROW>.md) — ONE job, 2.5-min cap
+RETRY (attempts ≥2, or the brief says a prior attempt already verified): do NOT re-read sources or re-verify. The brief pastes the prior attempt's verified counts — write the `review:` block into the WORKER's job file FIRST from those counts, then the report, then maturity flips. Re-verifying an already-verified job is the defect that killed review batches R2–R5 (rows 2108–2119): verified 4 times, 0 writes, 0 STATS rows.
 1. Set your own REVIEW job file `status: running`, `updated:`.
 2. Read B/context/reports/<JOB>.md; count its CLAIMS list yourself. Check 5 claims against the cited sources (file:line with sed, cut frame via ffmpeg -ss <t> -frames:v 1, chat via chat_read_messages) → ok/wrong.
 3. FIRST write the `review:` block into the WORKER's job file (all keys quoted strings): job, beat, pass, start, end, minutes, new_items, sourced_items (your count), verified_ok, verified_wrong, duplicates, playbook_defects, effective (yes/no per CTX.md family rule), reviewer (<your REVIEW id>), json_writes, events_added, gaps_closed, plan_ready, authority_read (y/n/na), ok, wrong. Set the worker file `status: done`.

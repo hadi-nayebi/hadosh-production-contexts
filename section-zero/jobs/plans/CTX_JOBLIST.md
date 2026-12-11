@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 20:41 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-11 15:43 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -2133,7 +2133,7 @@
 | 2139 | B035 | CODE | pending (added 15:17 hq-20261211-1516; scripts glaze/scene/scene.py, glaze/scene/style.py, glaze/spatial.py) |
 | 2140 | B046 | REVIEW | pending (timed-out 15:21; agent never ran, no report/STATS) |
 | 2141 | B001 | STD | RUNNING 15:40 STD-B001 |
-| 2142 | B002 | STD | RUNNING 15:40 STD-B002 |
+| 2142 | B002 | STD | done 15:42 STD-B002 |
 | 2143 | B003 | STD | pending 15:26 STD-B003 |
 | 2144 | B004 | STD | pending 15:26 STD-B004 |
 | 2145 | B005 | STD | pending 15:26 STD-B005 |
@@ -2189,3 +2189,8 @@
 | 2195 | b111-115 | STD-T | pending 15:26 STD-T-b111-115 |
 | 2196 | b116-120 | STD-T | pending 15:26 STD-T-b116-120 |
 | 2197 | b121-124 | STD-T | pending 15:26 STD-T-b121-124 |
+| 2198 | B074-B082 | CODE | pending 15:42 CTX-CODE-B074-B082 |
+| 2199 | B001-B020 | C | pending 15:42 CTX-C-B001-B020 |
+| 2200 | B092-B107 | CODE | pending 15:42 CTX-CODE-B092-B107 |
+| 2201 | B001 | AUD | pending 15:42 CTX-AUD-B001 |
+| 2202 | B068-B070 | DOC | pending 15:42 CTX-DOC-B068-B070 |

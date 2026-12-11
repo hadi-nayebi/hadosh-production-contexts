@@ -8,7 +8,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 - Noema's lane: pending CODE/DOC/W for B049–B068. Ravi: everything else.
 
 ## LIFECYCLE (a kill must leave the file truthful)
-1. Dispatcher: claim (status claimed, owner ravi, attempts+1) in the FIRST 60 s of a loop run; one job per worker, sized for 2.5 min.
+1. Dispatcher: spawn claimed jobs FIRST (backlog from prior runs before new claims), claim + spawn in the FIRST 60 s of a loop run; reconciliation (ghosts, pull/push, views) only AFTER every spawn is out. One job per worker, sized for 2.5 min.
 2. Worker at start: status running, updated now. Before any long step and after every write: updated now (+ `report:` path once the report exists).
 3. Worker end: report written → beat-file rows written → status done-unreviewed. Never `done`.
 4. Reviewer (one job each): writes `review:` block FIRST (reviewer, ok, wrong, effective, sourced_items, minutes + the 19 STATS fields), then its report, then maturity edits; sets status done.
@@ -25,7 +25,7 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 - **CODE** — ChatGPT scripts (SOURCE_MAP) → `## PICTURE (from code)`: objects, camera, colours, scene t→cut t, every line file:line. Code vs cut: cut wins, conflict to GAPS. Rows B001–B009, B021–B035, B036–B068. B010–B020: no script exists. Effective: ≤1/5 wrong + PICTURE rows in file + cites verified.
 - **C** — cut frames, from the code: list PICTURE's predicted events, read the cut every 0.5 s AND at each predicted start/end ±0.1 s, mark CONFIRMED / OFF by x s / MISSING / NEW. Split FRM1 (first half) · FRM2 (second half) · CTX (concepts/gaps). No PICTURE yet → CODE first where a script exists.
 - **DOC** — Hadi's Doc (`doc_comments.py` + body) → dated quotes under HADI, deduped. Effective: ≤1/5 wrong + quotes in file.
-- **S** — story/visual rows. Needs C+W+H (B041+: CODE+DOC+H may stand in for C).
+- **S** — story/visual rows. Needs C+W+H (B041+: CODE+DOC+H may stand in for C). B091: also plans/observe/OBS_ness-highway.md (Muse design doc — verify vs cut).
 - **W / H / L / CLK / STYLE / G** — workspace / Hadi direction (range rows cover their beats) / live sync / clock / style sheet / gap passes. Close ≥2 gaps.
 - **P** — our player frames every 0.5 s via warm review server, ≤40 frames, ours|cut sheet under plans/jobs/<JOB>/.
 - **AUD / ASSET / HAND** — audio+pulse table / asset inventory / hand-off A>B (needs C both beats). Effective: ≤1/5 wrong + table rows in file.
@@ -37,6 +37,6 @@ Old v5–v15 text (48 kB) archived: playbooks/archive/CTX-v15-20261211-1526.md. 
 EVENTS whole beat at 0.5 s (cut AND our P frames) · CLOCK.md clock · style cited · CONCEPTS ids · Hadi checked · AUD · ASSET · HAND both edges. Plan-ready = status line to HQ only; P148/P150 stay HELD.
 
 ## DISPATCH
-- Lease from HQ (current 8: 2 slow C/P/S + 6 fast, ≥4 fast on CODE/DOC). Count running job files, not spawned agents.
+- Lease from HQ (current 6: 2 slow C/P/S + 4 fast, ≥4 fast on CODE/DOC; HQ 1526b moved 2 to Learning — re-read the newest HQ lease each run, never assume 8). Count running job files, not spawned agents.
 - One dispatcher: flock `plans/CTX_JOBLIST.lock`; the loop owns :02–:07; other chats never dispatch inside it.
-- Never more than 8 running; no PLAN/EXECUTE/JSON work here — propose to HQ.
+- Never more than 6 running; no PLAN/EXECUTE/JSON work here — propose to HQ.
