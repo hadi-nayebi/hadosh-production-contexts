@@ -4,6 +4,35 @@
   "show": 5,
   "entries": [
     {
+      "version": "v77",
+      "date": "2026-12-11T07:40:21-05:00",
+      "title": "🎬 Beats 88–92b: phrase points to word (rough)",
+      "bullets": [
+        "The phrase 'a vessel made to travel on water' is written as it is spoken; its four words become arrows that join head to tail, and the chain points back near boatness",
+        "Boat and boatness pulse when named; the definition lands close to the word; a dictionary loop (vessel, ship, craft) shows words explained by other words; house gets its own definition arrow",
+        "A panel shows two nearly matching rows of numbers, boatness and its definition: the first 64 of about 12,000 (made-up example values)"
+      ],
+      "beats": "B088-B092b",
+      "timecode": "10:41–11:10",
+      "tag": "LIVE CHANGE",
+      "commit": "9c6a4e1",
+      "branch": "muse/sz-b088-092b-r2"
+    },
+    {
+      "version": "v76",
+      "date": "2026-12-11T07:27:39-05:00",
+      "title": "Player: Jump list and stuck sound loading fixed",
+      "bullets": [
+        "The Jump list now shows the beat you are on; arrow keys move one beat instead of jumping back to Beat 1.",
+        "If one sound file stalls while loading, the player no longer hangs: it opens after about 45 seconds, plays without that line, says so, and adds the line when it arrives."
+      ],
+      "beats": "player",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "f7fa285",
+      "branch": "muse/sz-tool-p132"
+    },
+    {
       "version": "v75",
       "date": "2026-12-11T07:24:19-05:00",
       "title": "🎬 Beats 86b–87: the text calculator (rough)",
