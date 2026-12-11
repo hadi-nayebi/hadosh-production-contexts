@@ -2870,8 +2870,8 @@
        "space": "s078",
        "point": "ex-boat",
        "offset": [
-        -91,
-        29
+        25,
+        -9
        ]
       },
       "tracks": {
@@ -2908,7 +2908,8 @@
         ]
        ]
       },
-      "why": "word chip on a dashed leader beside its tip (labels attach to tips)"
+      "why": "word chip on a dashed leader beside its tip (labels attach to tips)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b078-lab-ex-house",
@@ -3103,7 +3104,7 @@
        "point": "w-wood-nature",
        "offset": [
         -21,
-        -68
+        -25
        ]
       },
       "tracks": {
@@ -3140,7 +3141,8 @@
         ]
        ]
       },
-      "why": "word chip on a dashed leader beside its tip (labels attach to tips)"
+      "why": "word chip on a dashed leader beside its tip (labels attach to tips)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band"
      },
      {
       "id": "b078-lab-stone-nature",
@@ -3218,8 +3220,8 @@
        "space": "s078",
        "point": "w-houses-make",
        "offset": [
-        -119,
-        34
+        -63,
+        48
        ]
       },
       "tracks": {
@@ -3256,7 +3258,8 @@
         ]
        ]
       },
-      "why": "word chip on a dashed leader beside its tip (labels attach to tips)"
+      "why": "word chip on a dashed leader beside its tip (labels attach to tips)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band; placed clear of neighbouring labels"
      },
      {
       "id": "b078-lab-bricks-make",
@@ -3567,7 +3570,7 @@
        "point": "w-transport-do",
        "offset": [
         89,
-        93
+        52
        ]
       },
       "tracks": {
@@ -3604,7 +3607,8 @@
         ]
        ]
       },
-      "why": "word chip on a dashed leader beside its tip (labels attach to tips)"
+      "why": "word chip on a dashed leader beside its tip (labels attach to tips)",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band"
      },
      {
       "id": "b078-tag-size",
@@ -3741,7 +3745,7 @@
        "point": "ray-location",
        "offset": [
         117,
-        -1
+        -47
        ]
       },
       "tracks": {
@@ -3778,7 +3782,8 @@
         ]
        ]
       },
-      "why": "ink caption (no plate) naming a direction or branch"
+      "why": "ink caption (no plate) naming a direction or branch",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band"
      },
      {
       "id": "b078-tag-speed",
@@ -4003,7 +4008,7 @@
        "point": "hax-material-cost",
        "offset": [
         177,
-        -34
+        -4
        ]
       },
       "tracks": {
@@ -4055,7 +4060,8 @@
         ]
        ]
       },
-      "why": "ink caption (no plate) naming a direction or branch"
+      "why": "ink caption (no plate) naming a direction or branch",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band"
      },
      {
       "id": "b078-tag-c-nature",
@@ -4134,7 +4140,7 @@
        "point": "tag-make",
        "offset": [
         300,
-        152
+        136
        ]
       },
       "tracks": {
@@ -4171,7 +4177,8 @@
         ]
        ]
       },
-      "why": "ink caption (no plate) naming a direction or branch"
+      "why": "ink caption (no plate) naming a direction or branch",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band"
      },
      {
       "id": "b078-tag-c-qualities",
@@ -4294,8 +4301,8 @@
       "type": "image",
       "asset": "J0170-tag-concept-space",
       "box": [
-       40,
-       30,
+       57,
+       50,
        371.9,
        76
       ],
@@ -4333,7 +4340,8 @@
         ]
        ]
       },
-      "why": "B079 \"This is our concept space\": names the whole view; stays until the ball is complete"
+      "why": "B079 \"This is our concept space\": names the whole view; stays until the ball is complete",
+      "why_p141": "P141 safe area: kept inside 5% title-safe (top 8% clear of the review header) and above the caption band"
      }
     ]
    }

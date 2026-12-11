@@ -4,6 +4,50 @@
   "show": 5,
   "entries": [
     {
+      "version": "v81",
+      "date": "2026-12-11T08:20:47-05:00",
+      "title": "Beat 87→88: no outline pop at the cut",
+      "bullets": [
+        "The two thin glass-sheet outlines now fade out together with their sheets at the start of Beat 86e, instead of staying through Beat 87 and blinking off at the cut to Beat 88",
+        "Nothing else in the picture changed"
+      ],
+      "beats": "B086e-B088",
+      "timecode": "10:30–10:41",
+      "tag": "LIVE CHANGE",
+      "commit": "bfe7f68",
+      "branch": "muse/sz-p142"
+    },
+    {
+      "version": "v80",
+      "date": "2026-12-11T08:12:34-05:00",
+      "title": "Beats 79–82b: labels no longer cut or covered",
+      "bullets": [
+        "'concept space' and 'material cost' sit fully inside the frame (were cut by the top edge at 8:46)",
+        "'things people make' moves up beside the boat, clear of the captions (9:27)",
+        "12 more labels in Beats 78–82d nudged away from the edges and caption area"
+      ],
+      "beats": "B078-B082d",
+      "timecode": "8:34–9:43",
+      "tag": "LIVE CHANGE",
+      "commit": "206c6bb",
+      "branch": "muse/sz-p141"
+    },
+    {
+      "version": "v78",
+      "date": "2026-12-11T07:58:00-05:00",
+      "title": "Beats 32–35: no more frozen frames",
+      "bullets": [
+        "The tray shot now drifts gently instead of freezing for 4–8 seconds",
+        "Slow push in on the arrows, a searching pan across the tray, closer on houseboat and speedboat, then back out to the whole map",
+        "The snapshot print still lands in its corner"
+      ],
+      "beats": "B031-B035",
+      "timecode": "3:17–4:00",
+      "tag": "LIVE CHANGE",
+      "commit": "8d72235",
+      "branch": "muse/sz-p126"
+    },
+    {
       "version": "v77",
       "date": "2026-12-11T07:40:21-05:00",
       "title": "🎬 Beats 88–92b: phrase points to word (rough)",

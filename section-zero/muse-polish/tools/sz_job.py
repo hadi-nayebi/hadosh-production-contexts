@@ -17,7 +17,13 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
     sz_job.py job pause J0001 --resume "next step (also in the job's RESUME.md)"   -> waiting >2 min: status paused,
                                                       worker released, locks KEPT for the resumer, TIMINGS row for the session
     sz_job.py job ready J0001 [--note "render done"]     -> the wait cleared: any free worker may resume it
-    sz_job.py job resume J0001 --agent 5e6f7a8b         -> new row J0002 "resumes J0001", locks move to J0002, prints J0002
+    sz_job.py job resume J0001 --agent 5e6f7a8b [--lock root] [--of J0000]
+                                                   -> new row J0002 "resumes J0001", locks move to J0002, prints J0002;
+                                                      REVIEW rows keep their --of (read from the title; reviewer check
+                                                      still applies); --lock adds locks to the resumed job (P134)
+    sz_job.py job lock J0001 --lock root[,b021-025]     -> add locks to a running/paused job (refused, nothing changed, if
+                                                      another job holds one); take root only for the merge step (P130)
+    sz_job.py job unlock J0001 --lock root              -> release one lock early (the rest stay until job end)
   shared job branch (P103): plans/ is a synced copy of muse/sz-jobs/section-zero/jobs; every job/lesson command above is
   one commit there ("J0123 start P078-R b082a-082d: <title>"), pulled and pushed fast-forward only: first push wins a
   claim, a refused push re-runs the command on the fresh state. See plans/README.md and tools/sz_jobsync.py.
@@ -31,6 +37,10 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
                                                       (files equal to the local mirror are hard-linked/copied, the rest downloaded)
     sz_job.py status DIR                           -> files changed in DIR since its base commit
     sz_job.py sync DIR                             -> merge the integration head into DIR's branch, refresh DIR
+                                                      (no-op merge when the branch already contains it: J0198 crash
+                                                      fixed; on a GitHub conflict a local 3-way merge is tried: clean
+                                                      line merges + both-sides-insert hunks kept as live-then-branch,
+                                                      .json results must parse; any other conflict = nothing written)
     sz_job.py commit DIR -m "J0001 B023 label contrast" [--job J0001]
                                                    -> ONE commit of every changed file on DIR's branch (refuses if the
                                                       branch moved since DIR's base: run sync first)
@@ -51,7 +61,7 @@ API with the stored token (no local clone, never a force push, never HQ.json). S
 import argparse, base64, datetime as dt, fcntl, hashlib, json, os, pathlib, re, shutil, sys, importlib.util
 
 REPO = '/repos/hadi-nayebi/hadosh-production-contexts'
-INTEGRATION = 'muse/section-zero-polish'
+INTEGRATION = os.environ.get('SZ_INTEGRATION') or 'muse/section-zero-polish'   # env override: tests only
 PREFIX = 'section-zero/muse-polish/'                       # film tree inside the repo
 MIRROR = pathlib.Path.home() / 'workspace/section-zero/polish/push/section-zero/muse-polish'  # read-only source of identical files
 POLISH = pathlib.Path(os.environ.get('SZ_POLISH', pathlib.Path.home() / 'workspace/section-zero/polish'))   # tests: a scratch copy
@@ -112,6 +122,23 @@ def unlock(jid):
     for d in LOCKS.glob('*') if LOCKS.exists() else []:
         o = d / 'owner'
         if o.exists() and o.read_text().split()[0] == jid: shutil.rmtree(d, ignore_errors=True)
+
+def unlock_names(jid, names):
+    for n in names:
+        o = LOCKS / n / 'owner'
+        if not o.exists(): continue
+        if o.read_text().split()[0] != jid: sys.exit(f'{n} is held by ' + o.read_text().strip() + f', not {jid}')
+        shutil.rmtree(LOCKS / n, ignore_errors=True)
+
+LOCKABLE = ('running', 'paused', 'ready')
+def job_lock(jid, names, add=True):
+    """P134: add/release locks on a job that is already running (job start --lock only works at start)."""
+    r = _jobrow(JOBS.read_text().splitlines(), jid) if JOBS.exists() else None
+    if r is None: sys.exit(f'{jid} not in ledger')
+    if add and r[9] not in LOCKABLE: sys.exit(f'{jid} is {r[9]}: locks are added only to running/paused/ready jobs')
+    mine = [n for n in names if (LOCKS / n / 'owner').exists() and (LOCKS / n / 'owner').read_text().split()[0] == jid]
+    if add: lock([n for n in names if n not in mine], jid)
+    else: unlock_names(jid, names)
 
 PLAYBOOKS = POLISH / 'plans/playbooks'
 LEGACY_CATS = {'PIPELINE', 'RES', 'CHK', 'PUSH', 'AUDIT', 'BUILD', 'ART', 'HQ'}   # no playbook yet (P090); TOOL has plans/playbooks/TOOL.md since CND-5 (P111)
@@ -191,18 +218,27 @@ def job_update(jid, status, commit=None, deliverable=None, note=None, end=False,
             fh.write(f"| {done['start']:%m-%d %H:%M:%S}–{done['end']:%H:%M:%S} | {c[2]} | {jid} {c[1]} {c[3]}: {c[5]} ({status}) | "
                      f"{done['took']} | {c[4]} | {c[11]} {c[12]} |\n")
 
-def job_resume(old, agent, title=None):
+def job_resume(old, agent, title=None, of=None, add_lock=None):
     r = _jobrow(JOBS.read_text().splitlines(), old)
     if r is None: sys.exit(f'{old} not in ledger')
     if r[9] not in ('paused', 'ready', 'stopped', 'queued'): sys.exit(f'{old} is {r[9]}: only paused/ready jobs are resumed')
     class A: pass
     a = A(); a.family, a.cat, a.stretch, a.agent = r[1], r[2], r[3], agent
-    a.title = title or f'resumes {old}: ' + re.sub(r'^resumes J\d+: ', '', r[5]); a.branch = None; a.lock = None; a.new_cat = True
+    base = re.sub(r'^resumes J\d+: ', '', r[5])
+    a.of = None
+    if a.family == 'REVIEW':      # P134: a REVIEW resume keeps the job it reviews (J0181 could not be resumed: "need --of")
+        m = re.findall(r'\(reviews (J\d+)\)', base)
+        a.of = of or (m[-1] if m else None)
+        if not a.of: sys.exit(f'{old} is a REVIEW row without "(reviews J....)" in its title: pass --of J00NN')
+        base = re.sub(r'\s*\(reviews J\d+\)', '', base)   # job_start appends it again
+    a.title = title or f'resumes {old}: ' + base; a.branch = None; a.lock = None; a.new_cat = True
     new = job_start(a)
     for d in LOCKS.glob('*') if LOCKS.exists() else []:
         o = d / 'owner'
         if o.exists() and o.read_text().split()[0] == old: o.write_text(f'{new} {now():%Y-%m-%d %H:%M:%S} (from {old})\n')
     job_update(old, f'resumed→{new}')
+    if add_lock: lock([n for n in add_lock.split(',') if not ((LOCKS / n / 'owner').exists()
+                       and (LOCKS / n / 'owner').read_text().split()[0] == new)], new)
     return new
 
 def _msg(jid, verb, extra=''):
@@ -327,15 +363,91 @@ def commit(d, msg, job=None):
     print(json.dumps({'commit': sha, 'branch': s['branch'], 'files': sorted(ch), 'deleted': gone}))
     return sha
 
+def contains(branch, other):
+    """True when `branch` already has every commit of `other` (a merge would be a no-op)."""
+    return api('GET', f'/compare/{branch}...{other}?per_page=1').get('ahead_by', 1) == 0
+
+def gh_merge(base, head_, msg):
+    """POST /merges -> 201 merged | 204 nothing to merge | 409 conflict. The provider raises 'response was not valid JSON'
+    on the empty 204 body (J0198: sync crashed once a branch already contained live), so a no-op is detected first by
+    compare, and an exception is re-checked by compare before it counts as a failure."""
+    if contains(base, head_): return 204
+    try: st, r = gh.call('POST', REPO + '/merges', {'base': base, 'head': head_, 'commit_message': msg})
+    except Exception as e:
+        if contains(base, head_): return 204
+        sys.exit(f'merge {head_} into {base}: provider error {e!r}')
+    if st == 403 and 'rate limit' in json.dumps(r).lower() or st == 429: sys.exit(f'GitHub rate limit ({st}): hard stop, report it; do not retry')
+    if st not in (201, 204, 409): sys.exit(f'merge failed {st}: {json.dumps(r)[:300]}')
+    return st
+
+CONFLICT = re.compile(r'^<<<<<<< [^\n]*\n(.*?)^\|\|\|\|\|\|\| [^\n]*\n(.*?)^=======\n(.*?)^>>>>>>> [^\n]*\n', re.S | re.M)
+def merge3(ours, base, theirs, rel):
+    """Line 3-way merge (git merge-file --diff3). Clean -> text. A conflict hunk where BOTH sides only inserted lines
+    (base part empty) keeps theirs (live) then ours (branch): e.g. two stretches each adding an include line at the same
+    place. Anything else -> None. A .json result must parse."""
+    import subprocess, tempfile
+    try: o, b, t = (x.decode('utf-8') for x in (ours, base, theirs))
+    except UnicodeDecodeError: return None, 'binary'
+    with tempfile.TemporaryDirectory() as td:
+        fs = []
+        for n, x in (('ours', o), ('base', b), ('theirs', t)):
+            f = pathlib.Path(td) / n; f.write_text(x); fs.append(str(f))
+        r = subprocess.run(['git', 'merge-file', '-p', '--diff3', '-L', 'branch', '-L', 'base', '-L', 'live'] + fs,
+                           capture_output=True, text=True)
+    out, notes = r.stdout, []
+    if r.returncode < 0 or r.returncode > 127: return None, 'merge-file error'
+    if r.returncode:
+        def fix(m):
+            if m.group(2).strip(): raise ValueError('both sides changed the same lines')
+            notes.append(f'insert-insert hunk kept live then branch ({len(m.group(3).splitlines())}+{len(m.group(1).splitlines())} lines)')
+            return m.group(3) + m.group(1)
+        try: out = CONFLICT.sub(fix, out)
+        except ValueError as e: return None, str(e)
+        if '<<<<<<< ' in out or '>>>>>>> ' in out: return None, 'unparsed conflict markers'
+    if rel.endswith('.json'):
+        try: json.loads(out)
+        except Exception as e: return None, f'merged JSON does not parse ({e})'
+    return out.encode('utf-8'), '; '.join(notes)
+
+def local_merge(branch):
+    """GitHub refused the merge (409). Build the merge commit here: tree = integration tree + every file only the branch
+    changed + a 3-way merge of files both changed (merge3). Parents: branch head, integration head; fast-forward ref
+    update, never force. Any unresolvable file -> exit listing them, nothing written. (Generalises J0131/J0198
+    syncmerge/mergestretch; stretch-specific steps such as dropping slates stay in that stretch's own job.)"""
+    live, bh = head(INTEGRATION), head(branch)
+    mb = api('GET', f'/compare/{live}...{bh}')['merge_base_commit']['sha']
+    lt, bt, mt = tree_of(live), tree_of(bh), tree_of(mb)
+    ent, bad, notes = [], [], {}
+    def blob(sha): return base64.b64decode(api('GET', f'/git/blobs/{sha}')['content'])
+    for rel in sorted(set(bt) | set(mt) | set(lt)):
+        b, l, m = bt.get(rel), lt.get(rel), mt.get(rel)
+        if b == m or l == b: continue                       # branch didn't touch it, or both made the same change
+        if l == m: ent.append((rel, b)); continue           # only the branch changed it (b None = deleted)
+        if NEVER.search(rel): continue
+        if b is None or l is None or m is None: bad.append(f'{rel} (added/deleted on one side, changed on the other)'); continue
+        data, why = merge3(blob(b), blob(m), blob(l), rel)
+        if data is None: bad.append(f'{rel} ({why})'); continue
+        nb = api('POST', '/git/blobs', {'content': base64.b64encode(data).decode(), 'encoding': 'base64'})['sha']
+        ent.append((rel, nb)); notes[rel] = why or 'clean line merge'
+    if bad: sys.exit('merge conflict the tool cannot settle (nothing written): ' + '; '.join(bad)
+                     + ' -- resolve by hand in the worktree (pattern: plans/jobs/J0198-v080/mergestretch.py), or ask Ravi')
+    base_tree = api('GET', f'/git/commits/{live}')['tree']['sha']
+    tree = [{'path': PREFIX + r, 'mode': '100644', 'type': 'blob', 'sha': x} for r, x in ent]
+    t = api('POST', '/git/trees', {'base_tree': base_tree, 'tree': tree}) if tree else {'sha': base_tree}
+    nc = api('POST', '/git/commits', {'message': f'sync {INTEGRATION} {live[:7]} into {branch} (local 3-way merge: '
+                                      + ', '.join(f'{r}: {w}' for r, w in notes.items())[:900] + ')', 'tree': t['sha'], 'parents': [bh, live]})
+    api('PATCH', f'/git/refs/heads/{branch}', {'sha': nc['sha'], 'force': False})
+    print(json.dumps({'local_merge': nc['sha'][:7], 'merged_files': notes}), file=sys.stderr)
+    return nc['sha']
+
 def sync(d):
     s = load_state(d); ch, gone = changes(d)
     if ch or gone: sys.exit('commit or discard local changes first: ' + ', '.join(sorted(ch) + gone))
-    st, r = gh.call('POST', REPO + '/merges', {'base': s['branch'], 'head': INTEGRATION, 'commit_message': f'sync {INTEGRATION} into {s["branch"]}'})
-    if st == 409: sys.exit('merge conflict: the integration branch changed the same file; ask the integrator')
-    if st not in (201, 204): sys.exit(f'merge failed {st}: {json.dumps(r)[:300]}')
+    st = gh_merge(s['branch'], INTEGRATION, f'sync {INTEGRATION} into {s["branch"]}')
+    if st == 409: local_merge(s['branch'])
     c = head(s['branch']); files = tree_of(c); n = materialize(d, files, s['files'])
     state_path(d).write_text(json.dumps({'branch': s['branch'], 'base': c, 'files': files}))
-    print(json.dumps({'synced': c[:7], 'downloaded': n}))
+    print(json.dumps({'synced': c[:7], 'merge': {201: 'merged', 204: 'already contained', 409: 'local 3-way'}[st], 'downloaded': n}))
 
 def branch(name, frm=INTEGRATION):
     st, r = gh.call('GET', REPO + f'/git/ref/heads/{name}')
@@ -390,7 +502,7 @@ def integrate(br, review, msg, card=None, no_card=None):
     if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
     sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).'
                       + (f'\nNo change-log card: {no_card}' if no_card else ''))
-    st, r = gh.call('POST', REPO + '/merges', {'base': br, 'head': INTEGRATION, 'commit_message': f'forward {br} to {INTEGRATION} {sha[:7]}'})
+    st = gh_merge(br, INTEGRATION, f'forward {br} to {INTEGRATION} {sha[:7]}')
     print(json.dumps({'integrated': sha, 'files': len(items), 'deleted': len(deletes), 'forward_merge': st}))
 
 def main():
@@ -406,6 +518,10 @@ def main():
     pz = js.add_parser('pause'); pz.add_argument('id'); pz.add_argument('--resume', required=True, help='the exact next step')
     rd = js.add_parser('ready'); rd.add_argument('id'); rd.add_argument('--note')
     rs = js.add_parser('resume'); rs.add_argument('id'); rs.add_argument('--agent', required=True); rs.add_argument('--title')
+    rs.add_argument('--of', help='REVIEW resume: the job being reviewed (default: read from the old title)')
+    rs.add_argument('--lock', help='comma list of locks to add to the resumed job')
+    for nm in ('lock', 'unlock'):
+        lk = js.add_parser(nm); lk.add_argument('id'); lk.add_argument('--lock', required=True, help='comma list, e.g. root')
     jb = sp.add_parser('jobs'); jbs = jb.add_subparsers(dest='jbc', required=True)
     jbs.add_parser('status'); jbs.add_parser('pull')
     jp = jbs.add_parser('push'); jp.add_argument('-m', required=True); jp.add_argument('paths', nargs='*')
@@ -440,9 +556,11 @@ def main():
             run(lambda: (job_update(a.id, 'ready', note=a.note), _msg(a.id, 'ready', a.note or ''))[1])
         elif a.jc == 'resume':
             def edit():
-                out['id'] = n = job_resume(a.id, a.agent, a.title)
-                return _msg(n, 'resume', f'resumes {a.id}')
+                out['id'] = n = job_resume(a.id, a.agent, a.title, a.of, a.lock)
+                return _msg(n, 'resume', f'resumes {a.id}' + (f' +lock {a.lock}' if a.lock else ''))
             run(edit); print(out['id'])
+        elif a.jc in ('lock', 'unlock'):
+            run(lambda: (job_lock(a.id, a.lock.split(','), add=(a.jc == 'lock')), _msg(a.id, a.jc, a.lock))[1])
         else:
             def edit():
                 job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective, lesson=a.lesson)
