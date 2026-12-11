@@ -2019,8 +2019,8 @@
 | 2019 | B044 | CODE | done 14:10 CTX-CODE-B044 (cites corrected by CLOSE-CODE-B044; STATS row from REVIEW-CODE-DOC-B041-045) |
 | 2020 | B041-045 | DOC | done 14:11 CTX-DOC-B041-045 (STATS row exists; 7 HADI bullets now in beat files via CLOSE-DOC-B041-045) |
 | 2021 | B045 | CODE | done 14:10 CTX-CODE-B045 |
-| 2022 | B046 | CODE | done 14:41 CTX-CODE-B046 (split: READ row 2086 + WRITE row 2087; 11 PICTURE bullets in B046.md) |
-| 2023 | B047 | CODE | done 14:41 CTX-CODE-B047 (W half pasted PICTURE x10; reviewer to write STATS row) |
+| 2022 | B046 | CODE | done 14:41 CTX-CODE-B046 (split roll-up: STATS in half-rows 2086/2087, no parent STATS row per HQ 14:53) |
+| 2023 | B047 | CODE | done 14:41 CTX-CODE-B047 (split roll-up: STATS in half-rows 2088/2089, both yes, per HQ 14:53) |
 | 2024 | B048 | CODE | pending (interrupted 14:35, 3rd attempt, nothing committed — SPLIT next, per 14:33 rule) |
 | 2025 | B049 | CODE | pending (killed 14:30, silent 6 min past 3-min cap, no report — retry) |
 | 2026 | B050 | CODE | pending |
@@ -2054,7 +2054,7 @@
 | 2054 | B037 | CODE | done 14:10 CTX-CODE-B037 |
 | 2055 | B038 | CODE | done 14:10 CTX-CODE-B038 |
 | 2056 | B039 | CODE | done 14:13 CTX-CODE-B039 (PICTURE table tagged by CLOSE-CODE-B039) |
-| 2057 | B040 | CODE | done 14:41 CTX-CODE-B040 (split R done 14:38 + W done 14:41; PICTURE in file) |
+| 2057 | B040 | CODE | done 14:41 CTX-CODE-B040 (split roll-up: STATS in half-rows 2084/2085, no parent STATS row per HQ 14:53) |
 | 2058 | B036/B037 | REVIEW | done 14:04 CLOSE-S-B036-S-B037 |
 | 2059 | B042 | REVIEW | done 14:08 REVIEW-CODE-B042 |
 | 2060 | B041/B043/B044/DOC | REVIEW | done 14:05 REVIEW-CODE-DOC-B041-045 (CODE-B041 yes, CODE-B043 yes, CODE-B044 no — bad pair/beat41.py line cites, closer owed; DOC-B041-045 no — 0 of 11 HADI bullets in beat files, closer owed) |
@@ -2071,10 +2071,10 @@
 | 2071 | B037 | G | done 14:20 CTX-G-B037-VIS (5 VISUAL bullets added, 1 gap closed) |
 | 2072 | B043 | REVIEW | duplicate-done 14:20 (STATS row already exists from REVIEW-CODE-DOC-B041-045; review NOT owed — dispatcher error, no spawn) |
 | 2073 | B042/B036/B037 | REVIEW | done 14:27 REVIEW-CLOSE-G-B042-B036-B037 (B042 yes, B036 yes, B037 yes — 3 STATS rows) |
-| 2074 | B039/B044 | REVIEW | pending (timed-out 14:45; agent returned incomplete, verification done, no STATS rows) |
-| 2075 | B041-045/B036/B037 | REVIEW | pending (timed-out 14:45; agent returned incomplete, partial verification, no STATS rows) |
-| 2076 | B038/B039 | REVIEW | pending (timed-out 14:45; agent returned incomplete, reports read, no STATS rows) |
-| 2077 | B036 | REVIEW | pending (timed-out 14:45; agent returned incomplete, verification reads only, no STATS rows) |
+| 2074 | B039/B044 | REVIEW | RUNNING 14:53 REVIEW-CLOSE-CODE-B039-B044 |
+| 2075 | B041-045/B036/B037 | REVIEW | RUNNING 14:53 REVIEW-CLOSE-DOC-B041-045-S-B036-B037 |
+| 2076 | B038/B039 | REVIEW | RUNNING 14:53 REVIEW-S-B038-B039 |
+| 2077 | B036 | REVIEW | RUNNING 14:53 REVIEW-CLOSE-1337 |
 | 2084 | B040 | CODE | done 14:38 CTX-CODE-B040-R (report only; W half row 2085 pastes PICTURE) |
 | 2085 | B040 | CODE | done 14:41 CTX-CODE-B040-W (13 PICTURE bullets pasted from R report; parent row 2057 done) |
 | 2086 | B046 | CODE | done 14:37 CTX-CODE-B046-R (report only, 11 PICTURE claims; WRITE half row 2087 pastes them) |
@@ -2085,4 +2085,5 @@
 | 2091 | B048 | CODE | RUNNING 14:45 CTX-CODE-B048-W |
 | 2092 | B040 | REVIEW | RUNNING 14:45 REVIEW-CODE-B040-RW |
 | 2093 | B046 | REVIEW | RUNNING 14:45 REVIEW-CODE-B046-RW |
-| 2094 | B047 | REVIEW | RUNNING 14:47 REVIEW-CODE-B047-RW |
+| 2094 | B047 | REVIEW | done 14:50 REVIEW-CODE-B047-RW |
+| 2095 | B049 | CODE | RUNNING 14:53 CTX-CODE-B049-R |
