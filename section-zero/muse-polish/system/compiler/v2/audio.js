@@ -32,6 +32,7 @@
  *    stay in sync in both the live player and the render.
  *
  *   Live:    const eng = MuseAudio.create(spec, sceneUrl, {voice?}); await eng.load(onProgress?); await eng.setVoice(mode);
+ *            eng.missing = sound files not loaded; eng.onlate(id) = called when a timed-out file arrives later (next start uses it)
  *            await eng.start(T) (true; false if superseded); eng.time(); eng.stop(); eng.playing
  *   Offline: const buf = await MuseAudio.renderOffline(spec, sceneUrl, {from?, to?, sampleRate?, voice?});  // AudioBuffer
  *            MuseAudio.wav(buf) -> ArrayBuffer (32-bit float WAV)
@@ -250,17 +251,54 @@
   }
 
   const assetIds = spec => [...new Set([...(spec.audio || []).map(c => c.asset), ...(spec.music ? [spec.music.asset] : [])])];
-  async function loadBuffers(c, spec, sceneUrl, onProgress) {
-    const base = new URL(sceneUrl, location.href), buffers = {}, missing = [], ids = assetIds(spec); let done = 0;
-    await Promise.all(ids.map(async id => {
-      try {                                             // a missing file is skipped (listed in missing), not fatal
-        const a = (spec.assets || {})[id]; if (!a) throw Error('unknown audio asset ' + id);
-        const r = await fetch(new URL(a.src, base).href); if (!r.ok) throw Error(r.status);
-        buffers[id] = await c.decodeAudioData(await r.arrayBuffer());
-      } catch (e) { missing.push(id); }
-      done++; onProgress && onProgress(done, ids.length);
+  // Loading never hangs (live 06:4x: a reload sat at "sound 131 / 132" for 3 min): files load 8 at a time; a download
+  // that receives no bytes for STALL_MS is aborted, a decode that takes longer than DECODE_MS is given up; each file
+  // gets one quick retry. A file that still fails is listed in `missing` and loading finishes, so the film can play.
+  // With opt.late, timed-out files keep trying in the background (no time limit, 3 tries) and late(id, buffer) is
+  // called when one arrives. Files that really fail (404, undecodable) are not retried.
+  const STALL_MS = 20000, DECODE_MS = 30000;
+  const withTimeout = (p, ms, why) => new Promise((res, rej) => { const t = setTimeout(() => rej(Object.assign(Error(why), { timeout: true })), ms);
+    p.then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }); });
+  async function fetchBytes(url, stallMs) {             // stallMs = 0: no stall limit
+    const ac = window.AbortController ? new AbortController() : null;
+    let timer = 0; const arm = () => { if (!stallMs || !ac) return; clearTimeout(timer); timer = setTimeout(() => ac.abort(), stallMs); };
+    try {
+      arm(); const r = await fetch(url, ac ? { signal: ac.signal } : {});
+      if (!r.ok) throw Object.assign(Error('HTTP ' + r.status), { fatal: r.status === 404 });
+      if (!r.body || !r.body.getReader) return await r.arrayBuffer();
+      const rd = r.body.getReader(), parts = []; let n = 0;
+      for (;;) { arm(); const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; }
+      const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+      return out.buffer;
+    } catch (e) { if (ac && ac.signal.aborted) throw Object.assign(Error('download stalled'), { timeout: true }); throw e; }
+    finally { clearTimeout(timer); }
+  }
+  async function loadBuffers(c, spec, sceneUrl, onProgress, opt = {}) {
+    const base = new URL(sceneUrl, location.href), buffers = {}, missing = [], timedOut = [], ids = assetIds(spec); let done = 0;
+    const stall = opt.stallMs ?? STALL_MS, dec = opt.decodeMs ?? DECODE_MS;
+    const one = async (id, limited) => {
+      const a = (spec.assets || {})[id]; if (!a) throw Object.assign(Error('unknown audio asset ' + id), { fatal: true });
+      const bytes = await fetchBytes(new URL(a.src, base).href, limited ? stall : 0);
+      const d = c.decodeAudioData(bytes); return limited ? withTimeout(d, dec, 'decode too slow') : d;
+    };
+    let i = 0;
+    await Promise.all(Array.from({ length: Math.min(8, ids.length) }, async () => {
+      while (i < ids.length) {
+        const id = ids[i++]; let err = null;
+        for (let k = 0; k < 2; k++) {                    // one quick retry
+          try { buffers[id] = await one(id, true); err = null; break; }
+          catch (e) { err = e; if (e && e.fatal) break; await new Promise(r => setTimeout(r, 800)); }
+        }
+        if (err) { missing.push(id); if (err.timeout) timedOut.push(id); console.warn('muse audio: sound file not loaded', id, String(err.message || err)); }
+        done++; onProgress && onProgress(done, ids.length);
+      }
     }));
-    return { buffers, missing };
+    if (opt.late) for (const id of timedOut) (async () => {
+      for (let k = 0; k < 3; k++) {
+        try { const b = await one(id, false); opt.late(id, b); return; } catch (e) { if (e && e.fatal) return; await new Promise(r => setTimeout(r, 2000 * (k + 1))); }
+      }
+    })();
+    return { buffers, missing, timedOut };
   }
 
   function create(spec0, sceneUrl, opt = {}) {
@@ -275,7 +313,8 @@
     const loadMissing = async (onProgress) => {            // only files not decoded yet (a mode switch loads its extra takes)
       const need = assetIds(spec).filter(id => !buffers[id]);
       const r = await loadBuffers(context(), { ...spec, audio: (spec.audio || []).filter(c => need.includes(c.asset)),
-        music: spec.music && need.includes(spec.music.asset) ? spec.music : null }, sceneUrl, onProgress);
+        music: spec.music && need.includes(spec.music.asset) ? spec.music : null }, sceneUrl, onProgress,
+        { late: (id, b) => { buffers[id] = b; eng.missing = assetIds(spec).filter(x => !buffers[x]); eng.onlate && eng.onlate(id); } });
       Object.assign(buffers, r.buffers); eng.missing = assetIds(spec).filter(id => !buffers[id]);
     };
     eng.load = loadMissing;
@@ -319,7 +358,7 @@
     const L = spec.master && spec.master.limiter, pre = L ? limiterLatency(L, sr) : 0;   // samples of limiter latency
     const N = Math.max(1, Math.round((to - from) * sr));
     const c = new OfflineAudioContext({ numberOfChannels: 2, length: N + pre, sampleRate: sr });
-    const { buffers, missing } = await loadBuffers(c, spec, sceneUrl);
+    const { buffers, missing } = await loadBuffers(c, spec, sceneUrl, null, { stallMs: 0, decodeMs: 1e9 });   // offline: no time limits
     if (missing.length && !o.allowMissing) throw Error('missing audio assets: ' + missing.join(', '));
     // c0 = latency: scene `from` is fed in at ctx time 0 and leaves the limiter at ctx time `pre` -> trimmed below
     await buildGraph(c, spec, buffers, from, pre / sr, c.destination);
