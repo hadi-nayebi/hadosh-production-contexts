@@ -194,3 +194,4 @@
 | P137 | B038 amber ring enters during the speedboat pulse (254.75–255.10 film) — move entry to 255.42–255.65 | pending (fast fix) | 07:17 |
 | P138 | B036 entry: doubled "Longer history"/"Size" (old ink under new plaque) 240.2–240.75; plaques vs ink-label rule | pending (fix) | 07:24 |
 | P139 | B037 houseboat chip rests on the tray rim after the sink (254.3 → B038) | pending (fast fix) | 07:24 |
+| CND-8 | COMPOSITE CONDENSE due (5 jobs) | pending | 07:21 |
