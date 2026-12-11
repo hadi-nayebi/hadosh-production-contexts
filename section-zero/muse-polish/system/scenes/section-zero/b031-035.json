@@ -8,12 +8,12 @@
    "id": "B031",
    "title": "More vessel words",
    "unit": "U03",
-   "start": 195.878,
-   "end": 198.645,
-   "purpose": "More vessel words \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "start": 206.368,
+   "end": 209.135,
+   "purpose": "More vessel words — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "Let\u2019s add a few more vessel words.",
+    "narration": "Let’s add a few more vessel words.",
     "on_screen_text": [
      "Longer history",
      "Size",
@@ -83,9 +83,9 @@
    "id": "B032",
    "title": "Canoe, kayak and hovercraft",
    "unit": "U03",
-   "start": 198.645,
-   "end": 209.878,
-   "purpose": "Canoe, kayak and hovercraft \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "start": 209.135,
+   "end": 220.368,
+   "purpose": "Canoe, kayak and hovercraft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
     "narration": "The canoe and kayak pointed almost the same way. Their direction gave us a clue to their meaning. Now look at the canoe and the hovercraft. Their arrows point almost opposite ways. Yet both are boats.",
@@ -127,9 +127,9 @@
    "id": "B033",
    "title": "Keep the flat pattern",
    "unit": "U03",
-   "start": 209.878,
-   "end": 219.745,
-   "purpose": "Keep the flat pattern \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "start": 220.368,
+   "end": 230.235,
+   "purpose": "Keep the flat pattern — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08",
     "M14"
@@ -182,9 +182,9 @@
    "id": "B034",
    "title": "Houseboat and speedboat",
    "unit": "U04",
-   "start": 219.745,
-   "end": 227.045,
-   "purpose": "Houseboat and speedboat \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "start": 230.235,
+   "end": 237.535,
+   "purpose": "Houseboat and speedboat — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M09"
    ],
@@ -233,12 +233,12 @@
    "id": "B035",
    "title": "What the plane is missing",
    "unit": "U04",
-   "start": 227.045,
-   "end": 240.145,
-   "purpose": "What the plane is missing \u2014 draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "start": 237.535,
+   "end": 250.635,
+   "purpose": "What the plane is missing — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
-    "narration": "They\u2019re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
+    "narration": "They’re similar in size and history, but the speedboat is faster. Where could we show that difference on this map? Slide the speedboat across the tray. Its size or its history changes.",
     "on_screen_text": [
      "(word map as in B031)"
     ],
@@ -23426,11 +23426,11 @@
   }
  },
  "cues": {
-  "say-canoe-b032": 199.295,
-  "say-kayak-b032": 199.655,
-  "say-canoe-b032b": 204.77,
-  "say-houseboat-b034": 220.573,
-  "say-speedboat-b034": 221.383
+  "say-canoe-b032": 209.785,
+  "say-kayak-b032": 210.145,
+  "say-canoe-b032b": 215.26,
+  "say-houseboat-b034": 231.063,
+  "say-speedboat-b034": 231.873
  },
  "tracks": {},
  "assets": {
@@ -23456,8 +23456,8 @@
     "id": "voice-b032-01",
     "asset": "line-b032-01",
     "time": [
-     198.665,
-     201.625
+     209.155,
+     212.115
     ],
     "gain": 0.9436,
     "why": "B032 sentence: centred so 'canoe'/'kayak' land at 197.15/197.51 (capsule draws 197.07/197.73) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
@@ -23466,8 +23466,8 @@
     "id": "voice-b032-02",
     "asset": "line-b032-02",
     "time": [
-     201.155,
-     203.915
+     211.645,
+     214.405
     ],
     "gain": 0.9017,
     "why": "B032 sentence: 0.50 s breath after S1 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
@@ -23476,8 +23476,8 @@
     "id": "voice-b032-03",
     "asset": "line-b032-03",
     "time": [
-     203.75,
-     206.75
+     214.24,
+     217.24
     ],
     "gain": 0.9115,
     "why": "B032 sentence: centred so 'canoe'/'hovercraft' land at 202.63/203.50 (capsule draws 202.87/203.47) (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
@@ -23486,8 +23486,8 @@
     "id": "voice-b032-04",
     "asset": "line-b032-04",
     "time": [
-     206.27,
-     209.43
+     216.76,
+     219.92
     ],
     "gain": 0.7582,
     "why": "B032 sentence: 0.40 s breath after S3 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
@@ -23496,8 +23496,8 @@
     "id": "voice-b032-05",
     "asset": "line-b032-05",
     "time": [
-     208.79,
-     210.79
+     219.28,
+     221.28
     ],
     "gain": 0.7413,
     "why": "B032 sentence: 0.40 s breath after S4 (old-timeline times; +2.145 s). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
@@ -23506,8 +23506,8 @@
     "id": "voice-b033-01",
     "asset": "line-b033-01-ravi",
     "time": [
-     211.01,
-     212.765
+     221.5,
+     223.255
     ],
     "gain": 0.861,
     "why": "B033 sentence 1 \"Let's keep that picture for later.\" (Ravi placeholder, P093): speech 211.06-212.715 (file 0.05-1.705 s), same speech start as the old take (just after the shutter flash 210.80); gain -> -21.4 LUFS like B033-02 (incl. -1 dB rule)."
@@ -23516,8 +23516,8 @@
     "id": "voice-b033-02",
     "asset": "line-b033-02",
     "time": [
-     212.982,
-     214.892
+     223.472,
+     225.382
     ],
     "gain": 0.7852,
     "why": "B033 sentence 2 \"Now, back to the tray.\": speech 213.331-214.598 (file 0.349-1.616 s); 0.62 s after \"Let's keep that picture for later.\" (speech ends 212.715) and 0.65 s before B033b's question. Shifted +0.30 s by P093 (longer sentence 1), absorbed in the 1.79 s pause before B034, no global time insert."
@@ -23526,8 +23526,8 @@
     "id": "sfx-shutter-b033",
     "asset": "camera-shutter",
     "time": [
-     210.7009,
-     211.5731
+     221.1909,
+     222.0631
     ],
     "gain": 0.47,
     "why": "B033 \"Keep that picture for later\": the one sound effect Hadi kept (2026-12-10 21:35). The first click (file 0.0891 s) lands 10 ms before the flash's first bright frame (210.800 s global = film-local 208.666667 + clock offset), so sound never trails picture (ITU-R BT.1359). It sits in the gap between B032-05 speech end (210.50 s) and B033-01 speech start (211.07 s), so no word is covered. Gain 0.47 (-6.6 dB): momentary loudness ~10 LU under the B033 voice, peak below voice peaks."
@@ -23536,8 +23536,8 @@
     "id": "voice-033b",
     "asset": "line-b033b",
     "time": [
-     214.965842,
-     219.150842
+     225.455842,
+     229.640842
     ],
     "gain": 0.8702,
     "why": "B033b line: clean per-line file placed at clean-dialogue time 197.2875 s + offset 15.233342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS. Shifted +0.30 s by P093 with B033-02 (keeps the 0.65 s turn); speech now ends 218.694, 1.49 s before B034 speech (220.181)."
@@ -23546,8 +23546,8 @@
     "id": "voice-034",
     "asset": "line-b034",
     "time": [
-     219.883342,
-     226.933342
+     230.373342,
+     237.423342
     ],
     "gain": 0.8685,
     "why": "B034 line: clean per-line file placed at clean-dialogue time 203.005 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
@@ -23556,8 +23556,8 @@
     "id": "voice-035",
     "asset": "line-b035",
     "time": [
-     227.328342,
-     239.793342
+     237.818342,
+     250.283342
     ],
     "gain": 0.8523,
     "why": "B035 line: clean per-line file placed at clean-dialogue time 210.45 s + offset 14.733342 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."

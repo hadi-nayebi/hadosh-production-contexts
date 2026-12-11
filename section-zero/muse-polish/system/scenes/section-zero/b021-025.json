@@ -68359,10 +68359,10 @@
       "type": "image",
       "asset": "j0065-ink-size",
       "box": [
-        1073.75,
-        443.0,
-        85.0,
-        36.75
+       1073.75,
+       443.0,
+       85.0,
+       36.75
       ],
       "tracks": {
        "opacity": [
@@ -72042,59 +72042,94 @@
    "src": "assets/opening/muse/b021-025/J0065-ink-more-recent-designs.webp",
    "sha256": "b0737185b20cdf6c22081daffdaafdee5db4564168ec32349aa26c837bdfef50",
    "note": "P048 (J0065, Hadi 2026-12-11 02:27: 'make them handwritten on the tray, no white background, part of the tray'): Kalam Bold (SIL OFL 1.1, google/fonts ofl/kalam), dark-brown ink (34,24,13) with slight pressure variation, no backing; lettering elongated along the tray's depth like pavement word markings (MUTCD §3B.20) and projected through the tray-floor homography fitted to the B021 grid, so it keystones with the grid and reads as written on the tray. Asset 4x. Script: plans/jobs/J0065-traylabels/make_ink.py. Replaces the J0013 cream plaque. Cap 32 px at 1280x720."
+  },
+  "ravi-b021": {
+   "src": "assets/voice/lines/placeholder-ravi/B021_add-one-more-number.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.933 s vs 7.005 s); HADI variant = asset 'line-b021' (assets/voice/lines/B021_add-one-more-number.wav), clip window [123.775, 131.365]. P063 voice modes convert this to variants."
+  },
+  "ravi-b022": {
+   "src": "assets/voice/lines/placeholder-ravi/B022_think-about-the-galleon.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.361 s vs 6.326 s); HADI variant = asset 'line-b022' (assets/voice/lines/B022_think-about-the-galleon.wav), clip window [131.48, 138.58]. P063 voice modes convert this to variants."
+  },
+  "ravi-b023": {
+   "src": "assets/voice/lines/placeholder-ravi/B023_above-and-below-the-line.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.669 s vs 6.55 s); HADI variant = asset 'line-b023' (assets/voice/lines/B023_above-and-below-the-line.wav), clip window [139.18, 146.475]. P063 voice modes convert this to variants."
+  },
+  "ravi-b024": {
+   "src": "assets/voice/lines/placeholder-ravi/B024_what-about-a-yacht.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 4.97 s vs 4.859 s); HADI variant = asset 'line-b024' (assets/voice/lines/B024_what-about-a-yacht.wav), clip window [146.83, 152.44]. P063 voice modes convert this to variants."
+  },
+  "ravi-b025": {
+   "src": "assets/voice/lines/placeholder-ravi/B025_where-would-you-put-a-runabout.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 7.207 s vs 7.386 s); HADI variant = asset 'line-b025' (assets/voice/lines/B025_where-would-you-put-a-runabout.wav), clip window [152.74, 160.715]. P063 voice modes convert this to variants."
   }
  },
  "audio_runs": {
   "audio-5": [
    {
     "id": "voice-021",
-    "asset": "line-b021",
+    "asset": "ravi-b021",
     "time": [
-     123.775,
-     131.365
+     123.9801,
+     130.913
     ],
-    "gain": 0.8736,
-    "why": "B021 line: clean per-line file placed at clean-dialogue time 124.53 s + offset -2.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B021 Ravi placeholder take (tts speed 118, 4.91 syl/s), speech onset 123.980 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-022",
-    "asset": "line-b022",
+    "asset": "ravi-b022",
     "time": [
-     131.48,
-     138.58
+     131.7951,
+     138.1561
     ],
     "gain": 0.871,
-    "why": "B022 line: clean per-line file placed at clean-dialogue time 132.235 s + offset -2.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B022 Ravi placeholder take (tts speed 117, 5.3 syl/s), speech onset 131.795 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-023",
-    "asset": "line-b023",
+    "asset": "ravi-b023",
     "time": [
-     139.18,
-     146.475
+     139.47,
+     146.1385
     ],
-    "gain": 0.8765,
-    "why": "B023 line: clean per-line file placed at clean-dialogue time 140.535 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B023 Ravi placeholder take (tts speed 114, 5.03 syl/s), speech onset 139.470 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-024",
-    "asset": "line-b024",
+    "asset": "ravi-b024",
     "time": [
-     146.83,
-     152.44
+     147.1262,
+     152.0959
     ],
-    "gain": 0.867,
-    "why": "B024 line: clean per-line file placed at clean-dialogue time 148.185 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B024 Ravi placeholder take (tts speed 122, 5.07 syl/s), speech onset 147.126 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-025",
-    "asset": "line-b025",
+    "asset": "ravi-b025",
     "time": [
-     152.74,
-     160.715
+     153.0358,
+     160.2423
     ],
-    "gain": 0.8727,
-    "why": "B025 line: clean per-line file placed at clean-dialogue time 154.095 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B025 Ravi placeholder take (tts speed 113, 5.16 syl/s), speech onset 153.036 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    }
   ]
  }

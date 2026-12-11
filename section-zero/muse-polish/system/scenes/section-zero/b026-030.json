@@ -68,14 +68,14 @@
    "title": "Draw from one center",
    "unit": "U03",
    "start": 167.212,
-   "end": 171.845,
+   "end": 179.545,
    "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
     "M07"
    ],
    "written": {
-    "narration": "Now draw an arrow from the center to each boat.",
+    "narration": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
     "on_screen_text": [],
     "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
    },
@@ -111,8 +111,8 @@
    "id": "B028",
    "title": "Canoe and kayak",
    "unit": "U03",
-   "start": 171.845,
-   "end": 178.912,
+   "start": 179.545,
+   "end": 186.612,
    "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
@@ -158,8 +158,8 @@
    "id": "B029",
    "title": "Two arrows point almost alike",
    "unit": "U03",
-   "start": 178.912,
-   "end": 188.245,
+   "start": 186.612,
+   "end": 195.945,
    "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -205,14 +205,14 @@
    "id": "B030",
    "title": "Why directions help",
    "unit": "U03",
-   "start": 188.245,
-   "end": 195.878,
+   "start": 195.945,
+   "end": 206.368,
    "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
    "written": {
-    "narration": "With one number we could compare size. With directions we can see when words are alike in more than one way.",
+    "narration": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
     "on_screen_text": [
      "Size",
      "Longer history",
@@ -15504,72 +15504,111 @@
  "signals": {},
  "cues": {},
  "tracks": {},
- "assets": {},
+ "assets": {
+  "ravi-b026": {
+   "src": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.247 s vs 6.216 s); HADI variant = asset 'line-b026' (assets/voice/lines/B026_size-and-history.wav), clip window [160.825, 167.79]. P063 voice modes convert this to variants."
+  },
+  "ravi-b027": {
+   "src": "assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav",
+   "note": "RAVI-ONLY: wording changed (Hadi 02:41-02:43, P062 final_script); Hadi clone take pending. Ravi TTS placeholder, never ships."
+  },
+  "ravi-b028": {
+   "src": "assets/voice/lines/placeholder-ravi/B028_canoe-and-kayak.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 5.718 s vs 5.812 s); HADI variant = asset 'line-b028' (assets/voice/lines/B028_canoe-and-kayak.wav), clip window [171.985, 178.565]. P063 voice modes convert this to variants."
+  },
+  "ravi-b029": {
+   "src": "assets/voice/lines/placeholder-ravi/B029_almost-the-same-way.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 8.116 s vs 8.082 s); HADI variant = asset 'line-b029' (assets/voice/lines/B029_almost-the-same-way.wav), clip window [178.9925, 187.8225]. P063 voice modes convert this to variants."
+  },
+  "ravi-b030": {
+   "src": "assets/voice/lines/placeholder-ravi/B030_alike-v3.wav",
+   "note": "RAVI-ONLY: wording changed (Hadi 02:41-02:43, P062 final_script); Hadi clone take pending. Ravi TTS placeholder, never ships."
+  },
+  "ravi-b031": {
+   "src": "assets/voice/lines/placeholder-ravi/B031_add-more-vessel-words.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 1.872 s vs 1.857 s); HADI variant = asset 'line-b031' (assets/voice/lines/B031_add-more-vessel-words.wav), clip window [195.713342, 197.865842]. P063 voice modes convert this to variants."
+  }
+ },
  "audio_runs": {
   "audio-6": [
    {
     "id": "voice-026",
-    "asset": "line-b026",
+    "asset": "ravi-b026",
     "time": [
-     160.825,
-     167.79
+     161.1199,
+     167.3666
     ],
-    "gain": 0.8696,
-    "why": "B026 line: clean per-line file placed at clean-dialogue time 162.18 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B026 Ravi placeholder take (tts speed 124, 4.8 syl/s), speech onset 161.120 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-027",
-    "asset": "line-b027",
+    "asset": "ravi-b027",
     "time": [
-     167.95,
-     171.215
+     168.2457,
+     178.4561
     ],
-    "gain": 0.8534,
-    "why": "B027 line: clean per-line file placed at clean-dialogue time 169.305 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B027 Ravi placeholder take (tts speed 117, 5.14 syl/s), speech onset 168.246 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-028",
-    "asset": "line-b028",
+    "asset": "ravi-b028",
     "time": [
-     171.985,
-     178.565
+     180.0073,
+     185.7255
     ],
-    "gain": 0.8745,
-    "why": "B028 line: clean per-line file placed at clean-dialogue time 173.74 s + offset -3.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-029",
-    "asset": "line-b029",
+    "asset": "ravi-b029",
     "time": [
-     178.9925,
-     187.8225
+     187.0065,
+     195.1221
     ],
-    "gain": 0.8737,
-    "why": "B029 line: clean per-line file placed at clean-dialogue time 181.2475 s + offset -4.4 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "take-30",
-    "asset": "take-30",
+    "asset": "ravi-b030",
     "time": [
-     188.515,
-     194.835
+     196.4323,
+     205.0585
     ],
-    "sourceStart": 0,
-    "gain": 0.5164,
-    "why": "B030 line: the cut uses ChatGPT's separate take 30 (Cost-and-Phrase-Source), not the stem's older line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeOut": 0.03,
-    "fadeCurve": "linear"
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B030 Ravi placeholder take (tts speed 121, 5.1 syl/s), speech onset 196.432 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    },
    {
     "id": "voice-031",
-    "asset": "line-b031",
+    "asset": "ravi-b031",
     "time": [
-     195.713342,
-     197.865842
+     206.4989,
+     208.3708
     ],
-    "gain": 0.877,
-    "why": "B031 line: clean per-line file placed at clean-dialogue time 195.135 s + offset -1.566658 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS."
    }
   ]
  }
