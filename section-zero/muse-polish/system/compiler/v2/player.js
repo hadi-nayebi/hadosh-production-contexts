@@ -1235,5 +1235,5 @@
       async geometry(t) { await this.renderTime(t); const a = {}; for (const [id, f] of scene.anchorFns) a[id] = f(t).map(z => +z.toFixed(2)); return { t, spaces: JSON.parse(JSON.stringify(scene.geom)), anchors: a }; },
     };
   }
-  window.MuseScene = { load, sample, mapClock, resolveIncludes };
+  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes };
 })();
