@@ -22,6 +22,7 @@ job until P134: start a new REVIEW `--of <author job> --lock root` just for the 
 - Load `plans/knowledge/DENSITY.md` for any change that adds, moves or pulses visual elements: run the event census on the changed beats (0 beats with ≥5 new elements, 0 beats over 2 events/s, no pulse gap <0.5 s) and flag any whole-map reveal.
 - Load `plans/knowledge/CLUTTER.md` for any change that adds labels or props to a frame: run the frame-elements census on the changed beats (0 beats with ≥9 elements, 0 beats with ≥7 text items) and check adjacent labels have ≥1 cap-height of clear space on the 412×915 screenshot.
 - Load `plans/knowledge/SYNC.md` for any change that moves, adds or removes a pulse, cue or SFX: run the sync census on the changed beats (0 measured pulses outside −40..0 ms vs the waveform onset, 0 signals off the 0.10/0.15/0.20 shape, shutter click within ±33 ms of its flash) and flag any peak pair <0.5 s apart.
+- Load `plans/knowledge/MOTION.md` for any change that moves a prop, label or the camera: run the motion census on the changed beats (0 position/angle tracks with interior smooth stops, 0 designed `linear` moves over 0.3 s, peak screen speed ≤6 px/frame, camera moves are the cut's only) and flag any move that stops dead at an interior key or any camera move the cut does not have.
 - A FAIL never blocks other work: write the failing items as the next fix instruction (same run). A verdict is a signal; if it
   is wrong, fix this playbook. Integration into the live branch still needs PASS (Hadi: only verified changes go live).
 
