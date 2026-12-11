@@ -4,6 +4,21 @@
   "show": 5,
   "entries": [
     {
+      "version": "v54",
+      "date": "2026-12-11T04:46:50-05:00",
+      "title": "Play button fixed",
+      "bullets": [
+        "Play no longer waits for sound to start.",
+        "If a browser blocks sound, the picture still plays and a note says so.",
+        "Tap the note to try sound again."
+      ],
+      "beats": "Whole video",
+      "timecode": "—",
+      "tag": "TOOL",
+      "commit": "6d45b39",
+      "branch": "muse/sz-p092-play"
+    },
+    {
       "version": "v51",
       "date": "2026-12-11T04:31:25-05:00",
       "title": "Narration placed from 5:00 to the end",
