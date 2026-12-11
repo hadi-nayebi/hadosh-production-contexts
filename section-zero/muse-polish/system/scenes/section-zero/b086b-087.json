@@ -411,6 +411,72 @@
         }
        },
        {
+        "id": "b086b-outlineE",
+        "kind": "polylineSet",
+        "asset": "b086b-glass",
+        "set": "outlineE",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B086b",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "f-B086e",
+            0.6
+           ],
+           1
+          ],
+          [
+           [
+            "f-B086e",
+            1.5
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        },
+        "why": "thin sheet outline, fades with its sheet at B086e (P142)"
+       },
+       {
+        "id": "b086b-outlineS",
+        "kind": "polylineSet",
+        "asset": "b086b-glass",
+        "set": "outlineS",
+        "tracks": {
+         "opacity": [
+          [
+           [
+            "f-B086b",
+            -0.1
+           ],
+           1
+          ],
+          [
+           [
+            "f-B086e",
+            0.0
+           ],
+           1
+          ],
+          [
+           [
+            "f-B086e",
+            0.8
+           ],
+           0,
+           "standard"
+          ]
+         ]
+        },
+        "why": "thin sheet outline, fades with its sheet at B086e (P142)"
+       },
+       {
         "id": "b086b-edgeE",
         "kind": "polyline",
         "points": [
@@ -613,7 +679,8 @@
          ],
          "lift": 0,
          "reduce": 700
-        }
+        },
+        "why_scale": "P119 (+J0197 review fix): on the two spoken mentions of \"the ball\" (B082a, B082c) the dots swell 1.5x in size and brighten 0.85->1.0, peak 20 ms before the stressed onset; ball at rest at both. sphereDots 'scale' scales DOT size, not the radius, so the original +10% (2.4->2.64 px) was invisible. Signals run on audio time, so cues key off v- cues."
        },
        {
         "id": "b086b-boat-arrow",
