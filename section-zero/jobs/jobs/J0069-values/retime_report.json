@@ -1,0 +1,241 @@
+{
+ "inserts": [
+  {
+   "beat": "B027",
+   "at": 170.9,
+   "delta": 7.7,
+   "warnings": [
+    {
+     "kind": "gain-ramp-across-T",
+     "where": "audio/score-5",
+     "detail": "158.145->179.145 ramp gets 7.7 s longer (slow level automation)"
+    }
+   ]
+  },
+  {
+   "beat": "B030",
+   "at": 202.4,
+   "delta": 2.79,
+   "warnings": [
+    {
+     "kind": "gain-ramp-across-T",
+     "where": "audio/score-6",
+     "detail": "195.845->210.845 ramp gets 2.79 s longer (slow level automation)"
+    }
+   ]
+  }
+ ],
+ "old": {
+  "B013": {
+   "file": "wt3/system/scenes/section-zero/b011-015.json",
+   "run": "audio-3",
+   "s": 60.218458,
+   "e": 66.002916
+  },
+  "B014": {
+   "file": "wt3/system/scenes/section-zero/b011-015.json",
+   "run": "audio-3",
+   "s": 67.09875,
+   "e": 74.07499999999999
+  },
+  "B015": {
+   "file": "wt3/system/scenes/section-zero/b011-015.json",
+   "run": "audio-3",
+   "s": 75.03712499999999,
+   "e": 82.63241699999999
+  },
+  "B016": {
+   "file": "wt3/system/scenes/section-zero/b016-020.json",
+   "run": "audio-4",
+   "s": 83.611667,
+   "e": 90.833709
+  },
+  "B017": {
+   "file": "wt3/system/scenes/section-zero/b016-020.json",
+   "run": "audio-4",
+   "s": 91.980625,
+   "e": 97.572625
+  },
+  "B018": {
+   "file": "wt3/system/scenes/section-zero/b016-020.json",
+   "run": "audio-4",
+   "s": 99.12204100000001,
+   "e": 106.313333
+  },
+  "B019": {
+   "file": "wt3/system/scenes/section-zero/b016-020.json",
+   "run": "audio-4",
+   "s": 106.963875,
+   "e": 114.023584
+  },
+  "B020": {
+   "file": "wt3/system/scenes/section-zero/b016-020.json",
+   "run": "audio-4",
+   "s": 114.92491700000001,
+   "e": 121.559375
+  },
+  "B021": {
+   "file": "wt3/system/scenes/section-zero/b021-025.json",
+   "run": "audio-5",
+   "s": 123.98008300000001,
+   "e": 130.985083
+  },
+  "B022": {
+   "file": "wt3/system/scenes/section-zero/b021-025.json",
+   "run": "audio-5",
+   "s": 131.79508299999998,
+   "e": 138.12129199999998
+  },
+  "B023": {
+   "file": "wt3/system/scenes/section-zero/b021-025.json",
+   "run": "audio-5",
+   "s": 139.46995800000002,
+   "e": 146.020292
+  },
+  "B024": {
+   "file": "wt3/system/scenes/section-zero/b021-025.json",
+   "run": "audio-5",
+   "s": 147.126167,
+   "e": 151.984667
+  },
+  "B025": {
+   "file": "wt3/system/scenes/section-zero/b021-025.json",
+   "run": "audio-5",
+   "s": 153.035833,
+   "e": 160.421458
+  },
+  "B026": {
+   "file": "wt3/system/scenes/section-zero/b026-030.json",
+   "run": "audio-6",
+   "s": 161.11987499999998,
+   "e": 167.335667
+  },
+  "B027": {
+   "file": "wt3/system/scenes/section-zero/b026-030.json",
+   "run": "audio-6",
+   "s": 168.245667,
+   "e": 170.764167
+  },
+  "B028": {
+   "file": "wt3/system/scenes/section-zero/b026-030.json",
+   "run": "audio-6",
+   "s": 180.007292,
+   "e": 185.819125
+  },
+  "B029": {
+   "file": "wt3/system/scenes/section-zero/b026-030.json",
+   "run": "audio-6",
+   "s": 187.006458,
+   "e": 195.088542
+  },
+  "B030": {
+   "file": "wt3/system/scenes/section-zero/b026-030.json",
+   "run": "audio-6",
+   "s": 196.43233299999997,
+   "e": 202.27237499999998
+  },
+  "B031": {
+   "file": "wt3/system/scenes/section-zero/b026-030.json",
+   "run": "audio-6",
+   "s": 206.49892499999999,
+   "e": 208.35584199999997
+  }
+ },
+ "new": {
+  "B013": {
+   "on": 0.0,
+   "off": 5.680667,
+   "dur": 5.680667
+  },
+  "B014": {
+   "on": 0.0,
+   "off": 7.006125,
+   "dur": 7.006125
+  },
+  "B015": {
+   "on": 0.0,
+   "off": 5.948667,
+   "dur": 5.948667
+  },
+  "B016": {
+   "on": 0.0,
+   "off": 7.143708,
+   "dur": 7.143708
+  },
+  "B017": {
+   "on": 0.0,
+   "off": 5.560625,
+   "dur": 5.560625
+  },
+  "B018": {
+   "on": 0.0,
+   "off": 7.357042,
+   "dur": 7.357042
+  },
+  "B019": {
+   "on": 0.0,
+   "off": 6.887375,
+   "dur": 6.887375
+  },
+  "B020": {
+   "on": 0.0,
+   "off": 6.607,
+   "dur": 6.607
+  },
+  "B021": {
+   "on": 0.0,
+   "off": 6.932917,
+   "dur": 6.932917
+  },
+  "B022": {
+   "on": 0.0,
+   "off": 6.361,
+   "dur": 6.361
+  },
+  "B023": {
+   "on": 0.0,
+   "off": 6.668542,
+   "dur": 6.668542
+  },
+  "B024": {
+   "on": 0.0,
+   "off": 4.969667,
+   "dur": 4.969667
+  },
+  "B025": {
+   "on": 0.0,
+   "off": 7.206542,
+   "dur": 7.206542
+  },
+  "B026": {
+   "on": 0.0,
+   "off": 6.246667,
+   "dur": 6.246667
+  },
+  "B027": {
+   "on": 0.0,
+   "off": 10.210375,
+   "dur": 10.210375
+  },
+  "B028": {
+   "on": 0.0,
+   "off": 5.71825,
+   "dur": 5.71825
+  },
+  "B029": {
+   "on": 0.0,
+   "off": 8.115625,
+   "dur": 8.115625
+  },
+  "B030": {
+   "on": 0.0,
+   "off": 8.626167,
+   "dur": 8.626167
+  },
+  "B031": {
+   "on": 0.0,
+   "off": 1.871875,
+   "dur": 1.871875
+  }
+ }
+}

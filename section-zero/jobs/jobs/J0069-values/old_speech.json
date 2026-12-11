@@ -1,0 +1,363 @@
+{
+ "B013": {
+  "clip": "voice-13",
+  "file": "b011-015.json",
+  "time": [
+   60.078333,
+   66.308333
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/twice-four/voice-13.wav",
+  "trim": 0,
+  "s": 60.218,
+  "e": 66.003,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain",
+   "fadeIn",
+   "fadeCurve"
+  ]
+ },
+ "B014": {
+  "clip": "voice-14",
+  "file": "b011-015.json",
+  "time": [
+   66.945,
+   74.075
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/trade-labels/voice-14.wav",
+  "trim": 0,
+  "s": 67.099,
+  "e": 74.075,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain",
+   "fadeIn",
+   "fadeCurve"
+  ]
+ },
+ "B015": {
+  "clip": "voice-15",
+  "file": "b011-015.json",
+  "time": [
+   74.911667,
+   83.031667
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/arithmetic-first/voice-15.wav",
+  "trim": 0,
+  "s": 75.037,
+  "e": 82.632,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain",
+   "fadeIn",
+   "fadeCurve"
+  ]
+ },
+ "B016": {
+  "clip": "voice-16",
+  "file": "b016-020.json",
+  "time": [
+   83.611667,
+   91.011667
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/size-order/voice-16.wav",
+  "trim": 0,
+  "s": 83.612,
+  "e": 90.834,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B017": {
+  "clip": "voice-17",
+  "file": "b016-020.json",
+  "time": [
+   91.811667,
+   97.931667
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/era-question/voice-17.wav",
+  "trim": 0,
+  "s": 91.981,
+  "e": 97.573,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B018": {
+  "clip": "voice-18",
+  "file": "b016-020.json",
+  "time": [
+   99.078333,
+   106.313333
+  ],
+  "src": "wt/system/scenes/assets/opening/review-source/voice-18-revised.wav",
+  "trim": 0,
+  "s": 99.297,
+  "e": 106.547,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain",
+   "sourceStart",
+   "fadeIn",
+   "fadeOut",
+   "fadeCurve"
+  ]
+ },
+ "B019": {
+  "clip": "voice-19",
+  "file": "b016-020.json",
+  "time": [
+   106.811667,
+   114.311667
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/word-and-order/voice-19.wav",
+  "trim": 0,
+  "s": 106.964,
+  "e": 114.024,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain",
+   "fadeIn",
+   "fadeCurve"
+  ]
+ },
+ "B020": {
+  "clip": "voice-20",
+  "file": "b016-020.json",
+  "time": [
+   114.745,
+   121.825
+  ],
+  "src": "wt/system/scenes/assets/opening/assets/closing-question/voice-20.wav",
+  "trim": 0,
+  "s": 114.925,
+  "e": 121.559,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain",
+   "fadeIn",
+   "fadeOut",
+   "fadeCurve"
+  ]
+ },
+ "B021": {
+  "clip": "voice-021",
+  "file": "b021-025.json",
+  "time": [
+   123.775,
+   131.365
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B021_add-one-more-number.wav",
+  "trim": 0,
+  "s": 123.98,
+  "e": 130.985,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B022": {
+  "clip": "voice-022",
+  "file": "b021-025.json",
+  "time": [
+   131.48,
+   138.58
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B022_think-about-the-galleon.wav",
+  "trim": 0,
+  "s": 131.795,
+  "e": 138.121,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B023": {
+  "clip": "voice-023",
+  "file": "b021-025.json",
+  "time": [
+   139.18,
+   146.475
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B023_above-and-below-the-line.wav",
+  "trim": 0,
+  "s": 139.47,
+  "e": 146.02,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B024": {
+  "clip": "voice-024",
+  "file": "b021-025.json",
+  "time": [
+   146.83,
+   152.44
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B024_what-about-a-yacht.wav",
+  "trim": 0,
+  "s": 147.126,
+  "e": 151.985,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B025": {
+  "clip": "voice-025",
+  "file": "b021-025.json",
+  "time": [
+   152.74,
+   160.715
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
+  "trim": 0,
+  "s": 153.036,
+  "e": 160.421,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B026": {
+  "clip": "voice-026",
+  "file": "b026-030.json",
+  "time": [
+   160.825,
+   167.79
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B026_size-and-history.wav",
+  "trim": 0,
+  "s": 161.12,
+  "e": 167.336,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B027": {
+  "clip": "voice-027",
+  "file": "b026-030.json",
+  "time": [
+   167.95,
+   171.215
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B027_draw-an-arrow.wav",
+  "trim": 0,
+  "s": 168.246,
+  "e": 170.764,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B028": {
+  "clip": "voice-028",
+  "file": "b026-030.json",
+  "time": [
+   171.985,
+   178.565
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B028_canoe-and-kayak.wav",
+  "trim": 0,
+  "s": 172.307,
+  "e": 178.119,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B029": {
+  "clip": "voice-029",
+  "file": "b026-030.json",
+  "time": [
+   178.9925,
+   187.8225
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B029_almost-the-same-way.wav",
+  "trim": 0,
+  "s": 179.306,
+  "e": 187.389,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ },
+ "B030": {
+  "clip": "take-30",
+  "file": "b026-030.json",
+  "time": [
+   188.515,
+   194.835
+  ],
+  "src": "wt/system/scenes/assets/opening/cost-and-phrase-source/cont-takes/30.wav",
+  "trim": 0,
+  "s": 188.732,
+  "e": 194.572,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "sourceStart",
+   "gain",
+   "fadeIn",
+   "fadeOut",
+   "fadeCurve"
+  ]
+ },
+ "B031": {
+  "clip": "voice-031",
+  "file": "b026-030.json",
+  "time": [
+   195.713342,
+   197.865842
+  ],
+  "src": "wt/system/scenes/assets/voice/lines/B031_add-more-vessel-words.wav",
+  "trim": 0,
+  "s": 196.009,
+  "e": 197.866,
+  "keys": [
+   "id",
+   "asset",
+   "time",
+   "gain"
+  ]
+ }
+}

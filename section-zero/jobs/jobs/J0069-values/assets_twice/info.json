@@ -1,0 +1,78 @@
+{
+ "text": "“twice”",
+ "font": "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+ "font_px_2x": 96,
+ "files": {
+  "twice-token.webp": {
+   "w": 428,
+   "h": 154,
+   "sha256": "1d5d4d8dd971a435db60ce793e621534e283991823eb0d3a2097fd84d07a8dfd",
+   "bytes": 22294
+  },
+  "twice-token-shadow.webp": {
+   "w": 428,
+   "h": 154,
+   "sha256": "714c1d6ab587fedd6f9455190b5db01f097f0f00e1581c2437283c65afb5ee6f",
+   "bytes": 2576
+  }
+ },
+ "scale": "2x (display = half: 214x77 canvas, face 194x53, slab incl. edge 194x58)",
+ "face_box_2x": [
+  14,
+  12,
+  388,
+  106
+ ],
+ "edge_thickness_2x": 10,
+ "rim_px_2x": 2,
+ "cap_height_px_image": 68.5,
+ "cap_height_px_display": 34.3,
+ "ink_bbox_image": [
+  38,
+  29,
+  376,
+  100
+ ],
+ "ink_median_rgb": [
+  24,
+  75,
+  54
+ ],
+ "body_median_rgb": [
+  241,
+  230,
+  207
+ ],
+ "body_p2_rgb": [
+  237,
+  227,
+  204
+ ],
+ "contrast_ink_vs_body_spec": 8.08,
+ "contrast_ink_vs_body_measured": 8.08,
+ "contrast_ink_vs_body_worst": 7.84,
+ "rim_rgb_measured": [
+  119,
+  99,
+  67
+ ],
+ "contrast_rim_vs_tray": 3.52,
+ "contrast_body_vs_tray": 1.32,
+ "edge_band_mid_rgb": [
+  158,
+  140,
+  102
+ ],
+ "contrast_edgeband_vs_tray": 2.01,
+ "shadow_alpha_bbox": [
+  5,
+  16,
+  419,
+  148
+ ],
+ "shadow_offset_at_rest_px": 0,
+ "convention": "same canvas + origin for token and shadow (like sticker/yacht.webp + yacht-shadow.webp); place both at the same box",
+ "measured_t_height_px_image": 62,
+ "measured_ink_box_height_px_image": 72,
+ "note_cap": "text has no capitals; cap height = font metric 714/1000 em x font px. t stem is shorter than cap by design of the font; quotes top is above cap."
+}

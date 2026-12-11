@@ -1,0 +1,56 @@
+[
+ {
+  "id": "galleon",
+  "file": "J0069-ink-galleon.webp",
+  "box": [
+   741.25,
+   263.5,
+   138.0,
+   49.25
+  ],
+  "cap_target": 34,
+  "plane_anchor": [
+   5.063,
+   1.765
+  ],
+  "su": 89.3,
+  "sv": 32.3,
+  "elong": 2.76
+ },
+ {
+  "id": "yacht",
+  "file": "J0069-ink-yacht.webp",
+  "box": [
+   930.0,
+   428.75,
+   112.75,
+   49.75
+  ],
+  "cap_target": 34,
+  "plane_anchor": [
+   6.903,
+   6.412
+  ],
+  "su": 98.6,
+  "sv": 39.5,
+  "elong": 2.5
+ },
+ {
+  "id": "runabout",
+  "file": "J0069-ink-runabout.webp",
+  "box": [
+   331.25,
+   455.5,
+   179.25,
+   37.25
+  ],
+  "cap_target": 34,
+  "plane_anchor": [
+   0.881,
+   7.059
+  ],
+  "su": 100.3,
+  "sv": 40.7,
+  "elong": 2.46
+ }
+]

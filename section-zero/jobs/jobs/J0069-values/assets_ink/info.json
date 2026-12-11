@@ -1,0 +1,105 @@
+{
+ "galleon": {
+  "file": "J0069-ink-galleon.webp",
+  "w": 552,
+  "h": 197,
+  "display_box_film_px": [
+   741.25,
+   263.5,
+   138.0,
+   49.25
+  ],
+  "sha256": "08e530d3149164b390128fc426c844000657e391bc4336c6089afc569fc05bca",
+  "cap_px_target": 34,
+  "contrast_min": 6.51,
+  "contrast_median": 7.02,
+  "contrast_frames": {
+   "04160.png": 7.31,
+   "04290.png": 6.51,
+   "04350.png": 7.0,
+   "04500.png": 7.02,
+   "04740.png": 7.02,
+   "05250.png": 7.02,
+   "05550.png": 7.02,
+   "05700.png": 7.02,
+   "05790.png": 7.02,
+   "05813.png": 7.02,
+   "06000.png": 7.65,
+   "06400.png": 7.65
+  },
+  "elong": 2.76,
+  "plane_anchor": [
+   5.063,
+   1.765
+  ]
+ },
+ "yacht": {
+  "file": "J0069-ink-yacht.webp",
+  "w": 451,
+  "h": 199,
+  "display_box_film_px": [
+   930.0,
+   428.75,
+   112.75,
+   49.75
+  ],
+  "sha256": "5162fe0f2ece7bec8a37fcb7adb59fc5daece818c7f6330c183541e27709e0cc",
+  "cap_px_target": 34,
+  "contrast_min": 2.73,
+  "contrast_median": 7.63,
+  "contrast_frames": {
+   "04160.png": 2.73,
+   "04290.png": 6.98,
+   "04350.png": 7.62,
+   "04500.png": 7.65,
+   "04740.png": 7.63,
+   "05250.png": 7.63,
+   "05550.png": 7.63,
+   "05700.png": 7.63,
+   "05790.png": 7.63,
+   "05813.png": 7.63,
+   "06000.png": 8.0,
+   "06400.png": 8.0
+  },
+  "elong": 2.5,
+  "plane_anchor": [
+   6.903,
+   6.412
+  ]
+ },
+ "runabout": {
+  "file": "J0069-ink-runabout.webp",
+  "w": 717,
+  "h": 149,
+  "display_box_film_px": [
+   331.25,
+   455.5,
+   179.25,
+   37.25
+  ],
+  "sha256": "7b2ca37118258dae695e74a5db05c6037f2204ee118d0459e97c5601d65b144c",
+  "cap_px_target": 34,
+  "contrast_min": 4.63,
+  "contrast_median": 6.57,
+  "contrast_frames": {
+   "04160.png": 6.82,
+   "04290.png": 6.09,
+   "04350.png": 6.56,
+   "04500.png": 6.57,
+   "04740.png": 6.57,
+   "05250.png": 4.63,
+   "05550.png": 6.57,
+   "05700.png": 6.57,
+   "05790.png": 6.57,
+   "05813.png": 6.57,
+   "06000.png": 6.82,
+   "06400.png": 6.82
+  },
+  "elong": 2.46,
+  "plane_anchor": [
+   0.881,
+   7.059
+  ]
+ },
+ "_note": "RGBA lossless webp at 4x display; display box [x,y,w,h] film px at 1280x720 (placement used when warping; moving it far changes the keystone). cap_px_target = Kalam H cap height on screen, same as J0065 Size label (34). Contrast = J0065 contrast.py formula on tags composited over J0065 after3 frames (B021+ tray, plaques->ink state)."
+}

@@ -1,0 +1,27 @@
+{
+ "_readme": "P054b+c stressed-syllable onsets, FILE-relative seconds in the placed Ravi takes (clip time[0] = file 0; file length = clip length). Measured on the waveform (5 ms hop, 10 ms window RMS + first-difference HF energy; STANDARDS §1): onset = first consonant of the stressed syllable (fricative = HF energy ~ RMS; plosive = burst; nasal/liquid/glide = voicing rise or HF drop). faster-whisper word starts were 0-0.33 s off and blind to stress. Measured 2026-12-11 ~03:4x EST by the p054bc execute worker (env.py in work/).",
+ "B027": {"clip": "voice-027", "asset": "ravi-b027", "wav": "B027_draw-an-arrow-v3.wav", "onsets": {
+  "center": [1.460, "the CEN-ter: /s/ HF rise in the 'the'->'cen' dip"],
+  "word": [2.168, "WORD: /w/ voicing rise after the 'each' closure (asr 2.26)"],
+  "single": [3.405, "SIN-gle: /s/ frication starts after the 'a' vowel (asr 3.32 is 'a')"],
+  "two": [4.305, "TWO: /t/ burst after 0.3 s pause"],
+  "start": [4.785, "START: /s/ frication after 'numbers' (asr 4.70)"],
+  "direction": [5.860, "di-REC-tion (first one, 'point in a direction'): /r/ after the 'di' vowel"],
+  "words": [7.468, "WORDS: /w/ voicing rise"],
+  "meanings": [8.225, "MEAN-ings: /m/ (HF drop after 'their')"],
+  "value": [9.672, "VAL-ue: /v/ after 'single' (/s/ frication 9.44-9.565 belongs to 'single')"]}},
+ "B029": {"clip": "voice-029", "asset": "ravi-b029", "wav": "B029_almost-the-same-way.wav", "onsets": {
+  "larger": [3.515, "LAR-ger: /l/ after the 'its' /s/ frication 3.43-3.50"],
+  "recent": [5.295, "RE-cent (stress is on the FIRST syllable, PLN-P054c wrote re-CENT): /r/ after 'more'"],
+  "its-arrow": [6.375, "Its arrow points a different way: speech onset after the pause"]}},
+ "B030": {"clip": "take-30", "asset": "ravi-b030", "wav": "B030_alike-v3.wav", "onsets": {
+  "one": [0.048, "ONE: /w/ voicing rise at line start"],
+  "bigger": [1.283, "BIG-ger: /b/ release into the vowel"],
+  "smaller": [2.205, "SMALL-er: /s/ frication after 'or' (asr 2.08)"],
+  "direction": [3.335, "di-REC-tion: /r/ after the 'di' vowel"],
+  "canoe": [4.765, "ca-NOE: /n/ (asr word start 4.64)"],
+  "kayak": [5.152, "KAY-ak: /k/ burst; only 0.387 s after ca-NOE -> PLN-P054c step 8 fallback: one pulse on the pair at KAY-ak"],
+  "alike": [5.712, "a-LIKE: /l/ after the 'a' vowel"],
+  "size": [7.340, "SIZE: /s/ frication after 'in'"],
+  "history": [8.205, "HIS-tory: /h/ after 'in'"]}}
+}

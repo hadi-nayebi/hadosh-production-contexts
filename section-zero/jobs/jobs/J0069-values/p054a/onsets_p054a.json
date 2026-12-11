@@ -1,0 +1,17 @@
+{
+ "_readme": "P054a onsets, FILE-relative seconds in the placed Ravi takes, measured on the waveform (STANDARDS §1: first consonant of the stressed syllable; 2 ms RMS full-band + >2.5 kHz high-pass envelopes and spectrograms, work/*_spec.png). ASR (asr_takes.json) start shown for reference only. Measured 2026-12-11 03:30-03:40 EST by the P054a EXECUTE worker. A re-take changes only these numbers (and the asset sha guard).",
+ "takes": {
+  "voice-13": {"asset_sha256": "f620679b3a2e0847492ae0d99c22aa6e1cc2d71a01ece88e16ed8e5c25a8d89d", "file": "voice-13.wav"},
+  "voice-14": {"asset_sha256": "9180e21fd2f63dc527b4ff808b5ad8955708922fbe756cec42109e822be32e70", "file": "voice-14.wav"},
+  "voice-15": {"asset_sha256": "5ce5218fff53b01d08c31b000259a2f5519dcae2df46288970d5f3b9c8add042", "file": "B015_anything-twice.wav"}
+ },
+ "onsets": {
+  "twice-m1": {"clip": "voice-13", "word": "Eight is TWICE four", "phone": "/t/ burst after the closure 1.444-1.512", "offset": 1.514, "asr_start": 1.62},
+  "twice-m2": {"clip": "voice-13", "word": "meant TWICE a yacht", "phone": "/t/ burst (high band rises 4.486)", "offset": 4.486, "asr_start": 4.56},
+  "twice-m2-end": {"clip": "voice-13", "word": "end of 'yacht?'", "phone": "final /t/ release decays below -45 dB", "offset": 5.645, "asr_start": 5.48},
+  "twice-m3": {"clip": "voice-14", "word": "canoe is TWICE a yacht", "phone": "/t/ burst after the closure 3.394-3.408", "offset": 3.41, "asr_start": 3.5},
+  "twice-m5a": {"clip": "voice-15", "word": "That TWICE belongs", "phone": "/t/ burst after 'That' + closure 3.71-3.80 (ASR put 'twice' on 'That')", "offset": 3.809, "asr_start": 3.68},
+  "twice-m5b": {"clip": "voice-15", "word": "to the NUMbers", "phone": "/n/ murmur start (high band drops 4.621)", "offset": 4.621, "asr_start": 4.62},
+  "twice-m5c": {"clip": "voice-15", "word": "not to the WORDS", "phone": "/w/ glide start after 'the' vowel (high band drops 5.482)", "offset": 5.482, "asr_start": 5.48}
+ }
+}

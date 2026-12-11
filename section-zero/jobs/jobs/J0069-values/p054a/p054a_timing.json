@@ -1,0 +1,76 @@
+{
+ "clock_chain": [
+  "film",
+  "teaching"
+ ],
+ "guards": {
+  "rule_rest_local": 58.4533,
+  "m1_delay_s": 0.5642,
+  "note": "m1_delay_s > 0 = the rule was still dropping in at the M1 onset (rule cues keyed to the old take); M1 waits for it. Re-snap B013 rule cues to the placed take and re-run -> 0."
+ },
+ "onsets": {
+  "twice-m1": {
+   "clip": "voice-13",
+   "offset": 1.514,
+   "scene": 61.7325,
+   "cue_local": 58.1992
+  },
+  "twice-m2": {
+   "clip": "voice-13",
+   "offset": 4.486,
+   "scene": 64.7045,
+   "cue_local": 61.1712
+  },
+  "twice-m2-end": {
+   "clip": "voice-13",
+   "offset": 5.645,
+   "scene": 65.8635,
+   "cue_local": 62.4635
+  },
+  "twice-m3": {
+   "clip": "voice-14",
+   "offset": 3.41,
+   "scene": 70.5087,
+   "cue_local": 67.1087
+  },
+  "twice-m5a": {
+   "clip": "voice-15",
+   "offset": 3.809,
+   "scene": 78.8461,
+   "cue_local": 75.2795
+  },
+  "twice-m5b": {
+   "clip": "voice-15",
+   "offset": 4.621,
+   "scene": 79.6581,
+   "cue_local": 76.0915
+  },
+  "twice-m5c": {
+   "clip": "voice-15",
+   "offset": 5.482,
+   "scene": 80.5191,
+   "cue_local": 76.9525
+  }
+ },
+ "events_scene": {
+  "M1_enter": [
+   61.4225,
+   61.7125
+  ],
+  "M2_lean_peak": 64.6845,
+  "M2_return": [
+   65.8635,
+   66.2535
+  ],
+  "M3_pulse_peak": 70.4887,
+  "M5a_lift_peak": 78.8261,
+  "M5b_travel": [
+   79.0181,
+   79.6381
+  ],
+  "M5c_fade": [
+   80.4991,
+   80.8991
+  ]
+ }
+}
