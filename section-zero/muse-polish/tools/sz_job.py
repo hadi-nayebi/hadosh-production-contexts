@@ -334,7 +334,7 @@ def integrate(br, review, msg, card=None, no_card=None):
     card = load_card(card) if card else None
     rows = [_cells(l) for l in JOBS.read_text().splitlines() if l.startswith(f'| {review} ')]
     hb = head(br)
-    if not rows or rows[0][1] != 'REVIEW' or rows[0][9] != 'pass' or hb[:7] not in rows[0][-3] + rows[0][-1]:
+    if not rows or rows[0][1] != 'REVIEW' or rows[0][9] != 'pass' or hb[:7] not in rows[0][11] + ' ' + rows[0][13]:
         sys.exit(f'{review} must be a REVIEW job with status pass naming commit {hb[:7]} (commit or note column)')
     cmp = api('GET', f'/compare/{INTEGRATION}...{br}')
     mb = cmp['merge_base_commit']['sha']; files = [f for f in cmp.get('files', []) if f['filename'].startswith(PREFIX)]
