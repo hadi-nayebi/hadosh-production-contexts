@@ -8,6 +8,11 @@
  *                 edits [{bars:[a,b], at, pre_s?, xfade_beats?}], fadeOut? {at, dur}, duck? {source, depth_db,
  *                 attack_s, release_s, preroll_s, hold_s, rate_hz}}
  *   spec.master : {gain_db, limiter {ceiling_db, attack_ms, release_ms, oversample?}}
+ *   VOICE MODES (generic; doc compiler/v2/VOICE_MODES.md): a clip may carry variants
+ *                 voices {<key>: assetId | {asset, gain?, sourceStart?, time?, fadeIn?, fadeOut?, fadeCurve?} | null}
+ *                 and spec.voice_modes {default, modes {<mode>: {label, order:[keys tried in turn], expect?: key}}}
+ *                 picks one variant per clip (first non-null key of the mode's order; none = clip silent).
+ *                 A clip without `voices`, or a scene without `voice_modes`, plays its own `asset` unchanged.
  *
  * Maths:
  *  - Clip: gain x fade-in x fade-out x gainKeys. Fades are 64-point gain tables (quarter-sine for "equalPower",
@@ -26,9 +31,9 @@
  *    interpolator delay; it is compensated (the whole mix is scheduled that much earlier), so picture and sound
  *    stay in sync in both the live player and the render.
  *
- *   Live:    const eng = MuseAudio.create(spec, sceneUrl); await eng.load(onProgress?);
+ *   Live:    const eng = MuseAudio.create(spec, sceneUrl, {voice?}); await eng.load(onProgress?); await eng.setVoice(mode);
  *            await eng.start(T); eng.time(); eng.stop(); eng.playing
- *   Offline: const buf = await MuseAudio.renderOffline(spec, sceneUrl, {from?, to?, sampleRate?});  // AudioBuffer
+ *   Offline: const buf = await MuseAudio.renderOffline(spec, sceneUrl, {from?, to?, sampleRate?, voice?});  // AudioBuffer
  *            MuseAudio.wav(buf) -> ArrayBuffer (32-bit float WAV)
  */
 (() => {
@@ -223,6 +228,27 @@
     return { nodes, latency: lat };
   }
 
+  // ------------------------------------------------------------------ voice modes (variant pick, pure data)
+  // Returns {spec: copy whose clips carry the chosen variant (no `voices` key left), mode, fallback: [clip ids that
+  // used a key other than the mode's `expect`], silent: [clip ids with no variant at all]}.
+  function voiceModes(spec) { const vm = spec.voice_modes; return vm && vm.modes ? vm : null; }
+  function applyVoiceMode(spec, mode) {
+    const vm = voiceModes(spec), clips = spec.audio || [];
+    if (!vm || !clips.some(c => c && c.voices)) return { spec, mode: null, fallback: [], silent: [] };
+    if (!vm.modes[mode]) mode = vm.default in vm.modes ? vm.default : Object.keys(vm.modes)[0];
+    const M = vm.modes[mode], order = M.order || Object.keys(M), fallback = [], silent = [], out = [];
+    for (const c of clips) {
+      if (!c || !c.voices) { out.push(c); continue; }
+      const key = order.find(k => c.voices[k]);
+      const { voices, ...rest } = c;
+      if (!key) { silent.push(c.id); continue; }
+      const v = c.voices[key], o = typeof v === 'string' ? { asset: v } : v;
+      if (M.expect && key !== M.expect) fallback.push(c.id);
+      out.push({ ...rest, ...o, voiceKey: key });
+    }
+    return { spec: { ...spec, audio: out }, mode, fallback, silent };
+  }
+
   const assetIds = spec => [...new Set([...(spec.audio || []).map(c => c.asset), ...(spec.music ? [spec.music.asset] : [])])];
   async function loadBuffers(c, spec, sceneUrl, onProgress) {
     const base = new URL(sceneUrl, location.href), buffers = {}, missing = [], ids = assetIds(spec); let done = 0;
@@ -237,13 +263,28 @@
     return { buffers, missing };
   }
 
-  function create(spec, sceneUrl) {
-    const dur = spec.duration;
+  function create(spec0, sceneUrl, opt = {}) {
+    const dur = spec0.duration;
     let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
-    const eng = { playing: false, count: assetIds(spec).length, missing: [] };
+    let R = applyVoiceMode(spec0, opt.voice), spec = R.spec;
+    const eng = { playing: false, count: assetIds(spec).length, missing: [], voice: R.mode, fallback: R.fallback, silent: R.silent,
+      modes: voiceModes(spec0) };
     const context = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 }));
-    eng.load = async (onProgress) => {
-      const r = await loadBuffers(context(), spec, sceneUrl, onProgress); buffers = r.buffers; eng.missing = r.missing;
+    const loadMissing = async (onProgress) => {            // only files not decoded yet (a mode switch loads its extra takes)
+      const need = assetIds(spec).filter(id => !buffers[id]);
+      const r = await loadBuffers(context(), { ...spec, audio: (spec.audio || []).filter(c => need.includes(c.asset)),
+        music: spec.music && need.includes(spec.music.asset) ? spec.music : null }, sceneUrl, onProgress);
+      Object.assign(buffers, r.buffers); eng.missing = assetIds(spec).filter(id => !buffers[id]);
+    };
+    eng.load = loadMissing;
+    // switch voice mode: same timeline, other takes. Keeps playing from the same scene time if it was playing.
+    eng.setVoice = async (mode, onProgress) => {
+      const was = eng.playing, T = eng.time(); if (was) eng.stop();
+      R = applyVoiceMode(spec0, mode); spec = R.spec; Object.assign(eng, { voice: R.mode, fallback: R.fallback, silent: R.silent,
+        count: assetIds(spec).length });
+      await loadMissing(onProgress);
+      if (was) await eng.start(T); else T0 = T;
+      return eng.voice;
     };
     eng.start = async (T) => {
       eng.stop(); const c = context(); if (c.state !== 'running') await c.resume();
@@ -264,6 +305,7 @@
 
   // Offline render of [from, to] scene seconds through the same graph. Returns an AudioBuffer (stereo).
   async function renderOffline(spec, sceneUrl, o = {}) {
+    spec = applyVoiceMode(spec, o.voice).spec;            // o.voice: voice mode (default = the scene's default mode)
     const sr = o.sampleRate || 48000, from = o.from || 0, to = o.to ?? spec.duration;
     const L = spec.master && spec.master.limiter, pre = L ? limiterLatency(L, sr) : 0;   // samples of limiter latency
     const N = Math.max(1, Math.round((to - from) * sr));
@@ -288,5 +330,5 @@
     for (let i = 0; i < N; i++) for (let k = 0; k < C; k++) f[i * C + k] = ch[k][i];
     return ab;
   }
-  window.MuseAudio = { create, renderOffline, wav, buildGraph, musicSegments, musicEnvelope };
+  window.MuseAudio = { create, renderOffline, wav, buildGraph, musicSegments, musicEnvelope, applyVoiceMode };
 })();

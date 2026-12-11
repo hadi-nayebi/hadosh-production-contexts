@@ -11925,7 +11925,12 @@
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "voice-01",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-02",
@@ -11937,7 +11942,12 @@
     "gain": 0.8776,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "voice-02",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-03",
@@ -11950,7 +11960,12 @@
     "fadeIn": 0.01,
     "fadeOut": 0.02,
     "fadeCurve": "linear",
-    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "voice-03",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-04",
@@ -11962,7 +11977,12 @@
     "gain": 0.8821,
     "why": "B004 line. Checked 2026-12-10: no hiss; the quiet parts are the voiced tail of 'begin' (centroid ~140 Hz, >4 kHz share -47 dB), so the take is used unprocessed. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "fadeOut": 0.02,
-    "fadeCurve": "linear"
+    "fadeCurve": "linear",
+    "voices": {
+     "hadi": "voice-04",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-05",
@@ -11972,7 +11992,12 @@
      19.8166
     ],
     "gain": 0.8643,
-    "why": "Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "voice-05",
+     "ravi": null,
+     "previous": null
+    }
    },
    {
     "id": "voice-006",
@@ -11982,7 +12007,12 @@
      23.85
     ],
     "gain": 0.865,
-    "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "why": "B006 line: clean per-line file placed at clean-dialogue time 20.17 s + offset 0.0 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "voices": {
+     "hadi": "line-b006",
+     "ravi": null,
+     "previous": null
+    }
    }
   ]
  }
