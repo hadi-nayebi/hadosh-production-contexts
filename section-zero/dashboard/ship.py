@@ -50,7 +50,12 @@ def mirror(msg):
     if not changes: print('mirror: remote already matches'); return True
     st, t = gh.call('POST', R + '/git/trees', {'base_tree': c['tree']['sha'], 'tree': changes})
     if st not in (200, 201): print('mirror: tree failed', st, t); return False
-    st, nc = gh.call('POST', R + '/git/commits', {'message': msg, 'tree': t['sha'], 'parents': [head]})
+    # Reviews 16:47: the API defaults author/committer to the token identity
+    # (Hadi Nayebi), so every mirrored commit was re-authored under Hadi's name
+    # — the same disease as the bare SWEEP commits on muse/sz-jobs. The local
+    # commits are Ravi (Muse); set both explicitly so the mirror matches.
+    ident = {'name': 'Ravi (Muse)', 'email': 'ravi@muse.local'}
+    st, nc = gh.call('POST', R + '/git/commits', {'message': msg, 'tree': t['sha'], 'parents': [head], 'author': ident, 'committer': ident})
     st, r = gh.call('PATCH', R + '/git/refs/heads/' + BR, {'sha': nc['sha'], 'force': False})
     ok = st == 200
     print(f'mirror: {"ok" if ok else "FAILED"} {len(changes)} files -> {BR}@{nc["sha"][:7]}' if ok else f'mirror FAILED {st} {r}')
