@@ -15,8 +15,8 @@
    "id": "B073",
    "title": "Ask about the cutter",
    "unit": "U05",
-   "start": 474.879,
-   "end": 481.136,
+   "start": 485.369,
+   "end": 491.626,
    "purpose": "Ask about the cutter — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
@@ -42,8 +42,8 @@
    "id": "B074",
    "title": "Toward patrol",
    "unit": "U05",
-   "start": 481.136,
-   "end": 487.592,
+   "start": 491.626,
+   "end": 498.082,
    "purpose": "Toward patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
@@ -69,8 +69,8 @@
    "id": "B075",
    "title": "Sport and transport",
    "unit": "U05",
-   "start": 487.592,
-   "end": 493.219,
+   "start": 498.082,
+   "end": 503.709,
    "purpose": "Sport and transport — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -94,8 +94,8 @@
    "id": "B075a",
    "title": "Kinds inside one category",
    "unit": "U05",
-   "start": 493.219,
-   "end": 498.711,
+   "start": 503.709,
+   "end": 509.201,
    "purpose": "Kinds inside one category — new beat (arc v4, PLN-P062); visuals per its stretch build job",
    "motifs": [],
    "written": {
@@ -118,8 +118,8 @@
    "id": "B076",
    "title": "Cabin and manor",
    "unit": "U05",
-   "start": 498.711,
-   "end": 505.877,
+   "start": 509.201,
+   "end": 516.367,
    "purpose": "Cabin and manor — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -143,8 +143,8 @@
    "id": "B077",
    "title": "Wood, brick and stone",
    "unit": "U05",
-   "start": 505.877,
-   "end": 514.217,
+   "start": 516.367,
+   "end": 524.707,
    "purpose": "Wood, brick and stone — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -207,8 +207,8 @@
     "id": "voice-b073",
     "asset": "ravi-b073",
     "time": [
-     474.979,
-     480.339
+     485.469,
+     490.829
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -223,8 +223,8 @@
     "id": "voice-b074",
     "asset": "ravi-b074",
     "time": [
-     481.236,
-     486.796
+     491.726,
+     497.286
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -239,8 +239,8 @@
     "id": "voice-b075",
     "asset": "ravi-b075",
     "time": [
-     487.692,
-     492.422
+     498.182,
+     502.912
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -255,8 +255,8 @@
     "id": "voice-b075a",
     "asset": "ravi-b075a",
     "time": [
-     493.319,
-     497.915
+     503.809,
+     508.405
     ],
     "gain": 0.861,
     "voice_mode": "ravi",
@@ -271,8 +271,8 @@
     "id": "voice-b076",
     "asset": "ravi-b076",
     "time": [
-     498.811,
-     505.08
+     509.301,
+     515.57
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -287,8 +287,8 @@
     "id": "voice-b077",
     "asset": "ravi-b077",
     "time": [
-     505.977,
-     512.117
+     516.467,
+     522.607
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",

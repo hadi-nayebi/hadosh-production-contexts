@@ -67,16 +67,20 @@
    "title": "Draw from one center",
    "unit": "U03",
    "start": 167.212,
-   "end": 171.845,
+   "end": 179.545,
    "purpose": "Draw from one center — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M04",
     "M07"
    ],
    "written": {
-    "narration": "Now draw an arrow from the center to each boat.",
-    "on_screen_text": [],
-    "on_screen_text_note": "draft: needs Hadi - read from the cut frames"
+    "narration": "Now draw an arrow from the center to each word. Unlike a single number, two numbers start to point in a direction. And a direction fits words and their meanings better than a single value.",
+    "on_screen_text": [
+     "galleon",
+     "yacht",
+     "runabout"
+    ],
+    "on_screen_text_note": "word tags handwritten on the tray in P048 ink (p054bc); no other text"
    },
    "visual": {
     "notes": "Draw the shafts from the same center toward the marked vessel positions. Their endpoints stay registered to the objects.",
@@ -89,6 +93,35 @@
        "arrows/arrow-yacht",
        "arrows/arrow-runabout"
       ]
+     },
+     {
+      "layer": "two-numbers",
+      "by": "p054bc",
+      "why": "P054b: centre named -> words written on the tray -> the galleon's single value, then its second value -> its arrow grows out of the two numbers on 'direction' -> underline ties word and arrow -> yacht and runabout arrows -> the value marks step back on 'single value'",
+      "props": [
+       "arrows/origin-dot",
+       "word-tags/tag-galleon",
+       "word-tags/tag-yacht",
+       "word-tags/tag-runabout",
+       "value-marks/comp-galleon-size",
+       "value-marks/run-size-col",
+       "value-marks/comp-galleon-history",
+       "value-marks/run-galleon-history",
+       "arrows/arrow-galleon",
+       "word-tags/underline-galleon",
+       "arrows/arrow-yacht",
+       "arrows/arrow-runabout"
+      ]
+     },
+     {
+      "layer": "held-opening",
+      "by": "p054bc",
+      "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+     },
+     {
+      "layer": "held-after-two-numbers",
+      "by": "p054bc",
+      "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
      }
     ]
    },
@@ -108,8 +141,8 @@
    "id": "B028",
    "title": "Canoe and kayak",
    "unit": "U03",
-   "start": 171.845,
-   "end": 178.912,
+   "start": 179.545,
+   "end": 186.612,
    "purpose": "Canoe and kayak — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
@@ -154,8 +187,8 @@
    "id": "B029",
    "title": "Two arrows point almost alike",
    "unit": "U03",
-   "start": 178.912,
-   "end": 188.245,
+   "start": 186.612,
+   "end": 195.945,
    "purpose": "Two arrows point almost alike — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -182,6 +215,16 @@
        "vessels/motor-yacht-set",
        "arrows/arrow-yacht-again"
       ]
+     },
+     {
+      "layer": "two-numbers",
+      "by": "p054bc",
+      "why": "P054c 2a: the yacht's two values as amber runs from the centre (size on 'larger', history on 'more recent') + its dashed history component, gone before its arrow redraws",
+      "props": [
+       "value-marks/run-size-col",
+       "value-marks/comp-yacht-history",
+       "value-marks/run-yacht-history"
+      ]
      }
     ]
    },
@@ -200,14 +243,14 @@
    "id": "B030",
    "title": "Why directions help",
    "unit": "U03",
-   "start": 188.245,
-   "end": 195.878,
+   "start": 195.945,
+   "end": 206.368,
    "purpose": "Why directions help — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M07"
    ],
    "written": {
-    "narration": "With one number we could compare size. With directions we can see when words are alike in more than one way.",
+    "narration": "With one number, we could only say bigger or smaller. With a direction, we can see that the canoe and kayak are alike in more than one way: in size and in history.",
     "on_screen_text": [
      "Size",
      "Longer history",
@@ -222,8 +265,6 @@
       "layer": "two-numbers",
       "why": "the kayak and canoe points pulse and a dashed ring gathers them: alike in more than one way",
       "props": [
-       "pulses/pulse-kayak",
-       "pulses/pulse-canoe",
        "pulses/pair-ellipse"
       ]
      },
@@ -232,6 +273,37 @@
       "why": "at the splice the half-plane names dim, leading into the next vessel words",
       "props": [
        "plane-labels"
+      ]
+     },
+     {
+      "layer": "held-opening",
+      "by": "p054bc",
+      "why": "hold wrapper: the opening/tray subtrees stay frozen while the inserted narration plays (P051 insert, made explicit by p054bc)"
+     },
+     {
+      "layer": "held-after-two-numbers",
+      "by": "p054bc",
+      "why": "hold wrapper: the later film subtrees stay frozen while the inserted narration plays (P051 inserts)"
+     },
+     {
+      "layer": "two-numbers",
+      "by": "p054bc",
+      "why": "P054c 2b-2c: 'one number' = ghosts drop onto the size line (history axis, boats and bright arrows step back), chevron right on 'bigger' and left on 'smaller'; 'direction' restores the plane; one pulse on the pair at 'kayak'; ring on 'alike'; size components + amber bar on 'size'; history components + amber bar on 'history'",
+      "props": [
+       "value-marks/size-line-echo",
+       "value-marks/ghost-canoe",
+       "value-marks/ghost-kayak",
+       "value-marks/ghost-yacht",
+       "value-marks/comp-canoe-size",
+       "value-marks/comp-kayak-size",
+       "value-marks/comp-yacht-size",
+       "value-marks/order-chevron",
+       "signal p054c-pulse-pair (kayak, canoe)",
+       "pulses/pair-ellipse",
+       "value-marks/bar-pair-size",
+       "value-marks/comp-canoe-history",
+       "value-marks/comp-kayak-history",
+       "value-marks/bar-pair-history"
       ]
      }
     ]
@@ -251,6 +323,1465 @@
  ],
  "nodes": {
   "in-two-numbers-2": [
+   {
+    "id": "value-marks",
+    "type": "group",
+    "why": "P054b+P054c one vocabulary: a point on the plane = one value on each axis. Dashed brown components (#604e2d 2.6 px, dash 6 4) and amber ticks/bars (arrow-amber). B027 shows it once for the galleon (single number -> two numbers -> arrow), B029 for the yacht (larger / more recent), B030 loses one number (ghosts on the size line) and gets both back for the canoe and kayak (in size, in history). Runs on the un-held film clock (cue keys L-w2x-*).",
+    "children": [
+     {
+      "id": "size-line-echo",
+      "type": "path",
+      "path": {
+       "d": "M 285.00 489.50 L 1090.00 489.50",
+       "strokes": [
+        {
+         "color": "rgb(98,80,46)",
+         "width": 4,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the old one-number size line (B009-B020 picture, b021-025 size-line style) comes back on \"With ONE number\" and leaves on \"di-REC-tion\" (P054c 2b step 4/7)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w30-one",
+          0.25
+         ],
+         1.0,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.0,
+         "standard"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-galleon-size",
+      "type": "path",
+      "box": [
+       955.8,
+       327.0,
+       39.2,
+       168.16
+      ],
+      "path": {
+       "d": "M 6.00 6.00 L 33.20 162.16",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the galleon's FIRST number: dashed drop to the size axis, drawn on \"a SIN-gle number\" (P054b E3); steps back on \"single VAL-ue\" (E9)",
+      "tracks": {
+       "revealDown": [
+        [
+         [
+          "L-w27-single",
+          -0.65
+         ],
+         0
+        ],
+        [
+         [
+          "L-w27-single",
+          -0.2
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w27-value",
+          -0.2
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w27-value",
+          0.3
+         ],
+         0.0,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-galleon-history",
+      "type": "path",
+      "box": [
+       681.33,
+       326.97,
+       286.47,
+       12.03
+      ],
+      "path": {
+       "d": "M 280.47 6.03 L 6.00 6.00",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the galleon's SECOND number: dashed line across to the history axis, drawn on \"TWO numbers\" (P054b E4); steps back on \"VAL-ue\" (E9)",
+      "tracks": {
+       "revealLeft": [
+        [
+         [
+          "L-w27-two",
+          -0.65
+         ],
+         0
+        ],
+        [
+         [
+          "L-w27-two",
+          -0.2
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w27-value",
+          -0.2
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w27-value",
+          0.3
+         ],
+         0.0,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-yacht-size",
+      "type": "path",
+      "box": [
+       982.36,
+       483.16,
+       21.18,
+       64.84
+      ],
+      "path": {
+       "d": "M 15.18 58.84 L 6.00 6.00",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the yacht's size component (its drop onto the size line with its ghost on \"ONE number\", P054c 2b)",
+      "tracks": {
+       "revealUp": [
+        [
+         [
+          "L-w30-one",
+          -0.066
+         ],
+         0,
+         "hold"
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.066
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-one",
+          0.384
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         1
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0,
+         "standard"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-one",
+          -0.316
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.086
+         ],
+         1.0,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-yacht-history",
+      "type": "path",
+      "box": [
+       682.16,
+       536.0,
+       321.38,
+       12.07
+      ],
+      "path": {
+       "d": "M 315.38 6.00 L 6.00 6.07",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the yacht's history component: dashed line from its pin across to the history axis on \"more RE-cent\" (P054c 2a step 2), gone before its arrow redraws",
+      "tracks": {
+       "revealLeft": [
+        [
+         [
+          "L-w29-recent",
+          -0.32
+         ],
+         0
+        ],
+        [
+         [
+          "L-w29-recent",
+          -0.02
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         191.1,
+         1.0
+        ],
+        [
+         191.47,
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-canoe-size",
+      "type": "path",
+      "box": [
+       446.48,
+       394.68,
+       23.44,
+       100.55
+      ],
+      "path": {
+       "d": "M 17.44 6.00 L 6.00 94.55",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the canoe's size component: drops with its ghost on \"ONE number\" (P054c 2b), goes back on \"di-REC-tion\", draws again on \"in SIZE\" (2c step 10)",
+      "tracks": {
+       "revealDown": [
+        [
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         0,
+         "hold"
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-one",
+          0.25
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         1
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-size",
+          -0.4
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-size",
+          -0.15
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-end",
+          0.0
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-end",
+          0.4
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-canoe-history",
+      "type": "path",
+      "box": [
+       457.92,
+       394.68,
+       235.68,
+       12.0
+      ],
+      "path": {
+       "d": "M 6.00 6.00 L 229.68 6.00",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the canoe's history component: draws on \"in HIS-tory\" (P054c 2c step 11)",
+      "tracks": {
+       "revealRight": [
+        [
+         [
+          "L-w30-history",
+          -0.4
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-history",
+          -0.15
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-end",
+          0.0
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-end",
+          0.4
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-kayak-size",
+      "type": "path",
+      "box": [
+       376.82,
+       390.24,
+       27.68,
+       105.01
+      ],
+      "path": {
+       "d": "M 21.68 6.00 L 6.00 99.01",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the kayak's size component: drops with its ghost on \"ONE number\" (P054c 2b), goes back on \"di-REC-tion\", draws again on \"in SIZE\" (2c step 10)",
+      "tracks": {
+       "revealDown": [
+        [
+         [
+          "L-w30-one",
+          -0.133
+         ],
+         0,
+         "hold"
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.133
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-one",
+          0.317
+         ],
+         1,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         1
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-size",
+          -0.4
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-size",
+          -0.15
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-end",
+          0.0
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-end",
+          0.4
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "comp-kayak-history",
+      "type": "path",
+      "box": [
+       392.5,
+       390.24,
+       301.08,
+       12.0
+      ],
+      "path": {
+       "d": "M 6.00 6.00 L 295.08 6.00",
+       "strokes": [
+        {
+         "color": "#604e2d",
+         "width": 2.6,
+         "dash": "6 4",
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "the kayak's history component: draws on \"in HIS-tory\" (P054c 2c step 11)",
+      "tracks": {
+       "revealRight": [
+        [
+         [
+          "L-w30-history",
+          -0.4
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-history",
+          -0.15
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-end",
+          0.0
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-end",
+          0.4
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "run-size-col",
+      "type": "path",
+      "box": [
+       681.95,
+       483.16,
+       313.05,
+       12.04
+      ],
+      "path": {
+       "d": "M 6.00 6.04 L 307.05 6.00",
+       "strokes": [
+        {
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#803a18",
+         "width": 3,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "amber run on the size axis from the centre to the size column the galleon and the yacht share: the galleon's single value on \"a SIN-gle number\" (P054b E3), the yacht's on \"It's LAR-ger\" (P054c 2a); one node, same column",
+      "tracks": {
+       "draw": [
+        [
+         [
+          "L-w27-single",
+          -0.5
+         ],
+         0
+        ],
+        [
+         [
+          "L-w27-single",
+          -0.2
+         ],
+         1,
+         "decelerate"
+        ],
+        [
+         [
+          "L-w29-larger",
+          -0.45
+         ],
+         0,
+         "hold"
+        ],
+        [
+         [
+          "L-w29-larger",
+          -0.32
+         ],
+         0
+        ],
+        [
+         [
+          "L-w29-larger",
+          -0.02
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w27-value",
+          -0.2
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w27-value",
+          0.3
+         ],
+         0.0,
+         "decelerate"
+        ],
+        [
+         [
+          "L-w29-larger",
+          -0.44
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w29-larger",
+          -0.33
+         ],
+         1.0,
+         "linear"
+        ],
+        [
+         191.1,
+         1.0
+        ],
+        [
+         191.47,
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "run-galleon-history",
+      "type": "path",
+      "box": [
+       681.33,
+       326.97,
+       12.62,
+       168.23
+      ],
+      "path": {
+       "d": "M 6.62 162.23 L 6.00 6.00",
+       "strokes": [
+        {
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#803a18",
+         "width": 3,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "amber run on the history axis from the centre to the galleon's history: its second value on \"TWO numbers\" (P054b E4)",
+      "tracks": {
+       "draw": [
+        [
+         [
+          "L-w27-two",
+          -0.5
+         ],
+         0
+        ],
+        [
+         [
+          "L-w27-two",
+          -0.2
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w27-value",
+          -0.2
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w27-value",
+          0.3
+         ],
+         0.0,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "run-yacht-history",
+      "type": "path",
+      "box": [
+       681.95,
+       483.2,
+       12.21,
+       64.87
+      ],
+      "path": {
+       "d": "M 6.00 6.00 L 6.21 58.87",
+       "strokes": [
+        {
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#803a18",
+         "width": 3,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "amber run on the history axis from the centre to the yacht's history: \"more RE-cent\" = toward More recent designs (P054c 2a step 2); gone before its arrow redraws",
+      "tracks": {
+       "draw": [
+        [
+         [
+          "L-w29-recent",
+          -0.32
+         ],
+         0
+        ],
+        [
+         [
+          "L-w29-recent",
+          -0.02
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         191.1,
+         1.0
+        ],
+        [
+         191.47,
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "bar-pair-size",
+      "type": "path",
+      "box": [
+       364.8,
+       483.23,
+       105.7,
+       12.01
+      ],
+      "path": {
+       "d": "M 6.00 6.01 L 99.70 6.00",
+       "strokes": [
+        {
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#803a18",
+         "width": 3,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "amber bar on the size axis spanning where the canoe and kayak land: short, their sizes are close; full on \"in SIZE\" (P054c 2c step 10), dims to 60 % as the history bar lands",
+      "tracks": {
+       "draw": [
+        [
+         [
+          "L-w30-size",
+          -0.25
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-size",
+          -0.02
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-history",
+          -0.25
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-history",
+          -0.02
+         ],
+         0.6,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-end",
+          0.0
+         ],
+         0.6
+        ],
+        [
+         [
+          "L-w30-end",
+          0.4
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "bar-pair-history",
+      "type": "path",
+      "box": [
+       681.57,
+       385.89,
+       12.05,
+       25.2
+      ],
+      "path": {
+       "d": "M 6.00 6.00 L 6.05 19.20",
+       "strokes": [
+        {
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#803a18",
+         "width": 3,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "amber bar on the history axis spanning where the canoe and kayak land (both long history); full on \"in HIS-tory\" (P054c 2c step 11)",
+      "tracks": {
+       "draw": [
+        [
+         [
+          "L-w30-history",
+          -0.25
+         ],
+         0
+        ],
+        [
+         [
+          "L-w30-history",
+          -0.02
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-end",
+          0.0
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-end",
+          0.4
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ghost-canoe",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "path": {
+       "d": "M -5.50 0.00 a 5.50 2.60 0 1 0 11.00 0 a 5.50 2.60 0 1 0 -11.00 0",
+       "strokes": [
+        {
+         "color": "rgb(55,68,46)",
+         "width": 2
+        }
+       ]
+      },
+      "why": "ghost of the canoe's pin: drops straight onto the size axis on \"ONE number\" (only order on a line is left), rises back on \"di-REC-tion\" (P054c 2b step 4, 2c step 7)",
+      "tracks": {
+       "x": [
+        [
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         463.92
+        ],
+        [
+         [
+          "L-w30-one",
+          0.25
+         ],
+         452.48,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         452.48
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         463.92,
+         "standard"
+        ]
+       ],
+       "y": [
+        [
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         400.68
+        ],
+        [
+         [
+          "L-w30-one",
+          0.25
+         ],
+         489.23,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         489.23
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         400.68,
+         "standard"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-one",
+          -0.35
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         0.6,
+         "linear"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.6
+        ],
+        [
+         [
+          "L-w30-direction",
+          0.13
+         ],
+         0.0,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ghost-kayak",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "path": {
+       "d": "M -5.50 0.00 a 5.50 2.60 0 1 0 11.00 0 a 5.50 2.60 0 1 0 -11.00 0",
+       "strokes": [
+        {
+         "color": "rgb(55,68,46)",
+         "width": 2
+        }
+       ]
+      },
+      "why": "ghost of the kayak's pin: drops straight onto the size axis on \"ONE number\" (only order on a line is left), rises back on \"di-REC-tion\" (P054c 2b step 4, 2c step 7)",
+      "tracks": {
+       "x": [
+        [
+         [
+          "L-w30-one",
+          -0.133
+         ],
+         398.5
+        ],
+        [
+         [
+          "L-w30-one",
+          0.317
+         ],
+         382.82,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         382.82
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         398.5,
+         "standard"
+        ]
+       ],
+       "y": [
+        [
+         [
+          "L-w30-one",
+          -0.133
+         ],
+         396.24
+        ],
+        [
+         [
+          "L-w30-one",
+          0.317
+         ],
+         489.25,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         489.25
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         396.24,
+         "standard"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-one",
+          -0.283
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.133
+         ],
+         0.6,
+         "linear"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.6
+        ],
+        [
+         [
+          "L-w30-direction",
+          0.13
+         ],
+         0.0,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "ghost-yacht",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "path": {
+       "d": "M -5.50 0.00 a 5.50 2.60 0 1 0 11.00 0 a 5.50 2.60 0 1 0 -11.00 0",
+       "strokes": [
+        {
+         "color": "rgb(55,68,46)",
+         "width": 2
+        }
+       ]
+      },
+      "why": "ghost of the yacht's pin: drops straight onto the size axis on \"ONE number\" (only order on a line is left), rises back on \"di-REC-tion\" (P054c 2b step 4, 2c step 7)",
+      "tracks": {
+       "x": [
+        [
+         [
+          "L-w30-one",
+          -0.066
+         ],
+         997.54
+        ],
+        [
+         [
+          "L-w30-one",
+          0.384
+         ],
+         988.36,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         988.36
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         997.54,
+         "standard"
+        ]
+       ],
+       "y": [
+        [
+         [
+          "L-w30-one",
+          -0.066
+         ],
+         542.0
+        ],
+        [
+         [
+          "L-w30-one",
+          0.384
+         ],
+         489.16,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         489.16
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         542.0,
+         "standard"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-one",
+          -0.216
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w30-one",
+          -0.066
+         ],
+         0.6,
+         "linear"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.6
+        ],
+        [
+         [
+          "L-w30-direction",
+          0.13
+         ],
+         0.0,
+         "linear"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "order-chevron",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "origin": [
+       0,
+       0
+      ],
+      "path": {
+       "d": "M -9.00 -6.00 L -2.00 0.00 L -9.00 6.00 M -1.00 -6.00 L 6.00 0.00 L -1.00 6.00",
+       "strokes": [
+        {
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#803a18",
+         "width": 3,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "amber double chevron on the size line: slides right on \"BIG-ger\", flips and slides left on \"SMALL-er\" (P054c 2b steps 5-6)",
+      "tracks": {
+       "x": [
+        [
+         [
+          "L-w30-bigger",
+          -0.52
+         ],
+         417.65
+        ],
+        [
+         [
+          "L-w30-bigger",
+          -0.02
+         ],
+         988.36,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-smaller",
+          -0.52
+         ],
+         988.36
+        ],
+        [
+         [
+          "L-w30-smaller",
+          -0.02
+         ],
+         417.65,
+         "standard"
+        ]
+       ],
+       "y": 475.16,
+       "stretchX": [
+        [
+         [
+          "L-w30-smaller",
+          -0.7
+         ],
+         1
+        ],
+        [
+         [
+          "L-w30-smaller",
+          -0.55
+         ],
+         -1,
+         "standard"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w30-bigger",
+          -0.52
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w30-bigger",
+          -0.32
+         ],
+         1.0,
+         "decelerate"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         1.0
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.0,
+         "accelerate"
+        ]
+       ]
+      }
+     }
+    ]
+   },
    {
     "id": "arrows",
     "type": "group",
@@ -274,93 +1805,126 @@
        0
       ],
       "time": [
-       167.483333,
+       [
+        "L-w27-start",
+        -0.15
+       ],
        1000000000.0
       ],
       "tracks": {
        "angle": -31.28,
        "opacity": [
         [
-         176.966667,
+         184.666667,
          1
         ],
         [
-         177.0,
+         184.7,
          1.0,
          "linear"
         ],
         [
-         177.133333,
+         184.833333,
          0.986,
          "linear"
         ],
         [
-         177.266667,
+         184.966667,
          0.891,
          "linear"
         ],
         [
-         177.466667,
+         185.166667,
          0.641,
          "linear"
         ],
         [
-         177.533333,
+         185.233333,
          0.533,
          "linear"
         ],
         [
-         177.666667,
+         185.366667,
          0.377,
          "linear"
         ],
         [
-         177.8,
+         185.5,
          0.321,
          "linear"
         ],
         [
-         186.6,
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         0.2571
+        ],
+        [
+         194.3,
          0.256,
          "linear"
         ],
         [
-         193.7,
+         [
+          "L-w30-one",
+          0.25
+         ],
+         0.1408,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         0.1408
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.256,
+         "standard"
+        ],
+        [
+         204.19,
          0.256
         ],
         [
-         193.866667,
+         204.356667,
          0.239,
          "linear"
         ],
         [
-         194.1,
+         204.59,
          0.166,
          "linear"
         ],
         [
-         194.266667,
+         204.756667,
          0.086,
          "linear"
         ],
         [
-         194.433333,
+         204.923333,
          0.024,
          "linear"
         ],
         [
-         194.566667,
+         205.056667,
          0.005,
          "linear"
         ],
         [
-         194.7,
+         205.19,
          0.0,
          "linear"
         ]
        ]
       },
-      "why": "first arrow: from the centre to the galleon (B027); dims when the canoe and kayak are asked about (B029) Fades out at the B031 lead-in; a thin word-map ray replaces it.",
+      "why": "galleon arrow grows out of its two numbers: starts on \"START to point\", lands on \"di-REC-tion\" (P054b E5); dims at B029, fades at the B031 lead-in.",
       "children": [
        {
         "id": "arrow-galleon-shaft",
@@ -390,122 +1954,23 @@
         "tracks": {
          "draw": [
           [
-           167.5,
+           [
+            "L-w27-start",
+            -0.15
+           ],
            0
           ],
           [
-           167.533333,
-           0.0134,
-           "linear"
-          ],
-          [
-           167.566667,
-           0.0301,
-           "linear"
-          ],
-          [
-           167.633333,
-           0.0803,
-           "linear"
-          ],
-          [
-           167.733333,
-           0.1706,
-           "linear"
-          ],
-          [
-           167.766667,
-           0.1973,
-           "linear"
-          ],
-          [
-           167.833333,
-           0.2776,
-           "linear"
-          ],
-          [
-           167.866667,
-           0.3077,
-           "linear"
-          ],
-          [
-           168.0,
-           0.4615,
-           "linear"
-          ],
-          [
-           168.066667,
-           0.5452,
-           "linear"
-          ],
-          [
-           168.1,
-           0.5786,
-           "linear"
-          ],
-          [
-           168.166667,
-           0.6622,
-           "linear"
-          ],
-          [
-           168.233333,
-           0.7291,
-           "linear"
-          ],
-          [
-           168.266667,
-           0.7692,
-           "linear"
-          ],
-          [
-           168.333333,
-           0.8328,
-           "linear"
-          ],
-          [
-           168.433333,
-           0.913,
-           "linear"
-          ],
-          [
-           168.5,
-           0.9565,
-           "linear"
-          ],
-          [
-           168.566667,
-           0.9799,
-           "linear"
-          ],
-          [
-           168.6,
-           0.9833,
-           "linear"
-          ],
-          [
-           168.633333,
-           0.9933,
-           "linear"
-          ],
-          [
-           168.766667,
-           0.9933,
-           "linear"
-          ],
-          [
-           168.8,
-           1.0,
-           "linear"
-          ],
-          [
-           170.333333,
-           1.0,
-           "linear"
+           [
+            "L-w27-direction",
+            -0.05
+           ],
+           1,
+           "standard"
           ]
          ]
         },
-        "why": "shaft: dark brown with a light stripe on its upper side"
+        "why": "galleon arrow grows out of its two numbers: starts on \"START to point\", lands on \"di-REC-tion\" (P054b E5); dims at B029, fades at the B031 lead-in. Shaft: one eased draw (standard 0.4,0,0.2,1)."
        },
        {
         "id": "arrow-galleon-head",
@@ -531,123 +1996,41 @@
         "tracks": {
          "x": [
           [
-           167.5,
+           [
+            "L-w27-start",
+            -0.15
+           ],
            -16
           ],
           [
-           167.533333,
-           2.0,
-           "linear"
-          ],
-          [
-           167.566667,
-           7.0,
-           "linear"
-          ],
-          [
-           167.633333,
-           22.0,
-           "linear"
-          ],
-          [
-           167.733333,
-           49.0,
-           "linear"
-          ],
-          [
-           167.766667,
-           57.0,
-           "linear"
-          ],
-          [
-           167.833333,
-           81.0,
-           "linear"
-          ],
-          [
-           167.866667,
-           90.0,
-           "linear"
-          ],
-          [
-           168.0,
-           136.0,
-           "linear"
-          ],
-          [
-           168.066667,
-           161.0,
-           "linear"
-          ],
-          [
-           168.1,
-           171.0,
-           "linear"
-          ],
-          [
-           168.166667,
-           196.0,
-           "linear"
-          ],
-          [
-           168.233333,
-           216.0,
-           "linear"
-          ],
-          [
-           168.266667,
-           228.0,
-           "linear"
-          ],
-          [
-           168.333333,
-           247.0,
-           "linear"
-          ],
-          [
-           168.433333,
-           271.0,
-           "linear"
-          ],
-          [
-           168.5,
-           284.0,
-           "linear"
-          ],
-          [
-           168.566667,
-           291.0,
-           "linear"
-          ],
-          [
-           168.6,
-           292.0,
-           "linear"
-          ],
-          [
-           168.633333,
-           295.0,
-           "linear"
-          ],
-          [
-           168.766667,
-           295.0,
-           "linear"
-          ],
-          [
-           168.8,
+           [
+            "L-w27-direction",
+            -0.05
+           ],
            297.0,
-           "linear"
-          ],
-          [
-           170.333333,
-           297.0,
-           "linear"
+           "standard"
           ]
          ],
-         "y": -9.22
+         "y": -9.22,
+         "opacity": [
+          [
+           [
+            "L-w27-start",
+            -0.15
+           ],
+           0.0
+          ],
+          [
+           [
+            "L-w27-start",
+            -0.083
+           ],
+           1.0,
+           "linear"
+          ]
+         ]
         },
-        "why": "the head rides the growing tip"
+        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft"
        }
       ]
      },
@@ -665,118 +2048,151 @@
        0
       ],
       "time": [
-       168.383333,
+       [
+        "L-w27-meanings",
+        -0.3
+       ],
        1000000000.0
       ],
       "tracks": {
        "angle": 10.25,
        "opacity": [
         [
-         176.966667,
+         184.666667,
          1
         ],
         [
-         177.0,
+         184.7,
          1.0,
          "linear"
         ],
         [
-         177.2,
+         184.9,
          0.941,
          "linear"
         ],
         [
-         177.333333,
+         185.033333,
          0.812,
          "linear"
         ],
         [
-         177.666667,
+         185.366667,
          0.383,
          "linear"
         ],
         [
-         177.8,
+         185.5,
          0.324,
          "linear"
         ],
         [
-         184.0,
+         191.7,
          0.273,
          "linear"
         ],
         [
-         184.066667,
+         191.766667,
          0.31,
          "linear"
         ],
         [
-         184.266667,
+         191.966667,
          0.531,
          "linear"
         ],
         [
-         184.333333,
+         192.033333,
          0.63,
          "linear"
         ],
         [
-         184.4,
+         192.1,
          0.692,
          "linear"
         ],
         [
-         184.466667,
+         192.166667,
          0.789,
          "linear"
         ],
         [
-         184.533333,
+         192.233333,
          0.855,
          "linear"
         ],
         [
-         186.6,
-         0.855,
-         "linear"
-        ],
-        [
-         193.7,
+         [
+          "L-w30-one",
+          -0.2
+         ],
          0.855
         ],
         [
-         193.866667,
+         194.3,
+         0.855,
+         "linear"
+        ],
+        [
+         [
+          "L-w30-one",
+          0.25
+         ],
+         0.4703,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         0.4703
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.855,
+         "standard"
+        ],
+        [
+         204.19,
+         0.855
+        ],
+        [
+         204.356667,
          0.798,
          "linear"
         ],
         [
-         194.1,
+         204.59,
          0.555,
          "linear"
         ],
         [
-         194.266667,
+         204.756667,
          0.286,
          "linear"
         ],
         [
-         194.433333,
+         204.923333,
          0.08,
          "linear"
         ],
         [
-         194.566667,
+         205.056667,
          0.018,
          "linear"
         ],
         [
-         194.7,
+         205.19,
          0.0,
          "linear"
         ]
        ]
       },
-      "why": "second arrow, to the yacht (B027); dims in B029 Fades out at the B031 lead-in; a thin word-map ray replaces it.",
+      "why": "yacht arrow: a second word gets its direction on \"MEAN-ings\" (P054b E7); dims at B029, comes back with the yacht again.",
       "children": [
        {
         "id": "arrow-yacht-shaft",
@@ -806,107 +2222,23 @@
         "tracks": {
          "draw": [
           [
-           168.4,
+           [
+            "L-w27-meanings",
+            -0.3
+           ],
            0
           ],
           [
-           168.433333,
-           0.0,
-           "linear"
-          ],
-          [
-           168.466667,
-           0.0105,
-           "linear"
-          ],
-          [
-           168.5,
-           0.0351,
-           "linear"
-          ],
-          [
-           168.6,
-           0.1228,
-           "linear"
-          ],
-          [
-           168.7,
-           0.2351,
-           "linear"
-          ],
-          [
-           168.766667,
-           0.4035,
-           "linear"
-          ],
-          [
-           168.8,
-           0.4526,
-           "linear"
-          ],
-          [
-           168.833333,
-           0.5333,
-           "linear"
-          ],
-          [
-           168.866667,
-           0.6246,
-           "linear"
-          ],
-          [
-           168.9,
-           0.6667,
-           "linear"
-          ],
-          [
-           168.933333,
-           0.7404,
-           "linear"
-          ],
-          [
-           168.966667,
-           0.8316,
-           "linear"
-          ],
-          [
-           169.0,
-           0.8526,
-           "linear"
-          ],
-          [
-           169.033333,
-           0.9263,
-           "linear"
-          ],
-          [
-           169.066667,
-           0.9439,
-           "linear"
-          ],
-          [
-           169.1,
-           0.9789,
-           "linear"
-          ],
-          [
-           169.133333,
-           0.9895,
-           "linear"
-          ],
-          [
-           169.266667,
-           1.0,
-           "linear"
-          ],
-          [
-           170.333333,
-           1.0,
-           "linear"
+           [
+            "L-w27-meanings",
+            0.3
+           ],
+           1,
+           "standard"
           ]
          ]
         },
-        "why": "shaft: dark brown with a light stripe on its upper side"
+        "why": "yacht arrow: a second word gets its direction on \"MEAN-ings\" (P054b E7); dims at B029, comes back with the yacht again. Shaft: one eased draw (standard 0.4,0,0.2,1)."
        },
        {
         "id": "arrow-yacht-head",
@@ -932,148 +2264,41 @@
         "tracks": {
          "x": [
           [
-           168.4,
+           [
+            "L-w27-meanings",
+            -0.3
+           ],
            -16
           ],
           [
-           168.433333,
-           -1.080938,
-           "linear"
-          ],
-          [
-           168.466667,
-           4.763226,
-           "linear"
-          ],
-          [
-           168.5,
-           11.669197,
-           "linear"
-          ],
-          [
-           168.533333,
-           19.631585,
-           "linear"
-          ],
-          [
-           168.566667,
-           28.709535,
-           "linear"
-          ],
-          [
-           168.6,
-           39.019661,
-           "linear"
-          ],
-          [
-           168.633333,
-           50.735013,
-           "linear"
-          ],
-          [
-           168.666667,
-           64.008985,
-           "linear"
-          ],
-          [
-           168.7,
-           78.876713,
-           "linear"
-          ],
-          [
-           168.733333,
-           95.253277,
-           "linear"
-          ],
-          [
-           168.766667,
-           112.869332,
-           "linear"
-          ],
-          [
-           168.8,
-           131.360029,
-           "linear"
-          ],
-          [
-           168.833333,
-           150.271078,
-           "linear"
-          ],
-          [
-           168.866667,
-           169.127971,
-           "linear"
-          ],
-          [
-           168.9,
-           187.463694,
-           "linear"
-          ],
-          [
-           168.933333,
-           204.830368,
-           "linear"
-          ],
-          [
-           168.966667,
-           220.811844,
-           "linear"
-          ],
-          [
-           169.0,
-           235.05046,
-           "linear"
-          ],
-          [
-           169.033333,
-           247.28089,
-           "linear"
-          ],
-          [
-           169.066667,
-           257.359054,
-           "linear"
-          ],
-          [
-           169.1,
-           265.3022,
-           "linear"
-          ],
-          [
-           169.133333,
-           271.275479,
-           "linear"
-          ],
-          [
-           169.166667,
-           275.544162,
-           "linear"
-          ],
-          [
-           169.2,
-           278.44515,
-           "linear"
-          ],
-          [
-           169.233333,
-           280.330839,
-           "linear"
-          ],
-          [
-           169.266667,
+           [
+            "L-w27-meanings",
+            0.3
+           ],
            283.0,
-           "linear"
-          ],
-          [
-           170.333333,
-           283.0,
-           "linear"
+           "standard"
           ]
          ],
-         "y": -8.8
+         "y": -8.8,
+         "opacity": [
+          [
+           [
+            "L-w27-meanings",
+            -0.3
+           ],
+           0.0
+          ],
+          [
+           [
+            "L-w27-meanings",
+            -0.233
+           ],
+           1.0,
+           "linear"
+          ]
+         ]
         },
-        "why": "the head rides the growing tip"
+        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft"
        }
       ]
      },
@@ -1091,93 +2316,126 @@
        0
       ],
       "time": [
-       169.05,
+       [
+        "L-w27-meanings",
+        0.4
+       ],
        1000000000.0
       ],
       "tracks": {
        "angle": 168.68,
        "opacity": [
         [
-         176.966667,
+         184.666667,
          1
         ],
         [
-         177.0,
+         184.7,
          1.0,
          "linear"
         ],
         [
-         177.133333,
+         184.833333,
          0.995,
          "linear"
         ],
         [
-         177.333333,
+         185.033333,
          0.835,
          "linear"
         ],
         [
-         177.466667,
+         185.166667,
          0.659,
          "linear"
         ],
         [
-         177.533333,
+         185.233333,
          0.541,
          "linear"
         ],
         [
-         177.666667,
+         185.366667,
          0.393,
          "linear"
         ],
         [
-         177.8,
+         185.5,
          0.336,
          "linear"
         ],
         [
-         186.6,
+         [
+          "L-w30-one",
+          -0.2
+         ],
+         0.28
+        ],
+        [
+         194.3,
          0.279,
          "linear"
         ],
         [
-         193.7,
+         [
+          "L-w30-one",
+          0.25
+         ],
+         0.1535,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         0.1535
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         0.279,
+         "standard"
+        ],
+        [
+         204.19,
          0.279
         ],
         [
-         193.866667,
+         204.356667,
          0.26,
          "linear"
         ],
         [
-         194.1,
+         204.59,
          0.181,
          "linear"
         ],
         [
-         194.266667,
+         204.756667,
          0.093,
          "linear"
         ],
         [
-         194.433333,
+         204.923333,
          0.026,
          "linear"
         ],
         [
-         194.566667,
+         205.056667,
          0.006,
          "linear"
         ],
         [
-         194.7,
+         205.19,
          0.0,
          "linear"
         ]
        ]
       },
-      "why": "third arrow, to the runabout (B027); dims in B029 Fades out at the B031 lead-in; a thin word-map ray replaces it.",
+      "why": "runabout arrow: every word now points somewhere (\"better than\", P054b E8), ends before the value marks step back.",
       "children": [
        {
         "id": "arrow-runabout-shaft",
@@ -1207,117 +2465,23 @@
         "tracks": {
          "draw": [
           [
-           169.066667,
+           [
+            "L-w27-meanings",
+            0.4
+           ],
            0
           ],
           [
-           169.1,
-           0.0074,
-           "linear"
-          ],
-          [
-           169.133333,
-           0.0481,
-           "linear"
-          ],
-          [
-           169.166667,
-           0.0815,
-           "linear"
-          ],
-          [
-           169.2,
-           0.137,
-           "linear"
-          ],
-          [
-           169.233333,
-           0.2037,
-           "linear"
-          ],
-          [
-           169.266667,
-           0.237,
-           "linear"
-          ],
-          [
-           169.333333,
-           0.3963,
-           "linear"
-          ],
-          [
-           169.366667,
-           0.437,
-           "linear"
-          ],
-          [
-           169.433333,
-           0.6,
-           "linear"
-          ],
-          [
-           169.466667,
-           0.637,
-           "linear"
-          ],
-          [
-           169.5,
-           0.7185,
-           "linear"
-          ],
-          [
-           169.533333,
-           0.7889,
-           "linear"
-          ],
-          [
-           169.566667,
-           0.8259,
-           "linear"
-          ],
-          [
-           169.6,
-           0.8889,
-           "linear"
-          ],
-          [
-           169.633333,
-           0.9185,
-           "linear"
-          ],
-          [
-           169.666667,
-           0.963,
-           "linear"
-          ],
-          [
-           169.7,
-           0.9704,
-           "linear"
-          ],
-          [
-           169.733333,
-           0.9889,
-           "linear"
-          ],
-          [
-           169.766667,
-           1.0,
-           "linear"
-          ],
-          [
-           169.966667,
-           1.0,
-           "linear"
-          ],
-          [
-           170.0,
-           1.0,
-           "linear"
+           [
+            "L-w27-meanings",
+            1.0
+           ],
+           1,
+           "standard"
           ]
          ]
         },
-        "why": "shaft: dark brown with a light stripe on its upper side"
+        "why": "runabout arrow: every word now points somewhere (\"better than\", P054b E8), ends before the value marks step back. Shaft: one eased draw (standard 0.4,0,0.2,1)."
        },
        {
         "id": "arrow-runabout-head",
@@ -1343,153 +2507,41 @@
         "tracks": {
          "x": [
           [
-           169.066667,
+           [
+            "L-w27-meanings",
+            0.4
+           ],
            -16
           ],
           [
-           169.1,
-           7.441268,
-           "linear"
-          ],
-          [
-           169.133333,
-           16.915973,
-           "linear"
-          ],
-          [
-           169.166667,
-           28.123136,
-           "linear"
-          ],
-          [
-           169.2,
-           40.886163,
-           "linear"
-          ],
-          [
-           169.233333,
-           54.989196,
-           "linear"
-          ],
-          [
-           169.266667,
-           70.200323,
-           "linear"
-          ],
-          [
-           169.3,
-           86.296206,
-           "linear"
-          ],
-          [
-           169.333333,
-           103.033629,
-           "linear"
-          ],
-          [
-           169.366667,
-           120.167854,
-           "linear"
-          ],
-          [
-           169.4,
-           137.430401,
-           "linear"
-          ],
-          [
-           169.433333,
-           154.540597,
-           "linear"
-          ],
-          [
-           169.466667,
-           171.218831,
-           "linear"
-          ],
-          [
-           169.5,
-           187.165676,
-           "linear"
-          ],
-          [
-           169.533333,
-           202.076022,
-           "linear"
-          ],
-          [
-           169.566667,
-           215.665505,
-           "linear"
-          ],
-          [
-           169.6,
-           227.699387,
-           "linear"
-          ],
-          [
-           169.633333,
-           238.000044,
-           "linear"
-          ],
-          [
-           169.666667,
-           246.497686,
-           "linear"
-          ],
-          [
-           169.7,
-           253.233591,
-           "linear"
-          ],
-          [
-           169.733333,
-           258.331289,
-           "linear"
-          ],
-          [
-           169.766667,
-           262.008373,
-           "linear"
-          ],
-          [
-           169.8,
-           264.53853,
-           "linear"
-          ],
-          [
-           169.833333,
-           266.195881,
-           "linear"
-          ],
-          [
-           169.866667,
-           267.253651,
-           "linear"
-          ],
-          [
-           169.9,
-           267.942165,
-           "linear"
-          ],
-          [
-           169.933333,
-           268.420177,
-           "linear"
-          ],
-          [
-           169.966667,
-           268.795335,
-           "linear"
-          ],
-          [
-           170.0,
+           [
+            "L-w27-meanings",
+            1.0
+           ],
            270.0,
-           "linear"
+           "standard"
           ]
          ],
-         "y": -9.54
+         "y": -9.54,
+         "opacity": [
+          [
+           [
+            "L-w27-meanings",
+            0.4
+           ],
+           0.0
+          ],
+          [
+           [
+            "L-w27-meanings",
+            0.467
+           ],
+           1.0,
+           "linear"
+          ]
+         ]
         },
-        "why": "the head rides the growing tip"
+        "why": "arrow head locked to the shaft tip (same keys, same ease); hidden for the first 2 frames, so it never pops ahead of the shaft"
        }
       ]
      },
@@ -1507,43 +2559,73 @@
        0
       ],
       "time": [
-       177.25,
+       184.95,
        1000000000.0
       ],
       "tracks": {
        "angle": -162.2,
        "opacity": [
         [
-         193.7,
+         [
+          "L-w30-one",
+          -0.2
+         ],
          1.0
         ],
         [
-         193.866667,
+         [
+          "L-w30-one",
+          0.25
+         ],
+         0.55,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         0.55
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         1.0,
+         "standard"
+        ],
+        [
+         204.19,
+         1.0
+        ],
+        [
+         204.356667,
          0.933,
          "linear"
         ],
         [
-         194.1,
+         204.59,
          0.649,
          "linear"
         ],
         [
-         194.266667,
+         204.756667,
          0.334,
          "linear"
         ],
         [
-         194.433333,
+         204.923333,
          0.094,
          "linear"
         ],
         [
-         194.566667,
+         205.056667,
          0.021,
          "linear"
         ],
         [
-         194.7,
+         205.19,
          0.0,
          "linear"
         ]
@@ -1573,126 +2655,126 @@
         "tracks": {
          "draw": [
           [
-           177.266667,
+           184.966667,
            0
           ],
           [
-           177.3,
+           185.0,
            0.0,
            "linear"
           ],
           [
-           177.333333,
+           185.033333,
            0.0171,
            "linear"
           ],
           [
-           177.366667,
+           185.066667,
            0.041,
            "linear"
           ],
           [
-           177.4,
+           185.1,
            0.0512,
            "linear"
           ],
           [
-           177.433333,
+           185.133333,
            0.0751,
            "linear"
           ],
           [
-           177.466667,
+           185.166667,
            0.0887,
            "linear"
           ],
           [
-           177.566667,
+           185.266667,
            0.1536,
            "linear"
           ],
           [
-           177.766667,
+           185.466667,
            0.1706,
            "linear"
           ],
           [
-           177.833333,
+           185.533333,
            0.2355,
            "linear"
           ],
           [
-           177.933333,
+           185.633333,
            0.3481,
            "linear"
           ],
           [
-           177.966667,
+           185.666667,
            0.3823,
            "linear"
           ],
           [
-           178.0,
+           185.7,
            0.4232,
            "linear"
           ],
           [
-           178.033333,
+           185.733333,
            0.4573,
            "linear"
           ],
           [
-           178.133333,
+           185.833333,
            0.5802,
            "linear"
           ],
           [
-           178.2,
+           185.9,
            0.6485,
            "linear"
           ],
           [
-           178.266667,
+           185.966667,
            0.7235,
            "linear"
           ],
           [
-           178.333333,
+           186.033333,
            0.7952,
            "linear"
           ],
           [
-           178.4,
+           186.1,
            0.8601,
            "linear"
           ],
           [
-           178.433333,
+           186.133333,
            0.8805,
            "linear"
           ],
           [
-           178.466667,
+           186.166667,
            0.9113,
            "linear"
           ],
           [
-           178.533333,
+           186.233333,
            0.9556,
            "linear"
           ],
           [
-           178.6,
+           186.3,
            0.9863,
            "linear"
           ],
           [
-           178.633333,
+           186.333333,
            0.9966,
            "linear"
           ],
           [
-           179.0,
+           186.7,
            1.0,
            "linear"
           ]
@@ -1723,137 +2805,137 @@
         "tracks": {
          "draw": [
           [
-           177.266667,
+           184.966667,
            0
           ],
           [
-           177.3,
+           185.0,
            0.0,
            "linear"
           ],
           [
-           177.333333,
+           185.033333,
            0.0171,
            "linear"
           ],
           [
-           177.366667,
+           185.066667,
            0.041,
            "linear"
           ],
           [
-           177.4,
+           185.1,
            0.0512,
            "linear"
           ],
           [
-           177.433333,
+           185.133333,
            0.0751,
            "linear"
           ],
           [
-           177.466667,
+           185.166667,
            0.0887,
            "linear"
           ],
           [
-           177.566667,
+           185.266667,
            0.1536,
            "linear"
           ],
           [
-           177.766667,
+           185.466667,
            0.1706,
            "linear"
           ],
           [
-           177.833333,
+           185.533333,
            0.2355,
            "linear"
           ],
           [
-           177.933333,
+           185.633333,
            0.3481,
            "linear"
           ],
           [
-           177.966667,
+           185.666667,
            0.3823,
            "linear"
           ],
           [
-           178.0,
+           185.7,
            0.4232,
            "linear"
           ],
           [
-           178.033333,
+           185.733333,
            0.4573,
            "linear"
           ],
           [
-           178.133333,
+           185.833333,
            0.5802,
            "linear"
           ],
           [
-           178.2,
+           185.9,
            0.6485,
            "linear"
           ],
           [
-           178.266667,
+           185.966667,
            0.7235,
            "linear"
           ],
           [
-           178.333333,
+           186.033333,
            0.7952,
            "linear"
           ],
           [
-           178.4,
+           186.1,
            0.8601,
            "linear"
           ],
           [
-           178.433333,
+           186.133333,
            0.8805,
            "linear"
           ],
           [
-           178.466667,
+           186.166667,
            0.9113,
            "linear"
           ],
           [
-           178.533333,
+           186.233333,
            0.9556,
            "linear"
           ],
           [
-           178.6,
+           186.3,
            0.9863,
            "linear"
           ],
           [
-           178.633333,
+           186.333333,
            0.9966,
            "linear"
           ],
           [
-           179.0,
+           186.7,
            1.0,
            "linear"
           ]
          ],
          "opacity": [
           [
-           187.0,
+           194.7,
            0.0
           ],
           [
-           187.266667,
+           194.966667,
            1.0,
            "linear"
           ]
@@ -1885,266 +2967,266 @@
         "tracks": {
          "x": [
           [
-           177.266667,
+           184.966667,
            -16
           ],
           [
-           177.3,
+           185.0,
            -1.947006,
            "linear"
           ],
           [
-           177.333333,
+           185.033333,
            2.6307,
            "linear"
           ],
           [
-           177.366667,
+           185.066667,
            7.4725,
            "linear"
           ],
           [
-           177.4,
+           185.1,
            12.4195,
            "linear"
           ],
           [
-           177.433333,
+           185.133333,
            17.2981,
            "linear"
           ],
           [
-           177.466667,
+           185.166667,
            21.9942,
            "linear"
           ],
           [
-           177.5,
+           185.2,
            26.4511,
            "linear"
           ],
           [
-           177.533333,
+           185.233333,
            30.6611,
            "linear"
           ],
           [
-           177.566667,
+           185.266667,
            34.6618,
            "linear"
           ],
           [
-           177.6,
+           185.3,
            38.5348,
            "linear"
           ],
           [
-           177.633333,
+           185.333333,
            42.3967,
            "linear"
           ],
           [
-           177.666667,
+           185.366667,
            46.4143,
            "linear"
           ],
           [
-           177.7,
+           185.4,
            50.7608,
            "linear"
           ],
           [
-           177.733333,
+           185.433333,
            55.6066,
            "linear"
           ],
           [
-           177.766667,
+           185.466667,
            61.096,
            "linear"
           ],
           [
-           177.8,
+           185.5,
            67.3279,
            "linear"
           ],
           [
-           177.833333,
+           185.533333,
            74.3451,
            "linear"
           ],
           [
-           177.866667,
+           185.566667,
            82.1339,
            "linear"
           ],
           [
-           177.9,
+           185.6,
            90.6315,
            "linear"
           ],
           [
-           177.933333,
+           185.633333,
            99.7403,
            "linear"
           ],
           [
-           177.966667,
+           185.666667,
            109.3436,
            "linear"
           ],
           [
-           178.0,
+           185.7,
            119.3197,
            "linear"
           ],
           [
-           178.033333,
+           185.733333,
            129.553,
            "linear"
           ],
           [
-           178.066667,
+           185.766667,
            139.9393,
            "linear"
           ],
           [
-           178.1,
+           185.8,
            150.3882,
            "linear"
           ],
           [
-           178.133333,
+           185.833333,
            160.8217,
            "linear"
           ],
           [
-           178.166667,
+           185.866667,
            171.1714,
            "linear"
           ],
           [
-           178.2,
+           185.9,
            181.3748,
            "linear"
           ],
           [
-           178.233333,
+           185.933333,
            191.3715,
            "linear"
           ],
           [
-           178.266667,
+           185.966667,
            201.1004,
            "linear"
           ],
           [
-           178.3,
+           186.0,
            210.4982,
            "linear"
           ],
           [
-           178.333333,
+           186.033333,
            219.4987,
            "linear"
           ],
           [
-           178.366667,
+           186.066667,
            228.0341,
            "linear"
           ],
           [
-           178.4,
+           186.1,
            236.0367,
            "linear"
           ],
           [
-           178.433333,
+           186.133333,
            243.442,
            "linear"
           ],
           [
-           178.466667,
+           186.166667,
            250.192,
            "linear"
           ],
           [
-           178.5,
+           186.2,
            256.2396,
            "linear"
           ],
           [
-           178.533333,
+           186.233333,
            261.5526,
            "linear"
           ],
           [
-           178.566667,
+           186.266667,
            266.1183,
            "linear"
           ],
           [
-           178.6,
+           186.3,
            269.9463,
            "linear"
           ],
           [
-           178.633333,
+           186.333333,
            273.0704,
            "linear"
           ],
           [
-           178.666667,
+           186.366667,
            275.547,
            "linear"
           ],
           [
-           178.7,
+           186.4,
            277.451,
            "linear"
           ],
           [
-           178.733333,
+           186.433333,
            278.8696,
            "linear"
           ],
           [
-           178.766667,
+           186.466667,
            279.8941,
            "linear"
           ],
           [
-           178.8,
+           186.5,
            280.6133,
            "linear"
           ],
           [
-           178.833333,
+           186.533333,
            281.1064,
            "linear"
           ],
           [
-           178.866667,
+           186.566667,
            281.4394,
            "linear"
           ],
           [
-           178.9,
+           186.6,
            281.6638,
            "linear"
           ],
           [
-           178.933333,
+           186.633333,
            281.8163,
            "linear"
           ],
           [
-           178.966667,
+           186.666667,
            281.9217,
            "linear"
           ],
           [
-           179.0,
+           186.7,
            282.131,
            "linear"
           ]
@@ -2169,43 +3251,73 @@
        0
       ],
       "time": [
-       177.25,
+       184.95,
        1000000000.0
       ],
       "tracks": {
        "angle": -158.44,
        "opacity": [
         [
-         193.7,
+         [
+          "L-w30-one",
+          -0.2
+         ],
          1.0
         ],
         [
-         193.866667,
+         [
+          "L-w30-one",
+          0.25
+         ],
+         0.55,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         0.55
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         1.0,
+         "standard"
+        ],
+        [
+         204.19,
+         1.0
+        ],
+        [
+         204.356667,
          0.933,
          "linear"
         ],
         [
-         194.1,
+         204.59,
          0.649,
          "linear"
         ],
         [
-         194.266667,
+         204.756667,
          0.334,
          "linear"
         ],
         [
-         194.433333,
+         204.923333,
          0.094,
          "linear"
         ],
         [
-         194.566667,
+         205.056667,
          0.021,
          "linear"
         ],
         [
-         194.7,
+         205.19,
          0.0,
          "linear"
         ]
@@ -2235,71 +3347,71 @@
         "tracks": {
          "draw": [
           [
-           177.266667,
+           184.966667,
            0
           ],
           [
-           177.3,
+           185.0,
            0.0129,
            "linear"
           ],
           [
-           177.433333,
+           185.133333,
            0.1116,
            "linear"
           ],
           [
-           177.633333,
+           185.333333,
            0.3133,
            "linear"
           ],
           [
-           177.7,
+           185.4,
            0.3906,
            "linear"
           ],
           [
-           177.733333,
+           185.433333,
            0.4249,
            "linear"
           ],
           [
-           177.766667,
+           185.466667,
            0.4721,
            "linear"
           ],
           [
-           177.933333,
+           185.633333,
            0.6652,
            "linear"
           ],
           [
-           178.033333,
+           185.733333,
            0.7725,
            "linear"
           ],
           [
-           178.2,
+           185.9,
            0.9142,
            "linear"
           ],
           [
-           178.266667,
+           185.966667,
            0.9614,
            "linear"
           ],
           [
-           178.3,
+           186.0,
            0.9785,
            "linear"
           ],
           [
-           178.4,
+           186.1,
            1.0,
            "linear"
           ],
           [
-           179.0,
+           186.7,
            1.0,
            "linear"
           ]
@@ -2330,82 +3442,82 @@
         "tracks": {
          "draw": [
           [
-           177.266667,
+           184.966667,
            0
           ],
           [
-           177.3,
+           185.0,
            0.0129,
            "linear"
           ],
           [
-           177.433333,
+           185.133333,
            0.1116,
            "linear"
           ],
           [
-           177.633333,
+           185.333333,
            0.3133,
            "linear"
           ],
           [
-           177.7,
+           185.4,
            0.3906,
            "linear"
           ],
           [
-           177.733333,
+           185.433333,
            0.4249,
            "linear"
           ],
           [
-           177.766667,
+           185.466667,
            0.4721,
            "linear"
           ],
           [
-           177.933333,
+           185.633333,
            0.6652,
            "linear"
           ],
           [
-           178.033333,
+           185.733333,
            0.7725,
            "linear"
           ],
           [
-           178.2,
+           185.9,
            0.9142,
            "linear"
           ],
           [
-           178.266667,
+           185.966667,
            0.9614,
            "linear"
           ],
           [
-           178.3,
+           186.0,
            0.9785,
            "linear"
           ],
           [
-           178.4,
+           186.1,
            1.0,
            "linear"
           ],
           [
-           179.0,
+           186.7,
            1.0,
            "linear"
           ]
          ],
          "opacity": [
           [
-           187.0,
+           194.7,
            0.0
           ],
           [
-           187.266667,
+           194.966667,
            1.0,
            "linear"
           ]
@@ -2437,71 +3549,71 @@
         "tracks": {
          "x": [
           [
-           177.266667,
+           184.966667,
            -16
           ],
           [
-           177.3,
+           185.0,
            0.954,
            "linear"
           ],
           [
-           177.433333,
+           185.133333,
            22.8958,
            "linear"
           ],
           [
-           177.633333,
+           185.333333,
            67.7334,
            "linear"
           ],
           [
-           177.7,
+           185.4,
            84.9052,
            "linear"
           ],
           [
-           177.733333,
+           185.433333,
            92.5372,
            "linear"
           ],
           [
-           177.766667,
+           185.466667,
            103.0311,
            "linear"
           ],
           [
-           177.933333,
+           185.633333,
            145.9607,
            "linear"
           ],
           [
-           178.033333,
+           185.733333,
            169.8105,
            "linear"
           ],
           [
-           178.2,
+           185.9,
            201.2922,
            "linear"
           ],
           [
-           178.266667,
+           185.966667,
            211.7861,
            "linear"
           ],
           [
-           178.3,
+           186.0,
            215.6021,
            "linear"
           ],
           [
-           178.4,
+           186.1,
            220.372,
            "linear"
           ],
           [
-           179.0,
+           186.7,
            220.372,
            "linear"
           ]
@@ -2526,43 +3638,73 @@
        0
       ],
       "time": [
-       183.783333,
+       191.483333,
        1000000000.0
       ],
       "tracks": {
        "angle": 10.25,
        "opacity": [
         [
-         193.7,
+         [
+          "L-w30-one",
+          -0.2
+         ],
          1.0
         ],
         [
-         193.866667,
+         [
+          "L-w30-one",
+          0.25
+         ],
+         0.55,
+         "standard"
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.47
+         ],
+         0.55
+        ],
+        [
+         [
+          "L-w30-direction",
+          -0.02
+         ],
+         1.0,
+         "standard"
+        ],
+        [
+         204.19,
+         1.0
+        ],
+        [
+         204.356667,
          0.933,
          "linear"
         ],
         [
-         194.1,
+         204.59,
          0.649,
          "linear"
         ],
         [
-         194.266667,
+         204.756667,
          0.334,
          "linear"
         ],
         [
-         194.433333,
+         204.923333,
          0.094,
          "linear"
         ],
         [
-         194.566667,
+         205.056667,
          0.021,
          "linear"
         ],
         [
-         194.7,
+         205.19,
          0.0,
          "linear"
         ]
@@ -2592,106 +3734,106 @@
         "tracks": {
          "draw": [
           [
-           183.8,
+           191.5,
            0
           ],
           [
-           183.833333,
+           191.533333,
            0.0,
            "linear"
           ],
           [
-           183.866667,
+           191.566667,
            0.0281,
            "linear"
           ],
           [
-           183.966667,
+           191.666667,
            0.1088,
            "linear"
           ],
           [
-           184.033333,
+           191.733333,
            0.1719,
            "linear"
           ],
           [
-           184.233333,
+           191.933333,
            0.414,
            "linear"
           ],
           [
-           184.266667,
+           191.966667,
            0.4596,
            "linear"
           ],
           [
-           184.3,
+           192.0,
            0.5158,
            "linear"
           ],
           [
-           184.433333,
+           192.133333,
            0.6667,
            "linear"
           ],
           [
-           184.466667,
+           192.166667,
            0.7193,
            "linear"
           ],
           [
-           184.533333,
+           192.233333,
            0.7965,
            "linear"
           ],
           [
-           184.6,
+           192.3,
            0.8667,
            "linear"
           ],
           [
-           184.633333,
+           192.333333,
            0.8877,
            "linear"
           ],
           [
-           184.666667,
+           192.366667,
            0.9263,
            "linear"
           ],
           [
-           184.7,
+           192.4,
            0.9439,
            "linear"
           ],
           [
-           184.733333,
+           192.433333,
            0.9754,
            "linear"
           ],
           [
-           184.766667,
+           192.466667,
            1.0,
            "linear"
           ],
           [
-           184.8,
+           192.5,
            1.0,
            "linear"
           ],
           [
-           184.833333,
+           192.533333,
            1.0,
            "linear"
           ],
           [
-           184.9,
+           192.6,
            1.0,
            "linear"
           ],
           [
-           185.066667,
+           192.766667,
            1.0,
            "linear"
           ]
@@ -2723,196 +3865,196 @@
         "tracks": {
          "x": [
           [
-           183.8,
+           191.5,
            -16
           ],
           [
-           183.833333,
+           191.533333,
            1.064873,
            "linear"
           ],
           [
-           183.866667,
+           191.566667,
            7.471381,
            "linear"
           ],
           [
-           183.9,
+           191.6,
            14.785578,
            "linear"
           ],
           [
-           183.933333,
+           191.633333,
            22.840917,
            "linear"
           ],
           [
-           183.966667,
+           191.666667,
            31.51502,
            "linear"
           ],
           [
-           184.0,
+           191.7,
            40.743955,
            "linear"
           ],
           [
-           184.033333,
+           191.733333,
            50.494702,
            "linear"
           ],
           [
-           184.066667,
+           191.766667,
            60.745406,
            "linear"
           ],
           [
-           184.1,
+           191.8,
            71.462768,
            "linear"
           ],
           [
-           184.133333,
+           191.833333,
            82.596566,
            "linear"
           ],
           [
-           184.166667,
+           191.866667,
            94.082098,
            "linear"
           ],
           [
-           184.2,
+           191.9,
            105.850175,
            "linear"
           ],
           [
-           184.233333,
+           191.933333,
            117.81974,
            "linear"
           ],
           [
-           184.266667,
+           191.966667,
            129.897389,
            "linear"
           ],
           [
-           184.3,
+           192.0,
            141.991238,
            "linear"
           ],
           [
-           184.333333,
+           192.033333,
            154.018509,
            "linear"
           ],
           [
-           184.366667,
+           192.066667,
            165.927621,
            "linear"
           ],
           [
-           184.4,
+           192.1,
            177.673369,
            "linear"
           ],
           [
-           184.433333,
+           192.133333,
            189.21798,
            "linear"
           ],
           [
-           184.466667,
+           192.166667,
            200.500139,
            "linear"
           ],
           [
-           184.5,
+           192.2,
            211.428652,
            "linear"
           ],
           [
-           184.533333,
+           192.233333,
            221.91135,
            "linear"
           ],
           [
-           184.566667,
+           192.266667,
            231.854642,
            "linear"
           ],
           [
-           184.6,
+           192.3,
            241.189724,
            "linear"
           ],
           [
-           184.633333,
+           192.333333,
            249.867653,
            "linear"
           ],
           [
-           184.666667,
+           192.366667,
            257.853653,
            "linear"
           ],
           [
-           184.7,
+           192.4,
            265.102327,
            "linear"
           ],
           [
-           184.733333,
+           192.433333,
            271.55823,
            "linear"
           ],
           [
-           184.766667,
+           192.466667,
            277.161752,
            "linear"
           ],
           [
-           184.8,
+           192.5,
            281.863044,
            "linear"
           ],
           [
-           184.833333,
+           192.533333,
            285.649528,
            "linear"
           ],
           [
-           184.866667,
+           192.566667,
            288.550989,
            "linear"
           ],
           [
-           184.9,
+           192.6,
            290.650179,
            "linear"
           ],
           [
-           184.933333,
+           192.633333,
            292.072906,
            "linear"
           ],
           [
-           184.966667,
+           192.666667,
            292.97177,
            "linear"
           ],
           [
-           185.0,
+           192.7,
            293.493891,
            "linear"
           ],
           [
-           185.033333,
+           192.733333,
            293.774734,
            "linear"
           ],
           [
-           185.066667,
+           192.766667,
            294.0,
            "linear"
           ]
@@ -2937,7 +4079,10 @@
        0.5
       ],
       "time": [
-       166.766667,
+       [
+        "L-w27-center",
+        -0.5
+       ],
        1000000000.0
       ],
       "path": {
@@ -2955,38 +4100,502 @@
       "tracks": {
        "scale": [
         [
-         166.8,
+         [
+          "L-w27-center",
+          -0.5
+         ],
          0.35
         ],
         [
-         166.933333,
-         0.6,
-         "linear"
-        ],
-        [
-         167.066667,
-         0.85,
-         "linear"
-        ],
-        [
-         167.2,
+         [
+          "L-w27-center",
+          -0.2
+         ],
          1.0,
-         "linear"
+         "decelerate"
         ]
        ],
        "opacity": [
         [
-         166.766667,
+         [
+          "L-w27-center",
+          -0.5
+         ],
          0.0
         ],
         [
-         166.9,
+         [
+          "L-w27-center",
+          -0.2
+         ],
          1.0,
-         "linear"
+         "decelerate"
         ]
        ]
       },
-      "why": "the centre is marked just before the arrows leave it (B027)"
+      "why": "the centre every arrow starts from; appears as \"from the CEN-ter\" is said (P054b E1: one eased scale+fade 0.30 s, settled 0.20 s before the word)"
+     }
+    ]
+   },
+   {
+    "id": "word-tags",
+    "type": "group",
+    "why": "P054b: \"to each WORD\" made literal: each boat is a word on the tray (P048 ink, no plaque). Un-held film clock.",
+    "children": [
+     {
+      "id": "tag-galleon",
+      "type": "image",
+      "asset": "j0069-ink-galleon",
+      "box": [
+       741.25,
+       263.5,
+       138.0,
+       49.25
+      ],
+      "why": "the word \"galleon\" written on the tray beside its boat, on \"to each WORD\" (P054b E2: left-to-right wipe 0.35 s, 67 ms stagger); follows its arrow (B029 dim, B031 fade)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "L-w27-word",
+          -0.584
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w27-word",
+          -0.234
+         ],
+         1.0,
+         "decelerate"
+        ],
+        [
+         184.666667,
+         1
+        ],
+        [
+         184.7,
+         1.0,
+         "linear"
+        ],
+        [
+         184.833333,
+         0.986,
+         "linear"
+        ],
+        [
+         184.966667,
+         0.891,
+         "linear"
+        ],
+        [
+         185.166667,
+         0.641,
+         "linear"
+        ],
+        [
+         185.233333,
+         0.533,
+         "linear"
+        ],
+        [
+         185.366667,
+         0.377,
+         "linear"
+        ],
+        [
+         185.5,
+         0.321,
+         "linear"
+        ],
+        [
+         194.3,
+         0.256,
+         "linear"
+        ],
+        [
+         204.19,
+         0.256
+        ],
+        [
+         204.356667,
+         0.239,
+         "linear"
+        ],
+        [
+         204.59,
+         0.166,
+         "linear"
+        ],
+        [
+         204.756667,
+         0.086,
+         "linear"
+        ],
+        [
+         204.923333,
+         0.024,
+         "linear"
+        ],
+        [
+         205.056667,
+         0.005,
+         "linear"
+        ],
+        [
+         205.19,
+         0.0,
+         "linear"
+        ]
+       ],
+       "revealRight": [
+        [
+         [
+          "L-w27-word",
+          -0.584
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w27-word",
+          -0.234
+         ],
+         1.0,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "tag-yacht",
+      "type": "image",
+      "asset": "j0069-ink-yacht",
+      "box": [
+       822.0,
+       432.75,
+       113.5,
+       49.75
+      ],
+      "why": "the word \"yacht\" on the tray beside its boat (P054b E2); stays readable through B029-B030 (the yacht is talked about), fades at the B031 lead-in",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "L-w27-word",
+          -0.517
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w27-word",
+          -0.167
+         ],
+         1.0,
+         "decelerate"
+        ],
+        [
+         204.19,
+         1.0
+        ],
+        [
+         204.356667,
+         0.933,
+         "linear"
+        ],
+        [
+         204.59,
+         0.649,
+         "linear"
+        ],
+        [
+         204.756667,
+         0.334,
+         "linear"
+        ],
+        [
+         204.923333,
+         0.094,
+         "linear"
+        ],
+        [
+         205.056667,
+         0.021,
+         "linear"
+        ],
+        [
+         205.19,
+         0.0,
+         "linear"
+        ]
+       ],
+       "revealRight": [
+        [
+         [
+          "L-w27-word",
+          -0.517
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w27-word",
+          -0.167
+         ],
+         1.0,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "tag-runabout",
+      "type": "image",
+      "asset": "j0069-ink-runabout",
+      "box": [
+       315.0,
+       440.0,
+       171.25,
+       37.25
+      ],
+      "why": "the word \"runabout\" on the tray above its boat (J0128: moved off the \"More recent designs\" label), clear of the canoe/kayak rise (P054b E2, V6); follows its arrow (B029 dim, B031 fade)",
+      "tracks": {
+       "opacity": [
+        [
+         [
+          "L-w27-word",
+          -0.45
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w27-word",
+          -0.1
+         ],
+         1.0,
+         "decelerate"
+        ],
+        [
+         184.666667,
+         1
+        ],
+        [
+         184.7,
+         1.0,
+         "linear"
+        ],
+        [
+         184.833333,
+         0.995,
+         "linear"
+        ],
+        [
+         185.033333,
+         0.835,
+         "linear"
+        ],
+        [
+         185.166667,
+         0.659,
+         "linear"
+        ],
+        [
+         185.233333,
+         0.541,
+         "linear"
+        ],
+        [
+         185.366667,
+         0.393,
+         "linear"
+        ],
+        [
+         185.5,
+         0.336,
+         "linear"
+        ],
+        [
+         194.3,
+         0.279,
+         "linear"
+        ],
+        [
+         204.19,
+         0.279
+        ],
+        [
+         204.356667,
+         0.26,
+         "linear"
+        ],
+        [
+         204.59,
+         0.181,
+         "linear"
+        ],
+        [
+         204.756667,
+         0.093,
+         "linear"
+        ],
+        [
+         204.923333,
+         0.026,
+         "linear"
+        ],
+        [
+         205.056667,
+         0.006,
+         "linear"
+        ],
+        [
+         205.19,
+         0.0,
+         "linear"
+        ]
+       ],
+       "revealRight": [
+        [
+         [
+          "L-w27-word",
+          -0.45
+         ],
+         0.0
+        ],
+        [
+         [
+          "L-w27-word",
+          -0.1
+         ],
+         1.0,
+         "decelerate"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "underline-galleon",
+      "type": "path",
+      "path": {
+       "d": "M 881.25 306.75 Q 811.25 311.75 745.25 309.25",
+       "strokes": [
+        {
+         "color": "rgb(34,24,13)",
+         "width": 2,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "ink underline drawn from the arrow tip under \"galleon\" on \"fits WORDS\": the direction belongs to the word (P054b E6); follows the galleon tag",
+      "tracks": {
+       "draw": [
+        [
+         [
+          "L-w27-words",
+          -0.45
+         ],
+         0
+        ],
+        [
+         [
+          "L-w27-words",
+          -0.1
+         ],
+         1,
+         "decelerate"
+        ]
+       ],
+       "opacity": [
+        [
+         [
+          "L-w27-words",
+          -0.45
+         ],
+         1.0
+        ],
+        [
+         184.666667,
+         1
+        ],
+        [
+         184.7,
+         1.0,
+         "linear"
+        ],
+        [
+         184.833333,
+         0.986,
+         "linear"
+        ],
+        [
+         184.966667,
+         0.891,
+         "linear"
+        ],
+        [
+         185.166667,
+         0.641,
+         "linear"
+        ],
+        [
+         185.233333,
+         0.533,
+         "linear"
+        ],
+        [
+         185.366667,
+         0.377,
+         "linear"
+        ],
+        [
+         185.5,
+         0.321,
+         "linear"
+        ],
+        [
+         194.3,
+         0.256,
+         "linear"
+        ],
+        [
+         204.19,
+         0.256
+        ],
+        [
+         204.356667,
+         0.239,
+         "linear"
+        ],
+        [
+         204.59,
+         0.166,
+         "linear"
+        ],
+        [
+         204.756667,
+         0.086,
+         "linear"
+        ],
+        [
+         204.923333,
+         0.024,
+         "linear"
+        ],
+        [
+         205.056667,
+         0.005,
+         "linear"
+        ],
+        [
+         205.19,
+         0.0,
+         "linear"
+        ]
+       ]
+      }
      }
     ]
    },
@@ -2994,7 +4603,7 @@
     "id": "pulses",
     "type": "group",
     "time": [
-     174.666667,
+     182.366667,
      1000000000.0
     ],
     "why": "rings that pulse on a point the narration asks about Fades out at the B031 lead-in (5812-5841) as the word map takes over.",
@@ -3003,8 +4612,8 @@
       "id": "pulse-origin",
       "type": "path",
       "time": [
-       174.866667,
-       176.366667
+       182.566667,
+       184.066667
       ],
       "path": {
        "d": "M 672.10 488.60 a 15.30 7.80 0 1 0 30.60 0 a 15.30 7.80 0 1 0 -30.60 0",
@@ -3018,141 +4627,141 @@
       "tracks": {
        "opacity": [
         [
-         174.858333,
+         182.558333,
          0.0
         ],
         [
-         174.891667,
+         182.591667,
          0.01,
          "hold"
         ],
         [
-         174.925,
+         182.625,
          0.05,
          "hold"
         ],
         [
-         174.958333,
+         182.658333,
          0.11,
          "hold"
         ],
         [
-         175.058333,
+         182.758333,
          0.12,
          "hold"
         ],
         [
-         175.091667,
+         182.791667,
          0.41,
          "hold"
         ],
         [
-         175.158333,
+         182.858333,
          0.43,
          "hold"
         ],
         [
-         175.191667,
+         182.891667,
          0.45,
          "hold"
         ],
         [
-         175.225,
+         182.925,
          0.48,
          "hold"
         ],
         [
-         175.258333,
+         182.958333,
          0.54,
          "hold"
         ],
         [
-         175.325,
+         183.025,
          1.0,
          "smooth"
         ],
         [
-         175.558334,
+         183.258334,
          1.0,
          "linear"
         ],
         [
-         175.691667,
+         183.391667,
          0.69,
          "smooth"
         ],
         [
-         175.725,
+         183.425,
          0.62,
          "hold"
         ],
         [
-         175.791667,
+         183.491667,
          0.6,
          "hold"
         ],
         [
-         175.825,
+         183.525,
          0.55,
          "hold"
         ],
         [
-         175.891667,
+         183.591667,
          0.27,
          "hold"
         ],
         [
-         175.925,
+         183.625,
          0.25,
          "hold"
         ],
         [
-         175.991667,
+         183.691667,
          0.2,
          "hold"
         ],
         [
-         176.025,
+         183.725,
          0.16,
          "hold"
         ],
         [
-         176.058333,
+         183.758333,
          0.1,
          "hold"
         ],
         [
-         176.091667,
+         183.791667,
          0.09,
          "hold"
         ],
         [
-         176.125,
+         183.825,
          0.07,
          "hold"
         ],
         [
-         176.191667,
+         183.891667,
          0.06,
          "hold"
         ],
         [
-         176.225,
+         183.925,
          0.05,
          "hold"
         ],
         [
-         176.258333,
+         183.958333,
          0.04,
          "hold"
         ],
         [
-         176.291667,
+         183.991667,
          0.05,
          "hold"
         ],
         [
-         176.325,
+         184.025,
          0.0,
          "hold"
         ]
@@ -3164,8 +4773,8 @@
       "id": "pulse-yacht",
       "type": "path",
       "time": [
-       179.666667,
-       180.633333
+       187.366667,
+       188.333333
       ],
       "path": {
        "d": "M 982.80 547.10 a 16.20 8.30 0 1 0 32.40 0 a 16.20 8.30 0 1 0 -32.40 0",
@@ -3179,106 +4788,106 @@
       "tracks": {
        "opacity": [
         [
-         179.658333,
+         187.358333,
          0.0
         ],
         [
-         179.725,
+         187.425,
          0.19,
          "hold"
         ],
         [
-         179.758333,
+         187.458333,
          0.21,
          "hold"
         ],
         [
-         179.791667,
+         187.491667,
          0.24,
          "hold"
         ],
         [
-         179.825,
+         187.525,
          0.45,
          "hold"
         ],
         [
-         179.858333,
+         187.558333,
          0.47,
          "hold"
         ],
         [
-         179.891667,
+         187.591667,
          0.54,
          "hold"
         ],
         [
-         179.925,
+         187.625,
          0.98,
          "smooth"
         ],
         [
-         180.025,
+         187.725,
          1.0,
          "hold"
         ],
         [
-         180.158333,
+         187.858333,
          0.69,
          "smooth"
         ],
         [
-         180.191667,
+         187.891667,
          0.64,
          "hold"
         ],
         [
-         180.225,
+         187.925,
          0.6,
          "hold"
         ],
         [
-         180.258333,
+         187.958333,
          0.26,
          "smooth"
         ],
         [
-         180.291667,
+         187.991667,
          0.25,
          "hold"
         ],
         [
-         180.325,
+         188.025,
          0.21,
          "hold"
         ],
         [
-         180.358333,
+         188.058333,
          0.18,
          "hold"
         ],
         [
-         180.391667,
+         188.091667,
          0.15,
          "hold"
         ],
         [
-         180.425,
+         188.125,
          0.14,
          "hold"
         ],
         [
-         180.458333,
+         188.158333,
          0.12,
          "hold"
         ],
         [
-         180.525,
+         188.225,
          0.1,
          "hold"
         ],
         [
-         180.591667,
+         188.291667,
          0.0,
          "hold"
         ]
@@ -3287,524 +4896,87 @@
       "why": "\"Now look at the yacht\": its point pulses (B029)"
      },
      {
-      "id": "pulse-kayak",
-      "type": "path",
-      "time": [
-       187.433333,
-       188.433333
-      ],
-      "path": {
-       "d": "M 386.50 396.10 a 12.00 6.30 0 1 0 24.00 0 a 12.00 6.30 0 1 0 -24.00 0",
-       "strokes": [
-        {
-         "color": "rgb(122,111,83)",
-         "width": 2
-        }
-       ]
-      },
-      "tracks": {
-       "opacity": [
-        [
-         187.425,
-         0.0
-        ],
-        [
-         187.491667,
-         0.08,
-         "hold"
-        ],
-        [
-         187.525,
-         0.23,
-         "hold"
-        ],
-        [
-         187.558333,
-         0.32,
-         "hold"
-        ],
-        [
-         187.591667,
-         0.49,
-         "hold"
-        ],
-        [
-         187.625,
-         0.53,
-         "hold"
-        ],
-        [
-         187.658333,
-         0.58,
-         "hold"
-        ],
-        [
-         187.691667,
-         1.0,
-         "smooth"
-        ],
-        [
-         187.891667,
-         0.74,
-         "hold"
-        ],
-        [
-         187.991667,
-         0.6,
-         "hold"
-        ],
-        [
-         188.125,
-         0.35,
-         "hold"
-        ],
-        [
-         188.258333,
-         0.15,
-         "hold"
-        ],
-        [
-         188.391667,
-         0.0,
-         "hold"
-        ]
-       ]
-      },
-      "why": "the kayak's point pulses before the two are grouped (B030) J0027 (P001 #21): moved 26 px down with the kayak/canoe."
-     },
-     {
-      "id": "pulse-canoe",
-      "type": "path",
-      "time": [
-       187.433333,
-       188.433333
-      ],
-      "path": {
-       "d": "M 451.80 400.50 a 12.00 6.30 0 1 0 24.00 0 a 12.00 6.30 0 1 0 -24.00 0",
-       "strokes": [
-        {
-         "color": "rgb(122,111,83)",
-         "width": 2
-        }
-       ]
-      },
-      "tracks": {
-       "opacity": [
-        [
-         187.425,
-         0.0
-        ],
-        [
-         187.491667,
-         0.08,
-         "hold"
-        ],
-        [
-         187.525,
-         0.23,
-         "hold"
-        ],
-        [
-         187.558333,
-         0.32,
-         "hold"
-        ],
-        [
-         187.591667,
-         0.49,
-         "hold"
-        ],
-        [
-         187.625,
-         0.53,
-         "hold"
-        ],
-        [
-         187.658333,
-         0.58,
-         "hold"
-        ],
-        [
-         187.691667,
-         1.0,
-         "smooth"
-        ],
-        [
-         187.891667,
-         0.74,
-         "hold"
-        ],
-        [
-         187.991667,
-         0.6,
-         "hold"
-        ],
-        [
-         188.125,
-         0.35,
-         "hold"
-        ],
-        [
-         188.258333,
-         0.15,
-         "hold"
-        ],
-        [
-         188.391667,
-         0.0,
-         "hold"
-        ]
-       ]
-      },
-      "why": "and the canoe's point (B030) J0027 (P001 #21): moved 26 px down with the kayak/canoe."
-     },
-     {
       "id": "pair-ellipse",
       "type": "path",
       "time": [
-       188.4,
-       191.066667
+       [
+        "L-w30-alike",
+        -0.38
+       ],
+       1000000000.0
       ],
       "path": {
-       "d": "M 382.00 399.00 a 49.50 17.50 0 1 0 99.00 0 a 49.50 17.50 0 1 0 -99.00 0",
+       "d": "M 273.00 375.00 a 160.00 40.00 0 1 0 320.00 0 a 160.00 40.00 0 1 0 -320.00 0",
        "strokes": [
         {
-         "color": "rgb(88,104,78)",
-         "width": 2.5,
-         "dash": "8 5",
+         "color": "#965a2d",
+         "width": 6.5,
+         "opacity": 0.55,
+         "blur": 2,
+         "cap": "round"
+        },
+        {
+         "color": "#604e2d",
+         "width": 2.6,
          "cap": "butt"
         }
        ]
       },
+      "why": "the canoe and the kayak, boats and pins, ringed together on \"a-LIKE\" (P054c 2c step 9): dark ray colour + amber halo, swept on in 0.36 s (starts after the pair pulse settles), holds to the B031 lead-in",
       "tracks": {
-       "opacity": [
+       "draw": [
         [
-         188.391667,
-         0.07
+         [
+          "L-w30-alike",
+          -0.38
+         ],
+         0
         ],
         [
-         188.425,
-         0.09,
-         "hold"
-        ],
-        [
-         188.458333,
-         0.1,
-         "hold"
-        ],
-        [
-         188.491667,
-         0.13,
-         "hold"
-        ],
-        [
-         188.525,
-         0.16,
-         "hold"
-        ],
-        [
-         188.558333,
-         0.18,
-         "hold"
-        ],
-        [
-         188.591667,
-         0.22,
-         "hold"
-        ],
-        [
-         188.625,
-         0.25,
-         "hold"
-        ],
-        [
-         188.658333,
-         0.28,
-         "hold"
-        ],
-        [
-         188.691667,
-         0.32,
-         "hold"
-        ],
-        [
-         188.725,
-         0.36,
-         "hold"
-        ],
-        [
-         188.758333,
-         0.41,
-         "hold"
-        ],
-        [
-         188.791667,
-         0.45,
-         "hold"
-        ],
-        [
-         188.825,
-         0.49,
-         "hold"
-        ],
-        [
-         188.858333,
-         0.52,
-         "hold"
-        ],
-        [
-         188.891667,
-         0.56,
-         "hold"
-        ],
-        [
-         188.925,
-         0.62,
-         "hold"
-        ],
-        [
-         188.958333,
-         0.66,
-         "hold"
-        ],
-        [
-         188.991667,
-         0.69,
-         "hold"
-        ],
-        [
-         189.025,
-         0.72,
-         "hold"
-        ],
-        [
-         189.058333,
-         0.73,
-         "hold"
-        ],
-        [
-         189.091667,
-         0.77,
-         "hold"
-        ],
-        [
-         189.125,
-         0.79,
-         "hold"
-        ],
-        [
-         189.158333,
-         0.83,
-         "hold"
-        ],
-        [
-         189.191667,
-         0.85,
-         "hold"
-        ],
-        [
-         189.225,
-         0.86,
-         "hold"
-        ],
-        [
-         189.258333,
-         0.88,
-         "hold"
-        ],
-        [
-         189.291667,
-         0.89,
-         "hold"
-        ],
-        [
-         189.325,
-         0.9,
-         "hold"
-        ],
-        [
-         189.358333,
-         0.91,
-         "hold"
-        ],
-        [
-         189.391667,
-         0.92,
-         "hold"
-        ],
-        [
-         189.458333,
-         0.93,
-         "hold"
-        ],
-        [
-         189.491667,
-         0.94,
-         "hold"
-        ],
-        [
-         189.558333,
-         0.95,
-         "hold"
-        ],
-        [
-         189.658333,
-         0.96,
-         "hold"
-        ],
-        [
-         189.758333,
-         0.97,
-         "hold"
-        ],
-        [
-         189.858333,
-         0.98,
-         "hold"
-        ],
-        [
-         189.891667,
-         0.99,
-         "hold"
-        ],
-        [
-         189.925,
-         0.98,
-         "hold"
-        ],
-        [
-         189.958333,
-         1.0,
-         "hold"
-        ],
-        [
-         190.358333,
-         0.97,
-         "hold"
-        ],
-        [
-         190.391667,
-         0.93,
-         "hold"
-        ],
-        [
-         190.425,
-         0.91,
-         "hold"
-        ],
-        [
-         190.458333,
-         0.84,
-         "hold"
-        ],
-        [
-         190.491667,
-         0.77,
-         "hold"
-        ],
-        [
-         190.525,
-         0.69,
-         "hold"
-        ],
-        [
-         190.558333,
-         0.59,
-         "hold"
-        ],
-        [
-         190.591667,
-         0.5,
-         "hold"
-        ],
-        [
-         190.625,
-         0.39,
-         "hold"
-        ],
-        [
-         190.658333,
-         0.36,
-         "hold"
-        ],
-        [
-         190.691667,
-         0.32,
-         "hold"
-        ],
-        [
-         190.725,
-         0.3,
-         "hold"
-        ],
-        [
-         190.758333,
-         0.29,
-         "hold"
-        ],
-        [
-         190.791667,
-         0.24,
-         "hold"
-        ],
-        [
-         190.825,
-         0.22,
-         "hold"
-        ],
-        [
-         190.858333,
-         0.21,
-         "hold"
-        ],
-        [
-         190.991667,
-         0.2,
-         "hold"
-        ],
-        [
-         191.025,
-         0.21,
-         "hold"
+         [
+          "L-w30-alike",
+          -0.02
+         ],
+         1,
+         "decelerate"
         ]
        ]
-      },
-      "why": "\"alike in more than one way\": a dashed ring gathers the kayak and canoe (B030); it stays faint after the cut at 5724 J0027 (P001 #21): moved 26 px down with the kayak/canoe."
+      }
      }
     ],
     "tracks": {
      "opacity": [
       [
-       193.7,
+       204.19,
        1.0
       ],
       [
-       193.866667,
+       204.356667,
        0.933,
        "linear"
       ],
       [
-       194.1,
+       204.59,
        0.649,
        "linear"
       ],
       [
-       194.266667,
+       204.756667,
        0.334,
        "linear"
       ],
       [
-       194.433333,
+       204.923333,
        0.094,
        "linear"
       ],
       [
-       194.566667,
+       205.056667,
        0.021,
        "linear"
       ],
       [
-       194.7,
+       205.19,
        0.0,
        "linear"
       ]
@@ -7789,7 +8961,16 @@
          "linear"
         ]
        ],
-       "scale": 0.335
+       "scale": {
+        "base": 0.335,
+        "add": [
+         {
+          "signal": "p054c-pulse-pair",
+          "out": "scale",
+          "gain": 0.335
+         }
+        ]
+       }
       },
       "why": "the kayak: small, long history; it appears beside the canoe and rises with it (B028) J0027 (P001 #21): rest 26 px lower (rise scaled by progress, same keys and ease) so the hull clears the enlarged Longer history plaque (bottom y 328) by 8 px; still in the long-history half."
      }
@@ -15486,7 +16667,16 @@
          "linear"
         ]
        ],
-       "scale": 0.94
+       "scale": {
+        "base": 0.94,
+        "add": [
+         {
+          "signal": "p054c-pulse-pair",
+          "out": "scale",
+          "gain": 0.94
+         }
+        ]
+       }
       },
       "why": "the canoe: a small boat with a long history; it appears on the size line, then rises into the longer-history half (B028) J0027 (P001 #21): rest 26 px lower (rise scaled by progress, same keys and ease) so the hull clears the enlarged Longer history plaque (bottom y 328) by 8 px; still in the long-history half."
      }
@@ -15494,10 +16684,220 @@
    }
   ]
  },
- "signals": {},
- "cues": {},
+ "signals": {
+  "p054c-pulse-pair": {
+   "type": "pulse",
+   "at": [
+    "w30-kayak",
+    -0.17
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B030 \"the canoe and KAY-ak\": ca-NOE /n/ and KAY /k/ are 0.387 s apart (< 0.5 s), so ONE pulse on the pair at KAY-ak (PLN-P054c step 8 fallback); replaces the simultaneous pulse-kayak + pulse-canoe rings",
+   "sync": "peak = at + attack = kayak onset - 20 ms"
+  }
+ },
+ "cues": {
+  "L-w27-center": [
+   "w27-center",
+   -2.133333
+  ],
+  "L-w27-direction": [
+   "w27-direction",
+   -2.133333
+  ],
+  "L-w27-meanings": [
+   "w27-meanings",
+   -2.133333
+  ],
+  "L-w27-single": [
+   "w27-single",
+   -2.133333
+  ],
+  "L-w27-start": [
+   "w27-start",
+   -2.133333
+  ],
+  "L-w27-two": [
+   "w27-two",
+   -2.133333
+  ],
+  "L-w27-value": [
+   "w27-value",
+   -2.133333
+  ],
+  "L-w27-word": [
+   "w27-word",
+   -2.133333
+  ],
+  "L-w27-words": [
+   "w27-words",
+   -2.133333
+  ],
+  "L-w29-its-arrow": [
+   "w29-its-arrow",
+   -2.133333
+  ],
+  "L-w29-larger": [
+   "w29-larger",
+   -2.133333
+  ],
+  "L-w29-recent": [
+   "w29-recent",
+   -2.133333
+  ],
+  "L-w30-alike": [
+   "w30-alike",
+   -2.133333
+  ],
+  "L-w30-bigger": [
+   "w30-bigger",
+   -2.133333
+  ],
+  "L-w30-canoe": [
+   "w30-canoe",
+   -2.133333
+  ],
+  "L-w30-direction": [
+   "w30-direction",
+   -2.133333
+  ],
+  "L-w30-end": [
+   "w30-end",
+   -2.133333
+  ],
+  "L-w30-history": [
+   "w30-history",
+   -2.133333
+  ],
+  "L-w30-kayak": [
+   "w30-kayak",
+   -2.133333
+  ],
+  "L-w30-one": [
+   "w30-one",
+   -2.133333
+  ],
+  "L-w30-size": [
+   "w30-size",
+   -2.133333
+  ],
+  "L-w30-smaller": [
+   "w30-smaller",
+   -2.133333
+  ],
+  "O-w27-center": [
+   "w27-center",
+   -2.133333
+  ],
+  "O-w29-its-arrow": [
+   "w29-its-arrow",
+   -9.833333
+  ],
+  "O-w29-larger": [
+   "w29-larger",
+   -9.833333
+  ],
+  "O-w29-recent": [
+   "w29-recent",
+   -9.833333
+  ],
+  "O-w30-bigger": [
+   "w30-bigger",
+   -9.833333
+  ],
+  "O-w30-canoe": [
+   "w30-canoe",
+   -9.833333
+  ],
+  "O-w30-direction": [
+   "w30-direction",
+   -9.833333
+  ],
+  "O-w30-kayak": [
+   "w30-kayak",
+   -9.833333
+  ],
+  "O-w30-one": [
+   "w30-one",
+   -9.833333
+  ],
+  "O-w30-smaller": [
+   "w30-smaller",
+   -9.833333
+  ],
+  "w27-center": 169.7057,
+  "w27-direction": 174.1057,
+  "w27-meanings": 176.4707,
+  "w27-single": 171.6507,
+  "w27-start": 173.0307,
+  "w27-two": 172.5507,
+  "w27-value": 177.9177,
+  "w27-word": 170.4137,
+  "w27-words": 175.7137,
+  "w29-its-arrow": 193.3815,
+  "w29-larger": 190.5215,
+  "w29-recent": 192.3015,
+  "w30-alike": 202.1443,
+  "w30-bigger": 197.7153,
+  "w30-canoe": 201.1973,
+  "w30-direction": 199.7673,
+  "w30-end": 205.8373,
+  "w30-history": 204.6373,
+  "w30-kayak": 201.5843,
+  "w30-one": 196.4803,
+  "w30-size": 203.7723,
+  "w30-smaller": 198.6373
+ },
  "tracks": {},
- "assets": {},
+ "assets": {
+  "ravi-b026": {
+   "src": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.247 s vs 6.216 s); HADI variant = asset 'line-b026' (assets/voice/lines/B026_size-and-history.wav), clip window [160.825, 167.79]. P063 voice modes convert this to variants."
+  },
+  "ravi-b027": {
+   "src": "assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav",
+   "note": "RAVI-ONLY: wording changed (Hadi 02:41-02:43, P062 final_script); Hadi clone take pending. Ravi TTS placeholder, never ships."
+  },
+  "ravi-b028": {
+   "src": "assets/voice/lines/placeholder-ravi/B028_canoe-and-kayak.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 5.718 s vs 5.812 s); HADI variant = asset 'line-b028' (assets/voice/lines/B028_canoe-and-kayak.wav), clip window [171.985, 178.565]. P063 voice modes convert this to variants."
+  },
+  "ravi-b029": {
+   "src": "assets/voice/lines/placeholder-ravi/B029_almost-the-same-way.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 8.116 s vs 8.082 s); HADI variant = asset 'line-b029' (assets/voice/lines/B029_almost-the-same-way.wav), clip window [178.9925, 187.8225]. P063 voice modes convert this to variants."
+  },
+  "ravi-b030": {
+   "src": "assets/voice/lines/placeholder-ravi/B030_alike-v3.wav",
+   "note": "RAVI-ONLY: wording changed (Hadi 02:41-02:43, P062 final_script); Hadi clone take pending. Ravi TTS placeholder, never ships."
+  },
+  "ravi-b031": {
+   "src": "assets/voice/lines/placeholder-ravi/B031_add-more-vessel-words.wav",
+   "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 1.872 s vs 1.857 s); HADI variant = asset 'line-b031' (assets/voice/lines/B031_add-more-vessel-words.wav), clip window [195.713342, 197.865842]. P063 voice modes convert this to variants."
+  },
+  "j0069-ink-galleon": {
+   "src": "assets/opening/muse/b026-030/J0069-ink-galleon.webp",
+   "w": 552,
+   "h": 197,
+   "sha256": "08e530d3149164b390128fc426c844000657e391bc4336c6089afc569fc05bca",
+   "why": "P054b word tag 'galleon' handwritten in P048's ink (Kalam Bold, ink rgb(34,24,13)), lying on the tray plane (homography + depth elongation, MUTCD §3B.20); made by p054bc/assets_p054bc/make_ink_p054bc.py, 4x display size"
+  },
+  "j0069-ink-yacht": {
+   "src": "assets/opening/muse/b026-030/J0069-ink-yacht.webp",
+   "w": 454,
+   "h": 199,
+   "sha256": "5e894981d13f43e0dd058f483af15e5d2c4acf7ad3f82fc392a7e58a62a3f501",
+   "why": "P054b word tag 'yacht' handwritten in P048's ink (Kalam Bold, ink rgb(34,24,13)), lying on the tray plane (homography + depth elongation, MUTCD §3B.20); made by p054bc/assets_p054bc/make_ink_p054bc.py, 4x display size"
+  },
+  "j0069-ink-runabout": {
+   "src": "assets/opening/muse/b026-030/J0069-ink-runabout.webp",
+   "w": 685,
+   "h": 149,
+   "sha256": "3305ee7cec6c93ddae927a490c100bf94374a095b25b97d0a1d8786a9a881988",
+   "why": "P054b word tag 'runabout' handwritten in P048's ink (Kalam Bold, ink rgb(34,24,13)), lying on the tray plane (homography + depth elongation, MUTCD §3B.20); made by p054bc/assets_p054bc/make_ink_p054bc.py, 4x display size"
+  }
+ },
  "audio_runs": {
   "audio-6": [
    {
@@ -15507,62 +16907,134 @@
      160.825,
      167.79
     ],
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B026 Ravi placeholder take (tts speed 124, 4.8 syl/s), speech onset 161.120 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8696,
-    "why": "B026 line: clean per-line file placed at clean-dialogue time 162.18 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "voices": {
+     "hadi": "line-b026",
+     "ravi": {
+      "asset": "ravi-b026",
+      "time": [
+       161.1199,
+       167.3666
+      ],
+      "gain": 0.871,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    }
    },
    {
     "id": "voice-027",
-    "asset": "line-b027",
+    "asset": "ravi-b027",
     "time": [
-     167.95,
-     171.215
+     168.2457,
+     178.4561
     ],
-    "gain": 0.8534,
-    "why": "B027 line: clean per-line file placed at clean-dialogue time 169.305 s + offset -3.5 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "gain": 0.871,
+    "fadeIn": 0.01,
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B027 Ravi placeholder take (tts speed 117, 5.14 syl/s), speech onset 168.246 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b027",
+     "previous": null
+    }
    },
    {
     "id": "voice-028",
     "asset": "line-b028",
     "time": [
-     171.985,
-     178.565
+     179.685,
+     186.265
     ],
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B028 Ravi placeholder take (tts speed 123, 5.17 syl/s), speech onset 180.007 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8745,
-    "why": "B028 line: clean per-line file placed at clean-dialogue time 173.74 s + offset -3.9 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "voices": {
+     "hadi": "line-b028",
+     "ravi": {
+      "asset": "ravi-b028",
+      "time": [
+       180.0073,
+       185.7255
+      ],
+      "gain": 0.871,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    }
    },
    {
     "id": "voice-029",
     "asset": "line-b029",
     "time": [
-     178.9925,
-     187.8225
+     186.6925,
+     195.5225
     ],
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B029 Ravi placeholder take (tts speed 104, 5.14 syl/s), speech onset 187.006 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.8737,
-    "why": "B029 line: clean per-line file placed at clean-dialogue time 181.2475 s + offset -4.4 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "voices": {
+     "hadi": "line-b029",
+     "ravi": {
+      "asset": "ravi-b029",
+      "time": [
+       187.0065,
+       195.1221
+      ],
+      "gain": 0.871,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    }
    },
    {
     "id": "take-30",
-    "asset": "take-30",
+    "asset": "ravi-b030",
     "time": [
-     188.515,
-     194.835
+     196.4323,
+     205.0585
     ],
-    "sourceStart": 0,
-    "gain": 0.5164,
-    "why": "B030 line: the cut uses ChatGPT's separate take 30 (Cost-and-Phrase-Source), not the stem's older line. Micro-fades (linear, 10-30 ms, room tone only) remove the edge click of the take's hard start/end. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
+    "gain": 0.871,
     "fadeIn": 0.01,
-    "fadeOut": 0.03,
-    "fadeCurve": "linear"
+    "fadeOut": 0.02,
+    "fadeCurve": "linear",
+    "why": "B030 Ravi placeholder take (tts speed 121, 5.1 syl/s), speech onset 196.432 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS. Voices (J0128): wording changed, Ravi take only until a clone of this wording exists.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b030",
+     "previous": null
+    }
    },
    {
     "id": "voice-031",
     "asset": "line-b031",
     "time": [
-     195.713342,
-     197.865842
+     206.203342,
+     208.355842
     ],
+    "why": "Voices (J0128): Hadi take of unchanged wording (default, mixed mode); Ravi take length-matched ±3% for Ravi-only mode. B031 Ravi placeholder take (tts speed 151, 3.49 syl/s), speech onset 206.499 (old onset kept, later lines shifted by inserts). Gain -1.2 dB so the mix peaks below -1 dBFS.",
     "gain": 0.877,
-    "why": "B031 line: clean per-line file placed at clean-dialogue time 195.135 s + offset -1.566658 s (same cut time as the previous stem placement, verified by cross-correlation). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS."
+    "voices": {
+     "hadi": "line-b031",
+     "ravi": {
+      "asset": "ravi-b031",
+      "time": [
+       206.4989,
+       208.3708
+      ],
+      "gain": 0.871,
+      "fadeIn": 0.01,
+      "fadeOut": 0.02,
+      "fadeCurve": "linear"
+     },
+     "previous": null
+    }
    }
   ]
  }

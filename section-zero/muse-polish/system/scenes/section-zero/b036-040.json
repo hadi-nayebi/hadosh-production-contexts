@@ -15,8 +15,8 @@
    "id": "B036",
    "title": "A third direction",
    "unit": "U04",
-   "start": 240.145,
-   "end": 247.645,
+   "start": 250.635,
+   "end": 258.135,
    "purpose": "A third direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M01",
@@ -51,8 +51,8 @@
    "id": "B037",
    "title": "Above and below a reference speed",
    "unit": "U04",
-   "start": 247.645,
-   "end": 254.515,
+   "start": 258.135,
+   "end": 265.005,
    "purpose": "Above and below a reference speed — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -83,8 +83,8 @@
    "id": "B038",
    "title": "The mark stays put",
    "unit": "U04",
-   "start": 254.515,
-   "end": 263.715,
+   "start": 265.005,
+   "end": 274.205,
    "purpose": "The mark stays put — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -115,8 +115,8 @@
    "id": "B039",
    "title": "Give every vessel a speed number",
    "unit": "U04",
-   "start": 263.715,
-   "end": 268.645,
+   "start": 274.205,
+   "end": 279.135,
    "purpose": "Give every vessel a speed number — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -147,8 +147,8 @@
    "id": "B040",
    "title": "Keep the spatial map",
    "unit": "U04",
-   "start": 268.645,
-   "end": 271.645,
+   "start": 279.135,
+   "end": 282.135,
    "purpose": "Keep the spatial map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
@@ -19173,7 +19173,7 @@
  "signals": {
   "pulse-speedboat-b037": {
    "type": "pulse",
-   "at": 250.51,
+   "at": 261.0,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
@@ -19182,7 +19182,7 @@
   },
   "pulse-houseboat-b037": {
    "type": "pulse",
-   "at": 252.405,
+   "at": 262.895,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
@@ -19191,7 +19191,7 @@
   },
   "pulse-speedboat-b038": {
    "type": "pulse",
-   "at": 254.915,
+   "at": 265.405,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
@@ -19200,7 +19200,7 @@
   },
   "pulse-mark-b038": {
    "type": "pulse",
-   "at": 256.035,
+   "at": 266.525,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
@@ -19209,7 +19209,7 @@
   },
   "pulse-axis-b038": {
    "type": "pulse",
-   "at": 259.78,
+   "at": 270.27,
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
@@ -19259,8 +19259,8 @@
     "id": "voice-b036",
     "asset": "line-b036-ravi",
     "time": [
-     240.3,
-     247.489
+     250.79,
+     257.979
     ],
     "gain": 0.861,
     "why": "B036 Ravi TTS placeholder take (P064/J0084, named like the clone file will be; Hadi 2026-12-11 01:04). Gain 0.861 brings -20.1 LUFS to the live lines (-21.4). Gaps 0.5-1.0 s between lines."
@@ -19269,8 +19269,8 @@
     "id": "voice-b037",
     "asset": "line-b037-ravi",
     "time": [
-     248.14,
-     253.773
+     258.63,
+     264.263
     ],
     "gain": 0.861,
     "why": "B037 Ravi TTS placeholder take (P064/J0084, named like the clone file will be; Hadi 2026-12-11 01:04). Gain 0.861 brings -20.1 LUFS to the live lines (-21.4). Gaps 0.5-1.0 s between lines."
@@ -19279,8 +19279,8 @@
     "id": "voice-b038",
     "asset": "line-b038-ravi",
     "time": [
-     254.44,
-     263.002
+     264.93,
+     273.492
     ],
     "gain": 0.861,
     "why": "B038 Ravi TTS placeholder take (P064/J0084, named like the clone file will be; Hadi 2026-12-11 01:04). Gain 0.861 brings -20.1 LUFS to the live lines (-21.4). Gaps 0.5-1.0 s between lines."
@@ -19289,8 +19289,8 @@
     "id": "voice-b039",
     "asset": "line-b039-ravi",
     "time": [
-     263.27,
-     267.51
+     273.76,
+     278.0
     ],
     "gain": 0.861,
     "why": "B039 Ravi TTS placeholder take (P064/J0084, named like the clone file will be; Hadi 2026-12-11 01:04). Gain 0.861 brings -20.1 LUFS to the live lines (-21.4). Gaps 0.5-1.0 s between lines."
@@ -19299,8 +19299,8 @@
     "id": "voice-b040",
     "asset": "line-b040-ravi",
     "time": [
-     268.03,
-     270.23
+     278.52,
+     280.72
     ],
     "gain": 0.861,
     "why": "B040 Ravi TTS placeholder take (P064/J0084, named like the clone file will be; Hadi 2026-12-11 01:04). Gain 0.861 brings -20.1 LUFS to the live lines (-21.4). Gaps 0.5-1.0 s between lines."
@@ -19309,8 +19309,8 @@
     "id": "sfx-shutter-b040",
     "asset": "camera-shutter",
     "time": [
-     267.891,
-     268.7632
+     278.381,
+     279.2532
     ],
     "gain": 0.47,
     "why": "B040 photo: the shutter (Hadi kept it for B033 and B040, 2026-12-10 21:35). First click (file 0.0891 s) lands 10 ms before the flash frame 267.99 s, in the gap between B039 speech end (267.25) and B040 speech start (268.25)."

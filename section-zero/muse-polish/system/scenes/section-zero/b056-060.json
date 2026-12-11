@@ -15,8 +15,8 @@
    "id": "B056",
    "title": "Look down the shared shaft",
    "unit": "U05",
-   "start": 366.444,
-   "end": 373.485,
+   "start": 376.934,
+   "end": 383.975,
    "purpose": "Look down the shared shaft — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M08"
@@ -42,8 +42,8 @@
    "id": "B057",
    "title": "Return to the measured pair",
    "unit": "U05",
-   "start": 373.485,
-   "end": 379.782,
+   "start": 383.975,
+   "end": 390.272,
    "purpose": "Return to the measured pair — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -67,8 +67,8 @@
    "id": "B058",
    "title": "Home and patrol",
    "unit": "U05",
-   "start": 379.782,
-   "end": 387.188,
+   "start": 390.272,
+   "end": 397.678,
    "purpose": "Home and patrol — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M10"
@@ -94,8 +94,8 @@
    "id": "B059",
    "title": "Three chosen properties",
    "unit": "U05",
-   "start": 387.188,
-   "end": 394.465,
+   "start": 397.678,
+   "end": 404.955,
    "purpose": "Three chosen properties — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [
     "M11"
@@ -121,8 +121,8 @@
    "id": "B060",
    "title": "Regroup by purpose",
    "unit": "U05",
-   "start": 394.465,
-   "end": 402.515,
+   "start": 404.955,
+   "end": 413.005,
    "purpose": "Regroup by purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
    "motifs": [],
    "written": {
@@ -180,8 +180,8 @@
     "id": "voice-b056",
     "asset": "ravi-b056",
     "time": [
-     366.544,
-     372.689
+     377.034,
+     383.179
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -196,8 +196,8 @@
     "id": "voice-b057",
     "asset": "ravi-b057",
     "time": [
-     373.585,
-     378.985
+     384.075,
+     389.475
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -212,8 +212,8 @@
     "id": "voice-b058",
     "asset": "ravi-b058",
     "time": [
-     379.882,
-     386.392
+     390.372,
+     396.882
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -228,8 +228,8 @@
     "id": "voice-b059",
     "asset": "ravi-b059",
     "time": [
-     387.288,
-     393.668
+     397.778,
+     404.158
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
@@ -244,8 +244,8 @@
     "id": "voice-b060",
     "asset": "ravi-b060",
     "time": [
-     394.565,
-     400.415
+     405.055,
+     410.905
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
