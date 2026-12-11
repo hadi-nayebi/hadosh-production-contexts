@@ -244,7 +244,9 @@
   // "drive": {use: sharedTrack} samples every camera track at q = that track's value (ease lives once, in q).
   // Every camera value and every point is a normal track (number / vector / keys / {keys, interp:"log"}).
   // Point refs: "name" (space point), [x,y,z] literal, {mean:[refs]}, {add:[ref, [dx,dy,dz]]}, "tip:<primId>".
-  // Defaults follow a hairline look: white strokes (#f2f2f2) at the 1.5 px floor; widths never drawn below 1.5 px.
+  // Look comes from JSON "styles" (SPACE3D.md §6). Unstyled prims fall back to a neutral mid-grey (#808080), 1.5 px wide
+  // (tree highlight: near-black #202020);
+  // widths never drawn below minWidth (default 1.5 px, the legibility floor).
   const V3 = {
     sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
     mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
@@ -313,23 +315,32 @@
     return farCut(sParams(p, C).map(s => curveAt(p, space, G, s, O, D)), C, p.far || 2000);
   }
   // Bundle: N roads merge smoothly into one trunk (origin, dir). Road i starts at "from"; its lateral offset from the
-  // trunk decays from its start offset to its lane offset (lane index - centre) * gap along laneAxis with
+  // trunk decays from its start offset to its lane offset (lane rank - centre) * gap along laneAxis (rank = order of the
+  // roads' start offsets along laneAxis, so lanes keep the start order) with
   // m(s) = 0.5(1 - tanh((s - at)/width)) ("tanh", default) or 0.5 - atan((s - at)/width)/pi ("atan"), normalised to 1 at the
   // road's start; optional wiggle {amp, freq, decay}: amp*sin(2pi freq (s-at))*exp(-((s-at)/decay)^2) along laneAxis
-  // (the small braid as roads join). trunk: true draws the shared trunk line too. Roads may carry color/strokes/head.
+  // times (1 - m), so it only appears once a road has joined its lane (the small braid; amp capped at 0.45*gap when gap > 0). trunk: true draws the shared trunk line too. Roads may carry color/strokes/head.
   function bundleRoads(p, space, G, C) {
     const T0 = space.point(p.origin || [0, 0, 0], G), D = V3.norm(p.dir || [1, 0, 0]), M = p.merge || {}, at = M.at || 0, wd = M.width || 1;
-    const mf = (M.fn || 'tanh') === 'atan' ? (x => 0.5 - Math.atan(x) / Math.PI) : (x => 0.5 * (1 - Math.tanh(x)));
+    const fnm = M.fn || 'tanh', mf = fnm === 'atan' ? (x => 0.5 - Math.atan(x) / Math.PI) : (x => 0.5 * (1 - Math.tanh(x)));
     const lane = V3.norm(p.laneAxis || V3.cross(D, [0, 0, 1])), n = p.roads.length, gap = p.gap || 0, W = p.wiggle;
     const ss = sParams(p, C), out = [];
+    // lanes follow the roads' start order along laneAxis (never array order), so no two roads ever cross;
+    // wiggle amplitude is capped below half the lane gap (neighbours with different phases can't touch);
+    // with gap 0 all roads wiggle in phase (they share one lane).
+    const starts = p.roads.map(rd => { const rel = V3.sub(space.point(rd.from, G), T0); return V3.dot(V3.sub(rel, V3.mul(D, V3.dot(rel, D))), lane); });
+    const rank = new Array(n); starts.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, i], r) => { rank[i] = r; });
+    const wAmp = W ? (gap > 0 ? Math.min(W.amp || 0, 0.45 * gap) : (W.amp || 0)) : 0;
     p.roads.forEach((rd, i) => {
       const F = space.point(rd.from, G), rel = V3.sub(F, T0), si = V3.dot(rel, D), oi = V3.sub(rel, V3.mul(D, si));
-      const gi = V3.mul(lane, (i - (n - 1) / 2) * gap), m0 = mf((si - at) / wd) || 1e-9, P3 = [];
+      const gi = V3.mul(lane, (rank[i] - (n - 1) / 2) * gap), m0 = mf((si - at) / wd) || 1e-9, P3 = [];
       const sList = [si].concat(ss.filter(x => x > si));
       for (const sv of sList) {
-        const m = Math.min(1, mf((sv - at) / wd) / m0);
+        // "exp": on-ramp, m = exp(-(s - s_i)/width) from the road's own start: steepest at the start, no inflection,
+        // tangent to its lane at infinity (no lane-change S). tanh/atan: centred step at "at" (roads run straight, then shift).
+        const m = fnm === 'exp' ? Math.exp(-Math.max(0, sv - si) / wd) : Math.min(1, mf((sv - at) / wd) / m0);
         let P = V3.add(T0, V3.add(V3.mul(D, sv), V3.add(gi, V3.mul(V3.sub(oi, gi), m))));
-        if (W) P = V3.add(P, V3.mul(lane, (W.amp || 0) * Math.sin(2 * Math.PI * (W.freq || 1) * (sv - at) + i) * Math.exp(-Math.pow((sv - at) / (W.decay || wd), 2))));
+        if (W) P = V3.add(P, V3.mul(lane, wAmp * (1 - m) * Math.sin(2 * Math.PI * (W.freq || 1) * (sv - at) + (gap > 0 ? rank[i] : 0)) * Math.exp(-Math.pow((sv - at) / (W.decay || wd), 2))));
         P3.push(P);
       }
       out.push({ P3: farCut(P3, C, p.far || 2000), road: Object.assign({ kind: 'road' }, rd) });
@@ -584,7 +595,7 @@
       const p = q.p, out = [];
       const alpha = clamp01(val(q, 'opacity', t, G, p.opacity === undefined ? 1 : p.opacity));
       if (alpha <= 0) return out;
-      const color = sampleColor(q.tr.color, t, p.color || '#f2f2f2');
+      const color = sampleColor(q.tr.color, t, p.color || '#808080');
       const s = val(q, 'scale', t, G, 1);
       let dash = p.dash || null;
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
@@ -675,26 +686,37 @@
           // families may cluster around a direction: pull each dir toward "around" by its "spread"
           for (const e of q.dirs) if (e.around) e.d = V3.norm(V3.add(V3.norm(e.around), V3.mul(e.d, (p.spread === undefined ? 0.45 : p.spread))));
         }
-        const keep = p.tracks && p.tracks.reduce !== undefined ? Math.round(val(q, 'reduce', t, G, q.dirs.length)) : q.dirs.length;
+        // R49 reduce: the "reduce" track is the visible count. Dots leave in a seeded shuffled order (reduceSeed, default
+        // seed) so the ball thins evenly, never by family/sector. Dot of rank r fades over a count window of length
+        // L = max(1, reduceFade * r) (reduceFade default 0.5), window [min(r, N-L), min(N, r+L)]: no pops, all dots full
+        // at count N, and the last dots are mostly full at small counts. Without a reduce track every dot is at full alpha.
+        const N = q.dirs.length, red = p.tracks && p.tracks.reduce !== undefined;
+        if (red && !q.order) { const r = rng(p.reduceSeed || p.seed || 1), o = q.dirs.map((_, i) => i);
+          for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const tmp = o[i]; o[i] = o[j]; o[j] = tmp; }
+          q.order = new Array(N); o.forEach((di, rk) => { q.order[di] = rk; }); }
+        const keepF = red ? Math.max(0, Math.min(N, val(q, 'reduce', t, G, N))) : N, ff = p.reduceFade === undefined ? 0.5 : p.reduceFade;
         const dot = p.dotPx || 2.2;
-        q.dirs.slice(0, keep).forEach(e => {
-          const P = V3.add(ctr, V3.mul(e.d, R));
+        q.dirs.forEach((e, di) => {
+          let vis = 1;
+          if (red) { const rr = q.order[di], L = Math.max(1, ff * rr), lo = Math.min(rr, N - L), hi = Math.min(N, rr + L); vis = clamp01((keepF - lo) / ((hi - lo) || 1)); }
+          if (vis <= 0) return;
+          const P = V3.add(ctr, V3.mul(e.d, R)), a2 = alpha * vis;
           push([P], () => {
             const s2 = space.project(C, P); if (s2[2] <= C.near) return;
             const c2 = e.color || color;
-            if (lift > 0) { const seg = proj3(C, [ctr, V3.lerp(P, ctr, 1 - lift)])[0]; if (seg) strokePath(seg, Object.assign({}, st, { color: c2, alpha: alpha * 0.8 })); }
-            ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(s2[0], s2[1], dot * s, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+            if (lift > 0) { const seg = proj3(C, [ctr, V3.lerp(P, ctr, 1 - lift)])[0]; if (seg) strokePath(seg, Object.assign({}, st, { color: c2, alpha: a2 * 0.8 })); }
+            ctx.save(); ctx.globalAlpha = a2; ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(s2[0], s2[1], dot * s, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
           });
         });
       } else if (p.kind === 'tree') {  // R41 seeded branching tree (+R42 highlight path)
         if (!q.segs) { q.segs = growTree(p, space, G); q.depthMax = q.segs.depthMax; }
         const dim = clamp01(val(q, 'dim', t, G, 0)), grow = clamp01(val(q, 'draw', t, G, 1)), hi = new Set((p.highlight || []).map(String));
-        const hcol = p.highlightColor || '#ffb000';
+        const hcol = p.highlightColor || '#202020';
         for (const sg of q.segs) {
           const u = clamp01((grow * (q.depthMax + 1)) - sg.level); if (u <= 0) continue;
           const B = V3.lerp(sg.a, sg.b, u), lit = hi.has(sg.path);
           push([sg.a, B], () => { for (const seg of proj3(C, [sg.a, B])) strokePath(seg, Object.assign({}, st,
-            { color: lit ? hcol : color, width: Math.max(1.5, st.width * sg.w), alpha: alpha * (lit ? 1 : 1 - dim * 0.85) })); });
+            { color: lit ? hcol : color, width: st.width * sg.w, alpha: alpha * (lit ? 1 : 1 - dim * 0.85) })); });
         }
       } else if (p.kind === 'dots') {
         const r0 = p.dotPx || 3;

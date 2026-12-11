@@ -41,7 +41,7 @@ Points project in the parent's px (the frame for a top-level node); the canvas i
 |---|---|
 | `id` | name (for `tip:`, `carry`, `order`, geometry export) |
 | `style` | name of an entry in top-level `styles`, merged under the prim's own fields |
-| `color`, `width` | single-pass stroke (px). Default `#f2f2f2`, 1.5 |
+| `color`, `width` | single-pass stroke (px). Unstyled default neutral `#808080`, 1.5 (look belongs in JSON `styles`, §6) |
 | `strokes` | list of passes, the same model as the `path` node: `{color, width, cap, dash ("6 4"), dx, dy, opacity, blur}`; `dy` = perpendicular offset in px (left of travel), so a bevel stripe stays on the same side at any angle; `blur` px = soft halo pass |
 | `edge` | `{color, width}` outline pass under the stroke |
 | `minWidth` | legibility floor, px (default 1.5) |
@@ -58,14 +58,14 @@ Points project in the parent's px (the frame for a top-level node); the canvas i
 | `line`, `arrow` | `from`, `to`; `carry {of, to, length:[f0,f1]}` + track `carry` = a parallel copy slid to a point and lengthened |
 | `polyline` | `points` [refs], trimmed by `draw` along 3D length |
 | `curve` | equation road: `origin`, `dir`, `terms: [{axis, amount, scale, shift, fn}]`, `s: [s0, s1 or "inf"]`, `span`, `samples` (96), `far` (2000), `uMax` (0.995), optional `head`. **P(s) = origin + dir·s + Σ axis·amount·f((s−shift)/scale)**, f ∈ `atan` ((2/π)·atan, asymptotic), `tanh` (asymptotic), `tan` (steep, clamped), `sin`, `x2`, `line`. With `"inf"`, s = s0 + span·tan(u·π/2), so samples reach the vanishing point; drawing stops past depth `far` |
-| `bundle` | N roads merging into one trunk: `origin`, `dir`, `roads: [{from, style?, color?, strokes?, head?}]`, `gap` (final lane spacing, world), `laneAxis`, `merge: {at, width, fn: "tanh"|"atan"}`, `wiggle: {amp, freq, decay}`, `trunk: true|{style}`, `s`, `span`, `samples`, `far`. Lateral offset of road i: `g_i + (o_i − g_i)·m(s)/m(s_i)`, `m = ½(1 − tanh((s−at)/width))` or `½ − atan((s−at)/width)/π`; wiggle `amp·sin(2π·freq·(s−at)+i)·exp(−((s−at)/decay)²)` |
+| `bundle` | N roads merging into one trunk: `origin`, `dir`, `roads: [{from, style?, color?, strokes?, head?}]`, `gap` (final lane spacing, world), `laneAxis`, `merge: {at, width, fn: "tanh"|"atan"|"exp"}`, `wiggle: {amp, freq, decay}`, `trunk: true|{style}`, `s`, `span`, `samples`, `far`. Lateral offset of road i: `g_i + (o_i − g_i)·m(s)/m(s_i)`, `m = ½(1 − tanh((s−at)/width))` or `½ − atan((s−at)/width)/π` (centred step: a road starting well before `at` runs straight, then shifts — a lane-change S), or **`exp`** `m = exp(−(s−s_i)/width)` (on-ramp: steepest at the road's start, no inflection, tangent to its lane at infinity — use this for joining roads); `g_i = (rank_i − (n−1)/2)·gap·laneAxis`, where rank_i orders the roads by their start offset along `laneAxis` (lanes keep the start order, so roads never cross; sideways offset is monotone per road); wiggle `amp·(1−m)·sin(2π·freq·(s−at)+rank_i)·exp(−((s−at)/decay)²)` (only on the joined part, never while roads are still converging), amp capped at 0.45·gap (gap 0: all roads wiggle in phase). Keep `merge.width ≥ 0.6 × largest start offset` so the join has no screen-space corner |
 | `points` | `set` (from a data asset) or `names`; `mode: "dots"` (`dotPx`, `fill`, `ring`) or `"arrows"` (`from`, arrow fields: one arrow per point, id `<id>:<point>`) |
 | `rightAngle` | `at`, `axes: [u, v]`, `size` |
 | `frame` | local axes at `at`: `axes` (default xyz), `length`, `colors` |
 | `grid` | `plane {origin, u, v}`, `extent [[u0,v0],[u1,v1]]`, `step`, `subdiv`; lines fade out where projected spacing < `minSpacingPx` over `fadeBandPx` (6, 6) |
 | `polylineSet` | `asset` (muse-polylines/1), `set`, `at`, `size`, `fills {name: {color, glow, opacity | tracks.opacity}}` |
-| `sphereDots` | `center`, `radius`, `families: [{count, seed, color, around, dirs}]`, `spread`, `dotPx`; tracks `lift` (spokes grow from the centre), `reduce` (count kept) |
-| `tree` | seeded branching tree: `root`, `levels`, `branch` (n or [min,max]), `trunks` or `dirs`, `length`, `decay`, `taper`, `spread`/`jitter` (deg), `seed`, `maxSegments` (3000), `highlight` [paths like "3.1.0"], `highlightColor`; tracks `draw` (grows level by level), `dim` |
+| `sphereDots` | `center`, `radius`, `families: [{count, seed, color, around, dirs}]`, `spread`, `dotPx`; `reduceSeed` (default `seed`), `reduceFade` (default 0.5: dot of rank r fades over a count window L = max(1, 0.5·r), `[min(r, N−L), min(N, r+L)]`); tracks `lift` (spokes grow from the centre), `reduce` (visible count: dots leave in a seeded shuffled order so the ball thins evenly, each fading, no pops; t2 600→40 over 1.3 s: max alpha step 0.36/frame at 30 fps) |
+| `tree` | seeded branching tree: `root`, `levels`, `branch` (n or [min,max]), `trunks` or `dirs`, `length`, `decay`, `taper`, `spread`/`jitter` (deg), `seed`, `maxSegments` (3000), `highlight` [paths like "3.1.0"], `highlightColor` (default `#202020`; width follows the prim's `minWidth` floor); tracks `draw` (grows level by level), `dim` |
 | `leader` | `from` (3D), `to: {node, attach:[fx,fy]}`: line to an anchored node |
 
 ## 3. Other node fields that use spaces

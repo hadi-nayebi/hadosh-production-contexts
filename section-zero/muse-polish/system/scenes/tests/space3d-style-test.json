@@ -263,15 +263,8 @@
        }
       ],
       "gap": 0.12,
-      "merge": {
-       "at": 1.5,
-       "width": 0.9
-      },
-      "wiggle": {
-       "amp": 0.05,
-       "freq": 0.8,
-       "decay": 1.2
-      },
+      "merge": {"at": 1.5, "width": 1.4, "fn": "exp"},
+      "wiggle": {"amp": 0.025, "freq": 0.35, "decay": 1.0},
       "s": [
        -4,
        "inf"
