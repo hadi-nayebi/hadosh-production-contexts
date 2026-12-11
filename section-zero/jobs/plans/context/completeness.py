@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Section Zero — CONTEXT COMPLETENESS score (read-only). Draws one phone PNG + COMPLETENESS.json.
+
+  completeness.py            -> ~/workspace/your_files/section-zero/context-completeness-<HHMM>.png + context/COMPLETENESS.json
+  completeness.py --json     -> also print the JSON summary
+
+SCORING RULES v2 — 11 requirement rows, keys = Dashboard tree.py REQ keys (every number computed here at run time):
+  Beat files = plans/context/B*.md (BLOCKERS.md excluded). Sections = '## NAME ...' headings;
+  several headings with the same first word are joined. A "row" = a markdown table data row
+  (not header / --- separator) or a '- ' bullet; rows containing TODO / TBD / 'pending CPT' are
+  not counted. A heading alone NEVER counts. Each row: True (met) / False / None (n/a).
+    clock     CLOCK section with a row citing CLOCK.md AND a measured time (xxx.xx); 'has no row' = not met
+    cut       EVENTS section has >=5 table rows                         (cut every 0.5 s)
+    frames    >=3 lines citing our player frames (CTX-P- / P frame / ours@ / jobs/CTX-P)
+              n/a after B040 (nothing of ours built to frame)
+    live      STABLE section has >=3 rows citing the live JSON (prim/node/nodes./beats[/camera/fragment/.json/
+              b0NN- node id) AND a node id or a time (ddd.dd); 'Not in the live video' rows never count
+              n/a after B039 (not in the live film)
+    chatgpt   >=3 rows with an intake/code src (assets-intake folder names, *.py[:line], INTAKE*), 'src: none'
+              never counts, taken from PICTURE (from code) + PROPOSED + any row tagged pass: CTX-W / W2.
+              B010-B020 and B108-B109 (no picture script / no package): PICTURE excluded, only PROPOSED + W rows.
+    hadi      HADI section with a dated row (2026-12-..) or an explicit 'none found'
+    style     context/<collection>.style.md exists AND the beat file cites it
+    concepts  CONCEPTS section holds a C### concept id (names only = not met)
+    audio     AUDIO section with >=3 rows
+    assets    ASSETS section with >=3 rows
+    handoff   HANDOFF section with >=2 rows
+  Beat score = met / applicable (0-1). Unit/group score = mean of its beats. Overall = mean of all beats.
+  plan_ready = the beat file's own front matter 'plan_ready: yes' (beat_fm.py); 'all rows met' shown separately.
+  Quality bonus (shown, NOT added to the score): rows marked 'maturity: checked' (reviewer-verified).
+API (stable, importable):  from completeness import score_beat
+  score_beat(path) -> {'rows': {key: True|False|None}, 'score': float 0-1, 'plan_ready': bool, 'gaps_open': int}
+UNITS: the root scene JSON has 8 filled units (U01-U08) + 2 empty placeholders; merged to 6
+  talking-point units: U01+U02, U03, U04, U05, U06, U07+U08 (B108-B109 sit after U08's range -> unit 6).
+  Live film = B001-B039 (muse/section-zero-polish cc698c6); B040 built and held.
+"""
+import os, re, sys, glob, json, datetime, statistics
+from zoneinfo import ZoneInfo
+
+B = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+CTX = B + 'context/'
+OUTDIR = os.path.expanduser('~/workspace/your_files/section-zero/')
+LIVE_LAST = 39
+BUILT_LAST = 40
+
+UNITS = [  # (short name, json units, first, last) — = groups G1..G6
+    ('Opening + one number', 'U01+U02', 1, 20),
+    ('Two numbers', 'U03', 21, 33),
+    ('Speed, lift, computer door', 'U04', 34, 48),
+    ('Inside: boatness, house', 'U05', 49, 77),
+    ('Language space', 'U06', 78, 86),
+    ('Dictionary, calculator, river', 'U07+U08', 87, 109),
+]
+# keys + order = Dashboard tree.py REQ (hidden_files/dashboard/tree.py)
+REQS = ['clock', 'cut', 'frames', 'live', 'chatgpt', 'hadi', 'style', 'concepts', 'audio', 'assets', 'handoff']
+REQ_LABEL = {'clock': 'Clock', 'cut': 'Cut 0.5 s', 'frames': 'Our frames', 'live': 'Live sync',
+             'chatgpt': 'ChatGPT files', 'hadi': 'Hadi words', 'style': 'Style', 'concepts': 'Concepts',
+             'audio': 'Audio', 'assets': 'Assets', 'handoff': 'Hand-off'}
+INTAKE_RX = re.compile(r'assets-intake|INTAKE|\.py\b|\b(oned|opening|twod|twodrev|radial|glaze|spatial|flower|workshop|computer|entry|voidblend|grounded|comment|review|five|continuity|overlay|house_copy|cont-takes|pair)/', re.I)
+LIVE_RX = re.compile(r'prims?\b|prims?\[|node|nodes\.|beats\[|camera|fragment|\.json|\bb0\d\d-|audio_runs|spaces\.', re.I)
+TIME_OR_ID_RX = re.compile(r'\d{3}\.\d+|prims?\s*\[?\d+|\bb0\d\d-[a-z]|nodes\.|beats\[')
+BAD = re.compile(r'TODO|TBD|pending CPT', re.I)
+
+
+def num(beat):
+    return int(re.match(r'B(\d+)', beat).group(1))
+
+
+def sections(text):
+    out, cur = {}, None
+    for ln in text.splitlines():
+        if ln.startswith('## '):
+            cur = re.sub(r'[^A-Z]', '', (ln[3:].split() or [''])[0].upper())
+            out.setdefault(cur, [])
+        elif cur:
+            out[cur].append(ln)
+    return out
+
+
+def rows(lines):
+    n = 0
+    for ln in lines:
+        s = ln.strip()
+        if BAD.search(s):
+            continue
+        if s.startswith('|') and not re.match(r'^\|[\s\-:|]+\|?$', s) and not re.match(r'^\|\s*event\s*\|', s, re.I):
+            n += 1
+        elif s.startswith('- '):
+            n += 1
+    return n
+
+
+def frontmatter(text):
+    fm = {}
+    if text.startswith('---'):
+        for ln in text.split('---', 2)[1].splitlines():
+            if ':' in ln:
+                k, v = ln.split(':', 1)
+                fm[k.strip()] = v.strip().strip('"')
+    return fm
+
+
+def _rowlines(lines):
+    out = []
+    for ln in lines:
+        t = ln.strip()
+        if BAD.search(t):
+            continue
+        if (t.startswith('|') and not re.match(r'^\|[\s\-:|]+\|?$', t) and not re.match(r'^\|\s*event\s*\|', t, re.I)) or t.startswith('- '):
+            out.append(t)
+    return out
+
+
+def detail(path):
+    beat = os.path.basename(path)[:-3]
+    n = num(beat)
+    text = open(path, encoding='utf-8', errors='replace').read()
+    fm = frontmatter(text)
+    sec = sections(text)
+    coll = fm.get('collection', '')
+    g = lambda k: sec.get(k, [])
+    met = {}
+    met['clock'] = any('CLOCK.md' in l and re.search(r'\d{2,3}\.\d+', l) and not re.search(r'has no|missing|not measured', l, re.I) for l in g('CLOCK'))
+    tab_rows = sum(1 for l in g('EVENTS') if l.strip().startswith('|') and not re.match(r'^\|[\s\-:|]+\|?$', l.strip()) and not re.match(r'^\|\s*event\s*\|', l.strip(), re.I))
+    met['cut'] = tab_rows >= 5
+    ours = len(re.findall(r'CTX-P-|P frame|ours@|our frames|jobs/CTX-P', text, re.I))
+    met['frames'] = None if n > BUILT_LAST else ours >= 3
+    live_rows = [l for l in _rowlines(g('STABLE')) if not re.search(r'not in the live video|nothing stable', l, re.I)
+                 and LIVE_RX.search(l) and TIME_OR_ID_RX.search(l)]
+    met['live'] = None if n > LIVE_LAST else len(live_rows) >= 3
+    no_pic = 10 <= n <= 20 or n >= 108
+    cand = _rowlines(g('PROPOSED'))
+    if not no_pic:
+        cand += _rowlines(g('PICTURE'))
+    cand += [l for l in _rowlines(text.splitlines()) if re.search(r'pass:\s*CTX-W2?-', l)]
+    cand = list(dict.fromkeys(cand))
+    gpt = [l for l in cand if 'src:' in l and INTAKE_RX.search(l.split('src:', 1)[1]) and not re.search(r'src:\s*none', l, re.I)]
+    met['chatgpt'] = len(gpt) >= 3
+    met['hadi'] = any(re.search(r'2026-12-\d\d|none found', l, re.I) for l in g('HADI'))
+    met['style'] = bool(coll) and os.path.exists(CTX + coll + '.style.md') and (coll + '.style.md') in text
+    met['concepts'] = any(re.search(r'\bC\d{3}', l) for l in g('CONCEPTS'))
+    met['audio'] = len(_rowlines(g('AUDIO'))) >= 3
+    met['assets'] = len(_rowlines(g('ASSETS'))) >= 3
+    met['handoff'] = len(_rowlines(g('HANDOFF'))) >= 2
+    app = [k for k in REQS if met[k] is not None]
+    sc = sum(1 for k in app if met[k]) / len(app)
+    try:
+        gaps = int(fm.get('gaps_open', 0))
+    except ValueError:
+        gaps = 0
+    return {'beat': beat, 'n': n, 'collection': coll, 'score': round(100 * sc, 1), 'score01': round(sc, 3), 'met': met,
+            'gaps_open': gaps, 'plan_ready': fm.get('plan_ready', 'no').lower().startswith('yes'),
+            'checked': len(re.findall(r'maturity:\s*checked', text)),
+            'live': n <= LIVE_LAST, 'built': n <= BUILT_LAST}
+
+
+def score_beat(path):
+    """Stable API for the Dashboard: rows keyed exactly like tree.py REQ, score 0-1."""
+    d = detail(path)
+    return {'rows': dict(d['met']), 'score': d['score01'], 'plan_ready': d['plan_ready'], 'gaps_open': d['gaps_open']}
+
+
+def unit_of(n):
+    for i, u in enumerate(UNITS):
+        if u[2] <= n <= u[3]:
+            return i
+    return len(UNITS) - 1
+
+
+def colour(p):
+    return '#d64541' if p < 40 else ('#f0a500' if p < 70 else '#2e9e5b')
+
+
+def main():
+    now = datetime.datetime.now(ZoneInfo('America/New_York'))
+    files = sorted((f for f in glob.glob(CTX + 'B*.md') if re.match(r'B\d', os.path.basename(f))),
+                   key=lambda f: (num(os.path.basename(f)), os.path.basename(f)))
+    beats = [detail(f) for f in files]
+    units = []
+    for i, (name, ids, a, b) in enumerate(UNITS):
+        bs = [x for x in beats if unit_of(x['n']) == i]
+        req = {}
+        for k in REQS:
+            ap = [x for x in bs if x['met'][k] is not None]
+            req[k] = None if not ap else round(100.0 * sum(1 for x in ap if x['met'][k]) / len(ap))
+        live = sum(1 for x in bs if x['live'])
+        units.append({'name': name, 'json_units': ids, 'first': 'B%03d' % a, 'last': 'B%03d' % b,
+                      'beats': len(bs), 'score': round(statistics.mean(x['score'] for x in bs), 1) if bs else 0,
+                      'live_beats': live, 'status': 'live' if live == len(bs) else ('part live' if live else 'not built'),
+                      'gaps_open': sum(x['gaps_open'] for x in bs), 'checked': sum(x['checked'] for x in bs),
+                      'collections': sorted({x['collection'] for x in bs if x['collection']}), 'req': req})
+    overall = round(statistics.mean(x['score'] for x in beats), 1)
+    reqall = {}
+    for k in REQS:
+        ap = [x for x in beats if x['met'][k] is not None]
+        reqall[k] = round(100.0 * sum(1 for x in ap if x['met'][k]) / len(ap), 1)
+    summary = {'generated': now.strftime('%Y-%m-%d %H:%M EST'), 'beats': len(beats), 'overall': overall,
+               'schema': 'v2-11rows', 'req_keys': REQS,
+               'plan_ready': sum(1 for x in beats if x['plan_ready']), 'all_rows_met': sum(1 for x in beats if x['score'] == 100),
+               'req_overall': reqall,
+               'req_counts': {k: {'met': sum(1 for x in beats if x['met'][k] is True), 'not_met': sum(1 for x in beats if x['met'][k] is False),
+                                  'na': sum(1 for x in beats if x['met'][k] is None)} for k in REQS},
+               'weakest': sorted(reqall, key=reqall.get)[:3], 'gaps_open': sum(x['gaps_open'] for x in beats),
+               'checked_rows': sum(x['checked'] for x in beats), 'units': units,
+               'groups': [{'id': 'G%d' % (i + 1), 'name': u['name'], 'units': u['json_units'].split('+'),
+                           'first': u['first'], 'last': u['last'],
+                           'beats': [x['beat'] for x in beats if unit_of(x['n']) == i],
+                           'score': round(u['score'] / 100, 3), 'score_pct': u['score'], 'status': u['status']}
+                          for i, u in enumerate(units)],
+               'per_beat': [{k: v for k, v in x.items()} for x in beats]}
+    json.dump(summary, open(CTX + 'COMPLETENESS.json', 'w'), indent=1)
+    png = draw(summary, beats, now)
+    summary['png'] = png
+    if '--json' in sys.argv:
+        print(json.dumps({k: v for k, v in summary.items() if k != 'per_beat'}, indent=1))
+    else:
+        print(png, overall)
+
+
+def draw(S, beats, now):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.font_manager import FontProperties as FP
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+    F = '/usr/share/fonts/truetype/noto/'
+    DISP = FP(fname=F + 'NotoSansDisplay-Black.ttf')
+    COND = FP(fname=F + 'NotoSans-ExtraCondensedBold.ttf')
+    SEMI = FP(fname=F + 'NotoSans-CondensedSemiBold.ttf')
+    LAB = FP(fname=F + 'NotoSans-Medium.ttf')
+    AIRY = FP(fname=F + 'NotoSans-Light.ttf')
+    W, H = 1080, 2300
+    fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis('off')
+    bg, ink, mute = '#f6f1e7', '#1f2a2c', '#6b7476'
+    fig.patch.set_facecolor(bg)
+    T = lambda x, y, s, fp, sz, c=ink, **k: ax.text(x, y, s, fontproperties=fp, fontsize=sz, color=c, va='top', **k)
+
+    # --- top: one huge number
+    T(60, 40, 'CONTEXT  COMPLETE', COND, 34, mute)
+    T(60, 85, '%d%%' % round(S['overall']), DISP, 150, colour(S['overall']))
+    T(600, 140, 'plan-ready beats', LAB, 22, mute)
+    T(600, 175, '%d / %d' % (S['plan_ready'], S['beats']), DISP, 54, ink)
+    T(60, 285, 'each beat: how many of 11 kinds of context it has', AIRY, 21, mute)
+
+    # --- unit bars
+    y = 350
+    T(60, y, 'GROUPS', COND, 30, ink); y += 55
+    for u in S['units']:
+        p = u['score']
+        T(60, y, '%d  %s' % (S['units'].index(u) + 1, u['name']), SEMI, 27, ink)
+        tag = {'live': 'LIVE', 'part live': 'PART LIVE', 'not built': 'NOT BUILT'}[u['status']]
+        T(1020, y + 4, 'G%d · %s–%s  ·  %s' % (S['units'].index(u) + 1, u['first'], u['last'], tag), LAB, 17, mute, ha='right')
+        by = y + 44
+        ax.add_patch(FancyBboxPatch((60, by), 800, 46, boxstyle='round,pad=0,rounding_size=10', fc='#e3dccd', ec='none'))
+        if p > 0:
+            ax.add_patch(FancyBboxPatch((60, by), max(800 * p / 100, 20), 46, boxstyle='round,pad=0,rounding_size=10', fc=colour(p), ec='none'))
+        T(880, by - 6, '%d%%' % round(p), DISP, 40, colour(p))
+        y = by + 70
+
+    # --- beat heat strip
+    y += 5
+    T(60, y, 'EVERY BEAT', COND, 30, ink)
+    for lx, lt, lc in ((700, 'under 40', '#d64541'), (830, 'under 70', '#f0a500'), (960, '70+', '#2e9e5b')):
+        T(lx, y + 8, lt, SEMI, 18, lc)
+    y += 50
+    cell, gap = 28, 4
+    for i, u in enumerate(S['units']):
+        bs = [b for b in beats if unit_of(b['n']) == i]
+        T(270, y - 6, str(i + 1), DISP, 26, mute, ha='right')
+        x = 300
+        rowy = y
+        prev = None
+        for b in bs:
+            if prev is not None and b['collection'] != prev:
+                x += 6  # small gap between JSON fragment collections
+            if x + cell > 1020:
+                x = 300; rowy += cell + gap
+            ax.add_patch(Rectangle((x, rowy), cell, cell, fc=colour(b['score']), ec='#1f2a2c' if b['live'] else 'none', lw=1.6))
+            prev = b['collection']; x += cell + gap
+        y = rowy + cell + 14
+    T(300, y, 'outlined = in the live film', AIRY, 17, mute); y += 45
+
+    # --- requirement x unit heatmap
+    T(60, y, 'WHAT IS MISSING', COND, 30, ink); y += 50
+    cx0, cw, ch = 300, 120, 44
+    for j, u in enumerate(S['units']):
+        T(cx0 + j * cw + cw / 2, y, str(j + 1), DISP, 24, mute, ha='center')
+    y += 40
+    for k in REQS:
+        T(60, y + 8, REQ_LABEL[k], SEMI, 23, ink)
+        for j, u in enumerate(S['units']):
+            v = u['req'][k]
+            x = cx0 + j * cw
+            if v is None:
+                ax.add_patch(Rectangle((x + 3, y), cw - 6, ch, fc='#e3dccd', ec='none'))
+                T(x + cw / 2, y + 9, 'n/a', LAB, 15, mute, ha='center')
+            else:
+                ax.add_patch(Rectangle((x + 3, y), cw - 6, ch, fc=colour(v), ec='none', alpha=0.25 + 0.75 * (v > 0)))
+                T(x + cw / 2, y + 5, '%d' % v, DISP, 22, '#ffffff' if v > 0 else ink, ha='center')
+        y += ch + 6
+    T(300, y + 6, 'columns = groups G1–G6 · cell = % of beats that have it', AIRY, 16, mute)
+    T(60, H - 40, 'source: plans/context/B*.md · completeness.py · %s · gaps open %d · reviewer-checked rows %d' % (
+        S['generated'], S['gaps_open'], S['checked_rows']), AIRY, 13, mute)
+    os.makedirs(OUTDIR, exist_ok=True)
+    out = OUTDIR + 'context-completeness-%s.png' % now.strftime('%H%M')
+    fig.savefig(out, dpi=100, facecolor=bg)
+    return out
+
+
+if __name__ == '__main__':
+    main()
