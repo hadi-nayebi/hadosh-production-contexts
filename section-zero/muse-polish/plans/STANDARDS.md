@@ -49,6 +49,8 @@ Load: `plans/knowledge/CLUTTER.md` (condensed rules + frame-elements census meth
 
 ## 4. Motion (animation)
 
+Load: `plans/knowledge/MOTION.md` (condensed motion rules + motion-census method; learning loop topic 5, 2026-12-11).
+
 | Rule | Number | Source | Apply here (at 30 fps) |
 |---|---|---|---|
 | UI-scale durations | Enter 225 ms, exit 195 ms, standard 300 ms, full screen up to 375 ms; "transitions that exceed 400ms may feel too slow"; tablet +30 % | Material Design 1, *Duration & easing* (copy at https://www.getbook.com/en/book/material-design-1/motion/duration-easing ; movement page https://m1.material.io/motion/movement.html) | Label or sticker pop-in: about 7 frames (225 ms). Small on-screen move: 9–12 frames. This is a big 16:9 frame watched like a tablet, so +30 % gives about 290 ms enter and 390 ms move. |
@@ -61,11 +63,13 @@ Load: `plans/knowledge/CLUTTER.md` (condensed rules + frame-elements census meth
 
 ## 5. Camera moves
 
+Load: `plans/knowledge/MOTION.md` (condensed motion rules + motion-census method; learning loop topic 5, 2026-12-11).
+
 | Rule | Number | Source | Apply here |
 |---|---|---|---|
 | Pan speed to avoid judder | No faster than **one image width per 7 s** (24 fps, 180° shutter); higher fps judders less | RED, *Panning Speed Best Practices*, https://www.reddigitalcinema.com/red-101/camera-panning-speed | At 1280 px and 30 fps: peak ≤ 1280/7/30 ≈ **6 px/frame** (about 0.5 % of width per frame). Our renders have **no motion blur**, so treat this as a hard ceiling at the **peak** of the ease, not the average. |
 | Avoid the "6–15 discrete images crossing the frame" zone | 24/30p: 10–20 s per frame width, or a fast whip | DV Info Net forum, practitioner advice (secondary), https://www.dvinfo.net/forum/archive/index.php/t-476074.html → **practice** | Slow lifts or tilts are fine. Never use a mid-speed sweep. |
-| Push-in / zoom on a still | Ease in and out; scale change ≤ 20 % per 5 s | Secondary: https://renderweld.com/docs/mcp/skills (cites Bowen, *Grammar of the Shot*) → **practice** | B009-style push: ≤ 4 %/s scale change at peak. The B021 lift: ease both ends; peak screen-space speed ≤ 6 px/frame for detailed areas. |
+| Push-in / zoom on a still | Ease in and out; scale change ≤ 20 % per 5 s | Secondary: https://renderweld.com/docs/mcp/skills (cites Bowen, *Grammar of the Shot*) → **practice** | **Slow push-in on a still only: ≤ 4 %/s scale change at peak. A dolly-zoom push is different — house reference B009 (Hadi-locked, measured 2026-12-11, `plans/knowledge/obs/motion_census.py`): 2.40 s, scale +62.7%, peak 47.7 %/s, peak translation 6.03 px/frame. The old "B009-style push ≤ 4 %/s" wording was wrong for the locked push and is corrected here.** The B021 lift: ease both ends; peak screen-space speed ≤ 6 px/frame for detailed areas. |
 | Hold before and after a camera move | ≥ 1 s settled before the next narration-driven event | **unsourced — practice** | Start a move only when the frame is at rest. After it lands, wait at least 25–30 frames before pulses. |
 | One camera per shot | Every prop on a surface shares the surface transform | Hadi's rule (AGENTS.md); **practice** in any 3D/compositing pipeline | Never move a prop and the camera separately for the same shot. |
 
