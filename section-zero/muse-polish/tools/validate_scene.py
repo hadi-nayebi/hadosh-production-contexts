@@ -102,6 +102,16 @@ def main():
             if not (0 < pu <= s.get('duration', 0) + 1e-6): E(f'integration.playUntil {pu} is outside 0..duration')
             elif not any(abs(b['end'] - pu) < 1e-3 for b in beats): Wn(f'integration.playUntil {pu} is not a beat end')
         else: E('integration.playUntil: must be a beat id or a number of seconds')
+    # P110 rough slates: a stretch whose real picture has landed must not keep its slates (tools/slate_drop.py <stretch>)
+    _sl = os.path.join(base, 'section-zero', 'slates.json')
+    if os.path.exists(_sl):
+        _sd = json.load(open(_sl)); _built = set()
+        for _f in os.listdir(os.path.join(base, 'section-zero')):
+            if _f.startswith('b') and _f.endswith('.json'):
+                if json.load(open(os.path.join(base, 'section-zero', _f))).get('nodes'): _built.add(_f[:-5])
+        for _g in _sd.get('nodes', {}).get('slates', []):
+            for _k in _g.get('children', []):
+                if _k.get('stretch') in _built: E(f"{_k['id']}: stretch {_k['stretch']} is built but its slate is still there (run tools/slate_drop.py {_k['stretch']})")
     if beats and s.get('duration') is not None and beats[-1]['end'] > s['duration'] + 1e-3:
         E(f'beats end at {beats[-1]["end"]}, after the film duration {s["duration"]}')
     root_ids = {p.get('id') for p in s['root'].get('children', [])}
@@ -248,7 +258,18 @@ def main():
             if not d.get('depth_db', 0) < 0: E('music.duck.depth_db must be negative')
             for k in ('attack_s', 'release_s', 'preroll_s'):
                 if not (isinstance(d.get(k), (int, float)) and d[k] >= 0): E(f'music.duck.{k} missing or negative')
-        if any(c.get('asset') == m.get('asset') for c in s.get('audio', [])): Wn('music asset also placed as a clip in "audio"')
+        for k, e in enumerate(E_[1:], 1):
+            if e.get('xfade_beats', 1) < 1: E(f'music.edits[{k}]: crossfade {e.get("xfade_beats")} beat < 1 beat')
+        if any(c.get('asset') == m.get('asset') for c in s.get('audio', [])): E('music asset also placed as a clip in "audio" (one continuous bed only)')
+        gen = m.get('generated') or {}
+        if m.get('plan'):                                  # edits are generated, never hand-written: stale = error
+            if str(gen.get('times', '')).startswith('scene'):
+                import subprocess
+                r_ = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music_fill.py'), a.scene, '--check'],
+                                    capture_output=True, text=True)
+                if r_.returncode: E('music.edits stale against the beat clock: run tools/music_fill.py ROOT --write')
+            else:
+                Wn(f'music.edits generated from {gen.get("times")} (not the scene beat clock): re-run tools/music_fill.py ROOT --write once beats are placed')
     ms = s.get('master')
     if ms:
         if 'gain_db' not in ms or 'target' not in ms: E('master: gain_db / target missing')

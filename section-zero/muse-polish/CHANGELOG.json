@@ -4,6 +4,64 @@
   "show": 5,
   "entries": [
     {
+      "version": "v70",
+      "date": "2026-12-11T06:38:23-05:00",
+      "title": "Music now runs the whole film",
+      "bullets": [
+        "One continuous score from start to end, joined on bar lines.",
+        "The score's own closing bars end the film.",
+        "Dips under the voice; rough: later parts reuse the score's own bars."
+      ],
+      "beats": "B001-B109",
+      "timecode": "0:00-13:50",
+      "tag": "LIVE CHANGE",
+      "commit": "6c18b1f",
+      "branch": "muse/sz-music-merge3"
+    },
+    {
+      "version": "v69",
+      "date": "2026-12-11T06:24:42-05:00",
+      "title": "Beat 22: galleon loop bigger",
+      "bullets": [
+        "The galleon now travels a clear loop round its place, inside the amber ring, about three times wider than before and over 1.7 seconds, so it reads on a phone.",
+        "The ring draws along with the boat and is gone before the size column appears."
+      ],
+      "beats": "B022",
+      "timecode": "2:14–2:16",
+      "tag": "LIVE CHANGE",
+      "commit": "95cc7ad",
+      "branch": "muse/sz-p122-galleon"
+    },
+    {
+      "version": "v68",
+      "date": "2026-12-11T06:21:28-05:00",
+      "title": "No old tray after 9:42",
+      "bullets": [
+        "Fixed: from Beat 83 on, the old Beat 36–40 speed tray and print pictures showed under the language-space lines. Those beats now show their rough card.",
+        "Fixed: a half-second flash of the old word-map tray at 9:17, where Beat 82 hands over to Beat 82a."
+      ],
+      "beats": "B082-B083+",
+      "timecode": "9:15–end",
+      "tag": "LIVE CHANGE",
+      "commit": "ee612a2",
+      "branch": "muse/sz-p128"
+    },
+    {
+      "version": "v67",
+      "date": "2026-12-11T05:53:59-05:00",
+      "title": "Whole film plays now — rough after 5:00",
+      "bullets": [
+        "The video now runs to the end (~13:48) instead of stopping. Beats without a picture yet show a rough moving card: the workshop drifting behind, the beat title and its narration in large text, tagged \"rough — picture coming\".",
+        "Each card is replaced automatically when that stretch's real picture lands.",
+        "Also live: \"Ravi only\" now plays Ravi in Beats 1–10 and 32–35 (11–31 next)."
+      ],
+      "beats": "B046-B109",
+      "timecode": "4:57–13:48",
+      "tag": "LIVE CHANGE",
+      "commit": "7e9aeeb",
+      "branch": "muse/sz-p110d"
+    },
+    {
       "version": "v65",
       "date": "2026-12-11T05:33:03-05:00",
       "title": "🎬 Beats 82a–d: steps across the ball (rough)",

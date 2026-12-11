@@ -216,8 +216,8 @@
       bus.connect(out); nodes.push(bus);
       for (const s of musicSegments(music, dur)) {
         if (s.t1 <= T) continue;
-        const from = Math.max(s.t0, T);
-        const src = c.createBufferSource(); src.buffer = buffers[music.asset];
+        const from = Math.max(s.t0, T, s.t0 - s.f0);   // a segment whose pre-roll reaches before the file's start
+        const src = c.createBufferSource(); src.buffer = buffers[music.asset];   // (a join INTO bar 1) waits for file time 0
         let node = src;
         if (s.fin) node = node.connect(tableNode(qsin, true, s.fin[0], s.fin[1], from));
         if (s.fout) node = node.connect(tableNode(qsin, false, s.fout[0], s.fout[1], from));
