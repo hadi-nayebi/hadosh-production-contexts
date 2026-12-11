@@ -7,7 +7,36 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 21
+VERSION = 22
+# v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
+# killed live/noema/tree outright and the refresh pushed a snapshot with three
+# "no data" panels. A quota failure must never blank the page: GitHub panels
+# fall back to the last good values, flagged stale, and while the block holds
+# the collector makes no GitHub calls at all (Hadi 18:36: never hit the limit).
+LAST_GOOD = os.path.dirname(os.path.abspath(__file__)) + '/last_good.json'
+GH_BLOCK = os.path.dirname(os.path.abspath(__file__)) + '/gh_403_until'
+GH_PANELS = ('live', 'tree')
+recovered = []
+def load_last_good():
+    try: return json.load(open(LAST_GOOD))
+    except Exception: return {}
+def gh_blocked():
+    try:
+        t = datetime.datetime.strptime(open(GH_BLOCK).read().strip(), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+        return t > NOW
+    except Exception: return False
+def mark_gh_blocked():
+    try: open(GH_BLOCK, 'w').write((NOW + datetime.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M'))
+    except Exception: pass
+def stale_panel(name):
+    lg = load_last_good()
+    p = lg.get(name)
+    if not isinstance(p, dict) or 'error' in p: return None
+    p = dict(p)
+    p['stale'] = True
+    p['stale_since'] = lg.get('generated_at')
+    p['stale_reason'] = 'GitHub 403 (rate limit) — last good values'
+    return p
 HOME = os.path.expanduser('~')
 POL = HOME + '/workspace/section-zero/polish'
 P = POL + '/plans'; C = P + '/context'
@@ -20,6 +49,33 @@ TZ = datetime.timezone(datetime.timedelta(hours=-5))
 NOW = datetime.datetime.now(TZ)
 import time as _time; T0 = _time.time()
 sys.path.insert(0, HOME + '/workspace/custom-connectors/custom.github-pat/bin')
+# GHBUDGET-1849 (Hadi 18:47: stop hitting GitHub limits): every GitHub GET this collector makes is
+# served from a disk cache for 10 min, so the 5-min refresh + 15-min pipeline + ship share one fetch.
+# Budget: <= ~25 calls per uncached run, <= 6 uncached runs/hr => <= 150 calls/hr. Paused pusher => no calls.
+import gh as _GH
+_GH_RAW = _GH.call
+_GH_CACHE_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.gh_get_cache.json')
+_GH_TTL = 600
+try: _GH_CACHE = json.load(open(_GH_CACHE_F))
+except Exception: _GH_CACHE = {}
+def _gh_cached(method, path, *a, **k):
+    if method != 'GET': return _GH_RAW(method, path, *a, **k)
+    hit = _GH_CACHE.get(path)
+    if hit and _time.time() - hit['ts'] < _GH_TTL: return hit['st'], hit['body']
+    try:
+        if json.load(open(HOME + '/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/state.json')).get('paused_until', 0) > _time.time():
+            if hit: return hit['st'], hit['body']
+            return 403, {'message': 'GHBUDGET: pusher paused on quota, no call made'}
+    except Exception: pass
+    st, body = _GH_RAW(method, path, *a, **k)
+    if st == 200:
+        _GH_CACHE[path] = {'ts': _time.time(), 'st': st, 'body': body}
+        try:
+            for kk in [kk for kk, v in _GH_CACHE.items() if _time.time() - v['ts'] > 3600]: del _GH_CACHE[kk]
+            json.dump(_GH_CACHE, open(_GH_CACHE_F, 'w'))
+        except Exception: pass
+    return st, body
+_GH.call = _gh_cached
 
 def hm(dt): return dt.strftime('%H:%M')
 def mtime(p): return datetime.datetime.fromtimestamp(os.path.getmtime(p), TZ)
@@ -45,9 +101,25 @@ def gh_all(path, pages=10):
     return out
 
 errors = []
+recovered = []
 def panel(name, fn):
+    # v22: while the GitHub block holds, serve the last good panel without
+    # spending a call — the quota is shared with every agent's pushes.
+    if name in GH_PANELS and gh_blocked():
+        sp = stale_panel(name)
+        if sp is not None:
+            recovered.append(f'{name}: GitHub blocked until {open(GH_BLOCK).read().strip()} — last good {sp.get("stale_since")}')
+            return sp
     try: return fn()
     except Exception as e:
+        # v22: a GitHub 403 must not blank a panel — fall back to last good,
+        # flagged stale, and keep the other panels (and ok) intact.
+        if '403' in str(e) and name in GH_PANELS + ('noema',):
+            mark_gh_blocked()
+            sp = stale_panel(name)
+            if sp is not None:
+                recovered.append(f'{name}: {type(e).__name__}: {e} — last good {sp.get("stale_since")}')
+                return sp
         errors.append(f'{name}: {type(e).__name__}: {e}')
         return {'error': f'{type(e).__name__}: {e}'}
 
@@ -385,36 +457,51 @@ def noema(jl, sx):
     # timestamp, and comparing '' against a timestamp wrongly cleared waiting.
     waiting = bool(msgs) and not isn(msgs[-1])
     last_hour_noema = sum(1 for x in nm if str(x.get('at', '')).startswith(today) and str(x.get('at', ''))[11:16] >= (NOW - datetime.timedelta(hours=1)).strftime('%H:%M'))
-    # mirror: Noema reads muse/sz-jobs, where plans/ lands under section-zero/jobs/
-    import gh as G
-    mirror = {}
-    for label, p in [('CTX.md', 'section-zero/jobs/plans/playbooks/CTX.md'),
-                     ('CTX_JOBLIST.md', 'section-zero/jobs/plans/CTX_JOBLIST.md'),
-                     ('DIRECTION.md', 'section-zero/jobs/plans/context/DIRECTION.md'),
-                     ('B036.json', 'section-zero/jobs/plans/context/B036.json')]:
-        try:
-            st, _ = G.call('GET', f'/repos/{REPO}/contents/{p}?ref=muse/sz-jobs')
-            mirror[label] = (st == 200)
-        except Exception:
-            mirror[label] = None
-    mirror_ok = mirror.get('CTX.md') and mirror.get('CTX_JOBLIST.md') and mirror.get('DIRECTION.md')
+    # v22: the Drive HQ pull above succeeded — a GitHub 403 must not throw it
+    # away with the whole panel. GitHub-derived fields fall back to the last
+    # good Noema panel (stale-flagged); only they go stale, Drive stays fresh.
+    gh_error = None; gh_stale = False; gh_stale_since = None
+    mirror = {}; mirror_ok = None; ncom = None; branches = []; jn = None; jr = None
+    try:
+        import gh as G
+        for label, p in [('CTX.md', 'section-zero/jobs/plans/playbooks/CTX.md'),
+                         ('CTX_JOBLIST.md', 'section-zero/jobs/plans/CTX_JOBLIST.md'),
+                         ('DIRECTION.md', 'section-zero/jobs/plans/context/DIRECTION.md'),
+                         ('B036.json', 'section-zero/jobs/plans/context/B036.json')]:
+            try:
+                st, _ = G.call('GET', f'/repos/{REPO}/contents/{p}?ref=muse/sz-jobs')
+                mirror[label] = (st == 200)
+            except Exception:
+                mirror[label] = None
+        mirror_ok = mirror.get('CTX.md') and mirror.get('CTX_JOBLIST.md') and mirror.get('DIRECTION.md')
+        # commits: Noema branches ahead of video branch (today), sz-jobs commits mentioning noema
+        since = NOW.replace(hour=0, minute=0, second=0).astimezone(datetime.timezone.utc)
+        refs = gh('GET', f'/repos/{REPO}/git/matching-refs/heads/muse/sz-')
+        nb = [r['ref'][11:] for r in refs if 'noema' in r['ref']]
+        ncom = 0; branches = []
+        for b in nb:
+            cmp_ = gh('GET', f'/repos/{REPO}/compare/{VIDEO}...{b}')
+            cs = [c for c in cmp_.get('commits', []) if datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')) >= since]
+            ncom += len(cs); branches.append({'branch': b, 'ahead_today': len(cs), 'ahead': cmp_.get('ahead_by')})
+        jobs = gh_all(f'/repos/{REPO}/commits?sha=muse/sz-jobs&since={since.strftime("%Y-%m-%dT%H:%M:%SZ")}')
+        jn = sum('noema' in c['commit']['message'].lower() for c in jobs)
+        jr = len(jobs) - jn
+    except Exception as e:
+        gh_error = f'{type(e).__name__}: {e}'
+        mark_gh_blocked()
+        lg = load_last_good().get('noema') or {}
+        lg_at = load_last_good().get('generated_at')
+        if isinstance(lg, dict) and 'error' not in lg:
+            mirror = lg.get('mirror') or {}; mirror_ok = lg.get('mirror_ok')
+            ncom = lg.get('branch_commits_today'); branches = lg.get('branches') or []
+            sj = lg.get('szjobs_commits_today') or {}
+            jn = sj.get('noema'); jr = sj.get('ravi')
+            gh_stale = True; gh_stale_since = lg_at
     def ago(at):
         try:
             t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
             return max(0, round((NOW - t).total_seconds() / 60))  # v20: never -1 (17:23 audit: message stamped after snapshot)
         except Exception: return None
-    # commits: Noema branches ahead of video branch (today), sz-jobs commits mentioning noema
-    since = NOW.replace(hour=0, minute=0, second=0).astimezone(datetime.timezone.utc)
-    refs = gh('GET', f'/repos/{REPO}/git/matching-refs/heads/muse/sz-')
-    nb = [r['ref'][11:] for r in refs if 'noema' in r['ref']]
-    ncom = 0; branches = []
-    for b in nb:
-        cmp_ = gh('GET', f'/repos/{REPO}/compare/{VIDEO}...{b}')
-        cs = [c for c in cmp_.get('commits', []) if datetime.datetime.fromisoformat(c['commit']['committer']['date'].replace('Z', '+00:00')) >= since]
-        ncom += len(cs); branches.append({'branch': b, 'ahead_today': len(cs), 'ahead': cmp_.get('ahead_by')})
-    jobs = gh_all(f'/repos/{REPO}/commits?sha=muse/sz-jobs&since={since.strftime("%Y-%m-%dT%H:%M:%SZ")}')
-    jn = sum('noema' in c['commit']['message'].lower() for c in jobs)
-    jr = len(jobs) - jn
     return {'pulled_fresh': pulled_ok,
             'reports_today': sum(str(x.get('at', '')).startswith(today) for x in nm),
             'asks_today': sum(str(x.get('at', '')).startswith(today) for x in rm),
@@ -423,6 +510,7 @@ def noema(jl, sx):
             'waiting_on_noema': waiting, 'waiting_rule': 'last HQ message is from Ravi (position, not timestamp)',
             'last_hour_noema': last_hour_noema,
             'mirror': mirror, 'mirror_ok': mirror_ok,
+            'github_stale': gh_stale, 'github_stale_since': gh_stale_since, 'github_error': gh_error,
             'mirror_note': 'sz-jobs mirrors plans/ under section-zero/jobs/; B036.json absent by rule (beat .json is a machine copy only)',
             'joblist_rows': None,  # v9: CTX_JOBLIST has no Noema rows by design; real Noema stats = STATS-NOEMA.csv
 
@@ -695,7 +783,11 @@ def origins(jl, sx, nq):
                 if st == 'running':
                     ctx_run.append(f"{id_m.group(1) if id_m else os.path.basename(fp)} since {up.strftime('%H:%M')}")
             except Exception: pass
-        if last_dt is not None: ctx_last = last_dt.strftime('%H:%M')
+        if last_dt is not None:
+            # v22: job-file `updated` stamps run ~1 min ahead of the wall clock
+            # (18:39 snapshot showed last_activity 18:40) — never show the future.
+            if last_dt > NOW: last_dt = NOW
+            ctx_last = last_dt.strftime('%H:%M')
     except Exception: pass
     jr = len(ctx_run)
     rows.append({'origin': 'context', 'label': 'Context side chat', 'last_activity': ctx_last,
@@ -880,7 +972,20 @@ def main():
             for k in [k for k in d if k.startswith('_')]: d.pop(k)
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION,
             'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
-            'errors': errors, 'runtime_s': round(_time.time() - T0, 1)}
+            'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1)}
+    # v22: only fresh GitHub panels refresh the last-good cache — a stale
+    # fallback must never overwrite the good values it fell back to.
+    try:
+        lg = load_last_good()
+        fresh = {}
+        for _nm, _p in (('live', lv), ('noema', nq), ('tree', vt)):
+            if isinstance(_p, dict) and 'error' not in _p and not _p.get('stale') and not _p.get('github_stale'):
+                fresh[_nm] = _p
+        if fresh:
+            lg.update(fresh); lg['generated_at'] = snap['generated_at']
+            json.dump(lg, open(LAST_GOOD, 'w'), indent=1)
+    except Exception as e:
+        errors.append(f'last_good save: {e}')
     out = OUTDIR + '/snapshot.json'
     json.dump(snap, open(out + '.tmp', 'w'), indent=1); os.replace(out + '.tmp', out)
     with open(OUTDIR + '/collector_runs.log', 'a') as f:

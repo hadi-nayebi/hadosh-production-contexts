@@ -1,5 +1,21 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 18:36 batch (hourly improve, collector v22 + page v14)
+### Collector (data) — v22 (verified in snapshot 18:43:47 EST, 573640 bytes, ok=true, errors=[])
+- [x] 2026-12-11 18:36 GitHub 403 (token quota 5,000/hr exhausted 18:33 — 8 agents committing directly, retried on "branch kept moving"; dispatcher stopped 18:35, Hadi 18:36: never hit the limit) blanked live/noema/tree — v22 falls back to the last good panel values (18:29:34), flagged stale/stale_since/stale_reason; fallback panels verified byte-identical to last good + flags
+- [x] 2026-12-11 18:36 Noema panel lost fresh Drive HQ data whenever GitHub failed — v22 partial panel: Drive fields stay fresh (last_from n-098 18:19, last_hour 24 re-pulled), only GitHub fields (mirror, branches, commits) go stale-flagged from last good
+- [x] 2026-12-11 18:36 collector re-hit GitHub every 5 min while blocked — v22 writes gh_403_until (now + 30 min) on a 403 and serves last-good panels with zero GitHub calls while it holds
+- [x] 2026-12-11 18:36 last_good.json + gh_403_until untracked, would pollute the mirror — added to .gitignore (runtime cache, like snapshot/spawns)
+- [ ] Quality drift widening: STATS 92 reviewed / 74 effective vs job files 104 / 85 (lag 12 / 11), STATS.csv not swept since 18:05 — SWEEP dead, Context-loop issue; drift is surfaced on the page, not dashboard-fixable
+- [ ] Snapshot still 573 KB — tree.groups 142 KB (43%) still shipped though page v13 removed the Groups toggle; cut only after verified live on Hadi's phone
+- [ ] Mirror branch pollution (959 commits) — needs Hadi/main decision (unchanged)
+### Page (Space) — v14 (batched edit this run)
+- [ ] Ravi·Noema tile name wraps to two lines at 390 px — one-line fit (nowrap + shrink, never wrap)
+- [ ] Video tree step 21 breaks mid-word ("BIRTH OF TRANSFORM/ERS") — break only between words
+- [ ] Quality detail chart labels crowded at the bottom ("047 033 046 …", "?" markers, "… source" partly cut)
+- [ ] Stale badge: tiles whose panel carries stale:true (Live film, Video tree, Noema) show an amber "stale HH:MM" tag so Hadi sees the numbers are last-good, not live
+
+
 ## 2026-12-11 17:56 batch (hourly improve, collector v20 + page v13)
 ### Collector (data) — v20 (verified in snapshot 17:56:04 EST, 573214 bytes)
 - [x] 2026-12-11 17:56 running_now still listed 3 finished jobs as RUNNING (CTX-C-B039-PASTE, REVIEW-CODE-B005-RW, RES-SCOUT-1712 — files say done since 17:17–17:41, view stale since 17:25) — v19 fixed the ghost COUNT but not the list. swarms() now drops rows whose file says done/done-unreviewed/skipped/duplicate (shared jobfile_status() helper; lanes() uses it too). running_now [] in v20 snapshot
