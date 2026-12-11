@@ -4,6 +4,35 @@
   "show": 5,
   "entries": [
     {
+      "version": "v70",
+      "date": "2026-12-11T06:38:23-05:00",
+      "title": "Music now runs the whole film",
+      "bullets": [
+        "One continuous score from start to end, joined on bar lines.",
+        "The score's own closing bars end the film.",
+        "Dips under the voice; rough: later parts reuse the score's own bars."
+      ],
+      "beats": "B001-B109",
+      "timecode": "0:00-13:50",
+      "tag": "LIVE CHANGE",
+      "commit": "6c18b1f",
+      "branch": "muse/sz-music-merge3"
+    },
+    {
+      "version": "v69",
+      "date": "2026-12-11T06:24:42-05:00",
+      "title": "Beat 22: galleon loop bigger",
+      "bullets": [
+        "The galleon now travels a clear loop round its place, inside the amber ring, about three times wider than before and over 1.7 seconds, so it reads on a phone.",
+        "The ring draws along with the boat and is gone before the size column appears."
+      ],
+      "beats": "B022",
+      "timecode": "2:14–2:16",
+      "tag": "LIVE CHANGE",
+      "commit": "95cc7ad",
+      "branch": "muse/sz-p122-galleon"
+    },
+    {
       "version": "v68",
       "date": "2026-12-11T06:21:28-05:00",
       "title": "No old tray after 9:42",
