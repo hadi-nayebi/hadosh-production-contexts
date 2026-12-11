@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""sz_job.py: generic job pipeline helper (branches, API worktrees, commits, integration, job ledger, timing).
+Video-agnostic plumbing for parallel work on one film branch. All git work goes through the GitHub Git Data
+API with the stored token (no local clone, never a force push, never HQ.json). See plans/DISPATCH.md.
+
+  ledger / timing (every job, real EST clock taken here, never typed by hand):
+    sz_job.py job start  --family FIX|REVIEW|PLAN|OBSERVE --cat JSON-M --stretch b021-025 --agent 1a2b3c4d --title "..." [--branch B]
+                                                   -> prints JOB id (J0001), appends a JOBS.md row (running)
+                                                   add --lock b021-025[,root] to own fragment files (one owner each;
+                                                   refused while another job holds one: the row is marked queued)
+    sz_job.py job end J0001 --status pass|fail|done|blocked [--commit SHA] [--deliverable URL] [--note "..."]
+                                                   -> fills end time + took, appends the TIMINGS.md row
+    sz_job.py job set J0001 --status merged --commit SHA     (integrator)
+    sz_job.py job set J0001 --status merged --effective "effective: contrast 2.1→6.3"   (CONDENSE / audit: effective|no effect|faked)
+  branches / worktrees:
+    sz_job.py branch muse/sz-b021-025              -> create from the integration branch head (no-op if it exists)
+    sz_job.py worktree muse/sz-b021-025 DIR        -> local working copy of the film tree at that branch head
+                                                      (files equal to the local mirror are hard-linked/copied, the rest downloaded)
+    sz_job.py status DIR                           -> files changed in DIR since its base commit
+    sz_job.py sync DIR                             -> merge the integration head into DIR's branch, refresh DIR
+    sz_job.py commit DIR -m "J0001 B023 label contrast" [--job J0001]
+                                                   -> ONE commit of every changed file on DIR's branch (refuses if the
+                                                      branch moved since DIR's base: run sync first)
+  integration (integrator only, after the REVIEW job of that exact commit PASSed):
+    sz_job.py integrate muse/sz-b021-025 --review J0007 -m "v17: B021-025 ..." --card card.json
+                                                   -> card.json = the change-log card Hadi reads on the live player's
+                                                      loading page: {"title": "<=8 plain words", "bullets": ["1-3 short
+                                                      lines: what he will see/hear"], "beats": "B021-B025", "timecode":
+                                                      "2:04-2:40", "tag": "LIVE CHANGE"|"STORY"|"TOOL"}. It is added to
+                                                      CHANGELOG.json IN THE SAME COMMIT (version, date, commit filled in).
+                                                      Every merge needs one (DISPATCH section 12); --no-card "<why>" only
+                                                      for a merge with nothing to see or hear.
+                                                   -> ONE squashed commit on the integration branch (so the live
+                                                      player's version goes up by exactly one), then the stretch branch
+                                                      is merged forward to it (no force). Refuses if the integration
+                                                      branch changed any of the same files since the stretch forked.
+"""
+import argparse, base64, datetime as dt, fcntl, hashlib, json, os, pathlib, re, shutil, sys, importlib.util
+
+REPO = '/repos/hadi-nayebi/hadosh-production-contexts'
+INTEGRATION = 'muse/section-zero-polish'
+PREFIX = 'section-zero/muse-polish/'                       # film tree inside the repo
+MIRROR = pathlib.Path.home() / 'workspace/section-zero/polish/push/section-zero/muse-polish'  # read-only source of identical files
+POLISH = pathlib.Path.home() / 'workspace/section-zero/polish'
+JOBS = POLISH / 'plans/JOBS.md'; TIMINGS = POLISH / 'TIMINGS.md'
+NEVER = re.compile(r'(^|/)HQ\.json$')
+SKIP_LOCAL = re.compile(r'(^|/)(_[^/]*|__pycache__/.*|.*\.pyc)$')   # scratch files never committed
+TREE_DIRS = ('system/', 'tools/')                         # what a worktree holds
+NY = dt.timezone(dt.timedelta(hours=-5))
+try:
+    from zoneinfo import ZoneInfo; NY = ZoneInfo('America/New_York')
+except Exception: pass
+
+_spec = importlib.util.spec_from_file_location('gh', str(pathlib.Path.home() / 'workspace/custom-connectors/custom.github-pat/bin/gh.py'))
+gh = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(gh)
+
+def now(): return dt.datetime.now(NY)
+def api(method, path, body=None, ok=(200, 201)):
+    st, r = gh.call(method, REPO + path, body)
+    if st == 403 and 'rate limit' in json.dumps(r).lower() or st == 429:
+        sys.exit(f'GitHub rate limit ({st}): hard stop, report it; do not retry')
+    if st not in ok: sys.exit(f'GitHub {method} {path} -> {st}: {json.dumps(r)[:400]}')
+    return r
+def bsha(data): return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+def head(branch): return api('GET', f'/git/ref/heads/{branch}')['object']['sha']
+def tree_of(commit):
+    t = api('GET', f'/git/trees/{api("GET", f"/git/commits/{commit}")["tree"]["sha"]}?recursive=1')
+    if t.get('truncated'): sys.exit('tree listing truncated')
+    return {x['path'][len(PREFIX):]: x['sha'] for x in t['tree'] if x['type'] == 'blob' and x['path'].startswith(PREFIX)}
+
+# ------------------------------------------------------------------ ledger + timing
+HDR = ('| job | family | category | stretch | agent | title | start (EST) | end (EST) | took | status | effective | commit | deliverable | note |\n'
+       '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n')
+def _ledger(fn):
+    JOBS.parent.mkdir(parents=True, exist_ok=True)
+    with open(str(JOBS) + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        if not JOBS.exists(): JOBS.write_text('# Section Zero job ledger (sz_job.py writes it; one row per job)\n\n' + HDR)
+        lines = JOBS.read_text().splitlines(keepends=True)
+        out = fn(lines); JOBS.write_text(''.join(out))
+def _row(c): return '| ' + ' | '.join(str(x).replace('|', '/') for x in c) + ' |\n'
+def _cells(l): return [x.strip() for x in l.strip().strip('|').split('|')]
+def commit_link(sha): return f'[{sha[:7]}](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/{sha})' if sha else '—'
+
+LOCKS = POLISH / 'plans/locks'
+def lock(names, jid):
+    LOCKS.mkdir(parents=True, exist_ok=True); got = []
+    for n in names:
+        try: (LOCKS / n).mkdir(); (LOCKS / n / 'owner').write_text(f'{jid} {now():%Y-%m-%d %H:%M:%S}\n'); got.append(n)
+        except FileExistsError:
+            for g in got: shutil.rmtree(LOCKS / g, ignore_errors=True)
+            sys.exit(f'{n} is held by ' + (LOCKS / n / 'owner').read_text().strip() + ': queue this job')
+def unlock(jid):
+    for d in LOCKS.glob('*') if LOCKS.exists() else []:
+        o = d / 'owner'
+        if o.exists() and o.read_text().split()[0] == jid: shutil.rmtree(d, ignore_errors=True)
+
+def job_start(a):
+    res = {}
+    def f(lines):
+        ids = [int(m.group(1)) for l in lines for m in [re.match(r'\| J(\d+) ', l)] if m]
+        jid = 'J%04d' % (max(ids, default=0) + 1); res['id'] = jid
+        lines.append(_row([jid, a.family, a.cat, a.stretch, a.agent, a.title + (f' (branch {a.branch})' if a.branch else ''),
+                           now().strftime('%Y-%m-%d %H:%M:%S'), '', '', 'running', '—', '—', '—', '']))
+        return lines
+    _ledger(f)
+    if a.lock:
+        try: lock(a.lock.split(','), res['id'])
+        except SystemExit as e:
+            job_update(res['id'], 'queued', note=str(e)); raise
+    print(res['id'])
+
+def job_update(jid, status, commit=None, deliverable=None, note=None, end=False, effective=None):
+    done = {}
+    def f(lines):
+        for i, l in enumerate(lines):
+            if l.startswith(f'| {jid} '):
+                c = _cells(l)
+                if end:
+                    st = dt.datetime.strptime(c[6], '%Y-%m-%d %H:%M:%S').replace(tzinfo=NY); en = now()
+                    s = int((en - st).total_seconds()); c[7] = en.strftime('%Y-%m-%d %H:%M:%S'); c[8] = f'{s // 60}:{s % 60:02d}'
+                    done.update(start=st, end=en, took=c[8], cells=c)
+                if len(c) == 13: c.insert(10, '—')        # rows written before the effective column
+                c[9] = status
+                if effective: c[10] = effective
+                if commit: c[11] = commit_link(commit)
+                if deliverable: c[12] = deliverable
+                if note: c[13] = note
+                lines[i] = _row(c); done.setdefault('cells', c); return lines
+        sys.exit(f'{jid} not in ledger')
+    _ledger(f)
+    if end:   # the TIMINGS row comes from the same clock readings
+        unlock(jid); c = done['cells']
+        with open(TIMINGS, 'a') as fh:
+            fh.write(f"| {done['start']:%m-%d %H:%M:%S}–{done['end']:%H:%M:%S} | {c[2]} | {jid} {c[1]} {c[3]}: {c[5]} ({status}) | "
+                     f"{done['took']} | {c[4]} | {c[11]} {c[12]} |\n")
+
+# ------------------------------------------------------------------ worktrees
+def state_path(d): return pathlib.Path(d) / '.sz_worktree.json'
+def load_state(d): return json.loads(state_path(d).read_text())
+def local_files(d):
+    d = pathlib.Path(d); out = {}
+    for top in TREE_DIRS:
+        for p in (d / top).rglob('*'):
+            if p.is_file():
+                rel = p.relative_to(d).as_posix()
+                if not SKIP_LOCAL.search(rel): out[rel] = p
+    return out
+
+def materialize(d, files, old=None):
+    d = pathlib.Path(d); got = 0
+    for rel, sha in files.items():
+        if not rel.startswith(TREE_DIRS) or (old and old.get(rel) == sha and (d / rel).exists()): continue
+        dst = d / rel; dst.parent.mkdir(parents=True, exist_ok=True)
+        src = MIRROR / rel
+        if src.is_file() and src.stat().st_size < 64 << 20 and bsha(src.read_bytes()) == sha:
+            if dst.exists(): dst.unlink()
+            try: os.link(src, dst) if rel.startswith('system/scenes/assets/') else shutil.copyfile(src, dst)
+            except OSError: shutil.copyfile(src, dst)
+        else:
+            b = api('GET', f'/git/blobs/{sha}'); dst.write_bytes(base64.b64decode(b['content'])); got += 1
+    if old:   # files deleted on the branch
+        for rel in set(old) - set(files):
+            if (d / rel).exists(): (d / rel).unlink()
+    return got
+
+def worktree(branch, d):
+    d = pathlib.Path(d); d.mkdir(parents=True, exist_ok=True)
+    c = head(branch); files = tree_of(c); n = materialize(d, files)
+    state_path(d).write_text(json.dumps({'branch': branch, 'base': c, 'files': files}))
+    print(json.dumps({'worktree': str(d), 'branch': branch, 'base': c[:7], 'downloaded': n, 'files': len(files)}))
+
+def changes(d):
+    s = load_state(d); loc = local_files(d); ch = {}
+    for rel, p in loc.items():
+        if NEVER.search(rel): continue
+        data = p.read_bytes()
+        if s['files'].get(rel) != bsha(data): ch[rel] = p
+    gone = [r for r in s['files'] if r.startswith(TREE_DIRS) and r not in loc and not SKIP_LOCAL.search(r)]
+    return ch, gone
+
+def status(d):
+    ch, gone = changes(d); s = load_state(d)
+    print(json.dumps({'branch': s['branch'], 'base': s['base'][:7], 'changed': sorted(ch), 'deleted': sorted(gone)}, indent=1))
+
+def make_commit(branch, parent, items, deletes, msg):
+    base_tree = api('GET', f'/git/commits/{parent}')['tree']['sha']; tree = []
+    for rel, data in items:
+        assert not NEVER.search(rel), 'HQ.json is never committed'
+        b = api('POST', '/git/blobs', {'content': base64.b64encode(data).decode(), 'encoding': 'base64'})
+        tree.append({'path': PREFIX + rel, 'mode': '100644', 'type': 'blob', 'sha': b['sha']})
+    for rel in deletes: tree.append({'path': PREFIX + rel, 'mode': '100644', 'type': 'blob', 'sha': None})
+    t = api('POST', '/git/trees', {'base_tree': base_tree, 'tree': tree})
+    nc = api('POST', '/git/commits', {'message': msg, 'tree': t['sha'], 'parents': [parent]})
+    api('PATCH', f'/git/refs/heads/{branch}', {'sha': nc['sha'], 'force': False})
+    return nc['sha']
+
+def commit(d, msg, job=None):
+    s = load_state(d); ch, gone = changes(d)
+    if not ch and not gone: sys.exit('nothing changed')
+    h = head(s['branch'])
+    if h != s['base']: sys.exit(f"branch {s['branch']} moved ({s['base'][:7]} -> {h[:7]}): run sync first")
+    sha = make_commit(s['branch'], h, [(r, p.read_bytes()) for r, p in sorted(ch.items())], gone, (f'{job} ' if job else '') + msg)
+    files = dict(s['files']); files.update({r: bsha(p.read_bytes()) for r, p in ch.items()})
+    for r in gone: files.pop(r, None)
+    state_path(d).write_text(json.dumps({'branch': s['branch'], 'base': sha, 'files': files}))
+    if job: job_update(job, 'running', commit=sha)
+    print(json.dumps({'commit': sha, 'branch': s['branch'], 'files': sorted(ch), 'deleted': gone}))
+
+def sync(d):
+    s = load_state(d); ch, gone = changes(d)
+    if ch or gone: sys.exit('commit or discard local changes first: ' + ', '.join(sorted(ch) + gone))
+    st, r = gh.call('POST', REPO + '/merges', {'base': s['branch'], 'head': INTEGRATION, 'commit_message': f'sync {INTEGRATION} into {s["branch"]}'})
+    if st == 409: sys.exit('merge conflict: the integration branch changed the same file; ask the integrator')
+    if st not in (201, 204): sys.exit(f'merge failed {st}: {json.dumps(r)[:300]}')
+    c = head(s['branch']); files = tree_of(c); n = materialize(d, files, s['files'])
+    state_path(d).write_text(json.dumps({'branch': s['branch'], 'base': c, 'files': files}))
+    print(json.dumps({'synced': c[:7], 'downloaded': n}))
+
+def branch(name, frm=INTEGRATION):
+    st, r = gh.call('GET', REPO + f'/git/ref/heads/{name}')
+    if st == 200: print(json.dumps({'exists': name, 'sha': r['object']['sha'][:7]})); return
+    if not name.startswith('muse/sz-'): sys.exit('job branches are named muse/sz-<stretch|plans|...>')
+    api('POST', '/git/refs', {'ref': f'refs/heads/{name}', 'sha': head(frm)})
+    print(json.dumps({'created': name, 'from': frm}))
+
+CARD_TAGS = ('LIVE CHANGE', 'STORY', 'TOOL')
+def load_card(path):
+    c = json.loads(pathlib.Path(path).read_text())
+    if not isinstance(c.get('title'), str) or not 1 <= len(c['title'].split()) <= 8: sys.exit('card: title must be 1-8 plain words')
+    if not isinstance(c.get('bullets'), list) or not 1 <= len(c['bullets']) <= 3 or not all(isinstance(b, str) and b for b in c['bullets']):
+        sys.exit('card: 1-3 bullet lines (what Hadi will see or hear)')
+    if c.get('tag') not in CARD_TAGS: sys.exit('card: tag must be one of ' + ', '.join(CARD_TAGS))
+    if not c.get('beats'): sys.exit('card: beats missing (e.g. "B021-B025")')
+    return {'title': c['title'], 'bullets': c['bullets'], 'beats': c['beats'], 'timecode': c.get('timecode') or '\u2014', 'tag': c['tag']}
+
+def changelog_with(card, ih, br, hb):
+    """CHANGELOG.json at the integration head with the new card on top (version = the commit about to be made)."""
+    ahead = api('GET', f'/compare/fe7269d...{ih}?per_page=1')['ahead_by']        # v1 = fe7269d (2026-12-10)
+    st, cur = gh.call('GET', REPO + f'/contents/{PREFIX}CHANGELOG.json?ref={ih}')
+    log = json.loads(base64.b64decode(cur['content'])) if st == 200 else {'schema': 'muse-changelog/1', 'show': 5, 'entries': []}
+    e = {'version': f'v{ahead + 2}', 'date': now().isoformat(timespec='seconds')}; e.update(card)
+    e['commit'] = hb[:7]; e['branch'] = br                                   # the reviewed job-branch commit
+    log['entries'] = [e] + list(log.get('entries', []))
+    return (json.dumps(log, ensure_ascii=False, indent=2) + '\n').encode()
+
+def integrate(br, review, msg, card=None, no_card=None):
+    if not card and not no_card: sys.exit('every merge adds a change-log card: --card card.json (or --no-card "<why>")')
+    card = load_card(card) if card else None
+    rows = [_cells(l) for l in JOBS.read_text().splitlines() if l.startswith(f'| {review} ')]
+    hb = head(br)
+    if not rows or rows[0][1] != 'REVIEW' or rows[0][9] != 'pass' or hb[:7] not in rows[0][-3] + rows[0][-1]:
+        sys.exit(f'{review} must be a REVIEW job with status pass naming commit {hb[:7]} (commit or note column)')
+    cmp = api('GET', f'/compare/{INTEGRATION}...{br}')
+    mb = cmp['merge_base_commit']['sha']; files = [f for f in cmp.get('files', []) if f['filename'].startswith(PREFIX)]
+    if len(cmp.get('files', [])) >= 300: sys.exit('more than 300 files changed: integrate in parts')
+    moved = {f['filename'] for f in api('GET', f'/compare/{mb}...{INTEGRATION}').get('files', [])}
+    clash = sorted(f['filename'] for f in files if f['filename'] in moved or f.get('previous_filename') in moved)
+    if clash: sys.exit('integration branch changed the same files since the fork (sync the stretch first): ' + ', '.join(clash))
+    if card and any(f['filename'] == PREFIX + 'CHANGELOG.json' for f in files): sys.exit('the stretch branch must not edit CHANGELOG.json; pass --card')
+    ih = head(INTEGRATION); tbr = tree_of(hb); items, deletes = [], []
+    for f in files:
+        rel = f['filename'][len(PREFIX):]
+        if NEVER.search(rel): continue
+        if f['status'] == 'removed': deletes.append(rel)
+        else: items.append((rel, base64.b64decode(api('GET', f'/git/blobs/{tbr[rel]}')['content'])))
+    if card: items.append(('CHANGELOG.json', changelog_with(card, ih, br, hb)))
+    sha = make_commit(INTEGRATION, ih, items, deletes, msg + f'\n\nIntegrates {br} @ {hb[:7]} (review {review} PASS).'
+                      + (f'\nNo change-log card: {no_card}' if no_card else ''))
+    st, r = gh.call('POST', REPO + '/merges', {'base': br, 'head': INTEGRATION, 'commit_message': f'forward {br} to {INTEGRATION} {sha[:7]}'})
+    print(json.dumps({'integrated': sha, 'files': len(items), 'deleted': len(deletes), 'forward_merge': st}))
+
+def main():
+    ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
+    j = sp.add_parser('job'); js = j.add_subparsers(dest='jc', required=True)
+    s1 = js.add_parser('start'); s1.add_argument('--family', required=True, choices=['FIX', 'REVIEW', 'PLAN', 'OBSERVE'])
+    s1.add_argument('--cat', required=True); s1.add_argument('--stretch', default='—'); s1.add_argument('--agent', required=True)
+    s1.add_argument('--title', required=True); s1.add_argument('--branch')
+    s1.add_argument('--lock', help='comma list of files this job owns, e.g. b021-025,root (one owner at a time)')
+    for nm in ('end', 'set'):
+        s2 = js.add_parser(nm); s2.add_argument('id'); s2.add_argument('--status', required=True)
+        s2.add_argument('--commit'); s2.add_argument('--deliverable'); s2.add_argument('--note')
+        s2.add_argument('--effective', help='effective | no effect | faked (+ before→after number), set by CONDENSE / the audit')
+    b = sp.add_parser('branch'); b.add_argument('name'); b.add_argument('--from', dest='frm', default=INTEGRATION)
+    w = sp.add_parser('worktree'); w.add_argument('branch'); w.add_argument('dir')
+    for nm in ('status', 'sync'): x = sp.add_parser(nm); x.add_argument('dir')
+    c = sp.add_parser('commit'); c.add_argument('dir'); c.add_argument('-m', required=True); c.add_argument('--job')
+    i = sp.add_parser('integrate'); i.add_argument('branch'); i.add_argument('--review', required=True); i.add_argument('-m', required=True)
+    i.add_argument('--card', help='change-log card JSON for the live player loading page (required unless --no-card)')
+    i.add_argument('--no-card', help='reason this merge has nothing to see or hear')
+    a = ap.parse_args()
+    if a.cmd == 'job':
+        if a.jc == 'start': job_start(a)
+        else: job_update(a.id, a.status, a.commit, a.deliverable, a.note, end=(a.jc == 'end'), effective=a.effective)
+    elif a.cmd == 'branch': branch(a.name, a.frm)
+    elif a.cmd == 'worktree': worktree(a.branch, a.dir)
+    elif a.cmd == 'status': status(a.dir)
+    elif a.cmd == 'sync': sync(a.dir)
+    elif a.cmd == 'commit': commit(a.dir, a.m, a.job)
+    elif a.cmd == 'integrate': integrate(a.branch, a.review, a.m, a.card, a.no_card)
+
+if __name__ == '__main__':
+    main()
