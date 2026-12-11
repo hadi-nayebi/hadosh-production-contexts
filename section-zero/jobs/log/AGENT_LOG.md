@@ -194,3 +194,23 @@
 | 7b5545fb | J0126 P106 play fallback clock + follow-ups | 2026-12-11 05:00 | committed 8f7c7be, review spawned 05:13 |
 - 2026-12-11 05:14:12 a48f15f8 finished J0116 (P103 job branch muse/sz-jobs + tool live fca64fb; review J0129 b1094b4f pass)
 | rev-p091 | J0133 REVIEW J0119 P091-R galleon circle (203a542) | 2026-12-11 05:09:07 | done 05:14:03 FAIL (galleon overlaps Size label) |
+| c4cc1ecd | J0107 P068 narration place | 2026-12-11 04:40:49 | end (merged 428dd9e) |
+| 96a9ae2c | J0108 P093 B033 lets | 2026-12-11 04:17:23 | end (6648604, review pass) |
+| dbf38702 | J0113 P101+P100 render infra | 2026-12-11 04:26:27 | running |
+| 05655a2c | J0100 P070 b041-045 build | 2026-12-11 04:52:37 | end (5dcc3c3) |
+| eb433472 | J0115 P078-R b082a-d | 2026-12-11 04:55:05 | end (31b071f) |
+| 8d67b836 | J0087 voice modes integrate | 2026-12-11 04:56:00 | end (live 7b9932f) |
+| f8f7a139 | J0117 review P092 Play fix | 2026-12-11 04:46:03 | end (pass) |
+| b21ec2f4 | J0118 P051-M values merge | 2026-12-11 05:01:26 | paused (unhold-only leaves stills) |
+| cc4ddc8d | J0097 P069 b036-040 build | 2026-12-11 05:05:31 | end (ffe4fa4) |
+| 931f828d | J0121 P067m full score merge | 2026-12-11 04:49:28 | running (waiting root lock) |
+| 0c1d9365 | J0119 P091-R galleon circle | 2026-12-11 04:45:49 | running |
+| 4b7ae9de | J0124/J0131 verify b041-045/b036-040 | 2026-12-11 04:56:07 | running |
+| 2bb75a6e | J0125 verify b082a-d | 2026-12-11 04:56:20 | running |
+| 7b5545fb | J0126 P106 Play fallback | 2026-12-11 05:00:21 | running |
+| f0ca0697 | J0128 P051-M2 values live | 2026-12-11 05:03:13 | running |
+| a48f15f8 | J0116 P103 job system | 2026-12-11 05:13:56 | end (live fca64fb) |
+| 0b597ff4 | J0132 P110 Ravi-only + film grows | 2026-12-11 05:07:51 | running |
+| rev-p091 | J0133 review P091-R | 2026-12-11 05:14:07 | end (FAIL galleon/label overlap) |
+| rev-j0132a | J0134 review P110a voices | 2026-12-11 05:11:14 | running |
+| b7f4de65 | J0135 review P106 | 2026-12-11 05:13:08 | running |
