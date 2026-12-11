@@ -50,10 +50,10 @@
      },
      {
       "layer": "wordmap-names",
-      "why": "the \"Longer history\" and \"More recent designs\" names take over from the plane names at full strength and glide to their word-map places",
+      "why": "the \"Longer history\" and \"More recent designs\" names stay where they are written on the tray (P048: ink does not move; the old plaque copies and their glide are gone)",
       "props": [
-       "wordmap-label-longer-history",
-       "wordmap-label-more-recent"
+       "plane-labels/label-longer-history",
+       "plane-labels/label-more-recent"
       ]
      },
      {
@@ -303,95 +303,7 @@
      0.0
     ],
     "why": "B031: the two half-plane names that glide to their word-map places (same node grade as two-numbers, where the originals live)",
-    "children": [
-     {
-      "id": "wordmap-label-longer-history",
-      "type": "image",
-      "asset": "label-longer-history",
-      "box": [
-       241.5,
-       201.0,
-       425.5,
-       87.75
-      ],
-      "tracks": {
-       "opacity": 1,
-       "x": 241.5,
-       "y": [
-        [
-         193.733333,
-         246.0
-        ],
-        [
-         194.633333,
-         201.0,
-         "smooth"
-        ]
-       ]
-      },
-      "why": "The \"Longer history\" name on the word map. J0027 (P001 #20): uses the J0013 plaque box (425.5x87.75, same as the plane label), starts exactly at the plane box [241.5, 246] on the hand-off frame (no jump, no squash) and glides straight up 45 px in one eased move to its word-map place: visible plaque 250-661 x 207-283, 8 px above the longship chip and 28 px above coracle. Takes over at full strength (no cross-fade; Hadi 2026-12-10 21:31). A copy, so the plane node stays unchanged before 193.742 s.",
-      "time": [
-       193.741667,
-       1000000000.0
-      ]
-     },
-     {
-      "id": "wordmap-label-more-recent",
-      "type": "image",
-      "asset": "label-more-recent",
-      "box": [
-       402.0,
-       552.0,
-       567.25,
-       87.75
-      ],
-      "tracks": {
-       "opacity": 1,
-       "x": [
-        [
-         193.733333,
-         402.0
-        ],
-        [
-         194.633333,
-         255.62,
-         "smooth"
-        ]
-       ],
-       "y": [
-        [
-         193.733333,
-         552.0
-        ],
-        [
-         194.633333,
-         574.5,
-         "smooth"
-        ]
-       ],
-       "scale": [
-        [
-         193.733333,
-         1.0
-        ],
-        [
-         194.633333,
-         0.75,
-         "smooth"
-        ]
-       ]
-      },
-      "why": "The \"more-recent\" name on the word map: from frame 5813 it takes over from the plane name on the very next frame at full strength (no cross-fade; Hadi 2026-12-10 21:31) and glides to its word-map place (measured per frame). A copy, so the original node stays unchanged before 193.733 s.",
-      "time": [
-       193.741667,
-       1000000000.0
-      ],
-      "origin": [
-       0,
-       0
-      ]
-     }
-    ]
+    "children": []
    },
    {
     "id": "word-map",
@@ -23341,7 +23253,7 @@
          {
           "id": "print-photo",
           "type": "image",
-          "asset": "snapshot-6322",
+          "asset": "j0065-snapshot-6322",
           "box": [
            0,
            0,
@@ -23520,7 +23432,13 @@
   "say-speedboat-b034": 221.383
  },
  "tracks": {},
- "assets": {},
+ "assets": {
+  "j0065-snapshot-6322": {
+   "src": "assets/opening/muse/b031-035/J0065-snapshot-6322.webp",
+   "sha256": "4df11ca5a487fb730db479179ed95da307306a46019babf93112b4ae6fa8a2aa",
+   "note": "B033 print picture remade (P048/J0065, 2026-12-11): the system's own render of frame 6322 with the handwritten tray labels, same crop [86,145,1134,532] via tools/snapshot_b031_035.py; replaces snapshot-6322 (which still showed the old label look), so the photo matches the tray it was taken of."
+  }
+ },
  "audio_runs": {
   "audio-7": [
    {
