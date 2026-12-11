@@ -18,6 +18,11 @@ t = datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York')).strftime('%Y-%m
 json.dump({'job': job, 'lane': lane, 'cwd': cwd, 'cmd': cmd, 'queued': t}, open(f + '.tmp', 'w'))
 import os; os.rename(f + '.tmp', f)
 PY
-P=$(cat "$Q/runner.pid" 2>/dev/null || true)
-{ [ -n "$P" ] && kill -0 "$P" 2>/dev/null; } || echo "render_request: WARNING runner not running — Ravi starts it: python3 tools/render_runner.py start" >&2
+# P133: start the runner (and warm server) if they are down — after a VM restart nobody else does (J0192 waited on a
+# dead runner 06:51–06:53). Pid-reuse safe (checks the command line, not just the pid).
+SVC="$(dirname "$(readlink -f "$0")")/render_services.sh"; [ -f "$SVC" ] || SVC=$HOME/workspace/section-zero/polish/tools/render_services.sh
+if [ -f "$SVC" ]; then RENDER_REQ_DIR=$Q bash "$SVC" ensure
+else P=$(cat "$Q/runner.pid" 2>/dev/null || true)
+  { [ -n "$P" ] && kill -0 "$P" 2>/dev/null; } || echo "render_request: WARNING runner not running and render_services.sh missing: python3 tools/render_runner.py start" >&2
+fi
 echo "$ID"
