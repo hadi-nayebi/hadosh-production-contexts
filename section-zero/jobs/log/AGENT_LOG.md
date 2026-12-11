@@ -227,3 +227,7 @@
 2026-12-11 05:55:52 | J0132 | p110-0b597ff4 | INTEGRATE B 526124d live (review J0175)
 | a1403189 | FIX P123 J0179 | 2026-12-11 05:55:53 | running |
 | 2026-12-11 05:56:45 | J0170 | ae18c5e3 | JSON-M | 05:31→05:56 paused-for-verify — P077 B078–B082 rough build @ f30b5ea (muse/sz-b078-082), 20 frames checked; needs verify + integrate |
+2026-12-11 05:58:41 | J0132 | p110-0b597ff4 | P128 fix committed muse/sz-p128 7354cf2 (b036-040 end 1e9→294.867); review rev-j0132p128 dispatched
+| 6f1f1ad6 | P067m RESUME music merge | 2026-12-11 05:53:00 | running |
+| c7e31d6d | P122 FAST-FIX B022 galleon loop | 2026-12-11 05:55:11 | running |
+| f1a2cfd0 | V077 VERIFY P077 B078-082 | 2026-12-11 05:57:16 | running |

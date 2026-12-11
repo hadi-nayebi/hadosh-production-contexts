@@ -737,3 +737,15 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 2026-12-11 05:52:32 | J0128 | f0ca0697 | JSON-M | 05:04→05:53 paused (rebase onto bb8c755 + spaces shift built, checks pending) |
 | 12-11 05:39:12–05:54:13 | REVIEW | J0173 OBSERVE b014-045: backward review pass 2 (B014-B045, B082a-d) + phone-check ring/loop (branch -) (done) | 15:01 | 57711e41 | — plans/review/obs/OBS-backward2.md |
 | 12-11 05:31:44–05:56:31 | JSON-M | J0170 EXECUTE b078-082: P077 BUILD B078–B082 rough (concept space → ball → branches) (branch muse/sz-b078-082) (paused-for-verify) | 24:47 | ae18c5e3 | [f30b5ea](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/f30b5eacdcac1b664ba1cdf6e9b48bed3c0e621d) plans/jobs/J0170-b078-082/REPORT.md |
+| 2026-12-11 | 05:24 | 05:51 | INTEGRATE | P110b slates rebuild on bb8c755 + J0167 fixes (clock, 48 px) + review J0175 → live 526124d | p110-0b597ff4 |
+| 2026-12-11 | 05:56 | 05:58 | JSON-value | P128 b036-040 end 1e9→294.867 (7354cf2) | p110-0b597ff4 |
+| 2026-12-11 | 05:37 | 05:42 | REVIEW | sz-review-loop live head + changes (bb8c755; gh.py API) | review-0552 |
+| 2026-12-11 | 05:42 | 05:52 | REVIEW | sz-review-loop JSON pass B036-045 (R1 2.133 s clock shift, R2 pulse +150 ms, R3 shutter) | review-0552 |
+| 2026-12-11 | 05:48 | 05:55 | REVIEW | sz-review-loop render 160-240 s via render_request (81 frames, runner done) | review-0552 |
+| 2026-12-11 | 05:52 | 05:55 | REVIEW | sz-review-loop shutter wav measurement (RMS/ZCR) | review-0552 |
+| 2026-12-11 | 05:55 | 05:58 | REVIEW | sz-review-loop pixel pass 160-240 s (1 fps diffs + sheets) | review-0552 |
+| 2026-12-11 | 05:58 | 06:04 | REVIEW | sz-review-loop jobs P124/P120/P125 + REVIEW_LOG + QUEUE + side-chat report + voice note | review-0552 |
+| 12-11 05:54–06:00 | OBSERVE | sz-learning-loop topic 1 pacing: standards research (Frontiers 2022 re-fetched) + gap census 128 gaps + OBS doc | 6:00 | — | plans/knowledge/obs/OBS_pacing_2026-12-11.md |
+| 12-11 06:00–06:03 | EXECUTE | PACING.md + Load pointers in STANDARDS §2, 5 playbooks, P105/P127 + P129 (99-word objective) | 3:00 | — | [1aa9543](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/1aa9543c3b6479e673180d17f67aea5b4018ecb0) plans/knowledge/PACING.md |
+| 12-11 06:03–06:06 | VERIFY | re-read edited files, pointer + word-count checks, P129 trim to 99 words | 3:00 | — | — |
+| 12-11 06:06–06:10 | CONDENSE | LEARNING_LOG row, QUEUE P129 row, 13 files committed to muse/sz-plans, PACING.md to Drive working/plans | 4:00 | — | [624b0eb](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/624b0eb1fc07d352500e11b2875c6ad9c5cd32a4) plans/QUEUE.md |

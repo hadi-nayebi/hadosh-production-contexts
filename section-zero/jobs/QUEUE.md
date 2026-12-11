@@ -173,3 +173,9 @@
 | P126 | B032–B035 stills >3 s (4.2/8.0/6.0 s pixel-confirmed) — add purposeful slow moves | pending (fix) | 05:55 |
 | P127 | Voice gaps B033b→B034 1.50 s, B082→B082a 2.71 s (B040→B041 is P105) | pending (fix) | 05:55 |
 | P128 | B083+ shows stale B040 tray after B082d (b036-040 layer to 1e9, b083 nodes empty) — end layer + slate | pending (fix) | 05:55 |
+| P124 | FIX | b036-045 | B036–045 visuals 2.133 s early vs placed voices (v-cues + keyframes on old clock; P068 reset never landed) — re-base +2.133 s (review OBS 0552 R1) | pending — fast lane | jobs/pending/P124.md | ravi |
+| P120 | FIX | b041-045 | B042–045 pulse cues ~0.5 s before their words in the placed takes (measured on wavs; J0124 fixes not in live) — measure onsets, retime (review OBS 0552 R2, corrected; after P124) | pending — fast lane | jobs/pending/P120.md | ravi |
+| P125 | VERIFY→FIX | b036-040 | B040 shutter: 0.87 s sustained sound overlaps voice 0.73 s; file is not the 0.089 s click the why claims — ear-check + loudness vs voice (review OBS 0552 R3) | pending — verify-first, fast lane | jobs/pending/P125.md | ravi |
+- 05:58 EST REVIEW (sz-review-loop): P101 FIXED (merged b5710e3; this pass's 160–240 s render ran clean through the new runner). NOTE: QUEUE carries P119 twice (05:38 B082a-d follow-ups; 05:51 sz_jobsync docstring) — one needs renumbering; review jobs P124/P120/P125 filed to avoid the collision.
+- 05:58 EST REVIEW notes: B034–B035 13 s hold + B032 5 s freeze (160–240 s pictures) independently confirmed — already covered by P126 (OBS-backward2 J0173); B026–B030 statics (160–196 s) → b026-030 lock owner (P051-M2); B036–040 no pulses → P086-V041 verify.
+| P129 | Tighten uncovered long voice gaps + check butted lines (learning loop topic 1, PACING.md) | pending (fix) | 06:06 |
