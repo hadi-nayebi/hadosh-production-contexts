@@ -1,0 +1,10 @@
+# KNOWLEDGE INDEX — Section Zero condensed standards (one line per doc: topic, the key numbers, file)
+
+| Topic | Key numbers | File |
+|---|---|---|
+| 1) Pauses and pacing | Between-line gaps 0.6–1.2 s (target 0.8–1.0 s); 1.5–2 s at unit boundaries; density ≤75%; running ≤140 wpm (flag >170) | `plans/knowledge/PACING.md` |
+| 2) Animated events per beat, visual density | ≤3–4 new elements per beat; ≥0.5 s between attention-demanding events (≤2/s); one pulse per onset | `plans/knowledge/DENSITY.md` |
+| 3) Elements in one frame, visual clutter | ≤4 items at a glance; ≤8 chunks and ≤6 labels per frame; ≤4–5 moving objects; ≥1 cap-height label spacing; >12 chunks = defect | `plans/knowledge/CLUTTER.md` |
+| Voice: fal cloned voice | fal only for Hadi-approved final wording; pace 4.8–5.4 syl/s; in-take gaps 0.4–0.7 s; never time-stretch; exaggeration 0.62, cfg 0.30, temperature 0.70 | `plans/knowledge/VOICE_FAL.md` |
+
+Rotation (learning loop): 4) audio-visual sync offsets · 5) motion principles · 6) text legibility on phone · 7) music under narration · 8) transitions and holds · 9) explainer story structure · 10) 3D data/space readability · 11) narration speed for learning · 12) colour and emphasis. When exhausted, re-open the doc with the weakest sources or the most breaches found by reviews.

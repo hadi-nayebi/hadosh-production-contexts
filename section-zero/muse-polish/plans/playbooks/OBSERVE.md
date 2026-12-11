@@ -10,6 +10,7 @@ Scope (stretch, theme, or open question such as the ending), the instruction tha
 (ChatGPT's cut frames in `plans/frames/`, the Doc transcript, Hadi's comments, STANDARDS.md).
 Load `plans/knowledge/PACING.md` for any pacing check: run the gap census (`plans/jobs/J0173-backward2/speech.py 0 800`) and compare against the 0.6–1.2 s band.
 Load `plans/knowledge/DENSITY.md` for any density check: run the event census (`plans/knowledge/obs/events_census.py`) and compare against ≤3–4 new elements per beat, ≥0.5 s between events; a whole-map reveal ("every vessel named") is a defect on sight.
+Load `plans/knowledge/CLUTTER.md` for any frame-clutter check: run the frame-elements census (`plans/knowledge/obs/frame_elements_census.py`) and compare against ≤4 items at a glance, ≤8 chunks and ≤6 labels per frame, ≥1 cap-height label spacing; a frame over 8 chunks is a flag, over 12 a defect.
 
 ## Steps
 1. Job start (`--family OBSERVE --cat OBSERVE`). Read the scope's fragment(s) via the joined scene (read-only).

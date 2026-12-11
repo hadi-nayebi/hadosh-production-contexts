@@ -3,7 +3,9 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-Measured (CND-8, n=4 stretch reviews 06:23–07:26): median **35:46** (9:34–62:36) — lagging; J0187 62:36 and J0198 40:56
+Measured (CND-9, n=11 08:00–08:26): median **7:47** (3:39–16:38); on target. Outlier J0211 63:05 = verify + joint
+re-gen + placer + 2 re-reviews of a stretch whose live base moved; delta/sync re-reviews 0:12–5:50.
+CND-8, n=4 stretch reviews 06:23–07:26): median **35:46** (9:34–62:36) — lagging; J0187 62:36 and J0198 40:56
 were one agent verifying + hand-merging two stretches in one root hold (overlapping rows), J0200 30:36 rendered a build's
 never-checked frames and fixed 3 labels. CND-7: median 9:40 (n=7), pure delta/sync reviews 0:21–2:03.
 Target 8–15 min per stretch: one stretch per review job; generators re-run on a fresh live branch instead of hand-merges.
@@ -18,6 +20,7 @@ job until P134: start a new REVIEW `--of <author job> --lock root` just for the 
 - **Full panel** (steps 3–10 all) once per finished unit (a whole stretch before it is called done).
 - Grade against the professional reference / standard, never against our own previous version.
 - Load `plans/knowledge/DENSITY.md` for any change that adds, moves or pulses visual elements: run the event census on the changed beats (0 beats with ≥5 new elements, 0 beats over 2 events/s, no pulse gap <0.5 s) and flag any whole-map reveal.
+- Load `plans/knowledge/CLUTTER.md` for any change that adds labels or props to a frame: run the frame-elements census on the changed beats (0 beats with ≥9 elements, 0 beats with ≥7 text items) and check adjacent labels have ≥1 cap-height of clear space on the 412×915 screenshot.
 - A FAIL never blocks other work: write the failing items as the next fix instruction (same run). A verdict is a signal; if it
   is wrong, fix this playbook. Integration into the live branch still needs PASS (Hadi: only verified changes go live).
 
@@ -124,6 +127,9 @@ is now mandatory.
   on 48 kHz, joins vs score-downbeat p90, ebur128 on 32-bit files scaled −12 dB (pre-limiter peaks exceed 0 dBFS).
 - A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
   with it or flag it (J0134).
+- Pulses on space3d prims (J0211): an arrow with pivot 'tip' scales only its HEAD and a dots prim scales the dot size, so gain×amount 0.05–0.1 is invisible at phone size; needs ≥ +40% (gain 4–5 at amount 0.1). Re-measure every pulse onset on the take (spectrogram, stressed syllable), never trust words.json alone.
+- Label-offset fixes: diff live vs after with the SAME audit (sorted label/arrow pair list) — proves pairs removed and none added in one line (J0233); reviewer-suggested offsets still go through the audit (both J0222 suggestions failed it).
+- Label placement vs arrows/safe area: run a grid-search placer over the label's visible window (J0211 plans/jobs/J0211-v082/placer.py) instead of hand offsets; residual hits mean the camera/timing or an ink-tag backing must change (generic param version for any stretch generator with off_* params: plans/jobs/J0230-v083/placer.py; J0230 cut B094e–j arrow hits 750→88, safe 320→13). A stretch built off-live never merges while a time insert holds root: its fragment is not in the insert's worktree and would land unshifted — PASS, write RESUME (regen with shifted end_t), merge after (J0230). Warm fast lane: when the warm scene load is >60 s, 10 frames/call gets killed at 120 s — use 5.
 - Label boxes vs arrow SHAFTS: now Check D (J0187). When a fix moves a label that the next stretch continues (J0177 reads
   P079's tr-tag), apply the same offset in the next stretch's fragment AND its generator params, or the join jumps (J0198:
   225 px at 613.0 → 0). Branch behind live: first choice is re-running the stretch's generator on a fresh branch from
