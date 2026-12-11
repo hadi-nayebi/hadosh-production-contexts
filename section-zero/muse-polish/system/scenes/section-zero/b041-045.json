@@ -1,0 +1,196 @@
+{
+ "_readme": "Context-only collection: beats planned, not built. Not included by the root until built.",
+ "beats": [
+  {
+   "id": "B042",
+   "status": "planned",
+   "context": {
+    "beat": "B042",
+    "collection": "b041-045",
+    "status": "planned",
+    "film_range": null,
+    "cut_range": [
+     271.833,
+     274.067
+    ],
+    "clock": {
+     "chatgpt_script_t0": 271.833,
+     "cut_t0": 271.833,
+     "film_t0": null,
+     "method": "chatgpt_script_t0 = assets-intake/review/final_clock.json key '42' start (end 274.067); cut frames 271.5-274.0 eye-checked consistent (tags turn green ~272.0). Film t0 not measured: B041/B042 not live; branch test placed voice 285.288-287.728 (memory BA-B042-port) — test base only, not a measurement. gap.",
+     "pass": "W",
+     "src": "review/final_clock.json#42"
+    },
+    "narration": {
+     "text": "Look at the houseboat and the cutter.",
+     "final_script": {
+      "kind": "same",
+      "syl": 10,
+      "speech": 2.0,
+      "dur": 2.8,
+      "start": 291.22,
+      "src_field": "est>cut"
+     },
+     "chatgpt_take": "flower/39-pair.wav, placed 5.65 s into ChatGPT beat-39 export (beat 39 = our B041+B042 joined: checkpoint39.json speech 'Which two arrows still point almost the same way? Look at the houseboat and the cutter.')",
+     "pass": "W",
+     "src": [
+      "plans/.sz_jobs_base/jobs/P062-full-video/final_script.json B042",
+      "flower/pair.py L16",
+      "flower/checkpoint39.json speech"
+     ]
+    },
+    "story": {
+     "teaches": "Answers B041's question: of all 13 directions on the 3D map, the houseboat and cutter arrows point almost the same way (closest pair, ~2.20 deg apart in 3D). Sets up B043 (cutter close to houseboat in size, history, speed) and B044-B047 (houseboat = home + vessel, one arrow for both).",
+     "why_here": "Payoff of the 3D map built B036-B040: direction similarity is now visible, not computed.",
+     "pass": "W",
+     "src": [
+      "flower/README.md L3 ('houseboat and cutter differ by about 2.20 degrees in 3D, closer than any other pair')",
+      "final_script.json B043 text"
+     ]
+    },
+    "visual": {
+     "camera": "fixed, settled B036 pose (cut 271.5-274.0 identical framing; tray front, flower above tray origin, window behind).",
+     "cut_by_half_second": {
+      "271.5": "full 13+cutter ray flower, all 14 cream tags at full strength (speedboat orange ray up, houseboat/cutter rays short, pointing down to the tray). Small print thumbnails bottom-left (B040 photos) still visible.",
+      "272.0": "houseboat and cutter tags turn green; other tags still full.",
+      "272.5": "other rays/tags dim to ~40%; houseboat+cutter rays bright green, near-vertical downward stem from origin; thumbnails gone.",
+      "273.0-274.0": "settled: pair highlighted green, rest dim; no further motion visible at 0.5 s sampling."
+     },
+     "chatgpt_recipe": {
+      "file": "flower/pair.py",
+      "focus_blend": "whole->selected image blend over scene t 5.85-6.70 s (the dim of non-pair rays)",
+      "ring_pulses": "yellow ring (255,231,151) at each ray tip, radius 4->11 px, width 3: houseboat starts t 6.2, cutter t 7.35; fade-in .42 s, out from +.62 to +1.06 s",
+      "tip_position": "tip = ground(pin,.13) with z + speed_offset"
+     },
+     "pass": "W",
+     "src": [
+      "polish/review-cut-2e35928.mp4 @271.5,272.0,272.5,273.0,273.5,274.0 (ffmpeg grabs)",
+      "flower/pair.py L4-L15"
+     ]
+    },
+    "chatgpt_sources": [
+     {
+      "path": "flower/pair.py",
+      "what": "B042 picture: find_pair() focus blend + ring pulses on houseboat/cutter tips",
+      "pass": "W"
+     },
+     {
+      "path": "flower/vessels.json",
+      "what": "13 vessel pins + speed_offset; houseboat pin [782.8,571.9] off -1.14; cutter pin [789,569] off -1.11 (added vessel)",
+      "pass": "W"
+     },
+     {
+      "path": "flower/README.md",
+      "what": "beats 38-39 build notes; cutter added; pair ~2.20 deg; both have own pins/leaders/endpoints/tags",
+      "pass": "W"
+     },
+     {
+      "path": "flower/39-pair.wav",
+      "what": "ChatGPT clone take of the B042 line",
+      "pass": "W"
+     },
+     {
+      "path": "flower/checkpoint39.json",
+      "what": "beat-39 frames 7517-7790 @30fps, status review",
+      "pass": "W"
+     },
+     {
+      "path": "flower/flower.py",
+      "what": "image38(), export(); score at .10 gain, voice levelled to voice-level.wav 95th pct",
+      "pass": "W"
+     },
+     {
+      "path": "review/final_clock.json",
+      "what": "key 42: 271.833-274.067",
+      "pass": "W"
+     }
+    ],
+    "hadi_direction": [
+     {
+      "id": "cut-floor",
+      "date": "2026-12-11 09:00",
+      "wording": "cut is the floor; replicate camera/motion/animation timing",
+      "pass": "W",
+      "src": "AGENTS.md THE CUT IS THE FLOOR"
+     },
+     {
+      "id": "camera-fixed-B032+",
+      "date": "2026-12-11 10:14",
+      "wording": "camera fixed, only assets animate",
+      "pass": "W",
+      "src": "AGENTS.md CAMERA FIXED"
+     },
+     {
+      "id": "no-dup-names",
+      "date": "2026-12-11 10:15",
+      "wording": "no boat-name words while boat images on screen",
+      "pass": "W",
+      "src": "AGENTS.md CAMERA FIXED, NO DUPLICATE WORDS"
+     }
+    ],
+    "conflicts": [
+     {
+      "what": "houseboat tag",
+      "chatgpt": "cut shows a 'houseboat' cream tag that turns green at ~272.0 (no houseboat image on screen in these frames)",
+      "ravi_decision": "B41-A1 (2026-12-11 ~10:27): houseboat green ray, NO chip while its image shows; port_b042.py adds no houseboat chip",
+      "resolution_needed": "If no houseboat image is visible in our B042 (as in cut), the no-dup rule doesn't apply and the cut's green houseboat tag should be replicated. Verify against our B039-B041 picture.",
+      "pass": "W",
+      "src": [
+       "cut @272.0",
+       "memory 2026-12-11 L1040",
+       "plans/jobs/BA-B042/port_b042.py docstring"
+      ]
+     },
+     {
+      "what": "pulse type",
+      "chatgpt": "yellow ring pulse at ray tips + dim of all other rays (focus blend)",
+      "ours_port": "colour flash teal->green on rays + green cutter chip cross-fade; no dim of other rays, no tip rings",
+      "resolution_needed": "port must add the dim of non-pair rays (cut 272.5) and tag green change; rings are the cut's emphasis",
+      "pass": "W",
+      "src": [
+       "flower/pair.py",
+       "plans/jobs/BA-B042/port_b042.py docstring"
+      ]
+     }
+    ],
+    "assets_available": [
+     {
+      "path": "polish/plans/jobs/F3-A2/chip_cutter_green.png",
+      "what": "green cutter chip",
+      "pass": "W"
+     },
+     {
+      "path": "polish/plans/jobs/BA-B042/port_b042.py",
+      "what": "tested port script (not rendered/committed), adds voice B042_ravi.wav + flashes",
+      "pass": "W"
+     },
+     {
+      "path": "polish/plans/jobs/F5/wt/system/scenes/assets/audio/voice/placeholder-ravi/B042_ravi.wav",
+      "what": "Ravi TTS placeholder",
+      "pass": "W"
+     }
+    ],
+    "open_questions": [
+     "Exact time of the dim (cut 272.0-272.5) to 0.1 s: needs 0.1 s cut grabs (C pass).",
+     "Are the tip ring pulses visible in the cut at 720p? Not seen at 0.5 s sampling (they last ~1 s; may sit between samples).",
+     "When do the B040 print thumbnails (bottom-left 271.5) leave? Belongs to B041/B042 boundary."
+    ],
+    "gaps": [
+     "film_range",
+     "clock.film_t0",
+     "H pass (chat wording on houseboat/cutter)",
+     "C pass at 0.1 s for dim/green timing",
+     "style_inherited from B039-B041 built JSON"
+    ],
+    "passes": [
+     {
+      "pass": "W",
+      "job": "CTX-W-B042",
+      "date": "2026-12-11 11:57-12:01",
+      "added": "file created: clock, narration, story, visual (cut 0.5 s + pair.py recipe), 7 chatgpt_sources, 3 direction ids, 2 conflicts, assets, questions"
+     }
+    ]
+   }
+  }
+ ]
+}
