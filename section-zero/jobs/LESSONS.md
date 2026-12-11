@@ -99,3 +99,4 @@
 | 2026-12-11 08:20:07 | J0221 | REVIEW | none: REVIEW.md already covers combined-state + cut-boundary frames; noted fast lane kills 20-frame calls under load (split to 10) |
 | 2026-12-11 08:21:44 | J0228 | REVIEW | none: sync merge clean, same verdict as J0225 |
 | 2026-12-11 08:25:08 | J0211 | REVIEW | REVIEW: space3d pulse gains + placer for label vs arrow/safe (edited in place) |
+| 2026-12-11 08:26:35 | J0229 | REVIEW | Slate tool reviews: prove idempotence + live->tool byte equality + time-shift equality; copy only scene JSON (not assets) to scratch, /tmp is 512 MB |
