@@ -14,6 +14,7 @@ Text only: binaries never go here (they live in Drive, see DRIVE_FILES.md).
     sz_job.py jobs status            local vs branch: changed files both sides
     sz_job.py jobs pull              bring every remote change into plans/ (union merge for ledgers)
     sz_job.py jobs push -m "J0116 doc P103 jobs: ..." [paths...]   commit changed job documents (text, keep rules)
+    sz_job.py jobs push -m "sync: hourly"   the hourly one-liner (TLDR): every changed job doc + ledgers, nothing if none
 """
 import base64, contextlib, datetime as dt, fcntl, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, time
 
@@ -119,6 +120,7 @@ def pull(rels=None):
                 rdata = _merge(ldata, base, rraw)
             elif o_sha is None and lsha != r_sha:                        # new on both sides: shared leading lines are the
                 rdata = _merge(ldata, _common_prefix(ldata, rraw), rraw)  # base, so a common file is never doubled (review J0129)
+        if rel == 'JOBS.md' and rdata is not rraw: rdata = dedupe_jobs(rdata)   # a merge happened (P111)
         _write_local(rel, rdata); _set_base(rel, rraw)
     if rels is None: files, lag = rf, set()
     else:                                         # partial pull: only the files actually brought in count as synced;
@@ -170,6 +172,47 @@ def _after_push(sha, items, deletes, rf):
     for rel in deletes: rf.pop(rel, None)
     save_state({'head': sha, 'files': rf, 'lag': load_state().get('lag', [])})
 
+def _restore(snap):
+    """Put the state files and locks back exactly as they were before the edit ran."""
+    for rel, data in snap.items():
+        p = lpath(rel)
+        if data is None:
+            if p.exists(): p.unlink(); rel.startswith('locks/') and _rmdir(p.parent)
+        else: _write_local(rel, data)
+    for rel, p in _locks_local().items():
+        if rel not in snap: p.unlink(); _rmdir(p.parent)
+
+_STATUS_RANK = {'queued': 0, 'running': 1, 'paused': 2, 'ready': 3}
+def dedupe_jobs(data):
+    """After a merge of JOBS.md, two versions of the same row (same job id, same start and agent: one side updated it,
+    the union merge kept both) collapse to the version with the latest state change, at the first row's position.
+    Rows that share an id but are different jobs (other start or agent) are kept and reported; `job audit` lists them."""
+    lines = data.decode('utf-8', 'replace').splitlines(keepends=True)
+    def cells(l): return [x.strip() for x in l.strip().strip('|').split('|')]
+    def score(c):
+        end = c[7] if len(c) > 7 and c[7] not in ('', '—', '-') else ''
+        st = c[9].split()[0] if len(c) > 9 and c[9].split() else ''
+        return (end, _STATUS_RANK.get(st, 4 if st else -1), sum(1 for x in c if x not in ('', '—')))
+    best, first, warn = {}, {}, []
+    for i, l in enumerate(lines):
+        m = re.match(r'\| (J\d+) ', l)
+        if not m: continue
+        c = cells(l); key = (m.group(1), c[6] if len(c) > 6 else '', (c[4].split() or [''])[0] if len(c) > 4 else '')
+        if key not in best or score(c) > score(cells(best[key][1])): best[key] = (first.get(key, i), l)
+        first.setdefault(key, i)
+    keep = {i: best[k][1] for k, i in first.items()}
+    out, seen_ids = [], {}
+    for i, l in enumerate(lines):
+        m = re.match(r'\| (J\d+) ', l)
+        if not m: out.append(l); continue
+        if i not in keep: continue
+        jid = m.group(1)
+        if jid in seen_ids: warn.append(jid)
+        seen_ids[jid] = 1; out.append(keep[i])
+    if warn: print(f'WARNING JOBS.md: {sorted(set(warn))} are different jobs with the same id (other start/agent): '
+                   'kept both; renumber the newer one (`job audit`)', file=sys.stderr)
+    return ''.join(out).encode('utf-8')
+
 @contextlib.contextmanager
 def _local_lock():
     PL.mkdir(parents=True, exist_ok=True)
@@ -191,6 +234,9 @@ def txn(edit, extra=()):
             exc, msg = None, None
             try: msg = edit()
             except SystemExit as e: exc = e
+            if exc is not None and not getattr(exc, 'commit_msg', None):
+                _restore(snap)                    # the command refused its own checks: undo any partial write and make
+                raise exc                         # NO job-branch commit (P111; was 'sync: <error text>', d4587a0)
             items, deletes = changed(rf, rels)
             if items or deletes:
                 m = msg or (getattr(exc, 'commit_msg', None) or f'sync: {exc}' if exc else 'sync: local edits')
@@ -198,13 +244,7 @@ def txn(edit, extra=()):
                     sha = commit(h, items, deletes, m)
                     if sha: _after_push(sha, items, deletes, rf)
                 except Conflict:
-                    for rel, data in snap.items():                       # restore, pull the other push, redo the edit
-                        p = lpath(rel)
-                        if data is None:
-                            if p.exists(): p.unlink(); rel.startswith('locks/') and _rmdir(p.parent)
-                        else: _write_local(rel, data)
-                    for rel, p in _locks_local().items():
-                        if rel not in snap: p.unlink(); _rmdir(p.parent)
+                    _restore(snap)                                       # restore, pull the other push, redo the edit
                     time.sleep(0.5 + attempt); continue
                 except Offline as e:
                     print(f'WARNING push failed ({e}); edit kept locally, next sz_job.py call pushes it', file=sys.stderr)
