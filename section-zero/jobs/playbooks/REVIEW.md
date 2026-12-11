@@ -3,9 +3,10 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-Measured (CND-3, n=14 REVIEW jobs 04:14–05:27): single-change review median **2:52** (p25 1:34, p75 8:26). Stretch
-review + sync + integrate: **19:34 / 31:08** (n=2) against an 8–15 min target; the overrun was render-queue load and
-root merge conflicts, not checking. Check JSON first (P099 rule), render only flagged spots. Log each check row.
+Measured (CND-6, n=7 single-change reviews 05:26–06:23): median **5:20** (p25 3:19, p75 7:02; CND-3 was 2:52, n=14).
+Stretch verify (+ integrate): **23:09** (J0181, paused on the root lock) after 19:34 / 31:08 in CND-3, against an 8–15 min
+target; the overrun is render-queue load and lock waits, not checking. Build+review on the branch while a lock is held;
+take the lock only for the merge itself. Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
 - **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
@@ -29,15 +30,23 @@ Work from a copy of `pipeline/wt` (= live) plus the branch's changed files; neve
 A. **The label's promise, per item.** For any user-facing switch, mode, button or card, prove what the user gets in EACH
    state, item by item (e.g. per voice line: which file plays in mixed and in ravi mode, and whose voice it is). Three
    reviews passed P063 "Ravi only" while it still played Hadi on all 20 converted lines; Hadi caught it (05:05).
-   Mechanism working ≠ feature working.
+   Mechanism working ≠ feature working. Get the per-item answer by SIMULATING what the player resolves (run its
+   pick logic, e.g. applyVoiceMode, over every clip in each mode), never from field presence: a clip with no `voices`
+   plays its main file in every mode (J0191 found a "fix" whose premise was false; J0134 counted 19→0 this way).
 B. **Combined state.** Load live root + EVERY pending stretch fragment together before PASS (asset/cue id collisions
    only show when stretches meet: J0124 found `label-speed` in b036+b041). Rebase/sync onto the latest live head first.
+   List every layer whose time end is open (1e9) and render one frame after its stretch ends: a never-ending layer
+   leaks under the next stretch the moment that stretch has a gap (B040 tray under B083, J0173; word-map at 557 s, J0182).
 C. **Clocks and onsets, re-measured.** Convert word/film times to the node clock (node = film − 2.1333 s after 33.466 s)
-   before judging any key; re-measure every pulse against the waveform onset (energy rise / fricative ZCR), never
-   whisper word starts (up to 150 ms off, J0124).
-   Render a frame at the FIRST frame of each new slate/edit boundary, not only mid-beat (J0167).
-D. **Moving outlines vs labels** at both extremes of every motion, measured in the label's own rows (J0133: hull swung
-   12 px into "Size"; J0145).
+   for node TRACK keys only — signal `at` values are film time (G), J0188; prove a pulse with a pre/peak frame pair diff.
+   before judging any key, after reading which clock the voice clip itself is on (film vs node, J0184); re-measure every
+   pulse against the waveform onset (energy rise / fricative ZCR), never whisper word starts (70–180 ms off, J0124/J0179).
+   Render the FIRST frame of each slate/edit/build boundary, not only mid-beat; leak sweeps use the same boundary frames
+   (J0167 slates 2.13 s late, J0182 557 s leak).
+D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the label's own rows across ALL frames of the
+   motion (hull + ring/halo), not just the extremes (J0133: hull 12 px into "Size"; J0145; J0184). A move must travel
+   ≥30 px on a 412-px phone (~95 px at 720p) to read, and a highlight ring belongs on/concentric with the move's path,
+   drawn in step with it (J0173: galleon loop 14×7 phone px swung out of its ring; fixed 32×13, J0184).
 
 ## Steps
 1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
@@ -74,11 +83,23 @@ v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps mo
 (149 s load, 1629 assets, 0 failed) + 14 screenshots. Gap it missed: faded axis labels at B030 (caught by Hadi) → step 5
 is now mandatory.
 
-## Lessons (edited in place, newest wins; condensed CND-3)
+## Lessons (edited in place, newest wins; condensed CND-6)
 - Root sync 409 → 2-parent merge commit = live tree + stretch files + live root with only that stretch's `$include`
-  lines added (`plans/jobs/J0131-v036/syncmerge.py`); the diff must show only the includes.
+  lines added (`plans/jobs/J0131-v036/syncmerge.py`); the diff must show only the includes. Live moves every few
+  minutes: re-read live inside the script, refuse only if live touched your files, then integrate at once
+  (`plans/jobs/J0125-p086v082/merge_now.py`; J0125 lost 4 races to hand merges).
+- Retiming a stretch to new takes: remap every key, not only the cues: offsets on changed beats by word-onset anchors,
+  absolute space camera/point keys by the same old→new layout, then re-audit (cue-only retime left the camera still
+  1.1 s and chips off-frame 13 frames, J0125). time_insert.py also adds holds to opening-only clocks; drop them when
+  later cues assume the plain film lag.
 - Prove "local = pushed" with `git hash-object` vs the GitHub contents sha; `gh.py GET` truncates at 20k chars and
   `get-file` fails over 1 MB (use the blobs API) (J0112, J0136).
+- JSON still detectors miss pulses, views pose and space3d `spaces` cameras: confirm every flagged hold with 2–3 frame
+  diffs (mean≈0 = real still) before filing (J0173: B041–045 "stills" were a moving camera). Clock claims (node vs film)
+  are settled by one frame pair, not by cue arithmetic (J0173 disproved P124's 2.133 s claim this way).
+- Reusable checkers beat re-writing: slates/tree `plans/jobs/J0132-p110/review_d/check.py`, camera
+  `plans/jobs/J0125-p086v082/audit2.py` (after a time insert, patch its sampling start to the film clock, J0128).
+- Tool reviews: re-run the author's scratch-branch tests plus one pure-function test of your own (J0176 7/7 dedupe).
 - A voice line whose only take is `previous`: adding `voices.ravi` changes the MIXED pick too, so move the clip asset
   with it or flag it (J0134).
 

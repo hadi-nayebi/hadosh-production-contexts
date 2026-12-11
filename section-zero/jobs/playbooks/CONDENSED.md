@@ -14,7 +14,9 @@ the integrator merged. It is the one thing the main chat sends Hadi per merge.
 4. End with `CONDENSE GATE — PASS`, write, upload to Drive working/condensed, commit, job end; hand the CND link to Ravi.
 
 ## Lessons (edited in place, newest wins)
-- (none yet)
+- A review FAIL whose defects were then fixed and merged counts **effective** (it moved the picture); a FAIL nobody acted on
+  counts no effect (CND-6; CND-3 had scored J0133/J0134 inconsistently).
+- JOBS.md titles can't be changed with `job set`; fix a wrong title by hand, then `jobs push` (CND-6, J0175).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "CONDENSED: ..." --deliverable <Drive link>` (COMMON §5).

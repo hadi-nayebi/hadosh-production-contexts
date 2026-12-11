@@ -11,7 +11,7 @@ wt = H / 'pipeline/wt'; bak = pathlib.Path(__file__).parent / 'wt_before'
 c = sz.head(br); files = sz.tree_of(c)
 diff = []
 for rel, sha in files.items():
-    if not rel.startswith(sz.TREE_DIRS): continue
+    if not (rel.startswith(sz.TREE_DIRS) or rel in ('CHANGELOG.json', 'CHANGELOG.md')): continue  # Ravi 06:29: top-level changelog too
     p = wt / rel
     if not p.is_file() or sz.bsha(p.read_bytes()) != sha: diff.append((rel, sha))
 print('head', c[:7], 'files', len(files), 'differ/missing', len(diff))

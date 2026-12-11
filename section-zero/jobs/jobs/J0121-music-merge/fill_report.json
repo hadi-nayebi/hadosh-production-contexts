@@ -1,9 +1,9 @@
 {
  "report": {
   "times": "scene",
-  "end": 825.768,
-  "segments": 8,
-  "joins": 7,
+  "end": 829.711,
+  "segments": 7,
+  "joins": 6,
   "anchors": [
    {
     "beat": "B036",
@@ -29,19 +29,19 @@
    {
     "beat": "B087",
     "bar": 13,
-    "beat_t": 631.836,
-    "downbeat_t": 631.853,
-    "err_s": 0.017
+    "beat_t": 635.779,
+    "downbeat_t": 635.383,
+    "err_s": -0.396
    },
    {
     "beat": "(end)",
-    "bar": 69,
-    "beat_t": 825.768,
-    "downbeat_t": 804.81,
-    "err_s": -20.958
+    "bar": 63,
+    "beat_t": 829.711,
+    "downbeat_t": 790.692,
+    "err_s": -39.019
    }
   ],
-  "min_fill_seam": 0.309
+  "min_fill_seam": 0.415
  },
  "edits": [
   {
@@ -86,7 +86,7 @@
   {
    "bars": [
     45,
-    60
+    66
    ],
    "at": 515.3719,
    "xfade_beats": 2,
@@ -95,39 +95,29 @@
   },
   {
    "bars": [
-    29,
-    45
+    1,
+    56
    ],
-   "at": 571.8477,
+   "at": 593.0262,
    "xfade_beats": 1,
-   "seam": 0.637,
-   "why": "fill: loop seam 0.64 (bar 60 -> 29)"
-  },
-  {
-   "bars": [
-    13,
-    55
-   ],
-   "at": 631.8533,
-   "xfade_beats": 2,
-   "seam": 0.108,
-   "why": "anchor: bar 13 on B087 (631.836 s, downbeat +0.017 s) - U07 dictionary, text calculator, tree and the boatness ride: section B from its second phrase."
+   "seam": 0.415,
+   "why": "fill: loop seam 0.41 (bar 66 -> 1)"
   },
   {
    "bars": [
     63,
     74
    ],
-   "at": 783.6321,
+   "at": 790.6915,
    "xfade_beats": 2,
-   "seam": 0.309,
-   "why": "fill: loop seam 0.31 (bar 55 -> 63)"
+   "seam": 0.284,
+   "why": "anchor: bar 63 on (end) (829.711 s, downbeat -39.019 s) - The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."
   }
  ],
  "generated": {
   "by": "tools/music_fill.py",
   "times": "scene",
-  "end_s": 825.768,
-  "closing_downbeat_s": 825.989
+  "end_s": 829.711,
+  "closing_downbeat_s": 833.048
  }
 }

@@ -7,7 +7,7 @@ cache={}
 for c in s['audio']:
     if c.get('asset')=='workshop-score': continue
     src=sp.parent/s['assets'][c['asset']]['src']
-    if src not in cache: cache[src]=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(src),'-ac','2','-ar',str(R),'-f','f32le','-']),np.float32).reshape(-1,2)
+    if src not in cache: m_=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(src),'-ar',str(R),'-f','f32le','-']),np.float32); ch=int(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=channels','-of','csv=p=0',str(src)]).split()[0]); cache[src]=np.repeat(m_[:,None],2,1) if ch==1 else m_.reshape(-1,ch)[:,:2]  # mono -> both channels at full level (Web Audio 'speakers' upmix; ffmpeg -ac 2 would apply -3 dB)
     X=cache[src]; a,b=c['time']; i0=int(round(a*R)); n=int(round((b-a)*R)); j0=int(round(c.get('sourceStart',0)*R))
     seg=X[j0:j0+n].copy(); n=len(seg); t=np.arange(n)/R; d=n/R
     lin=c.get('fadeCurve')=='linear'; sh=(lambda x: np.clip(x,0,1)) if lin else (lambda x: np.sin(np.pi/2*np.clip(x,0,1)))

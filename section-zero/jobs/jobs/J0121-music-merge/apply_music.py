@@ -53,7 +53,7 @@ root['music'] = {
             {'beat': 'B049', 'bar': 1, 'why': 'U05 inside the computer: the score restarts from its sparse opening texture (new cue on its bar-1 downbeat).'},
             {'beat': 'B078', 'bar': 45, 'why': "U06 concept space / sphere: the 'map' section (bar 45, first heard under the tray map at B025) returns for the map of all concepts."},
             {'beat': 'B087', 'bar': 13, 'why': 'U07 dictionary, text calculator, tree and the boatness ride: section B from its second phrase.'}],
-        'ending': {'bars': [69, 74], 'why': "The score's own outro (bars 69-73) and decay (bar 74) close the film; its closing downbeat is the first one at or after the film end."},
+        'ending': {'bars': [63, 74], 'why': "The score's own last twelve bars close the film: its build (63-68) flows natively into the outro (69-73) and decay (bar 74); its closing downbeat is the first one at or after the film end. Starting at 63, not 69: on the 829.7 s clock the join into 69 came from bar 62 (measured spectral jump 14.8 dB vs score p90 11.4); into 63 it measures +0.3 dB / 3.9 dB (J0178)."},
         'xfade': {'seam_hi': 0.7, 'seam_lo': 0.4, 'beats': [1, 1, 2]},
         'fill': {'jump': 0.25, 'off_phrase': 0.6, 'backward': 0.15, 'prefer_late': 0.5, 'cue_seam_weight': 1.0},
         'rule': 'Edits are GENERATED: run tools/music_fill.py --write in the same commit whenever a beat time or the duration changes (validator fails on stale edits). Never hand-edit music.edits.'},

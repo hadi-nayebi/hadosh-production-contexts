@@ -8,6 +8,7 @@ No rows yet (RES/PLAN rows exist only as planning). Log yours; target 10–20 mi
 ## Inputs
 Scope (stretch, theme, or open question such as the ending), the instruction that asked for it, what to compare against
 (ChatGPT's cut frames in `plans/frames/`, the Doc transcript, Hadi's comments, STANDARDS.md).
+Load `plans/knowledge/PACING.md` for any pacing check: run the gap census (`plans/jobs/J0173-backward2/speech.py 0 800`) and compare against the 0.6–1.2 s band.
 
 ## Steps
 1. Job start (`--family OBSERVE --cat OBSERVE`). Read the scope's fragment(s) via the joined scene (read-only).

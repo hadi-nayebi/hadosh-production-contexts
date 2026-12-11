@@ -1,0 +1,216 @@
+== b001-005
+75,76c75
+<                     "voice-01",
+<                     "score-1"
+---
+>                     "voice-01"
+124,125c123
+<                     "voice-02",
+<                     "score-1"
+---
+>                     "voice-02"
+177,178c175
+<                     "voice-03",
+<                     "score-1"
+---
+>                     "voice-03"
+213,214c210
+<                     "voice-04",
+<                     "score-1"
+---
+>                     "voice-04"
+249,250c245
+<                     "voice-05",
+<                     "score-1"
+---
+>                     "voice-05"
+== b006-010
+60,61c60
+<                     "voice-07",
+<                     "score-1"
+---
+>                     "voice-07"
+128,130c127
+<                     "voice-07",
+<                     "score-1",
+<                     "score-2"
+---
+>                     "voice-07"
+194,195c191
+<                     "voice-09",
+<                     "score-2"
+---
+>                     "voice-09"
+250,251c246
+<                     "voice-09",
+<                     "score-2"
+---
+>                     "voice-09"
+287,288c282
+<                     "voice-10",
+<                     "score-2"
+---
+>                     "voice-10"
+== b011-015
+43,44c43
+<                     "voice-11",
+<                     "score-2"
+---
+>                     "voice-11"
+81,82c80
+<                     "voice-12",
+<                     "score-2"
+---
+>                     "voice-12"
+121,122c119
+<                     "voice-13",
+<                     "score-2"
+---
+>                     "voice-13"
+162,164c159
+<                     "voice-14",
+<                     "score-2",
+<                     "score-3"
+---
+>                     "voice-14"
+204,205c199
+<                     "voice-15",
+<                     "score-3"
+---
+>                     "voice-15"
+== b016-020
+42,43c42
+<                     "voice-16",
+<                     "score-3"
+---
+>                     "voice-16"
+83,84c82
+<                     "voice-17",
+<                     "score-3"
+---
+>                     "voice-17"
+124,125c122
+<                     "voice-18",
+<                     "score-3"
+---
+>                     "voice-18"
+164,165c161
+<                     "voice-19",
+<                     "score-3"
+---
+>                     "voice-19"
+205,207c201
+<                     "voice-20",
+<                     "score-3",
+<                     "score-4"
+---
+>                     "voice-20"
+== b021-025
+58,59c58
+<                     "voice-021",
+<                     "score-4"
+---
+>                     "voice-021"
+122,123c121
+<                     "voice-022",
+<                     "score-4"
+---
+>                     "voice-022"
+187,188c185
+<                     "voice-023",
+<                     "score-4"
+---
+>                     "voice-023"
+231,232c228
+<                     "voice-024",
+<                     "score-4"
+---
+>                     "voice-024"
+275,276c271
+<                     "voice-025",
+<                     "score-4"
+---
+>                     "voice-025"
+== b026-030
+60,61c60
+<                     "voice-026",
+<                     "score-4"
+---
+>                     "voice-026"
+103,105c102
+<                     "voice-027",
+<                     "score-4",
+<                     "score-5"
+---
+>                     "voice-027"
+151,152c148
+<                     "voice-028",
+<                     "score-5"
+---
+>                     "voice-028"
+198,199c194
+<                     "voice-029",
+<                     "score-5"
+---
+>                     "voice-029"
+251,253c246
+<                     "voice-031",
+<                     "score-5",
+<                     "score-6"
+---
+>                     "voice-031"
+== b031-035
+76,77c76
+<                     "voice-031",
+<                     "score-6"
+---
+>                     "voice-031"
+120,121c119
+<                     "voice-b032-05",
+<                     "score-6"
+---
+>                     "voice-b032-05"
+173,175c171
+<                     "voice-033b",
+<                     "score-6",
+<                     "score-7"
+---
+>                     "voice-033b"
+226,227c222
+<                     "voice-034",
+<                     "score-7"
+---
+>                     "voice-034"
+268,269c263
+<                     "voice-035",
+<                     "score-7"
+---
+>                     "voice-035"
+== b036-040
+190c190
+<                     294.867
+---
+>                     1000000000.0
+19125,19126c19125
+<                 ],
+<                 "why_end_p128": "P128/J0173: was 1e9, so the B036-B040 tray + print insets reappeared at B083 (583.5 s) once b082-film ended. Ends at cue b041-out (294.867 film-local, after B045\u2019s last visual); later beats are slates or their own builds."
+---
+>                 ]
+== slates
+2649c2649
+<                             555.4217
+---
+>                             554.9217
+2703c2703
+<                                             555.0717,
+---
+>                                             554.5717,
+2708c2708
+<                                             555.4217,
+---
+>                                             554.9217,
+2715,2716c2715
+<                         ],
+<                         "why_end": "J0182: holds 0.5 s past b082-in so b082-bg fades in UNDER the slate (else the never-ending B021-035 tray shows through at 557.06-557.55 s)."
+---
+>                         ]

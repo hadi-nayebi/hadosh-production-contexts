@@ -1,0 +1,257 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B088-B092b and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b088-092b",
+  "build_job": "P081",
+  "talking_point": "Phrase directions add; definition lands near boatness; dictionaries go in circles; ~12,000 directions",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B088",
+   "title": "Each word brings a direction",
+   "unit": "U07",
+   "start": 651.409,
+   "end": 656.449,
+   "purpose": "Each word brings a direction — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "A vessel made to travel on water. Each word brings its own direction.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Reveal the definition word by word as it is read. Give its words their individual direction symbols after the second sentence starts."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/comment/cont-takes/88.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #33 \"a vessel made to travel on water\" confusing — deferred, out of scope",
+   "timing": "measured: line 4.44 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B089",
+   "title": "The phrase points back toward boatness",
+   "unit": "U07",
+   "start": 656.449,
+   "end": 659.93,
+   "purpose": "The phrase points back toward boatness — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M07"
+   ],
+   "written": {
+    "narration": "Together, they point back toward the same idea.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Group the component symbols with a bracket. A second ray grows from the same origin and lands close to the gold reference direction."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/comment/cont-takes/89.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "measured: line 2.88 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B092",
+   "title": "A second route to boatness",
+   "unit": "U07",
+   "start": 659.93,
+   "end": 667.811,
+   "purpose": "A second route to boatness — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M12"
+   ],
+   "written": {
+    "narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The reference plot keeps the gold boatness label. The definition joins it as a separate aqua ray labeled boat, with its own lead line. The aqua label settles out as the container comparison begins."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/five/five/assets/092.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Revised in the current computer cut. Open for review.",
+   "timing": "measured: line 7.28 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B092a",
+   "title": "Dictionaries go in circles",
+   "unit": "U07",
+   "start": 667.811,
+   "end": 675.24,
+   "purpose": "Dictionaries go in circles — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 6.83 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B092b",
+   "title": "About twelve thousand directions",
+   "unit": "U07",
+   "start": 675.24,
+   "end": 681.003,
+   "purpose": "About twelve thousand directions — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.86 s + 0.90 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b088": {
+   "src": "assets/audio/voice/placeholder-ravi/B088_voice.wav",
+   "sha256": "9e7782b2a85d9d480c52a565a7feb19086f3a29c6e13487915205c8c57678808",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B088: \"A vessel made to travel on water. Each word brings its own direction.\" 4.440 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b089": {
+   "src": "assets/audio/voice/placeholder-ravi/B089_voice.wav",
+   "sha256": "0cc201f6f3abd84d6fb09000d7c6ff21853c87bfd6da85f8a55da4c7874088ba",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B089: \"Together, they point back toward the same idea.\" 2.881 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b092": {
+   "src": "assets/audio/voice/placeholder-ravi/B092_voice.wav",
+   "sha256": "08af85df7039c0444a011a38c063774b8dd51b31bd4c998be09bd85557b07f67",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B092: \"The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close.\" 7.281 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b092a": {
+   "src": "assets/audio/voice/placeholder-ravi/B092a_voice.wav",
+   "sha256": "0af55aef1e1c7de367b6dc1880fa7175835a338e6fbaf6b3c725b725d16759e1",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B092a: \"Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points.\" 6.829 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b092b": {
+   "src": "assets/audio/voice/placeholder-ravi/B092b_voice.wav",
+   "sha256": "3b8b8e8b60700e660c5baf496489a6750fc52f2fd999e34b549109873778feac",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B092b: \"Different words, same meaning: in about twelve thousand directions, they point nearly the same way.\" 4.863 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b088-092b": [
+   {
+    "id": "voice-b088",
+    "asset": "ravi-b088",
+    "time": [
+     651.509,
+     655.949
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B088 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b088",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b089",
+    "asset": "ravi-b089",
+    "time": [
+     656.549,
+     659.43
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B089 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b089",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b092",
+    "asset": "ravi-b092",
+    "time": [
+     660.03,
+     667.311
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B092 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b092",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b092a",
+    "asset": "ravi-b092a",
+    "time": [
+     667.911,
+     674.74
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B092a narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b092a",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b092b",
+    "asset": "ravi-b092b",
+    "time": [
+     675.34,
+     680.203
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B092b narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b092b",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

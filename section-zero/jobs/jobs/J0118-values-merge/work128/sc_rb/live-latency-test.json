@@ -1,0 +1,43 @@
+{
+ "format": "muse-scene/2",
+ "_readme": [
+  "TEST-ONLY scratch scene for measuring push -> live-page latency of the live player. Not part of the film."
+ ],
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "duration": 2,
+ "background": "#203040",
+ "assets": {
+  "mark": {
+   "src": "assets/opening/assets/graphite-line.webp"
+  }
+ },
+ "beats": [
+  {
+   "id": "T001",
+   "title": "latency test x=100",
+   "start": 0,
+   "end": 2
+  }
+ ],
+ "root": {
+  "id": "film",
+  "type": "group",
+  "children": [
+   {
+    "id": "mark",
+    "type": "image",
+    "asset": "mark",
+    "box": [
+     100,
+     300,
+     400,
+     120
+    ]
+   }
+  ]
+ }
+}

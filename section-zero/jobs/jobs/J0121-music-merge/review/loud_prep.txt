@@ -1,0 +1,2 @@
+peaks dBFS: voice -1.38 music -26.14 mix(pre-limiter, x4.8dB) 3.44 voice x4.8 3.42 music x4.8 -21.34
+voice-over-music: speech windows 1713 median 28.7 dB p10 20.8 dB; <12 dB 1.3%

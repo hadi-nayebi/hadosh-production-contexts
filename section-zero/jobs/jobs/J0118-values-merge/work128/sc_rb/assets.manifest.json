@@ -1,0 +1,46 @@
+{
+ "note": "Binary assets referenced by the scene JSON. Committed in git (Hadi 2026-12-10: assets are part of the deliverable). sha256 pins the exact files.",
+ "source": "stills/sprites cut from the review cut (Drive 1J58Q0n5RBjmZ6C7s0Ny1NGmpLBzTovR3, MD5 9302c465ab6e107fee6fce15a5380913), frames 2902-3140",
+ "files": {
+  "assets/beat-018/galleon-label.png": {
+   "sha256": "e9e37109c5eda039cb577605df065cccee57b70e408df52c5541f3be892fe4af",
+   "bytes": 20736,
+   "size": [
+    170,
+    63
+   ]
+  },
+  "assets/beat-018/impression-left.png": {
+   "sha256": "6f850a910b3e52f01bc772780d6629b2d9ad68237981811c1e97954acc819f7d",
+   "bytes": 1803,
+   "size": [
+    34,
+    23
+   ]
+  },
+  "assets/beat-018/impression-right.png": {
+   "sha256": "331a236c703a07c3fb533ab1c40bc1c3a2e295b67da251d730a16a26949dd743",
+   "bytes": 2163,
+   "size": [
+    40,
+    24
+   ]
+  },
+  "assets/beat-018/size-marker.png": {
+   "sha256": "14955c437934a07d2e8cd8bc672377edeae46ed3a2bb318dedd93b4d4e0205bb",
+   "bytes": 3171,
+   "size": [
+    33,
+    33
+   ]
+  },
+  "assets/beat-018/tray-1d-still.png": {
+   "sha256": "47db5e6ac07d12ad0eccab41de55d8c0009b8318bc84c4196b0af56b6688c4ad",
+   "bytes": 1200130,
+   "size": [
+    1280,
+    720
+   ]
+  }
+ }
+}

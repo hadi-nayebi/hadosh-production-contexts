@@ -1,0 +1,257 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B095-B099 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b095-099",
+  "build_job": "P084",
+  "talking_point": "Sentences and paragraphs: crossing, purpose, three sentences, prompt is a direction, book in one line",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B095",
+   "title": "Two phrases become a sentence",
+   "unit": "U07",
+   "start": 753.51,
+   "end": 760.63,
+   "purpose": "Two phrases become a sentence — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Keep the plot on the right. Reveal “The boat” and “crossed the lake” as separate phrase groups on the left, with a direction under each word and then one below each phrase. Both phrase directions meet at a single sentence sphere and a new plotted ray."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/grounded/takes/voice82.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review.",
+   "timing": "measured: line 6.52 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B096",
+   "title": "Add time and purpose",
+   "unit": "U07",
+   "start": 760.63,
+   "end": 767.469,
+   "purpose": "Add time and purpose — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "The crossing remains on its original line. Add “before dawn to bring the keeper home” below it, word by word, and trace those contributions into the new direction. The graphic adds time and purpose to the same crossing."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/grounded/takes/voice83.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "measured: line 6.24 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B097",
+   "title": "Three sentences become a paragraph",
+   "unit": "U07",
+   "start": 767.469,
+   "end": 776.069,
+   "purpose": "Three sentences become a paragraph — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Show the lantern sentence above the crossing and the keeper’s arrival below it. Give each sentence its own sphere on the right of the card. Send their contributions into a single paragraph direction."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/grounded/takes/voice84.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review.",
+   "timing": "measured: line 8.00 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B097a",
+   "title": "A prompt is a direction too",
+   "unit": "U07",
+   "start": 776.069,
+   "end": 784.543,
+   "purpose": "A prompt is a direction too — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 7.87 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B099",
+   "title": "Three journeys become a book",
+   "unit": "U07",
+   "start": 784.543,
+   "end": 793.028,
+   "purpose": "Three journeys become a book — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M02",
+    "M15"
+   ],
+   "written": {
+    "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Move the established chapters into a physical book on the left. Its pages, colored tabs and closing cover remain visible next to the calculator plot. The cover reads “Finding our way home.” The book has its own sphere and plotted direction."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "measured: line 7.58 s + 0.90 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b095": {
+   "src": "assets/audio/voice/placeholder-ravi/B095_voice.wav",
+   "sha256": "3b9dc44895a839617102971308b0aebc227d0cdf89679d3d06cdd445533d020a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B095: \"The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too.\" 6.520 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b096": {
+   "src": "assets/audio/voice/placeholder-ravi/B096_voice.wav",
+   "sha256": "fea688b2b6358a7c54c2d38c98d69de070e6509d4031e0caca51e32b18e87fe3",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B096: \"Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose.\" 6.239 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b097": {
+   "src": "assets/audio/voice/placeholder-ravi/B097_voice.wav",
+   "sha256": "c66fe630d23ef7b067ad6adee40c5e5e6ccfa602165df1c25ac38ae564ea38f7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097: \"A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home.\" 8.000 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b097a": {
+   "src": "assets/audio/voice/placeholder-ravi/B097a_voice.wav",
+   "sha256": "d496a59c05f69b165b5af95740ba2e05fdd2ece73e2e83fb8caf25ea492f784d",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B097a: \"Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction.\" 7.874 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b099": {
+   "src": "assets/audio/voice/placeholder-ravi/B099_voice.wav",
+   "sha256": "e02e7124afc5d657dc8afb991227f263cf065c93f18f0c5b6574fd49bcc1dbeb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B099: \"In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey.\" 7.585 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b095-099": [
+   {
+    "id": "voice-b095",
+    "asset": "ravi-b095",
+    "time": [
+     753.61,
+     760.13
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B095 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b095",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b096",
+    "asset": "ravi-b096",
+    "time": [
+     760.73,
+     766.969
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B096 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b096",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b097",
+    "asset": "ravi-b097",
+    "time": [
+     767.569,
+     775.569
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B097 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b097",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b097a",
+    "asset": "ravi-b097a",
+    "time": [
+     776.169,
+     784.043
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B097a narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b097a",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b099",
+    "asset": "ravi-b099",
+    "time": [
+     784.643,
+     792.228
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B099 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b099",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

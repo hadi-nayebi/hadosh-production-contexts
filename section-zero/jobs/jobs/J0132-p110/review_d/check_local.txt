@@ -1,0 +1,23 @@
+clock offset after 33.466333: film = local + 2.1333
+1 validator rc 0 | SUMMARY 0 errors, 2 warnings; 124 beats, 10 units, 16 motifs, 27 root layers
+slates: 75; local 294.852-827.578; film 296.985-829.711
+3 slate over built stretch (>0.36 s, film time): none
+4 unbuilt beats w/o slate: none
+4 slate film start - beat start: distinct [0.0] | end - beat end: [-0.4, 0.0]
+4 first slates: [('B046', 0.0, 0.0), ('B047', 0.0, 0.0), ('B048', 0.0, 0.0)]
+4 gaps between consecutive slates: [('B082', 'B083', 25.743, 'built beats B082a..B082d film 557.455-582.798 NOT contiguous')]
+   built group b041-in..b041-out local 269.512-294.867: prev slate end None (gap None); next slate start ('B046', 294.8517) (gap -0.0153)
+   built group b082-in..b082-out local 554.9217-580.6647: prev slate end ('B082', 554.9217) (gap 0.0); next slate start ('B083', 580.6647) (gap -0.0)
+5 slate-drift-x: 1072 keys 293.85-829.35 (need 294.85-827.58) max key gap 0.50s longest flat 0.00s range -25.990..25.990
+5 slate-drift-y: 1072 keys 293.85-829.35 (need 294.85-827.58) max key gap 0.50s longest flat 0.00s range -9.000..9.000
+5 slate-drift-scale: 1072 keys 293.85-829.35 (need 294.85-827.58) max key gap 0.50s longest flat 1.50s range 1.045..1.105
+5 peak x drift 0.236 px/frame (ceiling 6)
+6 card sha mismatches: none | box/aspect issues: none
+6 tag cap height at 720p: min 35.0 max 35.0 (floor 27, target 34); low: []
+6 cards fully shown < max(0.83, chars/17) [advisory §6]: 44/75 e.g. [('B046', 3.6, 3.88), ('B047', 5.4, 5.82), ('B052', 5.16, 5.41), ('B053', 6.99, 7.0)]
+6 contrast text worst case (panel 91% over white): 11.70:1
+6 contrast title worst case (panel 91% over white): 8.21:1
+6 contrast tag worst case (panel 91% over white): 7.98:1
+7 voice clips 290-835 s: 80, first (288.466, 294.776, 'voice-b045'), last (816.331, 826.811, 'voice-b109')
+7 gaps: median 0.9 max (2.31, 'voice-b045', 'voice-b046') ; >1.5 s: [(2.31, 'voice-b045', 'voice-b046'), (2.2, 'voice-b050', 'voice-b051'), (2.2, 'voice-b055', 'voice-b056'), (2.2, 'voice-b060', 'voice-b061'), (2.2, 'voice-b065', 'voice-b066'), (2.2, 'voice-b072', 'voice-b073'), (2.2, 'voice-b077', 'voice-b078'), (2.2, 'voice-b082', 'voice-b082a')]
+7 overlaps: []

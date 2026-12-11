@@ -11,13 +11,13 @@ ROOT = SC / 'section-zero-b001-035.final.json'
 J0084 = pathlib.Path(__file__).resolve().parents[1] / 'J0084-voice-ravi-full'
 J0107 = pathlib.Path(__file__).resolve().parents[1] / 'J0107-voice-timeline/timeline.json'
 FONT = '/usr/share/fonts/truetype/noto/NotoSans-'
-F_TITLE = ImageFont.truetype(FONT + 'SemiBold.ttf', 40)
-F_TEXT = ImageFont.truetype(FONT + 'Regular.ttf', 36)
-F_TAG = ImageFont.truetype(FONT + 'SemiBold.ttf', 26)
+F_TITLE = ImageFont.truetype(FONT + 'SemiBold.ttf', 48)
+F_TEXT = ImageFont.truetype(FONT + 'Regular.ttf', 48)
+F_TAG = ImageFont.truetype(FONT + 'SemiBold.ttf', 48)
 PANEL = (31, 24, 18, 232); TITLE = (240, 194, 116); TEXT = (246, 237, 220); TAG = (214, 196, 168)
 ADIR = SC / 'assets/slates'; ADIR.mkdir(parents=True, exist_ok=True)
 FADE = 0.35
-W_PANEL = 1060
+W_PANEL = 1200
 
 def wrap(txt, font, width, d):
     words, lines, cur = txt.split(), [], ''
@@ -33,14 +33,14 @@ def card(bid, title, narration):
     pad = 44; inner = W_PANEL - 2 * pad
     tl = wrap(f'Beat {bid[1:].lstrip("0")} \u00b7 {title}', F_TITLE, inner - 0, tmp)
     nl = wrap(narration, F_TEXT, inner, tmp)
-    h = pad + 34 + 14 + len(tl) * 54 + 18 + len(nl) * 50 + pad
+    h = pad + 64 + 10 + len(tl) * 64 + 14 + len(nl) * 64 + pad
     im = Image.new('RGBA', (W_PANEL, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, W_PANEL - 1, h - 1], radius=22, fill=PANEL)
     y = pad - 6
-    d.text((pad, y), 'ROUGH \u2014 PICTURE COMING', font=F_TAG, fill=TAG); y += 34 + 14
-    for l in tl: d.text((pad, y), l, font=F_TITLE, fill=TITLE); y += 54
-    y += 18
-    for l in nl: d.text((pad, y), l, font=F_TEXT, fill=TEXT); y += 50
+    d.text((pad, y), 'ROUGH \u2014 PICTURE COMING', font=F_TAG, fill=TAG); y += 64 + 10
+    for l in tl: d.text((pad, y), l, font=F_TITLE, fill=TITLE); y += 64
+    y += 14
+    for l in nl: d.text((pad, y), l, font=F_TEXT, fill=TEXT); y += 64
     out = ADIR / f'slate-{bid}.png'; im.save(out, optimize=True)
     return out, h
 
@@ -58,30 +58,44 @@ def main():
             if b['start'] < 240.1 or b['end'] - b['start'] < 1e-6: continue
             beats.append((stem, b))
     beats.sort(key=lambda x: x[1]['start'])
-    t0 = beats[0][1]['start']; t1 = beats[-1][1]['end']
+    # J0167: the slates sit under the root film clock, so node times are FILM-LOCAL. Beat windows are scene (voice) time;
+    # past the clock's last key local = T - OFF (player mapClock), so every time below is shifted by OFF.
+    ck = root['root'].get('clock'); OFF = (ck[-1][0] - ck[-1][1]) if ck else 0.0
+    L_ = lambda t: round(t - OFF, 6)
+    t0 = L_(beats[0][1]['start']); t1 = L_(beats[-1][1]['end'])
     # one continuous drift for the back plate (no still > 3 s, no stop-start): sines sampled every 0.5 s, linear between
     def keys(fn):
         out, t = [], t0 - 1
         while t <= t1 + 2: out.append([round(t, 3), round(fn(t), 3), 'linear']); t += 0.5
         return out
-    tracks = {'slate-drift-x': keys(lambda t: 16 * math.sin(2 * math.pi * t / 23.0)),
+    tracks = {'slate-drift-x': keys(lambda t: 26 * math.sin(2 * math.pi * t / 23.0)),
               'slate-drift-y': keys(lambda t: 9 * math.sin(2 * math.pi * t / 31.0 + 1.1)),
               'slate-drift-scale': keys(lambda t: 1.075 + 0.03 * math.sin(2 * math.pi * t / 41.0 + 0.4))}
+    # built stretches' film groups (film-local cue times): a slate must end before the next built picture starts
+    starts = []
+    for stem, d in frags.items():
+        if not d.get('nodes'): continue
+        cues = d.get('cues') or {}
+        for v in (d['nodes'].values() if isinstance(d['nodes'], dict) else [d['nodes']]):
+            for g in v:
+                t = (g.get('time') or [None])[0]; t = cues.get(t, t) if isinstance(t, str) else t
+                if isinstance(t, (int, float)): starts.append(t)
     assets, kids = {}, []
     for stem, b in beats:
         bid = b['id']; out, h = card(bid, b.get('title', ''), b['written']['narration'])
         aid = f'slate-card-{bid.lower()}'
         assets[aid] = {'src': f'assets/slates/{out.name}', 'sha256': sha(out),
-                       'note': f'P110 rough slate card for {bid} (typeset NotoSans, panel #1F1812 at 91%, text cream/amber; replaced when stretch {stem} is built).'}
-        s, e = b['start'], b['end']
-        y = max(40, round((720 - h) / 2 - 40))
-        kids.append({'id': f'slate-{bid}', 'type': 'group', 'time': [s, e + FADE], 'stretch': stem,
+                       'note': f'P110 rough slate card for {bid} (typeset NotoSans, panel #1F1812 at 91%, text cream/amber, 48 px (cap ~34 px at 720p, STANDARDS §6); times film-local under root clock; replaced when stretch {stem} is built).'}
+        s, e = L_(b['start']), L_(b['end'])
+        e = min([e] + [t + 0.5 for t in starts if s < t < e + FADE])   # +0.5: built stretches fade their bg in over 0.5 s from their start (J0182)   # cut at the beat end, or earlier where a built stretch's picture begins
+        y = max(20, round((720 - h) / 2))
+        kids.append({'id': f'slate-{bid}', 'type': 'group', 'time': [s, e], 'stretch': stem,
                      'why': f'Rough placeholder so the whole film plays: {bid} has narration but its picture is not built yet (stretch {stem}). Remove with tools/slate_drop.py {stem} when that build lands.',
                      'children': [
                          {'id': f'slate-{bid}-plate', 'type': 'image', 'asset': 'room', 'box': [0, 0, 1280, 720], 'origin': [0.5, 0.5],
                           'tracks': {'x': {'use': 'slate-drift-x'}, 'y': {'use': 'slate-drift-y'}, 'scale': {'use': 'slate-drift-scale'}}},
                          {'id': f'slate-{bid}-card', 'type': 'image', 'asset': aid, 'box': [round((1280 - W_PANEL) / 2), y, W_PANEL, h],
-                          'tracks': {'opacity': [[s, 0, 'smooth'], [s + FADE, 1, 'smooth'], [e, 1, 'smooth'], [e + FADE, 0, 'smooth']]}}]})
+                          'tracks': {'opacity': [[s, 0, 'smooth'], [s + FADE, 1, 'smooth'], [e - FADE, 1, 'smooth'], [e, 0, 'smooth']]}}]})
     # voice for slate beats that have no clip yet (B036-B045: builders P069/P070 not merged)
     have = set()
     for stem, d in frags.items():

@@ -1,0 +1,57 @@
+{
+ "001": {
+  "frames": [
+   0,
+   158
+  ],
+  "psnr_mean": 31.89,
+  "psnr_min": 27.07,
+  "worst_frame": 68,
+  "ssim_mean": 0.9489,
+  "audio_snr_db": 38.45
+ },
+ "002": {
+  "frames": [
+   158,
+   281
+  ],
+  "psnr_mean": 31.28,
+  "psnr_min": 28.72,
+  "worst_frame": 191,
+  "ssim_mean": 0.9518,
+  "audio_snr_db": 42.8
+ },
+ "003": {
+  "frames": [
+   281,
+   423
+  ],
+  "psnr_mean": 32.07,
+  "psnr_min": 28.76,
+  "worst_frame": 291,
+  "ssim_mean": 0.9608,
+  "audio_snr_db": 41.23
+ },
+ "004": {
+  "frames": [
+   423,
+   488
+  ],
+  "psnr_mean": 32.82,
+  "psnr_min": 32.69,
+  "worst_frame": 470,
+  "ssim_mean": 0.9631,
+  "audio_snr_db": 48.17
+ },
+ "005": {
+  "frames": [
+   488,
+   609
+  ],
+  "psnr_mean": 32.73,
+  "psnr_min": 32.22,
+  "worst_frame": 493,
+  "ssim_mean": 0.9625,
+  "audio_snr_db": 39.65
+ }
+}

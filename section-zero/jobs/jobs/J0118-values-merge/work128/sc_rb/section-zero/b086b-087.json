@@ -1,0 +1,254 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B086b-B087 and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b086b-087",
+  "build_job": "P080",
+  "talking_point": "Learned from translated text; directions align; text calculator named; token space; can a phrase reach boatness",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B086b",
+   "title": "Learned from translated text",
+   "unit": "U06",
+   "start": 623.502,
+   "end": 628.836,
+   "purpose": "Learned from translated text — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "How does a model learn steps like this? Its training text holds millions of translated sentences.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.73 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B086c",
+   "title": "Directions alike across languages",
+   "unit": "U06",
+   "start": 628.836,
+   "end": 634.669,
+   "purpose": "Directions alike across languages — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Directions are so alike across languages that each translated pair helps line up many at once.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.23 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B086d",
+   "title": "The text calculator named",
+   "unit": "U06",
+   "start": 634.669,
+   "end": 640.187,
+   "purpose": "The text calculator named — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Keep the meaning, change the language. That's a text calculator, and translation is its first job.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.92 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B086e",
+   "title": "Token space",
+   "unit": "U06",
+   "start": 640.187,
+   "end": 646.269,
+   "purpose": "Token space — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Back in concept space. A model reads pieces of text called tokens, so let's call this token space.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.48 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B087",
+   "title": "From a word to a phrase",
+   "unit": "U07",
+   "start": 646.269,
+   "end": 651.409,
+   "purpose": "From a word to a phrase — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M02",
+    "M12"
+   ],
+   "written": {
+    "narration": "The word boat points us toward boatness. Can a phrase take us there too?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The English gold ray moves into the existing dictionary diagram. The word boat returns when the narration names it. The phrase remains covered until the next beat. Earlier cut. Gather the language map into the familiar gold boat direction, then introduce the dictionary card with boat still visible as the narration asks whether a phrase can take us there."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/comment/cont-takes/87.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.. Open: Hadi comment #31/#32 (B087 side) — deferred, out of scope",
+   "timing": "measured: line 4.24 s + 0.90 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b086b": {
+   "src": "assets/audio/voice/placeholder-ravi/B086b_voice.wav",
+   "sha256": "d4ebce42b3c7f13ca24078e7b351428d7f9da3d4dd60fe1504eb309a121050a9",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086b: \"How does a model learn steps like this? Its training text holds millions of translated sentences.\" 4.734 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b086c": {
+   "src": "assets/audio/voice/placeholder-ravi/B086c_voice.wav",
+   "sha256": "166402406cd8ee905885613e8cf294722567a12ad77bdbc82fb69254b9285133",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086c: \"Directions are so alike across languages that each translated pair helps line up many at once.\" 5.233 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b086d": {
+   "src": "assets/audio/voice/placeholder-ravi/B086d_voice.wav",
+   "sha256": "a02b374f41fece644fae1d27096a60f33accafd321ba4804c8198c6cbe19c321",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086d: \"Keep the meaning, change the language. That's a text calculator, and translation is its first job.\" 4.918 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b086e": {
+   "src": "assets/audio/voice/placeholder-ravi/B086e_voice.wav",
+   "sha256": "ea9fc526f234d2e4d17e473dc1d1bfacb1fd5eb844b72ca5b491db7da77632ff",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086e: \"Back in concept space. A model reads pieces of text called tokens, so let's call this token space.\" 5.482 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b087": {
+   "src": "assets/audio/voice/placeholder-ravi/B087_voice.wav",
+   "sha256": "473a722b2a6edfdff0b092a8ec7d018c787ee86f6d8d3892ac5935c97550cccd",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B087: \"The word boat points us toward boatness. Can a phrase take us there too?\" 4.240 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b086b-087": [
+   {
+    "id": "voice-b086b",
+    "asset": "ravi-b086b",
+    "time": [
+     623.602,
+     628.336
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B086b narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086b",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b086c",
+    "asset": "ravi-b086c",
+    "time": [
+     628.936,
+     634.169
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B086c narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086c",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b086d",
+    "asset": "ravi-b086d",
+    "time": [
+     634.769,
+     639.687
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B086d narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086d",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b086e",
+    "asset": "ravi-b086e",
+    "time": [
+     640.287,
+     645.769
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B086e narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086e",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b087",
+    "asset": "ravi-b087",
+    "time": [
+     646.369,
+     650.609
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B087 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b087",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

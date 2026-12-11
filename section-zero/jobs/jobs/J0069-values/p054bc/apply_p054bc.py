@@ -290,8 +290,11 @@ class Film:
         clips = {c['id']: c for c in self.f26['audio_runs']['audio-6']}
         cues = {}
         for beat, tag in (('B027', 'w27'), ('B029', 'w29'), ('B030', 'w30')):
-            spec = on[beat]; t0 = clips[spec['clip']]['time'][0]
-            assert clips[spec['clip']]['asset'] == spec['asset'], (beat, clips[spec['clip']]['asset'])
+            spec = on[beat]; c = clips[spec['clip']]
+            rv = (c.get('voices') or {}).get('ravi')       # J0128: after voice variants the clip's default may be Hadi's take
+            if isinstance(rv, dict) and rv.get('asset') == spec['asset']: c = dict(c, **rv)
+            t0 = c['time'][0]
+            assert c['asset'] == spec['asset'] or (c.get('voices') or {}).get('ravi') == spec['asset'], (beat, c['asset'])
             for word, (off, _why) in spec['onsets'].items():
                 cues[f'{tag}-{word}'] = r6(t0 + off)
         out = {}
@@ -530,7 +533,7 @@ class Film:
         fk = [k for k in numeric(self._find(arrows, 'arrow-kayak')['tracks']['opacity'])]
         tags = [tag('galleon', 0, 'the word "galleon" written on the tray beside its boat, on "to each WORD" (P054b E2: left-to-right wipe 0.35 s, 67 ms stagger); follows its arrow (B029 dim, B031 fade)', fg),
                 tag('yacht', 1, 'the word "yacht" on the tray beside its boat (P054b E2); stays readable through B029-B030 (the yacht is talked about), fades at the B031 lead-in', fk),
-                tag('runabout', 2, 'the word "runabout" on the tray under its boat, clear of the canoe/kayak rise (P054b E2, V6); follows its arrow (B029 dim, B031 fade)', fr)]
+                tag('runabout', 2, 'the word "runabout" on the tray above its boat (J0128: moved off the \"More recent designs\" label), clear of the canoe/kayak rise (P054b E2, V6); follows its arrow (B029 dim, B031 fade)', fr)]
         ux0 = tb['galleon'][0] + tb['galleon'][2] + 2; uy = tb['galleon'][1] + tb['galleon'][3] - 6
         und = {"id": "underline-galleon", "type": "path",
                "path": {"d": f"M {ux0:.2f} {uy:.2f} Q {(ux0 + tb['galleon'][0]) / 2:.2f} {uy + 5:.2f} {tb['galleon'][0] + 4:.2f} {uy + 2.5:.2f}",

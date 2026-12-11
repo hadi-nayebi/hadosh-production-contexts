@@ -1,0 +1,30 @@
+{
+ "format": "muse-scene/1",
+ "id": "section-zero/beat-009.camera",
+ "status": "APPROVED LOOK (Hadi, 2026-12-09): Beat 009 push at even speed. Recorded here as a JSON camera curve. NOT renderable yet: needs the 3D workshop scene (see REBUILD_PLAN.md, blocker B2).",
+ "fps": 30,
+ "frames": [
+  1098,
+  1169
+ ],
+ "camera": {
+  "rig": "workshop-3d",
+  "from_pose": "pose at frame 1098 (last still frame before the push)",
+  "to_pose": "pose at frame 1169 (landing, unchanged)",
+  "progress": {
+   "track": [
+    [
+     36.6,
+     0,
+     "smootherstep"
+    ],
+    [
+     38.9667,
+     1,
+     "hold"
+    ]
+   ]
+  },
+  "note": "progress 0..1 moves along the existing push path between the two poses; one quintic ease, no blur. Visual reference only: tools/b009_retime.py output, which Hadi approved as the look."
+ }
+}

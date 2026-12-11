@@ -1,0 +1,50 @@
+{
+ "times": "scene",
+ "end": 829.711,
+ "segments": 7,
+ "joins": 6,
+ "anchors": [
+  {
+   "beat": "B036",
+   "bar": 65,
+   "beat_t": 240.145,
+   "downbeat_t": 240.052,
+   "err_s": -0.093
+  },
+  {
+   "beat": "B049",
+   "bar": 1,
+   "beat_t": 311.875,
+   "downbeat_t": 310.647,
+   "err_s": -1.228
+  },
+  {
+   "beat": "B078",
+   "bar": 45,
+   "beat_t": 514.217,
+   "downbeat_t": 515.372,
+   "err_s": 1.155
+  },
+  {
+   "beat": "B087",
+   "bar": 13,
+   "beat_t": 635.779,
+   "downbeat_t": 635.383,
+   "err_s": -0.396
+  },
+  {
+   "beat": "(end)",
+   "bar": 63,
+   "beat_t": 829.711,
+   "downbeat_t": 790.692,
+   "err_s": -39.019
+  }
+ ],
+ "min_fill_seam": 0.415
+}
+music_fill --check: edits current
+
+real	0m2.097s
+user	0m1.153s
+sys	0m0.043s
+EXIT 0

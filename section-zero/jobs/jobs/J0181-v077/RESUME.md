@@ -1,0 +1,6 @@
+# J0181 RESUME (V077 PASS, integrate pending on root lock held by J0178 music merge)
+1. When `plans/locks/root` is free: `python3 pipeline/wt/tools/sz_job.py job resume J0181 --agent <id>` and take root (`job set`/lock per DISPATCH).
+2. If live moved past 526124d: re-merge root by hand ADDITIVELY = live root + 3 include lines (in-film-b078 node before in-film-b082a; spaces + styles entries before b082a), keep live slates.json minus B078–B082 (run `tools/slate_drop.py b078-082` on live's slates.json), fragment b078-082.json + 27 assets from muse/sz-b078-082 @ 8599138. If the B027/B030 +10.49 s insert (P051-M2) landed first, shift s078 camera keys + fragment absolute times like J0128's shift_spaces.py, then re-run plans/jobs/J0181-v077/camblend.py against the shifted s082 and camcheck.py.
+3. Validator 0 errors; frames 16716,16725,16734 (one ball) + 16374,16644 captions (shift frame numbers if inserted).
+4. `sz_job.py integrate muse/sz-b078-082 --review J0181 -m "B078–B082 graph→sphere rough (P077/J0170, V077/J0181)" --card plans/jobs/J0181-v077/card.json`; do NOT change playUntil.
+5. Refresh wt: `python3 plans/jobs/J0121-music-merge/refresh_wt.py`; job end J0181 --status pass --commit <live> --effective "effective: B078–B082 slates → real build; double ball 0.70 u → 0" --lesson (see VER-J0181.md).

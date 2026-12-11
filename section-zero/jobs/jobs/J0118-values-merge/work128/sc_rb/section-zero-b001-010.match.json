@@ -1,0 +1,66 @@
+{
+ "scene": "section-zero-b001-010.json",
+ "picture_psnr_db": {
+  "b001_005_min_psnr_vs_batch1_render": 99.0,
+  "frames_checked": 609,
+  "B006": {
+   "avg": 33.56,
+   "worst": 32.7,
+   "worst_frame": 624
+  },
+  "B007": {
+   "avg": 33.68,
+   "worst": 31.06,
+   "worst_frame": 785
+  },
+  "B008": {
+   "avg": 33.41,
+   "worst": 31.32,
+   "worst_frame": 1066
+  },
+  "B009": {
+   "avg": 29.23,
+   "worst": 14.23,
+   "worst_frame": 1115,
+   "avg_outside_push": 34.21,
+   "worst_outside_push": 32.66
+  },
+  "B010": {
+   "avg": 34.79,
+   "worst": 31.7,
+   "worst_frame": 1429
+  },
+  "push_vs_approved_look": {
+   "avg": 19.42,
+   "worst": 15.21
+  },
+  "push_approved_look_vs_cut": {
+   "avg": 20.36
+  }
+ },
+ "audio_snr_db_lag_tolerant": {
+  "B001": 54.2,
+  "B002": 71.9,
+  "B003": 25.0,
+  "B004": 26.8,
+  "B005": 25.9,
+  "B006": 29.7,
+  "B007": 18.8,
+  "B008": 29.7,
+  "B009": 36.2,
+  "B010": 37.2
+ },
+ "audio_snr_db_plain": {
+  "B001": 54.2,
+  "B002": 71.9,
+  "B003": 15.1,
+  "B004": 16.2,
+  "B005": 15.1,
+  "B006": 29.7,
+  "B007": 18.8,
+  "B008": 13.5,
+  "B009": 15.1,
+  "B010": 16.9
+ },
+ "note": "vs review-cut-2e35928.mp4; B009 push frames 1099-1168 intentionally differ from the cut (Hadi-locked smooth-speed look)."
+}

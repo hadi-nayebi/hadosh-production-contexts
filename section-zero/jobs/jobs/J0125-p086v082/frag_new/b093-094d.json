@@ -1,0 +1,301 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B093-B094d and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b093-094d",
+  "build_job": "P082",
+  "talking_point": "Calculator: store → container; ball bursts into tree; categories inside categories; sketch caveat",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B093",
+   "title": "Change the vessel’s job",
+   "unit": "U07",
+   "start": 670.513,
+   "end": 679.112,
+   "purpose": "Change the vessel’s job — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M15"
+   ],
+   "written": {
+    "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Use the existing definition card. Replace “travel on” with “store,” retaining the vessel and water. The new input appears with its own sphere and the resulting container ray goes to another part of the same plot."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/grounded/takes/voice80.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Strong. Open for review.",
+   "timing": "measured: line 8.00 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094",
+   "title": "The text calculator",
+   "unit": "U07",
+   "start": 679.112,
+   "end": 684.638,
+   "purpose": "The text calculator — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M15"
+   ],
+   "written": {
+    "narration": "That's the calculator again. Change what goes in, and the direction that comes out changes.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "“Text calculator” appears above the example. Reuse the input words, the combined direction and the contrasting result as the narrator explains what can change when the inputs change."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (rebuild as-is; open for later iteration). Doc verdict: Mixed. Open for review.",
+   "timing": "measured: line 4.93 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094a",
+   "title": "The ball bursts open",
+   "unit": "U07",
+   "start": 684.638,
+   "end": 689.622,
+   "purpose": "The ball bursts open — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Back to our ball. This time, give every arrow its length back, and it bursts open.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.38 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094b",
+   "title": "Categories inside directions",
+   "unit": "U07",
+   "start": 689.622,
+   "end": 696.126,
+   "purpose": "Categories inside directions — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Some directions hold whole categories of finer directions inside them, and their tips lead on to others.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.90 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094c",
+   "title": "Deeper means more",
+   "unit": "U07",
+   "start": 696.126,
+   "end": 700.617,
+   "purpose": "Deeper means more — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "The deeper you go into a category, the more directions there are.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 3.89 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094d",
+   "title": "It is a sketch",
+   "unit": "U07",
+   "start": 700.617,
+   "end": 706.068,
+   "purpose": "It is a sketch — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "It's a sketch: each category gets its own starting point. A real model uses one.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.55 s + 0.90 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b093": {
+   "src": "assets/audio/voice/placeholder-ravi/B093_voice.wav",
+   "sha256": "e6eca9fdbc537e8ca414a2a635b7f356b5c4584011698bee51135db4832d9454",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B093: \"Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container.\" 7.999 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094": {
+   "src": "assets/audio/voice/placeholder-ravi/B094_voice.wav",
+   "sha256": "a41e16e85621ffd3423f71fa374725645ab83ba9d9c6a839112d8cb301c940af",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094: \"That's the calculator again. Change what goes in, and the direction that comes out changes.\" 4.926 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094a": {
+   "src": "assets/audio/voice/placeholder-ravi/B094a_voice.wav",
+   "sha256": "98de0f3a58a1d06d2c355281ab5dd25681ac01d4078e4372b5d8845ba2b22a6e",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094a: \"Back to our ball. This time, give every arrow its length back, and it bursts open.\" 4.384 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094b": {
+   "src": "assets/audio/voice/placeholder-ravi/B094b_voice.wav",
+   "sha256": "8b3ac612c755de297322200143b2bf7a4e0c232626dfd48884035e7c19c88638",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094b: \"Some directions hold whole categories of finer directions inside them, and their tips lead on to others.\" 5.904 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094c": {
+   "src": "assets/audio/voice/placeholder-ravi/B094c_voice.wav",
+   "sha256": "1cfcc27d98573b5278c26ca41a68df286f3fc54336f34bb425ca745f9e413e86",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094c: \"The deeper you go into a category, the more directions there are.\" 3.891 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094d": {
+   "src": "assets/audio/voice/placeholder-ravi/B094d_voice.wav",
+   "sha256": "ffd76c6284dcf7873a2ce729999510b42ac90a140061dc8e03db1a3ae164f13f",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094d: \"It's a sketch: each category gets its own starting point. A real model uses one.\" 4.551 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b093-094d": [
+   {
+    "id": "voice-b093",
+    "asset": "ravi-b093",
+    "time": [
+     670.613,
+     678.612
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B093 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b093",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094",
+    "asset": "ravi-b094",
+    "time": [
+     679.212,
+     684.138
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094a",
+    "asset": "ravi-b094a",
+    "time": [
+     684.738,
+     689.122
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094a narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094a",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094b",
+    "asset": "ravi-b094b",
+    "time": [
+     689.722,
+     695.626
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094b narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094b",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094c",
+    "asset": "ravi-b094c",
+    "time": [
+     696.226,
+     700.117
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094c narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094c",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094d",
+    "asset": "ravi-b094d",
+    "time": [
+     700.717,
+     705.268
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094d narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094d",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B094e-B094j and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b094e-094j",
+  "build_job": "P083",
+  "talking_point": "Boatness ride / ness highway: boat+ness, houseness, phrases, things people make → inventions → newness → quality of being",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B094e",
+   "title": "Boatness: tokens add",
+   "unit": "U07",
+   "start": 716.558,
+   "end": 723.091,
+   "purpose": "Boatness: tokens add — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.93 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094f",
+   "title": "The ness step moves to house",
+   "unit": "U07",
+   "start": 723.091,
+   "end": 728.079,
+   "purpose": "The ness step moves to house — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Take boat away, and the ness part is left. Move that part to house: houseness.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.39 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094g",
+   "title": "What makes a boat a boat",
+   "unit": "U07",
+   "start": 728.079,
+   "end": 733.936,
+   "purpose": "What makes a boat a boat — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.26 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094h",
+   "title": "Roads join: things people make",
+   "unit": "U07",
+   "start": 733.936,
+   "end": 740.215,
+   "purpose": "Roads join: things people make — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.68 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094i",
+   "title": "New plus ness",
+   "unit": "U07",
+   "start": 740.215,
+   "end": 746.061,
+   "purpose": "New plus ness — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 5.25 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B094j",
+   "title": "The quality of being",
+   "unit": "U07",
+   "start": 746.061,
+   "end": 753.51,
+   "purpose": "The quality of being — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 6.55 s + 0.90 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b094e": {
+   "src": "assets/audio/voice/placeholder-ravi/B094e_voice.wav",
+   "sha256": "44822c3f425c09c2c3607f82c133fd7f929d26b6e9f80b4522234e06f194a0b7",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094e: \"Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add.\" 5.933 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094f": {
+   "src": "assets/audio/voice/placeholder-ravi/B094f_voice.wav",
+   "sha256": "7737105c5f2e6c8f915dcbc740f2d861b5de74662bebc00cb2b0b44d4019a520",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094f: \"Take boat away, and the ness part is left. Move that part to house: houseness.\" 4.388 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094g": {
+   "src": "assets/audio/voice/placeholder-ravi/B094g_voice.wav",
+   "sha256": "f06e47d4e98a6c4d58aff9c8fa941d2552d185ee4d025c1382693e5014a0e7f0",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094g: \"In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way.\" 5.257 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094h": {
+   "src": "assets/audio/voice/placeholder-ravi/B094h_voice.wav",
+   "sha256": "1d1c43481e7bffa0584762665602f367b0abd0e643aa302e0a3e93b364cbef2d",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094h: \"The roads join: things people make. Sort them by how new the idea is, and they lean toward inventions.\" 5.679 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094i": {
+   "src": "assets/audio/voice/placeholder-ravi/B094i_voice.wav",
+   "sha256": "0fa09355de8b6f076942c4469f1bd734cb8ec3c808ab27d4ad020667bdccff3a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094i: \"An invention is something new. One word carries it, new, and new plus ness is a real word.\" 5.246 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b094j": {
+   "src": "assets/audio/voice/placeholder-ravi/B094j_voice.wav",
+   "sha256": "d5b26f6eef7a5a4e90d7e8f73f1a073a3157ca9525c416ff33d79db3268d804a",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B094j: \"Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along.\" 6.549 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b094e-094j": [
+   {
+    "id": "voice-b094e",
+    "asset": "ravi-b094e",
+    "time": [
+     716.658,
+     722.591
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094e narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094e",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094f",
+    "asset": "ravi-b094f",
+    "time": [
+     723.191,
+     727.579
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094f narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094f",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094g",
+    "asset": "ravi-b094g",
+    "time": [
+     728.179,
+     733.436
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094g narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094g",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094h",
+    "asset": "ravi-b094h",
+    "time": [
+     734.036,
+     739.715
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094h narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094h",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094i",
+    "asset": "ravi-b094i",
+    "time": [
+     740.315,
+     745.561
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094i narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094i",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b094j",
+    "asset": "ravi-b094j",
+    "time": [
+     746.161,
+     752.71
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B094j narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b094j",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

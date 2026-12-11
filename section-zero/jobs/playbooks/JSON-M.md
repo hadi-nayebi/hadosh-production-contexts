@@ -21,7 +21,9 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    `tools/scene_motion.py` helpers or `MuseScene.sample` rather than guessing. Root node tracks run on the `film` clock:
    node = film − 2.1333 s after 33.466 s; audio/word times are film time. Convert before writing keys (J0104 wrote film
    times, the ring drew 2.1 s late and looked "invisible"; J0119 fixed it). `x`/`y` tracks are ABSOLUTE box positions,
-   not offsets (J0097 labels landed top-left).
+   not offsets (J0097 labels landed top-left). EXCEPTION: `signals` (pulse/bounce `at`) run on the GLOBAL film clock G
+   (player.js pulse(p,G)), NOT the node clock: write signal `at` in film time (or a film cue). J0179 wrote node times and
+   every pulse fired 2.133 s early, invisible at the checked frames (J0188 fixed it).
 2b. Before scoping to an existing apply/retime script or one "part" of it, read what that part actually changes
    (docstring, computed keys). J0118: "unhold only" added no motion and would have frozen B027 for 6.5 s.
 3. Write the keys with a script (assert old keys first). Prefer few keys + named easing over many linear keys.

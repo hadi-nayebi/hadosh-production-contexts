@@ -1,0 +1,260 @@
+{
+ "_readme": [
+  "Fragment of section-zero-b001-035.final.json: beats B083-B086a and the render subtrees / clips / signals / cues this stretch owns.",
+  "Paths (asset srcs, includes) are relative to the ROOT scene file. Joined by the generic $include (player.js)."
+ ],
+ "stretch": {
+  "id": "b083-086a",
+  "build_job": "P079",
+  "talking_point": "Language: English sheet, barco, follow meaning across languages; translation step house→casa",
+  "kind": "space3d",
+  "plan": "plans/plan/PLN-P062-full-video.md §2"
+ },
+ "beats": [
+  {
+   "id": "B083",
+   "title": "Will a different word find the same idea?",
+   "unit": "U06",
+   "start": 582.798,
+   "end": 589.158,
+   "purpose": "Will a different word find the same idea? — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M13"
+   ],
+   "written": {
+    "narration": "We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. The English concept fan shrinks into one neighborhood. The same projected branches grow from a shared origin into the first twelve-language reveal at about 9:03.6. Earlier cut. Let the established concept chart give way to the English neighborhood. The existing boat reference becomes the visible example for the question about changing the word."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/review/voice/83.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #27 reveal now a question — done; #29 why twelve languages — recommend close or explain",
+   "timing": "measured: line 5.76 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B084",
+   "title": "English as one neighborhood",
+   "unit": "U06",
+   "start": 589.158,
+   "end": 596.438,
+   "purpose": "English as one neighborhood — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [],
+   "written": {
+    "narration": "In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. Start wide, then approach English and Spanish through that same atlas. The matching gold rays and their words appear on the spoken examples. Earlier cut. Keep the English boat ray visible. Reveal Spanish alongside it and highlight barco at the end of the corresponding illustrated direction. Reveal the Spanish neighborhood first. Its gold direction and barco label arrive together on the word."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/review/voice/84.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #28 language-space entry / mention Google — gold-ray link proposed, no Google",
+   "timing": "measured: line 6.68 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B085",
+   "title": "From boat to barco",
+   "unit": "U06",
+   "start": 596.438,
+   "end": 603.078,
+   "purpose": "From boat to barco — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M13"
+   ],
+   "written": {
+    "narration": "The name changes. The idea of a vessel that travels on water is still recognizable in both languages.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. Hold the close-up on the same two neighborhoods and the matching gold directions. Earlier cut. Hold both neighborhoods long enough to compare boat and barco. Carry the same vessel cue and the shared highlight across the two local charts. Highlight the boat and barco tips together, then brighten their matching vessel shapes."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; Hadi take of the same wording exists: assets-intake/review/voice/85.wav",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Strong. Open for review.. Open: Hadi comment #28 (see B084)",
+   "timing": "measured: line 6.04 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B086",
+   "title": "Widen the language map",
+   "unit": "U06",
+   "start": 603.078,
+   "end": 607.568,
+   "purpose": "Widen the language map — draft: needs Hadi (purpose = Doc beat title; see Doc \"What works\" for intent)",
+   "motifs": [
+    "M13"
+   ],
+   "written": {
+    "narration": "That gives us a way to follow one meaning from one language to another.",
+    "on_screen_text": [],
+    "on_screen_text_note": "draft: needs Hadi — all-caps labels pulled from the Doc visual notes, not frame-verified; other labels not inventoried"
+   },
+   "visual": {
+    "notes": "Current cut. Pull back through the same spatial layout to the second twelve-language reveal at about 9:20.7. The gold pair stays visible as both words clear on “without either name.” Earlier cut. Keep the English and Spanish maps large in the center. A brief gold path links boat and barco. The other ten projections appear in two staggered rows with legible names and separately drawn silhouettes."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "score bed as mixed in the cut (not inventoried per beat)",
+    "sfx": [],
+    "sfx_note": "not inventoried"
+   },
+   "status": "cut only (polish scope). Doc verdict: Mixed. Open for review.. Open: Hadi comment #29 why twelve; #30 richer language animation — decide then polish; #31/#32 (B086 part) done",
+   "timing": "measured: line 3.89 s + 0.60 s gap (P068/J0107 beat clock)"
+  },
+  {
+   "id": "B086a",
+   "title": "Translation is a step",
+   "unit": "U06",
+   "start": 607.568,
+   "end": 613.012,
+   "purpose": "Translation is a step — new beat (arc v4, PLN-P062); visuals per its stretch build job",
+   "motifs": [],
+   "written": {
+    "narration": "That step is a translation. Take the same step from house, and you land on casa.",
+    "on_screen_text": [],
+    "on_screen_text_note": "set by the stretch build job"
+   },
+   "visual": {
+    "notes": "New beat: built by its stretch job (PLN-P062 §2)."
+   },
+   "audio": {
+    "voice": "Ravi TTS placeholder take (P064/J0084), placed by P068/J0107; no Hadi take of the current wording",
+    "music": "continuous score (P067)",
+    "sfx": []
+   },
+   "status": "new (new); wording per final_script.json (P062/P065)",
+   "timing": "measured: line 4.54 s + 0.90 s gap (P068/J0107 beat clock)"
+  }
+ ],
+ "nodes": {},
+ "signals": {},
+ "cues": {},
+ "tracks": {},
+ "assets": {
+  "ravi-b083": {
+   "src": "assets/audio/voice/placeholder-ravi/B083_voice.wav",
+   "sha256": "db87afaa89ba221a54d536b326e1976129eab73a8986213d27ad6db578f7ea89",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B083: \"We’ve been following the idea of a boat. If I change the word you hear, can you still find the same idea?\" 5.760 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b084": {
+   "src": "assets/audio/voice/placeholder-ravi/B084_voice.wav",
+   "sha256": "ab84ff4c4be4a251d14d99be6832af0d966ac2fe5a49fb32445cd7ea4e1fc9eb",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B084: \"In English, it’s boat. In Spanish, it’s barco. See where the Spanish example lands.\" 6.680 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b085": {
+   "src": "assets/audio/voice/placeholder-ravi/B085_voice.wav",
+   "sha256": "c181eba8d9aa903bfef5739c03a122429ec5c97005063e42d25778667b96b588",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B085: \"The name changes. The idea of a vessel that travels on water is still recognizable in both languages.\" 6.040 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b086": {
+   "src": "assets/audio/voice/placeholder-ravi/B086_voice.wav",
+   "sha256": "c3e0610c04cfa1ab646a4f76e578b81d68017299002d9844b7321a07bcd15bc8",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086: \"That gives us a way to follow one meaning from one language to another.\" 3.890 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  },
+  "ravi-b086a": {
+   "src": "assets/audio/voice/placeholder-ravi/B086a_voice.wav",
+   "sha256": "c9d038a7f3b361e50a1919cadb6d38ca75220abc992566f2f2c54579ff5029b0",
+   "note": "Ravi TTS placeholder (not Hadi's voice) for B086a: \"That step is a translation. Take the same step from house, and you land on casa.\" 4.544 s, 48 kHz 24-bit mono, -20.1 LUFS. P064/J0084 MANIFEST."
+  }
+ },
+ "audio_runs": {
+  "voice-b083-086a": [
+   {
+    "id": "voice-b083",
+    "asset": "ravi-b083",
+    "time": [
+     582.898,
+     588.658
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B083 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b083",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b084",
+    "asset": "ravi-b084",
+    "time": [
+     589.258,
+     595.938
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B084 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b084",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b085",
+    "asset": "ravi-b085",
+    "time": [
+     596.538,
+     602.578
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
+    "why": "B085 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b085",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b086",
+    "asset": "ravi-b086",
+    "time": [
+     603.178,
+     607.068
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B086 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b086a",
+    "asset": "ravi-b086a",
+    "time": [
+     607.668,
+     612.212
+    ],
+    "gain": 0.861,
+    "voice_mode": "ravi",
+    "why": "B086a narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b086a",
+     "previous": null
+    }
+   }
+  ]
+ }
+}

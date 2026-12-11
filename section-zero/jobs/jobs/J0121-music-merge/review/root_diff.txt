@@ -1,0 +1,11 @@
+ROOT KEY CHANGED: assets 
+ROOT KEY CHANGED: audio 
+ROOT KEY CHANGED: master 
+ROOT KEY CHANGED: music added
+assets removed []
+assets added ['workshop-score-analysis']
+assets changed []
+audio removed 7 [('score-1', 'workshop-score', [0.0, 31.3]), ('score-2', 'workshop-score', [30.3, 73.905]), ('score-3', 'workshop-score', [72.905, 122.525]), ('score-4', 'workshop-score', [121.525, 170.545]), ('score-5', 'workshop-score', [169.545, 192.645]), ('score-6', 'workshop-score', [191.645, 213.245]), ('score-7', 'workshop-score', [212.245, 240.145])]
+audio added 0 []
+order kept True
+master. limiter {'ceiling_db': -1.2, 'attack_ms': 5, 'release_ms': 50, 'oversample': 4} -> {'ceiling_db': -1.5, 'attack_ms': 5, 'release_ms': 50, 'oversample': 4}

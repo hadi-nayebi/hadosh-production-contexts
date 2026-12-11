@@ -24,9 +24,9 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
   hold ≤ 120 s** (call render_slot once per chunk). Keep your job id in output paths so waits are attributed. Light work goes on while you wait.
 - **Waits > 2 min release the worker (P100, Hadi 04:16).** Never sit in render_slot behind a queue or a long render: queue it with
   `tools/render_request.sh $J [--lane fast|heavy] -- <cmd>` (one per render; `--only` lists >20 frames are split into ≤20-frame holds),
-  write the exact next step, then `python3 $T/sz_job.py job pause $J --wait render|lock|review|input --resume "<step>"` and END.
-  The render runner marks the job `ready` when its renders finish; `sz_job.py job waiting` lists READY jobs first, and the next free
-  worker runs `sz_job.py job resume $J --agent <id8>` (prints the resume step). Short checks with nobody queued may still run directly.
+  then `python3 $T/sz_job.py job pause $J --resume "wait render: <exact next step>"` and END (name the wait: render|lock|review|input).
+  The render runner marks the job `ready` when its renders finish; the next free worker runs `sz_job.py job resume $J --agent <id8>`.
+  Short checks with nobody queued may still run directly.
 - Audio/voice/transcript work: follow `plans/knowledge/VOICE_FAL.md` (fal clone only for Hadi-approved final text; drafts use Ravi's TTS).
 - Never edit `push/section-zero/muse-polish/` (shared read-only mirror) or another job's worktree. Never HQ.json, main,
   section-zero/opening-1d, dashboard. Never force-push. 403/429 rate-limit from GitHub = hard stop, report.
