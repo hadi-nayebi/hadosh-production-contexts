@@ -9,8 +9,8 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | category | n | median | p25–p75 | min | max |
 |---|---|---|---|---|---|
 | JSON-1 | 4 | 0:34 | 0:27–0:35 | 0:08 | 0:38 |
-| JSON-M | 38 | 6:48 | 0:54–24:32 | 0:00 | 2h07m |
-| JSON-P | 3 | 1:11 | 0:42–3:31 | 0:13 | 5:51 |
+| JSON-M | 45 | 8:33 | 1:00–46:41 | 0:00 | 2h07m |
+| JSON-P | 4 | 3:31 | 0:56–9:13 | 0:13 | 19:20 |
 | IMG-T | 3 | 2:10 | 1:35–33:40 | 1:00 | 1h05m |
 | IMG-C | 3 | 1:00 | 1:00–2:00 | 1:00 | 3:00 |
 | BL-S | 57 | 2:25 | 0:45–4:06 | 0:03 | 1h10m |
@@ -51,22 +51,10 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | PIPELINE | 5 | 2:00 | 1:30–4:04 | 0:54 | 6:12 |
 | RES/DOC | 1 | 3:37 | 3:37–3:37 | 3:37 | 3:37 |
 | BUILD | 1 | 53:45 | 53:45–53:45 | 53:45 | 53:45 |
-| AUD-M audio mix | 5 | 2:30 | 0:57–2:49 | 0:27 | 20:27 |
-| AUD-V voice cut | 23 | 1:51 | 0:32–3:32 | 0:00 | 44:55 |
-| BL-S Blender stills | 57 | 2:25 | 0:45–4:06 | 0:03 | 1h10m |
-| BL-SEQ Blender sequence | 1 | 1h27m | 1h27m–1h27m | 1h27m | 1h27m |
-| CHK check | 94 | 2:46 | 1:16–5:25 | 0:00 | 1h00m |
 | COMPOSITE | 4 | 23:29 | 20:00–36:38 | 11:05 | 1h14m |
 | CONDENSE | 1 | 4:00 | 4:00–4:00 | 4:00 | 4:00 |
 | CONDENSED | 3 | 2:10 | 2:00–3:17 | 1:51 | 4:24 |
 | EXECUTE | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
-| IMG-C image cleanup | 3 | 1:00 | 1:00–2:00 | 1:00 | 3:00 |
-| IMG-T typeset image | 3 | 2:10 | 1:35–33:40 | 1:00 | 1h05m |
-| JSON-1 JSON value | 4 | 0:34 | 0:27–0:35 | 0:08 | 0:38 |
-| JSON-M JSON motion | 45 | 8:33 | 1:00–46:41 | 0:00 | 2h07m |
-| JSON-P JSON pulses | 4 | 3:31 | 0:56–9:13 | 0:13 | 19:20 |
-| PUSH GitHub push | 30 | 0:46 | 0:29–1:26 | 0:05 | 6:25 |
-| RND-R review render | 53 | 1:23 | 0:54–5:07 | 0:03 | 38:14 |
 | VERIFY | 1 | 3:00 | 3:00–3:00 | 3:00 | 3:00 |
 
 ## Measured so far (from this project's records; approximate where noted)
@@ -793,3 +781,4 @@ Every log row MUST name its agent (agent column: `ravi` for the main chat, else 
 | 12-11 06:28:50–06:31:00 | CONDENSED | J0193 PLAN —: CND-6 CONDENSE REVIEW lessons (11 jobs) into REVIEW.md (done) | 2:10 | 21b04b0e | — https://drive.google.com/file/d/1TP5okx8CI-lnxulpa4P99vdr4WySXFRc/view |
 | 12-11 06:21:17–06:32:22 | COMPOSITE | J0185 EXECUTE b086b-087: resumes J0177: P080 BUILD B086b-B087 rough (space3d) (branch muse/sz-b086b-087) (paused-for-verify) | 11:05 | 3d3ffc19 | [fd0a734](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/fd0a734) plans/jobs/J0177-p080/sheet_phone_final.jpg |
 | 12-11 06:22:09–06:32:55 | REVIEW | J0186 REVIEW all: review J0178 music merge c5e3b6a (reviews J0178) (pass) | 10:46 | 698d9e3a | [c5e3b6a](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/c5e3b6a) plans/jobs/J0121-music-merge/review/VER-J0178.md |
+| 12-11 06:35:33–06:37:36 | REVIEW | J0195 REVIEW all: delta review J0178 rebuild 6c18b1f (reviews J0178) (pass) | 2:03 | b4626aa9 | [6c18b1f](https://github.com/hadi-nayebi/hadosh-production-contexts/commit/6c18b1f) plans/jobs/J0121-music-merge/review2/VER.md |

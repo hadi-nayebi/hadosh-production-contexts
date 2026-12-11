@@ -63,3 +63,4 @@
 | 2026-12-11 06:31:01 | J0193 | CONDENSED | CONDENSED: when a review FAIL leads to a fixed, merged change, count it effective (CND-3 counted J0133 no effect, J0134 effective — inconsistent); ledger titles need a job set --title (edited by hand) (edited in place: no — noted in CND-6) |
 | 2026-12-11 06:32:22 | J0185 | COMPOSITE | Warm fast lane: frame number = scene time x30 (not film); match audit times to frames by one rendered pair first. Use sequential fades, not crossfades, when swapping two different-width text tags. |
 | 2026-12-11 06:32:55 | J0186 | REVIEW | REVIEW: lessons += pipeline/wt may carry unpushed edits -> hash-object vs base+live, name overlaps so integrator 3-way merges; audio review method (own stems, joins vs p90, ebur128 on scaled 32-bit) (edited in place) |
+| 2026-12-11 06:37:36 | J0195 | REVIEW | for a rebase rebuild compare github blob shas of both branches first; only differing files need structural review |
