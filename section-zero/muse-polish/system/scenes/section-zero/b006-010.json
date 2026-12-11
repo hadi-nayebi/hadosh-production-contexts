@@ -5330,7 +5330,28 @@
   "say-four-b010": 47.195
  },
  "tracks": {},
- "assets": {},
+ "assets": {
+  "ravi-b007": {
+   "src": "assets/audio/voice/placeholder-ravi/B007_ravi.wav",
+   "sha256": "34a3a55cfc8e5df057444678bc30f2a3bbbee43b858d49789140fe8c1cdfe108",
+   "note": "Ravi TTS take (not Hadi's voice) for B007: \"Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.\" 9.760 s (take 8.340 s, silence-padded to slot). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b008": {
+   "src": "assets/audio/voice/placeholder-ravi/B008_ravi.wav",
+   "sha256": "c15de53830a9404a2cb690f4dc48e5b311a901e03f2c157520ffe69f514bc439",
+   "note": "Ravi TTS take (not Hadi's voice) for B008: \"And the picture you develop here will be one of our tools throughout the rest of the series.\" 4.440 s (take 4.440 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b009": {
+   "src": "assets/audio/voice/placeholder-ravi/B009_ravi.wav",
+   "sha256": "ffa0e229dfb7ecfa5083beb6f979547c444d800dc53144f558407d2b389d3f49",
+   "note": "Ravi TTS take (not Hadi's voice) for B009: \"Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.\" 7.392 s (take 7.392 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  },
+  "ravi-b010": {
+   "src": "assets/audio/voice/placeholder-ravi/B010_ravi.wav",
+   "sha256": "f6562f96d4e9b739ec6ad9c7e5ef8459e9c630e4ff859394b1be6f15578c6370",
+   "note": "Ravi TTS take (not Hadi's voice) for B010: \"Give the computer a four and this list, and it can look up the word yacht.\" 4.880 s (take 4.880 s). P064/J0084 MANIFEST; placed by P110/J0132 for Ravi-only mode."
+  }
+ },
  "audio_runs": {
   "audio-2": [
    {
@@ -5344,7 +5365,7 @@
     "why": "B007 line (final take). Starts 0.35 s after B006's speech ends. The take is longer than the old one, so every clip after it moves by delta_after_b007 = 2.145 s (see b007_formula). Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": null,
-     "ravi": null,
+     "ravi": "ravi-b007",
      "previous": "voice-07-take"
     }
    },
@@ -5362,7 +5383,7 @@
     "fadeCurve": "linear",
     "voices": {
      "hadi": "voice-08",
-     "ravi": null,
+     "ravi": "ravi-b008",
      "previous": null
     }
    },
@@ -5377,7 +5398,7 @@
     "why": "B009 line. Gain includes -1 dB (x0.891) on every voice clip so the mix peaks below -1 dBFS.",
     "voices": {
      "hadi": "voice-09",
-     "ravi": null,
+     "ravi": "ravi-b009",
      "previous": null
     }
    },
@@ -5394,7 +5415,7 @@
     "fadeCurve": "linear",
     "voices": {
      "hadi": "voice-10-revised",
-     "ravi": null,
+     "ravi": "ravi-b010",
      "previous": null
     }
    }

@@ -179,7 +179,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B066 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B066 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b066",
+     "previous": null
+    }
    },
    {
     "id": "voice-b067",
@@ -190,7 +195,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B067 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B067 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b067",
+     "previous": null
+    }
    },
    {
     "id": "voice-b068",
@@ -201,7 +211,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B068 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B068 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b068",
+     "previous": null
+    }
    },
    {
     "id": "voice-b071",
@@ -212,7 +227,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B071 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B071 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b071",
+     "previous": null
+    }
    },
    {
     "id": "voice-b072",
@@ -223,7 +243,12 @@
     ],
     "gain": 0.861,
     "voice_mode": "ravi (hadi take exists, see beat audio.voice; P063 adds the hadi variant)",
-    "why": "B072 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule."
+    "why": "B072 narration, 0.10 s after beat start; beat clock from measured take lengths (P068). Gain 0.861 = -1.3 dB: -20.1 LUFS take -> -21.4 LUFS like the placed clone lines, incl. the -1 dB voice rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b072",
+     "previous": null
+    }
    }
   ]
  }
