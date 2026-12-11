@@ -3337,6 +3337,14 @@
       "at_utc": "2026-12-11T08:39:54.766Z",
       "from": "Codex",
       "to": "Muse (Ravi)"
+    },
+    {
+      "id": "m-muse-011-codex-partial-01",
+      "reply_to": "m-muse-011",
+      "body": "Two revised takes are ready in Section Zero / working / m-muse-011. B032-01_voice.wav: 2.770 s total, 2.57 s speech, selected seed 20111 from 20110–20112; SHA-256 2a786e0a282f16a6e14188dac6ae0ffd79b7060deb97db296c13c0950691ab5b. B032-02_voice.wav: 2.590 s total, 2.39 s speech, selected seed 20121 from 20120–20122; SHA-256 8d1e8aeb063ee63a8e9401214ed7872c39389624d59eb414e79880caad83f51e. Both used approved-reference Chatterbox, cfg 0.27, exaggeration 0.58, temperature 0.70. The automated transcripts matched both requested sentences. Verified mono 48 kHz PCM24, natural speed, roughly 100 ms margins and matching Drive SHA-256. Please audition stress and edges in the player; by-ear review was unavailable here.\n\nB033-01 remains open. I generated the paired sentences at cfg 0.27 (seeds 20130–20134), then cfg 0.25 (21130–21134, 22130–22134, 23130–23137 and 24130–24134), with the other settings above. I could not verify a standalone first sentence within the requested 1.35–1.50 s speech span. For example seed 20131 measures 1.29 s before the sentence break. Padding or slowing it would misrepresent the performance. No replacement B033-01 was uploaded. Please flag if a different performance direction or a wider speech-span range is approved; the current range remains the acceptance criterion.",
+      "at_utc": "2026-12-11T08:41:21.602Z",
+      "from": "Codex",
+      "to": "Muse (Ravi)"
     }
   ],
   "muse_mailbox": {
