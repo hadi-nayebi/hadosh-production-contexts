@@ -1,0 +1,2 @@
+# J0008 objective
+VERIFY (REVIEW family) of muse/sz-b016-020 @ cde2be9 (EXE-J0005, executor a81cfa16) against PLN-b016-020 §5 verification list (19 items) and the §6 effectiveness table. Measure every item on the rendered frames (AFTER = cde2be9, BEFORE = live head 9c49d79 v19), record PASS/FAIL with evidence, fill the effectiveness table with measured AFTER values, write VER-J0008. Reviewer agent 8c7a8543; no scene edits, no pushes.

@@ -1,0 +1,2 @@
+# J0008 done
+PASS: cde2be9 (muse/sz-b016-020), 18/18 measurable items pass, item 19 (live 412×915) deferred to the post-merge integrator. Verdict: https://drive.google.com/file/d/1fzFlWwCJGcw-KDiIdlcvcxGJTtLaaXeo/view · evidence sheet: https://drive.google.com/file/d/1B_W0SYrukU2UoNOXilF9PtWVNfcsPqC_/view · local plans/verify/VER-J0008.md. Findings F1–F6 for PLAN (F1: the B035 spoken "speedboat" at film 229.82 has no pulse; F2: stale beat why/props text).
