@@ -255,3 +255,5 @@
 | 23a4a8c0 | FIX P123 resume (J0188) | 2026-12-11 07:00:52 | end merged 8bd1588 |
 | c20454c9 | V079/V080 verify B083–B086a (J0187) + B086b–087 (J0198) | 2026-12-11 06:23:04 | running |
 | 06c7f848 | V077/J0204 integrate B078-082 live a99033f | 2026-12-11 07:09:44 | end |
+| 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) | 2026-12-11 06:43:05 | running |
+| 88e435a0 | REVIEW+integrate J0197 (P119 B082a-d) live v73 e7f7fff | 2026-12-11 07:10:58 | end |
