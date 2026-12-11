@@ -233,7 +233,7 @@ Log the audit as a REVIEW job (`--cat AUDIT`) in JOBS.md.
 ## 12. Every merge adds a change-log card (Hadi 01:32)
 The live player's loading page shows the last five updates as cards from `section-zero/muse-polish/CHANGELOG.json` (newest first), then a Play button (no autoplay). So:
 - **Every merge to `muse/section-zero-polish` adds one card in the same commit:** `sz_job.py integrate <branch> --review J#### -m "…" --card card.json`. The tool fills version, date and commit; it refuses without a card unless `--no-card "<why>"` (nothing to see or hear).
-- card.json: `title` (≤8 plain words, e.g. "Beats 21–25: clearer labels"), `bullets` (1–3 short lines of what Hadi will see or hear, ≤45 characters each, no jargon, no job numbers), `beats`, `timecode` (m:ss–m:ss), `tag`: `LIVE CHANGE` (picture/sound changed) · `STORY` (script/voice/story decision) · `TOOL` (how it's built, nothing to see).
+- card.json: `title` (≤8 plain words — the tool refuses more; count before writing a brief, J0213/J0211 had to cut Ravi's titles, e.g. "Beats 21–25: clearer labels"), `bullets` (1–3 short lines of what Hadi will see or hear, ≤45 characters each, no jargon, no job numbers), `beats`, `timecode` (m:ss–m:ss), `tag`: `LIVE CHANGE` (picture/sound changed) · `STORY` (script/voice/story decision) · `TOOL` (how it's built, nothing to see).
 - Story or tool jobs that matter to Hadi (arc locked, new layer merged) may add a STORY/TOOL card by editing CHANGELOG.json directly (prepend an entry, same fields + `version`, `date`, `commit`, `branch` if not the live branch). HQ-only commits: no card, or one grouped "Voice requests to ChatGPT" STORY card.
 - Write cards in plain words, British Dyslexia Association style: short lines, one idea per line, no italics, no all-caps.
 

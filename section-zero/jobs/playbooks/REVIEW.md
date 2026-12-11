@@ -3,7 +3,9 @@ Family: REVIEW. Output: verdict doc `VER-<J>` (Drive working/verify/). Commit on
 index (`plans/verify/VER-<J>.md`) on `muse/sz-plans`. RENDER-HEAVY (frames).
 
 ## Expected duration
-Measured (CND-8, n=4 stretch reviews 06:23–07:26): median **35:46** (9:34–62:36) — lagging; J0187 62:36 and J0198 40:56
+Measured (CND-9, n=11 08:00–08:26): median **7:47** (3:39–16:38); on target. Outlier J0211 63:05 = verify + joint
+re-gen + placer + 2 re-reviews of a stretch whose live base moved; delta/sync re-reviews 0:12–5:50.
+CND-8, n=4 stretch reviews 06:23–07:26): median **35:46** (9:34–62:36) — lagging; J0187 62:36 and J0198 40:56
 were one agent verifying + hand-merging two stretches in one root hold (overlapping rows), J0200 30:36 rendered a build's
 never-checked frames and fixed 3 labels. CND-7: median 9:40 (n=7), pure delta/sync reviews 0:21–2:03.
 Target 8–15 min per stretch: one stretch per review job; generators re-run on a fresh live branch instead of hand-merges.

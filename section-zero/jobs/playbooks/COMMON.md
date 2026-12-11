@@ -19,8 +19,8 @@ python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<
 - Clock: only `sz_job.py` or `TZ=America/New_York date '+%Y-%m-%d %H:%M:%S'` at the moment. Never typed afterwards.
 - Spawn/finish row in `$POL/tldr/AGENT_LOG.md`: `| id8 | role | YYYY-MM-DD HH:MM:SS | running |` → set finish time + `done`.
 - Every render-heavy command (Chromium capture/review, Blender, ffmpeg, `--audio-only`) runs through the render queue:
-  `tools/render_slot.sh <cmd>` — two lanes (DISPATCH §3, P031). **≤ 40-frame checks: `RENDER_LANE=fast tools/render_slot.sh …`**
-  (own lock, warm review server, killed at 120 s). Everything else is HEAVY (one at a time, nice 19) and must be **chunked so one
+  `tools/render_slot.sh <cmd>` — two lanes (DISPATCH §3, P031). **Fast checks: `RENDER_LANE=fast tools/render_slot.sh …`, ≤ 10 frames per call**
+  (own lock, warm review server, killed at 120 s; a 20-frame call waited ~4 min then hit the cap, two 10-frame calls passed — J0221). Everything else is HEAVY (one at a time, nice 19) and must be **chunked so one
   hold ≤ 120 s** (call render_slot once per chunk). Keep your job id in output paths so waits are attributed. Light work goes on while you wait.
 - **Waits > 2 min release the worker (P100, Hadi 04:16).** Never sit in render_slot behind a queue or a long render: queue it with
   `tools/render_request.sh $J [--lane fast|heavy] -- <cmd>` (one per render; `--only` lists >20 frames are split into ≤20-frame holds),

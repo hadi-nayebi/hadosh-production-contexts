@@ -21,6 +21,8 @@ the integrator merged. It is the one thing the main chat sends Hadi per merge.
 - JOBS.md titles can't be changed with `job set`; fix a wrong title by hand, then `jobs push` (CND-6, J0175).
 - Stretch builds filed as JSON-M (J0170, J0171) are condensed with COMPOSITE; lessons go to COMPOSITE.md "Stretch builds"
   (CND-8). Check STANDARDS for a missing rule before writing a playbook-only number (safe area was in no doc, CND-8).
+- Most lessons now arrive already written by authors/reviewers (CND-9: 9 of 14 in place); CONDENSE checks the cross-cutting
+  ones (one rule needed in COMPOSITE + STANDARDS + REVIEW) and the dispatcher docs (DISPATCH), not just the job's playbook.
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "CONDENSED: ..." --deliverable <Drive link>` (COMMON §5).

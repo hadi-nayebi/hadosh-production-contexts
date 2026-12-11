@@ -54,7 +54,15 @@ Rules:
   audit grid-search rounds that then needed no render (worth it).
 - **Generator + params.json, keys off `v-<beat>` cues + word onsets** of the placed takes (J0189, J0192): a time insert or
   voice swap moves only the cues; tunables live in params.json so a fix is a param change + re-gen. Space camera/point
-  keys are absolute and do not move with `time_insert` yet (P121): note them in the EXE log.
+  keys are absolute and do not move with `time_insert` yet (P121): note them in the EXE log. A fragment hand-edited after
+  generation (offsets, fades) gets the same change in params.json/generator in the SAME commit, or the next re-gen undoes it
+  (J0213 left b078/b086b params stale; J0217 fixed P142 in gen_b086b.py itself and it carried).
+- **Own opaque background, node clock** (J0220, P071 FAIL): every stretch draws its own full-frame opaque background from
+  its first frame; never rely on a slate or an earlier layer to hide what is underneath (the old tray showed through all of
+  B046–B050 once slates dropped). Node/track times = film − 2.1333 after film 33.47; signals/cues stay film time. Check:
+  your first node time = the slate node it replaces; render the first 2 s with slates dropped.
+- **Slate seam:** the last slate before a built stretch holds its plate opaque until the stretch's background is opaque,
+  then dissolves ~0.4 s (P135 B077 → B078); gen_slates.py keeps this rule (P136).
 - **Start state = the previous stretch's end, read live from its fragment; fail loudly if it changed** (J0189 errors if
   J0177's end camera moved). After an upstream stretch is fixed or rebased, re-run the generator before integrating.
   A label the previous stretch moved must keep its new position here too (J0198, 225 px jump).

@@ -34,9 +34,11 @@ easing/arcs/follow-through; one continuous move, no stop-start; everything on a 
    One validator at a time on this VM (parallel runs starved the CPU: 7:45 per run, J0204).
 5. JSON audit first (J0115 `audit.py` pattern: redo the camera projection, sample 15×/s, check off-frame tags, label
    overlaps, key order, turn speed, stills >3 s). It cut ~330 flagged frames to 10 and needed one 5-frame render.
-   Also in the same pass: **safe area** — every label box inside 5 % title-safe (x 64–1216, y 36–684 at 720p) and above
-   the caption band (y ≤ 634) while captions show (STANDARDS; P141: B079 tags cut by the top edge, B082b label under the
-   caption); **label vs arrow shafts** with the projected shaft pass `plans/jobs/J0187-v079/arrowchk.py` (J0187: tag on
+   Also in the same pass: **safe area** — `plans/jobs/J0213-p141/safe_audit.py <wt>/system <stretch…>` (label INK bbox
+   from the image alpha, not the plaque box): x 64–1216, top ≥ 58 (5 % + the review header, 2 lines on a phone),
+   bottom ≤ 684, and ≤ 624 inside the caption column x 300–980 (P141: B079 tags cut by the top edge, B082b label under
+   the caption; 417→12 fade-edge frames). Leader chips ignore x/y tracks: move them by static anchor.offset only. A
+   label that crosses a fragment hard switch needs the SAME offset in both fragments (b083→b086b barco jumped 50 px); **label vs arrow shafts** with the projected shaft pass `plans/jobs/J0187-v079/arrowchk.py` (J0187: tag on
    three arrows 3.3 s). Check every moving prop's OUTLINE against nearby labels at both extremes of its motion (J0133).
    Put tunables (tag anchors, label offsets, camera shot distances) in a params.json the generator reads, and grid-search
    them against the audit's issue count: 8 audit runs (~3 s each) took B083–B086a from 433 flagged samples to 0 with no
@@ -61,7 +63,11 @@ re-applied and validated in 41 s; pushed as v12 efd3d11 in 9 s.
 - Continuing a 3D stretch: start the camera from the previous stretch's spline (pose AND velocity at the boundary) and keep view directions near its last from-dir; J0177's first guess (face-on to the sheets) flipped the view 180° in 3 s (86°/s); deriving views from P079's last from-dir gave 13°/s and zero off-frame labels. Read the previous fragment's end state (which tags are already faded) instead of re-showing them.
 - `retime.py` re-runs cleanly on a new live head once non-canonical fragments are canonicalised first (J0069).
 - Size moves for the PHONE: a move must be ≥~30 px at 412-px width (≈95 px @720p) or a viewer sees only the marks around it (J0180: 44 px loop invisible, 100 px reads). A highlight ring belongs concentric with the move's path and drawn in step with it (draw = arc-length fraction at the object's angle), not around the rest spot.
+- Killing a still: a shared drift camera (`cameras` + `camera:` on the shot's top groups, keys = [cue, offset]) moves the whole shot as one; a long slow push alone is ~4 px/s and still reads (and detects) as frozen. Use per-channel Catmull-Rom with offset turn times so x/y/scale never stop together, design numerically first (corner speed 8–30 px/s per hold, label margins) — J0203 went 4 holds 3.4–8 s → longest 2.8 s with one render batch. The J0173 still detector ignores cameras: use plans/jobs/J0203-p126/stills_cam.py.
+- Ending a layer: end it where an opaque full-frame plate already covers it (P135: six tabletop layers ran to film end
+  and leaked under B078's fade at 514.3; end = 240.75 under B036's plate), then check the NEXT seam for bare backdrop.
 - Lock held by a long job: build + commit on the job branch and get the REVIEW meanwhile; take the lock only for integrate (J0180 waited 0 min idle this way).
+- A `polylineSet` prim's set LINES draw at the prim's own opacity (default 1): its fills' opacity tracks do not fade them. Give outline lines their own set + prim with an opacity track, or they outlive the shape and pop at the next cut (J0217, B087→B088).
 - Warm fast lane frame number = scene time × 30 (not film time); match audit times to frames with one rendered pair first. Swap two different-width text tags with sequential fades (out, then in), never a crossfade: the crossfade left ghost letters (J0185).
 
 ## Last step
