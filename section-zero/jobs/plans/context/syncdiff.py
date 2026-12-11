@@ -91,11 +91,17 @@ def last_remote_commit_time(rel):
     if st != 200 or not cs: return None, None
     c = cs[0]
     t = c['commit']['committer']['date']
+    if c['commit']['message'].startswith('SWEEP'):   # our own sync wrote it (maybe from an older read): not someone else's newer work
+        return None, c['sha'][:7]
     return datetime.datetime.fromisoformat(t.replace('Z', '+00:00')).timestamp(), c['sha'][:7]
 
 
-def push(head, base_tree, loc, diff, miss, job_id, author, dry):
+def push(head, base_tree, loc, diff, miss, job_id, author, dry, settle=120):
     kept, send = [], []
+    now_ts = datetime.datetime.now().timestamp()
+    inflight = [r for r in diff + miss if now_ts - os.path.getmtime(loc[r]) < settle]
+    for rel in inflight: kept.append((rel, '-', 'in-flight', f'touched <{settle}s ago; its own job commits it'))
+    diff = [r for r in diff if r not in inflight]; miss = [r for r in miss if r not in inflight]
     for rel in diff:
         rt, rsha = last_remote_commit_time(rel)
         mt = os.path.getmtime(loc[rel])
@@ -158,7 +164,7 @@ def main(a):
         author = a[a.index('--author') + 1] if '--author' in a else 'ravi'
         done, send, kept = push(head, tree, loc, diff, miss, job_id, author, '--dry' in a)
         print(f'push: {"DRY " if "--dry" in a else ""}{len(send)} files' + (f' -> commit {done[0][:7]} author {done[1]} committer {done[2]}' if done else ''))
-        for k in kept: print(f'  REMOTE-NEWER kept: {k[0]} (remote {k[1]} {k[2]} > local mtime {k[3]})')
+        for k in kept: print(f'  KEPT REMOTE: {k[0]} ({k[1]} {k[2]} | {k[3]})')
         if done: head, tree, rem, loc, res, diff, miss = compare()
     if '--json' in a:
         print(json.dumps({'head': head, 'folders': res, 'different': diff, 'missing': miss})); return 0 if not (diff or miss) else 4
