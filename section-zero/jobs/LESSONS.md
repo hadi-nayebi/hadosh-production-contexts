@@ -105,3 +105,4 @@
 | 2026-12-11 08:34:57 | CND-9 | JSON-M | CONDENSED by CND-9 |
 | 2026-12-11 08:35:20 | J0231 | CONDENSED | CONDENSED: most lessons arrive pre-written; condense checks cross-cutting docs (STANDARDS/COMPOSITE/DISPATCH) for the same rule |
 | 2026-12-11 08:47:18 | J0235 | REVIEW | Re-applied tool on new base: verify tool cmp + byte-reproduce output on JSON-only /tmp copy + coverage; ~4 min |
+| 2026-12-11 08:48:01 | J0233 | REVIEW | REVIEW: label-offset fixes proven by live-vs-after sorted pair diff of the same audit (edited in place) |
