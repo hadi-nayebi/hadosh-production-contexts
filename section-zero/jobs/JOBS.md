@@ -157,3 +157,4 @@
 | J0172 | FIX | TOOL | — | 21faaf35 | P111 sz_job fixes: no commit on failed check, dedupe JOBS rows after merge, TOOL playbook required, README path, hourly jobs push (branch muse/sz-tool-p111) | 2026-12-11 05:35:28 |  |  | running | — | — | — |  | ravi |
 | J0173 | OBSERVE | REVIEW | b014-045 | 57711e41 | backward review pass 2 (B014-B045, B082a-d) + phone-check ring/loop (branch -) | 2026-12-11 05:39:12 |  |  | running | — | — | — |  | ravi |
 | J0174 | FIX | COMPOSITE | b082a-082d | 033f96f8 | P119 B082a-d pulses + B082d houseboat re-take (branch muse/sz-p119) | 2026-12-11 05:39:20 |  |  | running | — | — | — |  | ravi |
+| J0175 | REVIEW | REVIEW | — | rev-j0132d | Review P110b eb23d51 (reviews J0132) | 2026-12-11 05:42:27 |  |  | running | — | — | — |  | ravi |
