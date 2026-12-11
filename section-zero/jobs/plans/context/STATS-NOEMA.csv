@@ -1,0 +1,17 @@
+job,beat,pass,start,end,minutes,new_items,sourced_items,verified_ok,verified_wrong,duplicates,playbook_defects,effective,reviewer,json_writes,events_added,gaps_closed,plan_ready,authority_read
+N-100,B021-B025,FIX,10:29,10:31,2,3,3,5,0,0,1,yes,ravi-r015-pass-3461337,1,0,1,no,y
+N-101,B020-B022,FIX,10:29,10:31,2,3,3,5,0,0,1,yes,ravi-r015-pass-3461337,1,0,1,no,y
+N-102,B016-B025,FIX,10:31,10:32,1,3,3,10,0,0,1,yes,ravi-integrated,1,0,3,no,y
+N-103,ALL,CRITIQUE,11:54:10,11:54:53,0.7,6,0,?,0,0,6,yes,ravi-r018-adopted,0,0,0,no,n
+N-104,B020,FIX,10:27,10:29,2,1,1,5,0,0,1,no,ravi-r014-pass/hadi-revert-cc698c6,1,0,1,no,y
+N-152,B067,CODE,15:28,15:29,1,6,6,0,0,0,2,pending-review,ravi,0,0,2,no,y
+N-153,B068,CODE,15:28,15:29,1,8,8,0,0,0,3,pending-review,ravi,0,0,2,no,y
+N-154,B036,REVIEW,15:28,15:29,1,10,10,5,2,6,5,pending-review,ravi,0,0,0,no,y
+N-155,B037,REVIEW,15:28,15:31,3,7,7,3,4,6,4,no,ravi,0,0,0,no,y
+N-156,B038,REVIEW,15:28,15:29,1,8,8,0,0,3,4,pending-review,ravi,0,0,0,no,y
+N-157,B045,REVIEW,15:28,15:29,1,8,8,0,3,6,4,pending-review,ravi,0,0,0,no,y
+N-158,B047,REVIEW,15:28,15:28,1,8,8,0,3,2,3,pending-review,ravi,0,0,0,no,y
+N-159,B048,REVIEW,15:28,15:29,1,13,6,6,7,8,7,no,ravi,0,0,0,no,y
+N-160,ALL,REVIEW,15:28,15:29,1,17,0,0,7,4,7,pending-review,ravi,0,0,0,no,y
+N-171,ALL,OBSERVE-AUDIT,15:29,15:30,1,5,5,0,0,0,3,pending-review,ravi,0,0,0,no,y
+N-172,ALL,RESOURCE-INVENTORY,15:30,15:31,1,8,8,0,0,0,3,pending-review,ravi,0,0,0,no,y
