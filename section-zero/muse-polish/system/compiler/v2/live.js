@@ -321,17 +321,55 @@
       const q = new URLSearchParams(location.search); const b = beatAt(t);
       q.set('t', b && Math.abs(b.start - t) < 0.05 ? b.id : t.toFixed(2)); history.replaceState(null, '', '?' + q.toString());
     };
+    // Play never waits on sound (generic): if the browser will not start or advance audio (no output device, blocked
+    // AudioContext, no AudioWorklet), the picture plays on the wall clock, silently, with an honest tap-to-retry notice.
+    let wall0 = 0, wallT = 0, silent = false, tok = 0;
+    const SOUND_MSG = 'Sound couldn\u2019t start in this browser \u2014 playing without sound. Tap here to try sound again.';
+    const goSilent = why => { if (silent) return; silent = true; try { audio.stop(); } catch (e) {} console.warn('muse live: playing without sound:', why);
+      msg(SOUND_MSG, () => { msg(''); if (playing) { const x = clock(); playing = false; t = x; play(); } }); };
+    const clock = () => {
+      const w = Math.min(dur, wallT + (performance.now() - wall0) / 1000);
+      if (silent) return w;
+      const a = audio.time();
+      if (a <= wallT + 1e-3 && w - wallT > 1.0) { goSilent('audio clock not advancing'); return w; }
+      return a;
+    };
+    let pending = null;                              // never stack a second audio.start on one that is still stuck
+    const startSound = (tt, my) => new Promise(res => {
+      if (pending) { res(false); return; }
+      let timedOut = false; const to = setTimeout(() => { timedOut = true; res(false); }, 1500);
+      pending = audio.start(tt).then(() => true, e => { console.warn('muse live: sound failed to start', e); return false; });
+      pending.then(ok => {
+        pending = null; clearTimeout(to);
+        if (!timedOut) { res(ok); return; }
+        // sound came up late: it was scheduled from a stale time, so stop it and, if still playing, restart in sync
+        try { audio.stop(); } catch (e) {}
+        if (!ok || my !== tok || !playing) return;
+        const x = clock();
+        audio.start(x).then(() => { if (my !== tok || !playing) { audio.stop(); return; }
+          wallT = x; wall0 = performance.now(); silent = false; msg(''); }, () => {});
+      });
+    });
     const loop = async () => {
       if (!playing) return;
-      t = audio.time(); paint();
+      t = clock(); paint();
       if (t >= dur - 1 / fps) { pause(); return; }
       await draw(t); requestAnimationFrame(loop);
     };
-    const play = async () => { if (t >= dur - 0.05) t = 0; await audio.start(t); playing = true; show(); paint(); loop(); };
-    const pause = () => { if (!playing) return; audio.stop(); t = audio.time(); playing = false; paint(); show(); setUrl(); draw(t); };
+    const play = async () => {
+      if (t >= dur - 0.05) t = 0;
+      const my = ++tok, from = t; silent = false;
+      const ok = await startSound(from, my);
+      if (my !== tok) { if (ok) audio.stop(); return; }  // a newer play/pause/seek happened while sound was starting
+      wallT = from; wall0 = performance.now(); playing = true;
+      if (!ok) goSilent('start failed or timed out');
+      else if (document.getElementById('ml-msg').textContent === SOUND_MSG) msg('');
+      show(); paint(); loop();
+    };
+    const pause = () => { if (!playing) return; t = clock(); tok++; audio.stop(); playing = false; paint(); show(); setUrl(); draw(t); };
     const seek = async (tt, keepPlaying = playing) => {
       t = Math.max(0, Math.min(dur, tt));
-      if (playing) { audio.stop(); playing = false; }
+      if (playing) { tok++; audio.stop(); playing = false; }
       paint(); await draw(t); setUrl();
       if (keepPlaying) play();
     };
@@ -368,7 +406,7 @@
     ui.addEventListener('click', () => { if (wantFs()) { enterFs(); hideHint(); } }, true);   // any control tap also enters full screen
     const fromX = x => { const r = scrub.getBoundingClientRect(); return dur * Math.min(1, Math.max(0, (x - r.left) / r.width)); };
     let dragging = false, wasPlaying = false;
-    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
+    scrub.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; if (playing) { tok++; audio.stop(); playing = false; } scrub.setPointerCapture(e.pointerId); t = fromX(e.clientX); paint(); draw(t); });
     scrub.addEventListener('pointermove', e => { if (!dragging) return; t = fromX(e.clientX); paint(); draw(t); show(); });
     scrub.addEventListener('pointerup', e => { if (!dragging) return; dragging = false; seek(fromX(e.clientX), wasPlaying); });
     // tap the picture: on a phone in landscape the first tap enters full screen and a tap while the controls are
