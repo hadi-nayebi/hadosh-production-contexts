@@ -1,0 +1,9 @@
+# REVIEW-CTX-AUD-B077 — reviewing CTX-AUD-B077 (row 2358, B077, AUD, ARC-9) — ravi — 18:52–18:59
+Verdicts (source: ~/workspace/section-zero/polish/review-cut-2e35928.mp4 unless stated):
+1. silencedetect −35 dB/0.2 s 485–502: silences 493.09–494.10, 495.25–495.75, 498.52–498.94, 499.89–501.05 — **ok** (re-run exact; voice span 494.10–499.89, speech-only 5.79−0.92 = 4.87 s).
+2. faster-whisper base.en text verbatim final_script line; brick@498.76, stone@499.40 — **ok** (re-run on numpy array 493.5–500.5: wood 498.12–498.38, brick 498.76–499.00, stone 499.40–499.68).
+3. final_script.json B077 start 525.59, syl 27, src "cut" — **ok** (.sz_jobs_base/jobs/P062-full-video/final_script.json:753–761); offset 494.10−525.59 = −31.49 s, consistent with neighbours (B076 31.48, B078 31.44 magnitude). My syllable count 28–29 (differences 3–4) → 5.75–5.95 syl/s, above 4.8–5.4 either way.
+4. Frames: thumbnails to ~497.0, wood label 499.0, brick faint 500.0, NO stone label/arrow through 502.5 — **WRONG**: thumbnails at 497.0 ✓, wood label faint 499.0 ✓, brick label not visible 500.0 / solid 501.0, but a green left-pointing stone arrow is present from ~500.0, "stone" label faint 501.5 and solid 502.0 and 502.5. Consequence: pulse row 5 (stone 499.58) should be KEPT, not dropped; the defect is a ~2 s late label, not a missing arrow.
+5. volumedetect 494.1+4 −18.1, 493.1+0.9 −50.9, 495.3+0.4 −46.8, 498.55+0.35 −49.0 dB — **ok** (identical).
+Totals: verified_ok 4, verified_wrong 1 (≤1/5) → effective yes (AUD rule: ≤1/5 wrong + table rows in file; 5-row pulse table present). Block amended in jobs/ctx/2358.md.
+playbook fix: AUD workers sampling fps=2 must check the last named object up to +3 s after the beat's last word (into the next beat) before writing "never drawn" — labels in this stretch land 0.7–2.5 s late.
