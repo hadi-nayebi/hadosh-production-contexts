@@ -1,13 +1,14 @@
 {
  "_readme": [
-  "b095-099: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b095-099: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B094E-B097A-SUBGAPS (row 6122, 2026-12-12): sub-floor gaps (-35 dB d=0.05) B094e->B094f 0.592792 / B094f->B094g 0.539271 / B094g->B094h 0.632812 / B094h->B094i 0.601229 / B096->B097 0.513855 / B097->B097a 0.513853 -> 0.650 each; chain shifts B094f+ +0.057208, B094g+ +0.110729, B094h+ +0.017188, B094i+ +0.048771, B097+ +0.136145, B097a+ +0.136147 (total +0.506188 on B099 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched."
  ],
  "beats": [
   {
    "id": "B095",
    "unit": "U08",
-   "start": 718.235784,
-   "end": 725.205784,
+   "start": 718.46968,
+   "end": 725.43968,
    "arc": "ARC-15",
    "written": {
     "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the crossing too."
@@ -31,8 +32,8 @@
   {
    "id": "B096",
    "unit": "U08",
-   "start": 725.205784,
-   "end": 731.895784,
+   "start": 725.43968,
+   "end": 732.265825,
    "arc": "ARC-15",
    "written": {
     "narration": "Add a few words and we learn it crossed before dawn to bring the keeper home. That one crossing now has a purpose."
@@ -56,8 +57,8 @@
   {
    "id": "B097",
    "unit": "U08",
-   "start": 731.895784,
-   "end": 740.345784,
+   "start": 732.265825,
+   "end": 740.851972,
    "arc": "ARC-15",
    "written": {
     "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. The three sentences together tell us how the keeper got home."
@@ -81,8 +82,8 @@
   {
    "id": "B097a",
    "unit": "U08",
-   "start": 740.345784,
-   "end": 748.669784,
+   "start": 740.851972,
+   "end": 749.175972,
    "arc": "ARC-15",
    "written": {
     "narration": "Tell the same story with different sentences, and it lands in the same place. Even what you type to a model, your prompt, becomes a direction."
@@ -106,8 +107,8 @@
   {
    "id": "B099",
    "unit": "U08",
-   "start": 748.669784,
-   "end": 756.704784,
+   "start": 749.175972,
+   "end": 757.210972,
    "arc": "ARC-15",
    "written": {
     "narration": "In one line, the book is about somebody finding the way home. Each sentence adds a direction, and together they carry the whole journey."
@@ -142,8 +143,8 @@
      720
     ],
     "time": [
-     716.102451,
-     754.571451
+     716.336347,
+     755.077639
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -158,8 +159,8 @@
      720
     ],
     "time": [
-     716.352451,
-     723.422409
+     716.586347,
+     723.656305
     ],
     "why": "SKEL-B095: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,8 +175,8 @@
      720
     ],
     "time": [
-     723.422409,
-     730.124181
+     723.656305,
+     730.494222
     ],
     "why": "SKEL-B096: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,8 +191,8 @@
      720
     ],
     "time": [
-     730.124181,
-     738.462451
+     730.494222,
+     738.968639
     ],
     "why": "SKEL-B097: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,8 +207,8 @@
      720
     ],
     "time": [
-     738.462451,
-     746.912222
+     738.968639,
+     747.41841
     ],
     "why": "SKEL-B097a: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,8 +223,8 @@
      720
     ],
     "time": [
-     746.912222,
-     754.821451
+     747.41841,
+     755.327639
     ],
     "why": "SKEL-B099: caption card = the approved words, on black, until picture layers land."
    }
@@ -287,8 +288,8 @@
     "id": "voice-b095",
     "asset": "ravi-b095",
     "time": [
-     718.485784,
-     725.005409
+     718.71968,
+     725.239305
     ],
     "gain": 0.891,
     "why": "B095 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -302,8 +303,8 @@
     "id": "voice-b096",
     "asset": "ravi-b096",
     "time": [
-     725.555742,
-     731.743659
+     725.789638,
+     731.977555
     ],
     "gain": 0.891,
     "why": "B096 line, Ravi placeholder, SKEL-FIX-B096: onset = B095 speech end 726.186958 + 0.650 gap (new take lead 0). Gain = -1 dB rule.",
@@ -317,8 +318,8 @@
     "id": "voice-b097",
     "asset": "ravi-b097",
     "time": [
-     732.257514,
-     740.206222
+     732.627555,
+     740.576263
     ],
     "gain": 0.891,
     "why": "B097 line, Ravi placeholder, SKEL-FIX-B097 re-pin: new take lead 0, onset 733.538730 = B096 speech end 733.024875 + 0.514 gap, speech end 741.434458 leaves 0.514 gap to B097a onset 741.948313 (B096/B097a/B099 window fixed, gaps balanced, both <=0.8). Gain = -1 dB rule.",
@@ -332,8 +333,8 @@
     "id": "voice-b097a",
     "asset": "ravi-b097a",
     "time": [
-     740.595784,
-     748.469617
+     741.101972,
+     748.975805
     ],
     "gain": 0.891,
     "why": "B097a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -347,8 +348,8 @@
     "id": "voice-b099",
     "asset": "ravi-b099",
     "time": [
-     749.045555,
-     756.55493
+     749.551743,
+     757.061118
     ],
     "gain": 0.891,
     "why": "B099 line, Ravi placeholder, SKEL-FIX-B099 re-pin: onset = B097a speech end 749.676771 + 0.650 gap, speech end 757.836146 leaves 0.615 gap to B102 onset 758.451188. Gain = -1 dB rule.",

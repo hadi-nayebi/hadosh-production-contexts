@@ -13,12 +13,7 @@
     "narration": "To give purpose a direction of its own, we’d need a fourth number."
    },
    "visual": {
-    "layers": [
-     {
-      "layer": "skel-cap-b046",
-      "why": "skeleton caption card on black (placeholder)"
-     }
-    ]
+    "layers": []
    },
    "skeleton": {
     "job": "SKEL-B046",
@@ -169,22 +164,6 @@
     "why": "ATOM-B050-2: computer void under B050 (render.py:17-19; cut@317.3-320.3 arrows on dark void, B050.md visual.cut_sequence); node clock = film - 2.133333, same window as skel-cap-b050; ARC-5"
    },
    {
-    "id": "skel-cap-b046",
-    "type": "image",
-    "asset": "skel-cap-b046",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     300.045917,
-     303.53323
-    ],
-    "why": "SKEL-B046: caption card = the approved words, on black, until picture layers land."
-   },
-   {
     "id": "skel-cap-b047",
     "type": "image",
     "asset": "skel-cap-b047",
@@ -255,11 +234,6 @@
    "src": "assets/audio/voice/placeholder-ravi/B046_ravi.wav",
    "sha256": "3870ffa753d9f00abc77588e4875aef0292c221cb0939f0e27a4e8f2a6d599df",
    "note": "Ravi TTS placeholder (SKEL-FIX-B046 2026-12-11: new take speed 122, words == final_script B046 exactly, not time-stretched; pace 5.07 syl/s manual 17 syl, 5.37 at final_script 18 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b046": {
-   "src": "assets/skeleton/captions/B046.png",
-   "sha256": "a8950aa5498570c3d7695af4150d46c7821c66cb0c6c852a3802b637139e720b",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
   },
   "ravi-b047": {
    "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
