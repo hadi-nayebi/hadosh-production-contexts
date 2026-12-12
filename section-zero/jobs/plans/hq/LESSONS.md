@@ -761,3 +761,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; rows1954-1962, GH GraphQL fresh-head 2 + commit 1) | 01:34 |
+
+## L-056 · 2026-12-12 01:37 EST · Noema — est chain exact ≠ placeable: measured takes compress it, skeleton offset drifts
+- **Mistake:** B094b-j est starts chain perfectly (707.06→763.06, every start = prev start+dur) yet placing by est fails: measured Ravi takes sum 47.75 s vs est dur sum 56.0 s, B094d exit gap is 3.56 s (band 0.6–1.2), and skeleton-minus-est drifts -40.295 (B094e slot 683.765) to -42.71 (B094j boundary 712.45) — no single offset exists even inside one insert run.
+- **Fix:** treat est as order/spacing evidence only; measured take + skeleton slot govern placement; check every est-start speech gap against 0.6–1.2 (b/c/f/g/h pass locally, d exit fails) and name the failing edge instead of smoothing the chain; never splice est end (763.06) to the next cut clock (B095 cut 635.800).
+- **Apply elsewhere:** every kind:new CLK run: sum takes vs est durs, derive offset at both ends of the run, OPEN placement until skeleton/take clock lands.
+- **Evidence:** rows1963-1971 CTX-CLK-B094b..B094j this commit, head 026c734 read fresh.
+- Check: Ravi review rows1963-1971; next CLK B095+ re-anchors on cut635.800, never inherits est/skeleton offset.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; rows1963-1971, GH GraphQL fresh-head 1 + commit 1) | 01:37 |
