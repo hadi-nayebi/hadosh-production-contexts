@@ -27,7 +27,7 @@
   1280,
   720
  ],
- "duration": 528.731,
+ "duration": 565.845,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1540,10 +1540,10 @@
    "serves_objective": "Connects the hand-built map to what a real language model learns, and separates the idea from the word.",
    "beats": [
     "B078",
-    "B080"
+    "B082d"
    ],
    "start": 501.246,
-   "end": 528.731,
+   "end": 565.845,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -2182,6 +2182,9 @@
   },
   {
    "$include": "section-zero/b076-080.json#/beats"
+  },
+  {
+   "$include": "section-zero/b081-082d.json#/beats"
   }
  ],
  "provenance": "Props, poses and motion converted from ChatGPT 1D-Approved timeline.json (read as data); clocks measured against the review cut; crt-llm, curl-arrow authored by Muse to match the cut. Edit round 2026-12-09: tidied to one entry per prop (tools/tidy_scene.py), bounce signals, Blender curl arrow, room/table split (tools/make_room_table.py). Numbers clock straightened 2026-12-09 (approved by Hadi 2026-12-09 21:49): bent 7-knot clock replaced by one straight run [0,0]->[2.9333,3.4]; nothing else changed. Batch 5 (B021-B025, 2026-12-10): tilt stills from ChatGPT Ceramic-Direction (registered views, read as data), motor yacht from 3D-continuation, runabout and shadows from the ceramic atlas; plane marks, tags and every time measured on the review cut (tools/data_b021_025_measured.json, tools/assemble_b021_025.py). The Dec-3-evening 2D revision that the cut shows has no editable package (MP4 only), so its layout was re-authored from measurements. Batch 6 (B026-B030, 2026-12-10): kayak and shadows from the ceramic atlas, canoe = ChatGPT's tilt-end canoe still cropped to the hull, take 30 from Cost-and-Phrase-Source; arrows, rings, projection lines, moves and every time measured on the review cut (tools/measure_b026_030.py -> tools/data_b026_030_measured.json, tools/assemble_b026_030.py). Batch 7 (B031-B035, 2026-12-10): the chip word map has no package art, so the 14 chips are STAND-IN crops of the review cut; rays, pins, leaders, capsules, coloured rays, guides, flash, print frame and every time measured on the review cut (tools/measure_b031_035.py -> tools/data_b031_035_measured.json, tools/assemble_b031_035.py); the print shows the system's own frame 6258 (tools/snapshot_b031_035.py). | final round: tools/final_round_fixes.py (motion/defect fixes, see section-zero-b001-035.final.NOTES.md) Final round 2026-12-10: motion/defect fixes (tools/final_round_fixes.py), then remade image assets, clean per-line voice + real score, B007 final take with a root clock (+2.145 s), snapshot from the final scene (tools/integrate_final.py).",
@@ -9497,7 +9500,8 @@
    "section-zero/b061-065.json#/assets",
    "section-zero/b066-071.json#/assets",
    "section-zero/b072-075a.json#/assets",
-   "section-zero/b076-080.json#/assets"
+   "section-zero/b076-080.json#/assets",
+   "section-zero/b081-082d.json#/assets"
   ],
   "workshop-score-analysis": {
    "src": "assets/audio/score/workshop-score.analysis.json",
@@ -11070,6 +11074,9 @@
   },
   {
    "$include": "section-zero/b076-080.json#/audio_runs/audio-skel-b076-080"
+  },
+  {
+   "$include": "section-zero/b081-082d.json#/audio_runs/audio-skel-b081-082d"
   }
  ],
  "master": {
@@ -11950,6 +11957,9 @@
    },
    {
     "$include": "section-zero/b076-080.json#/nodes/film"
+   },
+   {
+    "$include": "section-zero/b081-082d.json#/nodes/film"
    }
   ],
   "clock": [
@@ -15003,6 +15013,11 @@
      "beat": "B049",
      "bar": 9,
      "why": "SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
+    },
+    {
+     "beat": "B078",
+     "bar": 45,
+     "why": "SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
     }
    ],
    "ending": {
@@ -15010,7 +15025,7 @@
      69,
      74
     ],
-    "why": "SKEL 2026-12-11: film continues through B080 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "SKEL 2026-12-11: film continues through B082d (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    },
    "xfade": {
     "seam_hi": 0.7,
@@ -15065,7 +15080,7 @@
    {
     "bars": [
      9,
-     62
+     60
     ],
     "at": 317.7065,
     "xfade_beats": 2,
@@ -15074,20 +15089,30 @@
    },
    {
     "bars": [
+     45,
+     57
+    ],
+    "at": 501.2529,
+    "xfade_beats": 2,
+    "seam": 0.594,
+    "why": "anchor: bar 45 on B078 (501.246 s, downbeat +0.007 s) - SKEL 2026-12-11: U06 concept map / language space starts the bar-45 section"
+   },
+   {
+    "bars": [
      69,
      74
     ],
-    "at": 508.3124,
+    "at": 547.1395,
     "xfade_beats": 2,
-    "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (528.731 s, downbeat -20.419 s) - SKEL 2026-12-11: film continues through B080 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "seam": -0.341,
+    "why": "anchor: bar 69 on (end) (565.845 s, downbeat -18.706 s) - SKEL 2026-12-11: film continues through B082d (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 528.731,
-   "closing_downbeat_s": 529.491
+   "end_s": 565.845,
+   "closing_downbeat_s": 568.318
   }
  },
  "spaces": {
