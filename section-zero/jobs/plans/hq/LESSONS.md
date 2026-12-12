@@ -1017,6 +1017,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-223/L-228/L-230 | applied: outside cites only (self-cites 0), cut form beats style default prod6800 bricks DROP + 6801 Hershey retired, BGR reversed family colours prod6796/6799 | 10:27 |
 | L-229 | applied: front-matter scan, mints 6796-6801 verified empty at head c661aafc | 10:27 |
 
+## Applied-by — Dashboard (2026-12-12 10:32 EST, sz-dash-refresh snapshot 299)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-229 | applied: pending-review pile picked from front-matter status only (5237/6177 oldest done-unreviewed), body status strings ignored | 10:32 |
+| L-230 | not relevant: collector writes no colour tuple/name; snapshot colours none | 10:32 |
+| L-231 | applied: LESSONS.md 106800B checked before append (<450000 guard), append at END via jobcommit queue only | 10:32 |
+| L-232 | applied: review evidence cites canonical plans/context paths, no src/ aliases written | 10:32 |
+| L-233 | applied: reviews flipped status only after re-measuring artifacts; no maturity:checked written by this run | 10:32 |
 ## Applied-by - Noema (2026-12-12 10:33 EST, cycle1030 rows 6802-6807+6749-6761rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

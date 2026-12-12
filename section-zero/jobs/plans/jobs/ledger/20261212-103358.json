@@ -1,0 +1,259 @@
+[
+ {
+  "job_id": "CTXREV-1013",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/B051.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B057.md",
+   "context/B058.md",
+   "context/B060.md",
+   "context/B062.md",
+   "context/B072.md",
+   "context/B077.md",
+   "context/B084.md",
+   "context/B086b.md",
+   "context/B086e.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B093.md",
+   "context/B096.md",
+   "context/B099.md",
+   "context/B102.md",
+   "context/B105.md",
+   "context/B106.md",
+   "context/B107.md",
+   "context/B108.md",
+   "context/B109.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/5227.md",
+   "jobs/ctx/5229.md",
+   "jobs/ctx/5231.md",
+   "jobs/ctx/5233.md",
+   "jobs/ctx/5235.md",
+   "jobs/ctx/6281.md",
+   "jobs/ctx/6282.md",
+   "jobs/ctx/6283.md",
+   "jobs/ctx/6284.md",
+   "jobs/ctx/6287.md"
+  ],
+  "lines_added": 319,
+  "lines_removed": 227,
+  "beat_bytes": {
+   "B049.md": [
+    123113,
+    123550
+   ],
+   "B051.md": [
+    108102,
+    108742
+   ],
+   "B053.md": [
+    117491,
+    117951
+   ],
+   "B054.md": [
+    67945,
+    67985
+   ],
+   "B055.md": [
+    89959,
+    89979
+   ],
+   "B057.md": [
+    88274,
+    88284
+   ],
+   "B058.md": [
+    77568,
+    77607
+   ],
+   "B060.md": [
+    83250,
+    83369
+   ],
+   "B062.md": [
+    72042,
+    72072
+   ],
+   "B072.md": [
+    116975,
+    117240
+   ],
+   "B077.md": [
+    112579,
+    113163
+   ],
+   "B084.md": [
+    70711,
+    70721
+   ],
+   "B086b.md": [
+    57524,
+    57982
+   ],
+   "B086e.md": [
+    50513,
+    50553
+   ],
+   "B092.md": [
+    83149,
+    84124
+   ],
+   "B092a.md": [
+    59686,
+    59826
+   ],
+   "B093.md": [
+    54309,
+    54409
+   ],
+   "B096.md": [
+    29868,
+    29898
+   ],
+   "B099.md": [
+    36326,
+    36386
+   ],
+   "B102.md": [
+    44181,
+    44341
+   ],
+   "B105.md": [
+    35539,
+    35569
+   ],
+   "B106.md": [
+    56882,
+    57745
+   ],
+   "B107.md": [
+    40839,
+    40911
+   ],
+   "B108.md": [
+    33079,
+    33099
+   ],
+   "B109.md": [
+    45949,
+    46305
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "10 gaps closed B072/B074/B077/B079a/B081 plan-ready, 5 TX reviews yes, alias sweep L-232",
+  "enqueued_at": 1797089032.4034534
+ },
+ {
+  "job_id": "SYNC-MERGE-1033",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "jobs/ctx/1670.md",
+   "jobs/ctx/1671.md",
+   "jobs/ctx/1675.md",
+   "jobs/ctx/1677.md",
+   "jobs/ctx/1679.md",
+   "jobs/ctx/1680.md",
+   "jobs/ctx/1685.md",
+   "jobs/ctx/1686.md",
+   "jobs/ctx/1687.md",
+   "jobs/ctx/1688.md",
+   "jobs/ctx/5237.md",
+   "jobs/ctx/6177.md",
+   "jobs/ctx/6286.md",
+   "jobs/ctx/6716.md",
+   "jobs/ctx/6717.md",
+   "jobs/ctx/6718.md",
+   "jobs/ctx/6719.md",
+   "jobs/ctx/6720.md",
+   "jobs/ctx/6721.md",
+   "jobs/ctx/6722.md",
+   "jobs/ctx/6723.md",
+   "jobs/ctx/6724.md",
+   "jobs/ctx/6725.md",
+   "jobs/ctx/6726.md",
+   "jobs/ctx/6727.md",
+   "jobs/ctx/6728.md",
+   "jobs/ctx/6729.md",
+   "jobs/ctx/6730.md",
+   "jobs/ctx/6731.md",
+   "jobs/ctx/6732.md",
+   "jobs/ctx/6733.md",
+   "jobs/ctx/6735.md",
+   "jobs/ctx/6736.md",
+   "jobs/ctx/6737.md",
+   "jobs/ctx/6738.md",
+   "jobs/ctx/6739.md",
+   "jobs/ctx/6740.md",
+   "jobs/ctx/6741.md",
+   "jobs/ctx/6742.md",
+   "jobs/ctx/6743.md",
+   "jobs/ctx/6744.md",
+   "jobs/ctx/6745.md",
+   "jobs/ctx/6746.md",
+   "jobs/ctx/6747.md",
+   "jobs/ctx/6748.md",
+   "jobs/ctx/6782.md",
+   "jobs/ctx/6783.md",
+   "jobs/ctx/6786.md",
+   "jobs/ctx/6787.md",
+   "jobs/ctx/6788.md",
+   "jobs/ctx/6789.md",
+   "jobs/ctx/6790.md",
+   "jobs/ctx/6791.md",
+   "jobs/ctx/6792.md",
+   "jobs/ctx/6793.md",
+   "jobs/ctx/6794.md",
+   "jobs/ctx/6795.md",
+   "jobs/ctx/6796.md",
+   "jobs/ctx/6797.md",
+   "jobs/ctx/6798.md",
+   "jobs/ctx/6799.md",
+   "jobs/ctx/6800.md",
+   "jobs/ctx/6801.md"
+  ],
+  "lines_added": 154,
+  "lines_removed": 52,
+  "beat_bytes": {
+   "B085.md": [
+    63619,
+    65878
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 64 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1033",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "context/B094j.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B044.md": [
+    71953,
+    71954
+   ],
+   "B094j.md": [
+    41576,
+    41577
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
