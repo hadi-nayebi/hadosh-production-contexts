@@ -1,7 +1,8 @@
 {
  "_readme": [
   "b081-082d: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
-  "SKEL-FIX-B081 (row 5335, 2026-12-12): B081 pace 4.19->4.95 syl/s (new Ravi take, same words); B081-B082d re-timed inside fragment, speech gaps 0.650 s; outer beat boundaries 527.731/564.845 unchanged; gap B082d->B083 now 1.999 s owed to SKEL-FIX-B083 chain; alt-b082/b082b/b082d fork/rejoin re-pins owed (no other fragments in this job)."
+  "SKEL-FIX-B081 (row 5335, 2026-12-12): B081 pace 4.19->4.95 syl/s (new Ravi take, same words); B081-B082d re-timed inside fragment, speech gaps 0.650 s; outer beat boundaries held then; alt-b082/b082b/b082d fork/rejoin re-pinned in the same job.",
+  "SKEL-FIX-B083+B084 (rows 5340/5341, 2026-12-12): B082d end/B083 start 566.345719->565.227135, skel-cap-b082d end -> 563.343802; B082d->B083 speech gap 1.998792->0.650 s."
  ],
  "beats": [
   {
@@ -133,7 +134,7 @@
    "id": "B082d",
    "unit": "U06",
    "start": 559.797385,
-   "end": 566.345719,
+   "end": 565.227135,
    "arc": "ARC-11",
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
@@ -169,7 +170,7 @@
     ],
     "time": [
      527.098386,
-     564.212386
+     563.093802
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -265,7 +266,7 @@
     ],
     "time": [
      557.914052,
-     564.462386
+     563.343802
     ],
     "why": "SKEL-B082d: caption card = the approved words, on black, until picture layers land."
    }

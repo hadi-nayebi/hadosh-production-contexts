@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 804.359719,
+ "duration": 801.987739,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -1544,7 +1544,7 @@
     "B086e"
    ],
    "start": 502.746719,
-   "end": 617.676719,
+   "end": 615.304739,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094j"
    ],
-   "start": 617.676719,
-   "end": 721.017719,
+   "start": 615.304739,
+   "end": 718.645739,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 721.017719,
-   "end": 804.359719,
+   "start": 718.645739,
+   "end": 801.987739,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -15295,23 +15295,13 @@
    },
    {
     "bars": [
-     57,
-     65
+     1,
+     38
     ],
     "at": 585.9667,
-    "xfade_beats": 1,
-    "seam": 0.43,
-    "why": "fill: loop seam 0.43 (bar 68 -> 57)"
-   },
-   {
-    "bars": [
-     9,
-     37
-    ],
-    "at": 617.7343,
     "xfade_beats": 2,
-    "seam": 0.167,
-    "why": "anchor: bar 9 on B087 (617.677 s, downbeat +0.058 s) - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "seam": 0.043,
+    "why": "fill: loop seam 0.04 (bar 68 -> 1)"
    },
    {
     "bars": [
@@ -15320,8 +15310,8 @@
     ],
     "at": 720.0968,
     "xfade_beats": 2,
-    "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (721.018 s, downbeat -0.921 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "seam": -0.048,
+    "why": "anchor: bar 45 on B095 (718.646 s, downbeat +1.451 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
@@ -15331,13 +15321,13 @@
     "at": 783.6321,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (804.360 s, downbeat -20.728 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (801.988 s, downbeat -18.356 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 804.36,
+   "end_s": 801.988,
    "closing_downbeat_s": 804.81
   }
  },
