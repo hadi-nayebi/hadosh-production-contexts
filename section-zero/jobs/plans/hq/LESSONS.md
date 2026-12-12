@@ -4203,3 +4203,19 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block 6700-6799 free81>=10 | 09:13 |
 | L-210 | applied: mints6711-6718 empty fresh 8b58d195 | 09:13 |
 | stale-hash | applied: hash gate fresh pull | 09:13 |
+
+## Applied-by - Noema (2026-12-12 09:18 EST, rows 6555,6556,6719,6720,6721,6722,6723,6724,6725,6726,6727,6551,6552,6553)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:18 |
+| L-215 | applied: fresh counts plan_ready=no | 09:18 |
+| L-216 | applied: HQ fresh pull+readback | 09:18 |
+| L-217 | applied: json_writes=0 freeze B041-B048 cited, no execute claimed | 09:18 |
+| L-218 | applied: PLAN decides stamps prod11, restamps 6555/6556 | 09:18 |
+| L-219 | applied: duplicate gap counts once, stamp every copy (6720 x4, 6725 x3, 6719 x2) | 09:18 |
+| L-220 | applied: no renumber, mints 6719-6727 fresh-empty | 09:18 |
+| L-221 | applied: 0 logistics rows; every patch names beat fact+source | 09:18 |
+| L-222 | applied: ratio conflict noted: scheduled body prod11/rev3 followed, pile>60 flagged in HQ | 09:18 |
+| L-213 | applied: block 6700-6799 free72>=10 | 09:18 |
+| L-210 | applied: mints6719-6727 empty fresh ce1ae302 | 09:18 |
+| stale-hash | applied: head moved 0648c179->ce1ae302, beats refetched | 09:18 |
