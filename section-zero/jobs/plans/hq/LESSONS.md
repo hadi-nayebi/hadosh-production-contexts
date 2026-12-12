@@ -1660,3 +1660,12 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-252 | applied: GitHub calls 0 this run, commit via jobcommit.py only, no retry remint | 12:18 |
 | L-253 | applied: gates written into row objectives/DONE MEANS of 6902/6903/6904, not brief-only | 12:18 |
 | L-254 | not relevant: no std.* bullets touched; canonical-prefix check noted for counted families | 12:18 |
+
+## Applied-by - Noema (2026-12-12 12:19 EST, cycle1215 backlog1210+prod6902-6906 rev6897-6901/6875/6891/6757)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-249 | applied: stamps cite full existing filenames, recount simulated per beat in apply dry-run; reviewers wc+sed | 12:19 |
+| L-250 | applied: B079 pure alt-card copy stamped, mixed lines open, no new undecided alt-card gap | 12:19 |
+| L-251 | not relevant: no scan-back log parser read; fresh HQ tail t-025 read directly | 12:19 |
+| t-025 | applied: gh budget fetch+commit+bounded-retry<=4, cycle label = re cycle, FAIL cluster named in HQ, no 5th-call remint | 12:19 |
+| L-246/L-247/L-248 | applied: prod5/rev8, backlog landed not duplicated, dup-hash(cycle+body) before HQ, PLAN-decides stamps | 12:19 |
