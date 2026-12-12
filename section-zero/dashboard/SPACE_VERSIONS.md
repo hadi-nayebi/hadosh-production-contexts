@@ -14,6 +14,14 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v1 (2026-12-11 12:34) — create: FLOW, SWARMS, LANES, film, jobs, quality, agents, stretch board, beat grid, Ravi vs Noema; push_snapshot/get_latest actions.
 - **v11** (2026-12-11 17:12 EST) — Video tree first level = 17 ARC steps from tree.arc (collector v14+): number, short name, bar %, beats; shared ranges (1/2, 5/6, 8/9, 10–13) dashed amber + bracket 'split not decided'; 6 groups behind Groups toggle; tap step → Hadi sentence/camera/hint → collections → beats (chips, link, sync); deepest 'Open questions': status, tagged/firm, gaps, rule, ARC link. Landscape two columns. Builder probe phone width, no clipping. Not checked on Hadi's phone.
 
+## v15 — 2026-12-11 20:04 EST (hourly improve, collector v24 + page v15)
+- Pipeline tile carries the amber "stale HH:MM" pill from activity.stale/stale_since (v14 pill style); hidden on the live snapshot (activity fresh — learning loop wrote TIMINGS.md 19:50), positive case verified in a sandbox-only stale copy ("Pipeline stale 18:55", pill on Pipeline only).
+- Pipeline detail "Last hour" row reads origins context last_hour_jobs (115), labelled "context jobs finished last hour" — never activity.h3.jobs (3 vs 253 agents finished in 3h; logs miss dispatcher jobs).
+- Pipeline detail shows one amber line "logs miss dispatcher jobs — see agents panel" when activity.h3 is under a fifth of agents 3h finished.
+- Swarm speeds render real (REVIEW ~61/h, AUD 13/h, CPT 12/h); lanes bars render (27); Noema ctx branch shows its own compare-404 error in amber, other branches 1 ahead today, panel fresh.
+- Video tree renders all 22 ARC steps; tree.groups no longer read anywhere (snapshot no longer carries it). Top level still 9 tiles. Builder probe 390 px + three audits, 0 px overflow, no clipping. Caveat: final audit's content review skipped (critique budget exhausted); two earlier audits confirmed the items.
+- Lesson: Hadi 19:58 — stop calling context work "garbage". TLDRs report context progress toward building; only real faults get named.
+
 ## v14 — 2026-12-11 18:55 EST (hourly improve, collector v22.1 + page v14)
 - Top level still 9 tiles. "RAVI · NOEMA" fits on one line at 390 px (nowrap + width-scaled tile-name font).
 - Video tree step names break only between words — step 21 "BIRTH OF TRANSFORMERS" stays whole.
