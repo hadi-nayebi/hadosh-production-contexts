@@ -1,0 +1,33 @@
+{
+  "unit_id": "unit-03",
+  "title": "2D: a second number becomes a direction",
+  "beats": [
+    "B021",
+    "B022",
+    "B023",
+    "B024",
+    "B025",
+    "B026",
+    "B027",
+    "B028",
+    "B029",
+    "B030"
+  ],
+  "beat_count": 10,
+  "boundary": {
+    "starts": "B021 camera tilt/lift off the overhead view (B021 camera track b21-pose)",
+    "ends": "B030 canoe+kayak ellipse, arrows from centre on the plane",
+    "excludes": "B020 and earlier = unit-02; B031 onward = unit-04"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "121.4–193.7",
+  "talking_point": "two numbers = point on a plane; position becomes direction; alike in more than one way",
+  "arc": "ARC-3",
+  "sources": "B021.md camera track; VISION §10 Unit 3; B027/B030.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

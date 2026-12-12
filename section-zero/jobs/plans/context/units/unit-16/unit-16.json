@@ -1,0 +1,38 @@
+{
+  "unit_id": "unit-16",
+  "title": "Back in concept space: phrases, definitions, the calculator again",
+  "beats": [
+    "B086e",
+    "B087",
+    "B087-ALT-a",
+    "B087-ALT-b",
+    "B088",
+    "B089",
+    "B092",
+    "B092a",
+    "B092b",
+    "B093",
+    "B094"
+  ],
+  "beat_count": 11,
+  "boundary": {
+    "starts": "B086e \"back in concept space\", token space line (B086e)",
+    "ends": "B094 \"that's the calculator again\" (B094)",
+    "excludes": "B086d and earlier = unit-15; B094a onward = unit-17"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "phrase points to boatness; definitions/circular dictionaries land on the same direction; store-water job changes output; FORK-2 phrase walk / ness ride",
+  "arc": "ARC-12",
+  "sources": "HADI_ARC ARC-12; mem 12-10#L806; B086e-B094.md; B087-ALT-a/b.md",
+  "hold_beats": [
+    "B087-ALT-a",
+    "B087-ALT-b"
+  ],
+  "low_hadi_words": true,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+}

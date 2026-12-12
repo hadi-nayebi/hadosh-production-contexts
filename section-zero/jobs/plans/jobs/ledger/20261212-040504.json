@@ -1,0 +1,306 @@
+[
+ {
+  "job_id": "UNITS-DEF",
+  "author": "ravi",
+  "files": [
+   "context/UNITS.md",
+   "context/units/unit-02/unit-02.json",
+   "context/units/unit-03/unit-03.json",
+   "context/units/unit-04/unit-04.json",
+   "context/units/unit-05/unit-05.json",
+   "context/units/unit-06/unit-06.json",
+   "context/units/unit-07/unit-07.json",
+   "context/units/unit-08/unit-08.json",
+   "context/units/unit-09/unit-09.json",
+   "context/units/unit-10/unit-10.json",
+   "context/units/unit-11/unit-11.json",
+   "context/units/unit-12/unit-12.json",
+   "context/units/unit-13/unit-13.json",
+   "context/units/unit-14/unit-14.json",
+   "context/units/unit-15/unit-15.json",
+   "context/units/unit-16/unit-16.json",
+   "context/units/unit-17/unit-17.json",
+   "context/units/unit-18/unit-18.json",
+   "context/units/unit-19/unit-19.json",
+   "context/units/unit-20/unit-20.json",
+   "context/units/unit-21/unit-21.json",
+   "jobs/ctx/6045.md"
+  ],
+  "lines_added": 666,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "UNITS.md": [
+    0,
+    10409
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "UNITS-DEF: 21 units, 130/130 beats, UNITS.md + unit-02..21 JSON",
+  "enqueued_at": 1797066110.0689206
+ },
+ {
+  "job_id": "REVIEW-UNITS-DEF",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6046.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "pending",
+  "what": "REVIEW-UNITS-DEF row for Noema",
+  "enqueued_at": 1797066117.2453473
+ },
+ {
+  "job_id": "SKEL-FIX-B088-B092-SHIFT",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/5949.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    3074,
+    3538
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: gaps B087-B088/B088-B089/B089-B092 -> 0.650, chain -1.187291 s, spool 1797066120740, runtime 800.823 s",
+  "enqueued_at": 1797066138.4506233
+ },
+ {
+  "job_id": "SKEL-FIX-B086a-B086b-SMALL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6020.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW yes: gap B086\u2192B086a 0.650001, B083\u2013B086b all 0.650, captions = voice\u22122.133333, 251\u00d7+0.022917, 23/23 sha==rem ca0d91c, val 0 err",
+  "enqueued_at": 1797066157.833118
+ },
+ {
+  "job_id": "GAPCLOSE-B046-0313-R",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "jobs/ctx/6039.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B046.md": [
+    47466,
+    50462
+   ]
+  },
+  "steps": [
+   "done/done-unreviewed: B046 gaps[0]/[2] closed with staging hand-in b045-coords + cut slide frames + staging take ASR; ASSETS stale alt-wt cites fixed; json_writes=0"
+  ],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "timestamps corrected to 04:04",
+  "enqueued_at": 1797066243.7234657
+ },
+ {
+  "job_id": "SYNC-MERGE-0405",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "context/B071.md",
+   "context/B073.md",
+   "context/B083.md",
+   "jobs/ctx/6026.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B066.md": [
+    22893,
+    22893
+   ],
+   "B071.md": [
+    35291,
+    35291
+   ],
+   "B073.md": [
+    34321,
+    34322
+   ],
+   "B083.md": [
+    20057,
+    20057
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0405",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/B054.md",
+   "context/B064.md",
+   "context/B072.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/B086b.md",
+   "context/B088.md",
+   "context/B094a.md",
+   "context/B094d.md",
+   "context/B094f.md",
+   "context/B095.md",
+   "context/B096.md",
+   "context/B097.md",
+   "context/B097a.md",
+   "context/B099.md",
+   "context/B105.md",
+   "context/B106.md",
+   "context/B107.md",
+   "context/B109.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 61,
+  "beat_bytes": {
+   "B042.md": [
+    53449,
+    53449
+   ],
+   "B054.md": [
+    33045,
+    33045
+   ],
+   "B064.md": [
+    26153,
+    26153
+   ],
+   "B072.md": [
+    33032,
+    33033
+   ],
+   "B074.md": [
+    31637,
+    31637
+   ],
+   "B075.md": [
+    43075,
+    43075
+   ],
+   "B075a.md": [
+    38676,
+    38676
+   ],
+   "B077.md": [
+    42126,
+    42126
+   ],
+   "B078.md": [
+    26009,
+    26009
+   ],
+   "B079.md": [
+    18741,
+    18741
+   ],
+   "B080.md": [
+    27752,
+    27752
+   ],
+   "B081.md": [
+    24674,
+    24674
+   ],
+   "B085.md": [
+    15610,
+    15610
+   ],
+   "B086.md": [
+    18409,
+    18409
+   ],
+   "B086b.md": [
+    26652,
+    26653
+   ],
+   "B088.md": [
+    22949,
+    22949
+   ],
+   "B094a.md": [
+    27929,
+    27929
+   ],
+   "B094d.md": [
+    20737,
+    20737
+   ],
+   "B094f.md": [
+    19095,
+    19095
+   ],
+   "B095.md": [
+    22534,
+    22534
+   ],
+   "B096.md": [
+    15676,
+    15676
+   ],
+   "B097.md": [
+    22043,
+    22043
+   ],
+   "B097a.md": [
+    13295,
+    13295
+   ],
+   "B099.md": [
+    17758,
+    17758
+   ],
+   "B105.md": [
+    18096,
+    18096
+   ],
+   "B106.md": [
+    18952,
+    18952
+   ],
+   "B107.md": [
+    29466,
+    29466
+   ],
+   "B109.md": [
+    28665,
+    28665
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 28 drifted text files"
+ }
+]

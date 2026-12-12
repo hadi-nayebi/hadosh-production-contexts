@@ -1,0 +1,30 @@
+{
+  "unit_id": "unit-19",
+  "title": "Sentences, paragraphs, the book; a prompt is a direction",
+  "beats": [
+    "B095",
+    "B096",
+    "B097",
+    "B097a",
+    "B099",
+    "B102"
+  ],
+  "beat_count": 6,
+  "boundary": {
+    "starts": "B095 journey_map backdrop, camera not specified in code (B095.md)",
+    "ends": "B102 wooden boat shares with boats and with wood (B102, kept)",
+    "excludes": "B094j and earlier = unit-18; B105 onward = unit-20"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "sentence/paragraph/book directions; plant \"a prompt is a direction too\"; B100/B101/B103/B104 cut",
+  "arc": "ARC-15",
+  "sources": "arc lock 00:33 (MEMORY); B095-B102.md; B097a ARC-15 order clash",
+  "hold_beats": [],
+  "low_hadi_words": true,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+}

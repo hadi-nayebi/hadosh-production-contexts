@@ -1,0 +1,39 @@
+{
+  "unit_id": "unit-02",
+  "title": "1D: one number for every word",
+  "beats": [
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020"
+  ],
+  "beat_count": 12,
+  "boundary": {
+    "starts": "B009 camera push from wide to overhead tray (B009 camera row)",
+    "ends": "B020 held overhead tray; chip [8] widens to [8,-5]",
+    "excludes": "B008 and earlier = unit-01; B021 onward = unit-03"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "36.4–121.4",
+  "talking_point": "one number = name tag, but carries false arithmetic; size works, era has nowhere to go",
+  "arc": "ARC-2",
+  "sources": "VISION §10 Unit 2; B009.md camera; B020.md chip rows",
+  "hold_beats": [
+    "B017",
+    "B019",
+    "B020"
+  ],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

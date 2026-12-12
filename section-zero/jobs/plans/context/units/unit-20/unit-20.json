@@ -1,0 +1,34 @@
+{
+  "unit_id": "unit-20",
+  "title": "Same word, different direction: bank",
+  "beats": [
+    "B105",
+    "B106",
+    "B107",
+    "B107-ALT-a",
+    "B107-ALT-b"
+  ],
+  "beat_count": 5,
+  "boundary": {
+    "starts": "B105 stay inside the computer default (B105, TLDR 03:33); cut leaves for the river = defect",
+    "ends": "B107-ALT-b bank question; FORK-3 river bank / money bank",
+    "excludes": "B102 and earlier = unit-19; B108 onward = unit-21"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "context changes a word's direction; \"Imagine\" opening rejected",
+  "arc": "ARC-16",
+  "sources": "HADI_ARC ARC-16; ENDING 17:29; B105-B107.md; B107-ALT-a/b.md",
+  "hold_beats": [
+    "B106",
+    "B107",
+    "B107-ALT-a",
+    "B107-ALT-b"
+  ],
+  "low_hadi_words": true,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+}

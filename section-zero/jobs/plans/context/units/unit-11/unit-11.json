@@ -1,0 +1,26 @@
+{
+  "unit_id": "unit-11",
+  "title": "House local map (mirrors the boats)",
+  "beats": [
+    "B066",
+    "B067",
+    "B068"
+  ],
+  "beat_count": 3,
+  "boundary": {
+    "starts": "B066 local map at the tip of the house arrow (B066)",
+    "ends": "B068 materials sorted by price/durability (B068)",
+    "excludes": "B065 and earlier = unit-10; B071 onward = unit-12"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "434.5–452.5",
+  "talking_point": "compare homes like boats: floor area, age, then a third property = material",
+  "arc": "ARC-9",
+  "sources": "HADI_ARC ARC-9; Doc 2026-12-07T05:14Z [sic \"uodate\"]; B066-B068.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

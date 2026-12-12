@@ -1,0 +1,26 @@
+{
+  "unit_id": "unit-21",
+  "title": "Attention, prediction, birth of transformers, teaser",
+  "beats": [
+    "B108",
+    "B109"
+  ],
+  "beat_count": 2,
+  "boundary": {
+    "starts": "B108 continues inside the computer (no cut picture: cut ends at B107)",
+    "ends": "B109 Section One teaser",
+    "excludes": "B107-ALT-b and earlier = unit-20"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "not in cut (cut ends B107)",
+  "talking_point": "attention space adjusts each word's direction; deeper passes; prediction; \"birth of transformers\"; teaser — split into callback/attention/prediction/close units when B107a-b, B108a-d, B109a-f are built",
+  "arc": "ARC-17..22",
+  "sources": "END 17:29; ENDING_MAP_PROPOSAL.md; B108/B109.md",
+  "hold_beats": [],
+  "low_hadi_words": true,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+}

@@ -1,0 +1,31 @@
+{
+  "unit_id": "unit-06",
+  "title": "Houseboat vs cutter: purpose needs a fourth number",
+  "beats": [
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B048"
+  ],
+  "beat_count": 8,
+  "boundary": {
+    "starts": "B041 camera fixed, settled flower pose (B045 visual[0])",
+    "ends": "B048 one rightward camera turn into the CRT glass (B048, cut 301.07)",
+    "excludes": "B040 and earlier = unit-05; B049 onward = unit-07"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "267.7–307.9",
+  "talking_point": "two similar arrows; purpose has no room left; step inside the computer",
+  "arc": "ARC-4→5",
+  "sources": "HADI_WALKTHROUGH §5-6; B045.md; B048.md camera path",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

@@ -1,0 +1,30 @@
+{
+  "unit_id": "unit-18",
+  "title": "Reverse ness highway",
+  "beats": [
+    "B094e",
+    "B094f",
+    "B094g",
+    "B094h",
+    "B094i",
+    "B094j"
+  ],
+  "beat_count": 6,
+  "boundary": {
+    "starts": "B094e camera leaves the category ball for the boat/boatness tip (B094d→B094e handoff)",
+    "ends": "B094j every ness arrow points one far way: the quality of being (B094j)",
+    "excludes": "B094d and earlier = unit-17; B095 onward = unit-19"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "boat+ness → houseness → things people make → inventions → newness → -ness; camera eases, never stops",
+  "arc": "ARC-14",
+  "sources": "HADI_ARC ARC-14; MEMORY ness highway; B094e-B094j.md",
+  "hold_beats": [],
+  "low_hadi_words": true,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+}

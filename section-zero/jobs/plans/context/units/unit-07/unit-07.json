@@ -1,0 +1,26 @@
+{
+  "unit_id": "unit-07",
+  "title": "Inside the computer: the photos in a void",
+  "beats": [
+    "B049",
+    "B050",
+    "B051"
+  ],
+  "beat_count": 3,
+  "boundary": {
+    "starts": "B049 camera inside the void, fixed; first photo grows (B049 cut@305.5-307.5)",
+    "ends": "B051 arrows stay after photo backgrounds vanish; question: where is what they share?",
+    "excludes": "B048 and earlier = unit-06; B052 onward = unit-08"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "307.9–332.6",
+  "talking_point": "replay the two workshop photos as colourful arrows in a 3D void",
+  "arc": "ARC-5",
+  "sources": "HADI_WALKTHROUGH §7-9; B049.md handoff.camera-continuity; B050.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

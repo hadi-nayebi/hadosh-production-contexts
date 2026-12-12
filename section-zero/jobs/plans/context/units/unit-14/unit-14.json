@@ -1,0 +1,30 @@
+{
+  "unit_id": "unit-14",
+  "title": "The ball: every concept, islands and shared steps",
+  "beats": [
+    "B079a",
+    "B080",
+    "B081",
+    "B082",
+    "B082a",
+    "B082b",
+    "B082c"
+  ],
+  "beat_count": 7,
+  "boundary": {
+    "starts": "B079a held fan grows into the tips-only ball (B079a)",
+    "ends": "B082c shared steps all over the ball (B082c)",
+    "excludes": "B079 and earlier = unit-13; B082d onward = unit-15"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "add every concept, tips cover a ball; nature / made / do clusters; man→woman-type steps everywhere; ~12,000 dims, calm",
+  "arc": "ARC-10",
+  "sources": "HADI_ARC ARC-10; B079a-B082c.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

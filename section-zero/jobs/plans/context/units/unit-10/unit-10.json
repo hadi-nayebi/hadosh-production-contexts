@@ -1,0 +1,26 @@
+{
+  "unit_id": "unit-10",
+  "title": "The step points to house",
+  "beats": [
+    "B063",
+    "B064",
+    "B065"
+  ],
+  "beat_count": 3,
+  "boundary": {
+    "starts": "B063 camera turns, boat bundle flattens; step copy slides to origin (B063)",
+    "ends": "B065 camera pushes along the house arrow, fan swings at the tip (B065 cut 429-431)",
+    "excludes": "B062 and earlier = unit-09; B066 onward = unit-11"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "414.2–434.5",
+  "talking_point": "copy the little step to the common origin; it grows toward the idea of a house",
+  "arc": "ARC-8→9",
+  "sources": "HADI_WALKTHROUGH §14; B063/B065.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

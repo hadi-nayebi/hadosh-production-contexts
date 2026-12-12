@@ -1,0 +1,35 @@
+{
+  "unit_id": "unit-09",
+  "title": "Three at a time: the purpose view",
+  "beats": [
+    "B056",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B060-ALT-a",
+    "B060-ALT-b",
+    "B061",
+    "B062"
+  ],
+  "beat_count": 9,
+  "boundary": {
+    "starts": "B056 NEW look-back orbit 366.2-369.4 from side view (B056 handoff-camera)",
+    "ends": "B062 houseboat step from the boatness tip isolated (B062)",
+    "excludes": "B055 and earlier = unit-08; B063 onward = unit-10"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "362.9–414.2",
+  "talking_point": "workshop limit of three; many properties, choose three (slot machine) → land on PURPOSE; FORK-1 purpose/motion view",
+  "arc": "ARC-8",
+  "sources": "HADI_WALKTHROUGH §12-13; B056.md; B060-ALT-a/b.md",
+  "hold_beats": [
+    "B060-ALT-a",
+    "B060-ALT-b"
+  ],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

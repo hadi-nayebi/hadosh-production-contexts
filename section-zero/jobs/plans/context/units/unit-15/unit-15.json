@@ -1,0 +1,32 @@
+{
+  "unit_id": "unit-15",
+  "title": "Thin out: language space and the text calculator",
+  "beats": [
+    "B082d",
+    "B083",
+    "B084",
+    "B085",
+    "B086",
+    "B086a",
+    "B086b",
+    "B086c",
+    "B086d"
+  ],
+  "beat_count": 9,
+  "boundary": {
+    "starts": "B082d thin hundreds of thousands of arrows to a handful (B082d)",
+    "ends": "B086d \"keep the meaning, change the language: a text calculator\" (B086d)",
+    "excludes": "B082c and earlier = unit-14; B086e onward = unit-16"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "13-arrow drop, same idea in another language (barco, casa), translation as a step, training text, text calculator named",
+  "arc": "ARC-11, ARC-12",
+  "sources": "HADI_ARC ARC-11/12; Doc 05:27Z/05:32Z/05:34Z; B082d/B083.md camera (2D projection)",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

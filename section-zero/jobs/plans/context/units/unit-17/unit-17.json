@@ -1,0 +1,28 @@
+{
+  "unit_id": "unit-17",
+  "title": "The ball bursts: semi-origins",
+  "beats": [
+    "B094a",
+    "B094b",
+    "B094c",
+    "B094d"
+  ],
+  "beat_count": 4,
+  "boundary": {
+    "starts": "B094a back to the ball; arrows get their lengths back and burst (B094a)",
+    "ends": "B094d \"a real model uses one\" origin honesty line (B094d)",
+    "excludes": "B094 and earlier = unit-16; B094e onward = unit-18"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "categories hold finer directions; deeper = more directions; camera through lit local spaces, not busy",
+  "arc": "ARC-13",
+  "sources": "HADI_ARC ARC-13; mem 12-11#L156; B094a-B094d.md",
+  "hold_beats": [],
+  "low_hadi_words": true,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0,
+  "note": "post-B087 stretch: few dated Hadi words (Doc comments stop at B088); hold beats wait for his exact words; raw ARC material never goes to JSON"
+}

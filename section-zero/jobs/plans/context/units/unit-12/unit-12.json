@@ -1,0 +1,29 @@
+{
+  "unit_id": "unit-12",
+  "title": "Pull back: purposes as steps, kinds inside a category",
+  "beats": [
+    "B071",
+    "B072",
+    "B073",
+    "B074",
+    "B075",
+    "B075a"
+  ],
+  "beat_count": 6,
+  "boundary": {
+    "starts": "B071 camera pull-back from homes, shafts converge (B071 camera swing)",
+    "ends": "B075a one line: smaller directions sort things into kinds (B075a)",
+    "excludes": "B068 and earlier = unit-11; B076 onward = unit-13"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "shared direction back to boats; cutter step → patrol; sport, transport; kinds",
+  "arc": "ARC-9",
+  "sources": "B071.md; B073-B075a.md; DIRECTION.md KINDS-LINE",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

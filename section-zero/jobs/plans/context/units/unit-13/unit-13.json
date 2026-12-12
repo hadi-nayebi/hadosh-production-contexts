@@ -1,0 +1,27 @@
+{
+  "unit_id": "unit-13",
+  "title": "Reading the house map: directions everywhere → concept space",
+  "beats": [
+    "B076",
+    "B077",
+    "B078",
+    "B079"
+  ],
+  "beat_count": 4,
+  "boundary": {
+    "starts": "B076 house map again (cabin vs manor)",
+    "ends": "B079 held fan of labelled directions, no camera move (B079a cut 509.5-511.5)",
+    "excludes": "B075a and earlier = unit-12; B079a onward = unit-14"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "CLK by narration (ChatGPT numbering diverges after B068)",
+  "talking_point": "materials, size, age, location, speed have directions; \"this is our concept space\" (Doc 05:22Z)",
+  "arc": "ARC-9→10",
+  "sources": "B076-B079.md; Doc 2026-12-07T05:22Z",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}

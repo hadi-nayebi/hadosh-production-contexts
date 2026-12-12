@@ -1,0 +1,28 @@
+{
+  "unit_id": "unit-05",
+  "title": "3D: the third number lifts into space",
+  "beats": [
+    "B036",
+    "B037",
+    "B038",
+    "B039",
+    "B040"
+  ],
+  "beat_count": 5,
+  "boundary": {
+    "starts": "B036 one camera drop; grid lifts into neon grid above tabletop, window blurs (WALK §1)",
+    "ends": "B040 camera fixed; 13-arrow flower; second photo with shutter (B040)",
+    "excludes": "B035 and earlier = unit-04; B041 onward = unit-06"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count; validate player/cut against transcript+visual per beat (VISION.md §10); images added later by Noema infographic method (VISION UNIT1-INFOGRAPHIC-METHOD)",
+  "cut_range_s": "238.0–267.7",
+  "talking_point": "speed axis perpendicular; marks stay put while speed changes; every vessel gets speed; keep the picture",
+  "arc": "ARC-4",
+  "sources": "HADI_WALKTHROUGH §1-4; B036.md CAMERA; B040.md",
+  "hold_beats": [],
+  "low_hadi_words": false,
+  "defined_by": "UNITS-DEF (Ravi, 2026-12-12)",
+  "maturity": "raw — boundary review owed (REVIEW-UNITS-DEF, Noema)",
+  "plan_ready": false,
+  "json_writes": 0
+}
