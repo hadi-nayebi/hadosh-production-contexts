@@ -1,5 +1,19 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-11 22:36 batch (hourly improve, collector v30 + page v18 building; GH core.remaining 540 <800 at start, reset 22:48:30 EST → local-only, 1 GH call)
+### Collector (data) — v30 (verified snapshot 22:38:23 EST id 149, ok=true, errors=[], runtime 16.6 s local-only; total=counts sum=owners sum=swarm sum=3731, delta 0)
+- [x] 2026-12-11 22:36 ✅ owners summed 3731 vs jobs.total 3709 in one snapshot (sz-dash-refresh fix job 22:32): headline counts from jobstats_cache (22:24, throttle-held) while owners/swarms scanned live files. v30: ONE live scan (jobfile_review_scan meta) is truth for total/counts/owners/reviewed/effective/wrong/statuses; jobstats cache only for rail/ghost. Verified exact reconciliation above
+- [x] 2026-12-11 22:36 swarm sum 3733 vs owners 3731 (+2): CTX view-only row (2, no job files) counted as state. v30 drops view/STATS-only families from rows+sum, names them in swarms.dropped_view_only (deep level)
+- [x] 2026-12-11 22:36 ALT (48), SETUP (2), SKEL-FIX (70), VERIFY-SKEL (1) showed 'new family — label owed'. v30 labels all four with from/to/stage; 0 label-owed rows verified
+- [x] 2026-12-11 22:36 activity.stale=true pilled fresh spawns.json headline numbers amber (stale meant the LOG windows). v30: stale=false when headline fresh, log_stale + headline_source carried; log staleness is deepest-level only
+- [x] 2026-12-11 22:36 Ravi reviewed/effective read lagging STATS view (219/141) vs job files (314/233); origins Context last-hour 110 vs swarm sum 129 (head-1200 re-read missed front matter). v30: Ravi from scan; origins reuses the same scan — verified origins 123 = swarm lh sum 123
+- [x] 2026-12-11 22:36 counts.running 0 read as idle while 8 agents ran (no claimed files); collector had no local-only mode, tree+noema panels took 21.8+36.9 s of a 76 s collect on GitHub. v30: jobs.running_agents + running_note; SZ_DASH_LOCAL=1 = zero GH calls (cache-or-last-good), collect 16.6 s verified
+- [ ] Mirror ships owed: v30 collector + docs commits are LOCAL only (GH <800); next run with remaining ≥800 runs ship.py --mirror once (one commit, not per-fix) — do not re-ship each
+- [ ] Ghost EXEC-B038-PARITY close-out lag; mirror branch pollution + sz-noema-ctx compare 404 — Hadi/main decisions (unchanged)
+### Page (Space) — v18 building
+- [ ] 2026-12-11 22:41 page v18 requested: owners green-check when sum=total, agents-running row deep, no stale pill on fresh activity, delta footnote hidden at 0, dropped view-only line deepest, ALT/SETUP/SKEL-FIX/VERIFY-SKEL labelled rows; verify 412x915 top + 2 tapped levels
+
+
 ## 2026-12-11 21:36 batch (hourly improve, collector v28 + page v17 building)
 ### Collector (data) — v28 (verified snapshot 21:41:53 EST id 136, ok=true, errors=[], runtime 25.1 s; counts sum = total 3591; swarm last-hour sum 290 = origins context 290)
 - [x] 2026-12-11 21:36 TX family 124 pending showed 'unlabelled' (transcript atoms, Hadi 21:10); ALT-ADD/SELECT/MERGE/SEQUENCE/DROP (A/B forks, Hadi 21:29) would land unlabelled too. v28 labels TX + all ALT-*; generic fallback now 'new family — label owed', never 'unlabelled'. Independent count: 125 TX job files (114 pending) vs swarm 124 — one landed mid-collect

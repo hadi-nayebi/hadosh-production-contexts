@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 29
+VERSION = 30
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -61,14 +61,28 @@ sys.path.insert(0, HOME + '/workspace/custom-connectors/custom.github-pat/bin')
 # served from a disk cache for 10 min, so the 5-min refresh + 15-min pipeline + ship share one fetch.
 # Budget: <= ~25 calls per uncached run, <= 6 uncached runs/hr => <= 150 calls/hr. Paused pusher => no calls.
 import gh as _GH
+# FIX-2235: reader budget shared by all readers (collect.py 20 calls/h of 60); over cap -> cached body or 304.
+sys.path.insert(0, HOME + '/workspace/section-zero/polish/plans/context')
+try:
+    import ghbudget as _GB; _GB.install('collect.py')
+except Exception: pass
 _GH_RAW = _GH.call
 _GH_CACHE_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.gh_get_cache.json')
-_GH_TTL = 600
+_GH_TTL = 1800   # FIX-2235: was 600; keys also drop since= so a moving window still hits
 try: _GH_CACHE = json.load(open(_GH_CACHE_F))
 except Exception: _GH_CACHE = {}
 def _gh_cached(method, path, *a, **k):
+    # v30: SZ_DASH_LOCAL=1 (core.remaining <800, Hadi GHBUDGET) = zero GitHub
+    # calls: serve any cached GET however old, else synthetic 403 so panels
+    # fall back to last-good instead of spending quota.
+    if os.environ.get('SZ_DASH_LOCAL') == '1':
+        import re as _re; path_k = _re.sub(r'([?&])since=[^&]*&?', r'\1', path).rstrip('?&')
+        hit = _GH_CACHE.get(path_k) or _GH_CACHE.get(path)
+        if hit: return hit['st'], hit['body']
+        return 403, {'message': 'SZ_DASH_LOCAL: local-only run, no GitHub call made'}
     if method != 'GET': return _GH_RAW(method, path, *a, **k)
-    hit = _GH_CACHE.get(path)
+    import re as _re; path_k = _re.sub(r'([?&])since=[^&]*&?', r'\1', path).rstrip('?&')
+    hit = _GH_CACHE.get(path_k)
     if hit and _time.time() - hit['ts'] < _GH_TTL: return hit['st'], hit['body']
     try:
         if json.load(open(HOME + '/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/state.json')).get('paused_until', 0) > _time.time():
@@ -77,7 +91,7 @@ def _gh_cached(method, path, *a, **k):
     except Exception: pass
     st, body = _GH_RAW(method, path, *a, **k)
     if st == 200:
-        _GH_CACHE[path] = {'ts': _time.time(), 'st': st, 'body': body}
+        _GH_CACHE[path_k] = {'ts': _time.time(), 'st': st, 'body': body}
         try:
             for kk in [kk for kk, v in _GH_CACHE.items() if _time.time() - v['ts'] > 3600]: del _GH_CACHE[kk]
             json.dump(_GH_CACHE, open(_GH_CACHE_F, 'w'))
@@ -514,7 +528,11 @@ def activity():
     return {'m5': m5, 'h3': h3, 'h24': h24, 'log_windows': log_windows, 'hours': hours,
             'started_not_ended_30m': len(open_starts),
             'note': 'jobs = agents finished in window (spawns.json) when logs stale; median/wasted unknown there' if log_windows else 'jobs = log rows with a start and an end; finished in window',
-            'stale': log_stale, 'stale_since': hm(log_changed) if log_stale else None,
+            # v30: headline windows are fresh from spawns.json when log_windows
+            # is set; stale=True made the page pill the fresh numbers amber.
+            'stale': log_stale and not log_windows, 'log_stale': log_stale,
+            'headline_source': 'spawns.json' if log_windows else 'logs',
+            'stale_since': hm(log_changed) if log_stale else None,
             'stale_reason': 'log windows undercount vs agent records — headline windows from spawns.json, log windows in log_windows' if log_stale else None,
             'source': {'file': 'TIMINGS.md + tldr/AGENT_LOG.md', 'read_at': hm(NOW),
                        'file_changed': hm(log_changed)}}
@@ -755,6 +773,11 @@ SWARMS = [
  ('ALT-MERGE','A/B alternatives','merged version','execute'),
  ('ALT-SEQUENCE','A/B alternatives','both versions in sequence','execute'),
  ('ALT-DROP','A/B alternatives','alternative dropped','execute'),
+ # v30: families that landed unlabelled 22:32 (ALT bare, SETUP, SKEL-FIX, VERIFY-SKEL)
+ ('ALT','beat / unit version','A/B alternative version','execute'),
+ ('SETUP','Hadi setup order','setup job done','execute'),
+ ('SKEL-FIX','skeleton beat on muse/sz-next','skeleton fix landed','execute'),
+ ('VERIFY-SKEL','skeleton beat','skeleton checked (ear/phone/ASR)','verify'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
@@ -812,6 +835,12 @@ def jobfile_review_scan():
     per = {}
     bars = []
     owners = {'ravi': 0, 'noema': 0, 'unassigned': 0}
+    # v30: ONE live scan is the truth for total/counts/owners/reviewed.
+    # Headline counts came from jobstats_cache (up to 7-10 min old) while
+    # owners/swarms scanned live files: 22:32 owners summed 3731 vs total
+    # 3709 in the same snapshot (✅ fix job from sz-dash-refresh).
+    raw_status = {}; meta = {'total': 0, 'reviewed': 0, 'effective': 0, 'wrong': 0,
+                             'last_hour': 0, 'last_updated': None, 'running_ids': []}
     for fp in glob.glob(P + '/jobs/ctx/*.md'):
         try:
             t = open(fp, encoding='utf-8', errors='replace').read()
@@ -836,6 +865,8 @@ def jobfile_review_scan():
                                           'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting': 0,
                                           'machine_checked': 0}})
         status = (st.group(1) if st else '').strip()
+        meta['total'] += 1; raw_status[status or '(none)'] = raw_status.get(status or '(none)', 0) + 1
+        if status in ('running', 'claimed'): meta['running_ids'].append(idm.group(1) if idm else os.path.basename(fp))
         # v25: swarm status counts from job files, not the generated view —
         # the view has no deferred/waiting-context buckets, so SKEL read
         # 86 pending and every LAYER-* 85 pending while most were deferred
@@ -852,8 +883,9 @@ def jobfile_review_scan():
         try: upd = datetime.datetime.strptime(up.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
         except Exception: continue
         if upd > NOW: upd = NOW
+        if meta['last_updated'] is None or upd > meta['last_updated']: meta['last_updated'] = upd
         if status in ('done', 'done-unreviewed') and upd >= lo:
-            d['last_hour'] += 1
+            d['last_hour'] += 1; meta['last_hour'] += 1
         rm = re.search(r'^review:\n((?:  .*(?:\n|$))+)', fm, re.M)
         if rm:
             rb = rm.group(1)
@@ -862,9 +894,10 @@ def jobfile_review_scan():
             # line's word and counted 9 unreviewed jobs as reviewed.
             mm = re.search(r'^  minutes:[ \t]*"?([\d.]+)', rb, re.M)
             ef = re.search(r'^  effective:[ \t]*"?([A-Za-z]+)', rb, re.M)
-            if ef:
-                d['rev'] += 1
-                if ef.group(1).lower() == 'yes': d['eff'] += 1
+            if ef and ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
+                d['rev'] += 1; meta['reviewed'] += 1
+                if ef.group(1).lower() in ('yes', 'true'): d['eff'] += 1; meta['effective'] += 1
+                else: meta['wrong'] += 1
                 if mm:
                     try: d['mins'].append(float(mm.group(1)))
                     except Exception: pass
@@ -885,7 +918,8 @@ def jobfile_review_scan():
                                          'a': round((a - lo).total_seconds() / 60, 2), 'b': round((b - lo).total_seconds() / 60, 2),
                                          'state': 'effective' if (ef and ef.group(1).lower() == 'yes') else 'done'})
                     except Exception: pass
-    _JF_SCAN = (per, bars, owners)
+    meta['statuses'] = raw_status
+    _JF_SCAN = (per, bars, owners, meta)
     return _JF_SCAN
 
 def swarms():
@@ -923,8 +957,8 @@ def swarms():
     # v24: speed + medians + reviewed/effective come from job files, not STATS.csv
     # (frozen 18:05 — every swarm read finished_last_hour 0 while ~115 jobs/hr
     # finished). STATS `per` below is kept only for the mismatch cross-check.
-    jf_per, _jf_bars, _owners = jobfile_review_scan()
-    out = []
+    jf_per, _jf_bars, _owners, _jf_meta = jobfile_review_scan()
+    out = []; dropped_view_only = []
     known = {x[0] for x in SWARMS}
     # v24: include job-file families in the fallback set — a family with job-file
     # activity but no view/STATS row (e.g. LEARN) gets an 'unlabelled' row instead
@@ -944,6 +978,11 @@ def swarms():
         j = jf_per.get(k0)
         if j and j.get('counts'):
             a = {**a, **j['counts']}  # v25: job-file buckets incl. deferred/waiting
+        elif sum(a.values()):
+            # v30: view/STATS-only family (no job files = not state since
+            # 15:19) inflated sum_total +2 over owners/total at 22:32.
+            # Drop from rows/sum, name it deep instead of counting ghosts.
+            dropped_view_only.append({'swarm': k0, 'view_total': sum(a.values())}); continue
         tot = sum(a.values())
         if not tot: continue  # v28: QUEUE phantom row total 0
         lh = j['last_hour'] if j else 0
@@ -957,6 +996,8 @@ def swarms():
                                  if d and d['rev'] > a['done'] + a['partial'] else None),
                     'warning': ('superseded by the 12:00 rule — context never writes scene JSON' if k0 == 'J' and a.get('skipped') else None)})
     return {'swarms': out, 'sum_total': sum(r['total'] for r in out), 'running_now': run_now, 'owners': _owners,
+            'scan': {k: _jf_meta[k] for k in ('total', 'reviewed', 'effective', 'wrong', 'last_hour', 'statuses')},
+            'dropped_view_only': dropped_view_only,
             'speed_source': 'job files front matter (updated + review blocks); STATS.csv changed ' + hm(mtime(sf)) + ' — last_hour sums to origins ctx_h',
             'source': src(f, {'also': 'STATS.csv ' + hm(mtime(sf)) + ' (mismatch check only) · swarm names from playbooks/CTX.md'})}
 
@@ -1006,6 +1047,7 @@ def lanes():
                        'also': 'CTX_JOBLIST.md RUNNING rows · STATS.csv frozen ' + hm(mtime(sf))}}
 
 # ---------------- origins (per-origin lanes: main / context / learning / reviews / Noema) ----------------
+class _ScanDone(Exception): pass
 def origins(jl, sx, nq):
     lo = NOW - datetime.timedelta(hours=1)
     rows = []
@@ -1057,6 +1099,19 @@ def origins(jl, sx, nq):
     # origins last_activity stuck at 16:48). Job files are the truth.
     ctx_h = 0; ctx_last = None; ctx_run = []
     try:
+        # v30: same live scan as swarms/headline (head-1200 re-read missed
+        # front matter past 1200 chars: origins 110 vs swarm sum 129).
+        _m = jobfile_review_scan()[3]
+        ctx_h = _m['last_hour']; ctx_run = list(_m['running_ids'])
+        _lu = _m['last_updated']
+        if _lu is not None: ctx_last = min(_lu, NOW).strftime('%H:%M')
+        raise _ScanDone
+    except _ScanDone:
+        pass
+    except Exception:
+        pass
+    try:
+        if ctx_last is not None: raise _ScanDone
         lo_dt = NOW - datetime.timedelta(hours=1)
         last_dt = None
         for fp in glob.glob(P + '/jobs/ctx/*.md'):
@@ -1188,6 +1243,21 @@ def main():
     ln = panel('lanes', lanes)
     og = panel('origins', lambda: origins(jl, sx, nq))
     vt = panel('tree', video_tree)
+    # v30: headline truth = the one live scan (see jobfile_review_scan).
+    # jobstats cache stays only for rail/ghost fields it alone computes.
+    if isinstance(jf, dict) and 'error' not in jf and isinstance(sw, dict) and sw.get('scan'):
+        _sc = sw['scan']; _st = _sc['statuses']
+        jf.update({'total': _sc['total'], 'done': _st.get('done', 0), 'partial': _st.get('done-unreviewed', 0),
+                   'pending': _st.get('pending', 0), 'skipped': _st.get('skipped', 0),
+                   'duplicate': _st.get('duplicate', 0), 'deferred': _st.get('deferred', 0),
+                   'waiting_context': _st.get('waiting-context', 0),
+                   'machine_checked': _st.get('machine-checked', 0),
+                   'running': _st.get('running', 0), 'claimed': _st.get('claimed', 0),
+                   'reviewed': _sc['reviewed'], 'effective': _sc['effective'], 'wrong': _sc['wrong'],
+                   'statuses': _st, 'scan_last_hour': _sc['last_hour']})
+        _mapped = {'done','done-unreviewed','pending','skipped','duplicate','deferred','waiting-context','machine-checked','running','claimed'}
+        jf['other'] = sum(v for k, v in _st.items() if k not in _mapped)
+        jf['source'] = {'file': 'plans/jobs/ctx/*.md front matter (one live scan: total/counts/owners/swarms)', 'read_at': hm(NOW), 'stale_since': None}
     # Ravi side for the side-by-side — v20: headline counts from job files (the
     # only state), not the lagging view (17:44: view done 144 vs files 158 —
     # the page showed two different "jobs done" numbers); the three '—' rows
@@ -1216,7 +1286,10 @@ def main():
         ravi = {'done': jf['done'] if jf_ok else jl['counts']['done'],
                 'joblist_done': jl['counts']['done'], 'joblist_running': jl['counts']['running'],
                 'running': (jf.get('running', 0) + jf.get('claimed', 0)) if jf_ok else jl['counts']['running'],
-                'stats_rows': sx['rows'] - ni, 'reviewed': sx['reviewed'], 'effective': sx['effective'],
+                'stats_rows': sx['rows'] - ni,
+                # v30: STATS view lagged files 219/141 vs 314/233 reviewed/effective
+                'reviewed': jf['reviewed'] if jf_ok else sx['reviewed'],
+                'effective': jf['effective'] if jf_ok else sx['effective'],
                 'pending_review': sx.get('pending_review'),
                 'branch_commits_today': branch_commits,
                 'branch_commits_note': 'Local git log on muse/sz-dashboard today (GitHub branch inherits main-repo history; API count unusable)',
@@ -1275,6 +1348,12 @@ def main():
         jl['ghost_jobs'] = gl if isinstance(gl, list) else None
         jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
         if isinstance(sw, dict) and sw.get('owners'): jl['owners'] = sw['owners']  # v25: 50/50 split vs unassigned
+        # v30: counts.running=0 (no claimed/running job files) read as idle
+        # while 8 agents ran; carry agent truth beside it, deep level.
+        # running_agents = all live agent records, not the 5m window's
+        # running count (that undercounted long-running agents: 9 vs 13)
+        jl['running_agents'] = None if AGENTS is None else len(AGENTS)
+        jl['running_note'] = 'counts.running = job files claimed/running; running_agents = live agent records'
     for d in (jl, sx):
         if isinstance(d, dict):
             for k in [k for k in d if k.startswith('_')]: d.pop(k)

@@ -166,3 +166,16 @@
 2026-12-11 22:13:50 ok=true errors=[] collect=27s pushed_id=143
 2026-12-11 22:18:48 ok=true errors=[] collect=50s pushed_id=144
 2026-12-11 22:22 EST ok=true errors=[] collect=16.9s pushed_id=145 ✅ Found: jobs.counts buckets sum 3665 vs total 3681 (16 machine-checked unbucketed) → fix job appended to hidden_files/fixes/LOG.md for sz-dash-improve
+2026-12-11 22:25 collector v29 shipped ✅ Fixed: counts buckets summed 3665/3681 (machine-checked unbucketed) → machine_checked bucket + other catch-all, sum=total 3709 verified (collect.py jobfiles)
+2026-12-11 22:28:17 ok errors=[] collect=16s pushed_id=146 ✅ Checked: no objectively wrong value found — jobs total 3709/done 469 match jobstats_cache.json, agents windows match spawns.json (22:27), no past reset/stale shown as current (snapshot.json generated_at 22:27:39 EST)
+2026-12-11 22:32 EST ok=true errors=[] collect=77.2s pushed_id=147 ✅ Found: jobs.owners sum 3731 contradicts jobs.total 3709 in same snapshot → fix job hourly sz-dash-improve (logged hidden_files/fixes/LOG.md; collect.py:814/850 owners scan vs jobstats total skew)
+2026-12-11 22:37 EST ok=true errors=[] collect=21s pushed_id=148 ✅ Checked: no objectively wrong value found — jobs.owners sum 3731 = jobs.total 3731 = jobstats_cache total, agents windows match spawns.json 22:37, stale panels flagged (live stale_since 22:32:51 EST, snapshot generated_at 22:37:48 EST)
+
+## 2026-12-11 22:36 hourly improve (collector v30, page v18 building)
+- ✅ Fixed: jobs.owners summed 3731 vs jobs.total 3709 in the same snapshot (headline from 22:24 jobstats cache, owners/swarms live scan) → one live scan is truth for total/counts/owners/reviewed; verified total=counts=owners=swarms=3731, delta 0, snapshot id 149 (collect.py jobfile_review_scan meta + main override)
+- GH: rate_limit remaining 540 at start (<800, reset 22:48:30 EST) → local-only run, 1 GH call total (rate_limit); collector SZ_DASH_LOCAL=1, local git commits only, mirror owed next run ≥800.
+- Integrity (local re-derivation): 3731 job files, statuses done 494/pending 1209/deferred 1132/partial 293/waiting-context 374/skipped 200/machine-checked 16/duplicate 10/running 2/waiting-hadi 1; owners ravi 1828/noema 702/unassigned 1201; reviewed 314/effective 233/wrong 81; origins context lh 123 = swarm lh sum 123; activity h3 534 fresh from spawns.
+- Problems (7): owners/total skew; swarm +2 view-only CTX; ALT/SETUP/SKEL-FIX/VERIFY-SKEL label-owed; activity stale pill on fresh headline; Ravi STATS lag + origins lh mismatch; running 0 vs 8 agents; no local-only GH mode (76 s collect).
+- Fixed: collector v30 all seven, verified snapshot 22:38:23 EST id 149 pushed, collect 16.6 s ok errors=[]. Page v18 edit requested (owners check, agents-running, stale-pill, delta-0, dropped-view-only, labelled families).
+- Carry: page v18 verify + SPACE_VERSIONS line; mirror ship when GH ≥800; ghost EXEC-B038-PARITY; mirror pollution / sz-noema-ctx 404 (Hadi/main).
+2026-12-11 22:43:58 ok errors=[] collect=12s+15s(rerun after fix) pushed_id=150 ✅ Fixed: jobs.running_agents=9 from 5m window undercounted live agents (13 run rows) → collect.py:1353 now len(AGENTS), reran collect, snapshot running_agents=13=running_agents_seen
