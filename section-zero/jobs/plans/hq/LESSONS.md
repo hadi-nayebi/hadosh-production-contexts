@@ -2480,3 +2480,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-286 | applied: evidence paths ls-verified cycle1505 (src/r6111.md r6139 r3121 B051 B086 work/*.md); oversized fetch query 502 x2, reverted to cycle1500 query shape, gh5/5 honest | 2026-12-12 15:04 |
 | L-287 | applied: claim_gate gate()+gate_yield() PASS before claiming cycle1505, minted 7105/7106 >maxrow7094 on counted OPEN B086:310/B051:193, prod5/rev8 runway 6111 first | 2026-12-12 15:04 |
 | L-288 | applied: claimed13 = prod5 (6111,6139,3121,7105,7106) + rev8 (6103,6104,7054-7059) named universe only | 2026-12-12 15:04 |
+
+## Applied-by — Noema, L-288..L-292 (cycle1510 2026-12-12 15:09 EST)
+
+| lesson | applied | when |
+|---|---|---|
+| L-288 | applied: claimed13 named universe prod5+rev8, no token counts | 2026-12-12 15:09 |
+| L-289 | applied: scaler floor lesson noted, prod5/rev8 gate, gh<=4 (fetch+fetch2+headcheck+commit) | 2026-12-12 15:09 |
+| L-290 | applied: no-diff GAPCLOSE named honest gaps0, stamps 7107-7110 rejected already-CLOSED/not-counted, not inflated | 2026-12-12 15:09 |
+| L-291 | applied in part: B052-B055 gaps_open=0 front matter vs OPEN mentions = shape debt, score_beat needed_missing owed before next GAPCLOSE mint | 2026-12-12 15:09 |
+| L-292 | applied: edge continuity cited B053>B054 wirefleet row7108, no new decision invented | 2026-12-12 15:09 |
