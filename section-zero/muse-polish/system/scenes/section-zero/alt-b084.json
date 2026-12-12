@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B084 (ALT-ADD-B084 row 5388, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040.json. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (ZERO GitHub from this worker); fork/rejoin read from local alt-wt b083-086a.json skeleton clock (B084 571.055-578.185 U06 ARC-12, B085 starts 578.185), writer re-reads head, adds root variants/assets $include for alt-b084.json, validates + identity-checks before landing."
+ ],
+ "variants": {
+  "alt-b084": {
+   "why": "B084 wording: A = current line 'See where the Spanish example lands.' (20 syl manual recount); B = 'See where it lands among the other arrows on the Spanish map.' (27 syl manual recount, Ravi take 5.07 syl/s speech-only at -35 dB governing, band 4.8-5.4; -40 dB disclosed 4.80) naming barco's arrow landing among the other arrows on the 12-language-chart fan-out on screen (ARC-12). Hadi picks in the video.",
+   "job": "ALT-ADD-B084",
+   "fork_beat": "B084",
+   "rejoin_beat": "B085",
+   "fork": 571.055,
+   "rejoin": 578.185,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B084"
+     ],
+     "why": "The current film: B084 in b083-086a.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “among the other arrows”",
+     "picture": "own",
+     "length": 6.94,
+     "why": "Exactly one wording change, third sentence only, scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5388.md ALT-ADD-B084 (from TX-B084 row 5212); context/B084.md ## TX + PICTURE; final_script.json id B084; HADI_ARC_20261211-1635.md:35 ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "beats": [
+      {
+       "id": "B084",
+       "unit": "U06",
+       "start": 0,
+       "end": 6.94,
+       "arc": "ARC-12",
+       "written": {
+        "narration": "In English, it’s boat. In Spanish, it’s barco. See where it lands among the other arrows on the Spanish map."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b084-b-black"
+         },
+         {
+          "layer": "alt-b084-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b084-b",
+        "pace_syll_s": 5.07
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b084-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.94
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b084-b-cap",
+       "type": "image",
+       "asset": "alt-b084-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.94
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b084-b",
+       "asset": "alt-b084-b-voice",
+       "time": [
+        0.25,
+        6.74
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b084-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b084-b-voice": {
+   "src": "assets/audio/voice/alt/B084-b_ravi.wav",
+   "sha256": "8a6c9a797f50166cd3cf0ecc6f1cefe77c4bc86081013346f8ff940109b95992",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 104, words exactly as the option's narration, never fal/clone, not time-stretched; 27 syl manual recount (job file claimed 29, recount in measure.json) / 5.33 s speech-only at -35 dBFS governing with 0.40+0.53 s sentence pauses excluded = 5.07 syl/s, band 4.8-5.4; -40 dBFS disclosed: 5.63 s speech-only = 4.80 syl/s; 48 kHz mono 24-bit, 6.49 s file trimmed to speech -0.2 clamped to 0/+0.15 s, span RMS -21.6 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B084-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b084-b-cap": {
+   "src": "assets/alt/captions/B084-b.png",
+   "sha256": "a2f32754bd5df9e503ea6a9f2a6146cea5628bbca61d53d5065dfef925a46b28",
+   "note": "A/B option caption card on black, header 'B084 · ARC-12 · version B (A/B test, skeleton: picture comes in later layers)' fits unclipped (1191 px at 28 px), caption = NEW line verbatim (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

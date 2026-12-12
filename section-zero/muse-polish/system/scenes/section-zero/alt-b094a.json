@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B094a (ALT-ADD-B094a row 5398, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker; writer landing SKEL B047 at prep time); fork/rejoin read from local alt-wt b093-094d.json skeleton clock (B094a 663.235-668.069 U07 ARC-13, B094b starts 668.069), writer re-reads head, adds root variants/assets $include for alt-b094a.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b094a-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B094a · ARC-13 · version B (A/B test, skeleton: picture comes in later layers)' unclipped (visually checked; skeleton placeholder; final render has no burned captions)",
+   "sha256": "fe4fb0e0398d2946ace9f04acfd4d531b300297d63475e76f3c8f3738495539a",
+   "src": "assets/alt/captions/B094a-b.png"
+  },
+  "alt-b094a-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 120, words exactly as the option's narration, never fal/clone, not time-stretched; 22 syll manual recount 4+10+8 / 4.34 s speech-only pauses excluded at -35 dBFS governing = 5.07 syll/s, 4.69 s at -40 dBFS = 4.69 syll/s disclosed, band 4.8-5.4 governing; pauses 0.26/0.16/0.22 s; 48 kHz mono 24-bit, 5.21 s file, span RMS -20.9 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B094a-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "56cba8e76a303738ec24e3540b03f497599dbcfd228cf9a44ae4c776d1c526d6",
+   "src": "assets/audio/voice/alt/B094a-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b094a": {
+   "decided": null,
+   "default": "a",
+   "fork": 663.235,
+   "fork_beat": "B094a",
+   "job": "ALT-ADD-B094a",
+   "options": [
+    {
+     "beats": [
+      "B094a"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B094a in b093-094d.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b094a-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b094a-b",
+       "time": [
+        0.25,
+        5.46
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b094a-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-13",
+       "audio": {
+        "pace_syll_s": 5.07,
+        "voice": "voice-alt-b094a-b"
+       },
+       "end": 5.66,
+       "id": "B094a",
+       "start": 0,
+       "unit": "U07",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b094a-b-black"
+         },
+         {
+          "layer": "alt-b094a-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "Back to our ball. This time, give every arrow its length back, and so the ball bursts wide open."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “and so the ball bursts wide open”",
+     "length": 5.66,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094a-b-black",
+       "time": [
+        0,
+        5.66
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b094a-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094a-b-cap",
+       "time": [
+        0,
+        5.66
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5398.md ALT-ADD-B094a (from TX-B094a row 5228); context/B094a.md CONCEPTS C091-095-6 + STORY/VISUAL; HADI_ARC_20261211-1635.md:36 ARC-13; final_script.json B094a/B094b via job 5228; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one clause, 'and it bursts open' -> 'and so the ball bursts wide open' (+3 syl), scope minor, same meaning: 'the ball' names the on-screen subject, 'so' marks the cause, 'wide' matches the ARC-13 zoom-out to clusters B094b names. Pace in band on the Ravi ALT take, never time-stretched. Option length 5.66 (0.25 lead + 5.21 take + 0.2 tail) exceeds the 4.834 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 668.069,
+   "rejoin_beat": "B094b",
+   "why": "B094a wording: A = current line (19 syl manual recount, 4.22 syl/s est, below band); B = 'and so the ball bursts wide open' (22 syl manual recount 4+10+8, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+  }
+ }
+}

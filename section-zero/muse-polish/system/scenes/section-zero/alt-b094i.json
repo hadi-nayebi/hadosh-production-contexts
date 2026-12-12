@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B094i (ALT-ADD-B094i row 5402, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b094e-094j.json skeleton clock (B094i 706.822-712.518 U07 ARC-14, B094j starts 712.518), writer re-reads head, adds root variants/assets $include for alt-b094i.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b094i-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B094i · ARC-14 · version B (A/B test, skeleton: picture comes in later layers)' unclipped (visually checked; skeleton placeholder; final render has no burned captions)",
+   "sha256": "c6d5d895ef3e6ca65808f4a878daa87ef6f88d04071474b426ea30c290feb66c",
+   "src": "assets/alt/captions/B094i-b.png"
+  },
+  "alt-b094i-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 120, words exactly as the option's narration, never fal/clone, not time-stretched; 25 syll manual recount 8+17 / 4.94 s speech-only pauses excluded at -35 dBFS governing = 5.06 syll/s, 5.60 s at -40 dBFS = 4.46 syll/s disclosed, band 4.8-5.4 governing; pauses 0.36/0.16/0.39/0.18/0.16/0.22 s; 48 kHz mono 24-bit, 6.63 s file, span RMS -21.3 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B094i-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "1c432aba2084af8a35aa6279ca8545f544da82f3236e8d1050014d1b54214079",
+   "src": "assets/audio/voice/alt/B094i-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b094i": {
+   "decided": null,
+   "default": "a",
+   "fork": 706.822,
+   "fork_beat": "B094i",
+   "job": "ALT-ADD-B094i",
+   "options": [
+    {
+     "beats": [
+      "B094i"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B094i in b094e-094j.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b094i-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b094i-b",
+       "time": [
+        0.25,
+        6.88
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b094i-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-14",
+       "audio": {
+        "pace_syll_s": 5.06,
+        "voice": "voice-alt-b094i-b"
+       },
+       "end": 7.08,
+       "id": "B094i",
+       "start": 0,
+       "unit": "U07",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b094i-b-black"
+         },
+         {
+          "layer": "alt-b094i-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "An invention is something new. One word carries it, new, and new plus ness — newness — is a real word."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “new plus ness — newness —”",
+     "length": 7.08,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094i-b-black",
+       "time": [
+        0,
+        7.08
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b094i-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094i-b-cap",
+       "time": [
+        0,
+        7.08
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5402.md ALT-ADD-B094i (from TX-B094i row 5236); plans/context/B094i.md PICTURE/STORY/NEIGHBOURS + hadi_direction[4] NESS-SEQ; observe/OBS_boatness-arc.md:25,28; final_script.json B094h/B094i/B094j via job 5236; HADI_ARC_20261211-1635.md ARC-14; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one insertion naming 'newness': OLD says new+ness 'is a real word' without ever saying the word, while the picture's wagon/road is labelled newness and the chain invention→new→newness is the beat's point; naming it also sets up B094j, whose 'quality of being' comes from newness's own definition. Pace in band on the Ravi ALT take, never time-stretched. Option length 7.08 (0.25 lead + 6.63 take + 0.2 tail) exceeds the 5.696 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 712.45,
+   "rejoin_beat": "B094j",
+   "why": "B094i wording: A = current line (23 syl manual recount, 4.51 syl/s est, below band); B = names 'newness' (25 syl manual recount 8+17, Ravi take 5.06 syl/s speech-only at -35 dB governing, 4.46 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+  }
+ }
+}

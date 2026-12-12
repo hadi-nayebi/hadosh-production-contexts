@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B094e (ALT-ADD-B094e row 5400, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b094e-094j.json skeleton clock (B094e 683.765-690.148 U07 ARC-14, B094f starts 690.148), writer re-reads head, adds root variants/assets $include for alt-b094e.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b094e-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B094e · ARC-14 · version B (A/B test, skeleton: picture comes in later layers)' unclipped (visually checked; skeleton placeholder; final render has no burned captions)",
+   "sha256": "d33f1e1770bde9a68083240f659acb24ea39651b3781611893d5b1dfd6e765da",
+   "src": "assets/alt/captions/B094e-b.png"
+  },
+  "alt-b094e-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 128, words exactly as the option's narration, never fal/clone, not time-stretched; 31 syll manual recount 5+3+23 / 5.98 s speech-only pauses excluded at -35 dBFS governing = 5.18 syll/s, 6.24 s at -40 dBFS = 4.97 syll/s disclosed, band 4.8-5.4 governing; pauses 0.35/0.29/0.32 s; 48 kHz mono 24-bit, 7.19 s file, span RMS -22.3 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B094e-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "988392b83e0518ca993baed283eb13e09195ae01450993b9bd21826503d5932f",
+   "src": "assets/audio/voice/alt/B094e-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b094e": {
+   "decided": null,
+   "default": "a",
+   "fork": 683.765,
+   "fork_beat": "B094e",
+   "job": "ALT-ADD-B094e",
+   "options": [
+    {
+     "beats": [
+      "B094e"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B094e in b094e-094j.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b094e-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b094e-b",
+       "time": [
+        0.25,
+        7.44
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b094e-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-14",
+       "audio": {
+        "pace_syll_s": 5.18,
+        "voice": "voice-alt-b094e-b"
+       },
+       "end": 7.64,
+       "id": "B094e",
+       "start": 0,
+       "unit": "U07",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b094e-b-black"
+         },
+         {
+          "layer": "alt-b094e-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "Remember boatness? A rare word. But boat is a token, ness is a token, and their directions simply add up to boatness."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “simply add up to boatness”",
+     "length": 7.64,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094e-b-black",
+       "time": [
+        0,
+        7.64
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b094e-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094e-b-cap",
+       "time": [
+        0,
+        7.64
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5400.md ALT-ADD-B094e (from TX-B094e row 5232); context/B094e.md CONCEPTS C091-095-10 + PICTURE/STORY/NEIGHBOURS; HADI_ARC_20261211-1635.md ARC-14; final_script.json B094e via job 5232; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one phrase extension, 'simply add' -> 'simply add up to boatness' (+4 syl), same beat meaning, no new idea: names the result the picture shows (token chips boat|ness, wagon labelled boatness), bookends the B055 rare-word plant, and makes B094f's 'Take boat away' a subtraction from a named sum. Honesty kept: no claim the model knows boatness, only that the two token directions add. Pace in band on the Ravi ALT take, never time-stretched. Option length 7.64 (0.25 lead + 7.19 take + 0.2 tail) exceeds the 6.383 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 690.148,
+   "rejoin_beat": "B094f",
+   "why": "B094e wording: A = current line (27 syl manual recount, 4.22 syl/s est, below band); B = 'simply add up to boatness' (31 syl manual recount 5+3+23, Ravi take 5.18 syl/s speech-only at -35 dB governing, 4.97 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+  }
+ }
+}

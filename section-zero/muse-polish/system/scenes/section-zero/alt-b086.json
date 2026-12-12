@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B086 (ALT-ADD-B086 row 5390, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040.json. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (ZERO GitHub from this worker, writer landing SKEL batch); fork/rejoin read from local alt-wt b083-086a.json skeleton clock (B086 584.675-589.015 U06 ARC-12, B086a starts 589.015), writer re-reads head, adds root variants/assets $include for alt-b086.json, validates + identity-checks before landing."
+ ],
+ "variants": {
+  "alt-b086": {
+   "why": "B086 wording: A = current line (19 syl manual recount); B 'a step that follows' for 'a way to follow' (19 syl recount, Ravi take 4.99 syl/s speech-only at -35 dBFS governing, 4.91 at -40 dBFS disclosed, band 4.8-5.4) plants 'step' for B086a 'That step is a translation...' and names following-a-meaning as a reusable step (ARC-12). Hadi picks in the video.",
+   "job": "ALT-ADD-B086",
+   "fork_beat": "B086",
+   "rejoin_beat": "B086a",
+   "fork": 584.675,
+   "rejoin": 589.015,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B086"
+     ],
+     "why": "The current film: B086 in b083-086a.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “a step that follows”",
+     "picture": "own",
+     "length": 4.67,
+     "why": "Exactly one wording change, 'a way to follow' -> 'a step that follows', scope minor, same meaning, 19 syl both; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5390.md ALT-ADD-B086 (from TX-B086 row 5214); context/B086.md PICTURE/EVENTS + CONCEPTS C086-090-1/teaches; final_script.json B085/B086/B086a; context/HADI_ARC_20261211-1635.md:35 ARC-12; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "beats": [
+      {
+       "id": "B086",
+       "unit": "U06",
+       "start": 0,
+       "end": 4.67,
+       "arc": "ARC-12",
+       "written": {
+        "narration": "That gives us a step that follows one meaning from one language to another."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b086-b-black"
+         },
+         {
+          "layer": "alt-b086-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b086-b",
+        "pace_syll_s": 4.99
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b086-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        4.67
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b086-b-cap",
+       "type": "image",
+       "asset": "alt-b086-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        4.67
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b086-b",
+       "asset": "alt-b086-b-voice",
+       "time": [
+        0.25,
+        4.47
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b086-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b086-b-voice": {
+   "src": "assets/audio/voice/alt/B086-b_ravi.wav",
+   "sha256": "8c2cc905235cffbe5c17ae6abd7c4bf3dbdd32ca164305186dc5668bdb9b6391",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 110, words exactly as the option's narration, never fal/clone, not time-stretched; 19 syl manual recount / 3.81 s speech-only at -35 dBFS governing with the 0.17 s pause excluded, = 4.99 syl/s, band 4.8-5.4; at -40 dBFS 3.87 s = 4.91 syl/s disclosed; 48 kHz mono 24-bit, 4.22 s file trimmed to speech -0.2/+0.15 s, speech RMS -19.7 dBFS, peak -2.0 dBFS). Named like the future clone take B086-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b086-b-cap": {
+   "src": "assets/alt/captions/B086-b.png",
+   "sha256": "bce76a613c1596e29347b7a4e55437e4c400b0363e0d85b11a4a5a2fe293c392",
+   "note": "A/B option caption card on black, header 'B086 · ARC-12 · version B', header not clipped (1191/1280 px), caption = NEW line verbatim (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B086b (ALT-ADD-B086b row 5389, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md (landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b086b-087.json skeleton clock (B086b 594.009-599.193 U06, B086c starts 599.193), writer re-reads head, adds root variants/assets $include for alt-b086b.json, validates + identity-checks before landing."
+ ],
+ "variants": {
+  "alt-b086b": {
+   "why": "B086b wording: A = current line (\"How does a model learn steps like this? Its training text holds millions of translated sentences.\", 23 syl, est 4.51 syl/s below band); B = \"How does a language model learn steps like this? Its training text holds millions of translated sentences.\" (25 syl, Ravi take 5.01 syl/s speech-only in band), one-word insertion 'language' naming the subject entering ARC-12 language space. Hadi picks in the video.",
+   "job": "ALT-ADD-B086b",
+   "fork_beat": "B086b",
+   "rejoin_beat": "B086c",
+   "fork": 594.009,
+   "rejoin": 599.193,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B086b"
+     ],
+     "why": "The current film: B086b in b086b-087.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “language model”",
+     "picture": "own",
+     "length": 6.08,
+     "why": "Exactly one-word insertion, 'a model' -> 'a language model', scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5389.md ALT-ADD-B086b (from TX-B086b row 5216); context/B086b.md CONCEPTS C086-090-3 + PICTURE/PROPOSED; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md ARC-12",
+     "beats": [
+      {
+       "id": "B086b",
+       "unit": "U06",
+       "start": 0,
+       "end": 6.08,
+       "arc": "ARC-12",
+       "written": {
+        "narration": "How does a language model learn steps like this? Its training text holds millions of translated sentences."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b086b-b-black"
+         },
+         {
+          "layer": "alt-b086b-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b086b-b",
+        "pace_syll_s": 5.01
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b086b-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.08
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b086b-b-cap",
+       "type": "image",
+       "asset": "alt-b086b-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.08
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b086b-b",
+       "asset": "alt-b086b-b-voice",
+       "time": [
+        0.25,
+        5.88
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b086b-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b086b-b-voice": {
+   "src": "assets/audio/voice/alt/B086b-b_ravi.wav",
+   "sha256": "bfa3d9bb04e419129ba96dada2dc6f8969bc3aaa246dfa164071654d8d333d48",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 112, words exactly as the option's narration, not time-stretched, never fal/clone; 25 syll manual recount / 4.99 s speech-only at -35 dBFS 10 ms windows, pauses [0.43] s excluded = 5.01 syll/s, band 4.8-5.4; disclosed -40 dBFS 5.13 s = 4.87 syll/s; 48 kHz mono 24-bit, 5.63 s file, speech-span RMS -21.4 dBFS, peak -2.0 dBFS). Named like the future clone take B086b-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b086b-b-cap": {
+   "src": "assets/alt/captions/B086b-b.png",
+   "sha256": "bfeb474ff583217432024c22495d4125935c57110b6d39863d236f565d432010",
+   "note": "A/B option caption card on black, header 'B086b · ARC-12 · version B' (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

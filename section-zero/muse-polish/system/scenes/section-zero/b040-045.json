@@ -1,7 +1,8 @@
 {
  "_readme": [
   "b040-045: B040 held parity transplant (EXEC-B040-REPLACE-SKEL); B041 settled-flower still hold (EXEC-B041, PLN-B041); B042-B045 SKELETON beats (caption card on black, placeholders).",
-  "EXEC-B042 (PLN-B042, ARC-4): B042 skeleton caption/black removed; selection state lives on b039-map prims in b036-040.json, end state holds into B043."
+  "EXEC-B042 (PLN-B042, ARC-4): B042 skeleton caption/black removed; selection state lives on b039-map prims in b036-040.json, end state holds into B043.",
+  "SKEL-FIX-B045-PACE (row 5856): B045 slower Ravi take speed 134, pace 5.93 -> 5.08 syl/s -35 dBFS d=0.05 (24 syl); gaps balanced 0.260/0.260 s (0.650 each unreachable, neighbours B044/B046 fixed); built on queued SKEL-FIX-B042-PACE fragment."
  ],
  "beats": [
   {
@@ -36,7 +37,7 @@
    "id": "B041",
    "unit": "U04",
    "start": 281.173,
-   "end": 284.0,
+   "end": 283.929687,
    "arc": "ARC-4",
    "written": {
     "narration": "Which two arrows still point almost the same way?"
@@ -59,13 +60,13 @@
     "maturity": "parity-still-hold",
     "next": "VERIFY-B041 measured sheet vs cut; J5 1.64s silence shift + A2 second card owed"
    },
-   "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold) | EXEC-B041 J5 partial: target B042 onset = speech end 283.348+1.64 = 284.988, current staging B042 onset 284.0 (gap 0.652) after SKEL-FIX-B042 compression; shifting B042+ cascades every downstream fragment/music anchor, so the shift is owed to the SKEL-FIX chain re-run, not silently absorbed here"
+   "_why": "deliberate 1.64s search silence after the question — viewer finds the closest pair before B042 names it (cut 270.23→271.87, PACING deliberate hold) | EXEC-B041 J5 partial: target B042 onset = speech end 283.348+1.64 = 284.988, SKEL-FIX-B042-PACE (row 5853) pinned B042 onset 283.998 (gap 0.650) per its measured band; shifting B042+ cascades every downstream fragment/music anchor, so the shift is owed to the SKEL-FIX chain re-run, not silently absorbed here"
   },
   {
    "id": "B042",
    "unit": "U04",
-   "start": 284.0,
-   "end": 286.666,
+   "start": 283.929687,
+   "end": 286.683604,
    "arc": "ARC-4",
    "written": {
     "narration": "Look at the houseboat and the cutter."
@@ -88,12 +89,12 @@
     "maturity": "parity-selection",
     "next": "VERIFY-B042 measured 0.5s sheet vs cut + sync census; R1 render owed if blocked; B043 strip next, end state holds"
    },
-   "_why": "EXEC-B042: voice/caption/music untouched (Ravi take 4.96 syl/s, gap-in 0.652 deliberate, PLN-B042 D7); V=284.07 H=284.46 C=285.64 measured on placed clip"
+   "_why": "EXEC-B042 picture layers as built; SKEL-FIX-B042-PACE (row 5853): new Ravi take speed 115, pace 5.05 syl/s speech-only -35dBFS d=0.05 (9 hand syl), onset 283.998, gaps in/out 0.650/0.650; ring peaks 284.44/285.62 predate this take, VERIFY-B042 sync census to re-check"
   },
   {
    "id": "B043",
    "unit": "U04",
-   "start": 286.666,
+   "start": 286.683604,
    "end": 292.16,
    "arc": "ARC-4",
    "written": {
@@ -251,8 +252,8 @@
   },
   "ravi-b042": {
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
-   "sha256": "67216198f1f8a7058950dd842aeec4046e3153f928dbf01d82a7535bd5cbd585",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B042 2026-12-11: new take speed 124, words == final_script B042 exactly, not time-stretched; pace 4.96 syl/s, -20.2 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "1e5588557ab42efa53970a1e0bf262119e96439e3b0cd81da524866a2676262c",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B042-PACE 2026-12-12: new take speed 115, same words, not time-stretched, never clone; pace 5.05 syl/s speech-only -35dBFS d=0.05, 9 hand syl, -20.19 LUFS, peak -2.25 dBFS, 48kHz s24). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "ravi-b043": {
    "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
@@ -276,8 +277,8 @@
   },
   "ravi-b045": {
    "src": "assets/audio/voice/placeholder-ravi/B045_ravi.wav",
-   "sha256": "b199f715ca52575a9c79f96135a217d967d2c604d5f75f21eec6f2205a4236a7",
-   "note": "Ravi TTS placeholder (SKEL-FIX-B045 2026-12-11: new take speed 160, words == final_script B045 exactly, not time-stretched; pace 4.84 syl/s REALCHECK heuristic 21 syl, 5.54 at final_script 24 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "28b534d80d36ed160e64514a0756913fbacb30fe5c22c4ef9261828b13b94755",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B045-PACE 2026-12-12: new take speed 134, same words as final_script B045, not time-stretched, no clone; pace 5.08 syl/s speech-only -35 dBFS d=0.05 at 24 syl, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b045": {
    "src": "assets/skeleton/captions/B045.png",
@@ -322,11 +323,11 @@
     "id": "voice-b042",
     "asset": "ravi-b042",
     "time": [
-     284.0,
-     286.015917
+     283.929687,
+     286.205395
     ],
     "gain": 0.891,
-    "why": "B042 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B042 line, Ravi placeholder, SKEL-FIX-B042-PACE: clip pinned so speech onset 283.998 = B041 speech end 283.348 + 0.650 gap; B043 onset 286.684 = B042 speech end 286.034 + 0.650. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b042",
@@ -337,8 +338,8 @@
     "id": "voice-b043",
     "asset": "ravi-b043",
     "time": [
-     286.666,
-     291.7745
+     286.683604,
+     291.792104
     ],
     "gain": 0.891,
     "why": "B043 line, Ravi placeholder, SKEL-FIX-B043: new Ravi TTS take (speed 132, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B042 speech <=0.8 s. Gain = -1 dB rule.",
@@ -367,11 +368,11 @@
     "id": "voice-b045",
     "asset": "ravi-b045",
     "time": [
-     296.205,
-     300.749583
+     295.815334,
+     301.139417
     ],
     "gain": 0.891,
-    "why": "B045 line, Ravi placeholder, SKEL-FIX-B045: new Ravi TTS take (speed 160, same final_script words, not time-stretched), clip at beat start shifted earlier so gap after B044 speech <=0.8 s. Gain = -1 dB rule.",
+    "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b045",

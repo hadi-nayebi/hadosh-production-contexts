@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B086d (ALT-ADD-B086d row 5393, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md (landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b086b-087.json skeleton clock (B086d 604.876-610.244 U06, B086e starts 610.244), writer re-reads head, adds root variants/assets $include for alt-b086d.json, validates + identity-checks before landing."
+ ],
+ "variants": {
+  "alt-b086d": {
+   "why": "B086d wording: A = current line (\"Keep the meaning, change the language. That's a text calculator, and translation is its first job.\", 23 syl, est 4.51 syl/s below band); B = \"Keep the meaning, change the language. A text calculator does it, and translation is its first job.\" (24 syl, Ravi take 5.27 syl/s speech-only at -35 dBFS governing, in band), calculator as actor doing the meaning-keeping step, answering CALC-DOUBT. Hadi picks in the video.",
+   "job": "ALT-ADD-B086d",
+   "fork_beat": "B086d",
+   "rejoin_beat": "B086e",
+   "fork": 604.876,
+   "rejoin": 610.244,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B086d"
+     ],
+     "why": "The current film: B086d in b086b-087.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “does it”",
+     "picture": "own",
+     "length": 5.9,
+     "why": "One phrase (second sentence opening, scope minor): OLD calls the operation itself 'a text calculator'; NEW makes the calculator the actor that does the meaning-keeping step just shown (boat/barco pair lit), so the naming lands as a system with jobs; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5393.md ALT-ADD-B086d (from TX-B086d row 5218); context/B086d.md EVENTS/CONCEPTS (boat/barco pair, CALC-DOUBT); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT; HADI_ARC_20261211-1635.md:35 ARC-12",
+     "beats": [
+      {
+       "id": "B086d",
+       "unit": "U06",
+       "start": 0,
+       "end": 5.9,
+       "arc": "ARC-12",
+       "written": {
+        "narration": "Keep the meaning, change the language. A text calculator does it, and translation is its first job."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b086d-b-black"
+         },
+         {
+          "layer": "alt-b086d-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b086d-b",
+        "pace_syll_s": 5.27
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b086d-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        5.9
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b086d-b-cap",
+       "type": "image",
+       "asset": "alt-b086d-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        5.9
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b086d-b",
+       "asset": "alt-b086d-b-voice",
+       "time": [
+        0.25,
+        5.7
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b086d-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b086d-b-voice": {
+   "src": "assets/audio/voice/alt/B086d-b_ravi.wav",
+   "sha256": "4dc23cb6633455c3ba9d041fdeb867f34b43e6ddd40aaf5d78c9d845bc5f8aa3",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 109, words exactly as the option's narration, not time-stretched, never fal/clone; 24 syll manual recount / 4.55 s speech-only at -35 dBFS 10 ms windows, pauses [0.45, 0.17] s excluded = 5.27 syll/s governing, band 4.8-5.4; disclosed -40 dBFS 4.99 s, pauses [0.27] = 4.81 syll/s; 48 kHz mono 24-bit, 5.45 s file, speech-span RMS -24.0 dBFS, peak -2.0 dBFS). Named like the future clone take B086d-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b086d-b-cap": {
+   "src": "assets/alt/captions/B086d-b.png",
+   "sha256": "6e989e0915c137e80de192e15a433684c638cb3434b8adcf6bbbcbac3cf44f6c",
+   "note": "A/B option caption card on black, NEW verbatim, header 'B086d · ARC-12 · version B (A/B test, skeleton: picture comes in later layers)' fully in frame (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B097 (ALT-ADD-B097 row 5410, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b095-099.json skeleton clock (B097 733.177-741.627 U08 ARC-15, B097a starts 741.627), writer re-reads head, adds root variants/assets $include for alt-b097.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b097-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B097 · ARC-15 · version B (A/B test, skeleton: picture comes in later layers)' unclipped (skeleton placeholder; final render has no burned captions)",
+   "sha256": "cebeeb0e69c78e4e514bfb8216fec8012de985e4c1dad79feb415d61096e5aab",
+   "src": "assets/alt/captions/B097-b.png"
+  },
+  "alt-b097-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 108, words exactly as the option's narration, never fal/clone, not time-stretched; 42 syll manual recount 10+10+22 / 8.07 s speech-only pauses excluded at -35 dBFS governing = 5.20 syll/s, 8.44 s at -40 dBFS = 4.98 syll/s, band 4.8-5.4; pauses 0.27/0.48/0.38/0.18 s; 48 kHz mono 24-bit, 9.68 s file, span RMS -22.0 dBFS, peak -2.99 dBFS). Named like the future clone take B097-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "fbfc2754cdeece5dd7a9323a50763528ad268d19e4a612ed9dbc4862b48ead28",
+   "src": "assets/audio/voice/alt/B097-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b097": {
+   "decided": null,
+   "default": "a",
+   "fork": 733.177,
+   "fork_beat": "B097",
+   "job": "ALT-ADD-B097",
+   "options": [
+    {
+     "beats": [
+      "B097"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B097 in b095-099.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b097-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b097-b",
+       "time": [
+        0.25,
+        9.93
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b097-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-15",
+       "audio": {
+        "pace_syll_s": 5.2,
+        "voice": "voice-alt-b097-b"
+       },
+       "end": 10.13,
+       "id": "B097",
+       "start": 0,
+       "unit": "U08",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b097-b-black"
+         },
+         {
+          "layer": "alt-b097-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "A lantern was waiting on the far shore. The keeper saw it and knew where to land. Together, the three sentences form one paragraph direction: how the keeper got home."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “one paragraph direction”",
+     "length": 10.13,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b097-b-black",
+       "time": [
+        0,
+        10.13
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b097-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b097-b-cap",
+       "time": [
+        0,
+        10.13
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5410.md ALT-ADD-B097 (from TX-B097 row 5240); context/B097.md picture/direction_geometry/events (bracket + aqua 'lantern journey' arrow to PARA_TIP on 'together') + hadi_direction SENTENCES (paragraphs main point); HADI_ARC_20261211-1635.md ARC-15; final_script.json B097 (36 syl/8.2 s) + B096/B097a neighbours; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one phrase, third sentence 'The three sentences together tell us' -> 'Together, the three sentences form one paragraph direction:' (+6 syl, 36->42), naming what is on screen as the bracket closes and the aqua paragraph arrow beams to PARA_TIP (three sentence arrows combine into ONE paragraph direction) and planting B097a ('lands in the same place... your prompt, becomes a direction'); pace in band on the Ravi ALT take, never time-stretched. Option length 10.13 (0.25 lead + 9.68 take + 0.2 tail) exceeds the 8.45 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 741.627,
+   "rejoin_beat": "B097a",
+   "why": "B097 wording: A = current line (36 syl); B rewrites the third sentence to 'Together, the three sentences form one paragraph direction: how the keeper got home.' (42 syl manual recount 10+10+22, Ravi take 5.20 syl/s speech-only at -35 dB governing, 4.98 at -40 dB, band 4.8-5.4) naming the on-screen paragraph direction (bracket closes, aqua arrow to PARA_TIP) and setting up B097a. Hadi picks in the video."
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B082d (ALT-ADD-B082d row 5387, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040.json. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (ZERO GitHub from this worker); fork/rejoin read from local alt-wt skeleton clock (b081-082d.json B082d 559.546-564.845 U06 ARC-11, b083-086a.json B083 starts 564.845), writer re-reads head, adds root variants/assets $include for alt-b082d.json, validates + identity-checks before landing."
+ ],
+ "variants": {
+  "alt-b082d": {
+   "why": "B082d wording: A = current line (22 syl, 'then just a handful: boat, houseboat, house' implies 3 arrows); B names thirteen with boat/houseboat/house among them (24 syl manual recount, Ravi take 5.30 syl/s speech-only at -35 dBFS governing, 5.11 at -40 dBFS disclosed, band 4.8-5.4), matching ARC-11/THIRTEEN-ARROW RULE 13-arrow local view and setting up B083. Hadi picks in the video.",
+   "job": "ALT-ADD-B082d",
+   "fork_beat": "B082d",
+   "rejoin_beat": "B083",
+   "fork": 559.546,
+   "rejoin": 564.845,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B082d"
+     ],
+     "why": "The current film: B082d in b081-082d.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “down to thirteen”",
+     "picture": "own",
+     "length": 6.12,
+     "why": "One clause change: 'then just a handful: boat, houseboat, house' -> 'down to thirteen — boat, houseboat and house among them'; scope minor, same beat meaning; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5387.md ALT-ADD-B082d (from TX-B082d row 5210); context/HADI_ARC_20261211-1635.md:34 ARC-11 + :48 THIRTEEN-ARROW RULE; context/B082d.md CONCEPTS C081-085-6 + OPEN gap; final_script.json B082d 22 syl/5.4 s est; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "beats": [
+      {
+       "id": "B082d",
+       "unit": "U06",
+       "start": 0,
+       "end": 6.12,
+       "arc": "ARC-11",
+       "written": {
+        "narration": "Let's thin it out. Hundreds of thousands of arrows, down to thirteen — boat, houseboat and house among them."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b082d-b-black"
+         },
+         {
+          "layer": "alt-b082d-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b082d-b",
+        "pace_syll_s": 5.3
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b082d-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.12
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b082d-b-cap",
+       "type": "image",
+       "asset": "alt-b082d-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.12
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b082d-b",
+       "asset": "alt-b082d-b-voice",
+       "time": [
+        0.25,
+        5.92
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b082d-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b082d-b-voice": {
+   "src": "assets/audio/voice/alt/B082d-b_ravi.wav",
+   "sha256": "b57ccf43cd52f06e3e545fb6deb5a39ca6d1aa16eeabf7f839e31440c0e4047e",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 125, words exactly as the option's narration, never fal/clone, not time-stretched; 24 syl manual recount (Let's1 thin1 it1 out1 / Hun-dreds2 of1 thou-sands2 of1 ar-rows2 / down1 to1 thir-teen2 / boat1 house-boat2 and1 house1 a-mong2 them1) / 4.53 s speech-only at -35 dBFS governing with pauses 0.41+0.31+0.20 s excluded = 5.30 syl/s, band 4.8-5.4; disclosed at -40 dBFS: 4.70 s speech-only = 5.11 syl/s, also in band; 48 kHz mono 24-bit, 5.67 s file trimmed to speech -0.2 (clamped 0)/+0.15 s, speech-span RMS -22.3 dBFS peak-capped (raw peak -1.29 dBFS, -0.71 dB to peak -2.0 dBFS, so -19.5 dBFS RMS unreachable without clipping peak), peak -2.0 dBFS). Named like the future clone take B082d-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b082d-b-cap": {
+   "src": "assets/alt/captions/B082d-b.png",
+   "sha256": "085d06b5508e0449011ca1a10f19a1c3ce3ff3a8211b43b9fa1d5acdb4b0bac5",
+   "note": "A/B option caption card on black, header 'B082d · ARC-11 · version B (A/B test, skeleton: picture comes in later layers)' fully inside frame (checked visually), caption = NEW line verbatim (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

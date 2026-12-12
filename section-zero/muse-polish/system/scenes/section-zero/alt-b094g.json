@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B094g (ALT-ADD-B094g row 5401, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b094e-094j.json skeleton clock (B094g 694.986-700.693 U07 ARC-14, B094h starts 700.693), writer re-reads head, adds root variants/assets $include for alt-b094g.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b094g-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B094g · ARC-14 · version B (A/B test, skeleton: picture comes in later layers)' fully in frame (visually checked; skeleton placeholder; final render has no burned captions)",
+   "sha256": "6ec55803f24e9dceacfff98ed4773c0575b25e91636fdc5078c40fb3e4e94c65",
+   "src": "assets/alt/captions/B094g-b.png"
+  },
+  "alt-b094g-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 125, words exactly as the option's narration, never fal/clone, not time-stretched; 23 syll manual recount / 4.57 s speech-only pauses excluded at -35 dBFS governing = 5.03 syll/s, 4.78 s at -40 dBFS = 4.81 syll/s disclosed, band 4.8-5.4 governing; pauses 0.18/0.36/0.45 s; 48 kHz mono 24-bit, 5.936 s file, span RMS -22.7 dBFS, peak -2.04 dBFS). Named like the future clone take B094g-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "0e28c309d18ec585310bf2143524403186da24f80ec404b4e8cc223eaf5e2353",
+   "src": "assets/audio/voice/alt/B094g-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b094g": {
+   "decided": null,
+   "default": "a",
+   "fork": 694.986,
+   "fork_beat": "B094g",
+   "job": "ALT-ADD-B094g",
+   "options": [
+    {
+     "beats": [
+      "B094g"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B094g in b094e-094j.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b094g-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b094g-b",
+       "time": [
+        0.25,
+        6.186
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b094g-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-14",
+       "audio": {
+        "pace_syll_s": 5.03,
+        "voice": "voice-alt-b094g-b"
+       },
+       "end": 6.386,
+       "id": "B094g",
+       "start": 0,
+       "unit": "U07",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b094g-b-black"
+         },
+         {
+          "layer": "alt-b094g-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "In plain words: what makes a boat a boat, or a house a house. Each phrase points the same way as its word."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “as its word”",
+     "length": 6.386,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094g-b-black",
+       "time": [
+        0,
+        6.386
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b094g-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b094g-b-cap",
+       "time": [
+        0,
+        6.386
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5401.md ALT-ADD-B094g (from TX-B094g row 5234); context/B094g.md ## TX + CONCEPTS C091-095-12; observe/OBS_boatness-arc.md A3/§4; HADI_ARC_20261211-1635.md:37 ARC-14; final_script.json:1096-1103 via job 5234; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one insertion, 'as its word' (+3 syl), same beat meaning, no new idea: names what each phrase points the same way as (its -ness word, boatness/houseness on the wagon/arrow), the beat's teaching; honesty 'points the same way' kept. Pace in band on the Ravi ALT take, never time-stretched. Option length 6.386 (0.25 lead + 5.936 take + 0.2 tail) exceeds the 5.707 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 700.693,
+   "rejoin_beat": "B094h",
+   "why": "B094g wording: A = current line (20 syl manual recount, script 21 overcount, 3.85 syl/s est, below band); B = 'as its word' (23 syl manual recount, Ravi take 5.03 syl/s speech-only at -35 dB governing, 4.81 at -40 dB disclosed, band 4.8-5.4). Hadi picks in the video."
+  }
+ }
+}

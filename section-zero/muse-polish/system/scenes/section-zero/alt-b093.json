@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B093 (ALT-ADD-B093 row 5397, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b093-094d.json skeleton clock (B093 649.41-657.859 U07 ARC-12, B094 starts 657.859), writer re-reads head, adds root variants/assets $include for alt-b093.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b093-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B093 · ARC-12 · version B (A/B test, skeleton: picture comes in later layers)' unclipped (skeleton placeholder; final render has no burned captions)",
+   "sha256": "d33394cab9a11568b3e682dcecb6dfbbac473921839a62ec50728eb175480b55",
+   "src": "assets/alt/captions/B093-b.png"
+  },
+  "alt-b093-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 107, words exactly as the option's narration, never fal/clone, not time-stretched; 40 syll manual recount 10+8+6+16 / 7.89 s speech-only pauses excluded at -35 dBFS governing = 5.07 syll/s, 8.15 s at -40 dBFS = 4.91 syll/s, band 4.8-5.4; pauses 0.32/0.66/0.37/0.25 s; 48 kHz mono 24-bit, 9.72 s file, span RMS -22.9 dBFS peak-capped, peak -2.0 dBFS). Named like the future clone take B093-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "e9e6532b5415a196c6dd86357fdb8ba72ce53e90dd5964bf65756c811d886f09",
+   "src": "assets/audio/voice/alt/B093-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b093": {
+   "decided": null,
+   "default": "a",
+   "fork": 649.41,
+   "fork_beat": "B093",
+   "job": "ALT-ADD-B093",
+   "options": [
+    {
+     "beats": [
+      "B093"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B093 in b093-094d.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b093-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b093-b",
+       "time": [
+        0.25,
+        9.97
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b093-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-12",
+       "audio": {
+        "pace_syll_s": 5.07,
+        "voice": "voice-alt-b093-b"
+       },
+       "end": 10.17,
+       "id": "B093",
+       "start": 0,
+       "unit": "U07",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b093-b-black"
+         },
+         {
+          "layer": "alt-b093-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "Now give the vessel a different job. A vessel made to store water. Same vessel, same water. This time we're describing a container, since just one word has changed."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “since just one word has changed”",
+     "length": 10.17,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b093-b-black",
+       "time": [
+        0,
+        10.17
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b093-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b093-b-cap",
+       "time": [
+        0,
+        10.17
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5397.md ALT-ADD-B093 (from TX-B093 row 5226); context/B093.md CLOCK/PICTURE/AUDIO + CONCEPTS C091-095-4 + hadi_direction[3] DICTIONARY; HADI_ARC_20261211-1635.md:35 ARC-12; final_script.json B093/B094 via job 5226; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one insertion, ', since just one word has changed' (+6 syl), scope minor, same meaning, no new idea; pace in band on the Ravi ALT take, never time-stretched. Option length 10.17 (0.25 lead + 9.72 take + 0.2 tail) exceeds the 8.449 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 657.859,
+   "rejoin_beat": "B094",
+   "why": "B093 wording: A = current line (34 syl); B appends ', since just one word has changed' (40 syl manual recount, Ravi take 5.07 syl/s speech-only at -35 dB governing, 4.91 at -40 dB, band 4.8-5.4) naming the only on-screen cause (dictionary panel 'travel on' -> 'store', everything else still until the container arrow grows) and setting up B094. Hadi picks in the video."
+  }
+ }
+}

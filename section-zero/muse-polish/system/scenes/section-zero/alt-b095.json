@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B095 (ALT-ADD-B095 row 5411, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, landed alt-b040 shape. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (zero GitHub from this worker); fork/rejoin read from local alt-wt b095-099.json skeleton clock (B095 719.517-726.487 U08 ARC-15, B096 starts 726.487), writer re-reads head, adds root variants/assets $include for alt-b095.json, validates + identity-checks before landing."
+ ],
+ "assets": {
+  "alt-b095-b-cap": {
+   "note": "A/B option caption card on black, NEW verbatim, header 'B095 · ARC-15 · version B (A/B test, skeleton: picture comes in later layers)' unclipped (skeleton placeholder; final render has no burned captions)",
+   "sha256": "c74665ed7dd78b72cf793baa4a347c4e8b9c94547cb6e1e098c2d5fdf88ad6ba",
+   "src": "assets/alt/captions/B095-b.png"
+  },
+  "alt-b095-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 104, words exactly as the option's narration, never fal/clone, not time-stretched; 35 syll manual recount 5+7+23 / 6.88 s speech-only pauses excluded at -35 dBFS governing = 5.09 syll/s, 7.47 s at -40 dBFS = 4.69 syll/s disclosed, band 4.8-5.4 governing; pauses 0.44/0.54/0.25/0.23 s; 48 kHz mono 24-bit, 8.59 s file, span RMS -22.5 dBFS, peak -2.0 dBFS). Named like the future clone take B095-b_hadi.wav, a one-for-one swap only if Hadi approves this wording.",
+   "sha256": "d5bc704b54b7cbbab5f770f726d1d8527357e85d646cade50e83a31b15b350a0",
+   "src": "assets/audio/voice/alt/B095-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b095": {
+   "decided": null,
+   "default": "a",
+   "fork": 719.517,
+   "fork_beat": "B095",
+   "job": "ALT-ADD-B095",
+   "options": [
+    {
+     "beats": [
+      "B095"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B095 in b095-099.json, OLD wording stays default, never replaced."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b095-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b095-b",
+       "time": [
+        0.25,
+        8.84
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b095-b-voice"
+       },
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-15",
+       "audio": {
+        "pace_syll_s": 5.09,
+        "voice": "voice-alt-b095-b"
+       },
+       "end": 9.04,
+       "id": "B095",
+       "start": 0,
+       "unit": "U08",
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b095-b-black"
+         },
+         {
+          "layer": "alt-b095-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "The boat crossed the lake. Now the boat has done something. A direction for that sentence has to carry the lake crossing those five words describe, too."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “the lake crossing those five words describe”",
+     "length": 9.04,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b095-b-black",
+       "time": [
+        0,
+        9.04
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b095-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b095-b-cap",
+       "time": [
+        0,
+        9.04
+       ],
+       "type": "image",
+       "why": "caption card = this option's words"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5411.md ALT-ADD-B095 (from TX-B095 row 5238); context/B095.md picture/on_screen_text/continuity_hint (conceptual_scenes.py:208-223, label 'lake crossing'); HADI_ARC_20261211-1635.md ARC-15; final_script.json B095 (start 763.06, speech 7.0, dur 7.8); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "why": "Exactly one phrase replacement, 'the crossing too' -> 'the lake crossing those five words describe, too' (+7 syl), scope open, same meaning, no new idea; pace in band on the Ravi ALT take, never time-stretched. Option length 9.04 (0.25 lead + 8.59 take + 0.2 tail) exceeds the 6.97 s fork-rejoin slot because sentence pauses are excluded from the governing speech-only pace; the player shifts everything after the rejoin when B is active, default runtime unchanged."
+    }
+   ],
+   "rejoin": 726.487,
+   "rejoin_beat": "B096",
+   "why": "B095 wording: A = current line (28 syl); B replaces 'the crossing too' with 'the lake crossing those five words describe, too' (35 syl manual recount 5+7+23, Ravi take 5.09 syl/s speech-only at -35 dB governing, 4.69 at -40 dB disclosed, band 4.8-5.4) naming what is on screen (five word-arrows The/boat/crossed/the/lake beaming to ROOT, aqua result arrow labelled 'lake crossing') and setting up B096 adding a clause below the same five words. Hadi picks in the video."
+  }
+ }
+}
