@@ -92,6 +92,20 @@
  *                 into this object (after its own keys); a key defined twice is an error (one owner).
  *   File paths are relative to the ROOT scene file, in fragments too (asset srcs likewise). Fragments may
  *   include further fragments. A scene without "$include" is returned unchanged.
+ *
+ * Variants (generic A/B versions of one stretch; full doc compiler/v2/VARIANTS.md):
+ *   variants {<group id>: {fork, rejoin (scene s), default, decided?, options: [
+ *              {id, label, inline: true}                                   the stretch as it is in the timeline, or
+ *              {id, label, length, picture: "own"|"base", beats, nodes, audio}  a complete container on its OWN clock
+ *                                                                          (0 = fork; asset ids from the top-level assets)
+ *            ]}}
+ *   load(url, stage, {alt: {group: option}}) plays the chosen options; with no choice, `decided` else `default`.
+ *   The film then has a VIEWER timeline: before the fork it equals scene time; inside a chosen container the
+ *   container's nodes draw at (viewer - fork) and the scene underneath holds at the fork ("own") or is retimed
+ *   linearly across the container ("base"); after it, scene time = viewer time - (sum of length differences).
+ *   film.spec is the viewer-time copy (beats, audio clips and music edits moved; duration grown) so sound, scrub
+ *   bar and captions follow the choice; film.base is the scene as written. When every chosen option is inline
+ *   (the default case) nothing is transformed: film.spec is the scene object itself and frames are identical.
  */
 'use strict';
 (function () {
@@ -1405,7 +1419,68 @@
     }
   }
 
-  async function load(sceneUrl, stage) {
+  // ---- variants (see header and VARIANTS.md): A/B versions of one stretch on a viewer timeline ----
+  function variantGroups(spec) {
+    return Object.entries(spec.variants || {}).filter(([k, g]) => k[0] !== '_' && g && Array.isArray(g.options))
+      .map(([id, g]) => Object.assign({ id }, g)).sort((a, b) => a.fork - b.fork);
+  }
+  function variantPick(g, choices) {
+    const ids = g.options.map(o => o.id), c = choices && choices[g.id];
+    return ids.includes(c) ? c : (g.decided && ids.includes(g.decided) ? g.decided : g.default);
+  }
+  function variantPlan(spec, choices) {
+    const segs = [], pick = {}; let sh = 0;
+    for (const g of variantGroups(spec)) {
+      const id = variantPick(g, choices), o = g.options.find(x => x.id === id) || g.options[0]; pick[g.id] = o.id;
+      const Lb = g.rejoin - g.fork;
+      if (o.inline) { segs.push({ g, o, inline: true, b0: g.fork, b1: g.rejoin, v0: g.fork + sh, v1: g.rejoin + sh, L: Lb, Lb }); continue; }
+      segs.push({ g, o, b0: g.fork, b1: g.rejoin, v0: g.fork + sh, v1: g.fork + sh + o.length, L: o.length, Lb, own: o.picture !== 'base' });
+      sh += o.length - Lb;
+    }
+    const act = segs.filter(s => !s.inline);
+    const shiftAt = t => act.reduce((d, s) => t >= s.b1 - 1e-9 ? d + s.L - s.Lb : d, 0);       // scene t at/after rejoins
+    const toBase = v => { let d = 0; for (const s of act) { if (v < s.v0) break;
+      if (v < s.v1) return s.own ? s.b0 : s.b0 + (v - s.v0) * s.Lb / s.L; d += s.L - s.Lb; } return v - d; };
+    const toViewer = t => { for (const s of act) if (t >= s.b0 && t < s.b1) return s.v0 + (t - s.b0) * s.L / s.Lb; return t + shiftAt(t); };
+    return { segs, act, pick, shift: sh, toBase, toViewer, shiftAt };
+  }
+  function variantView(spec, P) {
+    if (!P.act.length) return spec;                     // all inline: the scene itself, untouched
+    const inWin = t => P.act.some(s => t >= s.b0 - 1e-6 && t < s.b1 - 1e-6), mv = P.toViewer;
+    const clip = (c, f) => { const o = Object.assign({}, c, { time: c.time.map(f) });
+      if (c.gainKeys) o.gainKeys = c.gainKeys.map(([t, g]) => [f(t), g]);
+      if (c.voices) { o.voices = {}; for (const [k, v] of Object.entries(c.voices)) o.voices[k] = v && typeof v === 'object' && v.time ? Object.assign({}, v, { time: v.time.map(f) }) : v; }
+      return o; };
+    const beats = [];
+    for (const b of spec.beats || []) {
+      if (!('start' in b)) { beats.push(b); continue; }
+      if (inWin(b.start)) continue;                     // owned by the inline option of an active group
+      beats.push(Object.assign({}, b, { start: mv(b.start), end: mv(b.end) }));
+    }
+    for (const s of P.act) for (const b of s.o.beats || []) beats.push(Object.assign({}, b, { start: b.start + s.v0, end: b.end + s.v0, variant: s.g.id + ':' + s.o.id }));
+    beats.sort((p, q) => ('start' in p ? p.start : -1) - ('start' in q ? q.start : -1));
+    const audio = [];
+    for (const c of spec.audio || []) { if (inWin((c.time[0] + c.time[1]) / 2)) continue; audio.push(clip(c, mv)); }
+    for (const s of P.act) for (const c of s.o.audio || []) audio.push(clip(c, t => t + s.v0));
+    let music = spec.music;
+    if (music && music.edits && music.grid) {           // later edits move with the film; a segment spanning a changed
+      const E0 = music.edits, E = E0.map(e => Object.assign({}, e, { at: e.at + P.shiftAt(e.at) }));   // stretch keeps meeting
+      for (let k = 0; k + 1 < E.length; k++) { const d = (E[k + 1].at - E[k].at) - (E0[k + 1].at - E0[k].at);   // the next one
+        if (Math.abs(d) > 1e-6) E[k].bars = [E[k].bars[0], E[k].bars[1] + d / music.grid.bar_s]; }      // (fractional bar: viewer only)
+      music = Object.assign({}, music, { edits: E });
+      if (music.fadeOut) music.fadeOut = Object.assign({}, music.fadeOut, { at: mv(music.fadeOut.at) });
+    }
+    const integ = spec.integration && typeof spec.integration.playUntil === 'number'
+      ? Object.assign({}, spec.integration, { playUntil: mv(spec.integration.playUntil) }) : spec.integration;
+    return Object.assign({}, spec, { duration: spec.duration + P.shift, beats, audio, music, integration: integ });
+  }
+  function parseAlt(q) {                                // "group:option,group2:option" (URL ?alt=) -> {group: option}
+    const o = {}; for (const p of String(q || '').split(',')) { const i = p.indexOf(':'); if (i > 0) o[p.slice(0, i).trim()] = p.slice(i + 1).trim(); }
+    return o;
+  }
+  const formatAlt = c => Object.entries(c || {}).map(([g, o]) => g + ':' + o).join(',');
+
+  async function load(sceneUrl, stage, opt = {}) {
     const spec = await resolveIncludes(await (await fetch(sceneUrl)).json(), sceneUrl);
     if (spec.format !== 'muse-scene/2') throw Error('not a muse-scene/2 file');
     const [W, H] = spec.size;
@@ -1434,15 +1509,30 @@
       gradeCM.setAttribute('values', vals.map(v => v.toFixed(6)).join(' '));
     };
     const draw = await scene.build(spec.root, host);
+    // variant containers: every non-inline option is built once, on top of the film, on its own clock (hidden unless chosen)
+    const optDraws = [];
+    for (const g of variantGroups(spec)) for (const o of g.options) if (!o.inline)
+      optDraws.push({ g: g.id, o: o.id, draw: await scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o.nodes || [] }, host) });
     const fps = spec.fps || 30;
-    const frames = Math.round(spec.duration * fps);
-    return {
-      spec, fps, frames,
-      async renderTime(t) { scene.now = t; scene.post = []; scene.geom = {}; grade(t); await draw(t); for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
+    let P = variantPlan(spec, opt.alt), view = variantView(spec, P);
+    const film = {
+      get spec() { return view; }, base: spec, fps, get frames() { return Math.round(view.duration * fps); },
+      // A/B: groups on the viewer timeline (fork/rejoin in viewer seconds) and the current pick
+      variants() { return P.segs.map(s => ({ id: s.g.id, fork: s.v0, rejoin: s.v1, pick: s.o.id, decided: s.g.decided || null, default: s.g.default,
+        forkBeat: s.g.fork_beat, rejoinBeat: s.g.rejoin_beat, options: s.g.options.map(o => ({ id: o.id, label: o.label || o.id, inline: !!o.inline })) })); },
+      choices() { return Object.assign({}, P.pick); },
+      setChoices(c) { P = variantPlan(spec, c); view = variantView(spec, P); return view; },
+      toBase: v => P.toBase(v), toViewer: t => P.toViewer(t),
+      async renderTime(v) {
+        const t = P.act.length ? P.toBase(v) : v;
+        scene.now = t; scene.post = []; scene.geom = {}; grade(t); await draw(t);
+        for (const d of optDraws) { const s = P.act.find(x => x.g.id === d.g && x.o.id === d.o && v >= x.v0 && v < x.v1); const u = s ? v - s.v0 : -1; await d.draw(u, u); }
+        for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
       async renderFrame(i) { await this.renderTime(i / fps); },
       // read-only debug export (probes): per space3d node its strokes in frame px; per anchored node its box
       async geometry(t) { await this.renderTime(t); const a = {}; for (const [id, f] of scene.anchorFns) a[id] = f(t).map(z => +z.toFixed(2)); return { t, spaces: JSON.parse(JSON.stringify(scene.geom)), anchors: a }; },
     };
+    return film;
   }
-  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes };
+  window.MuseScene = { _space3d: { Space3D, curveSamples, bundleRoads }, load, sample, mapClock, resolveIncludes, variantPlan, variantView, parseAlt, formatAlt };
 })();

@@ -28,6 +28,16 @@ Checks and reports violations (exit code 1 if any ERROR):
               every clip variant asset exists (ERROR); a clip whose variants are all empty WARNs; per mode, clips that
               fall back to another key than the mode's `expect` are counted in ONE warning; a variant whose take is
               longer than its clip window by >0.15 s (would be cut) or more than 3 % shorter than it (timeline mismatch) WARNs
+  variants    (compiler/v2/VARIANTS.md) every group: fork_beat / rejoin_beat exist, rejoin_beat is the beat after the
+              stretch, fork/rejoin = those beats' start times; options have unique ids; default names an option;
+              decided is null or an option; exactly one inline option whose beats are the timeline beats from fork_beat
+              up to rejoin_beat; every other option is self-contained: length > 0, beats contiguous 0..length with
+              narration, every layer a node of the option, every node/audio asset in assets and on disk, every audio
+              clip inside 0..length, node ids unique across the film. A decided non-inline option WARNs (needs an
+              ALT-SELECT splice before the final render, which plays only inline content).
+  runtime     (plans/context/RUNTIME_BUDGET.md, Hadi 2026-12-11 22:01) printed two ways: default-only, and with every
+              group marked "sequence": true played in full (all its non-inline options added). Either past 17:00 (reserve
+              line) WARNs, past 20:00 (cap) is an ERROR.
 Anything marked "draft: needs Hadi" is counted and listed as INFO (not an error).
 """
 import json, sys, os, argparse
@@ -284,6 +294,79 @@ def main():
         elif isinstance(o, str) and 'needs Hadi' in o: info.append(p)
     for k in ('objective', 'story', 'units', 'beats'): drafts(s.get(k), k)
 
+    # variants (A/B versions of one stretch, compiler/v2/VARIANTS.md)
+    VG = s.get('variants') or {}
+    if VG and not isinstance(VG, dict): E('variants: must be an object {group id: group}')
+    else:
+        bmap = {b['id']: b for b in beats}; border = [b['id'] for b in beats]
+        film_ids = set(_all_ids(s.get('root', {}))) if s.get('root') else set()
+        for gid, g in VG.items():
+            if gid.startswith('_'): continue
+            w = f'variants.{gid}'
+            for k in ('fork_beat', 'rejoin_beat', 'default', 'options'):
+                if not g.get(k): E(f'{w}: {k} missing')
+            fb, rb = bmap.get(g.get('fork_beat')), bmap.get(g.get('rejoin_beat'))
+            if g.get('fork_beat') and not fb: E(f'{w}: fork_beat {g.get("fork_beat")} does not exist')
+            if g.get('rejoin_beat') and not rb: E(f'{w}: rejoin_beat {g.get("rejoin_beat")} (rejoin) does not exist')
+            if fb and abs(g.get('fork', -1) - fb['start']) > 1e-3: E(f'{w}: fork {g.get("fork")} != {fb["id"]} start {fb["start"]}')
+            if rb and abs(g.get('rejoin', -1) - rb['start']) > 1e-3: E(f'{w}: rejoin {g.get("rejoin")} != {rb["id"]} start {rb["start"]}')
+            opts = g.get('options') or []; oids = [o.get('id') for o in opts]
+            if len(set(oids)) != len(oids): E(f'{w}: option ids not unique')
+            if len(opts) < 2: E(f'{w}: needs at least 2 options')
+            if g.get('default') and g['default'] not in oids: E(f'{w}: default {g["default"]} is not an option')
+            if g.get('decided') is not None and g['decided'] not in oids: E(f'{w}: decided {g["decided"]} is not an option')
+            span = border[border.index(fb['id']):border.index(rb['id'])] if fb and rb and border.index(fb['id']) < border.index(rb['id']) else None
+            if fb and rb and span is None: E(f'{w}: rejoin_beat must come after fork_beat')
+            inl = [o for o in opts if o.get('inline')]
+            if len(inl) != 1: E(f'{w}: exactly one inline option (the timeline as it is) required, found {len(inl)}')
+            elif span is not None and inl[0].get('beats') != span: E(f'{w}: inline option {inl[0].get("id")} beats {inl[0].get("beats")} != timeline {span}')
+            for o in opts:
+                if o.get('inline'): continue
+                ow = f'{w}.{o.get("id")}'; L = o.get('length') or 0
+                if not L > 0: E(f'{ow}: length missing'); continue
+                if o.get('picture', 'own') not in ('own', 'base'): E(f'{ow}: picture must be own or base')
+                ob_ = o.get('beats') or []
+                if not ob_: E(f'{ow}: no beats (an option is a complete container)')
+                pe = 0.0
+                for b in ob_:
+                    if abs(b.get('start', -1) - pe) > 1e-3: E(f'{ow}: beat {b.get("id")} starts {b.get("start")}, expected {pe}')
+                    pe = b.get('end', pe)
+                    if not (b.get('written') or {}).get('narration'): E(f'{ow}: beat {b.get("id")} has no narration')
+                if ob_ and abs(pe - L) > 1e-3: E(f'{ow}: beats end {pe}, length {L}')
+                nids = set()
+                for n in o.get('nodes') or []:
+                    nids |= set(_all_ids(n))
+                    walk(n, ow + '.nodes')
+                    if n.get('id') in film_ids: E(f'{ow}: node id {n.get("id")} also in the film')
+                    tm = n.get('time')
+                    if tm and (tm[0] < -1e-6 or tm[1] > L + 1e-6): E(f'{ow}: node {n.get("id")} time {tm} outside 0..{L}')
+                for b in ob_:
+                    for Ly in (b.get('visual') or {}).get('layers', []):
+                        if Ly.get('layer') not in nids: E(f'{ow}: beat layer {Ly.get("layer")} is not a node of the option')
+                if not o.get('audio'): Wn(f'{ow}: no audio (the stretch would be silent)')
+                for c in o.get('audio') or []:
+                    if c.get('asset') not in assets: E(f'{ow}: audio {c.get("id")} asset {c.get("asset")} missing')
+                    elif not os.path.exists(os.path.join(base, assets[c['asset']]['src'])): E(f'{ow}: audio {c.get("id")} file missing')
+                    if c['time'][0] < -1e-6 or c['time'][1] > L + 1e-6: E(f'{ow}: audio {c.get("id")} time {c["time"]} outside 0..{L}')
+            if g.get('decided') and g['decided'] not in [o.get('id') for o in inl]:
+                Wn(f'{w}: decided {g["decided"]} is not inline yet: run its ALT-SELECT splice before the final render')
+
+    # runtime budget (Hadi 2026-12-11 22:01, plans/context/RUNTIME_BUDGET.md): cap 20:00, reserve line 17:00.
+    # Alternatives add no runtime (only the default plays); a group marked "sequence": true (ALT-SEQUENCE planned,
+    # both versions one after the other) adds every non-inline option's full length.
+    def mmss(x): return f'{int(x // 60)}:{x % 60:06.3f}'
+    rt_def = max([s.get('duration') or 0] + [b['end'] for b in beats])
+    seq_add = 0.0; seq_g = []
+    if isinstance(VG, dict):
+        for gid, g in VG.items():
+            if gid.startswith('_') or not isinstance(g, dict) or not g.get('sequence'): continue
+            add = sum((o.get('length') or 0) for o in g.get('options') or [] if not o.get('inline'))
+            seq_add += add; seq_g.append(f'{gid} +{add:.3f}s')
+    rt_seq = rt_def + seq_add
+    for nm, v in (('default-only', rt_def), ('with ALT-SEQUENCE groups in full', rt_seq)):
+        if v > 1200 + 1e-6: E(f'runtime {nm} {mmss(v)} is over the 20:00 cap (RUNTIME_BUDGET.md)')
+        elif v > 1020 + 1e-6: Wn(f'runtime {nm} {mmss(v)} is past the 17:00 reserve line (keep >=3:00 for serialized A/B, RUNTIME_BUDGET.md)')
+
     # motion smoothness (frame grid): stop-start at in-between keys, axes stopping while the other
     # moves (non-coinciding in-between keys), 1-frame back-steps and jumps, 0->1 opacity pops,
     # stage-grade steps. Every hit is an error: a move must be one continuous move.
@@ -297,6 +380,8 @@ def main():
     for x in errs: print('ERROR  ', x)
     for x in warns: print('WARN   ', x)
     print(f'INFO    {len(info)} fields marked "draft: needs Hadi"')
+    print(f'RUNTIME default-only {mmss(rt_def)} ({rt_def:.3f} s) | with ALT-SEQUENCE groups in full {mmss(rt_seq)} ({rt_seq:.3f} s)'
+          + (f' [{", ".join(seq_g)}]' if seq_g else ' [no sequence groups]') + f' | cap 20:00, reserve line 17:00, reserve left {mmss(max(0, 1020 - rt_seq))}')
     print(f'SUMMARY {len(errs)} errors, {len(warns)} warnings; {len(beats)} beats, {len(units)} units, '
           f'{len(s.get("story", {}).get("motifs", []))} motifs, {len(root_ids)} root layers'
           + ('' if smooth_hits is None else f'; smoothness hits {len(smooth_hits)}'))

@@ -1,0 +1,220 @@
+{
+ "_readme": [
+  "A/B variants for B040 (ALT-ADD-B040, Hadi 2026-12-11 21:29: alternative transcripts/audio coexist; the player offers them with a 3-2-1 countdown before the fork and a 'watch the other version' button at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline); A2 and B are complete beat containers on their own local clock (0 = fork)."
+ ],
+ "variants": {
+  "alt-b040": {
+   "why": "B040 pace and wording: the current Ravi line runs 7.1 syll/s (band 4.8-5.4); A2 = same words at band pace, B = Hadi's walkthrough wording, also at band pace. Hadi picks in the video.",
+   "job": "ALT-ADD-B040",
+   "fork_beat": "B040",
+   "rejoin_beat": "B041",
+   "fork": 278.907,
+   "rejoin": 281.557,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B040"
+     ],
+     "why": "The current film: the B040 skeleton unit in b040-045.json (Ravi placeholder J0084, words == final_script)."
+    },
+    {
+     "id": "a2",
+     "label": "A2 · same words, slower",
+     "picture": "own",
+     "length": 2.68,
+     "why": "Same words as A, Ravi take at band pace (A measured 7.1 syll/s: 10 syll over 1.41 s of speech; band 4.8–5.4)",
+     "src": "src: plans/context/B040.md aud.pace (6.17 syll/s clone take, too fast; never time-stretch) + MEMORY pace band 4.8–5.4",
+     "beats": [
+      {
+       "id": "B040",
+       "unit": "U04",
+       "start": 0,
+       "end": 2.68,
+       "arc": "ARC-4",
+       "written": {
+        "narration": "Let’s keep a picture of this pattern, too."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b040-a2-black"
+         },
+         {
+          "layer": "alt-b040-a2-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b040-a2",
+        "pace_syll_s": 5.03
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b040-a2-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        2.68
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b040-a2-cap",
+       "type": "image",
+       "asset": "alt-b040-a2-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        2.68
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b040-a2",
+       "asset": "alt-b040-a2-voice",
+       "time": [
+        0.25,
+        2.48
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b040-a2-voice",
+        "previous": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "label": "B · “take another picture”",
+     "picture": "own",
+     "length": 2.85,
+     "why": "Hadi's own walkthrough words for this moment; drops \"too\" (which pointed back to B033) in favour of \"another\", which does the same job and is easier to say",
+     "src": "src: hadi-chat 2026-12-11 13:52, plans/context/HADI_WALKTHROUGH_20261211-1352.md:12 \"we take another picture of it\"; B033 motif \"Let's keep that picture for later.\" (final_script.json:325)",
+     "beats": [
+      {
+       "id": "B040",
+       "unit": "U04",
+       "start": 0,
+       "end": 2.85,
+       "arc": "ARC-4",
+       "written": {
+        "narration": "Let’s take another picture of this pattern."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b040-b-black"
+         },
+         {
+          "layer": "alt-b040-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b040-b",
+        "pace_syll_s": 5.09
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b040-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        2.85
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b040-b-cap",
+       "type": "image",
+       "asset": "alt-b040-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        2.85
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b040-b",
+       "asset": "alt-b040-b-voice",
+       "time": [
+        0.25,
+        2.65
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b040-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b040-a2-voice": {
+   "src": "assets/audio/voice/alt/B040-a2_ravi.wav",
+   "sha256": "70eb7bcc1dc5feb285d822a36c2003ec77ce012704ceff99d82af6d5b3f71db5",
+   "note": "Ravi TTS draft for A/B (tts speak, words exactly as the option's narration, not time-stretched; 10 syll / 1.99 s speech = 5.03 syll/s). Named like the future clone take B040-a2_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b040-a2-cap": {
+   "src": "assets/alt/captions/B040-a2.png",
+   "sha256": "8acbe65aab9a1f8d6dd17e0a1116d232fb7e9925559d599f08375c2f5bfc5799",
+   "note": "A/B option caption card on black (skeleton placeholder; final render has no burned captions)"
+  },
+  "alt-b040-b-voice": {
+   "src": "assets/audio/voice/alt/B040-b_ravi.wav",
+   "sha256": "c5894ffdd19255fc402e69712987689534ca7bb615ab693c23f52dd0194086cc",
+   "note": "Ravi TTS draft for A/B (tts speak, words exactly as the option's narration, not time-stretched; 11 syll / 2.16 s speech = 5.09 syll/s). Named like the future clone take B040-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b040-b-cap": {
+   "src": "assets/alt/captions/B040-b.png",
+   "sha256": "a9b24162f2683568a47688329e9d6ec2989de23d55510c4d49e0c4730900057d",
+   "note": "A/B option caption card on black (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

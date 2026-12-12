@@ -118,7 +118,32 @@
   #ml-msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;background:rgba(160,60,20,.9);
     padding:6px 12px;border-radius:6px;font-size:13px;display:none;max-width:92vw;box-sizing:border-box;text-align:center}
   #ml-msg .note+.note{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3)}
-  #ml-msg .note.tap{cursor:pointer;text-decoration:none;outline:1px solid rgba(255,255,255,.5);outline-offset:3px;border-radius:3px}`;
+  #ml-msg .note.tap{cursor:pointer;text-decoration:none;outline:1px solid rgba(255,255,255,.5);outline-offset:3px;border-radius:3px}
+  /* A/B versions (generic: shown only when the scene declares "variants"). Same BDA style as the loading page: Verdana
+     >=18 px, cream on warm dark grey, buttons >=56 px tall, one idea per line. Panel = centred on the picture,
+     never wider than the screen; in portrait it may run past the picture into the empty space around it. */
+  #ml-alt{position:fixed;z-index:2147483647;display:none;width:min(94vw,560px);transform:translate(-50%,-50%);
+    background:rgba(28,26,23,.94);color:#f3ead8;border:2px solid #e9b35f;border-radius:16px;padding:14px 16px 16px;
+    font:19px/1.45 Verdana,Tahoma,"Segoe UI",system-ui,sans-serif;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+  #ml-alt.on{display:block}
+  #ml-alt .hd{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+  #ml-alt .n{position:static;flex:none;width:56px;height:56px;border-radius:50%;background:#e9b35f;color:#1c1a17;
+    font:700 32px/56px Verdana,Tahoma,system-ui,sans-serif;text-align:center;pointer-events:none}
+  #ml-alt .n:empty{display:none}
+  #ml-alt .q{font-weight:700;font-size:20px;line-height:1.35}
+  #ml-alt .opts{display:flex;flex-direction:column;gap:10px}
+  #ml-alt button{width:100%;min-height:56px;border:2px solid #5a5244;border-radius:12px;background:#2a2621;color:#f3ead8;
+    font:600 19px/1.3 Verdana,Tahoma,system-ui,sans-serif;padding:8px 14px;text-align:left;cursor:pointer}
+  #ml-alt button.cur{border-color:#e9b35f;background:#3a3122} #ml-alt button.cur::before{content:"\\25B6\\00a0";color:#e9b35f}
+  #ml-alt button.go{background:#e9b35f;color:#1c1a17;border-color:#e9b35f}
+  #ml-alt button.ghost{min-height:48px;font-size:17px;background:transparent;color:#d8ccb4}
+  #ml-alt button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #ml-alt .ft{margin:8px 0 0;font-size:16px;color:#b9ae98;line-height:1.4}
+  #ml-alts{display:none;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px} #ml-alts.on{display:flex}
+  #ml-ui #ml-alts button{font:600 15px Verdana,Tahoma,system-ui,sans-serif;min-height:40px;border-radius:999px;padding:6px 12px;
+    background:#3a3122;border-color:#e9b35f;color:#f3ead8}
+  body.ml-land #ml-alt{font-size:17px;padding:10px 12px 12px;transform:translate(-50%,-64%)} body.ml-land #ml-alt button{min-height:48px;font-size:17px}
+  body.ml-land #ml-alt .n{width:46px;height:46px;font-size:26px;line-height:46px}`;
   const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -186,8 +211,8 @@
         <button id="ml-go">&#9654;&nbsp; Play</button>
         <fieldset id="ml-vm" role="radiogroup" aria-labelledby="ml-vm-l"><legend id="ml-vm-l">Voice</legend><div class="opts"></div><small class="note"></small></fieldset><small id="ml-load-s"></small></div></div>
         <div id="ml-log"><div class="in" id="ml-log-in"></div></div></div>
-      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div>
-      <div id="ml-ui" class="hide"><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
+      <div id="ml-big" aria-hidden="true"></div><div id="ml-msg"></div><div id="ml-badge"></div><div id="ml-hint">Tap for full screen</div><div id="ml-alt" role="dialog" aria-live="polite"></div>
+      <div id="ml-ui" class="hide"><div id="ml-alts" aria-label="A/B versions"></div><div id="ml-scrub"><div class="track"></div><div class="fill"></div></div>
         <div id="ml-row"><button id="ml-play">&#9654; Play</button><button id="ml-prev" title="previous beat">&#9198;</button>
         <button id="ml-next" title="next beat">&#9197;</button><span id="ml-time">0:00.0</span><span id="ml-beat"></span>
         <select id="ml-beats"></select><button id="ml-voice" title="voice"></button><button id="ml-fs" title="full screen">&#x26F6;</button></div></div>`;
@@ -267,30 +292,35 @@
     if (!o.spec && failed) for (const a of Object.values(spec0.assets || {})) if (a && a.src) a.src = new URL(a.src, sceneBase).href;
     const loadUrl = (o.spec || failed) ? URL.createObjectURL(new Blob([JSON.stringify(spec0)], { type: 'application/json' })) : o.sceneUrl;
     prog(.85, .9, 0, 'building the film');
-    const film = await MuseScene.load(loadUrl, stage);
-    const spec = film.spec, fps = film.fps;
+    // A/B variants (generic): ?alt=group:option[,group:option] picks versions; none = each group's decided/default
+    const qs0 = new URLSearchParams(location.search);
+    const film = await MuseScene.load(loadUrl, stage, { alt: MuseScene.parseAlt(qs0.get('alt') || o.alt || '') });
+    let spec = film.spec; const fps = film.fps;
     // integration.playUntil (generic): the live page plays only the verified prefix of a longer timeline.
     // A beat id = that beat's end (follows time-inserts), a number = seconds; ?full=1 plays the whole timeline.
-    const dur = (() => {
+    const durOf = spec => {
       const pu = (spec.integration || {}).playUntil, full = new URLSearchParams(location.search).get('full') === '1';
       if (full || pu == null) return spec.duration;
       const b = typeof pu === 'string' ? (spec.beats || []).find(x => x.id === pu) : null;
       const e = b ? b.end : (typeof pu === 'number' ? pu : spec.duration);
       return Math.max(0, Math.min(spec.duration, e));
-    })();
-    const specPlay = dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
+    };
+    let dur = durOf(spec);
+    const playSpec = () => dur < spec.duration ? Object.assign({}, spec, { duration: dur }) : spec;
+    const specPlay = playSpec();
     // voice mode: ?voice=<mode> or o.voice, else the scene's default (MuseAudio picks one variant per clip)
     const audio = MuseAudio.create(specPlay, o.sceneUrl || location.href, { voice: new URLSearchParams(location.search).get('voice') || o.voice });
     prog(.9, 1, 0, 'sound');
     await audio.load((d, n) => prog(.9, 1, d / Math.max(1, n), `sound ${d} / ${n}`));
     window.museLive = { loadSeconds: (performance.now() - t0load) / 1000, assets: nAssets, failedFetches: failed, retriedFetches: retried, recovered: again.length - failed, missing, notLoaded };
-    const beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
+    let beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
     const review = o.review && window.museReview;
     let capEl = null;
     // overlay box = exactly the letterboxed video frame, so header/captions scale with the picture, not the screen
     const ovBox = document.createElement('div'); ovBox.style.cssText = 'position:fixed;pointer-events:none;z-index:5'; document.body.append(ovBox);
-    if (review) { const r = museReview.init({ header: { title: o.title || '', version: o.version || '', section: 'live' }, fps, beats, captions: captions(spec) }, ovBox);
-      capEl = r && r.lastElementChild; }
+    const reviewInit = () => { if (!review) return; const r = museReview.init({ header: { title: o.title || '', version: o.version || '', section: 'live' }, fps, beats, captions: captions(spec) }, ovBox);
+      capEl = r && r.lastElementChild; };
+    reviewInit();
     // layout: portrait = badge strip, picture, control bar underneath; landscape = picture fills the screen
     const [W, H] = spec.size;
     const ui = $('ml-ui'), big = $('ml-big'), scrub = $('ml-scrub'), fill = scrub.querySelector('.fill');
@@ -313,13 +343,17 @@
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => fit()); ro.observe(ui); ro.observe(badge); }
     // UI
     const knob = document.createElement('div'); knob.className = 'knob'; scrub.append(knob);
-    let lastUnit = null;
-    for (const b of beats) {
-      const k = document.createElement('div'); k.className = 'tick' + (b.unit !== lastUnit ? ' u' : ''); lastUnit = b.unit;
-      k.style.left = (100 * b.start / dur) + '%'; k.title = b.id; scrub.append(k);
-    }
     const sel = $('ml-beats');
-    sel.innerHTML = '<option value="">Jump to beat…</option>' + beats.map(b => `<option value="${esc(b.id)}">${esc(b.id)} ${esc(fmt(b.start))} ${esc(b.title || '')}</option>`).join('');
+    const beatUi = () => {
+      scrub.querySelectorAll('.tick').forEach(k => k.remove());
+      let lastUnit = null;
+      for (const b of beats) {
+        const k = document.createElement('div'); k.className = 'tick' + (b.unit !== lastUnit ? ' u' : ''); lastUnit = b.unit;
+        k.style.left = (100 * b.start / dur) + '%'; k.title = b.id; scrub.append(k);
+      }
+      sel.innerHTML = '<option value="">Jump to beat…</option>' + beats.map(b => `<option value="${esc(b.id)}">${esc(b.id)} ${esc(fmt(b.start))} ${esc(b.title || '')}</option>`).join('');
+    };
+    beatUi();
     const beatAt = t => beats.find(b => t >= b.start && t < b.end) || (t >= dur - 1e-6 ? beats[beats.length - 1] : null);
     let t = 0, playing = false, busy = false, want = null, hideTimer = 0;
     const capLift = () => { if (!capEl) return; const r = ovBox.getBoundingClientRect(), over = r.bottom - (innerHeight - (ui.classList.contains('hide') ? 0 : ui.offsetHeight));
@@ -340,7 +374,9 @@
     };
     const setUrl = () => {
       const q = new URLSearchParams(location.search); const b = beatAt(t);
-      q.set('t', b && Math.abs(b.start - t) < 0.05 ? b.id : t.toFixed(2)); history.replaceState(null, '', '?' + q.toString());
+      q.set('t', b && Math.abs(b.start - t) < 0.05 ? b.id : t.toFixed(2));
+      const ch = altChanged(); if (ch) q.set('alt', ch); else q.delete('alt');
+      history.replaceState(null, '', '?' + q.toString());
     };
     // Play never waits on sound (generic): if the browser will not start or advance audio (no output device, blocked
     // AudioContext, no AudioWorklet), the picture plays on the wall clock, silently, with an honest tap-to-retry notice.
@@ -419,7 +455,8 @@
     };
     const loop = async () => {
       if (!playing) return;
-      t = clock(); paint();
+      t = clock(); paint(); altTick(t);
+      if (altBusy) return;
       if (t >= dur - 1 / fps) { pause(); return; }
       await draw(t); requestAnimationFrame(loop);
     };
@@ -501,6 +538,93 @@
       else if (e.key === 'f') $('ml-fs').onclick();
       show();
     });
+    // ---- A/B versions (generic; film.variants() lists groups on the viewer timeline). Before a fork: 3-2-1 countdown
+    // with one big button per version; no tap = the current one plays. At the rejoin: "watch the other version from a
+    // bit before" with its own countdown; once every version was seen: "Keep A / Keep B" (?pick= in the URL, to tell
+    // the editor). Switching rebuilds sound + timeline in the page (no reload) and resumes at the right moment.
+    const altBox = $('ml-alt'), altChips = $('ml-alts'), PRE = 3, BACK = 4, AFTER = 5;
+    let altBusy = false, altKey = '', altSeen = {}, altSkipFork = {}, altClosed = {};
+    const groups = () => film.variants();
+    const optLabel = (G, id) => { const x = G.options.find(z => z.id === id); return x ? x.label : id; };
+    function altChanged() { const c = film.choices(), d = {}; for (const G of groups()) if (c[G.id] !== (G.decided || G.default)) d[G.id] = c[G.id]; return MuseScene.formatAlt(d); }
+    const altChipsPaint = () => {
+      const gs = groups(); altChips.classList.toggle('on', gs.length > 0);
+      altChips.innerHTML = gs.length ? '<span style="font:700 14px Verdana,system-ui;color:#e9b35f">A/B</span>' + gs.map(G =>
+        `<button data-g="${esc(G.id)}" title="tap to switch version">${esc(G.forkBeat || G.id)}: ${esc(optLabel(G, G.pick))}</button>`).join('') : '';
+      altChips.querySelectorAll('button').forEach(b => b.onclick = () => { const G = groups().find(x => x.id === b.dataset.g); if (!G) return;
+        const ids = G.options.map(x => x.id), nx = ids[(ids.indexOf(G.pick) + 1) % ids.length]; altSwitch(G.id, nx, null); });
+      try { fit(); } catch (e) {}
+    };
+    const altHide = () => { if (altKey) { altKey = ''; altBox.classList.remove('on'); altBox.innerHTML = ''; } };
+    const altPlace = () => { const r = ovBox.getBoundingClientRect(); altBox.style.left = (r.left + r.width / 2) + 'px'; altBox.style.top = (r.top + r.height / 2) + 'px'; };
+    const altShow = (key, n, html, wire) => {
+      altPlace();
+      if (altKey === key) { const e = altBox.querySelector('.n'); if (e) e.textContent = n; return; }
+      altKey = key; altBox.innerHTML = html.replace('%N%', n); altBox.classList.add('on'); wire(altBox);
+    };
+    // switch group g to option id; resume at viewer time `at` (null = same scene moment, or the fork if inside the group)
+    async function altSwitch(g, id, at, skipFork) {
+      if (altBusy) return; altBusy = true; altHide();
+      const was = playing || !!starting, G0 = groups().find(x => x.id === g), tb = film.toBase(t), inG = G0 && t >= G0.fork && t < G0.rejoin;
+      if (playing) { tok++; audio.stop(); playing = false; } cancelStart();
+      msg('Loading version ' + optLabel(G0, id) + '\u2026', null, 'alt');
+      try {
+        const c = film.choices(); c[g] = id; spec = film.setChoices(c); dur = durOf(spec);
+        beats = (spec.beats || []).filter(b => 'start' in b && 'end' in b && b.start < dur);
+        beatUi(); reviewInit(); await audio.setSpec(playSpec());
+        const G = groups().find(x => x.id === g);
+        t = at != null ? at : inG ? G.fork : film.toViewer(tb); t = Math.max(0, Math.min(dur, t));
+        if (skipFork) altSkipFork[g] = true;
+      } catch (e) { console.warn('muse live: A/B switch failed', e); msg('Could not load that version', null, 'alt'); altBusy = false; return; }
+      msg('', null, 'alt'); altBusy = false; altChipsPaint(); paint(); setUrl(); await draw(t);
+      if (was) play();
+    }
+    function altTick(tt) {
+      if (altBusy) return;
+      for (const G of groups()) {
+        const others = G.options.filter(x => x.id !== G.pick);
+        if (!others.length) continue;
+        if (tt >= G.fork - PRE && tt < G.fork && !altSkipFork[G.id] && !altClosed[G.id + '@f']) {
+          const n = Math.max(1, Math.ceil(G.fork - tt));
+          altShow(G.id + '@f', n, `<div class="hd"><div class="n">%N%</div><div class="q">Two versions of ${esc(G.forkBeat || G.id)} are coming. Which one?</div></div>
+            <div class="opts">${G.options.map(x => `<button data-o="${esc(x.id)}" class="${x.id === G.pick ? 'cur' : ''}">${esc(x.label)}</button>`).join('')}</div>
+            <div class="ft">No tap: ${esc(optLabel(G, G.pick))} plays.</div>`,
+            box => box.querySelectorAll('button[data-o]').forEach(b => b.onclick = e => { e.stopPropagation();
+              if (b.dataset.o === G.pick) { altClosed[G.id + '@f'] = true; altHide(); } else altSwitch(G.id, b.dataset.o, G.fork); }));
+          return;
+        }
+        if (tt >= G.rejoin && tt < G.rejoin + AFTER && !altClosed[G.id + '@r']) {
+          (altSeen[G.id] = altSeen[G.id] || new Set()).add(G.pick);
+          const n = Math.max(1, Math.ceil(G.rejoin + AFTER - tt)), all = G.options.every(x => altSeen[G.id].has(x.id));
+          const nx = others.find(x => !altSeen[G.id].has(x.id)) || others[0];
+          altShow(G.id + '@r' + (all ? 'k' : ''), n, all
+            ? `<div class="hd"><div class="n">%N%</div><div class="q">You saw every version of ${esc(G.forkBeat || G.id)}. Which one stays?</div></div>
+               <div class="opts">${G.options.map(x => `<button data-k="${esc(x.id)}">Keep ${esc(x.label)}</button>`).join('')}
+               <button class="ghost" data-w="${esc(nx.id)}">Watch ${esc(nx.label)} again</button></div>`
+            : `<div class="hd"><div class="n">%N%</div><div class="q">That was ${esc(optLabel(G, G.pick))}.</div></div>
+               <div class="opts"><button class="go" data-w="${esc(nx.id)}">Watch ${esc(nx.label)} from a bit before</button>
+               <button class="ghost" data-x="1">Keep going</button></div>`,
+            box => {
+              box.querySelectorAll('button[data-w]').forEach(b => b.onclick = e => { e.stopPropagation(); altClosed[G.id + '@r'] = false;
+                altSwitch(G.id, b.dataset.w, Math.max(0, G.fork - BACK), true); });
+              box.querySelectorAll('button[data-x]').forEach(b => b.onclick = e => { e.stopPropagation(); altClosed[G.id + '@r'] = true; altHide(); });
+              box.querySelectorAll('button[data-k]').forEach(b => b.onclick = e => { e.stopPropagation(); altClosed[G.id + '@r'] = true;
+                const q = new URLSearchParams(location.search), pk = MuseScene.parseAlt(q.get('pick')); pk[G.id] = b.dataset.k;
+                q.set('pick', MuseScene.formatAlt(pk)); history.replaceState(null, '', '?' + q.toString());
+                if (b.dataset.k !== G.pick) altSwitch(G.id, b.dataset.k, null); else altHide();
+                msg(`Picked ${optLabel(G, b.dataset.k)} for ${G.forkBeat || G.id}. Send this link to the editor.`, null, 'alt');
+                setTimeout(() => msg('', null, 'alt'), 6000); });
+            });
+          return;
+        }
+        if (tt >= G.rejoin + AFTER || tt < G.fork - PRE - 1) { if (altSkipFork[G.id] && tt >= G.rejoin + AFTER) altSkipFork[G.id] = false;
+          if (tt < G.fork - PRE - 1 || tt >= G.rejoin + AFTER) { delete altClosed[G.id + '@f']; delete altClosed[G.id + '@r']; } }
+      }
+      altHide();
+    }
+    altBox.addEventListener('click', e => e.stopPropagation());
+    altChipsPaint();
+    window.museLive.alt = { groups, choices: () => film.choices(), set: altSwitch, tick: altTick, show: tt => { altKey = ''; altTick(tt); } };
     // ---- voice-mode controls (loading page radio pair + paused-controls button); labels come from the scene JSON
     const VM = audio.modes, vmKeys = VM && audio.voice ? Object.keys(VM.modes) : [];
     const vmLabel = k => (VM.modes[k] && VM.modes[k].label) || k;

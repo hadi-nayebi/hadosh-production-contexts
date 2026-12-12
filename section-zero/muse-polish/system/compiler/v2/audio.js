@@ -302,7 +302,7 @@
   }
 
   function create(spec0, sceneUrl, opt = {}) {
-    const dur = spec0.duration;
+    let dur = spec0.duration;
     let ctx = null, buffers = {}, live = [], c0 = 0, T0 = 0;
     let gen = 0;                                       // start generation (see eng.start)
     const kill = ns => { for (const n of ns) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } };
@@ -326,6 +326,15 @@
       await loadMissing(onProgress);
       if (was) await eng.start(T); else T0 = T;
       return eng.voice;
+    };
+    // switch to another timeline of the same scene (e.g. an A/B variant choice: film.spec after film.setChoices). Keeps
+    // the voice mode; loads only takes not decoded yet; restarts at T (viewer seconds) if given, else stays stopped.
+    eng.setSpec = async (spec1, T, onProgress) => {
+      eng.stop(); spec0 = spec1; dur = spec1.duration;
+      R = applyVoiceMode(spec0, eng.voice); spec = R.spec; Object.assign(eng, { fallback: R.fallback, silent: R.silent, count: assetIds(spec).length });
+      await loadMissing(onProgress);
+      if (T !== undefined) T0 = Math.max(0, Math.min(dur, T));
+      return eng;
     };
     // Every start gets a generation number; stop() and any newer start supersede it. A start that finishes after it was
     // superseded (e.g. resume() stuck, then resolved late) stops its own nodes and resolves false instead of storing them,

@@ -47,6 +47,7 @@ This branch (`muse/section-zero-polish`) is owned by **Muse** (Hadi's assistant,
 
 ## Files
 
+- `system/compiler/v2/VARIANTS.md`: **A/B variants** (Hadi 2026-12-11 21:29) — a stretch can hold several versions (`variants` in the scene JSON: fork/rejoin beat, one inline option = the timeline, other options = complete containers with own transcript/audio/caption/picture). The live player offers them (3-2-1 countdown before the fork, "watch the other version" at the rejoin, `?alt=group:option` links); final render plays the inline default only. First group: `system/scenes/section-zero/alt-b040.json`.
 - **Batch 1, Beats 001–005 (for Hadi's review):** `system/scenes/section-zero-b001-005.json` (the scene), `.NOTES.md` (match numbers + what does not match yet), `.match.json`, `.assets.manifest.json` (sha256 of the 156 local binary assets). Open `system/compiler/v2/player.html?scene=/scenes/section-zero-b001-005.json` from a local web server rooted at `system/`.
 - `system/compiler/v2/`: compiler v2 (format `muse-scene/2`, DOM-based, generic): node types group / image / sequence / atlas / video / path; per-subtree `clock` retime; motion, reveal, blur, turn, pose, draw and motion-path tracks; animated colour grade; JSON audio list.
 - `system/capture/capture2.py`: headless capture of a v2 scene to MP4. Picture from `player.html`; sound rendered offline by `compiler/v2/audio.js` (`MuseAudio.renderOffline`), the same Web Audio graph the live player plays, so the mix exists only once.
