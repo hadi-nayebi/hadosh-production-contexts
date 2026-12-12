@@ -972,3 +972,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-094
 Row5667 GAPCLOSE-B046: gap lines must carry closure text on the line itself in beat file; prior claim without beat artifact FAILed review. Direct-token only, never connector/approval.
+
+## L-096
+5666 GAPCLOSE-B045: prior GAPCLOSE claim had no beat artifact; verify section exists in file before claiming closure. Direct-token only.
