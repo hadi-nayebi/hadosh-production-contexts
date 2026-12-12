@@ -60928,6 +60928,11 @@
           "signal": "pulse-yacht-b025",
           "out": "scale",
           "gain": 0.198
+         },
+         {
+          "signal": "pulse-yacht-b029",
+          "out": "scale",
+          "gain": 0.198
          }
         ]
        }

@@ -244,10 +244,9 @@
     "layers": [
      {
       "layer": "word-map",
-      "why": "dashed guides from the size axis to both points, the speedboat's point pulses, then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
+      "why": "dashed guides from the size axis to both points, the speedboat chip pulses once on \"SPEED-boat\" (pulse-speedboat-b035), then the speedboat chip slides right and back (size changes) and up and back (history changes), its amber ray following",
       "props": [
        "size-guides",
-       "speedboat-ring-pulse",
        "word-chips/speedboat-set",
        "ray-speedboat-amber"
       ]
@@ -2757,16 +2756,7 @@
            "linear"
           ]
          ],
-         "scale": {
-          "base": 1,
-          "add": [
-           {
-            "signal": "pulse-kayak-b032",
-            "out": "scale",
-            "gain": 1
-           }
-          ]
-         }
+         "scale": 1
         },
         "why": "the \"kayak\" word chip. Remade asset (final round 2026-12-10).",
         "origin": [
@@ -2830,11 +2820,6 @@
           "add": [
            {
             "signal": "pulse-canoe-b032",
-            "out": "scale",
-            "gain": 1
-           },
-           {
-            "signal": "pulse-canoe-b032b",
             "out": "scale",
             "gain": 1
            }
@@ -3129,16 +3114,7 @@
            "linear"
           ]
          ],
-         "scale": {
-          "base": 1,
-          "add": [
-           {
-            "signal": "pulse-houseboat-b034",
-            "out": "scale",
-            "gain": 1
-           }
-          ]
-         }
+         "scale": 1
         },
         "why": "the \"houseboat\" word chip. Remade asset (final round 2026-12-10).",
         "origin": [
@@ -3256,16 +3232,7 @@
            "linear"
           ]
          ],
-         "scale": {
-          "base": 1,
-          "add": [
-           {
-            "signal": "pulse-houseboat-b034",
-            "out": "scale",
-            "gain": 1
-           }
-          ]
-         }
+         "scale": 1
         },
         "why": "B034: the houseboat chip takes a teal glaze. Remade asset (final round 2026-12-10).",
         "origin": [
@@ -3531,7 +3498,7 @@
             "base": 1,
             "add": [
              {
-              "signal": "pulse-speedboat-b034",
+              "signal": "pulse-speedboat-b035",
               "out": "scale",
               "gain": 1
              }
@@ -3624,7 +3591,7 @@
             "base": 1,
             "add": [
              {
-              "signal": "pulse-speedboat-b034",
+              "signal": "pulse-speedboat-b035",
               "out": "scale",
               "gain": 1
              }
@@ -23383,51 +23350,32 @@
  "signals": {
   "pulse-canoe-b032": {
    "type": "pulse",
-   "at": "say-canoe-b032",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B032: \"canoe\" (word onset, word_times.json)"
+   "at": [
+    "say-canoe-b032",
+    -0.17
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B032 \"the ca-NOE and kayak\": stressed /n/ onset 209.877 scene (B032-01_voice.wav file 0.722 s ±15 ms: MF 400-2500 Hz drops into the nasal murmur at 0.722 after the /k/ burst 0.645; clip voice-b032-01 at 209.155, mixed-mode default voice), ATOM-PULSE-P4P5-B029-B035",
+   "sync": "peak = at + attack = 209.857 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
   },
-  "pulse-kayak-b032": {
+  "pulse-speedboat-b035": {
    "type": "pulse",
-   "at": "say-kayak-b032",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B032: \"kayak\" (word onset, word_times.json)"
-  },
-  "pulse-canoe-b032b": {
-   "type": "pulse",
-   "at": "say-canoe-b032b",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B032: \"canoe\" (word onset, word_times.json)"
-  },
-  "pulse-houseboat-b034": {
-   "type": "pulse",
-   "at": "say-houseboat-b034",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B034: \"houseboat\" (word onset, word_times.json)"
-  },
-  "pulse-speedboat-b034": {
-   "type": "pulse",
-   "at": "say-speedboat-b034",
-   "amount": 0.15,
-   "attack": 0.08,
-   "release": 0.35,
-   "mention": "B034: \"speedboat\" (word onset, word_times.json)"
+   "at": [
+    "say-speedboat-b035",
+    -0.17
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B035 \"but the SPEED-boat is faster\": /s/ frication onset 240.268 scene (B035_slide-the-speedboat.wav file 2.450 s ±10 ms: 3.5-8 kHz rises from -52 to -45 dB as \"the\" vowel ends; clip voice-035 at 237.818342, mixed-mode default voice). Second mention \"slide the speedboat\" has no pulse: the chip slides on it (speedboat-set x keys from 233.5 local). Replaces the old speedboat-ring-pulse (removed earlier) and pulse-speedboat-b034 (amber glaze entering). ATOM-PULSE-P4P5-B029-B035",
+   "sync": "peak = at + attack = 240.248 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P5)"
   }
  },
  "cues": {
-  "say-canoe-b032": 209.785,
-  "say-kayak-b032": 210.145,
-  "say-canoe-b032b": 215.26,
-  "say-houseboat-b034": 231.063,
-  "say-speedboat-b034": 231.873
+  "say-canoe-b032": 209.877,
+  "say-speedboat-b035": 240.2683
  },
  "tracks": {},
  "assets": {

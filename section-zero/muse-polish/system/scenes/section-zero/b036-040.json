@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept.",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25. | EXEC-B039-PARITY (PLN-B037-039-r2 J7a/J7b/J6-map): both boats + SPEED axis/label fade film 272.85-273.85 (houseboat fade added), speedboat/houseboat name plates in 273.85-274.35, lattice exit 272.32-273.82 kept (held-lattice render rejected: asset far stronger than cut faint grid), carried rays full opacity from 273.217 with vec arrows fading out (no double-fade), 13 rays thinned to 8px ink / 12px halo, map pulse 274.15. Visual clock film=cut+12.25. | EXEC-B039-PARITY-R rebased on dacffb7 (SKEL-FIX-B040): B039 end 278.237 kept. | EXEC-B040-REPLACE-SKEL: held B040 print+flash+shutter transplanted (flash film 278.8333333333333 on 'picture'-0.12, shutter 278.7613); skeleton caption/black for B040 removed in b040-045; beat record stays in b040-045 (278.237-281.173, current SKEL-FIX clock).",
   "beats": [
     {
       "id": "B036",
@@ -5808,6 +5808,688 @@
           }
         ],
         "why": "B039 \"What would our map look like if we gave every vessel a number for speed?\": 13 rays lift above the tray in turn, cut settled camera, no camera move; speedboat/houseboat plates appear only after their pictures fade (film 273.85-274.35)"
+      },
+      {
+        "id": "print-b040",
+        "type": "group",
+        "time": [
+          276.7,
+          1000000000.0
+        ],
+        "box": [
+          0,
+          0,
+          1200,
+          650
+        ],
+        "origin": [
+          0,
+          0
+        ],
+        "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 print (muse/sz-beat-B040@6bcf6c5, wt5) transplanted onto current staging clock; snapshot of the 13-ray map appears at the flash, shrinks along one eased path to the right side and stays. No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2). Known remaining vs cut: 1 card bottom-right, no 2D radial card (r2-D6 owed).",
+        "tracks": {
+          "opacity": [
+            [
+              276.7,
+              0.0
+            ],
+            [
+              276.95,
+              1.0
+            ]
+          ],
+          "x": [
+            [
+              276.7,
+              100.0
+            ],
+            [
+              276.9833,
+              100.13407,
+              "linear"
+            ],
+            [
+              277.0167,
+              101.07259,
+              "linear"
+            ],
+            [
+              277.05,
+              103.62,
+              "linear"
+            ],
+            [
+              277.0833,
+              108.58074,
+              "linear"
+            ],
+            [
+              277.1167,
+              116.75926,
+              "linear"
+            ],
+            [
+              277.15,
+              128.96,
+              "linear"
+            ],
+            [
+              277.1833,
+              145.98741,
+              "linear"
+            ],
+            [
+              277.2167,
+              168.64593,
+              "linear"
+            ],
+            [
+              277.25,
+              197.74,
+              "linear"
+            ],
+            [
+              277.2833,
+              234.07407,
+              "linear"
+            ],
+            [
+              277.3167,
+              278.45259,
+              "linear"
+            ],
+            [
+              277.35,
+              331.68,
+              "linear"
+            ],
+            [
+              277.3833,
+              394.56074,
+              "linear"
+            ],
+            [
+              277.4167,
+              467.89926,
+              "linear"
+            ],
+            [
+              277.45,
+              552.5,
+              "linear"
+            ],
+            [
+              277.4833,
+              637.10074,
+              "linear"
+            ],
+            [
+              277.5167,
+              710.43926,
+              "linear"
+            ],
+            [
+              277.55,
+              773.32,
+              "linear"
+            ],
+            [
+              277.5833,
+              826.54741,
+              "linear"
+            ],
+            [
+              277.6167,
+              870.92593,
+              "linear"
+            ],
+            [
+              277.65,
+              907.26,
+              "linear"
+            ],
+            [
+              277.6833,
+              936.35407,
+              "linear"
+            ],
+            [
+              277.7167,
+              959.01259,
+              "linear"
+            ],
+            [
+              277.75,
+              976.04,
+              "linear"
+            ],
+            [
+              277.7833,
+              988.24074,
+              "linear"
+            ],
+            [
+              277.8167,
+              996.41926,
+              "linear"
+            ],
+            [
+              277.85,
+              1001.38,
+              "linear"
+            ],
+            [
+              277.8833,
+              1003.92741,
+              "linear"
+            ],
+            [
+              277.9167,
+              1004.86593,
+              "linear"
+            ],
+            [
+              277.95,
+              1005.0,
+              "linear"
+            ]
+          ],
+          "y": [
+            [
+              276.7,
+              67.5
+            ],
+            [
+              276.9833,
+              67.55074,
+              "linear"
+            ],
+            [
+              277.0167,
+              67.90593,
+              "linear"
+            ],
+            [
+              277.05,
+              68.87,
+              "linear"
+            ],
+            [
+              277.0833,
+              70.74741,
+              "linear"
+            ],
+            [
+              277.1167,
+              73.84259,
+              "linear"
+            ],
+            [
+              277.15,
+              78.46,
+              "linear"
+            ],
+            [
+              277.1833,
+              84.90407,
+              "linear"
+            ],
+            [
+              277.2167,
+              93.47926,
+              "linear"
+            ],
+            [
+              277.25,
+              104.49,
+              "linear"
+            ],
+            [
+              277.2833,
+              118.24074,
+              "linear"
+            ],
+            [
+              277.3167,
+              135.03593,
+              "linear"
+            ],
+            [
+              277.35,
+              155.18,
+              "linear"
+            ],
+            [
+              277.3833,
+              178.97741,
+              "linear"
+            ],
+            [
+              277.4167,
+              206.73259,
+              "linear"
+            ],
+            [
+              277.45,
+              238.75,
+              "linear"
+            ],
+            [
+              277.4833,
+              270.76741,
+              "linear"
+            ],
+            [
+              277.5167,
+              298.52259,
+              "linear"
+            ],
+            [
+              277.55,
+              322.32,
+              "linear"
+            ],
+            [
+              277.5833,
+              342.46407,
+              "linear"
+            ],
+            [
+              277.6167,
+              359.25926,
+              "linear"
+            ],
+            [
+              277.65,
+              373.01,
+              "linear"
+            ],
+            [
+              277.6833,
+              384.02074,
+              "linear"
+            ],
+            [
+              277.7167,
+              392.59593,
+              "linear"
+            ],
+            [
+              277.75,
+              399.04,
+              "linear"
+            ],
+            [
+              277.7833,
+              403.65741,
+              "linear"
+            ],
+            [
+              277.8167,
+              406.75259,
+              "linear"
+            ],
+            [
+              277.85,
+              408.63,
+              "linear"
+            ],
+            [
+              277.8833,
+              409.59407,
+              "linear"
+            ],
+            [
+              277.9167,
+              409.94926,
+              "linear"
+            ],
+            [
+              277.95,
+              410.0,
+              "linear"
+            ]
+          ],
+          "scale": [
+            [
+              276.7,
+              0.9
+            ],
+            [
+              276.9833,
+              0.89989,
+              "linear"
+            ],
+            [
+              277.0167,
+              0.89911,
+              "linear"
+            ],
+            [
+              277.05,
+              0.897,
+              "linear"
+            ],
+            [
+              277.0833,
+              0.89289,
+              "linear"
+            ],
+            [
+              277.1167,
+              0.88611,
+              "linear"
+            ],
+            [
+              277.15,
+              0.876,
+              "linear"
+            ],
+            [
+              277.1833,
+              0.86189,
+              "linear"
+            ],
+            [
+              277.2167,
+              0.84311,
+              "linear"
+            ],
+            [
+              277.25,
+              0.819,
+              "linear"
+            ],
+            [
+              277.2833,
+              0.78889,
+              "linear"
+            ],
+            [
+              277.3167,
+              0.75211,
+              "linear"
+            ],
+            [
+              277.35,
+              0.708,
+              "linear"
+            ],
+            [
+              277.3833,
+              0.65589,
+              "linear"
+            ],
+            [
+              277.4167,
+              0.59511,
+              "linear"
+            ],
+            [
+              277.45,
+              0.525,
+              "linear"
+            ],
+            [
+              277.4833,
+              0.45489,
+              "linear"
+            ],
+            [
+              277.5167,
+              0.39411,
+              "linear"
+            ],
+            [
+              277.55,
+              0.342,
+              "linear"
+            ],
+            [
+              277.5833,
+              0.29789,
+              "linear"
+            ],
+            [
+              277.6167,
+              0.26111,
+              "linear"
+            ],
+            [
+              277.65,
+              0.231,
+              "linear"
+            ],
+            [
+              277.6833,
+              0.20689,
+              "linear"
+            ],
+            [
+              277.7167,
+              0.18811,
+              "linear"
+            ],
+            [
+              277.75,
+              0.174,
+              "linear"
+            ],
+            [
+              277.7833,
+              0.16389,
+              "linear"
+            ],
+            [
+              277.8167,
+              0.15711,
+              "linear"
+            ],
+            [
+              277.85,
+              0.153,
+              "linear"
+            ],
+            [
+              277.8833,
+              0.15089,
+              "linear"
+            ],
+            [
+              277.9167,
+              0.15011,
+              "linear"
+            ],
+            [
+              277.95,
+              0.15,
+              "linear"
+            ]
+          ]
+        },
+        "children": [
+          {
+            "id": "print-b040-shadow",
+            "type": "path",
+            "box": [
+              0,
+              0,
+              100,
+              100
+            ],
+            "origin": [
+              0,
+              0
+            ],
+            "path": {
+              "d": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+              "strokes": [],
+              "fill": {
+                "color": "rgb(40,44,40)"
+              }
+            },
+            "tracks": {
+              "x": [
+                [
+                  0,
+                  -27.0
+                ]
+              ],
+              "y": [
+                [
+                  0,
+                  -27.0
+                ]
+              ],
+              "stretchX": [
+                [
+                  0,
+                  12.8
+                ]
+              ],
+              "stretchY": [
+                [
+                  0,
+                  7.3
+                ]
+              ],
+              "opacity": [
+                [
+                  0,
+                  0.45
+                ]
+              ]
+            }
+          },
+          {
+            "id": "print-b040-card",
+            "type": "path",
+            "box": [
+              0,
+              0,
+              100,
+              100
+            ],
+            "origin": [
+              0,
+              0
+            ],
+            "path": {
+              "d": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+              "strokes": [],
+              "fill": {
+                "color": "rgb(232,224,210)"
+              }
+            },
+            "tracks": {
+              "x": [
+                [
+                  0,
+                  -40.0
+                ]
+              ],
+              "y": [
+                [
+                  0,
+                  -40.0
+                ]
+              ],
+              "stretchX": [
+                [
+                  0,
+                  12.8
+                ]
+              ],
+              "stretchY": [
+                [
+                  0,
+                  7.3
+                ]
+              ]
+            }
+          },
+          {
+            "id": "print-b040-photo",
+            "type": "image",
+            "asset": "b040-snapshot",
+            "box": [
+              0,
+              0,
+              1200,
+              650
+            ],
+            "why": "our own frame of the B039 map"
+          }
+        ]
+      },
+      {
+        "id": "flash-b040",
+        "type": "path",
+        "time": [
+          276.6,
+          277.0
+        ],
+        "path": {
+          "d": "M 0 0 L 1280 0 L 1280 720 L 0 720 Z",
+          "strokes": [],
+          "fill": {
+            "color": "rgb(255,252,246)"
+          }
+        },
+        "why": "EXEC-B040-REPLACE-SKEL: held BA-B040 flash retimed to round((picture-0.12)*30)/30 = film 278.8333333333333 (picture onset 278.96700000000004 on placed Ravi take; workshop/timeline.py:26), like B033.",
+        "tracks": {
+          "opacity": [
+            [
+              276.62,
+              0.0
+            ],
+            [
+              276.7,
+              0.55,
+              "linear"
+            ],
+            [
+              276.7313,
+              0.5457,
+              "linear"
+            ],
+            [
+              276.7625,
+              0.5156,
+              "linear"
+            ],
+            [
+              276.7938,
+              0.434,
+              "linear"
+            ],
+            [
+              276.825,
+              0.275,
+              "linear"
+            ],
+            [
+              276.8563,
+              0.116,
+              "linear"
+            ],
+            [
+              276.8875,
+              0.0344,
+              "linear"
+            ],
+            [
+              276.9188,
+              0.0043,
+              "linear"
+            ],
+            [
+              276.95,
+              0.0,
+              "linear"
+            ]
+          ]
+        }
       }
     ]
   },
@@ -6326,6 +7008,11 @@
       "src": "assets/cut-parity/b036-040/chip_houseboat.png",
       "sha256": "2b923c617fe38b2dc072f5ebd2a34e9854fa3aecba54cca3d06ed1e7fea0493a",
       "note": "EXEC-B039-PARITY J7a: b039-style name plate (150px, cream, Noto Sans Bold 92, matched to chip_canoe)"
+    },
+    "b040-snapshot": {
+      "src": "assets/cut-parity/b036-040/snapshot-b040.webp",
+      "sha256": "c384f1aa32ebf963f7ebdda2754fa5e420dd6e2f59f68dbc64ab34f139be6a28",
+      "note": "B040 print photo: the system's own render of the B039 13-ray map at film 277.8 (08360.png), crop [40, 50, 1240, 700]. Made by plans/jobs/BA-B040/port_b040.py. No cut frame."
     }
   },
   "audio_runs": {
@@ -6389,6 +7076,16 @@
           "ravi": "ravi-b039",
           "previous": null
         }
+      },
+      {
+        "id": "sfx-shutter-b040",
+        "asset": "camera-shutter",
+        "time": [
+          278.7613,
+          279.6335
+        ],
+        "gain": 0.47,
+        "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35). First click 10 ms before flash peak film 278.8333333333333 (EXEC-B040-REPLACE-SKEL, PLN-B040-043-v2 r2-J2)."
       }
     ]
   },

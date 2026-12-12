@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "b040-045: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b040-045: B040 = held parity transplant (EXEC-B040-REPLACE-SKEL, flash+print+shutter in b036-040 fragment); B041-B045 SKELETON beats (caption card on black, placeholders)."
  ],
  "beats": [
   {
@@ -15,17 +15,20 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b040",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "flash-b040",
+      "why": "camera flash on \"picture\"-0.12 (held BA-B040, retimed; PLN-B040-043-v2 r2-J2)"
+     },
+     {
+      "layer": "print-b040",
+      "why": "held BA-B040 snapshot print of the 13-ray map shrinks to the right and stays (EXEC-B040-REPLACE-SKEL)"
      }
     ]
    },
-   "skeleton": {
-    "job": "SKEL-B040",
-    "context": "plans/context/B040.md",
-    "plan_ready": "yes",
-    "maturity": "skeleton",
-    "next": "LAYER-B040-1..5 (background/space, main assets, camera, pulses, pace check)"
+   "built": {
+    "job": "EXEC-B040-REPLACE-SKEL",
+    "source": "held muse/sz-beat-B040@6bcf6c5 via plans/jobs/BA-B040/wt5",
+    "maturity": "parity-transplant",
+    "next": "PLN-B040-043-v2 r2-D6 two cards bottom-left; r2-A1 remake snapshot from current frame"
    }
   },
   {
@@ -157,7 +160,7 @@
  "nodes": {
   "film": [
    {
-    "id": "skel-black-b040-045",
+    "id": "skel-black-b041-045",
     "type": "image",
     "asset": "skel-black",
     "box": [
@@ -167,26 +170,10 @@
      720
     ],
     "time": [
-     276.103667,
+     279.039667,
      299.26625
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
-   },
-   {
-    "id": "skel-cap-b040",
-    "type": "image",
-    "asset": "skel-cap-b040",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     276.103667,
-     279.039667
-    ],
-    "why": "SKEL-B040: caption card = the approved words, on black, until picture layers land."
+    "why": "skeleton black for B041-B045 only; B040 replaced by held parity work (EXEC-B040-REPLACE-SKEL)"
    },
    {
     "id": "skel-cap-b041",
@@ -279,11 +266,6 @@
    "src": "assets/audio/voice/placeholder-ravi/B040_ravi.wav",
    "sha256": "0fb85974a86e1e2500ae05f65560af2d1c7da58ecfce1dd5d601238232bae5db",
    "note": "Ravi TTS placeholder (SKEL-FIX-B040 2026-12-11: new take speed 124, words == final_script B040 exactly, not time-stretched; pace 4.91 syl/s, -20.1 LUFS; replaces J0084 clone-matched take at 7.02 syl/s). One-for-one swap when the Hadi clone take of this wording exists."
-  },
-  "skel-cap-b040": {
-   "src": "assets/skeleton/captions/B040.png",
-   "sha256": "7b567ba1f8ab399988981ac04aa5400fe2a059e28db8a6ee8273206046ff501e",
-   "note": "skeleton caption card (placeholder, replaced by picture layers)"
   },
   "ravi-b041": {
    "src": "assets/audio/voice/placeholder-ravi/B041_ravi.wav",

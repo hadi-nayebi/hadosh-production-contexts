@@ -162,9 +162,7 @@
      {
       "layer": "two-numbers",
       "why": "the centre pulses as the question is asked",
-      "props": [
-       "pulses/pulse-origin"
-      ]
+      "props": []
      }
     ]
    },
@@ -207,7 +205,6 @@
       "layer": "two-numbers",
       "why": "the yacht's point pulses, the yacht swells once ('larger'), and its arrow is drawn again",
       "props": [
-       "pulses/pulse-yacht",
        "vessels/motor-yacht-set",
        "arrows/arrow-yacht-again"
       ]
@@ -4142,293 +4139,6 @@
     ],
     "why": "rings that pulse on a point the narration asks about Fades out at the B031 lead-in (5812-5841) as the word map takes over.",
     "children": [
-     {
-      "id": "pulse-origin",
-      "type": "path",
-      "time": [
-       182.566667,
-       184.066667
-      ],
-      "path": {
-       "d": "M 672.10 488.60 a 15.30 7.80 0 1 0 30.60 0 a 15.30 7.80 0 1 0 -30.60 0",
-       "strokes": [
-        {
-         "color": "rgb(116,95,65)",
-         "width": 2
-        }
-       ]
-      },
-      "tracks": {
-       "opacity": [
-        [
-         182.558333,
-         0.0
-        ],
-        [
-         182.591667,
-         0.01,
-         "hold"
-        ],
-        [
-         182.625,
-         0.05,
-         "hold"
-        ],
-        [
-         182.658333,
-         0.11,
-         "hold"
-        ],
-        [
-         182.758333,
-         0.12,
-         "hold"
-        ],
-        [
-         182.791667,
-         0.41,
-         "hold"
-        ],
-        [
-         182.858333,
-         0.43,
-         "hold"
-        ],
-        [
-         182.891667,
-         0.45,
-         "hold"
-        ],
-        [
-         182.925,
-         0.48,
-         "hold"
-        ],
-        [
-         182.958333,
-         0.54,
-         "hold"
-        ],
-        [
-         183.025,
-         1.0,
-         "smooth"
-        ],
-        [
-         183.258334,
-         1.0,
-         "linear"
-        ],
-        [
-         183.391667,
-         0.69,
-         "smooth"
-        ],
-        [
-         183.425,
-         0.62,
-         "hold"
-        ],
-        [
-         183.491667,
-         0.6,
-         "hold"
-        ],
-        [
-         183.525,
-         0.55,
-         "hold"
-        ],
-        [
-         183.591667,
-         0.27,
-         "hold"
-        ],
-        [
-         183.625,
-         0.25,
-         "hold"
-        ],
-        [
-         183.691667,
-         0.2,
-         "hold"
-        ],
-        [
-         183.725,
-         0.16,
-         "hold"
-        ],
-        [
-         183.758333,
-         0.1,
-         "hold"
-        ],
-        [
-         183.791667,
-         0.09,
-         "hold"
-        ],
-        [
-         183.825,
-         0.07,
-         "hold"
-        ],
-        [
-         183.891667,
-         0.06,
-         "hold"
-        ],
-        [
-         183.925,
-         0.05,
-         "hold"
-        ],
-        [
-         183.958333,
-         0.04,
-         "hold"
-        ],
-        [
-         183.991667,
-         0.05,
-         "hold"
-        ],
-        [
-         184.025,
-         0.0,
-         "hold"
-        ]
-       ]
-      },
-      "why": "\"Which way would their arrows point?\": the centre pulses (B028)"
-     },
-     {
-      "id": "pulse-yacht",
-      "type": "path",
-      "time": [
-       187.366667,
-       188.333333
-      ],
-      "path": {
-       "d": "M 982.80 547.10 a 16.20 8.30 0 1 0 32.40 0 a 16.20 8.30 0 1 0 -32.40 0",
-       "strokes": [
-        {
-         "color": "rgb(104,92,70)",
-         "width": 2
-        }
-       ]
-      },
-      "tracks": {
-       "opacity": [
-        [
-         187.358333,
-         0.0
-        ],
-        [
-         187.425,
-         0.19,
-         "hold"
-        ],
-        [
-         187.458333,
-         0.21,
-         "hold"
-        ],
-        [
-         187.491667,
-         0.24,
-         "hold"
-        ],
-        [
-         187.525,
-         0.45,
-         "hold"
-        ],
-        [
-         187.558333,
-         0.47,
-         "hold"
-        ],
-        [
-         187.591667,
-         0.54,
-         "hold"
-        ],
-        [
-         187.625,
-         0.98,
-         "smooth"
-        ],
-        [
-         187.725,
-         1.0,
-         "hold"
-        ],
-        [
-         187.858333,
-         0.69,
-         "smooth"
-        ],
-        [
-         187.891667,
-         0.64,
-         "hold"
-        ],
-        [
-         187.925,
-         0.6,
-         "hold"
-        ],
-        [
-         187.958333,
-         0.26,
-         "smooth"
-        ],
-        [
-         187.991667,
-         0.25,
-         "hold"
-        ],
-        [
-         188.025,
-         0.21,
-         "hold"
-        ],
-        [
-         188.058333,
-         0.18,
-         "hold"
-        ],
-        [
-         188.091667,
-         0.15,
-         "hold"
-        ],
-        [
-         188.125,
-         0.14,
-         "hold"
-        ],
-        [
-         188.158333,
-         0.12,
-         "hold"
-        ],
-        [
-         188.225,
-         0.1,
-         "hold"
-        ],
-        [
-         188.291667,
-         0.0,
-         "hold"
-        ]
-       ]
-      },
-      "why": "\"Now look at the yacht\": its point pulses (B029)"
-     },
      {
       "id": "pair-ellipse",
       "type": "path",
@@ -16230,6 +15940,18 @@
    "release": 0.2,
    "mention": "B030 \"the canoe and KAY-ak\": ca-NOE /n/ and KAY /k/ are 0.387 s apart (< 0.5 s), so ONE pulse on the pair at KAY-ak (PLN-P054c step 8 fallback); replaces the simultaneous pulse-kayak + pulse-canoe rings",
    "sync": "peak = at + attack = kayak onset - 20 ms"
+  },
+  "pulse-yacht-b029": {
+   "type": "pulse",
+   "at": [
+    "say-yacht-b029",
+    -0.17
+   ],
+   "amount": 0.1,
+   "attack": 0.15,
+   "release": 0.2,
+   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.7265 scene (placeholder-ravi/B029_almost-the-same-way.wav file 2.720 s ±20 ms: \"the\" vowel energy (400-2500 Hz) falls to its floor at 2.72, vowel of yacht from 2.775; clip voice-029 Ravi take at 187.0065 plays in both voice modes, Hadi take held). Replaces the ring node pulse-yacht (flash ~2 s before the word since the inserts) and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
+   "sync": "peak = at + attack = 189.7065 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
   }
  },
  "cues": {
@@ -16382,7 +16104,8 @@
   "w30-kayak": 201.5843,
   "w30-one": 196.4803,
   "w30-size": 203.7723,
-  "w30-smaller": 198.6373
+  "w30-smaller": 198.6373,
+  "say-yacht-b029": 189.7265
  },
  "tracks": {},
  "assets": {
