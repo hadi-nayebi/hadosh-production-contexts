@@ -34,3 +34,5 @@ Cross-check vs ChatGPT workshop takes (ending-cues.json take start + first word 
 **CLK-2 (2026-12-11 12:10:47–12:11:44 EST):** cut audio 304–332 s → faster-whisper base.en (whisper-venv, audio as an array), +0.10 s. Raw words: plans/jobs/CLK-2/words.json (times there already include +0.10). Wording matches final_script B049/B050 word for word. final_clock tracks the cut within +0.03 s (B049 end/B050 start), +0.01 (B050), 0.00 (B051 start).
 
 > reviewed CLK-2 5/5 (rv-c9ef56ab 12:14): words.json, final_clock 50/51, spec 50, luma 314.2=67.5/315.0=49.1 re-measured. Note: 'it.' is stored 323.38–323.60 (end already +0.10).
+
+> verified REVIEW-CTX-CLOCKFIX-B036-B040-RW 19:27: B036 238.58 re-measured (10 ms RMS, 16 kHz, −35 dB 238.58 / −40 dB 238.57, quiet ≤−47 dB 237.80–238.55); B037–B040 values taken from AUD reviews, not re-scanned here. checked.
