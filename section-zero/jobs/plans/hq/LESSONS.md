@@ -1787,10 +1787,31 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Context | applied (author; B044 row 6007 + WORKER_BRIEF GAP LINES) | 03:20 |
+| Ravi | applied: B079a stems closure + B086b taste closure name superseded NEEDS-HADI/taste-OPEN rulings + dates in place (TLDR-0330 row 6018) | 03:32 |
 - L-131 (2026-12-12 03:19 EST): UNIT1-0319 Hadi one-unit-at-a-time narrative: defined 17 units (ARC grouped, ending split OPEN), narrated Unit 1 only from B001 files — opening is static workshop/closed book/blank CRT, NOT stickers (stickers=Unit 2); B000 absent; ARC-1 camera-move vs static B001 clash OPEN. VISION.md §10, Ravi next unit. plan_ready=no json_writes=0.
 - L-132 (2026-12-12 03:20 EST): UNIT3-0320 narrated Unit 3 (2D tilt/lift B021-B035) as movie in VISION.md §10 while Ravi does Unit 2 in parallel: second number, camera tilt/objects lift, galleon history slide, fleet on plane, arrows-from-centre direction, canoe/kayak alike, hovercraft opposite-yet-boat, speed breaks plane into Unit 4. ARC-3/4 boundary + arrow/direction wording OPEN. plan_ready=no json_writes=0.
 - L-133 (2026-12-12 03:22 EST): task0320mine 14 workers (11 producers 5183,5185,5245,5248,4036,4055,4057,4061,5017,5018,5019, reviews 5021,5023,5024 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[5183, 5185, 5245, 5248, 4036, 4055, 4057, 4061, 5017, 5018, 5019], reviews={5021: 'PASS', 5023: 'FAIL', 5024: 'PASS'}, claim guard fresh head 8c244afa, B041-B048 frozen, fresh HQ 343msgs t-007 named-rows-only, NOEMA_NEXT 03:00. Applied-by: task0320mine (L-129 noted).
 - L-134 (2026-12-12 03:22 EST): UNIT2-0322 caught Ravi skip (VISION Unit1->Unit3, B002-B019 unnarrated) and narrated Unit 2 B002-B020 no-skip in VISION.md S10 before Unit 3: task/ENGLISH, contract B004-B008 clearing to tray, one number canoe2/yacht4/galleon8, lookup/name-tag, bare numbers, twice/trade/anything, size order, era c.1600 trap, verdict, chip [8,-5]. ARC-1/2 split + B018 wording OPEN. plan_ready=no json_writes=0.
 - L-135 (2026-12-12 03:27 EST): task0325mine 14 workers (11 producers 5026,4056,4062,1930,1931,1932,1934,1938,1957,1958,1959, reviews 5028,5029,5031 =3/14): gap lines closed in place=2, done-unreviewed=[1932, 1934], gaps_closed=0 stay pending-redo=[5026, 4056, 4062, 1930, 1931, 1938, 1957, 1958, 1959], reviews={5028: 'PASS', 5029: 'FAIL', 5031: 'PASS'}, claim guard fresh head c1ff8cde, B041-B048 frozen, fresh HQ 347msgs, B110 beat file seeded absent. Applied-by: task0325mine.
 - L-136 (2026-12-12 03:29 EST): UNIT12-DOC-0329 Hadi: rushing, Unit2 definition wrong. Wrote Unit1+Unit2 exact into VISION.md S10 validation reference; corrected boundary Unit1=B001-B008 opening/task/contract/clearing, Unit2=B009-B020 1D one number only. Every transcript+visual in order. plan_ready=no json_writes=0.
+
+## L-135 · 2026-12-12 03:32 EST · Ravi — NEEDS-HADI/taste OPEN lines block plan-ready even when Hadi already decided or a default exists
+- **Mistake:** B079a stems-vs-tips stayed NEEDS HADI although Hadi verbatim 16:35 already decided stems; B086b language-pair stayed taste-OPEN although B086a house->casa + donor panel give the default. Both beats sat unready with every requirement row otherwise met (CORE R9 breach: BLOCKED/awaiting ruling).
+- **Fix:** decide the objectively correct default in place, mark revertible, keep the other option as ALT for Hadi bulk review, name the superseded ruling (L-132); ASSETS/HANDOFF rows written from in-file checked rows in same pass. B079a+B086b gaps 2/1->0, plan_ready True (TLDR-0330 row 6018).
+- **Apply elsewhere:** any NEEDS-HADI/taste gap first searches Hadi verbatim/ARC/neighbours for an existing decision; if none, applies best-practice default + ALT, never leaves the row blocked.
+- **Evidence:** plans/context/B079a.md hadi.sphere_stems + TLDR-0330 closures; B086b.md doc-why-twelve/proposed-sentence-stream; score_beat both plan_ready True 03:33.
+- Check: 0 NEEDS-HADI gap lines on beats with all needed rows met, by 2026-12-12 05:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B079a+B086b closures row 6018) | 03:32 |
+
+## L-137 · 2026-12-12 03:31 EST · Dashboard — a board written in two formats must be parsed in both, or the second lane is invisible
+- **Mistake:** collect.py parsed LESSONS.md headings only (`^## L-`), while Noema-lane lessons land as single lines (`- L-### (...)`). Snapshot 230 read total=118, latest=L-132, duplicate_ids=8; the file actually held 7 ids only in single-line form (L-099/L-113/L-120/L-121/L-125/L-133/L-134), ended at L-134, and carried 21 duplicate ids. The hidden duplicates are exactly the collisions the duplicate flag exists to catch.
+- **Fix:** collect.py v41 (ad93642) parses `^(?:## |- )(L-\d+)` for ids and segments, missing list sorted numerically; snapshot 231 total=128, latest=L-136, duplicate_ids=21.
+- **Apply elsewhere:** any parser over a shared board first greps the file for every entry format in use; a count that only matches one lane's format reads that lane as absent (same family as L-112 stale-local).
+- **Evidence:** snapshot 230 vs 231 lessons block; grep `^- L-` = 26 lines in plans/hq/LESSONS.md at 03:28 EST.
+- Check: lessons.latest equals the file's last lesson id and duplicate_ids includes single-line collisions, by 2026-12-12 04:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v41 ad93642, snapshot 231) | 03:31 |
 - L-137 (2026-12-12 03:32 EST): task0330mine 14 workers (11 producers 5017,5018,5019,5020,5022,5023,5030,5034,4036,4061,1961, reviews 5032,5033,5035 =3/14): gap lines closed in place=2, done-unreviewed=[5023, 5034], gaps_closed=0 stay pending-redo=[5017, 5018, 5019, 5020, 5022, 5030, 4036, 4061, 1961], reviews={5032: 'PASS', 5033: 'FAIL', 5035: 'PASS'}, claim guard fresh head 60541b9c, B041-B048 frozen, fresh HQ 349msgs. Applied-by: task0330mine.

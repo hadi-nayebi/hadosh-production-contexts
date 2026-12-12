@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "SKEL-FIX-B075a-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B075a-R: B076+ +0.721052s so B075a gaps = 0.650",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/alt-b077.json",
+   "system/scenes/section-zero/alt-b079.json",
+   "system/scenes/section-zero/alt-b082.json",
+   "system/scenes/section-zero/alt-b082b.json",
+   "system/scenes/section-zero/alt-b082d.json",
+   "system/scenes/section-zero/alt-b084.json",
+   "system/scenes/section-zero/alt-b086.json",
+   "system/scenes/section-zero/alt-b086b.json",
+   "system/scenes/section-zero/alt-b086d.json",
+   "system/scenes/section-zero/alt-b087.json",
+   "system/scenes/section-zero/alt-b089.json",
+   "system/scenes/section-zero/alt-b092a.json",
+   "system/scenes/section-zero/alt-b093.json",
+   "system/scenes/section-zero/alt-b094a.json",
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b072-075a.json",
+   "system/scenes/section-zero/b076-080.json",
+   "system/scenes/section-zero/b081-082d.json",
+   "system/scenes/section-zero/b083-086a.json",
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b8bad8526ecce3abf286e44cb8042c1b6d147cdd"
+ },
+ {
+  "job_id": "ATOM-B050-2-FIXGRADE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: ATOM-B050-2-FIXGRADE b050-void node grade = inverse of root grade key 250.635 so the computer-void plate is visible (corner 0,0,0 -> ~2,6,8)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b8bad8526ecce3abf286e44cb8042c1b6d147cdd"
+ }
+]

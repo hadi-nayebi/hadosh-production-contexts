@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 08:14 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 08:32 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -352,7 +352,7 @@
 | 0348 | B092a | C | pending |
 | 0349 | B092b | C | done 02:53 CTX-C-B092b |
 | 0350 | B093 | C | pending |
-| 0351 | B094 | C | done-partial 21:16 CTX-C-B094 |
+| 0351 | B094 | C | done 03:18 CTX-C-B094 |
 | 0352 | B094a | C | pending |
 | 0353 | B094b | C | done 02:58 CTX-C-B094b |
 | 0354 | B094c | C | pending |
@@ -360,7 +360,7 @@
 | 0356 | B094e | C | pending |
 | 0357 | B094f | C | done 03:04 CTX-C-B094f |
 | 0358 | B094g | C | pending |
-| 0359 | B094h | C | done-partial 21:16 CTX-C-B094h |
+| 0359 | B094h | C | done 03:16 CTX-C-B094h |
 | 0360 | B094i | C | pending |
 | 0361 | B094j | C | done 03:04 CTX-C-B094j |
 | 0362 | B095 | C | pending |
@@ -368,11 +368,11 @@
 | 0364 | B097 | C | done 01:22 CTX-C-B097 |
 | 0365 | B097a | C | pending |
 | 0366 | B099 | C | pending |
-| 0367 | B102 | C | done-partial 21:17 CTX-C-B102 |
+| 0367 | B102 | C | done 03:18 CTX-C-B102 |
 | 0368 | B105 | C | pending |
 | 0369 | B106 | C | pending |
-| 0370 | B107 | C | done-partial 21:15 CTX-C-B107 |
-| 0371 | B108 | C | done-partial 21:19 CTX-C-B108 |
+| 0370 | B107 | C | done 03:17 CTX-C-B107 |
+| 0371 | B108 | C | done 03:19 CTX-C-B108 |
 | 0372 | B109 | C | pending |
 | 0373 | B001 | S | deferred 18:20 CTX-S-B001 |
 | 0374 | B002 | S | deferred 18:20 CTX-S-B002 |
@@ -1519,9 +1519,9 @@
 | 1519 | B014 | P | pending (12:51 HQ order, P family) |
 | 1520 | B015 | P | pending (12:51 HQ order, P family) |
 | 1521 | B016 | P | pending (12:51 HQ order, P family) |
-| 1522 | B017 | P | done-partial 21:20 CTX-P-B017 |
+| 1522 | B017 | P | done 03:19 CTX-P-B017 |
 | 1523 | B018 | P | done-partial 21:24 CTX-P-B018 |
-| 1524 | B019 | P | done-partial 21:23 CTX-P-B019 |
+| 1524 | B019 | P | done 03:19 CTX-P-B019 |
 | 1525 | B020 | P | done-partial 21:27 CTX-P-B020 |
 | 1526 | B021 | P | pending (12:51 HQ order, P family) |
 | 1527 | B022 | P | done-partial 21:29 CTX-P-B022 |
@@ -1543,7 +1543,7 @@
 | 1543 | B038 | AUD | done 19:27 CTX-AUD-B038 |
 | 1544 | B039 | AUD | done 19:24 CTX-AUD-B039 |
 | 1545 | B040 | AUD | done 19:19 CTX-AUD-B040 |
-| 1546 | B001 | AUD | done-partial 21:21 CTX-AUD-B001 |
+| 1546 | B001 | AUD | done 03:19 CTX-AUD-B001 |
 | 1547 | B002 | AUD | pending (12:51 HQ order) |
 | 1548 | B003 | AUD | pending (12:51 HQ order) |
 | 1549 | B004 | AUD | pending (12:51 HQ order) |
@@ -1559,8 +1559,8 @@
 | 1559 | B014 | AUD | pending (12:51 HQ order) |
 | 1560 | B015 | AUD | pending (12:51 HQ order) |
 | 1561 | B016 | AUD | pending (12:51 HQ order) |
-| 1562 | B017 | AUD | done-partial 21:20 CTX-AUD-B017 |
-| 1563 | B018 | AUD | done-partial 21:22 CTX-AUD-B018 |
+| 1562 | B017 | AUD | done 03:19 CTX-AUD-B017 |
+| 1563 | B018 | AUD | done 03:19 CTX-AUD-B018 |
 | 1564 | B019 | AUD | done-partial 21:26 CTX-AUD-B019 |
 | 1565 | B020 | AUD | done-partial 21:28 CTX-AUD-B020 |
 | 1566 | B021 | AUD | done-partial 21:28 CTX-AUD-B021 |
@@ -1929,9 +1929,9 @@
 | 1929 | B073 | CLK | pending (12:51 HQ order, missing row) |
 | 1930 | B074 | CLK | pending (12:51 HQ order, missing row) |
 | 1931 | B075 | CLK | pending (12:51 HQ order, missing row) |
-| 1932 | B075a | CLK | pending (12:51 HQ order, missing row) |
+| 1932 | B075a | CLK | done-partial 03:27 CTX-CLK-B075a |
 | 1933 | B076 | CLK | done 03:06 CTX-CLK-B076 |
-| 1934 | B077 | CLK | pending (12:51 HQ order, missing row) |
+| 1934 | B077 | CLK | done-partial 03:27 CTX-CLK-B077 |
 | 1935 | B078 | CLK | done 02:58 CTX-CLK-B078 |
 | 1936 | B079 | CLK | done 02:42 CTX-CLK-B079 |
 | 1937 | B079a | CLK | done 02:58 CTX-CLK-B079a |
@@ -2156,8 +2156,8 @@
 | 2162 | B022 | STD | done 01:59 STD-B022 |
 | 2163 | B023 | STD | done 02:37 STD-B023 |
 | 2164 | B024 | STD | done 02:40 STD-B024 |
-| 2165 | B025 | STD | pending 15:26 STD-B025 |
-| 2166 | B026 | STD | pending 15:26 STD-B026 |
+| 2165 | B025 | STD | done 03:15 STD-B025 |
+| 2166 | B026 | STD | done 03:18 STD-B026 |
 | 2167 | B027 | STD | pending 15:26 STD-B027 |
 | 2168 | B028 | STD | pending 15:26 STD-B028 |
 | 2169 | B029 | STD | pending 15:26 STD-B029 |
@@ -2762,7 +2762,7 @@
 | 3111 | ALL | TOOLS | done 23:26 CONVERGE-2007 |
 | 3112 | ALL | DISPATCH | done 20:07 DISPATCH-QUEUE-TIERS |
 | 3113 | B040-B044 | SKEL | deferred 20:12 SKEL-B040-BATCH |
-| 3114 | B040 | SKEL | done-partial 21:18 SKEL-B040 |
+| 3114 | B040 | SKEL | done 03:19 SKEL-B040 |
 | 3115 | B040 | LAYER-space | pending 20:13 LAYERED later layer 1/5 for B040 (space). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3116 | B040 | LAYER-assets | pending 20:13 LAYERED later layer 2/5 for B040 (assets). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3117 | B040 | LAYER-camera | pending 20:13 LAYERED later layer 3/5 for B040 (camera). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
@@ -2775,10 +2775,10 @@
 | 3124 | B041 | LAYER-pulses | waiting-context 20:22 LAYER-B041-4 |
 | 3125 | B041 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B041 (pace). Claim only when the gate holds (SKEL-B041 is on muse/sz-next). |
 | 3126 | B042 | SKEL | done 01:18 SKEL-B042 |
-| 3127 | B042 | LAYER-space | waiting-context 20:22 LAYER-B042-1 |
-| 3128 | B042 | LAYER-assets | waiting-context 20:22 LAYER-B042-2 |
-| 3129 | B042 | LAYER-camera | waiting-context 20:22 LAYER-B042-3 |
-| 3130 | B042 | LAYER-pulses | waiting-context 20:22 LAYER-B042-4 |
+| 3127 | B042 | LAYER-space | pending 03:20 LAYER-B042-1 |
+| 3128 | B042 | LAYER-assets | pending 03:20 LAYER-B042-2 |
+| 3129 | B042 | LAYER-camera | pending 03:20 LAYER-B042-3 |
+| 3130 | B042 | LAYER-pulses | pending 03:20 LAYER-B042-4 |
 | 3131 | B042 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B042 (pace). Claim only when the gate holds (SKEL-B042 is on muse/sz-next). |
 | 3132 | B043 | SKEL | done 01:17 SKEL-B043 |
 | 3133 | B043 | LAYER-space | waiting-context 20:22 LAYER-B043-1 |
@@ -2787,10 +2787,10 @@
 | 3136 | B043 | LAYER-pulses | waiting-context 20:22 LAYER-B043-4 |
 | 3137 | B043 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B043 (pace). Claim only when the gate holds (SKEL-B043 is on muse/sz-next). |
 | 3138 | B044 | SKEL | done 01:20 SKEL-B044 |
-| 3139 | B044 | LAYER-space | waiting-context 20:22 LAYER-B044-1 |
-| 3140 | B044 | LAYER-assets | waiting-context 20:22 LAYER-B044-2 |
-| 3141 | B044 | LAYER-camera | waiting-context 20:22 LAYER-B044-3 |
-| 3142 | B044 | LAYER-pulses | waiting-context 20:22 LAYER-B044-4 |
+| 3139 | B044 | LAYER-space | pending 03:20 LAYER-B044-1 |
+| 3140 | B044 | LAYER-assets | pending 03:20 LAYER-B044-2 |
+| 3141 | B044 | LAYER-camera | pending 03:20 LAYER-B044-3 |
+| 3142 | B044 | LAYER-pulses | pending 03:20 LAYER-B044-4 |
 | 3143 | B044 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B044 (pace). Claim only when the gate holds (SKEL-B044 is on muse/sz-next). |
 | 3144 | B045 | SKEL | done 01:21 SKEL-B045 |
 | 3145 | B045 | LAYER-space | waiting-context 20:22 LAYER-B045-1 |
@@ -2798,23 +2798,23 @@
 | 3147 | B045 | LAYER-camera | waiting-context 20:22 LAYER-B045-3 |
 | 3148 | B045 | LAYER-pulses | waiting-context 20:22 LAYER-B045-4 |
 | 3149 | B045 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B045 (pace). Claim only when the gate holds (SKEL-B045 is on muse/sz-next). |
-| 3150 | B046 | SKEL | done-partial 21:18 SKEL-B046 |
+| 3150 | B046 | SKEL | done 03:19 SKEL-B046 |
 | 3151 | B046 | LAYER-space | waiting-context 20:22 LAYER-B046-1 |
 | 3152 | B046 | LAYER-assets | waiting-context 20:22 LAYER-B046-2 |
 | 3153 | B046 | LAYER-camera | waiting-context 20:22 LAYER-B046-3 |
 | 3154 | B046 | LAYER-pulses | waiting-context 20:22 LAYER-B046-4 |
 | 3155 | B046 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B046 (pace). Claim only when the gate holds (SKEL-B046 is on muse/sz-next). |
-| 3156 | B047 | SKEL | done-partial 21:18 SKEL-B047 |
+| 3156 | B047 | SKEL | done 03:31 SKEL-B047 |
 | 3157 | B047 | LAYER-space | waiting-context 20:22 LAYER-B047-1 |
 | 3158 | B047 | LAYER-assets | waiting-context 20:22 LAYER-B047-2 |
 | 3159 | B047 | LAYER-camera | waiting-context 20:22 LAYER-B047-3 |
 | 3160 | B047 | LAYER-pulses | waiting-context 20:22 LAYER-B047-4 |
 | 3161 | B047 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B047 (pace). Claim only when the gate holds (SKEL-B047 is on muse/sz-next). |
-| 3162 | B048 | SKEL | done-partial 21:18 SKEL-B048 |
-| 3163 | B048 | LAYER-space | waiting-context 20:22 LAYER-B048-1 |
-| 3164 | B048 | LAYER-assets | waiting-context 20:22 LAYER-B048-2 |
-| 3165 | B048 | LAYER-camera | waiting-context 20:22 LAYER-B048-3 |
-| 3166 | B048 | LAYER-pulses | waiting-context 20:22 LAYER-B048-4 |
+| 3162 | B048 | SKEL | done 03:31 SKEL-B048 |
+| 3163 | B048 | LAYER-space | pending 03:20 LAYER-B048-1 |
+| 3164 | B048 | LAYER-assets | pending 03:20 LAYER-B048-2 |
+| 3165 | B048 | LAYER-camera | pending 03:20 LAYER-B048-3 |
+| 3166 | B048 | LAYER-pulses | pending 03:20 LAYER-B048-4 |
 | 3167 | B048 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B048 (pace). Claim only when the gate holds (SKEL-B048 is on muse/sz-next). |
 | 3168 | B049 | SKEL | done-partial 21:18 SKEL-B049 |
 | 3169 | B049 | LAYER-space | waiting-context 20:22 LAYER-B049-1 |
@@ -2823,10 +2823,10 @@
 | 3172 | B049 | LAYER-pulses | waiting-context 20:22 LAYER-B049-4 |
 | 3173 | B049 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B049 (pace). Claim only when the gate holds (SKEL-B049 is on muse/sz-next). |
 | 3174 | B050 | SKEL | done-partial 21:18 SKEL-B050 |
-| 3175 | B050 | LAYER-space | waiting-context 20:22 LAYER-B050-1 |
-| 3176 | B050 | LAYER-assets | waiting-context 20:22 LAYER-B050-2 |
-| 3177 | B050 | LAYER-camera | waiting-context 20:22 LAYER-B050-3 |
-| 3178 | B050 | LAYER-pulses | waiting-context 20:22 LAYER-B050-4 |
+| 3175 | B050 | LAYER-space | pending 03:20 LAYER-B050-1 |
+| 3176 | B050 | LAYER-assets | pending 03:20 LAYER-B050-2 |
+| 3177 | B050 | LAYER-camera | pending 03:20 LAYER-B050-3 |
+| 3178 | B050 | LAYER-pulses | pending 03:20 LAYER-B050-4 |
 | 3179 | B050 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B050 (pace). Claim only when the gate holds (SKEL-B050 is on muse/sz-next). |
 | 3180 | B051 | SKEL | done-partial 21:18 SKEL-B051 |
 | 3181 | B051 | LAYER-space | waiting-context 20:22 LAYER-B051-1 |
@@ -2881,7 +2881,7 @@
 | 3230 | B059 | LAYER-assets | waiting-context 20:22 LAYER-B059-2 |
 | 3231 | B059 | LAYER-camera | waiting-context 20:22 LAYER-B059-3 |
 | 3232 | B059 | LAYER-pulses | waiting-context 20:22 LAYER-B059-4 |
-| 3233 | B059 | LAYER-pace | done-partial 02:50 LAYER-B059-5 |
+| 3233 | B059 | LAYER-pace | done 03:33 LAYER-B059-5 |
 | 3234 | B060 | SKEL | done-partial 21:18 SKEL-B060 |
 | 3235 | B060 | LAYER-space | waiting-context 20:22 LAYER-B060-1 |
 | 3236 | B060 | LAYER-assets | waiting-context 20:22 LAYER-B060-2 |
@@ -2943,10 +2943,10 @@
 | 3292 | B071 | LAYER-pulses | waiting-context 20:22 LAYER-B071-4 |
 | 3293 | B071 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B071 (pace). Claim only when the gate holds (SKEL-B071 is on muse/sz-next). |
 | 3294 | B072 | SKEL | done-partial 21:18 SKEL-B072 |
-| 3295 | B072 | LAYER-space | waiting-context 20:22 LAYER-B072-1 |
-| 3296 | B072 | LAYER-assets | waiting-context 20:22 LAYER-B072-2 |
-| 3297 | B072 | LAYER-camera | waiting-context 20:22 LAYER-B072-3 |
-| 3298 | B072 | LAYER-pulses | waiting-context 20:22 LAYER-B072-4 |
+| 3295 | B072 | LAYER-space | pending 03:20 LAYER-B072-1 |
+| 3296 | B072 | LAYER-assets | pending 03:20 LAYER-B072-2 |
+| 3297 | B072 | LAYER-camera | pending 03:20 LAYER-B072-3 |
+| 3298 | B072 | LAYER-pulses | pending 03:20 LAYER-B072-4 |
 | 3299 | B072 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B072 (pace). Claim only when the gate holds (SKEL-B072 is on muse/sz-next). |
 | 3300 | B073 | SKEL | done-partial 21:18 SKEL-B073 |
 | 3301 | B073 | LAYER-space | waiting-context 20:22 LAYER-B073-1 |
@@ -2973,10 +2973,10 @@
 | 3322 | B075a | LAYER-pulses | waiting-context 20:22 LAYER-B075a-4 |
 | 3323 | B075a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B075a (pace). Claim only when the gate holds (SKEL-B075a is on muse/sz-next). |
 | 3324 | B076 | SKEL | done-partial 21:18 SKEL-B076 |
-| 3325 | B076 | LAYER-space | waiting-context 20:22 LAYER-B076-1 |
-| 3326 | B076 | LAYER-assets | waiting-context 20:22 LAYER-B076-2 |
-| 3327 | B076 | LAYER-camera | waiting-context 20:22 LAYER-B076-3 |
-| 3328 | B076 | LAYER-pulses | waiting-context 20:22 LAYER-B076-4 |
+| 3325 | B076 | LAYER-space | pending 03:20 LAYER-B076-1 |
+| 3326 | B076 | LAYER-assets | pending 03:20 LAYER-B076-2 |
+| 3327 | B076 | LAYER-camera | pending 03:20 LAYER-B076-3 |
+| 3328 | B076 | LAYER-pulses | pending 03:20 LAYER-B076-4 |
 | 3329 | B076 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B076 (pace). Claim only when the gate holds (SKEL-B076 is on muse/sz-next). |
 | 3330 | B077 | SKEL | done-partial 21:18 SKEL-B077 |
 | 3331 | B077 | LAYER-space | waiting-context 20:22 LAYER-B077-1 |
@@ -3087,10 +3087,10 @@
 | 3436 | B086c | LAYER-pulses | waiting-context 20:22 LAYER-B086c-4 |
 | 3437 | B086c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086c (pace). Claim only when the gate holds (SKEL-B086c is on muse/sz-next). |
 | 3438 | B086d | SKEL | done 00:46 SKEL-B086d |
-| 3439 | B086d | LAYER-space | waiting-context 20:22 LAYER-B086d-1 |
-| 3440 | B086d | LAYER-assets | waiting-context 20:22 LAYER-B086d-2 |
-| 3441 | B086d | LAYER-camera | waiting-context 20:22 LAYER-B086d-3 |
-| 3442 | B086d | LAYER-pulses | waiting-context 20:22 LAYER-B086d-4 |
+| 3439 | B086d | LAYER-space | pending 03:20 LAYER-B086d-1 |
+| 3440 | B086d | LAYER-assets | pending 03:20 LAYER-B086d-2 |
+| 3441 | B086d | LAYER-camera | pending 03:20 LAYER-B086d-3 |
+| 3442 | B086d | LAYER-pulses | pending 03:20 LAYER-B086d-4 |
 | 3443 | B086d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086d (pace). Claim only when the gate holds (SKEL-B086d is on muse/sz-next). |
 | 3444 | B086e | SKEL | done 00:46 SKEL-B086e |
 | 3445 | B086e | LAYER-space | waiting-context 20:22 LAYER-B086e-1 |
@@ -3383,10 +3383,10 @@
 | 4048 | B047 | W | done-partial 01:22 N-264-R |
 | 4049 | B070 | W | done-skip 02:58 N-267-R |
 | 4050 | B073 | W | done-partial 01:22 N-270-R |
-| 4051 | B074 | W | done-partial 01:22 N-271-R |
-| 4052 | B077 | W | done-partial 01:22 N-274-R |
-| 4053 | B080 | W | done-partial 01:22 N-277-R |
-| 4054 | B086 | W | done-partial 01:22 N-283-R |
+| 4051 | B074 | W | done 03:24 N-271-R |
+| 4052 | B077 | W | done 03:24 N-274-R |
+| 4053 | B080 | W | done 03:24 N-277-R |
+| 4054 | B086 | W | done 03:24 N-283-R |
 | 4055 | B089 | W | pending 03:03 N-286-R |
 | 4056 | B092 | W | pending 03:03 N-289-R |
 | 4057 | B095 | W | pending 03:03 N-292-R |
@@ -3418,23 +3418,23 @@
 | 5018 | B049 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B049-2 (space) waits on an OPEN gap in plans/context/B049.md. Read the OPEN lines about space for B049, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B049-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B049; rail_scan.py then resumes ATOM-B049-2. |
 | 5019 | B053 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B053-1 (space) waits on an OPEN gap in plans/context/B053.md. Read the OPEN lines about space for B053, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B053-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B053; rail_scan.py then resumes ATOM-B053-1. |
 | 5020 | B071 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B071-1 (space) waits on an OPEN gap in plans/context/B071.md. Read the OPEN lines about space for B071, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B071-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B071; rail_scan.py then resumes ATOM-B071-1. |
-| 5021 | B072 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B072-2 (space) waits on an OPEN gap in plans/context/B072.md. Read the OPEN lines about space for B072, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B072-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B072; rail_scan.py then resumes ATOM-B072-2. |
+| 5021 | B072 | GAP | done 03:22 CTX-GAP-B072-space |
 | 5022 | B073 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B073-2 (text) waits on an OPEN gap in plans/context/B073.md. Read the OPEN lines about text for B073, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B073-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B073; rail_scan.py then resumes ATOM-B073-2. |
 | 5023 | B075a | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B075a-1 (space) waits on an OPEN gap in plans/context/B075a.md. Read the OPEN lines about space for B075a, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B075a-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B075a; rail_scan.py then resumes ATOM-B075a-1. |
-| 5024 | B078 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B078-1 (space) waits on an OPEN gap in plans/context/B078.md. Read the OPEN lines about space for B078, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B078-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B078; rail_scan.py then resumes ATOM-B078-1. |
-| 5025 | B079 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B079-1 (space) waits on an OPEN gap in plans/context/B079.md. Read the OPEN lines about space for B079, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B079-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B079; rail_scan.py then resumes ATOM-B079-1. |
+| 5024 | B078 | GAP | done 03:22 CTX-GAP-B078-space |
+| 5025 | B079 | GAP | done 03:25 CTX-GAP-B079-space |
 | 5026 | B079a | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B079a-1 (space) waits on an OPEN gap in plans/context/B079a.md. Read the OPEN lines about space for B079a, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B079a-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B079a; rail_scan.py then resumes ATOM-B079a-1. |
-| 5027 | B080 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B080-1 (space) waits on an OPEN gap in plans/context/B080.md. Read the OPEN lines about space for B080, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B080-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B080; rail_scan.py then resumes ATOM-B080-1. |
-| 5028 | B081 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B081-2 (text) waits on an OPEN gap in plans/context/B081.md. Read the OPEN lines about text for B081, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B081-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B081; rail_scan.py then resumes ATOM-B081-2. |
+| 5027 | B080 | GAP | done 03:25 CTX-GAP-B080-space |
+| 5028 | B081 | GAP | done 03:27 CTX-GAP-B081-text |
 | 5029 | B082d | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B082d-1 (space) waits on an OPEN gap in plans/context/B082d.md. Read the OPEN lines about space for B082d, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B082d-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B082d; rail_scan.py then resumes ATOM-B082d-1. |
 | 5030 | B083 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B083-1 (text) waits on an OPEN gap in plans/context/B083.md. Read the OPEN lines about text for B083, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B083-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B083; rail_scan.py then resumes ATOM-B083-1. |
-| 5031 | B085 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B085-2 (text) waits on an OPEN gap in plans/context/B085.md. Read the OPEN lines about text for B085, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B085-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B085; rail_scan.py then resumes ATOM-B085-2. |
-| 5032 | B088 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B088-1 (space) waits on an OPEN gap in plans/context/B088.md. Read the OPEN lines about space for B088, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B088-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B088; rail_scan.py then resumes ATOM-B088-1. |
-| 5033 | B094a | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B094a-1 (space) waits on an OPEN gap in plans/context/B094a.md. Read the OPEN lines about space for B094a, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B094a-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B094a; rail_scan.py then resumes ATOM-B094a-1. |
+| 5031 | B085 | GAP | done 03:27 CTX-GAP-B085-text |
+| 5032 | B088 | GAP | done-partial 03:17 CTX-GAP-B088-space |
+| 5033 | B094a | GAP | done-partial 03:17 CTX-GAP-B094a-space |
 | 5034 | B095 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B095-1 (text) waits on an OPEN gap in plans/context/B095.md. Read the OPEN lines about text for B095, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (text): … — src: … — pass: CTX-GAP-B095-text` line in ## STATE, or a `NEEDS HADI (text): <one question>` line if it truly is the leading edge. Done when no OPEN line touches text for B095; rail_scan.py then resumes ATOM-B095-1. |
-| 5035 | B105 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B105-1 (camera) waits on an OPEN gap in plans/context/B105.md. Read the OPEN lines about camera for B105, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (camera): … — src: … — pass: CTX-GAP-B105-camera` line in ## STATE, or a `NEEDS HADI (camera): <one question>` line if it truly is the leading edge. Done when no OPEN line touches camera for B105; rail_scan.py then resumes ATOM-B105-1. |
-| 5036 | B105 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B105-2 (space) waits on an OPEN gap in plans/context/B105.md. Read the OPEN lines about space for B105, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B105-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B105; rail_scan.py then resumes ATOM-B105-2. |
-| 5037 | B109 | GAP | pending 20:22 RAIL waiting-context (Hadi 20:18): ATOM-B109-1 (space) waits on an OPEN gap in plans/context/B109.md. Read the OPEN lines about space for B109, its neighbours and the ARC step; decide the objectively correct answer yourself (cut + ChatGPT code + Hadi's words, never ask Hadi unless it is the story's leading edge) and write a `DECIDED (space): … — src: … — pass: CTX-GAP-B109-space` line in ## STATE, or a `NEEDS HADI (space): <one question>` line if it truly is the leading edge. Done when no OPEN line touches space for B109; rail_scan.py then resumes ATOM-B109-1. |
+| 5035 | B105 | GAP | done-partial 03:23 CTX-GAP-B105-camera |
+| 5036 | B105 | GAP | done-partial 03:23 CTX-GAP-B105-space |
+| 5037 | B109 | GAP | done-partial 03:17 CTX-GAP-B109-space |
 | 5100 | ALL-RAIL | LAYERED | done 23:26 LAYERED-RAIL |
 | 5101 | ALL-BRANCH | LAYERED | done 23:28 LAYERED-BRANCH-NEXT |
 | 5102 | ALL-BRANCH | ADMIN | done 20:31 BRANCHES-2025 |
@@ -3647,7 +3647,7 @@
 | 5340 | B083 | SKEL-FIX | pending 22:05 SKEL-FIX-B083 |
 | 5341 | B084 | SKEL-FIX | blocked 02:31 SKEL-FIX-B084 |
 | 5342 | B086 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B086 |
-| 5343 | B086b | SKEL-FIX | done-partial 03:05 SKEL-FIX-B086b |
+| 5343 | B086b | SKEL-FIX | done 03:17 SKEL-FIX-B086b |
 | 5344 | B086c | SKEL-FIX | pending 22:05 SKEL-FIX-B086c |
 | 5345 | B086d | SKEL-FIX | pending 22:05 SKEL-FIX-B086d |
 | 5346 | B086e | SKEL-FIX | pending 22:05 SKEL-FIX-B086e |
@@ -4256,8 +4256,8 @@
 | 5950 | B094j | SKEL-FIX | pending 2026-12-12 02:23 created by dispatcher E |
 | 5951 | B056 | VERIFY-ATOM | pending 02:23 VERIFY-ATOM for ATOM-B056-1-X (spool 1797060221499-ATOM-B056-1-X, b056-060.json sha 9957f573 base eb85ac61, void.png sha 7dcfe2c1): once landed, validator 0 errors on the landed staging root; read back node b056-void time == [360.518062, 367.374687] (or +0.779667 if row 5931 B046+ shift has landed and moved it with the fragment — state which clock) and assets["computer-void"].sha256 == sha256(system/scenes/assets/computer/void.png) == afc5c7a8; 390 px stills at film 365.0 (void, caption readable, no centre dot, corner px approx (2,6,8) +/-4, not pure 0) and 370.5 (B057 still black = node ends on time; shift both still times if 5931 landed); identity render pair framemd5 equal at 365.0. ALSO check the duplicate-registration hazard flagged in 5942: b046-050 (ATOM-B050-2-X) and b056-060 both register assets["computer-void"] and scene_include.expand raises '"computer-void" is defined twice' when both fragments are present — if the landed root fails to load, file the fix row (register once) instead of marking effective. Zero GitHub calls, nothing live. |
 | 5952 | B056 | EXEC-ATOM | done 02:32 ATOM-VOID-REGISTER-ONCE |
-| 5953 | B041 | GAPCLOSE | done-partial 02:30 TLDR-0227 |
-| 5954 | B045-B046 | SKEL-FIX | done-partial 03:03 SKEL-FIX-B045-BLACKHOLE |
+| 5953 | B041 | GAPCLOSE | reviewed-ineffective 03:30 TLDR-0227 |
+| 5954 | B045-B046 | SKEL-FIX | done 03:23 SKEL-FIX-B045-BLACKHOLE |
 | 5955 | ALL | TOOLS | done 02:38 CONVERGE-0235 |
 | 5956 | B023 | ATOM | pending 02:37 ATOM-SYNC-ENTRY-B023 |
 | 5957 | ALL | CTXREV | done 02:40 CTXREV-0237 |
@@ -4265,7 +4265,7 @@
 | 5959 | B076 | GAPCLOSE | done-partial 02:40 GAPCLOSE-B076-0237 |
 | 5960 | B077 | GAPCLOSE | done-partial 02:40 GAPCLOSE-B077-0237 |
 | 5961 | B050 | VERIFY-ATOM | pending 02:39 ATOM-B050-2-V |
-| 5962 | B050 | EXEC-ATOM | pending 02:39 ATOM-B050-2-FIXGRADE |
+| 5962 | B050 | EXEC-ATOM | claimed 03:26 ATOM-B050-2-FIXGRADE |
 | 5963 | B024 | ATOM | pending 02:39 ATOM-DENSITY-B024 |
 | 5964 | B046-B109 | SKEL-FIX | duplicate-done 02:39 SKEL-FIX-NONCAP-CLOCK-B046-PLUS |
 | 5965 | ALL | TOOLS | done-partial 02:46 SYNC-0231 |
@@ -4275,18 +4275,34 @@
 | 5969 | B023 | ATOM | pending 02:40 ATOM-CAPTION-B023 |
 | 5970 | B023 | ATOM | pending 02:40 ATOM-DENSITY-B023 |
 | 5971 | B024 | ATOM | pending 02:40 ATOM-VOICE-PACE-B024 |
-| 5972 | B059 | EXEC-ATOM | done-partial 02:58 ATOM-B059-1-X |
+| 5972 | B059 | EXEC-ATOM | done 03:22 ATOM-B059-1-X |
 | 5973 | B056 | EXEC-ATOM | done 03:10 ATOM-B056-1-FIXGRADE |
 | 5974 | B023-B024 | LEARN | done 02:42 LEARN-0241 learning loop run |
 | 5975 | ALL | CTX-TOOLS | done-partial 07:48 CTX-SCORER-CLOSED |
 | 5976 |  | SWEEP | done-partial 02:51 SWEEP-0245 |
 | 5977 | B048-B077 | GAPCLOSE | done-partial 02:47 TLDR-0245 |
-| 5978 | B059 | VERIFY-ATOM | claimed 2026-12-12 03:06 ATOM-B059-1-V (Dispatcher E VERIFY worker, R18) |
-| 5979 | B047 | GAPCLOSE | done-partial 02:59 TLDR-0257 |
+| 5978 | B059 | VERIFY-ATOM | done 2026-12-12 03:26 ATOM-B059-1-V effective=yes |
+| 5979 | B047 | GAPCLOSE | ineffective 03:33 TLDR-0257 |
 | 5980 |  | MANIFESTO | done-partial 03:00 MANIFESTO-0300 |
-| 5981 | B046-B109 | SKEL-FIX | claimed 03:05 SKEL-CAP-CLOCK-B046-PLUS |
-| 5982 | B043-B045 | SKEL-FIX | claimed 03:05 SKEL-CLOCK-B043-B045 |
+| 5981 | B046-B109 | SKEL-FIX | done-partial 03:24 SKEL-CAP-CLOCK-B046-PLUS |
+| 5982 | B043-B045 | SKEL-FIX | done-partial 03:23 SKEL-CLOCK-B043-B045 |
 | 5999 | B001 | VISION | done 03:11 VISION-0300 |
 | 6000 | ALL | TOOLS | done 03:12 CONVERGE-0305 |
-| 6001 | B075a | SKEL-FIX | pending 03:09 SKEL-FIX-B075a-R |
+| 6001 | B075a | SKEL-FIX | done-partial 03:28 SKEL-FIX-B075a-R |
 | 6002 | B092 | VISION | done-partial 03:11 VISION-MERGE-0308 |
+| 6003 | B025 | ATOM | pending 03:15 ATOM-VOICE-PACE-B025 |
+| 6004 | B049 | GAPCLOSE | done-partial 03:18 TLDR-0312 |
+| 6005 | ALL | CTXREV | done 03:21 CTXREV-0313 |
+| 6006 | B043 | GAPCLOSE | done-partial 03:19 GAPCLOSE-B043-0313 |
+| 6007 | B044 | GAPCLOSE | done-partial 03:18 GAPCLOSE-B044-0313 |
+| 6008 | B046 | GAPCLOSE | done-partial 03:21 GAPCLOSE-B046-0313 |
+| 6009 | B026 | ATOM | pending 2026-12-12 03:17 ATOM-B026-SYNC-ENTRY (from STD-B026 top breach) |
+| 6010 | B025 | ATOM | pending 03:20 ATOM-CAPTION-B025 |
+| 6011 | B026 | ATOM | pending 03:20 ATOM-DENSITY-B026 |
+| 6012 | B026 | ATOM | pending 03:20 ATOM-VOICE-PACE-B026 |
+| 6013 | B025 | LEARN | done 03:21 LEARN-0320 learning loop run |
+| 6014 | B049 | SKEL-FIX | pending 2026-12-12 03:22 created by REVIEW-5954 (Dispatcher E reviewer). |
+| 6015 | B047 | OBSERVE | done 03:37 TLDR-0257-R |
+| 6016 | B001 | UNIT | done-partial 03:27 UNIT-NARR-U01 |
+| 6017 | B042-B045 | ATOM | withdrawn 03:30 ATOM-B042-045-NO-BOAT-NAMES |
+| 6018 | B079a | GAPCLOSE | done-partial 03:33 TLDR-0330 |
