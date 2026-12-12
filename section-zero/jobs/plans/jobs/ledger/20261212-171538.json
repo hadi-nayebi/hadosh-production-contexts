@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "LAYER-B058-2",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "jobs/ctx/3224.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B058.md": [
+    94547,
+    95042
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B058-2 done-unreviewed: B058 fan continuation + home/patrol wire cues queued 1797113589766",
+  "enqueued_at": 1797113619.081663
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-171344.json"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1c6cb9c ledger (1 jobs)",
+  "enqueued_at": 1797113624.8492458
+ },
+ {
+  "job_id": "UPDF-CTX-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7091.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit34 review effective yes, flipped done",
+  "enqueued_at": 1797113732.427694
+ },
+ {
+  "job_id": "SYNC-MERGE-1715",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3225.md",
+   "jobs/ctx/7381.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1715",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 169,
+  "lines_removed": 181,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

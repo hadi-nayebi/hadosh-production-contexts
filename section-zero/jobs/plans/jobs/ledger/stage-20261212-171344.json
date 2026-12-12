@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "LAYER-B058-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B058-2: B058 main assets - continued 13-arrow fan/axes/chips from B057 + sequential home/patrol wire cues, cues out before question",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/assets/computer/b058/wire-houseboat.png",
+   "system/scenes/assets/computer/b058/wire-cutter.png",
+   "system/scenes/assets/computer/b058/label-home.png",
+   "system/scenes/assets/computer/b058/label-patrol.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1c6cb9c59b86484f2e6bf704325609b7abecca17"
+ }
+]
