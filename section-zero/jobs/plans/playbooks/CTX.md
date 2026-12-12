@@ -71,3 +71,6 @@ Flip a producer row to done-unreviewed ONLY IF, counted in the beat file at fres
 - Deduping a downstream ledger requires fixing the upstream template/playbook that generates duplicates in the same commit (L-142).
 - status=active threshold <=2x producer loop period and <60 min silence alarm, per origin (L-143).
 - Cycle reports go to HQ, never filed as L-### lessons (L-140/r-070).
+
+<!-- row 6104 2026-12-12 05:26 EST -->
+- **CONDENSE-B107 route-river-check** (ARC-16): TRIGGER narration names a sense-flip place/object at a stressed word (e.g. "bank"/"here by the river") → FIX in the same run mark each named object MISSING or CONFIRMED on screen at that word's onset, pulse only CONFIRMED objects, and if the picture route exits a space under a stay-inside direction keep that OPEN gap unclosed with wording unchanged pending Hadi's ruling → REPORT `gaps_closed=0` until the ruling lands; check: `grep -n 'MISSING\|CONFIRMED' plans/context/<BEAT>.md` returns ≥1 line per named object and `grep -n 'OPEN.*stay-inside' plans/context/<BEAT>.md` still returns the open line — src: B107.md:87 + B107.md:90 + B107.md:39 — pass: CONDENSE-B107-lessons

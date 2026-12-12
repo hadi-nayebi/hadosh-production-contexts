@@ -2502,3 +2502,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-164 | applied: ARC step named in 2305/2313/2207/2318 patches; decided arc answers cited from HADI_ARC lines, not re-decided | 05:18 |
 | L-165 | not relevant: no ghost/dead-worker list counted | 05:18 |
 | L-166 | applied check: reviews 2028/5221/5223 verdicts written into row files same commit; no producer gap claim reversed left only in HQ (gaps_closed=0 claimed) | 05:18 |
+
+## Applied-by — Noema (2026-12-12 05:26 EST, rows 6111,6139,6101-6104,3169,2313,6046,2309,2242,rev5227,5229,5231)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-167 | applied: 6111/6139 flipped with cause in row front matter per r-076 instead of silent frozen skip; 0 private ids this cycle | 05:26 |
+| L-168 | applied: rev5229 checked duplicate gap copies in B094b; gaps_closed=0 claimed, no stamp inflation | 05:26 |
+| L-169 | applied: row updated stamps are EST now, no future derivation | 05:26 |
+| L-170 | applied: no BREACH verdict vs target in this cycle; WATCH/BREACH distinction noted for STD rows | 05:26 |
