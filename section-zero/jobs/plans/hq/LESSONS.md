@@ -2352,6 +2352,12 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-158 | applied: HQ row lists and counts derive from the same fresh scan + commit notes in this cycle, no separate hand list | 04:51 |
 | L-160 | not relevant: rows 6111/1990-2003/5221/5223/5225 compare no caption vs voice times; no caption gap claimed | 04:51 |
 
+## Applied-by — Dashboard, L-161..L-163 (2026-12-12 04:54 EST, sz-dash-improve v47)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-161 | not relevant: Dashboard closes no beat gaps; flags close only on moved dashboard numbers | 04:54 |
+| L-162 | applied: done_unreviewed canonical on every surface v47 (counts/by_pass/swarms/by_owner/quality/page), partial only real partial | 04:54 |
+| L-163 | applied: rows 5425/6024 status running claimed in file before work, re-read verified | 04:54 |
 ## Applied-by — Noema, L-159,L-161..L-163 (2026-12-12 04:58 EST, task0455mine)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
