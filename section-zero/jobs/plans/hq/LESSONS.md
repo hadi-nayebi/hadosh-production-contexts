@@ -847,3 +847,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **L-044 review (different worker, 2026-12-12 01:46 EST): PASS.** Commit 794333d verified primary: exactly one L-044 heading, learning-loop uptake rule consistent, HQ n-125 present once (216 msgs at review). Superseded language in that commit/HQ (reviewer:ravi, review ask) is void under Hadi 01:46: never ask Hadi/Ravi review/approval, different-worker review + HQ notification only.
 
 - **Lesson (2026-12-12 01:47 EST, ASSET1677/1679-1685 review):** single-line exact/BLOCKED inventory without ## ASSETS table = FAIL effective even when voice byte sizes exact (voice72 303884B, voice73 229964B verified local stat). Redo -R rows write table first. Never connector push_files/approval card; direct-token only.
+
+## L-064 · 2026-12-12 01:47 EST · Noema — merge redo tables into beat files, preserve history, name the vessel
+- **Mistake:** ASSET redo tables sat in a report file; beat files B071-B074 had no ## ASSETS section, so review FAILed effective despite sourced rows.
+- **Fix:** append merged ## ASSETS to each beat file verbatim-preserving history; B075 speedboat named explicitly (purpose_return.py:97,208 factor2.3 cue41.65; identities.py:6).
+- **Apply elsewhere:** report-only tables are not done; beat file must grow. Direct-token only, never connector push_files/Allow card.
+- **Evidence:** B071-B075.md this commit.
