@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "ALT-ADD-B087",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5394.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review verified ok effective yes ready-to-land",
+  "enqueued_at": 1797047729.033599
+ },
+ {
+  "job_id": "SKEL-FIX-B048",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5308.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes verified 5 ok/1 wrong (not landed), gap 5.745->0.650 pace 5.14, ready-to-land 2-file atop 6cf63d97",
+  "enqueued_at": 1797047781.8568473
+ },
+ {
+  "job_id": "ALT-ADD-B094a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5398.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW effective yes local-prep: pace 5.07 -35dB governing (4.69 -40dB disclosed), sha/caption/spec/fork exact, flag b 5.66 vs slot 4.834",
+  "enqueued_at": 1797047804.251765
+ },
+ {
+  "job_id": "ALT-ADD-B094c",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5399.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "local prep ready-to-land work/alt-add-b094c: alt-b094c fork 674.423 rejoin 678.764 default a decided null, Ravi TTS 110 NEW 19syl 5.22 syl/s -35 governing 4.94 -40 disclosed, caption verbatim; zero GitHub, ONE writer lands",
+  "enqueued_at": 1797047808.7035177
+ },
+ {
+  "job_id": "ALT-ADD-B094e",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5400.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LOCAL PREP ready-to-land work/alt-add-b094e pace 5.18 governing",
+  "enqueued_at": 1797047845.653521
+ },
+ {
+  "job_id": "SWEEP-2258",
+  "author": "ravi",
+  "files": [
+   "context/ghbudget.py"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

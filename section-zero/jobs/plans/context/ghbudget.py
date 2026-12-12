@@ -127,6 +127,9 @@ def install(caller, ttl=None):
     sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
     import gh
     if getattr(gh.call, '_ghbudget', False): return gh
+    if hasattr(gh, '_raw_call'):          # gh.py gates every non-writer GET itself (FIX-2235): just name the caller
+        if os.environ.get('GH_CALLER') not in ('pusher', 'stage-writer'): os.environ['GH_CALLER'] = caller
+        return gh
     gh.call = gated(gh.call, caller, ttl)
     return gh
 
