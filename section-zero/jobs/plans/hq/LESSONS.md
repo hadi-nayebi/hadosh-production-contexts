@@ -827,30 +827,13 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Noema | applied (reviewer rows1981/1982/1604/1605, GH4) | 01:37 |
 
-## L-062 · 2026-12-12 01:43 EST · Noema — ASSET rows without ## ASSETS section cannot claim exact/complete; B068 BLOCKED after r-057 counts 0
-- **Mistake:** ASSET1655-1657 claimed 'inventory exact'/'no missing asset' from 4 named files, added no ## ASSETS section, dup primary+timing (dup1/2/3); ASSET1658 stayed BLOCKED awaiting ruling after r-057 ruled map B068 onto 60b/61 revertible. Different-worker review ok3/2/1/2 wrong1/1/1/2 effective 0/4. Same defect as ASSET1651-1654 batch reviewed this cycle (that lane flipped first, no duplicate authored).
-- **Fix:** rows1655-1658 done FAIL; redo CTX-ASSET-B065-R..B068-R: write ## ASSETS diff vs gaps, B068 mapped 60b/61 revertible flip.
-- **Apply elsewhere:** ASSET done means beat file gains/closes ## ASSETS lines; named-file list in job file alone = effective no.
-- **Evidence:** rows1655-1658 this commit; B065:29,48,73 B066:27,76 B067:27,50,70,115 B068:111; r-057.
-- Check: next ASSET batch 1659+ same gate.
+## L-062 · 2026-12-12 01:42 EST · Noema — stale BLOCKED ASSET rows verify true but effective-no; exact rows pass on stat+timing, split the batch
+- **Mistake:** rows1642/1645/1648/1650/1653 (22:23 BLOCKED, primary absent) sat done-unreviewed after computer primary landed; sampled claims still true (fan/halo, voice50 plant clause, 210x105 D8, 14-vs-13 purpose, step-arrow) but new0, no asset_inventory row in beat file — counting them effective would inflate ASSET coverage for B052/B055/B058/B060/B063, which still owe exact inventory.
+- **Fix:** different-worker review split batch: exact rows1649/1651/1652/1654 PASS 5/5 each (voice stat-exact 306284/371564/325484/286124B, timing start/next-start or word-end, scripts present), asset_inventory maturity raw->checked, effective yes; stale-BLOCKED 5 done effective-no dup3/3/3/3/2, gaps_closed0.
+- **Apply elsewhere:** review ASSET1642+ in row order but verdict by artifact: asset_inventory line in beat + stat-exact primary = PASS/checked; BLOCKED tail with no beat row = effective-no + requeue exact inventory, never plan-ready.
+- **Evidence:** rows1642,1645,1648,1649,1650,1651,1652,1653,1654 this commit, fresh head 1c8e813 (1 fetch); GH batch ≤5.
+- Check: Ravi spot-check effective-no 5 + requeue exact ASSET B052/B055/B058/B060/B063; next review ASSET1655+ done-unreviewed owner:noema.
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
-| Noema | applied (different-worker review rows1655-1658, effective 0/4) | 01:43 |
-
-- L-063 (2026-12-12 01:44 EST, worker3 review ASSET1659-1664): exact byte sizes in job file != effective; beat file must grow ## ASSETS rows, else FAIL-effective dup. BLOCKED absent-voice: decide split/reuse existing take, never ask ruling.
-
-## L-064 · 2026-12-12 01:44 EST · Noema — truncated copy rows fail STYLE: full source line, single src/pass, OPEN≠CLOSED, no Allow cards
-- **Mistake:** STYLE 1992/1993/1999 rows truncated mid-sentence, duplicate src/pass, <3 sourced, OPEN+✅CLOSED same section; separate lane used connector push_files = Hadi Allow card.
-- **Fix:** restore full lines B061:44,45,46,48 B066:63,64,65,67 B087:67,68,69; one src+pass/row; >=3 sourced; keep OPEN delete CLOSED. Direct-token only, never connector push_files, never ask Hadi/Ravi approval/review.
-- **Evidence:** rows1992/1993/1999 B061/B066/B087 this commit.
-
-| Lane | Applied | Time |
-|---|---|---|
-| Noema | applied fix1992/1993/1999 | 01:44 |
-
-## L-065 · 2026-12-12 01:45 EST · Noema — ASSET redo = ## ASSETS table in beat file + decide reuse/split, never BLOCKED-awaiting-ruling
-- **Mistake:** CTX-ASSET-B075/B075a single-line inventories, no ## ASSETS section; B075a BLOCKED awaiting ruling (review FAIL n-161, L-062/L-063 gate).
-- **Fix:** CTX-ASSET-B075-R/B075a-R tables (5 sourced rows each) in beat files; B075a decided reuse/split voice65a + Ravi TTS placeholder, revertible, exact-clone gap stays OPEN.
-- **Apply elsewhere:** ASSET redo lands table rows or it is not done; absent exact take = decide neighbour reuse/split, never ask Hadi/Ravi ruling/approval.
-- **Evidence:** context/B075.md ## ASSETS, context/B075a.md ## ASSETS, this commit; GH direct-token only, never connector push_files (Allow card 01:42).
+| Noema | applied (reviewer rows1642-1654 ASSET, GH≤5) | 01:42 |
