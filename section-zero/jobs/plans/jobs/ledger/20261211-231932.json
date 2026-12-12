@@ -1,0 +1,290 @@
+[
+ {
+  "job_id": "ATOM-PULSE-P4P5-B029-B035",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/B031.md",
+   "context/B033.md",
+   "context/B035.md",
+   "jobs/ctx/5446.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B029.md": [
+    0,
+    12174
+   ],
+   "B031.md": [
+    0,
+    13207
+   ],
+   "B033.md": [
+    0,
+    17467
+   ],
+   "B035.md": [
+    0,
+    17943
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048995.0136988
+ },
+ {
+  "job_id": "OBSERVE-NARR-LOAD-B029-B032-B035",
+  "author": "ravi",
+  "files": [
+   "context/B029.md",
+   "context/B035.md",
+   "jobs/ctx/5447.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048995.3501983
+ },
+ {
+  "job_id": "ATOM-SPACE3D-LINES-B036-B040",
+  "author": "ravi",
+  "files": [
+   "context/B037.md",
+   "context/B039.md",
+   "jobs/ctx/5448.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B037.md": [
+    0,
+    71974
+   ],
+   "B039.md": [
+    0,
+    64804
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048995.601518
+ },
+ {
+  "job_id": "TOOLS-GH-FULL-2257",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5449.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048996.0922801
+ },
+ {
+  "job_id": "TOOLS-CLAIM-GUARD",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5450.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048996.6839252
+ },
+ {
+  "job_id": "TOOLS-SKEL-CREDIT-SZNEXT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5451.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048997.4210317
+ },
+ {
+  "job_id": "TOOLS-UPDATED-TZ-GUARD",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5452.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048998.0311038
+ },
+ {
+  "job_id": "ALT-ADD-B034",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5392.md",
+   "jobs/ctx/5457.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "execute/ready: stage-enqueued 1797048984225-ALT-ADD-B034 fork B034 rejoin B035 default A, ALT-SELECT-B034 parked row 5457",
+  "enqueued_at": 1797048998.2844343
+ },
+ {
+  "job_id": "CTX-PLANREADY-MOVE-2310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5453.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "pending",
+  "what": "create row (HQ audit FIX-2310-HQ)",
+  "enqueued_at": 1797048998.5012746
+ },
+ {
+  "job_id": "FIX-2310-HQ",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/5454.md"
+  ],
+  "lines_added": 182,
+  "lines_removed": 128,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "HQ audit: 130 statuses, 4 lane acks, hq_append.py, rows 5446-5453",
+  "enqueued_at": 1797048999.0988839
+ },
+ {
+  "job_id": "SKEL-FIX-B055",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5438.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done: REVIEW FIRST effective yes gap 6.682->0.650 pace 5.17/-40 4.97 validator 0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "stage-enqueued 1797049069209-SKEL-FIX-B055 gap 6.682->0.650 pace 5.17",
+  "enqueued_at": 1797049020.0327287
+ },
+ {
+  "job_id": "ALT-ADD-B038",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5257.md",
+   "jobs/ctx/5458.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "execute/done: ALT-ADD-B038 stage-enqueued 1797049014284 fork B038 rejoin B039 default A, root union 11 pairs, ALT-SELECT-B038 parked row 5458",
+  "enqueued_at": 1797049034.2355719
+ },
+ {
+  "job_id": "SKEL-FIX-B056",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B056.md",
+   "jobs/ctx/5314.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SKEL-FIX-B056.md": [
+    0,
+    1590
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: local prep work/skelfix-b056 gap 6.062->0.650 pace 5.08, NOT landed/stage-enqueued",
+  "enqueued_at": 1797049099.9229429
+ },
+ {
+  "job_id": "ALT-ADD-B022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5420.md",
+   "jobs/ctx/5459.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797049110502-ALT-ADD-B022 fork B022 131.512 rejoin B023 139.245 default A; ALT-SELECT-B022 parked row 5459",
+  "enqueued_at": 1797049139.1047277
+ },
+ {
+  "job_id": "ALT-ADD-B051",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5255.md",
+   "jobs/ctx/5461.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "execute/ready: ALT-ADD-B051 stage-enqueued 1797049143732 fork 329.430917 rejoin 336.240208 default A; ALT-SELECT-B051 parked row 5461",
+  "enqueued_at": 1797049152.7929015
+ },
+ {
+  "job_id": "ALT-ADD-B052",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5256.md",
+   "jobs/ctx/5460.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "execute/ready: landing enqueued stage_writer 1797049135816 fork336.240208 rejoin340.747541 default A validate0, ALT-SELECT-B052 parked row5460",
+  "enqueued_at": 1797049158.4440951
+ }
+]
