@@ -1,0 +1,169 @@
+[
+ {
+  "job_id": "CONVERGE-0605",
+  "author": "ravi",
+  "files": [
+   "context/B054.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B054.md": [
+    42619,
+    44523
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "12 Noema rows folded B042-B078, B055 self-sourced closure flagged, HQ 411->426, hub 06:07, L-179",
+  "enqueued_at": 1797073696.896359
+ },
+ {
+  "job_id": "CTX-W-B066",
+  "author": "ravi",
+  "files": [
+   "context/B066.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B066.md": [
+    51646,
+    51646
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B066 context pass",
+  "enqueued_at": 1797076973.6514537
+ },
+ {
+  "job_id": "CTX-W-B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B068.md": [
+    35602,
+    41711
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B068 context pass",
+  "enqueued_at": 1797076996.129315
+ },
+ {
+  "job_id": "CTX-W-B056-R",
+  "author": "ravi",
+  "files": [
+   "context/B056.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B056.md": [
+    61609,
+    61609
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B056 redo: D2 disagreement, landing, L269, plan_ready",
+  "enqueued_at": 1797077003.5598452
+ },
+ {
+  "job_id": "GAPCHK-B055-AUDIO72",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6244.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B055 audio gap line 72 measured",
+  "enqueued_at": 1797077169.8688056
+ },
+ {
+  "job_id": "CTX-W-B061-R",
+  "author": "ravi",
+  "files": [
+   "context/B061.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B061.md": [
+    44698,
+    44698
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B061 redo: word clock base 97.133",
+  "enqueued_at": 1797077194.4661996
+ },
+ {
+  "job_id": "CTX-W-B072",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0070.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done-unreviewed: B072 context pass",
+   "observe/done-unreviewed: B072 context pass (timestamp fix)"
+  ],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B072 context pass (close row-6252 re-paste)",
+  "enqueued_at": 1797077222.4665241
+ },
+ {
+  "job_id": "CTX-W-B061-R2",
+  "author": "ravi",
+  "files": [
+   "context/B061.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B061 ceramic_pair on base 97.133",
+  "enqueued_at": 1797077332.923601
+ },
+ {
+  "job_id": "SYNC-MERGE-0712",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0071.md",
+   "jobs/ctx/0084.md",
+   "jobs/ctx/0086.md",
+   "jobs/ctx/0099.md",
+   "jobs/ctx/6218.md",
+   "jobs/ctx/6257.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]
