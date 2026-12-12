@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 75
+VERSION = 76
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1975,7 +1975,7 @@ def main():
         # exactly like counts above, so by_pass sums to total.
         _bp = {}; _bowners = {'ravi': 0, 'noema': 0, 'unassigned': 0}; _braw = {}; _brev = [0, 0, 0]  # reviewed/effective/wrong, v52
         _bod = {k: {'total': 0, 'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'reviewed': 0, 'effective': 0} for k in _bowners}  # v55 owner detail, latest scan
-        _brun_ids = []
+        _brun_ids = []; _bfuture = []  # v76: future-stamped updated (row 3367 15:50 read 15:43) was invisible in snapshot
         for _rec in _job_records():  # v65 same cached records as the counts scan — one scan, no delta
             if not _rec.get('head_status'): continue
             _okey = _rec['head_owner_key']
@@ -2008,8 +2008,17 @@ def main():
             if _k in _bod[_okey]: _bod[_okey][_k] += 1  # v55
             if _s in ('running', 'claimed'):
                 _brun_ids.append(_rec.get('head_id') or _rec['file'][:-3])
+            _up = _rec.get('updated')
+            if _up:
+                try:
+                    _upd = datetime.datetime.strptime(_up.replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                    if (_upd - NOW).total_seconds() > 120:  # >2m ahead, same threshold as v74
+                        _bfuture.append({'row': _rec['file'][:-3], 'id': _rec.get('head_id'), 'updated': _up})
+                except Exception:
+                    pass
         if _bp:
             jl['by_pass'] = [{'pass': k, **v} for k, v in sorted(_bp.items(), key=lambda kv: -sum(kv[1].values()))]
+            jl['future_updated'] = _bfuture  # v76
             jl['by_pass_source'] = 'job files front matter (family+status, rescan seconds after counts)'
             _bps = sum(sum(v.values()) for v in _bp.values())
             jl['by_pass_sum'] = _bps; jl['by_pass_delta'] = _bps - (jl['total'] or 0)  # v39: rows landing between the two scans, named not silent (+3 at 02:39)
