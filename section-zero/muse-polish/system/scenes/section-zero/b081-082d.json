@@ -132,7 +132,7 @@
    "id": "B082d",
    "unit": "U06",
    "start": 559.546,
-   "end": 565.845,
+   "end": 564.845,
    "arc": "ARC-11",
    "written": {
     "narration": "Let's thin it out. Hundreds of thousands of arrows, then just a handful: boat, houseboat, house."
@@ -168,7 +168,7 @@
     ],
     "time": [
      525.597667,
-     1000000000.0
+     562.711667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -264,7 +264,7 @@
     ],
     "time": [
      557.412667,
-     563.711667
+     562.711667
     ],
     "why": "SKEL-B082d: caption card = the approved words, on black, until picture layers land."
    }
