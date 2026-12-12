@@ -71,6 +71,10 @@
      {
       "layer": "skel-cap-b058",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b058-void",
+      "why": "computer void background (LAYER-B058-1)"
      }
     ]
    },
@@ -175,6 +179,23 @@
      367.689354
     ],
     "why": "ATOM-B056-1: computer void under B056 (render.py:197-207 shot '51' drawn on void; notes.py shot_notes['51']); ARC-8 back to local space (context/B056.md:31 C056-060-1); node clock = film - 2.133333, same window as skel-cap-b056"
+   },
+   {
+    "id": "b058-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     373.417979,
+     380.490854
+    ],
+    "why": "LAYER-B058-1: computer void under B058, replacing skeleton black (context/B058.md PICTURE: near-black void, centred 13-arrow fan; b056-060.style.md:6 background = near-black void, no tray/room; ARC-8 back to local space, home vs patrol has no place on three axes). time = beats-table B058 film [375.551312, 382.624187] - 2.133333 (root-group node clock, same rule as b056/b059/b060-void), so it abuts b059-void start 380.490854 with no black gap at the B058>B059 seam. grade = inverse of root grade hold key (active from B056 on), same as b056/b059/b060-void, so the plate is not crushed to black. Caption card above it is transparent, so the void is the visible background."
    },
    {
     "id": "b059-void",
