@@ -1,0 +1,241 @@
+[
+ {
+  "job_id": "5308",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5308.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "SKEL-FIX-B048 landed b84ecffe on muse/sz-next",
+  "enqueued_at": 1797047915.796438
+ },
+ {
+  "job_id": "5396",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5396.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review ALT-ADD-B092a effective yes: pace 5.02 syl/s speech-only -35 governing (34 syl/6.77s, pauses 0.38+0.18 excl; -40 disclosed 4.74), sha/dur/peak, caption verbatim 16.6 CPS, schema=alt-b040, fork/rejoin=skeleton, default a decided null, novel",
+  "enqueued_at": 1797047949.9377604
+ },
+ {
+  "job_id": "5428",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5428.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create SKEL-FIX-B049 row 5428 pending (chain after B048 landed b84ecffe)",
+  "enqueued_at": 1797047953.5896075
+ },
+ {
+  "job_id": "5390",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5390.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective=yes local prep: speech-only 19/3.81=4.99 -35 governing (-40 4.91), sha/dur/peak exact, caption verbatim, schema==alt-b040, fork584.675/rejoin589.015/default a; flag length4.67 vs slot4.340",
+  "enqueued_at": 1797047956.2064579
+ },
+ {
+  "job_id": "5400",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5400.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review effective yes: ALT-ADD-B094e local prep re-measured pace 5.18 governing caption schema fork novelty",
+  "enqueued_at": 1797047961.7921388
+ },
+ {
+  "job_id": "5254",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5254.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/pending: review effective=no: pace 6.12 syl/s speech-only at -35 (claimed 5.16 span incl pauses), pending redo slower take; sha/caption/schema/fork verified"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "REDO slower Ravi TTS speed106 pace 5.21 speech-only in band, bundle+LANDING updated, re-pin after SKEL-FIX-B049",
+  "enqueued_at": 1797047969.1218042
+ },
+ {
+  "job_id": "5399",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5399.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review ALT-ADD-B094c effective:yes pace 5.22/-35 4.94/-40 fork 674.423 rejoin 678.764",
+  "enqueued_at": 1797047969.765951
+ },
+ {
+  "job_id": "5260",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5260.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: ALT-ADD-B056 redo: Ravi speed-111 take 5.00 syl/s speech-only -35 (4.80 at -40), option length 7.56 rejoin +0.965, local prep only"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "ALT-ADD-B056 review redo effective yes: pace 5.00 speech-only -35 governing (30 syl/6.00s, -40 4.80 disclosed), take 24fcb932, caption 16.1 CPS, schema=alt-b040, fork 368.063/rejoin 374.658, option b 7.56 +0.965 shift stated, OLD default; done, landing owed one sz-next writer",
+  "enqueued_at": 1797047990.20828
+ },
+ {
+  "job_id": "5401",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5401.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ALT-ADD-B094g local prep done-unreviewed: bundle work/alt-add-b094g, Ravi TTS 23syl/4.57s=5.03 syl/s -35 governing (4.81 -40), fork 694.986 rejoin 700.693, zero GitHub",
+  "enqueued_at": 1797047999.095863
+ },
+ {
+  "job_id": "MANIFESTO-2300",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5429.md",
+   "manifesto/20261211-23.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797048002.8788645
+ },
+ {
+  "job_id": "5402",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5402.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: ALT-ADD-B094i local prep: bundle work/alt-add-b094i ready-to-land, Ravi TTS speed120 25syl/4.94s speech-only -35 governing 5.06 syl/s in band (-40 disclosed 4.46), fork 706.822 rejoin B094j 712.518, default a decided null, zero GitHub/sz-next"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW ALT-ADD-B094i effective=yes governing 5.06 syl/s, -40 straddle 4.46 disclosed, landing owed",
+  "enqueued_at": 1797048016.800273
+ },
+ {
+  "job_id": "5412",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5412.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ALT-ADD-B099 local prep: alt-b099 bundle work/alt-add-b099, Ravi take 36 syl/7.07s speech-only -35 =5.09 syl/s (-40 5.06), fork 749.951 rejoin 757.986, default a decided null, ready-to-land",
+  "enqueued_at": 1797048053.9011226
+ },
+ {
+  "job_id": "5411",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5411.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ALT-ADD-B095 local prep done-unreviewed: bundle work/alt-add-b095, Ravi TTS 35syl/6.88s=5.09 governing -35 (4.69 -40), fork719.517 rejoin726.487, caption verbatim, LANDING writer steps, zero sz-next",
+  "enqueued_at": 1797048054.971842
+ },
+ {
+  "job_id": "5410",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5410.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ALT-ADD-B097 local prep done-unreviewed: bundle work/alt-add-b097, Ravi TTS 108, 42syl/8.07s=5.20 syl/s -35 governing (4.98 -40), fork 733.177 rejoin 741.627, LANDING.md",
+  "enqueued_at": 1797048079.1920085
+ },
+ {
+  "job_id": "SWEEP-2301",
+  "author": "ravi",
+  "files": [
+   "AGENTS.md",
+   "context/AGENTS.md",
+   "context/jobstats.py",
+   "hq/HQ.json"
+  ],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "AGENTS.md": [
+    25583,
+    26507
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

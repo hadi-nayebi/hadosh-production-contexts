@@ -24,6 +24,7 @@ def fm(path):
             if v == '': out[k] = {}; cur = k
             else: out[k] = v; cur = None
             sub = None
+    out['_landing_owed'] = bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next', t, re.M)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
 from zoneinfo import ZoneInfo
@@ -37,6 +38,8 @@ res = {'total': len(jobs),
        }
 # Hadi 20:18 atomic rail: PLAN-ATOM jobs short of context wait (status waiting-context, waiting_for: <row>) and resume when the row lands
 res['waiting_context'] = sum(1 for j in jobs if j.get('status') == 'waiting-context')
+# TLDR 22:52 Lens1: done ALT/SKEL prep whose staging landing is still owed was invisible in every headline
+res['landing_owed'] = sum(1 for j in jobs if j.get('_landing_owed') and j.get('status') in ('done','done-unreviewed'))
 res['rail'] = {k: dict(C(j.get('status') for j in jobs if str(j.get('family', '')).startswith(k))) for k in ('PLAN-ATOM', 'EXEC-ATOM', 'VERIFY-ATOM')}
 def num(v):
     if isinstance(v, list): return len(v)
