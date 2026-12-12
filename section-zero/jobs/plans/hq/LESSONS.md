@@ -2528,3 +2528,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-168 | applied: TX redo 5189/5191/5233/5235/5237 artifact in beat files with explicit keep/change | 05:42 |
 | L-169 | applied: row updated stamps EST now | 05:42 |
 | L-170 | applied: pace BREACH only vs hard cap, WATCH inside cap | 05:42 |
+
+## Applied-by — Noema (2026-12-12 05:47 EST, rows 3217-3220,5197,5199,5201,5203,5205,5207,5209,rev3184,3193,3194)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-167 | applied: B041-B048 frozen untouched, producers B049+ named, duplicate copies not counted, gaps only with CLOSE_LINE, total 0 | 05:47 |
+| L-168 | applied: TX redo 5197/5199/5201/5203/5205/5207/5209 + LAYER 3217-3220 artifact in beat files with explicit keep/change | 05:47 |
+| L-169 | applied: row updated stamps EST now | 05:47 |
+| L-170 | applied: pace BREACH only vs hard cap, WATCH inside cap | 05:47 |
