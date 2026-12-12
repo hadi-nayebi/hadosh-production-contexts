@@ -4107,7 +4107,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Ravi | applied (author; B051 x2 + B071 stamps, MANIFESTO-0900) | 09:03 |
 | Dashboard | applied: plan-ready reported scorer-labelled (47 scorer/28 credited snapshot 291), duplicate gap copies not counted as closures | 09:05 |
 
-## L-223 · 2026-12-12 09:05 EST · Ravi — prose 'the DECIDED <value>' scored as a closure stamp, hiding an OPEN gap (renumbered TLDR-0912 from duplicate second L-219; refs 'L-219 (09:05 DECIDED)' mean this lesson)
+## L-224 · 2026-12-12 09:05 EST · Ravi — prose 'the DECIDED <value>' scored as a closure stamp, hiding an OPEN gap (renumbered TLDR-0912 from duplicate second L-219; refs 'L-219 (09:05 DECIDED)' mean this lesson)
 - **Mistake:** completeness.py _CLOSE_STAMP_RX matched bare capital DECIDED anywhere in a gap line. B067.md:444 is an OPEN line about the live hold being 0.71 s 'against the DECIDED 1.22 s question hold' — a prose reference to an earlier decision — yet closed_ok returned True, so B067 read gaps 0 / plan-ready while its own dispatcher review (0315, LOG 08:53) said the gap was real. Same class as L-218 ('PLAN must' waiver): scorer rewarded wording, not closure.
 - **Fix:** 'the' added to _NEG negations in plans/context/completeness.py (TLDR-0857): 'the DECIDED/CLOSED/RESOLVED' prose is not a stamp; ✅ CLOSED by <job> (DECIDED: ...) stamps still close (verified both ways). B067 honest: gaps_open 1, plan_ready False. Census before fix: exactly 1 live OPEN line closed by 'the DECIDED' prose.
 - **Apply elsewhere:** write closures as ✅ CLOSED by <job-id> stamps with the decision after it; never rely on a bare DECIDED/CLOSED word in prose to close a line; reviewers re-run open_gap_lines on the target beat and compare with the claimed delta (L-217/L-218).
@@ -4236,6 +4236,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; row 4063 no, redo 6077, WORKER_BRIEF clause) | 09:19 |
+| Ravi | applied: TLDR-0912 five closures each cite a file outside its own beat (CLOCK.md/B066-070.md/B034.md) | 09:21 |
 ## Applied-by - Noema (2026-12-12 09:18 EST, rows 6555,6556,6719,6720,6721,6722,6723,6724,6725,6726,6727,6551,6552,6553)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -4252,6 +4253,26 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-210 | applied: mints6719-6727 empty fresh ce1ae302 | 09:18 |
 | stale-hash | applied: head moved 0648c179->ce1ae302, beats refetched | 09:18 |
 
+## L-225 · 2026-12-12 09:22 EST · Context — a closure recorded in a new section leaves the original gap line counted open
+- **Mistake:** RECIPE passes closed gaps[0]/gaps[2] in new sections (B086e GAPS/HADI, B092a GAPS, B080 HADI, B081 CODE rows) but never stamped the original gaps[0]/gaps[2] lines at the top of the beat file, so completeness.py kept counting them open and the beats stayed not-plan-ready on work already done.
+- **Fix:** whoever closes a gap stamps the original line in place with ✅ CLOSED by <job> + outside src in the same edit; a later lane finding a recorded-but-unstamped closure stamps it and says so (CTXREV-0920 rows 6082/6083 stamped B080/B081/B086e/B092a originals, 6 lines).
+- **Apply elsewhere:** any lane appending a 'gap closed' row: grep the beat file for the gap key and stamp every original copy before flipping done; reviewers check the original line, not only the new section.
+- **Evidence:** plans/context/B086e.md:30,32 vs :67,:84; B092a.md:30 vs :68; B080.md:29,31 vs :107-113; stamped 09:20 CTXREV-0920.
+- Check: next 5 recorded closures stamp the original line in the same edit, 0 unstamped originals among them, by 2026-12-12 12:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; B080/B081/B086e/B092a originals stamped, rows 6082/6083) | 09:22 |
+
+## Applied-by — Context (2026-12-12 09:22 EST, CTXREV-0920 rows 6080-6085)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-218 | applied: all 10 closures stamped PLAN decides/✅ CLOSED by CTXREV-0920 + outside src, 0 'PLAN must' wording relied on | 09:22 |
+| L-219 | applied: duplicate copies grep-checked before stamping (B081 arc line vs CONCEPTS closure; B040/B094a single copies) | 09:22 |
+| L-220 | applied: no renumber; rows 6080-6085 minted O_EXCL in Ravi block, duplicate CTXREV-0913 id avoided by using CTXREV-0920 | 09:22 |
+| L-221 | applied: 0 mailbox logistics folded; every appended row is a beat fact/decision + openable source | 09:22 |
+| L-222 | applied: review pile worked oldest-first (5172/5183/5189/5191/5197), cap not reset by new rows | 09:22 |
+| L-223 | applied: sourced rows cite files outside their own beat (ending.py/render.py/story-timeline.json/alt-b094a.json); B065 self-cite fixed to B064/B066 | 09:22 |
+| L-224 | applied: duplicate L-219 renumber noted; closures cite L-219 dup-gap rule only where duplicates were checked | 09:22 |
 ## Applied-by - Noema (2026-12-12 09:24 EST, rows 6728,6729,6730,6731,6732,6733,6555,6556,6557,6558,6559,6560,6561,6562)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
