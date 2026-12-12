@@ -10,7 +10,7 @@ modules / authority files that decide it. A changed input is a cache miss,
 never a stale value — no stale label needed. Aggregations recompute every
 run from cached records, so last-hour windows stay exact.
 """
-import atexit, json, os
+import atexit, json, os, signal, sys, time
 
 _DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.panel_cache')
 _caches = {}   # name -> {key: value}
@@ -41,6 +41,21 @@ def _flush():
 
 atexit.register(_flush)
 
+# v67 (13:30): flush only at exit meant a `timeout 150` SIGTERM threw away every
+# miss computed so far — after any scorer edit (completeness.py 13:21) the cache
+# was cold on every run and every run timed out (13:28, 13:31 x2). Flush every
+# 10 s of new misses and on SIGTERM, so a killed run still warms the next one.
+_last_flush = [time.time()]
+
+def _on_term(signum, frame):
+    _flush()
+    sys.exit(128 + signum)
+
+try:
+    signal.signal(signal.SIGTERM, _on_term)
+except Exception:
+    pass
+
 def file_key(path, extra=()):
     """Cache key for one input file + deciding files (scorer, authority)."""
     try:
@@ -67,6 +82,8 @@ def cached(name, key, fn):
     val = fn()
     c[key] = val
     _dirty.add(name)
+    if time.time() - _last_flush[0] > 10:
+        _flush(); _last_flush[0] = time.time()
     return val
 
 def stats():

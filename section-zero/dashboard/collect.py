@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 66
+VERSION = 67
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -485,6 +485,16 @@ def live():
                 except Exception as _e:
                     staging['head_mismatch'] = False
                     staging['mismatch_unverified'] = f'stage log {_bh} at {_bt[11:16]} vs cached GitHub head {staging["head"]} — fresh read failed ({_e}); not proven'
+            # v66b (flag 0843-1, 13:10): stage_writer.py logs BATCH only after PATCH
+            # refs/heads/muse/sz-next returned 200, so a newer log batch IS on GitHub;
+            # the recheck at 13:08 got 2b89d5e from the ghbudget reader-cap cache while
+            # git/ref was 4378c59 -> cd9739e. Newer proven batch wins, no extra call.
+            if (staging.get('head_mismatch') or staging.get('mismatch_unverified')) and _bt[11:16] > (staging.get('head_time') or ''):
+                _bdt = datetime.datetime.strptime(_bt, '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+                staging.update({'github_read_head': staging['head'], 'github_read_time': staging.get('head_time'),
+                                'head': _bh, 'head_time': _bt[11:16], 'head_msg': f'stage LOG BATCH {_bh} (PATCH 200 proven)',
+                                'last_push_min_ago': round((NOW - _bdt).total_seconds() / 60),
+                                'head_mismatch': False, 'mismatch_unverified': None, 'head_source': 'stage/LOG.md BATCH (written only after ref PATCH 200); GitHub read was a reader-cap cache'})
             if staging['head_mismatch']:
                 staging['mismatch_note'] = f"stage log batch {_bh} at {_bt[11:16]} not on GitHub head {staging['head']} ({staging.get('head_time')})"
     except Exception:
@@ -771,25 +781,35 @@ def noema(jl, sx):
             # v24: stale_since is when THIS panel was last verified fresh, not
             # the last-good file's write time (which any fresh panel re-stamps).
             gh_stale_since = (load_last_good().get('_verified_at') or {}).get('noema') or lg_at
-    def ago(at):
+    def parse_at(at):
+        # v67: Drive HQ also carries ISO-UTC stamps (codex-20261212-direction-01
+        # '2026-12-12T18:12:26Z' = 13:12 EST); space-format-only parsing showed
+        # at=18:12, min_ago=null, future_stamp=false — a future time unflagged.
+        s = str(at or '').strip()
+        if not s: return None
         try:
-            t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
-            return round((NOW - t).total_seconds() / 60)  # v35: no clamp — negative = stamped in the future (Noema n-135 '01:22' read at 01:18 was shown as 0 min ago)
+            if len(s) > 10 and s[10] == 'T':  # not 'T' in s: 'EST' contains T
+                t = datetime.datetime.fromisoformat(s.replace('Z', '+00:00'))
+                if t.tzinfo is None: t = t.replace(tzinfo=TZ)
+                return t.astimezone(TZ)
+            return datetime.datetime.strptime(s[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
         except Exception: return None
+    def ago(at):
+        t = parse_at(at)
+        return round((NOW - t).total_seconds() / 60) if t else None  # v35: no clamp — negative = future stamp
     def future(at):
-        # v45: stamps carry minute precision only, so compare minute starts,
-        # never rounded ago()<0 — round() hid stamps <30 s ahead (n-313
-        # stamped 04:14 read 04:13:40 showed min_ago=0, future_stamp=false).
-        try:
-            t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
-            return t > NOW.replace(second=0, microsecond=0)
-        except Exception: return False
+        # v45: compare minute starts, never rounded ago()<0.
+        t = parse_at(at)
+        return bool(t and t.replace(second=0, microsecond=0) > NOW.replace(second=0, microsecond=0))
+    def at_hm(at):
+        t = parse_at(at)
+        return t.strftime('%H:%M') if t else (str(at or '')[11:16] or None)
     return {'pulled_fresh': pulled_ok,
             'reports_today': sum(str(x.get('at', '')).startswith(today) for x in nm),
             'asks_today': sum(str(x.get('at', '')).startswith(today) for x in rm),
-            'last_from_noema': {'id': nl.get('id'), 'at': str(nl.get('at', ''))[11:16], 'min_ago': ago(nl.get('at')), 'future_stamp': future(nl.get('at')), 'subject': str(nl.get('subject') or '')[:60]},
+            'last_from_noema': {'id': nl.get('id'), 'at': at_hm(nl.get('at')) or '', 'min_ago': ago(nl.get('at')), 'future_stamp': future(nl.get('at')), 'subject': str(nl.get('subject') or '')[:60]},
             'future_stamped_msgs': [x.get('id') for x in nm if future(x.get('at'))],
-            'last_ask': {'id': rl.get('id'), 'at': str(rl.get('at', ''))[11:16] or None, 'at_missing': not rl.get('at'), 'min_ago': ago(rl.get('at')), 'future_stamp': future(rl.get('at')), 'subject': str(rl.get('subject') or '')[:60]},
+            'last_ask': {'id': rl.get('id'), 'at': at_hm(rl.get('at')), 'at_missing': not rl.get('at'), 'min_ago': ago(rl.get('at')), 'future_stamp': future(rl.get('at')), 'subject': str(rl.get('subject') or '')[:60]},
             'waiting_on_noema': waiting, 'waiting_rule': 'last HQ message is from Ravi (position, not timestamp)',
             'last_hour_noema': last_hour_noema,
             'mirror': mirror, 'mirror_ok': mirror_ok,
@@ -1110,15 +1130,12 @@ def jobfile_review_scan():
                                'counts': {'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'pending': 0,
                                           'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0,
                                           'waiting_hadi': 0, 'machine_checked': 0, 'other': 0}})
-        status = (st.group(1) if st else '').strip()
         # v53: a body '## REVIEW ... effective: yes/no' verdict is a review
         # even when front matter has no review: block (122 rows at 06:38,
         # incl. 26 SKEL rows still status done-unreviewed after Dashboard
         # reviews 3168-3330 — reviewed read 763 and pending_review never
         # fell for work already judged in the file). Last verdict wins.
-        _bv = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', t, re.M | re.I)
-        _bodyv = _bv[0].lower() if _bv else None  # v53: job files are newest-first; first REVIEW is latest (row 5257 yes 22:45 above no 22:39)
-        _seff = 'done' if status == 'done-unreviewed' and _bodyv else status
+        # (bodyv from cached record; v53 newest-first, first REVIEW is latest)
         meta['total'] += 1; raw_status[status or '(none)'] = raw_status.get(status or '(none)', 0) + 1
         if status in ('running', 'claimed'): meta['running_ids'].append(rec.get('id') or fp)
         # v25: swarm status counts from job files, not the generated view —
@@ -2413,20 +2430,37 @@ def main():
     # STATS.csv minutes are blank for all recent rows (chart was dashes only,
     # x-labels were beat ids so they repeated: 060 060, 094 094).
     try:
-        _jr = []
+        # v67 JOB-ONLY UNIVERSE (Hadi screenshot 13:20 act-002): bars 'agent 3164'
+        # (46.2 min), 'agent 3173' (25.4) were a chat-owned repair coordinator and an
+        # artifact builder, not job workers. A spawn counts only when its prompt names
+        # a job id (FAMILY-...-n with a digit) or a job row number; everything else is
+        # excluded and counted in last_jobs_excluded. Only status=completed is charted.
+        _jr = []; _excl = {'no_job_id': 0, 'not_completed': 0}
+        _idre = re.compile(r'\b([A-Z][A-Z0-9]*(?:-[A-Za-z0-9>]+)+)\b')
         for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', []):
             w = str(r.get('win', ''))
             if not w.startswith('job|'): continue
             _p = w.split('|', 5)
-            _a, _b = int(_p[2]), int(_p[3]); _pr = _p[5] if len(_p) > 5 else ''
-            _m = re.search(r'[Rr]ow (\d{3,5})\s+([A-Z][A-Z0-9]*(?:-[A-Za-z0-9>]+)+)', _pr) or re.search(r'row:? (\d{3,5})', _pr)
+            _a, _b = int(_p[2]), int(_p[3]); _st = _p[4]; _pr = _p[5] if len(_p) > 5 else ''
+            if re.match(r'\s*(Edit|Create) (an existing |a new )?(Muse web )?artifact', _pr): _excl['no_job_id'] += 1; continue
+            # job id = token right after a row number (prompt 400 chars), else a job id in
+            # the first 160 chars; lesson/rule ids (L-203, R18) never count as job ids.
+            _ok = lambda t: re.search(r'\d', t) and not re.match(r'(L|R)-?\d+$', t)
+            _rows = re.findall(r'\b[Rr]ows?:? (\d{3,5})(?:\s+and\s+(\d{3,5}))?', _pr)
+            _rm = re.search(r'\b[Rr]ows?:? \d{3,5}', _pr)
+            _ids = [t for t in _idre.findall(_pr[_rm.end():_rm.end() + 60]) if _ok(t)] if _rm else []
+            _ids = _ids or [t for t in _idre.findall(_pr[:160]) if _ok(t)]
             _rev = bool(re.search(r'REVIEW|[Rr]eview', _pr[:60]))
-            if _m and _m.lastindex and _m.lastindex >= 2: _lab = ('REV ' if _rev else '') + _m.group(2)
-            elif _m: _lab = ('REV row ' if _rev else 'row ') + _m.group(1)
-            else: _lab = 'agent ' + _p[1]
-            _jr.append({'job': _lab, 'spawn': _p[1], 'minutes': round((_b - _a) / 60, 1),
+            if _ids: _lab = ('REV ' if _rev and not _ids[0].startswith('REVIEW') else '') + _ids[0]
+            elif _rows: _lab = ('REV row ' if _rev else 'row ') + '+'.join(x for x in _rows[0] if x)
+            else: _excl['no_job_id'] += 1; continue
+            if _st != 'completed': _excl['not_completed'] += 1; continue
+            _jr.append({'job': _lab, 'spawn': _p[1], 'minutes': round((_b - _a) / 60, 1), 'end_ts': _b,
                         'end': datetime.datetime.fromtimestamp(_b, TZ).strftime('%H:%M'), 'over5': (_b - _a) > 300})
-        _jr.sort(key=lambda x: (x['end'], x['spawn']))
+        _jr.sort(key=lambda x: (x['end_ts'], x['spawn']))
+        _win = [x for x in _jr if x['end_ts'] > NOW.timestamp() - 10800]
+        _uni = _win if len(_win) >= 16 else _jr[-max(16, len(_win)):]
+        _um = [x['minutes'] for x in _uni]
         _seen = {}
         for x in _jr:
             _seen[x['job']] = _seen.get(x['job'], 0) + 1
@@ -2436,10 +2470,24 @@ def main():
                 _cnt[x['job']] = _cnt.get(x['job'], 0) + 1; x['job'] = f"{x['job']} #{_cnt[x['job']]}"
         if _jr and isinstance(snap.get('quality'), dict):
             q = snap['quality']
+            for x in _jr: x.pop('end_ts', None)
             q['last_jobs'] = _jr[-16:]
             q['last_jobs_minutes_missing'] = 0
-            q['last_jobs_source'] = 'spawns.json job rows = agent.subagent_spawns created→completed, last 16 finished, oldest left'
-            q['last_jobs_minutes_note'] = 'minutes = agent wall time; label = job id from the worker prompt'
+            q['last_jobs_excluded'] = _excl
+            # tiles OVER 5 / OVER 10 / MED/AVG move to the same job-only spawn universe;
+            # the old STATS.csv all-time figures stay one level deeper as *_stats.
+            for k in ('over5', 'over10', 'median_min', 'avg_min'):
+                q[k + '_stats'] = q.get(k)
+            q['over5'] = sum(m > 5 for m in _um); q['over10'] = sum(m > 10 for m in _um)
+            q['median_min'] = round(statistics.median(_um), 2) if _um else None
+            q['avg_min'] = round(sum(_um) / len(_um), 2) if _um else None
+            _wl = 'last 3 h' if _uni is _win else f'last {len(_uni)} (3 h had {len(_win)}, window widened)'
+            q['over_universe_n'] = len(_uni)
+            q['over_universe_note'] = (f'OVER 5 / OVER 10 / MED/AVG = job-only spawns, {_wl}, n={len(_uni)}: completed worker agents whose prompt names a job id or row; '
+                                       f"excluded {_excl['no_job_id']} with no job id (coordinators, artifact builders, chat repair agents) and {_excl['not_completed']} not completed. "
+                                       f"All-time STATS.csv: over5 {q.get('over5_stats')}, over10 {q.get('over10_stats')}.")
+            q['last_jobs_source'] = 'agent.subagent_spawns completed, job-only (prompt names a job id/row), last 16, oldest left; ' + q['over_universe_note']
+            q['last_jobs_minutes_note'] = 'minutes = agent wall time; label = job id from the worker prompt; no "agent N" bars (v67)'
     except Exception as e:
         errors.append(f'last_jobs spawns: {type(e).__name__}: {e}')
     try:
