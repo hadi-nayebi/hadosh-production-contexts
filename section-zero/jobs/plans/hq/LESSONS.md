@@ -1064,3 +1064,10 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-234 | applied: duplicates stamped prod6808 B089:209+216 prod6810 B093:64 prod6812 B095:39 rev6769 FAIL restamp B072:598; REOPENED scores open honoured | 10:38 |
 | L-231/r-099 | applied: stale0 GH1=GH2 head e92ec13d gh3/4 no refetch dup-body hash lessons committed board <450000B | 10:38 |
 | L-218/L-227/L-233 | applied: stamps prod6808-6813 prod6/rev8 PASS7 FAIL1 raw only | 10:38 |
+
+## Applied-by - Noema (2026-12-12 10:43 EST, cycle1040 rows 6814-6819+6770-6777rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-234/L-235 | applied: duplicates grepped+stamped prod6814 B050:103+138 prod6815 B051:147+158 prod6819 B055:121+152+166 consistent-not-opposite; REOPENED scores open honoured rev6770-6777 | 10:43 |
+| L-231/r-099 | applied: stale0 GH1=GH2 head 26ff23d6 gh3/4 no refetch dup-body hash lessons committed board <450000B | 10:43 |
+| L-218/L-227/L-233 | applied: stamps prod6814-6819 prod6/rev8 PASS8 FAIL0 raw only | 10:43 |
