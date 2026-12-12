@@ -71,14 +71,19 @@ def render(p, fr, w, h, crop, Lt, LOG, extra_keep=(TABLE,), start_y=0.035, band=
     LOG.append(f"collage P{p['panel']} {w}x{h} crop {tuple(round(v, 2) for v in crop)}: " + ' | '.join(log))
     return im, keep, boxes
 
-def tag(im, n, fnt, keep):
-    d = ImageDraw.Draw(im); f = fnt(30, True); t = str(n); tw = d.textlength(t, font=f)
-    iw, ih = im.size
-    for (x, y) in ((14, ih - 60), (iw - tw - 44, ih - 60)):
-        fb = (x / iw, y / ih, (x + tw + 30) / iw, (y + 46) / ih)
-        if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in keep if not (k[0] <= 0 and k[2] >= 1)):
-            d.rounded_rectangle([x, y, x + tw + 30, y + 46], 10, fill=(255, 255, 255), outline=INK, width=3)
-            d.text((x + 15, y + 6), t, font=f, fill=INK); return
+def tag(im, n, fnt, keep, p=None, avoid=()):
+    """panel strip (PANEL_SPEC 3) inside the panel corner: number, beat, spoken a-b s, frame t s"""
+    d = ImageDraw.Draw(im); iw, ih = im.size
+    t = str(n) if p is None else f"P{n} \u00b7 {p['beat']} \u00b7 spoken {p['t0']:.2f}\u2013{p['t1']:.2f} s \u00b7 frame {p['frame_t']:.2f} s"
+    for sz in (30, 26, 22):
+        f = fnt(sz, True); tw = d.textlength(t, font=f); bh = sz + 16
+        for (x, y) in [(14, ih - bh - 14), (iw - tw - 44, ih - bh - 14), (14, 14), (iw - tw - 44, 14)] + [(round((iw - tw - 30) * f), yy) for yy in (14, ih - bh - 14, round(ih * 0.20), round(ih * 0.28)) for f in (0.5, 0.25, 0.75)] + [(14, round(ih * f)) for f in (0.3, 0.5, 0.7)]:
+            if x < 0: continue
+            fb = (x / iw, y / ih, (x + tw + 30) / iw, (y + bh) / ih)
+            if not any(not (fb[2] <= k[0] or k[2] <= fb[0] or fb[3] <= k[1] or k[3] <= fb[1]) for k in [k for k in keep if not (k[0] <= 0 and k[2] >= 1)] + list(avoid)):
+                d.rounded_rectangle([x, y, x + tw + 30, y + bh], 10, fill=(255, 255, 255), outline=INK, width=3)
+                d.text((x + 15, y + 6), t, font=f, fill=INK); return True
+    raise SystemExit(f"P{n}: no clear spot for panel strip")
 
 def pages(P, fr, newp, header, fnt, LOG, Lt):
     byn = {p['panel']: p for p in P}; out = []
@@ -87,8 +92,8 @@ def pages(P, fr, newp, header, fnt, LOG, Lt):
         for (n, x, y, w, h, crop) in items:
             if n == '13-14':
                 tall_drop(pg, d, byn[13], byn[14], fr, x, y, w, h, Lt, LOG, fnt); continue
-            p = byn[n]; im, keep, _ = render(p, fr, w, h, crop, Lt, LOG)
-            tag(im, n, fnt, keep)
+            p = byn[n]; im, keep, bx = render(p, fr, w, h, crop, Lt, LOG)
+            tag(im, n, fnt, keep, p, [(a / w, b / h, c / w, e / h) for (a, b, c, e) in bx])
             if n == 7: inset_zoom(im, p, fr, keep, LOG)
             pg.paste(im, (x, y)); d.rectangle([x, y, x + w, y + h], outline=INK, width=6)
         out.append(pg)
@@ -101,7 +106,8 @@ def tall_drop(pg, d, p13, p14, fr, x, y, w, h, Lt, LOG, fnt):
     hi = round(w * 9 / 16); band_h = h - 2 * hi
     im13, keep13, b13 = render(p13, fr, w, hi, (0, 0, 1, 1), Lt, LOG)
     im14, keep14, b14 = render(p14, fr, w, hi, (0, 0, 1, 1), Lt, LOG, extra_keep=([0.27, 0.40, 0.86, 1.0],))
-    tag(im13, 13, fnt, keep13); tag(im14, 14, fnt, keep14)
+    fb = lambda bx: [(a / w, b / hi, c / w, e / hi) for (a, b, c, e) in bx]
+    tag(im13, 13, fnt, keep13, p13, fb(b13) + [(0.38, 0.6, 0.62, 1.0)]); tag(im14, 14, fnt, keep14, p14, fb(b14))
     tall = Image.new('RGB', (w, h))
     tall.paste(im13, (0, 0)); tall.paste(im14, (0, h - hi))
     # motion band: P14's top row and P13's bottom row stretched vertically = speed streaks of the camera drop

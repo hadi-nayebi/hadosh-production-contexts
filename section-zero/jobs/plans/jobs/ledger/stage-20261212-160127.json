@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "LAYER-B078-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B078-1: shared computer void under B078 (b078-void, neighbour grade, node 496.484386-503.004386), replacing skeleton black; B077>B078 seam seamless",
+  "files": [
+   "system/scenes/section-zero/b076-080.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6e7e3bd74572ce96021ab44026bd36cb638ae3cd"
+ },
+ {
+  "job_id": "LAYER-B068-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B068-1: computer void under B068 (b068-void, seamless from b066-void through B067 to B068 end+0.25)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "6e7e3bd74572ce96021ab44026bd36cb638ae3cd"
+ }
+]

@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "LAYER-B078-1",
+  "author": "ravi",
+  "files": [
+   "context/B078.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B078.md": [
+    142878,
+    142935
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B078-1: shared computer void under B078 (neighbour grade), B077>B078 seam seamless, queued 1797109051255-LAYER-B078-1",
+  "enqueued_at": 1797109235.3696434
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-160127.json"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 6e7e3bd ledger (2 jobs)",
+  "enqueued_at": 1797109287.6497693
+ },
+ {
+  "job_id": "TLDR-1543",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B082a.md": [
+    89376,
+    90309
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B082a+B087 plan-ready, L-302..305, HQ ack, NOEMA_NEXT",
+  "enqueued_at": 1797109320.9290733
+ },
+ {
+  "job_id": "SYNC-MERGE-1602",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "jobs/ctx/3165.md",
+   "jobs/ctx/3277.md",
+   "jobs/ctx/3286.md",
+   "jobs/ctx/3415.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B052.md": [
+    101262,
+    101948
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1602",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/collage.py"
+  ],
+  "lines_added": 17,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
