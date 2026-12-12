@@ -1,0 +1,48 @@
+{
+  "unit_id": "unit-01",
+  "title": "Opening and the task",
+  "beats": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008"
+  ],
+  "beat_count": 8,
+  "boundary": {
+    "starts": "B001 workshop table, closed book left, CRT blank teal right",
+    "ends": "B008 table clears, tray appears; last transcript line: Let's try the simplest thing.",
+    "excludes": "tray work / one-number stickers = Unit 2 B009-B020"
+  },
+  "compartment": "JSON object compartment: one unit = variable beat count (Unit 1 = 8 beats, units are not fixed at five); validate player/cut against transcript+visual per beat in VISION.md S10",
+  "transcript_highlight": true,
+  "artistic_layer": "existing video assets reference (oned centered-workshop/wide.webp, room.webp), not invented poster art",
+  "images": {
+    "infographic": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-infographic.webp",
+      "bytes": 846650,
+      "sha256": "fc1ec6954c567d6eb40e69896f29c39ba3c691b808feb7704d71671537e2930b",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-go-ahead-and-build-it-context-0-1aae3029-ccfe-4b9e-9196-a9e2cd3509f1.webp"
+    },
+    "comic1": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-comic-1.webp",
+      "bytes": 1097808,
+      "sha256": "19b216a1f6c534bfa3bd6fdd8d9db54e20868aeea2a35699ad3f11e9d23251df",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-okay-this-is-a-good-one-i-want-0-1d93596f-0487-4fb8-81f7-07afa58e61da.webp"
+    },
+    "comic2": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-comic-2.webp",
+      "bytes": 906352,
+      "sha256": "f1e63d1f4ca986113e7f342bdbc44019acfff2f2af7f8d6d5e491538fb83865b",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-okay-this-is-a-good-one-i-want-0-c9d85452-473e-43a4-889d-7601e6498870.webp"
+    }
+  },
+  "validation": "transcript is most obvious text; minor artistic/motion elements only; clash = OPEN, never silently rewrite",
+  "plan_ready": false,
+  "json_writes": 0,
+  "stored": "2026-12-12 03:41 EST",
+  "job": "UNIT1-STORE-0341"
+}
