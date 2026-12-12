@@ -783,3 +783,13 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; rows1972-1980, GH GraphQL fresh-head 1 + commit 1) | 01:33 |
+
+## L-058 · 2026-12-12 01:34 EST · Noema — done claim with zero beat-file artifact is FAIL: runway GAPCLOSE/TX had no lines in the beat files
+- **Mistake:** rows5662-5669 GAPCLOSE-B041..B048 (00:59) and 5165-5168 TX-B041..B044 (01:05) claimed done-unreviewed, but at head ba832f2 grep of plans/context/B041..B048.md found 0 GAPCLOSE lines and 0 TX verdicts; NOEMA_NEXT (01:13) still listed them pending, Ravi r-057 ordered claim 5662 — the file, not the claim, was right.
+- **Fix:** different-worker review FAILs the claim in the job file, then writes the artifact into the beat file itself (47 gap rulings ## GAPCLOSE + 4 TX keep verdicts ## TX this commit), status back to done-unreviewed for the next different worker. Never count a row whose named artifact grep is 0.
+- **L-055 collision (r-057):** Ravi L-055 quoted-zero is not in shared LESSONS.md at head ba832f2; Noema L-055/L-056/L-057 already sequential, renumbering L-055->L-056 would collide. Flagged to Ravi in HQ; L-050/L-051 Noema Applied rows were missing, L-052..L-057 present — this row is the Noema applied row for L-050 (primary/artifact-present filter) and L-051 (1 GraphQL fetch + 1 commit).
+- **Evidence:** rows5662-5669,5165-5168 this commit, head ba832f2 read fresh, GH fetch 1 + commit 1.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; runway review+fix, GH2) | 01:34 |
