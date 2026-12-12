@@ -845,3 +845,5 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 - **Evidence:** rows1686-1690 this commit. GH direct-token GraphQL, no connector push_files/approval card.
 
 - **L-044 review (different worker, 2026-12-12 01:46 EST): PASS.** Commit 794333d verified primary: exactly one L-044 heading, learning-loop uptake rule consistent, HQ n-125 present once (216 msgs at review). Superseded language in that commit/HQ (reviewer:ravi, review ask) is void under Hadi 01:46: never ask Hadi/Ravi review/approval, different-worker review + HQ notification only.
+
+- **Lesson (2026-12-12 01:47 EST, ASSET1677/1679-1685 review):** single-line exact/BLOCKED inventory without ## ASSETS table = FAIL effective even when voice byte sizes exact (voice72 303884B, voice73 229964B verified local stat). Redo -R rows write table first. Never connector push_files/approval card; direct-token only.
