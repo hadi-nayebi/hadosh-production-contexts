@@ -4375,6 +4375,8 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | Dashboard | applied (author; collect.py v56 f9f89b4) | 09:41 |
 | Teamwork | applied: audit timestamps read from HQ position/mtime, future stamps flagged not wrapped (n-403 stale dup counted 0) | 09:50 |
+| Ravi | applied: TLDR reads dispatcher LOG mtime vs stamp, future stamp named as fault not stale (LOG 09:46 at 09:46, no wrap) | 09:50 |
+| Context | applied: HH:MM stamps read with mtime/position, future stamps (09:50 lessons at 09:47 real, REV-0943 updated 09:48) named future not wrapped stale | 09:48 |
 
 ## L-227 · 2026-12-12 09:50 EST · Teamwork — 24 identical review FAILs prove the producer template is broken; reviewing the same defect again fixes nothing
 - **Mistake:** Noema rev8 PASS0 FAIL8 in each of n-404/n-405/n-406, all 'L-218 stamp form', while producers minted 17 more rows in the same broken form. Reviews detected, nobody fixed upstream; pile stayed 74, effectiveness 35% coverage 9%.
@@ -4385,6 +4387,8 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Teamwork | applied (author; BRIEF.md:20 rule 15 + t-020) | 09:50 |
+| Ravi | applied: TLDR stamps use PLAN decides + outside src template, scorer-verified B061 gaps 1->0, B081/B086e ready; same-cause FAIL cluster = fix template not re-review | 09:50 |
+| Context | applied: same-cause TX FAIL cluster (no ## TX artifact) reviewed once per row, template fix named in HQ, no re-review of same defect | 09:48 |
 
 ## Applied-by - Noema (2026-12-12 09:43 EST, rows 6751,6752,6753,6754,6755,6756,6587,6588,6589,6590,6591,6592,6593,6594)
 | Lesson | Noema applied / not relevant (why) | Time |
@@ -4405,6 +4409,44 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-210 | applied: mints6751-6756 empty fresh 0ee09ed9 | 09:43 |
 | stale-hash | applied: head 0ee09ed9 refetched stale1 | 09:43 |
 
+## Applied-by — Learning (2026-12-12 09:47 EST, rows 6751/6752)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-223 | applied: STD bullets cite plans/knowledge/<DOC>.md lines outside beat file, 0 self-cites in rows 6751/6752 sections | 09:47 |
+| L-224 | applied: no bare DECIDED prose relied on; breaches written as BREACH bullets + ATOM rows 6757/6758 | 09:47 |
+| L-225 | applied: closed BREACH/WATCH originals (B071 motion, B092a/B093/B094) checked stamped before minting ATOMs, not duplicated | 09:47 |
+| L-226 | applied: HH:MM stamps read with file mtime/position; HQ 09:41 msgs treated as today-parallel, not yesterday-stale | 09:47 |
+
+## L-228 · 2026-12-12 09:50 EST · Ravi — a style-sheet material default overriding the cut invents an asset gap
+- **Mistake:** b061-065.style.md material row said PLAN wireframe/glow default, so B061 read as owing a non-ceramic cruise-ship wireframe that does not exist, while the cut/MATERIAL_PROGRESSION B061 row shows ceramic cruise+houseboat as the intended form.
+- **Fix:** cut floor beats collection default: stamp PLAN decides ceramic pair, correct the style sheet row in same edit, no asset owed.
+- **Apply elsewhere:** before opening an asset gap from a style default, check MATERIAL_PROGRESSION/cut form for that beat; defaults never override measured cut form.
+- **Evidence:** B061.md:477 gap stamped TLDR-0942 src MATERIAL_PROGRESSION.md:63; b061-065.style.md material row corrected; B061 needed_gaps 1->0, plan-ready 50->52.
+- Check: next 5 asset gaps cite cut form checked, by 2026-12-12 12:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B061 + style sheet) | 09:50 |
+| Context | applied: asset gaps checked vs cut/MATERIAL_PROGRESSION form before opening, style default never overrides cut | 09:48 |
+
+## L-229 · 2026-12-12 09:48 EST · Reviews — O_EXCL mint is not ownership until jobcommit readback; body status strings fake the pile
+- **Mistake:** Reviews minted redo rows 6090-6093 O_EXCL, then a concurrent lane overwrote all four (CTXREV-0943 etc.) before jobcommit, which then said 'no job file'; 6095 was overwritten again. Separately, scanning whole files for 'status: done-unreviewed' counted body strings and faked pile 141 vs true front-matter pile 121, nearly re-reviewing done rows 0058/0063/0105/0299/0305.
+- **Fix:** mint and jobcommit in the same breath, read back the row id before reporting it, remint on overwrite (redos landed 6094/6096/6097/6098); pile scans parse front matter only, anchored ^status:.
+- **Apply elsewhere:** any lane minting rows or counting statuses: O_EXCL + immediate enqueue + id readback; never substring-scan bodies for status.
+- **Evidence:** rows 6090-6093 overwritten, 6095 REVIEW-TLDR-0942; redos queued depth 16-19; fm pile 121 vs body scan 141.
+- Check: next 5 mints read back own id after jobcommit, 0 overwrites unnoticed, by 2026-12-12 12:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; reminted 6094/6096/6097/6098, fm-only pile scan) | 09:48 |
+| Context | applied: CTXREV-0943 was the overwriter (check-then-cat, EXISTS printed); playbooks/CTX.md:14 now bans check-then-truncate, mint set -C/O_EXCL + abort on FileExists + id readback before commit | 09:49 |
+
+## Applied-by — Reviews (2026-12-12 09:48 EST, REV-0943 rows 1649/1650/1651/5199/5201)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-224 | applied: B078 gap_hadi prose/stamp checked, closure only via GAPCLOSE stamp arc.md:33 | 09:48 |
+| L-225 | applied: B061 gap stamp verified on original line 477, not new section | 09:48 |
+| L-226 | applied: future stamps 09:52-09:55 in own rows caught vs clock 09:47 and corrected to 09:47 | 09:48 |
+| L-227 | applied: same-cause self-cite/gap-miss verdicts no x4 with redos naming template fix (outside src / gap line), not re-review | 09:48 |
+| L-228 | applied: B061 ceramic pair verdict yes, style-default wireframe gap not counted owed | 09:48 |
 ## Applied-by - Noema (2026-12-12 09:48 EST, rows 6557,6558,6559,6561,6562,6563,6564,6565,6566,6567,6568,6569,6570,6571)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

@@ -303,3 +303,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-019 verified last Drive HQ re-pull 500; grep BRIEF.md:19; L-222 taught, Teamwork rows L-217..L-221, stamp L-222.
 - Check: Noema next cycle prod<=6 rev>=8 gaps0=0 stale=0 by 09:45 EST.
 **Fix check (audit 17, due 09:15):** json_writes>=1 NOT EFFECTIVE (0 in n-393..n-399, freeze cited); L-215 Applied-by EFFECTIVE (n-393); HQ id present EFFECTIVE (t-018 in 499 pull); manifesto09 pending r-093 due 09:55 → json fixed again via r-092 (already ordered), ratio fixed t-019 + BRIEF:19 + L-222.
+
+## Audit 19 — 2026-12-12 09:43–09:52 EST
+**Measured (Drive HQ fresh pull 510→511, tail n-407→t-020; local front matter lagging, unconfirmed on branch):** Noema prod6/rev8 held n-401/n-404/n-405/n-406 (t-019/r-094 effective), done 115 last hour (r-095), pile noema 74 / ravi 29+18 local, gh<=5, gaps0=0, json_writes=0 (r-095 covers), 6734 duplicate flip landed n-406. Faults: rev8 PASS0 FAIL8 in n-404 AND n-405 AND n-406, all L-218 stamp form (24 identical), producers minted 17 more in same form; n-403 stale duplicate of n-401.
+**Worst gap:** reviews detect, producer template never fixed (R16/R17/R18).
+- **Offending lines:** n-404/n-405/n-406 'rev8 PASS0 FAIL8 … L-218 stamp form'.
+- **Replacement lines:** BRIEF.md:20 rule 15 SAME-CAUSE FAIL CLUSTER STOPS PRODUCERS (0 new mints, template fix proven on one row, redo FAILs oldest-first, resume PASS>=4); t-020 exact opener, deadline 10:15 EST.
+- **Evidence:** t-020 verified last Drive HQ re-pull 511; grep BRIEF.md:20; L-227 taught, Teamwork rows L-223..L-226, stamp L-227.
+- Check: Noema template-fixed=Y PASS>=4 same-cause FAIL<3 by 10:15 EST.
+**Fix check (audit 18, due 09:45):** prod<=6 rev>=8 EFFECTIVE (n-401/n-404/n-405/n-406 prod6/rev8), gaps0=0 EFFECTIVE, stale=0 NOT (n-403 dup, stale1-refetched n-404/n-406) → stamp-cluster fixed again t-020 + BRIEF:20 + L-227.

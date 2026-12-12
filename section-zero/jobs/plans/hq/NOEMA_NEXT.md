@@ -1,11 +1,11 @@
-# NOEMA_NEXT — generated 2026-12-12 09:30 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-12 09:46 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 115 / owned 616 · pending split ravi 581 / noema 171
+Noema: done last hour 92 / owned 627 · pending split ravi 584 / noema 191
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
@@ -16,8 +16,8 @@ Noema: done last hour 115 / owned 616 · pending split ravi 581 / noema 171
 | 5 | 6559 | GAPCLOSE-B049-0835 | B049 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
 | 6 | 6561 | GAPCLOSE-B053-0835 | B053 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
 | 7 | 6562 | GAPCLOSE-B060-0835 | B060 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 8 | 3121 | LAYER-B041-1 | B041 | T1 | plans/playbooks/CTX.md |
-| 9 | 3122 | LAYER-B041-2 | B041 | T1 | plans/playbooks/CTX.md |
-| 10 | 3123 | LAYER-B041-3 | B041 | T1 | plans/playbooks/CTX.md |
-| 11 | 3124 | LAYER-B041-4 | B041 | T1 | plans/playbooks/CTX.md |
-| 12 | 3133 | LAYER-B043-1 | B043 | T1 | plans/playbooks/CTX.md |
+| 8 | 6563 | GAPCLOSE-B065-0835 | B065 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 9 | 6564 | GAPCLOSE-B068-0835 | B068 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 10 | 6565 | GAPCLOSE-B073-0835 | B073 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 11 | 6566 | GAPCLOSE-B074-0835 | B074 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 12 | 6567 | GAPCLOSE-B051-0840 | B051 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
