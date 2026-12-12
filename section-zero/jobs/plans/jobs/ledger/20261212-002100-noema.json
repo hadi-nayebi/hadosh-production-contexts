@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NOEMA-U7-B041A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 OPEN-1 numbering closed pair=B044",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B041A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B041B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 ring proposal closed superseded",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B041B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B042A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 ring sync BLOCKED sync-vs-cut ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B042A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B042B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 aud.gaps closed deliberate/continuous",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B042B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 axis name BLOCKED history-vs-age",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 gap-after BLOCKED skel-fix-b044",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B044A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 pause/pace closed re-measured",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B044A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B044B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 image+tag BLOCKED keep-vs-remove",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B044B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B045A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 bracket prim closed JSON",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B045A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B046",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 walkthrough cite closed L105",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B046.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B047",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 plate-check BLOCKED diff owed",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B047.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U7-B048",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B048 doc source BLOCKED restore+reverify",
+  "files": [
+   "section-zero/jobs/plans/context/B048.md",
+   "section-zero/jobs/plans/context/noema-0020/job-NOEMA-U7-B048.md"
+  ],
+  "author": "noema"
+ }
+]
