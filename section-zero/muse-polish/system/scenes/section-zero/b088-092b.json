@@ -46,6 +46,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b089-void",
+      "why": "shared computer-void space under B089 phrase-combination staging, replacing skeleton black (LAYER-B089-1; plans/context/b086-090.style.md:6 void background, rule 1 :17; plans/context/B089.md:468 cut corner (0,4,6) 577.5-585.4); grade = b088-void, continuous from b088-void end"
+     },
+     {
       "layer": "skel-cap-b089",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -190,6 +194,44 @@
      618.104929
     ],
     "why": "LAYER-B088-1 (row 3457): computer void under B088, replacing skeleton black with the settled inside-computer space; continues b087-void (b086b-087.json) unbroken across the B087>B088 seam. Grade copied exactly from neighbouring b087-void (b086b-087.json, itself = b086-void). Root time [613.622596, 618.104929] = film [615.755929, 620.238262] - 2.133333 (B088 beat start to skel-cap-b088 card end = beat end 619.988262 + 0.25). Sources: plans/context/b086-090.style.md:6 void background row (near-black teal-black constant, corners (0,4,6) at cut 555/562/575/583, no grade change across B086-B089) + rule 1 at b086-090.style.md:17 (void + coloured line work throughout); plans/context/B088.md:60 (cut 575.5-578.5 card/words/beads/gold arrow hold on void) + B088.md:136 (space = ARC-12 language space, no local-space fan)."
+   },
+   {
+    "id": "b089-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     618.104929,
+     621.162263
+    ],
+    "why": "LAYER-B089-1 (row 3463): computer void under B089, replacing skeleton black with the settled inside-computer space; starts exactly where b088-void ends (root 618.104929, no gap, no overlap) so the B088>B089 seam is unbroken. Grade copied exactly from b088-void (= b087-void = b086-void). Root time [618.104929, 621.162263] = film [620.238262, 623.295596] - 2.133333 (b088-void end to skel-cap-b089 card end = B089 beat end 623.045596 + 0.25). Sources: plans/context/b086-090.style.md:6 void background row (corners (0,4,6) at cut 575 and 583, constant, no grade change across B086-B089) + rule 1 at b086-090.style.md:17; plans/context/B089.md:468 asset.void_bg (cut corner (0,0,60,60) RGB (0,4,6) every frame 577.5-585.4, MISSING in b088-092b.json, beat on skel-black) + B089.md EVENTS (card + gold ray hold on void 576.5-585.0)."
    },
    {
     "id": "skel-cap-b088",
