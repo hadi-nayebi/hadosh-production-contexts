@@ -1,6 +1,6 @@
-# LAYER-B055-2 rejected 2026-12-12 16:17:51 EST
-entry_hash: 3cec3e00fda5
+# LAYER-B055-2 rejected 2026-12-12 16:49:08 EST
+entry_hash: 01ecbfc3896d
 
-- validator errors 0 -> 6 with the fragment; new: ERROR   beat B051: starts 329.745584 but B050 ends 334.247 (not contiguous) | ERROR   beat B056: starts 368.063 but B055 ends 362.966062 (not contiguous) | ERROR   asset computer-origin-halo: file missing assets/computer/b052/origin-halo.png | ERROR   /film/b052-void: asset computer-void missing | ERROR   /film/b054-void: asset computer-void missing | ERROR   /film/b055-void: asset computer-void missing
+- STALE BASE system/scenes/section-zero/b051-055.json: built on 8a6ae2c5af2a462fd45d70ea6765ebafe7a32f55 but current sz-next/queued copy is 51a17763d3290b4e16fd2bba7c8ee4e1fad6ccc6 -> re-read sz-next, redo the edit on it, update base_blob
 
 Fix: edit the entry in place (new hash) and it is re-read next tick, or rebuild on the current sz-next copy.

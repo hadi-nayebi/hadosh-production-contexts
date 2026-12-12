@@ -27,6 +27,7 @@ def fm(path):
     # Reviews-landing 01:30: only staging-writer families own a sz-next landing (stage_writer.py header); an OBSERVE row
     # that merely MENTIONS another row's "landing owed" (RECIPE-AUDIO-B094a -> ALT-ADD-B094a) is not debt itself.
     out['_target_none'] = 'Target: none' in t
+    out['_has_stamp'] = 'STAMP:' in t
     out['_landing_owed'] = str(out.get('family', '')).upper().startswith(('ALT', 'SKEL-FIX', 'ATOM', 'EXEC', 'LAYER', 'TX-EXEC')) and bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
@@ -84,6 +85,17 @@ res['missing_producer_report_ids'] = _missing_rep[:20]
 # REV-1443 RETURN: no-diff GAPCLOSE (row 7035 Target: none, gaps_open already 0) counted, never credited.
 _noop=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and str(j.get('id','')).startswith('GAPCLOSE') and j.get('_target_none')]
 res['noop_gapclose']=len(_noop); res['noop_gapclose_ids']=_noop[:20]
+# REV-1643 RETURN: unlanded stamp recurred 3x Noema (7107/7109/7391) despite STAMP GATE in jobcommit (her rows bypass it) -> count in jobstats.
+_unlanded=[]
+for j in jobs:
+    if j.get('status')=='done-unreviewed' and str(j.get('id','')).startswith('GAPCLOSE'):
+        if j.get('_has_stamp'):
+            _beat=str(j.get('beat','')).strip('f\"')
+            try:
+                _bt=open(os.path.join(os.path.dirname(D.rstrip('/')),'context',_beat+'.md')).read()
+                if ('CLOSED by '+str(j.get('id')).strip('f\"')) not in _bt: _unlanded.append(j.get('id'))
+            except Exception: pass
+res['unlanded_stamp']=len(_unlanded); res['unlanded_stamp_ids']=_unlanded[:20]
 # REV-1613 RETURN: stale-evidence in Unit1 consolidation recurred 4 runs (L-286/L-295/L-299/L-304 class):
 # evidence saying a check is "running" when its file already exists, or citing a superseded fresh_check.
 import glob as _glob

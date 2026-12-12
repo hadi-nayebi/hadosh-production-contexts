@@ -1,0 +1,217 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-164840.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 08a3232 ledger (1 jobs)",
+  "enqueued_at": 1797112120.178747
+ },
+ {
+  "job_id": "TLDR-1625",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-TLDR-1625.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7795.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TLDR-1625.md": [
+    0,
+    475
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1625 REV-1643",
+  "enqueued_at": 1797112186.2501197
+ },
+ {
+  "job_id": "TEAMWORK-INBOX-TMP-1615",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-TEAMWORK-INBOX-TMP-1615.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7765.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TEAMWORK-INBOX-TMP-1615.md": [
+    0,
+    526
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TEAMWORK-INBOX-TMP-1615 REV-1643",
+  "enqueued_at": 1797112188.6300201
+ },
+ {
+  "job_id": "GAPCLOSE-1613",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-GAPCLOSE-1613.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7731.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-1613.md": [
+    0,
+    504
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-1613 REV-1643",
+  "enqueued_at": 1797112191.0572805
+ },
+ {
+  "job_id": "UPDF-CTX-1613",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-UPDF-CTX-1613.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7714.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-UPDF-CTX-1613.md": [
+    0,
+    427
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review UPDF-CTX-1613 REV-1643",
+  "enqueued_at": 1797112192.6741295
+ },
+ {
+  "job_id": "GAPCLOSE-B081-1520",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/reports/REVIEW-GAPCLOSE-B081-1520.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7391.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B081-1520.md": [
+    0,
+    524
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B081-1520 REV-1643",
+  "enqueued_at": 1797112193.3550894
+ },
+ {
+  "job_id": "GAPCLOSE-B081-1520-R",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/7928.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "review GAPCLOSE-B081-1520-R REV-1643",
+  "enqueued_at": 1797112194.1652286
+ },
+ {
+  "job_id": "LAYER-B062-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3248.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B062 main assets: 13-arrow purpose fan, boatness mean, dashed step, houseboat+boatness labels; queued 1797112145527-LAYER-B062-2",
+  "enqueued_at": 1797112235.8629355
+ },
+ {
+  "job_id": "SYNC-MERGE-1651",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3190.md",
+   "jobs/ctx/3260.md",
+   "jobs/ctx/6028.md",
+   "jobs/ctx/6185.md",
+   "jobs/ctx/6189.md",
+   "jobs/ctx/6223.md",
+   "jobs/ctx/7250.md",
+   "jobs/ctx/7321.md",
+   "jobs/ctx/7361.md",
+   "jobs/ctx/7371.md"
+  ],
+  "lines_added": 126,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1651",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-01/comic_test/v9/media-generation-last-upload-handles.json",
+   "context/units/unit-01/comic_test/v9/media-generation-p10-v9-r1-1797112146.json",
+   "context/units/unit-01/fresh_check_v7k.md",
+   "knowledge/BREACHES.md",
+   "knowledge/obs/funnel.py",
+   "stage_inbox/_rejected/LAYER-B055-2.md"
+  ],
+  "lines_added": 1205,
+  "lines_removed": 1096,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    4614,
+    5048
+   ],
+   "fresh_check_v7k.md": [
+    0,
+    3304
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

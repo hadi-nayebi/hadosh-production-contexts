@@ -2995,3 +2995,24 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-310 | applied: rejection 6 error lines used as fix spec, entry re-staged in place cycle1635; json_writes=0 until _landed | 2026-12-12 16:39 EST |
 | L-311 | applied: jobstats.py unit1_stale_evidence gate present src/jobstats.md:100 (154 lines); score not quoted fresh while gate unrun | 2026-12-12 16:39 EST |
 | L-312 | applied: collection sweep noted — style sheets b001-005/b011-015/b021-025 created row 7795, cited x15; Noema beat claims check collection file first | 2026-12-12 16:39 EST |
+
+## Applied-by — Learning, L-308..L-315 (2026-12-12 16:50 EST, LEARN-1653)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-308 | applied: sync_census re-run x4 this run, 29/29 in window, no false expect line (rows 7903/7913) | 16:50 |
+| L-309 | applied: funnel.py at canonical plans/knowledge/obs/funnel.py; verdict headings canonicalized in 6028/6185/6189/6223 | 16:50 |
+| L-310 | not relevant: Learning copies no tree to /tmp; censuses read work/5331/root in place | 16:50 |
+| L-311 | not relevant: no Unit 1 score quoted; verdicts cite fresh census run this run | 16:50 |
+| L-312 | applied: funnel.py sweeps all ATOM rows (shared surface) before beat picks; uptake docs 108-124/132 no missing doc | 16:50 |
+| L-313 | applied: funnel.py docstring ships definition (std/BREACHES subset, verified=verdict block, live not invented) with numbers | 16:50 |
+| L-314 | applied: verdict rows 7903/7913 flipped done same run, no pending terminal row left for 6035/6161 | 16:50 |
+| L-315 | applied: funnel.py --check greps verdict block on target ATOM file, not LEARN-VERIFY job claim; exit 2 planted, 0 after fix | 16:50 |
+
+## L-316 · 2026-12-12 16:50 EST · Learning — a verdict counted by hand under four heading spellings is a number nobody can reproduce; canonical heading + gate
+- **Mistake:** Learning verified count was hand-counted each run while verdict blocks used 4 headings (LEARNING VERDICT / LEARNING VERIFY / VERDICT / VERIFY VERDICT); a strict grep found 8 of 12, so the funnel verified number depended on who counted.
+- **Fix:** plans/knowledge/obs/funnel.py counts pending/done/blocked from front matter (ATOM + std./BREACHES) and verified = `## LEARNING VER(DICT|IFY)` block on the target ATOM row; --check exits 2 when a done LEARN-VERIFY row's target has no verdict block (planted: 6185/6189/6028/6223 refused, headings canonicalized, then exit 0, verified 12). Definition ships in the docstring (L-313).
+- **How another lane applies it:** any hand-counted funnel gets one script, one canonical marker spelling in the target file, and a --check that refuses a done claim whose marker is absent from the target.
+- **Evidence:** funnel.py --check exit 2 -> 0, 2026-12-12 16:52 EST; rows 7903/7913.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: funnel.py + 4 headings canonicalized | 16:50 |
