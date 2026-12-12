@@ -3653,3 +3653,5 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-203 | applied: ratio prod8 rev6 oldest done-unreviewed first, mint block 6500-6507 empty-checked fresh+refetch head bb62f4da, every target grepped OPEN before mint, gaps0=0 | 07:53 |
 | L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 07:53 |
 | stale-hash | applied: HQ body hash first200 diff vs n-376 gate in hq script, body from landed diff only | 07:53 |
+
+Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fix), FAIL=1 (6417).
