@@ -1,13 +1,14 @@
 {
  "_readme": [
-  "b072-075a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b072-075a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin."
  ],
  "beats": [
   {
    "id": "B072",
    "unit": "U05",
    "start": 458.041,
-   "end": 465.891,
+   "end": 465.776187,
    "arc": "ARC-9",
    "written": {
     "narration": "From this distance, the individual homes almost overlap. We can trace their shared direction back to the same origin as the boats."
@@ -31,8 +32,8 @@
   {
    "id": "B073",
    "unit": "U05",
-   "start": 465.891,
-   "end": 471.701,
+   "start": 465.776187,
+   "end": 472.309776,
    "arc": "ARC-9",
    "written": {
     "narration": "The houseboat pointed us toward homes. The cutter has a different purpose. Where does the cutter's step point?"
@@ -56,8 +57,8 @@
   {
    "id": "B074",
    "unit": "U05",
-   "start": 471.701,
-   "end": 477.711,
+   "start": 472.309776,
+   "end": 478.160635,
    "arc": "ARC-9",
    "written": {
     "narration": "At the same starting point, the cutter's step points toward patrol. Its job explains the difference."
@@ -81,8 +82,8 @@
   {
    "id": "B075",
    "unit": "U05",
-   "start": 477.711,
-   "end": 482.891,
+   "start": 478.160635,
+   "end": 482.996953,
    "arc": "ARC-9",
    "written": {
     "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport."
@@ -106,7 +107,7 @@
   {
    "id": "B075a",
    "unit": "U05",
-   "start": 482.891,
+   "start": 482.996953,
    "end": 487.937,
    "arc": "ARC-9",
    "written": {
@@ -159,7 +160,7 @@
     ],
     "time": [
      455.907667,
-     463.757667
+     463.642854
     ],
     "why": "SKEL-B072: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,8 +175,8 @@
      720
     ],
     "time": [
-     463.757667,
-     469.567667
+     463.642854,
+     470.176443
     ],
     "why": "SKEL-B073: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,8 +191,8 @@
      720
     ],
     "time": [
-     469.567667,
-     475.577667
+     470.176443,
+     476.027302
     ],
     "why": "SKEL-B074: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,8 +207,8 @@
      720
     ],
     "time": [
-     475.577667,
-     480.757667
+     476.027302,
+     480.86362
     ],
     "why": "SKEL-B075: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,7 +223,7 @@
      720
     ],
     "time": [
-     480.757667,
+     480.86362,
      485.803667
     ],
     "why": "SKEL-B075a: caption card = the approved words, on black, until picture layers land."
@@ -242,8 +243,8 @@
   },
   "ravi-b073": {
    "src": "assets/audio/voice/placeholder-ravi/B073_ravi.wav",
-   "sha256": "5acc3dc8b0a4d0272792606ff822c9f76d3278e2d11ab055febc114bd547e684",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B073 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "ecac69aa3c8e21add84c328df26dcc21279dba2a8d844cf3b034505177773977",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B073 row 5326 re-take: tts speak --speed 112, -50 dB end trim, two-pass loudnorm -20.6 LUFS, words == final_script B073 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b073": {
    "src": "assets/skeleton/captions/B073.png",
@@ -302,11 +303,11 @@
     "id": "voice-b073",
     "asset": "ravi-b073",
     "time": [
-     466.141,
-     471.500917
+     466.026187,
+     472.133687
     ],
     "gain": 0.891,
-    "why": "B073 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B073 line, Ravi placeholder (SKEL-FIX-B073 row 5326: new same-words take, 5.31 syl/s speech-only at -35 dB), clip start = B072 speech end + 0.650 s gap, take lead 0; beat start = clip - 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b073",
@@ -317,11 +318,11 @@
     "id": "voice-b074",
     "asset": "ravi-b074",
     "time": [
-     471.951,
-     477.511417
+     472.559776,
+     478.120193
     ],
     "gain": 0.891,
-    "why": "B074 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B074 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.608776 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b074",
@@ -332,11 +333,11 @@
     "id": "voice-b075",
     "asset": "ravi-b075",
     "time": [
-     477.961,
-     482.690583
+     478.410635,
+     483.140218
     ],
     "gain": 0.891,
-    "why": "B075 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B075 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.449635 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b075",
@@ -347,11 +348,11 @@
     "id": "voice-b075a",
     "asset": "ravi-b075a",
     "time": [
-     483.141,
-     487.73725
+     483.246953,
+     487.843203
     ],
     "gain": 0.891,
-    "why": "B075a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B075a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.105953 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b075a",

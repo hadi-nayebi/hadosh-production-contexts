@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "A/B variants for B074 (ALT-ADD-B074 row 5382, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B074 start 471.701 / B075 start 477.711, b072-075a 69918e62; prep/manifest times 471.701/477.711); option-b beat unit U05; slot 6.01 s, option b length 6.18 s (+0.17 s vs slot if B picked, default A +0)."
+  "A/B variants for B074 (ALT-ADD-B074 row 5382, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B074 start 471.701 / B075 start 477.711, b072-075a 69918e62; prep/manifest times 471.701/477.711); option-b beat unit U05; slot 6.01 s, option b length 6.18 s (+0.17 s vs slot if B picked, default A +0).",
+  "SKEL-FIX-B073 (row 5326, 2026-12-12): fork/rejoin re-pinned (+0.608776 / +0.449635 s) to the new B074/B075 starts after the B073 re-take."
  ],
  "variants": {
   "alt-b074": {
@@ -8,8 +9,8 @@
    "job": "ALT-ADD-B074",
    "fork_beat": "B074",
    "rejoin_beat": "B075",
-   "fork": 471.701,
-   "rejoin": 477.711,
+   "fork": 472.309776,
+   "rejoin": 478.160635,
    "default": "a",
    "decided": null,
    "options": [
