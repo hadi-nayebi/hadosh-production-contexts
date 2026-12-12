@@ -9074,36 +9074,36 @@
   "pulse-4-b012-13": {
    "type": "pulse",
    "at": [
-    60.443
+    60.3355
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B013 \"Look at FOUR\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
-   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+   "sync": "peak = at+attack = 60.4855 = onset - 20 ms. Plays Ravi take ravi-b013 (placeholder-ravi/voice-13.wav, clip at 60.2185) in both modes (voices has hadi_held, no hadi key). Onset = /f/ frication of FOUR on the waveform, 0.287 s in clip (>3 kHz share 0.24->0.51 at 0.2875, >=0.71 from 0.290) -> film 60.5055 (row 6124). Hadi take: re-measure on swap."
   },
   "pulse-8-b012-15": {
    "type": "pulse",
    "at": [
-    61.673,
-    78.022
+    61.3445,
+    77.8896
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B013 \"EIGHT is twice four\"; B015 \"over EIGHT\" (B012 \"numbers\" firing removed: one pulse per mention, row 6035)",
-   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+   "sync": "peak = at+attack = 61.4945 / 78.0396 = onset - 20 ms. B013: Ravi take ravi-b013 (clip at 60.2185, both modes): EIGHT vowel onset after the pause 1.296 s in clip (energy -4 -> +18 dB at 1.2975) -> film 61.5145. B015: Ravi take ravi-b015 (clip at 75.0371, hadi null): EIGHT vowel onset after glottal gap 2.940-3.020, 3.0225 s in clip -> film 78.0596 (row 6124, waveform 5 ms scan). Hadi takes: re-measure on swap."
   },
   "pulse-canoe-b014": {
    "type": "pulse",
    "at": [
-    73.51
+    73.4227
    ],
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
    "mention": "B014 \"about caNOES?\" (stress on 2nd syllable)",
-   "sync": "peak = at+attack = stressed-syllable onset - 20 ms (onsets: forced alignment of the placed clean voice clip, refined to the waveform energy onset)"
+   "sync": "peak = at+attack = 73.5727 = onset - 20 ms. Plays Ravi take ravi-b014 (placeholder-ravi/voice-14.wav, clip at 67.0987) in both modes. Onset = nasal /n/ of NOES on the waveform, 6.494 s in clip (/k/ burst 6.448, schwa to 6.492, <400 Hz share >=0.88 from 6.4975, vowel ~6.613) -> film 73.5927 (row 6124). Hadi take: re-measure on swap."
   }
  },
  "cues": {},
