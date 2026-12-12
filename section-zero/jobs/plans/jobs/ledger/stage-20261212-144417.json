@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B047-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B047-1 execute/done-unreviewed: B047 shows the settled shared room+tray+13-ray flower (b036-world, b039-map-halo, b039-map) instead of skeleton black; skel-black-b046-050 removed (covered only B",
+  "files": [
+   "system/scenes/section-zero/b046-050.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "50005d2598c6949917c9e9df484930880a313394"
+ }
+]
