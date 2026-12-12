@@ -1,0 +1,381 @@
+[
+ {
+  "job_id": "RECIPE-CHATGPT-B087",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "jobs/ctx/3006.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B087.md": [
+    16963,
+    17131
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: chatgpt row closed, 5 new PICTURE rows from cont/priority code, code gap closed",
+  "enqueued_at": 1797054538.7021642
+ },
+ {
+  "job_id": "REVIEW-RECIPE-CHATGPT-B086a",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/reports/REVIEW-RECIPE-CHATGPT-B086a.md",
+   "jobs/ctx/3001.md",
+   "jobs/ctx/5748.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B086a.md": [
+    9754,
+    10260
+   ],
+   "REVIEW-RECIPE-CHATGPT-B086a.md": [
+    0,
+    2198
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3001 effective yes ok6 wrong0 new6 dup0 gaps_closed1 chatgpt=True",
+  "enqueued_at": 1797054563.6296487
+ },
+ {
+  "job_id": "REVIEW-RECIPE-CHATGPT-B086b",
+  "author": "ravi",
+  "files": [
+   "context/B086b.md",
+   "context/reports/REVIEW-RECIPE-CHATGPT-B086b.md",
+   "jobs/ctx/3002.md",
+   "jobs/ctx/5747.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B086b.md": [
+    14692,
+    14888
+   ],
+   "REVIEW-RECIPE-CHATGPT-B086b.md": [
+    0,
+    2891
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-CHATGPT-B086b row 3002 effective yes new=5 dup=1 ok=6 wrong=0 gaps_closed=1 chatgpt=True",
+  "enqueued_at": 1797054576.1140733
+ },
+ {
+  "job_id": "REVIEW-RECIPE-CHATGPT-B086c",
+  "author": "ravi",
+  "files": [
+   "context/B086c.md",
+   "jobs/ctx/3003.md",
+   "jobs/ctx/5749.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B086c.md": [
+    8758,
+    8926
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3003: 6 ok/0 wrong, 6 new/0 dup, gaps_closed 1, effective yes FIX-2155",
+  "enqueued_at": 1797054585.901658
+ },
+ {
+  "job_id": "RECIPE-STYLE-B075a",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/b071-075.style.md",
+   "jobs/ctx/3014.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B071.md": [
+    15458,
+    15594
+   ],
+   "B072.md": [
+    16418,
+    16554
+   ],
+   "B073.md": [
+    11626,
+    11762
+   ],
+   "B074.md": [
+    16444,
+    16580
+   ],
+   "B075.md": [
+    18446,
+    18582
+   ],
+   "B075a.md": [
+    19353,
+    19842
+   ],
+   "b071-075.style.md": [
+    0,
+    7470
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "b071-075 style sheet + cites B071-B075a, detail style=True",
+  "enqueued_at": 1797054587.9355712
+ },
+ {
+  "job_id": "REVIEW-SKEL-B086a",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/reports/REVIEW-SKEL-B086a.md",
+   "jobs/ctx/3420.md",
+   "jobs/ctx/5744.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B086a.md": [
+    0,
+    3086
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes ok6 wrong0 pace5.19 gaps0.627/0.590",
+  "enqueued_at": 1797054601.2070117
+ },
+ {
+  "job_id": "CTX-ASSET-B084",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "jobs/ctx/1678.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B084.md": [
+    10663,
+    14506
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "takeover from noema; ASSETS section B084 procedural picture zero binary assets, voice 84.wav 6.680s explains clock delta",
+  "enqueued_at": 1797054634.0099936
+ },
+ {
+  "job_id": "REVIEW-RECIPE-CHATGPT-B086d",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "jobs/ctx/3004.md",
+   "jobs/ctx/5750.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B086d.md": [
+    18020,
+    18188
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3004 effective yes new=6 dup=1 ok=7 wrong=0 gaps_closed=1 chatgpt=True",
+  "enqueued_at": 1797054639.220046
+ },
+ {
+  "job_id": "REVIEW-SKEL-B086",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-B086.md",
+   "jobs/ctx/3414.md",
+   "jobs/ctx/5743.md",
+   "jobs/ctx/5751.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-SKEL-B086.md": [
+    0,
+    2334
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B086 row 3414: 5 ok/1 wrong effective yes, pace 5.26, gap-in 0.843 defect -> SKEL-FIX-B086 row 5751",
+  "enqueued_at": 1797054642.6336186
+ },
+ {
+  "job_id": "RECIPE-STYLE-B079a",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B079a.md",
+   "context/B080.md",
+   "context/b076-080.style.md",
+   "jobs/ctx/3015.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B076.md": [
+    18861,
+    19313
+   ],
+   "B077.md": [
+    19196,
+    19323
+   ],
+   "B078.md": [
+    13961,
+    14088
+   ],
+   "B079.md": [
+    10795,
+    10922
+   ],
+   "B079a.md": [
+    19074,
+    19201
+   ],
+   "B080.md": [
+    14862,
+    15284
+   ],
+   "b076-080.style.md": [
+    0,
+    7679
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "b076-080 style sheet + cites B076-B080, style=True",
+  "enqueued_at": 1797054645.1271853
+ },
+ {
+  "job_id": "REVIEW-SKEL-B085",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "context/reports/REVIEW-SKEL-B085.md",
+   "jobs/ctx/3408.md",
+   "jobs/ctx/5745.md",
+   "jobs/ctx/5752.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B085.md": [
+    7644,
+    8027
+   ],
+   "REVIEW-SKEL-B085.md": [
+    0,
+    1916
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-B085 row 3408 effective yes ok 5 wrong 2 pace 5.90 gaps 0.892/0.843 fix SKEL-FIX-B085-PACE row 5752",
+  "enqueued_at": 1797054646.1196837
+ },
+ {
+  "job_id": "REVIEW-RECIPE-CHATGPT-B087",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "jobs/ctx/3006.md",
+   "jobs/ctx/5753.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 3006 effective yes 5 ok 0 wrong 5 new 0 dup gaps_closed 1",
+  "enqueued_at": 1797054658.729204
+ },
+ {
+  "job_id": "REVIEW-SKEL-B086b",
+  "author": "ravi",
+  "files": [
+   "context/B086b.md",
+   "context/reports/REVIEW-SKEL-B086b.md",
+   "jobs/ctx/3426.md",
+   "jobs/ctx/5343.md",
+   "jobs/ctx/5741.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-SKEL-B086b.md": [
+    0,
+    2920
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes ok6 wrong1 pace 5.41 gaps 0.590/0.581; SKEL-FIX-B086b premise corrected",
+  "enqueued_at": 1797054673.1209266
+ },
+ {
+  "job_id": "REVIEW-RECIPE-CHATGPT-B086e",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "jobs/ctx/3005.md",
+   "jobs/ctx/5754.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B086e.md": [
+    9379,
+    9547
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3005: 6 ok/0 wrong, 6 new/0 dup, gaps_closed 1, effective yes FIX-2155",
+  "enqueued_at": 1797054686.3265991
+ }
+]
