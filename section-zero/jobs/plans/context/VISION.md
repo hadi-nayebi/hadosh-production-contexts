@@ -162,3 +162,10 @@ Units are compartments in the JSON object, NOT fixed-size: Unit 1 = **8 beats B0
 - Comic collage 1/2 (key frames, animation effects): `section-zero/jobs/plans/context/units/unit-01/unit-01-comic-1.webp` (1097808 B, sha256 19b216a1f6c534bf…)
 - Comic collage 2/2: `section-zero/jobs/plans/context/units/unit-01/unit-01-comic-2.webp` (906352 B, sha256 f1e63d1f4ca98611…)
 Use: validate Unit 1 video frames/transcript order against infographic+comics+unit-01.json; images are reference/context, not scene assets, not JSON writes. plan_ready=no json_writes=0
+
+### Unit 1 part2-style balloon set (UNIT1-BALLOON-0345, Hadi 2026-12-12 03:44 EST)
+Style preference: **part 2 of 2 comic style** for whole Unit 1 (B001-B008). Transcript-only cloudy/balloon text, most obvious/easy to find in scene, selective text, NO extra labels (no unit/page/second-half), not newspaper, realistic to existing video assets. Units = collection of beats into one compartment; artworks are source context video is built/validated from.
+- Balloon 1: `section-zero/jobs/plans/context/units/unit-01/unit-01-balloon1.webp` (965402 B, sha256 97c49af0f1a41fba…) — Have you ever wondered...? Suppose I gave you every word in English...
+- Balloon 2: `section-zero/jobs/plans/context/units/unit-01/unit-01-balloon2.webp` (949268 B, sha256 3de90bc66fd78e51…) — Turn each word into numbers... Where would you begin? At a few points, we will stop...
+- Balloon 3: `section-zero/jobs/plans/context/units/unit-01/unit-01-balloon3.webp` (961874 B, sha256 f499c1e352b7962d…) — See if you can find the next move... transformers/Google... Let's try the simplest thing.
+- unit-01.json updated: style_preference + balloon_images. plan_ready=no json_writes=0

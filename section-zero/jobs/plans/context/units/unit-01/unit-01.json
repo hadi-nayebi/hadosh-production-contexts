@@ -38,11 +38,56 @@
       "bytes": 906352,
       "sha256": "f1e63d1f4ca986113e7f342bdbc44019acfff2f2af7f8d6d5e491538fb83865b",
       "source_local": "/home/hatch/workspace/imagine_media/media-generation-okay-this-is-a-good-one-i-want-0-c9d85452-473e-43a4-889d-7601e6498870.webp"
+    },
+    "balloon1": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-balloon1.webp",
+      "bytes": 965402,
+      "sha256": "97c49af0f1a41fba8a7b6bf833ccc58a28918b19b6648e8f8e4d6bb548b28525",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-6315c5d7-8ca1-422d-bb3d-782bf3093ebf.webp",
+      "transcript": "Have you ever wondered...? Suppose I gave you every word in English..."
+    },
+    "balloon2": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-balloon2.webp",
+      "bytes": 949268,
+      "sha256": "3de90bc66fd78e5142948d927ec26967be413caff47d5baef756ede7a6b1a1ca",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-e49face3-76bd-4aa7-bb69-712ccaeaaf40.webp",
+      "transcript": "Turn each word into numbers... Where would you begin? At a few points, we will stop..."
+    },
+    "balloon3": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-balloon3.webp",
+      "bytes": 961874,
+      "sha256": "f499c1e352b7962d4bcc30b0b8c99c0f582339c9fa9d7072f632c2b991961e5e",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-39d82362-3ad2-42c1-a561-4a830344ff73.webp",
+      "transcript": "See if you can find the next move... transformers/Google... Let's try the simplest thing."
     }
   },
   "validation": "transcript is most obvious text; minor artistic/motion elements only; clash = OPEN, never silently rewrite",
   "plan_ready": false,
   "json_writes": 0,
-  "stored": "2026-12-12 03:41 EST",
-  "job": "UNIT1-STORE-0341"
+  "stored": "2026-12-12 03:45 EST",
+  "job": "UNIT1-BALLOON-0345",
+  "style_preference": "part2 comic style (Hadi 2026-12-12 03:44 EST, confirmed 03:44): realistic to existing video assets, transcript-only cloudy/balloon text, easy for eye to find transcript in scene, selective text, NO extra labels (no unit/page/second-half words), not newspaper",
+  "balloon_images": {
+    "balloon1": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-balloon1.webp",
+      "bytes": 965402,
+      "sha256": "97c49af0f1a41fba8a7b6bf833ccc58a28918b19b6648e8f8e4d6bb548b28525",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-6315c5d7-8ca1-422d-bb3d-782bf3093ebf.webp",
+      "transcript": "Have you ever wondered...? Suppose I gave you every word in English..."
+    },
+    "balloon2": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-balloon2.webp",
+      "bytes": 949268,
+      "sha256": "3de90bc66fd78e5142948d927ec26967be413caff47d5baef756ede7a6b1a1ca",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-e49face3-76bd-4aa7-bb69-712ccaeaaf40.webp",
+      "transcript": "Turn each word into numbers... Where would you begin? At a few points, we will stop..."
+    },
+    "balloon3": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-balloon3.webp",
+      "bytes": 961874,
+      "sha256": "f499c1e352b7962d4bcc30b0b8c99c0f582339c9fa9d7072f632c2b991961e5e",
+      "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-39d82362-3ad2-42c1-a561-4a830344ff73.webp",
+      "transcript": "See if you can find the next move... transformers/Google... Let's try the simplest thing."
+    }
+  }
 }
