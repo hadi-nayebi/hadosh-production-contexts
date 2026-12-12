@@ -15950,8 +15950,8 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.7265 scene (placeholder-ravi/B029_almost-the-same-way.wav file 2.720 s ±20 ms: \"the\" vowel energy (400-2500 Hz) falls to its floor at 2.72, vowel of yacht from 2.775; clip voice-029 Ravi take at 187.0065 plays in both voice modes, Hadi take held). Replaces the ring node pulse-yacht (flash ~2 s before the word since the inserts) and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
-   "sync": "peak = at + attack = 189.7065 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
+   "mention": "B029 \"Now look at the YACHT\": /j/ onset 189.6965 scene on playing take ravi-b029 (placeholder-ravi/B029_almost-the-same-way.wav, MIXED + RAVI ONLY, Hadi take held) @187.0065, file 2.690 s ±25 ms: schwa F2 ~1.8 kHz, F1 drops to ~190 Hz at 2.665, F2 palatal plateau ~2.37-2.45 kHz from 2.690, vowel F1 rise 2.795 (row 6153; was 189.7265 = file 2.720, the 400-2500 Hz floor). Replaces the ring node pulse-yacht and drops pulse-origin (arrows not on screen yet). ATOM-PULSE-P4P5-B029-B035",
+   "sync": "peak = at + attack = 189.6765 = onset - 20 ms (Hadi pulse rule; PLN-PULSE-RETIME P4). Re-measure if the Hadi clone take replaces the Ravi take."
   }
  },
  "cues": {
@@ -16105,7 +16105,7 @@
   "w30-one": 196.4803,
   "w30-size": 203.7723,
   "w30-smaller": 198.6373,
-  "say-yacht-b029": 189.7265
+  "say-yacht-b029": 189.6965
  },
  "tracks": {},
  "assets": {

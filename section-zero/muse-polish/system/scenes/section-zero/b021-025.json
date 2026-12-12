@@ -72861,15 +72861,15 @@
    "amount": 0.1,
    "attack": 0.15,
    "release": 0.2,
-   "mention": "B022 \"the GALleon\" onset 132.110",
-   "sync": "peak=132.090 onset-20ms; FIX-9 asset motion"
+   "mention": "B022 \"the GALleon\" /g/ burst waveform onset 132.5426 on playing take ravi-b022 (MIXED + RAVI ONLY) @131.7951, burst 0.7475 s ±5 ms after voiced closure 0.645-0.745 (row 6153; was 132.110 on hadi line-b022)",
+   "sync": "peak = at + attack = 132.5226, -20 ms vs onset; Hadi take: re-measure on swap"
   }
  },
  "cues": {
   "say-numbers-b021": 127.64,
   "say-galleon-b024": 150.419,
   "say-yacht-b025": 158.0658,
-  "say-galleon-b022": 131.94
+  "say-galleon-b022": 132.3726
  },
  "tracks": {},
  "assets": {
