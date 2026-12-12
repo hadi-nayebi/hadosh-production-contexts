@@ -70,8 +70,12 @@
    "visual": {
     "layers": [
      {
+      "layer": "b078-void",
+      "why": "shared computer-void space under B078, same graded void as b077-void so the B077>B078 seam does not step, frozen pose, 0 camera moves (LAYER-B078-1; plans/context/b076-080.style.md:6,18; plans/context/B078.md:98,412,564)"
+     },
+     {
       "layer": "skel-cap-b078",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card on void (placeholder)"
      }
     ]
    },
@@ -201,6 +205,23 @@
      496.484386
     ],
     "why": "LAYER-B077-1-R: shared computer void under B077, kept not re-established (context/B077.md space.decision/space.continuity/space.camera rows, row 3331: keep shared b076-080 void, frozen pose, 0 camera moves B076-B078, cut zoom-out is drift/defect; b076-080.style.md void background + camera rows). No void node existed in this fragment (only skel-black + caption cards), so added following b060-void/b061-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = beat B077 film [492.027719, 498.617719] - 2.133333 (node clock). No new motion, no camera move; cabin/manor, arrows and labels are later LAYER jobs."
+   },
+   {
+    "id": "b078-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     496.484386,
+     503.004386
+    ],
+    "why": "LAYER-B078-1: shared computer void under B078, replacing skeleton black (plans/context/b076-080.style.md:6 void background near-black teal-black, inherited void family, grade to one level; :18 rule 1 void + coloured line work throughout; plans/context/B078.md:98 PLAN decides clean thick-arrow void/fan held, :412 incoming neighbour holds the same void/fan grammar, :564 camera 0 moves B076-B078 inherited pose). Follows b077-void/b079a-void/b080-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, identical grade matrix so the B077>B078 seam has no brightness step (B078.md:577 decided an identity-grade void at cut pre-step level; not applied here because it would step against the three graded neighbour voids - a collection-wide grade change is a separate job), after skel-black and before caption cards. time = from b077-void end 496.484386 (B078 beat start film 498.617719 - 2.133333) to the end of caption card skel-cap-b078 503.004386 (beat end film 504.887719 + 0.25 - 2.133333), so the whole B078 card sits on void; B079 (film 505.137719-512.217719 under its card) is still black until LAYER-B079-1, so the void->black seam sits at the B078>B079 caption swap (film 505.137719). No new motion, no camera move; property stems size/age/location/speed, labels and the 13-arrow fan are later LAYER jobs."
    },
    {
     "id": "b079a-void",
