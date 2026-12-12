@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 16:48 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 17:17 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -111,7 +111,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B023 | std.pacing.gap_after | 1.21 s (B023 ends cut 143.78 -> B024 starts 144.99; -40 dB check 1.02 s, threshold-sensitive) | 0.8-1.0 target / 1.2 cap | B023.md ## AUDIO gap after (-35/-40 dB scan) |
 | B023 | std.pacing.gap_max | max gap 1.37 s | <=2.0 s unit boundary / <=1.2 s between lines | B023.md ## AUDIO gaps (-35 dB scan) |
 | B023 | std.pacing.density | 83.7% (6.280 s speech / 7.500 s beat 139.245-146.745; both modes play [voice-023:ravi=ravi-b023]; -40 dB cross | <=75% | work/6168/density.py B023 on exact staging tree work/6118/pristine (B0 |
-| B023 | std.sync.entry | 'More recent designs' fade starts 0.29 s AFTER 'below' (cut fade 142.54 vs word 142.25), completes at 'recent' | entries start >=0.2 s before word | B023.md ## AUDIO label sync (B021-025.md:26 fades + word_times.json) |
 | B023 | std.legibility.caption_time | 7.23 s on screen | >=0.83 / <=7 s | legibility_census.py B023 |
 | B023 | std.narration.speech_wpm | 216 wpm clip (24 words / 6.67 s Ravi take) | 140-170 wpm | B023.md ours clock voice-023 139.470-146.139 on b021-025.json |
 | B023 | std.narration.new_term | era axis introduced at 192 wpm running, 1.37 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap before + attention_census.py |

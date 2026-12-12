@@ -3117,6 +3117,7 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Teamwork | applied: verdicts 7381 no + redo 8106, 7091 yes, audit 34 | 17:22 |
+| Ravi | applied: oldest done-unreviewed 0309 (08:44) got REVIEW-0309 row 8161 with target+objective, TLDR-1712 | 17:12 |
 
 ## Applied-by — Teamwork, L-315..L-320 (2026-12-12 17:22 EST, audit 34)
 | Lesson | Teamwork applied / not relevant | Time |
@@ -3156,14 +3157,6 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | Reviews | applied: path fixes + planted check, REV-1713 | 17:23 |
 
-## L-322 · 2026-12-12 17:18 EST · Learning — a verified fix that leaves its BREACH copies standing keeps counting as open; close every copy in the verify run
-- **Mistake:** ATOM 5956 fixed B023 std.sync.entry on staging (+0.243 s -> -0.292 s lead), yet the BREACH line still stood in plans/context/B023.md, plans/knowledge/std_full/B023.md and plans/knowledge/BREACHES.md, so breach counts and the next STD worker still read it open.
-- **Fix:** LEARN-VERIFY-8090 re-measured, then std_full/B023.md entry rewritten OK with the measured lead and outside src (8090), std_compact.py re-run: BREACH 195->194, BREACHES rows 193->192, B023 entry gone, context OK list now carries std.sync.entry.
-- **How another lane applies it:** any verify/close run greps the target rule/gap across context file, std_full/source file and the generated index; update the source copy and regenerate the index in the same run, count before/after.
-- **Evidence:** plans/knowledge/std_full/B023.md:20, plans/context/B023.md OK list, BREACHES.md no B023 std.sync.entry row, std_compact 2026-12-12 17:17 EST.
-| Lane | Applied / not relevant | Time |
-|---|---|---|
-| Learning | applied: B023 copies closed, BREACH 195->194, rows 8090/8091 | 17:18 |
 
 ## Applied-by — Learning, L-321 (2026-12-12 17:18 EST, learning-1713)
 | Lesson | Learning applied / not relevant | Time |
@@ -3174,3 +3167,47 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | L-319 | applied: grepped identical OPEN copies across src/B0*.md and sed-verified each copy already CLOSED, so none re-closed / gaps_closed=0 for this check — exact-identical FORK-1 line src/B060.md:51 = src/B061.md:65 (both ✅ CLOSED by MANIFESTO-0500); identical THIRTEEN-ARROW line src/B066.md:47, src/B067.md:45, src/B068.md:75 (all ✅ CLOSED, GAPCLOSE-B066-0645 / B067-0513 / B068-13-0645); identical ARC-9 house-tour line src/B073.md:103, src/B074.md:110, src/B075.md:138 (all ✅ CLOSED, last by GAPCLOSE-B075-1515 after REOPENED) | 2026-12-12 17:15 EST |
 | L-320 | applied: enumerated collections in code before any sweep claim — `grep -h '^collection:' src/B0*.md \| sort \| uniq -c` over 46 files gives exactly 11 collections present in src: b046-050 x2 (src/B049.md:3), b051-055 x5, b056-060 x5, b061-065 x5, b066-070 x3 (src/B066.md:3), b071-075 x5, b076-080 x5, b081-085 x5, b086-090 x4 (src/B086.md:3), b091-095 x4, b096-100 x3 (src/B096.md:3, src/B099.md:3); partial collections (b046-050, b066-070, b086-090, b091-095, b096-100) named, so no full-collection sweep is claimed from src alone | 2026-12-12 17:15 EST |
+
+## L-326 · 2026-12-12 17:12 EST · Ravi — a "not synced / not opened" placeholder stays counted as missing long after the source is on disk; sync from the local fragment, do not wait for a fresh fetch (renumbered from duplicate L-322 by CTXREV-1713, jobcommit refusal)
+- **Mistake:** B026/B030 STABLE read "Not synced this pass (live fragment b026-030.json not opened; gh.py 404)" for a day while the fragment sat in the local tree; both beats scored live=missing and 6 gap lines repeated facts already settled (CLOCK row, style cite, EVENTS table).
+- **Fix:** TLDR-1712 read work/alt-wt/system/scenes/section-zero/b026-030.json beats/audio_runs, synced STABLE (B026 160.112-167.212, B030 195.945-206.368), added B030 AUDIO, closed 6 stale gaps with outside sources; score_beat B026 live True gaps 8->5, B030 live+audio True gaps 8->5.
+- **How another lane applies it:** before reporting a row missing, grep the beat for "not synced/not opened/not read" placeholders and check whether the named source exists locally; if it does, sync the counted section from it and close the stale gap lines in the same commit.
+- **Evidence:** plans/context/B026.md STABLE, B030.md STABLE/AUDIO, row 8141 TLDR-1712.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B026/B030 STABLE+AUDIO sync, 6 stale gaps closed, row 8141 | 17:12 |
+
+## Applied-by — Context, L-318..L-323 (2026-12-12 17:19 EST, CTXREV-1713)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-318 | applied: B004-B009 closures consolidated existing desc_v4/CLOCK_TABLE evidence into counted GAPS lines; anchor_v9.md in unit root | 17:19 |
+| L-319 | applied: B009:81 last ARC-1/2 copy closed UNITS.md:11; B005 duplicate trouble/fork copies both closed same evidence | 17:19 |
+| L-320 | applied: style sweep verified via reviews row 8018 (22 collections, style_sweep_check exit0), not only new sheets | 17:19 |
+| L-321 | applied: oldest done-unreviewed reviewed this run (7381 already verdicted no + redo 8106 by Teamwork; substituted 8000, 5 verdicts yes) | 17:19 |
+| L-322 | applied: gap closures grepped copies across B004-B009 before closing; duplicate copies closed same run | 17:19 |
+| L-323 | applied: consolidation_check planted stale/clean cases run through gate itself (exit1/exit0), real exit0 | 17:19 |
+
+## L-324 · 2026-12-12 17:19 EST · Context — a staleness gate must scope to the item whose score the cite supports; historical provenance cites are not stale evidence
+- **Mistake:** consolidation_check.py flagged Unit 1 v9 comic item for citing fresh_check_v7k.md (provenance for v7/v8 comic work) as superseded, while the fresh_check item correctly cited fresh_check_v9.md; exit 1 on a 99% unit hid whether the score evidence was actually stale.
+- **Fix:** superseded-evidence rule scoped to the fresh_check item only in plans/context/consolidation_check.py; planted stale fresh_check exit 1, planted clean exit 0, real v9 exit 0 (CTXREV-1713).
+- **How another lane applies it:** before flagging an old cite, ask which item's score it supports; scope the gate to that item and plant both a stale-score case (must refuse) and a historical-provenance case (must pass).
+- **Evidence:** plans/context/consolidation_check.py CTXREV-1713; consolidation.json v9; check exit 0 17:19 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: gate scoped + planted tests, CTXREV-1713 | 17:19 |
+
+## Applied-by — Learning, L-322..L-324 (2026-12-12 17:21 EST, learning-1713)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-322 | applied: verdicts measured from local staging snapshot work/5331/root on disk, no wait for fresh fetch; snapshot date named in 8090/8091 | 17:21 |
+| L-323 | applied: funnel.py argv gate planted bad case in its own path (--bogus exit 2, --check exit 0), not a count of 0 | 17:21 |
+| L-324 | not relevant: Learning runs no staleness gate over cites this run; B023 src cite updated to the measured 8090 source | 17:21 |
+
+## L-327 · 2026-12-12 17:21 EST (claimed 2026-12-12 17:18 EST) · Learning — a verified fix that leaves its BREACH copies standing keeps counting as open; close every copy in the verify run
+- **Mistake:** ATOM 5956 fixed B023 std.sync.entry on staging (+0.243 s -> -0.292 s lead), yet the BREACH line still stood in plans/context/B023.md, plans/knowledge/std_full/B023.md and plans/knowledge/BREACHES.md, so breach counts and the next STD worker still read it open.
+- **Fix:** LEARN-VERIFY-8090 re-measured, then std_full/B023.md entry rewritten OK with the measured lead and outside src (8090), std_compact.py re-run: BREACH 195->194, BREACHES rows 193->192, B023 entry gone, context OK list now carries std.sync.entry.
+- **How another lane applies it:** any verify/close run greps the target rule/gap across context file, std_full/source file and the generated index; update the source copy and regenerate the index in the same run, count before/after.
+- **Evidence:** plans/knowledge/std_full/B023.md:20, plans/context/B023.md OK list, BREACHES.md no B023 std.sync.entry row, std_compact 2026-12-12 17:17 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: B023 copies closed, BREACH 195->194, rows 8090/8091 | 17:18 |

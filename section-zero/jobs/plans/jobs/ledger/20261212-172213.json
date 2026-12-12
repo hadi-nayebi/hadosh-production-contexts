@@ -1,0 +1,227 @@
+[
+ {
+  "job_id": "LAYER-B054-2",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LAYER-B054-2.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-LAYER-B054-2.md": [
+    0,
+    558
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review LAYER-B054-2 REV-1713",
+  "enqueued_at": 1797113912.3406017
+ },
+ {
+  "job_id": "TLDR-1710",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1710.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-TLDR-1710.md": [
+    0,
+    378
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1710 REV-1713",
+  "enqueued_at": 1797113913.061777
+ },
+ {
+  "job_id": "GAPCLOSE-B052-1705",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B052-1705.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B052-1705.md": [
+    0,
+    477
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B052-1705 REV-1713",
+  "enqueued_at": 1797113913.6628613
+ },
+ {
+  "job_id": "CONVERGE-1705",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-1705.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-1705.md": [
+    0,
+    357
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CONVERGE-1705 REV-1713",
+  "enqueued_at": 1797113914.5278637
+ },
+ {
+  "job_id": "GAPCLOSE-B080-1520",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B080-1520.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/8121.md",
+   "jobs/ctx/8131.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B080-1520.md": [
+    0,
+    419
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B080-1520 REV-1713 + L-323",
+  "enqueued_at": 1797113930.0992367
+ },
+ {
+  "job_id": "LAYER-B054-3",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3201.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B054-3 camera settle keys measured from cut, queued 1797114000148",
+  "enqueued_at": 1797114033.5425096
+ },
+ {
+  "job_id": "CTXREV-1713",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B009.md",
+   "context/B052.md",
+   "context/CTX_RUN.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/8055.md",
+   "jobs/ctx/8072.md",
+   "jobs/ctx/8089.md"
+  ],
+  "lines_added": 100,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B004.md": [
+    17510,
+    18158
+   ],
+   "B005.md": [
+    24076,
+    24795
+   ],
+   "B006.md": [
+    22658,
+    23101
+   ],
+   "B007.md": [
+    21238,
+    22094
+   ],
+   "B008.md": [
+    22487,
+    23666
+   ],
+   "B009.md": [
+    24182,
+    25052
+   ],
+   "B052.md": [
+    104065,
+    104140
+   ],
+   "CTX_RUN.md": [
+    5048,
+    5583
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "anchor_v9 14/14, 11 gaps B004-B009, 5 reviews yes, consolidation_check scoped, dup lesson renumbered L-326",
+  "enqueued_at": 1797114060.5649474
+ },
+ {
+  "job_id": "SYNC-MERGE-1722",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "context/B072.md",
+   "context/B080.md",
+   "jobs/ctx/3202.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B063.md": [
+    94078,
+    94532
+   ],
+   "B072.md": [
+    141184,
+    141953
+   ],
+   "B080.md": [
+    137939,
+    138528
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1722",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NOEMA_NEXT.md",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B023.md"
+  ],
+  "lines_added": 152,
+  "lines_removed": 157,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
