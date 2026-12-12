@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 76
+VERSION = 77
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1870,6 +1870,55 @@ def noema_effect():
         r['verdict'] = ('effective' if r['effective'] else 'ineffective') + f" — branch-fresh job files (pull-down {r['branch_sync']['at']}, {r['branch_sync']['age_min']} min ago): done_60m {r['done_60m']}, reviewed_60m {r['reviewed_60m']}, effective_60m {r['effective_60m']}" + (f"; {r['xchk']['note']}" if r.get('xchk') and r['xchk'].get('note') else '')
     return r
 
+def trajectories():
+    """v77 (Hadi 2026-12-12 15:29 + 16:00/16:03): 24 h trajectory layer. Series come from
+    tldr/dash/trend_dash.py export_series() — the SAME function the main-chat TLDR chart
+    uses, so the Space never shows different numbers. Values only; no interpolation."""
+    import importlib, time as _t
+    _d = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/tldr/dash')
+    if _d not in sys.path: sys.path.insert(0, _d)
+    import trend_dash as TD
+    importlib.reload(TD)  # NOW/GRID are module-level: reload so they are fresh each collect
+    S = TD.export_series()
+    def r1(v): return None if v is None else round(v, 1)
+    def last_dir(ts, vs, back=3600):
+        if not ts or not vs: return None
+        cur = vs[-1]; prev = TD.at(ts, vs, ts[-1] - back)
+        if cur is None or prev is None: return {'now': cur, 'd1h': None, 'dir': 'n/a'}
+        d = r1(cur - prev)  # direction from the rounded delta (0.0 never reads 'up')
+        return {'now': r1(cur), 'd1h': d, 'dir': 'up' if d > 0 else ('down' if d < 0 else 'flat')}
+    g = S['grid']; w = S['workers']; c = S['context']
+    out = {
+        'axis': {'t0': S['t0'], 'now': S['now'], 'step_s': S['step'], 'tz': 'America/New_York',
+                 't0_hm': datetime.datetime.fromtimestamp(S['t0'], TZ).strftime('%a %H:%M'),
+                 'now_hm': datetime.datetime.fromtimestamp(S['now'], TZ).strftime('%a %H:%M')},
+        'grid': [int(x) for x in g],
+        'workers': {'t': [int(x) for x in w['t']], 'ravi': [r1(x) for x in w['ravi']], 'reviewers': [r1(x) for x in w['reviewers']],
+                    'read_min_ago': w['read_min_ago']},
+        'slots': {'t': [int(x) for x in S['slots']['t']], 'v': S['slots']['v']},
+        'noema_planned': {'t': [int(x) for x in S['noema_planned']['t']], 'v': S['noema_planned']['v'], 'label': S['noema_planned']['label']},
+        'rows': S['rows'], 'batches': [{'t': int(b['t']), 'n': b['n'], 'label': b['label']} for b in S['batches']],
+        'log_first': int(S['log_first']),
+        'log_first_hm': datetime.datetime.fromtimestamp(S['log_first'], TZ).strftime('%m-%d %H:%M'),
+        'per_hour': S['per_hour'],
+        'context': {'t': [int(x) for x in c['t']], 'completeness': c['completeness'], 'plan_ready': c['plan_ready']},
+        'notes': S['notes'],
+        'source': 'tldr/dash/trend_dash.py export_series() (same series as the main-chat TLDR chart): hidden_files/tldr/trend_spawns.json, hidden_files/gitq/commits.jsonl, plans/jobs/ledger, plans/jobs/ctx front matter, dispatcher/scale_log.md + SLOTS, hq/noema/drive_fresh.json, plans/context/completeness_history.jsonl',
+    }
+    out['dir'] = {
+        'workers': last_dir(w['t'], w['ravi']), 'reviewers': last_dir(w['t'], w['reviewers']),
+        'slots': last_dir(S['slots']['t'], S['slots']['v']),
+        'pending': last_dir(g, S['rows']['pending']), 'held': last_dir(g, S['rows']['held']), 'review': last_dir(g, S['rows']['review']),
+        'finished_h': last_dir(g, S['per_hour']['finished']), 'reviews_h': last_dir(g, S['per_hour']['reviews']),
+        'plan_ready': last_dir(c['t'], c['plan_ready']), 'completeness': last_dir(c['t'], c['completeness']),
+    }
+    sa = w['read_min_ago']
+    out['stale'] = {'workers': (sa is None or sa > 30), 'workers_age_min': sa,
+                    'context': (not c['t']) or (S['now'] - c['t'][-1]) > 1800,
+                    'context_age_min': None if not c['t'] else round((S['now'] - c['t'][-1]) / 60, 1)}
+    return out
+
+
 def main():
     global AGENTS
     AGENTS = running_agents()
@@ -1888,6 +1937,7 @@ def main():
     og = panel('origins', lambda: origins(jl, sx, nq))
     vt = panel('tree', video_tree)
     fp_ = panel('film_pipeline', lambda: film_pipeline(bt, lv))
+    tj = panel('trajectories', trajectories)  # v77
     # v30: headline truth = the one live scan (see jobfile_review_scan).
     # jobstats cache stays only for rail/ghost fields it alone computes.
     if isinstance(jf, dict) and 'error' not in jf and isinstance(sw, dict) and sw.get('scan'):
@@ -2303,7 +2353,7 @@ def main():
     except Exception:
         pass
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
-            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt, 'film_pipeline': fp_,
+            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt, 'film_pipeline': fp_, 'trajectories': tj,
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
             'panel_times_s': PANEL_TIMES, 'cache': _PC.stats(),
             'cache_note': 'v65 per-file parse cache keyed by input mtime+size (jobrec/ready/beatscore); changed input = miss, never stale; aggregations live'}
