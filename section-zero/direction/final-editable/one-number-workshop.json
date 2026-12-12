@@ -20,7 +20,7 @@
   "tracks": {
     "fork-set-x": 0,
     "fork-set-y": 0,
-    "fork-density": 0.76,
+    "fork-density": 0.97,
     "attempt-offset-x": 0,
     "attempt-offset-y": 0,
     "graphite-opacity": 0.9,
@@ -234,11 +234,9 @@
     "arithmetic-putting": 73.5533333333,
     "arithmetic-name": 73.9733333333,
     "arithmetic-eight": 74.6533333333,
-    "arithmetic-arithmetic": 75.8133333333,
-    "arithmetic-relation": 76.3733333333,
-    "arithmetic-before": 77.3733333333,
-    "arithmetic-word": 78.3533333333,
-    "arithmetic-line": 78.7733333333,
+    "arithmetic-arithmetic": 76.203963,
+    "arithmetic-relation": 76.820499,
+    "arithmetic-before": 75.654219,
     "bare-tell": 53.9933333333,
     "bare-meanings": 54.7333333333,
     "size-maybe": 80.1733333333,
@@ -323,140 +321,12 @@
     "closing-size": 117.4133333,
     "closing-era": 118.0333333,
     "closing-independently": 118.3133333,
-    "closing-edge": ["closing-map", 0.53]
+    "closing-edge": ["closing-map", 0.53],
+    "spoken-twice": 76.450577,
+    "arithmetic-equation": 77.041424,
+    "arithmetic-end": 79.882625
   },
   "duration": 121.43333333333334,
-  "chapters": [
-    {
-      "id": "sentence-01",
-      "firstFrame": 0,
-      "frameCount": 159,
-      "sentence": "Have you ever wondered how a language model turns words into numbers without losing their meaning?"
-    },
-    {
-      "id": "sentence-02",
-      "firstFrame": 159,
-      "frameCount": 122,
-      "sentence": "Suppose I gave you every word in English and asked you to do one thing."
-    },
-    {
-      "id": "sentence-03",
-      "firstFrame": 281,
-      "frameCount": 156,
-      "sentence": "Turn each word into numbers in such a way that a computer could understand what they mean."
-    },
-    {
-      "id": "sentence-04",
-      "firstFrame": 437,
-      "frameCount": 46,
-      "sentence": "Where would you begin?"
-    },
-    {
-      "id": "sentence-05",
-      "firstFrame": 483,
-      "frameCount": 105,
-      "sentence": "At a few points, we will stop just where that idea runs into trouble."
-    },
-    {
-      "id": "sentence-06",
-      "firstFrame": 588,
-      "frameCount": 112,
-      "sentence": "See if you can find the next move before it appears on the screen."
-    },
-    {
-      "id": "sentence-07",
-      "firstFrame": 700,
-      "frameCount": 220,
-      "sentence": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the transformers that researchers at Google built."
-    },
-    {
-      "id": "sentence-08",
-      "firstFrame": 920,
-      "frameCount": 139,
-      "sentence": "And the picture you develop here will be one of our tools throughout the rest of the series."
-    },
-    {
-      "id": "beat-09",
-      "firstFrame": 1059,
-      "frameCount": 235,
-      "sentence": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight."
-    },
-    {
-      "id": "beat-10",
-      "firstFrame": 1294,
-      "frameCount": 141,
-      "sentence": "If I send you a four and you have my list, you can tell exactly which word I mean."
-    },
-    {
-      "id": "beat-11",
-      "firstFrame": 1435,
-      "frameCount": 93,
-      "sentence": "So a single number works beautifully as a name tag."
-    },
-    {
-      "id": "beat-12",
-      "firstFrame": 1528,
-      "frameCount": 168,
-      "sentence": "But suppose you only had the numbers. What could they tell you about the meanings of the words?",
-      "sentenceCount": 2
-    },
-    {
-      "id": "beat-13",
-      "firstFrame": 1696,
-      "frameCount": 210,
-      "sentence": "Look at four and eight. Eight is twice four. Was there anything in the word galleon that meant twice a yacht?",
-      "sentenceCount": 3
-    },
-    {
-      "id": "beat-14",
-      "firstFrame": 1906,
-      "frameCount": 234,
-      "sentence": "Watch what happens if we trade two labels. Now a canoe is twice a yacht. Did we just discover something about canoes?",
-      "sentenceCount": 3
-    },
-    {
-      "id": "beat-15",
-      "firstFrame": 2140,
-      "frameCount": 261,
-      "sentence": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
-      "sentenceCount": 2
-    },
-    {
-      "id": "beat-16",
-      "firstFrame": 2401,
-      "frameCount": 246,
-      "sentence": "Maybe we could choose the numbers more carefully. Suppose we put these three vessels in order by size. Now farther right means larger.",
-      "sentenceCount": 3
-    },
-    {
-      "id": "beat-17",
-      "firstFrame": 2647,
-      "frameCount": 219,
-      "sentence": "But a galleon also brings to mind an earlier era. Where on this size line could you move it to show that?",
-      "sentenceCount": 2
-    },
-    {
-      "id": "beat-18",
-      "firstFrame": 2866,
-      "frameCount": 252,
-      "sentence": "Move it left and you’re saying it’s smaller. Move it right and you’re saying it’s bigger. Either move changes what the line says about size.",
-      "sentenceCount": 3
-    },
-    {
-      "id": "beat-19",
-      "firstFrame": 3118,
-      "frameCount": 249,
-      "sentence": "So one number can identify a word. And if we assign the numbers by size, their order can express one aspect of meaning.",
-      "sentenceCount": 2
-    },
-    {
-      "id": "beat-20",
-      "firstFrame": 3367,
-      "frameCount": 247,
-      "sentence": "We want to build a map of meaning for all words. What could we add to represent the galleon’s size and era independently?",
-      "sentenceCount": 2
-    }
-  ],
   "assets": {
     "curl-arrow": {
       "src": "assets/opening/curl-arrow-atlas.webp"
@@ -823,9 +693,6 @@
     },
     "google-screen": {
       "src": "assets/google-screen.webp"
-    },
-    "upright-language-models": {
-      "src": "assets/opening/language-models.webp"
     },
     "numeral-glaze-sweep": {
       "src": "assets/tabletop-polish/digit-glaze.webp"
@@ -1206,7 +1073,7 @@
       "src": "assets/narration/B006.wav"
     },
     "B007-speech": {
-      "src": "assets/narration/B007.wav"
+      "src": "assets/narration/B007_voice_language-model.wav"
     },
     "B008-speech": {
       "src": "assets/narration/B008.wav"
@@ -1246,6 +1113,12 @@
     },
     "B020-speech": {
       "src": "assets/narration/B020.wav"
+    },
+    "B015-02-speech": {
+      "src": "assets/narration/B015-02_voice.wav"
+    },
+    "upright-language-models": {
+      "src": "assets/opening/language-models.webp"
     }
   },
   "root": {
@@ -1432,11 +1305,11 @@
                     "id": "b1-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -2475,11 +2348,11 @@
                     "id": "b2-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -3206,11 +3079,11 @@
                     "id": "b3-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -4099,11 +3972,11 @@
                     "id": "b4-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -4623,11 +4496,11 @@
                     "id": "b5-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -5183,11 +5056,11 @@
                     "id": "b6-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -6541,8 +6414,10 @@
                           ["junction-trace", 0.13404255319149172],
                           1
                         ]
-                      ]
-                    }
+                      ],
+                      "scale": 1.18
+                    },
+                    "origin": [0.5, 0.5]
                   },
                   {
                     "id": "b6-pencil-placement",
@@ -6834,11 +6709,11 @@
                     "id": "b7-llm-display",
                     "type": "text",
                     "text": "LLM",
-                    "box": [889, 489, 106, 44],
+                    "box": [909, 489, 106, 44],
                     "css": {
                       "display": "grid",
                       "placeItems": "center",
-                      "font": "700 31px Arial, sans-serif",
+                      "font": "700 37px Arial, sans-serif",
                       "color": "#e2f7cb",
                       "textShadow": "0 0 6px #93d883"
                     },
@@ -6921,8 +6796,10 @@
                           ["screen-step", 0.10432564479749118],
                           1
                         ]
-                      ]
-                    }
+                      ],
+                      "scale": 1.55
+                    },
+                    "origin": [0.5, 0.5]
                   }
                 ],
                 "css": {
@@ -7228,8 +7105,10 @@
                         [20.56856071531584, 1.33],
                         [20.905451398903953, 1.06],
                         [21.3265647533891, 1]
-                      ]
-                    }
+                      ],
+                      "scale": 1.18
+                    },
+                    "origin": [0.5, 0.5]
                   },
                   {
                     "id": "b7-pencil-placement",
@@ -7378,14 +7257,17 @@
                   {
                     "type": "image",
                     "id": "b8-transformer",
-                    "box": [6, 31, 303, 34],
+                    "box": [17.5, 31, 303, 34],
                     "tracks": {
                       "y": [
                         [28.16, 99],
                         [28.69, 47]
                       ]
                     },
-                    "asset": "upright-language-models"
+                    "asset": "upright-language-models",
+                    "css": {
+                      "clipPath": "inset(0 6.96% 0 0)"
+                    }
                   }
                 ]
               }
@@ -7572,8 +7454,10 @@
                         [24.957058823529408, 0.48],
                         [29.293333333333333, 0.48],
                         [29.64931773879142, 0]
-                      ]
-                    }
+                      ],
+                      "scale": 1.55
+                    },
+                    "origin": [0.5, 0.5]
                   }
                 ],
                 "css": {
@@ -7976,8 +7860,10 @@
                       "x": 686,
                       "y": 634,
                       "opacity": 1,
-                      "brightness": 1
-                    }
+                      "brightness": 1,
+                      "scale": 1.18
+                    },
+                    "origin": [0.5, 0.5]
                   },
                   {
                     "id": "b8-pencil-placement",
@@ -8121,11 +8007,14 @@
                   {
                     "type": "image",
                     "id": "handoff-transformer",
-                    "box": [6, 31, 303, 34],
+                    "box": [17.5, 31, 303, 34],
                     "tracks": {
                       "y": 47
                     },
-                    "asset": "upright-language-models"
+                    "asset": "upright-language-models",
+                    "css": {
+                      "clipPath": "inset(0 6.96% 0 0)"
+                    }
                   }
                 ],
                 "tracks": {
@@ -8354,8 +8243,10 @@
                     "tracks": {
                       "x": 960,
                       "y": 495,
-                      "opacity": 0
-                    }
+                      "opacity": 0,
+                      "scale": 1.55
+                    },
+                    "origin": [0.5, 0.5]
                   }
                 ],
                 "css": {
@@ -8750,8 +8641,10 @@
                       "x": 686,
                       "y": 634,
                       "opacity": 1,
-                      "brightness": 1
-                    }
+                      "brightness": 1,
+                      "scale": 1.18
+                    },
+                    "origin": [0.5, 0.5]
                   },
                   {
                     "id": "handoff-pencil-placement",
@@ -9252,6 +9145,18 @@
                     [
                       ["value-2", 0.09],
                       1
+                    ],
+                    [
+                      ["bare-numbers", -0.07],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", 0.12],
+                      1.1
+                    ],
+                    [
+                      ["bare-numbers", 0.34],
+                      1
                     ]
                   ]
                 }
@@ -9270,22 +9175,22 @@
                   "opacity": [
                     ["bare-scan-2", 0],
                     [
-                      ["bare-scan-2", 0.13],
+                      ["bare-scan-2", 0.08],
                       0.9
                     ],
                     [
-                      ["bare-scan-2", 0.24],
-                      0.81
+                      ["bare-scan-2", 0.15],
+                      0.82
                     ],
                     [
-                      ["bare-scan-2", 0.38],
+                      ["bare-scan-2", 0.24],
                       0
                     ]
                   ],
                   "maskProgress": [
                     ["bare-scan-2", -0.5],
                     [
-                      ["bare-scan-2", 0.38],
+                      ["bare-scan-2", 0.24],
                       1.5
                     ]
                   ]
@@ -9324,7 +9229,7 @@
                   {
                     "id": "comparison-canoe",
                     "type": "group",
-                    "box": [0, 0, 1, 1],
+                    "box": [0, 0, 1, 404],
                     "time": ["swap-watch", "closing-cut"],
                     "children": [
                       {
@@ -9421,44 +9326,7 @@
                             }
                           }
                         ],
-                        "tracks": {
-                          "stretchY": [
-                            ["swap-watch", 0.68],
-                            [
-                              ["swap-watch", 0.48],
-                              1
-                            ],
-                            ["swap-trade", 1],
-                            [
-                              ["swap-trade", 0.5],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 0.76],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 0.91],
-                              0.15
-                            ],
-                            [
-                              ["swap-trade", 1.26],
-                              0.15
-                            ],
-                            [
-                              ["swap-trade", 1.44],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 1.57],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 2.15],
-                              1
-                            ]
-                          ]
-                        },
+                        "tracks": {},
                         "origin": [0, 1]
                       }
                     ],
@@ -9471,28 +9339,16 @@
                         ],
                         ["swap-trade", -13],
                         [
-                          ["swap-trade", 0.5],
-                          -235
+                          ["swap-trade", 0.48],
+                          -216
                         ],
                         [
-                          ["swap-trade", 0.76],
-                          -235
+                          ["swap-trade", 0.98],
+                          -222
                         ],
                         [
-                          ["swap-trade", 0.91],
-                          -283
-                        ],
-                        [
-                          ["swap-trade", 1.26],
-                          -283
-                        ],
-                        [
-                          ["swap-trade", 1.44],
-                          -235
-                        ],
-                        [
-                          ["swap-trade", 1.57],
-                          -235
+                          ["swap-trade", 1.3],
+                          -216
                         ],
                         [
                           ["swap-trade", 2.15],
@@ -9501,11 +9357,34 @@
                       ],
                       "transfer": [
                         [
-                          ["swap-trade", 0.61],
+                          ["swap-trade", 0.32],
                           0
                         ],
                         [
-                          ["swap-trade", 1.55],
+                          ["swap-trade", 1.2],
+                          1
+                        ]
+                      ],
+                      "scale": [
+                        ["swap-watch", 0.88],
+                        [
+                          ["swap-watch", 0.48],
+                          1
+                        ],
+                        [
+                          ["swap-trade", 0],
+                          1
+                        ],
+                        [
+                          ["swap-trade", 0.48],
+                          0.77
+                        ],
+                        [
+                          ["swap-trade", 1.3],
+                          0.77
+                        ],
+                        [
+                          ["swap-trade", 2.15],
                           1
                         ]
                       ]
@@ -9515,7 +9394,8 @@
                       "to": "station-galleon",
                       "sourceInset": -28,
                       "targetInset": 0
-                    }
+                    },
+                    "origin": [0, 1]
                   }
                 ],
                 "tracks": {
@@ -9682,6 +9562,20 @@
                         [
                           ["tag-tag", 0.42],
                           0
+                        ]
+                      ],
+                      "scale": [
+                        [
+                          ["tag-tag", -0.1],
+                          1
+                        ],
+                        [
+                          ["tag-tag", 0.11],
+                          1.11
+                        ],
+                        [
+                          ["tag-tag", 0.42],
+                          1
                         ]
                       ]
                     },
@@ -9864,7 +9758,7 @@
                     "eye": "tag-eye",
                     "peg": "tag-stud",
                     "refs": ["tag-eye", "tag-stud"],
-                    "sag": 3.8,
+                    "sag": 5.5,
                     "tracks": {
                       "opacity": [
                         [
@@ -9895,38 +9789,38 @@
                       "bow": [
                         [
                           ["tag-beautifully", 0.43],
-                          1
+                          1.4
                         ],
                         [
                           ["tag-beautifully", 0.56],
-                          5.2
+                          7.28
                         ],
-                        ["tag-name", 7.4],
-                        ["tag-tag", 7],
+                        ["tag-name", 10.36],
+                        ["tag-tag", 9.8],
                         [
                           ["tag-tag", 0.17],
-                          9
+                          12.6
                         ],
                         [
                           ["tag-tag", 0.4],
-                          7.7
+                          10.78
                         ]
                       ]
                     },
                     "strokes": [
                       {
                         "stroke": "#5e412c",
-                        "stroke-width": 5,
+                        "stroke-width": 6.5,
                         "opacity": 0.35,
                         "transform": "translate(1.5 2.3)"
                       },
                       {
-                        "stroke": "#72593e",
-                        "stroke-width": 4.6
+                        "stroke": "#54381e",
+                        "stroke-width": 6
                       },
                       {
                         "stroke": "#d5bb8e",
-                        "stroke-width": 2.65
+                        "stroke-width": 3.35
                       },
                       {
                         "stroke": "#f5e4c4",
@@ -9975,6 +9869,42 @@
                     ["value-4", 0.9],
                     [
                       ["value-4", 0.09],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", -0.07],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", 0.12],
+                      1.1
+                    ],
+                    [
+                      ["bare-numbers", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-look-four", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-look-four", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-look-four", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-measure-four", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-measure-four", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-measure-four", 0.34],
                       1
                     ]
                   ]
@@ -10047,8 +9977,52 @@
                       ["fold-look-four", 0.46],
                       1.25
                     ]
+                  ],
+                  "scale": [
+                    ["value-4", 0.9],
+                    [
+                      ["value-4", 0.09],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", -0.07],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", 0.12],
+                      1.1
+                    ],
+                    [
+                      ["bare-numbers", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-look-four", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-look-four", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-look-four", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-measure-four", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-measure-four", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-measure-four", 0.34],
+                      1
+                    ]
                   ]
-                }
+                },
+                "origin": [0.5, 1]
               },
               {
                 "id": "folding-rule",
@@ -10580,6 +10554,42 @@
                     [
                       ["value-8", 0.09],
                       1
+                    ],
+                    [
+                      ["bare-numbers", -0.07],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", 0.12],
+                      1.1
+                    ],
+                    [
+                      ["bare-numbers", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-look-eight", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-look-eight", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-look-eight", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-measure-eight", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-measure-eight", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-measure-eight", 0.34],
+                      1
                     ]
                   ]
                 }
@@ -10651,8 +10661,52 @@
                       ["fold-look-eight", 0.46],
                       1.25
                     ]
+                  ],
+                  "scale": [
+                    ["value-8", 0.9],
+                    [
+                      ["value-8", 0.09],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", -0.07],
+                      1
+                    ],
+                    [
+                      ["bare-numbers", 0.12],
+                      1.1
+                    ],
+                    [
+                      ["bare-numbers", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-look-eight", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-look-eight", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-look-eight", 0.34],
+                      1
+                    ],
+                    [
+                      ["fold-measure-eight", -0.07],
+                      1
+                    ],
+                    [
+                      ["fold-measure-eight", 0.12],
+                      1.125
+                    ],
+                    [
+                      ["fold-measure-eight", 0.34],
+                      1
+                    ]
                   ]
-                }
+                },
+                "origin": [0.5, 1]
               },
               {
                 "id": "withdraw-galleon",
@@ -10663,7 +10717,7 @@
                   {
                     "id": "comparison-galleon",
                     "type": "group",
-                    "box": [0, 0, 1, 1],
+                    "box": [0, 0, 1, 404],
                     "time": ["fold-galleon", "closing-cut"],
                     "children": [
                       {
@@ -10746,42 +10800,7 @@
                             "tracks": {}
                           }
                         ],
-                        "tracks": {
-                          "stretchY": [
-                            [
-                              ["swap-trade", 0.08],
-                              1
-                            ],
-                            [
-                              ["swap-trade", 0.59],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 0.76],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 0.91],
-                              0.15
-                            ],
-                            [
-                              ["swap-trade", 1.26],
-                              0.15
-                            ],
-                            [
-                              ["swap-trade", 1.44],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 1.64],
-                              0.38
-                            ],
-                            [
-                              ["swap-trade", 2.21],
-                              1
-                            ]
-                          ]
-                        },
+                        "tracks": {},
                         "origin": [0, 1]
                       }
                     ],
@@ -10801,12 +10820,20 @@
                           0
                         ],
                         [
-                          ["swap-trade", 0.59],
-                          -235
+                          ["swap-trade", 0.86],
+                          -5
                         ],
                         [
-                          ["swap-trade", 1.64],
-                          -235
+                          ["swap-trade", 1.18],
+                          -42
+                        ],
+                        [
+                          ["swap-trade", 1.49],
+                          -213
+                        ],
+                        [
+                          ["swap-trade", 1.79],
+                          -213
                         ],
                         [
                           ["swap-trade", 2.21],
@@ -10822,11 +10849,41 @@
                       ],
                       "transfer": [
                         [
-                          ["swap-trade", 0.61],
+                          ["swap-trade", 0.88],
                           0
                         ],
                         [
-                          ["swap-trade", 1.55],
+                          ["swap-trade", 1.31],
+                          0.293
+                        ],
+                        [
+                          ["swap-trade", 1.92],
+                          1
+                        ]
+                      ],
+                      "scale": [
+                        [
+                          ["swap-trade", 0.08],
+                          1
+                        ],
+                        [
+                          ["swap-trade", 0.86],
+                          0.9
+                        ],
+                        [
+                          ["swap-trade", 1.18],
+                          0.74
+                        ],
+                        [
+                          ["swap-trade", 1.49],
+                          0.52
+                        ],
+                        [
+                          ["swap-trade", 1.79],
+                          0.52
+                        ],
+                        [
+                          ["swap-trade", 2.21],
                           1
                         ]
                       ]
@@ -10836,7 +10893,8 @@
                       "to": "station-canoe",
                       "sourceInset": 0,
                       "targetInset": -28
-                    }
+                    },
+                    "origin": [0, 1]
                   }
                 ],
                 "tracks": {
@@ -11721,11 +11779,11 @@
                         ],
                         [
                           ["trial-pickup", 0.51],
-                          0.175
+                          0.35
                         ],
                         [
                           ["recap-and", 0.3],
-                          0.175
+                          0.35
                         ],
                         [
                           ["recap-and", 0.72],
@@ -11801,11 +11859,11 @@
                         ],
                         [
                           ["trial-pickup", 0.51],
-                          -22
+                          -36
                         ],
                         [
                           ["recap-and", 0.3],
-                          -22
+                          -36
                         ],
                         [
                           ["recap-and", 0.72],
@@ -11949,54 +12007,111 @@
                     "time": ["era-move", "closing-cut"],
                     "children": [
                       {
-                        "id": "era-wing-shadow-right",
-                        "type": "image",
-                        "asset": "era-travel-right-shadow",
-                        "box": [1, 1.4, 82, 30],
-                        "time": ["era-move", "closing-cut"],
-                        "tracks": {
-                          "opacity": 0.48,
-                          "penumbra": 1.1
-                        }
-                      },
-                      {
-                        "id": "era-wing-right",
-                        "type": "image",
-                        "asset": "era-travel-right",
+                        "id": "era-telescoping-right",
+                        "type": "group",
                         "box": [0, 0, 82, 30],
-                        "time": ["era-move", "closing-cut"],
-                        "tracks": {}
+                        "origin": [1, 0.5],
+                        "children": [
+                          {
+                            "id": "era-wing-shadow-right",
+                            "type": "image",
+                            "asset": "era-travel-right-shadow",
+                            "box": [1, 1.4, 82, 30],
+                            "time": ["era-move", "closing-cut"],
+                            "tracks": {
+                              "opacity": 0.48,
+                              "penumbra": 1.1
+                            }
+                          },
+                          {
+                            "id": "era-wing-right",
+                            "type": "image",
+                            "asset": "era-travel-right",
+                            "box": [0, 0, 82, 30],
+                            "time": ["era-move", "closing-cut"],
+                            "tracks": {}
+                          }
+                        ],
+                        "tracks": {
+                          "x": [
+                            ["era-move", -82],
+                            [
+                              ["era-move", 0.19],
+                              -55
+                            ],
+                            [
+                              ["era-move", 0.8],
+                              0
+                            ],
+                            [
+                              ["trial-left", -0.13],
+                              0
+                            ],
+                            [
+                              ["trial-left", 0.15],
+                              -69
+                            ],
+                            [
+                              ["trial-reverse", 0.1],
+                              -69
+                            ],
+                            [
+                              ["trial-right", 0.02],
+                              -44
+                            ],
+                            [
+                              ["trial-right", 1.18],
+                              0
+                            ],
+                            ["trial-either", 0],
+                            [
+                              ["trial-either", 0.32],
+                              -82
+                            ]
+                          ],
+                          "scale": [
+                            ["era-move", 0.55],
+                            [
+                              ["era-move", 0.19],
+                              0.68
+                            ],
+                            [
+                              ["era-move", 0.8],
+                              1
+                            ],
+                            [
+                              ["trial-left", -0.13],
+                              1
+                            ],
+                            [
+                              ["trial-left", 0.15],
+                              0.55
+                            ],
+                            [
+                              ["trial-reverse", 0.1],
+                              0.55
+                            ],
+                            [
+                              ["trial-right", 0.02],
+                              0.55
+                            ],
+                            [
+                              ["trial-right", 1.18],
+                              1
+                            ],
+                            ["trial-either", 1],
+                            [
+                              ["trial-either", 0.32],
+                              0.55
+                            ]
+                          ]
+                        }
                       }
                     ],
-                    "tracks": {
-                      "stretchX": [
-                        ["era-move", 0.05],
-                        [
-                          ["era-move", 0.43],
-                          0.83
-                        ],
-                        [
-                          ["era-move", 0.8],
-                          1
-                        ],
-                        ["trial-pickup", 1],
-                        [
-                          ["trial-pickup", 0.26],
-                          0.025
-                        ],
-                        ["trial-reverse", 0.025],
-                        [
-                          ["trial-reverse", 0.3],
-                          1
-                        ],
-                        ["trial-either", 1],
-                        [
-                          ["trial-either", 0.32],
-                          0.025
-                        ]
-                      ]
-                    },
-                    "origin": [0, 0.5]
+                    "origin": [0, 0.5],
+                    "css": {
+                      "clipPath": "inset(-6px -6px -6px 0px)"
+                    }
                   },
                   {
                     "id": "era-travel-left",
@@ -12005,93 +12120,166 @@
                     "time": ["era-move", "closing-cut"],
                     "children": [
                       {
-                        "id": "era-wing-shadow-left",
-                        "type": "image",
-                        "asset": "era-travel-left-shadow",
-                        "box": [1, 1.4, 82, 30],
-                        "time": ["era-move", "closing-cut"],
-                        "tracks": {
-                          "opacity": 0.48,
-                          "penumbra": 1.1
-                        }
-                      },
-                      {
-                        "id": "era-wing-left",
-                        "type": "image",
-                        "asset": "era-travel-left",
+                        "id": "era-telescoping-left",
+                        "type": "group",
                         "box": [0, 0, 82, 30],
-                        "time": ["era-move", "closing-cut"],
-                        "tracks": {}
+                        "origin": [0, 0.5],
+                        "children": [
+                          {
+                            "id": "era-wing-shadow-left",
+                            "type": "image",
+                            "asset": "era-travel-left-shadow",
+                            "box": [1, 1.4, 82, 30],
+                            "time": ["era-move", "closing-cut"],
+                            "tracks": {
+                              "opacity": 0.48,
+                              "penumbra": 1.1
+                            }
+                          },
+                          {
+                            "id": "era-wing-left",
+                            "type": "image",
+                            "asset": "era-travel-left",
+                            "box": [0, 0, 82, 30],
+                            "time": ["era-move", "closing-cut"],
+                            "tracks": {}
+                          }
+                        ],
+                        "tracks": {
+                          "x": [
+                            ["era-move", 82],
+                            [
+                              ["era-move", 0.19],
+                              55
+                            ],
+                            [
+                              ["era-move", 0.8],
+                              0
+                            ],
+                            [
+                              ["trial-left", 0.15],
+                              0
+                            ],
+                            [
+                              ["trial-left", 1.22],
+                              44
+                            ],
+                            ["trial-reverse", 44],
+                            [
+                              ["trial-reverse", 0.36],
+                              82
+                            ]
+                          ],
+                          "scale": [
+                            ["era-move", 0.55],
+                            [
+                              ["era-move", 0.19],
+                              0.68
+                            ],
+                            [
+                              ["era-move", 0.8],
+                              1
+                            ],
+                            [
+                              ["trial-left", 0.15],
+                              1
+                            ],
+                            [
+                              ["trial-left", 1.22],
+                              0.55
+                            ],
+                            ["trial-reverse", 0.55],
+                            [
+                              ["trial-reverse", 0.36],
+                              0.55
+                            ]
+                          ]
+                        }
                       }
                     ],
+                    "origin": [1, 0.5],
+                    "css": {
+                      "clipPath": "inset(-6px 0px -6px -6px)"
+                    }
+                  },
+                  {
+                    "id": "ordinal-index-grow",
+                    "type": "group",
+                    "box": [0, 0, 1, 1],
+                    "origin": [0, 0],
                     "tracks": {
-                      "stretchX": [
-                        ["era-move", 0.05],
+                      "scale": [
+                        ["size-now", 1],
                         [
-                          ["era-move", 0.43],
-                          0.83
+                          ["size-right", -0.04],
+                          1.528
                         ],
                         [
-                          ["era-move", 0.8],
+                          ["size-right", 0.1],
+                          1.528
+                        ],
+                        [
+                          ["size-larger", 0.15],
+                          2.056
+                        ],
+                        ["era-move", 2.056],
+                        [
+                          ["era-move", 0.25],
                           1
-                        ],
-                        ["trial-reverse", 1],
-                        [
-                          ["trial-reverse", 0.26],
-                          0.025
                         ]
                       ]
                     },
-                    "origin": [1, 0.5]
-                  },
-                  {
-                    "id": "ordinal-index-shadow",
-                    "type": "image",
-                    "asset": "size-index-shadow",
-                    "box": [-27, -12, 58, 31],
-                    "time": ["size-more", "closing-cut"],
-                    "tracks": {
-                      "penumbra": 1.3,
-                      "opacity": [
-                        ["era-move", 0.44],
-                        [
-                          ["era-move", 0.25],
-                          0
-                        ]
-                      ],
-                      "stretchX": [
-                        ["era-move", 1],
-                        [
-                          ["era-move", 0.25],
-                          0.02
-                        ]
-                      ]
-                    },
-                    "origin": [0.5, 0.5]
-                  },
-                  {
-                    "id": "ordinal-index-body",
-                    "type": "image",
-                    "asset": "size-index",
-                    "box": [-29, -15.5, 58, 31],
-                    "time": ["size-more", "closing-cut"],
-                    "tracks": {
-                      "stretchX": [
-                        ["era-move", 1],
-                        [
-                          ["era-move", 0.25],
-                          0.02
-                        ]
-                      ],
-                      "opacity": [
-                        ["era-move", 1],
-                        [
-                          ["era-move", 0.25],
-                          0
-                        ]
-                      ]
-                    },
-                    "origin": [0.5, 0.5]
+                    "children": [
+                      {
+                        "id": "ordinal-index-shadow",
+                        "type": "image",
+                        "asset": "size-index-shadow",
+                        "box": [-27, -12, 58, 31],
+                        "time": ["size-more", "closing-cut"],
+                        "tracks": {
+                          "penumbra": 1.3,
+                          "opacity": [
+                            ["era-move", 0.44],
+                            [
+                              ["era-move", 0.25],
+                              0
+                            ]
+                          ],
+                          "stretchX": [
+                            ["era-move", 1],
+                            [
+                              ["era-move", 0.25],
+                              0.02
+                            ]
+                          ]
+                        },
+                        "origin": [0.5, 0.5]
+                      },
+                      {
+                        "id": "ordinal-index-body",
+                        "type": "image",
+                        "asset": "size-index",
+                        "box": [-29, -15.5, 58, 31],
+                        "time": ["size-more", "closing-cut"],
+                        "tracks": {
+                          "stretchX": [
+                            ["era-move", 1],
+                            [
+                              ["era-move", 0.25],
+                              0.02
+                            ]
+                          ],
+                          "opacity": [
+                            ["era-move", 1],
+                            [
+                              ["era-move", 0.25],
+                              0
+                            ]
+                          ]
+                        },
+                        "origin": [0.5, 0.5]
+                      }
+                    ]
                   },
                   {
                     "id": "era-pivot-shadow",
@@ -12565,13 +12753,14 @@
                           "brightness": [
                             ["closing-size", 0.74],
                             [
-                              ["closing-size", 0.29],
-                              1.07
+                              ["closing-size", 0.28],
+                              1.23
                             ],
                             [
-                              ["closing-size", 0.4],
-                              1
-                            ]
+                              ["closing-size", 0.45],
+                              1.23
+                            ],
+                            ["closing-era", 1]
                           ]
                         },
                         "origin": [0.5, 0]
@@ -12611,12 +12800,24 @@
                           ["closing-galleon", 0.46],
                           0
                         ]
+                      ],
+                      "scale": [
+                        ["recap-size", 1.27],
+                        [
+                          ["recap-contact-galleon", 0.06],
+                          1.27
+                        ],
+                        [
+                          ["recap-contact-galleon", 0.49],
+                          1
+                        ]
                       ]
                     },
                     "stationIndex": {
                       "stations": ["size-station-canoe", "size-station-yacht", "size-station-galleon"],
                       "base": "ordinal-guide"
-                    }
+                    },
+                    "origin": [0, 0]
                   }
                 ],
                 "tracks": {
@@ -13282,7 +13483,7 @@
                   {
                     "id": "trial-single-word-carriage",
                     "type": "group",
-                    "box": [0, 0, 1, 1],
+                    "box": [0, 0, 1, 375],
                     "time": ["size-vessels", "closing-cut"],
                     "children": [
                       {
@@ -13379,11 +13580,11 @@
                         ],
                         [
                           ["trial-pickup", 0.51],
-                          66
+                          58
                         ],
                         [
                           ["recap-and", 0.3],
-                          66
+                          58
                         ],
                         [
                           ["recap-and", 0.72],
@@ -13392,7 +13593,25 @@
                       ],
                       "stationProgress": {
                         "use": "rail-trial-progress"
-                      }
+                      },
+                      "scale": [
+                        [
+                          ["trial-pickup", 0.13],
+                          1
+                        ],
+                        [
+                          ["trial-pickup", 0.51],
+                          0.8
+                        ],
+                        [
+                          ["recap-and", 0.3],
+                          0.8
+                        ],
+                        [
+                          ["recap-and", 0.72],
+                          1
+                        ]
+                      ]
                     },
                     "stationIndex": {
                       "stations": [
@@ -13412,7 +13631,8 @@
                       "base": "size-station-galleon",
                       "engage": ["trial-left", 0.15],
                       "parkAt": 2
-                    }
+                    },
+                    "origin": [0, 1]
                   }
                 ],
                 "tracks": {
@@ -13443,7 +13663,7 @@
               {
                 "id": "era-folio-carrier",
                 "type": "group",
-                "box": [-82, 140, 1, 1],
+                "box": [109, 123, 1, 1],
                 "time": ["era-galleon", "closing-cut"],
                 "children": [
                   {
@@ -13456,11 +13676,15 @@
                       "stretchY": [
                         ["closing-era", 0.04],
                         [
-                          ["closing-era", 0.27],
-                          0.84
+                          ["closing-era", 0.73],
+                          0.04
                         ],
                         [
-                          ["closing-era", 0.44],
+                          ["closing-era", 0.98],
+                          0.88
+                        ],
+                        [
+                          ["closing-era", 1.13],
                           1
                         ]
                       ],
@@ -13479,11 +13703,15 @@
                       "stretchY": [
                         ["closing-era", 0.04],
                         [
-                          ["closing-era", 0.27],
-                          0.84
+                          ["closing-era", 0.73],
+                          0.04
                         ],
                         [
-                          ["closing-era", 0.44],
+                          ["closing-era", 0.98],
+                          0.88
+                        ],
+                        [
+                          ["closing-era", 1.13],
                           1
                         ]
                       ]
@@ -13677,11 +13905,34 @@
                     ["era-galleon", -67],
                     [
                       ["era-galleon", 0.74],
-                      134
+                      117
                     ],
                     [
                       ["era-galleon", 0.9],
+                      123
+                    ],
+                    ["closing-era", 123],
+                    [
+                      ["closing-era", 0.69],
+                      121
+                    ],
+                    [
+                      ["closing-era", 1.07],
                       140
+                    ]
+                  ],
+                  "x": [
+                    ["closing-era", 109],
+                    [
+                      ["closing-era", 1.07],
+                      -82
+                    ]
+                  ],
+                  "scale": [
+                    ["closing-era", 0.87],
+                    [
+                      ["closing-era", 1.07],
+                      1
                     ]
                   ]
                 }
@@ -13844,6 +14095,89 @@
                 ]
               ]
             }
+          },
+          {
+            "id": "number-relation-twice",
+            "type": "text",
+            "text": "“twice”",
+            "box": [713, 321, 218, 70],
+            "origin": [0.5, 0.5],
+            "css": {
+              "font": "600 59px/70px Georgia, \"Times New Roman\", serif",
+              "whiteSpace": "nowrap",
+              "textAlign": "center",
+              "color": "#23594d",
+              "textShadow": "0px 1.25px 0px #fcf3e18a, 0px -1px .8px #754b2d44"
+            },
+            "time": [
+              ["spoken-twice", -0.22],
+              "arithmetic-end"
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  ["spoken-twice", -0.22],
+                  0
+                ],
+                ["spoken-twice", 1],
+                [
+                  ["arithmetic-end", -0.27],
+                  1
+                ],
+                ["arithmetic-end", 0]
+              ],
+              "scale": [
+                [
+                  ["spoken-twice", -0.22],
+                  0.9
+                ],
+                [
+                  ["spoken-twice", 0.09],
+                  1.1
+                ],
+                [
+                  ["spoken-twice", 0.33],
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "id": "number-relation-proof",
+            "type": "text",
+            "text": "8 = 2 × 4",
+            "box": [656, 229, 332, 72],
+            "origin": [0.5, 0.5],
+            "css": {
+              "font": "500 63px/72px Georgia, \"Times New Roman\", serif",
+              "whiteSpace": "nowrap",
+              "textAlign": "center",
+              "color": "#23594d",
+              "textShadow": "0px 1.25px 0px #fcf3e18a, 0px -1px .8px #754b2d44",
+              "letterSpacing": "1px"
+            },
+            "time": ["arithmetic-equation", "arithmetic-end"],
+            "tracks": {
+              "opacity": [
+                ["arithmetic-equation", 0],
+                [
+                  ["arithmetic-equation", 0.26],
+                  1
+                ],
+                [
+                  ["arithmetic-end", -0.27],
+                  1
+                ],
+                ["arithmetic-end", 0]
+              ],
+              "y": [
+                ["arithmetic-equation", 241],
+                [
+                  ["arithmetic-equation", 0.3],
+                  229
+                ]
+              ]
+            }
           }
         ]
       },
@@ -13890,28 +14224,28 @@
             "id": "B006-speech",
             "type": "audio",
             "asset": "B006-speech",
-            "time": [20.3, 23.900000000000002],
+            "time": [20.3, 23.8],
             "gain": 1
           },
           {
             "id": "B007-speech",
             "type": "audio",
             "asset": "B007-speech",
-            "time": [23.9, 31.333333333333332],
-            "gain": 1
+            "time": [23.8, 32.14],
+            "gain": 0.59
           },
           {
             "id": "B008-speech",
             "type": "audio",
             "asset": "B008-speech",
-            "time": [31.333333333333332, 36.43333333333333],
+            "time": [32.2, 36.9],
             "gain": 1
           },
           {
             "id": "B009-speech",
             "type": "audio",
             "asset": "B009-speech",
-            "time": [36.43333333333333, 43.96666666666666],
+            "time": [36.9, 43.96666666666666],
             "gain": 1
           },
           {
@@ -13953,8 +14287,15 @@
             "id": "B015-speech",
             "type": "audio",
             "asset": "B015-speech",
-            "time": [72.8, 81.26666666666667],
+            "time": [72.8, 76.75],
             "gain": 1
+          },
+          {
+            "id": "B015-02-speech",
+            "type": "audio",
+            "asset": "B015-02-speech",
+            "time": [77.25, 80.29],
+            "gain": 0.72
           },
           {
             "id": "B016-speech",
@@ -14013,10 +14354,18 @@
     [17.9, 16.04],
     [18.02, 16.1],
     [20.3, 19.6],
-    [23.9, 23.3333333],
-    [31.333333333333332, 30.6666667],
-    [36.43333333333333, 35.3],
-    [39.094042553223545, 38.0666666667],
+    [23.3, 22.71111],
+    [23.8, 23.3333333],
+    [26.45, 25.5233],
+    [27.07, 26.1233],
+    [29.28, 28.16],
+    [29.81, 28.69],
+    [31.18, 29.4877778],
+    [31.59, 29.8587719],
+    [32.2, 30.6666667],
+    [36.9, 35.3],
+    [39.560709219890214, 38.0666666667],
+    [43.68, 42.66],
     [43.96666666666667, 43.13333333333333],
     [48.666666666666664, 47.833333333333336],
     [52.13333333333333, 50.93333333333333],
@@ -14128,7 +14477,7 @@
       "id": "B006",
       "title": "Find the next move",
       "startFrame": 609,
-      "endFrameExclusive": 717,
+      "endFrameExclusive": 714,
       "narration": "Before the answer appears, try to find the next move.",
       "visualDirection": "The fork in the route becomes legible. The CRT moves from LLM toward the branching diagram while the tabletop route remains visible.",
       "syncReview": {
@@ -14146,21 +14495,21 @@
     },
     {
       "id": "B007",
-      "title": "Words, numbers and language models",
-      "startFrame": 717,
-      "endFrameExclusive": 940,
+      "title": "Words, numbers and a language model",
+      "startFrame": 714,
+      "endFrameExclusive": 966,
       "narration": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
-      "visualDirection": "Let the LANGUAGE MODELS sign rise on the rear bench. Light the numerals, then bring up Google on the computer.",
+      "visualDirection": "Let the LANGUAGE MODEL sign rise on the rear bench as the narrator names the language model. Bring up Google on the computer.",
       "syncReview": {
-        "source": "B007.wav",
-        "decision": "Retain the numeral sheen and Google reveal. Both overlap their spoken reference."
+        "source": "B007_voice_language-model.wav",
+        "decision": "The new take plays in full at native speed. Cue the numerals before the comma pause and the Google lettering in the last second."
       }
     },
     {
       "id": "B008",
       "title": "A tool for the series",
-      "startFrame": 940,
-      "endFrameExclusive": 1093,
+      "startFrame": 966,
+      "endFrameExclusive": 1107,
       "narration": "And the picture you develop here will be one of our tools throughout the rest of the series.",
       "visualDirection": "The fork and letter props leave, the book closes and the tray slides to its mark. The computer stays planted beside it.",
       "syncReview": {
@@ -14171,7 +14520,7 @@
     {
       "id": "B009",
       "title": "One number for every word",
-      "startFrame": 1093,
+      "startFrame": 1107,
       "endFrameExclusive": 1319,
       "narration": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
       "visualDirection": "Move the camera over the parked tray. Keep the same wood grain and closed book throughout. The CRT and keyboard leave the frame as the camera approaches the overhead view.",
@@ -14254,8 +14603,12 @@
       "title": "Anything over eight",
       "startFrame": 2184,
       "endFrameExclusive": 2438,
-      "narration": "We could give anything twice yacht’s number by putting its name over eight. The arithmetic relationship was there before we put a single word on the line.",
-      "visualDirection": "The marker over eight becomes “anything.” The vessel labels clear and the brass span and numbers can be read on their own."
+      "narration": "We could give anything twice yacht’s number by putting its name over eight. That “twice” belongs to the numbers, not to the words.",
+      "visualDirection": "Set “anything” over eight. Lift away the words. Pulse “twice” once above the 4–8 span in numeral ink, then show its equation.",
+      "syncReview": {
+        "source": "B015.wav + B015-02_voice.wav",
+        "decision": "Use the first sentence through its following silence. The new second sentence plays in full at native speed."
+      }
     },
     {
       "id": "B016",

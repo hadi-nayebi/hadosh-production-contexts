@@ -423,19 +423,27 @@
          "outline": 6,
          "edge": "#05121b",
          "fill": "#f6f6e7",
-         "id": "k1024"
+         "id": "k1024",
+         "keys": {
+          "alpha": [
+           [19.52,1],
+           [20,0]
+          ]
+         }
         },
         {
-         "text": "Before dawn, to bring the keeper home.",
+         "text": "It set out before dawn to bring the keeper home.",
          "p": [640,175],
-         "font": "500 34px \"DejaVu Sans\",sans-serif",
+         "font": "500 33px \"DejaVu Sans\",sans-serif",
          "outline": 6,
          "edge": "#05121b",
          "fill": "#ffd486",
          "keys": {
           "alpha": [
            [7.98333,0],
-           [9.48333,1]
+           [9.48333,1],
+           [19.52,1],
+           [20,0]
           ]
          },
          "id": "k1025"
@@ -888,10 +896,144 @@
          "keys": {
           "alpha": [
            [17.63333,0],
-           [19.03333,1]
+           [19.03333,1],
+           [19.52,1],
+           [20,0]
           ]
          },
          "id": "k1037"
+        },
+        {
+         "id": "paragraph-1024",
+         "text": "The boat crossed the lake.",
+         "p": [130,110],
+         "font": "500 32px \"DejaVu Sans\",sans-serif",
+         "fill": "#f6f6e7",
+         "outline": 6,
+         "edge": "#05121b",
+         "align": "left",
+         "keys": {
+          "alpha": [
+           [20,0],
+           [20.46,1]
+          ]
+         }
+        },
+        {
+         "id": "paragraph-1025",
+         "text": "It set out before dawn to bring the keeper home.",
+         "p": [130,160],
+         "font": "500 32px \"DejaVu Sans\",sans-serif",
+         "fill": "#ffd486",
+         "outline": 6,
+         "edge": "#05121b",
+         "align": "left",
+         "keys": {
+          "alpha": [
+           [20,0],
+           [20.46,1]
+          ]
+         }
+        },
+        {
+         "id": "paragraph-1037",
+         "text": "A lantern showed him where to land.",
+         "p": [130,210],
+         "font": "500 32px \"DejaVu Sans\",sans-serif",
+         "fill": "#86f0d5",
+         "outline": 6,
+         "edge": "#05121b",
+         "align": "left",
+         "keys": {
+          "alpha": [
+           [20,0],
+           [20.46,1]
+          ]
+         }
+        },
+        {
+         "id": "paragraph-brace",
+         "items": [
+          {
+           "id": "paragraph-link",
+           "points": [
+            [936,91],
+            [956,91],
+            [956,228],
+            [936,228]
+           ],
+           "stroke": "#aec6ce",
+           "width": 2.7
+          },
+          {
+           "id": "paragraph-meaning",
+           "points": [
+            [956,160],
+            [1056,160]
+           ],
+           "stroke": "#ffd486",
+           "width": 3.5,
+           "head": [16,0.35],
+           "halo": [
+            [12,0.08],
+            [6,0.16]
+           ],
+           "keys": {
+            "points": [
+             [
+              20.74,
+              [
+               [956,160],
+               [956,160]
+              ]
+             ],
+             [
+              21.6,
+              [
+               [956,160],
+               [1056,160]
+              ]
+             ]
+            ]
+           }
+          },
+          {
+           "id": "paragraph-home",
+           "text": "home",
+           "p": [1130,159],
+           "font": "500 34px \"DejaVu Sans\",sans-serif",
+           "fill": "#ffd486",
+           "outline": 6,
+           "edge": "#05121b",
+           "keys": {
+            "alpha": [
+             [21.12,0],
+             [21.82,1]
+            ]
+           }
+          },
+          {
+           "id": "paragraph-idea",
+           "text": "Three sentences. One paragraph.",
+           "p": [640,637],
+           "font": "500 33px \"DejaVu Sans\",sans-serif",
+           "fill": "#f6f6e7",
+           "outline": 6,
+           "edge": "#05121b",
+           "keys": {
+            "alpha": [
+             [20.42,0],
+             [21.27,1]
+            ]
+           }
+          }
+         ],
+         "keys": {
+          "alpha": [
+           [20.21,0],
+           [20.88,1]
+          ]
+         }
         }
        ],
        "span": [-0.5,24.98333],
@@ -916,7 +1058,13 @@
            "outline": 6,
            "edge": "#05121b",
            "fill": "#aec6ce",
-           "id": "k1040"
+           "id": "k1040",
+           "keys": {
+            "alpha": [
+             [41.92,1],
+             [42.36,0]
+            ]
+           }
           },
           {
            "text": "The lake",
@@ -925,7 +1073,13 @@
            "outline": 6,
            "edge": "#05121b",
            "fill": "#86f0d5",
-           "id": "k1041"
+           "id": "k1041",
+           "keys": {
+            "alpha": [
+             [41.92,1],
+             [42.36,0]
+            ]
+           }
           },
           {
            "points": [
@@ -959,7 +1113,13 @@
            "outline": 6,
            "edge": "#05121b",
            "fill": "#aec6ce",
-           "id": "k1044"
+           "id": "k1044",
+           "keys": {
+            "alpha": [
+             [41.92,1],
+             [42.36,0]
+            ]
+           }
           },
           {
            "text": "The coast",
@@ -968,7 +1128,13 @@
            "outline": 6,
            "edge": "#05121b",
            "fill": "#ffd486",
-           "id": "k1045"
+           "id": "k1045",
+           "keys": {
+            "alpha": [
+             [41.92,1],
+             [42.36,0]
+            ]
+           }
           },
           {
            "points": [
@@ -1002,7 +1168,13 @@
            "outline": 6,
            "edge": "#05121b",
            "fill": "#aec6ce",
-           "id": "k1048"
+           "id": "k1048",
+           "keys": {
+            "alpha": [
+             [41.92,1],
+             [42.36,0]
+            ]
+           }
           },
           {
            "text": "The river",
@@ -1011,7 +1183,13 @@
            "outline": 6,
            "edge": "#05121b",
            "fill": "#a6bbff",
-           "id": "k1049"
+           "id": "k1049",
+           "keys": {
+            "alpha": [
+             [41.92,1],
+             [42.36,0]
+            ]
+           }
           },
           {
            "points": [
@@ -1045,18 +1223,56 @@
         },
         {
          "text": "Finding the way home",
-         "p": [640,586],
+         "p": [640,614],
          "font": "500 51px \"DejaVu Sans\",sans-serif",
          "outline": 6,
          "edge": "#05121b",
          "fill": "#ffd486",
          "keys": {
           "alpha": [
-           [33.63333,0],
-           [35.33333,1]
+           [33.63,0],
+           [35.33,1],
+           [41.92,1],
+           [42.36,0]
           ]
          },
          "id": "k1052"
+        },
+        {
+         "id": "book-direction",
+         "points": [
+          [640,491],
+          [640,564]
+         ],
+         "stroke": "#ffd486",
+         "width": 3.5,
+         "head": [16,0.35],
+         "halo": [
+          [12,0.08],
+          [6,0.16]
+         ],
+         "keys": {
+          "points": [
+           [
+            33.4,
+            [
+             [640,491],
+             [640,491]
+            ]
+           ],
+           [
+            34.96,
+            [
+             [640,491],
+             [640,564]
+            ]
+           ]
+          ],
+          "alpha": [
+           [33.38,0],
+           [34.14,1]
+          ]
+         }
         }
        ],
        "span": [24.63333,42.61667],
@@ -1161,6 +1377,36 @@
          "edge": "#05121b",
          "fill": "#ffd486",
          "id": "k1060"
+        },
+        {
+         "id": "original-outcome",
+         "text": "He lands",
+         "p": [1035,488],
+         "font": "500 32px \"DejaVu Sans\",sans-serif",
+         "fill": "#aec6ce",
+         "outline": 6,
+         "edge": "#05121b",
+         "keys": {
+          "alpha": [
+           [42.56,0],
+           [43.34,1]
+          ]
+         }
+        },
+        {
+         "id": "changed-outcome",
+         "text": "He searches the shore",
+         "p": [968,239],
+         "font": "500 32px \"DejaVu Sans\",sans-serif",
+         "fill": "#ffd486",
+         "outline": 6,
+         "edge": "#05121b",
+         "keys": {
+          "alpha": [
+           [45.4,0],
+           [46.24,1]
+          ]
+         }
         }
        ],
        "span": [42.36667,48.96667],
