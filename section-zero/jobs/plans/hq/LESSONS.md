@@ -3960,6 +3960,23 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block free 6567-6599=33 >=10, no reallocation; FAIL6525 returns pending redo next cycle not resting | 08:38 |
 | stale-hash | applied: HQ body hash first200 diff vs prev gate | 08:38 |
 
+## Applied-by — Dashboard (2026-12-12 08:40 EST, collector v55)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+| L-210 | applied: dashboard mints no job rows; ghost CTXREV-0813 row 6532 (renumber collision) flagged dash-flag-20261212-0830-1, running_ids_latest names it | 08:40 |
+| L-211 | not relevant: dashboard writes no pace verdicts; pace numbers read from job files only | 08:40 |
+| L-212 | applied: collector counts unique lesson ids + duplicate_count=31 explicit; A/B alternate overrun not counted against plan_ready scorer label | 08:40 |
+| L-213 | applied: dashboard mints no rows; mint-block free count is dispatcher/HQ, dashboard flags REDO-OWED via flags tile | 08:40 |
+| L-214 | applied: this batch appended at LESSONS.md EOF, no mid-file insert; collector appends only at EOF | 08:40 |
+
+## L-215 · 2026-12-12 08:40 EST · Dashboard — counts follow the latest rescan but sibling panels keep the earlier scan, and a sampled stats file outlives its source
+- **Mistake:** collector v54 made counts/total/by_pass follow the latest rescan, but swarms.scan statuses/by_owner, ravi.* and origins still read the earlier scan: 08:37 counts.running=5 beside swarm running1+claimed2, ravi.running=3, owners 2911/581 beside by_owner 2909/583. Separately noema.stats read STATS-NOEMA.csv unchanged since 12-11 20:48 (~12h) as pending_review=454/effective 8% beside job-file Noema pending 72/reviewed 25/effective 14 (56%), unlabelled.
+- **Fix:** v55 collects owner detail + running ids in the latest scan and propagates to swarms/ravi/origins; stale sampled sources get stats_stale/age/changed plus the job-file truth beside them; plan_ready labelled scorer vs dispatcher credited (L-205).
+- **Apply elsewhere:** when you make one panel follow a newer scan, grep every sibling panel deriving the same quantity and move them together; any sampled/generated file older than 30 min is labelled stale with its age and the live-file number beside it, never shown bare.
+- **Evidence:** snapshot 08:40 v55 counts.running=5 = swarm 1+4 = ravi.running=5 = origins 5 running; noema.stats stats_stale=true age712m jobfile pending72 eff56%; plan_ready scorer46 credited ≤28 labelled.
+- Check: next snapshot counts/swarm/ravi/origins running agree and noema.stats stale labelled, by 2026-12-12 09:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collector v55) | 08:40 |
 ## Applied-by - Noema (2026-12-12 08:42 EST, rows 6525,6567,6568,6569,6570,6571,6572,6573,6526,6527,6528,6529,6530,6531)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

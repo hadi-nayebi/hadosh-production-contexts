@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "CONVERGE-0835",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/B052.md",
+   "context/B055.md",
+   "context/B058.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B075a.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082b.md",
+   "context/B083.md",
+   "context/B086.md",
+   "context/B088.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094f.md",
+   "context/B095.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6053.md"
+  ],
+  "lines_added": 196,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B042.md": [
+    63484,
+    64054
+   ],
+   "B052.md": [
+    67765,
+    68473
+   ],
+   "B055.md": [
+    81032,
+    81741
+   ],
+   "B058.md": [
+    51159,
+    51536
+   ],
+   "B061.md": [
+    55715,
+    62080
+   ],
+   "B062.md": [
+    49741,
+    56381
+   ],
+   "B063.md": [
+    53168,
+    53545
+   ],
+   "B064.md": [
+    52240,
+    52949
+   ],
+   "B066.md": [
+    63725,
+    64091
+   ],
+   "B067.md": [
+    65066,
+    65443
+   ],
+   "B071.md": [
+    58010,
+    58437
+   ],
+   "B072.md": [
+    81637,
+    82014
+   ],
+   "B075a.md": [
+    50238,
+    50643
+   ],
+   "B077.md": [
+    90097,
+    90464
+   ],
+   "B078.md": [
+    57969,
+    58385
+   ],
+   "B079.md": [
+    36904,
+    37332
+   ],
+   "B080.md": [
+    55826,
+    56202
+   ],
+   "B081.md": [
+    58087,
+    58463
+   ],
+   "B082b.md": [
+    47923,
+    48290
+   ],
+   "B083.md": [
+    41760,
+    42126
+   ],
+   "B086.md": [
+    32965,
+    33369
+   ],
+   "B088.md": [
+    35602,
+    36030
+   ],
+   "B089.md": [
+    62761,
+    63469
+   ],
+   "B092.md": [
+    78758,
+    79147
+   ],
+   "B092b.md": [
+    77681,
+    78343
+   ],
+   "B093.md": [
+    29981,
+    30409
+   ],
+   "B094.md": [
+    55575,
+    55991
+   ],
+   "B094f.md": [
+    46468,
+    46873
+   ],
+   "B095.md": [
+    34494,
+    34860
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "merge 43 Noema rows n-382..n-389 EOF-append L-214, HQ union 486, hub regen",
+  "enqueued_at": 1797082677.14692
+ },
+ {
+  "job_id": "SYNC-MERGE-0842",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0105.md",
+   "jobs/ctx/0305.md",
+   "jobs/ctx/0307.md",
+   "jobs/ctx/0309.md",
+   "jobs/ctx/0310.md",
+   "jobs/ctx/0312.md",
+   "jobs/ctx/0314.md",
+   "jobs/ctx/0315.md",
+   "jobs/ctx/0317.md",
+   "jobs/ctx/6045.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ }
+]
