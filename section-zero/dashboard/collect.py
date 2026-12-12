@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 56
+VERSION = 57
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -402,7 +402,11 @@ def beats(jl, sx):
         s = 4 if b in ready else 3 if b in revd else 2 if b in wdone else 1 if os.path.exists(f'{C}/{b}.md') else 0
         tally[s] += 1
         out.append({'id': b, 's': s, 'run': b in jrun})
-    return {'beats': out, 'tally': dict(zip(['none', 'file_only', 'pass_done', 'reviewed', 'plan_ready'], tally)),
+    _tally = dict(zip(['none', 'file_only', 'pass_done', 'reviewed', 'plan_ready'], tally))
+    # v57: tally is highest-state-only — reviewed 73 excludes the 51
+    # plan-ready beats, reading as 73/124 reviewed. Carry the union.
+    return {'beats': out, 'tally': _tally, 'reviewed_or_ready': _tally['reviewed'] + _tally['plan_ready'],
+            'tally_note': 'highest state only: reviewed excludes plan-ready; reviewed_or_ready = both',
             'legend': ['none', 'file only', 'pass done', 'reviewed', 'plan-ready'],
             'source': src(fs_path, {'also': 'context/B*.md, STATS.csv, CTX_JOBLIST.md'})}
 
@@ -1619,6 +1623,12 @@ def main():
                 'pending_review': _bo['done_unreviewed'] if _bo else (jf.get('done_unreviewed') if jf_ok else sx.get('pending_review')),  # v47 row 5425
                 'branch_commits_today': branch_commits,
                 'branch_commits_note': 'Local git log on muse/sz-dashboard today (GitHub branch inherits main-repo history; API count unusable)',
+                # v57: joblist_done/running are the CTX_JOBLIST view (all
+                # owners, lagging) beside owner-ravi file counts — 2187/4
+                # beside done 1864/running 1 read as Ravi contradicting
+                # himself. Label the view + its lag.
+                'joblist_note': 'joblist_* = CTX_JOBLIST.md view, all owners, lagging job files (see jobs.drift); done/running = owner ravi* job files',
+                'joblist_running_delta': jl['counts']['running'] - (_bo['running'] if _bo else jl['counts']['running']),
                 'reports_today': reports,
                 'reports_today_note': 'HQ.json messages from Ravi (main + dashboard chats) today',
                 'szjobs_commits_today': (nq.get('szjobs_commits_today') or {}).get('ravi') if isinstance(nq, dict) else None}
@@ -1790,6 +1800,11 @@ def main():
         sx['stats_pending_note'] = 'STATS.csv is reviewed-rows only; pending_review headline is job files'
         sx['stats_rows'] = sx.get('rows')
         sx['reviewed'] = jf.get('reviewed'); sx['effective'] = jf.get('effective')
+        # v57: verified_ok/wrong still sum STATS.csv reviewed rows only,
+        # beside job-file reviewed — 4244/378 beside reviewed 999 read as
+        # per-job counts. Name the universe.
+        sx['verified_note'] = f"verified_ok/wrong sum STATS.csv reviewed rows ({sx.get('stats_reviewed')}), not job-file reviewed ({jf.get('reviewed')})"
+        sx['verified_source_rows'] = sx.get('stats_reviewed')
         sx['pending_review'] = jf.get('done_unreviewed')
         # rows/other_verdicts must follow the headline source too: leaving
         # STATS rows (418) under job-file reviewed (446) showed reviewed>rows.
@@ -1990,9 +2005,14 @@ def main():
             try:
                 _lo = NOW - datetime.timedelta(hours=1)
                 for _m in json.load(open(P + '/hq/HQ.json')).get('messages', []):
-                    try: _mt = datetime.datetime.strptime(str(_m.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                    # v57: HQ stamps are ISO '2026-12-12T09:53:00-05:00' or
+                    # '2026-12-12 10:02 EST'; %Y-%m-%d %H:%M dropped the ISO
+                    # ones and 'sz-dash-refresh (dashboard)' missed the
+                    # capital-D test -> dashboard read 0 HQ msgs/h beside
+                    # dash-esc-1020/dash-flag-1002 in the same hour.
+                    try: _mt = datetime.datetime.strptime(str(_m.get('at', ''))[:16].replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
                     except Exception: continue
-                    if _mt >= _lo and 'Dashboard' in str(_m.get('from', '')): _dhq += 1
+                    if _mt >= _lo and ('dashboard' in str(_m.get('from', '')).lower() or str(_m.get('id', '')).startswith('dash-')): _dhq += 1
             except Exception: pass
             snap['origins']['rows'].append({'origin': 'dashboard', 'label': 'Dashboard side chat',
                 'last_activity': hm(_dl) if _dl else None, 'last_hour_jobs': _dhq, 'age_min': _dage,
@@ -2167,8 +2187,13 @@ def main():
             if f['closed']:
                 f['escalate_due'] = False
         for f in fl:  # v56: escalate_due only counted open rows; 4 escalated flags past check read due=0
+            # v57: re-escalations move the check ('... check 11:00' in status
+            # history); original check_by read 5 overdue at 10:37 though all
+            # five were re-escalated 10:02 with check 11:00.
             _cb = re.findall(r'by (\d{1,2}:\d{2})', f['check'])
-            f['check_by'] = _cb[-1] if _cb else None
+            _hist = re.findall(r'check (\d{1,2}:\d{2})', f['status'])
+            f['check_by'] = _hist[-1] if _hist else (_cb[-1] if _cb else None)
+            f['next_check_by'] = f['check_by'] if f['state'] in ('open', 'escalated') else None
             f['re_escalate_due'] = bool(f['state'] == 'escalated' and f['check_by'] and f['check_by'] <= NOW.strftime('%H:%M'))
         snap['flags'] = {'rows': fl, 're_escalate_due': sum(bool(f.get('re_escalate_due')) for f in fl), 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
                          'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
