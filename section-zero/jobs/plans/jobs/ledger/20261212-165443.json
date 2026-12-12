@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "LEARN-1650",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7958.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 6035/6161 reviews yes, funnel.py gate L-316, lessons, uptake",
+  "enqueued_at": 1797112329.4282558
+ },
+ {
+  "job_id": "CTXREV-1643",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B003.md",
+   "context/B076.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7842.md",
+   "jobs/ctx/7859.md",
+   "jobs/ctx/7876.md",
+   "jobs/ctx/7893.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B001.md": [
+    30637,
+    31685
+   ],
+   "B003.md": [
+    32776,
+    34939
+   ],
+   "B076.md": [
+    121336,
+    121383
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "7859 fresh_check_v7k canonical 13/14 + 7876 B001-B003 gaps 10->0 + 7893 reviews yes x5 + consolidation_check axis fix",
+  "enqueued_at": 1797112392.540948
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-165341.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 8c2ed76 ledger (1 jobs)",
+  "enqueued_at": 1797112421.0128453
+ },
+ {
+  "job_id": "SYNC-MERGE-1654",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3212.md",
+   "jobs/ctx/3248.md",
+   "jobs/ctx/6253.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1654",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-01/fresh_check_v9.md",
+   "context/units/unit-01/grade_v7.py"
+  ],
+  "lines_added": 111,
+  "lines_removed": 59,
+  "beat_bytes": {
+   "fresh_check_v9.md": [
+    0,
+    4208
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

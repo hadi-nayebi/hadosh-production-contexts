@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "LAYER-B062-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B062-2: B062 main assets - 13-arrow purpose fan, boatness mean arrow, dashed step boatness tip->houseboat tip, houseboat+boatness labels (new void-houseboat label asset), on b062-void under capt",
+  "files": [
+   "system/scenes/section-zero/b061-065.json",
+   "system/scenes/assets/computer/labels/void-houseboat.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8c2ed76121edb94a8e0a2855ca3f73458da44a77"
+ }
+]

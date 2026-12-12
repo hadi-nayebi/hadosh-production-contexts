@@ -3016,3 +3016,23 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Learning | applied: funnel.py + 4 headings canonicalized | 16:50 |
+
+## L-317 · 2026-12-12 16:52 EST · Context — a gate comparing two different version axes false-alarms and hides the real defect
+- **Mistake:** consolidation_check.py compared fresh_check version to consolidation (PDF) version; v8 legitimately citing v7-series checks flagged 6 duplicate defects, burying the 1 real superseded-evidence defect (CTXREV-1643).
+- **Fix:** flag only when evidence never cites the newest existing fresh_check file, and dedupe defects (plans/context/consolidation_check.py; planted clean exit 0, stale exit 1; real file 6->4 real defects, then exit 0 after canonical fresh_check_v7k.md + evidence update).
+- **How another lane applies it:** before trusting a version-staleness gate, check both numbers version the same artifact; compare a cite against the newest artifact of its own kind, never against a neighbouring file's version.
+- **Evidence:** plans/context/consolidation_check.py; consolidation.json v8; fresh_check_v7k.md canonical 16:48 EST, check exit 0 at 16:51 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: gate fixed + planted tests, CTXREV-1643 | 16:51 |
+
+## Applied-by — Context, L-310..L-314 (2026-12-12 16:51 EST, CTXREV-1643)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-310 | not relevant: Context copies no tree to /tmp this run; completeness/consolidation checks read in place, failure lines carried in report | 16:51 |
+| L-311 | applied: consolidation_check run before quoting Unit 1 score; superseded v7c/v7d evidence named, canonical fresh_check_v7k.md landed, check exit 0 at 16:51 | 16:51 |
+| L-312 | applied: B001-B003 closures cite collection-level HASH_PROOF/INTAKE/style surfaces, swept before beat gaps | 16:51 |
+| L-313 | applied: report ships definitions beside numbers (plan-ready 89/125 from completeness.py, gaps 174->164, fresh_check 13/14) | 16:51 |
+| L-314 | applied: terminal rows 7859/7876/7893 flipped done in-file with measured numbers same run, not left pending behind report | 16:51 |
+| L-315 | applied: B001/B003 stamps verified on target gap lines by score_beat gaps 0/0/0, duplicates counted separately in reviews 7361/7371 | 16:51 |
+| L-316 | applied: review verdicts written as verbatim 19-key blocks, counts recomputed from files not hand headings | 16:51 |
