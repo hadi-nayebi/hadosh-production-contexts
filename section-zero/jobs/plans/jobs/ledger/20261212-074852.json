@@ -1,0 +1,348 @@
+[
+ {
+  "job_id": "CONVERGE-0705",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B042.md",
+   "context/B053.md",
+   "context/B055.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B063.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B068.md",
+   "context/B072.md",
+   "context/B074.md",
+   "context/B082c.md",
+   "context/B082d.md",
+   "context/B084.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/B086b.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 311,
+  "lines_removed": 180,
+  "beat_bytes": {
+   "B042.md": [
+    62524,
+    62939
+   ],
+   "B053.md": [
+    81724,
+    82007
+   ],
+   "B055.md": [
+    73416,
+    73699
+   ],
+   "B059.md": [
+    42535,
+    42818
+   ],
+   "B060.md": [
+    53129,
+    55576
+   ],
+   "B063.md": [
+    44564,
+    44847
+   ],
+   "B065.md": [
+    68682,
+    68965
+   ],
+   "B066.md": [
+    53990,
+    57135
+   ],
+   "B068.md": [
+    46493,
+    48895
+   ],
+   "B072.md": [
+    76774,
+    76974
+   ],
+   "B074.md": [
+    65153,
+    65320
+   ],
+   "B082c.md": [
+    35768,
+    39053
+   ],
+   "B082d.md": [
+    44552,
+    46573
+   ],
+   "B084.md": [
+    30131,
+    30288
+   ],
+   "B085.md": [
+    20726,
+    20864
+   ],
+   "B086.md": [
+    29755,
+    29911
+   ],
+   "B086b.md": [
+    39366,
+    39552
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "22 Noema rows folded B042-B086b (n-356/n-358/n-359/n-361/n-363, stale n-357/n-360 skipped), B082c/B086b NOEMA sections, HQ 439->451, hub 117, lessons L-188..L-195",
+  "enqueued_at": 1797077265.926466
+ },
+ {
+  "job_id": "STD-B082a",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B082a.md": [
+    48144,
+    52316
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 16 STANDARDS TARGETS bullets B082a, density BREACH -> ATOM row 6450",
+  "enqueued_at": 1797079540.1206372
+ },
+ {
+  "job_id": "CTX-STYLE-B094h-B096",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-STYLE-B094h-B096.md",
+   "jobs/ctx/2002.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-STYLE-B094h-B096.md": [
+    0,
+    513
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-STYLE-B094h-B096 (REVIEW-CTX-STYLE-B094h-B096)",
+  "enqueued_at": 1797079620.4480128
+ },
+ {
+  "job_id": "CTX-STYLE-B097-B105",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-STYLE-B097-B105.md",
+   "jobs/ctx/2003.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-STYLE-B097-B105.md": [
+    0,
+    423
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-STYLE-B097-B105 (REVIEW-CTX-STYLE-B097-B105)",
+  "enqueued_at": 1797079621.3613524
+ },
+ {
+  "job_id": "CTX-STYLE-B106-B109",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-STYLE-B106-B109.md",
+   "jobs/ctx/2004.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-STYLE-B106-B109.md": [
+    0,
+    391
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-STYLE-B106-B109 (REVIEW-CTX-STYLE-B106-B109)",
+  "enqueued_at": 1797079622.3518572
+ },
+ {
+  "job_id": "CTX-CODE-B053",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-CODE-B053.md",
+   "jobs/ctx/2029.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-CODE-B053.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-CODE-B053 (REVIEW-CTX-CODE-B053)",
+  "enqueued_at": 1797079623.619143
+ },
+ {
+  "job_id": "CTX-DOC-B061-065",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-DOC-B061-065.md",
+   "jobs/ctx/2051.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-DOC-B061-065.md": [
+    0,
+    358
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-DOC-B061-065 (REVIEW-CTX-DOC-B061-065)",
+  "enqueued_at": 1797079624.063818
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-074743.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a4a1504 ledger (1 jobs)",
+  "enqueued_at": 1797079663.021642
+ },
+ {
+  "job_id": "SYNC-MERGE-0748",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "jobs/ctx/0123.md",
+   "jobs/ctx/2052.md",
+   "jobs/ctx/2183.md",
+   "jobs/ctx/2184.md",
+   "jobs/ctx/2185.md",
+   "jobs/ctx/2186.md",
+   "jobs/ctx/3384.md",
+   "jobs/ctx/3390.md",
+   "jobs/ctx/6187.md",
+   "jobs/ctx/6188.md",
+   "jobs/ctx/6262.md",
+   "jobs/ctx/6263.md",
+   "jobs/ctx/6264.md",
+   "jobs/ctx/6401.md",
+   "jobs/ctx/6402.md",
+   "jobs/ctx/6403.md",
+   "jobs/ctx/6404.md",
+   "jobs/ctx/6405.md",
+   "jobs/ctx/6406.md",
+   "jobs/ctx/6407.md",
+   "jobs/ctx/6408.md",
+   "jobs/ctx/6409.md",
+   "jobs/ctx/6424.md",
+   "jobs/ctx/6427.md",
+   "jobs/ctx/6428.md",
+   "jobs/ctx/6429.md",
+   "jobs/ctx/6430.md",
+   "jobs/ctx/6431.md",
+   "jobs/ctx/6432.md",
+   "jobs/ctx/6433.md",
+   "jobs/ctx/6434.md",
+   "jobs/ctx/6435.md",
+   "jobs/ctx/6441.md",
+   "jobs/ctx/6442.md",
+   "jobs/ctx/6443.md",
+   "jobs/ctx/6444.md",
+   "jobs/ctx/6445.md",
+   "jobs/ctx/6447.md",
+   "jobs/ctx/6452.md",
+   "jobs/ctx/6453.md",
+   "jobs/ctx/6454.md",
+   "jobs/ctx/6455.md",
+   "jobs/ctx/6456.md",
+   "jobs/ctx/6466.md",
+   "jobs/ctx/6467.md"
+  ],
+  "lines_added": 375,
+  "lines_removed": 144,
+  "beat_bytes": {
+   "B094f.md": [
+    39435,
+    39597
+   ],
+   "B094g.md": [
+    29109,
+    29271
+   ],
+   "B094h.md": [
+    48342,
+    48696
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 48 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0748",
+  "author": "ravi",
+  "files": [
+   "context/b094h-b096.style.md",
+   "context/b097-b105.style.md",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "knowledge/BREACHES.md",
+   "knowledge/obs/std_compact.py",
+   "knowledge/obs/uptake_census.py"
+  ],
+  "lines_added": 35,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "b094h-b096.style.md": [
+    2928,
+    2960
+   ],
+   "b097-b105.style.md": [
+    2957,
+    2989
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

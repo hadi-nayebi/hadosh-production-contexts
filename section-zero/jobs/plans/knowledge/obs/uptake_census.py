@@ -31,6 +31,7 @@ def count_citations(files, doc):
 
 def main():
     ctx_files = sorted(glob.glob(os.path.join(ROOT, "plans", "context", "B*.md")))
+    style_files = sorted(glob.glob(os.path.join(ROOT, "plans", "context", "*.style.md")))  # L-199: B*.md glob misses STYLE sheets
     rep_files = sorted(glob.glob(os.path.join(ROOT, "plans", "context", "reports", "*")))
     rep_files = [p for p in rep_files if os.path.isfile(p)]
     pend_files = sorted(glob.glob(os.path.join(ROOT, "plans", "jobs", "pending", "*.md")))
@@ -39,7 +40,8 @@ def main():
         c, b = count_citations(ctx_files, doc)
         r, _ = count_citations(rep_files, doc)
         p, _ = count_citations(pend_files, doc)
-        print(f"{doc}: context {c}/{len(ctx_files)} (std bullets {b})  reports {r}  pending {p}")
+        s, _ = count_citations(style_files, doc)
+        print(f"{doc}: context {c}/{len(ctx_files)} (std bullets {b})  style {s}/{len(style_files)}  reports {r}  pending {p}")
 
     hq = json.load(open(os.path.join(ROOT, "plans", "hq", "HQ.json")))
     print("\nLearning proposed_jobs across HQ.json:")
@@ -62,4 +64,6 @@ def main():
             print(f"  {m.get('id')} {m.get('at') or m.get('time')}: numbered={body.get('proposed_jobs')} rows={body.get('rows')} lease_learn={body.get('lease_learn')}")
 
 if __name__ == "__main__":
+    if "-h" in sys.argv or "--help" in sys.argv:  # L-200: help must not run the job
+        print(__doc__); sys.exit(0)
     main()

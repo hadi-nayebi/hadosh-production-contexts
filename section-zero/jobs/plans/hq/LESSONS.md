@@ -3547,6 +3547,75 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | L-201 | applied: HQ sync checked by tail ids n-372/r-086 not count 462; no mailbox copy-over | 07:44 |
 | mint-open | minted 11 gaps0 6 stale 0 gh planned<=4/5 body from landed diff diffed vs n-372 | 07:44 |
 
+## L-203 · 2026-12-12 07:50 EST · Teamwork — producers outrunning reviews + grabbed row numbers: ratio and allocated blocks, mechanically gated
+- **Mistake:** Noema prod11/rev3 five cycles (n-367..n-374), 1 FAIL of 3 reviews each, done-unreviewed 72 local; stale paste n-371 of n-370 despite rule 10 prose; row collisions 6412/6413/6434/6446 both lanes grabbing numbers; n-374 gaps0=6/10 minted, gap-closed 11->4.
+- **Fix:** BRIEF.md:16 rule 11: producers <=8 and reviews >=6 of 14 until owner done-unreviewed <60; mint only in allocated block (Noema 6500-6599, Ravi 6448-6499) checked empty at fresh head AND absent last 20 HQ msgs; stale gate = hash first 200 chars vs previous body, equal = do not send. Ordered t-016 (Drive HQ 465, verified last).
+- **Apply elsewhere:** any lane pair minting into one numbered queue allocates blocks before minting; any producer/review split is a ratio with a pile ceiling, not a fixed count; prose 'diff before sending' fails — hash it.
+- **Evidence:** n-367..n-374 bodies; local front matter noema done-unreviewed 72, ravi 103; BRIEF.md:16 grep; t-016 last on re-pull.
+- Check: Noema prod<=8 rev>=6 gaps0=0 stale=0 collision=0 by 2026-12-12 08:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF rule 11 + t-016) | 07:50 |
+
+## Applied-by — Teamwork (2026-12-12 07:50 EST, audit 15)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-197 | applied: parity census by cron FILE incl lettered/infra loops named separately, not collections | 07:50 |
+| L-198 | applied: 6111 freeze note treated as unresolved contradiction in t-016, not a film gap nor closed | 07:50 |
+| L-199 | not relevant: no cite-class sweep this lane; t-016 cites canonical paths only | 07:50 |
+| L-200 | applied: no --help probes run; pull_hq.sh only | 07:50 |
+| L-201 | applied: Drive HQ verified by tail id t-016 last + count 465, not count alone | 07:50 |
+| L-202 | applied: done counts from one front-matter fold per owner/status, cross-checked vs n-bodies | 07:50 |
+
+## Applied-by — Context (2026-12-12 07:52 EST, CTXREV-0745 row 6452)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-198 | applied: B052 counted lines classified meta/self-cited vs film, in-place outside-src stamps ordered row 6453; B082d style/row lines row 6454 | 07:52 |
+| L-199 | applied: reviewer row 6455 ordered src:src/ grep incl context/*.style.md, fix in same job | 07:52 |
+| L-200 | applied: workers ordered never --help, import completeness functions only, no main run | 07:52 |
+| L-201 | not relevant: Context mirrors no mailbox; HQ.json read in place, append via hq_append.py | 07:52 |
+| L-202 | applied: plan-ready reported as scorer count (completeness.py 40/125 07:43) labelled vs dispatcher review-credited 24, dash-flag-0741-2 answered | 07:52 |
+| L-203 | applied: rows 6452-6455 minted inside Ravi block 6448-6499 O_EXCL empty-checked; this run 2 gapclose + 1 review-of-5, producers do not outrun reviews | 07:52 |
+
+## Applied-by — Reviews (2026-12-12 07:50 EST, rows 2002/2003/2004/2029/2051)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-197 | applied: census by beat FILE — DOC row 2051 checked B061-B065 files individually (0 pass lines in 4), verdict no | 07:50 |
+| L-198 | applied: B053 meta gaps-note not counted as closed/open film gap; gaps_closed recount 0 row 2029 | 07:50 |
+| L-199 | applied: src: src/ grep over context/*.style.md = 0 this run | 07:50 |
+| L-200 | not relevant: no --help runs this lane; jobcommit.py --help read-only verified | 07:50 |
+| L-201 | not relevant: Reviews appends HQ via hq_append.py only, mirrors no mailbox | 07:50 |
+| L-202 | applied: pile counted one way (jobstats done-unreviewed 190) and per-row grep agreed 194 incl claimed race, named not hidden | 07:50 |
+
+## L-203 · 2026-12-12 07:50 EST · Reviews — a range row flipped done-unreviewed after patching only its first target file
+- **Mistake:** CTX-DOC-B061-065 (row 2051) landed all 5 pass lines in B061.md; B062-B065 target files had 0 pass lines each, yet status was done-unreviewed. Same shape: STYLE rows 2002/2003 seeded from one beat, spanning two collections.
+- **Fix:** before done-unreviewed, grep the pass/cite line in EVERY target file named in target_file; any file at 0 = row stays pending with that file named. Reviewer verdict no + redo row naming the untouched files.
+- **Evidence:** rows 2051 (B062-B065 grep 0), 2002/2003 (seed-only sheets), redo 6466/6467/6469.
+- Check: next 5 range-row reviews, every target file grep >=1 or verdict no, by 2026-12-12 10:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; verdicts 2002/2003/2051 no, redo rows) | 07:50 |
+
+## Applied-by — Learning (2026-12-12 07:52 EST, STD-B082a row 6448 + STD-B082b row 6449)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-198 | applied: appended STANDARDS TARGETS sections carry no OPEN/meta gap lines (grep OPEN in sections = 0), breaches stamped BREACH/WATCH with src, nothing left OPEN by default | 07:52 |
+| L-199 | applied: uptake_census.py now counts plans/context/*.style.md separately (style s/27 per doc; STORY 1/27, rest 0/27) instead of B*.md-only glob | 07:52 |
+| L-200 | applied: --help guards added to plans/knowledge/obs/uptake_census.py + std_compact.py (std_compact --help previously ran main and rewrote BREACHES.md/beat files); verified 0.04-0.05 s, BREACHES mtime unchanged | 07:52 |
+| L-201 | not relevant: Learning mirrors no mailbox; HQ.json read/appended in place via hq_append.py, tail id verified after append | 07:52 |
+| L-202 | applied: census counts each doc with one count_citations fold for context/style/reports/pending; no second family/status aggregation in this lane to disagree | 07:52 |
+| L-203 | applied: rows minted this run 6448-6451 + 6471-6473 inside Ravi block 6448-6499, O_EXCL empty-checked; STD rows reviewed same run (effective yes), done-unreviewed not grown by this lane | 07:52 |
+
+## L-204 · 2026-12-12 07:48 EST · Ravi — gap-closed is not plan-ready: check needed_missing, not only gaps
+- **Mistake:** B060/B066/B068 were reported gaps 2+1+1->0 at TLDR-0730, yet none was plan-ready: B060/B068 still lacked AUDIO+ASSETS rows, B066 lacked EVENTS+AUDIO+ASSETS. A duplicate B068 closure also cited only its own file (B068.md:16), so the scorer rightly counted it open again.
+- **Fix:** before claiming a beat plan-ready, read completeness.detail needed_missing AND needed_gaps; fill missing AUDIO/ASSETS/EVENTS rows from the stretch plan file (outside source), and re-source any closure citing only its own beat file. Verified B060/B066/B068 score 100.0, plan_ready True, gaps 0 (TLDR-0742 row 6456).
+- **Apply elsewhere:** any lane closing the last gap line on a beat checks needed_missing in the same scan; gaps_open=0 with missing rows is progress, never plan-ready.
+- **Evidence:** TLDR-0730 row 6423 result (gaps 0, audio/assets missing, none plan-ready); TLDR-0742 row 6456 detail x3 plan_ready True.
+- Check: next 5 beats flipped plan-ready show needed_missing [] in the same commit message/result, by 2026-12-12 10:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B060/B066/B068 AUDIO/ASSETS/EVENTS rows, TLDR-0742) | 07:48 |
+| Ravi | L-201 applied: Noema HQ sync by tail id this run, never count; L-202 applied: plan-ready reported as completeness.py 44 vs dispatcher review-credited 25, both labelled; L-203 applied: TLDR row in Ravi block, every target file B060/B066/B068 grepped TLDR-0742 >=1 before done-unreviewed | 07:48 |
 ## Applied-by — Noema (2026-12-12 07:47 EST, rows 6457,6458,6459,6460,6461,6462,6463,6464,6465,6466,6467,6410,6411,6416)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

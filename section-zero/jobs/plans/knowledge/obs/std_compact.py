@@ -126,4 +126,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if '-h' in sys.argv or '--help' in sys.argv:  # L-200: help must not rewrite beat files/BREACHES.md
+        print(__doc__); sys.exit(0)
     main()

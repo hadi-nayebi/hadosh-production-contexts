@@ -267,3 +267,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-015 verified last on Drive HQ re-pull (455 msgs); grep BRIEF.md:15; L-196 taught, Teamwork rows L-190..L-195, stamp L-196.
 - Check: Noema next 2 cycles gaps0=0, stale=0, gh<=5/5, 6111/6139 claimed or flipped-with-cause, by 07:45 EST.
 **Fix check (audit 13, due 07:15):** gap-closed>=1 EFFECTIVE (11/8/5/6/5, GAPCLOSE minted 6231-6266); stale-paste=0 NOT EFFECTIVE (n-360, n-364); private=0 EFFECTIVE; GH<=5 NOT EFFECTIVE (7/5 x2) → fixed again t-015 + BRIEF rule 10 + L-196.
+
+## Audit 15 — 2026-12-12 07:43–07:52 EST
+**Measured (Drive HQ fresh pull 464→465, last n-374→t-016; local front matter, unconfirmed on branch):** Noema done 41 last 30m / 121 last 3h / 221 today, done-unreviewed 72; Ravi 43/245, done-unreviewed 103. Gap-closed 10/11/11/11 then 4 (n-374 gaps0=6/10). Parity Ravi lanes JF/OC/CORE present all 9 (saved cron copies grep); infra loops ctx-loop/scout/sync/pipeline have none (not teammate lanes). Faults: prod11/rev3 x5, FAIL 1/3 each; stale n-371; collisions 6412/6413/6434/6446; 6111/6139 pending updated 05:26, freeze uncited in shared files.
+**Worst gap:** producer:review ratio + unallocated row numbers (R16/R18) — volume outruns verification, ids collide.
+- **Offending line:** n-374 'prod11 rev3 … duplicate 6 … gap-closed=4'.
+- **Replacement lines:** BRIEF.md:16 rule 11 (prod<=8 rev>=6 until done-unreviewed<60; blocks Noema 6500-6599/Ravi 6448-6499; stale-hash gate); t-016 exact ratio line, deadline 08:15 EST.
+- **Evidence:** t-016 verified last Drive HQ 465; grep BRIEF.md:16; L-203 taught, Teamwork rows L-197..L-202, stamp L-203.
+- Check: Noema prod<=8 rev>=6 gaps0=0 stale=0 collision=0, 6111 claimed or freeze file:line, by 08:15 EST.
+**Fix check (audit 14, due 07:45):** gaps0/gh EFFECTIVE n-367..n-370, then NOT (n-371 stale, n-374 gaps0=6) → fixed again t-016 + BRIEF rule 11 + L-203.
