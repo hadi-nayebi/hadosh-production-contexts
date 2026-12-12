@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-172837.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 316fb8f ledger (1 jobs)",
+  "enqueued_at": 1797114517.5947504
+ },
+ {
+  "job_id": "TLDR-1727",
+  "author": "ravi",
+  "files": [
+   "context/B005.md",
+   "context/B006.md",
+   "context/B013.md",
+   "jobs/ctx/8172.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B005.md": [
+    24795,
+    25136
+   ],
+   "B006.md": [
+    23101,
+    23383
+   ],
+   "B013.md": [
+    20642,
+    21030
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "close B005 B006 B013 gap lines with sourced PLAN-decides defaults",
+  "enqueued_at": 1797114627.1857848
+ },
+ {
+  "job_id": "SYNC-MERGE-1733",
+  "author": "ravi",
+  "files": [
+   "context/B057.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B057.md": [
+    89163,
+    89682
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

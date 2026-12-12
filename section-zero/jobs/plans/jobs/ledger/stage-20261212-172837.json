@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B054-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B054-4: B054 arrowheads pulse, 13 heads 1.10x peak node 347.011354 (onset-20ms, SYNC shape)",
+  "files": [
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "316fb8f845f0fb5ec7107607e17e214f06aa35bb"
+ }
+]
