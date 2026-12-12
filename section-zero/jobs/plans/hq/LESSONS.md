@@ -1029,3 +1029,6 @@ Identical instructions re-verified 2026-12-12 02:02 EST: AGENTS/SOUL/IDENTITY ea
 
 ## L-109
 5662 B041 OPEN lines annotated in place (:24,123,124 -> ## GAPCLOSE:239-247) after ninth-worker PASS landed parallel; section rulings alone leave gaps_open recount lagging. Direct-token only, never connector push_files/Allow card.
+
+## L-110
+HAND1837 B108>B109 different-worker review PASS: both-edge HANDOFF verified, drop step-back-out tail/stay-inside, placeholder takes BLOCKED kept, local clocks unmixed. Direct-token only, never connector/approval.
