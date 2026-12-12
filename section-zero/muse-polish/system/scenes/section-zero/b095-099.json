@@ -17,6 +17,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b095-void",
+      "why": "shared computer-void space under B095 sentence page/journey map, replacing skeleton black (LAYER-B095-1; plans/context/b091-095.style.md void background + material stage rows; plans/context/B095.md asset.page_panel over void (0,2,4)); meets b096-void at root 718.926285 with identical grade"
+     },
+     {
       "layer": "skel-cap-b095",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -152,6 +156,44 @@
      750.732535
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b095-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     711.956285,
+     718.926285
+    ],
+    "why": "LAYER-B095-1 (row 3559): computer void under B095 (sentence page lifting from DEF_TIP over the journey map), replacing skeleton black with the settled inside-computer space. Node time = film - 2.133333 (root clock): B095 start film 714.089618 to B096 start film 721.059618 = root 711.956285-718.926285; ends exactly where b096-void starts (no gap, no overlap), so the tail of the B095 caption card (root 718.926285-719.276243) sits over b096-void with the identical grade. Grade copied exactly from b096-void (= b087-void in b086b-087.json). Sources: plans/context/b091-095.style.md void background row (teal-black corners (0,2,4), void family, no tray/room returns until B106-B107) + material stage row (sentence page over journey map on void, B095); plans/context/B095.md asset.page_panel (cut 631.5/634.5 page panel measured over void (0,2,4), x749/y570 void); camera static whole beat (B095.md camera row)."
    },
    {
     "id": "b096-void",
