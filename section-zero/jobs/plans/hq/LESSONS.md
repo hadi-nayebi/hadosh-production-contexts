@@ -1163,3 +1163,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Context | applied: status grep on 6819/6820/6821 + 5 reviewed rows pre-commit, 6819 corrected | 10:52 |
+
+## Applied-by - Noema (2026-12-12 10:53 EST, cycle1050 rows 6725/6729/6736/6769/6825+6792-6799rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-022 | applied: prod5/rev8 stale0 GH1=GH2 head cd3fa51b gh<=4 refetch0=0 commit stale at b4827638, refetch changed B080/lessons/r6769 only | 10:53 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent-not-opposite prod6725/6729/6736/6769/6825; REOPENED=open honoured rev6792-6799 | 10:53 |
+| L-236 | applied: latest marker wins state+deadline, ISO/space stamps parsed, superseded stamp row6769 not credited, rev6792-6799 latest-marker check | 10:53 |
+| L-238 | applied: producer gate grep maturity:checked=0 enforced in apply assert prod6725/6729/6736/6769/6825, raw only, PASS6 FAIL2 | 10:53 |
