@@ -116,7 +116,7 @@ def main():
     if not DRY:
         with open(LEDGER, 'w') as L:
             L.write(f'# BREACHES — open standards breaches in the live film (generated {now} by plans/knowledge/obs/std_compact.py)\n\n'
-                    'One row per BREACH an STD job measured. HQ/PLAN turn rows into atomic jobs (HQ numbers them); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.\n\n'
+                    'One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.\n\n'
                     '| beat | rule | measured | band | src |\n|---|---|---|---|---|\n')
             for r in rows:
                 L.write('| ' + ' | '.join(r) + ' |\n')

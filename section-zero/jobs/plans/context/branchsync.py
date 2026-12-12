@@ -144,6 +144,8 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
                     lt, rt = local.decode(errors='replace'), rd.decode(errors='replace')
                     if jobguard.incoming_wins(rt, lt): res['push'].add(rel); res['local_wins'] += 1
                     elif jobguard.incoming_wins(lt, rt): open(p, 'wb').write(rd); res['pulled'] += 1
+                    elif jobguard.has_objective(lt) or not jobguard.has_objective(rt):
+                        res['push'].add(rel); res['local_wins'] += 1   # remote is our own older blob, same stamp: local is newer
             continue                                            # queued: normal push path
         theirs = get_blob(rs)
         if theirs is None:

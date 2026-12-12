@@ -160,7 +160,14 @@ NONBLOCK_RX = re.compile(r'PLAN must|PLAN decides|decide with PLAN|flag for PLAN
 # SWEEP-0135-D (2026-12-12 01:40): word-bounded close words — the old CLOSED_RX matched 'unresolved' and 'not closed'
 # as CLOSED; '[x]' checkboxes count as closed.
 CLOSED_WB_RX = re.compile(r'\[x\]|(?<!un)(?<!not )\b(closed|resolved)\b|✅|DECIDED', re.I)
-NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|idea\.|verdict|gaps_closed)', re.I)
+# CTX-SCORER-CLOSED (2026-12-12 02:47): explicit closure stamp wins over any name on the line
+# (B048 '- OPEN-2 … ✅ CLOSED …' / '- **OPEN-2 ruling**: …' counted open at 02:37 and dropped B048
+# from plan-ready). Standalone RESOLVED only: a literal substring would also close the 13 genuinely
+# open 'unresolved' / 'not resolved' lines, undoing SWEEP-0135-D. A '**… ruling**:' key is a decision
+# record, not an open gap, even before someone stamps it closed.
+EXPLICIT_CLOSED_RX = re.compile(r'✅\s*CLOSED\b|(?<!un)(?<!not )\bRESOLVED\b', re.I)
+RULING_KEY_RX = re.compile(r'^[-*]\s*\*\*[^*]*\bruling\*\*\s*:', re.I)
+NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|idea\.|verdict|gaps_closed|gap_closed)', re.I)
 
 
 def open_gap_lines(text):
@@ -173,11 +180,13 @@ def open_gap_lines(text):
     for l in text.splitlines():
         if l.startswith('## '):
             h = l[3:].split('(')[0].upper()
-            in_gaps = 'GAP' in h or 'OPEN QUESTION' in h
+            in_gaps = h.strip().startswith('GAPS') or 'OPEN QUESTION' in h  # CTXREV-0237: 'GAP' substring counted ## GAPCLOSE/## STATE (GAP-1848) rows as gaps (B050 7->2, B047 9->5 false gaps)
             in_audio = h.strip().startswith('AUDIO')
             continue
         t = l.strip()
         if not t.startswith(('- ', '* ')) or t.startswith('- {') or NOT_A_GAP_RX.match(t):
+            continue
+        if EXPLICIT_CLOSED_RX.search(l) or RULING_KEY_RX.match(t):  # CTX-SCORER-CLOSED: closure/ruling beats the OPEN name
             continue
         keyed = bool(GAP_LINE_RX.match(l)) and not in_audio
         if (in_gaps or keyed) and not CLOSED_WB_RX.search(l) and not NONBLOCK_RX.search(l):

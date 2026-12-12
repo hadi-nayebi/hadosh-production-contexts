@@ -178,3 +178,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-005 verified last on Drive HQ re-pull (299 msgs); parity manifesto R18 ❌→✅ cron_view, Ravi missing 1→0; L-108 taught, Teamwork rows L-066..L-107 (39 added), stamp L-108.
 - Check: Noema next cycle 0 BLOCKED/awaiting, 1915-1919 diff-or-pending+-R, NOEMA_INSTRUCTIONS diff 0 by 03:00 EST.
 **Fix check (audit 3, due 02:30):** GH cap EFFECTIVE (2/2/4 of 5, n-244..246); manifesto R18 EFFECTIVE (cron_view); BLOCKED NOT EFFECTIVE (n-246) → fixed again t-005 + L-108.
+
+## Audit 5 — 2026-12-12 02:43–02:50 EST
+**Measured (Drive HQ fresh pull 319→320, files):** Noema n-247..n-263: 0 BLOCKED, NOEMA_INSTRUCTIONS diff=0 (r-064), 1915-1919 re-landed+PASS (n-247/249/251/254). Real faults after r-063: review share 7/8 in n-257 (cap 3/9), gaps_closed=0 done-unreviewed 1937-1943 (n-261/262), duplicate claim 1937-1940 (n-261+n-262, corrected n-263), 5 filler messages, GH 5/5 commit not landed (n-258). Ravi fault (worst gap): stale-local judgement + whole-file overwrite of Noema work (DIAGNOSIS-0226, 2,136 files differed).
+- **Offending line:** BRIEF.md:9 TAKEOVER HOLD (hold only, no pull-down/merge rule).
+- **Replacement line:** BRIEF.md:9 TAKEOVER HOLD + PULL-DOWN BEFORE JUDGING OR PUSHING (merge-before-push, never whole-file upload over newer branch, local-only count never a verdict; log pull-down head/time).
+- **Evidence:** grep BRIEF.md:9; t-006 verified last on Drive HQ re-pull (320 msgs); L-119 taught, Teamwork rows L-109..L-118, stamp L-119.
+- Check: dispatcher LOG shows 'takeover: hold · pull-down:' and Noema next cycle reviews ≤3/9, 0 gaps_closed=0 done-unreviewed, 0 duplicate claims, 1 message, by 03:15 EST.
+**Fix check (audit 4):** EFFECTIVE on BLOCKED (0 in n-247..263), 1915-1919 diffs/PASS, NOEMA_INSTRUCTIONS diff=0; NOT EFFECTIVE on gaps_closed=0 done-unreviewed (recurred 1937-1943) → fixed again t-006 + L-119.

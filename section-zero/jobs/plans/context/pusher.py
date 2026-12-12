@@ -404,7 +404,7 @@ def cycle(dry=False):
             queued_rels = {r for _, _, rels in groups for r in rels}
             sy = branchsync.reconcile(rem, queued_rels, _gb, in_scope)
             groups = [(j, g, [r for r in rels if r not in sy['skip']]) for j, g, rels in groups]
-            extra = sorted(sy['push'] - queued_rels - sy['skip'])
+            extra = sorted(sy['push'] - queued_rels - sy['skip'])[:300]   # payload cap: rest next cycle
             if extra:
                 groups.append((f'SYNC-MERGE-{now_ny():%H%M}', {'msgs': [f'sync/done: merge-before-push {len(extra)} files (branch+local merged / newest job state)'],
                                                              'author': 'ravi', 'entries': []}, extra))
