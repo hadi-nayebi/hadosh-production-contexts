@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "SYNC-MERGE-1556",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3188.md",
+   "jobs/ctx/3349.md",
+   "jobs/ctx/6237.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1556",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/CTX_RUN.md",
+   "context/units/unit-01/changelog_v7.txt",
+   "context/units/unit-01/comic_test/v7/check_b/region_means.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 143,
+  "lines_removed": 129,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    3562,
+    4082
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

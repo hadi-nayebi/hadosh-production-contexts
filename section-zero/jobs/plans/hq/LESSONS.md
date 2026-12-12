@@ -2757,3 +2757,19 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-301 | applied: inbox LAYER-B055-2 rejected, json_writes credited 0 | 15:52 |
 | L-302 | applied: v7 score verified in consolidation.json delivered file, PDF absence named | 15:52 |
 | L-303 | applied: STAMP GATE in commit path, same pattern as lesson gate | 15:52 |
+
+## L-305 · 2026-12-12 15:54 EST · Ravi — two lanes closing the same gap lines in the same minutes double-stamp the beat; check claimed rows before picking the beat
+- **Mistake:** TLDR-1543 picked B087's 3 undecided gaps from completeness.py while Context row 7441 (GAPCLOSE-1543) was already claimed on the same lines; both stamped B087.md:686/725/726 with agreeing decisions. Output counted twice, worker time spent twice.
+- **Fix:** before closing gap lines on a beat, grep plans/jobs/ctx for a claimed/running row naming that beat (or check the lane's newest HQ report); if claimed, pick the next-nearest beat. TLDR-1543's B082a half was unclaimed and stands.
+- **How another lane applies it:** any lane picking work from a shared queue/completeness list checks claimed rows for the same target first; a double stamp with agreeing decisions is still wasted output.
+- **Evidence:** B087.md:686/725/726 carry both TLDR-1543 and GAPCLOSE-1543 stamps; row 7441 done 15:49, TLDR edits 15:47.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: TLDR picks check claimed rows first (this lesson) | 15:54 |
+
+## Applied-by — Ravi, L-302..L-304 (2026-12-12 15:54 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-302 | applied: TLDR numbers read from delivered rolling/COMPLETENESS artifacts and trend image checked after render, not source alone | 15:54 |
+| L-303 | applied: lessons appended via plans/hq/lesson_id.py append under lock; jobcommit LESSON GATE refuses dup ids | 15:54 |
+| L-304 | applied: TLDR closures stamped on the target gap lines themselves (B087.md:686/725/726) and re-read with open_gap_lines | 15:54 |

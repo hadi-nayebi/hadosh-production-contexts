@@ -16,6 +16,7 @@ This file is the part of the Context run's instructions that every run edits. Th
 - Mint rows with context/rowmint.py (max+10 gate; CTXREV-1443), never max+1.
 - Every gap closure cites an existing outside file; jobcommit's cite gate refuses the rest (row 7018).
 - Pick work from context/COMPLETENESS.json when <20 min old; re-measure at run end with `completeness.py --json --no-png --no-hub` (full run 158 s, PNG draw most of it; CTXREV-1517).
+- Before quoting a unit score, run context/consolidation_check.py: evidence saying a file is pending while it exists under the unit dir is stale (CTXREV-1543, L-299 class).
 
 ## IMPROVEMENT LEDGER
 | time | wrong (evidence) | change (file) | signal | Check by | verdict |
@@ -24,3 +25,4 @@ This file is the part of the Context run's instructions that every run edits. Th
 | 14:51 | max+1 mints 7074–7077 overwritten by Noema/Teamwork | context/rowmint.py max+10 + playbooks/CTX.md | 0 mint overwrites in next 5 Context mints | 17:00 | open |
 | 15:02 | instructions improved only when Hadi asked; step 3 was optional (≤3) | this file + job body: every run must verify + improve ≥1 | every run's report has a 🔧 line and a new ledger row | 16:00 | open |
 | 15:22 | completeness.py full run 158 s blocked work-picking; PNG draw + hub rebuild not needed to pick rows | completeness.py --no-png flag + rule above (CTX_RUN.md) | next run picks from JSON <20 min old, end re-measure <90 s | 17:30 | open |
+| 15:52 | consolidation v7 evidence said fresh_check_v7.md pending 12 min after the check landed in comic_test/v7 (L-299 again, prose rule failed) | context/consolidation_check.py (exit 1 on current file: 2 stale lines; clean planted case exit 0) + rule above | next unit score quoted only after check exit 0 or stale lines named | 17:30 | open |
