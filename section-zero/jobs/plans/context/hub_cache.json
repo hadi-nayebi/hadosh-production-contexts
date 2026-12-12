@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 19:40 EST",
+ "refreshed": "2026-12-11 20:06 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -223,14 +223,14 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "b7c98fb",
-   "date": "2026-12-12T00:39:40Z",
-   "msg": "EXEC-B037-PARITY execute/pending: create EXEC-B037-PARITY row 2660 (B037 parity "
+   "sha": "6bca762",
+   "date": "2026-12-12T01:05:31Z",
+   "msg": "SWEEP-2005 sync/done: push 3 drifted text files (+56 -55 lines AGENTS.md AGENTS."
   },
   "muse/sz-dashboard": {
-   "sha": "e866882",
-   "date": "2026-12-12T00:05:39Z",
-   "msg": "collector: v23 per-panel verified_at (stale_since no longer re-stamps on every c"
+   "sha": "c4a3572",
+   "date": "2026-12-12T00:53:18Z",
+   "msg": "data: untrack .gh_get_cache.json (15 MB) \u2014 runtime GET cache, mirrored on every "
   },
   "muse/sz-plans": {
    "sha": "2428928",
@@ -290,124 +290,124 @@
  },
  "recent_jobs": [
   {
-   "sha": "b7c98fb",
-   "date": "2026-12-12T00:39:40Z",
-   "who": "ravi",
-   "msg": "EXEC-B037-PARITY execute/pending: create EXEC-B037-PARITY row 2660 (B037 parity execute on"
-  },
-  {
-   "sha": "712baf5",
-   "date": "2026-12-12T00:38:43Z",
+   "sha": "6bca762",
+   "date": "2026-12-12T01:05:31Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-1938 sync/done: push 2 drifted text files (+171 -62 lines CONTEXT_HUB.md hub_cache.j"
+   "msg": "SWEEP-2005 sync/done: push 3 drifted text files (+56 -55 lines AGENTS.md AGENTS.md COMPLET"
   },
   {
-   "sha": "f6a598a",
-   "date": "2026-12-12T00:38:41Z",
+   "sha": "73f2cd7",
+   "date": "2026-12-12T01:03:49Z",
    "who": "ravi",
-   "msg": "REVIEW-N-N-152 verify/done: review N-152: 4 ok / 1 wrong, effective no; B067 narration, 12"
+   "msg": "FIX-1906 execute/done-unreviewed: WORKER_BRIEF: curiosity rule (Hadi 20:02) \u2014 every job le"
   },
   {
-   "sha": "eb5ad3d",
-   "date": "2026-12-12T00:37:46Z",
+   "sha": "206aec1",
+   "date": "2026-12-12T01:02:56Z",
    "who": "ravi",
-   "msg": "PLAN-B036-PARITY verify/pending: EXEC-B036-PARITY-R2: branch 20f0e19 (speed axis from orig"
+   "msg": "REVIEW-N-N-246 verify/done: review N-246 (+48 -2 lines 2488.md REVIEW-N-N-246.md)"
   },
   {
-   "sha": "abe6c2b",
-   "date": "2026-12-12T00:37:44Z",
+   "sha": "b658980",
+   "date": "2026-12-12T01:02:52Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-CPT-B081-B085-RW verify/done: review CTX-CPT-B081-B085: 4 ok/1 wrong, effective"
+   "msg": "REVIEW-N-N-243 verify/done: review N-243: 2 ok / 2 wrong, effective no (+68 -4 lines 2487."
   },
   {
-   "sha": "6342ee1",
-   "date": "2026-12-12T00:37:41Z",
+   "sha": "344b736",
+   "date": "2026-12-12T01:02:48Z",
    "who": "ravi",
-   "msg": "REVIEW-PLAN-VERT-B048-B051-RW verify/done: review PLAN-VERT-B048-B051 (+69 -2 lines 2454.m"
+   "msg": "PLAN-READY-RECIPE plan/pending: create PLAN-READY-RECIPE row 2668 (Hadi 20:00: B036-B040 r"
   },
   {
-   "sha": "daa44f0",
-   "date": "2026-12-12T00:36:46Z",
+   "sha": "a7019a7",
+   "date": "2026-12-12T01:01:52Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-CPT-B076-B080-RW verify/done: review CTX-CPT-B076-B080: 5 ok / 0 wrong, effecti"
+   "msg": "REVIEW-N-N-240 verify/done: review N-240: no N-240 bullets in B024.md, 0 verifiable claims"
   },
   {
-   "sha": "316f4d9",
-   "date": "2026-12-12T00:36:44Z",
+   "sha": "920c74b",
+   "date": "2026-12-12T01:01:48Z",
    "who": "ravi",
-   "msg": "FIX-1906 execute/done-unreviewed: CTX.md CITES: never cite a line number from memory (B075"
+   "msg": "REVIEW-N-N-249 verify/done: review N-249: 1 ok / 0 wrong / 1 duplicate, effective no (+75 "
   },
   {
-   "sha": "4c04ccb",
-   "date": "2026-12-12T00:36:42Z",
+   "sha": "981d87d",
+   "date": "2026-12-12T01:00:47Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-CPT-B101-B105-RW verify/done: review CTX-CPT-B101-B105: 5/5 ok, effective yes ("
+   "msg": "REVIEW-N-N-237 verify/done: review N-237: 0 ok / 0 wrong, effective no \u2014 no N-237 claim bu"
   },
   {
-   "sha": "0859026",
-   "date": "2026-12-12T00:35:47Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-1935 sync/done: push 1 drifted text files (+32 -1 lines HQ.json)"
-  },
-  {
-   "sha": "53c490f",
-   "date": "2026-12-12T00:35:44Z",
+   "sha": "bc1255b",
+   "date": "2026-12-12T00:58:48Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-CPT-B066-B070-RW verify/done: review CTX-CPT-B066-B070: 5 ok / 0 wrong, effecti"
+   "msg": "REVIEW-N-N-210 verify/done: review N-210: 4 ok / 2 wrong, effective no; B066 W rows never "
   },
   {
-   "sha": "22b1eca",
-   "date": "2026-12-12T00:34:44Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-1934 sync/done: push 1 drifted text files (+2 -2 lines AGENTS.md)"
-  },
-  {
-   "sha": "9cd9767",
-   "date": "2026-12-12T00:28:45Z",
+   "sha": "35a153c",
+   "date": "2026-12-12T00:57:51Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-CPT-B096-B100-RW verify/done: review done (+78 -18 lines 2379.md 2656.md B096.m"
+   "msg": "REVIEW-N-N-213 verify/done: review N-213: 0 ok / 0 wrong, effective no \u2014 no N-213 claim bu"
   },
   {
-   "sha": "9938826",
-   "date": "2026-12-12T00:28:42Z",
+   "sha": "5b3fdd6",
+   "date": "2026-12-12T00:57:47Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B079a-RW verify/done: review done (+59 -7 lines 2360.md 2655.md B079a.md RE"
+   "msg": "REVIEW-N-N-234 verify/done: review N-234: 0 ok / 0 wrong, effective no \u2014 no N-234 claims f"
   },
   {
-   "sha": "1593fc8",
-   "date": "2026-12-12T00:28:41Z",
+   "sha": "528343a",
+   "date": "2026-12-12T00:56:47Z",
    "who": "ravi",
-   "msg": "REVIEW-PLAN-VERT-B037-B039-R2-RW verify/done: review done (+57 -4 lines 2643.md 2652.md PL"
+   "msg": "REVIEW-N-N-232 verify/done: review N-232: 0 ok / 0 wrong, effective no \u2014 no N-232 content "
   },
   {
-   "sha": "2da4a38",
-   "date": "2026-12-12T00:27:46Z",
+   "sha": "a13fc63",
+   "date": "2026-12-12T00:54:53Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B075a-RW verify/done: review done (+66 -15 lines 2356.md 2651.md B075a.md R"
+   "msg": "REVIEW-N-N-217 verify/done: review N-217: verified 3/3 ok, effective yes (+55 -3 lines 247"
   },
   {
-   "sha": "a59d57f",
-   "date": "2026-12-12T00:27:44Z",
+   "sha": "3d0f82d",
+   "date": "2026-12-12T00:54:49Z",
    "who": "ravi",
-   "msg": "REVIEW-PLAN-VERT-B040-R2-RW verify/done: review done (+60 -5 lines 2645.md 2653.md PLN-B04"
+   "msg": "REVIEW-N-N-229 verify/done: review N-229: 0 ok / 0 wrong, effective no; no N-229 bullets f"
   },
   {
-   "sha": "65be81e",
-   "date": "2026-12-12T00:27:42Z",
+   "sha": "29389e2",
+   "date": "2026-12-12T00:53:47Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-CLOCKFIX-B036-B040-RW verify/done: review done (+58 -2 lines 2648.md 2654.md B0"
+   "msg": "REVIEW-N-N-220 verify/done: review N-220: 0 verified, effective no \u2014 no claim bullets in B"
   },
   {
-   "sha": "6807d15",
-   "date": "2026-12-12T00:26:43Z",
+   "sha": "3a5858c",
+   "date": "2026-12-12T00:52:50Z",
    "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B076-RW verify/done: review CTX-AUD-B076: 2 ok / 3 wrong, effective no (+69"
+   "msg": "REVIEW-N-N-223 verify/done: review N-223: 0 ok / 0 wrong, effective no; no bullets cite N-"
   },
   {
-   "sha": "4b7ec9c",
-   "date": "2026-12-12T00:25:47Z",
+   "sha": "30dd98c",
+   "date": "2026-12-12T00:52:47Z",
    "who": "ravi",
-   "msg": "PLAN-VERT-B040-R2 plan/done-unreviewed: r2 B040 amendment: 12 rows + report (+92 -0 lines "
+   "msg": "REVIEW-N-N-226 verify/done: review N-226: 0 ok / 0 wrong, effective no; no N-226 claim bul"
+  },
+  {
+   "sha": "33f67ca",
+   "date": "2026-12-12T00:51:43Z",
+   "who": "ravi",
+   "msg": "LEARN-1950 condense/done: done: hourly learning run \u2014 STORY.md topic 10, STD-B009/B010, WO"
+  },
+  {
+   "sha": "8f43406",
+   "date": "2026-12-12T00:50:46Z",
+   "who": "ravi",
+   "msg": "REVIEW-N-N-204 verify/done: review N-204: no claim bullets filed, 0 ok / 0 wrong, effectiv"
+  },
+  {
+   "sha": "3a5368d",
+   "date": "2026-12-12T00:50:43Z",
+   "who": "ravi",
+   "msg": "REVIEW-N-N-207 verify/done: review N-207: 0 verifiable claims (no N-207 bullets in B064.md"
   }
  ],
  "merge": {
@@ -505,12 +505,12 @@
   "muse/sz-cp-b036b": "16269f465015a006d1589587a14d534ccd1072c6",
   "muse/sz-cp-b036c": "1bdc62638df81714f957f28b7a672c7583803978",
   "muse/sz-cut-after-b035": "faab8a6a3d1e11bf4d8138414e142b05633fea97",
-  "muse/sz-dashboard": "e8668827dc313916407293aa8d57cfc94784a1b3",
+  "muse/sz-dashboard": "c4a357218e0c4e5da220861bae10f26dfa44012e",
   "muse/sz-fix-7": "6a77c75bf46ef29585a88d641bd280e771b53a27",
   "muse/sz-fix-b012": "a4f3f914ec41ea7a8710d3fd144d8cdc3c1f1fcd",
   "muse/sz-fix-b032": "e9cdfd2065446baed5762be373507759dfff014c",
   "muse/sz-fix-twice": "bda35c5d139e0e01d0cf574af200fa880675183d",
-  "muse/sz-jobs": "b7c98fb69bbd3cf0f7dca62bcd8cf328721c6c35",
+  "muse/sz-jobs": "6bca76224909eb3ccd5bc5c55ee4cac054ea1111",
   "muse/sz-jobs-test-p134-rv2": "ed9bd8fc07c72bf2fcc33326dcaecaffa81711b6",
   "muse/sz-lbl-1": "944ebce90d5daf0533b75a210a1bf4d2a746055e",
   "muse/sz-music-full": "c58b39ba47561c16941b916e1cd309d70dfecbfc",
@@ -678,5 +678,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 7
+ "calls": 3
 }
