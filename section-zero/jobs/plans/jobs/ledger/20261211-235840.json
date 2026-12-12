@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "ALT-ADD-B060",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/5262.md",
+   "jobs/ctx/5593.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B060.md": [
+    12785,
+    13170
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797051292585 fork 389.036999 rejoin 395.742853 22 pairs, ALT-SELECT-B060 row 5593 waiting-hadi",
+  "enqueued_at": 1797051339.6010063
+ },
+ {
+  "job_id": "SKEL-FIX-B054-WORDS",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/SKEL-FIX-B054-WORDS.md",
+   "jobs/ctx/5403.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B054.md": [
+    22150,
+    23279
+   ],
+   "SKEL-FIX-B054-WORDS.md": [
+    0,
+    1721
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "no change: current staging take ASR exact script WER 0 travel p=0.896 (old traveled p=0.571), pace 5.22",
+  "enqueued_at": 1797051383.2201662
+ },
+ {
+  "job_id": "REVIEW-CTX-AUD-B076-R",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/reports/REVIEW-CTX-AUD-B076-R.md",
+   "jobs/ctx/4015.md",
+   "jobs/ctx/5592.md",
+   "jobs/ctx/5597.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B076.md": [
+    17426,
+    17548
+   ],
+   "REVIEW-CTX-AUD-B076-R.md": [
+    0,
+    2332
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-AUD-B076-R: 2 ok / 3 wrong, effective no; redo row 5597",
+  "enqueued_at": 1797051399.037929
+ },
+ {
+  "job_id": "REVIEW-CTX-AUD-B107-R",
+  "author": "ravi",
+  "files": [
+   "context/B107.md",
+   "context/reports/REVIEW-CTX-AUD-B107-R.md",
+   "jobs/ctx/4016.md",
+   "jobs/ctx/5594.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B107.md": [
+    22317,
+    22446
+   ],
+   "REVIEW-CTX-AUD-B107-R.md": [
+    0,
+    2059
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-AUD-B107-R effective yes 5ok/0wrong",
+  "enqueued_at": 1797051435.48682
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261211-235824.json"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 600f805 ledger (2 jobs)",
+  "enqueued_at": 1797051504.2249832
+ },
+ {
+  "job_id": "SWEEP-2358",
+  "author": "ravi",
+  "files": [
+   "context/log_clock_check.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

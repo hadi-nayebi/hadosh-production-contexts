@@ -7,8 +7,15 @@ now=datetime.now(timezone(timedelta(hours=-5))).replace(tzinfo=None)
 bad=[]
 for line in open(path,errors='ignore').readlines()[-20:]:
     m=re.search(r'(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})',line)
+    m2=re.match(r'^- (\d{2}):(\d{2})\b',line)
     if m:
         ts=datetime.strptime(m.group(1)+' '+m.group(2)+':'+m.group(3),'%Y-%m-%d %H:%M')
+    elif m2:
+        ts=now.replace(hour=int(m2.group(1)),minute=int(m2.group(2)),second=0)
+        if (now-ts).total_seconds()>43200: ts+=timedelta(days=1)
+    else:
+        ts=None
+    if ts:
         if (ts-now).total_seconds()>120: bad.append(line.strip()[:100])
 print('now',now.strftime('%H:%M'),'future-stamped lines:',len(bad))
 for b in bad: print('FUTURE:',b)
