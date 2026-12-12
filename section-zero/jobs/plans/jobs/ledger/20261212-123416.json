@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "CTX-HAND-B094d>B094e",
+  "author": "ravi",
+  "files": [
+   "context/B094d.md",
+   "context/B094e.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B094d.md": [
+    70837,
+    84579
+   ],
+   "B094e.md": [
+    76317,
+    82626
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B094d>B094e",
+  "enqueued_at": 1797096644.1200643
+ },
+ {
+  "job_id": "SYNC-MERGE-1234",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/B102.md",
+   "context/B105.md",
+   "context/B106.md",
+   "context/B107.md",
+   "jobs/ctx/1811.md",
+   "jobs/ctx/1819.md",
+   "jobs/ctx/1820.md",
+   "jobs/ctx/1822.md",
+   "jobs/ctx/3235.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B099.md": [
+    55396,
+    55892
+   ],
+   "B102.md": [
+    56900,
+    58280
+   ],
+   "B105.md": [
+    50437,
+    52280
+   ],
+   "B106.md": [
+    74381,
+    76297
+   ],
+   "B107.md": [
+    57240,
+    59618
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1234",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/lesson_id.py"
+  ],
+  "lines_added": 83,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
