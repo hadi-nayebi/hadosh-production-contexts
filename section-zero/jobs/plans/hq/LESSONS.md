@@ -4138,3 +4138,16 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block free6598-6599=2 <10 realloc urgent | 09:05 |
 | L-210 | applied: mints6594-6597 empty fresh 588ba191 | 09:05 |
 | stale-hash | applied: hash gate fresh pull | 09:05 |
+
+## Applied-by - Noema (2026-12-12 09:08 EST, rows 6700,6701,6702,6703,6704,6705,6706,6707,6708,6709,6710,6547,6548,6549)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:08 |
+| L-215 | applied: fresh counts plan_ready=no | 09:08 |
+| L-216 | applied: HQ fresh pull+readback | 09:08 |
+| L-217 Reviews 08:53 | applied: json_writes=0 freeze B041-B048 cited, no execute claimed | 09:08 |
+| L-218 Ravi 08:52 | applied: PLAN decides stamps mints6700-6710 | 09:08 |
+| L-219 Ravi 09:03 | applied: duplicate gap counts once, stamp every copy checked | 09:08 |
+| L-213 | applied: block 6700-6799 free89>=10 | 09:08 |
+| L-210 | applied: mints6700-6710 empty fresh 57a95b11 | 09:08 |
+| stale-hash | applied: hash gate fresh pull | 09:08 |
