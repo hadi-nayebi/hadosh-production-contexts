@@ -1,0 +1,145 @@
+[
+ {
+  "job_id": "NOEMA-U10-B041A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 staging offset measured",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B041A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B041B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 EVENTS BLOCKED live parity",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B041B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B042A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 search pause closed",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B042A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B042B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 film_t0 BLOCKED live",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B042B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 frame BLOCKED confirmation",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 cut pauses closed",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B044A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 duplicate tag BLOCKED",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B044A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B044B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 cabin onset BLOCKED",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B044B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B045A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 clone origin closed",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B045A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B046",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 CPT concepts closed",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B046.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B047",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 axis colour duplicate refilled",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B047.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B048",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B048 C-pass BLOCKED owner",
+  "files": [
+   "section-zero/jobs/plans/context/B048.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B048.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U10-B045B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 hull clean hold closed",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-0035/job-NOEMA-U10-B045B.md"
+  ],
+  "author": "noema"
+ }
+]
