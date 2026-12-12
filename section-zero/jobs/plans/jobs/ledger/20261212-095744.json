@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "CTXREV-0943",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/B074.md",
+   "context/B080.md",
+   "context/B082c.md",
+   "jobs/ctx/6090.md",
+   "jobs/ctx/6091.md",
+   "jobs/ctx/6092.md",
+   "jobs/ctx/6093.md"
+  ],
+  "lines_added": 118,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B050.md": [
+    77430,
+    79603
+   ],
+   "B074.md": [
+    99630,
+    108756
+   ],
+   "B080.md": [
+    79659,
+    82597
+   ],
+   "B082c.md": [
+    54115,
+    54123
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "gapclose B050/B074/B080/B092a plan-ready, review 5 TX yes, lessons L-226-229",
+  "enqueued_at": 1797087096.2415977
+ },
+ {
+  "job_id": "CTX-ASSET-B072",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "jobs/ctx/1660.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B072.md": [
+    98348,
+    104677
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B072: 12 rows (9 assets, 3 OPEN gaps: boat-ray entry 462.9, consumed nodes absent in staging, voice placement)",
+  "enqueued_at": 1797087447.6099205
+ },
+ {
+  "job_id": "SYNC-MERGE-0957",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1654.md",
+   "jobs/ctx/1655.md",
+   "jobs/ctx/1663.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
