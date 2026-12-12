@@ -923,3 +923,6 @@ Review 1809 PASS ok4/wrong1 (stale clock-OPEN, CLK1954 already closed it — che
 
 ## L-080
 HAND1793 B079a>B080: neighbour mismatch closes by decision in BOTH beat files (return tips→fan, cut floor), not by repeating undecided gap. Direct-token only, never connector push_files/Allow card.
+
+## L-081
+Review 1810 PASS ok4/wrong1 (stale absent-primary BLOCKED, cont-takes checked present — check asset_inventory row before repeating BLOCKED); HAND1811 B088>B089 neighbour gap closes by same-card decision in receiving beat, B089>B092 mismatch stays OPEN. Direct-token only, never connector push_files/Allow card.
