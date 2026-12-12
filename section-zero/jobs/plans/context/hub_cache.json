@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 19:36 EST",
+ "refreshed": "2026-12-11 19:40 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -223,9 +223,9 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "0859026",
-   "date": "2026-12-12T00:35:47Z",
-   "msg": "SWEEP-1935 sync/done: push 1 drifted text files (+32 -1 lines HQ.json)"
+   "sha": "b7c98fb",
+   "date": "2026-12-12T00:39:40Z",
+   "msg": "EXEC-B037-PARITY execute/pending: create EXEC-B037-PARITY row 2660 (B037 parity "
   },
   "muse/sz-dashboard": {
    "sha": "e866882",
@@ -276,9 +276,73 @@
    "sha": "2b5818d",
    "date": "2026-12-11T03:23:31Z",
    "msg": "Record full Direction r1 release and measured verification"
+  },
+  "muse/sz-noema-ctx": {
+   "sha": "4be13cd",
+   "date": "2026-12-12T00:29:10Z",
+   "msg": "N-SHARE observe/done-unreviewed: all 740 Noema job docs+patches shared (Hadi 19:"
+  },
+  "muse/sz-beat-B036-parity": {
+   "sha": "20f0e19",
+   "date": "2026-12-12T00:37:06Z",
+   "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   }
  },
  "recent_jobs": [
+  {
+   "sha": "b7c98fb",
+   "date": "2026-12-12T00:39:40Z",
+   "who": "ravi",
+   "msg": "EXEC-B037-PARITY execute/pending: create EXEC-B037-PARITY row 2660 (B037 parity execute on"
+  },
+  {
+   "sha": "712baf5",
+   "date": "2026-12-12T00:38:43Z",
+   "who": "Muse (Ravi)",
+   "msg": "SWEEP-1938 sync/done: push 2 drifted text files (+171 -62 lines CONTEXT_HUB.md hub_cache.j"
+  },
+  {
+   "sha": "f6a598a",
+   "date": "2026-12-12T00:38:41Z",
+   "who": "ravi",
+   "msg": "REVIEW-N-N-152 verify/done: review N-152: 4 ok / 1 wrong, effective no; B067 narration, 12"
+  },
+  {
+   "sha": "eb5ad3d",
+   "date": "2026-12-12T00:37:46Z",
+   "who": "ravi",
+   "msg": "PLAN-B036-PARITY verify/pending: EXEC-B036-PARITY-R2: branch 20f0e19 (speed axis from orig"
+  },
+  {
+   "sha": "abe6c2b",
+   "date": "2026-12-12T00:37:44Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-CPT-B081-B085-RW verify/done: review CTX-CPT-B081-B085: 4 ok/1 wrong, effective"
+  },
+  {
+   "sha": "6342ee1",
+   "date": "2026-12-12T00:37:41Z",
+   "who": "ravi",
+   "msg": "REVIEW-PLAN-VERT-B048-B051-RW verify/done: review PLAN-VERT-B048-B051 (+69 -2 lines 2454.m"
+  },
+  {
+   "sha": "daa44f0",
+   "date": "2026-12-12T00:36:46Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-CPT-B076-B080-RW verify/done: review CTX-CPT-B076-B080: 5 ok / 0 wrong, effecti"
+  },
+  {
+   "sha": "316f4d9",
+   "date": "2026-12-12T00:36:44Z",
+   "who": "ravi",
+   "msg": "FIX-1906 execute/done-unreviewed: CTX.md CITES: never cite a line number from memory (B075"
+  },
+  {
+   "sha": "4c04ccb",
+   "date": "2026-12-12T00:36:42Z",
+   "who": "ravi",
+   "msg": "REVIEW-CTX-CPT-B101-B105-RW verify/done: review CTX-CPT-B101-B105: 5/5 ok, effective yes ("
+  },
   {
    "sha": "0859026",
    "date": "2026-12-12T00:35:47Z",
@@ -344,60 +408,6 @@
    "date": "2026-12-12T00:25:47Z",
    "who": "ravi",
    "msg": "PLAN-VERT-B040-R2 plan/done-unreviewed: r2 B040 amendment: 12 rows + report (+92 -0 lines "
-  },
-  {
-   "sha": "81f201f",
-   "date": "2026-12-12T00:25:22Z",
-   "who": "ravi",
-   "msg": "CTX-CLOCKFIX-B036-B040 observe/done-unreviewed: clockfix: 13 STABLE space/camera rows anno"
-  },
-  {
-   "sha": "d9a0e9e",
-   "date": "2026-12-12T00:25:17Z",
-   "who": "ravi",
-   "msg": "PLAN-VERT-B037-B039-R2 plan/done-unreviewed: PLAN r2 B037-B039: 17 rows, two-clock T0 firs"
-  },
-  {
-   "sha": "65979c4",
-   "date": "2026-12-12T00:23:55Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-1923 sync/done: push 2 drifted text files (+35 -0 lines AGENTS.md HQ.json)"
-  },
-  {
-   "sha": "879ef20",
-   "date": "2026-12-12T00:23:51Z",
-   "who": "ravi",
-   "msg": "DISPATCHER-C-AUDFIX-1923 observe/done: playbook AUD measurement rule (three-failure rule) "
-  },
-  {
-   "sha": "86645c8",
-   "date": "2026-12-12T00:23:48Z",
-   "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B075-RW verify/done: review CTX-AUD-B075: 2 ok / 3 wrong, pulses re-timed, "
-  },
-  {
-   "sha": "7f185db",
-   "date": "2026-12-12T00:22:45Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-1922 sync/done: push 2 drifted text files (+63 -65 lines AGENTS.md COMPLETENESS.json"
-  },
-  {
-   "sha": "3f9973d",
-   "date": "2026-12-12T00:22:42Z",
-   "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B107-RW verify/done: review CTX-AUD-B107: 1 ok / 4 wrong, effective no (+65"
-  },
-  {
-   "sha": "d59cdd9",
-   "date": "2026-12-12T00:21:41Z",
-   "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B037-PASTE-RW verify/done: review CTX-AUD-B037-PASTE: 4 ok / 1 wrong (cut p"
-  },
-  {
-   "sha": "dad4584",
-   "date": "2026-12-12T00:20:53Z",
-   "who": "ravi",
-   "msg": "REVIEW-CTX-AUD-B038-RW verify/done: review CTX-AUD-B038: 5 ok/0 wrong, pulse cues proven n"
   }
  ],
  "merge": {
@@ -434,6 +444,21 @@
    "only_here": 0,
    "other_version": 1,
    "examples": [],
+   "truncated": false
+  },
+  "muse/sz-noema-ctx": {
+   "only_here": 740,
+   "other_version": 30,
+   "examples": [
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-B011-015.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-B016-020.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-B021-025.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-B026-031.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-CONTEXT-ChatGPT-established.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-INTEGRATE-ravi-zero.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-VERIFY-ravi-zero.md",
+    "section-zero/jobs/plans/jobs/noema-ravi-fix/JOB-arc-tag-b021-035-n234.md"
+   ],
    "truncated": false
   }
  },
@@ -472,7 +497,7 @@
   "muse/sz-b094e-094j-r": "0a64a5c53f744d12f8f0b35a95be25ee00741133",
   "muse/sz-b108-109": "3aa3be8460b43f95242e295f315ed57ab7ed24db",
   "muse/sz-b108-109-r": "8698a8687d79c4d8fc735147d72e8b762614a011",
-  "muse/sz-beat-B036-parity": "2b2708213db13fd87f12c95ac4107f2e0e198a0e",
+  "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B039": "12475aea7be571c0257a4ce83d7088e28ed07144",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
   "muse/sz-cam-lock": "e17114f88fce81c6184e75b9bea57fe406048015",
@@ -485,7 +510,7 @@
   "muse/sz-fix-b012": "a4f3f914ec41ea7a8710d3fd144d8cdc3c1f1fcd",
   "muse/sz-fix-b032": "e9cdfd2065446baed5762be373507759dfff014c",
   "muse/sz-fix-twice": "bda35c5d139e0e01d0cf574af200fa880675183d",
-  "muse/sz-jobs": "08590266e918ad780e5eea09f886027fe1bf8f91",
+  "muse/sz-jobs": "b7c98fb69bbd3cf0f7dca62bcd8cf328721c6c35",
   "muse/sz-jobs-test-p134-rv2": "ed9bd8fc07c72bf2fcc33326dcaecaffa81711b6",
   "muse/sz-lbl-1": "944ebce90d5daf0533b75a210a1bf4d2a746055e",
   "muse/sz-music-full": "c58b39ba47561c16941b916e1cd309d70dfecbfc",
@@ -653,5 +678,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 2
+ "calls": 7
 }

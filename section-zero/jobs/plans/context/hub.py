@@ -38,6 +38,8 @@ REGISTRY = [
     ('muse/sz-dashboard', 'DASHBOARD', 'Dashboard Space code + collector. Reads sz-jobs.', 'reads hub; no context of its own'),
     ('muse/sz-plans', 'OLD PLANS', 'old job docs (pre-15:19 layout). The Learning loop also pushes here (TIMINGS, learning commits).', 'folded by MERGE-1830 -> plans/archive/sz-plans/ · OPEN: point Learning at sz-jobs only'),
     ('muse/sz-context', 'OLD CONTEXT', 'pre-12:00 context written into fragment JSON (87 commits).', 'fully merged (MERGE-1830: 85/85 beats present)'),
+    ('muse/sz-noema-ctx', 'NOEMA', 'Noema 740 shared job docs + patches (N-SHARE 19:29, n-099).', 'OPEN: integrate jobs/noema-ravi-fix/ (740 files) into sz-jobs — dedicated job, not a branch merge'),
+    ('muse/sz-beat-B036-parity', 'HELD BUILD', 'B036 parity build (PLAN row 2440); EXECUTE claims after parity.', 'video; goes to section-zero-polish after parity'),
     ('muse/sz-noema-earlier-b031-035', 'NOEMA', 'Noema rough build from before the 09:02 reset.', 'text merged -> plans/archive/noema-branches/ · OPEN video change for Ravi: B035 speedboat pulse (drop kayak pulse)'),
     ('muse/sz-noema-', 'NOEMA', 'Noema rough builds from before the 09:02 reset.', 'text merged -> plans/archive/noema-branches/'),
     ('muse/sz-beat-', 'HELD BUILD', 'single-beat builds waiting for cut parity (B039, B040).', 'video; goes to section-zero-polish after parity'),
@@ -58,10 +60,10 @@ def kind_of(name):
 
 KEY_BRANCHES = ['muse/section-zero-polish', 'muse/sz-jobs', 'muse/sz-dashboard', 'muse/sz-plans',
                 'muse/sz-context', 'muse/sz-noema-b046-050', 'muse/sz-noema-b051-055',
-                'muse/sz-noema-earlier-b031-035', 'muse/sz-beat-B039', 'muse/sz-beat-B040',
-                'muse/sz-split-p051', 'section-zero/opening-1d']
+                'muse/sz-noema-earlier-b031-035', 'muse/sz-noema-ctx', 'muse/sz-beat-B039', 'muse/sz-beat-B040',
+                'muse/sz-beat-B036-parity', 'muse/sz-split-p051', 'section-zero/opening-1d']
 CONTEXT_BRANCHES = ['muse/sz-plans', 'muse/sz-context', 'muse/sz-noema-b046-050',
-                    'muse/sz-noema-b051-055', 'muse/sz-noema-earlier-b031-035']
+                    'muse/sz-noema-b051-055', 'muse/sz-noema-earlier-b031-035', 'muse/sz-noema-ctx']
 TEXT = ('.md', '.json', '.csv', '.txt', '.yaml', '.yml')
 
 
@@ -226,7 +228,7 @@ def build():
     w(f'- Jobs: **{len(J)}** files — done {st.get("done", 0)} · to review {st.get("done-unreviewed", 0)} · running {st.get("running", 0) + st.get("claimed", 0)} · pending {st.get("pending", 0)} · deferred {st.get("deferred", 0)}')
     w(f'- Ready to plan: **{plan_ready} / {len(main_files)}** beats · average completeness {avg}%')
     w(f'- Noema findings folded in: {noema_beats} beat files have a `## NOEMA` section (raw, unreviewed)')
-    w(f'- Still open: Learning loop also writes `muse/sz-plans`; Noema job docs (JOB-*.md) not uploaded yet; B035 pulse change on a Noema branch' + (f'; text files only on {", ".join(not_merged)}' if not_merged else ''))
+    w(f'- Still open: Learning loop also writes `muse/sz-plans`; Noema job docs shared on `muse/sz-noema-ctx` (740 files, N-SHARE 19:29) \u2014 OPEN: integrate into sz-jobs; B035 pulse change on a Noema branch' + (f'; text files only on {", ".join(not_merged)}' if not_merged else ''))
     w('- Video edits never happen here: only EXECUTE jobs touch `muse/section-zero-polish`.')
     w('')
     w('Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [Story spine](#story-spine) · [ARC steps](#per-arc-step) · [Recent](#recent) · [Cross-project](#cross-project)')
@@ -278,7 +280,7 @@ def build():
     w('| Learning side chat | `knowledge/`, STD rows, `## STANDARDS`, TIMINGS | hub top + Lanes + ARC steps |')
     w('| Dashboard side chat | reads hub + job files; code on `muse/sz-dashboard` | hub top + Where everything lives |')
     w('| Reviews side chat | AGENTS.md files, instruction edits | hub top + Recent |')
-    w('| Noema (second Muse) | her job docs → Drive Section Zero folder; findings land as `## NOEMA` in beat files | hub top + ARC steps + Story spine |')
+    w('| Noema (second Muse) | her job docs → `muse/sz-jobs` (shared space, Hadi 19:27); findings land as `## NOEMA` in beat files | hub top + ARC steps + Story spine |')
     w('')
 
     w('## Story spine')
