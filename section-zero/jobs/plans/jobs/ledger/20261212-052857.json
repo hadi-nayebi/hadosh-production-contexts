@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "ATOM-GAP-B093-B094",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6165.md",
+   "jobs/ctx/6166.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    7659,
+    8478
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "gap B093->B094 0.901->0.650, spool 1797071169733 (14 files), RUNTIME_BUDGET row",
+  "enqueued_at": 1797071203.5319855
+ },
+ {
+  "job_id": "ATOM-B029-DENSITY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6118.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B029 density re-measured 72.1% (6.73 s speech / 9.333 s), no change (row 6118)",
+  "enqueued_at": 1797071224.4159524
+ },
+ {
+  "job_id": "SYNC-MERGE-0528",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1618.md",
+   "jobs/ctx/1619.md",
+   "jobs/ctx/1620.md",
+   "jobs/ctx/1627.md",
+   "jobs/ctx/1629.md",
+   "jobs/ctx/2027.md",
+   "jobs/ctx/2028.md",
+   "jobs/ctx/2029.md",
+   "jobs/ctx/2049.md",
+   "jobs/ctx/2050.md",
+   "jobs/ctx/2183.md",
+   "jobs/ctx/2184.md",
+   "jobs/ctx/2185.md",
+   "jobs/ctx/2186.md",
+   "jobs/ctx/2187.md",
+   "jobs/ctx/2188.md",
+   "jobs/ctx/2189.md",
+   "jobs/ctx/2190.md",
+   "jobs/ctx/2191.md",
+   "jobs/ctx/2192.md",
+   "jobs/ctx/2193.md",
+   "jobs/ctx/2194.md",
+   "jobs/ctx/2305.md",
+   "jobs/ctx/5221.md",
+   "jobs/ctx/5223.md",
+   "jobs/ctx/5225.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 26 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0528",
+  "author": "ravi",
+  "files": [
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
