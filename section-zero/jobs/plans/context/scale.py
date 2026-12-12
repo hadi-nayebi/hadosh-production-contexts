@@ -58,11 +58,14 @@ w=s['workers']; since=s.get('since_back',99)
 if unmeasured:
     act=f'hold - quality unmeasured ({rev1} reviews last hour, need 10)'
 elif gh<1500 or to>=3:
-    s['workers']=max(6,w-2); act=f'-2 (gh {gh}, timeouts {to})'
+    s['workers']=max(4,w-2);  # TLDR-1438 floor was 6, never shed load
+    act=f'-2 (gh {gh}, timeouts {to})'
 elif cap>0.8:
-    s['workers']=max(6,w-2); act=f'-2 (machine at {round(cap*100)}% > 80%)'
+    s['workers']=max(4,w-2);  # TLDR-1438 floor was 6, never shed load
+    act=f'-2 (machine at {round(cap*100)}% > 80%)'
 elif s['last_speed'] and (speed<s['last_speed']*0.9 or (s['rate'] is not None and rate1 is not None and rate1<s['rate']-10)):
-    s['ceiling']=w; s['workers']=max(6,w-2); s['since_back']=0; act=f'-2 (slowed {s["last_speed"]}->{speed}; ceiling {w})'
+    s['ceiling']=w; s['workers']=max(4,w-2);  # TLDR-1438 floor was 6, never shed load
+    s['since_back']=0; act=f'-2 (slowed {s["last_speed"]}->{speed}; ceiling {w})'
 elif since<3 and s.get('ceiling') and w+2>=s['ceiling']:
     s['since_back']=since+1; act=f'hold below ceiling {s["ceiling"]} (re-probe in {15-5*(since+1)} min)'
 elif w>=24: act='at hard cap 24'

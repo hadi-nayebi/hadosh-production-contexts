@@ -26,6 +26,7 @@ def fm(path):
             sub = None
     # Reviews-landing 01:30: only staging-writer families own a sz-next landing (stage_writer.py header); an OBSERVE row
     # that merely MENTIONS another row's "landing owed" (RECIPE-AUDIO-B094a -> ALT-ADD-B094a) is not debt itself.
+    out['_target_none'] = 'Target: none' in t
     out['_landing_owed'] = str(out.get('family', '')).upper().startswith(('ALT', 'SKEL-FIX', 'ATOM', 'EXEC', 'LAYER', 'TX-EXEC')) and bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
@@ -80,6 +81,9 @@ _rep = os.path.join(os.path.dirname(D.rstrip('/')), 'context', 'reports')
 _missing_rep = [j.get('id') for j in jobs if j.get('status') == 'done-unreviewed' and isinstance(j.get('id'), str) and not os.path.exists(os.path.join(_rep, j['id'].strip('f"') + '.md'))]
 res['missing_producer_reports'] = len(_missing_rep)
 res['missing_producer_report_ids'] = _missing_rep[:20]
+# REV-1443 RETURN: no-diff GAPCLOSE (row 7035 Target: none, gaps_open already 0) counted, never credited.
+_noop=[j.get('id') for j in jobs if j.get('status')=='done-unreviewed' and str(j.get('id','')).startswith('GAPCLOSE') and j.get('_target_none')]
+res['noop_gapclose']=len(_noop); res['noop_gapclose_ids']=_noop[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)

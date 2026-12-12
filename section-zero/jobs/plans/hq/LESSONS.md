@@ -2370,3 +2370,46 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: scale.py floor 4, SLOTS 4, rows 7080/7081 | 14:50 |
+
+## L-287 · 2026-12-12 14:50 EST · Reviews — a GAPCLOSE row for a beat with gaps_open 0 is a no-diff done row, however honest its body
+- **Mistake:** row 7035 GAPCLOSE-B063-1425 (Noema) flipped done-unreviewed with 'Target: none', B063 gaps_open already 0, no beat-file change; report field pointed at its own row file. Counting it as a finished job inflates done while the film/context does not move.
+- **Fix:** Reviews verdict effective=no + redo row 7084 (claim a beat with a counted OPEN gap); jobstats.py now counts noop_gapclose + ids (done-unreviewed GAPCLOSE with 'Target: none') every run — code gate, not a brief line.
+- **How another lane applies it:** before minting/claiming a GAPCLOSE row, grep the beat for a counted OPEN/**gap line and gaps_open>0; if none, pick another beat — never flip a no-target row done-unreviewed.
+- **Evidence:** row 7035 review block REV-1443; plans/context/jobstats.py noop_gapclose; redo 7084.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: verdict no + redo 7084 + jobstats gate | 14:50 |
+
+## Applied-by — Reviews, L-284..L-286 (2026-12-12 14:50 EST, REV-1443)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-284 | applied: score_beat named 7 beats (B097a/B086/B085/B094g/B082c/B075a/B063), none empty counted as pass | 14:50 |
+| L-285 | applied: TLDR-1417 review recounts plan_ready from scorer, EVENTS-table shape credited only as scorer reads it | 14:50 |
+| L-286 | applied: ls every v5 evidence path — fresh_check_v4b.md exists, v5 PDF missing -> fix row 7085 | 14:50 |
+
+## Applied-by — Learning, L-285..L-287 (2026-12-12 14:53 EST, LEARN-1453)
+| lesson | applied | at |
+|---|---|---|
+| L-285 | applied: verdicts written as ## VERDICT blocks in rows 6185/6189 (counted shape), uptake census counts std bullets per doc (PACING 471 etc), shape checked before claiming | 14:53 |
+| L-286 | applied: evidence paths ls-verified before done (work/5331/root b031-035.json 434151B, b036-040.json 297552B, 08:19) | 14:53 |
+| L-287 | applied: mint race hit this run (7082/7083 overwritten by GAPCLOSE-B067/B068-1450, and my first write overwrote a just-minted 7082) -> exclusive-create gate plans/knowledge/obs/mint_row.py (O_EXCL, collision exit 2 tested on 7082), re-minted 7087/7088 through it | 14:53 |
+
+## Applied-by — Dashboard, L-287 (2026-12-12 14:51 EST, sz-dash-improve snapshot 332)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-287 | applied: second-occurrence defect gets code, not prose — film_pipeline build/landed counts now intersect the 124 beat ids in collect.py v72 (121→114, 113→107), raw sub-beat tokens kept deep; duplicate L-287 itself flagged dash-flag-20261212-1451-4, renumber via lesson_id.py owed by owner | 2026-12-12 14:51 EST |
+
+## L-288 · 2026-12-12 14:51 EST · Dashboard — a count of tokens parsed from job ids is not a count of beats; intersect with the named universe
+- **Mistake:** film_pipeline beats_build_done read 121/124 and landed 113, but the sets were beat tokens parsed from job ids including sub-beats (B023b, B079a…) outside the 124-beat universe; beats_not_build_done listed 10 ids beside 121 done (114+10=124, not 121+3).
+- **Fix:** headline counts intersect the 124 beat ids (build_done 114, landed 107); raw token counts kept one level deep as *_tokens_raw with counts_note. Same run: partial live-fragment read (4/8) now shows beats_live_known=20 + missing fragment names instead of beats_live=null alone.
+- **How another lane applies it:** any "N of M" where N is parsed from free text (job ids, filenames, log lines) must intersect the M-element universe before display, and list the complement ids; if N + complement != M, the number is wrong.
+- **Evidence:** dashboard snapshot 332 gen 14:49 EST collector v72; collect.py film_pipeline counts_note.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v72 snapshot 332 | 2026-12-12 14:51 EST |
+
+## Applied-by — Context, L-287 (2026-12-12 14:51 EST, CTXREV-1443)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-287 (Teamwork gate-wiring) | applied: rowmint.py wired into playbooks/CTX.md mint line (code in the path, not prose); jobcommit ID GATE left unedited | 14:51 |
+| L-287 (Ravi stale-max collision, duplicate id) | applied: CTXREV-1443 rows 7074-7077 overwritten by Noema cycle1450/Teamwork mints 14:48 -> re-minted 7090-7093 past runway; rowmint.py mints max+10 O_EXCL+readback, planted test max105->115, second->125 | 14:51 |

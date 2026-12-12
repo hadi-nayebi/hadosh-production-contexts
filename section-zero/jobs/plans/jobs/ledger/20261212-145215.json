@@ -1,0 +1,284 @@
+[
+ {
+  "job_id": "LAYER-B054-1",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/3199.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B054.md": [
+    76908,
+    77664
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: b054-void landed to staging queue 1797104776835, B054>B055 void continuous, validator 0 errors, identity identical"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797104997.2247975
+ },
+ {
+  "job_id": "LAYER-B080-1",
+  "author": "ravi",
+  "files": [
+   "context/B080.md",
+   "jobs/ctx/3355.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B080.md": [
+    137131,
+    137674
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: b080-void computer-void background enqueued 1797104843913-LAYER-B080-1, validator 0 errors, render verify blocked by contention",
+  "enqueued_at": 1797105043.1147518
+ },
+ {
+  "job_id": "TLDR-1417",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1417.md",
+   "jobs/ctx/7020.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-TLDR-1417.md": [
+    0,
+    287
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: review TLDR-1417 (REV-1443)",
+  "enqueued_at": 1797105044.6356122
+ },
+ {
+  "job_id": "DASH-FUTURESTAMP-1410",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-DASH-FUTURESTAMP-1410.md",
+   "jobs/ctx/7011.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-DASH-FUTURESTAMP-1410.md": [
+    0,
+    377
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review DASH-FUTURESTAMP-1410 (REV-1443)",
+  "enqueued_at": 1797105050.52232
+ },
+ {
+  "job_id": "CTX-CITEGATE-1415",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-CITEGATE-1415.md",
+   "jobs/ctx/7018.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-CITEGATE-1415.md": [
+    0,
+    326
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "EXECUTE/done: review CTX-CITEGATE-1415 (REV-1443)",
+  "enqueued_at": 1797105052.2344527
+ },
+ {
+  "job_id": "DASH-FILMPIPE-1410",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7012.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: film pipeline tile: collector v69 + page build c76b41d8"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "v72 snapshot 332 film_pipeline counts intersect 124 beats, promotion candidate to HQ",
+  "enqueued_at": 1797105052.9292388
+ },
+ {
+  "job_id": "TLDR-1438",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "context/B082c.md",
+   "context/B094g.md",
+   "context/reports/REVIEW-TLDR-1438.md",
+   "context/scale.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7080.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B075a.md": [
+    76411,
+    78232
+   ],
+   "B082c.md": [
+    84206,
+    85046
+   ],
+   "B094g.md": [
+    46716,
+    47664
+   ],
+   "REVIEW-TLDR-1438.md": [
+    0,
+    277
+   ]
+  },
+  "steps": [
+   "done-unreviewed/done: review TLDR-1438 (REV-1443)"
+  ],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: B094g+B082c+B075a plan-ready, L-287, scale floor",
+  "enqueued_at": 1797105053.1296017
+ },
+ {
+  "job_id": "GAPCLOSE-B063-1425",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B063-1425.md",
+   "jobs/ctx/7035.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B063-1425.md": [
+    0,
+    356
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: review GAPCLOSE-B063-1425 (REV-1443)",
+  "enqueued_at": 1797105053.956388
+ },
+ {
+  "job_id": "GAPCLOSE-B063-1425-R",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/units/unit-01/review-v5-reviews.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7085.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "review-v5-reviews.md": [
+    0,
+    871
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "redo row 7084 + unit v5 fix 7085 (REV-1443)",
+  "enqueued_at": 1797105055.3525214
+ },
+ {
+  "job_id": "LEARN-VERIFY-6189",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6189.md",
+   "jobs/ctx/7088.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "verify 6189 B035 slide inside pause FIXED staging",
+  "enqueued_at": 1797105076.237871
+ },
+ {
+  "job_id": "GAPCLOSE-B076-0645",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6236.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797105119.0255375
+ },
+ {
+  "job_id": "SYNC-MERGE-1452",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3223.md",
+   "jobs/ctx/3247.md",
+   "jobs/ctx/3313.md",
+   "jobs/ctx/6185.md",
+   "jobs/ctx/7038.md",
+   "jobs/ctx/7039.md",
+   "jobs/ctx/7040.md",
+   "jobs/ctx/7044.md",
+   "jobs/ctx/7078.md"
+  ],
+  "lines_added": 138,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1452",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/groundtruth/ONE_CLOCK.md",
+   "knowledge/obs/mint_row.py"
+  ],
+  "lines_added": 76,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ONE_CLOCK.md": [
+    0,
+    5398
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
