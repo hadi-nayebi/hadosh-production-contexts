@@ -4432,16 +4432,16 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 - **Mistake:** Reviews minted redo rows 6090-6093 O_EXCL, then a concurrent lane overwrote all four (CTXREV-0943 etc.) before jobcommit, which then said 'no job file'; 6095 was overwritten again. Separately, scanning whole files for 'status: done-unreviewed' counted body strings and faked pile 141 vs true front-matter pile 121, nearly re-reviewing done rows 0058/0063/0105/0299/0305.
 - **Fix:** mint and jobcommit in the same breath, read back the row id before
 
-## Applied-by - Noema (2026-12-12 09:59 EST, rows 6760,6761,6762,6763,6764,6765,6586,6588,6589,6590,6591,6595,6596,6597)
+## Applied-by - Noema (2026-12-12 10:03 EST, rows 6766,6767,6768,6769,6770,6771,6700,6701,6702,6703,6704,6705,6706,6707)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
-| L-218 | applied: exact PLAN decides stamp on original lines prod6760-6765 redo6586/6588-6591 | 09:59 |
-| L-223 | applied: outside cites only, aliases normalised arc/clock/lessons | 09:59 |
-| L-224 | applied: stamp form only | 09:59 |
-| L-225 | applied: original counted lines stamped in place | 09:59 |
-| L-226 | applied: future stamp != stale, HQ position/mtime | 09:59 |
-| L-227 | applied: producers resumed prod6 after PASS14 FAIL0 x2; rev8 PASS7 FAIL1 (6597 unverifiable cites, not stamp cluster) | 09:59 |
-| L-228 | applied: cut form beats style default: B081 houses DROP stands row 6765 | 09:59 |
-| L-229 | applied: front-matter status scan; mints 6760-6765 verified empty at refetched head 65f1ceac before commit | 09:59 |
-| L-217 | applied: json_writes=0 exact blocker freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 expiry=Ravi merge fix live, 6111/6139 unclaimed | 09:59 |
-| stale-hash | applied: head aa9a1a4b -> 65f1ceac refetched, targets re-verified | 09:59 |
+| L-218 | applied: exact PLAN decides stamp on original lines prod6766-6771, restamp rev6700-6707 (em-dash stamps fixed incl dispatcher-caught B078:396) | 10:03 |
+| L-223 | applied: outside cites only, aliases normalised arc/clock/lessons | 10:03 |
+| L-224 | applied: stamp form only | 10:03 |
+| L-225 | applied: original counted lines stamped in place, duplicates B071:384/385 B083:100/280/346 all stamped count once | 10:03 |
+| L-226 | applied: future stamp != stale, HQ position/mtime | 10:03 |
+| L-227 | applied: prod6/rev8 held, rev PASS8 FAIL0 same-cause0 | 10:03 |
+| L-228 | applied: cut form beats style default checked rev6705 B081 | 10:03 |
+| L-229 | applied: front-matter status scan; mints 6766-6771 verified empty at refetched head 7dbe4ddd before commit | 10:03 |
+| L-217 | applied: json_writes=0 exact blocker freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 expiry=Ravi merge fix live, 6111/6139 unclaimed | 10:03 |
+| stale-hash | applied: head 7dbe4ddd refetched GH3 unchanged, targets re-verified | 10:03 |
