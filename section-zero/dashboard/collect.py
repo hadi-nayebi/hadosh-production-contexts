@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 48
+VERSION = 50
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1287,7 +1287,11 @@ def origins(jl, sx, nq):
         if os.path.exists(qf): main_last = mtime(qf)
     except Exception: pass
     if hq_main_last is not None and (main_last is None or hq_main_last > main_last): main_last = hq_main_last
-    rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(main_last) if main_last else None,
+    # v49: HQ writers stamp minutes ahead (main 05:21 on a 05:16 snapshot);
+    # clamp the shown time like context/learning, flag the future stamp.
+    main_future = bool(main_last and main_last > NOW)
+    if main_future: main_last = NOW
+    rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(main_last) if main_last else None, 'future_stamp': main_future,
                  'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'hq silent', 'status_note': 'HQ.json/QUEUE only — main chat work elsewhere is not counted here',
                  # v32: QUEUE.md unchanged since 12:46 — its P148/P150 'held,
                  # not plan-ready' reasons are stale (13 plan-ready now);
@@ -1379,11 +1383,14 @@ def origins(jl, sx, nq):
     except Exception: pass
     if rev_times:
         rev_last_dt = max(rev_times)
+        # v49: rev_last was hm() of the unclamped dt (05:22 on a 05:16
+        # snapshot, age_min then wrapped to 1434 beside '0 min ago').
+        rev_future = rev_last_dt > NOW
+        if rev_future: rev_last_dt = NOW
         rev_last = hm(rev_last_dt)
-        if rev_last_dt > NOW: rev_last_dt = NOW
         rev_min = max(0, round((NOW - rev_last_dt).total_seconds() / 60))
         rev_h = sum(1 for t in rev_times if t >= lo)
-        rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last,
+        rows.append({'origin': 'reviews', 'label': 'Reviews side chat', 'last_activity': rev_last, 'future_stamp': rev_future,
                      'last_hour_jobs': rev_h, 'status': 'active' if rev_min < 30 else 'quiet' if rev_min < 70 else 'silent',  # v43: 15-min loop; <70 active hid >60 silence (FIND d), align learning
                      'detail': f"last run {rev_last} ({rev_min} min ago); {rev_h} runs last hour; sz-reviews-git-memory loop",
                      'source': src(glog, {'also': 'plans/review/obs/ (stale since 08:53)'})})
@@ -1639,6 +1646,13 @@ def main():
                                           for _k2 in jl['counts'] if _bpst.get(_k2, 0) != jl['counts'].get(_k2, 0)}
             if jl['by_pass_status_delta']:
                 jl['by_pass_note'] = (jl['by_pass_note'] + '; ' if jl['by_pass_note'] else '') + 'status delta = rows flipped between counts scan and by_pass rescan'
+            # v50: two scans seconds apart disagreed on the page (05:37 total
+            # 4424 vs by_pass_sum 4425, delta named but still two truths).
+            # The by_pass scan is the later one: counts/total follow it, so
+            # every jobs number on the page sums to the same total.
+            jl['counts'] = {k: _bpst.get(k, 0) for k in jl['counts']}
+            jl['total'] = _bps; jl['by_pass_delta'] = 0
+            jl['counts_source'] = 'job files front matter (by_pass scan, latest; counts/total/by_pass one scan)'
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
         # regenerates the view died with run|793 at ~17:32 and has not rerun).
@@ -1669,7 +1683,9 @@ def main():
         # 235/pending 0 against files 415/313/218 and Ravi panel in the
         # same snapshot. Headline = job files; STATS kept as stats_*.
         sx['stats_reviewed'] = sx.get('reviewed'); sx['stats_effective'] = sx.get('effective')
-        sx['stats_pending_review'] = sx.get('pending_review'); sx['stats_rows'] = sx.get('rows')
+        sx['stats_pending_review'] = None  # v50: STATS.csv holds reviewed rows only, its pending 0 read beside files pending_review=200 as 'none waiting'
+        sx['stats_pending_note'] = 'STATS.csv is reviewed-rows only; pending_review headline is job files'
+        sx['stats_rows'] = sx.get('rows')
         sx['reviewed'] = jf.get('reviewed'); sx['effective'] = jf.get('effective')
         sx['pending_review'] = jf.get('done_unreviewed')
         # rows/other_verdicts must follow the headline source too: leaving
@@ -1764,7 +1780,7 @@ def main():
         _uniq_ids = list(dict.fromkeys(_ids))
         _missing = sorted((i for i in _uniq_ids if i not in _applied_ids), key=lambda i: int(i[2:]))
         _dup_ids = sorted({i for i in _ids if _ids.count(i) > 1})
-        lessons = {'total': len(_uniq_ids), 'latest': _uniq_ids[-1] if _uniq_ids else None,
+        lessons = {'total': len(_uniq_ids), 'latest': max(_uniq_ids, key=lambda i: int(i[2:])) if _uniq_ids else None,  # v50: max id, not last-in-file (L-167 landed after L-170)
                    'duplicate_ids': _dup_ids,  # v39: dedupe must not hide id collisions (L-112 x2)
                    'dashboard_applied': len(_uniq_ids) - len(_missing),
                    'dashboard_missing': _missing,
@@ -1898,9 +1914,14 @@ def main():
             _wd = NOW.replace(hour=_wh, minute=_wm, second=0, microsecond=0)
             if _wd > NOW + datetime.timedelta(minutes=5): _wd -= datetime.timedelta(days=1)
             _wage = max(0, round((NOW - _wd).total_seconds() / 60))
-        snap['workers'] = {'running': int(_m.group(1)) if _m else None, 'slots': _slots, 'log_age_min': _wage, 'stale': bool(_wage is not None and _wage > 15),
+        _wstale = bool(_wage is not None and _wage > 15)
+        # v50: a stale log line read as current '6/6' beside agents_running_all=5
+        # (05:37 snapshot, log_at 05:06 age 31m). Stale = no current running
+        # number: running/delta null, the log's own value kept as log_running.
+        snap['workers'] = {'running': None if _wstale else (int(_m.group(1)) if _m else None), 'slots': _slots, 'log_age_min': _wage, 'stale': _wstale,
+                           'log_running': int(_m.group(1)) if _m else None,
                            'log_slots': int(_m.group(2)) if _m else None, 'log_at': _tm.group(1) if _tm else None,
-                           'delta': (int(_m.group(1)) - _slots) if _m else None,
+                           'delta': None if _wstale else ((int(_m.group(1)) - _slots) if _m else None),
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
@@ -1921,8 +1942,11 @@ def main():
                     # rolling back a day invented age_min=1141 beside 113 msgs/h.
                     _r['age_min'] = None; _r['age_note'] = f"future stamp {_la} — age unknown, clock fault flagged"
                     continue
-                if _d > NOW + datetime.timedelta(minutes=5): _d -= datetime.timedelta(days=1)
-                _r['age_min'] = max(0, round((NOW - _d).total_seconds() / 60))  # HH:MM stamp rounded/skewed <5m ahead = age 0, not 1440
+                # v49: skew window 5m was too small — writers stamp 6m ahead
+                # (reviews 05:22 at 05:16) and age wrapped to 1434. Future
+                # within 30m = skew, age 0; further ahead = yesterday/clock.
+                if _d > NOW + datetime.timedelta(minutes=30): _d -= datetime.timedelta(days=1)
+                _r['age_min'] = max(0, round((NOW - _d).total_seconds() / 60))
     except Exception as e:
         errors.append(f'origins age: {type(e).__name__}: {e}')
     # v36: routed flags register (D/FLAGS.md) so the page can show open/escalated flags (Hadi 01:15/01:17).
