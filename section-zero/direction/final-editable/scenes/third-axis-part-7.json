@@ -1,6 +1,51 @@
 {
   "layers": [
     {
+      "id": "grid-light-on-clay",
+      "type": "group",
+      "box": [
+        13,
+        431,
+        1023,
+        301
+      ],
+      "css": {
+        "background": "radial-gradient(ellipse at 47% 51%, #b5fffa8d 0%,#8be5ff42 43%, transparent 69%)",
+        "mixBlendMode": "screen"
+      },
+      "tracks": {
+        "opacity": [
+          [
+            5.68,
+            0
+          ],
+          [
+            6.75,
+            0.8
+          ],
+          [
+            9,
+            0.3
+          ],
+          [
+            12.5,
+            0
+          ]
+        ],
+        "y": [
+          [
+            5.68,
+            431
+          ],
+          [
+            10.4,
+            344
+          ]
+        ]
+      },
+      "children": []
+    },
+    {
       "id": "floating-reference-grid",
       "type": "shape",
       "shapes": [
@@ -24,7 +69,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-01-alpha"
@@ -50,7 +95,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-02-alpha"
@@ -76,7 +121,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-03-alpha"
@@ -102,7 +147,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-04-alpha"
@@ -128,7 +173,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-05-alpha"
@@ -154,7 +199,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-06-alpha"
@@ -180,7 +225,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-07-alpha"
@@ -206,7 +251,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-08-alpha"
@@ -232,7 +277,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-09-alpha"
@@ -258,7 +303,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-08-alpha"
@@ -284,7 +329,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-07-alpha"
@@ -310,7 +355,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-06-alpha"
@@ -336,7 +381,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-05-alpha"
@@ -362,7 +407,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-04-alpha"
@@ -388,7 +433,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-03-alpha"
@@ -414,7 +459,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-02-alpha"
@@ -440,7 +485,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-01-alpha"
@@ -466,7 +511,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-01-alpha"
@@ -492,7 +537,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-19-alpha"
@@ -518,7 +563,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-20-alpha"
@@ -544,7 +589,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-05-alpha"
@@ -570,7 +615,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-22-alpha"
@@ -596,7 +641,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-23-alpha"
@@ -622,7 +667,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-09-alpha"
@@ -648,7 +693,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-23-alpha"
@@ -674,7 +719,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-22-alpha"
@@ -700,7 +745,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-05-alpha"
@@ -726,7 +771,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-20-alpha"
@@ -752,7 +797,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-19-alpha"
@@ -778,7 +823,7 @@
               }
             ]
           ],
-          "stroke": "#44dfff27",
+          "stroke": "#54e9ff47",
           "width": 6,
           "alpha": {
             "use": "grid-01-alpha"

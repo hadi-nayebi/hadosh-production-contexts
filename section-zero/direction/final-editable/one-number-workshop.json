@@ -170,6 +170,40 @@
         ["closing-size", 0.4],
         0
       ]
+    ],
+    "workshop-push": [
+      [0, 1],
+      [4.8, 1.033],
+      [9.36, 1.043],
+      [13, 1.056],
+      [16.2, 1.083],
+      [19.6, 1.083],
+      [22.9, 1.055],
+      [28.16, 1.037],
+      [30.66, 1]
+    ],
+    "workshop-pan": [
+      [0, 0],
+      [4.8, 0],
+      [7, 8],
+      [9.36, 8],
+      [13, 0],
+      [16.2, -22],
+      [19.6, -22],
+      [22.9, -16],
+      [28.16, -6],
+      [30.66, 0]
+    ],
+    "workshop-tilt": [
+      [0, 0],
+      [4.8, -6],
+      [9.36, -9],
+      [13, -10],
+      [16.2, -18],
+      [19.6, -18],
+      [22.9, -7],
+      [28.16, 0],
+      [30.66, 0]
     ]
   },
   "cues": {
@@ -1131,6 +1165,18 @@
     },
     "upright-language-models": {
       "src": "assets/opening/language-models.webp"
+    },
+    "meaning20": {
+      "src": "assets/tabletop-polish/meaning20.webp",
+      "sha256": "eb83c4d325fc14da2fd91bc4caf2e1a648c5959c3da21a580e3e803a680374bf"
+    },
+    "lamp-bulb-cold": {
+      "src": "assets/opening/lamp-bulb-cold.webp",
+      "sha256": "4b8521866f300d2006d4026f0b5c0c09201fb1702b2203f09e7e59cc3cef0f8b"
+    },
+    "lamp-bulb-lit": {
+      "src": "assets/opening/lamp-bulb-lit.webp",
+      "sha256": "53b5eaf9dd930f981d5b93d2b9adf774636119aa8b03cb82dbcd8d2787211100"
     }
   },
   "root": {
@@ -1434,6 +1480,26 @@
                 ],
                 "css": {
                   "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+                }
+              },
+              {
+                "id": "b1-light-on-keys",
+                "type": "group",
+                "box": [809, 431, 237, 73],
+                "css": {
+                  "background": "radial-gradient(ellipse,rgba(134,255,175,.73),rgba(150,239,173,.22) 48%,transparent 72%)",
+                  "mixBlendMode": "screen"
+                },
+                "tracks": {
+                  "angle": 13,
+                  "opacity": [
+                    [1.265, 0],
+                    [1.372542372881356, 0.24],
+                    [1.5278813559322035, 0.56],
+                    [1.683220338983051, 0.42],
+                    [1.8624576271186442, 0.13],
+                    [2.1014406779661017, 0]
+                  ]
                 }
               }
             ]
@@ -2201,7 +2267,19 @@
             }
           }
         ],
-        "time": [0, 5.3]
+        "time": [0, 5.3],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "type": "group",
@@ -2578,6 +2656,28 @@
             "tracks": {},
             "children": [
               {
+                "id": "page-cast-1",
+                "type": "group",
+                "box": [0, 371, 72, 92],
+                "css": {
+                  "background": "radial-gradient(ellipse,#341806,transparent 72%)"
+                },
+                "tracks": {
+                  "x": [
+                    [5.44, 471],
+                    [5.630000000000001, 396],
+                    [5.8, 315]
+                  ],
+                  "opacity": [
+                    [5.44, 0],
+                    [5.58, 0.38],
+                    [5.66, 0.39],
+                    [5.8, 0]
+                  ]
+                },
+                "time": [5.44, 5.8]
+              },
+              {
                 "id": "b2-turning-page-1",
                 "type": "sequence",
                 "box": [333, 293, 209, 172],
@@ -2620,6 +2720,28 @@
             "tracks": {},
             "children": [
               {
+                "id": "page-cast-2",
+                "type": "group",
+                "box": [0, 371, 72, 92],
+                "css": {
+                  "background": "radial-gradient(ellipse,#341806,transparent 72%)"
+                },
+                "tracks": {
+                  "x": [
+                    [5.81, 471],
+                    [6, 396],
+                    [6.17, 315]
+                  ],
+                  "opacity": [
+                    [5.81, 0],
+                    [5.949999999999999, 0.38],
+                    [6.029999999999999, 0.39],
+                    [6.17, 0]
+                  ]
+                },
+                "time": [5.81, 6.17]
+              },
+              {
                 "id": "b2-turning-page-2",
                 "type": "sequence",
                 "box": [333, 293, 209, 172],
@@ -2661,6 +2783,28 @@
             "box": [0, 0, 1, 1],
             "tracks": {},
             "children": [
+              {
+                "id": "page-cast-3",
+                "type": "group",
+                "box": [0, 371, 72, 92],
+                "css": {
+                  "background": "radial-gradient(ellipse,#341806,transparent 72%)"
+                },
+                "tracks": {
+                  "x": [
+                    [6.18, 471],
+                    [6.37, 396],
+                    [6.54, 315]
+                  ],
+                  "opacity": [
+                    [6.18, 0],
+                    [6.319999999999999, 0.38],
+                    [6.3999999999999995, 0.39],
+                    [6.54, 0]
+                  ]
+                },
+                "time": [6.18, 6.54]
+              },
               {
                 "id": "b2-turning-page-3",
                 "type": "sequence",
@@ -2928,7 +3072,19 @@
             ]
           }
         ],
-        "time": [5.3, 9.366666666666667]
+        "time": [5.3, 9.366666666666667],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "id": "beat-03",
@@ -3205,6 +3361,26 @@
                 ],
                 "css": {
                   "transform": "matrix3d(0.9521992626,0.12779969404,0,-0.00017076397876,0.40056765682,1.0531177432,0,0.00055286661972,0,0,1,0,-43.065863221,-241.67715457,0,1)"
+                }
+              },
+              {
+                "id": "b3-light-on-keys",
+                "type": "group",
+                "box": [809, 431, 237, 73],
+                "css": {
+                  "background": "radial-gradient(ellipse,rgba(134,255,175,.73),rgba(150,239,173,.22) 48%,transparent 72%)",
+                  "mixBlendMode": "screen"
+                },
+                "tracks": {
+                  "angle": 13,
+                  "opacity": [
+                    [12.152610280015343, 0],
+                    [12.219172234596153, 0.192],
+                    [12.307396860750913, 0.44800000000000006],
+                    [12.395621486905673, 0.336],
+                    [12.497419132468858, 0.10400000000000001],
+                    [12.633149326553106, 0]
+                  ]
                 }
               }
             ]
@@ -3827,7 +4003,19 @@
             },
             "maskProfile": "curl-release"
           }
-        ]
+        ],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "type": "group",
@@ -4226,7 +4414,21 @@
                         [14.934000000000001, 8],
                         [14.962000000000002, 9]
                       ],
-                      "opacity": 0.66
+                      "opacity": [
+                        [14.71, 0],
+                        [14.8, 0.25],
+                        [14.92, 0.55],
+                        [14.962, 0.79],
+                        [15.09, 0.66]
+                      ],
+                      "penumbra": [
+                        [14.71, 5],
+                        [14.962, 0]
+                      ],
+                      "y": [
+                        [14.71, -43],
+                        [14.962, -57.69230769230769]
+                      ]
                     },
                     "grid": [10, 1]
                   },
@@ -4366,7 +4568,19 @@
               }
             ]
           }
-        ]
+        ],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "id": "beat-05",
@@ -4926,7 +5140,19 @@
               }
             ]
           }
-        ]
+        ],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "id": "beat-06",
@@ -6583,7 +6809,19 @@
               }
             ]
           }
-        ]
+        ],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "id": "prediction-on-screen",
@@ -7148,6 +7386,54 @@
                     "origin": [0.5, 0.5]
                   },
                   {
+                    "id": "choice-follow",
+                    "type": "group",
+                    "box": [0, 0, 16, 12],
+                    "css": {
+                      "background": "radial-gradient(ellipse,#ffdb61 4%,#e39025 25%,#d9893440 46%,transparent 70%)"
+                    },
+                    "tracks": {
+                      "x": [
+                        ["screen-step", 690],
+                        [
+                          ["screen-step", 0.21],
+                          714
+                        ],
+                        [
+                          ["screen-step", 0.46],
+                          744
+                        ]
+                      ],
+                      "y": [
+                        ["screen-step", 636],
+                        [
+                          ["screen-step", 0.21],
+                          626
+                        ],
+                        [
+                          ["screen-step", 0.46],
+                          621
+                        ]
+                      ],
+                      "opacity": [
+                        ["screen-step", 0],
+                        [
+                          ["screen-step", 0.09],
+                          1
+                        ],
+                        [
+                          ["screen-step", 0.51],
+                          1
+                        ],
+                        [
+                          ["screen-step", 0.76],
+                          0
+                        ]
+                      ]
+                    },
+                    "time": ["screen-step", 23.33333333]
+                  },
+                  {
                     "id": "b7-pencil-placement",
                     "type": "group",
                     "children": [
@@ -7206,7 +7492,19 @@
               }
             ]
           }
-        ]
+        ],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
       },
       {
         "id": "the-transformer",
@@ -7305,6 +7603,28 @@
                     "css": {
                       "clipPath": "inset(0 6.96% 0 0)",
                       "filter": "drop-shadow(0 2px 1.4px rgba(35,15,6,.82))"
+                    }
+                  },
+                  {
+                    "type": "image",
+                    "id": "title-reflected-amber",
+                    "box": [8, 31, 323, 44],
+                    "tracks": {
+                      "y": [
+                        [28.16, 98],
+                        [28.69, 37]
+                      ],
+                      "opacity": [
+                        [28.16, 0],
+                        [28.64, 0.8],
+                        [29.72, 0.62],
+                        [30.52, 0]
+                      ]
+                    },
+                    "asset": "upright-language-models",
+                    "css": {
+                      "clipPath": "inset(0 6.96% 0 0)",
+                      "filter": "sepia(1) saturate(2.8) brightness(1.21) drop-shadow(0 0 4px #ffae22)"
                     }
                   }
                 ]
@@ -7961,6 +8281,176 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "idea-lamp-cold",
+            "type": "image",
+            "asset": "lamp-bulb-cold",
+            "box": [898, 160, 140, 160],
+            "tracks": {
+              "opacity": [
+                [27.3, 0],
+                [27.87, 1],
+                [29.9, 1],
+                [30.54, 0]
+              ]
+            },
+            "time": [27.3, 30.55]
+          },
+          {
+            "id": "idea-lamp-lit",
+            "type": "image",
+            "asset": "lamp-bulb-lit",
+            "box": [878, 140, 180, 190],
+            "tracks": {
+              "opacity": [
+                [27.84, 0],
+                [28.19, 0.52],
+                [28.5, 1],
+                [29.76, 0.98],
+                [30.06, 0.72],
+                [30.42, 0]
+              ]
+            },
+            "time": [27.3, 30.55]
+          },
+          {
+            "id": "lamp-spill",
+            "type": "group",
+            "box": [854, 213, 233, 117],
+            "css": {
+              "background": "radial-gradient(ellipse,#ffb130bd,transparent 71%)",
+              "mixBlendMode": "screen"
+            },
+            "tracks": {
+              "opacity": [
+                [27.84, 0],
+                [28.5, 0.87],
+                [29.76, 0.81],
+                [30.42, 0]
+              ]
+            }
+          }
+        ],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        }
+      },
+      {
+        "id": "meaning-desktop",
+        "type": "group",
+        "time": [4.05, 5.9],
+        "origin": [0.5, 0.5],
+        "tracks": {
+          "scale": {
+            "use": "workshop-push"
+          },
+          "x": {
+            "use": "workshop-pan"
+          },
+          "y": {
+            "use": "workshop-tilt"
+          }
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "meaning-contact",
+            "asset": "meaning20",
+            "box": [782, 511, 313, 74.56],
+            "time": [4.05, 5.9],
+            "origin": [0.5, 1],
+            "tracks": {
+              "x": [
+                [4.05, 802],
+                [4.62, 786],
+                [4.88, 791]
+              ],
+              "y": [
+                [4.05, 556],
+                [4.62, 516],
+                [4.72, 521],
+                [4.82, 516]
+              ],
+              "stretchY": 0.78,
+              "scale": [
+                [5.41, 1],
+                [5.89, 0.04]
+              ],
+              "opacity": [
+                [4.21, 0],
+                [4.49, 0.09],
+                [4.62, 0.54],
+                [4.72, 0.26],
+                [4.82, 0.49],
+                [4.95, 0.46],
+                [5.43, 0.46],
+                [5.89, 0]
+              ]
+            },
+            "css": {
+              "filter": "brightness(0) blur(3px)"
+            }
+          },
+          {
+            "type": "image",
+            "id": "meaning-drop",
+            "asset": "meaning20",
+            "box": [782, 511, 313, 74.56],
+            "time": [4.05, 5.9],
+            "origin": [0.5, 1],
+            "tracks": {
+              "x": [
+                [4.05, 751],
+                [4.64, 782],
+                [4.88, 787]
+              ],
+              "y": [
+                [4.05, -105, "linear"],
+                [4.15, -85, "linear"],
+                [4.25, -28, "linear"],
+                [4.35, 64, "linear"],
+                [4.45, 199, "linear"],
+                [4.55, 370, "linear"],
+                [4.62, 511],
+                [4.72, 483],
+                [4.82, 511],
+                [4.88, 505],
+                [4.95, 511]
+              ],
+              "angle": [
+                [4.05, -10],
+                [4.62, 1.8],
+                [4.72, -2.2],
+                [4.82, 0.55],
+                [4.95, 0]
+              ],
+              "stretchY": [
+                [4.45, 1],
+                [4.6, 1.1],
+                [4.64, 0.88],
+                [4.73, 1.04],
+                [4.82, 0.97],
+                [4.93, 1]
+              ],
+              "scale": [
+                [5.41, 1],
+                [5.89, 0.04]
+              ],
+              "opacity": [
+                [5.43, 1],
+                [5.89, 0]
+              ]
+            }
           }
         ]
       },
@@ -8073,11 +8563,11 @@
             "tracks": {
               "x": [
                 [33.16, 0],
-                [34.21, -115.84431655108449]
+                [34.21, -160]
               ],
               "y": [
                 [33.16, 0],
-                [34.21, -22.601730245973954]
+                [34.21, 24]
               ],
               "stretchX": [
                 [33.16, 1],
@@ -8355,11 +8845,11 @@
             "tracks": {
               "x": [
                 [33.16, 0],
-                [34.21, -115.84431655108449]
+                [34.21, -160]
               ],
               "y": [
                 [33.16, 0],
-                [34.21, -22.601730245973954]
+                [34.21, 24]
               ],
               "stretchX": [
                 [33.16, 1],
@@ -9256,7 +9746,36 @@
                           ["word-canoe", 0.075],
                           1
                         ]
+                      ],
+                      "y": [
+                        ["word-canoe", 250],
+                        [
+                          ["word-canoe", 0.13],
+                          270
+                        ],
+                        [
+                          ["word-canoe", 0.21],
+                          267
+                        ],
+                        [
+                          ["word-canoe", 0.3],
+                          270
+                        ]
+                      ],
+                      "angle": [
+                        ["word-canoe", -3],
+                        [
+                          ["word-canoe", 0.16],
+                          0.7
+                        ],
+                        [
+                          ["word-canoe", 0.29],
+                          0
+                        ]
                       ]
+                    },
+                    "css": {
+                      "filter": "drop-shadow(0 1.6px 0 #faebcf) drop-shadow(0 2.2px .5px #714a2f) drop-shadow(0 3px 3px #40221255)"
                     }
                   },
                   {
@@ -9396,6 +9915,84 @@
                     "time": ["swap-watch", "closing-cut"],
                     "children": [
                       {
+                        "type": "group",
+                        "id": "canoe-cast-swap",
+                        "box": [0, 0, 1, 404],
+                        "time": [
+                          ["swap-trade", 0],
+                          ["swap-trade", 2.15]
+                        ],
+                        "css": {
+                          "filter": "brightness(0) blur(5px)"
+                        },
+                        "tracks": {
+                          "x": [
+                            [
+                              ["swap-trade", 0],
+                              0
+                            ],
+                            [
+                              ["swap-trade", 0.48],
+                              13
+                            ],
+                            [
+                              ["swap-trade", 1.3],
+                              13
+                            ],
+                            [
+                              ["swap-trade", 2.15],
+                              0
+                            ]
+                          ],
+                          "y": [
+                            [
+                              ["swap-trade", 0],
+                              4
+                            ],
+                            [
+                              ["swap-trade", 0.48],
+                              33
+                            ],
+                            [
+                              ["swap-trade", 1.3],
+                              33
+                            ],
+                            [
+                              ["swap-trade", 2.15],
+                              4
+                            ]
+                          ],
+                          "opacity": [
+                            [
+                              ["swap-trade", 0],
+                              0
+                            ],
+                            [
+                              ["swap-trade", 0.48],
+                              0.27
+                            ],
+                            [
+                              ["swap-trade", 1.3],
+                              0.27
+                            ],
+                            [
+                              ["swap-trade", 2.15],
+                              0
+                            ]
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "canoe-cast-silhouette",
+                            "type": "image",
+                            "asset": "one-number-canoe-print",
+                            "box": [-74, 270, 148, 65],
+                            "time": ["swap-watch", "closing-cut"],
+                            "tracks": {}
+                          }
+                        ]
+                      },
+                      {
                         "id": "canoe-fired-edge",
                         "type": "image",
                         "asset": "swap-canoe-edge",
@@ -9457,7 +10054,10 @@
                             "asset": "one-number-canoe-print",
                             "box": [-74, 270, 148, 65],
                             "time": ["swap-watch", "closing-cut"],
-                            "tracks": {}
+                            "tracks": {},
+                            "css": {
+                              "filter": "drop-shadow(0 1.6px 0 #faebcf) drop-shadow(0 2.2px .5px #714a2f) drop-shadow(0 3px 3px #40221255)"
+                            }
                           },
                           {
                             "id": "comparison-canoe-stone",
@@ -9624,9 +10224,38 @@
                           ["word-yacht", 0.075],
                           1
                         ]
+                      ],
+                      "y": [
+                        ["word-yacht", 181],
+                        [
+                          ["word-yacht", 0.13],
+                          201
+                        ],
+                        [
+                          ["word-yacht", 0.21],
+                          198
+                        ],
+                        [
+                          ["word-yacht", 0.3],
+                          201
+                        ]
+                      ],
+                      "angle": [
+                        ["word-yacht", 3],
+                        [
+                          ["word-yacht", 0.16],
+                          0.7
+                        ],
+                        [
+                          ["word-yacht", 0.29],
+                          0
+                        ]
                       ]
                     },
-                    "mask": "yacht-print-matte"
+                    "mask": "yacht-print-matte",
+                    "css": {
+                      "filter": "drop-shadow(0 1.6px 0 #faebcf) drop-shadow(0 2.2px .5px #714a2f) drop-shadow(0 3px 3px #40221255)"
+                    }
                   },
                   {
                     "id": "yacht-stone",
@@ -9713,6 +10342,28 @@
                         ["tag-name", 1]
                       ],
                       "angle": [
+                        ["lookup-send", -17],
+                        [
+                          ["lookup-send", 0.23],
+                          3
+                        ],
+                        [
+                          ["lookup-send", 0.38],
+                          0
+                        ],
+                        [
+                          ["lookup-incoming-four", 0.22],
+                          0
+                        ],
+                        [
+                          ["lookup-list", -0.11],
+                          8
+                        ],
+                        ["lookup-list", -3],
+                        [
+                          ["lookup-list", 0.14],
+                          0
+                        ],
                         ["tag-single", 0],
                         ["tag-number", -6],
                         ["tag-beautifully", 9],
@@ -9728,6 +10379,15 @@
                         ]
                       ],
                       "scale": [
+                        ["lookup-send", 0.78],
+                        [
+                          ["lookup-send", 0.17],
+                          1.06
+                        ],
+                        [
+                          ["lookup-send", 0.32],
+                          1
+                        ],
                         [
                           ["tag-tag", -0.1],
                           1
@@ -10327,6 +10987,30 @@
                             "use": "brass-unfold-angle"
                           }
                         }
+                      },
+                      {
+                        "id": "fold-specular",
+                        "type": "group",
+                        "box": [-304, -11, 53, 22],
+                        "css": {
+                          "background": "linear-gradient(107deg,transparent 13%,#fff4bb 48%,transparent 81%)",
+                          "mixBlendMode": "screen"
+                        },
+                        "tracks": {
+                          "x": [
+                            ["fold-measure-twice", -325],
+                            ["fold-open", -59]
+                          ],
+                          "opacity": [
+                            ["fold-measure-twice", 0],
+                            [
+                              ["fold-measure-twice", 0.26],
+                              0.68
+                            ],
+                            ["fold-open", 0]
+                          ]
+                        },
+                        "time": ["fold-measure-twice", "fold-open"]
                       }
                     ],
                     "tracks": {
@@ -10632,7 +11316,10 @@
                         "time": ["fold-yacht", "closing-cut"],
                         "asset": "one-number-yacht-print",
                         "tracks": {},
-                        "mask": "yacht-print-matte"
+                        "mask": "yacht-print-matte",
+                        "css": {
+                          "filter": "drop-shadow(0 1.6px 0 #faebcf) drop-shadow(0 2.2px .5px #714a2f) drop-shadow(0 3px 3px #40221255)"
+                        }
                       },
                       {
                         "id": "comparison-yacht-stone",
@@ -10728,9 +11415,38 @@
                           ["word-galleon", 0.075],
                           1
                         ]
+                      ],
+                      "y": [
+                        ["word-galleon", 174],
+                        [
+                          ["word-galleon", 0.13],
+                          194
+                        ],
+                        [
+                          ["word-galleon", 0.21],
+                          191
+                        ],
+                        [
+                          ["word-galleon", 0.3],
+                          194
+                        ]
+                      ],
+                      "angle": [
+                        ["word-galleon", -3],
+                        [
+                          ["word-galleon", 0.16],
+                          0.7
+                        ],
+                        [
+                          ["word-galleon", 0.29],
+                          0
+                        ]
                       ]
                     },
-                    "mask": "galleon-print-matte"
+                    "mask": "galleon-print-matte",
+                    "css": {
+                      "filter": "drop-shadow(0 1.6px 0 #faebcf) drop-shadow(0 2.2px .5px #714a2f) drop-shadow(0 3px 3px #40221255)"
+                    }
                   },
                   {
                     "id": "galleon-stone",
@@ -10948,6 +11664,85 @@
                     "time": ["fold-galleon", "closing-cut"],
                     "children": [
                       {
+                        "type": "group",
+                        "id": "galleon-cast-swap",
+                        "box": [0, 0, 1, 404],
+                        "time": [
+                          ["swap-trade", 0.86],
+                          ["swap-trade", 2.21]
+                        ],
+                        "css": {
+                          "filter": "brightness(0) blur(5px)"
+                        },
+                        "tracks": {
+                          "x": [
+                            [
+                              ["swap-trade", 0.86],
+                              0
+                            ],
+                            [
+                              ["swap-trade", 1.49],
+                              13
+                            ],
+                            [
+                              ["swap-trade", 1.79],
+                              13
+                            ],
+                            [
+                              ["swap-trade", 2.21],
+                              0
+                            ]
+                          ],
+                          "y": [
+                            [
+                              ["swap-trade", 0.86],
+                              4
+                            ],
+                            [
+                              ["swap-trade", 1.49],
+                              33
+                            ],
+                            [
+                              ["swap-trade", 1.79],
+                              33
+                            ],
+                            [
+                              ["swap-trade", 2.21],
+                              4
+                            ]
+                          ],
+                          "opacity": [
+                            [
+                              ["swap-trade", 0.86],
+                              0
+                            ],
+                            [
+                              ["swap-trade", 1.49],
+                              0.27
+                            ],
+                            [
+                              ["swap-trade", 1.79],
+                              0.27
+                            ],
+                            [
+                              ["swap-trade", 2.21],
+                              0
+                            ]
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "galleon-cast-silhouette",
+                            "type": "image",
+                            "box": [-75, 194, 150, 141],
+                            "time": ["fold-galleon", "closing-cut"],
+                            "asset": "one-number-galleon-print",
+                            "tracks": {},
+                            "mask": "galleon-print-matte"
+                          }
+                        ]
+                      },
+                      {
                         "id": "galleon-fired-edge",
                         "type": "image",
                         "asset": "swap-galleon-edge",
@@ -11016,7 +11811,10 @@
                             "time": ["fold-galleon", "closing-cut"],
                             "asset": "one-number-galleon-print",
                             "tracks": {},
-                            "mask": "galleon-print-matte"
+                            "mask": "galleon-print-matte",
+                            "css": {
+                              "filter": "drop-shadow(0 1.6px 0 #faebcf) drop-shadow(0 2.2px .5px #714a2f) drop-shadow(0 3px 3px #40221255)"
+                            }
                           },
                           {
                             "id": "comparison-galleon-stone",
@@ -12751,12 +13549,19 @@
                               0.68
                             ],
                             [
-                              ["recap-contact-canoe", 0.26],
+                              ["recap-contact-canoe", 0.24],
+                              1.39
+                            ],
+                            [
+                              ["recap-contact-canoe", 0.54],
                               1
                             ]
                           ]
                         },
-                        "origin": [0.5, 0.08]
+                        "origin": [0.5, 0.08],
+                        "contentCSS": {
+                          "filter": "drop-shadow(0 1px 4px #76efac88)"
+                        }
                       }
                     ],
                     "tracks": {},
@@ -12831,12 +13636,19 @@
                               0.68
                             ],
                             [
-                              ["recap-contact-yacht", 0.26],
+                              ["recap-contact-yacht", 0.24],
+                              1.39
+                            ],
+                            [
+                              ["recap-contact-yacht", 0.54],
                               1
                             ]
                           ]
                         },
-                        "origin": [0.5, 0.08]
+                        "origin": [0.5, 0.08],
+                        "contentCSS": {
+                          "filter": "drop-shadow(0 1px 4px #76efac88)"
+                        }
                       }
                     ],
                     "tracks": {},
@@ -12911,12 +13723,19 @@
                               0.68
                             ],
                             [
-                              ["recap-contact-galleon", 0.26],
+                              ["recap-contact-galleon", 0.24],
+                              1.39
+                            ],
+                            [
+                              ["recap-contact-galleon", 0.54],
                               1
                             ]
                           ]
                         },
-                        "origin": [0.5, 0.08]
+                        "origin": [0.5, 0.08],
+                        "contentCSS": {
+                          "filter": "drop-shadow(0 1px 4px #76efac88)"
+                        }
                       }
                     ],
                     "tracks": {},
@@ -13158,7 +13977,23 @@
                     "asset": "one-number-canoe-print",
                     "box": [-54, 291.56756756756755, 108, 47.432432432432435],
                     "time": ["size-these", "closing-cut"],
-                    "tracks": {}
+                    "tracks": {
+                      "brightness": [
+                        [
+                          ["size-now", -0.2],
+                          1
+                        ],
+                        ["size-now", 1.22],
+                        [
+                          ["size-now", 0.1],
+                          1.21
+                        ],
+                        [
+                          ["size-now", 0.38],
+                          1
+                        ]
+                      ]
+                    }
                   },
                   {
                     "id": "rank-word-canoe",
@@ -13289,7 +14124,23 @@
                     "asset": "one-number-yacht-print",
                     "box": [-80.5, 190.21379310344827, 161, 148.78620689655173],
                     "time": ["size-three", "closing-cut"],
-                    "tracks": {},
+                    "tracks": {
+                      "brightness": [
+                        [
+                          ["size-right", -0.2],
+                          1
+                        ],
+                        ["size-right", 1.22],
+                        [
+                          ["size-right", 0.1],
+                          1.21
+                        ],
+                        [
+                          ["size-right", 0.38],
+                          1
+                        ]
+                      ]
+                    },
                     "mask": "yacht-print-matte"
                   },
                   {
@@ -13713,7 +14564,23 @@
                     "asset": "one-number-galleon-print",
                     "box": [-104, 143.48, 208, 195.52],
                     "time": ["size-vessels", "closing-cut"],
-                    "tracks": {},
+                    "tracks": {
+                      "brightness": [
+                        [
+                          ["size-larger", -0.2],
+                          1
+                        ],
+                        ["size-larger", 1.22],
+                        [
+                          ["size-larger", 0.1],
+                          1.21
+                        ],
+                        [
+                          ["size-larger", 0.38],
+                          1
+                        ]
+                      ]
+                    },
                     "mask": "galleon-print-matte"
                   },
                   {

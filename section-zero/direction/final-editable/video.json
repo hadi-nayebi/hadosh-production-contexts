@@ -1,192 +1,192 @@
 {
-  "title": "How would you turn a word into numbers?",
-  "frame": [
-    1280,
-    720
-  ],
-  "fps": 30,
-  "frameCount": 24927,
-  "assets": {
-    "registered-crt": {
-      "src": "assets/recovered/registered-crt.json",
-      "archiveMember": "crt/mesh.npz"
-    },
-    "registered-flat-photo": {
-      "src": "assets/recovered/registered-flat-photo.webp"
-    },
-    "registered-spatial-photo": {
-      "src": "assets/recovered/registered-spatial-photo.webp"
-    },
-    "workshop-panorama": {
-      "src": "assets/recovered/workshop-panorama.jpg",
-      "archiveMember": "crt/room-extension.jpg"
-    },
-    "source-timber-cabin": {
-      "src": "assets/recovered/source-timber-cabin.png",
-      "archiveMember": "computer/ceramics/timber-cabin.png"
-    },
-    "source-stone-manor": {
-      "src": "assets/recovered/source-stone-manor.png",
-      "archiveMember": "computer/ceramics/stone-manor.png"
-    },
-    "source-cruise-ship": {
-      "src": "assets/recovered/source-cruise-ship.png",
-      "archiveMember": "computer/ceramics/cruise-ship.png"
-    },
-    "source-houseboat": {
-      "src": "assets/recovered/source-houseboat.png",
-      "archiveMember": "computer/ceramics/houseboat.png"
-    },
-    "flat-ceramic-galleon": {
-      "src": "assets/recovered/flat-ceramic-galleon.png",
-      "archiveMember": "twod/assets/two-numbers/galleon-ceramic.png"
-    },
-    "flat-ceramic-yacht": {
-      "src": "assets/recovered/flat-ceramic-yacht.png",
-      "archiveMember": "twod/assets/two-numbers/yacht-ceramic.png"
-    },
-    "flat-ceramic-runabout": {
-      "src": "assets/recovered/J0019-runabout.webp"
-    },
-    "flat-ceramic-canoe": {
-      "src": "assets/recovered/flat-ceramic-canoe.png",
-      "archiveMember": "twod/assets/two-numbers/canoe-ceramic.png"
-    },
-    "flat-ceramic-kayak": {
-      "src": "assets/recovered/flat-ceramic-kayak.png",
-      "archiveMember": "atlas/assets/atlas/models/kayak.png"
-    },
-    "workshop-score": {
-      "src": "assets/audio/workshop-underscore.mp3",
-      "archiveMember": "workshop-score.mp3 · continuous crossfaded score"
-    },
-    "depth": {
-      "src": "assets/optics/depth.svg"
-    },
-    "bloom": {
-      "src": "assets/optics/bloom.svg"
-    },
-    "line-canoe": {
-      "src": "assets/wire/canoe.png"
-    },
-    "line-catamaran": {
-      "src": "assets/wire/catamaran.png"
-    },
-    "line-coracle": {
-      "src": "assets/wire/coracle.png"
-    },
-    "line-cutter": {
-      "src": "assets/wire/cutter.png"
-    },
-    "line-ferry": {
-      "src": "assets/wire/ferry.png"
-    },
-    "line-galleon": {
-      "src": "assets/wire/galleon.png"
-    },
-    "line-houseboat": {
-      "src": "assets/wire/houseboat.png"
-    },
-    "line-hovercraft": {
-      "src": "assets/wire/hovercraft.png"
-    },
-    "line-kayak": {
-      "src": "assets/wire/kayak.png"
-    },
-    "line-longship": {
-      "src": "assets/wire/longship.png"
-    },
-    "line-runabout": {
-      "src": "assets/wire/runabout.png"
-    },
-    "line-trireme": {
-      "src": "assets/wire/trireme.png"
-    },
-    "line-yacht": {
-      "src": "assets/wire/yacht.png"
-    }
+ "title": "How would you turn a word into numbers?",
+ "frame": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "frameCount": 25827,
+ "assets": {
+  "registered-crt": {
+   "src": "assets/recovered/registered-crt.json",
+   "archiveMember": "crt/mesh.npz"
   },
-  "units": [
-    {
-      "id": "one-number-workshop",
-      "src": "one-number-workshop.json"
-    },
-    {
-      "id": "two-coordinate-tray",
-      "src": "two-coordinate-tray.json"
-    },
-    {
-      "id": "third-axis-workshop",
-      "src": "third-axis-workshop.json"
-    },
-    {
-      "id": "inside-the-crt",
-      "src": "inside-the-crt.json"
-    },
-    {
-      "id": "two-photographs",
-      "src": "two-photographs.json"
-    },
-    {
-      "id": "purpose-and-house",
-      "src": "purpose-and-house.json"
-    },
-    {
-      "id": "thirteen-homes",
-      "src": "thirteen-homes.json"
-    },
-    {
-      "id": "sphere-and-languages",
-      "src": "sphere-and-languages.json"
-    },
-    {
-      "id": "definition-and-highway",
-      "src": "definition-and-highway.json"
-    },
-    {
-      "id": "one-crossing",
-      "src": "one-crossing.json"
-    },
-    {
-      "id": "attention-and-prediction",
-      "src": "attention-and-prediction.json"
-    }
-  ],
-  "revision": "Direction · Inside the computer",
-  "audio": {
-    "sampleRate": 24000
+  "registered-flat-photo": {
+   "src": "assets/recovered/registered-flat-photo.webp"
   },
-  "captions": {
-    "default": false,
-    "style": {
-      "bottom": "clamp(max(1.25vh, env(safe-area-inset-bottom)), 50vh - 28.125vw - 5px, max(14vh, 88px))",
-      "left": "3.5%",
-      "right": "3.5%",
-      "font": "500 clamp(12px, min(1.69vw, 3vh), 30px)/1.2 system-ui",
-      "textAlign": "center",
-      "textWrap": "balance"
-    },
-    "ink": {
-      "color": "#f8f8f4",
-      "background": "#020910ed",
-      "padding": ".1em .42em"
-    }
+  "registered-spatial-photo": {
+   "src": "assets/recovered/registered-spatial-photo.webp"
   },
-  "canvasBackground": "#020409",
-  "style": {
-    "lineCap": "round",
-    "lineJoin": "round",
-    "headSize": 16,
-    "headLimit": 0.35,
-    "headTaper": 0.4,
-    "ink": "#ffffff",
-    "align": "center",
-    "baseline": "middle"
+  "workshop-panorama": {
+   "src": "assets/recovered/workshop-panorama.jpg",
+   "archiveMember": "crt/room-extension.jpg"
   },
-  "projection": {
-    "depth": [
-      1.0002,
-      0.016
-    ]
+  "source-timber-cabin": {
+   "src": "assets/recovered/source-timber-cabin.png",
+   "archiveMember": "computer/ceramics/timber-cabin.png"
+  },
+  "source-stone-manor": {
+   "src": "assets/recovered/source-stone-manor.png",
+   "archiveMember": "computer/ceramics/stone-manor.png"
+  },
+  "source-cruise-ship": {
+   "src": "assets/recovered/source-cruise-ship.png",
+   "archiveMember": "computer/ceramics/cruise-ship.png"
+  },
+  "source-houseboat": {
+   "src": "assets/recovered/source-houseboat.png",
+   "archiveMember": "computer/ceramics/houseboat.png"
+  },
+  "flat-ceramic-galleon": {
+   "src": "assets/recovered/flat-ceramic-galleon.png",
+   "archiveMember": "twod/assets/two-numbers/galleon-ceramic.png"
+  },
+  "flat-ceramic-yacht": {
+   "src": "assets/recovered/flat-ceramic-yacht.png",
+   "archiveMember": "twod/assets/two-numbers/yacht-ceramic.png"
+  },
+  "flat-ceramic-runabout": {
+   "src": "assets/recovered/J0019-runabout.webp"
+  },
+  "flat-ceramic-canoe": {
+   "src": "assets/recovered/flat-ceramic-canoe.png",
+   "archiveMember": "twod/assets/two-numbers/canoe-ceramic.png"
+  },
+  "flat-ceramic-kayak": {
+   "src": "assets/recovered/flat-ceramic-kayak.png",
+   "archiveMember": "atlas/assets/atlas/models/kayak.png"
+  },
+  "workshop-score": {
+   "src": "assets/audio/workshop-underscore.mp3",
+   "archiveMember": "workshop-score.mp3 · continuous crossfaded score"
+  },
+  "depth": {
+   "src": "assets/optics/depth.svg"
+  },
+  "bloom": {
+   "src": "assets/optics/bloom.svg"
+  },
+  "line-canoe": {
+   "src": "assets/wire/canoe.png"
+  },
+  "line-catamaran": {
+   "src": "assets/wire/catamaran.png"
+  },
+  "line-coracle": {
+   "src": "assets/wire/coracle.png"
+  },
+  "line-cutter": {
+   "src": "assets/wire/cutter.png"
+  },
+  "line-ferry": {
+   "src": "assets/wire/ferry.png"
+  },
+  "line-galleon": {
+   "src": "assets/wire/galleon.png"
+  },
+  "line-houseboat": {
+   "src": "assets/wire/houseboat.png"
+  },
+  "line-hovercraft": {
+   "src": "assets/wire/hovercraft.png"
+  },
+  "line-kayak": {
+   "src": "assets/wire/kayak.png"
+  },
+  "line-longship": {
+   "src": "assets/wire/longship.png"
+  },
+  "line-runabout": {
+   "src": "assets/wire/runabout.png"
+  },
+  "line-trireme": {
+   "src": "assets/wire/trireme.png"
+  },
+  "line-yacht": {
+   "src": "assets/wire/yacht.png"
   }
+ },
+ "units": [
+  {
+   "id": "one-number-workshop",
+   "src": "one-number-workshop.json"
+  },
+  {
+   "id": "two-coordinate-tray",
+   "src": "two-coordinate-tray.json"
+  },
+  {
+   "id": "third-axis-workshop",
+   "src": "third-axis-workshop.json"
+  },
+  {
+   "id": "inside-the-crt",
+   "src": "inside-the-crt.json"
+  },
+  {
+   "id": "two-photographs",
+   "src": "two-photographs.json"
+  },
+  {
+   "id": "purpose-and-house",
+   "src": "purpose-and-house.json"
+  },
+  {
+   "id": "thirteen-homes",
+   "src": "thirteen-homes.json"
+  },
+  {
+   "id": "sphere-and-languages",
+   "src": "sphere-and-languages.json"
+  },
+  {
+   "id": "definition-and-highway",
+   "src": "definition-and-highway.json"
+  },
+  {
+   "id": "one-crossing",
+   "src": "one-crossing.json"
+  },
+  {
+   "id": "attention-and-prediction",
+   "src": "attention-and-prediction.json"
+  }
+ ],
+ "revision": "Direction · Inside the computer",
+ "audio": {
+  "sampleRate": 24000
+ },
+ "captions": {
+  "default": false,
+  "style": {
+   "bottom": "clamp(max(1.25vh, env(safe-area-inset-bottom)), 50vh - 28.125vw - 5px, max(14vh, 88px))",
+   "left": "3.5%",
+   "right": "3.5%",
+   "font": "500 clamp(12px, min(1.69vw, 3vh), 30px)/1.2 system-ui",
+   "textAlign": "center",
+   "textWrap": "balance"
+  },
+  "ink": {
+   "color": "#f8f8f4",
+   "background": "#020910ed",
+   "padding": ".1em .42em"
+  }
+ },
+ "canvasBackground": "#020409",
+ "style": {
+  "lineCap": "round",
+  "lineJoin": "round",
+  "headSize": 16,
+  "headLimit": 0.35,
+  "headTaper": 0.4,
+  "ink": "#ffffff",
+  "align": "center",
+  "baseline": "middle"
+ },
+ "projection": {
+  "depth": [
+   1.0002,
+   0.016
+  ]
+ }
 }
