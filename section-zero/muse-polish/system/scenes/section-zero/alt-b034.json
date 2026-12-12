@@ -1,0 +1,130 @@
+{
+ "_readme": [
+  "A/B variants for B034 (ALT-ADD-B034, Hadi 2026-12-11 21:29). Schema: compiler/v2/VARIANTS.md, shape copied from landed alt-b040. Option A is the film itself (inline, OLD, default); B is a complete beat container on its own local clock (0 = fork). Bundle: plans/jobs/ALT-ADD-B034/LAND.md. Fork/rejoin pinned to skeleton beat starts B034 230.235 / B035 237.535 (bundle/manifest 235.15/242.45 was the final_script clock, +4.915 s; VARIANTS.md: fork = fork_beat.start)."
+ ],
+ "variants": {
+  "alt-b034": {
+   "why": "B034 wording: A = current line (26 syl recount/6.4 s = 4.06 syl/s, below band); B merges fragments and drops redundant 'one' (25 syl, Ravi draft 4.93 syl/s in band), prediction question kept for B035. Hadi picks in the video.",
+   "job": "ALT-ADD-B034",
+   "fork_beat": "B034",
+   "rejoin_beat": "B035",
+   "fork": 230.235,
+   "rejoin": 237.535,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B034"
+     ],
+     "why": "The current film: B034 inline, OLD line: Look at houseboat and speedboat. Their arrows point almost the same way. Which one would you expect to move faster?"
+    },
+    {
+     "id": "b",
+     "label": "B · merged, drop one",
+     "picture": "own",
+     "length": 7.48,
+     "why": "One minor same-meaning change: merge fragments, drop redundant 'one'; matches teal/amber chips + near-parallel rays, prediction question kept.",
+     "src": "src: jobs/ctx/5158.md TX-B034; context/B034.md ## TX; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
+     "beats": [
+      {
+       "id": "B034",
+       "unit": "U04",
+       "start": 0,
+       "end": 7.48,
+       "arc": "ARC-3",
+       "written": {
+        "narration": "Look at houseboat and speedboat: their arrows point almost the same way. Which would you expect to move faster?"
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b034-b-black"
+         },
+         {
+          "layer": "alt-b034-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b034-b",
+        "pace_syll_s": 4.93
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b034-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.48
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b034-b-cap",
+       "type": "image",
+       "asset": "alt-b034-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.48
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b034-b",
+       "asset": "alt-b034-b-voice",
+       "time": [
+        0.25,
+        7.28
+       ],
+       "gain": 0.891,
+       "why": "this option's line, 0.25 s lead, -1 dB gain",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b034-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b034-b-voice": {
+   "src": "assets/audio/voice/alt/B034-b_ravi.wav",
+   "sha256": "a95726b19f8ee4cb77fecca50f56f4aef37c5e7b5cbcb7222b5ad515d8aa287e",
+   "note": "Ravi TTS draft for A/B (tts speak speed 100, words exactly as narration, never time-stretched; 25 syl / 5.07 s speech = 4.93 syl/s, 48 kHz mono 24-bit). Clone swap later = B034-b_hadi.wav only if Hadi approves wording."
+  },
+  "alt-b034-b-cap": {
+   "src": "assets/alt/captions/B034-b_caption.png",
+   "sha256": "92dad0cc9d85de302521a42a334dea17bbea76790b7036d3324925833af16a7a",
+   "note": "A/B option B caption card on black (skeleton placeholder; final render has no burned captions)"
+  },
+  "alt-b034-a-cap": {
+   "src": "assets/alt/captions/B034-a_caption.png",
+   "sha256": "8264fcb80951332d97ca693894ca37f13b1dc96e75a0501e5cb19a367fe1914f",
+   "note": "Reference card for OLD/default option A; inline option draws the film picture"
+  }
+ }
+}

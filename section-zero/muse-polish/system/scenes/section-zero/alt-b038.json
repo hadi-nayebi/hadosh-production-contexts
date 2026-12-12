@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B038 (ALT-ADD-B038 row 5257, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (hub ZERO GitHub from this worker); fork/rejoin read from local alt-wt b036-040.json (B038 264.205-273.217, B039 starts 273.217), writer re-reads head, adds root variants/assets $include for alt-b038.json, validates + identity-checks before landing."
+ ],
+ "variants": {
+  "alt-b038": {
+   "why": "B038 wording: A = current line (\"Its mark stays put\", 34 syl/7.8 s = 4.36 syl/s, below band 4.8-5.4); B adds one word \"tray\" (\"Its tray mark stays put\", 35 syl, Ravi take 4.96 syl/s net-speech in band) naming the ring/foot-line at the tray pin while the boat rises away from it, answering Hadi's Doc note that the mark must be made clear. Hadi picks in the video.",
+   "job": "ALT-ADD-B038",
+   "fork_beat": "B038",
+   "rejoin_beat": "B039",
+   "fork": 264.205,
+   "rejoin": 273.217,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B038"
+     ],
+     "why": "The current film: B038 in b036-040.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “its tray mark stays put”",
+     "picture": "own",
+     "length": 8.38,
+     "why": "Exactly one wording change, add \"tray\" before \"mark\", scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5257.md ALT-ADD-B038 (from TX-B038 row 5162); context/B038.md ## TX + ## HADI (Doc mark-clear) + ## EVENTS foot-line; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
+     "beats": [
+      {
+       "id": "B038",
+       "unit": "U04",
+       "start": 0,
+       "end": 8.38,
+       "arc": "ARC-4",
+       "written": {
+        "narration": "Watch the speedboat rise. Its tray mark stays put. Speed can change on its own because its axis is perpendicular to both directions on the tray."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b038-b-black"
+         },
+         {
+          "layer": "alt-b038-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b038-b",
+        "pace_syll_s": 4.96
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b038-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        8.38
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b038-b-cap",
+       "type": "image",
+       "asset": "alt-b038-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        8.38
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b038-b",
+       "asset": "alt-b038-b-voice",
+       "time": [
+        0.25,
+        8.18
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b038-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b038-b-voice": {
+   "src": "assets/audio/voice/alt/B038-b_ravi.wav",
+   "sha256": "5d9209ceaa404331feb570a1549e446e583757104cf0fae176137cd3c3c444f0",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 110 raw110.wav, words exactly as the option's narration, not time-stretched, no fal/clone; REDO after review: pace is syllables over net speech, pauses excluded — 10 ms scan at -35 dBFS, gaps <=0.15 s bridged, segments 0.08-2.63, 3.10-5.72, 5.89-7.78 = 7.06 s net, 35/7.06 = 4.96 syll/s, band 4.8-5.4; trim speech -0.2/+0.15 s (lead clamped at 0), loudnorm I=-19.5 TP=-2; 48 kHz mono 24-bit, 7.93 s file, speech-span RMS -19.6 dBFS, peak -2.0 dBFS). Named like the future clone take B038-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b038-b-cap": {
+   "src": "assets/alt/captions/B038-b.png",
+   "sha256": "65690285f66daaafd686273b83e88a48095b176679e8228664388e084ba26c82",
+   "note": "A/B option caption card on black, header 'B038 · ARC-4 · version B' (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

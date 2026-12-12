@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B051 (ALT-ADD-B051, Hadi 2026-12-11 21:29; small A/B circles in corner, 5->1 countdown on default A, no pop-up cards, circles reappear at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: fork/rejoin re-pinned at current staging clock after SKEL chain through B054 (B051 start 329.430917 = skeleton 334.247 -4.816083; B052 start 336.240208 = skeleton 341.298 -5.057792; slot 6.809291 s, option b length kept 7.051 s = +0.242 s only if B picked/sequenced, default A +0)."
+ ],
+ "variants": {
+  "alt-b051": {
+   "why": "B051 wording: A = current line (\"So where ... is the part they all have in common?\", 27 syl/5.918 s speech = 4.56 syl/s, below band 4.8-5.4); B = \"But where ... is what they all have in common?\" (26 syl, Ravi take 5.16 syl/s in band) making the apart/common contrast explicit, Hadi's ARC-5 'all different but all boats' question, keeping 'these directions' + 'have in common' plant toward B055 boatness. Hadi picks in the video.",
+   "job": "ALT-ADD-B051",
+   "fork_beat": "B051",
+   "rejoin_beat": "B052",
+   "fork": 329.430917,
+   "rejoin": 336.240208,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B051"
+     ],
+     "why": "The current film: B051 in b051-055.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “but where … is what”",
+     "picture": "own",
+     "length": 7.051,
+     "why": "One phrase only (second-sentence opening 'So ... is the part' -> 'But ... is what'), scope minor, same meaning; length 7.051 s was the skeleton beat window; after SKEL chain through B054 the slot is 6.809291 s, so picking B shifts rejoin +0.242 s (default A +0); pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5255.md ALT-ADD-B051 (from TX-B051 row 5175); plans/context/B051.md ## TX + CONCEPTS C051-055-1; plans/context/HADI_WALKTHROUGH_20261211-1352.md:17; plans/context/HADI_ARC_20261211-1635.md:28 ARC-5; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
+     "beats": [
+      {
+       "id": "B051",
+       "unit": "U05",
+       "start": 0,
+       "end": 7.051,
+       "arc": "ARC-5",
+       "written": {
+        "narration": "Those three properties help us tell boats apart. But where in these directions is what they all have in common?"
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b051-b-black"
+         },
+         {
+          "layer": "alt-b051-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b051-b",
+        "pace_syll_s": 5.16
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b051-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.051
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b051-b-cap",
+       "type": "image",
+       "asset": "alt-b051-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.051
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b051-b",
+       "asset": "alt-b051-b-voice",
+       "time": [
+        0.25,
+        5.718
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat (OLD clip fork+0.25)",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b051-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b051-b-voice": {
+   "src": "assets/audio/voice/alt/B051-b_ravi.wav",
+   "sha256": "d9e69034c078ea00433f1065191a06c201ee6eec93c38e5c94a20c2c20fe78a5",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 128, words exactly as the option's narration, not time-stretched; 26 syll / 5.043 s speech span 0.276-5.318 at -35 dBFS = 5.16 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 0.2 s lead pad + speech + 0.15 s tail = 5.468 s, peak -2.0 dBFS, mean -22.9 dBFS whole file incl. pauses/lead/tail, peak cap binds before ~-19.5 speech RMS target). Named like the future clone take B051-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b051-b-cap": {
+   "src": "assets/alt/captions/B051-b.png",
+   "sha256": "412a0dae3bebadc406c65dae64904266c6c4262a96792c93e5a9e0b906676d1d",
+   "note": "A/B option caption card on black, header 'B051 · ARC-5 · version B' (skeleton placeholder; final render has no burned captions); 111 chars / 7.051 s = 15.7 CPS"
+  }
+ }
+}

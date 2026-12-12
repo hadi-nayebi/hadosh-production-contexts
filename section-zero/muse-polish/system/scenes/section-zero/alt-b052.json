@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B052 (ALT-ADD-B052 row 5256, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDING 2026-12-11: fork/rejoin re-pinned downstream at the staging clock after SKEL through B054 (b051-055.json on muse/sz-next: B052 336.240208-340.747541 U05, B053 starts 340.747541; prep clock was 341.298/346.707); root variants/assets $include added, validated in mirror, enqueued via stage_writer only (ZERO GitHub from this worker)."
+ ],
+ "variants": {
+  "alt-b052": {
+   "why": "B052 wording: A = current line (\"move the shared starting point farther back\", 19 syl/~4.07 s speech = ~4.7 syl/s, below band 4.8-5.4); B adds one word \"much\" (\"much farther back\", 20 syl, Ravi take 5.10 syl/s in band), matching Hadi \"origin is much much further in the back\" and strengthening the depth cue the cut underplays (recede reads as dimming, D4). Hadi picks in the video.",
+   "job": "ALT-ADD-B052",
+   "fork_beat": "B052",
+   "rejoin_beat": "B053",
+   "fork": 336.240208,
+   "rejoin": 340.747541,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B052"
+     ],
+     "why": "The current film: B052 in b051-055.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “much farther back”",
+     "picture": "own",
+     "length": 4.6,
+     "why": "Exactly one wording change, add \"much\" before \"farther back\", scope minor, same meaning; pace in band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5256.md ALT-ADD-B052 (from TX-B052 row 5176); context/B052.md ## TX + AUDIO pace + PICTURE origin-move-visibility; hadi-chat 2026-12-11 13:52 walkthrough + 21:10 TX + 21:29 ALT-ADD; HADI_ARC_20261211-1635.md:29 ARC-6",
+     "beats": [
+      {
+       "id": "B052",
+       "unit": "U05",
+       "start": 0,
+       "end": 4.6,
+       "arc": "ARC-6",
+       "written": {
+        "narration": "Look at the tips. Keep them where they are, and move the shared starting point much farther back."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b052-b-black"
+         },
+         {
+          "layer": "alt-b052-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b052-b",
+        "pace_syll_s": 5.1
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b052-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        4.6
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b052-b-cap",
+       "type": "image",
+       "asset": "alt-b052-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        4.6
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b052-b",
+       "asset": "alt-b052-b-voice",
+       "time": [
+        0.25,
+        4.4
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b052-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b052-b-voice": {
+   "src": "assets/audio/voice/alt/B052-b_ravi.wav",
+   "sha256": "1e7544ce277eee171482c1a0cba8257bce985dbf5ae40a3f6140df93d7fed260",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 145, words exactly as the option's narration, not time-stretched; 20 syll recount / 3.92 s speech span at -35 dBFS = 5.10 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 4.15 s file, speech RMS -19.7 dBFS, peak -2.0 dBFS). Named like the future clone take B052-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b052-b-cap": {
+   "src": "assets/alt/captions/B052-b.png",
+   "sha256": "a2f322fd86647b4436ed0d9444eb054d9d84ecaf4a349af028e0a9b5a6548dfc",
+   "note": "A/B option caption card on black, header 'B052 · ARC-6 · version B' (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

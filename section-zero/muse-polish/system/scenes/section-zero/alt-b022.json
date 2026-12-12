@@ -1,0 +1,65 @@
+{
+ "_readme": [
+  "A/B variants for B022 (ALT-ADD-B022, Hadi 2026-12-11 21:29: alternative transcripts/audio coexist; countdown before the fork, watch-the-other at the rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, OLD, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP bundle (hub zero, one-writer): lander re-reads fork/rejoin from staging beats B022/B023 starts before the sz-next commit."
+ ],
+ "variants": {
+  "alt-b022": {
+   "why": "B022 wording: A = current line (\"we had a place for it\", OLD pace below band); B = \"it sits\" present tense matching the galleon alone on the Size line, Ravi take 30 syl / 6.13 s speech = 4.89 syl/s in band 4.8-5.4. Hadi picks in the video.",
+   "job": "ALT-ADD-B022",
+   "fork_beat": "B022",
+   "rejoin_beat": "B023",
+   "fork": 131.512,
+   "rejoin": 139.245,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": ["B022"],
+     "why": "The current film: B022 inline, OLD line stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “it sits”",
+     "picture": "own",
+     "length": 6.85,
+     "why": "One phrase tightened (\"we had a place for it\" -> \"it sits\"), same meaning; present tense names its current spot before the history question",
+     "src": "src: jobs/ctx/5146.md LINE/BEFORE/AFTER + TX verdict/review; context/B022.md ## TX (TX-B022 2026-12-11 21:44 EST, checked); hadi-chat 2026-12-11 21:10 TX + 21:29 ALT-ADD",
+     "beats": [
+      {
+       "id": "B022",
+       "unit": "U03",
+       "start": 0,
+       "end": 6.85,
+       "arc": "ARC-3",
+       "written": {"narration": "Think about the galleon. On our line, it sits among the larger boats. Where could we move it to show its history?"},
+       "visual": {"layers": [{"layer": "alt-b022-b-black"}, {"layer": "alt-b022-b-cap"}]},
+       "audio": {"voice": "voice-alt-b022-b", "pace_syll_s": 4.89}
+      }
+     ],
+     "nodes": [
+      {"id": "alt-b022-b-black", "type": "image", "asset": "skel-black", "box": [0, 0, 1280, 720], "time": [0, 6.85], "why": "own picture: black under the caption (skeleton layer)"},
+      {"id": "alt-b022-b-cap", "type": "image", "asset": "alt-b022-b-cap", "box": [0, 0, 1280, 720], "time": [0, 6.85], "why": "caption card = this option's words"}
+     ],
+     "audio": [
+      {"id": "voice-alt-b022-b", "asset": "alt-b022-b-voice", "time": [0.25, 6.65], "gain": 0.891, "why": "this option's line, 0.25 s lead, -1 dB gain", "voices": {"hadi": null, "ravi": "alt-b022-b-voice", "previous": null}}
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b022-b-voice": {
+   "src": "assets/audio/voice/alt/B022-b_ravi.wav",
+   "sha256": "98096be77a3d1249cbd37ab6d1ec9559c06b66138d0e46ad7016fda622316948",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 112, words exactly as narration, not time-stretched; recount 30 syl / 6.13 s speech at -35 dB = 4.89 syl/s; 48 kHz mono 24-bit, speech RMS -19.88 dBFS, peak -2.00 dBFS). Clone swap later = B022-b_hadi.wav only if Hadi approves wording."
+  },
+  "alt-b022-b-cap": {
+   "src": "assets/alt/captions/B022-b.png",
+   "sha256": "22c02e4b424fd71dd1b7648ac9334e7e51a04d47114d44493a46fcd5f0bac141",
+   "note": "A/B option caption card on black, header version B (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

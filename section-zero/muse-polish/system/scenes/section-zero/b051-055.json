@@ -82,7 +82,7 @@
    "id": "B054",
    "unit": "U05",
    "start": 347.42002,
-   "end": 360.38,
+   "end": 354.348478,
    "arc": "ARC-6",
    "written": {
     "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
@@ -106,7 +106,7 @@
   {
    "id": "B055",
    "unit": "U05",
-   "start": 360.38,
+   "start": 354.348478,
    "end": 368.063,
    "arc": "ARC-7",
    "written": {
@@ -207,7 +207,7 @@
     ],
     "time": [
      345.286687,
-     358.246667
+     352.215145
     ],
     "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,7 +222,7 @@
      720
     ],
     "time": [
-     358.246667,
+     352.215145,
      365.929667
     ],
     "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
@@ -272,8 +272,8 @@
   },
   "ravi-b055": {
    "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
-   "sha256": "45fc6a8deeb135ffea92532e187d0cdb284f4d1dc922fdf3cde9aadf85f44bba",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B055 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "13628743163c8021a0736b28f30f838c0ce3e004fb98d7deaf36eea0b1fc6947",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B055 new take speed 115, same words as final_script B055 (plant line 'a word you rarely hear' kept), not time-stretched, pace 5.17 syl/s speech-only (-35dB; 4.97 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b055": {
    "src": "assets/skeleton/captions/B055.png",
@@ -347,11 +347,11 @@
     "id": "voice-b055",
     "asset": "ravi-b055",
     "time": [
-     360.63,
-     367.8635
+     354.598478,
+     362.251395
     ],
     "gain": 0.891,
-    "why": "B055 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b055",

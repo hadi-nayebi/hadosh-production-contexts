@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B053 (ALT-ADD-B053 row 5259, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: fork/rejoin re-pinned from scene times 341.245/349.812 (plans/B051-055.md:71-72) to staging clock after SKEL chain through B054 (work/skelfix-b054/b051-055-new.json sha256 5b93cf93...: B053 start 340.747541, B054 start 347.42002, slot 6.672479 s; option b length 6.15 s = -0.522479 s only if B picked/sequenced, default A +0); option B beat unit set U05 from skeleton B053 (was omitted locally, the only schema gap vs landed alt-b040)."
+ ],
+ "assets": {
+  "alt-b053-b-cap": {
+   "note": "A/B option caption card on black, header version B (skeleton placeholder; final render has no burned captions)",
+   "sha256": "3557d21a27d70c38169cd13eba98f47900b483fd79c963bfc2270912726447d1",
+   "src": "assets/alt/captions/B053-b.png"
+  },
+  "alt-b053-b-voice": {
+   "note": "Ravi TTS draft for A/B (tts speak --speed 125, words exactly as option narration, never fal, not time-stretched; recount 26 syl (7+10+9) / 5.04 s speech-only = 5.16 syl/s, band 4.8-5.4, -40 dB cross-check 5.24 s = 4.96 syl/s; 10 ms RMS -35 dBFS, pause 1.08-1.50 (0.42 s) excluded, speech span 0.09-5.55 s; trimmed 0.00-5.70 s, gain -0.22 dB, 48 kHz mono 24-bit, 5.700 s, speech RMS -20.88 dBFS (below ~-19.5 target: peak cap binds first), peak -2.11 dBFS). Clone swap B053-b_hadi.wav only if Hadi approves wording as final.",
+   "sha256": "6fb5e6706854c8570bdd1acdc2aff00242b7c7bb9cb3690434624a5ad4998f73",
+   "src": "assets/audio/voice/alt/B053-b_ravi.wav"
+  }
+ },
+ "variants": {
+  "alt-b053": {
+   "decided": null,
+   "default": "a",
+   "fork": 340.747541,
+   "fork_beat": "B053",
+   "job": "ALT-ADD-B053",
+   "options": [
+    {
+     "beats": [
+      "B053"
+     ],
+     "id": "a",
+     "inline": true,
+     "label": "A · now",
+     "why": "The current film: B053 as built (skeleton on muse/sz-next), OLD wording stays default, never silently replaced. OLD recount 27 syl (7+10+10) / 5.62 s speech = 4.80 syl/s, exactly at lower band edge (context/B053.md AUDIO)."
+    },
+    {
+     "audio": [
+      {
+       "asset": "alt-b053-b-voice",
+       "gain": 0.891,
+       "id": "voice-alt-b053-b",
+       "time": [
+        0.25,
+        5.95
+       ],
+       "voices": {
+        "hadi": null,
+        "previous": null,
+        "ravi": "alt-b053-b-voice"
+       },
+       "why": "this option's line, 0.25 s lead, -1 dB gain"
+      }
+     ],
+     "beats": [
+      {
+       "arc": "ARC-6",
+       "audio": {
+        "pace_syll_s": 5.16,
+        "voice": "voice-alt-b053-b"
+       },
+       "end": 6.15,
+       "id": "B053",
+       "unit": "U05",
+       "start": 0,
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b053-b-black"
+         },
+         {
+          "layer": "alt-b053-b-cap"
+         }
+        ]
+       },
+       "written": {
+        "narration": "We still have the same arrows. From the side, their tips spread out a little, but their long shafts all run side by side."
+       }
+      }
+     ],
+     "id": "b",
+     "label": "B · “long shafts side by side”",
+     "length": 6.15,
+     "nodes": [
+      {
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b053-b-black",
+       "time": [
+        0,
+        6.15
+       ],
+       "type": "image",
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "asset": "alt-b053-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "id": "alt-b053-b-cap",
+       "time": [
+        0,
+        6.15
+       ],
+       "type": "image",
+       "why": "caption card = this option's words; whole line 121 chars / 6.15 s = 19.7 CPS (over 17 target, under 20 cap; static skeleton card, phrase captions come with the visual layer)"
+      }
+     ],
+     "picture": "own",
+     "src": "src: jobs/ctx/5259.md (ALT-ADD-B053) + 5177.md TX-B053 change verdict; context/B053.md ## TX 2026-12-11 21:58 EST; context/HADI_ARC_20261211-1635.md:29 ARC-6; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "why": "Exactly 1 phrase change, \"most of each arrow runs the same way\" -> \"their long shafts all run side by side\"; same meaning, geometry named as seen. Length 6.15 = 0.25 lead + 5.70 take + 0.2 tail, under the SKEL-B054 staging slot 6.672479 s (fork B053 340.747541, rejoin B054 347.42002), so picking B shifts nothing after the rejoin (-0.522479 s only if selected/sequenced). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced."
+    }
+   ],
+   "rejoin": 347.42002,
+   "rejoin_beat": "B054",
+   "why": "B053 wording: A = current line (\"We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way.\"); B = \"We still have the same arrows. From the side, their tips spread out a little, but their long shafts all run side by side.\" — one phrase removes \"most of each arrow\" ambiguity + same/same repetition; tips-vs-shafts matches the side/orbit view of the 13 arrows continuing together (ARC-6) and hands off to B054 travel-together. Hadi picks in the video."
+  }
+ }
+}

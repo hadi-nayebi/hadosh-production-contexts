@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B055 (ALT-ADD-B055 row 5261, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md (key-identical to landed alt-b040). Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage-enqueue 2026-12-11: downstream fork re-pinned to SKEL-FIX-B055 prep staging clock (B055 start 354.348478 = skeleton 360.38 -6.031522, speech onset 354.598478 = fork+0.25; rejoin B056 368.063 unchanged; slot 13.714522 s, option b length 7.37 s, default A +0)."
+ ],
+ "variants": {
+  "alt-b055": {
+   "why": "B055 wording: A = current line (\"This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear.\", recount 33 syl = 10+12+11, not 34; TX pace 4.36 used 34/7.8 s, corrected 33/7.8 = 4.23 syl/s, below band 4.8-5.4); B drops one phrase \"in concept space\" keeping \"Here,\" (29 syl = 10+8+11, Ravi take 4.96 syl/s in band), because ARC-8 says concept space is not named yet and Hadi Doc naming lands at B079; boatness rare-word plant unchanged. Hadi picks in the video.",
+   "job": "ALT-ADD-B055",
+   "fork_beat": "B055",
+   "rejoin_beat": "B056",
+   "fork": 354.348478,
+   "rejoin": 368.063,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B055"
+     ],
+     "why": "The current film: B055 in b051-055.json, OLD wording stays default, never silently replaced. Note existing take computer/voice50.wav lacks 'a word you rarely hear' (context/B055.md AUDIO); default take still owes the plant."
+    },
+    {
+     "id": "b",
+     "label": "B · drop “in concept space”",
+     "picture": "own",
+     "length": 7.37,
+     "why": "Exactly one phrase dropped, 'in concept space' (keep 'Here,'); same meaning, naming reveal saved for B079, plant clause kept verbatim. Length 7.37 = 0.25 lead + 6.92 take + 0.2 tail, under the re-pinned slot 13.714522 s (fork 354.348478 SKEL-FIX-B055 prep, onset 354.598478; rejoin 368.063). ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced.",
+     "src": "src: jobs/ctx/5261.md ALT-ADD-B055 (from TX-B055 row 5179); context/B055.md ## TX 2026-12-11 22:00 EST + AUDIO take/pace; context/HADI_ARC_20261211-1635.md:30-31 ARC-7/8; hadi-chat 2026-12-11 21:10 TX + 21:29 A/B forks + 22:23 fork UI",
+     "beats": [
+      {
+       "id": "B055",
+       "unit": "U05",
+       "start": 0,
+       "end": 7.37,
+       "arc": "ARC-7",
+       "written": {
+        "narration": "This middle arrow is their average. Here, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b055-b-black"
+         },
+         {
+          "layer": "alt-b055-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b055-b",
+        "pace_syll_s": 4.96
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b055-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.37
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b055-b-cap",
+       "type": "image",
+       "asset": "alt-b055-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        7.37
+       ],
+       "why": "caption card = this option's words; whole line 127 chars / 7.37 s = 17.2 CPS (just over 17 target, under 20 cap; static skeleton card, phrase captions come with the visual layer)"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b055-b",
+       "asset": "alt-b055-b-voice",
+       "time": [
+        0.25,
+        7.17
+       ],
+       "gain": 0.891,
+       "why": "this option's line, 0.25 s lead, -1 dB gain, full plant clause included",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b055-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b055-b-voice": {
+   "src": "assets/audio/voice/alt/B055-b_ravi.wav",
+   "sha256": "186532db76d36236b388d32523eb52c8a9989500f8b82a99d3adabc0e8f7d33f",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 115, words exactly as option narration incl. 'a word you rarely hear', never fal/clone, not time-stretched; recount 29 syl (10+8+11) / 5.85 s speech-only = 4.96 syl/s, band 4.8-5.4; 10 ms RMS -35 dBFS, pauses 1.69-2.17 (0.48 s) + 3.91-4.27 (0.36 s) excluded, speech span 0.08-6.77 s; -40 dB cross-check 6.18 s = 4.69 syl/s; trimmed 0.00-6.92 s, gain +0.16 dB, 48 kHz mono 24-bit, 6.920 s, speech RMS -20.40 dBFS (below ~-19.5 target: peak cap binds first), peak -2.00 dBFS). Clone swap B055-b_hadi.wav only if Hadi approves wording as final."
+  },
+  "alt-b055-b-cap": {
+   "src": "assets/alt/captions/B055-b.png",
+   "sha256": "363457f3a843fc81fab22ff1b4844deb3c1b59c72f88264701575f0b468c39ca",
+   "note": "A/B option caption card on black, header 'B055 · ARC-7 · version B' (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}
