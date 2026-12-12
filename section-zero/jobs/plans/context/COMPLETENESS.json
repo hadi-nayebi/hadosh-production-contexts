@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 23:11 EST",
+ "generated": "2026-12-11 23:24 EST",
  "beats": 124,
  "overall": 40.0,
  "schema": "v2-11rows",
@@ -94,7 +94,7 @@
   "style"
  ],
  "gaps_open": 613,
- "checked_rows": 950,
+ "checked_rows": 977,
  "units": [
   {
    "name": "Opening + one number",
@@ -106,7 +106,7 @@
    "live_beats": 20,
    "status": "live",
    "gaps_open": 97,
-   "checked": 54,
+   "checked": 63,
    "collections": [
     "b001-005",
     "b006-010",
@@ -137,7 +137,7 @@
    "live_beats": 13,
    "status": "live",
    "gaps_open": 104,
-   "checked": 60,
+   "checked": 66,
    "collections": [
     "b021-025",
     "b026-030",
@@ -167,7 +167,7 @@
    "live_beats": 6,
    "status": "part live",
    "gaps_open": 177,
-   "checked": 426,
+   "checked": 431,
    "collections": [
     "b031-035",
     "b036-040",
@@ -232,7 +232,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 31,
-   "checked": 82,
+   "checked": 86,
    "collections": [
     "b076-080",
     "b081-085",
@@ -262,7 +262,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 74,
-   "checked": 109,
+   "checked": 112,
    "collections": [
     "b086-090",
     "b091-095",
@@ -822,7 +822,7 @@
    "ceremony_missing": [
     "handoff"
    ],
-   "checked": 0,
+   "checked": 9,
    "live": true,
    "built": true
   },
@@ -1269,7 +1269,7 @@
     "assets",
     "handoff"
    ],
-   "checked": 1,
+   "checked": 7,
    "live": true,
    "built": true
   },
@@ -2150,7 +2150,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 16,
+   "checked": 21,
    "live": false,
    "built": false
   },
@@ -3293,7 +3293,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 11,
+   "checked": 15,
    "live": false,
    "built": false
   },
@@ -4793,7 +4793,7 @@
    ],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 7,
    "live": false,
    "built": false
   },

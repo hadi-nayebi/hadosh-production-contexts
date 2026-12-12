@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "SKEL-FIX-B056",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B056 gap 6.062->0.650 pace 5.08",
+  "files": [
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B056_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "70dc97e0b65854f384a9893ae34edaa1dc90ec43"
+ },
+ {
+  "job_id": "SKEL-FIX-B057",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: SKEL-FIX-B057 gap 5.800->0.650 pace 4.86",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "70dc97e0b65854f384a9893ae34edaa1dc90ec43"
+ }
+]

@@ -1,0 +1,464 @@
+[
+ {
+  "job_id": "REVIEW-CTX-W-B107",
+  "author": "ravi",
+  "files": [
+   "context/B107.md",
+   "context/reports/REVIEW-CTX-W-B107.md",
+   "jobs/ctx/0122.md",
+   "jobs/ctx/REVIEW-CTX-W-B107.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B107.md": [
+    22197,
+    22317
+   ],
+   "REVIEW-CTX-W-B107.md": [
+    0,
+    1148
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-W-B107",
+  "enqueued_at": 1797049534.6956596
+ },
+ {
+  "job_id": "REVIEW-FIX-1906",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2635.md",
+   "jobs/ctx/REVIEW-FIX-1906.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review FIX-1906",
+  "enqueued_at": 1797049537.717827
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B097",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-W-B097.md",
+   "jobs/ctx/0116.md",
+   "jobs/ctx/5469.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-W-B097.md": [
+    0,
+    1717
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B097",
+  "enqueued_at": 1797049542.6076896
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B089",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "context/reports/REVIEW-CTX-W-B089.md",
+   "jobs/ctx/0098.md",
+   "jobs/ctx/REVIEW-CTX-W-B089.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B089.md": [
+    15183,
+    15333
+   ],
+   "REVIEW-CTX-W-B089.md": [
+    0,
+    1910
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review CTX-W-B089",
+  "enqueued_at": 1797049549.5327349
+ },
+ {
+  "job_id": "REVIEW-CONVERGE-1912",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2636.md",
+   "jobs/ctx/5470.md",
+   "jobs/ctx/REVIEW-CONVERGE-1912.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CONVERGE-1912",
+  "enqueued_at": 1797049572.8279514
+ },
+ {
+  "job_id": "LAYERED-RAIL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5100.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review LAYERED-RAIL",
+  "enqueued_at": 1797049580.3150475
+ },
+ {
+  "job_id": "CTXREV-1944",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2660.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review CTXREV-1944",
+  "enqueued_at": 1797049580.8197694
+ },
+ {
+  "job_id": "LANE-D-REDO",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4064.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review LANE-D-REDO",
+  "enqueued_at": 1797049582.4048986
+ },
+ {
+  "job_id": "CONVERGE-1935",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2662.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CONVERGE-1935",
+  "enqueued_at": 1797049584.6893501
+ },
+ {
+  "job_id": "CONVERGE-2007",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3111.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CONVERGE-2007",
+  "enqueued_at": 1797049585.7994988
+ },
+ {
+  "job_id": "ALT-ADD-B034",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5392.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "conflict redo: no redo needed, head root 0767b66e carries all 16 ALT groups incl b034",
+  "enqueued_at": 1797049586.2305698
+ },
+ {
+  "job_id": "LAYERED-BC-JOBS",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/B057.md",
+   "context/B059.md",
+   "context/B062.md",
+   "context/B089.md",
+   "context/B107.md",
+   "jobs/ctx/3683.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "B054.md": [
+    22130,
+    22150
+   ],
+   "B057.md": [
+    16470,
+    16590
+   ],
+   "B059.md": [
+    10648,
+    10692
+   ],
+   "B062.md": [
+    14285,
+    14405
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review LAYERED-BC-JOBS",
+  "enqueued_at": 1797049600.0100389
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B059",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "context/reports/REVIEW-CTX-W-B059.md",
+   "jobs/ctx/0059.md",
+   "jobs/ctx/5471.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-W-B059.md": [
+    0,
+    882
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B059",
+  "enqueued_at": 1797049615.9068177
+ },
+ {
+  "job_id": "REVIEW-CTX-DOC-B052-B055",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/REVIEW-CTX-DOC-B052-B055.md",
+   "jobs/ctx/5121.md",
+   "jobs/ctx/5473.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-DOC-B052-B055.md": [
+    0,
+    1613
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-DOC-B052-B055",
+  "enqueued_at": 1797049622.7412333
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B062",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "context/reports/REVIEW-CTX-W-B062.md",
+   "jobs/ctx/0062.md",
+   "jobs/ctx/5472.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CTX-W-B062.md": [
+    0,
+    1241
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B062",
+  "enqueued_at": 1797049639.9140835
+ },
+ {
+  "job_id": "SKEL-FIX-B057",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "jobs/ctx/5315.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "stage-enqueued 1797049656123-SKEL-FIX-B057",
+  "enqueued_at": 1797049664.4125764
+ },
+ {
+  "job_id": "REVIEW-CONVERGE-2035",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5103.md",
+   "jobs/ctx/5477.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CONVERGE-2035",
+  "enqueued_at": 1797049667.1832538
+ },
+ {
+  "job_id": "REVIEW-BRANCHES-2025",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5102.md",
+   "jobs/ctx/5476.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review BRANCHES-2025",
+  "enqueued_at": 1797049668.7008278
+ },
+ {
+  "job_id": "REVIEW-LAYERED-BRANCH-NEXT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5101.md",
+   "jobs/ctx/5479.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review LAYERED-BRANCH-NEXT",
+  "enqueued_at": 1797049674.9048896
+ },
+ {
+  "job_id": "REVIEW-PLAN-VERT-B052-B055",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/2457.md",
+   "jobs/ctx/5474.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review PLAN-VERT-B052-B055",
+  "enqueued_at": 1797049677.4906461
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261211-232818.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 70dc97e ledger (2 jobs)",
+  "enqueued_at": 1797049698.1903775
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B054",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/reports/REVIEW-CTX-W-B054.md",
+   "jobs/ctx/0054.md",
+   "jobs/ctx/5478.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-W-B054.md": [
+    0,
+    1664
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B054",
+  "enqueued_at": 1797049701.123398
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B057",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "context/reports/REVIEW-CTX-W-B057.md",
+   "jobs/ctx/0057.md",
+   "jobs/ctx/5475.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-W-B057.md": [
+    0,
+    966
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-W-B057",
+  "enqueued_at": 1797049705.7857835
+ },
+ {
+  "job_id": "SWEEP-2328",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 12,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
