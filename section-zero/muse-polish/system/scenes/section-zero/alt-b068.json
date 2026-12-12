@@ -1,6 +1,8 @@
 {
  "_readme": [
-  "A/B variants for B068 (ALT-ADD-B068 row 5366, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin; rejoin B071, B069/B070 phantom). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned at current staging skeleton clock (B068 start 446.369 / B071 start 451.9, b066-071 218ce8d6; prep/manifest times 446.369/451.9); option-b beat unit U05; slot 5.531 s, option b length 4.01 s (-1.521 s vs slot if B picked, default A +0)."
+  "A/B variants for B068 (ALT-ADD-B068 row 5366, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin; rejoin B071, B069/B070 phantom). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned at current staging skeleton clock (B068 start 446.369 / B071 start 451.9, b066-071 218ce8d6; prep/manifest times 446.369/451.9); option-b beat unit U05; slot 5.531 s, option b length 4.01 s (-1.521 s vs slot if B picked, default A +0).",
+  "SKEL-FIX-B068 2026-12-12: fork re-pinned 446.369 -> 444.649686 (= new B068 start, gap 0.650 after B067 speech end; A re-take pace 4.97 syl/s); rejoin 451.9 (B071 start) unchanged, slot now 7.250314 s until SKEL-FIX-B071 moves B071.",
+  "SKEL-FIX-B071 2026-12-12: rejoin re-pinned 451.9 -> 448.397957 (= new B071 start, gap 0.650 after B068 speech end 448.170103); fork 444.649686 unchanged, slot now 3.748271 s."
  ],
  "variants": {
   "alt-b068": {
@@ -8,8 +10,8 @@
    "job": "ALT-ADD-B068",
    "fork_beat": "B068",
    "rejoin_beat": "B071",
-   "fork": 446.369,
-   "rejoin": 451.9,
+   "fork": 444.649686,
+   "rejoin": 448.397957,
    "default": "a",
    "decided": null,
    "options": [
