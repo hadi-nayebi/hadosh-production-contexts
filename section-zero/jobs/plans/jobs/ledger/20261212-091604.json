@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "CTXREV-0843",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B066.md",
+   "context/B086c.md",
+   "context/COMPLETENESS.json",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6060.md",
+   "jobs/ctx/6061.md",
+   "jobs/ctx/6062.md",
+   "jobs/ctx/6064.md",
+   "jobs/ctx/6065.md",
+   "jobs/ctx/6066.md",
+   "jobs/ctx/6067.md",
+   "jobs/ctx/6068.md"
+  ],
+  "lines_added": 342,
+  "lines_removed": 115,
+  "beat_bytes": {
+   "B066.md": [
+    73264,
+    74843
+   ],
+   "B086c.md": [
+    38450,
+    40338
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "gapclose B064 B066 B086c B045 B084 B061 reviews x5 no redos 6064-6068 ghost 6532-6535 retired L-220",
+  "enqueued_at": 1797084346.0738654
+ },
+ {
+  "job_id": "SYNC-MERGE-0916",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "context/B078.md",
+   "context/B082d.md",
+   "context/B086.md",
+   "context/B086e.md",
+   "jobs/ctx/0341.md",
+   "jobs/ctx/0343.md",
+   "jobs/ctx/0348.md",
+   "jobs/ctx/0350.md",
+   "jobs/ctx/0352.md",
+   "jobs/ctx/0356.md",
+   "jobs/ctx/0358.md",
+   "jobs/ctx/0360.md",
+   "jobs/ctx/4063.md",
+   "jobs/ctx/6499.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B067.md": [
+    82871,
+    85306
+   ],
+   "B078.md": [
+    74685,
+    75339
+   ],
+   "B082d.md": [
+    60476,
+    61283
+   ],
+   "B086.md": [
+    37570,
+    39149
+   ],
+   "B086e.md": [
+    44517,
+    46096
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 15 files (branch+local merged / newest job state)"
+ }
+]
