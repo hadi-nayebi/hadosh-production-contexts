@@ -103,6 +103,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b075-void",
+      "why": "LAYER-B075-1: shared computer void (B075.md EVENTS 481.0 void + ASSETS void row; b071-075.style.md row 6/rule 1); frozen, 0 camera moves"
+     },
+     {
       "layer": "skel-cap-b075",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -283,6 +287,23 @@
      472.927969
     ],
     "why": "SKEL-B074: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "b075-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     472.677969,
+     477.642886
+    ],
+    "why": "LAYER-B075-1 (row 3313, taken from Noema): computer void under B075 - replaces skeleton black with the shared inside-the-computer space. Sources: plans/context/B075.md EVENTS 481.0-481.5 (cut: coloured arrow bundles from one glowing origin on black void, inherited from B074) + ASSETS void background row (cut corner px (0,2,4) @484.5/486.5 = near-black teal void; staging had only skel-black (2,4,9)); plans/context/b071-075.style.md row 6 (void background near-black teal-black, corner (0,4,4) @487.4) + rule 1 (void + 2 px line work throughout); MATERIAL_PROGRESSION stage 4 inside the computer. Reuses asset computer-void (registered b046-050.json), same recipe as b061-void/b062-void/b077-void: full-frame box, same grade matrix (inverse of root grade hold key 250.17, still active), drawn over skel-black and under the B075 caption card. time = beat B075 film [474.811302, 479.776219] - 2.133333 (node clock). No motion, no camera move, no labels, no arrows (purpose bundles/labels/pulses are later LAYER-B075-2..4 jobs); wording/timing/audio/captions untouched. B074 and B075a have no void yet (their own LAYER-1 rows), so both joins step black (2,4,9) -> void (mean 4,10,13), a dim step, not a flash."
    },
    {
     "id": "skel-cap-b075",
