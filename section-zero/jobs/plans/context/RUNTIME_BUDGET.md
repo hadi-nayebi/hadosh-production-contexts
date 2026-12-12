@@ -1,0 +1,14 @@
+# RUNTIME BUDGET — Section Zero (Hadi, 2026-12-11 22:01 EST)
+
+"Video's max length is 20 minutes, so we have room to grow. Time is never a constraint up to 20 minutes. But expand very responsibly, not with garbage. Leave room as we iterate through versions; then maybe expand and serialize some of these A/B choices."
+
+- HARD CAP 20:00. Supersedes the locked ~13:18 target (runtime question asked 17:40 is answered).
+- Now: live 4:39 (B001–B039); staging skeleton 13:23 (124 beats). Ending expansion proposal (ENDING_MAP_PROPOSAL.md, ~+78 s, ~15:28) is ALLOWED within the cap, still built beat by beat on context.
+- HEADROOM RULE: keep >= 3:00 unspent as reserve for serialized A/B choices (ALT-SEQUENCE) until the story is final. Working ceiling for new non-A/B material = 17:00.
+- RESPONSIBLE GROWTH: a second may be added only by a beat that (1) serves a named ARC step, (2) teaches something no other beat teaches, (3) passes pace 4.8–5.4 syl/s with no padding. Every added second is logged below with beat, ARC step, reason.
+- A/B: alternatives coexist without adding runtime (only the default plays in the final). ALT-SEQUENCE (keep both, one after the other) spends reserve and must log here.
+- Every TLDR (FILM lens) and PLAN job reports: current staging length, reserve left, seconds added this hour.
+
+## Ledger
+| time | beat | ARC | +s | reason |
+|---|---|---|---|---|
