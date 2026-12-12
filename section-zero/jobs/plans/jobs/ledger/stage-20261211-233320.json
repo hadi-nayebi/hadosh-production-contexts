@@ -1,0 +1,32 @@
+[
+ {
+  "job_id": "ATOM-PULSE-P4P5-B029-B035",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "atom/done-unreviewed: B029-B035 pulses to the pulse rule (PLN-ATOM-PULSE-P4P5): add pulse-yacht-b029 @189.5565 (peak 189.7065, /j/ 189.7265), retime+reshape pulse-canoe-b032 @209.707 (peak 209.857, /n",
+  "files": [
+   "system/scenes/section-zero/b021-025.json",
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/section-zero/b031-035.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "032d079fc45e130d328aae5ee346cfc17ce87fee"
+ },
+ {
+  "job_id": "EXEC-B040-REPLACE-SKEL",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: EXEC-B040-REPLACE-SKEL held B040 print+flash+shutter replaces skeleton caption/black, flash film 278.833 on picture-0.12, beat 278.237-281.173 current clock, validator 0 error",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/assets/cut-parity/b036-040/snapshot-b040.webp"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "032d079fc45e130d328aae5ee346cfc17ce87fee"
+ }
+]

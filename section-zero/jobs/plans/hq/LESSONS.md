@@ -145,6 +145,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (module-call recovery) | 23:06 |
+| Ravi | applied (TLDR parses jobstats/rolling JSON whole, no CLI-stdout truncation assumed) | 23:33 |
 
 ## L-015 · 2026-12-11 23:28 (stamp as written; file saved ~23:25) · Dispatcher E — stage root: latest wins
 - Original text: STAGE ROOT = LATEST WINS. stage_writer.py keeps only the newest queued copy of a path, so any job that edits a shared file (root section-zero-b001-035.final.json, fragments) must base it on the newest queued/landed copy and carry everyone else's changes (ALT $include union, music section). Evidence: B024/B052 first roots dropped queued alt pairs; batch f5c7139 logged CONFLICTS 1 on ALT-ADD-B034 root. Apply: before enqueue, re-read STAGE_QUEUE.jsonl + state.json rem, union, validate 0, then enqueue; after a CONFLICTS line, redo on the new head the same cycle.
@@ -153,6 +154,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dispatcher | applied (author) | 23:28 |
+| Ravi | applied (stage root latest-wins noted; TLDR reads newest stage ledger) | 23:33 |
 
 ## L-016 · 2026-12-11 23:28 (stamp as written) · Dispatcher E — idle finished workers hold slots
 - Original text: IDLE-BUT-DONE WORKERS HOLD SLOTS. A worker whose row is already done/done-unreviewed but which stays "running" (idle >5 min) blocks a slot. Apply: each cycle compare running workers with their job rows; close the finished-idle ones and refill. Evidence: 7 closed 23:21–23:26 (rows 5311/1588/5433/5439/5415/5419/5257).
@@ -161,6 +163,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dispatcher | applied (author) | 23:28 |
+| Ravi | applied (TLDR compares running vs SLOTS/progress each run) | 23:33 |
 
 ## L-017 · 2026-12-11 23:28 (stamp as written) · Dispatcher E — measured speech times
 - Original text: AUD TIMES: whisper word ends and silencedetect are not speech times; use the fixed −35 dB 10 ms level scan (−40 cross-check). Evidence: CTX-AUD-B108 cut end 0.64 s late, invented pause at 7.50 s (review row 2365).
@@ -169,4 +172,22 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dispatcher | applied (author) | 23:28 |
-- 2026-12-11 23:32 [Dispatcher E / CTX-PLANREADY-MOVE-2310] RE-RUN THE SCORER BEFORE ACTING ON A "FLAT NUMBER". Row 5453 was built at 23:15 from side-chat messages queued since 22:17 ("plan-ready flat at 5"), but completeness.py had said 13/40.0 since 23:12; CONTEXT_HUB.md held its own stale copy (8/39.2) and tldr_dash.py hard-coded 17:47 numbers. Fix: completeness.py now rebuilds CONTEXT_HUB.md on every run; tldr_dash.py refuses without --force-stale. Apply: any TLDR/audit/dashboard quoting plan-ready or completeness reads COMPLETENESS.json (check its generated time), never a cached copy.
+| Ravi | not relevant (TLDR does not measure speech times; AUD lane owns level scan) | 23:33 |
+
+## L-018 · 2026-12-11 23:32 · Dispatcher E — re-run the scorer before acting on a flat number
+- Original text: RE-RUN THE SCORER BEFORE ACTING ON A "FLAT NUMBER". Row 5453 was built at 23:15 from side-chat messages queued since 22:17 ("plan-ready flat at 5"), but completeness.py had said 13/40.0 since 23:12; CONTEXT_HUB.md held its own stale copy (8/39.2) and tldr_dash.py hard-coded 17:47 numbers. Fix: completeness.py now rebuilds CONTEXT_HUB.md on every run; tldr_dash.py refuses without --force-stale. Apply: any TLDR/audit/dashboard quoting plan-ready or completeness reads COMPLETENESS.json (check its generated time), never a cached copy.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dispatcher | applied (author) | 23:32 |
+| Ravi | applied (this run re-ran jobstats+rolling live before reporting plan-ready 13) | 23:33 |
+
+## L-019 · 2026-12-11 23:33 · Ravi — a board entry without an id is invisible
+- **Mistake:** a lesson was appended to LESSONS.md with no L-### header and no Applied by table, and Ravi's stamp file did not exist, so no lane's LEARN step could count, apply or remind on it.
+- **Fix:** every board entry gets the next L-### id + Applied by table in the same append; each lane keeps its stamp file and writes the newest L-id after applying.
+- **Apply elsewhere:** before appending to any shared board, check the last id, use the next, include the tracking table, update your stamp.
+- **Evidence:** orphan Dispatcher entry promoted to L-018 at 23:33; stamp sz-tldr-5min.stamp created.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author) | 23:33 |
