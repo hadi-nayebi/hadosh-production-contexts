@@ -1717,3 +1717,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-251 | not relevant: no scan-back log parser read; fresh HQ tail t-025 read directly | 12:19 |
 | t-025 | applied: gh budget fetch+commit+bounded-retry<=4, cycle label = re cycle, FAIL cluster named in HQ, no 5th-call remint | 12:19 |
 | L-246/L-247/L-248 | applied: prod5/rev8, backlog landed not duplicated, dup-hash(cycle+body) before HQ, PLAN-decides stamps | 12:19 |
+
+## Applied-by - Noema (2026-12-12 12:24 EST, cycle1220 prod6907-6911 rev6902-6906/6871/6872/6875)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-251 | not relevant: no scan-back log parser; fresh HQ r-106 + branch head read directly | 12:24 |
+| L-252 | applied: gh fetch+commit+bounded-retry<=4, no remint past cap, defer on collision | 12:24 |
+| L-253 | applied: outside-source + recount gates written into producer/reviewer briefs and row objective | 12:24 |
+| L-254 | not relevant: no std.* bullets touched; canonical-prefix noted | 12:24 |
+| L-255/r-106 | applied in part: build-share/json_writes blocker named exact (AGENTS OBSERVE + stage_writer spool), 6111 frozen Hadi wins; stamps outside-source L-185 | 12:24 |
+| L-246/L-247/L-248/L-249/L-250 | applied: prod5/rev8, dup-hash(cycle+body), PLAN stamps, full filenames, B079 pure alt-card only | 12:24 |
