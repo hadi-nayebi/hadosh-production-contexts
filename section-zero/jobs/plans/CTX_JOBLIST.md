@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 05:39 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 05:57 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1675,7 +1675,7 @@
 | 1675 | B082c | ASSET | pending (12:51 HQ order) |
 | 1676 | B082d | ASSET | pending (12:51 HQ order) |
 | 1677 | B083 | ASSET | pending (12:51 HQ order) |
-| 1678 | B084 | ASSET | pending (12:51 HQ order) |
+| 1678 | B084 | ASSET | done 00:52 CTX-ASSET-B084 |
 | 1679 | B085 | ASSET | pending (12:51 HQ order) |
 | 1680 | B086 | ASSET | pending (12:51 HQ order) |
 | 1681 | B086a | ASSET | pending (12:51 HQ order) |
@@ -2150,8 +2150,8 @@
 | 2156 | B016 | STD | done 22:37 STD-B016 |
 | 2157 | B017 | STD | done 23:41 STD-B017 |
 | 2158 | B018 | STD | done 23:42 STD-B018 |
-| 2159 | B019 | STD | pending 15:26 STD-B019 |
-| 2160 | B020 | STD | RUNNING 00:38 STD-B020 |
+| 2159 | B019 | STD | done 00:39 STD-B019 |
+| 2160 | B020 | STD | done 00:40 STD-B020 |
 | 2161 | B021 | STD | pending 15:26 STD-B021 |
 | 2162 | B022 | STD | pending 15:26 STD-B022 |
 | 2163 | B023 | STD | pending 15:26 STD-B023 |
@@ -2649,12 +2649,12 @@
 | 2668 | ALL | PLAN | done 20:10 PLAN-READY-RECIPE |
 | 2669 | ALL | REVIEW | done 20:10 REVIEW-PLAN-READY-RECIPE-RW |
 | 3000 | B001-B109 | LAYERED | done 23:26 LAYERED-A-RECIPE |
-| 3001 | B086a | RECIPE-chatgpt | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3002 | B086b | RECIPE-chatgpt | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3003 | B086c | RECIPE-chatgpt | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3004 | B086d | RECIPE-chatgpt | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3005 | B086e | RECIPE-chatgpt | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3006 | B087 | RECIPE-chatgpt | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3001 | B086a | RECIPE-chatgpt | done 00:46 RECIPE-CHATGPT-B086a |
+| 3002 | B086b | RECIPE-chatgpt | done 00:47 RECIPE-CHATGPT-B086b |
+| 3003 | B086c | RECIPE-chatgpt | done 00:47 RECIPE-CHATGPT-B086c |
+| 3004 | B086d | RECIPE-chatgpt | done 00:48 RECIPE-CHATGPT-B086d |
+| 3005 | B086e | RECIPE-chatgpt | done 00:48 RECIPE-CHATGPT-B086e |
+| 3006 | B087 | RECIPE-chatgpt | done 00:48 RECIPE-CHATGPT-B087 |
 | 3007 | B001-B005 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3008 | B006-B010 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3009 | B011-B015 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
@@ -2662,29 +2662,29 @@
 | 3011 | B021-B025 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3012 | B026-B030 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3013 | B031-B035 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3014 | B075a | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3015 | B079a | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3016 | B082-B085 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3017 | B086a-B089 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3018 | B092-B095 | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3019 | B097a | RECIPE-style | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3014 | B075a | RECIPE-style | done 00:52 RECIPE-STYLE-B075a |
+| 3015 | B079a | RECIPE-style | done 00:51 RECIPE-STYLE-B079a |
+| 3016 | B082-B085 | RECIPE-style | done 00:54 RECIPE-STYLE-B082-B085 |
+| 3017 | B086a-B089 | RECIPE-style | done 00:53 RECIPE-STYLE-B086a-B089 |
+| 3018 | B092-B095 | RECIPE-style | done 00:53 RECIPE-STYLE-B092-B095 |
+| 3019 | B097a | RECIPE-style | done 00:53 RECIPE-STYLE-B097a |
 | 3020 | B051 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3021 | B052 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3022 | B053 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3023 | B054 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3024 | B055 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3025 | B056 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3025 | B056 | RECIPE-hadi | done 00:52 RECIPE-HADI-B056 |
 | 3026 | B057 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3027 | B058 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3028 | B059 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3029 | B060 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3030 | B061 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3031 | B062 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3032 | B063 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3033 | B064 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3034 | B065 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3035 | B066 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3036 | B067 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3028 | B059 | RECIPE-hadi | done 00:53 RECIPE-HADI-B059 |
+| 3029 | B060 | RECIPE-hadi | done 00:53 RECIPE-HADI-B060 |
+| 3030 | B061 | RECIPE-hadi | done 00:55 RECIPE-HADI-B061 |
+| 3031 | B062 | RECIPE-hadi | done 00:55 RECIPE-HADI-B062 |
+| 3032 | B063 | RECIPE-hadi | done 00:54 RECIPE-HADI-B063 |
+| 3033 | B064 | RECIPE-hadi | done 00:53 RECIPE-HADI-B064 |
+| 3034 | B065 | RECIPE-hadi | done 00:54 RECIPE-HADI-B065 |
+| 3035 | B066 | RECIPE-hadi | done 00:55 RECIPE-HADI-B066 |
+| 3036 | B067 | RECIPE-hadi | done 00:56 RECIPE-HADI-B067 |
 | 3037 | B068 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3038 | B071 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3039 | B072 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
@@ -2696,8 +2696,8 @@
 | 3045 | B077 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3046 | B078 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3047 | B079 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3048 | B079a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3049 | B080 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3048 | B079a | RECIPE-hadi | claimed 00:57 RECIPE-HADI-B079a |
+| 3049 | B080 | RECIPE-hadi | claimed 00:57 RECIPE-HADI-B080 |
 | 3050 | B081 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3051 | B082 | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
 | 3052 | B082a | RECIPE-hadi | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
@@ -3050,175 +3050,175 @@
 | 3399 | B083 | LAYER-camera | waiting-context 20:22 LAYER-B083-3 |
 | 3400 | B083 | LAYER-pulses | waiting-context 20:22 LAYER-B083-4 |
 | 3401 | B083 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B083 (pace). Claim only when the gate holds (SKEL-B083 is on muse/sz-next). |
-| 3402 | B084 | SKEL | done-partial 21:18 SKEL-B084 |
+| 3402 | B084 | SKEL | done 00:48 SKEL-B084 |
 | 3403 | B084 | LAYER-space | waiting-context 20:22 LAYER-B084-1 |
 | 3404 | B084 | LAYER-assets | waiting-context 20:22 LAYER-B084-2 |
 | 3405 | B084 | LAYER-camera | waiting-context 20:22 LAYER-B084-3 |
 | 3406 | B084 | LAYER-pulses | waiting-context 20:22 LAYER-B084-4 |
 | 3407 | B084 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B084 (pace). Claim only when the gate holds (SKEL-B084 is on muse/sz-next). |
-| 3408 | B085 | SKEL | done-partial 21:18 SKEL-B085 |
+| 3408 | B085 | SKEL | done 00:50 SKEL-B085 |
 | 3409 | B085 | LAYER-space | waiting-context 20:22 LAYER-B085-1 |
 | 3410 | B085 | LAYER-assets | waiting-context 20:22 LAYER-B085-2 |
 | 3411 | B085 | LAYER-camera | waiting-context 20:22 LAYER-B085-3 |
 | 3412 | B085 | LAYER-pulses | waiting-context 20:22 LAYER-B085-4 |
 | 3413 | B085 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B085 (pace). Claim only when the gate holds (SKEL-B085 is on muse/sz-next). |
-| 3414 | B086 | SKEL | done-partial 21:18 SKEL-B086 |
+| 3414 | B086 | SKEL | done 00:50 SKEL-B086 |
 | 3415 | B086 | LAYER-space | waiting-context 20:22 LAYER-B086-1 |
 | 3416 | B086 | LAYER-assets | waiting-context 20:22 LAYER-B086-2 |
 | 3417 | B086 | LAYER-camera | waiting-context 20:22 LAYER-B086-3 |
 | 3418 | B086 | LAYER-pulses | waiting-context 20:22 LAYER-B086-4 |
 | 3419 | B086 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086 (pace). Claim only when the gate holds (SKEL-B086 is on muse/sz-next). |
-| 3420 | B086a | SKEL | done-partial 21:18 SKEL-B086a |
+| 3420 | B086a | SKEL | done 00:49 SKEL-B086a |
 | 3421 | B086a | LAYER-space | waiting-context 20:22 LAYER-B086a-1 |
 | 3422 | B086a | LAYER-assets | waiting-context 20:22 LAYER-B086a-2 |
 | 3423 | B086a | LAYER-camera | waiting-context 20:22 LAYER-B086a-3 |
 | 3424 | B086a | LAYER-pulses | waiting-context 20:22 LAYER-B086a-4 |
 | 3425 | B086a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086a (pace). Claim only when the gate holds (SKEL-B086a is on muse/sz-next). |
-| 3426 | B086b | SKEL | done-partial 21:18 SKEL-B086b |
+| 3426 | B086b | SKEL | done 00:51 SKEL-B086b |
 | 3427 | B086b | LAYER-space | waiting-context 20:22 LAYER-B086b-1 |
 | 3428 | B086b | LAYER-assets | waiting-context 20:22 LAYER-B086b-2 |
 | 3429 | B086b | LAYER-camera | waiting-context 20:22 LAYER-B086b-3 |
 | 3430 | B086b | LAYER-pulses | waiting-context 20:22 LAYER-B086b-4 |
 | 3431 | B086b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086b (pace). Claim only when the gate holds (SKEL-B086b is on muse/sz-next). |
-| 3432 | B086c | SKEL | done-partial 21:18 SKEL-B086c |
+| 3432 | B086c | SKEL | done 00:48 SKEL-B086c |
 | 3433 | B086c | LAYER-space | waiting-context 20:22 LAYER-B086c-1 |
 | 3434 | B086c | LAYER-assets | waiting-context 20:22 LAYER-B086c-2 |
 | 3435 | B086c | LAYER-camera | waiting-context 20:22 LAYER-B086c-3 |
 | 3436 | B086c | LAYER-pulses | waiting-context 20:22 LAYER-B086c-4 |
 | 3437 | B086c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086c (pace). Claim only when the gate holds (SKEL-B086c is on muse/sz-next). |
-| 3438 | B086d | SKEL | done-partial 21:18 SKEL-B086d |
+| 3438 | B086d | SKEL | done 00:46 SKEL-B086d |
 | 3439 | B086d | LAYER-space | waiting-context 20:22 LAYER-B086d-1 |
 | 3440 | B086d | LAYER-assets | waiting-context 20:22 LAYER-B086d-2 |
 | 3441 | B086d | LAYER-camera | waiting-context 20:22 LAYER-B086d-3 |
 | 3442 | B086d | LAYER-pulses | waiting-context 20:22 LAYER-B086d-4 |
 | 3443 | B086d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086d (pace). Claim only when the gate holds (SKEL-B086d is on muse/sz-next). |
-| 3444 | B086e | SKEL | done-partial 21:18 SKEL-B086e |
+| 3444 | B086e | SKEL | done 00:46 SKEL-B086e |
 | 3445 | B086e | LAYER-space | waiting-context 20:22 LAYER-B086e-1 |
 | 3446 | B086e | LAYER-assets | waiting-context 20:22 LAYER-B086e-2 |
 | 3447 | B086e | LAYER-camera | waiting-context 20:22 LAYER-B086e-3 |
 | 3448 | B086e | LAYER-pulses | waiting-context 20:22 LAYER-B086e-4 |
 | 3449 | B086e | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B086e (pace). Claim only when the gate holds (SKEL-B086e is on muse/sz-next). |
-| 3450 | B087 | SKEL | done-partial 21:18 SKEL-B087 |
+| 3450 | B087 | SKEL | done 00:46 SKEL-B087 |
 | 3451 | B087 | LAYER-space | waiting-context 20:22 LAYER-B087-1 |
 | 3452 | B087 | LAYER-assets | waiting-context 20:22 LAYER-B087-2 |
 | 3453 | B087 | LAYER-camera | waiting-context 20:22 LAYER-B087-3 |
 | 3454 | B087 | LAYER-pulses | waiting-context 20:22 LAYER-B087-4 |
 | 3455 | B087 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B087 (pace). Claim only when the gate holds (SKEL-B087 is on muse/sz-next). |
-| 3456 | B088 | SKEL | done-partial 21:18 SKEL-B088 |
+| 3456 | B088 | SKEL | done 00:45 SKEL-B088 |
 | 3457 | B088 | LAYER-space | waiting-context 20:22 LAYER-B088-1 |
 | 3458 | B088 | LAYER-assets | waiting-context 20:22 LAYER-B088-2 |
 | 3459 | B088 | LAYER-camera | waiting-context 20:22 LAYER-B088-3 |
 | 3460 | B088 | LAYER-pulses | waiting-context 20:22 LAYER-B088-4 |
 | 3461 | B088 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B088 (pace). Claim only when the gate holds (SKEL-B088 is on muse/sz-next). |
-| 3462 | B089 | SKEL | done-partial 21:18 SKEL-B089 |
+| 3462 | B089 | SKEL | done 00:44 SKEL-B089 |
 | 3463 | B089 | LAYER-space | waiting-context 20:22 LAYER-B089-1 |
 | 3464 | B089 | LAYER-assets | waiting-context 20:22 LAYER-B089-2 |
 | 3465 | B089 | LAYER-camera | waiting-context 20:22 LAYER-B089-3 |
 | 3466 | B089 | LAYER-pulses | waiting-context 20:22 LAYER-B089-4 |
 | 3467 | B089 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B089 (pace). Claim only when the gate holds (SKEL-B089 is on muse/sz-next). |
-| 3468 | B092 | SKEL | done-partial 21:18 SKEL-B092 |
+| 3468 | B092 | SKEL | done 00:45 SKEL-B092 |
 | 3469 | B092 | LAYER-space | waiting-context 20:22 LAYER-B092-1 |
 | 3470 | B092 | LAYER-assets | waiting-context 20:22 LAYER-B092-2 |
 | 3471 | B092 | LAYER-camera | waiting-context 20:22 LAYER-B092-3 |
 | 3472 | B092 | LAYER-pulses | waiting-context 20:22 LAYER-B092-4 |
 | 3473 | B092 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092 (pace). Claim only when the gate holds (SKEL-B092 is on muse/sz-next). |
-| 3474 | B092a | SKEL | done-partial 21:18 SKEL-B092a |
+| 3474 | B092a | SKEL | done 00:44 SKEL-B092a |
 | 3475 | B092a | LAYER-space | waiting-context 20:22 LAYER-B092a-1 |
 | 3476 | B092a | LAYER-assets | waiting-context 20:22 LAYER-B092a-2 |
 | 3477 | B092a | LAYER-camera | waiting-context 20:22 LAYER-B092a-3 |
 | 3478 | B092a | LAYER-pulses | waiting-context 20:22 LAYER-B092a-4 |
 | 3479 | B092a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092a (pace). Claim only when the gate holds (SKEL-B092a is on muse/sz-next). |
-| 3480 | B092b | SKEL | done-partial 21:18 SKEL-B092b |
+| 3480 | B092b | SKEL | done 00:44 SKEL-B092b |
 | 3481 | B092b | LAYER-space | waiting-context 20:22 LAYER-B092b-1 |
 | 3482 | B092b | LAYER-assets | waiting-context 20:22 LAYER-B092b-2 |
 | 3483 | B092b | LAYER-camera | waiting-context 20:22 LAYER-B092b-3 |
 | 3484 | B092b | LAYER-pulses | waiting-context 20:22 LAYER-B092b-4 |
 | 3485 | B092b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B092b (pace). Claim only when the gate holds (SKEL-B092b is on muse/sz-next). |
-| 3486 | B093 | SKEL | done-partial 21:18 SKEL-B093 |
+| 3486 | B093 | SKEL | done 00:43 SKEL-B093 |
 | 3487 | B093 | LAYER-space | waiting-context 20:22 LAYER-B093-1 |
 | 3488 | B093 | LAYER-assets | waiting-context 20:22 LAYER-B093-2 |
 | 3489 | B093 | LAYER-camera | waiting-context 20:22 LAYER-B093-3 |
 | 3490 | B093 | LAYER-pulses | waiting-context 20:22 LAYER-B093-4 |
 | 3491 | B093 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B093 (pace). Claim only when the gate holds (SKEL-B093 is on muse/sz-next). |
-| 3492 | B094 | SKEL | done-partial 21:18 SKEL-B094 |
+| 3492 | B094 | SKEL | done 00:44 SKEL-B094 |
 | 3493 | B094 | LAYER-space | waiting-context 20:22 LAYER-B094-1 |
 | 3494 | B094 | LAYER-assets | waiting-context 20:22 LAYER-B094-2 |
 | 3495 | B094 | LAYER-camera | waiting-context 20:22 LAYER-B094-3 |
 | 3496 | B094 | LAYER-pulses | waiting-context 20:22 LAYER-B094-4 |
 | 3497 | B094 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094 (pace). Claim only when the gate holds (SKEL-B094 is on muse/sz-next). |
-| 3498 | B094a | SKEL | done-partial 21:18 SKEL-B094a |
+| 3498 | B094a | SKEL | done 00:43 SKEL-B094a |
 | 3499 | B094a | LAYER-space | waiting-context 20:22 LAYER-B094a-1 |
 | 3500 | B094a | LAYER-assets | waiting-context 20:22 LAYER-B094a-2 |
 | 3501 | B094a | LAYER-camera | waiting-context 20:22 LAYER-B094a-3 |
 | 3502 | B094a | LAYER-pulses | waiting-context 20:22 LAYER-B094a-4 |
 | 3503 | B094a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094a (pace). Claim only when the gate holds (SKEL-B094a is on muse/sz-next). |
-| 3504 | B094b | SKEL | done-partial 21:18 SKEL-B094b |
+| 3504 | B094b | SKEL | done 00:43 SKEL-B094b |
 | 3505 | B094b | LAYER-space | waiting-context 20:22 LAYER-B094b-1 |
 | 3506 | B094b | LAYER-assets | waiting-context 20:22 LAYER-B094b-2 |
 | 3507 | B094b | LAYER-camera | waiting-context 20:22 LAYER-B094b-3 |
 | 3508 | B094b | LAYER-pulses | waiting-context 20:22 LAYER-B094b-4 |
 | 3509 | B094b | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094b (pace). Claim only when the gate holds (SKEL-B094b is on muse/sz-next). |
-| 3510 | B094c | SKEL | done-partial 21:18 SKEL-B094c |
+| 3510 | B094c | SKEL | done 00:43 SKEL-B094c |
 | 3511 | B094c | LAYER-space | waiting-context 20:22 LAYER-B094c-1 |
 | 3512 | B094c | LAYER-assets | waiting-context 20:22 LAYER-B094c-2 |
 | 3513 | B094c | LAYER-camera | waiting-context 20:22 LAYER-B094c-3 |
 | 3514 | B094c | LAYER-pulses | waiting-context 20:22 LAYER-B094c-4 |
 | 3515 | B094c | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094c (pace). Claim only when the gate holds (SKEL-B094c is on muse/sz-next). |
-| 3516 | B094d | SKEL | done-partial 21:18 SKEL-B094d |
+| 3516 | B094d | SKEL | done 00:43 SKEL-B094d |
 | 3517 | B094d | LAYER-space | waiting-context 20:22 LAYER-B094d-1 |
 | 3518 | B094d | LAYER-assets | waiting-context 20:22 LAYER-B094d-2 |
 | 3519 | B094d | LAYER-camera | waiting-context 20:22 LAYER-B094d-3 |
 | 3520 | B094d | LAYER-pulses | waiting-context 20:22 LAYER-B094d-4 |
 | 3521 | B094d | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094d (pace). Claim only when the gate holds (SKEL-B094d is on muse/sz-next). |
-| 3522 | B094e | SKEL | done-partial 21:18 SKEL-B094e |
+| 3522 | B094e | SKEL | done 00:44 SKEL-B094e |
 | 3523 | B094e | LAYER-space | waiting-context 20:22 LAYER-B094e-1 |
 | 3524 | B094e | LAYER-assets | waiting-context 20:22 LAYER-B094e-2 |
 | 3525 | B094e | LAYER-camera | waiting-context 20:22 LAYER-B094e-3 |
 | 3526 | B094e | LAYER-pulses | waiting-context 20:22 LAYER-B094e-4 |
 | 3527 | B094e | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094e (pace). Claim only when the gate holds (SKEL-B094e is on muse/sz-next). |
-| 3528 | B094f | SKEL | done-partial 21:18 SKEL-B094f |
+| 3528 | B094f | SKEL | done 00:44 SKEL-B094f |
 | 3529 | B094f | LAYER-space | waiting-context 20:22 LAYER-B094f-1 |
 | 3530 | B094f | LAYER-assets | waiting-context 20:22 LAYER-B094f-2 |
 | 3531 | B094f | LAYER-camera | waiting-context 20:22 LAYER-B094f-3 |
 | 3532 | B094f | LAYER-pulses | waiting-context 20:22 LAYER-B094f-4 |
 | 3533 | B094f | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094f (pace). Claim only when the gate holds (SKEL-B094f is on muse/sz-next). |
-| 3534 | B094g | SKEL | done-partial 21:18 SKEL-B094g |
+| 3534 | B094g | SKEL | done 00:41 SKEL-B094g |
 | 3535 | B094g | LAYER-space | waiting-context 20:22 LAYER-B094g-1 |
 | 3536 | B094g | LAYER-assets | waiting-context 20:22 LAYER-B094g-2 |
 | 3537 | B094g | LAYER-camera | waiting-context 20:22 LAYER-B094g-3 |
 | 3538 | B094g | LAYER-pulses | waiting-context 20:22 LAYER-B094g-4 |
 | 3539 | B094g | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094g (pace). Claim only when the gate holds (SKEL-B094g is on muse/sz-next). |
-| 3540 | B094h | SKEL | done-partial 21:18 SKEL-B094h |
+| 3540 | B094h | SKEL | done 00:42 SKEL-B094h |
 | 3541 | B094h | LAYER-space | waiting-context 20:22 LAYER-B094h-1 |
 | 3542 | B094h | LAYER-assets | waiting-context 20:22 LAYER-B094h-2 |
 | 3543 | B094h | LAYER-camera | waiting-context 20:22 LAYER-B094h-3 |
 | 3544 | B094h | LAYER-pulses | waiting-context 20:22 LAYER-B094h-4 |
 | 3545 | B094h | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094h (pace). Claim only when the gate holds (SKEL-B094h is on muse/sz-next). |
-| 3546 | B094i | SKEL | done-partial 21:18 SKEL-B094i |
+| 3546 | B094i | SKEL | done 00:42 SKEL-B094i |
 | 3547 | B094i | LAYER-space | waiting-context 20:22 LAYER-B094i-1 |
 | 3548 | B094i | LAYER-assets | waiting-context 20:22 LAYER-B094i-2 |
 | 3549 | B094i | LAYER-camera | waiting-context 20:22 LAYER-B094i-3 |
 | 3550 | B094i | LAYER-pulses | waiting-context 20:22 LAYER-B094i-4 |
 | 3551 | B094i | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094i (pace). Claim only when the gate holds (SKEL-B094i is on muse/sz-next). |
-| 3552 | B094j | SKEL | done-partial 21:18 SKEL-B094j |
+| 3552 | B094j | SKEL | done 00:41 SKEL-B094j |
 | 3553 | B094j | LAYER-space | waiting-context 20:22 LAYER-B094j-1 |
 | 3554 | B094j | LAYER-assets | waiting-context 20:22 LAYER-B094j-2 |
 | 3555 | B094j | LAYER-camera | waiting-context 20:22 LAYER-B094j-3 |
 | 3556 | B094j | LAYER-pulses | waiting-context 20:22 LAYER-B094j-4 |
 | 3557 | B094j | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B094j (pace). Claim only when the gate holds (SKEL-B094j is on muse/sz-next). |
-| 3558 | B095 | SKEL | done-partial 21:18 SKEL-B095 |
+| 3558 | B095 | SKEL | done 00:43 SKEL-B095 |
 | 3559 | B095 | LAYER-space | waiting-context 20:22 LAYER-B095-1 |
 | 3560 | B095 | LAYER-assets | waiting-context 20:22 LAYER-B095-2 |
 | 3561 | B095 | LAYER-camera | waiting-context 20:22 LAYER-B095-3 |
 | 3562 | B095 | LAYER-pulses | waiting-context 20:22 LAYER-B095-4 |
 | 3563 | B095 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B095 (pace). Claim only when the gate holds (SKEL-B095 is on muse/sz-next). |
-| 3564 | B096 | SKEL | done-partial 21:18 SKEL-B096 |
+| 3564 | B096 | SKEL | done 00:40 SKEL-B096 |
 | 3565 | B096 | LAYER-space | waiting-context 20:22 LAYER-B096-1 |
 | 3566 | B096 | LAYER-assets | waiting-context 20:22 LAYER-B096-2 |
 | 3567 | B096 | LAYER-camera | waiting-context 20:22 LAYER-B096-3 |
 | 3568 | B096 | LAYER-pulses | waiting-context 20:22 LAYER-B096-4 |
 | 3569 | B096 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B096 (pace). Claim only when the gate holds (SKEL-B096 is on muse/sz-next). |
-| 3570 | B097 | SKEL | done-partial 21:18 SKEL-B097 |
+| 3570 | B097 | SKEL | done 00:40 SKEL-B097 |
 | 3571 | B097 | LAYER-space | waiting-context 20:22 LAYER-B097-1 |
 | 3572 | B097 | LAYER-assets | waiting-context 20:22 LAYER-B097-2 |
 | 3573 | B097 | LAYER-camera | waiting-context 20:22 LAYER-B097-3 |
@@ -3230,7 +3230,7 @@
 | 3579 | B097a | LAYER-camera | waiting-context 20:22 LAYER-B097a-3 |
 | 3580 | B097a | LAYER-pulses | waiting-context 20:22 LAYER-B097a-4 |
 | 3581 | B097a | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B097a (pace). Claim only when the gate holds (SKEL-B097a is on muse/sz-next). |
-| 3582 | B099 | SKEL | done 00:37 SKEL-B099 |
+| 3582 | B099 | SKEL | done 00:41 SKEL-B099 |
 | 3583 | B099 | LAYER-space | waiting-context 20:22 LAYER-B099-1 |
 | 3584 | B099 | LAYER-assets | waiting-context 20:22 LAYER-B099-2 |
 | 3585 | B099 | LAYER-camera | waiting-context 20:22 LAYER-B099-3 |
@@ -3961,10 +3961,10 @@
 | 5655 | B032-B035 | REVIEW | done 00:27 REVIEW-CPT-B032-B035-R |
 | 5656 | - | FIX | done 00:31 FIX-0026-PLANREADY |
 | 5657 | B036 | GAPCLOSE | done 00:39 GAPCLOSE-B036 |
-| 5658 | B037 | GAPCLOSE | done-partial 00:36 GAPCLOSE-B037 |
-| 5659 | B038 | GAPCLOSE | done-partial 00:36 GAPCLOSE-B038 |
-| 5660 | B039 | GAPCLOSE | done-partial 00:38 GAPCLOSE-B039 |
-| 5661 | B040 | GAPCLOSE | done-partial 00:37 GAPCLOSE-B040 |
+| 5658 | B037 | GAPCLOSE | done 00:40 GAPCLOSE-B037 |
+| 5659 | B038 | GAPCLOSE | done 00:39 GAPCLOSE-B038 |
+| 5660 | B039 | GAPCLOSE | done 00:39 GAPCLOSE-B039 |
+| 5661 | B040 | GAPCLOSE | done 00:39 GAPCLOSE-B040 |
 | 5662 | B041 | GAPCLOSE | pending 00:27 GAPCLOSE-B041 |
 | 5663 | B042 | GAPCLOSE | pending 00:27 GAPCLOSE-B042 |
 | 5664 | B043 | GAPCLOSE | pending 00:27 GAPCLOSE-B043 |
@@ -3979,7 +3979,7 @@
 | 5673 | ALL | FIX | pending 00:32 NOEMA-CREDIT-PARSE-0015 |
 | 5674 | ALL | FIX | pending 00:32 GHOST-ACTIVITY-0015 |
 | 5675 | - | DOCS | done 00:34 LANE-TEMPLATES-0030 |
-| 5676 | B041-B048 | REVIEW | pending 00:30 REVIEW-N-CLOSURES-0030 |
+| 5676 | B041-B048 | REVIEW | done-partial 00:42 REVIEW-N-CLOSURES-0030 |
 | 5677 | B068 | REVIEW | done 00:33 REVIEW-SKEL-FIX-B068 |
 | 5678 | B039 | REVIEW | done 00:31 REVIEW-FIX-L-ORIGIN-0028 |
 | 5679 | B082 | REVIEW | done 00:33 REVIEW-ALT-ADD-B082-LANDING |
@@ -3987,7 +3987,7 @@
 | 5681 | B107 | REVIEW | done 00:33 REVIEW-SKEL-B107 |
 | 5682 | B105 | REVIEW | done 00:33 REVIEW-SKEL-B105 |
 | 5683 | B106 | REVIEW | done 00:36 REVIEW-SKEL-B106 |
-| 5684 | B105 | SKEL-FIX | pending 00:33 SKEL-FIX-B105 |
+| 5684 | B105 | SKEL-FIX | done-partial 00:47 SKEL-FIX-B105 |
 | 5685 | B037 | REVIEW | done 00:33 REVIEW-CTX-S-B037-R2 |
 | 5686 | B037 | REVIEW | done 00:33 REVIEW-CTX-H-B037-R-R |
 | 5687 | B082d | REVIEW | done 00:34 REVIEW-CTX-ASSET-B082d effective=yes verified_ok=7 verified_wrong=0 new_facts=6 duplicates=0; review block appended to row 1676. Re-measured skeleton voice 698386B/4.849s sha87e8b212, caption 24813B sha f8f6bfc0, ALT-B wav 816582B/5.670s shab57ccf43 + png 41468B sha085d06b5 vs fragment/measure.json; alt-b082d absent from root-union mirror. |
@@ -4003,12 +4003,75 @@
 | 5697 | B016-B020 | REVIEW | done 00:36 REVIEW-CPT-B016-B020-R |
 | 5698 | B039 | REVIEW | done 00:36 REVIEW-CTX-L-B039-R1460-R-R |
 | 5699 | - | REVIEW | done 2026-12-12 00:36 REVIEW-ALLOC-0031 effective=yes verified_ok=8 verified_wrong=0 |
-| 5700 | B096 | REVIEW | RUNNING 00:37 REVIEW-SKEL-B096 |
-| 5701 | B097 | REVIEW | RUNNING 00:37 REVIEW-SKEL-B097 |
-| 5702 | B099 | REVIEW | RUNNING 00:37 REVIEW-SKEL-B099 |
+| 5700 | B096 | REVIEW | done 00:40 REVIEW-SKEL-B096 |
+| 5701 | B097 | REVIEW | done 00:40 REVIEW-SKEL-B097 |
+| 5702 | B099 | REVIEW | done 00:41 REVIEW-SKEL-B099 |
 | 5703 | B097a | REVIEW | RUNNING 00:37 REVIEW-SKEL-B097a |
 | 5704 | ALL | TOOLS | done 00:37 CONVERGE-0035 |
-| 5705 | B038 | REVIEW | RUNNING 00:38 REVIEW-GAPCLOSE-B038 |
+| 5705 | B038 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B038 |
 | 5706 | B036 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B036 |
-| 5707 | B040 | REVIEW | RUNNING 00:38 REVIEW-GAPCLOSE-B040 |
-| 5708 | B094i | REVIEW | RUNNING 00:39 REVIEW-SKEL-B094i |
+| 5707 | B040 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B040 |
+| 5708 | B094i | REVIEW | done 00:42 REVIEW-SKEL-B094i |
+| 5709 | B094j | REVIEW | done 00:41 REVIEW-SKEL-B094j |
+| 5710 | B039 | REVIEW | done 00:39 REVIEW-GAPCLOSE-B039 |
+| 5711 | B095 | REVIEW | done 00:43 REVIEW-SKEL-B095 effective yes ok5 wrong2 pace5.49 gaps0.832/0.777 SKEL-FIX-B095 owed |
+| 5712 | B094g | REVIEW | done 00:41 REVIEW-SKEL-B094g |
+| 5713 | B094h | REVIEW | done 00:42 REVIEW-SKEL-B094h |
+| 5714 | B094f | REVIEW | done 00:44 REVIEW-SKEL-B094f |
+| 5715 | B037 | REVIEW | done 00:40 REVIEW-GAPCLOSE-B037 |
+| 5716 | B094c | REVIEW | done 00:43 REVIEW-SKEL-B094c |
+| 5717 | B099 | SKEL-FIX | pending 00:41 SKEL-FIX-B099 |
+| 5718 | B094d | REVIEW | done 00:43 REVIEW-SKEL-B094d |
+| 5719 | B094j | SKEL-FIX | pending 00:41 SKEL-FIX-B094j |
+| 5720 | B093 | REVIEW | done 00:43 REVIEW-SKEL-B093 |
+| 5721 | B094e | REVIEW | done 00:44 REVIEW-SKEL-B094e |
+| 5722 | B094a | REVIEW | done 00:43 REVIEW-SKEL-B094a |
+| 5723 | B094b | REVIEW | done 00:43 REVIEW-SKEL-B094b |
+| 5724 | B094h | SKEL-FIX | pending 00:42 SKEL-FIX-B094h |
+| 5725 | B092b | REVIEW | done 00:44 REVIEW-SKEL-B092b |
+| 5726 | B094 | REVIEW | done 00:44 REVIEW-SKEL-B094 |
+| 5727 | B092a | REVIEW | done 00:44 REVIEW-SKEL-B092a |
+| 5728 | B092 | REVIEW | done 00:45 REVIEW-SKEL-B092 |
+| 5729 | B094a | SKEL-FIX | pending 00:43 SKEL-FIX-B094a |
+| 5730 | B088 | REVIEW | done 00:45 REVIEW-SKEL-B088 |
+| 5731 | B093 | SKEL-FIX | pending 00:43 SKEL-FIX-B093 |
+| 5732 | B089 | REVIEW | done 00:44 REVIEW-SKEL-B089 |
+| 5733 | B087 | REVIEW | done 00:46 REVIEW-SKEL-B087 |
+| 5734 | B086d | REVIEW | done 00:46 REVIEW-SKEL-B086d |
+| 5735 | B086e | REVIEW | done 2026-12-12 00:44 REVIEW-SKEL-B086e |
+| 5736 | B020 | FIX | pending 2026-12-12 00:46 PULSE-B020-RETIME |
+| 5737 | B020 | ADMIN | done-partial 00:46 TLDR-0014-LESSONS |
+| 5738 | B088 | SKEL-FIX | pending 00:45 SKEL-FIX-B088-PACE |
+| 5739 | B087 | SKEL-FIX | pending 00:46 SKEL-FIX-B087 |
+| 5740 | B086d | SKEL-FIX | pending 00:46 SKEL-FIX-B086d-PACE |
+| 5741 | B086b | REVIEW | done 00:51 REVIEW-SKEL-B086b |
+| 5742 | B084 | REVIEW | done 00:48 REVIEW-SKEL-B084 |
+| 5743 | B086 | REVIEW | done 00:50 REVIEW-SKEL-B086 |
+| 5744 | B086a | REVIEW | done 00:49 REVIEW-SKEL-B086a |
+| 5745 | B085 | REVIEW | done 00:50 REVIEW-SKEL-B085 |
+| 5746 | B086c | REVIEW | done 00:48 REVIEW-SKEL-B086c |
+| 5747 | B086b | REVIEW | done 00:49 REVIEW-RECIPE-CHATGPT-B086b |
+| 5748 | B086a | REVIEW | done 00:49 REVIEW-RECIPE-CHATGPT-B086a |
+| 5749 | B086c | REVIEW | done 2026-12-12 00:49 REVIEW-RECIPE-CHATGPT-B086c |
+| 5750 | B086d | REVIEW | done 00:50 REVIEW-RECIPE-CHATGPT-B086d |
+| 5751 | B086 | SKEL-FIX | pending 2026-12-12 00:50 SKEL-FIX-B086 |
+| 5752 | B085 | SKEL-FIX | pending 00:50 SKEL-FIX-B085-PACE |
+| 5753 | B087 | REVIEW | done 2026-12-12 00:50 REVIEW-RECIPE-CHATGPT-B087 |
+| 5754 | B086e | REVIEW | done 2026-12-12 00:51 REVIEW-RECIPE-CHATGPT-B086e |
+| 5755 | B079a | REVIEW | done 00:51 REVIEW-RECIPE-STYLE-B079a |
+| 5756 | B084 | REVIEW | done 2026-12-12 00:52 REVIEW-CTX-ASSET-B084 |
+| 5757 | B075a | REVIEW | done 2026-12-12 00:52 REVIEW-RECIPE-STYLE-B075a |
+| 5758 | B097a | REVIEW | done 00:53 REVIEW-RECIPE-STYLE-B097a |
+| 5759 | B092-B095 | REVIEW | done 00:53 REVIEW-RECIPE-STYLE-B092-B095 |
+| 5760 | B086a-B089 | REVIEW | done 2026-12-12 00:53 REVIEW-RECIPE-STYLE-B086a-B089 |
+| 5761 | B082-B085 | REVIEW | done 00:54 REVIEW-RECIPE-STYLE-B082-B085 |
+| 5762 | B056 | REVIEW | done 00:54 REVIEW-RECIPE-HADI-B056 |
+| 5763 | B060 | REVIEW | done 00:54 REVIEW-RECIPE-HADI-B060 |
+| 5764 | B059 | REVIEW | done 2026-12-12 00:54 REVIEW-RECIPE-HADI-B059 |
+| 5765 | B061 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B061 |
+| 5766 | B065 | REVIEW | done 00:54 REVIEW-RECIPE-HADI-B065 |
+| 5767 | B063 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B063 |
+| 5768 | B062 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B062 |
+| 5769 | B064 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B064 |
+| 5770 | B066 | REVIEW | done 00:55 REVIEW-RECIPE-HADI-B066 |
+| 5771 | B067 | REVIEW | done 00:56 REVIEW-RECIPE-HADI-B067 |
