@@ -2544,3 +2544,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-172 | applied: pace rows measured speech-only vs 4.8-5.4 band on playing take | 05:52 |
 | L-173 | not relevant: no tree/stage proof claimed this cycle | 05:52 |
 | L-174 | applied: stale pace labelled stale/null; gaps only with CLOSE_LINE total 0 | 05:52 |
+
+## Applied-by — Noema (2026-12-12 05:57 EST, rows 3203,3209,3215,3221,3227,rev3173-3180,3185)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-171 | applied: cited fresh HQ r-078/t-012 + branch head 48014e39; producers 5<=6 per r-078 gap gate, 9 reviews, not stale local front matter | 05:57 |
+| L-172 | applied: pace rows measured speech-only vs 4.8-5.4 band on playing take | 05:57 |
+| L-173 | not relevant: no tree/stage proof claimed this cycle | 05:57 |
+| L-174 | applied: stale pace labelled stale/null; gaps only with CLOSE_LINE total 1 | 05:57 |
