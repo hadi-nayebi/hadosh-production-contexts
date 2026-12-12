@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 04:50 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 05:17 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -15,7 +15,6 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B003 | std.pacing.min_gap | 0.307 s | >=0.6 s | audio_runs on b001-005.json@voice-02/voice-03 |
 | B003 | std.pacing.density | 82% film-wide (OBS_pacing census); B003 speech 4.79/4.73 s = ~100% | <=75% | OBS_pacing_2026-12-11 + audio_runs on b001-005.json@voice-03 |
 | B003 | std.clutter.at_a_glance | 5 elements (4 layers + 1 text) | <=4 | frame_elements_census.py on b001-005.json@B003 9.367-14.1 |
-| B003 | std.legibility.caption_cps | 19.0 CPS (90 chars / 4.73 s) | <=17 CPS target / 20 cap | legibility_census.py B003 on b001-005.json@beats[B003] |
 | B003 | std.legibility.label_words | 7 words in raw on_screen_text string | <=3 words | legibility_census.py B003 on b001-005.json@beats[B003] |
 | B003 | std.legibility.label_chars | 59 chars in raw on_screen_text string | <=20 chars | legibility_census.py B003 on b001-005.json@beats[B003] |
 | B004 | std.pacing.gap | 0.410 s before (voice-03 end 14.1566 s -> voice-04 start 14.5666 s) and 1.060 s after (voice-04 end 15.6066 s  | 0.6/0.8-1.0/1.2 s | audio_runs on b001-005.json@voice-03/voice-04/voice-05 (clip times; wa |
@@ -51,12 +50,10 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B012 | std.density.one_pulse | 3 pulses at one instant (pulse-2-b012, pulse-4-b012-13, pulse-8-b012-15 @55.488 s) | 1 pulse per onset, never two at once | sync_census.py on b011-015.json@55.488s |
 | B012 | std.sync.pulse_spacing | 0.000 s between pulse peaks (55.488 → 55.488, twice) | >=0.5 s apart | sync_census.py on b011-015.json@55.488s |
 | B012 | std.motion.ease_kind | 1 linear segment starting in beat (59.35->80.2 s, 20.85 s) | entry decelerate / exit accelerate / move standard, linear > | motion_census.py on b011-015.json@59.35s |
-| B012 | std.legibility.caption_cps | 19.2 CPS (95 chars / 4.94 s) | <=17 target / 20 cap | legibility_census.py B012 on b011-015.json@54.278-59.512s |
 | B012 | std.transitions.hold | both sides <0.5 s event-free at B012 boundary (one of 6 failing: B009/B012/B013/B016/B017/B019) | >=0.5 s on at least one side | OBS_transitions_2026-12-11.md + transitions_census.py on b011-015.json |
 | B013 | std.pacing.density | 85% (6.23 s speech / 7.30 s beat) | <=75% | audio_runs voice-13 on b011-015.json@59.512-66.812s |
 | B013 | std.pacing.voice_pace | 4.01 syl/s (25 syl / 6.23 s clip; 4.31 on 5.8 s speech) | 4.8-5.4 syl/s | audio_runs voice-13 on b011-015.json@60.078-66.308s |
 | B013 | std.motion.ease_kind | 1 linear segment spanning beat (59.35->80.2 s, 20.85 s) | entry decelerate / exit accelerate / move standard, linear > | motion_census.py on b011-015.json@59.35s |
-| B013 | std.legibility.caption_cps | 17.5 CPS (109 chars / 6.23 s) | <=17 target / 20 cap | legibility_census.py B013 on b011-015.json@59.512-66.812s |
 | B013 | std.attention.one_idea | 3 sentences | 1-2 sentences/beat | attention_census.py on b011-015.json@B013 |
 | B013 | std.transitions.hold | both sides <0.5 s event-free at B013 boundary (one of 6 failing: B009/B012/B013/B016/B017/B019) | >=0.5 s on at least one side | OBS_transitions_2026-12-11.md + transitions_census.py on b011-015.json |
 | B013 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 signpost per beat, spoken or visual | story_census.py on b011-015.json@B013 |
@@ -185,3 +182,15 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B032 | std.attention.one_idea | 5 sentences | 1-2 sentences/beat, flag >=4 | attention_census.py on b031-035.json@B032 (209.1-220.4s, 36 words) |
 | B032 | std.narration.speech_wpm | 189 wpm (36 words / 11.4 s speech) | 140-170 wpm | B032.md ## TX pace (47 syl / 11.4 s) + attention_census.py words=36 on |
 | B032 | std.narration.new_term | hovercraft is a new word (no 1D number); live clip before its sentence overlaps it (voice-b032-02 ends 214.405 | new term <=140 wpm + >=0.6 s pause | B032.md ## CONCEPTS FLAG hovercraft new + b031-035.json audio_runs[aud |
+| B033 | std.pacing.density | 80% (3 own voice clips sum 7.85 s: 1.755+1.910+4.185 / 9.87 s beat; B032-05 tail also overlaps beat start to 2 | <=75% | b031-035.json audio_runs[audio-7] voice-b033-01/02+voice-033b@221.5-22 |
+| B033 | std.pacing.voice_pace | per-take 4.83 / 3.95 / 5.22 syl/s (8 syl/1.655 s, 5/1.267 s, 18/3.446 s; aggregate 31 syl / 6.37 s speech = 4. | 4.8-5.4 syl/s | b031-035.json audio-7 clip why speech spans (file offsets) + B033.md # |
+| B033 | std.clutter.chunks | 12 word chips + 12 rays + 3 axis labels + 1 picture inset visible in frame (census metadata counts only 2 laye | <=8 chunks, >12 defect | B033.md ## ASSETS (12 chips) + ## EVENTS inset vs frame_elements_censu |
+| B033 | std.clutter.labels | 12 word labels (+3 axis labels) | <=6 labels | B033.md ## ASSETS label list on b031-035.json@B033 word-map |
+| B033 | std.legibility.caption_time | 8.76 s voice/caption span | >=0.83 / <=7 s | legibility_census.py B033 on b031-035.json |
+| B033 | std.narration.speech_wpm | 207 wpm (22 words / 6.37 s speech; monosyllable-heavy lines) | 140-170 wpm | b031-035.json audio-7 speech spans + attention_census.py words=22 on b |
+| B034 | std.clutter.chunks | 12 word chips + 12 rays + 3 axis labels visible in frame (census metadata counts only 2 layers/0 text, inherit | <=8 chunks, >12 defect | B034.md ## PICTURE tray contents (12 chips) vs frame_elements_census.p |
+| B034 | std.clutter.labels | 12 word labels (+3 axis labels) | <=6 labels | B034.md ## PICTURE/ASSETS chip list on b031-035.json@B034 |
+| B034 | std.sync.pulse | pulse-houseboat-b034 +88 ms (detectable, inside ITU accept +90/-185), pulse-speedboat-b034 +93 ms (OUTSIDE ITU | -40..0 ms house / +45/-125 detect / +90/-185 accept | sync_census.py on b031-035.json@B034 (231.143 vs onset 231.055; 231.95 |
+| B034 | std.legibility.caption_time | 7.05 s voice/caption span | >=0.83 / <=7 s | legibility_census.py B034 on b031-035.json |
+| B034 | std.narration.speech_wpm | 234 wpm (20 words / 5.12 s speech-only cut segments) | 140-170 wpm | B034.md ## CLOCK segments (-35 dB) + attention_census.py words=20 on b |
+| B034 | std.narration.new_term | houseboat/speedboat are new words (no 1D number) introduced at 164 wpm running / 234 wpm speech, no >=0.6 s pa | new term <=140 wpm + >=0.6 s pause | B034.md ## CONCEPTS FLAG + ## CLOCK segments |

@@ -1,0 +1,168 @@
+[
+ {
+  "job_id": "LEARN-0521",
+  "author": "ravi",
+  "files": [
+   "context/B003.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B016.md",
+   "context/B017.md",
+   "context/B018.md",
+   "context/B020.md",
+   "context/B021.md",
+   "context/B022.md",
+   "context/B024.md",
+   "context/B025.md",
+   "hq/HQ.json",
+   "jobs/ctx/6162.md",
+   "jobs/ctx/6164.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/std_full/B003.md",
+   "knowledge/std_full/B012.md",
+   "knowledge/std_full/B013.md",
+   "knowledge/std_full/B016.md",
+   "knowledge/std_full/B017.md",
+   "knowledge/std_full/B018.md",
+   "knowledge/std_full/B020.md",
+   "knowledge/std_full/B021.md",
+   "knowledge/std_full/B022.md",
+   "knowledge/std_full/B024.md",
+   "knowledge/std_full/B025.md"
+  ],
+  "lines_added": 150,
+  "lines_removed": 82,
+  "beat_bytes": {
+   "B003.md": [
+    27581,
+    27399
+   ],
+   "B012.md": [
+    23009,
+    22814
+   ],
+   "B013.md": [
+    20313,
+    20154
+   ],
+   "B016.md": [
+    20794,
+    20794
+   ],
+   "B017.md": [
+    19798,
+    19798
+   ],
+   "B018.md": [
+    24491,
+    24491
+   ],
+   "B020.md": [
+    24798,
+    24862
+   ],
+   "B021.md": [
+    21145,
+    21201
+   ],
+   "B022.md": [
+    22785,
+    22785
+   ],
+   "B024.md": [
+    23364,
+    23364
+   ],
+   "B025.md": [
+    18046,
+    18122
+   ]
+  },
+  "steps": [],
+  "stage": "condense",
+  "status": "done",
+  "what": "uptake+lessons+caption verdict fix+HQ report",
+  "enqueued_at": 1797070755.0160067
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-052315.json"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 9170b59 ledger (2 jobs)",
+  "enqueued_at": 1797070995.4147267
+ },
+ {
+  "job_id": "ATOM-B095-VOICE-PACE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6163.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6163 effective yes (B095 5.02 syl/s by >=0.15 s rule, in band)",
+  "enqueued_at": 1797071010.2238343
+ },
+ {
+  "job_id": "6153",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6153.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6153 yes (B022 -20 burst; B029 -20/0 on /j/; census 16/29, detect 0; validator 0/38; landed 9170b59)",
+  "enqueued_at": 1797071043.5999243
+ },
+ {
+  "job_id": "6162",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6162.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    7082,
+    7659
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B106 Ravi re-take 5.48->5.03 syl/s (J0064 method), JSON fit +0.079709, spool 1797071021225",
+  "enqueued_at": 1797071049.394264
+ },
+ {
+  "job_id": "SYNC-MERGE-0525",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6118.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
