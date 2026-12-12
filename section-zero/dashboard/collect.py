@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 60
+VERSION = 61
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -2098,6 +2098,19 @@ def main():
         _last = ''
         _m = None
         for _cand in reversed(_dl):
+            # v61: format drifted to 'HH:MM slots 6 · busy 1805 1813 HAND
+            # takeover, reviews 1810 ..., 1808(new) ... · refill ...' — no
+            # parens/x-y, so scan fell back to 11:42 and read stale 19m /
+            # running null at 12:00 while LOG landed every minute at 6/6.
+            # Count row ids in the busy segment (up to the next ' · ').
+            _bd = re.search(r'slots (\d+) · busy ([^·]*)', _cand)
+            if _bd:
+                _ids = set(re.findall(r'\b\d{4}\b', _bd.group(2)))
+                if _ids:
+                    class _M61:
+                        def __init__(s, a, b): s._g = (a, b)
+                        def group(s, i): return s._g[i - 1]
+                    _m = _M61(str(min(len(_ids), int(_bd.group(1)))), _bd.group(1))
             # v58: format drifted to 'slots 6 (busy: 1690/1691/... reviews
             # 1684, 1685); ... REVIEW blocks = 0/6' — the v54 busy:= pattern
             # crossed the ';' and read that 0/6 as running=0/6 at 10:43
