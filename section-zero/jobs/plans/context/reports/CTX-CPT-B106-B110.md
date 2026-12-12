@@ -1,0 +1,12 @@
+# CTX-CPT-B106-B110 — concepts for b106-110 (ARC-16/ARC-18/ARC-20), worker ravi (dispatcher C), 19:01–19:06 EST
+- Added ## CONCEPTS to B106 (3 rows), B107 (4), B108 (4), B109 (3) = 14 rows: 5 concept, 4 teaches, 5 gap. All four beat ids present in final_script (B106 :1206, B107 :1216, B108 :1226, B109 :1234); no B110 exists (last entry B109).
+- New IDs: C106-110-1 one word, many senses (bank alone = money, B106) · -2 context picks the sense, audience question (B107) · -3 a word's direction is never quite pure (B108) · -4 attention space = learned "how much of every earlier word" (B108, ARC-18, Hadi 17:29) · -5 learned by next-word prediction (B109, ARC-20). Reuses C101-105-1/-2, C006-010-1/-2, C076-080-3/-6, C081-085-9, C086-090-5/-9, C091-095-4/-5. ("a prompt is a direction too" C096-100-4 not relied on here — no beat in B106–B109 uses it.)
+- OPEN: "here by the river" needs a river on screen vs stay-inside (OPEN 4); bank question never answered aloud (B108 jumps to "never quite pure"); B109 "step back out of the computer" contradicts stay-inside; ARC-17 callback B107a–b, ARC-18 B108a–b, ARC-19 B108c–d, ARC-20 B109a–b, ARC-21/22 all NEW proposed, OPEN (runtime OPEN 7, callback OPEN 8/9). B108/B109 not in cut (Ravi TTS only); B107 = last speech in cut.
+- Sources: QUEUE_MODE_PREAMBLE, WORKER_BRIEF v14, CTX.md:40, job file 2381, B105–B109 + B107-ALT-a/-b beat files, CTX-CPT-B096-B100 + B101-B105 reports, concept rows in B041–B105 beat files, knowledge/concepts/B006-B010.md:5-6, final_script.json :1196–1236, HADI_ARC_20261211-1635.md:39-45,58,71-73,94,100,105.
+STATS new_items=5 sourced_items=14 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. B106 narration "Take the word bank. On its own, you might picture a place where you keep your money." — .sz_jobs_base/jobs/P062-full-video/final_script.json:1206 (id) + :1208 (text).
+2. B107 narration "Meet me at the bank. If you heard that here by the river, where would you go?" — .sz_jobs_base/jobs/P062-full-video/final_script.json:1216 + :1218.
+3. B108 "…The model has also learned an attention space: how much of every earlier word each new word should carry." — .sz_jobs_base/jobs/P062-full-video/final_script.json:1226 + :1228.
+4. B109 "…at predicting the next word. To see how, let's step back out of the computer." — .sz_jobs_base/jobs/P062-full-video/final_script.json:1234 + :1236.
+5. ARC-18 Attention mechanics row (B108) and ARC-20 Prediction row (B109, drop "step back out", OPEN 4) — context/HADI_ARC_20261211-1635.md:41 + :43.
