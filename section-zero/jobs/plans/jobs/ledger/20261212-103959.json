@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "CONVERGE-1035",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B097a.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "B097a.md": [
+    34098,
+    35096
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B077 palette governing resolution (6287 over 6796) + B097a duplicate CLOCK patch counted once; hub refresh; lessons L-231..L-234 applied, L-235 taught",
+  "enqueued_at": 1797089837.1380374
+ },
+ {
+  "job_id": "CTX-ASSET-B088",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "jobs/ctx/1687.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B088.md": [
+    56682,
+    66482
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS B088: 17 rows (present 2, missing 8, not-needed 6), 1 OPEN gap mint beads vs style rule, gaps_open 1->2",
+  "enqueued_at": 1797089837.4927018
+ },
+ {
+  "job_id": "CTX-ASSET-B089",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "jobs/ctx/1688.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B089.md": [
+    86119,
+    98313
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B089 ASSETS: 20 rows (present 4/missing 11/not-needed 5), cut exit is a gradual fade 583.9-585.0 (new OPEN vs sharp-removal premise), gaps_open 9->5 honest",
+  "enqueued_at": 1797089870.258964
+ },
+ {
+  "job_id": "SYNC-MERGE-1039",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1682.md",
+   "jobs/ctx/1690.md",
+   "jobs/ctx/1691.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1039",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/hub_cache.json"
+  ],
+  "lines_added": 107,
+  "lines_removed": 108,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

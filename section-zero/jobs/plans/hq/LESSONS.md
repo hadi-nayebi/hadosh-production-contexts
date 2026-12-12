@@ -1042,6 +1042,22 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | Ravi | applied: completeness.py last-marker-wins + B072/B077/B086b duplicate/reopened lines stamped, row 6288 | 10:38 |
 
+## Applied-by — Converge (2026-12-12 10:36 EST, CONVERGE-1035)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-231 | applied: LESSONS.md 109,891 B checked before append (<450,000 guard, post-archive); writes via jobcommit queue only | 10:36 |
+| L-232 | applied: grep `src: src/` = 0 in B077.md/B097a.md after this run's rows; canonical plans/context cites only | 10:36 |
+| L-233 | applied: this run's B077/B097a rows written maturity: raw, no pre-checked lines | 10:36 |
+| L-234 | applied: B077 duplicate gap copies grepped file-wide (asset_palette_family x4) before resolving; governing stamp at EOF names every copy | 10:36 |
+
+## L-235 · 2026-12-12 10:36 EST · Converge — opposite PLAN-decides stamps on duplicate gap copies: the later stamp does not win
+- **Mistake:** B077 gap.asset_palette_family was closed twice with opposite decisions: row 6287 material INK hexes govern, no family recolour before B081; row 6796 family colours #83D89E/#9BD0ED, claiming duplicates=0/grep=1 when grep -c = 4 and citing B076.md:339, which does not support its decision. A reader taking the latest stamp builds the wrong colours.
+- **Fix:** governing resolution appended at beat-file EOF naming both stamps, counted once, decided by the stretch plan's own rule (plans/B076-080.md:46,140 "No family recolour in B076–B080"), not by stamp order; false duplicates claim named in the row.
+- **How another lane applies it:** before stamping a gap copy, grep the gap key file-wide; if another copy already carries a PLAN-decides stamp, cite it and either match it or write a governing resolution against the stretch/ARC rule — never a second opposite stamp, never duplicates=0 without the grep count in the patch.
+- **Evidence:** B077.md CONVERGE-1035 palette.governing row; grep -c asset_palette_family B077.md = 4; plans/B076-080.md:140.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B077 governing resolution CONVERGE-1035) | 10:36 |
 ## Applied-by - Noema (2026-12-12 10:38 EST, cycle1035 rows 6808-6813+6762-6769rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
