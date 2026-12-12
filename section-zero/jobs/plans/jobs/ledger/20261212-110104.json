@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "CTX-ASSET-B094e",
+  "author": "ravi",
+  "files": [
+   "context/B094e.md",
+   "jobs/ctx/1698.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B094e.md": [
+    51428,
+    59890
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS 7 rows (staging inventory, boat|ness token-sphere donor priority_picture.py, token colours computed vs rendered, road/wagon no donor, pace 5.24 in band); gap opened: A/B why pace premise false; gaps 0->1",
+  "enqueued_at": 1797091094.53147
+ },
+ {
+  "job_id": "CTX-ASSET-B094g",
+  "author": "ravi",
+  "files": [
+   "context/B094g.md",
+   "jobs/ctx/1700.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B094g.md": [
+    37540,
+    45862
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS 9 rows for B094g (voice/caption/background/score present, phrase donor, house-side missing, cut slot fact); gaps 4->2",
+  "enqueued_at": 1797091117.1588314
+ },
+ {
+  "job_id": "CTX-ASSET-B094f",
+  "author": "ravi",
+  "files": [
+   "context/B094f.md",
+   "jobs/ctx/1699.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B094f.md": [
+    58152,
+    65966
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS 9 rows (caption/black/voice present, picture missing, GOLD reused, cut slot fact, not-needed) + 2 gaps: house colour unsourced, staging clock conflict",
+  "enqueued_at": 1797091117.7496233
+ },
+ {
+  "job_id": "SYNC-MERGE-1100",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "jobs/ctx/1693.md",
+   "jobs/ctx/1701.md",
+   "jobs/ctx/1702.md",
+   "jobs/ctx/1703.md",
+   "jobs/ctx/1704.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B093.md": [
+    72162,
+    73657
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]
