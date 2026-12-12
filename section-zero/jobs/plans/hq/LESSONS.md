@@ -868,3 +868,5 @@ ASSET BLOCKED rows B094d-i: placeholder-ravi takes already measured in beat AUDI
 
 ## L-068
 ASSET-R redo review PASS gate: ## ASSETS table in beat file + stat-exact wav bytes + review-word-timing start/line + code file:line present + BLOCKED=new Ravi take never reuse nearest (B083) / key-by-event reword (B085/B086). Rows1677/1679/1680 e6c2228a PASS 3/3. Direct-token only, never connector push_files/Allow card.
+
+- **Lesson (2026-12-12 01:49 EST, redo B065-R..B068-R+B075a-R):** blocked cycle fixed by ASSETS tables + decided revertible reuse, different-worker review PASS 5/5 total; never connector push_files/approval, direct-token GraphQL only, HQ notification not review ask.
