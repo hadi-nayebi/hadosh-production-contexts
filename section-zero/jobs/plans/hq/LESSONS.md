@@ -969,3 +969,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-095
 5669 GAPCLOSE-B048: prior done claim had 0 GAPCLOSE lines in beat file (FAIL); ruling must land in-file. CLOCK t0 stands over flash anchor when measured turn (step-0.10) contradicts flash entry; re-anchor PICTURE -0.31s one block, relative offsets preserved. Direct-token only, never connector/Allow card.
+
+## L-094
+Row5667 GAPCLOSE-B046: gap lines must carry closure text on the line itself in beat file; prior claim without beat artifact FAILed review. Direct-token only, never connector/approval.
