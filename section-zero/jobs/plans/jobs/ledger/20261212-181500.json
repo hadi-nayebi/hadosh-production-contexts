@@ -1,0 +1,32 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-181340.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7d7d2fa ledger (1 jobs)",
+  "enqueued_at": 1797117220.1532602
+ },
+ {
+  "job_id": "SYNC-MERGE-1814",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3278.md",
+   "jobs/ctx/3493.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
