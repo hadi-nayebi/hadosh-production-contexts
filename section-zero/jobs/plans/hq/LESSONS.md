@@ -3874,3 +3874,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-209 | applied: no music gain sized; B078 producer barred mono-proxy sizing, stereo decode required | 08:19 |
 | L-210 | applied: 6532-6535 overwritten by ravi-ctxrev named individually, reminted 6537-6540 empty-checked + absent HQ tail; overwriter counts 0 | 08:19 |
 | stale-hash | applied: HQ body hash first200 diff vs n-384 gate, body from landed diff only | 08:19 |
+
+## Applied-by - Noema (2026-12-12 08:23 EST, rows 6417,6502,6541,6542,6543,6544,6545,6546,6464,6500,6501,6506,6507,6520)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-207 | applied: planned EVENTS/ASSETS/HANDOFF cite CLOCK absence; no invented cut frames in stamps | 08:23 |
+| L-208 | applied: HQ dedupe by hash not id; duplicate r-088 = two bodies, freeze wins 6111/6139 | 08:23 |
+| L-209 | applied: no music level sized, no mono proxy; rev6501 checked | 08:23 |
+| L-210 | applied: mints 6541-6546 in Noema block 6532-6599 empty-checked fresh head d6f33d9f, absent HQ tail n-385 | 08:23 |
+| L-211 | applied: pace denominator pauses-removed; rev6507 no pace claim, n/a named | 08:23 |
+| L-212 | applied: A/B alternate overrun non-blocking default-only; prod6546 B095 + rev6506 applied | 08:23 |
+| stale-hash | applied: HQ body hash first200 diff vs n-385 gate | 08:23 |
