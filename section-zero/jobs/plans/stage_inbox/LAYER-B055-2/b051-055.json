@@ -1,0 +1,1629 @@
+{
+ "_readme": [
+  "b051-055: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+ ],
+ "beats": [
+  {
+   "id": "B051",
+   "unit": "U05",
+   "start": 329.745584,
+   "end": 336.554875,
+   "arc": "ARC-5",
+   "written": {
+    "narration": "Those three properties help us tell boats apart. So where in these directions is the part they all have in common?"
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b051",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B051",
+    "context": "plans/context/B051.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B051-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B052",
+   "unit": "U05",
+   "start": 336.554875,
+   "end": 341.062208,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "Look at the tips. Keep them where they are, and move the shared starting point farther back."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b052-void",
+      "why": "LAYER-B052-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
+      "layer": "b052-halo",
+      "why": "LAYER-B052-2 main assets: origin glow, shrinks as the shared origin recedes"
+     },
+     {
+      "layer": "b052-fan",
+      "why": "LAYER-B052-2 main assets: tagless 13-arrow fan, tips fixed, origin recedes in depth"
+     },
+     {
+      "layer": "skel-cap-b052",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B052",
+    "context": "plans/context/B052.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B052-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B053",
+   "unit": "U05",
+   "start": 341.062208,
+   "end": 347.734687,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "We still have the same arrows. From the side, their tips spread out a little, but most of each arrow runs the same way."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "skel-cap-b053",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B053",
+    "context": "plans/context/B053.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B053-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B054",
+   "unit": "U05",
+   "start": 347.734687,
+   "end": 354.663145,
+   "arc": "ARC-6",
+   "written": {
+    "narration": "On the workshop tile, those arrowheads looked far apart. From here, we can see how closely they travel together."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b054-void",
+      "why": "LAYER-B054-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
+      "layer": "skel-cap-b054",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B054",
+    "context": "plans/context/B054.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B054-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  },
+  {
+   "id": "B055",
+   "unit": "U05",
+   "start": 354.663145,
+   "end": 362.966062,
+   "arc": "ARC-7",
+   "written": {
+    "narration": "This middle arrow is their average. Here in concept space, it stands for what these boats share. We'll call it boatness, a word you rarely hear."
+   },
+   "visual": {
+    "layers": [
+     {
+      "layer": "b055-void",
+      "why": "LAYER-B055-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
+      "layer": "b055-fan",
+      "why": "LAYER-B055-2 main assets: 13-arrow fan + pale average (boatness) arrow over b055-void, under caption card; label/pulse later rows, ARC-7"
+     },
+     {
+      "layer": "skel-cap-b055",
+      "why": "skeleton caption card on black (placeholder)"
+     }
+    ]
+   },
+   "skeleton": {
+    "job": "SKEL-B055",
+    "context": "plans/context/B055.md",
+    "plan_ready": "no",
+    "maturity": "skeleton",
+    "next": "LAYER-B055-1..5 (background/space, main assets, camera, pulses, pace check)"
+   }
+  }
+ ],
+ "nodes": {
+  "film": [
+   {
+    "id": "skel-black-b051-055",
+    "type": "image",
+    "asset": "skel-black",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     327.612251,
+     360.832729
+    ],
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b052-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     334.421542,
+     338.928875
+    ],
+    "why": "LAYER-B052-1: shared computer void under B052 (b051-055.style.md background row: near-black void, inherits b046-050.style.md 'void background' near-black, cut@318.5; render.py:17-19 void = inpainted Computer-void-start). Same asset + inverse grade as b050-void / b056-void (counters root grade hold, row 5962) so the void reads continuous across the B05x collection. Background only: the origin halo, 13-arrow fan and the recede are later LAYER/ATOM rows (halo is the moving origin glow, not background). node clock = film - 2.133333 (B052 beat window, same clock as skel-black-b051-055); ARC-6."
+   },
+   {
+    "id": "b052-halo",
+    "type": "image",
+    "asset": "computer-origin-halo",
+    "box": [
+     446.5,
+     166.5,
+     387,
+     387
+    ],
+    "time": [
+     334.421542,
+     338.928875
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       334.421542,
+       0
+      ],
+      [
+       334.721542,
+       1,
+       "smooth"
+      ]
+     ],
+     "scale": [
+      [
+       336.583,
+       1
+      ],
+      [
+       338.324,
+       0.2,
+       "smooth"
+      ]
+     ]
+    },
+    "why": "LAYER-B052-2: diffuse origin glow (code grammar: halo = origin glow, fan = shafts; notes.py:9,17). Asset rendered from the intake glow() formula (reveal.py:39-47) at radius 124x1.55 px; shrinks to 20% over the recede exactly as render.py:208 glow radius 124*(1-.8*retreat), amount held at 1. Centred on the origin (frame centre). Under the fan, over the void."
+   },
+   {
+    "id": "b052-fan",
+    "type": "space3d",
+    "space": "b052",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     334.421542,
+     338.928875
+    ],
+    "depthSort": false,
+    "tracks": {
+     "opacity": [
+      [
+       334.421542,
+       0
+      ],
+      [
+       334.721542,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "prims": [
+     {
+      "id": "ray-canoe",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-canoe",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#62ae8f",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#84ebc1",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7ddfb7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-kayak",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-kayak",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#9586cf",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#cab6ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#bfacff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-galleon",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-galleon",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c49257",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffc676",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fbbb6f",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-yacht",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-yacht",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#5ca9c4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#7ce5ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#76d8fb",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-runabout",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-runabout",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c67389",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ff9bb9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fe93af",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-coracle",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-coracle",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a1b26a",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#daf18f",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#cee487",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-longship",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-longship",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#748dc9",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#9dbfff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#94b5ff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-carrack",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-carrack",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#bfaf6c",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffec93",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#f5e08b",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-trireme",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-trireme",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a686ae",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#e1b6eb",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d5acdf",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-speedboat",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-speedboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#63b8b4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#86f9f4",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7febe7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-houseboat",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-houseboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c48467",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffb38c",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fba984",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-hovercraft",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-hovercraft",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a5a6ac",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#dfe0e9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d3d4dc",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-cutter",
+      "kind": "arrow",
+      "from": "o052",
+      "to": "tip-cutter",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#99ab69",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#d0e88e",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#c4db86",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "core052",
+      "kind": "dots",
+      "names": [
+       "o052"
+      ],
+      "dotPx": 5.6,
+      "fill": "#b1bdab",
+      "widthMode": "depth",
+      "refDepth": 1000
+     }
+    ],
+    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6."
+   },
+   {
+    "id": "b054-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "why": "LAYER-B054-1: shared computer void under B054 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B054 holds the same wide side-view space, no new camera move, plans/context/B054.md PICTURE/HANDOFF hand-in-state). Same asset + inverse grade as b052-void / b055-void so the void reads continuous across the collection and abuts b055-void exactly at the B054>B055 boundary. Background only: the 13-arrow bundle, wire-boat procession and tips pulse are later LAYER/ATOM rows. node clock = film - 2.133333 (B054 beat window 347.734687-354.663145, same clock as skel-black-b051-055); ARC-6."
+   },
+   {
+    "id": "b055-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     352.529812,
+     360.832729
+    ],
+    "why": "LAYER-B055-1: shared computer void under B055 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B055 holds the same side-view space as B054, no camera move at the boundary, plans/context/B055.md HANDOFF). Same asset + inverse grade as b052-void / b056-void so the void reads continuous across the collection. Background only: the 13-arrow fan, average arrow and boatness label are later LAYER/ATOM rows. node clock = film - 2.133333 (B055 beat window 354.663145-362.966062, same clock as skel-black-b051-055); ARC-7."
+   },
+   {
+    "id": "b055-fan",
+    "type": "space3d",
+    "space": "b055",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     352.529812,
+     360.832729
+    ],
+    "depthSort": false,
+    "tracks": {
+     "opacity": [
+      [
+       352.529812,
+       0
+      ],
+      [
+       352.829812,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "prims": [
+     {
+      "id": "ray-canoe",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-canoe",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#62ae8f",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#84ebc1",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7ddfb7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-kayak",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-kayak",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#9586cf",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#cab6ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#bfacff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-galleon",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-galleon",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c49257",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffc676",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fbbb6f",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-yacht",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-yacht",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#5ca9c4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#7ce5ff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#76d8fb",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-runabout",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-runabout",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c67389",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ff9bb9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fe93af",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-coracle",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-coracle",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a1b26a",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#daf18f",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#cee487",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-longship",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-longship",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#748dc9",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#9dbfff",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#94b5ff",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-carrack",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-carrack",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#bfaf6c",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffec93",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#f5e08b",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-trireme",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-trireme",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a686ae",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#e1b6eb",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d5acdf",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-speedboat",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-speedboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#63b8b4",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#86f9f4",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#7febe7",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-houseboat",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-houseboat",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#c48467",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffb38c",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#fba984",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-hovercraft",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-hovercraft",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#a5a6ac",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#dfe0e9",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#d3d4dc",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-cutter",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-cutter",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#99ab69",
+        "width": 10,
+        "cap": "butt"
+       },
+       {
+        "color": "#d0e88e",
+        "width": 4.6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 27,
+       "width": 20,
+       "fill": "#c4db86",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     },
+     {
+      "id": "ray-boatness",
+      "kind": "arrow",
+      "from": "o055",
+      "to": "tip-average",
+      "widthMode": "depth",
+      "refDepth": 1000,
+      "strokes": [
+       {
+        "color": "#e6bae6",
+        "width": 14,
+        "cap": "butt"
+       },
+       {
+        "color": "#ffffff",
+        "width": 6,
+        "cap": "butt",
+        "dy": -2.4
+       }
+      ],
+      "head": {
+       "shape": "triangle",
+       "length": 32,
+       "width": 24,
+       "fill": "#e6bae6",
+       "size": "depth",
+       "refDepth": 1000
+      }
+     }
+    ],
+    "why": "LAYER-B055-2: B055 main assets - 13-arrow fan copied from b052-fan (from o055, receded origin held) plus ray-boatness, the pale average arrow o055->tip-average (mean of the 13 tips) = what these boats share / boatness, ARC-7. Same time window as b055-void, 0.3 s smooth opacity fade-in. Boatness label and pulses are later LAYER rows, not this row."
+   },
+   {
+    "id": "skel-cap-b051",
+    "type": "image",
+    "asset": "skel-cap-b051",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     327.862251,
+     334.671542
+    ],
+    "why": "SKEL-B051: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b052",
+    "type": "image",
+    "asset": "skel-cap-b052",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     334.671542,
+     339.178875
+    ],
+    "why": "SKEL-B052: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b053",
+    "type": "image",
+    "asset": "skel-cap-b053",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     339.178875,
+     345.851354
+    ],
+    "why": "SKEL-B053: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b054",
+    "type": "image",
+    "asset": "skel-cap-b054",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     345.851354,
+     352.779812
+    ],
+    "why": "SKEL-B054: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "skel-cap-b055",
+    "type": "image",
+    "asset": "skel-cap-b055",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     352.779812,
+     361.082729
+    ],
+    "why": "SKEL-B055: caption card = the approved words, on black, until picture layers land."
+   }
+  ]
+ },
+ "assets": {
+  "ravi-b051": {
+   "src": "assets/audio/voice/placeholder-ravi/B051_ravi.wav",
+   "sha256": "7cab6d146b58a1ab2596ae3a7c51452d73174a96d796f1b9845be6e094910b91",
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B051 exactly, not time-stretched; SKEL-FIX-B051 2026-12-11: take kept, manual 27 syl pace 5.27 syl/s net speech pauses excluded at -35dB governing, 4.82 realcheck-method pauses>=0.2s only, lead 0.241/trail 0.441, -20.7 LUFS, sha unchanged). One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b051": {
+   "src": "assets/skeleton/captions/B051.png",
+   "sha256": "fb9432bf124317fc8cb7aa15cb25cea5d63ea671bff650f12d930ac128ff6bc9",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b052": {
+   "src": "assets/audio/voice/placeholder-ravi/B052_ravi.wav",
+   "sha256": "12f2737719d978e9f94c24990184f697d8bc45e2759b88fa9117b824bb68d29b",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B052 new take speed 150, same words as final_script B052, not time-stretched, pace 4.93 syl/s speech-only (-35dB and -40dB), -20.7 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b052": {
+   "src": "assets/skeleton/captions/B052.png",
+   "sha256": "c9da0cfb43f865557dbc65539d64e052b8136314efe88827f7707d41561d0c1c",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b053": {
+   "src": "assets/audio/voice/placeholder-ravi/B053_ravi.wav",
+   "sha256": "faee2d20515912e3bf444ad1c0bb47375e17360d9d9ca3ddbb00478a04aec806",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B053 new take speed 115, same words as final_script B053, not time-stretched, pace 5.00 syl/s speech-only (-35dB; 4.93 at -40dB), -21.1 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b053": {
+   "src": "assets/skeleton/captions/B053.png",
+   "sha256": "5b85899d9a7e666c91931b1d88f232d00c7cae8305ca4d888eefa1944c8e44ab",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b054": {
+   "src": "assets/audio/voice/placeholder-ravi/B054_ravi.wav",
+   "sha256": "2fac46a081268ab5c349eaff1ed4ec006e272dff578201b1ec58a8397b3b2100",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B054 new take speed 112, same words as final_script B054, not time-stretched, pace 5.22 syl/s speech-only (-35dB; 5.09 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b054": {
+   "src": "assets/skeleton/captions/B054.png",
+   "sha256": "ba5f5b1b16460eb00fb040896ee25924ead82ac5a5dd5ba88e020aa3d60ae523",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "ravi-b055": {
+   "src": "assets/audio/voice/placeholder-ravi/B055_ravi.wav",
+   "sha256": "13628743163c8021a0736b28f30f838c0ce3e004fb98d7deaf36eea0b1fc6947",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B055 new take speed 115, same words as final_script B055 (plant line 'a word you rarely hear' kept), not time-stretched, pace 5.17 syl/s speech-only (-35dB; 4.97 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
+  },
+  "skel-cap-b055": {
+   "src": "assets/skeleton/captions/B055.png",
+   "sha256": "718bab1d5c1658957105bcd5136eb3a9276ef727582c0df6218119219d47270a",
+   "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "computer-origin-halo": {
+   "src": "assets/computer/b052/origin-halo.png",
+   "sha256": "2f82b51cc651d682634a7d273f64fa7578eae3ab59970d03031955e27a342da7",
+   "note": "LAYER-B052-2: origin halo, RGBA 387x387, intake glow() formula (assets-intake/computer/reveal.py:39-47: .42*exp(-12n^2)+.58*exp(-4n^2), (1-n^6)^2 edge), colour RGB(75,83,62) as alpha so it adds onto the near-black void; radius 124 px (render.py:208) x1.55 framing."
+  }
+ },
+ "audio_runs": {
+  "audio-skel-b051-055": [
+   {
+    "id": "voice-b051",
+    "asset": "ravi-b051",
+    "time": [
+     329.995584,
+     336.596167
+    ],
+    "gain": 0.891,
+    "why": "B051 line, Ravi placeholder, SKEL-FIX-B051: existing take kept (pace in band), clip shifted earlier by 4.816083 so onset (clip start + 0.241458 lead) = 329.922375, gap after B050 speech = 0.65 s. Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b051",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b052",
+    "asset": "ravi-b052",
+    "time": [
+     336.804875,
+     340.662208
+    ],
+    "gain": 0.891,
+    "why": "B052 line, Ravi placeholder SKEL-FIX-B052: onset = B051 speech end 335.840208 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b052",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b053",
+    "asset": "ravi-b053",
+    "time": [
+     341.312208,
+     347.334687
+    ],
+    "gain": 0.891,
+    "why": "B053 line, Ravi placeholder SKEL-FIX-B053: onset = B052 speech end 340.347541 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b053",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b054",
+    "asset": "ravi-b054",
+    "time": [
+     347.984687,
+     354.263145
+    ],
+    "gain": 0.891,
+    "why": "B054 line, Ravi placeholder SKEL-FIX-B054: onset = B053 speech end 347.02002 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b054",
+     "previous": null
+    }
+   },
+   {
+    "id": "voice-b055",
+    "asset": "ravi-b055",
+    "time": [
+     354.913145,
+     362.566062
+    ],
+    "gain": 0.891,
+    "why": "B055 line, Ravi placeholder SKEL-FIX-B055: onset = B054 speech end 353.948478 + 0.650 gap (lead 0). Gain = -1 dB rule.",
+    "voices": {
+     "hadi": null,
+     "ravi": "ravi-b055",
+     "previous": null
+    }
+   }
+  ]
+ },
+ "spaces": {
+  "b052": {
+   "camera": {
+    "mode": "lookat",
+    "tracks": {
+     "eye": [
+      0,
+      -1000,
+      0
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      0,
+      1
+     ],
+     "f": 1000,
+     "center": [
+      640,
+      360
+     ]
+    },
+    "why": "LAYER-B052-2: head-on view down the fan axis. f = eye distance (1000) so the tip plane y=0 projects 1 unit = 1 px around frame centre; no camera move in B052 (B051.md:98, b051-055.style.md camera row)."
+   },
+   "points": {
+    "o052": {
+     "keys": [
+      [
+       336.583,
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       338.324,
+       [
+        0,
+        540,
+        0
+       ],
+       "smooth"
+      ]
+     ]
+    },
+    "tip-canoe": [
+     -38.53,
+     0,
+     -84.41
+    ],
+    "tip-kayak": [
+     -71.92,
+     0,
+     -38.16
+    ],
+    "tip-galleon": [
+     314.5,
+     0,
+     -41.63
+    ],
+    "tip-yacht": [
+     140.12,
+     0,
+     33.39
+    ],
+    "tip-runabout": [
+     -201.44,
+     0,
+     142.91
+    ],
+    "tip-coracle": [
+     -47.93,
+     0,
+     -111.4
+    ],
+    "tip-longship": [
+     192.56,
+     0,
+     23.42
+    ],
+    "tip-carrack": [
+     349.42,
+     0,
+     -84.21
+    ],
+    "tip-trireme": [
+     271.98,
+     0,
+     59.44
+    ],
+    "tip-speedboat": [
+     -23.85,
+     0,
+     172.64
+    ],
+    "tip-houseboat": [
+     -12.37,
+     0,
+     -205.53
+    ],
+    "tip-hovercraft": [
+     62.09,
+     0,
+     141.1
+    ],
+    "tip-cutter": [
+     -5.15,
+     0,
+     -200.93
+    ]
+   },
+   "why": "LAYER-B052-2: 13 tip points = intake side-view offsets (assets-intake/computer/workshop_geometry.py offsets(names,.84,.64)[1], render.py:76-77 names order) x1.55 so the fan spans 551 px (style sheet fan-size row: >=540 px, cut's 28%/355 px is defect D5, never copied). Tips never move (B052 narration 'keep them where they are'; notes.py shot 48 'Hold the same thirteen tips while the halo recedes'). o052 = shared origin, recedes straight back along the view axis 0->540 (depth 1000->1540: width/dot factor 0.65 = render.py:216 core 3.6->2.35) over 'shared starting point farther back' (Ravi take: 'shared' onset clip 1.912 s -> node 336.583; speech end clip 3.65 -> node 338.324; cut equivalent 335.7-337.2, CLOCK/B052.md row 6816/7043)."
+  },
+  "b055": {
+   "camera": {
+    "mode": "lookat",
+    "tracks": {
+     "eye": [
+      0,
+      -1000,
+      0
+     ],
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "up": [
+      0,
+      0,
+      1
+     ],
+     "f": 1000,
+     "center": [
+      640,
+      360
+     ]
+    },
+    "why": "LAYER-B055-2: same head-on view down the fan axis as b052 (copied camera). f = eye distance (1000) so the tip plane y=0 projects 1 unit = 1 px around frame centre; no camera move in B055 (same side-view space held from B052/B054)."
+   },
+   "points": {
+    "o055": [
+     0,
+     540,
+     0
+    ],
+    "tip-canoe": [
+     -38.53,
+     0,
+     -84.41
+    ],
+    "tip-kayak": [
+     -71.92,
+     0,
+     -38.16
+    ],
+    "tip-galleon": [
+     314.5,
+     0,
+     -41.63
+    ],
+    "tip-yacht": [
+     140.12,
+     0,
+     33.39
+    ],
+    "tip-runabout": [
+     -201.44,
+     0,
+     142.91
+    ],
+    "tip-coracle": [
+     -47.93,
+     0,
+     -111.4
+    ],
+    "tip-longship": [
+     192.56,
+     0,
+     23.42
+    ],
+    "tip-carrack": [
+     349.42,
+     0,
+     -84.21
+    ],
+    "tip-trireme": [
+     271.98,
+     0,
+     59.44
+    ],
+    "tip-speedboat": [
+     -23.85,
+     0,
+     172.64
+    ],
+    "tip-houseboat": [
+     -12.37,
+     0,
+     -205.53
+    ],
+    "tip-hovercraft": [
+     62.09,
+     0,
+     141.1
+    ],
+    "tip-cutter": [
+     -5.15,
+     0,
+     -200.93
+    ],
+    "tip-average": [
+     71.5,
+     0,
+     -14.87
+    ]
+   },
+   "why": "LAYER-B055-2: copy of spaces.b052 points/camera for B055 main assets; origin renamed o055 and held fixed at the receded state [0,540,0] (no keys, recession already done in B052), 13 tip points unchanged, plus tip-average [71.5,0,-14.87] = mean of the 13 tips (the middle/average arrow, ARC-7 boatness)."
+  }
+ }
+}
