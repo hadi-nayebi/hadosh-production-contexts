@@ -1,0 +1,238 @@
+[
+ {
+  "job_id": "GAPCLOSE-B089-1710",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-GAPCLOSE-B089-1710.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-GAPCLOSE-B089-1710.md": [
+    0,
+    575
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B089-1710 (REV-1743) yes,corrected + superseded copies fixed",
+  "enqueued_at": 1797115820.9707942
+ },
+ {
+  "job_id": "GAPCLOSE-B049-1725",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/reports/REVIEW-GAPCLOSE-B049-1725.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B049.md": [
+    145530,
+    145564
+   ],
+   "REVIEW-GAPCLOSE-B049-1725.md": [
+    0,
+    503
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B049-1725 (REV-1743) yes,corrected + jobstats alias gate",
+  "enqueued_at": 1797115864.0676389
+ },
+ {
+  "job_id": "LAYER-B059-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3230.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B059-2 done-unreviewed: b059-fan static fan/axes/chips B058->B060 pose continuity + 4 slot chips, queue 1797115842160",
+  "enqueued_at": 1797115899.0258977
+ },
+ {
+  "job_id": "TLDR-1742",
+  "author": "ravi",
+  "files": [
+   "context/B019.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/8270.md",
+   "jobs/ctx/8280.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B019.md": [
+    22814,
+    24861
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B005/B006/B019 plan-ready True 91->94 evidence consolidated",
+  "enqueued_at": 1797116073.7497644
+ },
+ {
+  "job_id": "LAYER-B061-4",
+  "author": "ravi",
+  "files": [
+   "context/B061.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B061.md": [
+    123391,
+    123424
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B061-4 pulses done-unreviewed: six pulses queued 1797116250176, b061-065 5c754ee3->0a777209",
+  "enqueued_at": 1797116578.16064
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-180336.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch b6404ce ledger (1 jobs)",
+  "enqueued_at": 1797116616.339435
+ },
+ {
+  "job_id": "LAYER-B066-4",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/3274.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B066.md": [
+    98336,
+    98369
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B066-4 done-unreviewed: five B066 pulses queued 1797116545135",
+  "enqueued_at": 1797116629.949357
+ },
+ {
+  "job_id": "LAYER-B051-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3181.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "reviewed-ineffective",
+  "what": "review: effective no",
+  "enqueued_at": 1797116641.3912113
+ },
+ {
+  "job_id": "LAYER-B059-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3232.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B059 pulses: boats 384.084 (rays+chips), properties 385.084 (slot chips), dimensions 387.959 (axes); skip 'three'; queue 1797116628023-LAYER-B059-4; blob 68099d1e->d59f1bab",
+  "enqueued_at": 1797116659.7288113
+ },
+ {
+  "job_id": "SYNC-MERGE-1805",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3182.md",
+   "jobs/ctx/3237.md",
+   "jobs/ctx/3243.md",
+   "jobs/ctx/3249.md",
+   "jobs/ctx/3278.md",
+   "jobs/ctx/3457.md",
+   "jobs/ctx/6237.md",
+   "jobs/ctx/8030.md",
+   "jobs/ctx/8031.md",
+   "jobs/ctx/8032.md",
+   "jobs/ctx/8043.md",
+   "jobs/ctx/8044.md",
+   "jobs/ctx/8046.md",
+   "jobs/ctx/8047.md",
+   "jobs/ctx/8048.md",
+   "jobs/ctx/8049.md",
+   "jobs/ctx/8050.md",
+   "jobs/ctx/8051.md",
+   "jobs/ctx/8052.md",
+   "jobs/ctx/8053.md",
+   "jobs/ctx/8054.md",
+   "jobs/ctx/8056.md",
+   "jobs/ctx/8057.md",
+   "jobs/ctx/8058.md",
+   "jobs/ctx/8059.md",
+   "jobs/ctx/8060.md",
+   "jobs/ctx/8061.md",
+   "jobs/ctx/8062.md",
+   "jobs/ctx/8063.md",
+   "jobs/ctx/8064.md",
+   "jobs/ctx/8065.md",
+   "jobs/ctx/8066.md",
+   "jobs/ctx/8067.md",
+   "jobs/ctx/8068.md",
+   "jobs/ctx/8069.md",
+   "jobs/ctx/8070.md",
+   "jobs/ctx/8071.md",
+   "jobs/ctx/8073.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 38 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1805",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 76,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

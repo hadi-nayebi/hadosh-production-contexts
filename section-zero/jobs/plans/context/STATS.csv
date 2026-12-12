@@ -584,8 +584,18 @@ CTX-P-B036-PASTE,B036,P,17:22,17:24,2,5,5,5,0,0,0,yes,CTXREV-0813,0,5,1,no,y
 CTX-C-B039-PASTE,B039,C,17:22:54,17:25,2.1,4,4,5,0,0,1,yes,"REVIEW-C-B039-RW attempt 2: worker report context/reports/CTX-C-B039-PASTE.md NEVER WRITTEN (404 on muse/sz-jobs; worker end commit 7b452fa says report pending); counts from source report CTX-C-B039 (reviewed) + git patch 322b6be; 7 rows tagged CTX-C-B039-PASTE in B039.md on branch (2 EVENTS, 2 PROPOSED, 3 gaps closed); attempt 1 of this review landed 0 commits; attempt 4 landed the report + maturity flips, counts final 18:10",0,2,3,no,y
 RES-SCOUT-1727,ALL,RES,17:27,17:47,15,29,27,5,0,1,0,yes,CTXREV-0813,0,0,0,no,y
 CTX-AUD-B036-PASTE,B036,AUD,17:32,17:34,2,29,29,5,0,0,0,yes,REVIEW-AUD-B036-RW,0,0,1,no,yes
+GAPCLOSE-B049-1725,B049,REV-1743,17:43,17:47,4,1,5,5,0,0,2,yes,REV-1743,0,0,1,yes,y
+GAPCLOSE-B083-1720,B083,REV-1743,17:43,17:47,4,1,5,5,0,0,2,yes,REV-1743,0,0,1,yes,y
+GAPCLOSE-B089-1710,B089,REV-1743,17:43,17:47,4,1,4,4,1,2,2,yes,REV-1743,0,0,1,yes,y
+LAYER-B054-3,B054,REV-1743,17:43,17:47,4,12,5,5,0,0,1,yes,REV-1743,0,0,0,yes,y
+LAYER-B060-4,B060,REV-1743,17:43,17:47,4,3,5,5,0,0,1,yes,REV-1743,0,0,0,yes,y
+TLDR-1727,B005-B013,REV-1743,17:43,17:47,4,3,3,2,1,0,1,yes,REV-1743,0,0,3,no,y
 CTX-ARC-V2-1730,ALL,ARC,17:45,17:45,0,13,13,5,0,0,0,yes,REVIEW-ARC-V2-1730-RW,0,0,0,no,y
 CTX-TOOLS-AUTHOR,ALL,TOOLS,17:45,17:45,0,5,5,5,0,0,0,yes,REVIEW-TOOLS-AUTHOR-RW,0,0,1,no,y
+GAPCLOSE-B055-NAME-0650,B055,GAPCLOSE,17:46,17:50,4,1,1,4,1,1,2,yes,REVIEW-1743,0,0,0,yes,y
+GAPCLOSE-B059-1710-SKIP,B059,GAPCLOSE,17:46,17:50,4,0,5,5,0,3,1,yes,REVIEW-1743,0,0,0,yes,y
+GAPCLOSE-B092-1710,B092,GAPCLOSE,17:46,17:50,4,1,1,5,0,1,1,yes,REVIEW-1743,0,0,0,yes,y
+GAPCLOSE-B093-1710,B093,GAPCLOSE,17:46,17:50,4,1,1,3,2,1,2,no,REVIEW-1743,0,0,0,yes,y
 CTX-H-later-R0201,B078,H,18:06,18:08,2,0,0,0,0,0,0,no,REVIEW-CTX-H-later-R0201-RW,0,0,0,no,n
 CTX-S1-SOURCES,B109,DOC,18:13,18:16,3,13,13,5,0,1,0,yes,REVIEW-CTX-S1-SOURCES-RW,0,0,1,no,y
 TRIAGE-1815,ALL,TOOLS,18:15,18:24,9,758,1131,5,0,0,0,yes,REVIEW-TRIAGE-1815-RW,0,0,0,no,na
@@ -974,7 +984,6 @@ GAPCLOSE-1243-A,B094e+B082,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-1243-B,B086c+B086b,GAPCLOSE,,,,,,7,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B043-B044-0413,B043,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B050-B074-0943,"B050,B074",CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
-GAPCLOSE-B055-NAME-0650,B055,GAPCLOSE,,,,,,4,1,,,no,sz-dash-refresh,,,,,
 GAPCLOSE-B064-1240,B064,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-1240,B065,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-HINGE-0650,B065,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
@@ -1002,6 +1011,8 @@ LAYER-B049-5,B049,LAYER-pace,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B050-1,B050,LAYER-space,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 LAYER-B050-2,B050,LAYER-assets,,17:30,,,,0,1,,,no,,,,,,
 LAYER-B050-3,B050,LAYER-camera,,17:30,,,,0,1,,,no,,,,,,
+LAYER-B050-4,B050,LAYER-pulses,,17:45,,,,0,1,,,no,,,,,,
+LAYER-B050-5,B050,LAYER-pace,,17:45,,,,0,1,,,no,,,,,,
 LAYER-B052-2,B052,LAYER-assets,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B054-1,B054,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B060-2,B060,LAYER-assets,,17:16,,,,1,0,,,yes,,,,,,

@@ -3355,3 +3355,11 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 
 ## No new lesson for Noema (2026-12-12 17:40 EST, cycle1740) — no Applied-by heading minted
 Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L-327 at src/lessons.md:3206, already Applied-by Noema cycle1725 (src/lessons.md:3221); L-326 was applied cycle1735 as the tail's last block (src/lessons.md:3232, file ends :3235) and L-323..L-324 cycle1730 (src/lessons.md:3226). `grep -c '^## L-325' src/lessons.md`=0 and `grep -c '^## L-328' src/lessons.md`=0, with the gate planted-checked per L-323: the same pattern counts `grep -c '^## L-327'`=1, so the zeroes are real, not a wrong-path 0. No L-325/L-328 (or any newer) lesson exists in src, so nothing is applied or re-applied this cycle and no Applied-by table is fabricated.
+
+## Applied-by — Dashboard, L-329..L-332 (2026-12-12 18:03 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-329 | applied: flag 1646-1 STATUS-line contract still open both halves (writer row 7832 + collector parser), check 18:15 not closed on assignment alone | 18:03 |
+| L-330 | applied: review verdicts cite canonical full paths plans/context/B051.md with line numbers, no alias cites | 18:03 |
+| L-331 | applied: pending_review/plan_ready read from snapshot counted job-file scan (22 / 94), not front-matter counters | 18:03 |
+| L-332 | not relevant: Dashboard mints no live-sync rows; scorer token rule noted for Context | 18:03 |

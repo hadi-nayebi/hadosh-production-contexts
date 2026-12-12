@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B066-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B066-4: B066 pulses tip/map/homes/floor/age explicit scale keys peak onset-20ms",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b6404cebf4ea391dd0a48e2c82a026021c7ae520"
+ }
+]
