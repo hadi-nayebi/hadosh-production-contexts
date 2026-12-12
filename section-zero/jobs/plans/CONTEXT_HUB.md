@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 04:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 04:06 EST.
+Updated 2026-12-12 04:13 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 04:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **4351** files — done 1457 · to review 200 · claimed 2 · pending 924 · deferred 1133 · done-skip 1 · duplicate 68 · ineffective 1 · machine-checked 16 · pending-redo 1 · review-failed 3 · reviewed-ineffective 1 · skipped 205 · waiting-context 311 · waiting-hadi 27 · withdrawn 1
+- Jobs: **4355** files — done 1464 · to review 198 · claimed 4 · pending 920 · deferred 1133 · done-skip 1 · duplicate 68 · ineffective 1 · machine-checked 16 · pending-redo 2 · review-failed 3 · reviewed-ineffective 1 · skipped 205 · waiting-context 311 · waiting-hadi 27 · withdrawn 1
 - Ready to plan: **20 / 125** beats · average completeness 63.3%
 - Noema findings folded in: 110 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -88,18 +88,18 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 1 | Opening | B001–B008 | 8/8 | 50 | 0 | 48 | UNITS-DEF (04:01) |
 | 2 | 1D | B009–B020 | 12/12 | 44 | 0 | 48 | CTX-AUD-B019 (03:48) |
 | 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 90 | STD-B027 (03:48) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 11 | 2 | GAPCLOSE-B044-0313-R (04:06) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 85 | 2 | 3 | TLDR-0357 (04:05) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 11 | 2 | XCHK-5663-GAPCLOSE-B042 (04:15) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 85 | 2 | 3 | CTX-GAP-B049-camera (04:07) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 70 | 0 | 13 | SKEL-B052 (04:01) |
 | 7 | Boatness | B055–B055 | 1/1 | 67 | 0 | 3 | CTX-CLK-B055 (02:12) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 62 | 1 | 30 | REVIEW-SKEL-FIX-B059 (04:36) |
-| 9 | House tour | B065–B077 | 12/12 | 75 | 3 | 39 | N-210-R (04:03) |
-| 10 | Sphere | B078–B082c | 9/9 | 66 | 1 | 37 | CTX-GAP-B079a-space (03:52) |
+| 9 | House tour | B065–B077 | 12/12 | 75 | 3 | 45 | TX-B075 (04:07) |
+| 10 | Sphere | B078–B082c | 9/9 | 66 | 1 | 37 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:06) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 62 | 0 | 2 | CTX-GAP-B082d-space (04:03) |
-| 12 | Language space | B083–B094 | 17/17 | 67 | 2 | 49 | SKEL-FIX-B086a-B086b-SMALL (04:06) |
+| 12 | Language space | B083–B094 | 17/17 | 67 | 2 | 49 | SKEL-FIX-B088-B092-SHIFT (04:11) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 69 | 0 | 18 | CTX-CLK-B094a (03:06) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 58 | 0 | 27 | CTX-C-B094h (03:16) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 55 | 0 | 12 | N-292-R (03:33) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 58 | 0 | 27 | SKEL-FIX-B094J-GAPS (04:08) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 55 | 0 | 12 | SKEL-FIX-MUSIC-CUE-B078-B087-B095 (04:06) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 49 | 0 | 17 | CTX-GAP-B105-space (03:42) |
 | 17 | Prediction | B109–B109 | 1/1 | 50 | 0 | 3 | UNITS-DEF (04:01) |
 
@@ -134,14 +134,14 @@ Recently finished locally:
 
 - 07:48 CTX-SCORER-CLOSED (ALL, done-unreviewed)
 - 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
-- 04:06 SKEL-FIX-B086a-B086b-SMALL (B086a-B086b, done)
-- 04:06 ATOM-B045-RETIRE-SKEL-CAP (B045, done-unreviewed)
-- 04:06 GAPCLOSE-B044-0313-R (B044, done-unreviewed)
-- 04:05 SKEL-FIX-B088-B092-SHIFT (B088, done-unreviewed)
-- 04:05 TLDR-0357 (B051, done-unreviewed)
-- 04:05 MANIFESTO-0400 (, done-unreviewed)
-- 04:05 GAPCLOSE-B043-0313-R (B043, done)
-- 04:04 GAPCLOSE-B046-0313-R (B046, done-unreviewed)
+- 04:14 GAPCLOSE-B044-0313-R (B044, done)
+- 04:13 ATOM-B045-RETIRE-SKEL-CAP (B045, done)
+- 04:11 SKEL-FIX-B088-B092-SHIFT (B088, done)
+- 04:09 CONVERGE-0405 (ALL, done)
+- 04:07 CTX-GAP-B049-camera (B049, done)
+- 04:07 CTX-GAP-B049-space (B049, done)
+- 04:07 TX-B065 (B065, done-unreviewed)
+- 04:07 TX-B067 (B067, done-unreviewed)
 
 ## Cross-project
 

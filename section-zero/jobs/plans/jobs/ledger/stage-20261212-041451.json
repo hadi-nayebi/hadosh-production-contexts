@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "SKEL-FIX-MUSIC-CUE-B078-B087-B095",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: music cue edits B078 bar45 + B087 bar9 downbeats ON voice onsets 503.2074/615.9527 (err -0.601/-0.395 -> 0.000); bar-line steps -1.94/-1.40 LU; B095 held (design blocker: cue",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9075e26dcc4cddf65851bea2b6266085dea5b735"
+ }
+]
