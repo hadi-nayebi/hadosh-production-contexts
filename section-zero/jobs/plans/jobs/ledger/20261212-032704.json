@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "TLDR-0257",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6015.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "ineffective",
+  "what": "review: FAIL ineffective (0 new, 4 dup, 1 wrong C-pass waiver reopened; B047 gaps 0->1, plan_ready False; redo 6015)",
+  "enqueued_at": 1797063835.0267937
+ },
+ {
+  "job_id": "SKEL-CAP-CLOCK-B046-PLUS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5981.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "skel-fix/done-unreviewed: 79 B046+ captions -2.133333 (node clock), spool 1797063566909, validator 0/38, 6 film-time stills own caption",
+  "enqueued_at": 1797063849.7570398
+ },
+ {
+  "job_id": "ATOM-B059-1-V",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5978.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "VERIFY effective=yes: b059-void film 383.09-389.82, void on 383.2/386.5/389.7 corner (0,6,8), off 382.9/390.3, validator 0 err (B044 stand-in), computer-void x1, identity md5 equal",
+  "enqueued_at": 1797063970.9826283
+ },
+ {
+  "job_id": "SYNC-MERGE-0327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5953-R.md",
+   "jobs/ctx/5962.md",
+   "jobs/ctx/6001.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0327",
+  "author": "ravi",
+  "files": [
+   "context/UNITS/U01-opening.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "U01-opening.md": [
+    2253,
+    2431
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
