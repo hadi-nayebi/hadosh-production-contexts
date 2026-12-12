@@ -14,6 +14,12 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - v1 (2026-12-11 12:34) — create: FLOW, SWARMS, LANES, film, jobs, quality, agents, stretch board, beat grid, Ravi vs Noema; push_snapshot/get_latest actions.
 - **v11** (2026-12-11 17:12 EST) — Video tree first level = 17 ARC steps from tree.arc (collector v14+): number, short name, bar %, beats; shared ranges (1/2, 5/6, 8/9, 10–13) dashed amber + bracket 'split not decided'; 6 groups behind Groups toggle; tap step → Hadi sentence/camera/hint → collections → beats (chips, link, sync); deepest 'Open questions': status, tagged/firm, gaps, rule, ARC link. Landscape two columns. Builder probe phone width, no clipping. Not checked on Hadi's phone.
 
+## v14 — 2026-12-11 18:55 EST (hourly improve, collector v22.1 + page v14)
+- Top level still 9 tiles. "RAVI · NOEMA" fits on one line at 390 px (nowrap + width-scaled tile-name font).
+- Video tree step names break only between words — step 21 "BIRTH OF TRANSFORMERS" stays whole.
+- Quality minutes chart: alternate value/beat labels staggered onto a second row, shortened beat labels, reserved label height — no overlap, no clipping, source row fully visible.
+- Amber "stale HH:MM" pill under the tile name on Live film, Ravi·Noema and Video tree whenever their panel is stale (live/tree stale:true, Noema github_stale). Verified in builder probe with a sandbox-only stale snapshot (all three pills render); the live snapshot id 99 is fresh, so the pills hide until the next GitHub block. Builder audit passed, no mobile overflow. Lesson: a block that outlives the quota recovery keeps good data looking stale — v22.1 clears the block on the first successful GitHub call.
+
 ## v13 — 2026-12-11 18:03 EST (hourly improve, collector v20 + page v13)
 - Top level 12 → 9 tiles: Flow/Swarms/Last hour/Agents grouped under one Pipeline tile (tap to see the four rows); "Last 60 min" renamed "Last hour".
 - Live film tile shows time-since-push on the closed tile ("7h 2m since push", amber edge when >60 min).

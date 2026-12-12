@@ -2,18 +2,19 @@
 
 ## 2026-12-11 18:36 batch (hourly improve, collector v22 + page v14)
 ### Collector (data) — v22 (verified in snapshot 18:43:47 EST, 573640 bytes, ok=true, errors=[])
-- [x] 2026-12-11 18:36 GitHub 403 (token quota 5,000/hr exhausted 18:33 — 8 agents committing directly, retried on "branch kept moving"; dispatcher stopped 18:35, Hadi 18:36: never hit the limit) blanked live/noema/tree — v22 falls back to the last good panel values (18:29:34), flagged stale/stale_since/stale_reason; fallback panels verified byte-identical to last good + flags
+- [x] 2026-12-11 18:36 GitHub 403 (token quota 5,000/hr exhausted 18:33 — 8 agents committing directly, retried on "branch kept moving"; dispatcher stopped 18:35, Hadi 18:36: never hit the limit) blanked live/noema/tree — v22 falls back to the last good panel values (18:29:34), flagged stale/stale_since/stale_reason; fallback panels verified byte-identical to last good + flags. v22.1: a GitHub panel that succeeds fresh clears the block at once (18:50 Noema calls worked while live/tree still served stale until 19:13); verified 18:57: live/tree fresh, block file gone, snapshot id 99
 - [x] 2026-12-11 18:36 Noema panel lost fresh Drive HQ data whenever GitHub failed — v22 partial panel: Drive fields stay fresh (last_from n-098 18:19, last_hour 24 re-pulled), only GitHub fields (mirror, branches, commits) go stale-flagged from last good
 - [x] 2026-12-11 18:36 collector re-hit GitHub every 5 min while blocked — v22 writes gh_403_until (now + 30 min) on a 403 and serves last-good panels with zero GitHub calls while it holds
 - [x] 2026-12-11 18:36 last_good.json + gh_403_until untracked, would pollute the mirror — added to .gitignore (runtime cache, like snapshot/spawns)
 - [ ] Quality drift widening: STATS 92 reviewed / 74 effective vs job files 104 / 85 (lag 12 / 11), STATS.csv not swept since 18:05 — SWEEP dead, Context-loop issue; drift is surfaced on the page, not dashboard-fixable
 - [ ] Snapshot still 573 KB — tree.groups 142 KB (43%) still shipped though page v13 removed the Groups toggle; cut only after verified live on Hadi's phone
 - [ ] Mirror branch pollution (959 commits) — needs Hadi/main decision (unchanged)
-### Page (Space) — v14 (batched edit this run)
-- [ ] Ravi·Noema tile name wraps to two lines at 390 px — one-line fit (nowrap + shrink, never wrap)
-- [ ] Video tree step 21 breaks mid-word ("BIRTH OF TRANSFORM/ERS") — break only between words
-- [ ] Quality detail chart labels crowded at the bottom ("047 033 046 …", "?" markers, "… source" partly cut)
-- [ ] Stale badge: tiles whose panel carries stale:true (Live film, Video tree, Noema) show an amber "stale HH:MM" tag so Hadi sees the numbers are last-good, not live
+### Page (Space) — v14 (verified live by builder probe at 390 px, build b1f2ebeb)
+- [x] Ravi·Noema tile name wraps to two lines at 390 px — one-line fit (nowrap + width-scaled tile-name font, never wrap/truncate)
+- [x] Video tree step 21 breaks mid-word ("BIRTH OF TRANSFORM/ERS") — break only between words ("BIRTH OF TRANSFORMERS" whole)
+- [x] Quality detail chart labels crowded at the bottom ("047 033 046 …", "?" markers, "… source" partly cut) — staggered onto two rows, shortened beat labels, reserved label height; source row fully visible
+- [x] Stale badge: tiles whose panel carries stale:true (Live film, Video tree, Noema) show an amber "stale HH:MM" tag so Hadi sees the numbers are last-good, not live — verified on all three pills in probe (sandbox-only snapshot with github_stale:true; live snapshot id 99 is fresh so pills hide until the next block)
+- [ ] Parallel work this hour (not this run): pipe audit 7b9f038 origins last_activity clamped to now (future timestamp 18:40 on 18:39 snapshot); GHBUDGET-1849 8fa9270 caches every GitHub GET 10 min (.gh_get_cache.json, 6.3 MB, tracked) + no calls while pusher paused — complementary to v22, no conflicts; cache file size in the mirror is worth watching
 
 
 ## 2026-12-11 17:56 batch (hourly improve, collector v20 + page v13)
@@ -100,3 +101,8 @@
 - [ ] Refresh-job tail timeouts (14:12, 14:27): body proposal to drop extra GitHub spot-check pending Hadi's yes
 - v11 (building, started 2026-12-11 17:06) — Video tree first level = 17 ARC steps from tree.arc (Hadi 17:02); groups behind a toggle; shared bands dashed + bracketed; open questions at deepest level.
 - [ ] page v12 (next hourly 17:37): per ARC row two bars (context %, decisions %) from tree.arc steps dec_score; beat detail 10 decision chips from tree beats .dec; growth sparkline per ARC from snapshot history; no G1–G6 anywhere (Hadi 17:15). Data ready in collector v16.
+
+## v23 (pipe audit 18:57, 2026-12-11) — per-panel verified_at for stale panels
+- Bug: `stale_panel()` sets `stale_since = last_good.generated_at`, and the last-good save sets `lg['generated_at'] = snap['generated_at']` whenever ANY of live/noema/tree is fresh. So a stale panel's "stale since" creeps forward every collect (18:29 → 18:50 observed) even though its values were last verified 18:29.
+- Fix: store `verified_at` per panel in last_good.json; update a panel's entry (value + verified_at) only when that panel is freshly fetched; `stale_since` = that panel's own `verified_at`. Never touch a stale panel's entry on fallback.
+- Apply when the collector lane is quiet (commits 5544ea7/8fa9270/0972227 landed 18:50–18:57 from another lane); then collect, verify stale_since holds across two collects, push, ship.
