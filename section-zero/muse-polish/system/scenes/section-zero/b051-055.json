@@ -237,13 +237,28 @@
        1
       ],
       [
+       337.086542,
+       0.837947,
+       "smooth"
+      ],
+      [
+       337.236542,
+       0.921742,
+       "smooth"
+      ],
+      [
+       337.436542,
+       0.611687,
+       "smooth"
+      ],
+      [
        338.324,
        0.2,
        "smooth"
       ]
      ]
     },
-    "why": "LAYER-B052-2: diffuse origin glow (code grammar: halo = origin glow, fan = shafts; notes.py:9,17). Asset rendered from the intake glow() formula (reveal.py:39-47) at radius 124x1.55 px; shrinks to 20% over the recede exactly as render.py:208 glow radius 124*(1-.8*retreat), amount held at 1. Centred on the origin (frame centre). Under the fan, over the void."
+    "why": "LAYER-B052-2: diffuse origin glow (code grammar: halo = origin glow, fan = shafts; notes.py:9,17). Asset rendered from the intake glow() formula (reveal.py:39-47) at radius 124x1.55 px; shrinks to 20% over the recede exactly as render.py:208 glow radius 124*(1-.8*retreat), amount held at 1. Centred on the origin (frame centre). Under the fan, over the void. LAYER-B052-4 pulse: on 'starting' (/s/ onset clip 2.585 on placed take, film 339.389875) the halo scale swells x1.10 from its recede-curve value at attack start (0.837947 at 337.086542) to 0.921742 at peak node 337.236542 (onset-20ms; attack 0.15s), then releases 0.20s back onto the recede curve (0.611687 at 337.436542), so the pulse reads as a swell against the continuing recede; SYNC.md shape 0.10/0.15/0.20, no colour/opacity change), grouped with core052 as one starting-point pulse."
    },
    {
     "id": "b052-fan",
@@ -301,6 +316,24 @@
        "fill": "#7ddfb7",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -330,6 +363,24 @@
        "fill": "#bfacff",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -359,6 +410,24 @@
        "fill": "#fbbb6f",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -388,6 +457,24 @@
        "fill": "#76d8fb",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -417,6 +504,24 @@
        "fill": "#fe93af",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -446,6 +551,24 @@
        "fill": "#cee487",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -475,6 +598,24 @@
        "fill": "#94b5ff",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -504,6 +645,24 @@
        "fill": "#f5e08b",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -533,6 +692,24 @@
        "fill": "#d5acdf",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -562,6 +739,24 @@
        "fill": "#7febe7",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -591,6 +786,24 @@
        "fill": "#fba984",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -620,6 +833,24 @@
        "fill": "#d3d4dc",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -649,6 +880,24 @@
        "fill": "#c4db86",
        "size": "depth",
        "refDepth": 1000
+      },
+      "tracks": {
+       "scale": [
+        [
+         334.851542,
+         1
+        ],
+        [
+         335.001542,
+         1.1,
+         "smooth"
+        ],
+        [
+         335.201542,
+         1,
+         "smooth"
+        ]
+       ]
       }
      },
      {
@@ -660,10 +909,28 @@
       "dotPx": 5.6,
       "fill": "#b1bdab",
       "widthMode": "depth",
-      "refDepth": 1000
+      "refDepth": 1000,
+      "tracks": {
+       "scale": [
+        [
+         337.086542,
+         1
+        ],
+        [
+         337.236542,
+         1.1,
+         "smooth"
+        ],
+        [
+         337.436542,
+         1,
+         "smooth"
+        ]
+       ]
+      }
      }
     ],
-    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6."
+    "why": "LAYER-B052-2 main assets: the tagless 13-arrow fan in identity colours (assets-intake/computer/identities.py:6 palette, render.py:27-35 arrow(): shaft faces col*.82 / col*1.11, head col*1.05, neck max(8,2.7w), head half-width w) at width 10 px (SPACE3D std rays >=10 px at 720p; code 5 px x1.55 framing ~7.75 floored up) + origin core dot (render.py:216, colour BGR(171,189,177)). The origin recedes in true depth while the 13 tips stay pixel-fixed, so the shafts taper toward the receding origin (depth cue for defect D4, B052.md PICTURE origin-move-visibility) instead of the cut's dimming-only read. No labels (DECIDED PLAN tagless, B051.md:96), no boat pictures in B052 (fleet stream starts shot 49 = B053, reveal.py:14). Opacity 0->1 over the first 0.3 s only because B051 has no fan node yet: when B051's main-assets row hands the same fan in, drop that fade (style rule 1: one held fan). node clock = film - 2.133333; ARC-6. LAYER-B052-4 pulses (SYNC.md rules 1/9, shape 0.10/0.15/0.20, no colour change; onsets waveform-measured on placed B052_ravi.wav, voice film 336.804875, node = film - 2.133333): (1) 'tips' /t/ burst clip 0.350 -> all 13 arrow prims scale 1->1.10->1, peak node 335.001542 = onset-20ms; arrow prim scale pivots at the tip (player default pivot 'tip'), so heads pulse in place and tips stay pixel-fixed. (2) 'starting' (shared starting point) /s/ clip 2.585 -> core052 dot scale 1->1.10->1, peak node 337.236542 = onset-20ms, grouped with the b052-halo pulse as one origin object. Peaks 2.235s apart, never two at once. No other word names an on-screen object ('them' = tips already pulsed, 'back' = direction of the recede already moving)."
    },
    {
     "id": "b054-void",
