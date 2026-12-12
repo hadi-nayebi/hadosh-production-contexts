@@ -155,6 +155,10 @@
      {
       "layer": "skel-cap-b045",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b045-coords",
+      "why": "coordinate bracket as handwritten grey tray ink (EXEC-ATOM-B045-3)"
      }
     ]
    },
@@ -232,6 +236,35 @@
      302.17925
     ],
     "why": "SKEL-B045: caption card = the approved words, on black, until picture layers land."
+   },
+   {
+    "id": "b045-coords",
+    "type": "image",
+    "asset": "b045-coords-ink",
+    "box": [
+     292,
+     546,
+     354,
+     46
+    ],
+    "time": [
+     296.165167,
+     302.17925
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       296.165167,
+       0
+      ],
+      [
+       296.625167,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it."
    }
   ]
  },
@@ -284,6 +317,11 @@
    "src": "assets/skeleton/captions/B045.png",
    "sha256": "9b2cdbdaf2a647bc73d0447ea76d177caf28673cd6b9296ec0d594c813c9b32b",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "b045-coords-ink": {
+   "src": "assets/cut-parity/b041-045/coords_ink.png",
+   "sha256": "2f9270f9a436197225b2b607a7d4f305ae0feef4f0dce695ff93996c9954f834",
+   "note": "handwritten grey tray ink '[ size, history, speed ]', Kalam Bold P048 style (work/5918/tools/make_ink_b045_coords.py, recipe of make_ink_b036.py), words (58,65,57), brackets (68,75,66), transparent, no plate (EXEC-ATOM-B045-3)"
   }
  },
  "audio_runs": {
