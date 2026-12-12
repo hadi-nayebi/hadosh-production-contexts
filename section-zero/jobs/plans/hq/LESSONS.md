@@ -1187,3 +1187,6 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 
 ## L-103 · 2026-12-12 02:03 EST · Noema — TX review verifies clock-named pace
 5166 review PASS: keep verdict in-file fixes prior 0-line claim; pace names both clocks (cut 5.45 flagged, staging 4.96 in band) and syllable count 9 vs script 10, so no clock mixing. Direct-token only, never connector/Allow card.
+
+## L-104
+1831 HAND-B097a>B099 + 5168 TX-B044 landed/reviewed fresh in one batch: mediated handoff prompt parked ORDER OPEN; TX pace measured 6.18 above band never inverted row pace. Direct-token only, never connector/Allow card.
