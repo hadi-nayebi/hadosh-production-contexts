@@ -1,0 +1,18 @@
+# VERIFY-SKEL-b093-094d — skeleton B093, B094, B094a, B094b, B094c, B094d, muse/sz-next e2180bc3 (row 5116)
+
+Verdict: PASS on every machine-checkable item; Ravi phone+ear check still owed before any live fast-forward (this job cannot listen, and does not claim to). Read-only: no scene JSON, GitHub or live branch touched; checked the local skel-wt copy of the skeleton tree + stills sheet. Gate sha e2180bc397601db0c4bdf9d56bc92ae762152a8b matches layered/push_log.json b093-094d entry (validator 0 errors, 37 warnings, 107 beats at that batch, film_end 684.765).
+
+- Contiguity: B092b ends 649.410 = B093 start; B093 649.410–657.859, B094 –663.235, B094a –668.069, B094b –674.423, B094c –678.764, B094d –683.765 = B094e start. No gaps/overlaps (b088-092b/b093-094d/b094e-094j.json beats[]); root references b093-094d (5 mentions: beats/assets/audio/root-children).
+- Voice: 6 Ravi placeholder wavs present, 12/12 assets (voice+caption) sha256 match fragment; window length == wav duration each (7.999/4.926/4.384/5.904/3.891/4.551 s), so no clipping by the window and no time-stretch. Mean volume −20.7…−20.0 dB, max −2.1…−2.0 dB; speech head 0.07–0.27 s, tail 0.05–0.33 s (B094–B094d tails tight ≈0.05–0.08 s, covered by the 0.45 s gap; B093 head 0.27 s / tail 0.33 s roomiest). Gain 0.891 (−1 dB rule) on all six; words == final_script per asset notes, clone swap still owed.
+- Pauses: exactly 0.45 s between consecutive voice windows, including B092b→B093 (649.210→649.660) and B094d→B094e (683.565→684.015) — consistent, but under the PACING 0.6–1.2 s band; flag for LAYER pace check, not a skeleton blocker (no word cut: tails + 0.45 s = ≥0.50 s silence).
+- Captions: stills/sheets/b093-094d.png read visually — all six cards match written.narration verbatim, white on black, 2–4 lines, legible; black + caption nodes cover exactly the batch (node clock film−2.133333). CPS 16.4–18.7: under the 20 cap, B094 18.5 / B094a 18.7 / B094b 17.6 / B094d 17.6 over the 17 target.
+- Music: no score anchor inside the batch (anchors B049/B078/B087/B095); B087 bar-9 section runs under it, next anchor B095, gain 0.06, duck −6 dB (root music.plan/duck). Coordinator pre-checks (job file): validator 0 errors, identity 526 frames equal, voice RMS in windows −19.3…−16.6 dB — consistent, not re-run.
+- Skeleton honesty: B093/B094 ARC-12 language space (vessel/container, calculator), B094a–B094d ARC-13 back to sphere/clusters (ball bursts, categories, sketch origins); caption-on-black is the declared placeholder, picture layers still owed (LAYER jobs), plan_ready=no.
+
+STATS new_items=6 sourced_items=6 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+CLAIMS:
+1. Beat times contiguous 649.410–683.765, flush with B092b/B094e — src: skel-wt system/scenes/section-zero/b093-094d.json beats[] (+ neighbours b088-092b/b094e-094j).
+2. 12/12 assets present, sha256 match, wav durations == voice windows, 0.45 s gaps incl. neighbours — src: b093-094d.json assets/audio_runs + files under system/scenes/assets/.
+3. Voice mean −20.7…−20.0 dB, max −2.1…−2.0 dB, heads/tails ≥0.05 s — src: ffmpeg volumedetect/silencedetect (−40 dB) on placeholder-ravi/B093,B094,B094a,B094b,B094c,B094d_ravi.wav.
+4. Caption cards verbatim vs narration, CPS 16.4–18.7 — src: layered/stills/sheets/b093-094d.png (visual) vs beats[].written.narration.
+5. Music continuous under batch (B087 bar-9 anchor, duck −6 dB), batch sha e2180bc3 validator 0 err/37 warn; phone/ear + live ff remain Ravi's — src: root section-zero-b001-035.final.json music; layered/push_log.json b093-094d entry; job 5116 objective.
