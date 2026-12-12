@@ -1,0 +1,32 @@
+[
+ {
+  "job_id": "DASH-LESSON-RENUMBER-1834",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8655.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fix: lesson_id.py renumber command, L-338->L-340",
+  "enqueued_at": 1797118569.8626683
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-183839.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c9bbfce ledger (1 jobs)",
+  "enqueued_at": 1797118719.9277744
+ }
+]
