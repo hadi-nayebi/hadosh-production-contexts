@@ -1,0 +1,279 @@
+[
+ {
+  "job_id": "1596",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/1596.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B041.md": [
+    42679,
+    42681
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: CTX-ASSET-B041 observe/done-unreviewed: ASSETS inventory 7 measured rows + 4 bullets pasted into B041.md, new 11 dup 3, json_writes=0"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW CTX-ASSET-B041 effective=yes ok=11 wrong=0 novelty11/3 json_writes=0",
+  "enqueued_at": 1797048274.9082248
+ },
+ {
+  "job_id": "1582",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "jobs/ctx/1582.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B042.md": [
+    31321,
+    41180
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: CTX-AUD-B042 done-unreviewed: AUDIO voice 271.87-273.52 9syl 5.45syl/s gaps 1.65/0.58 take unretimed rings trail names"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review effective yes: AUDIO sourced, pace recount 9/1.65=5.45, gaps 1.65/0.58, take unretimed verified, json0",
+  "enqueued_at": 1797048282.1285617
+ },
+ {
+  "job_id": "1581",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/1581.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW CTX-AUD-B041 effective=yes 5ok/0wrong pace4.33 gap1.64 sha verified",
+  "enqueued_at": 1797048294.029154
+ },
+ {
+  "job_id": "5310",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5310.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: SKEL-FIX-B051 local prep ready-to-land after B049->B050: gap 5.466->0.650 pace 5.27 kept validator 0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW SKEL-FIX-B051 effective=yes 4/4 gap5.466->0.650 pace5.27 validator0 flip done",
+  "enqueued_at": 1797048301.0301554
+ },
+ {
+  "job_id": "5307",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5307.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done: REVIEW FIRST effective yes: +4.81 head/+4.18 chain/+1.90 gainKeys PASS re-measured, 4-file diff root+15/audio/mixer/validator, validator 0 errors, land after B049, not landed"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "execute/ready: SKEL-FIX-MUSIC-B048 stage-enqueued 1797048421914 behind landed B049 2cb34ad, audio head+patch",
+  "enqueued_at": 1797048314.0198264
+ },
+ {
+  "job_id": "5309",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5309.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done: REVIEW SKEL-FIX-B050 effective yes: gap 5.774->0.650, pace 28syl 5.23/-35dB 5.06/-40dB d=0.05 corrected, sha cffba500, fragment 9-leaf 43848544, validator 0 errors, land B049 first"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "execute/ready: SKEL-FIX-B050 stage-enqueued 1797048380516 behind B049+music batch 2cb34ad, 2 files, root sha verified not re-landed",
+  "enqueued_at": 1797048314.1906915
+ },
+ {
+  "job_id": "5311",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5311.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: SKEL-FIX-B052 done-unreviewed local prep: gap->0.650 pace 4.29->4.93 package work/skelfix-b052 validator 0"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review effective yes: gap 5.926->0.650 pace 4.93 both thresholds sha 12f27377 9-leaf validator 0 errors next gap B053 6.877; ready-to-land B049->B050->B051->B052, ear owed",
+  "enqueued_at": 1797048340.8336384
+ },
+ {
+  "job_id": "1597",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "jobs/ctx/1597.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done-unreviewed: CTX-ASSET-B042 observe/done-unreviewed: ASSETS 7-row measured inventory + 4 asset.* rows, B042 plan_ready=True (9/9 applicable)"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-ASSET-B042 effective=yes plan_ready=True",
+  "enqueued_at": 1797048355.887971
+ },
+ {
+  "job_id": "1598",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "jobs/ctx/1598.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B043.md": [
+    32501,
+    43654
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: CTX-ASSET-B043 observe/done-unreviewed: ASSETS 8-row measured inventory + no-cards/font-gap + NEIGHBOURS, new13 dup5 json0"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW CTX-ASSET-B043 effective=yes ok13 wrong0 flip done",
+  "enqueued_at": 1797048363.00701
+ },
+ {
+  "job_id": "5312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5312.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done-unreviewed: SKEL-FIX-B053 local prep: gap 6.877->0.650, new Ravi TTS pace 5.00, validator 0, package work/skelfix-b053"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "REVIEW SKEL-FIX-B053 effective=yes claims 4/0 gap 6.877->0.650 pace 27syl 5.00/-40 4.93 sha faee2d20 9-leaf validator 0/38 next gap 7.186 flip done",
+  "enqueued_at": 1797048364.1329684
+ },
+ {
+  "job_id": "1583",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "jobs/ctx/1583.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done-unreviewed: CTX-AUD-B043 AUDIO B043: 24 syl, 4.91 syl/s speech-only, take unretimed, strip highlights on time"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-AUD-B043 effective yes 5ok/0wrong pace4.91 24syl",
+  "enqueued_at": 1797048370.7000065
+ },
+ {
+  "job_id": "1599",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/1599.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B044.md": [
+    32446,
+    41329
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CTX-ASSET-B044 done-unreviewed: 10 new asset facts in B044.md ASSETS, dup 5 excluded, json0",
+  "enqueued_at": 1797048389.4934368
+ },
+ {
+  "job_id": "1584",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/1584.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CTX-AUD-B044 AUDIO B044: 8 new (pace above band, clone clipped, no SFX, pulses) dup6 json0",
+  "enqueued_at": 1797048415.3935442
+ },
+ {
+  "job_id": "CONVERGE-2305",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub.py",
+   "context/hub_cache.json",
+   "jobs/ctx/5430.md"
+  ],
+  "lines_added": 206,
+  "lines_removed": 185,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "hub refresh 23:06 (sz-next b84ecff staging, dashboard 28e1212, Noema n-105 no beat findings); hub.py --help guard fix + 22:35 bucket fix landed",
+  "enqueued_at": 1797048422.2226894
+ },
+ {
+  "job_id": "SWEEP-2307",
+  "author": "ravi",
+  "files": [
+   "context/jobstats.py",
+   "context/scale.py",
+   "playbooks/ALT.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

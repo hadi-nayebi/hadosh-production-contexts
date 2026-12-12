@@ -40,3 +40,6 @@ Remove one non-inline option (its assets stay in git history; delete files only 
 
 ## Effective (reviewer)
 ALT-ADD effective only if: sourced NEW line, take words == narration exactly, pace in band (measured numbers in the body), validator 0 errors, identity frames equal, staging link opens the option. ALT-SELECT effective only with Hadi's own words/link quoted. ALT-SEQUENCE effective only with its RUNTIME_BUDGET ledger row and both runtime numbers in the body.
+
+## NO WAITING ON HADI FOR PICKS (Hadi 2026-12-11 23:02)
+ALT-SELECT rows are parked (status waiting-hadi) and never block anything. Never ask Hadi to choose. Keep adding ALT-ADD alternatives across the film; the default option plays. Hadi reviews many A/B forks in bulk on his own time and drops responses in main chat; only then run ALT-SELECT.

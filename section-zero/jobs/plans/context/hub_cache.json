@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 22:05 EST",
+ "refreshed": "2026-12-11 23:06 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -107,14 +107,14 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "fb72803",
-   "date": "2026-12-12T03:04:07Z",
-   "msg": "GITQ-MERGE land 5 job commits on moved head d9a5728"
+   "sha": "ad78372",
+   "date": "2026-12-12T04:04:32Z",
+   "msg": "batch 23:04:31: 10 jobs (+192 -33 lines, 12 files)"
   },
   "muse/sz-dashboard": {
-   "sha": "3093df2",
-   "date": "2026-12-12T02:57:54Z",
-   "msg": "page: v17 activity dashes, calm hq-silent/quiet, Noema 6-of-74, TX row, Live edg"
+   "sha": "28e1212",
+   "date": "2026-12-12T03:44:32Z",
+   "msg": "collector: v30 running_agents = len(AGENTS) not 5m-window count \u2014 \u2705 22:42 check "
   },
   "muse/sz-plans": {
    "sha": "2428928",
@@ -172,131 +172,131 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "b03b1e1",
-   "date": "2026-12-12T02:37:31Z",
-   "msg": "EXEC-B038-PARITY execute/done-unreviewed: B038 cut parity J5a/J5b/J6 + J7 ray co"
+   "sha": "2cb34ad",
+   "date": "2026-12-12T04:06:01Z",
+   "msg": "staging batch 23:06:01: 1 jobs, 3 files"
   }
  },
  "recent_jobs": [
   {
-   "sha": "111885e",
-   "date": "2026-12-12T03:04:54Z",
-   "who": "ravi",
-   "msg": "TX-B072 plan/done-unreviewed: keep: pace 5.39 measured in band, on-picture overlap/origin,"
-  },
-  {
-   "sha": "a4b2786",
-   "date": "2026-12-12T03:04:51Z",
-   "who": "ravi",
-   "msg": "SKEL-FIX-SETUP plan/done-unreviewed: SPOTCHECK-2155 report + review novelty gate (FIX-2155"
-  },
-  {
-   "sha": "c468047",
-   "date": "2026-12-12T03:03:58Z",
+   "sha": "ad78372",
+   "date": "2026-12-12T04:04:32Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-2203 sync/done: push 3 drifted text files (+4 -1 lines AGENTS.md AGENTS.md HQ.json)"
+   "msg": "batch 23:04:31: 10 jobs (+192 -33 lines, 12 files)"
   },
   {
-   "sha": "388cb97",
-   "date": "2026-12-12T03:03:55Z",
-   "who": "ravi",
-   "msg": "TX-B068 plan/done-unreviewed: change: insert homes (17 syl ~3.3s), ALT-ADD-B068 row 5266, "
-  },
-  {
-   "sha": "f8f019e",
-   "date": "2026-12-12T03:03:53Z",
-   "who": "ravi",
-   "msg": "RUNTIME-2201 EXECUTE/done: runtime budget: 20:00 cap, 3:00 A/B reserve (Hadi 22:01) (+31 -"
-  },
-  {
-   "sha": "2c07178",
-   "date": "2026-12-12T03:03:51Z",
-   "who": "ravi",
-   "msg": "TX-B060 plan/done: review (+25 -3 lines 5184.md)"
-  },
-  {
-   "sha": "9dafe57",
-   "date": "2026-12-12T03:03:48Z",
-   "who": "ravi",
-   "msg": "TX-B064 plan/done-unreviewed: change: pace 4.59->4.92, 'It is part of' -> 'That added hous"
-  },
-  {
-   "sha": "c73d1d8",
-   "date": "2026-12-12T03:03:01Z",
-   "who": "ravi",
-   "msg": "TX-B062 plan/done-unreviewed: change: sets it apart -> reaches the houseboat, ALT-ADD-B062"
-  },
-  {
-   "sha": "f336814",
-   "date": "2026-12-12T03:02:59Z",
-   "who": "ravi",
-   "msg": "TX-B036 plan/done: re-review (+11 -9 lines 5160.md)"
-  },
-  {
-   "sha": "5e1d26e",
-   "date": "2026-12-12T03:02:56Z",
-   "who": "ravi",
-   "msg": "MANIFESTO-2200 execute/done-unreviewed: hourly manifesto (+16 -0 lines 20261211-22.md 5263"
-  },
-  {
-   "sha": "f4c68da",
-   "date": "2026-12-12T03:02:53Z",
-   "who": "ravi",
-   "msg": "TX-B038 plan/done: re-review (+11 -9 lines 5162.md)"
-  },
-  {
-   "sha": "1e1cc9b",
-   "date": "2026-12-12T03:02:51Z",
-   "who": "ravi",
-   "msg": "TX-B058 plan/done-unreviewed: keep: pace 4.29 est artefact (cut 5.71 fast, tight gaps), ho"
-  },
-  {
-   "sha": "2106f05",
-   "date": "2026-12-12T03:02:48Z",
-   "who": "ravi",
-   "msg": "TX-B052 plan/done: review (+27 -3 lines 5176.md)"
-  },
-  {
-   "sha": "526eeb9",
-   "date": "2026-12-12T03:02:07Z",
+   "sha": "1e33ae8",
+   "date": "2026-12-12T04:01:33Z",
    "who": "Muse (Ravi)",
-   "msg": "SWEEP-2201 sync/done: push 2 drifted text files (+166 -168 lines COMPLETENESS.json complet"
+   "msg": "batch 23:01:31: 15 jobs (+213 -34 lines, 20 files)"
   },
   {
-   "sha": "fdf1ffc",
-   "date": "2026-12-12T03:02:03Z",
-   "who": "ravi",
-   "msg": "TX-B060 plan/done-unreviewed: change: a different view -> different properties, pace 4.6->"
+   "sha": "0d74275",
+   "date": "2026-12-12T03:58:33Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 22:58:32: 6 jobs (+78 -13 lines, 7 files)"
   },
   {
-   "sha": "535682d",
-   "date": "2026-12-12T03:02:01Z",
-   "who": "ravi",
-   "msg": "TX-B054 plan/done: review (+27 -3 lines 5178.md)"
+   "sha": "0a57c9d",
+   "date": "2026-12-12T03:55:31Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 22:55:30: 6 jobs (+93 -15 lines, 8 files)"
   },
   {
-   "sha": "a8d3324",
-   "date": "2026-12-12T03:01:58Z",
-   "who": "ravi",
-   "msg": "TX-B053 plan/done: review (+27 -3 lines 5177.md)"
+   "sha": "849a56f",
+   "date": "2026-12-12T03:52:35Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 22:52:33: 35 jobs (+1447 -279 lines, 80 files)"
   },
   {
-   "sha": "9f80d8c",
-   "date": "2026-12-12T03:01:55Z",
-   "who": "ravi",
-   "msg": "CTX-CLK-B031 observe/done: review (+27 -3 lines 1904.md)"
+   "sha": "de1df88",
+   "date": "2026-12-12T03:49:40Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 22:49:37: 39 jobs (+3930 -330 lines, 148 files)"
   },
   {
-   "sha": "a6c8685",
-   "date": "2026-12-12T03:01:53Z",
-   "who": "ravi",
-   "msg": "TX-B055 plan/done-unreviewed: change: drop 'in concept space' (ARC-8 not named yet, B079 n"
+   "sha": "a4672c5",
+   "date": "2026-12-12T03:33:25Z",
+   "who": "Muse (Ravi)",
+   "msg": "SWEEP-2233 sync/done: push 4 drifted text files (+76 -34 lines AGENTS.md AGENTS.md HQ.json"
   },
   {
-   "sha": "969cafb",
-   "date": "2026-12-12T03:01:50Z",
+   "sha": "d3c3842",
+   "date": "2026-12-12T03:33:21Z",
    "who": "ravi",
-   "msg": "TX-B056 plan/done-unreviewed: change: shafts->all the arrows, pace 4.6->4.9 in band, ALT-A"
+   "msg": "SKEL-FIX-B086a-WORDS plan/pending: pending: ASR word mismatch B086a (SKEL-ASR) (+32 -0 lin"
+  },
+  {
+   "sha": "7883532",
+   "date": "2026-12-12T03:33:19Z",
+   "who": "ravi",
+   "msg": "SKEL-FIX-B082b-WORDS plan/pending: pending: ASR word mismatch B082b (SKEL-ASR) (+32 -0 lin"
+  },
+  {
+   "sha": "d56ca7e",
+   "date": "2026-12-12T03:33:16Z",
+   "who": "ravi",
+   "msg": "SKEL-FIX-B073-WORDS plan/pending: pending: ASR word mismatch B073 (SKEL-ASR) (+32 -0 lines"
+  },
+  {
+   "sha": "934f53f",
+   "date": "2026-12-12T03:33:14Z",
+   "who": "ravi",
+   "msg": "SKEL-FIX-B054-WORDS plan/pending: pending: ASR word mismatch B054 (SKEL-ASR) (+32 -0 lines"
+  },
+  {
+   "sha": "f5ac727",
+   "date": "2026-12-12T03:33:11Z",
+   "who": "ravi",
+   "msg": "TX-B094i plan/done: review: effective yes, ok6 wrong1 (caption target 4.9s->5.1s), new3 du"
+  },
+  {
+   "sha": "f770db4",
+   "date": "2026-12-12T03:33:09Z",
+   "who": "ravi",
+   "msg": "SKEL-FIX-B044 plan/done: review: effective yes, ok4 wrong1 new3 dup0 gaps2, local-only no-"
+  },
+  {
+   "sha": "7266ba4",
+   "date": "2026-12-12T03:33:06Z",
+   "who": "ravi",
+   "msg": "TX-B094g plan/done: review: effective yes, ok6 wrong0 new2 dup3, ALT-5401 verified, recoun"
+  },
+  {
+   "sha": "2296801",
+   "date": "2026-12-12T03:33:04Z",
+   "who": "ravi",
+   "msg": "TX-B094e plan/done: review: effective yes, ok6 wrong0 new2 dup3, ALT-ADD-B094e row5400 rea"
+  },
+  {
+   "sha": "6b1d109",
+   "date": "2026-12-12T03:30:09Z",
+   "who": "ravi",
+   "msg": "TX-B094c plan/done: review: ok6 wrong0 new1 dup0 effective yes, ALT-ADD 5399 real pending "
+  },
+  {
+   "sha": "37e0547",
+   "date": "2026-12-12T03:30:07Z",
+   "who": "ravi",
+   "msg": "TX-B094a plan/done: review effective=yes new=3 dup=3 ok=7 wrong=0: change stands, OLD 19->"
+  },
+  {
+   "sha": "82ea15f",
+   "date": "2026-12-12T03:30:05Z",
+   "who": "ravi",
+   "msg": "TX-B092a plan/done: review: effective yes ok6 wrong0 new2 dup2, ALT-ADD-B092a 5396 real, p"
+  },
+  {
+   "sha": "644ea4b",
+   "date": "2026-12-12T03:30:04Z",
+   "who": "ravi",
+   "msg": "TX-B093 plan/done: review: effective=yes new=3 dup=3 ok=7 wrong=0, recount 34+6=40 syl 4.8"
+  },
+  {
+   "sha": "aaa397b",
+   "date": "2026-12-12T03:30:02Z",
+   "who": "ravi",
+   "msg": "TX-B089 plan/done: review: effective yes 5 ok/1 wrong caption-count, new 2 dup 0, ALT-5395"
   }
  ],
  "merge": {
@@ -364,9 +364,9 @@
   "muse/section-zero-polish": "cc698c665ce9fb0e890782b1ad72985abbbe4615",
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
-  "muse/sz-dashboard": "3093df28985dc1a7de1858f0e6d520c3bf148727",
-  "muse/sz-jobs": "fb72803bb6c47d1d5645cdc5a4aa10233f504e9f",
-  "muse/sz-next": "b03b1e11c2ad754268acdd8da6ea634d56982e4b",
+  "muse/sz-dashboard": "28e121274861588676079e1604dacecee06f6be2",
+  "muse/sz-jobs": "ad78372da092465f50a507a370436e3ec9c312b4",
+  "muse/sz-next": "b84ecffe3ac47f43a36dc6dce9e197c40d4da057",
   "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",
@@ -451,5 +451,5 @@
   "wordanim/eo-trailer-v2": "d53f790b5edb25d3ed157dfa03221c7b322a8b4d",
   "wordanim/intro-v3": "b6d8eb34f6a77f0aeaf9dac368192517fbe29861"
  },
- "calls": 5
+ "calls": 4
 }

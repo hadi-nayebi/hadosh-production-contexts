@@ -38,24 +38,38 @@ rate3=rate1
 unmeasured=rev1<10
 if unmeasured: rate3=out['windows']['3h'].get('effective_pct')   # display only, never grows on it
 speed=round(n30*2*((rate3 if unmeasured else rate1) or 0)/100,1)
-s=json.load(open(ST)) if os.path.exists(ST) else {'workers':9,'baseline':None,'last_speed':None,'flat':0,'hold':False,'rate':rate3}
+s=json.load(open(ST)) if os.path.exists(ST) else {'workers':9,'baseline':None,'last_speed':None,'flat':0,'rate':rate3}
+# FIX-2306 (Hadi 23:03: "why back to eight? use the maximum workers at ~80% capacity as long as you're not
+# slowing down; iterate every 5 min"). The old rule set a PERMANENT hold after two no-gain steps at 21:59 -
+# steps measured while GitHub quota was pausing saves, so the "ceiling" was the quota, not workers - and never
+# re-probed (8 workers for 65 min). New rule, every run: machine/quota guard -> -2; slowed >10% or quality
+# fell >10 pts -> -2 and remember the ceiling; otherwise (not slowing) -> +2. After a step back, re-probe up
+# after 15 min. "80% capacity" = never above 80% of the machine (memory used <80%, load/CPU <0.8*4) and run
+# at the highest worker count that did not slow down. Hard cap 24.
+s.pop('hold',None); s.pop('hold_real',None)
 if s['baseline'] is None: s['baseline']=speed
-act='hold'
+try:
+    la=os.getloadavg()[0]/(os.cpu_count() or 1)
+    mi={l.split(':')[0]:int(l.split()[1]) for l in open('/proc/meminfo')}
+    memused=1-mi['MemAvailable']/mi['MemTotal']
+except Exception: la,memused=0,0
+cap=max(la/4.0,memused)   # machine utilisation vs its real limit (load 4x CPUs, all memory)
+w=s['workers']; since=s.get('since_back',99)
 if unmeasured:
-    if s.get('hold') and not s.get('hold_real'): s['hold']=False   # the 21:18 "doubled" hold was the SKEL spike
-    act=f'hold - quality unmeasured ({rev1} reviews last hour, need 10; bulk excluded: {",".join(sorted(bulk))})'
-elif s['hold']: act='hold (ceiling found)'
-elif gh<2000 or to>=3: s['workers']=max(6,s['workers']-2); act=f'step back (gh {gh}, timeouts {to})'
-elif s['baseline'] and speed>=2*s['baseline']: s['hold']=True; s['hold_real']=True; s['workers']=max(6,round(s['workers']*0.8)); act='doubled -> hold at 80%'
-elif s['last_speed'] is None or speed>s['last_speed']*1.05:
-    s['flat']=0; s['workers']+=2; act='+2 (speed rose)'
+    act=f'hold - quality unmeasured ({rev1} reviews last hour, need 10)'
+elif gh<1500 or to>=3:
+    s['workers']=max(6,w-2); act=f'-2 (gh {gh}, timeouts {to})'
+elif cap>0.8:
+    s['workers']=max(6,w-2); act=f'-2 (machine at {round(cap*100)}% > 80%)'
+elif s['last_speed'] and (speed<s['last_speed']*0.9 or (s['rate'] is not None and rate1 is not None and rate1<s['rate']-10)):
+    s['ceiling']=w; s['workers']=max(6,w-2); s['since_back']=0; act=f'-2 (slowed {s["last_speed"]}->{speed}; ceiling {w})'
+elif since<3 and s.get('ceiling') and w+2>=s['ceiling']:
+    s['since_back']=since+1; act=f'hold below ceiling {s["ceiling"]} (re-probe in {15-5*(since+1)} min)'
+elif w>=24: act='at hard cap 24'
 else:
-    s['flat']+=1
-    if s['flat']>=2 or (s['rate'] is not None and rate3 is not None and rate3<s['rate']-10):
-        s['workers']=max(6,s['workers']-2); s['hold']=True; act='no gain twice -> back 2, hold'
-    else: act='wait (no gain once)'
+    s['workers']=w+2; s['since_back']=since+1; act=f'+2 (not slowing {s["last_speed"]}->{speed}, machine {round(cap*100)}%)'
 if not unmeasured: s['last_speed']=speed
-s['rate']=rate3; s['updated']=now.strftime('%Y-%m-%d %H:%M')
+s['rate']=rate1 if not unmeasured else rate3; s['updated']=now.strftime('%Y-%m-%d %H:%M')
 json.dump(s,open(ST,'w'),indent=1); open(SL,'w').write(str(s['workers'])+'\n')
 line=f"- {s['updated']} speed {speed} eff jobs/h (baseline {s['baseline']}, 2x={round(2*(s['baseline'] or 0),1)}) eff1h {rate1}% on {rev1} reviews -> workers {s['workers']} [{act}]"
 open(LOG,'a').write(line+'\n'); print(line)

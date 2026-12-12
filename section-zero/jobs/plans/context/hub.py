@@ -365,6 +365,9 @@ def build():
 
 
 if __name__ == '__main__':
+    if '--help' in sys.argv or '-h' in sys.argv:
+        print('usage: hub.py [--refresh [--force]]  # regenerate plans/CONTEXT_HUB.md; --refresh first updates GitHub cache')
+        sys.exit(0)
     if '--refresh' in sys.argv:
         # GHBUDGET-1849: ~25 calls per refresh -> at most one refresh per 10 min, whoever asks
         import time as _t

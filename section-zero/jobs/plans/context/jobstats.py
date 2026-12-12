@@ -24,7 +24,7 @@ def fm(path):
             if v == '': out[k] = {}; cur = k
             else: out[k] = v; cur = None
             sub = None
-    out['_landing_owed'] = bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next', t, re.M)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
+    out['_landing_owed'] = bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
 from zoneinfo import ZoneInfo

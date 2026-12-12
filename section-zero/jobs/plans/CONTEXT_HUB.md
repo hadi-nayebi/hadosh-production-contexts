@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 22:36 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 22:05 EST.
+Updated 2026-12-11 23:06 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 23:06 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3731** files — done 491 · to review 289 · pending 1218 · deferred 1132 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 1
-- Ready to plan: **5 / 124** beats · average completeness 38.6%
+- Jobs: **3735** files — done 539 · to review 296 · pending 1167 · deferred 1132 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 1
+- Ready to plan: **8 / 124** beats · average completeness 39.2%
 - Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -33,9 +33,9 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
 | `muse/section-zero-polish` | LIVE | the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
-| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-11 21:37 `b03b1e1` | n/a (video, not context) |
-| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 22:04 `fb72803` | this is the hub |
-| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 21:57 `3093df2` | reads hub; no context of its own |
+| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-11 23:06 `2cb34ad` | n/a (video, not context) |
+| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 23:04 `ad78372` | this is the hub |
+| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 22:44 `28e1212` | reads hub; no context of its own |
 | `muse/sz-noema-ctx` | HELD | Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14). | 12-11 21:14 `8c45088` | OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive · last check: 836 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 349 older copies of files sz-jobs has |
 | `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
 | `muse/sz-beat-B036-parity` | HELD | same commit as sz-next (B036 R2). | 12-11 19:37 `20f0e19` | delete once B037 lands on sz-next (tag archive/muse-sz-beat-B036-parity exists) |
@@ -86,62 +86,62 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | TX-B006 (22:31) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | ALT-ADD-B020 (22:35) |
-| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | ALT-ADD-B026 (22:36) |
-| 4 | 3D | B036–B048 | 13/13 | 84 | 5 | 155 | SKEL-ASR (03:25) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 67 | 0 | 21 | TX-B050 (22:20) |
-| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | TX-B052 (22:03) |
-| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | TX-B055 (22:03) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | TX-B056 (22:09) |
-| 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | TX-B077 (22:18) |
-| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | TX-B082b (22:21) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | TX-B082d (22:21) |
-| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | TX-B093 (22:24) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | TX-B094c (22:24) |
-| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | TX-B094i (22:26) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | TX-B095 (22:28) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | TX-B105 (22:28) |
-| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | SKEL-ASR (03:25) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | STD-B015 (22:39) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | ALT-ADD-B024 (22:42) |
+| 4 | 3D | B036–B048 | 13/13 | 90 | 8 | 155 | CTX-ASSET-B042 (23:08) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 67 | 0 | 21 | SKEL-FIX-B051 (23:05) |
+| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | SKEL-FIX-B053 (23:06) |
+| 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | ALT-ADD-B055 (22:48) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | ALT-ADD-B056 (23:00) |
+| 9 | House tour | B065–B077 | 12/12 | 31 | 0 | 66 | ALT-ADD-B068 (22:47) |
+| 10 | Sphere | B078–B082c | 9/9 | 31 | 0 | 16 | ALT-ADD-B082b (22:51) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | ALT-ADD-B082d (22:49) |
+| 12 | Language space | B083–B094 | 17/17 | 24 | 0 | 32 | ALT-ADD-B092a (22:59) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 36 | 0 | 22 | ALT-ADD-B094c (22:59) |
+| 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | ALT-ADD-B094i (23:04) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | ALT-ADD-B099 (23:02) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | ALT-ADD-B105 (23:04) |
+| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | SKEL-ASR (22:25) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
 ## Recent
 
-Last 20 commits on sz-jobs (cached 2026-12-11 22:05 EST):
+Last 20 commits on sz-jobs (cached 2026-12-11 23:06 EST):
 
-- 12-11 22:04 `111885e` ravi: TX-B072 plan/done-unreviewed: keep: pace 5.39 measured in band, on-picture overlap/origin,
-- 12-11 22:04 `a4b2786` ravi: SKEL-FIX-SETUP plan/done-unreviewed: SPOTCHECK-2155 report + review novelty gate (FIX-2155
-- 12-11 22:03 `c468047` Muse (Ravi): SWEEP-2203 sync/done: push 3 drifted text files (+4 -1 lines AGENTS.md AGENTS.md HQ.json)
-- 12-11 22:03 `388cb97` ravi: TX-B068 plan/done-unreviewed: change: insert homes (17 syl ~3.3s), ALT-ADD-B068 row 5266, 
-- 12-11 22:03 `f8f019e` ravi: RUNTIME-2201 EXECUTE/done: runtime budget: 20:00 cap, 3:00 A/B reserve (Hadi 22:01) (+31 -
-- 12-11 22:03 `2c07178` ravi: TX-B060 plan/done: review (+25 -3 lines 5184.md)
-- 12-11 22:03 `9dafe57` ravi: TX-B064 plan/done-unreviewed: change: pace 4.59->4.92, 'It is part of' -> 'That added hous
-- 12-11 22:03 `c73d1d8` ravi: TX-B062 plan/done-unreviewed: change: sets it apart -> reaches the houseboat, ALT-ADD-B062
-- 12-11 22:02 `f336814` ravi: TX-B036 plan/done: re-review (+11 -9 lines 5160.md)
-- 12-11 22:02 `5e1d26e` ravi: MANIFESTO-2200 execute/done-unreviewed: hourly manifesto (+16 -0 lines 20261211-22.md 5263
-- 12-11 22:02 `f4c68da` ravi: TX-B038 plan/done: re-review (+11 -9 lines 5162.md)
-- 12-11 22:02 `1e1cc9b` ravi: TX-B058 plan/done-unreviewed: keep: pace 4.29 est artefact (cut 5.71 fast, tight gaps), ho
-- 12-11 22:02 `2106f05` ravi: TX-B052 plan/done: review (+27 -3 lines 5176.md)
-- 12-11 22:02 `526eeb9` Muse (Ravi): SWEEP-2201 sync/done: push 2 drifted text files (+166 -168 lines COMPLETENESS.json complet
-- 12-11 22:02 `fdf1ffc` ravi: TX-B060 plan/done-unreviewed: change: a different view -> different properties, pace 4.6->
-- 12-11 22:02 `535682d` ravi: TX-B054 plan/done: review (+27 -3 lines 5178.md)
-- 12-11 22:01 `a8d3324` ravi: TX-B053 plan/done: review (+27 -3 lines 5177.md)
-- 12-11 22:01 `9f80d8c` ravi: CTX-CLK-B031 observe/done: review (+27 -3 lines 1904.md)
-- 12-11 22:01 `a6c8685` ravi: TX-B055 plan/done-unreviewed: change: drop 'in concept space' (ARC-8 not named yet, B079 n
-- 12-11 22:01 `969cafb` ravi: TX-B056 plan/done-unreviewed: change: shafts->all the arrows, pace 4.6->4.9 in band, ALT-A
+- 12-11 23:04 `ad78372` Muse (Ravi): batch 23:04:31: 10 jobs (+192 -33 lines, 12 files)
+- 12-11 23:01 `1e33ae8` Muse (Ravi): batch 23:01:31: 15 jobs (+213 -34 lines, 20 files)
+- 12-11 22:58 `0d74275` Muse (Ravi): batch 22:58:32: 6 jobs (+78 -13 lines, 7 files)
+- 12-11 22:55 `0a57c9d` Muse (Ravi): batch 22:55:30: 6 jobs (+93 -15 lines, 8 files)
+- 12-11 22:52 `849a56f` Muse (Ravi): batch 22:52:33: 35 jobs (+1447 -279 lines, 80 files)
+- 12-11 22:49 `de1df88` Muse (Ravi): batch 22:49:37: 39 jobs (+3930 -330 lines, 148 files)
+- 12-11 22:33 `a4672c5` Muse (Ravi): SWEEP-2233 sync/done: push 4 drifted text files (+76 -34 lines AGENTS.md AGENTS.md HQ.json
+- 12-11 22:33 `d3c3842` ravi: SKEL-FIX-B086a-WORDS plan/pending: pending: ASR word mismatch B086a (SKEL-ASR) (+32 -0 lin
+- 12-11 22:33 `7883532` ravi: SKEL-FIX-B082b-WORDS plan/pending: pending: ASR word mismatch B082b (SKEL-ASR) (+32 -0 lin
+- 12-11 22:33 `d56ca7e` ravi: SKEL-FIX-B073-WORDS plan/pending: pending: ASR word mismatch B073 (SKEL-ASR) (+32 -0 lines
+- 12-11 22:33 `934f53f` ravi: SKEL-FIX-B054-WORDS plan/pending: pending: ASR word mismatch B054 (SKEL-ASR) (+32 -0 lines
+- 12-11 22:33 `f5ac727` ravi: TX-B094i plan/done: review: effective yes, ok6 wrong1 (caption target 4.9s->5.1s), new3 du
+- 12-11 22:33 `f770db4` ravi: SKEL-FIX-B044 plan/done: review: effective yes, ok4 wrong1 new3 dup0 gaps2, local-only no-
+- 12-11 22:33 `7266ba4` ravi: TX-B094g plan/done: review: effective yes, ok6 wrong0 new2 dup3, ALT-5401 verified, recoun
+- 12-11 22:33 `2296801` ravi: TX-B094e plan/done: review: effective yes, ok6 wrong0 new2 dup3, ALT-ADD-B094e row5400 rea
+- 12-11 22:30 `6b1d109` ravi: TX-B094c plan/done: review: ok6 wrong0 new1 dup0 effective yes, ALT-ADD 5399 real pending 
+- 12-11 22:30 `37e0547` ravi: TX-B094a plan/done: review effective=yes new=3 dup=3 ok=7 wrong=0: change stands, OLD 19->
+- 12-11 22:30 `82ea15f` ravi: TX-B092a plan/done: review: effective yes ok6 wrong0 new2 dup2, ALT-ADD-B092a 5396 real, p
+- 12-11 22:30 `644ea4b` ravi: TX-B093 plan/done: review: effective=yes new=3 dup=3 ok=7 wrong=0, recount 34+6=40 syl 4.8
+- 12-11 22:30 `aaa397b` ravi: TX-B089 plan/done: review: effective yes 5 ok/1 wrong caption-count, new 2 dup 0, ALT-5395
 
 Recently finished locally:
 
-- 03:25 SKEL-ASR (B040-B109, done-unreviewed)
-- 22:36 ALT-ADD-B026 (B026, done)
-- 22:35 SKEL-FIX-B046 (B046, done)
-- 22:35 ALT-ADD-B020 (B020, done)
-- 22:35 ALT-ADD-B028 (B028, done)
-- 22:34 ALT-ADD-B016 (B016, done)
-- 22:34 ALT-ADD-B018 (B018, done)
-- 22:34 ALT-ADD-B022 (B022, done-unreviewed)
-- 22:33 ALT-ADD-B024 (B024, done-unreviewed)
-- 22:32 TX-B020 (B020, done)
+- 23:08 CTX-ASSET-B042 (B042, done)
+- 23:07 CTX-AUD-B043 (B043, done-unreviewed)
+- 23:06 SKEL-FIX-B053 (B053, done-unreviewed)
+- 23:06 CTX-ASSET-B041 (B041, done)
+- 23:06 CTX-ASSET-B043 (B043, done-unreviewed)
+- 23:06 CTX-ASSET-B044 (B044, done-unreviewed)
+- 23:05 SKEL-FIX-MUSIC-B048 (B048, done)
+- 23:05 SKEL-FIX-B050 (B050, done)
+- 23:05 SKEL-FIX-B051 (B051, done)
+- 23:05 SKEL-FIX-B052 (B052, done-unreviewed)
 
 ## Cross-project
 
