@@ -30,6 +30,20 @@ def gate_yield(runway, claimed_order, runway_cause, minted_open_counts, claimed,
         if cnt<=0: errs.append(f"row {row} minted on counted OPEN={cnt}")
     if claimed!=landed+held: errs.append(f"claimed {claimed}!=landed {landed}+held {held}")
     return errs
+
+def reserved_row(next_md):
+    """Row id of NOEMA_NEXT's reserved JSON slot (table row 1 when the RESERVED SLOT line is present)."""
+    if 'RESERVED SLOT' not in (next_md or ''): return None
+    m=re.search(r'^\| 1 \| (\d+) \|',next_md,re.M)
+    return int(m.group(1)) if m else None
+def gate_json_slot(next_md, claimed_order, json_writes=0):
+    """NOEMA-RESERVED-SLOT (r-129, 2026-12-12 15:09): when NOEMA_NEXT lists a reserved stage_writer/JSON
+    row, a cycle that does not claim it (or land json_writes>=1) is REFUSED."""
+    r=reserved_row(next_md)
+    if r is None or json_writes>=1: return []
+    if r not in (claimed_order or []):
+        return [f"json-slot: reserved JSON row {r} not claimed this cycle (json_writes={json_writes})"]
+    return []
 if __name__=="__main__":
     # n-469 regression: gh7/5 + remint 6974-6978 over existing must FAIL
     e=gate(5,8,0,7,[6974,6975,6976,6977,6978],6978,set(range(6974,6979)),["6974 BUILD-SHARE-1322"],"prev body","this body")
@@ -43,4 +57,16 @@ if __name__=="__main__":
     print("yield-good:", "PASS" if not e4 else f"FAIL {e4}")
     print("id f-string:", "FAIL as required" if not id_ok('f"GAPCLOSE-B051-1400"') else "PASS BUG",
           "| id clean:", "PASS" if id_ok("GAPCLOSE-B051-1400") else "FAIL")
-    sys.exit(0 if e and not e2 and e3 and not e4 and not id_ok('f"X"') else 1)
+    import os
+    if len(sys.argv)>1 and sys.argv[1]=="--json-slot":
+        # live use: claim_gate.py --json-slot <claimed rows comma-separated> [json_writes]
+        nm=open(os.path.expanduser("~/workspace/section-zero/polish/plans/hq/NOEMA_NEXT.md")).read()
+        cl=[int(x) for x in sys.argv[2].split(",") if x.strip()] if len(sys.argv)>2 else []
+        jw=int(sys.argv[3]) if len(sys.argv)>3 else 0
+        ee=gate_json_slot(nm,cl,jw); print("json-slot gate:", "PASS" if not ee else f"REFUSED {ee}"); sys.exit(1 if ee else 0)
+    nm_bad="RESERVED SLOT (row 1...)\n| # | row |\n|---|\n| 1 | 3206 | LAYER-B055-2 | B055 |\n| 2 | 7107 | GAPCLOSE-X | B052 |"
+    e5=gate_json_slot(nm_bad,[7107,7108,7109,7110],0)  # planted: n-489 shape, context rows only, no JSON claim
+    print("json-slot planted:", "FAIL as required" if e5 else "PASS BUG", e5)
+    e6=gate_json_slot(nm_bad,[3206,7107],0)
+    print("json-slot claimed:", "PASS" if not e6 else f"FAIL {e6}")
+    sys.exit(0 if e and not e2 and e3 and not e4 and e5 and not e6 and e3 and not e4 and not id_ok('f"X"') else 1)

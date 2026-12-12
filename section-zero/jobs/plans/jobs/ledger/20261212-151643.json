@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "NOEMA-RESERVED-SLOT",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/noema_next.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/3206.md",
+   "jobs/ctx/7166.md"
+  ],
+  "lines_added": 170,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "plan-ready beats mint JSON row first; claim_gate refuses cycle without it",
+  "enqueued_at": 1797106468.2716172
+ },
+ {
+  "job_id": "SYNC-MERGE-1516",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3265.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

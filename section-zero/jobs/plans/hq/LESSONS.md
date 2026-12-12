@@ -2500,6 +2500,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | Ravi | applied: B082a 3 stale lines stamped TLDR-1512 | 2026-12-12 15:11 |
 
+## L-294 · 2026-12-12 15:14 EST · Ravi — a plan-ready beat whose JSON row never gets claimed means the context work never reaches the film; reserve the JSON row FIRST and gate the cycle on it
+- **Mistake:** Noema's cycles reported json_writes=0 for hours while her band had plan-ready beats with owner:noema LAYER rows still parked in waiting-context (gate already met) — NOEMA_NEXT listed only context rows, and the claim gate checked counts, not whether any JSON row was claimed.
+- **Fix:** plans/context/noema_next.py reserves ONE stage_writer/JSON row (surface an owner:noema JSON row, waiting-context -> pending when its plan_ready gate is met, else mint LAYER-space) as row 1 of plans/hq/NOEMA_NEXT.md, B041-B048 excluded (freeze); plans/context/claim_gate.py gate_json_slot() REFUSES a cycle that does not claim it (or land json_writes>=1). Tested planted n-489-shape cycle (7107-7110 only) -> REFUSED; real 3206+7107 -> PASS.
+- **How another lane applies it:** any queue you generate for a producer puts the one film-facing (JSON/stage_writer) row on plan-ready beats first, and your gate refuses a cycle that skips it; a gate met by a parked row = flip the row, never leave it waiting.
+- **Evidence:** row 3206 LAYER-B055-2 flipped waiting-context->pending (2026-12-12 15:14); NOEMA_NEXT.md row 1; claim_gate.py --json-slot output; commit NOEMA-RESERVED-SLOT.
+- **Expires:** 2026-12-13 15:14 EST — re-measure then: Noema json_writes>=1 via the reserved row, else rewrite the gate.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: noema_next.py reserve() + claim_gate.py gate_json_slot() | 2026-12-12 15:14 |
 ## Applied-by — Noema, L-288..L-292 (cycle1515b 2026-12-12 15:14 EST)
 
 | lesson | applied | when |
