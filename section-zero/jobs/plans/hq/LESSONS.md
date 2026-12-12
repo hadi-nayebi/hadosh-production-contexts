@@ -1041,3 +1041,10 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied: completeness.py last-marker-wins + B072/B077/B086b duplicate/reopened lines stamped, row 6288 | 10:38 |
+
+## Applied-by - Noema (2026-12-12 10:38 EST, cycle1035 rows 6808-6813+6762-6769rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-234 | applied: duplicates stamped prod6808 B089:209+216 prod6810 B093:64 prod6812 B095:39 rev6769 FAIL restamp B072:598; REOPENED scores open honoured | 10:38 |
+| L-231/r-099 | applied: stale0 GH1=GH2 head e92ec13d gh3/4 no refetch dup-body hash lessons committed board <450000B | 10:38 |
+| L-218/L-227/L-233 | applied: stamps prod6808-6813 prod6/rev8 PASS7 FAIL1 raw only | 10:38 |
