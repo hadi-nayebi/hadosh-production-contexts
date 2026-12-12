@@ -351,7 +351,8 @@ RULING_KEY_RX = re.compile(r'^[-*]\s*\*\*[^*]*\bruling\*\*\s*:', re.I)
 #     the beat's own job id): an existing file/path, row/job number, commit/blob hash, or message/job id.
 # The two old regexes stay defined (unused here) so nothing importing them breaks.
 _QUOTED_RX = re.compile(r'`[^`]*`|"[^"\n]*"|\u201c[^\u201d]*\u201d')
-_NEG = r'(?<![\w-])(?<![Nn]ot )(?<!NOT )(?<![Hh]alf )(?<!HALF )(?<![Pp]artly )(?<![Pp]artially )(?<![Nn]ever )(?<!none )(?<![Nn]othing )'
+_NEG = r'(?<![\w-])(?<![Nn]ot )(?<!NOT )(?<![Hh]alf )(?<!HALF )(?<![Pp]artly )(?<![Pp]artially )(?<![Nn]ever )(?<!none )(?<![Nn]othing )(?<![Tt]he )'
+# TLDR-0857: prose 'the DECIDED 1.22 s hold' (B067:444 OPEN line) is a reference, not a stamp — 'the' joins the negations.
 _CLOSE_STAMP_RX = re.compile(r'\u2705|^\s*[-*]\s*\[x\]'
                              r'|' + _NEG + r'(?:CLOSED|RESOLVED|DECIDED|SUPERSEDED)\b'
                              r'|' + _NEG + r'(?:closed|resolved|decided)\s*(?::|by\b|\(?\d{4}-\d\d-\d\d)'

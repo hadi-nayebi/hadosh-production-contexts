@@ -1,0 +1,160 @@
+[
+ {
+  "job_id": "LEARN-0855",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6059.md",
+   "jobs/ctx/6063.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "learning 0855 lessons/uptake/HQ",
+  "enqueued_at": 1797083278.0105257
+ },
+ {
+  "job_id": "N-264-R",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "jobs/ctx/4048.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B047.md": [
+    47885,
+    48128
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797084274.6032648
+ },
+ {
+  "job_id": "TX-B045",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "jobs/ctx/5169.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B045.md": [
+    64011,
+    65240
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797084275.3382616
+ },
+ {
+  "job_id": "CTX-C-B084",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "jobs/ctx/0336.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B084.md": [
+    48929,
+    56985
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B084: 21 EVENTS rows keyed from cut, gaps[1] closed in place, 1 OPEN (cut plays beat-72 zoom/callouts ~5.2 s early)",
+  "enqueued_at": 1797084309.7153625
+ },
+ {
+  "job_id": "CTX-C-B085",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "jobs/ctx/0337.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B085.md": [
+    31573,
+    37570
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B085: 12 EVENTS rows, cut frozen hold 550.0-557.77, 12 arrowheads/fan, gaps 5->6 (1 closed, 2 opened)",
+  "enqueued_at": 1797084346.6039815
+ },
+ {
+  "job_id": "CTX-C-B086a",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "jobs/ctx/0339.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B086a.md": [
+    30281,
+    34937
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B086a: cut insertion window 561.34-564.37 keyed, 9 EVENTS rows, gaps[1] closed in place, gaps 0->0",
+  "enqueued_at": 1797084382.174319
+ },
+ {
+  "job_id": "SYNC-MERGE-0906",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0334.md",
+   "jobs/ctx/0335.md",
+   "jobs/ctx/0341.md",
+   "jobs/ctx/0343.md",
+   "manifesto/20261212-09.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0906",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/completeness.py",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 82,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

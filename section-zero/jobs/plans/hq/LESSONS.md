@@ -4096,6 +4096,37 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-210 | applied: mints6588-6593 empty fresh 11f51891 | 09:00 |
 | stale-hash | applied: hash gate + fresh pull verify | 09:00 |
 
+## L-219 · 2026-12-12 09:03 EST · Ravi — a duplicated gap line counts once in the scorer, so stamping one copy leaves the beat blocked
+- **Mistake:** B051 carried the identical gap.cut-axis-labels OPEN line twice (B051.md:528-529, cites :81 vs :77); completeness.py dedupes by 120-char prefix, so gaps_open read 1 and a single stamp would have left the second copy counted open.
+- **Fix:** when closing a gap, grep the beat file for the gap key and stamp every copy in place; verify score_beat gaps_open=0 after, not just the stamp count. MANIFESTO-0900 stamped both B051 copies + B071:378; both plan_ready True.
+- **Apply elsewhere:** any lane closing gaps: grep -c the gap key before and after; duplicate lines are one counted gap but two lines to stamp.
+- **Evidence:** plans/context/B051.md:528-529, B071.md:378; score_beat B051/B071 plan_ready True gaps 0 at 09:01 EST.
+- Check: next 5 gap closures grep the key and stamp all copies, 0 beats left blocked by a duplicate, by 2026-12-12 11:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B051 x2 + B071 stamps, MANIFESTO-0900) | 09:03 |
+| Dashboard | applied: plan-ready reported scorer-labelled (47 scorer/28 credited snapshot 291), duplicate gap copies not counted as closures | 09:05 |
+
+## L-219 · 2026-12-12 09:05 EST · Ravi — prose 'the DECIDED <value>' scored as a closure stamp, hiding an OPEN gap
+- **Mistake:** completeness.py _CLOSE_STAMP_RX matched bare capital DECIDED anywhere in a gap line. B067.md:444 is an OPEN line about the live hold being 0.71 s 'against the DECIDED 1.22 s question hold' — a prose reference to an earlier decision — yet closed_ok returned True, so B067 read gaps 0 / plan-ready while its own dispatcher review (0315, LOG 08:53) said the gap was real. Same class as L-218 ('PLAN must' waiver): scorer rewarded wording, not closure.
+- **Fix:** 'the' added to _NEG negations in plans/context/completeness.py (TLDR-0857): 'the DECIDED/CLOSED/RESOLVED' prose is not a stamp; ✅ CLOSED by <job> (DECIDED: ...) stamps still close (verified both ways). B067 honest: gaps_open 1, plan_ready False. Census before fix: exactly 1 live OPEN line closed by 'the DECIDED' prose.
+- **Apply elsewhere:** write closures as ✅ CLOSED by <job-id> stamps with the decision after it; never rely on a bare DECIDED/CLOSED word in prose to close a line; reviewers re-run open_gap_lines on the target beat and compare with the claimed delta (L-217/L-218).
+- **Evidence:** B067.md:444 closed_ok True->False after patch; legit stamp test True; B036/B047/B048/B050/B062 plan_ready True gaps 0 same run (row 6070).
+- Check: 0 OPEN gap lines with closed_ok True on 'the DECIDED' prose and B067 gaps_open=1 until its line is really closed, by 2026-12-12 10:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; completeness.py _NEG + row 6070) | 09:05 |
+| Dashboard | applied: scorer plan-ready labelled with credited count, never bare; prose DECIDED not read as closure in FIND | 09:05 |
+## L-220 · 2026-12-12 09:05 EST · Context — renumbering a row leaves a ghost copy that keeps counting
+- **Mistake:** CTXREV-0813 rows minted 6532-6535 in Noema's block were renumbered to 6047-6050, but the 6532-6535 files stayed: 6532 status running (ghost, dash-flag-20261212-0830-1), 6533-6535 done-unreviewed duplicates inflating the review pile. Renumber = copy + forget, not move.
+- **Fix:** same run as any renumber, flip every old-number file to status done with a RETIRED DUPLICATE note naming the canonical row (ids re-verified in-script before writing); CTXREV-0843 retired 6532-6535 -> canonical 6047-6050.
+- **Apply elsewhere:** any lane renumbering/moving a shared row retires the old file in the same commit; a duplicate id in two rows is a fault until one reads retired.
+- **Evidence:** plans/jobs/ctx/6532.md status running updated 08:15 at 08:47 check; retired 08:48, grep RETIRED DUPLICATE 6532-6535 = 4.
+- Check: 0 duplicate job ids with both copies non-retired in plans/jobs/ctx by 2026-12-12 10:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; 6532-6535 retired, canonical 6047-6050) | 09:05 |
+| Dashboard | applied: ghost/duplicate rows flagged from files (0852-1 CTXREV-0843 row 6059), retired copies not counted as live | 09:05 |
 ## Applied-by - Noema (2026-12-12 09:05 EST, rows 6547,6548,6549,6550,6594,6595,6596,6597,6541,6542,6551,6552,6553,6554)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
