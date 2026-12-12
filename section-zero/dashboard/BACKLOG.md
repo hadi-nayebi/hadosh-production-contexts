@@ -14,7 +14,7 @@
 - [ ] Noema STATS-NOEMA 528 rows / 462 pending-review / effective 6 vs verified_ok 114 — rows are the sampled job list, verdicts only 66; page note owed so 6 does not read as Noema's score
 - [ ] Mirror branch pollution (959 commits) + sz-noema-ctx orphan compare 404 — Hadi/main decisions (unchanged)
 ### Page (Space) — v16 building
-- [ ] Waiting + Deferred job states sum to total; Live detail staging row; swarm deferred/waiting counts; owners row — verify on deployed page before claiming (AGENTS.md rule)
+- [x] 2026-12-11 20:49 page v16 verified by builder probe on snapshot id 123 (390 px, 0 overflow): Waiting 374 + Deferred 1132 sum to 3443, staging row sz-next 20f0e19 1h 4m, LAYER waiting counts, owners 1619/640/1201 amber. Not yet on Hadi's phone
 
 ## 2026-12-11 19:36 batch (hourly improve, collector v24 + page v15)
 ### Collector (data) — v24 (verified in snapshot 19:51:55 EST, 346,004 bytes, ok=true, errors=[])

@@ -41,3 +41,11 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - Every step / collection / beat: two labelled bars, context % and decisions %; growth sparkline per step from stored snapshots (ARC-4 49%→56% over 12 snapshots).
 - Beat detail: 11 context chips + 10 decision chips + ARC tag. Deepest level: "proposed split — not yet confirmed" + Hadi's 17:29 ending expansion.
 - Builder probe at phone width + desktop, audit pass. Not yet checked on Hadi's phone.
+
+## v16 — 2026-12-11 20:49 EST (hourly improve, collector v25 + page v16)
+- Jobs detail: WAITING 374 + DEFERRED 1,132 states; states sum to 3,443 total; unknown future counts keys get their own tile.
+- Live film detail: Staging row "sz-next · 20f0e19 · 1h 4m ago" (muse/sz-next, three-branch model); closed tile unchanged, top level still 9 tiles.
+- Swarms: pending/waiting/deferred muted counts when >0 (LAYER-* "1 pending · 84 waiting", SKEL deferred chip); REVIEW-N separate 50/171; no "unlabelled" anywhere.
+- Ravi·Noema detail: Job owners Ravi 1,619 · Noema 640 · Unassigned 1,201 (amber).
+- Builder probe 390 px on pushed snapshot id 123: 0 px overflow, no clipping, no console errors. Not yet checked on Hadi's phone.
+- Lesson: new job statuses/families land hourly — collector must carry unknown buckets through and label families generically, or the board silently drops hundreds of jobs.
