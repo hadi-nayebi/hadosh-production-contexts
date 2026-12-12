@@ -8,11 +8,13 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
 
 Each cycle:
   1. GET /rate_limit (free). core.remaining < 800 -> pause until reset. Own spend capped at
-     2,500 calls per rolling hour (state file). On any 403/429 the cycle stops at once.
+     HOUR_CAP=160 calls per rolling hour (state file; budget <=150/h, FIX-2235). On any
+     403/429 the cycle stops at once.
   2. Read the branch once: ref + commit + ONE recursive tree  (3 calls) -> remote blob sha per path.
-  3. Take every queued entry; group by job_id (one commit per job keeps attribution). For each job:
-     files whose local blob sha == remote are dropped; the rest go into ONE create-tree call with
-     inline content on the previous tree, then create-commit, chained (no ref update in between).
+  3. Take every queued entry; ALL jobs land as ONE batch commit per 3-min cycle (FIX-2235),
+     attribution in the per-job ledger plans/jobs/ledger/<ts>.json inside that commit. Files
+     whose local blob sha == remote are dropped; the rest go into ONE create-tree call with
+     inline content on the previous tree, then create-commit.
   4. Drift sweep: text files in scope whose sha differs from remote, untouched for 2 min, NOT in any
      queued entry, and NOT job/report/beat files (house rule: sync never commits those) -> one
      SWEEP-<HHMM> commit, author Muse (Ravi).

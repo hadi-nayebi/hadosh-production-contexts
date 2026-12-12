@@ -358,3 +358,25 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py v32 + ship.py stamp-on-success) | 23:45 |
+| Ravi | applied (TLDR cross-checks dispatcher LOG vs subagent_list counts and surfaces mismatch; ctx_dash.py stamps filename only after successful draw) | 23:49 |
+
+## L-027 · 2026-12-11 23:48 EST · Ravi (STAGE-WRITER-BASE-GUARD, row 5566) — a guard's "base" must be what the worker STARTED from, not what the target holds when it submits
+- **Mistake:** stage_writer.py enqueue() recorded each file's base as the staging blob AT ENQUEUE TIME. A worker that built on an older copy therefore passed the conflict check by definition and silently overwrote newer staging work (nearly wiped EXEC-B040 from b036-040.json; found 23:43 by ATOM-SPACE3D). Any "optimistic lock" whose base is read at submit time protects nothing.
+- **Fix:** enqueue takes `--base <rel>=<gitsha>` / `--base-from <pristine dir>`; under the queue lock it compares against the NEWEST queued copy, else staging; mismatch → REFUSED exit 5 naming rel + both shas + where the current copy lives, nothing queued; shared paths (root final.json, system/scenes/section-zero/*.json) without a base → exit 6; other paths without a base → WARNING (old behaviour). WORKER_BRIEF STAGING line: snapshot pristine copies FIRST, before editing.
+- **Apply elsewhere:** any lane with a write path guarded by a base/version/sha (jobcommit re-base, hq_append, Drive HQ, Noema's batch commits, dashboard ship.py) records the version it READ at the start of work and compares at write time; a guard that reads the base at submit time is a no-op — delete or fix it.
+- **Evidence:** temp-state tests (STAGE_HID=/tmp/swtest/hid, 0 GitHub calls, real STAGE_QUEUE untouched): stale --base exit 5, stale --base-from exit 5, shared no-base exit 6, matching base queued exit 0, staging-base-behind-a-queued-copy exit 5, non-shared no-base queued + WARNING, new file queued; plan() still latest-wins + conflict on moved staging.
+- Check: no STAGE_CONFLICTS / overwrite of a newer staging blob after 00:00 EST from an enqueue with a base; first real exit-5 refusal logged by a worker report, by 2026-12-12 02:00 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; stage_writer.py + WORKER_BRIEF STAGING line) | 23:48 |
+
+## L-028 · 2026-12-11 23:49 EST · Ravi — a cron body naming a script path that does not exist makes every run improvise its deliverable
+- **Mistake:** sz-tldr-5min body ordered `python3 tldr/dash/ctx_dash.py` but no such file existed anywhere (find: 0 hits); each run improvised or reused a stale dashboard image, so numbers in the image could silently lag the text.
+- **Fix:** created goal tldr/dash/ctx_dash.py that runs rolling.py --json itself and draws only live values, saving hidden_files/tldr/sz-ctx-dash-<ts>.png; verified 23:48 run produced sz-ctx-dash-20261211-2348.png.
+- **Apply elsewhere:** any lane whose instructions name a generator/script verifies the path exists once; if missing, create it drawing from the live source (never hardcoded numbers) instead of hand-making the output each run.
+- **Evidence:** find ctx_dash.py = 0 before, file + 2348 png after.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; ctx_dash.py created + verified) | 23:49 |

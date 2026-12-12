@@ -9,6 +9,15 @@ then ENQUEUE:
       rel = path inside section-zero/muse-polish/ (e.g. system/scenes/section-zero/b040-045.json)
       Files are SNAPSHOTTED into the spool at enqueue time, with the staging blob sha the worker
       started from (base), so later local edits cannot leak in.
+      BASE GUARD (STAGE-WRITER-BASE-GUARD, 23:45): the base is the blob YOU BUILT FROM, not whatever
+      staging holds at enqueue time. Pass it:
+        --base <rel>=<gitsha>      (repeatable; git blob sha of the copy you started from)
+        --base-from <dir>          (pristine copy of the subtree you started from; blob sha of <dir>/<rel>)
+      The current blob = newest QUEUED copy of that path (not landed yet), else staging (state.json rem).
+      base != current  -> REFUSED, exit 5, nothing queued: rebuild on the current copy (path printed).
+      No base on a SHARED path (root section-zero-b001-035.final.json, system/scenes/section-zero/*.json)
+      that already exists -> REFUSED, exit 6. No base elsewhere -> WARNING, base = staging blob (old way).
+      New files (not in staging/queue) need no base. Env STAGE_HID overrides the state dir (tests only).
 
 The writer (run by the pusher supervisor or by hand; serialized by a lock):
 
@@ -28,7 +37,7 @@ import os, sys, json, time, base64, hashlib, fcntl, datetime, shutil, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
-HID = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/')
+HID = os.path.join(os.environ.get('STAGE_HID') or os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/stage/'), '')
 QUEUE = HID + 'STAGE_QUEUE.jsonl'
 SPOOL = HID + 'spool/'
 STATE = HID + 'state.json'
@@ -72,24 +81,82 @@ class Stop(Exception): pass
 
 
 # ------------------------------------------------------------------ enqueue (build workers)
-def enqueue(job_id, root, msg, rels, author='ravi'):
+ROOT_JSON = 'section-zero-b001-035.final.json'
+
+
+def is_shared(rel):
+    return os.path.basename(rel) == ROOT_JSON or (rel.startswith('system/scenes/section-zero/') and rel.endswith('.json'))
+
+
+def queued_heads():
+    """rel -> (sha, entry id, job id) of the NEWEST queued (not yet landed) copy. Caller holds QLOCK."""
+    out = {}
+    try:
+        for l in open(QUEUE):
+            if not l.strip(): continue
+            e = json.loads(l)
+            for f in e.get('files', []): out[f['rel']] = (f['sha'], e['id'], e['job_id'])
+    except FileNotFoundError: pass
+    return out
+
+
+class Refused(SystemExit): pass
+
+
+def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None):
+    bases = dict(bases or {})
     st = load_state(); rem = st.get('rem', {})
     eid = f'{int(time.time() * 1000)}-{job_id}'
-    files = []
+    norm = []
     for rel in rels:
         rel = rel.lstrip('/')
         if rel.startswith(PRE): rel = rel[len(PRE):]
         src = os.path.join(root, rel)
         if not os.path.isfile(src): raise SystemExit(f'not a file: {src}')
-        dst = SPOOL + eid + '/' + rel
-        os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst)
-        files.append({'rel': rel, 'sha': gsha(open(dst, 'rb').read()), 'base': rem.get(rel)})
-    e = {'ts': time.time(), 'id': eid, 'job_id': job_id, 'msg': msg, 'author': author, 'files': files}
+        norm.append(rel)
+    for k in list(bases):
+        k2 = k.lstrip('/'); k2 = k2[len(PRE):] if k2.startswith(PRE) else k2
+        if k2 != k: bases[k2] = bases.pop(k)
+    if base_from:
+        for rel in norm:
+            if rel not in bases and os.path.isfile(os.path.join(base_from, rel)):
+                bases[rel] = gsha(open(os.path.join(base_from, rel), 'rb').read())
     os.makedirs(HID, exist_ok=True)
     with open(QLOCK, 'a') as lf:
-        fcntl.flock(lf, fcntl.LOCK_EX)
+        fcntl.flock(lf, fcntl.LOCK_EX)          # check + append under ONE lock: no race between two enqueuers
+        qh = queued_heads()
+        files, refused, warns = [], [], []
+        for rel in norm:
+            if rel in qh: cur, where = qh[rel][0], f'queued by {qh[rel][2]} ({SPOOL}{qh[rel][1]}/{rel})'
+            else: cur, where = rem.get(rel), 'staging muse/sz-next (state.json rem)'
+            b = bases.get(rel)
+            if b:
+                if cur and b != cur:
+                    refused.append(f'STALE BASE {rel}: you built on {b} but current is {cur} [{where}] -> rebuild on the current copy, then re-enqueue')
+                    continue
+                base = b
+            else:
+                if cur and is_shared(rel):
+                    refused.append(f'NO BASE on shared path {rel} (current {cur} [{where}]) -> pass --base {rel}=<blob you built from> or --base-from <pristine dir>')
+                    continue
+                if cur: warns.append(f'WARNING no --base for {rel}: recording current {cur} as base (cannot detect a stale build)')
+                base = rem.get(rel)
+            files.append({'rel': rel, 'base': base})
+        if refused:
+            for r in refused: print('REFUSED ' + r, file=sys.stderr)
+            code = 5 if any(r.startswith('STALE') for r in refused) else 6
+            print(json.dumps({'refused': len(refused), 'queued': None, 'note': 'nothing queued (whole entry refused)'}))
+            raise Refused(code)
+        for w in warns: print(w, file=sys.stderr)
+        for f in files:
+            dst = SPOOL + eid + '/' + f['rel']
+            os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(os.path.join(root, f['rel']), dst)
+            f['sha'] = gsha(open(dst, 'rb').read())
+        e = {'ts': time.time(), 'id': eid, 'job_id': job_id, 'msg': msg, 'author': author,
+             'files': [{'rel': f['rel'], 'sha': f['sha'], 'base': f['base']} for f in files]}
         with open(QUEUE, 'a') as q: q.write(json.dumps(e) + '\n')
-    print(json.dumps({'queued': eid, 'files': len(files), 'note': 'the staging writer lands it in its next batch; do not call GitHub'}))
+    print(json.dumps({'queued': eid, 'files': len(files), 'based': sum(1 for f in files if bases.get(f['rel'])),
+                      'note': 'the staging writer lands it in its next batch; do not call GitHub'}))
 
 
 def take_all():
@@ -255,8 +322,17 @@ def main(a):
     if a[0] == 'enqueue':
         job = a[1]; root = a[a.index('--root') + 1]; msg = a[a.index('--msg') + 1] if '--msg' in a else 'execute/ready: staging change'
         skip = {a.index('--root'), a.index('--root') + 1} | ({a.index('--msg'), a.index('--msg') + 1} if '--msg' in a else set())
+        bases, base_from = {}, None
+        for i, x in enumerate(a):
+            if x == '--base':
+                kv = a[i + 1]
+                if '=' not in kv: raise SystemExit(f'--base needs <rel>=<gitsha>, got {kv}')
+                k, v = kv.rsplit('=', 1); bases[k] = v.strip(); skip |= {i, i + 1}
+            elif x == '--base-from': base_from = a[i + 1]; skip |= {i, i + 1}
         rels = [x for i, x in enumerate(a[2:], 2) if i not in skip]
-        enqueue(job, root, msg, rels); return 0
+        try: enqueue(job, root, msg, rels, bases=bases, base_from=base_from)
+        except Refused as r: return r.code
+        return 0
     if a[0] == '--status':
         st = load_state()
         q = sum(1 for _ in open(QUEUE)) if os.path.exists(QUEUE) else 0

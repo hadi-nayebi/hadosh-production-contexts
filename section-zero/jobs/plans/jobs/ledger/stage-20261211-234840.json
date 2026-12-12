@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "ALT-ADD-B056",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: ALT-ADD-B056 fork B056 362.651395 rejoin B057 369.50802 default A, cumulative root 18 ALT pairs, alt-b055 rejoin re-pin",
+  "files": [
+   "system/scenes/section-zero/alt-b056.json",
+   "system/scenes/assets/audio/voice/alt/B056-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B056-b.png",
+   "system/scenes/section-zero/alt-b055.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4c8c2cb8c4d6ce84d65a0df662b106208d6d59f8"
+ },
+ {
+  "job_id": "EXEC-B041",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B041 settled-flower still hold replaces skeleton (PLN-B041 D1-D9; Regular chips A1, D2 colours, arrows pulse; J5 silence shift + A2 2nd card partial), validator 0 errors music",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/assets/cut-parity/b041-045/chip_canoe.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_kayak.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_galleon.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_yacht.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_runabout.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_coracle.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_longship.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_carrack.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_trireme.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_speedboat.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_houseboat.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_hovercraft.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_cutter.png",
+   "system/scenes/assets/cut-parity/b041-045/MANIFEST.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4c8c2cb8c4d6ce84d65a0df662b106208d6d59f8"
+ },
+ {
+  "job_id": "SKEL-FIX-B061",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: SKEL-FIX-B061 gap 5.505147->0.650 pace 5.06 JSON-only (b056-060 boundary + b061-065)",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4c8c2cb8c4d6ce84d65a0df662b106208d6d59f8"
+ },
+ {
+  "job_id": "ALT-ADD-B062",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: ALT-ADD-B062 fork B062 408.789 rejoin B063 415.319 default A, cumulative root 19 ALT pairs incl queued B056, validator 0 errors music current runtime 802.859",
+  "files": [
+   "system/scenes/section-zero/alt-b062.json",
+   "system/scenes/assets/audio/voice/alt/B062-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B062-b_caption.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4c8c2cb8c4d6ce84d65a0df662b106208d6d59f8"
+ },
+ {
+  "job_id": "ALT-ADD-B064",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: ALT-ADD-B064 fork B064 422.199 rejoin B065 428.289 default A, cumulative root 20 ALT pairs (incl queued B056+B062), music gainKeys present",
+  "files": [
+   "system/scenes/section-zero/alt-b064.json",
+   "system/scenes/assets/audio/voice/alt/B064-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B064-b.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4c8c2cb8c4d6ce84d65a0df662b106208d6d59f8"
+ }
+]
