@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 23:36 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 23:35 EST.
+Updated 2026-12-11 23:42 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 23:35 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **3857** files — done 700 · to review 221 · running 9 · claimed 1 · pending 1177 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 16
+- Jobs: **3872** files — done 723 · to review 217 · running 5 · claimed 1 · pending 1176 · deferred 1132 · done-skip 1 · duplicate 10 · machine-checked 16 · skipped 200 · waiting-context 374 · waiting-hadi 17
 - Ready to plan: **13 / 124** beats · average completeness 40.0%
 - Noema findings folded in: 102 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -86,10 +86,10 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 41 | 0 | 24 | REVIEW-CTX-C-B003 (23:36) |
-| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | CTX-H-B013 (23:34) |
-| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 126 | ATOM-PULSE-P4P5-B029-B035 (23:36) |
-| 4 | 3D | B036–B048 | 13/13 | 98 | 13 | 155 | REVIEW-EXEC-B039-PARITY (23:36) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 67 | 0 | 21 | SKEL-FIX-B051 (23:05) |
+| 2 | 1D | B009–B020 | 12/12 | 34 | 0 | 73 | STD-B018 (23:42) |
+| 3 | 2D | B021–B035 | 15/15 | 41 | 0 | 125 | REVIEW-CTX-H-B032-R (23:38) |
+| 4 | 3D | B036–B048 | 13/13 | 98 | 13 | 155 | REVIEW-SKEL-ASR (23:43) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 67 | 0 | 21 | ALT-ADD-B049 (23:37) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 48 | 0 | 3 | REVIEW-PLAN-VERT-B052-B055 (23:29) |
 | 7 | Boatness | B055–B055 | 1/1 | 44 | 0 | 0 | REVIEW-PLAN-VERT-B052-B055 (23:29) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 32 | 0 | 40 | REVIEW-SKEL-FIX-B059 (04:36) |
@@ -101,7 +101,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 20 | 0 | 21 | CTX-W-B094i (23:34) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 24 | 0 | 5 | CTX-W-B099 (23:30) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 33 | 0 | 8 | REVIEW-CTX-W-B107 (23:27) |
-| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | LAYERED-A-RECIPE (23:26) |
+| 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | REVIEW-SKEL-ASR (23:43) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-11 23:35 EST):
 
 Recently finished locally:
 
-- 23:37 LESSONS-2323 (ALL, done)
-- 23:36 ATOM-PULSE-P4P5-B029-B035 (B029-B035, done)
-- 23:36 SKEL-FIX-B059 (B059, done)
-- 23:36 REVIEW-CTX-C-B003 (B003, done)
-- 23:35 CTX-C-B004 (B004, done)
-- 23:35 CTX-PLANREADY-MOVE-2310 (B041-B042, done)
-- 23:35 REVIEW-CTX-C-B004 (B004, done)
-- 23:35 REVIEW-CTX-C-B006 (B006, done)
-- 23:35 REVIEW-EXEC-B040-REPLACE-SKEL (B040, done)
-- 23:35 CTX-C-B006 (B006, done)
+- 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
+- 23:46 SKEL-FIX-LAND-B058-B059 (B058-B059, done-unreviewed)
+- 23:43 REVIEW-SKEL-ASR (B040-B109, done)
+- 23:43 REVIEW-FIX-ORPHAN-WORKER-2227 (B045, done)
+- 23:43 SKEL-ASR (B040-B109, done)
+- 23:43 CTXREV-2340 (none, done)
+- 23:42 STD-B018 (B018, done)
+- 23:42 SKEL-FIX-B060 (B060, done)
+- 23:42 FIXR-2155-3 (, done)
+- 23:41 STD-B017 (B017, done)
 
 ## Cross-project
 

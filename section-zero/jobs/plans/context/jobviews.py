@@ -55,7 +55,10 @@ def build():
     rows, stats = [], []
     for fm, body, name in jobs:
         if fm.get('row', 'none') not in ('', 'none'):
-            rows.append((int(fm['row']), f"| {fm['row'].zfill(4)} | {fm.get('beat', '')} | {fm.get('family', '')} | {state_text(fm, body)} |"))
+            if fm['row'].isdigit():
+                rows.append((int(fm['row']), f"| {fm['row'].zfill(4)} | {fm.get('beat', '')} | {fm.get('family', '')} | {state_text(fm, body)} |"))
+            else:  # one malformed row must not crash the views (23:37: row=REVIEW-CTX-AUD-B108 froze STATS 53 min)
+                print(f"WARN non-numeric row {fm['row']!r} in {name} (id={fm.get('id','')}) — skipped from joblist, fix front matter")
         r = fm.get('review')
         if isinstance(r, dict) and r.get('effective'):
             s = {k: (len(v) if isinstance(v, list) else v) for k, v in ((k, r.get(k, '')) for k in COLS)}

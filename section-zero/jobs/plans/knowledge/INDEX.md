@@ -12,11 +12,11 @@
 | 8-HQ) Attention + end screens | 1–2 sentences/beat flag ≥4; 1 head+1 layer+≤8 tokens, weights sum 1; end screen last 5–20 s, 2 elements; cards ≤2 within 5 s of mention | `plans/knowledge/ATTENTION.md` |
 | 8) Transitions and holds at scene changes | Hard cut default (Murch, cut 1–2 frames before the blink); dissolve 0.5–2 s standard, <0.33 s as a dissolve = mistake (pop-in, not a dissolve); fade to black 1–2 s structural only; beat 2–10 s target, >10 s flag without an internal camera/visual change; ≥0.5 s event-free on at least one side of a boundary, both sides <0.5 s = flag (6 of 20 fail: B009/B012/B013/B016/B017/B019); J-cut audio ~2 s before picture | `plans/knowledge/TRANSITIONS.md` |
 | 9) Explainer story structure | Unit ≤6 min (540 s hard cap); hook (question + viewer role) ≤30 s; 1 advance organizer per unit in its first beat (≤1 sentence); ≥1 signpost per beat, spoken or visual (0 spoken + 0 visual = REVIEW); every named setup has a payoff beat, gap 60–180 s; ≥1 recap beat per unit; payoff becomes the next setup; motifs pay off ≥2× | `plans/knowledge/STORY.md` |
-| 10) 3D data/space readability | 3D only for true 3D data; 13 arrows, 5–8 labels; rays ≥9 px, axes ≥4 px, leaders ≥3 px at 720p (≥1 px phone); ≥2 depth cues; 0 labelled occluded; FOV in JSON | `plans/knowledge/SPACE3D.md` |
+| 10) 3D data/space readability | 3D only for true 3D data; 13 arrows, 5–8 labels; rays ≥10 px, axes ≥4 px, leaders ≥4 px at 720p (≥1 px phone); ≥2 depth cues; 0 labelled occluded; FOV in JSON | `plans/knowledge/SPACE3D.md` |
 | Voice: fal cloned voice | fal only for Hadi-approved final wording; pace 4.8–5.4 syl/s; in-take gaps 0.4–0.7 s; never time-stretch; exaggeration 0.62, cfg 0.30, temperature 0.70 | `plans/knowledge/VOICE_FAL.md` |
 
 | 11) Narration speed for learning | Running 110–140 wpm over ≥30 s window (flag >170, hard >190); speech 140–170 wpm; voice 4.8–5.4 syl/s; density ≤75%; new term ≤140 + ≥0.6 s pause | `plans/knowledge/NARRATION.md` |
 
 | 12) Colour and emphasis | Categorical ≤6 target / ≤8 hard per frame; 1 accent hue/unit; colour never alone (2nd cue or lightness ≥3:1); meaningful graphics ≥3:1 vs bg; dim context opacity 0.25–0.45, 1 highlighted group; palette in JSON | `plans/knowledge/COLOUR.md` |
 
-Rotation exhausted 2026-12-11 (12/12). Next: re-open doc with weakest sources / lowest uptake / most breaches (currently SPACE3D uptake 5 files, NARRATION/COLOUR 0 — timing).
+Rotation exhausted 2026-12-11 (12/12). Next: re-open doc with weakest sources / lowest uptake / most breaches. 2026-12-11 23:40 re-opened SPACE3D (line-weight arithmetic, see LEARNING_LOG); COLOUR 0 context files is timing (first std.colour.* from STD-B017/B018), NARRATION 2.

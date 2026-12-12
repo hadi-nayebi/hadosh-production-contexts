@@ -1,0 +1,220 @@
+[
+ {
+  "job_id": "REVIEW-MANIFESTO-2300",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-MANIFESTO-2300.md",
+   "jobs/ctx/5429.md",
+   "jobs/ctx/5548.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-MANIFESTO-2300.md": [
+    0,
+    2398
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review MANIFESTO-2300 effective yes 7ok/1wrong",
+  "enqueued_at": 1797050445.5168326
+ },
+ {
+  "job_id": "LESSONS-L018-HQ",
+  "author": "ravi",
+  "files": [
+   "context/reports/LESSONS-L018-HQ.md",
+   "hq/HQ.json",
+   "jobs/ctx/5552.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "LESSONS-L018-HQ.md": [
+    0,
+    897
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "append missing lesson-L-018 HQ message via hq_append (pure insertion +983B); lesson-L-019 verified present",
+  "enqueued_at": 1797050448.7076948
+ },
+ {
+  "job_id": "CONVERGE-2335",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5553.md"
+  ],
+  "lines_added": 138,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "converge: hub refresh 23:35, Noema n-106..n-112 folded B041-B048, lessons L-001..L-020 Converge rows",
+  "enqueued_at": 1797050462.533257
+ },
+ {
+  "job_id": "REVIEW-FIX-ORPHAN-WORKER-2227",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-FIX-ORPHAN-WORKER-2227.md",
+   "jobs/ctx/5417.md",
+   "jobs/ctx/5551.md",
+   "jobs/ctx/5554.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-FIX-ORPHAN-WORKER-2227.md": [
+    0,
+    1624
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review FIX-ORPHAN-WORKER-2227 effective no verified 5/1 redo 5554",
+  "enqueued_at": 1797050477.3974304
+ },
+ {
+  "job_id": "STD-B017",
+  "author": "ravi",
+  "files": [
+   "context/B017.md",
+   "jobs/ctx/2157.md"
+  ],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B017.md": [
+    15505,
+    32365
+   ]
+  },
+  "steps": [
+   "observe/done: done: STD-B017 standards"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-B017 effective=yes",
+  "enqueued_at": 1797050495.1949759
+ },
+ {
+  "job_id": "ALT-ROOT-UNION-CHECK",
+  "author": "ravi",
+  "files": [
+   "context/reports/ALT-ROOT-UNION-CHECK.md",
+   "jobs/ctx/5542.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ALT-ROOT-UNION-CHECK.md": [
+    0,
+    5921
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify/done-unreviewed: ALT root union 17/17 pairs present head 7bcd23f, music gainKeys missing, union root enqueued 1797050457597",
+  "enqueued_at": 1797050495.4888222
+ },
+ {
+  "job_id": "SKEL-FIX-LAND-B058-B059",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5556.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "verify: B058+B059 chained in queued SKEL-FIX-B060 b056-060 c6bb719c (base 73f49b80 = B057 landed); not re-enqueued",
+  "enqueued_at": 1797050517.6967378
+ },
+ {
+  "job_id": "CTXREV-2340",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/WORKER_BRIEF.md",
+   "context/jobviews.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/CTXREV-2340.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 393,
+  "lines_removed": 144,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    10209,
+    10432
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "hourly review: jobviews malformed-row fix, CTX/WORKER_BRIEF triggers, lessons Context rows + L-022, views regenerated",
+  "enqueued_at": 1797050523.2165923
+ },
+ {
+  "job_id": "STD-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "jobs/ctx/2158.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B018.md": [
+    19545,
+    36660
+   ]
+  },
+  "steps": [
+   "observe/done: done: STD-B018 standards"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-B018 sampled-out",
+  "enqueued_at": 1797050541.3002121
+ },
+ {
+  "job_id": "SWEEP-2343",
+  "author": "ravi",
+  "files": [
+   "STANDARDS.md",
+   "context/jobstats.py",
+   "knowledge/INDEX.md",
+   "knowledge/LEARNING_LOG.md",
+   "knowledge/SPACE3D.md",
+   "knowledge/obs/OBS_space3d_2026-12-11.md",
+   "knowledge/obs/uptake_census.py",
+   "playbooks/OBSERVE.md",
+   "playbooks/PLAN.md",
+   "playbooks/REVIEW.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

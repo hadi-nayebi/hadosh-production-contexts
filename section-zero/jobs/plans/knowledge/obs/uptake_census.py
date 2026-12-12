@@ -43,18 +43,23 @@ def main():
 
     hq = json.load(open(os.path.join(ROOT, "plans", "hq", "HQ.json")))
     print("\nLearning proposed_jobs across HQ.json:")
+    n_prop=0
     for m in hq.get("messages", []):
-        if m.get("from") == "Learning":
+        if "Learning" in str(m.get("from","")):
             body = m.get("body", {})
-            pj = body.get("proposed_jobs", []) if isinstance(body, dict) else []
+            # schema drift 2026-12-11 23:40: proposed_jobs moved body->top level;
+            # reading only body made the count flat while HQ acked rows 5446-5448
+            pj = m.get("proposed_jobs") or (body.get("proposed_jobs", []) if isinstance(body, dict) else [])
             if pj:
-                print(f"  {m.get('id')} {m.get('at')}: {json.dumps(pj)[:400]}")
+                n_prop+=len(pj)
+                print(f"  {m.get('id')} {m.get('at') or m.get('time')}: {json.dumps(pj)[:400]}")
+    print(f"  total proposed_jobs entries (incl re-raises): {n_prop}")
     print("\nHQ acks to Learning:")
     for m in hq.get("messages", []):
         to = m.get("to", "")
         if "Learning" in to and m.get("kind") == "ack":
             body = m.get("body", {})
-            print(f"  {m.get('id')} {m.get('at')}: numbered={body.get('proposed_jobs')} lease_learn={body.get('lease_learn')}")
+            print(f"  {m.get('id')} {m.get('at') or m.get('time')}: numbered={body.get('proposed_jobs')} rows={body.get('rows')} lease_learn={body.get('lease_learn')}")
 
 if __name__ == "__main__":
     main()
