@@ -1,5 +1,6 @@
 {
  "_readme": [
+  "SKEL-FIX-B105 (row 5684): new Ravi TTS take same words (speed 130, pace 5.21 syl/s -35 dBFS), clip re-pinned [766.78648, 771.05148] so gaps B102->B105 and B105->B106 balance at 0.561 s vs 0.650 target (neighbours fixed); beat window 766.494-771.105 unchanged, alt-b105 fork/rejoin unchanged.",
   "b102-109: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
  ],
  "beats": [
@@ -283,8 +284,8 @@
   },
   "ravi-b105": {
    "src": "assets/audio/voice/placeholder-ravi/B105_ravi.wav",
-   "sha256": "7ce6c9fde2f14bca47f25695527e035319d8bf4636f36ccbb814161754f49d9f",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B105 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "02a1ff7fb30816a6f40297a4b9f0685b7a4a3aa4dd63381a925e33fcfbe502bb",
+   "note": "Ravi TTS placeholder re-take SKEL-FIX-B105 row 5684 (tts speak --speed 130, same words == final_script B105 exactly, trim -50 dB, loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 4.265 s, -20.86 LUFS, pace 5.21 syl/s -35 dBFS; never time-stretched, no clone). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b105": {
    "src": "assets/skeleton/captions/B105.png",
@@ -353,11 +354,11 @@
     "id": "voice-b105",
     "asset": "ravi-b105",
     "time": [
-     766.744,
-     770.904875
+     766.78648,
+     771.05148
     ],
     "gain": 0.891,
-    "why": "B105 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B105 line, Ravi placeholder re-take (SKEL-FIX-B105 row 5684, speed 130, pace 5.21 syl/s -35 dBFS d=0.05, lead/trail 0); clip onset = B102 speech end 766.225542 + 0.560938, speech end 771.05148 = B106 onset 771.612417 - 0.560937 (gaps balanced vs 0.650 target, neighbours fixed). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b105",
