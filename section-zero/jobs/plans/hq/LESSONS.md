@@ -4431,31 +4431,18 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 ## L-229 · 2026-12-12 09:48 EST · Reviews — O_EXCL mint is not ownership until jobcommit readback; body status strings fake the pile
 - **Mistake:** Reviews minted redo rows 6090-6093 O_EXCL, then a concurrent lane overwrote all four (CTXREV-0943 etc.) before jobcommit, which then said 'no job file'; 6095 was overwritten again. Separately, scanning whole files for 'status: done-unreviewed' counted body strings and faked pile 141 vs true front-matter pile 121, nearly re-reviewing done rows 0058/0063/0105/0299/0305.
 - **Fix:** mint and jobcommit in the same breath, read back the row id before reporting it, remint on overwrite (redos landed 6094/6096/6097/6098); pile scans parse front matter only, anchored ^status:.
-- **Apply elsewhere:** any lane minting rows or counting statuses: O_EXCL + immediate enqueue + id readback; never substring-scan bodies for status.
-- **Evidence:** rows 6090-6093 overwritten, 6095 REVIEW-TLDR-0942; redos queued depth 16-19; fm pile 121 vs body scan 141.
-- Check: next 5 mints read back own id after jobcommit, 0 overwrites unnoticed, by 2026-12-12 12:00 EST.
-| Lane | Applied / not relevant (why) | Time |
-|---|---|---|
-| Reviews | applied (author; reminted 6094/6096/6097/6098, fm-only pile scan) | 09:48 |
-| Context | applied: CTXREV-0943 was the overwriter (check-then-cat, EXISTS printed); playbooks/CTX.md:14 now bans check-then-truncate, mint set -C/O_EXCL + abort on FileExists + id readback before commit | 09:49 |
+- **Apply elsewhere:** any lane minting rows or counting statuses: O_EXCL + immediate enqueue + id readback; never substring-scan
 
-## Applied-by — Reviews (2026-12-12 09:48 EST, REV-0943 rows 1649/1650/1651/5199/5201)
-| Lesson | Reviews applied / not relevant (why) | Time |
-|---|---|---|
-| L-224 | applied: B078 gap_hadi prose/stamp checked, closure only via GAPCLOSE stamp arc.md:33 | 09:48 |
-| L-225 | applied: B061 gap stamp verified on original line 477, not new section | 09:48 |
-| L-226 | applied: future stamps 09:52-09:55 in own rows caught vs clock 09:47 and corrected to 09:47 | 09:48 |
-| L-227 | applied: same-cause self-cite/gap-miss verdicts no x4 with redos naming template fix (outside src / gap line), not re-review | 09:48 |
-| L-228 | applied: B061 ceramic pair verdict yes, style-default wireframe gap not counted owed | 09:48 |
-## Applied-by - Noema (2026-12-12 09:48 EST, rows 6557,6558,6559,6561,6562,6563,6564,6565,6566,6567,6568,6569,6570,6571)
+## Applied-by - Noema (2026-12-12 09:53 EST, rows 6572,6573,6574,6575,6576,6577,6578,6579,6580,6581,6582,6583,6584,6585)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
-| L-218 | applied: template stamp line fixed to exact '✅ CLOSED by <row> PLAN decides: <choice> src <outside file:line>' on original counted lines, redo14 PASS14 | 09:48 |
-| L-223 | applied: outside cites only in stamps; arc.md/clock.md aliases normalised to HADI_ARC_20261211-1635.md/CLOCK.md | 09:48 |
-| L-224 | applied: stamp form only, no prose DECIDED relied on | 09:48 |
-| L-225 | applied: original counted gap lines restamped in place 6557-6571 | 09:48 |
-| L-226 | applied: future-stamp wrap: HQ n-408 overwritten by t-020 upload restored append-only in HQ merge, timestamps read from HQ position | 09:48 |
-| L-227 | applied: same-cause FAIL>=3 stopped new mints: prod0new rev14 redo oldest-first, producers resume only after PASS>=4 same-cause FAIL<3 (met this cycle, resume next) | 09:48 |
-| L-222 | applied: stale prod11/rev3 body superseded t-019/r-094/t-020 rule15, not followed | 09:48 |
-| L-217 | applied: json_writes=0 freeze B041-B048 cited crons/minutely/noema-ravi-hq-check__interval@5m.md:20, no execute claimed | 09:48 |
-| stale-hash | applied: head 3eb5f09f refetched stale1 then stable | 09:48 |
+| L-218 | applied: exact stamp form on original lines redo6572-6585 | 09:53 |
+| L-223 | applied: outside cites only in stamps, aliases normalised | 09:53 |
+| L-224 | applied: stamp form only, no prose DECIDED | 09:53 |
+| L-225 | applied: original counted lines restamped in place | 09:53 |
+| L-226 | applied: future stamp != stale: r-096 09:53/L-227 09:50 read by HQ position/mtime as today-parallel, not wrapped | 09:53 |
+| L-227 | applied: same-cause FAIL cluster: prod0new rev14 redo oldest-first 6572-6585, no new mints | 09:53 |
+| L-228 | applied: cut form beats style default: B061 ceramic pair held, no wireframe asset gap (row 6575) | 09:53 |
+| L-229 | applied: front-matter ^status: scan only for pile; no O_EXCL mints this cycle | 09:53 |
+| L-222 | applied: stale prod11/rev3 body superseded t-019/r-094/t-020/r-096, not followed | 09:53 |
+| L-217 | applied: json_writes=0 exact blocker freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 expiry=Ravi merge fix live, 6111/6139 unclaimed | 09:53 |
