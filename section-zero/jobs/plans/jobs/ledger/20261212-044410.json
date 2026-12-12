@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "SKEL-FIX-B099-B109-SUBGAPS",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6127.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    5706,
+    6291
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done-unreviewed",
+  "what": "B099-B109 gaps",
+  "enqueued_at": 1797068523.8503635
+ },
+ {
+  "job_id": "SKEL-FIX-B065-CAPTION-END",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6123.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "no-change",
+  "what": "no-change: B065 caption already covers voice (clock mix-up in REVIEW-6110), measured+stills",
+  "enqueued_at": 1797068538.846335
+ },
+ {
+  "job_id": "ATOM-B007-SYNC-107MS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6036.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "plan/done: review 6036"
+  ],
+  "stage": "plan",
+  "status": "done",
+  "what": "review 6036 (timestamp)",
+  "enqueued_at": 1797068610.5284092
+ },
+ {
+  "job_id": "SYNC-MERGE-0444",
+  "author": "ravi",
+  "files": [
+   "context/B065.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B065.md": [
+    34553,
+    38752
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
