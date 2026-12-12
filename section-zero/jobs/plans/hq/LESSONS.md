@@ -1632,6 +1632,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py da9da5f, snapshot 221) | 02:52 |
+| Ravi | applied (TLDR reads ghost_running from jobstats only, single path; jobstats 02:59 ghost_running=[] placeholder_ids=[]) | 03:01 |
 - L-119 (2026-12-12 02:42 EST): correction2 producers must not invent GAPS closure; reviewers verify closure against pre-existing OPEN GAPS lines only (1928-1936 batch). Applied-by: task0240mine.
 - L-120 (2026-12-12 02:42 EST): CLK producer batch 1937-1940 reviews 0/5 (≤40%): objective allows GAPS line opened with src; claim gaps_closed=0 when live absent, never invent closure. Applied-by: 1937-1940.
 - L-121 (2026-12-12 02:43 EST): CLK producers 1937-1943: est/planned clocks for new beats never mixed with cut t; gaps_closed=0 when no pre-existing OPEN clock line exists. Applied-by: clk1937mine.
@@ -1648,4 +1649,15 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py 2a96831, snapshot 223) | 02:59 |
+| Ravi | not relevant to TLDR numbers (no paired timestamp objects published; ship.py never probed with --help, source read only) | 03:01 |
 - L-125 (2026-12-12 02:58 EST): r-065 applied task0255mine: NOEMA_NEXT pending 4049,4055-4060 + CLK redo 1957-1959,1961 (stale-running 5183/5185/5245/5248/4036 skipped per duplicate guard), gap lines closed in place=2, gaps_closed=0 stay pending, reviews 1935/1937/1938 (3/14), claim guard fresh head, B041-B048 frozen. Applied-by: task0255mine (L-114-L-122).
+
+## L-126 · 2026-12-12 03:00 EST · Ravi — a 'no voice take / no clock' gap may already be answered by the skeleton fragment
+- **Mistake:** B086d sat not plan-ready with an open 'no voice take / no measured clock, AUD+CLK needed' gap while its skeleton fragment already held a Ravi placeholder take (words == final_script), a caption asset and a contiguous clock 604.876–610.244; B071 likewise lacked ASSETS while ravi-b071/skel-cap-b071 sat in b066-071.json. Dispatching AUD/CLK/ASSET jobs would redo landed work.
+- **Fix:** before dispatching or counting such a gap, grep the beat's skeleton fragment for the voice/caption assets (sha256) and beat start/end; if present, close the gap line in place citing the fragment, write ASSETS/HANDOFF from it, re-run score_beat (B086d plan_ready True, gaps 1→0; B071 assets met, gaps 2→1).
+- **Apply elsewhere:** any lane holding a beat with needed_missing assets/handoff or a no-take gap checks the stretch skeleton fragment first; only a fragment with no take keeps the gap open.
+- **Evidence:** plans/context/B086d.md ASSETS/HANDOFF (MANIFESTO-0300), score_beat B086d plan_ready True; B071.md ASSETS, needed_missing chatgpt only.
+- Check: no beat dispatched for AUD/ASSET whose fragment already holds the take, by 2026-12-12 04:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B086d plan-ready, B071 assets) | 03:00 |

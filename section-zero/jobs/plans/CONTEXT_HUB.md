@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 02:50 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 02:36 EST.
+Updated 2026-12-12 02:58 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 02:36 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **4291** files — done 1351 · to review 224 · claimed 4 · pending 893 · deferred 1133 · blocked 1 · done-skip 1 · duplicate 65 · machine-checked 16 · skipped 201 · waiting-context 375 · waiting-hadi 27
+- Jobs: **4292** files — done 1355 · to review 236 · claimed 3 · pending 878 · deferred 1133 · blocked 2 · done-skip 1 · duplicate 65 · machine-checked 16 · skipped 201 · waiting-context 375 · waiting-hadi 27
 - Ready to plan: **15 / 124** beats · average completeness 62.7%
 - Noema findings folded in: 103 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -88,16 +88,16 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 1 | Opening | B001–B008 | 8/8 | 49 | 0 | 49 | CTX-L-B001 (01:59) |
 | 2 | 1D | B009–B020 | 12/12 | 43 | 0 | 50 | CTX-C-B016 (02:05) |
 | 3 | 2D | B021–B035 | 15/15 | 48 | 0 | 90 | LEARN-0241 (02:42) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 9 | 26 | TLDR-0245 (02:47) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 9 | 26 | EXEC-ATOM-B045-3 (02:52) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 85 | 2 | 4 | ATOM-B050-2-X (02:40) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 70 | 0 | 20 | CTX-C-B052 (02:20) |
 | 7 | Boatness | B055–B055 | 1/1 | 67 | 0 | 3 | CTX-CLK-B055 (02:12) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 62 | 1 | 30 | REVIEW-SKEL-FIX-B059 (04:36) |
-| 9 | House tour | B065–B077 | 12/12 | 74 | 3 | 36 | TLDR-0245 (02:47) |
+| 9 | House tour | B065–B077 | 12/12 | 74 | 3 | 36 | SKEL-FIX-B075a (02:57) |
 | 10 | Sphere | B078–B082c | 9/9 | 64 | 0 | 38 | CTX-CLK-B082c (02:43) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 62 | 0 | 3 | CTX-ASSET-B082d (01:43) |
-| 12 | Language space | B083–B094 | 17/17 | 64 | 0 | 60 | CTX-C-B086d (02:48) |
-| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 69 | 0 | 16 | RECIPE-AUDIO-B094b (01:15) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 62 | 0 | 3 | CTX-CLK-B082d (02:47) |
+| 12 | Language space | B083–B094 | 17/17 | 64 | 0 | 59 | SKEL-FIX-B086b (02:56) |
+| 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 69 | 0 | 15 | CTX-C-B094d (02:58) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 58 | 0 | 26 | RECIPE-AUDIO-B094j (01:17) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 55 | 0 | 13 | SKEL-FIX-B097 (02:27) |
 | 16 | Stay inside → Attention | B105–B108 | 4/4 | 43 | 0 | 19 | SKEL-FIX-B105 (00:47) |
@@ -134,14 +134,14 @@ Recently finished locally:
 
 - 07:48 CTX-SCORER-CLOSED (ALL, done-unreviewed)
 - 04:36 REVIEW-SKEL-FIX-B059 (B059, done)
-- 02:51 SWEEP-0245 (, done-unreviewed)
-- 02:50 LAYER-B059-5 (B059, done-unreviewed)
-- 02:48 CTX-C-B086d (B086d, done)
-- 02:47 CTX-C-B087 (B087, done)
-- 02:47 CTX-C-B089 (B089, done)
-- 02:47 RECIPE-HADI-B058-R (B058, done)
-- 02:47 TLDR-0245 (B048-B077, done-unreviewed)
-- 02:46 CTX-C-B075 (B075, done)
+- 02:58 CTX-C-B094b (B094b, done)
+- 02:58 CTX-C-B094d (B094d, done)
+- 02:58 ATOM-B059-1-X (B059, done-unreviewed)
+- 02:55 SKEL-FIX-B074 (B074, done-unreviewed)
+- 02:54 LAYER-B086a-5 (B086a, done-unreviewed)
+- 02:54 ATOM-B056-1-FIXGRADE (B056, done-unreviewed)
+- 02:53 CTX-C-B092 (B092, done)
+- 02:53 CTX-C-B092b (B092b, done)
 
 ## Cross-project
 
