@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "LEARN-1348",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/6994.md",
+   "jobs/ctx/6995.md",
+   "jobs/ctx/6996.md",
+   "jobs/ctx/7006.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "lessons L-269..L-276, uptake, HQ, ATOM 6994-6996",
+  "enqueued_at": 1797101377.2213469
+ },
+ {
+  "job_id": "LAYER-B062-1",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "jobs/ctx/3247.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B062.md": [
+    83873,
+    84331
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B062-1 done-unreviewed: b062-void queued 1797101517609 (b061-065 fcb09254->30f7fee9), closes B061/B063 void gap; validator 0 err, stills, identity",
+  "enqueued_at": 1797101538.0116642
+ },
+ {
+  "job_id": "SYNC-MERGE-1353",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3205.md",
+   "jobs/ctx/3223.md",
+   "jobs/ctx/3296.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1353",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/WORKER_BRIEF.md",
+   "context/units/unit-01/comic_test/v4g/media-generation-c01-v4g-1797101401.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c02-v4g-1797101398.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c03-v4g-1797101398.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c05-v4g-1797101398.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c06-v4g-1797101448.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c07-v4g-1797101449.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c08-v4g-1797101447.json",
+   "context/units/unit-01/comic_test/v4g/media-generation-c09-v4g-1797101461.json",
+   "context/units/unit-01/fresh_check_v4.md"
+  ],
+  "lines_added": 206,
+  "lines_removed": 95,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    19494,
+    19589
+   ],
+   "fresh_check_v4.md": [
+    0,
+    6503
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
