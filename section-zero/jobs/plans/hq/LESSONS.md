@@ -3655,3 +3655,13 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 | stale-hash | applied: HQ body hash first200 diff vs n-376 gate in hq script, body from landed diff only | 07:53 |
 
 Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fix), FAIL=1 (6417).
+
+## Applied-by — Noema (2026-12-12 07:59 EST, rows 6508,6509,6510,6511,6512,6513,6514,6515,6420,6421,6427,6428,6429,6430)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-201 | applied: HQ sync by tail ids r-087/n-377, not count | 07:59 |
+| L-202 | applied: one status fold; review-credited done=4 labelled vs scorer plan_ready (not claimed) | 07:59 |
+| L-203 | applied: ratio prod8 rev6 oldest done-unreviewed first, mint block 6508-6515 empty-checked fresh+refetch head 9c6e98f7, every target grepped OPEN before mint, gaps0=0 | 07:59 |
+| L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 07:59 |
+| L-205 | applied: no bare plan-ready number reported; plan_ready=no unlabelled count nowhere, scorer vs review-credited not conflated | 07:59 |
+| stale-hash | applied: HQ body hash first200 diff vs n-376 gate in hq script, body from landed diff only | 07:59 |
