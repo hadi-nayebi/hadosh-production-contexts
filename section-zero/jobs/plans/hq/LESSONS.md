@@ -1524,3 +1524,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 - L-120 (2026-12-12 02:42 EST): CLK producer batch 1937-1940 reviews 0/5 (≤40%): objective allows GAPS line opened with src; claim gaps_closed=0 when live absent, never invent closure. Applied-by: 1937-1940.
 - L-121 (2026-12-12 02:43 EST): CLK producers 1937-1943: est/planned clocks for new beats never mixed with cut t; gaps_closed=0 when no pre-existing OPEN clock line exists. Applied-by: clk1937mine.
 - L-122 (2026-12-12 02:47 EST): t-006 fix applied task0245mine: reviews 3/14, producers 11 named-diff done-unreviewed gaps_closed=0/opened=1 each, claim guard at fresh head, 1 HQ message. Applied-by: 1932,1944-1953,rev1929-1931.
+- L-123 (2026-12-12 02:50 EST): ctxjson0250 context→JSON field map B087-B089 topics plan-ready/clock/handoff/voice/captions/assets/player; gate plan_ready=no, json_writes=0, rows1954-1956 stay pending. Applied-by: 1954,1955,1956.
