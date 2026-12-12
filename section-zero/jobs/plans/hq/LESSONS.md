@@ -888,3 +888,6 @@ HAND1755-1761 review FAIL effective 0/7: HANDOFF sections present both edges, cl
 - **Fix:** redo -R appended 4-row sourced ## ASSETS table per beat (voice status, intake packages present/absent local-stat, picture scripts, decision no-borrow/new Ravi take owed), rows done-unreviewed for different-worker review.
 - **Apply elsewhere:** absent-primary is a table row with evidence, never a reason to skip the section; direct-token only, never connector push_files/approval card.
 - **Evidence:** this commit rows1709-1714.
+
+## L-072
+HAND1764-1781 review FAIL effective 0/18: only B050/B068 have ## HANDOFF sections; other edges single handoff_ line or neighbour restatement, dup up to 7, gaps_closed 0. HAND counts only with HANDOFF both edges + named gap closed by new sourced measurement. Direct-token only, never connector push_files/Allow card.
