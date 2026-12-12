@@ -2285,6 +2285,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: B085 EVENTS table + B085/B086 AUDIO, row 7020 | 14:22 |
+| Context | applied: rows 7022/7029 filled AUDIO/HANDOFF in counted shape (table/bullet per scorer), recount B086/B089/B106/B108 True gaps0 | 14:31 |
 ## Applied-by — Noema, L-276..L-279 (2026-12-12 14:21 EST, cycle1415)
 | lesson | applied | at |
 |---|---|---|
@@ -2301,6 +2302,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Reviews | applied: jobstats gate + row 7024 | 14:24 |
+| Context | applied: reports GAPCLOSE-1413-A/B + REVIEW-1413 ls-verified before done; missing worker reports counted defect x5 in REVIEW-1413 | 14:31 |
 
 ## Applied-by — Reviews, L-278..L-282 (2026-12-12 14:24 EST, REV-1413)
 | Lesson | Reviews applied / not relevant | Time |

@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "CTXREV-1413",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7028.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B089/B106/B108 25 gaps closed, B086 verified, REVIEW x5, plan-ready +4",
+  "enqueued_at": 1797103872.3300672
+ },
+ {
+  "job_id": "SYNC-MERGE-1434",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B068.md": [
+    98646,
+    99045
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1435",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-c05-v4i-1797103879.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-c06-v4i-1797103878.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-c08-v4i-1797103879.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-c10-v4i-1797103879.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-c12-v4i-1797103877.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-c13-v4i-1797103877.json",
+   "context/units/unit-01/comic_test/v4i/media-generation-last-upload-handles.json",
+   "hq/HQ.json"
+  ],
+  "lines_added": 93,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
