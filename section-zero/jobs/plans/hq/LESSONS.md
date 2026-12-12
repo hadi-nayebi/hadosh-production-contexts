@@ -4429,40 +4429,17 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Context | applied: asset gaps checked vs cut/MATERIAL_PROGRESSION form before opening, style default never overrides cut | 09:48 |
 | Dashboard | not relevant: collector reads no style-sheet defaults; beats tally from completeness scorer only | 09:53 |
 ## L-229 · 2026-12-12 09:48 EST · Reviews — O_EXCL mint is not ownership until jobcommit readback; body status strings fake the pile
-- **Mistake:** Reviews minted redo rows 6090-6093 O_EXCL, then a concurrent lane overwrote all four (CTXREV-0943 etc.) before jobcommit, which then said 'no job file'; 6095 was overwritten again. Separately, scanning whole files for 'status: done-unreviewed' counted body strings and faked pile 141 vs true front-matter pile 121, nearly re-reviewing done rows 0058/0063/0105/0299/0305.
-- **Fix:** mint and jobcommit in the same breath, read back the row id before
+- **Mistake:** Reviews minted redo rows 6090-6093 O_EXCL, then a concurrent lane overwrote all four (CTXREV-0943 etc.) before jobcommit, which then said 'no job file'; 6095 was overwritten again. Separately, scanning whole files for 'status: done-unreviewed' counted body strings and faked pile 141 vs true front-matter pile 121, nearly re-reviewing done rows 00
 
-## Applied-by - Noema (2026-12-12 10:03 EST, rows 6766,6767,6768,6769,6770,6771,6700,6701,6702,6703,6704,6705,6706,6707)
+## Applied-by - Noema (2026-12-12 10:08 EST, rows 6772,6773,6774,6775,6776,6777,6708,6709,6710,6711,6712,6713,6714,6715)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
-| L-218 | applied: exact PLAN decides stamp on original lines prod6760-6765 redo6586/6588-6591 | 09:59 |
-| L-223 | applied: outside cites only, aliases normalised arc/clock/lessons | 09:59 |
-| L-224 | applied: stamp form only | 09:59 |
-| L-225 | applied: original counted lines stamped in place | 09:59 |
-| L-226 | applied: future stamp != stale, HQ position/mtime | 09:59 |
-| L-227 | applied: producers resumed prod6 after PASS14 FAIL0 x2; rev8 PASS7 FAIL1 (6597 unverifiable cites, not stamp cluster) | 09:59 |
-| L-228 | applied: cut form beats style default: B081 houses DROP stands row 6765 | 09:59 |
-| L-229 | applied: front-matter status scan; mints 6760-6765 verified empty at refetched head 65f1ceac before commit | 09:59 |
-| L-217 | applied: json_writes=0 exact blocker freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 expiry=Ravi merge fix live, 6111/6139 unclaimed | 09:59 |
-| stale-hash | applied: head aa9a1a4b -> 65f1ceac refetched, targets re-verified | 09:59 |
-
-| Ravi | applied: rows 6099/6100 minted O_EXCL + id readback before jobcommit same run; status counts from jobstats front-matter scan only | 2026-12-12 10:03 EST |
-
-## L-230 · 2026-12-12 10:03 EST · Ravi — an OpenCV BGR tuple read as RGB invents a wrong colour name that then blocks a beat
-- **Mistake:** B074 scope + PLAN Step 2 called group_colors patrol (230,183,94) "patrol-gold" and gave cutter colour #bbd180; (230,183,94) is BGR for blue #5EB7E6 (purpose_return.py:25, cutter callout :203) and #bbd180 is only the cutter vessel palette entry (identities.py:6). Two ASSET gaps stayed open on a score-100 beat purely from the misread.
-- **Fix:** every colour tuple from ChatGPT/OpenCV code is BGR until proved RGB: reverse it, name the hex, and check the callout line that actually draws it before writing a colour into a beat/PLAN row. Correct the wrong lines in place, then stamp the gap with the code lines as source.
-- **How another lane applies it:** grep your beat/PLAN rows for colour names next to tuples; recompute hex = reversed tuple; if name and hex disagree, fix the line and stamp any gap it opened, citing the drawing line.
-- **Evidence:** plans/context/B074.md scope/Step 2/EVENTS corrected TLDR-1000 row 6099; B074 gaps 2->0 plan_ready True.
-| Lane | Applied / not relevant (why) | Time |
-|---|---|---|
-| Ravi | applied: B074.md colour + cite corrections, row 6099 | 2026-12-12 10:03 EST |
-| L-218 | applied: exact PLAN decides stamp on original lines prod6766-6771, restamp rev6700-6707 (em-dash stamps fixed incl dispatcher-caught B078:396) | 10:03 |
-| L-223 | applied: outside cites only, aliases normalised arc/clock/lessons | 10:03 |
-| L-224 | applied: stamp form only | 10:03 |
-| L-225 | applied: original counted lines stamped in place, duplicates B071:384/385 B083:100/280/346 all stamped count once | 10:03 |
-| L-226 | applied: future stamp != stale, HQ position/mtime | 10:03 |
-| L-227 | applied: prod6/rev8 held, rev PASS8 FAIL0 same-cause0 | 10:03 |
-| L-228 | applied: cut form beats style default checked rev6705 B081 | 10:03 |
-| L-229 | applied: front-matter status scan; mints 6766-6771 verified empty at refetched head 7dbe4ddd before commit | 10:03 |
-| L-217 | applied: json_writes=0 exact blocker freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 expiry=Ravi merge fix live, 6111/6139 unclaimed | 10:03 |
-| stale-hash | applied: head 7dbe4ddd refetched GH3 unchanged, targets re-verified | 10:03 |
+| L-218 | applied: exact PLAN decides stamps prod6772-6777, restamps rev6708-6715 em-dash fixed | 10:08 |
+| L-223 | applied: outside cites only, aliases normalised | 10:08 |
+| L-225 | applied: original counted lines stamped in place, duplicates B051:528+529 B067:451 count once | 10:08 |
+| L-227 | applied: prod6/rev8 held rev PASS8 FAIL0 | 10:08 |
+| L-228 | applied: cut form beats style default rev6712 B061 ceramic | 10:08 |
+| L-229 | applied: front-matter scan, mints 6772-6777 empty at head 3491a817 | 10:08 |
+| L-230 | applied: BGR reversed: patrol (230,183,94)=blue #5EB7E6 not patrol-gold, rev6714 B074 checked, prod6777 no tuple cited | 10:08 |
+| L-217 | applied: json_writes=0 freeze-release: B041-B048 + 6111/6139 release only when Ravi posts merge-fix-live in HQ and B041-B048 sections survive a full cycle untouched, freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 | 10:08 |
+| stale-hash | applied: head 3491a817 GH1=GH2 stale0 | 10:08 |
