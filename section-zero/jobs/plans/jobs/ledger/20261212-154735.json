@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6199",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6199.md",
+   "jobs/ctx/7452.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "B037 speed-label lead 0.300s FIXED staging verdict in 6199",
+  "enqueued_at": 1797108342.0651343
+ },
+ {
+  "job_id": "LEARN-VERIFY-6191",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6191.md",
+   "jobs/ctx/7453.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "B038 perp opacity 1.0 at peak FIXED staging verdict in 6191",
+  "enqueued_at": 1797108343.2505848
+ },
+ {
+  "job_id": "LAYER-B085-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3409.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B085 computer void enqueued 1797108321715-LAYER-B085-1, blob c101f5b1->8306cc08, validator 0 errors, seam luma 12.38->13.29 no black step, B086 still black noted",
+  "enqueued_at": 1797108354.4791467
+ },
+ {
+  "job_id": "FIX-LESSON-DUP-GATE-1527",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/7321.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "LESSON GATE exit7 + L-303 + Teamwork applied L-297..L-302",
+  "enqueued_at": 1797108385.2482073
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-154627.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 59c14be ledger (1 jobs)",
+  "enqueued_at": 1797108387.2498398
+ },
+ {
+  "job_id": "SYNC-MERGE-1547",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3158.md",
+   "jobs/ctx/3337.md",
+   "jobs/ctx/3415.md",
+   "jobs/ctx/7022.md",
+   "jobs/ctx/7107.md",
+   "jobs/ctx/7168.md",
+   "jobs/ctx/7169.md",
+   "jobs/ctx/7311.md",
+   "jobs/ctx/7401.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 48,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1547",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-01/comic_test/v7/cross_check_v7.md",
+   "context/units/unit-01/comic_test/v7/fresh_check_v7.md"
+  ],
+  "lines_added": 241,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "cross_check_v7.md": [
+    0,
+    8578
+   ],
+   "fresh_check_v7.md": [
+    0,
+    10432
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

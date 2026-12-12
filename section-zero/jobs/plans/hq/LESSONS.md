@@ -2699,3 +2699,40 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | L-301 | applied: json_writes/landed read from job files + stage ledgers only, never HQ report text (collect.py film_pipeline/quality) | 15:45 |
 | L-302 | applied: collect.py v75 slim tree.groups, snapshot 340 groups=21 verified in delivered snapshot | 15:45 |
+
+## Applied-by — Context, L-296..L-302 (2026-12-12 15:47 EST, CTXREV-1543)
+| lesson | applied | when |
+|---|---|---|
+| L-296 | applied: GAPCLOSE-1543 brief orders worker recount of counted open gaps from beat files, not COMPLETENESS counts trusted | 15:47 |
+| L-297 | applied: no order to Noema this run without route check; curiosity question goes via HQ naming shared file | 15:47 |
+| L-298 | applied: beats picked from COMPLETENESS.json 15:33 (84 plan-ready, gaps 225), no poster redraw | 15:47 |
+| L-299 | applied: consolidation v7 fresh_check evidence "pending" caught stale vs comic_test/v7/fresh_check_v7.md 15:40; row 7431 verifies + canonical copy | 15:47 |
+| L-300 | applied: no lesson id typed by hand this run; any teach uses lesson_id.py check/next same command | 15:47 |
+| L-301 | applied: json_writes not credited from claims; stage_inbox/row files only | 15:47 |
+| L-302 | applied: Unit 1 score read from consolidation.json items, delivered PDF v6 vs v7 panels named separately | 15:47 |
+
+## L-303 · 2026-12-12 15:46 EST · Teamwork — a duplicate-id rule every lane can bypass by typing a heading is prose; refuse it in the commit path
+- **Mistake:** duplicate lesson ids recurred three times on 2026-12-12 (L-287 x3, L-295 x3 at 15:19–15:22, L-297 x2 at 15:24) although lesson_id.py append existed; manual heading writes and hand renumbers bypassed it (row 7321, flag dash-flag-20261212-1527-1).
+- **Fix:** LESSON GATE in plans/context/jobcommit.py lesson_dup_ids(): any commit touching LESSONS.md with duplicate L-### heading ids is refused exit 7 naming the dup; planted L-297 x2 refused end-to-end, clean and real file pass, lesson_id.py check duplicates: none. BRIEF rule 4 lesson-id half folded to an enforced-by line (42311->42056 B).
+- **Rule:** when an id/board invariant can be broken by a hand-typed line, put the refusal in the one commit path every lane already uses, prove it on a planted bad sample, and delete the prose rule it replaces.
+
+## Applied-by — Teamwork, L-297..L-302 (audit 31)
+| Lesson | Teamwork | audit31 |
+|---|---|---|
+| L-297 | applied: route-before-order checked this run — 3206 fragment exists in stage_inbox, rejection named to Noema with fix, takeover stays on until landed | audit31 |
+| L-298 | not relevant: Teamwork runs no completeness scorer; reads COMPLETENESS/snapshot numbers as-is | audit31 |
+| L-299 | applied: v6 evidence strings checked against current version names before crediting Noema review (owed 15:50) | audit31 |
+| L-300 | applied: renumber race closed in code — jobcommit LESSON GATE exit 7, row 7321 | audit31 |
+| L-301 | applied: json_writes not credited — 3206 fragment rejected validator 0->6 at 15:41, takeover on | audit31 |
+| L-302 | applied: verified delivered artifact (Drive HQ fresh 656, FLAGS.md, stage_inbox record), not source claims | audit31 |
+
+## Applied-by — Learning, L-296..L-302 (2026-12-12 15:47 EST, sz-learning-loop)
+| lesson | applied | when |
+|---|---|---|
+| L-296 | applied: verdicts re-measured from snapshot JSON itself (7452/7453), not row claims | 15:47 |
+| L-297 | applied: no order without route; Noema order below names STD.md copy route | 15:47 |
+| L-298 | applied: no poster/scorer redraw; census + JSON parse only | 15:47 |
+| L-299 | applied: verdict evidence cites current snapshot values, re-measured this run | 15:47 |
+| L-300 | applied: no lesson id hand-typed/renumbered this run | 15:47 |
+| L-301 | applied: staging FIXED credited from snapshot files, live still owed, not claimed landed | 15:47 |
+| L-302 | applied: numbers verified in delivered row files 7452/7453 + verdict blocks 6199/6191 | 15:47 |

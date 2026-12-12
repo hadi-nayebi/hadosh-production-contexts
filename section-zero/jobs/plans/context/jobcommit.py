@@ -122,6 +122,18 @@ def claim_ok(jp, owner):
         return open(lk).read().strip() == owner
 
 
+def lesson_dup_ids(text):
+    """LESSON GATE (row 7321, Teamwork audit 31): duplicate L-### heading ids in LESSONS.md.
+    Same heading pattern as plans/hq/lesson_id.py HEAD; manual heading writes bypassed
+    lesson_id.py append three times on 2026-12-12 (L-287, L-295 x3, L-297), so the commit
+    path itself refuses. Returns sorted duplicate ids as 'L-###' strings."""
+    seen, dups = set(), []
+    for x in re.findall(r'^(?:#+ |- )\**L-(\d+)\b', text, re.M):
+        if x in seen and x not in dups: dups.append(x)
+        seen.add(x)
+    return ['L-%03d' % int(x) for x in dups]
+
+
 def main(argv):
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
@@ -182,6 +194,23 @@ def main(argv):
                         capture_output=True, text=True)
     if cg.returncode == 5:
         print(cg.stdout.rstrip()); print(f'jobcommit: REFUSED {job_id} - fix the cite lines above (outside, existing source) and commit again'); return 5
+    # STAMP GATE (Reviews REV-1543): a STAMP:Bxxx:NNN claim in the job body is not a closure
+    # until that line in the beat file itself carries CLOSED (row 7107 restamp lived only in
+    # the job file, B052.md:105 unstamped; row 7401 false restore claim same class).
+    if status == 'done-unreviewed':
+        for _beat, _ln in re.findall(r'STAMP:(B\d{3}[a-z]?):(\d+):', jt):
+            _bp = L + f'context/{_beat}.md'
+            _lines = open(_bp, errors='ignore').read().splitlines() if os.path.exists(_bp) else []
+            _line = _lines[int(_ln)-1] if 0 < int(_ln) <= len(_lines) else ''
+            if 'CLOSED' not in _line:
+                print(f'jobcommit: REFUSED {job_id} - STAMP:{_beat}:{_ln} not landed: {_beat}.md:{_ln} has no CLOSED stamp; stamp the counted line itself, then commit again'); return 8
+    # LESSON GATE (row 7321): any commit touching plans/hq/LESSONS.md with duplicate
+    # L-### heading ids is refused (exit 7) - renumber via lesson_id.py, never by hand.
+    for _f in files:
+        if os.path.basename(_f) == 'LESSONS.md':
+            _d = lesson_dup_ids(open(_f, encoding='utf-8', errors='ignore').read())
+            if _d:
+                print(f'jobcommit: REFUSED {job_id} - duplicate lesson ids {", ".join(_d)} in plans/hq/LESSONS.md; renumber the later entry via plans/hq/lesson_id.py append/check and commit again'); return 7
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files)
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files, depth {gitq.depth()})'
     open(LOG, 'a').write(line + '\n'); print(line)

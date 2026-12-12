@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B085-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B085 computer void under caption card, closing B084>B085 void->black seam (b085-void node [571.051406,577.597927] root clock, identical grade/box to b083/b084-void)",
+  "files": [
+   "system/scenes/section-zero/b083-086a.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "59c14be2ad7c957bcfeb5c3027b84f70382d1b0a"
+ }
+]

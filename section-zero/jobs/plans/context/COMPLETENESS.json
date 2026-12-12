@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 15:33 EST",
+ "generated": "2026-12-12 15:43 EST",
  "beats": 125,
  "overall": 83.9,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 84,
+ "plan_ready": 86,
  "all_rows_met": 84,
  "req_overall": {
   "clock": 99.0,
@@ -93,8 +93,8 @@
   "frames",
   "handoff"
  ],
- "gaps_open": 225,
- "checked_rows": 3481,
+ "gaps_open": 222,
+ "checked_rows": 3483,
  "units": [
   {
    "name": "Opening and the task",
@@ -250,7 +250,7 @@
    "live_beats": 0,
    "status": "not built",
    "gaps_open": 0,
-   "checked": 329,
+   "checked": 330,
    "collections": [
     "b041-045",
     "b046-050"
@@ -619,8 +619,8 @@
    "score": 96.3,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 15,
-   "checked": 61,
+   "gaps_open": 13,
+   "checked": 62,
    "collections": [
     "b091-095",
     "b096-100",
@@ -649,7 +649,7 @@
    "score": 100.0,
    "live_beats": 0,
    "status": "not built",
-   "gaps_open": 1,
+   "gaps_open": 0,
    "checked": 44,
    "collections": [
     "b101-105",
@@ -2581,7 +2581,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 76,
+   "checked": 77,
    "clock_note": "CLOCK.md measured row",
    "live": false,
    "built": false
@@ -4789,7 +4789,7 @@
    "needed_missing": [],
    "needed_gaps": 0,
    "ceremony_missing": [],
-   "checked": 4,
+   "checked": 5,
    "clock_note": "not in cut (CLOCK.md) - clock n/a",
    "live": false,
    "built": false
@@ -4813,10 +4813,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 2,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 2,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 8,
    "clock_note": "CLOCK.md measured row",
@@ -4932,10 +4932,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 1,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 1,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 22,
    "clock_note": "CLOCK.md measured row",
