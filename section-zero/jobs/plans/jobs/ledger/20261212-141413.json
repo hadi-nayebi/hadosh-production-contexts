@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "DASH-FUTURESTAMP-1410",
+  "author": "ravi",
+  "files": [
+   "context/clock.py",
+   "context/hq_append.py",
+   "hq/lesson_id.py",
+   "jobs/ctx/7011.md",
+   "jobs/ctx/7012.md"
+  ],
+  "lines_added": 172,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "clock-stamped writers: clock.py, hq_append at, lesson_id headings",
+  "enqueued_at": 1797102666.915519
+ },
+ {
+  "job_id": "SYNC-MERGE-1414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3163.md",
+   "jobs/ctx/3223.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1414",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/units/unit-01/build_pdf_ravi_v3.py",
+   "context/units/unit-01/consolidation_v3.json",
+   "context/units/unit-01/lettering.py"
+  ],
+  "lines_added": 462,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

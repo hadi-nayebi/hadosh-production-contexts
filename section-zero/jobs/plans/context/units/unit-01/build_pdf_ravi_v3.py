@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Unit 1 storyboard PDF, Ravi build v2.
+inputs: desc_v2.json (panels: words from captions.json, spoken times, keep-out boxes, what moves),
+        consolidation.json (weighted score, computed here), groundtruth/v1 frames, groundtruth/captions.json.
+usage: build_pdf_ravi.py <frames_dir> <out.pdf> <version>     (DESC env = description json, default desc_v2.json)
+Layout (PANEL_SPEC.md): A4 landscape 300 dpi, cover/status page, 2x2 storyboard pages, timeline strip,
+written description, appendix. Max 2 balloons/panel, balloons only inside the still top band and never
+over a keep-out box (props / on-screen words); every placement is checked and printed.
+(v0/v1 builder kept as build_pdf_ravi_v1.py)"""
+import json, sys, textwrap, os, math
+from PIL import Image, ImageDraw, ImageFont
+H = os.path.dirname(os.path.abspath(__file__))
+fr, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
+D = json.load(open(os.path.join(H, os.environ.get('DESC', 'desc_v2.json'))))
+C = json.load(open(os.path.join(H, 'consolidation.json')))
+P = D['panels']
+W, HH = 3508, 2480; MM = W / 297
+F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
+mar, gut, strip = int(10 * MM), int(5 * MM), int(8 * MM)
+pw = (W - 2 * mar - gut) // 2; ph = int(pw * 9 / 16)
+GREY, INK = (105, 105, 105), (25, 25, 25)
+BAND = 0.27   # balloons must end above this fraction of panel height (still background band)
+
+score = sum(i['weight'] * i['done'] for i in C['items']); assert sum(i['weight'] for i in C['items']) == 100
+mark = lambda d: '✓' if d >= 1 else ('◐' if d > 0 else '✗')
+
+def overlap(a, b): return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+def cloud(d, box, fill, ink):
+    x0, y0, x1, y1 = box; r = 26
+    nx = max(1, int((x1 - x0) / (r * 1.5))); ny = max(1, int((y1 - y0) / (r * 1.5)))
+    pts = [(x0 + i * (x1 - x0) / nx, yy) for i in range(nx + 1) for yy in (y0, y1)]
+    pts += [(xx, y0 + j * (y1 - y0) / ny) for j in range(ny + 1) for xx in (x0, x1)]
+    for (x, y) in pts: d.ellipse([x - r - 5, y - r - 5, x + r + 5, y + r + 5], fill=ink)
+    d.rounded_rectangle([x0 - 5, y0 - 5, x1 + 5, y1 + 5], 30, fill=ink)
+    for (x, y) in pts: d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+    d.rounded_rectangle([x0, y0, x1, y1], 30, fill=fill)
+
+LOG = []
+def balloon(img, p):
+    """place one narration cloud in the top band avoiding keep-outs"""
+    d = ImageDraw.Draw(img, 'RGBA'); iw, ih = img.size
+    for size in (40, 36):
+        f = fnt(size, True); lh = int(size * 1.22)
+        for wrap in (30, 36, 42, 46):
+            lines = textwrap.wrap(p['text'].upper(), wrap)
+            lw = max(d.textlength(l, font=f) for l in lines)
+            bw, bh = int(lw + 70), int(lh * len(lines) + 46)
+            if bh > (BAND - 0.06) * ih or bw > 0.74 * iw: continue
+            for cx in [0.035, 0.5 - bw / iw / 2, 0.965 - bw / iw] + [0.035 + 0.02 * k for k in range(48) if 0.035 + 0.02 * k + bw / iw <= 0.965]:
+                x, y = int(cx * iw), int(0.04 * ih)
+                fb = (x / iw, y / ih, (x + bw) / iw, (y + bh) / ih)
+                if any(overlap(fb, k) for k in p['keepout']): continue
+                cloud(d, (x, y, x + bw, y + bh), (255, 255, 255, 244), INK)
+                for i, l in enumerate(lines): d.text((x + 35, y + 23 + i * lh), l, font=f, fill=INK)
+                LOG.append(f"P{p['panel']}: font {size}, box {tuple(round(v, 2) for v in fb)}, area {bw * bh / (iw * ih):.0%}, keep-outs clear")
+                return
+    raise SystemExit(f"P{p['panel']}: no clear balloon spot")
+
+pages = []
+def newp(): pg = Image.new('RGB', (W, HH), 'white'); return pg, ImageDraw.Draw(pg)
+def header(d, t): d.text((mar, 36), f'Section Zero · Unit 1 · {ver} · {t}', font=fnt(40, True), fill=GREY)
+
+# ---------- page 1: score + checklist + change log + transcript ----------
+pg, d = newp(); header(d, 'status')
+d.rounded_rectangle([mar, 110, W - mar, 520], 40, fill=(250, 244, 226), outline=(200, 160, 60), width=8)
+d.text((mar + 60, 140), f"Consolidated: {score:.0f}%", font=fnt(150, True), fill=(30, 30, 30))
+d.text((mar + 60, 340), f"final (100%) est. {C['eta_final_est']}  ·  {C['eta_note']}", font=fnt(66, True), fill=(120, 80, 10))
+bx0, bx1 = mar + 1900, W - mar - 60
+d.rounded_rectangle([bx0, 190, bx1, 290], 30, fill=(230, 225, 210))
+d.rounded_rectangle([bx0, 190, bx0 + int((bx1 - bx0) * score / 100), 290], 30, fill=(214, 160, 40))
+y = 570
+d.text((mar, y), 'Checklist (weights add to 100)', font=fnt(54, True), fill=INK); y += 85
+for k, it in enumerate(C['items']):
+    cx = mar + (k % 2) * (W // 2 - mar // 2); cy = y + (k // 2) * 78
+    m = mark(it['done']); colr = (30, 130, 50) if m == '✓' else ((190, 130, 20) if m == '◐' else (180, 40, 40))
+    d.text((cx, cy), m, font=fnt(56, True), fill=colr)
+    d.text((cx + 80, cy + 6), f"{it['label']}  ({it['weight']})", font=fnt(44), fill=INK)
+y += 5 * 78 + 40
+d.rounded_rectangle([mar, y, W // 2 - 40, HH - 90], 24, outline=(150, 150, 150), width=4)
+d.text((mar + 40, y + 30), 'Change log', font=fnt(48, True), fill=INK)
+cl = ["v1 vs v0: frames now from OUR player, not ChatGPT's cut; sign corrected to LANGUAGE MODELS; camera drop moved into the last line; unit end 40.09 s.",
+      "v2 vs v1: B007 balloons corrected to the wording that actually plays (Hadi's revert, '...language model that researchers at Google built.'); every panel time is the real spoken time; every line re-described from the JSON timeline; balloons moved off props and on-screen words; linked balloons read with '...'; empty half page filled with a unit timeline; bigger panel captions; score added.",
+      "v3 vs v2: all 14 panels restyled as comic panels from our own frames (96% of details kept, 135/140 checklist points; drift only in effects: lamp reads as a bulb in P10/P11, flash glow spreads in P5, enlarged numbers turn yellow in P9, tray paler in P14 - being fixed)."]
+yy = y + 100
+for c in cl:
+    for i, l in enumerate(textwrap.wrap(c, 66)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(36), fill=(50, 50, 50)); yy += 48
+    yy += 16
+tx = W // 2 + 20
+d.text((tx, y + 30), 'Consolidated transcript (spoken times, s)', font=fnt(48, True), fill=INK)
+yy = y + 100
+for b, v in D['beats'].items():
+    s = f"{v['t0']:5.2f}–{v['t1']:5.2f}  {b}  {v['text']}"
+    for i, l in enumerate(textwrap.wrap(s, 70)): d.text((tx + (0 if i == 0 else 40), yy), l, font=fnt(34), fill=(40, 40, 40)); yy += 44
+    yy += 8
+pages.append(pg)
+
+# ---------- storyboard pages ----------
+def panel_at(pg, d, p, x, y):
+    im = Image.open(os.path.join(fr, f"p{p['panel']:02d}.jpg")).convert('RGB').resize((pw, ph))
+    balloon(im, p)
+    pg.paste(im, (x, y)); d.rectangle([x, y, x + pw, y + ph], outline=INK, width=7)
+    d.text((x + 4, y + ph + 16), f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s · frame {p['frame_t']:.2f} s",
+           font=fnt(44), fill=GREY)
+
+top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
+for s in range(0, len(P), 4):
+    pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{math.ceil(len(P) / 4)}')
+    chunk = P[s:s + 4]
+    for k, p in enumerate(chunk):
+        panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut))
+    if len(chunk) <= 2:   # fill the empty half with the unit timeline strip
+        ty = top + ph + strip + gut + 40
+        d.text((mar, ty), 'Unit 1 timeline (scene seconds): beats, spoken lines, what moves, panel moments', font=fnt(48, True), fill=INK)
+        x0, x1, T = mar + 230, W - mar - 20, 41.5
+        X = lambda t: x0 + (x1 - x0) * t / T
+        rows = {'beats': ty + 110, 'speech': ty + 230, 'moves': ty + 350, 'panels': ty + 700}
+        for name, ry in rows.items(): d.text((mar, ry + 12), name, font=fnt(40, True), fill=GREY)
+        for t in range(0, 42, 5):
+            d.line([X(t), ty + 95, X(t), ty + 800], fill=(225, 225, 225), width=3); d.text((X(t) - 20, ty + 810), f"{t}s", font=fnt(34), fill=GREY)
+        palette = [(238, 214, 170), (205, 225, 240)]
+        for i, (b, v) in enumerate(D['beats'].items()):
+            a, z = v['win']; z = min(z, 40.09)
+            d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=palette[i % 2], outline=(150, 150, 150), width=2)
+            d.text((X(a) + 8, rows['beats'] + 20), b, font=fnt(34, True), fill=INK)
+            d.rectangle([X(v['t0']), rows['speech'], X(v['t1']), rows['speech'] + 60], fill=(120, 150, 110))
+        ev = [(1.2, 'LLM'), (1.72, 'WORDS'), (2.47, 'NUMBERS'), (6.27, 'ENGLISH'), (9.6, '1,2,3 + curl'), (12.15, 'flash'),
+              (14.71, 'card'), (18.83, 'fork'), (21.79, 'CRT fork'), (25.59, 'pulses'), (28.77, 'LANGUAGE MODELS'),
+              (31.73, 'Google'), (34.23, 'props leave'), (37.53, 'tray'), (38.74, 'camera drop')]
+        for i, (t, lab) in enumerate(ev):
+            yy = rows['moves'] + (i % 4) * 75
+            d.ellipse([X(t) - 12, yy + 10, X(t) + 12, yy + 34], fill=(200, 110, 30)); d.text((X(t) + 18, yy), lab, font=fnt(34), fill=INK)
+        d.rectangle([X(38.74), rows['moves'] - 20, X(41.10), rows['moves'] - 5], fill=(200, 110, 30))
+        for p in P:
+            d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 16, rows['panels'] + 30), (X(p['frame_t']) + 16, rows['panels'] + 30)], fill=INK)
+            d.text((X(p['frame_t']) - 22, rows['panels'] + 36), f"{p['panel']}", font=fnt(30, True), fill=INK)
+        d.line([X(40.09), ty + 95, X(40.09), ty + 800], fill=(200, 40, 40), width=6)
+        d.text((X(40.09) - 250, ty + 60), 'unit ends 40.09', font=fnt(34, True), fill=(200, 40, 40))
+    pages.append(pg)
+
+# ---------- written description ----------
+def textpage(title, items, hw=100, bw=112):
+    pg, d = newp(); header(d, title); y = 120
+    d.text((mar, y), title, font=fnt(54, True), fill=INK); y += 100
+    for head, body in items:
+        if len(head) <= 4: body, head = head + ' ' + body, ''
+        need = 52 * len(textwrap.wrap(head, hw)) + 48 * len(textwrap.wrap(body, bw)) + 30
+        if y + need > HH - 80: pages.append(pg); pg, d = newp(); header(d, title + ' (cont.)'); y = 120
+        for l in (textwrap.wrap(head, hw) if head else []): d.text((mar, y), l, font=fnt(40, True), fill=INK); y += 52
+        for l in textwrap.wrap(body, bw): d.text((mar + 50, y), l, font=fnt(37), fill=(45, 45, 45)); y += 48
+        y += 30
+    pages.append(pg)
+
+textpage('Written description: what is said, and what moves while it is said',
+         [(f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s   “{p['text']}”", 'Moving: ' + p['moves']) for p in P])
+app = [
+    "Source: frames rendered by our own player from the scene JSON (local checkout; B001–B008 believed identical to live, hash proof pending). Times are scene seconds; words and spoken times from speech-to-text on each voice file (captions.json); motion times from the JSON timeline (TIMELINE.md).",
+    "B007 wording: what plays now is Hadi's 2026-12-11 02:35 revert, '...behind the language model that researchers at Google built.', in Ravi's placeholder voice until the cloned take arrives. v0/v1 balloons used an older JSON copy ('...built on the transformer that researchers at Google introduced.'); v2 fixes that.",
+    "Sign: our video reads LANGUAGE MODELS (old U01 notes describing the cut said TRANSFORMER).",
+    "One clock (open): the film clock slows from 29.4 s, so every key after it shows about 2.13 s later than its JSON number (tray: JSON 34.63, seen 37.53; Google: seen 31.73, 0.76 s after the word 'Google'). The camera drop runs on its own clock (JSON 36.6–38.97, seen 38.74–41.10). To be reconciled into one clock before approval.",
+    "Panel moments: P6 frame is 15.9 s, after its line ends (15.39), so the pencil line (15.15–15.76) shows. P11 frame is 32.8 s, just after its line ends (31.50), because Google only appears at 31.73–32.23. P13 frame is 38.3 s, after its line ends (37.72), to show the tray landed (37.53–37.90).",
+    "Layout standard (PANEL_SPEC.md): A4 landscape, 2x2, 16:9 panels; at most 2 balloons and 30 words per panel, 20 words per balloon; balloons only on still background, never on a prop or on-screen word; linked balloons continue with '...'. Sources: Dark Horse script guide; Mort Weisinger via Alan Moore.",
+    "Comic test result: frame-to-comic keeps 96% of details (comic_test/RETENTION.md). Drawing a moment with NO frame from text alone kept only 60% (sign, lamp, card route and screen fork misplaced). Next test for frame-less parts: a layout sketch made from the scene JSON (which props, where, how big) as the base image, with these 14 comic panels as the asset sheet. Final version = pages as a real comic collage. Noema cross-check. Variants: none in Unit 1 yet; A/B versions get their own panel row.",
+    "Score (computed from consolidation.json): " + '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.0f}/{i['weight']}" for i in C['items']) + f". Total {score:.0f}%.",
+]
+textpage('Appendix: sources, open items, metadata', [(f"{i + 1}.", a) for i, a in enumerate(app)])
+pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)
+print(out, len(pages), 'pages, score', round(score)); print('\n'.join(LOG))

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """hq_append.py — the ONE way any lane writes plans/hq/HQ.json (Reviews 17:57 proposal; FIX-2310-HQ).
 Never json.load + json.dump the whole file (that reformats ~5,000 lines, f3166ef/8009bae).
+Every appended message gets `at` from the real America/New_York clock (clock.py); a typed
+value that differs >1 min is kept as `claimed_at`.
 Edits are byte-surgical:
   * append:  inserts new message JSON text before the closing `]` of "messages"
   * status:  rewrites ONLY the top-level "status" value of a named message (or inserts the key if missing)
@@ -13,6 +15,8 @@ Usage:
 Exit 0 ok, 1 verify failed (file restored), 2 id not found.
 """
 import json, sys, os, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from clock import stamp  # FIX-FUTURESTAMP-1410: `at` comes from the clock at append time, never typed
 
 HQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'hq', 'HQ.json')
 
@@ -92,6 +96,10 @@ def main(a):
                 print('duplicate id', m.get('id')); return 2
             # Dashboard 12:40 (flag dash-flag-20261212-1141-1): an ack answers something and
             # needs no answer itself; 53 acks sat 'open' for up to 13 h and buried real work.
+            # Dashboard 14:10 (FIX-FUTURESTAMP-1410): 12/42 flags today were typed future stamps and 91
+            # messages had no `at` at all. The clock stamps `at` here; a typed value off by >1 min is kept
+            # as claimed_at so nothing the writer said is lost.
+            stamp(m, 'at')
             if str(m.get('kind', '')).lower() == 'ack' and str(m.get('status', 'open')).lower() == 'open':
                 m['status'] = 'done'
         txt = ''.join(',\n' + json.dumps(m, ensure_ascii=False) for m in new)

@@ -451,6 +451,16 @@ CTX-AUD-B037,B037,AUD,13:29:57,13:31,1,0,0,5,0,0,0,no,REVIEW-AUD-HAND-B037,0,0,0
 CPT-B032-B035,B032-B035,CPT,13:35:34,13:38:00,2.5,4,4,5,0,0,0,no,REVIEW-CPT-B032-C-B040,0,0,0,no,n
 CTX-H-B037,B037,H,13:44:18,13:46:30,2.2,2,2,5,0,3,0,no,REVIEW-H-B036-H-B037,0,0,0,no,na
 CTX-H-B036,B036,H,13:44:19,13:46:55,2.6,1,1,5,0,4,0,no,REVIEW-H-B036-H-B037,0,0,0,no,na
+DASH-FLAGS-1240,—,TOOL,13:47,13:48,5,3,3,5,0,0,1,yes,REVIEW-DASH-FLAGS-1240,0,0,0,no,y
+GAPCLOSE-B049-1240,B049,GAPCLOSE,13:47,13:48,5,1,1,5,0,1,1,yes,REVIEW-GAPCLOSE-B049-1240,0,0,1,yes,y
+GAPCLOSE-B051-1240,B051,GAPCLOSE,13:47,13:48,5,1,1,4,1,1,1,yes,REVIEW-GAPCLOSE-B051-1240,0,0,1,yes,y
+GAPCLOSE-B071-1300,B071,GAPCLOSE,13:47,13:52,5,1,1,4,0,0,1,yes,REVIEW-1343,0,0,1,yes,y
+GAPCLOSE-B074-1300,B074,GAPCLOSE,13:47,13:52,5,1,1,4,0,1,1,yes,REVIEW-1343,0,0,1,yes,y
+GAPCLOSE-B076-1300,B076,GAPCLOSE,13:47,13:52,5,1,1,4,0,0,1,yes,REVIEW-1343,0,0,1,yes,y
+GAPCLOSE-B077-1300,B077,GAPCLOSE,13:47,13:52,5,1,1,4,0,0,1,yes,REVIEW-1343,0,0,1,yes,y
+GAPCLOSE-B079-1220,B079,GAPCLOSE,13:47,13:48,5,1,1,4,1,0,1,yes,REVIEW-GAPCLOSE-B079-1220,0,0,1,yes,y
+GAPCLOSE-B102-1300,B102,GAPCLOSE,13:47,13:52,5,1,1,4,0,1,1,yes,REVIEW-1343,0,0,1,no,y
+TLDR-1253,B086e,GAPCLOSE,13:47,13:48,5,4,4,4,1,0,1,yes,REVIEW-TLDR-1253,0,0,4,yes,y
 CTX-S-B037,B037,S,13:51:00,13:54:00,3.0,0,0,5,0,0,1,no,REVIEW-S-B036-S-B037,0,0,0,no,n
 CTX-S-B036,B036,S,13:51:40,13:53:00,1.3,0,0,5,0,0,0,no,REVIEW-S-B036-S-B037,0,0,0,no,n
 CTX-CODE-B044,B044,CODE,13:59,14:00,1,10,5,2,3,0,0,no,REVIEW-CODE-DOC-B041-045,0,0,1,no,n
@@ -897,11 +907,14 @@ CTX-P-B037,B037,P,,,,,,5,0,,2,yes,REVIEW-CTX-P-B037-RW,0,,1,"yes (completeness.p
 CTXREV-0843,ALL,CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 EXEC-B038-PARITY,B038,EXECUTE,,,,,,"J5a +0.30 rise to tip, J5b orange ring/dashes, J6 cues exact plan times, J7 ray colour, generic tracks.width; mean-abs improves every pair 264.7-271.2 (e.g. 15.72->15.44, 17.41->17.04); B036 maxdiff 0 to 255.2; validator 0 errors claimed, warnings 24->21",4,,,yes,,,,,,
 GAPCLOSE-0843-A,B064,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-1243-A,B094e+B082,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-1243-B,B086c+B086b,GAPCLOSE,,,,,,7,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B043-B044-0413,B043,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B050-B074-0943,"B050,B074",CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B064-1240,B064,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-1240,B065,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B071-B075-0413,B071,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B073-1300,B073,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B077-B053-0643,B077,GAPCLOSE,,,,,,4,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B078-B052-0413,B078,GAPCLOSE,,,,,,8,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B079a-0643,B079a,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
@@ -910,6 +923,7 @@ GAPCLOSE-B082d-0745,B082d,GAPCLOSE,,,,,,9,0,,,yes,sz-dash-refresh,,,,,
 LEARN-0855,ALL,LEARN,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0500,B001,REVIEW,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0600,B039,MANIFESTO,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
+MANIFESTO-1300,B095,MANIFESTO,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 N-152-R,B067,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 N-195-R,B052,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 N-198-R,B055,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
