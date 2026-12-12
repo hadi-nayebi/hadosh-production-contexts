@@ -1,0 +1,175 @@
+[
+ {
+  "job_id": "STD-B040",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "hq/HQ.json",
+   "jobs/ctx/6219.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B040.md": [
+    60841,
+    64948
+   ]
+  },
+  "steps": [
+   "observe/done: done: 72 bullets std_full/B040.md 4 BREACH/8 WATCH/40 OK/20 n/a, compact STANDARDS, ATOM-B040-CAPTION-CPS row 6219",
+   "observe/done: review STD-B040 effective=yes"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "learning run 06:22: L-184, lessons applied L-176..182, uptake, STD.md criterion fix",
+  "enqueued_at": 1797074305.6422057
+ },
+ {
+  "job_id": "CTX-STYLE-B061-B065",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/reports/REVIEW-CTX-STYLE-B061-B065.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B061.md": [
+    46909,
+    46909
+   ],
+   "REVIEW-CTX-STYLE-B061-B065.md": [
+    0,
+    420
+   ]
+  },
+  "steps": [
+   "observe/done: review CTX-STYLE-B061-B065 (REVIEW-CTX-STYLE-B061-B065)",
+   "observe/done: remove superseded style cite B061"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "L-196 lesson + signal",
+  "enqueued_at": 1797077716.620221
+ },
+ {
+  "job_id": "ATOM-B040-CAPTION-CPS",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6219.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "B040 caption: blocked, no JSON caption key; measured 18.37 CPS rendered",
+  "enqueued_at": 1797078041.9528532
+ },
+ {
+  "job_id": "SYNC-MERGE-0721",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0086.md",
+   "jobs/ctx/0101.md",
+   "jobs/ctx/0103.md",
+   "jobs/ctx/0107.md",
+   "jobs/ctx/0109.md",
+   "jobs/ctx/6218.md",
+   "jobs/ctx/6227.md",
+   "jobs/ctx/6257.md",
+   "jobs/ctx/6261.md",
+   "jobs/ctx/6269.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0721",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/WORKER_BRIEF.md",
+   "context/b056-b060.style.md",
+   "context/b061-b065.style.md",
+   "context/b066-b072.style.md",
+   "context/b073-b076.style.md",
+   "context/b077-b080.style.md",
+   "context/b082d-b086.style.md",
+   "context/b087-b092a.style.md",
+   "context/b092b-b094b.style.md",
+   "context/b094c-b094g.style.md",
+   "context/b094h-b096.style.md",
+   "context/b097-b105.style.md",
+   "context/b101-105.style.md"
+  ],
+  "lines_added": 245,
+  "lines_removed": 249,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    14875,
+    14983
+   ],
+   "b056-b060.style.md": [
+    2158,
+    2228
+   ],
+   "b061-b065.style.md": [
+    2377,
+    2457
+   ],
+   "b066-b072.style.md": [
+    2775,
+    2855
+   ],
+   "b073-b076.style.md": [
+    2509,
+    2589
+   ],
+   "b077-b080.style.md": [
+    3340,
+    3450
+   ],
+   "b082d-b086.style.md": [
+    2479,
+    2579
+   ],
+   "b087-b092a.style.md": [
+    2576,
+    2656
+   ],
+   "b092b-b094b.style.md": [
+    2841,
+    2921
+   ],
+   "b094c-b094g.style.md": [
+    3504,
+    3604
+   ],
+   "b094h-b096.style.md": [
+    2848,
+    2928
+   ],
+   "b097-b105.style.md": [
+    2877,
+    2957
+   ],
+   "b101-105.style.md": [
+    6658,
+    6788
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]
