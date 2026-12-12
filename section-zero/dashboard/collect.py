@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 67
+VERSION = 73
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -504,7 +504,7 @@ def live():
             'fragments': frags, 'pushes_24h': len(pushes),
             'pushes_3h': sum(p > NOW - datetime.timedelta(hours=3) for p in pushes),
             'last_push_min_ago': round((NOW - max(pushes)).total_seconds() / 60) if pushes else round((NOW - t).total_seconds() / 60),  # v60: no push in window read null beside head 12-11 11:02; age from head commit
-            'pushes_note': None if pushes else 'no live push in 24h window; last_push_min_ago = head commit age',
+            'pushes_note': ('branch pushes incl. HQ commits, not film changes; film last changed is film_pipeline.live_film_changed' if pushes else 'no live push in 24h window; last_push_min_ago = head commit age'),
             'source': {'file': f'GitHub {VIDEO} head + {ROOT_PATH.split("/")[-1]} "duration"', 'read_at': hm(NOW)}}
 
 # ---------------- activity (TIMINGS.md + AGENT_LOG.md) ----------------
@@ -626,20 +626,40 @@ def activity():
         # log windows kept one level deep for audit.
         try:
             aw = {r.get('win'): r for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', [])}
+            # v68: median/avg/wasted read null beside 155 finished (13:37) though
+            # spawns job| rows carry created/completed. Durations = completed
+            # spawns ending in window (job| capped at last 150, n labelled).
+            _jd = []
+            for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', []):
+                w_ = str(r.get('win', ''))
+                if w_.startswith('job|'):
+                    _p = w_.split('|', 5)
+                    if len(_p) > 4 and _p[4] == 'completed':
+                        _jd.append((int(_p[3]), (int(_p[3]) - int(_p[2])) / 60))
             def awin(key, old, win_min):
                 w = aw.get(key) or {}
                 if w.get('finished') is None: return old
-                return {'jobs': w.get('finished'), 'median_min': None, 'avg_min': None,
+                _ds = [d for e, d in _jd if e > NOW.timestamp() - win_min * 60]
+                return {'jobs': w.get('finished'),
+                        'median_min': round(statistics.median(_ds), 1) if _ds else None,
+                        'avg_min': round(sum(_ds) / len(_ds), 1) if _ds else None,
+                        'durations_n': len(_ds),
+                        'durations_note': f'median/avg/wasted from {len(_ds)} completed spawns ending in window (job| last-150 cap)' if _ds else 'no completed spawn durations in window',
                         'over5': w.get('over5'), 'over10': w.get('over10'),
-                        'avg_agents': round((w.get('agent_min') or 0) / win_min, 2), 'wasted_h': None,
+                        'avg_agents': round((w.get('agent_min') or 0) / win_min, 2),
+                        'wasted_h': round(sum(max(0, d - 5) for d in _ds) / 60, 1) if _ds else None,
                         'failed_killed': w.get('failed_killed'), 'running': w.get('running')}
             log_windows = {'m5': m5, 'h3': h3, 'h24': h24}
             m5, h3, h24 = awin('5m', m5, 5), awin('3h', h3, 180), awin('24h', h24, 1440)
         except Exception:
             pass
+    _sq_age = round((NOW - _SPAWNS_Q).total_seconds() / 60) if _SPAWNS_Q else None  # v72
     return {'m5': m5, 'h3': h3, 'h24': h24, 'log_windows': log_windows, 'hours': hours,
+            'spawns_age_min': _sq_age, 'spawns_queried_at': hm(_SPAWNS_Q) if _SPAWNS_Q else None,
+            'm5_stale': bool(_sq_age is not None and _sq_age > 5),
+            'm5_note': (f"m5 window ended at spawns query {hm(_SPAWNS_Q)} ({_sq_age} min ago), not at snapshot time" if _sq_age is not None and _sq_age > 5 else None),
             'started_not_ended_30m': len(open_starts),
-            'note': 'jobs = agents finished in window (spawns.json) when logs stale; median/wasted unknown there' if log_windows else 'jobs = log rows with a start and an end; finished in window',
+            'note': 'jobs = agents finished in window (spawns.json) when logs stale; median/avg/wasted from completed spawn durations (n labelled)' if log_windows else 'jobs = log rows with a start and an end; finished in window',
             # v30: headline windows are fresh from spawns.json when log_windows
             # is set; stale=True made the page pill the fresh numbers amber.
             'stale': log_stale and not log_windows, 'log_stale': log_stale,
@@ -815,7 +835,7 @@ def noema(jl, sx):
             'mirror': mirror, 'mirror_ok': mirror_ok,
             'github_stale': gh_stale, 'github_stale_since': gh_stale_since, 'github_error': gh_error,
             'mirror_note': 'sz-jobs mirrors plans/ under section-zero/jobs/; B036.json absent by rule (beat .json is a machine copy only)',
-            'joblist_rows': None,  # v9: CTX_JOBLIST has no Noema rows by design; real Noema stats = STATS-NOEMA.csv
+            'joblist_rows': None, 'joblist_rows_note': 'n/a by design — CTX_JOBLIST has no Noema rows; her counts are jobfile/stats below',  # v68: bare null read as missing data
 
             'stats': sx.get('noema_file') if isinstance(sx, dict) else None, 'stats_source': 'plans/context/STATS-NOEMA.csv',
             'branch_commits_today': ncom, 'branches': branches,
@@ -1322,7 +1342,7 @@ def flow(bt, lv):
     return {'stages': [
         {'stage': 'OBSERVE', 'what': 'beat files with a pass', 'n': tally.get('pass_done', 0) + tally.get('reviewed', 0) + tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None},
         {'stage': 'PLAN', 'what': 'plan-ready beats', 'n': tally.get('plan_ready', 0), 'of': sum(tally.values()) if tally else None, 'docs': len(plans)},
-        {'stage': 'EXECUTE', 'what': 'collections live', 'n': len(lv.get('fragments', [])) if isinstance(lv, dict) and 'fragments' in lv else None},
+        {'stage': 'EXECUTE', 'what': 'live fragments (staged film in film_pipeline)', 'n': len(lv.get('fragments', [])) if isinstance(lv, dict) and 'fragments' in lv else None, 'live_len': lv.get('film_len') if isinstance(lv, dict) else None},
         {'stage': 'VERIFY', 'what': 'job reviews last hour', 'n': _meta.get('reviewed_last_hour', 0),
          'all': _meta.get('reviewed', 0), 'effective_last_hour': _meta.get('effective_last_hour', 0),
          'source_age_h': _v_age, 'source_stale': bool(_v_age is not None and _v_age > 0.5),
@@ -1370,7 +1390,25 @@ def lanes():
                 jid = re.search(r'([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)+)', c[4])
                 bars.append({'job': jid.group(1) if jid else c[2], 'swarm': fam(c[3]), 'a': round(max(0, (a - lo).total_seconds() / 60), 2), 'b': 60, 'state': 'running', 'ghost': is_ghost(jid.group(1) if jid else None, c[1], AGENTS, m.group(1)),
                              'age_min': round((NOW - a).total_seconds() / 60, 1)})
+    # v68: batch reviews stamp identical start/end on many rows (13:37: four
+    # bars a=9.12 b=14.12, three a=35.12) — 15 identical-looking bars hid that
+    # these are review batches, not 15 separate runs. Collapse same a/b/state
+    # into one bar with count + job list deepest.
+    _bars_total = len(bars); _collapsed = {}
+    for _b in bars:
+        if _b.get('state') == 'running':
+            _collapsed[('run', _b.get('job'))] = _b; continue
+        _k = (_b.get('a'), _b.get('b'), _b.get('state'))
+        if _k in _collapsed:
+            _c = _collapsed[_k]; _c['count'] = _c.get('count', 1) + 1
+            _c.setdefault('jobs', [_c['job']]).append(_b.get('job'))
+            _c['job'] = f"{_c['count']} reviewed in one batch"
+        else:
+            _collapsed[_k] = dict(_b)
+    bars = sorted(_collapsed.values(), key=lambda x: (x.get('a') or 0, x.get('b') or 0))
     return {'window_min': 60, 'start': hm(lo), 'end': hm(NOW), 'bars': bars, 'cap_min': 5,
+            'bars_total': _bars_total, 'bars_shown': len(bars),
+            'bars_note': 'bar = review window from job-file review block; identical batch stamps collapsed with count (jobs deepest); running bars are claim windows',
             'source': {'file': 'plans/jobs/ctx/*.md review blocks (finish times)', 'read_at': hm(NOW),
                        'also': 'job-file running rows · STATS.csv frozen ' + hm(mtime(sf))}}
 
@@ -1550,6 +1588,129 @@ def origins(jl, sx, nq):
     return {'rows': rows, 'source': {'file': 'QUEUE.md + HQ.json + STATS.csv + LEARNING_LOG.md + review/obs + Noema HQ', 'read_at': hm(NOW)}}
 
 # ---------------- v11: video tree (Hadi 15:51) — units > collections > beats, completeness, links, sync ----------------
+# ---------------- film pipeline (v69, DASH-FILMPIPE-1410) ----------------
+# Hadi 14:03 asked what the dashboard's privilege is for. The team's real bottleneck was never on the
+# top screen: live film 4:38 unchanged since 2026-12-11 11:02 while 5,000+ jobs finished and plan-ready
+# rose to 72. This panel follows a beat from plan-ready -> build row done -> landed on staging -> live,
+# and seconds live vs staged. All numbers from files (beat scorer, job files, stage ledgers) or the
+# GitHub root JSON / fragments (cached by head sha: one read per head change, not per run).
+FILM_CACHE = os.path.join(OUTDIR, 'film_cache.json')
+BUILD_RE = re.compile(r'^(SKEL|SKEL-FIX|ATOM|EXEC-ATOM|EXEC|LAYER|ALT-ADD|ALT-MERGE|ALT-SEQUENCE)\b', re.I)
+def _beats_of(txt):
+    out = set()
+    for a, b in re.findall(r'B(\d{3})[a-z]?\s*[-\u2013]\s*B?(\d{3})', txt or ''):
+        if 0 < int(b) - int(a) < 15:
+            out |= {'B%03d' % i for i in range(int(a), int(b) + 1)}
+    out |= set(re.findall(r'B\d{3}[a-z]?', txt or ''))
+    return out
+def film_pipeline(bt, lv):
+    import gh as G, base64
+    fc = {}
+    try: fc = json.load(open(FILM_CACHE))
+    except Exception: fc = {}
+    beats_ = (bt or {}).get('beats') or [] if isinstance(bt, dict) else []
+    ready = sorted(b['id'] for b in beats_ if b.get('s') == 4)
+    total = len(beats_)
+    # build rows from job files (front matter only)
+    build_done, build_any = {}, {}
+    for fp in glob.glob(P + '/jobs/ctx/*.md'):
+        try: h = open(fp, encoding='utf-8', errors='replace').read(1500)
+        except Exception: continue
+        mi = re.search(r'^id:\s*(\S+)', h, re.M); ms = re.search(r'^status:\s*(\S+)', h, re.M)
+        mf = re.search(r'^family:\s*(\S+)', h, re.M); mb = re.search(r'^beat:\s*(.*)$', h, re.M)
+        jid = mi.group(1) if mi else ''
+        if not (BUILD_RE.match(jid) or (mf and BUILD_RE.match(mf.group(1)))): continue
+        bs = _beats_of((mb.group(1) if mb else '') + ' ' + jid)
+        st = (ms.group(1) if ms else '').lower()
+        for b in bs:
+            build_any.setdefault(b, []).append(jid)
+            if st.startswith('done') or st in ('landed', 'landed-staging'):
+                build_done.setdefault(b, []).append(jid)
+    # landed on staging: stage ledgers (written only after the ref PATCH 200)
+    landed, last_batch = {}, None
+    for lf in sorted(glob.glob(P + '/jobs/ledger/stage-*.json')):
+        try: ents = json.load(open(lf))
+        except Exception: continue
+        m = re.search(r'stage-(\d{8})-(\d{6})', lf)
+        bt_ = datetime.datetime.strptime(m.group(1) + m.group(2), '%Y%m%d%H%M%S').replace(tzinfo=TZ) if m else None
+        for e in ents if isinstance(ents, list) else []:
+            for b in _beats_of(str(e.get('job_id')) + ' ' + str(e.get('what', ''))[:80]):
+                landed.setdefault(b, bt_)
+            if bt_: last_batch = bt_
+    # live beats: beat ids in the live fragments, cached per live head sha
+    live_head = (lv or {}).get('head') if isinstance(lv, dict) else None
+    # Fragments are read one at a time and kept per head (reader cap returns synthetic 304: stop, finish on
+    # later runs); the list counts only when every live fragment is read. One call per fragment per live head.
+    if fc.get('live_head') != live_head:
+        fc.update({'live_head': live_head, 'live_frag_beats': {}, 'live_film_time': None})
+    fb = fc.setdefault('live_frag_beats', {})
+    frags_ = [f for f in ((lv or {}).get('fragments') or []) if not f.startswith('alt-')] if isinstance(lv, dict) else []
+    if live_head and not gh_blocked():
+        for fn_ in frags_:
+            if fn_ in fb: continue
+            st_, cur = G.call('GET', f'/repos/{REPO}/contents/{FRAG_DIR}/{fn_}?ref={VIDEO}')
+            if st_ != 200 or not isinstance(cur, dict) or not cur.get('content'): break
+            fb[fn_] = [b.get('id') for b in json.loads(base64.b64decode(cur['content'])).get('beats', []) if isinstance(b, dict) and b.get('id')]
+        if not fc.get('live_film_time'):
+            st_, cs_ = G.call('GET', f'/repos/{REPO}/commits?sha={VIDEO}&path={ROOT_PATH}&per_page=1')
+            if st_ == 200 and isinstance(cs_, list) and cs_:
+                fc['live_film_time'] = datetime.datetime.fromisoformat(cs_[0]['commit']['committer']['date'].replace('Z', '+00:00')).astimezone(TZ).isoformat()
+    live_beats = sorted({i for f in frags_ for i in fb.get(f, [])}) if frags_ and all(f in fb for f in frags_) else None
+    live_frags_read = sum(f in fb for f in frags_)
+    # staged runtime: root JSON duration at muse/sz-next, refreshed at most every 15 min
+    stg = (lv or {}).get('staging') or {}
+    staged = fc.get('staged_seconds'); staged_at = fc.get('staged_read_at')
+    try: age = (NOW - datetime.datetime.fromisoformat(staged_at)).total_seconds() / 60 if staged_at else 999
+    except Exception: age = 999
+    if (age > 15 and fc.get('staged_head') != stg.get('head')) and not gh_blocked():
+        st_, cur = G.call('GET', f'/repos/{REPO}/contents/{ROOT_PATH}?ref=muse/sz-next')
+        if st_ == 200:
+            staged = round(float(json.loads(base64.b64decode(cur['content']))['duration']), 1)
+            fc.update({'staged_seconds': staged, 'staged_head': stg.get('head'), 'staged_read_at': NOW.isoformat()})
+            staged_at = fc['staged_read_at']
+    try: json.dump(fc, open(FILM_CACHE, 'w'))
+    except Exception: pass
+    live_s = (lv or {}).get('film_seconds')
+    lset = set(live_beats or [])
+    ready_no_build = [b for b in ready if b not in build_any]
+    ready_built = [b for b in ready if b in build_done]
+    staged_beats = sorted(landed)
+    staged_not_live = [b for b in staged_beats if b not in lset] if live_beats is not None else None
+    # how long staging has been ahead: oldest landed stage batch newer than the last commit that changed the
+    # live ROOT JSON (the film), not the live branch head (HQ commits move that head without changing the film).
+    lh = None
+    try: lh = datetime.datetime.fromisoformat(fc['live_film_time']) if fc.get('live_film_time') else None
+    except Exception: lh = None
+    ahead = [t for t in landed.values() if t and lh and t > lh]
+    ahead_min = round((NOW - min(ahead)).total_seconds() / 60) if ahead else (None if lh is None else 0)
+    def mmss(x): return None if x is None else '%d:%02d' % (int(x) // 60, int(x) % 60)
+    _ah = ahead_min or 0
+    red = bool((staged is not None and live_s is not None and staged - live_s > 1 and _ah > 60) or ready_no_build)
+    _known_live = sorted({i for f in frags_ for i in fb.get(f, [])})  # v72: partial frag read still names known live beats
+    _all_ids = sorted(b['id'] for b in beats_)
+    return {'beats_total': total, 'plan_ready': len(ready), 'plan_ready_with_build_done': len(ready_built),
+            'plan_ready_no_build_done_ids': [b for b in ready if b not in build_done][:40],
+            'beats_not_build_done_ids': [b for b in _all_ids if b not in build_done][:40],
+            'build_done_not_landed_ids': [b for b in sorted(build_done) if b not in landed][:60],
+            'landed_not_build_done_ids': [b for b in staged_beats if b not in build_done][:60],
+            'beats_live_known': len(_known_live), 'beats_live_known_ids': _known_live[:60],
+            'live_frag_missing': [f for f in frags_ if f not in fb],
+            'staged_not_live_max': len([b for b in staged_beats if b not in set(_known_live)]),
+            'plan_ready_no_build_row': len(ready_no_build), 'plan_ready_no_build_ids': ready_no_build[:40],
+            'beats_build_done': len([b for b in _all_ids if b in build_done]), 'beats_landed_staging': len([b for b in _all_ids if b in landed]),
+            'build_done_tokens_raw': len(build_done), 'landed_tokens_raw': len(staged_beats),
+            'counts_note': 'beats_build_done/landed count only the 124 beat ids; *_tokens_raw include sub-beat tokens (B023b etc.) from job ids',
+            'beats_live': len(live_beats) if live_beats is not None else None,
+            'staged_not_live': len(staged_not_live) if staged_not_live is not None else None,
+            'staged_not_live_ids': (staged_not_live or [])[:60],
+            'live_seconds': live_s, 'live_len': mmss(live_s), 'staged_seconds': staged, 'staged_len': mmss(staged),
+            'staged_read_at': (staged_at or '')[11:16] or None,
+            'staging_ahead_min': ahead_min, 'last_stage_batch': hm(last_batch) if last_batch else None,
+            'red': red, 'live_film_changed': (datetime.datetime.fromisoformat(fc['live_film_time']).strftime('%m-%d %H:%M') if fc.get('live_film_time') else None), 'live_frags_read': f'{live_frags_read}/{len(frags_)}',
+            'red_why': ('staged ahead of live %d min' % _ah if (staged and live_s and staged - live_s > 1 and _ah > 60) else '') + (('; ' if _ah > 60 else '') + '%d plan-ready beats have no build row' % len(ready_no_build) if ready_no_build else ''),
+            'note': 'plan-ready = Context scorer (beat files); build row = SKEL/ATOM/EXEC/LAYER/ALT job file, done = status done*; landed = jobs/ledger/stage-*.json (written after ref PATCH 200); live = beat ids in live fragments at live head; staged = root JSON duration on muse/sz-next',
+            'source': {'file': 'beat scorer + plans/jobs/ctx/*.md + plans/jobs/ledger/stage-*.json + GitHub live fragments / sz-next root JSON (cached by head)', 'read_at': hm(NOW)}}
+
 def video_tree():
     import base64, tree as TR
     # v32: root fetch by branch name missed the 10-min cache (live() caches
@@ -1685,7 +1846,8 @@ def noema_effect():
         _x = re.findall(r'^(\d\d:\d\d)[^\n]*?noema xchk: (\d+), agree (\d+)/(\d+)', open(GOAL_HF + '/dispatcher/LOG.md', errors='ignore').read(), re.M)
         if _x:
             _a, _n = int(_x[-1][2]), int(_x[-1][3])
-            r['xchk'] = {'at': _x[-1][0], 'agree': _a, 'n': _n, 'source': 'goal hidden_files/dispatcher/LOG.md'}
+            _xa = round((NOW - NOW.replace(hour=int(_x[-1][0][:2]), minute=int(_x[-1][0][3:5]), second=0, microsecond=0)).total_seconds() / 60)
+            r['xchk'] = {'at': _x[-1][0], 'agree': _a, 'n': _n, 'age_min': _xa, 'stale': _xa > 45, 'source': 'goal hidden_files/dispatcher/LOG.md'}
             if _n >= 5 and _a / _n < 0.7 and r['effective']:
                 r['effective'] = False
                 r['xchk']['note'] = f'self-review verdicts not confirmed: Ravi cross-check agrees {_a}/{_n} (<70%), so her yes verdicts do not count'
@@ -1714,6 +1876,7 @@ def main():
     ln = panel('lanes', lanes)
     og = panel('origins', lambda: origins(jl, sx, nq))
     vt = panel('tree', video_tree)
+    fp_ = panel('film_pipeline', lambda: film_pipeline(bt, lv))
     # v30: headline truth = the one live scan (see jobfile_review_scan).
     # jobstats cache stays only for rail/ghost fields it alone computes.
     if isinstance(jf, dict) and 'error' not in jf and isinstance(sw, dict) and sw.get('scan'):
@@ -2120,7 +2283,7 @@ def main():
     except Exception:
         pass
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
-            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
+            'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt, 'film_pipeline': fp_,
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
             'panel_times_s': PANEL_TIMES, 'cache': _PC.stats(),
             'cache_note': 'v65 per-file parse cache keyed by input mtime+size (jobrec/ready/beatscore); changed input = miss, never stale; aggregations live'}
@@ -2231,9 +2394,30 @@ def main():
             # parens/x-y, so scan fell back to 11:42 and read stale 19m /
             # running null at 12:00 while LOG landed every minute at 6/6.
             # Count row ids in the busy segment (up to the next ' · ').
-            _bd = re.search(r'slots (\d+) · busy ([^·]*)', _cand)
+            # v70: format drifted again 13:50 to '- HH:MM dispatcher E:
+            # slots 6, busy 3271/3259 build + 3223 review (...). Finished:'
+            # (comma, not '·') — scan fell back to 13:45, log_age 28 stale,
+            # running null at 14:13 while LOG landed every few minutes.
+            # Accept either separator; stop the busy segment at '. Finished'
+            # so finished-row ids never inflate the busy count.
+            # v73: format drifted 15:00 to 'HH:MM dispatcher E · slots 4 ·
+            # busy 3361(build) 3157(build) · finished:' and 'slots 6 (load..)
+            # · busy 6/6: ...' — scan fell back to 14:51, log_age 23 stale,
+            # running null at 15:13 while LOG landed every few min at 6/6.
+            # Accept 'slots N [(...)] · busy [x/y: ]ids'; no cap at slots,
+            # an over-SLOTS busy list (15:11: 5 ids, slots 4) is the delta.
+            _bd73 = re.search(r'slots (\d+)(?: \([^)]*\))? · busy (?:(\d+)/(\d+): )?([^·]*)', _cand)
+            if _bd73:
+                _ids73 = set(re.findall(r'\b\d{4}\b', _bd73.group(4).split('. Finished')[0]))
+                _run73 = int(_bd73.group(2)) if _bd73.group(2) else len(_ids73)
+                if _run73:
+                    class _M73:
+                        def __init__(s, a, b): s._g = (a, b)
+                        def group(s, i): return s._g[i - 1]
+                    _m = _M73(str(_run73), _bd73.group(1))
+            _bd = re.search(r'slots (\d+)[·,] busy ([^·]*)', _cand) if not _m else None
             if _bd:
-                _ids = set(re.findall(r'\b\d{4}\b', _bd.group(2)))
+                _ids = set(re.findall(r'\b\d{4}\b', _bd.group(2).split('. Finished')[0]))
                 if _ids:
                     class _M61:
                         def __init__(s, a, b): s._g = (a, b)
@@ -2306,7 +2490,7 @@ def main():
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
-                           'delta_reliable': not bool(_wage is not None and (_wage > 15 or _wage < 0)), 'log_future_stamp': bool(_tm and _wd > NOW), 'log_future_min': max(0, -_wage) if _wage is not None else None,
+                           'delta_reliable': not bool(_wage is not None and (_wage > 15 or _wage < 0)), 'log_future_stamp': bool(_tm and _wd > NOW + datetime.timedelta(minutes=2)), 'log_future_min': round((_wd - NOW).total_seconds() / 60, 1) if _tm and _wd > NOW else 0,  # v68: 1-min rounding (log 13:38 read 13:37) flagged future + churned flags 0848/1105; >2m only
                            'source': 'dispatcher/LOG.md last slots line + dispatcher/SLOTS (agents_running_all = spawns, incl. side chats)'}
     except Exception as e:
         errors.append(f'workers: {type(e).__name__}: {e}')
@@ -2386,15 +2570,15 @@ def main():
         # v46: status is an append-only history ('escalated ...; closed 04:15 ...'),
         # so the LAST state wins: 0331-1 closed 04:15 read open+escalated (8/5/7
         # vs true 7/4/8 at snapshot 241). Closed anywhere after ';' closes the row.
-        def _closed(f):
+        def _closed(f):  # v71: 'open; terminal closed 14:05' (1358-1) read open=1
             s = f['status'].lower()
-            return s.startswith('closed') or '; closed' in s
+            return s.startswith('closed') or '; closed' in s or '; terminal closed' in s
         for f in fl:
             f['closed'] = _closed(f)
             # v55: last state wins for open/escalated too — history rows
             # 'open; escalated 08:30' counted open-not-escalated (tile
             # open6/escalated3 vs rows 5 escalated + 1 open at 08:40).
-            _states = re.findall(r'(?:^|;)\s*(closed|escalated|open|parked)\b', f['status'].lower())  # v64: parked = handed to a dated ready-to-check item, never re-escalated
+            _states = re.findall(r'(?:^|;)\s*(?:terminal\s+)?(closed|escalated|open|parked)\b', f['status'].lower())  # v71 terminal closed  # v64: parked = handed to a dated ready-to-check item, never re-escalated
             f['state'] = _states[-1] if _states else ('closed' if f['closed'] else 'open')
             if f['closed']:
                 f['escalate_due'] = False
@@ -2470,8 +2654,14 @@ def main():
                 _cnt[x['job']] = _cnt.get(x['job'], 0) + 1; x['job'] = f"{x['job']} #{_cnt[x['job']]}"
         if _jr and isinstance(snap.get('quality'), dict):
             q = snap['quality']
+            _lja = round((NOW.timestamp() - _jr[-1]['end_ts']) / 60) if _jr else None  # v68 before pop
             for x in _jr: x.pop('end_ts', None)
             q['last_jobs'] = _jr[-16:]
+            # v68: chart ended 13:21 on a 13:37 snapshot with no age shown —
+            # read as current. Age + stale label beside it.
+            q['last_jobs_age_min'] = _lja
+            q['last_jobs_stale'] = bool(_lja is not None and _lja > 15)
+            q['last_jobs_age_note'] = (f'newest job-only completion {_lja} min ago' + (' — STALE, no job worker completed since' if q['last_jobs_stale'] else '')) if _lja is not None else None
             q['last_jobs_minutes_missing'] = 0
             q['last_jobs_excluded'] = _excl
             # tiles OVER 5 / OVER 10 / MED/AVG move to the same job-only spawn universe;

@@ -14,7 +14,7 @@ plans/context/completeness.py. A row counts only on real content (clock = measur
 rows, concepts = C### id, Hadi = dated quote or 'none found', AUD/ASSET >=3 rows, HAND >=2, ...);
 a heading alone NEVER counts. Rows can be None = not applicable (frames after B040, live after B039).
 Score = met / applicable. This module only builds the hierarchy: groups > units > collections > beats,
-links, and the sync check. Groups = Context's 6 talking-point units (completeness.py UNITS).
+links, and the sync check. Groups = the 21 context units of plans/context/UNITS.md (completeness.py UNITS, since 2026-12-12 14:55).
 """
 import os, re, glob, json, hashlib
 
@@ -125,7 +125,7 @@ def build(ctx_dir, root_json, final_script, remote_tree, now_hm):
                 if cc['beat_list']: u2['collections'].append(cc)
             u2.update(agg([b['id'] for b in gb])); u2['beats'] = len(gb)
             ul.append(u2)
-        groups.append({'id': f'G{gi+1}', 'name': gname, 'units': gunits, 'first': gfirst, 'last': glast,
+        groups.append({'id': f'U{gi+1}', 'name': gname, 'units': gunits, 'first': gfirst, 'last': glast,
                        **agg(gids), 'unit_list': ul})
     try:
         import arc as ARC
