@@ -228,6 +228,9 @@ Each plan (plans/B0xx-0yy.md) states pass, fail or n/a for each line, with the t
 
 - [ ] 3D readable: true-3D data only, 13 arrows/5–8 labels, rays ≥9 px / axes ≥4 px / leaders ≥3 px at 720p, ≥2 depth cues, 0 labelled occluded, FOV in JSON (`space3d_census.py`, SPACE3D.md).
 
+**Narration speed (§13)**
+- [ ] Running rate 110–140 wpm over ≥30 s window (flag >170); speech 140–170 wpm; voice 4.8–5.4 syl/s; density ≤75%; new term ≤140 wpm + ≥0.6 s pause (`narration_census.py`, NARRATION.md).
+
 **Timing estimate:** use only category medians (n, IQR) from tldr/STATS.md; write "no measurement" otherwise.
 
 ---

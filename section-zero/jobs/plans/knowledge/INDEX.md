@@ -14,4 +14,6 @@
 | 10) 3D data/space readability | 3D only for true 3D data; 13 arrows, 5–8 labels; rays ≥9 px, axes ≥4 px, leaders ≥3 px at 720p (≥1 px phone); ≥2 depth cues; 0 labelled occluded; FOV in JSON | `plans/knowledge/SPACE3D.md` |
 | Voice: fal cloned voice | fal only for Hadi-approved final wording; pace 4.8–5.4 syl/s; in-take gaps 0.4–0.7 s; never time-stretch; exaggeration 0.62, cfg 0.30, temperature 0.70 | `plans/knowledge/VOICE_FAL.md` |
 
-Rotation (learning loop): 11) narration speed for learning · 12) colour and emphasis. When exhausted, re-open the doc with the weakest sources or the most breaches found by reviews.
+| 11) Narration speed for learning | Running 110–140 wpm over ≥30 s window (flag >170, hard >190); speech 140–170 wpm; voice 4.8–5.4 syl/s; density ≤75%; new term ≤140 + ≥0.6 s pause | `plans/knowledge/NARRATION.md` |
+
+Rotation (learning loop): 12) colour and emphasis. When exhausted, re-open the doc with the weakest sources or the most breaches found by reviews.
