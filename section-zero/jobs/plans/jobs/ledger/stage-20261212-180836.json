@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B059-4",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B059-4: B059 pulses on boats (13 rays+chips, film 384.084), properties (4 slot chips, 385.084), dimensions (3 axes, 387.959), 20 ms before measured onsets",
+  "files": [
+   "system/scenes/section-zero/b056-060.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4a6150ee530e8e2fab6a996f8887f14563ebcc41"
+ }
+]

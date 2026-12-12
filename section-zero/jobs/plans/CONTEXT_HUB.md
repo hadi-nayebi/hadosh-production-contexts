@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-12 17:59 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 17:36 EST.
+Updated 2026-12-12 18:07 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-12 18:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **125** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **5401** files — done 2761 · to review 22 · claimed 2 · pending 708 · deferred 1133 · blocked 9 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 98 · ineffective 1 · machine-checked 16 · needs-target 22 · no-change 1 · pending-redo 1 · review-failed 83 · reviewed-ineffective 7 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-approval 41 · waiting-context 249 · waiting-hadi 36 · withdrawn 1
-- Ready to plan: **94 / 125** beats · average completeness 87.5%
+- Jobs: **5425** files — done 2767 · to review 38 · claimed 3 · pending 709 · deferred 1133 · blocked 9 · blocked-asset 2 · blocked-design 1 · done-skip 1 · duplicate 98 · ineffective 1 · machine-checked 16 · needs-target 22 · no-change 1 · pending-redo 1 · redo 1 · review-failed 83 · reviewed-ineffective 9 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 205 · waiting-approval 41 · waiting-context 246 · waiting-hadi 36 · withdrawn 1
+- Ready to plan: **93 / 125** beats · average completeness 87.1%
 - Noema findings folded in: 122 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
 - Video edits never happen here: EXECUTE jobs work on `muse/sz-next`; only Ravi fast-forwards `muse/section-zero-polish` (live).
@@ -33,9 +33,9 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
 | `muse/section-zero-polish` | LIVE | the film: player + scene JSON + assets, linked in the video description. Ravi fast-forwards it from sz-next after phone + ear check. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
-| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-12 17:03 `f2b09b4` | n/a (video, not context) |
-| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-12 17:06 `b3ff653` | this is the hub |
-| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-12 16:57 `b0b3f51` | reads hub; no context of its own |
+| `muse/sz-next` | STAGING | ALL video work in progress: parity, skeletons, atoms, assets, player. EXECUTE jobs write here, serialized. | 12-12 18:03 `b6404ce` | n/a (video, not context) |
+| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-12 18:05 `7d4c17e` | this is the hub |
+| `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-12 17:43 `eac4df4` | reads hub; no context of its own |
 | `muse/sz-noema-ctx` | HELD | Noema shared job docs + patches (N-SHARE 19:29, n-099; grew to 8c45088 21:14). | 12-11 21:14 `8c45088` | OPEN: integrate jobs/noema-ravi-fix/ into sz-jobs via job 2662, then archive · last check: 836 text files only here (e.g. JOB-B011-015.md, JOB-B016-020.md, JOB-B021-025.md), 349 older copies of files sz-jobs has |
 | `muse/sz-beat-B040` | HELD | B040 build diverged from live. | 12-11 11:05 `6bcf6c5` | OPEN: merge into sz-next, then archive |
 | `muse/sz-beat-B036-parity` | HELD | old B036 R2 snapshot, superseded by sz-next (B037+ landed there 2026-12-11 20:56). | 12-11 19:37 `20f0e19` | archive tag exists; branch delete pending Ravi (condition already met, not same commit as sz-next) |
@@ -86,17 +86,17 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 72 | 4 | 0 | UPDF-CTX-1517 (17:52) |
-| 2 | 1D | B009–B020 | 12/12 | 53 | 1 | 36 | TLDR-1742 (17:49) |
-| 3 | 2D | B021–B035 | 15/15 | 56 | 0 | 89 | LEARN-VERIFY-6225 (17:47) |
+| 2 | 1D | B009–B020 | 12/12 | 52 | 0 | 36 | TLDR-1742 (17:49) |
+| 3 | 2D | B021–B035 | 15/15 | 54 | 0 | 82 | TLDR-1757 (18:05) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | LAYER-B047-2 (15:37) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | GAPCLOSE-B049-1725 (17:47) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CONVERGE-1805 (18:07) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | LAYER-B054-4 (17:27) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | LAYER-B055-1 (13:46) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | LAYER-B061-4 (17:57) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B066-4 (17:52) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | LAYER-B062-3 (18:05) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B067-2 (18:05) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | LAYER-B082-1 (16:12) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | CTX-HAND-B082d>B083 (11:44) |
-| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B087-1 (17:47) |
+| 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | LAYER-B088-1 (18:05) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | CTX-HAND-B094>B094a (12:14) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 100 | 6 | 0 | CTX-ASSET-B094e (11:11) |
 | 15 | Directions keep producing | B095–B102 | 6/6 | 100 | 6 | 0 | CTX-ASSET-B102 (11:31) |
@@ -107,8 +107,11 @@ ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime que
 
 ## Recent
 
-Last 20 commits on sz-jobs (cached 2026-12-12 17:36 EST):
+Last 20 commits on sz-jobs (cached 2026-12-12 18:07 EST):
 
+- 12-12 18:05 `7d4c17e` Muse (Ravi): batch 18:05:32: 11 jobs (+340 -71 lines, 56 files)
+- 12-12 18:02 `7e454ec` Muse (Ravi): batch 18:02:48: 6 jobs (+140 -32 lines, 17 files)
+- 12-12 18:01 `cbd337e` Muse (Ravi): batch 18:01:45: 12 jobs (+1170 -475 lines, 82 files)
 - 12-12 17:33 `f1104ae` Muse (Ravi): batch 17:33:13: 3 jobs (+40 -11 lines, 7 files)
 - 12-12 17:32 `498e54c` Muse (Ravi): batch 17:32:07: 4 jobs (+236 -56 lines, 37 files)
 - 12-12 17:24 `a5290ba` Muse (Ravi): batch 17:24:35: 4 jobs (+77 -9 lines, 7 files)
@@ -126,22 +129,19 @@ Last 20 commits on sz-jobs (cached 2026-12-12 17:36 EST):
 - 12-12 16:32 `5e961ce` Muse (Ravi): batch 16:32:27: 2 jobs (+114 -26 lines, 19 files)
 - 12-12 16:29 `7000dea` Muse (Ravi): batch 16:29:24: 3 jobs (+55 -0 lines, 5 files)
 - 12-12 16:26 `5d0192c` Muse (Ravi): batch 16:26:08: 4 jobs (+491 -297 lines, 25 files)
-- 12-12 16:23 `b5cf51d` Muse (Ravi): batch 16:23:52: 10 jobs (+177 -29 lines, 22 files)
-- 12-12 16:20 `97d3b78` Muse (Ravi): batch 16:20:13: 7 jobs (+396 -35 lines, 24 files)
-- 12-12 16:17 `3d1cfd8` Muse (Ravi): batch 16:17:15: 4 jobs (+395 -83 lines, 66 files)
 
 Recently finished locally:
 
+- 18:04 LAYER-B059-4 (B059, done-unreviewed)
+- 18:03 LAYER-B059-2 (B059, done-unreviewed)
+- 18:02 LAYER-B066-4 (B066, done-unreviewed)
 - 17:57 LAYER-B061-4 (B061, done-unreviewed)
-- 17:50 LAYER-B059-2 (B059, done-unreviewed)
 - 17:49 LAYER-B061-3 (B061, done)
 - 17:47 LAYER-B087-1 (B087, done-unreviewed)
 - 17:46 LAYER-B060-3 (B060, done)
 - 17:43 LAYER-B058-3 (B058, done)
 - 17:40 LAYER-B066-3 (B066, done)
-- 17:36 LAYER-B061-2 (B061, done-unreviewed)
 - 17:27 LAYER-B054-4 (B054, done-unreviewed)
-- 17:23 LAYER-B058-4 (B058, done-unreviewed)
 
 ## Cross-project
 
