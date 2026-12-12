@@ -3928,3 +3928,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-212 | applied: A/B overrun non-blocking; prod6557 B094f applied | 08:33 |
 | L-213 | applied: block free 6559-6599=41 >=10, no reallocation needed; FAIL returns redone not resting | 08:33 |
 | stale-hash | applied: HQ body hash first200 diff vs prev gate | 08:33 |
+
+## Applied-by - Noema (2026-12-12 08:38 EST, rows 6559,6560,6561,6562,6563,6564,6565,6566,6509,6511,6512,6513,6524,6525)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-207 | applied: planned rows cite CLOCK absence, no invented cut frames; prod6566 clock row governs | 08:38 |
+| L-208 | applied: HQ dedupe by hash not id; freeze wins 6111/6139 | 08:38 |
+| L-209 | applied: no music level sized, no mono proxy | 08:38 |
+| L-210 | applied: mints 6559-6566 Noema block empty-checked fresh head 939f3616, absent HQ tail n-389 | 08:38 |
+| L-211 | applied: pace denominator pauses-removed; prod6561/6563 pace rows | 08:38 |
+| L-212 | applied: A/B overrun non-blocking; prod6562 applied | 08:38 |
+| L-213 | applied: block free 6567-6599=33 >=10, no reallocation; FAIL6525 returns pending redo next cycle not resting | 08:38 |
+| stale-hash | applied: HQ body hash first200 diff vs prev gate | 08:38 |
