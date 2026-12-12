@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "A/B variants for B082d (ALT-ADD-B082d row 5387, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040.json. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (ZERO GitHub from this worker); fork/rejoin read from local alt-wt skeleton clock (b081-082d.json B082d 559.546-564.845 U06 ARC-11, b083-086a.json B083 starts 564.845), writer re-reads head, adds root variants/assets $include for alt-b082d.json, validates + identity-checks before landing."
+  "A/B variants for B082d (ALT-ADD-B082d row 5387, Hadi 2026-12-11 21:29; countdown circles before the fork, no pop-up cards, 'watch the other version' at the rejoin). Schema: compiler/v2/VARIANTS.md, as landed alt-b040.json. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LOCAL PREP 2026-12-11: ready-to-land for the single sz-next writer (ZERO GitHub from this worker); fork/rejoin read from local alt-wt skeleton clock (b081-082d.json B082d 559.546-564.845 U06 ARC-11, b083-086a.json B083 starts 564.845), writer re-reads head, adds root variants/assets $include for alt-b082d.json, validates + identity-checks before landing.",
+  "SKEL-FIX-B081 (row 5335, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts 558.296666/564.845 (validator alt pin check)."
  ],
  "variants": {
   "alt-b082d": {
@@ -8,7 +9,7 @@
    "job": "ALT-ADD-B082d",
    "fork_beat": "B082d",
    "rejoin_beat": "B083",
-   "fork": 559.546,
+   "fork": 558.296666,
    "rejoin": 564.845,
    "default": "a",
    "decided": null,

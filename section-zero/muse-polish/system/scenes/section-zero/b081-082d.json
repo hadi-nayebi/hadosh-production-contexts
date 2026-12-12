@@ -1,13 +1,14 @@
 {
  "_readme": [
-  "b081-082d: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b081-082d: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B081 (row 5335, 2026-12-12): B081 pace 4.19->4.95 syl/s (new Ravi take, same words); B081-B082d re-timed inside fragment, speech gaps 0.650 s; outer beat boundaries 527.731/564.845 unchanged; gap B082d->B083 now 1.999 s owed to SKEL-FIX-B083 chain; alt-b082/b082b/b082d fork/rejoin re-pins owed (no other fragments in this job)."
  ],
  "beats": [
   {
    "id": "B081",
    "unit": "U06",
    "start": 527.731,
-   "end": 534.551,
+   "end": 533.498833,
    "arc": "ARC-10",
    "written": {
     "narration": "Wood and stone come from nature. We make houses and bricks. Size and speed give us ways to describe things."
@@ -31,8 +32,8 @@
   {
    "id": "B082",
    "unit": "U06",
-   "start": 534.551,
-   "end": 540.502,
+   "start": 533.498833,
+   "end": 539.122667,
    "arc": "ARC-10",
    "written": {
     "narration": "Patrol, sport, and transport cluster together, too. Each describes something people do."
@@ -56,8 +57,8 @@
   {
    "id": "B082a",
    "unit": "U06",
-   "start": 540.502,
-   "end": 548.162,
+   "start": 539.122667,
+   "end": 546.846042,
    "arc": "ARC-10",
    "written": {
     "narration": "Some steps work all across the ball. Among people, the step from man to woman also takes brother to sister, and even king to queen."
@@ -81,8 +82,8 @@
   {
    "id": "B082b",
    "unit": "U06",
-   "start": 548.162,
-   "end": 554.965,
+   "start": 546.846042,
+   "end": 553.698458,
    "arc": "ARC-10",
    "written": {
     "narration": "Other steps do the same: among things people make, boat to boats; among things people do, sail becomes sailed."
@@ -106,8 +107,8 @@
   {
    "id": "B082c",
    "unit": "U06",
-   "start": 554.965,
-   "end": 559.546,
+   "start": 553.698458,
+   "end": 558.296666,
    "arc": "ARC-10",
    "written": {
     "narration": "Each step is one direction, shared by many pairs of words, all over the ball."
@@ -131,7 +132,7 @@
   {
    "id": "B082d",
    "unit": "U06",
-   "start": 559.546,
+   "start": 558.296666,
    "end": 564.845,
    "arc": "ARC-11",
    "written": {
@@ -184,7 +185,7 @@
     ],
     "time": [
      525.597667,
-     532.417667
+     531.3655
     ],
     "why": "SKEL-B081: caption card = the approved words, on black, until picture layers land."
    },
@@ -199,8 +200,8 @@
      720
     ],
     "time": [
-     532.417667,
-     538.368667
+     531.3655,
+     536.989334
     ],
     "why": "SKEL-B082: caption card = the approved words, on black, until picture layers land."
    },
@@ -215,8 +216,8 @@
      720
     ],
     "time": [
-     538.368667,
-     546.028667
+     536.989334,
+     544.712709
     ],
     "why": "SKEL-B082a: caption card = the approved words, on black, until picture layers land."
    },
@@ -231,8 +232,8 @@
      720
     ],
     "time": [
-     546.028667,
-     552.831667
+     544.712709,
+     551.565125
     ],
     "why": "SKEL-B082b: caption card = the approved words, on black, until picture layers land."
    },
@@ -247,8 +248,8 @@
      720
     ],
     "time": [
-     552.831667,
-     557.412667
+     551.565125,
+     556.163333
     ],
     "why": "SKEL-B082c: caption card = the approved words, on black, until picture layers land."
    },
@@ -263,7 +264,7 @@
      720
     ],
     "time": [
-     557.412667,
+     556.163333,
      562.711667
     ],
     "why": "SKEL-B082d: caption card = the approved words, on black, until picture layers land."
@@ -273,8 +274,8 @@
  "assets": {
   "ravi-b081": {
    "src": "assets/audio/voice/placeholder-ravi/B081_ravi.wav",
-   "sha256": "a9b1bcf291df715d64ed14dd8c9ab03a5e82b23bfb93f639528270dcff8c72e3",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B081 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "b6d07ccc3b29f925c5c9819fddc11099097550af98440fbed3007749302dd4cb",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B081 row 5335 re-take: tts speak --speed 150, -50 dB end trim, two-pass loudnorm -20.6 LUFS TP -1.5, words == final_script B081 exactly, not time-stretched, ASR small.en exact). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b081": {
    "src": "assets/skeleton/captions/B081.png",
@@ -338,11 +339,11 @@
     "id": "voice-b081",
     "asset": "ravi-b081",
     "time": [
-     527.981,
-     534.350667
+     528.113396,
+     533.270354
     ],
     "gain": 0.891,
-    "why": "B081 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B081 line, Ravi placeholder re-take (SKEL-FIX-B081 row 5335, pace 4.19->4.95 syl/s), onset = B080 speech end + 0.650 s gap. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b081",
@@ -353,8 +354,8 @@
     "id": "voice-b082",
     "asset": "ravi-b082",
     "time": [
-     534.801,
-     540.301875
+     533.748833,
+     539.249708
     ],
     "gain": 0.891,
     "why": "B082 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -368,8 +369,8 @@
     "id": "voice-b082a",
     "asset": "ravi-b082a",
     "time": [
-     540.752,
-     547.961792
+     539.372667,
+     546.582459
     ],
     "gain": 0.891,
     "why": "B082a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -383,8 +384,8 @@
     "id": "voice-b082b",
     "asset": "ravi-b082b",
     "time": [
-     548.412,
-     554.764875
+     547.096042,
+     553.448917
     ],
     "gain": 0.891,
     "why": "B082b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -398,8 +399,8 @@
     "id": "voice-b082c",
     "asset": "ravi-b082c",
     "time": [
-     555.215,
-     559.345625
+     553.948458,
+     558.079083
     ],
     "gain": 0.891,
     "why": "B082c line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -413,8 +414,8 @@
     "id": "voice-b082d",
     "asset": "ravi-b082d",
     "time": [
-     559.796,
-     564.645042
+     558.546666,
+     563.395708
     ],
     "gain": 0.891,
     "why": "B082d line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

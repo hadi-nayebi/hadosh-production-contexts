@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "b076-080: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b076-080: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B077 (row 5329, 2026-12-12): premise reversed on re-measure - old take pace 5.61 syl/s speech-only (28 hand syl / 4.995 s net, -35 dBFS d=0.05), above band 4.8-5.4 (SKEL-REALCHECK 4.73 used 26 heuristic syl, pauses >=0.2 s only). New slower Ravi TTS take (speed 105 generation setting, same final_script words, never time-stretched, no clone), pace 4.97; voice-b077 clip 494.906-501.046 -> 494.767604-501.049229 so gaps B076->B077 0.962->0.650 s and B077->B078 0.862->0.657 s. Beat/caption/alt fork-rejoin unchanged (beat start 494.656, end 501.246)."
  ],
  "beats": [
   {
@@ -283,8 +284,8 @@
   },
   "ravi-b077": {
    "src": "assets/audio/voice/placeholder-ravi/B077_ravi.wav",
-   "sha256": "b17fbbcc57542b0b772fdc91d2629434aabec0c69f5af38c43a9a80d68d8d3f8",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B077 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "397bcfb19c77faf70a7129330e6d16f51b7057aeec1660e5f0a82bbb581033a9",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B077 re-take (tts speak --speed 105, words == final_script B077 exactly, ASR-verified, not time-stretched, no clone voice; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, 48 kHz mono 24-bit, 6.281625 s, lead/trail 0/0, pace 28 hand syl / 5.6345 s net speech = 4.97 syl/s at -35 dBFS d=0.05, band 4.8-5.4; -20.93 LUFS, peak -1.5 dBFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b077": {
    "src": "assets/skeleton/captions/B077.png",
@@ -353,11 +354,11 @@
     "id": "voice-b077",
     "asset": "ravi-b077",
     "time": [
-     494.906,
-     501.046417
+     494.767604,
+     501.049229
     ],
     "gain": 0.891,
-    "why": "B077 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B077 line, Ravi placeholder re-take (SKEL-FIX-B077: pace 5.61->4.97 syl/s speech-only), clip pinned for 0.650 s gap after B076 speech end (494.117604) and 0.657 s before B078 onset (501.706708); beat/caption unchanged. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b077",

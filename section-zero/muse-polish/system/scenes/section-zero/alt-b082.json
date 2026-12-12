@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "A/B variants for B082 (ALT-ADD-B082 landing row 5644, prep row 5386, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B082 start 534.551 / B082a start 540.502, b081-082d fc0256e5; prep/manifest times 534.551/540.502); option-b beat unit U06; slot 5.951 s, option b length 5.52 s (-0.431 s vs slot if B picked, default A +0). NOTE SKEL-FIX-B068 in flight at landing: B082 downstream, re-pin fork/rejoin if B068 duration moves the clock."
+  "A/B variants for B082 (ALT-ADD-B082 landing row 5644, prep row 5386, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B082 start 534.551 / B082a start 540.502, b081-082d fc0256e5; prep/manifest times 534.551/540.502); option-b beat unit U06; slot 5.951 s, option b length 5.52 s (-0.431 s vs slot if B picked, default A +0). NOTE SKEL-FIX-B068 in flight at landing: B082 downstream, re-pin fork/rejoin if B068 duration moves the clock.",
+  "SKEL-FIX-B081 (row 5335, 2026-12-12): fork/rejoin re-pinned to re-timed beat starts 533.498833/539.122667 (validator alt pin check)."
  ],
  "variants": {
   "alt-b082": {
@@ -8,8 +9,8 @@
    "job": "ALT-ADD-B082",
    "fork_beat": "B082",
    "rejoin_beat": "B082a",
-   "fork": 534.551,
-   "rejoin": 540.502,
+   "fork": 533.498833,
+   "rejoin": 539.122667,
    "default": "a",
    "decided": null,
    "options": [
