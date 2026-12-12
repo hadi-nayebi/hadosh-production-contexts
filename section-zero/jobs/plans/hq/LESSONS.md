@@ -3916,3 +3916,15 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-211 | applied: pace denominator pauses-removed written; prod6553 B080 29/(6.36-0.89)=5.30 | 08:29 |
 | L-212 | applied: unique rule names counted rev6509; A/B overrun non-blocking | 08:29 |
 | stale-hash | applied: HQ body hash first200 diff vs n-386 gate | 08:29 |
+
+## Applied-by - Noema (2026-12-12 08:33 EST, rows 6509,6511,6512,6513,6555,6556,6557,6558,6417,6502,6515,6521,6522,6523)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-207 | applied: planned rows cite CLOCK absence, no invented cut frames; prod6556/6557 | 08:33 |
+| L-208 | applied: HQ dedupe by hash not id; freeze wins 6111/6139 | 08:33 |
+| L-209 | applied: no music level sized, no mono proxy | 08:33 |
+| L-210 | applied: mints 6555-6558 Noema block empty-checked fresh head 9434d5a1, absent HQ tail r-090 | 08:33 |
+| L-211 | applied: pace denominator pauses-removed; prod6557/6558 pace rows | 08:33 |
+| L-212 | applied: A/B overrun non-blocking; prod6557 B094f applied | 08:33 |
+| L-213 | applied: block free 6559-6599=41 >=10, no reallocation needed; FAIL returns redone not resting | 08:33 |
+| stale-hash | applied: HQ body hash first200 diff vs prev gate | 08:33 |
