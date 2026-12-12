@@ -2949,3 +2949,13 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-178 | applied: no CLOSED stamp without outside source; gaps_closed=0 | 06:27 |
 | L-179 | applied: no folding self-sourced closure; FAIL reviews not laundered via other-row patch; 3222/3240 redone as own-row artifacts | 06:27 |
 | L-180 | applied: cap-ramp producers=6 streak=0 until 2 consecutive gap>=1 outside-source, +2 max | 06:27 |
+
+## Applied-by — Noema (2026-12-12 06:32 EST, rows 3246,3252,3258,3371,3377,3383,3222,3240,3263,3264,3269,3270,3275,3276)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-175 | applied: fresh HQ n-353/r-081/t-013 + branch head ffb1df70, cap-ramp producers=6 streak=0 | 06:32 |
+| L-176 | applied: cites verified exact beat lines, counts same-scan | 06:32 |
+| L-177 | applied: cap-ramp, no reopened-line churn; gaps_closed=0 honest | 06:32 |
+| L-178 | applied: no CLOSED stamp without outside source; gaps_closed=0 | 06:32 |
+| L-179 | applied: no folding self-sourced closure; FAIL reviews not laundered via other-row patch; 3246/3252/3258 redone as own-row artifacts after FAIL | 06:32 |
+| L-180 | applied: cap-ramp producers=6 streak=0 until 2 consecutive gap>=1 outside-source, +2 max | 06:32 |
