@@ -17,6 +17,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b093-void",
+      "why": "shared computer-void space under B093 dictionary/fan beat, replacing skeleton black (LAYER-B093-1; plans/context/B093.md:67 dark void, camera fixed; plans/context/b091-095.style.md:6 void background, rule 1 :18); grade = b094-void/b088-void; 0.25 s identical overlap with b094-void covers the seam"
+     },
+     {
       "layer": "skel-cap-b093",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -177,6 +181,44 @@
      675.645931
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b093-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     641.33266,
+     649.780598
+    ],
+    "why": "LAYER-B093-1 (row 3487): computer void under B093, replacing skeleton black with the settled inside-computer space. Grade copied exactly from b094-void (= b088-void = b087-void). Root time [641.33266, 649.780598] = film [643.465993, 651.913931] - 2.133333 (B093 beat start to skel-cap-b093 card end). Seam: overlaps b094-void (starts root 649.530598 = film 651.663931) by 0.25 s; same image asset, identical grade, full-frame box, so the overlap is pixel-identical and the void runs continuous B093->B094. Sources: plans/context/B093.md:67 (cut frames 611.0-620.5: dark void, panel + fan, camera fixed, unchanged from B092); plans/context/b091-095.style.md:6 void background row (near-black teal-black, inherits b076-080 void family) + rule 1 at b091-095.style.md:18 (void + coloured line work throughout). Precedent rows 3493 (B094), 3451 (B087), 3457 (B088)."
    },
    {
     "id": "b094-void",
