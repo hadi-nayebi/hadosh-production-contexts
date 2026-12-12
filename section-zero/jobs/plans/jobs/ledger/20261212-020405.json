@@ -1,0 +1,541 @@
+[
+ {
+  "job_id": "CONVERGE-0135",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B045.md",
+   "context/B046.md",
+   "context/B047.md",
+   "context/B048.md",
+   "context/B076.md",
+   "context/B083.md",
+   "context/B095.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/5888.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 32,
+  "beat_bytes": {
+   "B041.md": [
+    0,
+    48982
+   ],
+   "B042.md": [
+    0,
+    49416
+   ],
+   "B043.md": [
+    0,
+    49370
+   ],
+   "B044.md": [
+    0,
+    47436
+   ],
+   "B045.md": [
+    56240,
+    56241
+   ],
+   "B046.md": [
+    0,
+    40159
+   ],
+   "B047.md": [
+    0,
+    32368
+   ],
+   "B048.md": [
+    0,
+    35716
+   ],
+   "B076.md": [
+    27159,
+    27159
+   ],
+   "B083.md": [
+    0,
+    13106
+   ],
+   "B095.md": [
+    0,
+    14233
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "merge Noema n-145/n-148/n-150/n-152 into B041-B048/B076/B083/B095, HQ 169-198, lessons L-047-L-056 rows, hub local regen quota63",
+  "enqueued_at": 1797057441.6420069
+ },
+ {
+  "job_id": "CTX-CLK-B051-B109",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "context/B052.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B056.md",
+   "context/B057.md",
+   "context/B058.md",
+   "context/B059.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B073.md",
+   "context/B074.md",
+   "context/B075.md",
+   "context/B075a.md",
+   "context/B076.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B079a.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B082a.md",
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B082d.md",
+   "context/B083.md",
+   "context/B084.md",
+   "context/B085.md",
+   "context/B086.md",
+   "context/B086a.md",
+   "context/B086b.md",
+   "context/B086c.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/B087.md",
+   "context/B088.md",
+   "context/B089.md",
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "context/B095.md",
+   "context/B096.md",
+   "context/B097.md",
+   "context/B097a.md",
+   "context/B099.md",
+   "context/B102.md",
+   "context/B105.md",
+   "context/B106.md",
+   "context/B107.md",
+   "context/B108.md",
+   "context/B109.md",
+   "jobs/CTX-CLK-B051-B109/align.json",
+   "jobs/CTX-CLK-B051-B109/align.py",
+   "jobs/CTX-CLK-B051-B109/asr.py",
+   "jobs/CTX-CLK-B051-B109/build.py",
+   "jobs/CTX-CLK-B051-B109/clock_rows.json",
+   "jobs/CTX-CLK-B051-B109/rows.md",
+   "jobs/CTX-CLK-B051-B109/words.json",
+   "jobs/ctx/5867.md"
+  ],
+  "lines_added": 7303,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B051.md": [
+    20878,
+    20878
+   ],
+   "B052.md": [
+    27566,
+    27566
+   ],
+   "B053.md": [
+    27002,
+    27002
+   ],
+   "B054.md": [
+    28299,
+    28299
+   ],
+   "B055.md": [
+    0,
+    29413
+   ],
+   "B056.md": [
+    0,
+    19823
+   ],
+   "B057.md": [
+    0,
+    20876
+   ],
+   "B058.md": [
+    0,
+    15750
+   ],
+   "B059.md": [
+    0,
+    15289
+   ],
+   "B060.md": [
+    0,
+    18314
+   ],
+   "B061.md": [
+    0,
+    10610
+   ],
+   "B062.md": [
+    19965,
+    19965
+   ],
+   "B063.md": [
+    0,
+    18114
+   ],
+   "B064.md": [
+    0,
+    22523
+   ],
+   "B065.md": [
+    0,
+    18234
+   ],
+   "B066.md": [
+    0,
+    14622
+   ],
+   "B067.md": [
+    0,
+    17641
+   ],
+   "B068.md": [
+    0,
+    17061
+   ],
+   "B071.md": [
+    0,
+    19554
+   ],
+   "B072.md": [
+    25560,
+    25560
+   ],
+   "B073.md": [
+    18599,
+    18599
+   ],
+   "B074.md": [
+    21081,
+    21081
+   ],
+   "B075.md": [
+    26649,
+    26649
+   ],
+   "B075a.md": [
+    26121,
+    26121
+   ],
+   "B077.md": [
+    27141,
+    27141
+   ],
+   "B078.md": [
+    17235,
+    17235
+   ],
+   "B079.md": [
+    0,
+    15086
+   ],
+   "B079a.md": [
+    0,
+    23853
+   ],
+   "B080.md": [
+    18404,
+    18404
+   ],
+   "B081.md": [
+    0,
+    22431
+   ],
+   "B082.md": [
+    0,
+    13721
+   ],
+   "B082a.md": [
+    0,
+    25864
+   ],
+   "B082b.md": [
+    0,
+    14284
+   ],
+   "B082c.md": [
+    0,
+    20409
+   ],
+   "B082d.md": [
+    0,
+    18300
+   ],
+   "B084.md": [
+    0,
+    18433
+   ],
+   "B085.md": [
+    0,
+    11675
+   ],
+   "B086.md": [
+    0,
+    14691
+   ],
+   "B086a.md": [
+    0,
+    17156
+   ],
+   "B086b.md": [
+    0,
+    21892
+   ],
+   "B086c.md": [
+    0,
+    15534
+   ],
+   "B086d.md": [
+    0,
+    23347
+   ],
+   "B086e.md": [
+    0,
+    15552
+   ],
+   "B087.md": [
+    0,
+    20849
+   ],
+   "B088.md": [
+    0,
+    17140
+   ],
+   "B089.md": [
+    0,
+    21065
+   ],
+   "B092.md": [
+    0,
+    14649
+   ],
+   "B092a.md": [
+    0,
+    15725
+   ],
+   "B092b.md": [
+    0,
+    16647
+   ],
+   "B093.md": [
+    0,
+    16852
+   ],
+   "B094.md": [
+    0,
+    13964
+   ],
+   "B094a.md": [
+    0,
+    19068
+   ],
+   "B094b.md": [
+    0,
+    17671
+   ],
+   "B094c.md": [
+    0,
+    18635
+   ],
+   "B094d.md": [
+    0,
+    17374
+   ],
+   "B094e.md": [
+    0,
+    25242
+   ],
+   "B094f.md": [
+    0,
+    17037
+   ],
+   "B094g.md": [
+    0,
+    17598
+   ],
+   "B094h.md": [
+    0,
+    18163
+   ],
+   "B094i.md": [
+    0,
+    24333
+   ],
+   "B094j.md": [
+    0,
+    19635
+   ],
+   "B096.md": [
+    0,
+    13908
+   ],
+   "B097.md": [
+    0,
+    19637
+   ],
+   "B097a.md": [
+    0,
+    11849
+   ],
+   "B099.md": [
+    0,
+    16090
+   ],
+   "B102.md": [
+    0,
+    14656
+   ],
+   "B105.md": [
+    0,
+    11822
+   ],
+   "B106.md": [
+    0,
+    13110
+   ],
+   "B107.md": [
+    0,
+    23033
+   ],
+   "B108.md": [
+    0,
+    19722
+   ],
+   "B109.md": [
+    0,
+    22774
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CLOCK.md B051\u2013B109: 49 measured cut clocks + 25 not-in-cut rows; clock line in 62 beat files",
+  "enqueued_at": 1797057604.3445354
+ },
+ {
+  "job_id": "FIX-0140-GROWTH-CREDIT",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/5899.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "fix/done-unreviewed: jobgrowth ledger credit 197->13; L-057",
+  "enqueued_at": 1797057722.915788
+ },
+ {
+  "job_id": "ATOM-B041-1",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/3628.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [
+   "plan/duplicate: duplicate: B041 gap-before already 0.650 standing, cut 1.30 after superseded by deliberate 1.64 owned by PLN-B041 J5; atom plan written, no EXECUTE"
+  ],
+  "stage": "plan",
+  "status": "duplicate",
+  "what": "revert guard: 3628 pending\u2192duplicate (report 01:42 + atom file)",
+  "enqueued_at": 1797057773.632601
+ },
+ {
+  "job_id": "CTX-CLK-B040-REPIN",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "jobs/ctx/5902.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B040.md": [
+    60825,
+    60825
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B040.md: held clock rows superseded (L39-41,137,139 clause,185-192); new L43 clock.staging_film sz-next 278.237-281.173, picture 278.967, flash cue 278.833, no pulse (r2-D2)",
+  "enqueued_at": 1797057862.3391953
+ },
+ {
+  "job_id": "CTX-CODE-B072",
+  "author": "ravi",
+  "files": [
+   "context/B072.md",
+   "jobs/ctx/5905.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "B072 CHATGPT rows from computer/ shot 63a code; chatgpt met; 13-arrow gap closed",
+  "enqueued_at": 1797057913.7625167
+ },
+ {
+  "job_id": "SWEEP-0204",
+  "author": "ravi",
+  "files": [
+   "plan/atoms/ATOM-B056-1.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,1241 @@
+[
+ {
+  "id": "B051",
+  "kind": "same",
+  "src": "cut",
+  "n": 21,
+  "match": 1.0,
+  "asr_s": 324.9,
+  "asr_e": 331.06,
+  "w0": "Those",
+  "w1": "common.",
+  "lastword_is_last": true,
+  "rms_s": 325.19,
+  "rms_e": 331.12,
+  "fc": [
+   51,
+   324.9,
+   332.6333333333333
+  ],
+  "ct": [
+   51,
+   324.9,
+   332.633
+  ]
+ },
+ {
+  "id": "B052",
+  "kind": "same",
+  "src": "cut",
+  "n": 17,
+  "match": 1.0,
+  "asr_s": 332.6,
+  "asr_e": 337.26,
+  "w0": "Look",
+  "w1": "back.",
+  "lastword_is_last": true,
+  "rms_s": 332.89,
+  "rms_e": 337.2,
+  "fc": [
+   52,
+   332.6333333333333,
+   339.1
+  ],
+  "ct": [
+   52,
+   332.633,
+   339.1
+  ]
+ },
+ {
+  "id": "B053",
+  "kind": "same",
+  "src": "cut",
+  "n": 24,
+  "match": 1.0,
+  "asr_s": 339.52,
+  "asr_e": 346.28,
+  "w0": "We",
+  "w1": "way.",
+  "lastword_is_last": true,
+  "rms_s": 339.87,
+  "rms_e": 346.25,
+  "fc": [
+   53,
+   339.1,
+   347.6666666666667
+  ],
+  "ct": [
+   53,
+   339.1,
+   347.667
+  ]
+ },
+ {
+  "id": "B054",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 19,
+  "match": 1.0,
+  "asr_s": 347.54,
+  "asr_e": 353.46,
+  "w0": "On",
+  "w1": "together.",
+  "lastword_is_last": true,
+  "rms_s": 347.93,
+  "rms_e": 353.66,
+  "fc": [
+   54,
+   347.6666666666667,
+   354.1666666666667
+  ],
+  "ct": [
+   54,
+   347.667,
+   354.167
+  ]
+ },
+ {
+  "id": "B055",
+  "kind": "changed",
+  "src": "est",
+  "n": 26,
+  "match": 0.73,
+  "asr_s": 354.52,
+  "asr_e": 361.62,
+  "w0": "This",
+  "w1": "boatness.",
+  "lastword_is_last": false,
+  "rms_s": 354.47,
+  "rms_e": 361.56,
+  "fc": [
+   55,
+   354.1666666666667,
+   362.8666666666667
+  ],
+  "ct": [
+   55,
+   354.167,
+   362.867
+  ]
+ },
+ {
+  "id": "B056",
+  "kind": "same",
+  "src": "cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 362.88,
+  "asr_e": 368.86,
+  "w0": "Look",
+  "w1": "view.",
+  "lastword_is_last": true,
+  "rms_s": 363.13,
+  "rms_e": 368.9,
+  "fc": [
+   56,
+   362.8666666666667,
+   370.9
+  ],
+  "ct": [
+   56,
+   362.867,
+   370.9
+  ]
+ },
+ {
+  "id": "B057",
+  "kind": "same",
+  "src": "cut",
+  "n": 18,
+  "match": 1.0,
+  "asr_s": 370.82,
+  "asr_e": 376.08,
+  "w0": "Our",
+  "w1": "speed.",
+  "lastword_is_last": true,
+  "rms_s": 371.17,
+  "rms_e": 376.18,
+  "fc": [
+   57,
+   370.9,
+   377.1333333333333
+  ],
+  "ct": [
+   57,
+   370.9,
+   377.133
+  ]
+ },
+ {
+  "id": "B058",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 23,
+  "match": 0.96,
+  "asr_s": 377.38,
+  "asr_e": 383.0,
+  "w0": "One",
+  "w1": "three",
+  "lastword_is_last": false,
+  "rms_s": 377.44,
+  "rms_e": 383.4,
+  "fc": [
+   58,
+   377.1333333333333,
+   384.6
+  ],
+  "ct": [
+   58,
+   377.133,
+   384.6
+  ]
+ },
+ {
+  "id": "B059",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 384.6,
+  "asr_e": 390.72,
+  "w0": "We",
+  "w1": "once.",
+  "lastword_is_last": true,
+  "rms_s": 384.94,
+  "rms_e": 390.72,
+  "fc": [
+   59,
+   384.6,
+   391.26666666666665
+  ],
+  "ct": [
+   59,
+   384.6,
+   391.267
+  ]
+ },
+ {
+  "id": "B060",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 19,
+  "match": 1.0,
+  "asr_s": 391.8,
+  "asr_e": 396.84,
+  "w0": "Here",
+  "w1": "uses.",
+  "lastword_is_last": true,
+  "rms_s": 391.62,
+  "rms_e": 396.94,
+  "fc": [
+   60,
+   391.26666666666665,
+   397.6666666666667
+  ],
+  "ct": [
+   60,
+   391.267,
+   397.667
+  ]
+ },
+ {
+  "id": "B061",
+  "kind": "same",
+  "src": "cut",
+  "n": 25,
+  "match": 1.0,
+  "asr_s": 397.76,
+  "asr_e": 405.1,
+  "w0": "Some",
+  "w1": "aboard.",
+  "lastword_is_last": true,
+  "rms_s": 398.07,
+  "rms_e": 405.19,
+  "fc": [
+   61,
+   397.6666666666667,
+   406.3333333333333
+  ],
+  "ct": [
+   61,
+   397.667,
+   406.333
+  ]
+ },
+ {
+  "id": "B062",
+  "kind": "same",
+  "src": "cut",
+  "n": 21,
+  "match": 1.0,
+  "asr_s": 406.48,
+  "asr_e": 412.14,
+  "w0": "Look",
+  "w1": "from?",
+  "lastword_is_last": true,
+  "rms_s": 406.58,
+  "rms_e": 412.1,
+  "fc": [
+   62,
+   406.3333333333333,
+   414.23333333333335
+  ],
+  "ct": [
+   62,
+   406.333,
+   414.233
+  ]
+ },
+ {
+  "id": "B063",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 414.36,
+  "asr_e": 420.66,
+  "w0": "Let's",
+  "w1": "way.",
+  "lastword_is_last": true,
+  "rms_s": 414.54,
+  "rms_e": 420.65,
+  "fc": [
+   63,
+   414.23333333333335,
+   421.43333333333334
+  ],
+  "ct": [
+   63,
+   414.233,
+   421.433
+  ]
+ },
+ {
+  "id": "B064",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 421.62,
+  "asr_e": 427.12,
+  "w0": "That",
+  "w1": "on.",
+  "lastword_is_last": true,
+  "rms_s": 421.9,
+  "rms_e": 427.11,
+  "fc": [
+   64,
+   421.43333333333334,
+   428.26666666666665
+  ],
+  "ct": [
+   64,
+   421.433,
+   428.267
+  ]
+ },
+ {
+  "id": "B065",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 18,
+  "match": 1.0,
+  "asr_s": 428.22,
+  "asr_e": 433.66,
+  "w0": "As",
+  "w1": "average.",
+  "lastword_is_last": true,
+  "rms_s": 428.56,
+  "rms_e": 433.66,
+  "fc": [
+   65,
+   428.26666666666665,
+   434.46666666666664
+  ],
+  "ct": [
+   65,
+   428.267,
+   434.467
+  ]
+ },
+ {
+  "id": "B066",
+  "kind": "same",
+  "src": "cut",
+  "n": 22,
+  "match": 1.0,
+  "asr_s": 434.78,
+  "asr_e": 440.52,
+  "w0": "At",
+  "w1": "age.",
+  "lastword_is_last": true,
+  "rms_s": 434.76,
+  "rms_e": 440.53,
+  "fc": [
+   66,
+   434.46666666666664,
+   441.46666666666664
+  ],
+  "ct": [
+   66,
+   434.467,
+   441.467
+  ]
+ },
+ {
+  "id": "B067",
+  "kind": "same",
+  "src": "cut",
+  "n": 15,
+  "match": 1.0,
+  "asr_s": 441.64,
+  "asr_e": 446.04,
+  "w0": "Speed",
+  "w1": "apart?",
+  "lastword_is_last": true,
+  "rms_s": 441.97,
+  "rms_e": 446.08,
+  "fc": [
+   67,
+   441.46666666666664,
+   447.53333333333336
+  ],
+  "ct": [
+   67,
+   441.467,
+   447.533
+  ]
+ },
+ {
+  "id": "B068",
+  "kind": "same",
+  "src": "cut",
+  "n": 15,
+  "match": 1.0,
+  "asr_s": 447.68,
+  "asr_e": 452.32,
+  "w0": "Wood,",
+  "w1": "last.",
+  "lastword_is_last": true,
+  "rms_s": 447.89,
+  "rms_e": 452.32,
+  "fc": [
+   68,
+   447.53333333333336,
+   452.53333333333336
+  ],
+  "ct": [
+   68,
+   447.533,
+   453.667
+  ]
+ },
+ {
+  "id": "B071",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 19,
+  "match": 1.0,
+  "asr_s": 453.64,
+  "asr_e": 459.32,
+  "w0": "Pull",
+  "w1": "view.",
+  "lastword_is_last": true,
+  "rms_s": 454.01,
+  "rms_e": 459.33,
+  "fc": [
+   69,
+   452.53333333333336,
+   459.23333333333335
+  ],
+  "ct": [
+   71,
+   453.667,
+   460.067
+  ]
+ },
+ {
+  "id": "B072",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 22,
+  "match": 1.0,
+  "asr_s": 460.24,
+  "asr_e": 467.2,
+  "w0": "From",
+  "w1": "boats.",
+  "lastword_is_last": true,
+  "rms_s": 460.39,
+  "rms_e": 467.18,
+  "fc": [
+   70,
+   459.23333333333335,
+   466.46666666666664
+  ],
+  "ct": [
+   72,
+   460.067,
+   468.2
+  ]
+ },
+ {
+  "id": "B073",
+  "kind": "same",
+  "src": "cut",
+  "n": 18,
+  "match": 0.94,
+  "asr_s": 468.54,
+  "asr_e": 473.66,
+  "w0": "The",
+  "w1": "point?",
+  "lastword_is_last": true,
+  "rms_s": 468.74,
+  "rms_e": 473.63,
+  "fc": [
+   71,
+   466.46666666666664,
+   472.8666666666667
+  ],
+  "ct": [
+   73,
+   468.2,
+   475.8
+  ]
+ },
+ {
+  "id": "B074",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 16,
+  "match": 0.94,
+  "asr_s": 475.84,
+  "asr_e": 481.26,
+  "w0": "At",
+  "w1": "difference.",
+  "lastword_is_last": true,
+  "rms_s": 476.25,
+  "rms_e": 481.27,
+  "fc": [
+   72,
+   472.8666666666667,
+   481.0
+  ],
+  "ct": [
+   74,
+   475.8,
+   481.633
+  ]
+ },
+ {
+  "id": "B075",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 16,
+  "match": 1.0,
+  "asr_s": 481.82,
+  "asr_e": 485.92,
+  "w0": "The",
+  "w1": "transport.",
+  "lastword_is_last": true,
+  "rms_s": 481.93,
+  "rms_e": 486.19,
+  "fc": [
+   73,
+   481.0,
+   488.6
+  ],
+  "ct": [
+   75,
+   481.633,
+   486.9
+  ]
+ },
+ {
+  "id": "B075a",
+  "kind": "new",
+  "src": "est",
+  "n": 13,
+  "match": 0.08
+ },
+ {
+  "id": "B076",
+  "kind": "same",
+  "src": "cut",
+  "n": 22,
+  "match": 0.95,
+  "asr_s": 487.18,
+  "asr_e": 492.88,
+  "w0": "We",
+  "w1": "house.",
+  "lastword_is_last": true,
+  "rms_s": 487.21,
+  "rms_e": 492.86,
+  "fc": [
+   74,
+   488.6,
+   494.43333333333334
+  ],
+  "ct": [
+   76,
+   486.9,
+   493.8
+  ]
+ },
+ {
+  "id": "B077",
+  "kind": "same",
+  "src": "cut",
+  "n": 18,
+  "match": 0.94,
+  "asr_s": 493.8,
+  "asr_e": 499.78,
+  "w0": "The",
+  "w1": "stone.",
+  "lastword_is_last": true,
+  "rms_s": 494.1,
+  "rms_e": 499.87,
+  "fc": [
+   75,
+   494.43333333333334,
+   499.7
+  ],
+  "ct": [
+   77,
+   493.8,
+   500.7
+  ]
+ },
+ {
+  "id": "B078",
+  "kind": "same",
+  "src": "cut",
+  "n": 19,
+  "match": 1.0,
+  "asr_s": 500.82,
+  "asr_e": 506.36,
+  "w0": "Size",
+  "w1": "boat.",
+  "lastword_is_last": true,
+  "rms_s": 501.15,
+  "rms_e": 506.34,
+  "fc": [
+   76,
+   499.7,
+   506.6
+  ],
+  "ct": [
+   78,
+   500.7,
+   507.367
+  ]
+ },
+ {
+  "id": "B079",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 507.5,
+  "asr_e": 513.94,
+  "w0": "This",
+  "w1": "more.",
+  "lastword_is_last": true,
+  "rms_s": 507.81,
+  "rms_e": 513.93,
+  "fc": [
+   77,
+   506.6,
+   513.5
+  ],
+  "ct": [
+   79,
+   507.367,
+   514.467
+  ]
+ },
+ {
+  "id": "B079a",
+  "kind": "new",
+  "src": "est",
+  "n": 17,
+  "match": 0.18
+ },
+ {
+  "id": "B080",
+  "kind": "tight",
+  "src": "cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 514.62,
+  "asr_e": 521.18,
+  "w0": "These",
+  "w1": "text.",
+  "lastword_is_last": true,
+  "rms_s": 514.96,
+  "rms_e": 521.13,
+  "fc": [
+   78,
+   513.5,
+   520.1666666666666
+  ],
+  "ct": [
+   80,
+   514.467,
+   523.067
+  ]
+ },
+ {
+  "id": "B081",
+  "kind": "tight",
+  "src": "cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 523.18,
+  "asr_e": 529.34,
+  "w0": "Wood",
+  "w1": "things.",
+  "lastword_is_last": true,
+  "rms_s": 523.49,
+  "rms_e": 529.34,
+  "fc": [
+   79,
+   520.1666666666666,
+   527.2666666666667
+  ],
+  "ct": [
+   81,
+   523.067,
+   530.533
+  ]
+ },
+ {
+  "id": "B082",
+  "kind": "tight",
+  "src": "est>cut",
+  "n": 12,
+  "match": 1.0,
+  "asr_s": 530.52,
+  "asr_e": 535.8,
+  "w0": "Patrol,",
+  "w1": "do.",
+  "lastword_is_last": true,
+  "rms_s": 530.85,
+  "rms_e": 535.84,
+  "fc": [
+   80,
+   527.2666666666667,
+   535.8666666666667
+  ],
+  "ct": [
+   82,
+   530.533,
+   536.9
+  ]
+ },
+ {
+  "id": "B082a",
+  "kind": "new",
+  "src": "est",
+  "n": 25,
+  "match": 0
+ },
+ {
+  "id": "B082b",
+  "kind": "new",
+  "src": "est",
+  "n": 19,
+  "match": 0.16
+ },
+ {
+  "id": "B082c",
+  "kind": "new",
+  "src": "est",
+  "n": 15,
+  "match": 0.2
+ },
+ {
+  "id": "B082d",
+  "kind": "new",
+  "src": "est",
+  "n": 16,
+  "match": 0.12
+ },
+ {
+  "id": "B083",
+  "kind": "same",
+  "src": "cut",
+  "n": 22,
+  "match": 1.0,
+  "asr_s": 536.92,
+  "asr_e": 542.52,
+  "w0": "We've",
+  "w1": "idea?",
+  "lastword_is_last": true,
+  "rms_s": 537.21,
+  "rms_e": 542.51,
+  "fc": [
+   81,
+   535.8666666666667,
+   543.3333333333334
+  ],
+  "ct": [
+   83,
+   536.9,
+   543.9
+  ]
+ },
+ {
+  "id": "B084",
+  "kind": "same",
+  "src": "cut",
+  "n": 14,
+  "match": 0.93,
+  "asr_s": 543.82,
+  "asr_e": 549.78,
+  "w0": "In",
+  "w1": "example",
+  "lastword_is_last": false,
+  "rms_s": 544.15,
+  "rms_e": 550.18,
+  "fc": [
+   82,
+   543.3333333333334,
+   549.7
+  ],
+  "ct": [
+   84,
+   543.9,
+   550.567
+  ]
+ },
+ {
+  "id": "B085",
+  "kind": "same",
+  "src": "cut",
+  "n": 18,
+  "match": 1.0,
+  "asr_s": 550.96,
+  "asr_e": 556.24,
+  "w0": "The",
+  "w1": "languages.",
+  "lastword_is_last": true,
+  "rms_s": 550.84,
+  "rms_e": 556.29,
+  "fc": [
+   83,
+   549.7,
+   556.7
+  ],
+  "ct": [
+   85,
+   550.567,
+   557.9
+  ]
+ },
+ {
+  "id": "B086",
+  "kind": "trimmed",
+  "src": "est>cut",
+  "n": 14,
+  "match": 1.0,
+  "asr_s": 557.8,
+  "asr_e": 561.34,
+  "w0": "That",
+  "w1": "another.",
+  "lastword_is_last": true,
+  "rms_s": 558.13,
+  "rms_e": 561.31,
+  "fc": [
+   84,
+   556.7,
+   563.3666666666667
+  ],
+  "ct": [
+   86,
+   557.9,
+   563.833
+  ]
+ },
+ {
+  "id": "B086a",
+  "kind": "new",
+  "src": "est",
+  "n": 16,
+  "match": 0.19
+ },
+ {
+  "id": "B086b",
+  "kind": "new",
+  "src": "est",
+  "n": 16,
+  "match": 0.12
+ },
+ {
+  "id": "B086c",
+  "kind": "new",
+  "src": "est",
+  "n": 16,
+  "match": 0.19
+ },
+ {
+  "id": "B086d",
+  "kind": "new",
+  "src": "est",
+  "n": 16,
+  "match": 0
+ },
+ {
+  "id": "B086e",
+  "kind": "new",
+  "src": "est",
+  "n": 18,
+  "match": 0.5
+ },
+ {
+  "id": "B087",
+  "kind": "tight",
+  "src": "cut",
+  "n": 14,
+  "match": 1.0,
+  "asr_s": 563.98,
+  "asr_e": 568.02,
+  "w0": "The",
+  "w1": "too?",
+  "lastword_is_last": true,
+  "rms_s": 564.37,
+  "rms_e": 568.09,
+  "fc": [
+   85,
+   563.3666666666667,
+   570.7
+  ],
+  "ct": null
+ },
+ {
+  "id": "B088",
+  "kind": "tight",
+  "src": "cut",
+  "n": 13,
+  "match": 1.0,
+  "asr_s": 571.98,
+  "asr_e": 575.82,
+  "w0": "A",
+  "w1": "direction.",
+  "lastword_is_last": true,
+  "rms_s": 572.13,
+  "rms_e": 575.79,
+  "fc": [
+   86,
+   570.7,
+   576.6333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B089",
+  "kind": "tight",
+  "src": "cut",
+  "n": 8,
+  "match": 1.0,
+  "asr_s": 579.64,
+  "asr_e": 582.2,
+  "w0": "Together,",
+  "w1": "idea.",
+  "lastword_is_last": true,
+  "rms_s": 579.92,
+  "rms_e": 582.22,
+  "fc": [
+   87,
+   576.6333333333333,
+   584.3
+  ],
+  "ct": null
+ },
+ {
+  "id": "B092",
+  "kind": "same",
+  "src": "cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 603.62,
+  "asr_e": 610.64,
+  "w0": "The",
+  "w1": "close.",
+  "lastword_is_last": true,
+  "rms_s": 604.06,
+  "rms_e": 610.67,
+  "fc": [
+   91,
+   607.8,
+   616.1
+  ],
+  "ct": null
+ },
+ {
+  "id": "B092a",
+  "kind": "new",
+  "src": "est",
+  "n": 20,
+  "match": 0
+ },
+ {
+  "id": "B092b",
+  "kind": "new",
+  "src": "est",
+  "n": 15,
+  "match": 0.2
+ },
+ {
+  "id": "B093",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 611.5,
+  "asr_e": 619.04,
+  "w0": "Now",
+  "w1": "container.",
+  "lastword_is_last": true,
+  "rms_s": 611.82,
+  "rms_e": 619.19,
+  "fc": [
+   91,
+   607.8,
+   616.1
+  ],
+  "ct": null
+ },
+ {
+  "id": "B094",
+  "kind": "changed",
+  "src": "est",
+  "n": 15,
+  "match": 0.27
+ },
+ {
+  "id": "B094a",
+  "kind": "new",
+  "src": "est",
+  "n": 16,
+  "match": 0
+ },
+ {
+  "id": "B094b",
+  "kind": "new",
+  "src": "est",
+  "n": 17,
+  "match": 0
+ },
+ {
+  "id": "B094c",
+  "kind": "new",
+  "src": "est",
+  "n": 12,
+  "match": 0.25
+ },
+ {
+  "id": "B094d",
+  "kind": "new",
+  "src": "est",
+  "n": 15,
+  "match": 0.2
+ },
+ {
+  "id": "B094e",
+  "kind": "new",
+  "src": "est",
+  "n": 19,
+  "match": 0
+ },
+ {
+  "id": "B094f",
+  "kind": "new",
+  "src": "est",
+  "n": 15,
+  "match": 0.13
+ },
+ {
+  "id": "B094g",
+  "kind": "new",
+  "src": "est",
+  "n": 20,
+  "match": 0.1
+ },
+ {
+  "id": "B094h",
+  "kind": "new",
+  "src": "est",
+  "n": 19,
+  "match": 0.21
+ },
+ {
+  "id": "B094i",
+  "kind": "new",
+  "src": "est",
+  "n": 18,
+  "match": 0
+ },
+ {
+  "id": "B094j",
+  "kind": "new",
+  "src": "est",
+  "n": 22,
+  "match": 0
+ },
+ {
+  "id": "B095",
+  "kind": "tight",
+  "src": "est>cut",
+  "n": 22,
+  "match": 1.0,
+  "asr_s": 628.4,
+  "asr_e": 634.7,
+  "w0": "The",
+  "w1": "too.",
+  "lastword_is_last": true,
+  "rms_s": 628.63,
+  "rms_e": 634.76,
+  "fc": [
+   93,
+   623.9,
+   632.9333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B096",
+  "kind": "same",
+  "src": "cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 636.14,
+  "asr_e": 641.84,
+  "w0": "Add",
+  "w1": "purpose.",
+  "lastword_is_last": true,
+  "rms_s": 636.27,
+  "rms_e": 641.81,
+  "fc": [
+   94,
+   632.9333333333333,
+   640.6333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B097",
+  "kind": "tight",
+  "src": "est>cut",
+  "n": 28,
+  "match": 1.0,
+  "asr_s": 643.86,
+  "asr_e": 651.08,
+  "w0": "A",
+  "w1": "home.",
+  "lastword_is_last": true,
+  "rms_s": 643.84,
+  "rms_e": 651.11,
+  "fc": [
+   95,
+   640.6333333333333,
+   648.3666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B097a",
+  "kind": "new",
+  "src": "est",
+  "n": 26,
+  "match": 0
+ },
+ {
+  "id": "B099",
+  "kind": "changed",
+  "src": "est",
+  "n": 24,
+  "match": 0
+ },
+ {
+  "id": "B102",
+  "kind": "tight",
+  "src": "est>cut",
+  "n": 25,
+  "match": 1.0,
+  "asr_s": 686.72,
+  "asr_e": 694.46,
+  "w0": "A",
+  "w1": "directions.",
+  "lastword_is_last": true,
+  "rms_s": 687.05,
+  "rms_e": 694.53,
+  "fc": [
+   100,
+   682.9,
+   691.0666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B105",
+  "kind": "changed",
+  "src": "est",
+  "n": 16,
+  "match": 0
+ },
+ {
+  "id": "B106",
+  "kind": "tight",
+  "src": "cut",
+  "n": 17,
+  "match": 1.0,
+  "asr_s": 720.76,
+  "asr_e": 725.12,
+  "w0": "Take",
+  "w1": "money.",
+  "lastword_is_last": true,
+  "rms_s": 721.1,
+  "rms_e": 725.1,
+  "fc": [
+   104,
+   716.8,
+   725.5
+  ],
+  "ct": null
+ },
+ {
+  "id": "B107",
+  "kind": "same",
+  "src": "cut",
+  "n": 17,
+  "match": 1.0,
+  "asr_s": 729.7,
+  "asr_e": 734.12,
+  "w0": "Meet",
+  "w1": "go?",
+  "lastword_is_last": true,
+  "rms_s": 729.97,
+  "rms_e": 734.16,
+  "fc": [
+   106,
+   733.0333333333333,
+   740.4333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B108",
+  "kind": "same",
+  "src": "cut",
+  "n": 27,
+  "match": 0
+ },
+ {
+  "id": "B109",
+  "kind": "same",
+  "src": "cut",
+  "n": 33,
+  "match": 0
+ }
+]
