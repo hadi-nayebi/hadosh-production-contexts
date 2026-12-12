@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-181840.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 2eeb999 ledger (1 jobs)",
+  "enqueued_at": 1797117520.5408986
+ },
+ {
+  "job_id": "MANIFESTO-1800",
+  "author": "ravi",
+  "files": [
+   "context/completeness.py"
+  ],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "frames gate L-333",
+  "enqueued_at": 1797117570.1381621
+ },
+ {
+  "job_id": "TEAMWORK-STATUS-STALE-1815",
+  "author": "ravi",
+  "files": [
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/LESSONS.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "jobs/ctx/8331.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: collect.py v81 STATUS expiry, BRIEF writer contract, planted tests PASS",
+  "enqueued_at": 1797117580.9540932
+ },
+ {
+  "job_id": "TLDR-1757",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-1757.md",
+   "jobs/ctx/8290.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-TLDR-1757.md": [
+    0,
+    395
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1757 (REV-1813)",
+  "enqueued_at": 1797117622.9384816
+ },
+ {
+  "job_id": "SYNC-MERGE-1820",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3457.md",
+   "jobs/ctx/8033.md",
+   "jobs/ctx/8034.md",
+   "jobs/ctx/8038.md",
+   "jobs/ctx/8051.md",
+   "jobs/ctx/8052.md",
+   "jobs/ctx/8069.md",
+   "jobs/ctx/8073.md"
+  ],
+  "lines_added": 185,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1820",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/jobstats.py",
+   "context/units/unit-01/anchor_v9_check_1813.md",
+   "knowledge/BREACHES.md",
+   "knowledge/obs/funnel.py",
+   "knowledge/std_full/B028.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    6467,
+    6922
+   ],
+   "anchor_v9_check_1813.md": [
+    0,
+    3854
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

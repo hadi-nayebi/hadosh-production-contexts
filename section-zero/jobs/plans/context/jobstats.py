@@ -100,7 +100,7 @@ res['unlanded_stamp']=len(_unlanded); res['unlanded_stamp_ids']=_unlanded[:20]
 _alias=[]
 for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','B*.md'))):
     for _i,_l in enumerate(open(_bf,errors='ignore'),1):
-        if re.search(r'src (src/|arc\.md)',_l): _alias.append(os.path.basename(_bf)+':'+str(_i))
+        if re.search(r'src:? (src/|arc\.md|clock\.md)',_l): _alias.append(os.path.basename(_bf)+':'+str(_i))
 res['alias_stamp_cites']=len(_alias); res['alias_stamp_cite_ids']=_alias[:20]
 # REV-1613 RETURN: stale-evidence in Unit1 consolidation recurred 4 runs (L-286/L-295/L-299/L-304 class):
 # evidence saying a check is "running" when its file already exists, or citing a superseded fresh_check.

@@ -711,11 +711,13 @@ def draw(S, beats, now):
     return out
 
 
-def gaps_cli(beats):
+def gaps_cli(beats, fix_fm=False):
     """CTXREV-1743: counted open gap lines per beat, for work-picking.
     Front-matter gaps_open is a stale hand counter (B010 fm=2 vs counted 7,
     B011 fm=1 vs 4, B012 fm=9 vs 6 at 17:45) — picking from it under- or
-    over-targets beats. Print counted lines + fm mismatch, exit 1 on mismatch."""
+    over-targets beats. Print counted lines + fm mismatch, exit 1 on mismatch.
+    CTXREV-1813: --fix-fm rewrites the fm gaps_open line to the counted value
+    (stale again on B012/B014/B015 at 18:15 despite L-331 prose); exit 0 after fix."""
     bad = 0
     for b in beats:
         p = resolve(b)
@@ -723,7 +725,14 @@ def gaps_cli(beats):
         gaps = open_gap_lines(text)
         fm = frontmatter(text).get('gaps_open', '?')
         flag = '' if str(len(gaps)) == str(fm) else '  <-- fm gaps_open=%s STALE' % fm
-        if flag:
+        if flag and fix_fm and text.startswith('---'):
+            head, rest = text.split('---', 2)[1], text.split('---', 2)[2]
+            head2 = re.sub(r'(?m)^gaps_open:.*$', 'gaps_open: %d' % len(gaps), head, count=1)
+            if head2 != head:
+                open(p, 'w').write('---' + head2 + '---' + rest)
+                flag += ' FIXED->%d' % len(gaps)
+                fm = str(len(gaps))
+        if flag and 'FIXED' not in flag:
             bad += 1
         print('%s counted_gaps=%d%s' % (os.path.basename(p)[:-3], len(gaps), flag))
         lines = text.splitlines()
@@ -737,6 +746,7 @@ if __name__ == '__main__':
     if any(a in sys.argv[1:] for a in ('-h', '--help')):
         print(__doc__)
     elif '--gaps' in sys.argv[1:]:
-        sys.exit(gaps_cli([a for a in sys.argv[1:] if a != '--gaps']))
+        sys.exit(gaps_cli([a for a in sys.argv[1:] if a not in ('--gaps', '--fix-fm')],
+                          fix_fm='--fix-fm' in sys.argv[1:]))
     else:
         main()

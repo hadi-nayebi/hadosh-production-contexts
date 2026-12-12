@@ -410,3 +410,11 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - BRIEF unchanged 37,486 B. L-329 taught, Teamwork rows L-322..L-328 + L-330..L-332, stamp L-332, duplicates none.
 - Fix check (audit 34, due 18:00, interim): 8106 stamp EFFECTIVE (grep=1, verdicted done); 3206 _landed NOT YET (absent 17:55).
 - Check: 3206 _landed by 18:00 EST; Noema next opener names claim_gate output + prod5/rev8; dispatcher STATUS line recurs next cycle (flag check 18:15).
+
+## Audit 36 — 2026-12-12 18:26 EST
+🔨 output: row 8331 TEAMWORK-STATUS-STALE-1815 (collect.py v81 stale-STATUS expiry + current busy-form parse, BRIEF writer contract, fresh STATUS line) — flag dash-flag-20261212-1646-1 check 18:15 recurrence closed myself.
+- Handoff closed: STATUS count 1 (17:44) beside dispatcher cycles 18:05-18:13 busy 4/4; BRIEF.md had no STATUS-per-cycle rule (writer half never instructed) and collect.py v80 let stale STATUS override fresh cycles (snapshot 18:00 log_at 17:44 running null stale). Planted stale/fresh STATUS both PASS. BRIEF 37486->37493 B (duplicate enforced-by 22-24 folded). Snapshot verify pending collector lock (reused 18:00), Check 18:30.
+- Noema (Drive HQ fresh 709, t-037 sent+verified count 711): no cycle since n-523 17:58; prod11/rev3 n-515..n-522, gh5/5 x3, json_writes landed=0, 3206 _landed absent past 18:00 and r-155 18:10 deadlines; r-157/r-158 gate-naming not duplicated, t-037 orders _landed or verbatim validator lines by 18:45 + B055 fan-label film question. Local done 1/108/642 (30m/3h/today, unconfirmed), takeover on.
+- L-336 taught, Teamwork rows L-333/L-334, stamp L-336, duplicates none.
+- Fix check (audit 35, due 18:00/18:15): 3206 _landed NOT EFFECTIVE (absent 18:20, REVIEW.md 18:08 + this run); STATUS recurrence NOT EFFECTIVE -> fixed again row 8331/L-336; Noema gate-named opener NOT YET (no cycle since 17:58).
+- Check: snapshot workers running=4 log_at>=18:13 parser_missed_fresh=false by 18:30 EST; 3206 _landed or verbatim lines by 18:45; STATUS line recurs next dispatcher cycle.

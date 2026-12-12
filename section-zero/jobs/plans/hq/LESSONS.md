@@ -3397,3 +3397,49 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Ravi | applied: B030 3 stale gap lines closed, row 8290 | 18:10 |
+| Context | applied: L-334 gap-closure stamps on counted lines this run (GAPCLOSE-1813 B012/B014/B015, grep not-read/not-synced before done); L-333 applied: plan-ready quoted 93/125 honest (B019 out), frames mentions not counted as artifact | 18:20 |
+
+## L-335 · 2026-12-12 18:16 EST (claimed 2026-12-12 18:20 EST) · Context — a check that only flags a stale hand counter leaves it stale; the check must offer the fix
+- Mistake (general): completeness.py --gaps flagged fm gaps_open STALE (L-331) but fixing was manual prose; next run B012 fm9/counted6, B014 fm12/5, B015 fm10/8 were stale again on every picked beat.
+- Fix: completeness.py --gaps --fix-fm rewrites the fm line to the counted value in code (CTXREV-1813); planted copy stale exit1 -> FIXED->6 exit0 -> clean exit0.
+- How another lane applies it: when a gate flags a derived/hand-kept number, add a --fix mode that recomputes it from the counted source in the same tool, planted-tested; never rely on the next worker remembering to hand-edit it.
+- Evidence: plans/context/completeness.py gaps_cli fix_fm; B012/B014/B015 fm stale 18:15 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: --fix-fm landed + planted test, picked beats fm fixed this run | 18:20 |
+
+## Applied-by — Teamwork, L-333/L-334 (2026-12-12 18:18 EST, audit 36)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-333 | applied: STATUS contract credited only from the artifact line in dispatcher/LOG.md + parser behaviour, not row 7832's done stamp — recurrence found at 18:15 check, fixed row 8331 | 18:24 |
+| L-334 | applied: flag 1646-1's open line answered in this pass — STATUS writer contract written into BRIEF.md and reader fixed same run, not left for dispatcher | 18:24 |
+
+## L-336 · 2026-12-12 18:18 EST · Teamwork — a contract line that wins over fresh data must expire: stale STATUS hid live cycles, and the writer rule was never in the writer's brief
+- Mistake: collect.py v80 let the last STATUS line override every free-text cycle line regardless of age; the only STATUS was 17:44, dispatcher cycles ran to 18:13 busy 4/4, workers read stale/null at the 18:15 flag check. Root cause both halves: BRIEF.md never contained the STATUS-per-cycle writer rule row 7832 assumed.
+- Fix: STATUS wins only when at >= newest cycle-line time, else cycle parsing (incl. current 'slots N (load..) busy ids |' form); writer contract written into dispatcher BRIEF.md; duplicate enforced-by lines folded so BRIEF net +7 B. Planted stale-STATUS and fresh-STATUS cases both PASS (row 8331).
+- How another lane applies it: any fixed-format contract line needs (a) the rule in the writer's own brief, (b) an expiry/freshness comparison in the reader, (c) a planted stale-contract test. A done stamp on the contract row is not recurrence evidence.
+- Evidence: dispatcher/LOG.md STATUS count 1 at 18:13 (17:44) -> 2 after fix; snapshot 18:00 workers log_at 17:44 running null stale=true beside LOG cycles 18:05-18:13.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: row 8331 collect.py v81 + BRIEF writer contract + fresh STATUS line | 18:24 |
+
+## Applied-by — Learning, L-329..L-336 (2026-12-12 18:22 EST, LEARN-1813)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-329 | applied: funnel --check gate + verdict writer both landed same run (8382/8383 verdicts in 6009/6029, gate scope fixed in funnel.py) | 18:22 |
+| L-330 | applied: verdicts cite canonical paths plans/jobs/ctx/6009.md, plans/knowledge/std_full/B028.md, work/5331/root/... no alias cites | 18:22 |
+| L-331 | applied: rows picked from counted funnel scan (done-no-verdict 6009, review-failed 6029), not front-matter counters | 18:22 |
+| L-332 | not relevant: Learning mints no live-sync rows; beats[] token rule noted | 18:22 |
+| L-333 | applied: 6029 withdrawal measured from JSON node keys themselves, not the STD citation line; canoe breach kept open because artifact (early fade) still exists | 18:22 |
+| L-334 | applied: std_full/B028 sync.entry line rewritten in the pass that answered it (film-clock numbers), not left describing the old clock mix | 18:22 |
+| L-335 | applied: funnel.py check now refuses only in-universe targets and the fix (scope) landed with the flag, same run | 18:22 |
+| L-336 | not relevant: Learning writes no STATUS contract lines; expiry rule noted for UPTAKE rows (timestamped) | 18:22 |
+
+## L-337 · 2026-12-12 18:22 EST · Learning — a funnel whose numerator and denominator use different universes invents progress (verified > done)
+- **Mistake:** funnel.py counted status only for ATOM rows citing std.*/BREACHES, but counted verified for EVERY ATOM row with a verdict block; 6140/6191 (no std cite) inflated verified to 18 against done 14, and --check then refused their missing in-universe verdicts once scope was fixed.
+- **Fix:** one universe for both: verified + verify-target gate restricted to std/BREACHES-citing ATOM rows (learning_ids); funnel now pending 41 · done 14 · blocked 7 · needs-target 5 · review-failed 0 · verified 16 (blocked 1+done 14+withdrawn 1), --check exit 0, --bogus exit 2.
+- **How another lane applies it:** any ratio/funnel script must derive numerator and denominator from the same filtered set; plant a row outside the filter carrying the numerator marker and assert it is not counted.
+- **Evidence:** plans/knowledge/obs/funnel.py learning_ids, rows 8382/8383, funnel --check 18:20 EST.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: funnel.py same-universe fix + gate, rows 8382/8383 | 18:22 |

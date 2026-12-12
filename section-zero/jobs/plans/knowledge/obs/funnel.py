@@ -29,14 +29,18 @@ def main():
         print("usage: funnel.py [--check]", file=sys.stderr)
         return 2
     c, verified, verify_targets, atom_ids = Counter(), [], {}, set()
+    learning_ids = set()
     verified_status = Counter()
     for num, rid, fam, status, txt in rows():
         if fam == "ATOM":
             atom_ids.add(num)
             if "std." in txt or "BREACHES" in txt:
-                c[status] += 1
-            if re.search(r"^## LEARNING VER(DICT|IFY)\b", txt, re.M):
-                verified.append(num); verified_status[status] += 1
+                c[status] += 1; learning_ids.add(num)
+                # verified must use the SAME universe as the status counts:
+                # counting every ATOM verdict (6140/6191 cite no std rule)
+                # inflated verified past done (L-328 family, 2026-12-12 18:20).
+                if re.search(r"^## LEARNING VER(DICT|IFY)\b", txt, re.M):
+                    verified.append(num); verified_status[status] += 1
         m = re.match(r"LEARN-VERIFY-(\d+)", rid)
         if m and status == "done":
             verify_targets[m.group(1)] = num
@@ -47,7 +51,7 @@ def main():
           f"needs-target {c['needs-target']} · review-failed {c['review-failed']} · "
           f"verified {len(verified)} ({vb}) {sorted(verified, key=int)}")
     if "--check" in sys.argv:
-        missing = [t for t in verify_targets if t not in verified and t in atom_ids]
+        missing = [t for t in verify_targets if t not in verified and t in learning_ids]
         # 6219 flipped blocked with verdict block: counted above via block, ok
         if missing:
             print(f"REFUSED: LEARN-VERIFY done but no verdict block on {missing}")

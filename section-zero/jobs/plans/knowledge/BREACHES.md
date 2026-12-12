@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 17:45 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 18:17 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -127,7 +127,7 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B027 | std.sync.entry | ours arrows group starts 166.733, 1.51 s before voice-027 clip start 168.246 (cut: dot on 'arrow', arrow 1 und | entries start >=0.2 s before the word, err late never early | B027.md ## AUDIO ours + ## EVENTS on b026-030.json@B027 |
 | B027 | std.legibility.caption_time | 10.79 s on screen | >=0.83 / <=7 s | legibility_census.py B027 on b026-030.json |
 | B027 | std.narration.speech_wpm | 195 wpm (35 words / 10.79 s caption/narration span) | 140-170 wpm | legibility_census.py B027 + attention_census.py on b026-030.json@B027 |
-| B028 | std.sync.entry | canoe-set opacity 170.20-171.13 + kayak-set 170.93-171.87 inside B027 window (167.212-171.046), ~8.4-9.3 s bef | entries start >=0.2 s before the word, err late never early; | B028.md ## OUR FRAMES entrance/arrows + b026-030.json nodes canoe-set/ |
+| B028 | std.sync.entry | canoe-set opacity film 171.868-172.802 + kayak-set film 172.602-173.535 (node 169.735-170.668 / 170.468-171.40 | entries start 0.2-0.5 s before the word, err late never earl | work/5331/root/system/scenes/section-zero/b026-030.json nodes canoe-se |
 | B028 | std.narration.speech_wpm | 207 wpm (20 words / 5.8 s speech) | 140-170 wpm | B028.md ## TX pace (24 syl / 5.8 s) + attention_census.py words=20 on  |
 | B029 | std.legibility.caption_time | 8.83 s on screen (132 chars, whole voice clip) | >=0.83 / <=7 s | legibility_census.py B029 on b026-030.json |
 | B029 | std.attention.one_idea | 4 sentences | 1-2 sentences/beat, flag >=4 | attention_census.py on b026-030.json@B029 (186.6-195.9s, 25 words) |
