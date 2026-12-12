@@ -50,10 +50,30 @@ def reserved_row(next_md):
     if 'RESERVED SLOT' not in (next_md or ''): return None
     m=re.search(r'^\| 1 \| (\d+) \|',next_md,re.M)
     return int(m.group(1)) if m else None
+def inbox_writes(row, inbox=None):
+    """STAGE-INBOX (2026-12-12 15:25): an entry in plans/stage_inbox/<JOB>/ for the reserved row counts as a
+    JSON write for the cycle, unless Ravi's side REJECTED that exact entry (same entry_hash). Files only."""
+    import os, json, glob, hashlib
+    inbox = inbox or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'stage_inbox')
+    n = 0
+    for d in glob.glob(os.path.join(inbox, '*')):
+        b = os.path.basename(d)
+        if not os.path.isdir(d) or b.startswith(('_', '.')): continue
+        try: m = json.load(open(os.path.join(d, 'meta.json')))
+        except Exception: continue
+        if str(m.get('row')) != str(row): continue
+        h = hashlib.sha1()
+        for p in sorted(glob.glob(os.path.join(d, '*'))):
+            if os.path.isfile(p): h.update(os.path.basename(p).encode() + b'\0' + open(p, 'rb').read() + b'\0')
+        rj = os.path.join(inbox, '_rejected', b + '.md')
+        if os.path.exists(rj) and h.hexdigest()[:12] in open(rj).read(): continue
+        n += 1
+    return n
 def gate_json_slot(next_md, claimed_order, json_writes=0):
     """NOEMA-RESERVED-SLOT (r-129, 2026-12-12 15:09): when NOEMA_NEXT lists a reserved stage_writer/JSON
     row, a cycle that does not claim it (or land json_writes>=1) is REFUSED."""
     r=reserved_row(next_md)
+    if r is not None and json_writes<1: json_writes+=inbox_writes(r)
     if r is None or json_writes>=1: return []
     if r not in (claimed_order or []):
         return [f"json-slot: reserved JSON row {r} not claimed this cycle (json_writes={json_writes})"]
@@ -90,9 +110,16 @@ if __name__=="__main__":
     print("json-slot planted:", "FAIL as required" if e5 else "PASS BUG", e5)
     e6=gate_json_slot(nm_bad,[3206,7107],0)
     print("json-slot claimed:", "PASS" if not e6 else f"FAIL {e6}")
+    import tempfile, json as _j
+    with tempfile.TemporaryDirectory() as tdir:
+        os.makedirs(tdir+"/LAYER-B055-2"); _j.dump({"job":"LAYER-B055-2","row":3206},open(tdir+"/LAYER-B055-2/meta.json","w"))
+        e9=[] if inbox_writes(3206,tdir)>=1 else ["inbox entry not counted"]
+        os.makedirs(tdir+"/_rejected"); open(tdir+"/_rejected/LAYER-B055-2.md","w").write("entry_hash: "+__import__("hashlib").sha1(b"meta.json\0"+open(tdir+"/LAYER-B055-2/meta.json","rb").read()+b"\0").hexdigest()[:12])
+        e10=[] if inbox_writes(3206,tdir)==0 else ["rejected entry still counted"]
+    print("inbox entry counts:", "PASS" if not e9 else f"FAIL {e9}", "| rejected entry refused:", "PASS" if not e10 else f"FAIL {e10}")
     ctx=os.path.expanduser("~/workspace/section-zero/polish/plans/context")
     e7=gate_mint({"B052":open(os.path.join(ctx,"B052.md")).read()})  # planted: n-489 row 7107 shape
     print("mint planted B052:", "FAIL as required" if e7 else "PASS BUG", e7)
     e8=gate_mint({"B999":"---\nbeat: B999\n---\n## GAPS\n- gaps[0] OPEN: camera move undecided\n"})
     print("mint open-gap:", "PASS" if not e8 else f"FAIL {e8}")
-    sys.exit(0 if e and not e2 and e3 and not e4 and e5 and not e6 and e7 and not e8 and not id_ok('f"X"') else 1)
+    sys.exit(0 if e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

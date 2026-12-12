@@ -51,7 +51,7 @@ FLOOR = 800
 MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s to build while
                                 # the other writer moved the head, then merge failed 3x: 76 calls,
                                 # 0 landed (22:27). 8 builds in ~16 s; failure waste is capped.
-FOLDERS = ['jobs/ctx/', 'context/', 'playbooks/', 'knowledge/', 'hq/', 'plan/', 'condensed/']
+FOLDERS = ['jobs/ctx/', 'context/', 'playbooks/', 'knowledge/', 'hq/', 'plan/', 'condensed/', 'stage_inbox/']  # STAGE-INBOX: records sweep up
 EXT = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml'}
 NY = ZoneInfo('America/New_York')
 SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
@@ -410,6 +410,15 @@ def cycle(dry=False):
                                                              'author': 'ravi', 'entries': []}, extra))
             notes.append(f"sync snap {nsnap} pulled {sy['pulled']} created {sy['created']} merged {sy['merged']} "
                          f"localwins {sy['local_wins']} conflicts {sy['conflicts']} skipped {len(sy['skip'])} blobGET {gets[0]}")
+            # STAGE-INBOX (2026-12-12 15:25): teammates' JSON lands via plans/stage_inbox/ (pulled down just
+            # above). Detached + flock'd so the validator (~1 min) never delays this cycle; 0 GitHub calls.
+            try:
+                if any(not n.startswith(('_', '.')) and os.path.isdir(L + 'stage_inbox/' + n) for n in os.listdir(L + 'stage_inbox')):
+                    subprocess.Popen(['flock', '-n', HID + 'stage_inbox.lock', sys.executable, HERE + '/stage_inbox.py', '--once'],
+                                     stdout=open(HID + 'stage_inbox.out', 'a'), stderr=subprocess.STDOUT, start_new_session=True)
+                    notes.append('stage_inbox tick')
+            except FileNotFoundError: pass
+            except Exception as ex: notes.append(f'stage_inbox fail {type(ex).__name__}')
         skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)

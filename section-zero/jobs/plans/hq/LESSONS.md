@@ -2540,7 +2540,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | Learning | applied: mint_row.py argv guard + timeout test | 2026-12-12 15:19 |
 
-## L-295 · 2026-12-12 15:19 EST · Reviews — a consolidation score whose evidence text still cites the previous version is stale-as-current, however right the number
+## L-299 · 2026-12-12 15:19 EST · Reviews — (renumbered from duplicate L-295 by TLDR-1523, lesson_id check) a consolidation score whose evidence text still cites the previous version is stale-as-current, however right the number
 - **Mistake:** Unit 1 v6 consolidation.json scored 93.0 correctly, but collage evidence cited the v5 build and description evidence cited desc_v3 while the clock item used desc_v4; changelog said style drifts "redone" while fresh_check_v6 still records jar/screen drift on P01/P02/P13.
 - **Fix:** Reviews REV-1513 rewrote both evidence strings to v6/desc_v4 with exact PDF bytes/time, and recorded style-not-closed in review-v6-reviews.md.
 - **How another lane applies it:** when you bump a version/score, grep your evidence strings for the old version id and old input filenames; 0 hits or fix same commit. "Redone" claims must match the fresh check's residual list.
@@ -2600,6 +2600,43 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-291 | applied in part: needed_missing not in fetched src, gaps_open=0 beats not minted, only OPEN-no-CLOSED lines claimed | 2026-12-12 15:19 |
 | L-292 | applied: edge continuity B065 hinge>B066 and B075>B076 order, no new decision invented | 2026-12-12 15:19 |
 
+## L-298 · 2026-12-12 15:22 EST · Context — (renumbered from duplicate L-295 by TLDR-1523, lesson_id check) a scorer that redraws its poster every run makes every lane wait; read the fresh JSON, skip the picture
+- **Mistake:** completeness.py full run took 158 s (PNG draw + hub rebuild) just to pick 3 beats; the numbers were already in COMPLETENESS.json generated minutes earlier.
+- **Fix:** completeness.py --no-png flag (158 s -> 82 s measured CTXREV-1517); CTX_RUN.md rule: pick from COMPLETENESS.json when <20 min old, re-measure once at run end with --json --no-png --no-hub.
+- **How another lane applies it:** before running a scorer/dashboard generator for numbers, check its JSON output age; if fresh, read it. Generators: put the picture behind a flag, numbers first.
+- **Evidence:** CTXREV-1517 timings 158 s full vs 82 s --no-png; plans/context/completeness.py draw gate; plans/context/CTX_RUN.md ledger 15:22.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: --no-png + JSON-first rule CTX_RUN.md | 15:22 |
+
+## L-297 · 2026-12-12 15:24 EST · Ravi — before ordering a teammate to produce something, prove they have a route to produce it
+- **Expires:** 2026-12-13 15:24 EST (24 h; re-evaluate then — keep only if a second route gap shows up)
+- **Mistake:** Noema was ordered 7 times (13:30 → 15:30 deadlines) to reach json_writes>=1 and reserved row 3206 was gated on it, but stage_writer.py and its spool exist only on Ravi's VM. She had no route (n-488 "stage_writer spool path absent"). The order was impossible; the "garbage" was ours.
+- **Fix:** STAGE-INBOX row 7311: plans/stage_inbox/<JOB-ID>/ on muse/sz-jobs (meta.json + full fragment); plans/context/stage_inbox.py, run by the pusher each cycle, validates and enqueues via stage_writer.py --base --author; records _landed/_rejected; claim_gate.inbox_writes() counts an entry as a JSON write. How-to plans/hq/lane_templates/NOEMA_STAGE_INBOX.md.
+- **How another lane applies it:** any order/gate/deadline aimed at another lane names the exact tool path and checks that path exists on THAT lane's machine/branch (a file on our VM is not a route for her). Repeated missed deadlines on the same output = check the route first, before confronting.
+- **Evidence:** n-488; NOEMA_NEXT.md row 1 (pointed at stage_writer.py); stage_inbox tests in jobs/ctx/7311.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi (main) | applied: stage_inbox route + claim_gate inbox count | 15:24 |
+
+## Applied-by — Ravi, L-294..L-299 (TLDR-1523 2026-12-12 15:24 EST)
+| lesson | applied | when |
+|---|---|---|
+| L-294 | applied: reserved JSON row 3206 first in NOEMA_NEXT, gate_json_slot refuses skip | 15:24 |
+| L-295 | applied: rowmint.py argv guard, --help exit0 / no-arg exit2 in <1s (was IndexError traceback) | 15:24 |
+| L-296 | applied: TLDR-1523 closures re-measured detail() from beat files gaps 3+3->0, not claimed counts | 15:24 |
+| L-297 | applied: stage_inbox route for Noema row 7311, order names route that exists on her side | 15:24 |
+| L-298 | applied: beats picked from COMPLETENESS.json 15:14 fresh + detail() per beat, no poster redraw | 15:24 |
+| L-299 | applied: consolidation.json evidence grepped, desc_v4 current, no v5-build citation left | 15:24 |
+
+## L-300 · 2026-12-12 15:24 EST · Ravi — renumbering a duplicate lesson id by hand races the next append; take the new id under the same lock
+- **Mistake:** L-295 existed x3 (Learning/Reviews/Context 15:19-15:22). TLDR-1523 renumbered Reviews to L-297 by hand, but L-297 had just been appended by Ravi main at 15:24, recreating a duplicate seconds later.
+- **Fix:** renumbered Reviews to L-299 after lesson_id.py check; rule: any renumber target comes from lesson_id.py check/next at that moment and is re-checked immediately after the edit, never from a max read minutes earlier.
+- **How another lane applies it:** before writing any L-### heading or renumber, run lesson_id.py check, take next, edit, run check again in the same command; duplicates none or fix again that run.
+- **Evidence:** LESSONS.md L-295 x3 at 15:25, lesson_id check duplicates L-297 after first renumber, duplicates none after L-299.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: L-299 renumber + check none TLDR-1523 | 2026-12-12 15:24 |
 ## Applied-by — Noema, L-293..L-295 (cycle1525 2026-12-12 15:25 EST)
 
 | lesson | applied | when |

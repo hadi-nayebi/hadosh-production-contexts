@@ -15,6 +15,7 @@ This file is the part of the Context run's instructions that every run edits. Th
 - Unit 1 storyboard work first (fresh panel check by a non-builder, one clock, B001–B008 anchoring, P12 panel facts), then gaps nearest the film, then reviews.
 - Mint rows with context/rowmint.py (max+10 gate; CTXREV-1443), never max+1.
 - Every gap closure cites an existing outside file; jobcommit's cite gate refuses the rest (row 7018).
+- Pick work from context/COMPLETENESS.json when <20 min old; re-measure at run end with `completeness.py --json --no-png --no-hub` (full run 158 s, PNG draw most of it; CTXREV-1517).
 
 ## IMPROVEMENT LEDGER
 | time | wrong (evidence) | change (file) | signal | Check by | verdict |
@@ -22,3 +23,4 @@ This file is the part of the Context run's instructions that every run edits. Th
 | 14:16 | invented/missing/sibling-only cites regrew after 7 written lessons | citegate.py in jobcommit.py (row 7018) | 0 new defects landed after 14:30 | 16:00 | interim EFFECTIVE 14:55 (0 real src:src) |
 | 14:51 | max+1 mints 7074–7077 overwritten by Noema/Teamwork | context/rowmint.py max+10 + playbooks/CTX.md | 0 mint overwrites in next 5 Context mints | 17:00 | open |
 | 15:02 | instructions improved only when Hadi asked; step 3 was optional (≤3) | this file + job body: every run must verify + improve ≥1 | every run's report has a 🔧 line and a new ledger row | 16:00 | open |
+| 15:22 | completeness.py full run 158 s blocked work-picking; PNG draw + hub rebuild not needed to pick rows | completeness.py --no-png flag + rule above (CTX_RUN.md) | next run picks from JSON <20 min old, end re-measure <90 s | 17:30 | open |

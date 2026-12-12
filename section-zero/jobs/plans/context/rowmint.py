@@ -26,7 +26,10 @@ def mint(id_, fam, beat, owner, status="claimed", d=None, buffer=10):
         print(f"REFUSED row {n} overwritten during mint", file=sys.stderr); sys.exit(6)
     return n
 if __name__ == "__main__":
-    a = sys.argv[1:]; d = None; buffer = 10
+    a = sys.argv[1:]
+    if not a or a[0] in ("--help", "-h") or len(a) < 4:
+        print(__doc__); sys.exit(0 if a and a[0] in ("--help", "-h") else 2)
+    d = None; buffer = 10
     if "--dir" in a: i = a.index("--dir"); d = a[i+1]; del a[i:i+2]
     if "--buffer" in a: i = a.index("--buffer"); buffer = int(a[i+1]); del a[i:i+2]
     print(mint(a[0], a[1], a[2], a[3], a[4] if len(a) > 4 else "claimed", d, buffer))

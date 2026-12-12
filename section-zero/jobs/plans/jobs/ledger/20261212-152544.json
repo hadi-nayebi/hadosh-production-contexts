@@ -1,0 +1,226 @@
+[
+ {
+  "job_id": "CTXREV-1517",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B004.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B009.md",
+   "context/B051.md",
+   "context/B086.md",
+   "context/B087.md",
+   "context/B099.md",
+   "context/B107.md",
+   "context/CTX_RUN.md",
+   "context/reports/GAPCLOSE-CTXREV-1517.md",
+   "context/reports/REVIEW-CTXREV-1517.md",
+   "context/reports/UPDF-CTX-1517.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7220.md",
+   "jobs/ctx/7230.md",
+   "jobs/ctx/7240.md",
+   "jobs/ctx/7260.md",
+   "jobs/ctx/7270.md",
+   "jobs/ctx/7280.md",
+   "jobs/ctx/7290.md"
+  ],
+  "lines_added": 287,
+  "lines_removed": 42,
+  "beat_bytes": {
+   "B001.md": [
+    27270,
+    28239
+   ],
+   "B002.md": [
+    30041,
+    30459
+   ],
+   "B003.md": [
+    27801,
+    29006
+   ],
+   "B004.md": [
+    16882,
+    17231
+   ],
+   "B005.md": [
+    23092,
+    23619
+   ],
+   "B006.md": [
+    21643,
+    22084
+   ],
+   "B007.md": [
+    17947,
+    19194
+   ],
+   "B008.md": [
+    20240,
+    21683
+   ],
+   "B009.md": [
+    23649,
+    23992
+   ],
+   "B051.md": [
+    128173,
+    128179
+   ],
+   "B086.md": [
+    102710,
+    105190
+   ],
+   "B087.md": [
+    123038,
+    126101
+   ],
+   "B099.md": [
+    59285,
+    62440
+   ],
+   "B107.md": [
+    62165,
+    65003
+   ],
+   "CTX_RUN.md": [
+    3133,
+    3562
+   ],
+   "GAPCLOSE-CTXREV-1517.md": [
+    0,
+    4501
+   ],
+   "REVIEW-CTXREV-1517.md": [
+    0,
+    1782
+   ],
+   "UPDF-CTX-1517.md": [
+    0,
+    1060
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Unit1 anchor 14/14 + 26 gaps B099/B107/B087 + reviews 7105-7109 (2 yes 3 no) + completeness --no-png L-295",
+  "enqueued_at": 1797107022.958358
+ },
+ {
+  "job_id": "TLDR-1523",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/B019.md",
+   "context/rowmint.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7300.md",
+   "jobs/ctx/7310.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B019.md": [
+    22140,
+    22639
+   ]
+  },
+  "steps": [
+   "?/done: B008+B019 gaps 3+3->0, Unit1 clock/hash/boundary + B019 clock/pace/tag",
+   "?/done: lessons L-294..L-300 applied/taught, duplicate L-295 renumbered L-298/L-299, rowmint argv guard"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "fix future stamps 15:27->15:24 in lessons applied rows",
+  "enqueued_at": 1797107023.8601658
+ },
+ {
+  "job_id": "LAYER-B066-2",
+  "author": "ravi",
+  "files": [
+   "context/B066.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B066.md": [
+    96546,
+    97241
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B066 main assets landed queue 1797106777663-LAYER-B066-2, validator 0 errors, render timed out under load",
+  "enqueued_at": 1797107042.0597706
+ },
+ {
+  "job_id": "LAYER-B057-PICTURE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6056.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B057 void+fan+chips+size/age/speed cues enqueued 1797106915250, validator 0 errors, seam corner luma 6.51 both sides",
+  "enqueued_at": 1797107044.6648552
+ },
+ {
+  "job_id": "SYNC-MERGE-1525",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3157.md",
+   "jobs/ctx/3158.md",
+   "jobs/ctx/3171.md",
+   "jobs/ctx/3172.md",
+   "jobs/ctx/3188.md",
+   "jobs/ctx/3265.md",
+   "jobs/ctx/3349.md",
+   "jobs/ctx/3367.md",
+   "jobs/ctx/3397.md",
+   "jobs/ctx/3403.md",
+   "jobs/ctx/7166.md",
+   "jobs/ctx/7169.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 68,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1525",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/claim_gate.py",
+   "context/noema_next.py",
+   "context/pusher.py",
+   "context/stage_inbox.py",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/lane_templates/NOEMA_STAGE_INBOX.md",
+   "stage_inbox/README.md"
+  ],
+  "lines_added": 439,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

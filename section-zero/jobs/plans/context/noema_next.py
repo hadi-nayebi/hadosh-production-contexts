@@ -138,7 +138,7 @@ def main():
     for i, r in enumerate(nxt, 1):
         pb = playbook(r['family'], r['id'])
         if res and r is res:
-            pb = "reserved slot: the row's own body; land JSON via plans/context/stage_writer.py enqueue --base-from (header)"
+            pb = "reserved slot: the row's own body; land JSON via plans/stage_inbox/<JOB-ID>/ (how-to plans/hq/lane_templates/NOEMA_STAGE_INBOX.md)"
         L.append(f"| {i} | {r['row']} | {r['id']} | {r['beat']} | {r.get('tier','')} | {pb} |")
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'w').write('\n'.join(L) + '\n')
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'a').write('')
