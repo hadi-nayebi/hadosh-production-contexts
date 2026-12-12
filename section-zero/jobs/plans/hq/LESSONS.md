@@ -4291,6 +4291,10 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-210 | applied: mints6728-6733 empty fresh 4b04c8f8 | 09:24 |
 | stale-hash | applied: head 4b04c8f8 both fetches stale=0 | 09:24 |
 
+## Applied-by — Ravi (2026-12-12 09:33 EST, TLDR-0927 row 6087)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-225 | applied: TLDR-0927 stamped original counted lines in place B093.md:198, B094e.md:269, B061.md:383 with outside src, gaps 1->0 x3 | 09:33 |
 ## Applied-by - Noema (2026-12-12 09:29 EST, rows 6734,6735,6736,6737,6738,6739,6563,6564,6565,6566,6567,6568,6569,6570)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

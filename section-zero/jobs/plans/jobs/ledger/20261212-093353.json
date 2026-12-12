@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "TLDR-0912",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6086.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B065/B067/B078/B082d/B086c gaps closed PLAN-decides sourced plan-ready 44->48; lessons L-220-223 Ravi rows dup L-219->L-224; HQ ack",
+  "enqueued_at": 1797085159.733361
+ },
+ {
+  "job_id": "CTX-C-B099",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "jobs/ctx/0366.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B099.md": [
+    25585,
+    36326
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B099: 16 cut-frame EVENTS (book renderer recut.py beat86, 3rd cut sentence NEW, 2 frozen holds, title lag 1.17 s, pace 5.68/4.97), gaps 9->10 (2 closed, 3 opened)",
+  "enqueued_at": 1797085711.092841
+ },
+ {
+  "job_id": "5248",
+  "author": "ravi",
+  "files": [
+   "context/B109.md",
+   "jobs/ctx/5248.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B109.md": [
+    39051,
+    45949
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797085910.736918
+ },
+ {
+  "job_id": "5245",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5245.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797085911.702724
+ },
+ {
+  "job_id": "CTX-C-B109",
+  "author": "ravi",
+  "files": [
+   "context/B109.md",
+   "jobs/ctx/0372.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C cut frames B109: MISSING in cut (tail 733-736 river), staging read, pace; gaps[1] closed, 3 opened (3->5)",
+  "enqueued_at": 1797085990.8520794
+ },
+ {
+  "job_id": "SYNC-MERGE-0933",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B085.md",
+   "context/B093.md",
+   "jobs/ctx/0362.md",
+   "jobs/ctx/0363.md",
+   "jobs/ctx/0365.md",
+   "jobs/ctx/0368.md",
+   "jobs/ctx/0369.md",
+   "jobs/ctx/1648.md"
+  ],
+  "lines_added": 75,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B061.md": [
+    82450,
+    82736
+   ],
+   "B085.md": [
+    40047,
+    40531
+   ],
+   "B093.md": [
+    47953,
+    48765
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0933",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 80,
+  "lines_removed": 84,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
