@@ -1,0 +1,663 @@
+[
+ {
+  "id": "B001",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 16,
+  "match": 1.0,
+  "asr_s": 0.1,
+  "asr_e": 4.7,
+  "w0": "Have",
+  "w1": "meaning?",
+  "lastword_is_last": true,
+  "rms_s": null,
+  "rms_e": 4.83,
+  "fc": [
+   1,
+   0.0,
+   5.266666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B002",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 15,
+  "match": 1.0,
+  "asr_s": 5.34,
+  "asr_e": 8.94,
+  "w0": "Suppose",
+  "w1": "thing,",
+  "lastword_is_last": true,
+  "rms_s": 5.37,
+  "rms_e": 8.99,
+  "fc": [
+   2,
+   5.266666666666667,
+   9.366666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B003",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 17,
+  "match": 1.0,
+  "asr_s": 9.36,
+  "asr_e": 14.06,
+  "w0": "turn",
+  "w1": "mean.",
+  "lastword_is_last": true,
+  "rms_s": 9.45,
+  "rms_e": 14.09,
+  "fc": [
+   3,
+   9.366666666666667,
+   14.1
+  ],
+  "ct": null
+ },
+ {
+  "id": "B004",
+  "kind": "same",
+  "src": "cut",
+  "n": 4,
+  "match": 1.0,
+  "asr_s": 14.64,
+  "asr_e": 15.42,
+  "w0": "Where",
+  "w1": "begin?",
+  "lastword_is_last": true,
+  "rms_s": 14.61,
+  "rms_e": 15.54,
+  "fc": [
+   4,
+   14.1,
+   16.266666666666666
+  ],
+  "ct": null
+ },
+ {
+  "id": "B005",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 14,
+  "match": 1.0,
+  "asr_s": 16.42,
+  "asr_e": 19.74,
+  "w0": "At",
+  "w1": "trouble.",
+  "lastword_is_last": true,
+  "rms_s": 16.72,
+  "rms_e": 19.73,
+  "fc": [
+   5,
+   16.266666666666666,
+   20.3
+  ],
+  "ct": null
+ },
+ {
+  "id": "B006",
+  "kind": "same",
+  "src": "cut",
+  "n": 10,
+  "match": 1.0,
+  "asr_s": 20.4,
+  "asr_e": 23.4,
+  "w0": "Before",
+  "w1": "move.",
+  "lastword_is_last": true,
+  "rms_s": 20.38,
+  "rms_e": 23.46,
+  "fc": [
+   6,
+   20.3,
+   23.9
+  ],
+  "ct": null
+ },
+ {
+  "id": "B007",
+  "kind": "changed",
+  "src": "est",
+  "n": 26,
+  "match": 1.0,
+  "asr_s": 23.96,
+  "asr_e": 30.88,
+  "w0": "Starting",
+  "w1": "built.",
+  "lastword_is_last": true,
+  "rms_s": 24.06,
+  "rms_e": 30.71,
+  "fc": [
+   7,
+   23.9,
+   31.333333333333332
+  ],
+  "ct": null
+ },
+ {
+  "id": "B008",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 18,
+  "match": 1.0,
+  "asr_s": 31.58,
+  "asr_e": 35.64,
+  "w0": "And",
+  "w1": "series.",
+  "lastword_is_last": true,
+  "rms_s": 31.48,
+  "rms_e": 35.82,
+  "fc": [
+   8,
+   31.333333333333332,
+   36.43333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B009",
+  "kind": "same",
+  "src": "cut",
+  "n": 21,
+  "match": 1.0,
+  "asr_s": 36.62,
+  "asr_e": 43.32,
+  "w0": "Let's",
+  "w1": "eight.",
+  "lastword_is_last": true,
+  "rms_s": 36.64,
+  "rms_e": 43.26,
+  "fc": [
+   9,
+   36.43333333333333,
+   43.96666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B010",
+  "kind": "same",
+  "src": "cut",
+  "n": 16,
+  "match": 0.94,
+  "asr_s": 44.34,
+  "asr_e": 48.32,
+  "w0": "Give",
+  "w1": "yacht,",
+  "lastword_is_last": true,
+  "rms_s": 44.14,
+  "rms_e": 48.31,
+  "fc": [
+   10,
+   43.96666666666667,
+   48.666666666666664
+  ],
+  "ct": null
+ },
+ {
+  "id": "B011",
+  "kind": "same",
+  "src": "cut",
+  "n": 9,
+  "match": 1.0,
+  "asr_s": 48.92,
+  "asr_e": 50.96,
+  "w0": "so",
+  "w1": "tag.",
+  "lastword_is_last": true,
+  "rms_s": 49.05,
+  "rms_e": 50.92,
+  "fc": [
+   11,
+   48.666666666666664,
+   52.13333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B012",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 18,
+  "match": 1.0,
+  "asr_s": 51.86,
+  "asr_e": 56.66,
+  "w0": "But",
+  "w1": "words?",
+  "lastword_is_last": true,
+  "rms_s": 52.2,
+  "rms_e": 56.65,
+  "fc": [
+   12,
+   52.13333333333333,
+   57.36666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B013",
+  "kind": "same",
+  "src": "cut",
+  "n": 21,
+  "match": 1.0,
+  "asr_s": 57.84,
+  "asr_e": 63.84,
+  "w0": "Look",
+  "w1": "yacht?",
+  "lastword_is_last": true,
+  "rms_s": 58.08,
+  "rms_e": 63.83,
+  "fc": [
+   13,
+   57.36666666666667,
+   64.66666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B014",
+  "kind": "same",
+  "src": "cut",
+  "n": 22,
+  "match": 0.91,
+  "asr_s": 64.7,
+  "asr_e": 71.72,
+  "w0": "Watch",
+  "w1": "canoes?",
+  "lastword_is_last": true,
+  "rms_s": 64.96,
+  "rms_e": 71.74,
+  "fc": [
+   14,
+   64.66666666666667,
+   72.8
+  ],
+  "ct": null
+ },
+ {
+  "id": "B015",
+  "kind": "changed",
+  "src": "est",
+  "n": 23,
+  "match": 0.61,
+  "asr_s": 72.64,
+  "asr_e": 80.22,
+  "w0": "We",
+  "w1": "the",
+  "lastword_is_last": false,
+  "rms_s": 72.89,
+  "rms_e": 80.47,
+  "fc": [
+   15,
+   72.8,
+   81.26666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B016",
+  "kind": "same",
+  "src": "cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 81.26,
+  "asr_e": 88.46,
+  "w0": "Maybe",
+  "w1": "larger.",
+  "lastword_is_last": true,
+  "rms_s": 81.57,
+  "rms_e": 88.64,
+  "fc": [
+   16,
+   81.26666666666667,
+   89.63333333333334
+  ],
+  "ct": null
+ },
+ {
+  "id": "B017",
+  "kind": "same",
+  "src": "cut",
+  "n": 22,
+  "match": 1.0,
+  "asr_s": 89.76,
+  "asr_e": 95.46,
+  "w0": "But",
+  "w1": "that?",
+  "lastword_is_last": true,
+  "rms_s": 89.85,
+  "rms_e": 95.42,
+  "fc": [
+   17,
+   89.63333333333334,
+   96.73333333333333
+  ],
+  "ct": null
+ },
+ {
+  "id": "B018",
+  "kind": "same",
+  "src": "cut",
+  "n": 24,
+  "match": 1.0,
+  "asr_s": 96.7,
+  "asr_e": 103.96,
+  "w0": "Move",
+  "w1": "size.",
+  "lastword_is_last": true,
+  "rms_s": 96.98,
+  "rms_e": 103.88,
+  "fc": [
+   18,
+   96.73333333333333,
+   104.7
+  ],
+  "ct": null
+ },
+ {
+  "id": "B019",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 104.56,
+  "asr_e": 111.78,
+  "w0": "So",
+  "w1": "meaning.",
+  "lastword_is_last": true,
+  "rms_s": 104.91,
+  "rms_e": 111.84,
+  "fc": [
+   19,
+   104.7,
+   112.46666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B020",
+  "kind": "same",
+  "src": "cut",
+  "n": 23,
+  "match": 0.96,
+  "asr_s": 112.8,
+  "asr_e": 118.94,
+  "w0": "We",
+  "w1": "independently?",
+  "lastword_is_last": true,
+  "rms_s": 112.78,
+  "rms_e": 119.38,
+  "fc": [
+   20,
+   112.46666666666667,
+   121.43333333333334
+  ],
+  "ct": null
+ },
+ {
+  "id": "B021",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 28,
+  "match": 1.0,
+  "asr_s": 121.58,
+  "asr_e": 128.68,
+  "w0": "You",
+  "w1": "plane.",
+  "lastword_is_last": true,
+  "rms_s": 121.84,
+  "rms_e": 128.81,
+  "fc": [
+   21,
+   121.43333333333334,
+   129.36666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B022",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 26,
+  "match": 1.0,
+  "asr_s": 129.68,
+  "asr_e": 135.9,
+  "w0": "Think",
+  "w1": "history?",
+  "lastword_is_last": true,
+  "rms_s": 129.67,
+  "rms_e": 135.96,
+  "fc": [
+   22,
+   129.36666666666667,
+   137.1
+  ],
+  "ct": null
+ },
+ {
+  "id": "B023",
+  "kind": "same",
+  "src": "cut",
+  "n": 24,
+  "match": 1.0,
+  "asr_s": 137.16,
+  "asr_e": 143.74,
+  "w0": "Let's",
+  "w1": "designs.",
+  "lastword_is_last": true,
+  "rms_s": 137.33,
+  "rms_e": 143.77,
+  "fc": [
+   23,
+   137.1,
+   144.6
+  ],
+  "ct": null
+ },
+ {
+  "id": "B024",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 144.7,
+  "asr_e": 149.74,
+  "w0": "What",
+  "w1": "go?",
+  "lastword_is_last": true,
+  "rms_s": 144.99,
+  "rms_e": 149.78,
+  "fc": [
+   24,
+   144.6,
+   150.5
+  ],
+  "ct": null
+ },
+ {
+  "id": "B025",
+  "kind": "same",
+  "src": "est>cut",
+  "n": 26,
+  "match": 1.0,
+  "asr_s": 150.9,
+  "asr_e": 158.1,
+  "w0": "And",
+  "w1": "boats.",
+  "lastword_is_last": true,
+  "rms_s": 150.89,
+  "rms_e": 158.06,
+  "fc": [
+   25,
+   150.5,
+   157.96666666666667
+  ],
+  "ct": null
+ },
+ {
+  "id": "B026",
+  "kind": "same",
+  "src": "cut",
+  "n": 23,
+  "match": 1.0,
+  "asr_s": 158.7,
+  "asr_e": 165.0,
+  "w0": "On",
+  "w1": "history.",
+  "lastword_is_last": true,
+  "rms_s": 158.98,
+  "rms_e": 165.13,
+  "fc": [
+   26,
+   157.96666666666667,
+   165.06666666666666
+  ],
+  "ct": null
+ },
+ {
+  "id": "B027",
+  "kind": "changed",
+  "src": "est",
+  "n": 35,
+  "match": 0.37
+ },
+ {
+  "id": "B028",
+  "kind": "same",
+  "src": "cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 169.82,
+  "asr_e": 175.82,
+  "w0": "Think",
+  "w1": "point?",
+  "lastword_is_last": true,
+  "rms_s": 170.18,
+  "rms_e": 175.83,
+  "fc": [
+   28,
+   169.7,
+   176.76666666666668
+  ],
+  "ct": null
+ },
+ {
+  "id": "B029",
+  "kind": "same",
+  "src": "cut",
+  "n": 25,
+  "match": 1.0,
+  "asr_s": 176.92,
+  "asr_e": 185.22,
+  "w0": "They",
+  "w1": "way.",
+  "lastword_is_last": true,
+  "rms_s": 177.17,
+  "rms_e": 185.21,
+  "fc": [
+   29,
+   176.76666666666668,
+   186.1
+  ],
+  "ct": null
+ },
+ {
+  "id": "B030",
+  "kind": "changed",
+  "src": "est",
+  "n": 33,
+  "match": 0.52
+ },
+ {
+  "id": "B031",
+  "kind": "same",
+  "src": "cut",
+  "n": 7,
+  "match": 1.0,
+  "asr_s": 193.68,
+  "asr_e": 195.46,
+  "w0": "Let's",
+  "w1": "words.",
+  "lastword_is_last": true,
+  "rms_s": 193.87,
+  "rms_e": 195.46,
+  "fc": [
+   31,
+   193.73333333333332,
+   196.5
+  ],
+  "ct": null
+ },
+ {
+  "id": "B032",
+  "kind": "recorded",
+  "src": "est>cut",
+  "n": 36,
+  "match": 1.0,
+  "asr_s": 196.94,
+  "asr_e": 207.3,
+  "w0": "The",
+  "w1": "boats.",
+  "lastword_is_last": true,
+  "rms_s": 196.94,
+  "rms_e": 207.45,
+  "fc": [
+   32,
+   196.5,
+   207.73333333333332
+  ],
+  "ct": null
+ },
+ {
+  "id": "B033",
+  "kind": "recorded",
+  "src": "cut",
+  "n": 22,
+  "match": 0
+ },
+ {
+  "id": "B034",
+  "kind": "same",
+  "src": "cut",
+  "n": 20,
+  "match": 1.0,
+  "asr_s": 217.78,
+  "asr_e": 224.12,
+  "w0": "Look",
+  "w1": "faster?",
+  "lastword_is_last": true,
+  "rms_s": 218.04,
+  "rms_e": 224.28,
+  "fc": [
+   34,
+   217.6,
+   224.9
+  ],
+  "ct": null
+ },
+ {
+  "id": "B035",
+  "kind": "same",
+  "src": "cut",
+  "n": 32,
+  "match": 1.0,
+  "asr_s": 225.52,
+  "asr_e": 237.0,
+  "w0": "They're",
+  "w1": "changes.",
+  "lastword_is_last": true,
+  "rms_s": 225.48,
+  "rms_e": 237.07,
+  "fc": [
+   35,
+   224.9,
+   238.0
+  ],
+  "ct": null
+ }
+]

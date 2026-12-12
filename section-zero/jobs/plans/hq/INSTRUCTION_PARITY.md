@@ -62,3 +62,10 @@ Updated 2026-12-12 01:46 EST, Teamwork audit 3 (R18 row re-measured from cron co
 
 - R18 added 2026-12-12 01:41 EST by main chat (Hadi 01:32): every lane reviews its own finished rows with a different fresh worker from artifacts; kit plans/hq/lane_templates/NOEMA_SELF_REVIEW.md; Noema order in Drive HQ; Ravi dispatcher cross-checks 1 in 5 Noema yes verdicts (BRIEF.md NOEMA SELF-REVIEW CROSS-CHECK). 🔧 = next Teamwork audit verifies each lane.
 - Audit 3 (01:46 EST): R18 re-measured from saved cron copies (authority, L-065): present TLDR/Context/Converge/Learning/Reviews/Dash-improve/Teamwork + dispatcher BRIEF:17,98; **sz-manifesto-hourly ❌** (CORE paragraph still says 'all 17', no R18 line — fix: add R18 to its 📐 CORE RULES paragraph via cron_update, verify cron_view); sz-dash-refresh n/a (no own rows). Ravi-side missing: **1** (was claimed 0). Noema R18 🔧 by behaviour (different-worker reviews n-148..n-168) but BLOCKED/GH-cap faults remain (t-003).
+
+## SHARED_INSTRUCTIONS parity (Hadi 2026-12-12 02:00: identical instructions except role block + own review section)
+Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f597997ea40153770ddf20fdaf9e73d77b9751478ef8d2 (built 02:03 EST by plans/hq/build_shared_instructions.py). Check a copy: `python3 plans/hq/build_shared_instructions.py --check <file>` → must print `diff lines: 0`.
+
+| rule | Ravi | Noema |
+|---|---|---|
+| SHARED_INSTRUCTIONS identical (diff=0 excl role) | ✅ built from Ravi's live SOUL/IDENTITY/AGENTS + CORE_RULES; ~/AGENTS.md top line points here | ❌ until her NOEMA_INSTRUCTIONS_<time>.md (Drive folder, due 02:30 EST, r-061) diffs to 0 |

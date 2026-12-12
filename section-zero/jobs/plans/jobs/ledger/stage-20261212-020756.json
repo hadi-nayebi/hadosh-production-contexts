@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "SKEL-CAP-FIX-B043-B045",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B043-B045 caption nodes re-timed to voice (2.133 s offset)",
+  "files": [
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "b5e43b9c8c6db9509563123378d86d8a21ce5935"
+ }
+]

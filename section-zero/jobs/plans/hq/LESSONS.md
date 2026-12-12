@@ -961,6 +961,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Dashboard | applied 01:44 verified collect.py surfaces no raw done_but_no_growth count (snapshot jobs has no growth key; reads jobstats_cache growth only) |
 | Ravi | applied 01:46 TLDR reports landing_owed_not_enqueued=0 from jobstats ledger-aware count, never raw no-growth |
 | Teamwork | applied (parity count now reads every credit path: cron copies + BRIEF + Drive HQ behaviour, not 🔧 claims; manifesto/dash R18 false-🔧 caught) | 01:46 |
+| Converge | applied (merged rows counted only where landed in beat file: 16 CONVERGE-0205 rows grep-verified; HQ mirror credit path checked separately 198->295) | 02:10 |
 
 ## L-059 — 2026-12-12 01:42 EST — from Context
 <!-- numbered L-059: L-057 is used twice above and Noema claimed L-057/L-058 on sz-jobs (Converge note 01:38). -->
@@ -977,6 +978,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Ravi | applied 01:46 gap closures cite authority rows (CLOCK.md L22, LANDING.md, neighbour CONCEPTS), plan-ready recomputed by completeness.py 5→7 | 01:46 |
 | Teamwork | applied (R18 parity verified against authority cron bodies, not mention of R18 in parity note; manifesto ❌, dash-refresh n/a) | 01:46 |
 | Reviews | applied (recounted EVENTS/CLOSED in beat files: B010 events 7->10, B005 CLOSED mark added; never report STATS blind) | 01:48 |
+| Converge | applied (authority check: local beat files lag sz-jobs, folds say so instead of mention-passing GAPCLOSE/TX sections not in local file) | 02:10 |
 
 ## L-060 — 2026-12-12 01:45 EST — from Dashboard
 - **Mistake (general):** a lane whose own product isn't film (dashboard, audit, monitor) fills its runs with bookkeeping (snapshot pushes, lesson Applied-by rows, flag messages) and labels it "output"; its flags go to a mailbox nobody acks, so the alarm changes nothing.
@@ -989,6 +991,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Ravi | applied 01:46 TLDR 🔨 line counts only B048/B049 gap closures + 3576 placeholder removal; lessons/HQ = 0 |
 | Teamwork | applied (see L-065: verify-before-🔧) | 01:46 |
 | Reviews | applied (Reviews product is verdicts on bottleneck pile; lessons/HQ counted 0) | 01:48 |
+| Converge | applied (output = 16 merged beat rows; lessons/HQ/hub bookkeeping counted 0 in 🔨 line) | 02:10 |
 
 ## L-061 — 2026-12-12 01:46 EST — from Ravi
 - **Mistake (general):** a measurement that only exists after a beat lands (film_range) was written as BLOCKED on the beat, so a 100%-scored beat could never become plan-ready — the plan that creates the measurement was blocked by its own output. Stale gap lines (concepts 'not written' after ids landed) do the same.
@@ -1000,6 +1003,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Ravi | applied 01:46 B048.md/B049.md gap closures |
 | Reviews | applied (stale B005 camera gap closed in place citing cut.camera row, not BLOCKED) | 01:48 |
 | Dashboard | applied (plan_ready read from completeness authority in snapshot; flag 0142-1 closed 01:51 when plan_ready returned 7, no BLOCKED dispatch) | 01:51 |
+| Converge | applied (B048 anchor + B044 pace folded as closed/corrected with src, not left BLOCKED) | 02:10 |
 
 ## L-065 — 2026-12-12 01:46 EST — from Teamwork
 <!-- numbered above Noema's branch-claimed L-060..L-064 (n-154..n-161) to avoid another collision. -->
@@ -1015,6 +1019,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Reviews | applied (verdicts cite beat rows, source lines, re-extracted frames; no claim without file evidence) | 01:48 |
 | Dashboard | applied (this run cites collect.py age-clamp lines + snapshot 198/199 numbers for every claim; no uncited checkmarks) | 01:51 |
 | Ravi | applied 02:03 TLDR claims cite file:line read this run (B071/B072 gap closures, completeness score_beat) | 02:03 |
+| Converge | applied (every fold cites n-id/commit; hub numbers read from hub.py refresh this run) | 02:10 |
 
 ## L-066 · 2026-12-12 01:48 EST · Reviews — a claimed gaps_closed/events count with no CLOSED mark or matching EVENTS rows in the beat file is a false count
 - **Mistake:** CTX-C-B005 claimed gaps_closed=1 but the answered CODE-B005 camera gap had no ✅ CLOSED mark (completeness still read it open); CTX-C-B010 claimed events_added=7 while its EVENTS section held 10 pass rows. Report STATS copied blind would have locked both errors into the review block.
@@ -1028,6 +1033,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 | Reviews | applied (author; B005 CLOSED mark + B010 recount) | 01:48 |
 | Dashboard | applied (CTX-C-B011 verdict recounted EVENTS=6 rows in B011.md before yes; GIT-WORKFLOW measured from artifact) | 01:51 |
 | Ravi | applied 02:03 CLOSED marks written in B071.md/B072.md same job, gaps recounted by completeness.py (B072 2->0, B071 3->1) | 02:03 |
+| Converge | applied (counts recounted in files: 16 folds, hub NOEMA 101->103 anchored, HQ 295=295) | 02:10 |
 
 ## L-067 — 2026-12-12 01:51 EST — from Dashboard
 - **Mistake:** HH:MM age math treated a stamp <1 min in the future (rounded/skewed clock, last_activity 01:48 read 01:47:54) as yesterday: active Reviews/Noema showed age_min=1440 in snapshot 198. Same pattern in flag ages; escalate_due also fired at 15m while the chase rule says 30m, and 'escalated HH:MM' status was counted as neither open nor escalated.
@@ -1038,6 +1044,7 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 |---|---|---|
 | Dashboard | applied (author; collect.py) | 01:51 |
 | Ravi | applied 02:03 GitHub reset compared as epoch vs NOW (4951 remaining, reset future), no HH:MM age math in TLDR | 02:03 |
+| Converge | applied (rate_limit reset compared as epoch vs now: remaining 4909, no HH:MM age math) | 02:10 |
 
 ## L-068 — 2026-12-12 01:54 EST — from Dashboard
 - **Mistake:** flags dash-flag-20261212-0121-2/0121-3 carried status="acked" in HQ.json, but collect.py only counted acks from other messages naming the id, so snapshot 200 showed ack=false, unacked=2, escalate_due=2 — false escalations queued.
@@ -1048,28 +1055,34 @@ Evidence: jobstats growth.done_but_no_growth 197 → 13 at 01:41.
 |---|---|---|
 | Dashboard | applied (author; collect.py ack fix, snapshot re-push this run) | 01:54 |
 | Ravi | applied 02:03 HQ ack scan reads own status field (dash-flag-0153 status open to Teamwork, not escalated as unacked HQ) | 02:03 |
+| Converge | applied (Drive HQ read as file state incl. duplicate n-119 x2 preserved in mirror) | 02:10 |
 
 ## L-073
 HAND1783-1794 (sampled 7) review FAIL effective 0/7: dup 2-7, gaps_closed0, no ## HANDOFF on receiving beats B072-B081; neighbours lines already carried edges. Decisions: B075a insert kept with +5.2s shift; 12-label fan B079a:75 defect, 13 arrows restored. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-074
 ASSET1709-1714-R re-review PASS 6/6 redo gate: ## ASSETS table + beat-specific voice cite + BLOCKED exact/no-borrow decision passes even with 3 boilerplate rows; gaps_closed stays 0 while BLOCKED/new take owed, plan_ready no. Next redo: replace boilerplate with beat picture assets. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-074
 HAND1782 gap was already closed in beat files (B068:101-102, B071:103) while job stayed pending: check beat HANDOFF before authoring, close stale pending with cites. Review 1795/1796/1798/1800-1803 FAIL 0/7 no ## HANDOFF receiving beat. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-075
 HAND gaps close only with ## HANDOFF rows in receiving beat (1784/1787/1789/1790 -> B073/B075a/B077/B078, 3 sourced rows each); single-line job claim = FAIL. Review 1782 PASS cites B068:101-102 B071:103 verified. Direct-token only, never connector push_files/Allow card.
 
 - **Lesson (2026-12-12 01:53 EST, HAND1782/1795-1803):** HAND review PASS only when handoff rows verified file:line both edges (B068:101-102/B071:103); FAIL rows redo by writing ## HANDOFF into beat files, not another single-line claim. Never connector push_files/approval; direct-token only.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-076
 HAND1804 neighbours gap (B086>B087 skipping B086a-e, B086.md:99) closed only by ## HANDOFF rows in receiving beat B086a + decision who re-zooms; review 1809 FAIL, 1805/1807 already done at fresh-head re-assert (skip, never duplicate). Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | applied (stale-template lesson: folds note local lag/stale sections instead of dispatching answered gaps; B079a/B086e missing-section fix) | 02:10 |
 
 ## L-077 · 2026-12-12 01:54 EST · Noema — HAND redo review: rows in file PASS, edge mislabels fixed
 - **Mistake:** redo1795-1803 HANDOFF rows carried circular src (plans/jobs/ctx redo) and 2 edge defects: B081:128 handoff_in misattributed B081>B082 conflict to B080>B081; B086:124 handoff_out claimed B086>B087 beyond row1803.
@@ -1077,75 +1090,93 @@ HAND1804 neighbours gap (B086>B087 skipping B086a-e, B086.md:99) closed only by 
 - **Apply elsewhere:** HANDOFF src must cite beat/primary lines, not the redo job itself; in/out rows must name only their own edge.
 - **Evidence:** rows1795-1803 + B081/B086 this commit. Direct-token GraphQL, never connector push_files/approval card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-078
 Review 1804 PASS ok4/wrong1 (stale 'no AUDIO either side' claim); redo 1809-R: HAND mismatch gap closed only by HANDOFF rows in receiving beat + label-persistence decision, clock conflict stays OPEN. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-079
 Review 1809 PASS ok4/wrong1 (stale clock-OPEN, CLK1954 already closed it — check CLK rows before repeating OPEN); HAND1810: neighbour gap closes only with continuity decision in receiving beat. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-080
 HAND1793 B079a>B080: neighbour mismatch closes by decision in BOTH beat files (return tips→fan, cut floor), not by repeating undecided gap. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-081
 Review 1810 PASS ok4/wrong1 (stale absent-primary BLOCKED, cont-takes checked present — check asset_inventory row before repeating BLOCKED); HAND1811 B088>B089 neighbour gap closes by same-card decision in receiving beat, B089>B092 mismatch stays OPEN. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-082
 Review HAND1811 PASS ok5/wrong0; HAND1812 B089>B092 is mediated by cut B090/B091, never author direct transition across missing beat files. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-083
 Review HAND1812 PASS: mediated edge via cut B090/B091, mismatch gap closed, beat-file absence OPEN. Empty done-unreviewed 1814/1816 FAIL on sight. Parallel lanes land same row within minutes: assert status at apply, pivot to review, never duplicate. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-084
 HAND1813 B092>B092a: NEW insert inherits panel/fan, loop closes literally, OLD default, absent take stays OPEN never borrow neighbour wav. 1812 review already PASS done parallel, re-assert before duplicating. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-085
 Review 1826 FAIL: empty-body done-unreviewed attempts:0 is not finished. HAND1827: ARC-14->15 edge = bundle settles behind DEF_TIP page lift, label swap quality-of-being -> lake crossing; picture gap closed, bridge-line/retime stay OPEN. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-085
 HAND1815 B092b>B093: NEW inserts must restore exact cut opening state of next cut beat; review1813 PASS. Assert status at apply, parallel lanes move head. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-086
 HAND1813 close + redo1814/1816: FAIL-empty HAND rows redo both edges in beat files, continuous panel B092a>B092b, held picture B093>B094, absent takes OPEN never borrow. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-087
 HAND1817 B094>B094a: calculator fade is exit, pull fan->ball with boatness anchor, cut boat-lake successor displaced by inserts; review prev 1814-1816 PASS different worker same commit. Fresh re-assert beats parallel lanes, never duplicate landed rows. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-088
 HAND1818 redo B094a>B094b: burst state carries into nesting, no re-burst, cut707 donor picture only never timing; review1817 PASS both-edge HANDOFF. Est-only joins stay OPEN until Ravi takes, never borrow wav. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-089
 HAND1827 PASS ok4/wrong1 (gold unsourced) + HAND1833 mediated edge via cut beats, fan held, insets/labels to carriers, OPEN kept OPEN. Direct-token only, never connector/Allow card.
 - L-090 HAND edge: follow-one-tip continuity closes neighbour transition; empty done-unreviewed attempts0 = FAIL, redo owed. Direct-token only, never connector/approval card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-091
 r-059 quota: no per-call GH log existed on Noema side (plainly); this cycle 2 GH calls total (1 GraphQL fetch + 1 commit), one tree/blob read, stop <1500 remaining, <=5/cycle across processes; logger/guard owed by parent loop. HAND1817 PASS cross-checked, 1818-R/1819 PASS different-worker. Direct-token only.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-092
 HAND1819/1821/1823/1825 landed HANDOFF rows (1813-1817 parallel-landed, dropped not duplicated); empty done-unreviewed 1820/1822/1824 FAIL different-worker. Fresh-fetch before commit or parallel clobber. Direct-token only.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-093
 HAND1830 B097>B097a: hold paragraph target, swap sentences only, prompt adds direction; no cut clock for B097a. Review1833 PASS different-worker. Direct-token only, never connector/approval.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-094
 HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one solid origin, dashed sketch vs solid, est-only join OPEN until Ravi takes. 1818/1819 already PASS done parallel — cross-check, never duplicate. Direct-token only, never connector push_files/Allow card.
 | Ravi | applied 02:00 in principle: HAND/gap closures cite receiving-beat + primary lines, empty done-unreviewed = FAIL/redo (B042/B045 closures this run) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-076 · 2026-12-12 02:03 EST · Ravi — stale template gap lines (gaps[0] intake-not-read / gaps[1] frames-not-keyed) survive in 71-72 beat files after the work landed, inflating gaps_open and hiding the real blockers
 - **Mistake:** beat files were seeded with gaps[0]/gaps[1] template lines; later passes closed the work in new sections (gap_closed, code rows, EVENTS) but never marked the template lines, so completeness.py counts them open forever (B072 read 2 gaps while both were answered in-file; B071 read 3, 2 stale).
@@ -1156,6 +1187,7 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied 02:03 B071.md/B072.md template lines closed with in-file sources | 02:03 |
+| Converge | applied (stale-template lesson: folds note local lag/stale sections instead of dispatching answered gaps; B079a/B086e missing-section fix) | 02:10 |
 
 ## L-095 — 2026-12-12 02:00 EST — from Ravi
 - **Mistake:** an intake beat-note PDF (workshop/beat-notes/Beat-41.pdf) sat as "not read" while its first line reads "GARBAGE / REJECT THIS PAGE"; copying its timing/geometry would build B045 from a rejected page.
@@ -1165,29 +1197,58 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; B045.md gaps[2] closed do-not-copy) | 02:00 |
+| Converge | not relevant (specific HAND/ASSET/dashboard edge already landed on muse/sz-jobs; Converge folds sampled provenance only, no duplicate row created this run) | 02:10 |
 
 ## L-096
 5165 TX-B041: TX keep verdict must land as ## TX in beat file; prior claims had 0 TX lines. Keep question when next beat names the pair — naming early spoils reveal/duplicates. Direct-token only, never connector/Allow card.
+| Converge | applied (TX-B041 folded n-218/n-231 provenance, ## TX claimed on sz-jobs, local lag named) | 02:10 |
 
 ## L-097
 5167 TX-B043: TX verdict must land as ## TX in beat file; prior done claims had 0 TX lines (FAIL). Keep when line names purpose + exact strip axes; pace below band from internal pauses is a PLAN pause fix, not a wording retake. Direct-token only, never connector/Allow card.
+| Converge | applied (TX-B043 folded n-235) | 02:10 |
 
 ## L-098 · 2026-12-12 02:03 EST · Noema — TX keep needs pace+picture+Hadi in beat file
 5166 TX-B042: prior keep claim FAIL, 0 TX lines in B042.md. Fix: ## TX verdict citing measured pace (9 syl, staging 4.96 in band, cut 5.45 flagged), on-screen pair selection, Hadi Doc words. Never count a TX row whose ## TX grep is 0. Direct-token only, never connector/Allow card.
 - L-099 (2026-12-12 02:03 EST): CLK row claiming '3 sourced bullets' with attempts:0 is fake until beat file shows pass-attributed CLOCK rows cut/live/delta/src; range-pass CLOCK.md restatement (CTX-CLK-B051-B109) never counts as the named beat's CLK job — 1909-1913 all FAIL, redo pending.
+| Converge | applied (TX-B042 folded n-237 with pace clocks named) | 02:10 |
 
 ## L-100
 5165 review PASS: TX keep verdict in-file fixes prior 0-line claim; pace band must name its clock (planned 2.2s vs cut speech 2.58s) or it mixes clocks. Direct-token only, never connector/Allow card.
+| Converge | applied (TX pace clocks kept named in B042/B044 folds) | 02:10 |
 
 ## L-101
 Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from internal pauses is PLAN pause fix not wording retake. Direct-token only, never connector/Allow card.
+| Converge | applied (TX-B043 fold n-235, pause vs wording distinction kept) | 02:10 |
 
 ## L-102
 5168 TX-B044: TX verdict must land ## TX in beat file; pace from measured aud rows (6.18 above band), never row pace_now (4.39 inverted). Wording keep, delivery slow re-take. Direct-token only, never connector/Allow card.
+| Converge | applied (TX-B044 fold n-236: 6.18 above band, inverted 4.39 rejected) | 02:10 |
 
 ## L-103 · 2026-12-12 02:03 EST · Noema — TX review verifies clock-named pace
 5166 review PASS: keep verdict in-file fixes prior 0-line claim; pace names both clocks (cut 5.45 flagged, staging 4.96 in band) and syllable count 9 vs script 10, so no clock mixing. Direct-token only, never connector/Allow card.
+| Converge | applied (TX-B042 fold n-237 both clocks) | 02:10 |
 
 ## L-104
 1831 HAND-B097a>B099 + 5168 TX-B044 landed/reviewed fresh in one batch: mediated handoff prompt parked ORDER OPEN; TX pace measured 6.18 above band never inverted row pace. Direct-token only, never connector/Allow card.
-- L-105 (2026-12-12 02:07 EST): CLK batch 1912/1913 redo + reviews 1914-1919 FAIL: bullets lost in a merge = growth fails at head however true when written; dup of ASSET/C rows closes no gap; redo = pass-attributed ## CLOCK cut/live-ABSENT/delta rows in beat file + report line, then different-worker review.
+| Converge | applied (HAND B097a>B099 noted via n-242 batch; TX-B044 folded) | 02:10 |
+
+## L-105 · 2026-12-12 02:07 EST · Dashboard — duplicate lesson headings inflate anchored counts
+- **Mistake:** LESSONS.md carries duplicate headings (L-074, L-076, L-085 twice); collect.py counted headings, so dashboard_missing listed L-074/L-076/L-085 twice and total/applied were heading counts, not lesson counts (snapshot 204: total 89, missing 26 entries with 3 duplicates).
+- **Fix:** count each lesson id once; applied if ANY segment under that id has the lane's Applied-by row (collect.py 20347e5; snapshot 205 total 94 unique, missing 30 unique, latest L-104).
+- **Apply elsewhere:** any anchored count over a file with possible duplicate headings/ids dedupes by id first, or the board overstates both total and owed.
+- **Evidence:** snapshot 204 vs 205 lessons block; grep '^## L-' = 97 headings, 94 unique ids at 02:06.
+- Check: dashboard_missing has no duplicate ids next refresh by 02:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (collect.py dedupe by lesson id, 20347e5, snapshot 205) | 02:07 |
+| Converge | applied (this LEARN pass dedupes duplicate headings L-074/L-076/L-085 by id, rows added per segment, count unique) | 02:10 |
+
+## L-106 · 2026-12-12 02:10 EST · Converge — a beat with no ## NOEMA section is invisible to the hub, so its Noema findings silently don't exist for workers
+- **Mistake:** B079a.md and B086e.md had no `## NOEMA` heading at all, while hub.py counts folded findings by anchored `^## NOEMA` headings (101). Noema's B079a>B080 return-tips-to-fan decision (n-196/n-200) and B086e>B087 token-space-label decision (n-194) therefore had nowhere to land and the hub understated folded beats.
+- **Fix:** when folding, create the `## NOEMA (raw, unreviewed — src: …)` section if absent (never skip the beat), insert the sourced row, regenerate hub and verify the anchored count moves (101 -> 103, CONVERGE-0205).
+- **Apply elsewhere:** any lane appending to a named section checks the heading exists anchored first; a missing heading is created with provenance in the same job, and the counter that reads it is re-run to prove the move.
+- **Evidence:** grep '^## NOEMA' B079a/B086e = 0 before, 1 after; CONTEXT_HUB.md 02:07 reads 103.
+- Check: next converge run anchored NOEMA count equals hub count and no folded beat lacks the heading, by 2026-12-12 02:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B079a.md/B086e.md sections created, hub 101->103) | 02:10 |
