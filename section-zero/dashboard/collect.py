@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 44
+VERSION = 46
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -743,12 +743,20 @@ def noema(jl, sx):
             t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
             return round((NOW - t).total_seconds() / 60)  # v35: no clamp — negative = stamped in the future (Noema n-135 '01:22' read at 01:18 was shown as 0 min ago)
         except Exception: return None
+    def future(at):
+        # v45: stamps carry minute precision only, so compare minute starts,
+        # never rounded ago()<0 — round() hid stamps <30 s ahead (n-313
+        # stamped 04:14 read 04:13:40 showed min_ago=0, future_stamp=false).
+        try:
+            t = datetime.datetime.strptime(str(at)[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+            return t > NOW.replace(second=0, microsecond=0)
+        except Exception: return False
     return {'pulled_fresh': pulled_ok,
             'reports_today': sum(str(x.get('at', '')).startswith(today) for x in nm),
             'asks_today': sum(str(x.get('at', '')).startswith(today) for x in rm),
-            'last_from_noema': {'id': nl.get('id'), 'at': str(nl.get('at', ''))[11:16], 'min_ago': ago(nl.get('at')), 'future_stamp': (ago(nl.get('at')) or 0) < 0, 'subject': str(nl.get('subject') or '')[:60]},
-            'future_stamped_msgs': [x.get('id') for x in nm if (ago(x.get('at')) or 0) < 0],
-            'last_ask': {'id': rl.get('id'), 'at': str(rl.get('at', ''))[11:16] or None, 'at_missing': not rl.get('at'), 'min_ago': ago(rl.get('at')), 'future_stamp': (ago(rl.get('at')) or 0) < 0, 'subject': str(rl.get('subject') or '')[:60]},
+            'last_from_noema': {'id': nl.get('id'), 'at': str(nl.get('at', ''))[11:16], 'min_ago': ago(nl.get('at')), 'future_stamp': future(nl.get('at')), 'subject': str(nl.get('subject') or '')[:60]},
+            'future_stamped_msgs': [x.get('id') for x in nm if future(x.get('at'))],
+            'last_ask': {'id': rl.get('id'), 'at': str(rl.get('at', ''))[11:16] or None, 'at_missing': not rl.get('at'), 'min_ago': ago(rl.get('at')), 'future_stamp': future(rl.get('at')), 'subject': str(rl.get('subject') or '')[:60]},
             'waiting_on_noema': waiting, 'waiting_rule': 'last HQ message is from Ravi (position, not timestamp)',
             'last_hour_noema': last_hour_noema,
             'mirror': mirror, 'mirror_ok': mirror_ok,
@@ -1856,10 +1864,20 @@ def main():
                 f['delivered_at'] = f['opened']; f['delivered_at_note'] = 'HQ message has no at stamp; opened time shown'
         # v41: status may carry a note ('open (HQ id stamped 0744 UTC)') — exact
         # 'open' match dropped dash-flag-20261212-0744-1 from open/unacked (5/1 vs 6/2).
-        snap['flags'] = {'rows': fl, 'open': sum(f['status'].startswith('open') or f['status'].startswith('escalated') for f in fl), 'escalated': sum(f['status'].startswith('escalated') for f in fl),
-                         'unacked': sum(f['status'].startswith('open') and not f.get('ack') for f in fl),
+        # v46: status is an append-only history ('escalated ...; closed 04:15 ...'),
+        # so the LAST state wins: 0331-1 closed 04:15 read open+escalated (8/5/7
+        # vs true 7/4/8 at snapshot 241). Closed anywhere after ';' closes the row.
+        def _closed(f):
+            s = f['status'].lower()
+            return s.startswith('closed') or '; closed' in s
+        for f in fl:
+            f['closed'] = _closed(f)
+            if f['closed']:
+                f['escalate_due'] = False
+        snap['flags'] = {'rows': fl, 'open': sum((f['status'].startswith('open') or f['status'].startswith('escalated')) and not f['closed'] for f in fl), 'escalated': sum(f['status'].startswith('escalated') and not f['closed'] for f in fl),
+                         'unacked': sum(f['status'].startswith('open') and not f['closed'] and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
-                         'closed': sum(f['status'].startswith('closed') for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
+                         'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:
         errors.append(f'flags: {type(e).__name__}: {e}')
     out = OUTDIR + '/snapshot.json'
