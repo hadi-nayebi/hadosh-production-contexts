@@ -16,10 +16,13 @@ Each cycle:
   4. Drift sweep: text files in scope whose sha differs from remote, untouched for 2 min, NOT in any
      queued entry, and NOT job/report/beat files (house rule: sync never commits those) -> one
      SWEEP-<HHMM> commit, author Muse (Ravi).
-  5. ONE update-ref (fast-forward) for the whole chain. Non-FF: re-read ref once, rebuild the chain
-     on the new head (paths the other writer changed are 3-way merged / first-claim-wins), max 2
-     tries, else entries go back to the queue.
-  Cost: 3 reads + 2 per commit + 1 ref update per cycle (+1 per beat file not in the line cache).
+  5. ONE update-ref (fast-forward) for the whole chain. Non-FF (another writer moved the head):
+     keep the chain, land it with ONE merge commit (parents [new head, chain head], tree =
+     new head's tree + our overlay files; overlap detected from the recursive tree GET, never
+     a compare call — FIX-2220), max 3 tries, else entries go back to the queue.
+  Burn guard (FIX-2220): token remaining down >600 in 10 min -> one cycle per 3 min, logged.
+  Cost: 2 quota calls per commit (tree+commit) + 1 ref update per cycle; ref/commit/tree GETs
+  report a separate remaining pool in CALLERS.log.
 Log: hidden_files/gitq/LOG.md (commits, calls, remaining, queue depth).
 """
 import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64
@@ -41,7 +44,9 @@ CACHE = HID + 'cache/'          # blob-sha -> content we pushed/read (for +A -D 
 STOP = HID + 'STOP'             # touch to pause the pusher (saved stop state)
 HOUR_CAP = 2500
 FLOOR = 800
-MAX_COMMITS = 40                # per cycle
+MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s to build while
+                                # the other writer moved the head, then merge failed 3x: 76 calls,
+                                # 0 landed (22:27). 8 builds in ~16 s; failure waste is capped.
 FOLDERS = ['jobs/ctx/', 'context/', 'playbooks/', 'knowledge/', 'hq/', 'plan/', 'condensed/']
 EXT = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml'}
 NY = ZoneInfo('America/New_York')
@@ -207,30 +212,43 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay):
     return c['sha'], t['sha'], changed, msg.splitlines()[0], c['author']['name']
 
 
-def merge_moved(api, old_head, new_head, groups):
-    """Someone else moved the branch. Paths they touched: job files -> first claim wins (theirs kept
-    if another owner holds it); other files -> 3-way union merge written locally."""
-    code, cmp = api('GET', R + f'/compare/{old_head}...{new_head}')
-    if code != 200: return
-    moved = {f['filename']: f.get('sha') for f in cmp.get('files', [])}
+def merge_moved(api, old_head, new_head, groups, rem):
+    """Someone else moved the branch. FIX-2220: NO compare call (quota-pool, and it sat in the
+    race window: 22:18 PATCH 422 -> compare -> commit -> tree -> commit -> PATCH 422 again).
+    Git-database GETs (ref/commit/tree) report a separate remaining pool in CALLERS.log, so
+    overlap is detected from ONE recursive tree GET of the new head vs the cached rem map.
+    Paths they touched that we also touch: job files -> first claim wins (theirs kept if
+    another owner holds it); other files -> 3-way union merge written locally.
+    Returns (new_tree_sha, rem_new) so the caller merge-lands with base_tree=new_tree_sha:
+    quota calls = POST tree + POST commit + PATCH only."""
+    code, nc = api('GET', R + '/git/commits/' + new_head)
+    if code != 200: raise Stop(f'merge: cannot read moved head commit ({code})')
+    new_tree = nc['tree']['sha']
+    code, t = api('GET', R + '/git/trees/' + new_tree + '?recursive=1')
+    if code != 200 or t.get('truncated'): raise Stop('merge: moved-head tree read failed/truncated')
+    rem_new = {e['path']: e['sha'] for e in t['tree'] if e['type'] == 'blob' and e['path'].startswith(PRE)}
     mine = {PRE + r for _, _, rels in groups for r in rels}
-    for rp in mine & set(moved):
+    moved = {rp for rp in mine if rem_new.get(rp) != rem.get(rp)}
+    for rp in sorted(moved):
         rel = rp[len(PRE):]; p = L + rel
-        code, b = api('GET', R + '/contents/' + rp + '?ref=' + new_head)
-        if code != 200: continue
-        theirs = base64.b64decode(b['content']); cache_put(theirs)
+        if not os.path.exists(p): continue
+        # FIX-2220: fetch by blob sha (known from rem/rem_new), never contents GET (quota pool;
+        # blob GETs report the separate pool and usually hit the local cache = 0 calls).
+        if not rem_new.get(rp): continue   # they deleted it / never had it: our overlay stands
+        theirs = cache_get(api, rem_new.get(rp))
+        if theirs is None: continue
         local = open(p, 'rb').read()
         if rel.startswith('jobs/ctx/'):
             rt, lt = theirs.decode(errors='replace'), local.decode(errors='replace')
             if fmval(rt, 'owner') and fmval(rt, 'owner') != fmval(lt, 'owner') and fmval(rt, 'status') in ('claimed', 'running', 'done', 'done-unreviewed'):
                 open(p, 'wb').write(theirs); log_line(f'LOST {rel}: {fmval(rt, "owner")} committed first, kept theirs')
             continue
-        code, b0 = api('GET', R + '/contents/' + rp + '?ref=' + old_head)
-        base = base64.b64decode(b0['content']) if code == 200 else b''
+        base = cache_get(api, rem.get(rp)) or b''
         with tempfile.TemporaryDirectory() as d:
             for n, v in (('l', local), ('b', base), ('r', theirs)): open(os.path.join(d, n), 'wb').write(v)
             out = subprocess.run(['git', 'merge-file', '-p', '--union'] + [os.path.join(d, n) for n in 'lbr'], capture_output=True).stdout
         open(p, 'wb').write(out)
+    return new_tree, rem_new
 
 
 def log_line(s):
@@ -251,12 +269,15 @@ def cycle():
         msg = f'PAUSED remaining {remaining} < {FLOOR}, reset {datetime.datetime.fromtimestamp(reset, NY):%H:%M:%S} | queue {gitq.depth()}'
         log_line(msg); return msg
     api = API(st)
-    # FIX-2136: account-wide burn guard: if the token lost >1,250 calls in the last 15 min
-    # (other writers), slow to one cycle per 3 min so the pusher never adds to a spiral.
-    hist = [h for h in st.get('rem_hist', []) if h[0] > time.time() - 900] + [[time.time(), remaining]]
+    # FIX-2220 hard burn guard (tightens FIX-2136's 1,250/15 min, which never fired while the
+    # token fell 2,907->2,286 in ~7 min): token down >600 in any 10-min window -> batch one
+    # cycle per 3 min (bigger chains amortize the per-cycle PATCH/merge overhead) and LOG it.
+    hist = [h for h in st.get('rem_hist', []) if h[0] > time.time() - 600] + [[time.time(), remaining]]
     st['rem_hist'] = hist
-    if len(hist) > 1 and hist[0][1] - remaining > 1250 and time.time() - st.get('last_burn_cycle', 0) < 180:
-        save_state(st); return f'BURN-GUARD token fell {hist[0][1] - remaining} in 15 min; cycle skipped | queue {gitq.depth()}'
+    drop = max(h[1] for h in hist) - remaining
+    if drop > 600 and time.time() - st.get('last_burn_cycle', 0) < 180:
+        msg = f'BURN-GUARD token fell {drop} in 10 min (remaining {remaining}); batching every 3 min, cycle skipped | queue {gitq.depth()}'
+        log_line(msg); save_state(st); return msg
     st['last_burn_cycle'] = time.time()
     entries, held = [], []
     for e in gitq.take_all():   # one commit per job at its end: hold entries of jobs still running
@@ -301,26 +322,43 @@ def cycle():
                 parent, cur_tree, changed, line, who = r
                 overlay.update(changed); made.append((job_id, parent[:7], line, who))
             if not made: break
-            code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': parent, 'force': False})
-            if code == 200: break
-            notes.append(f'non-FF ({code}) attempt {attempt + 1}')
+            # FIX-2220: re-read ref (free pool) before the quota PATCH; if the head already
+            # moved during the chain build, skip the doomed PATCH and merge-land instead.
+            code, ref = api('GET', R + '/git/ref/heads/' + BR)
+            if ref['object']['sha'] == head:
+                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': parent, 'force': False})
+                if code == 200:
+                    for rp, data in overlay.items(): rem[rp] = blob_sha(data)
+                    BRC.update(head=parent, tree=cur_tree, rem=rem)
+                    break
+                notes.append(f'non-FF ({code}) attempt {attempt + 1}')
+            else:
+                notes.append('head moved during chain build; skipped doomed PATCH')
             # FIX-2136: another writer (Noema, direct route) moved the branch. Do NOT rebuild the
             # whole chain (2 calls/job, discarded each time: 189 orphan commits 21:22-21:34).
-            # Keep the job-attributed chain and land it with ONE merge commit on the new head:
-            # 1 ref GET + 1 tree + 1 commit + 1 PATCH, any queue size.
+            # Keep the job-attributed chain and land it with ONE merge commit on the new head.
+            # FIX-2220: no compare in the race window (quota call; 22:18 it helped the head move
+            # again -> second 422, 13 quota calls for one landing). Overlap comes from the
+            # recursive tree GET (separate remaining pool); quota cost per landing attempt is
+            # POST tree + POST commit + PATCH = 3, any queue size.
             ok = False
-            for _m in range(3):
+            for _m in range(6):
                 code, ref = api('GET', R + '/git/ref/heads/' + BR)
                 new = ref['object']['sha']
-                merge_moved(api, head, new, groups)   # their job files first-claim-wins, others union-merged locally
-                code, nc = api('GET', R + '/git/commits/' + new)
+                new_tree, rem_new = merge_moved(api, head, new, groups, rem)
+                # FIX-2220: if the head moved again during the (free) overlap read, restart the
+                # merge on the newest head BEFORE spending quota on tree/commit/PATCH.
+                code, ref = api('GET', R + '/git/ref/heads/' + BR)
+                if ref['object']['sha'] != new:
+                    head, rem = new, rem_new
+                    continue
                 items = []
                 for rp in sorted(overlay):
                     lp = L + rp[len(PRE):]
                     if not os.path.exists(lp): continue
                     try: items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': open(lp, 'rb').read().decode()})
                     except UnicodeDecodeError: pass
-                code, mt = api('POST', R + '/git/trees', {'base_tree': nc['tree']['sha'], 'tree': items})
+                code, mt = api('POST', R + '/git/trees', {'base_tree': new_tree, 'tree': items})
                 if code not in (200, 201): raise Stop(f'merge tree failed {code}')
                 ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
                 who = {'name': SWEEP_NAME[0], 'email': SWEEP_NAME[1], 'date': ts}
@@ -329,10 +367,12 @@ def cycle():
                 if code not in (200, 201): raise Stop(f'merge commit failed {code}')
                 code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': mc['sha'], 'force': False})
                 if code == 200:
-                    BRC.clear(); ok = True; notes.append(f'landed via merge {mc["sha"][:7]}'); break
-                head, parent = new, mc['sha']
+                    for it in items: rem_new[it['path']] = blob_sha(it['content'].encode())
+                    BRC.update(head=mc['sha'], tree=mt['sha'], rem=rem_new)
+                    ok = True; notes.append(f'landed via merge {mc["sha"][:7]}'); break
+                head, parent, rem = new, mc['sha'], rem_new
             if ok: break
-            notes.append('merge landing failed 3x - entries back in queue')
+            notes.append('merge landing failed 6x - entries back in queue')
             gitq.put_back(entries); made = []; break
         else:
             gitq.put_back(entries); made = []
