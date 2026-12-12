@@ -82,7 +82,7 @@
    "id": "B071",
    "unit": "U05",
    "start": 451.9,
-   "end": 459.041,
+   "end": 458.041,
    "arc": "ARC-9",
    "written": {
     "narration": "Pull back from the homes. Their arrows draw together again, and the direction they share comes back into view."
@@ -118,7 +118,7 @@
     ],
     "time": [
      432.175667,
-     1000000000.0
+     455.907667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -182,7 +182,7 @@
     ],
     "time": [
      449.766667,
-     456.907667
+     455.907667
     ],
     "why": "SKEL-B071: caption card = the approved words, on black, until picture layers land."
    }
