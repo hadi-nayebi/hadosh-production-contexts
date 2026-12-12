@@ -85,3 +85,5 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 
 - Audit 15 (07:50 EST): Ravi 9 lanes JOB FIRST/OUTPUT-COST/CORE present (saved cron copies grep JF>=1 OC=1 CORE>=1 each); infra loops (ctx-loop, resource-scout, jobs-sync, dash-pipeline) have none — not teammate lanes, flagged for main chat. Noema: mint-open present n-367..n-372, broken n-374 gaps0=6; ratio/block rule ordered t-016. Ravi missing: 0.
 - Audit 16 (08:20 EST): Ravi missing 0 held (no cron change measured; dispatcher BRIEF.md:18 rule 13 ALLOCATED BLOCKS HARD FOR RAVI LANES added, grep-verified). Noema R16/R18 ratio ✅ prod8/rev6 x4 gaps0=0, but R6/R14 ❌ stale n-381 + FAIL returns skipped + json_writes=0 → t-017; Ravi R7 ❌ overwrites 6508/6516 + dup r-088, gated rule 13.
+
+- Audit 17 (08:48 EST): Ravi missing 0 held (no cron change measured; dispatcher BRIEF.md:18 rule 13 Ravi block 6448-6499→6051-6099 + HQ-append collision guard, grep-verified). Noema R16/R18 ✅ prod8/rev6 gap8 stale0 gh<=5 n-389..n-391, R6/R17 ❌ json_writes=0/plan_ready=no every cycle + t-017 overwritten/absent → t-018 verified present+last Drive HQ 489.

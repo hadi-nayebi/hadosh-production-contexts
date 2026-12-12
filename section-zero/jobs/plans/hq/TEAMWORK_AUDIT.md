@@ -285,3 +285,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-017 verified last Drive HQ 478; grep BRIEF.md:18; L-210 taught, Teamwork rows L-203b..L-209, stamp L-210.
 - Check: Ravi 65xx mints 0, overwrites 0, dup-ids 0, Noema stale 0, FAIL returns 3/3, json_writes>=1, by 08:45 EST.
 **Fix check (audit 15, due 08:15):** prod<=8/rev>=6 EFFECTIVE (n-377/379/380/382), gaps0=0 EFFECTIVE, 6111 freeze file:line EFFECTIVE (crons/minutely/noema-ravi-hq-check__interval@5m.md:20); stale=0 NOT EFFECTIVE (n-381), collision=0 NOT EFFECTIVE (6508/6516 Ravi overwrites) → fixed again t-017 + BRIEF rule 13 + L-210.
+
+## Audit 17 — 2026-12-12 08:43–08:50 EST
+**Measured (Drive HQ fresh pull 487→489, tail n-392→t-018; local front matter, unconfirmed on branch):** Noema done 61 last 30m / 156 last 3h / 276 today, done-unreviewed 72 local; Ravi 43/250/917, done-unreviewed 28. prod8/rev6 gap-closed8 stale0 gh3-5/5 n-389/n-390/n-391, FAIL returns claimed, L-207..L-214 Applied-by landed. Faults: json_writes=0 + plan_ready=no every cycle n-377..n-391; 6111/6139 unclaimed (freeze cited); t-017 ABSENT from Drive HQ (verified last 478 audit16, overwritten by parallel append); duplicate L-212 x2; BRIEF rule 13 still named exhausted Ravi block 6448-6499 after L-213 reallocation to 6051-6099.
+**Worst gap:** context closes gaps but converts to zero film (R16/R17), and the order saying so was silently overwritten (R14).
+- **Offending lines:** n-391 'json_writes=0'; Drive HQ id list t-007..t-016 (no t-017).
+- **Replacement lines:** BRIEF.md:18 rule 13 (Ravi mint ONLY 6051-6099; HQ append base-match + presence-verify); t-018 exact prod7/rev6/json1 opener, manifesto09+L-215 by 09:15.
+- **Evidence:** t-018 verified present+last Drive HQ re-pull 489; grep BRIEF.md:18 '6051-6099'; L-216 taught, Teamwork rows L-211..L-215, stamp L-216.
+- Check: Noema json_writes>=1 or freeze file:line, manifesto09 posted, L-215 Applied-by, HQ ids present-then-absent=0, by 09:15 EST.
+**Fix check (audit 16, due 08:45):** Ravi 65xx mints/overwrites EFFECTIVE (6051/6052 minted, 6532-6535 renumbered 6047-6050 pre-commit); Noema stale=0 EFFECTIVE (n-389..n-391), FAIL returns 3/3 EFFECTIVE (n-384); json_writes>=1 NOT EFFECTIVE (0 x15 cycles); t-017 itself NOT EFFECTIVE as delivered order (absent) → fixed again t-018 + BRIEF rule 13 guard + L-216.

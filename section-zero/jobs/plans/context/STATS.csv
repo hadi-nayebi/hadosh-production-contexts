@@ -795,6 +795,8 @@ CTX-HANDOFF-B045,B045,HANDOFF,,,,6,7,6,0,7,0,yes,REVIEW-CTX-HANDOFF-B045,0,0,1,n
 CTX-HANDOFF-B050,B050,HANDOFF,,,,7,7,6,0,0,0,yes,REVIEW-CTX-HANDOFF-B050,0,0,1,no,y
 CTX-P-B037,B037,P,,,,,,5,0,,2,yes,REVIEW-CTX-P-B037-RW,0,,1,"yes (completeness.py gate, B037 score 100.0, 17 gaps open)",
 EXEC-B038-PARITY,B038,EXECUTE,,,,,,"J5a +0.30 rise to tip, J5b orange ring/dashes, J6 cues exact plan times, J7 ray colour, generic tracks.width; mean-abs improves every pair 264.7-271.2 (e.g. 15.72->15.44, 17.41->17.04); B036 maxdiff 0 to 255.2; validator 0 errors claimed, warnings 24->21",4,,,yes,,,,,,
+N-152-R,B067,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
+N-195-R,B052,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 PLAN-VERT-B037-B039-R2,"B037,B038,B039",PLAN,,,,,,5,1,,1,true,REVIEW-PLAN-VERT-B037-B039-R2-RW,0,,1,true,
 PLAN-VERT-B040-R2,B040,PLAN,,,,,,4,1,,1,true,REVIEW-PLAN-VERT-B040-R2-RW,0,,1,true,
 REVIEW-CTX-CPT-B096-B100-RW,"B096,B097,B097a,B099",CPT,,,,,,5,0,,1,yes,ravi,0,,1,no,

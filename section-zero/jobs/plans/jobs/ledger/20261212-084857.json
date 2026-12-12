@@ -1,0 +1,343 @@
+[
+ {
+  "job_id": "CTX-C-B064",
+  "author": "ravi",
+  "files": [
+   "context/B064.md",
+   "jobs/ctx/0312.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B064.md": [
+    52949,
+    58888
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B064: 15 EVENTS rows cut 421.0-428.5 (7 CONFIRMED/5 OFF/3 NEW), live picture MISSING, 1 gap opened",
+  "enqueued_at": 1797083009.0577364
+ },
+ {
+  "job_id": "CTX-C-B066",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/0314.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B066.md": [
+    64091,
+    70138
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B066: 17 EVENTS rows (8 CONFIRMED/7 OFF/3 MISSING-cut/1 NEW, live skeleton only), 1 OPEN gap age-vs-History label",
+  "enqueued_at": 1797083029.8191652
+ },
+ {
+  "job_id": "CTX-C-B067",
+  "author": "ravi",
+  "files": [
+   "context/B067.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B067.md": [
+    65443,
+    70911
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B067: 14 EVENTS rows (cut frames 441.06-447.59 + staging live), 1 OPEN gap live question hold 0.71s vs decided 1.22s",
+  "enqueued_at": 1797083153.201309
+ },
+ {
+  "job_id": "STD-T-b076-080-R",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "context/B078.md",
+   "context/B079.md",
+   "context/B080.md",
+   "jobs/ctx/6057.md",
+   "jobs/ctx/6497.md"
+  ],
+  "lines_added": 106,
+  "lines_removed": 54,
+  "beat_bytes": {
+   "B077.md": [
+    90464,
+    92159
+   ],
+   "B078.md": [
+    58385,
+    60079
+   ],
+   "B079.md": [
+    39548,
+    41236
+   ],
+   "B080.md": [
+    56202,
+    57890
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: done: B076-B080 standards 12->18 unique, ATOM 6057"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review 6497 effective yes B076-B080 18 bullets 13/13 docs ATOM6057",
+  "enqueued_at": 1797083177.8031414
+ },
+ {
+  "job_id": "STD-T-b081-085-R",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "context/B082.md",
+   "context/B083.md",
+   "context/B084.md",
+   "context/B085.md",
+   "jobs/ctx/6058.md",
+   "jobs/ctx/6498.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B081.md": [
+    58463,
+    60042
+   ],
+   "B082.md": [
+    28889,
+    30468
+   ],
+   "B083.md": [
+    42126,
+    43705
+   ],
+   "B084.md": [
+    42927,
+    44506
+   ],
+   "B085.md": [
+    25397,
+    26976
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: done: B081-B085 standards 10->16 unique, ATOM 6058"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review 6498 effective yes B081-B085 16 bullets 13/13 docs ATOM6058",
+  "enqueued_at": 1797083179.0975103
+ },
+ {
+  "job_id": "0312",
+  "author": "ravi",
+  "files": [
+   "context/B064.md",
+   "jobs/ctx/0312.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW verdict ravi-reviews 08:52",
+  "enqueued_at": 1797083197.5113068
+ },
+ {
+  "job_id": "0314",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/0314.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW verdict ravi-reviews 08:52",
+  "enqueued_at": 1797083199.8164294
+ },
+ {
+  "job_id": "2305",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "context/B107.md",
+   "context/B109.md",
+   "jobs/ctx/2305.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 78,
+  "beat_bytes": {
+   "B106.md": [
+    46726,
+    47283
+   ],
+   "B107.md": [
+    40648,
+    40839
+   ],
+   "B109.md": [
+    38980,
+    39051
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW verdict ravi-reviews 08:52",
+  "enqueued_at": 1797083204.1149087
+ },
+ {
+  "job_id": "3331",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "jobs/ctx/3331.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW verdict ravi-reviews 08:52",
+  "enqueued_at": 1797083206.5273504
+ },
+ {
+  "job_id": "3332",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "jobs/ctx/3332.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW verdict ravi-reviews 08:52",
+  "enqueued_at": 1797083209.8121583
+ },
+ {
+  "job_id": "CTX-C-B071",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "jobs/ctx/0317.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B071.md": [
+    60813,
+    66611
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B071: 19 EVENTS rows (cut 0.5 s keying 453.5-460.0, voice re-measured 454.01-459.33), 1 gap opened (house re-entry)",
+  "enqueued_at": 1797083233.3211877
+ },
+ {
+  "job_id": "N-198-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4027.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797083269.5269382
+ },
+ {
+  "job_id": "N-201-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/4028.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797083270.7145932
+ },
+ {
+  "job_id": "SYNC-MERGE-0848",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0319.md",
+   "jobs/ctx/0322.md",
+   "jobs/ctx/0325.md",
+   "jobs/ctx/3333.md",
+   "jobs/ctx/4029.md",
+   "jobs/ctx/4036.md",
+   "jobs/ctx/4046.md",
+   "jobs/ctx/4047.md",
+   "jobs/ctx/6532.md",
+   "jobs/ctx/6533.md",
+   "jobs/ctx/6534.md",
+   "jobs/ctx/6535.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0848",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/AGENTS.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 306,
+  "lines_removed": 287,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10140,
+    9967
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
