@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "MANIFESTO-1800",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B062.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B071.md",
+   "hq/HQ.json",
+   "manifesto/20261212-18.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 67,
+  "beat_bytes": {
+   "B061.md": [
+    123424,
+    124432
+   ],
+   "B062.md": [
+    86206,
+    86272
+   ],
+   "B065.md": [
+    122271,
+    122469
+   ],
+   "B066.md": [
+    98369,
+    98831
+   ],
+   "B071.md": [
+    110102,
+    110252
+   ]
+  },
+  "steps": [
+   "?/done: alias cites normalised B061 B062 B065 B066 B071",
+   "?/done: lessons L-333 + Ravi applied rows",
+   "?/done: HQ lesson L-333 + dispatcher order"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "manifesto cost correction",
+  "enqueued_at": 1797117640.7415752
+ },
+ {
+  "job_id": "GAPCLOSE-B089-1740",
+  "author": "ravi",
+  "files": [
+   "context/B089.md",
+   "context/reports/REVIEW-GAPCLOSE-B089-1740.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "B089.md": [
+    153608,
+    154071
+   ],
+   "REVIEW-GAPCLOSE-B089-1740.md": [
+    0,
+    452
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B089-1740 (REV-1813)",
+  "enqueued_at": 1797117645.4516888
+ },
+ {
+  "job_id": "LEARN-VERIFY-6009",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/8382.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "8382 verdict 6009 superseded by 6225 draw 158.301666",
+  "enqueued_at": 1797117697.0238464
+ },
+ {
+  "job_id": "GAPCLOSE-B060-1725",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/reports/REVIEW-GAPCLOSE-B060-1725.md",
+   "jobs/ctx/8051.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B060.md": [
+    93512,
+    93941
+   ],
+   "REVIEW-GAPCLOSE-B060-1725.md": [
+    0,
+    435
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review GAPCLOSE-B060-1725 (REV-1813)",
+  "enqueued_at": 1797117727.836094
+ },
+ {
+  "job_id": "SYNC-MERGE-1823",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3214.md",
+   "jobs/ctx/3230.md",
+   "jobs/ctx/3260.md",
+   "jobs/ctx/3278.md",
+   "jobs/ctx/8033.md",
+   "jobs/ctx/8069.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1824",
+  "author": "ravi",
+  "files": [
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
