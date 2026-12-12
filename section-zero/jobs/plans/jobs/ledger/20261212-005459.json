@@ -1,0 +1,775 @@
+[
+ {
+  "job_id": "RECIPE-STYLE-B082-B085",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "context/B082.md",
+   "context/B082a.md",
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B082d.md",
+   "context/B083.md",
+   "context/B084.md",
+   "context/b081-085.style.md",
+   "jobs/ctx/3016.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B081.md": [
+    18520,
+    18903
+   ],
+   "B082.md": [
+    9775,
+    10158
+   ],
+   "B082a.md": [
+    17350,
+    17733
+   ],
+   "B082b.md": [
+    7393,
+    7776
+   ],
+   "B082c.md": [
+    14508,
+    14891
+   ],
+   "B082d.md": [
+    10244,
+    10627
+   ],
+   "B083.md": [
+    9362,
+    9745
+   ],
+   "B084.md": [
+    14506,
+    14684
+   ],
+   "b081-085.style.md": [
+    0,
+    8628
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "b081-085 style sheet + cites in 9 beats, detail style=True B082-B085, void-plate fact closes beige-vs-void gap half",
+  "enqueued_at": 1797054712.811769
+ },
+ {
+  "job_id": "REVIEW-RECIPE-STYLE-B079a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5755.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3015 effective yes new=1 dup=14 ok=14 wrong=1 gaps_closed=1 style=True",
+  "enqueued_at": 1797054713.7208197
+ },
+ {
+  "job_id": "RECIPE-STYLE-B097a",
+  "author": "ravi",
+  "files": [
+   "context/B096.md",
+   "context/B097.md",
+   "context/B097a.md",
+   "context/B099.md",
+   "context/b096-100.style.md",
+   "jobs/ctx/3019.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B096.md": [
+    10563,
+    10679
+   ],
+   "B097.md": [
+    16599,
+    16715
+   ],
+   "B097a.md": [
+    6329,
+    6445
+   ],
+   "B099.md": [
+    13571,
+    13687
+   ],
+   "b096-100.style.md": [
+    0,
+    7864
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "b096-100 style sheet + cites B096/B097/B097a/B099, style=True",
+  "enqueued_at": 1797054715.0163488
+ },
+ {
+  "job_id": "RECIPE-HADI-B054",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/3023.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B054.md": [
+    23279,
+    26244
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "hadi rows +2 new facts, gaps[2] closed",
+  "enqueued_at": 1797054719.5746737
+ },
+ {
+  "job_id": "RECIPE-STYLE-B086a-B089",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/B089.md",
+   "context/b086-090.style.md",
+   "jobs/ctx/3017.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B088.md": [
+    12831,
+    12999
+   ],
+   "B089.md": [
+    15333,
+    15804
+   ],
+   "b086-090.style.md": [
+    0,
+    7381
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "style sheet b086-090 + cites B086a-B089, style=True x8",
+  "enqueued_at": 1797054721.855127
+ },
+ {
+  "job_id": "RECIPE-HADI-B051",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "jobs/ctx/3020.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B051.md": [
+    12105,
+    16139
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI section B051: Doc recall comment + walkthrough/ARC-5/13-arrow, neighbours corrected, hadi=True",
+  "enqueued_at": 1797054723.527755
+ },
+ {
+  "job_id": "RECIPE-HADI-B052",
+  "author": "ravi",
+  "files": [
+   "context/B052.md",
+   "jobs/ctx/3021.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B052.md": [
+    20413,
+    23832
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI x4: exponential local angle (13:52) + ARC-6 fan purpose, D4 hadi-mechanism subgap closed, hadi=True",
+  "enqueued_at": 1797054725.3006804
+ },
+ {
+  "job_id": "RECIPE-STYLE-B092-B095",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "context/B095.md",
+   "context/b091-095.style.md",
+   "jobs/ctx/3018.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B092.md": [
+    11684,
+    11815
+   ],
+   "B092a.md": [
+    10653,
+    10784
+   ],
+   "B092b.md": [
+    9125,
+    9256
+   ],
+   "B093.md": [
+    12971,
+    13102
+   ],
+   "B094.md": [
+    11379,
+    11510
+   ],
+   "B094a.md": [
+    12931,
+    13062
+   ],
+   "B094b.md": [
+    10007,
+    10138
+   ],
+   "B094c.md": [
+    11511,
+    11642
+   ],
+   "B094d.md": [
+    10072,
+    10203
+   ],
+   "B094e.md": [
+    18951,
+    19082
+   ],
+   "B094f.md": [
+    9858,
+    9989
+   ],
+   "B094g.md": [
+    10754,
+    10885
+   ],
+   "B094h.md": [
+    10848,
+    10979
+   ],
+   "B094i.md": [
+    16378,
+    16509
+   ],
+   "B094j.md": [
+    12182,
+    12313
+   ],
+   "B095.md": [
+    10764,
+    10895
+   ],
+   "b091-095.style.md": [
+    0,
+    7533
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "style sheet b091-095 + cite in 16 beats, style=True",
+  "enqueued_at": 1797054725.4357948
+ },
+ {
+  "job_id": "RECIPE-HADI-B053",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "jobs/ctx/3022.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B053.md": [
+    20301,
+    22844
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI rows B053: ARC-6 perpendicular/tangent mechanism + 13-set rule, hadi=True",
+  "enqueued_at": 1797054727.901344
+ },
+ {
+  "job_id": "REVIEW-RECIPE-STYLE-B075a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3014.md",
+   "jobs/ctx/5757.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 3014 effective yes 12 ok/0 wrong 12 new/0 dup gaps_closed 1 style=True all six",
+  "enqueued_at": 1797054735.1156907
+ },
+ {
+  "job_id": "RECIPE-HADI-B055",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "jobs/ctx/3024.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B055.md": [
+    21549,
+    24339
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI rows B055: 2 new sourced facts, Doc recheck, neighbours; hadi=True",
+  "enqueued_at": 1797054736.5181315
+ },
+ {
+  "job_id": "REVIEW-CTX-ASSET-B084",
+  "author": "ravi",
+  "files": [
+   "context/B084.md",
+   "jobs/ctx/1678.md",
+   "jobs/ctx/5756.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-ASSET-B084 row1678: 7 ok/1 wrong, 7 new/1 dup, gaps[0] W-asset closed, effective yes FIX-2155",
+  "enqueued_at": 1797054749.2022793
+ },
+ {
+  "job_id": "RECIPE-HADI-B056",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "jobs/ctx/3025.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B056.md": [
+    12806,
+    15895
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI section: 3 new dated Hadi facts + Doc none-found; detail hadi False->True",
+  "enqueued_at": 1797054775.415655
+ },
+ {
+  "job_id": "RECIPE-HADI-B057",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "jobs/ctx/3026.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B057.md": [
+    16590,
+    19446
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "observe/done-unreviewed HADI rows B057",
+  "enqueued_at": 1797054776.8053389
+ },
+ {
+  "job_id": "RECIPE-HADI-B061",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/3030.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B061.md": [
+    6575,
+    8876
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI section B061 hadi=True",
+  "enqueued_at": 1797054789.9102588
+ },
+ {
+  "job_id": "REVIEW-RECIPE-STYLE-B097a",
+  "author": "ravi",
+  "files": [
+   "context/B097a.md",
+   "jobs/ctx/3019.md",
+   "jobs/ctx/5758.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review 3019 effective yes new=2 dup=14 ok=15 wrong=1 gaps_closed=1 style=True x4",
+  "enqueued_at": 1797054793.3135233
+ },
+ {
+  "job_id": "RECIPE-HADI-B060",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/3029.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B060.md": [
+    13170,
+    15630
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI section B060: ARC-8 naming/delta, walkthrough, 13-arrow, doc none-found; hadi=True",
+  "enqueued_at": 1797054798.269732
+ },
+ {
+  "job_id": "RECIPE-HADI-B058",
+  "author": "ravi",
+  "files": [
+   "context/B058.md",
+   "jobs/ctx/3027.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B058.md": [
+    13526,
+    13806
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI rows B058 gaps[2] closed",
+  "enqueued_at": 1797054801.4104524
+ },
+ {
+  "job_id": "RECIPE-HADI-B059",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "jobs/ctx/3028.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B059.md": [
+    10692,
+    13044
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "RECIPE-HADI-B059 observe/done: B059 ## HADI rows (ARC-8 naming, walkthrough, 13-arrow, doc-comments none) hadi=True",
+  "enqueued_at": 1797054803.3035133
+ },
+ {
+  "job_id": "RECIPE-HADI-B065",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "jobs/ctx/3034.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B065.md": [
+    12475,
+    15302
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "HADI rows B065: walkthrough zoom, ARC-9, 13-arrow; hadi=True",
+  "enqueued_at": 1797054822.0103474
+ },
+ {
+  "job_id": "REVIEW-RECIPE-STYLE-B092-B095",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/B092a.md",
+   "context/B092b.md",
+   "context/B093.md",
+   "context/B094.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094c.md",
+   "context/B094d.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B094g.md",
+   "context/B094h.md",
+   "context/B094i.md",
+   "context/B094j.md",
+   "context/B095.md",
+   "context/reports/REVIEW-RECIPE-STYLE-B092-B095.md",
+   "jobs/ctx/3018.md",
+   "jobs/ctx/5759.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-RECIPE-STYLE-B092-B095.md": [
+    0,
+    2764
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3018 effective yes ok14 wrong1 new15 dup0 gaps_closed1 style=True x16",
+  "enqueued_at": 1797054825.5627694
+ },
+ {
+  "job_id": "REVIEW-RECIPE-STYLE-B086a-B089",
+  "author": "ravi",
+  "files": [
+   "context/B088.md",
+   "context/B089.md",
+   "jobs/ctx/3017.md",
+   "jobs/ctx/5760.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3017 effective yes 13ok/1wrong 1new/13dup gaps_closed=1 style=True x8",
+  "enqueued_at": 1797054829.6419318
+ },
+ {
+  "job_id": "RECIPE-HADI-B063",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "jobs/ctx/3032.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B063.md": [
+    13172,
+    15304
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "takeover from noema; HADI rows: Doc common-origin comment 2026-12-07, ARC-8 naming rule, walkthrough setup; gaps[2] closed; hadi=True",
+  "enqueued_at": 1797054834.745574
+ },
+ {
+  "job_id": "RECIPE-HADI-B062",
+  "author": "ravi",
+  "files": [
+   "context/B062.md",
+   "jobs/ctx/3031.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B062.md": [
+    14405,
+    16092
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "takeover claim ravi/taken_from noema; HADI arc+13arrow rows, gaps[2] closed, hadi=True",
+  "enqueued_at": 1797054840.5351171
+ },
+ {
+  "job_id": "RECIPE-HADI-B064",
+  "author": "ravi",
+  "files": [
+   "context/B064.md",
+   "jobs/ctx/3033.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B064.md": [
+    17675,
+    19830
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "HADI rows: 16:47 purpose-grouping exception + 13:52 purpose landing, doc-comments none, gaps[2] closed, hadi=True",
+  "enqueued_at": 1797054849.5647523
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B056",
+  "author": "ravi",
+  "files": [
+   "context/B056.md",
+   "jobs/ctx/3025.md",
+   "jobs/ctx/5762.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review RECIPE-HADI-B056 row 3025 effective yes new=4 dup=1 gaps_closed=1 hadi=True",
+  "enqueued_at": 1797054861.1166174
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B060",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "jobs/ctx/3029.md",
+   "jobs/ctx/5763.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "effective yes new=3 dup=2 ok=5 wrong=0 gaps_closed=1 hadi=True",
+  "enqueued_at": 1797054869.4163308
+ },
+ {
+  "job_id": "RECIPE-HADI-B067",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "jobs/ctx/3036.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B067.md": [
+    13817,
+    15533
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "hadi rows: doc/walkthrough none-found closing gaps[2], neighbours",
+  "enqueued_at": 1797054870.8487973
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B059",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "jobs/ctx/3028.md",
+   "jobs/ctx/5764.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3028 effective yes new=2 dup=3 ok=4 wrong=1 gaps_closed=1 hadi=True",
+  "enqueued_at": 1797054873.8441877
+ },
+ {
+  "job_id": "REVIEW-RECIPE-HADI-B061",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/3030.md",
+   "jobs/ctx/5765.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review row 3030 effective yes new=2 dup=3 ok=4 wrong=1 gaps_closed=1 hadi=True",
+  "enqueued_at": 1797054884.7404017
+ },
+ {
+  "job_id": "SWEEP-0054",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
