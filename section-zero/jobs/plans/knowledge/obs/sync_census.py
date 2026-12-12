@@ -20,7 +20,10 @@ import json, glob, os
 BASE = os.path.expanduser("~/workspace/section-zero/polish")
 WT = os.path.join(BASE, "pipeline/wt/system/scenes/section-zero")
 
-# signal -> (beat, word, onset in pre-P051 scene time, source)
+# signal -> (beat, word, onset in pre-P051 scene time), or a LIST of such
+# tuples when the pulse fires more than once (row 6151). Each firing is scored
+# against its nearest listed onset; a firing farther than MATCH_S from every
+# listed onset is reported UNMATCHED (counted with unmeasured), never scored.
 ONSETS = {
     # row 6132 (2026-12-12): checked vs staging rem; take that plays = voices.hadi if set, else ravi (hadi_held never plays).
     "pulse-numbers-b007":  ("B007", "NUM-bers", 26.211),  # row 6036 REVIEW: ravi-b007 B007_ravi.wav murmur midpoint (was 26.088 on old Hadi voice-07)
@@ -28,7 +31,8 @@ ONSETS = {
     "pulse-2-b012":        ("B012", "NUM-bers", 55.780),  # row 6126 REVIEW: ravi-b012 voice-12.wav /n/ 1.602 s @54.178333
     "pulse-4-b012-13":     ("B013", "FOUR", 60.5045),  # row 6124 REVIEW: ravi-b013 voice-13.wav (MIXED + RAVI ONLY) @60.2185, /f/ frication onset 0.286 s ±10 ms (5 ms scan)
     "pulse-canoe-b014":    ("B014", "ca-NOES", 73.5917),  # row 6124 REVIEW: ravi-b014 voice-14.wav (MIXED + RAVI ONLY) @67.0987, /n/ onset 6.493 s ±20 ms (/k/ 6.445)
-    # "pulse-8-b012-15": two firings, onsets B013 EIGHT 61.5150 (ravi-b013 vowel 1.2965 s ±10 ms) / B015 EIGHT 78.0586 (ravi-b015 @75.0371 vowel 3.0215 s ±10 ms) — row 6124 REVIEW; left UNMEASURED until census supports per-firing onset lists
+    "pulse-8-b012-15":     [("B013", "EIGHT", 61.5150),   # row 6124 REVIEW: ravi-b013 voice-13.wav (MIXED + RAVI ONLY) @60.2185, vowel onset 1.2965 s ±10 ms (5 ms scan)
+                            ("B015", "EIGHT", 78.0586)],  # row 6124 REVIEW: ravi-b015 B015_anything-twice.wav (MIXED + RAVI ONLY) @75.0371, vowel onset 3.0215 s ±10 ms; row 6151: per-firing list
     "pulse-guide-b017":    ("B017", "SIZE", 95.6581),  # row 6142: ravi-b017 voice-17.wav (MIXED + RAVI ONLY) @91.9806, geminate this/SIZE /s/ frication midpoint 3.6775 s ±40 ms (was 95.795 on hadi voice-17)
     "pulse-galleon-b020":  ("B020", "GAL-leon", 119.3664),  # row 6142: ravi-b020 voice-20.wav (MIXED + RAVI ONLY) @114.9249, /g/ burst 4.4415 s ±10 ms (was 119.374 on hadi voice-20)
     "pulse-numbers-b021":  ("B021", "NUM-bers", 127.810),  # STALE: measured on hadi line-b021, playing ravi-b021; needs re-measure
@@ -48,6 +52,7 @@ PLN_AT = {
     "pulse-speedboat-b034": 221.383,
 }
 SHIFT_B031_035 = 10.49  # P051 values insert; verified below
+MATCH_S = 1.0  # list onsets: max |peak - onset| (s) for a firing to match (pulses >=0.5 s apart)
 
 HOUSE = {"amount": 0.10, "attack": 0.15, "release": 0.20}
 WINDOW = (-40, 0)          # house: peak in [-40, 0] ms vs onset
@@ -111,9 +116,17 @@ for r in rows:
         print(f"{name:<24} {r['peak']:9.3f} {'?':>9} {'?':>9}  {shape}  UNMEASURED onset")
         n_unmeas += 1
         continue
-    beat, word, onset = ONSETS[name]
-    if r["frag"] == "b031-035.json":
-        onset += SHIFT_B031_035
+    entry = ONSETS[name]
+    shift = SHIFT_B031_035 if r["frag"] == "b031-035.json" else 0.0
+    if isinstance(entry, list):  # multi-firing: nearest listed onset (row 6151)
+        beat, word, onset = min(entry, key=lambda e: abs(r["peak"] - (e[2] + shift)))
+        if abs(r["peak"] - (onset + shift)) > MATCH_S:
+            print(f"{name:<24} {r['peak']:9.3f} {'?':>9} {'?':>9}  {shape}  UNMATCHED firing (nearest listed onset {onset + shift:.3f})")
+            n_unmeas += 1
+            continue
+    else:
+        beat, word, onset = entry
+    onset += shift
     off_ms = round((r["peak"] - onset) * 1000)
     # offset = peak - onset. + = peak after the word = sound EARLY vs picture
     # (BT.1359 + side: detect +45, accept +90). - = peak before the word =

@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "6136",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6136.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "blocked",
+  "what": "B031 chip spacing: gap confirmed on staging, 7 entries cannot fit >=0.5 s before B032 capsule (short 0.633 s); blocked, timing-insert row needed",
+  "enqueued_at": 1797070227.303487
+ },
+ {
+  "job_id": "6132",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6132.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6132 yes (effective): B007 26.2075/B012 55.783/B032 209.8775 re-measured, stale flags + B010 +145 confirmed",
+  "enqueued_at": 1797070276.923632
+ },
+ {
+  "job_id": "6151",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6151.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 46,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "sync_census: ONSETS accepts per-firing onset lists (nearest match, 1.0 s guard); pulse-8-b012-15 B013/B015 EIGHT from 6124 review -> -21/-19 ms IN, other lines identical",
+  "enqueued_at": 1797070317.722594
+ },
+ {
+  "job_id": "SYNC-MERGE-0513",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1608.md",
+   "jobs/ctx/1609.md",
+   "jobs/ctx/1610.md",
+   "jobs/ctx/1611.md",
+   "jobs/ctx/1612.md",
+   "jobs/ctx/1968.md",
+   "jobs/ctx/1974.md",
+   "jobs/ctx/1990.md",
+   "jobs/ctx/1991.md",
+   "jobs/ctx/1992.md",
+   "jobs/ctx/1993.md",
+   "jobs/ctx/1994.md",
+   "jobs/ctx/1995.md",
+   "jobs/ctx/1997.md",
+   "jobs/ctx/1999.md",
+   "jobs/ctx/2000.md",
+   "jobs/ctx/2001.md",
+   "jobs/ctx/2002.md",
+   "jobs/ctx/2003.md",
+   "jobs/ctx/2004.md",
+   "jobs/ctx/2051.md",
+   "jobs/ctx/2052.md",
+   "jobs/ctx/5225.md",
+   "jobs/ctx/6137.md",
+   "jobs/ctx/6139.md",
+   "jobs/ctx/6143.md",
+   "jobs/ctx/6147.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 27 files (branch+local merged / newest job state)"
+ }
+]
