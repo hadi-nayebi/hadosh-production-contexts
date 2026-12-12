@@ -7,6 +7,7 @@
 - HEADROOM RULE: keep >= 3:00 unspent as reserve for serialized A/B choices (ALT-SEQUENCE) until the story is final. Working ceiling for new non-A/B material = 17:00.
 - RESPONSIBLE GROWTH: a second may be added only by a beat that (1) serves a named ARC step, (2) teaches something no other beat teaches, (3) passes pace 4.8–5.4 syl/s with no padding. Every added second is logged below with beat, ARC step, reason.
 - A/B: alternatives coexist without adding runtime (only the default plays in the final). ALT-SEQUENCE (keep both, one after the other) spends reserve and must log here.
+- CHECK (ALT-FORK 2026-12-11 22:10): `tools/validate_scene.py` on muse/sz-next prints `RUNTIME default-only … | with ALT-SEQUENCE groups in full …` (groups marked `"sequence": true` add all their non-inline options); either past 17:00 = WARN, past 20:00 = ERROR. ALT-SEQUENCE rows (playbooks/ALT.md) append their ledger row below in the same job.
 - Every TLDR (FILM lens) and PLAN job reports: current staging length, reserve left, seconds added this hour.
 
 ## Ledger

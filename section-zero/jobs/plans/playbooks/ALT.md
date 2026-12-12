@@ -4,6 +4,9 @@ Load first: plans/CONTEXT_HUB.md
 Source: Hadi 21:29 "a JSON unit can hold several versions … countdown before the fork … watch the other version from a bit before … then choose". Cite `src: hadi-chat 2026-12-11 21:29 ALT`.
 Machinery (generic, on `muse/sz-next`): schema + player + validator in `system/compiler/v2/VARIANTS.md`; first group `system/scenes/section-zero/alt-b040.json` (ALT-ADD-B040). Tier T1 (build from existing context). Expected time ≤ 8 min per row.
 
+## Runtime (Hadi 2026-12-11 22:01, plans/context/RUNTIME_BUDGET.md)
+**Alternatives add no runtime until sequenced.** Only the default (inline) option is the film; an ALT-ADD costs 0 s of the 20:00 cap, however many options a group holds. Only ALT-SEQUENCE (both versions, one after the other) adds seconds: it spends the ≥3:00 reserve and is logged in the RUNTIME_BUDGET ledger. The validator prints `RUNTIME default-only … | with ALT-SEQUENCE groups in full …`; past 17:00 = WARN (reserve line), past 20:00 = ERROR (cap). Any ALT job that moves either number reports both in its body.
+
 ## Shape (read VARIANTS.md once)
 - A group lives in its own fragment `system/scenes/section-zero/alt-<beat>.json` (`variants` + `assets`), included from the root: `"variants": {"$include": [...]}` and `assets.$include`.
 - One option is `inline: true` = the timeline as it is (beats from fork_beat up to rejoin_beat). The final render plays only this.
@@ -28,11 +31,12 @@ Trigger: Hadi says which one (chat, or a link with `?pick=<group>:<option>` from
 ## ALT-MERGE-<group> — best parts of two options into one new option
 NEW line built only from words already in the options (or with a sourced change); new option id `m1`… made exactly like ALT-ADD; the merged-from options stay until ALT-DROP.
 
-## ALT-SEQUENCE-<group> — keep both, one after the other
-Hadi wants both: the second option becomes a NEW beat with a suffix id (e.g. `B040a`, NEW LINE = NEW BEAT rule) placed after the first in the timeline (time-insert, units/arc updated, music_fill), the group is removed. Validator 0 errors, identity outside the stretch.
+## ALT-SEQUENCE-<group> — keep both, one after the other (spends reserve)
+Hadi wants both. Step 1 (plan, same job): set `"sequence": true` on the group (sz-next commit) and run the validator — read the `with ALT-SEQUENCE groups in full` runtime; over 20:00 = stop (ERROR, ask Hadi which to drop instead); over 17:00 = WARN, allowed only if Hadi asked for this sequence, say so in the body. Step 2 (splice): the second option becomes a NEW beat with a suffix id (e.g. `B040a`, NEW LINE = NEW BEAT rule) placed after the first in the timeline (time-insert, units/arc updated, music_fill), the group is removed. Validator 0 errors, identity outside the stretch, default-only runtime now equals the earlier sequence runtime.
+Ledger (required, same job): append one row to `plans/context/RUNTIME_BUDGET.md` `## Ledger` — `| <EST time> | <BEAT>a (ALT-SEQUENCE-<group>) | <ARC step> | +<seconds added> | Hadi kept both versions: <quote/link>; reserve left <mm:ss> |` — and pass that file with `--files` in the job's jobcommit. A sequence with no ledger row is not done.
 
 ## ALT-DROP-<group>:<option>
 Remove one non-inline option (its assets stay in git history; delete files only if no other option uses them). When only the inline option is left, remove the group and its root includes.
 
 ## Effective (reviewer)
-ALT-ADD effective only if: sourced NEW line, take words == narration exactly, pace in band (measured numbers in the body), validator 0 errors, identity frames equal, staging link opens the option. ALT-SELECT effective only with Hadi's own words/link quoted.
+ALT-ADD effective only if: sourced NEW line, take words == narration exactly, pace in band (measured numbers in the body), validator 0 errors, identity frames equal, staging link opens the option. ALT-SELECT effective only with Hadi's own words/link quoted. ALT-SEQUENCE effective only with its RUNTIME_BUDGET ledger row and both runtime numbers in the body.
