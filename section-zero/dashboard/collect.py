@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 55
+VERSION = 56
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -376,7 +376,7 @@ def stats():
             'over5': sum(m > 5 for m in mins), 'over10': sum(m > 10 for m in mins),
             'plan_ready': len(pr), 'json_writes_since_1201': len(jw_after), 'json_writes_jobs': jw_after,
             'json_writes_before_rule': len(jw_all) - len(jw_after),
-            'last_jobs': last, 'columns': cols,
+            'last_jobs': last, 'last_jobs_minutes_missing': sum(1 for x in last if x['minutes'] is None), 'last_jobs_minutes_note': 'minutes blank in STATS.csv for these rows — no duration recorded, not 0', 'columns': cols,
             'noema': nfile,  # v9: from STATS-NOEMA.csv (STATS.csv is context-loop only)
             'noema_in_stats_csv': len(nrows),
             'noema_file': nfile,
@@ -1823,11 +1823,18 @@ def main():
         jl['ghost_dropped_alive'] = _alive if isinstance(gl, list) else None
         jl['ghost_dropped_done'] = [g for g in gl if g not in _gl_live and g not in _alive] if isinstance(gl, list) else None
         jl['ghost_dropped_status'] = {g: _jfs.get(g) for g in (jl['ghost_dropped_done'] or [])}
-        jl['ghost_running'] = len(_gl_live) if isinstance(_gl_live, list) else (None if AGENTS is None else sum(1 for r in rn if r.get('ghost')))
-        jl['ghost_jobs'] = _gl_live
+        # v56: lanes/swarm marked CTX-ASSET-B058 ghost=true while headline
+        # ghost_running=0 (jobstats cache list empty). Union both truths.
+        _ghost_union = sorted(set(_gl_live or []) | {r.get('job') for r in rn if r.get('ghost') and r.get('job')})
+        jl['ghost_running'] = len(_ghost_union) if isinstance(_gl_live, list) else (None if AGENTS is None else len(_ghost_union))
+        jl['ghost_jobs'] = _ghost_union
+        # v56: counts/by_pass scan ran before swarms scan (running 3 vs 4);
+        # carry latest explicitly so page never shows two running numbers.
+        jl['running_latest'] = len(rn)
+        jl['running_delta_vs_counts'] = len(rn) - ((jl.get('counts') or {}).get('running') or 0)
         if isinstance(jf, dict) and isinstance(_gl_live, list):
             jf['ghost_running_raw'] = gl  # cache list, may hold requeued rows
-            jf['ghost_running'] = _gl_live  # same live truth as jobs.ghost_running (02:48: 5 pending rows read as ghosts)
+            jf['ghost_running'] = _ghost_union  # same live truth as jobs.ghost_running (02:48: 5 pending rows read as ghosts)
         jl['running_agents_seen'] = None if AGENTS is None else len(AGENTS)
         if isinstance(sw, dict) and sw.get('owners') and not jl.get('_owners_latest'): jl['owners'] = sw['owners']  # v25/v51: latest-scan owners win
         # v30: counts.running=0 (no claimed/running job files) read as idle
@@ -1898,7 +1905,7 @@ def main():
         lessons = {'total': len(_uniq_ids), 'latest': max(_uniq_ids, key=lambda i: int(i[2:])) if _uniq_ids else None,  # v50: max id, not last-in-file (L-167 landed after L-170)
                    'duplicate_ids': _dup_ids,  # v39: dedupe must not hide id collisions (L-112 x2)
                    'dashboard_applied': len(_uniq_ids) - len(_missing),
-                   'dashboard_missing': _missing, 'duplicate_count': len(_dup_ids),  # v55: 31 dup ids hid behind list
+                   'dashboard_missing': _missing, 'dashboard_missing_count': len(_missing), 'duplicate_count': len(_dup_ids),  # v55: 31 dup ids hid behind list
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
     except Exception:
         pass
@@ -2064,8 +2071,15 @@ def main():
         if _tm:
             _wh, _wm = [int(x) for x in _tm.group(1).split(':')]
             _wd = NOW.replace(hour=_wh, minute=_wm, second=0, microsecond=0)
-            if _wd > NOW + datetime.timedelta(minutes=5): _wd -= datetime.timedelta(days=1)
-            _wage = max(0, round((NOW - _wd).total_seconds() / 60))
+            # v56: dispatcher pre-writes future cycles (09:45 line at 09:37,
+            # LOG mtime 09:38) — wrapping to yesterday read log_age=1432
+            # stale running=null. Recent mtime = stamp is today, in future.
+            _wfuture = False
+            if _wd > NOW + datetime.timedelta(minutes=2):
+                try: _wfuture = (NOW - mtime(_dp + '/LOG.md')).total_seconds() < 3600
+                except Exception: _wfuture = False
+                if not _wfuture: _wd -= datetime.timedelta(days=1)
+            _wage = round((NOW - _wd).total_seconds() / 60) if _wfuture else max(0, round((NOW - _wd).total_seconds() / 60))
         _wstale = bool(_wage is not None and _wage > 15)
         # v50: a stale log line read as current '6/6' beside agents_running_all=5
         # (05:37 snapshot, log_at 05:06 age 31m). Stale = no current running
@@ -2077,7 +2091,7 @@ def main():
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
                            # v42: delta mixed a 52m-old running count with a
                            # fresh SLOTS file (6/8 read as 2 idle now)
-                           'delta_reliable': not bool(_wage is not None and _wage > 15), 'log_future_stamp': bool(_tm and _wd > NOW),
+                           'delta_reliable': not bool(_wage is not None and (_wage > 15 or _wage < 0)), 'log_future_stamp': bool(_tm and _wd > NOW), 'log_future_min': max(0, -_wage) if _wage is not None else None,
                            'source': 'dispatcher/LOG.md last slots line + dispatcher/SLOTS (agents_running_all = spawns, incl. side chats)'}
     except Exception as e:
         errors.append(f'workers: {type(e).__name__}: {e}')
@@ -2152,7 +2166,11 @@ def main():
             f['state'] = _states[-1] if _states else ('closed' if f['closed'] else 'open')
             if f['closed']:
                 f['escalate_due'] = False
-        snap['flags'] = {'rows': fl, 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
+        for f in fl:  # v56: escalate_due only counted open rows; 4 escalated flags past check read due=0
+            _cb = re.findall(r'by (\d{1,2}:\d{2})', f['check'])
+            f['check_by'] = _cb[-1] if _cb else None
+            f['re_escalate_due'] = bool(f['state'] == 'escalated' and f['check_by'] and f['check_by'] <= NOW.strftime('%H:%M'))
+        snap['flags'] = {'rows': fl, 're_escalate_due': sum(bool(f.get('re_escalate_due')) for f in fl), 'open': sum(f['state'] in ('open', 'escalated') for f in fl), 'escalated': sum(f['state'] == 'escalated' for f in fl),
                          'unacked': sum(f['state'] == 'open' and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
                          'closed': sum(f['closed'] for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
