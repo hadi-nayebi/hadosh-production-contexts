@@ -160,7 +160,10 @@ def needed_rows(n):
 GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\[ \]\s*)?(\*\*)?(gaps\[[^\]]*\]|gaps\*{0,2}\s*:|open_questions(\[[^\]]*\])?|OPEN\b)'
                          r'|^\s*[-*]\s*\[ \]|^\s*[-*]\s*\*\*[^*]*\bOPEN\b[^*]*\*\*'
                          r'|^\s*[-*]\s*\*\*(?:gap(?!_closed|s_closed)[^*]*|open[^*]*)\*\*\s*:\s*OPEN\b', re.I)
-NONBLOCK_RX = re.compile(r'PLAN must|PLAN decides|decide with PLAN|flag for PLAN|non-blocking|\bH2\b|chat wording verified in transcript', re.I)
+# TLDR-0842 (2026-12-12): 'PLAN must pick/decide' is UNDECIDED, not a waiver — removed from NONBLOCK_RX.
+# Census: 50 OPEN waiver lines/35 beats; removing it: plan-ready scorer 46->37, gaps 466->481 (9 beats ready only via undecided wording).
+# A decided default stamps 'PLAN decides: <choice>' + outside source (CORE R9); an open choice stays counted.
+NONBLOCK_RX = re.compile(r'PLAN decides|decide with PLAN|flag for PLAN|non-blocking|\bH2\b|chat wording verified in transcript', re.I)
 # FIX-COMPLETENESS-NONBLOCK row 6174 (2026-12-12, from 6108 XCHK): a bare waiver word ('non-blocking',
 # 'PLAN decides', ...) used to exempt any gap line, so self-sourced waivers marked beats plan-ready. A waiver now
 # exempts only when it carries (a) a reason: >=3 words after the phrase, and (b) a source that is not the claim
