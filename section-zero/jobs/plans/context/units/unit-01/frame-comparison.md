@@ -37,3 +37,37 @@ frame provenance per `frames-inventory.md`.
   `preview/page-1.png` … `page-5.png`, rendered via pdftoppm -r 60).
 - PDF pages are raster (PIL-rendered, JPEG q90 in PDF): text is not
   selectable. Source script `build_pdf.py` regenerates it deterministically.
+
+## V2 (2026-12-12, Hadi 12:50 defects)
+
+Built by `build_pdf.py` v2 → `unit-01-comic-collage.pdf` +
+`~/workspace/your_files/unit-01-comic-collage-v2-20261212.pdf`, 7 pages
+(4 collage + 3 written-description), 15 panels / 15 clouds. Previews in
+`preview-v2/page-1.png` … `page-7.png`. Measurements: `v2-measurements.md`
+(cloud median 18.9% of panel vs v1 37.2%, max 29.4% vs 53.1%; cream
+#FFF8E7 alpha 0.90, outline/text opaque). Fonts vendored OFL in `fonts/`:
+Patrick Hand, Kalam + Bold, Comic Neue + Bold/Italic.
+
+| panel | frame / crop | cloud text | v2 notes |
+|---|---|---|---|
+| 1.1 B001a | `b001-entry-0.00s.png`, no crop | "Have you ever wondered how a language model" | keep |
+| 1.2 B001b | `b001-middle-2.63s.png`, crop (192,162,1056,648) | "turns words into numbers" | zoom; WORDS legible; LLM still absent (blank CRT, OPEN live render t~2.0s, not drawn in) |
+| 1.3 B001c | `b001-handoff-5.27s.png`, crop (107,0,1045,528) | "without losing their meaning?" | **MEANING absent** — excluded by crop edge above WORDS/MEANING row (source still contains it, disclosed); NUMBERS + book visible; DROP! removed |
+| 1.4 B002 | `b002-handoff-9.33s.png` (swap), crop (192,162,1056,648) | full B002 line | ENGLISH front-row legible, reads settled; FLY! removed |
+| 2.1 B003a | `b003-middle-11.97s.png`, crop (144,108,1104,648) | "Turn each word into numbers in such a way" | **words→numbers curl arrow present** as disclosed code-drawn overlay (green, WORDS/book → "1, 2, 3…", per frame-fixes-v2.md coords); no existing still shows the transient film arrow; retire on t~10.4s live render |
+| 2.2 B003b | `b003-middle-11.97s.png`, no crop (same still reused, wider) | "that a computer could understand what they mean." | B003 split into 2 clouds/panels |
+| 2.3 B004 | `b004-handoff-16.07s.png` (swap), crop (288,162,1152,648) | "Where would you begin?" + DRAW! | squiggle complete on card, pencil legible |
+| 2.4 B005 | `b005-handoff-19.57s.png`, crop (288,162,1152,648) | full B005 line + FORK! | fork card enlarged |
+| 3.1 B006 | `b006-handoff-23.30s.png`, no crop | full B006 line | keep; CRT fork visible |
+| 3.2 B007a | `b007-entry-23.33s.png` | "Starting with what you already know about words and numbers," | B007 split 1/3 |
+| 3.3 B007b | `b007-middle-27.00s.png` | "you can discover some of the reasoning behind the language model" | B007 split 2/3 |
+| 3.4 B007c | `b007-handoff-30.63s.png` | "that researchers at Google built." | B007 split 3/3; TRANSFORMER + Google visible |
+| 4.1 B008a | `b008-entry-30.67s.png` | "And the picture you develop here will be one" | B008 split 1/2; pre-clearing tableau |
+| 4.2 B008b | `b008-middle-32.97s.png` | "of our tools throughout the rest of the series." + CLEAR! | B008 split 2/2; cleared table |
+| 4.3 B009 hinge | `b009-entry-35.30s-lets-try.png` | "Let's try the simplest thing." | closed book left, celadon tray centre, static wide; no CRT in frame (description corrected) |
+
+- Collage text = exact transcript (concatenation verified in builder data)
+  + minimal SFX DRAW!/FORK!/CLEAR! only (sanction OPEN); no labels.
+- OPEN: Ravi live renders t~2.0/3.5/10.4s, MEANING clean frame, arrow
+  retire, boundary, SFX sanction, chapter-span times, wording variants —
+  listed on description pages.
