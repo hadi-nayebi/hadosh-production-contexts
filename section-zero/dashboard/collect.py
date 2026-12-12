@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 54
+VERSION = 55
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1327,7 +1327,7 @@ def origins(jl, sx, nq):
                  # not plan-ready' reasons are stale (13 plan-ready now);
                  # label the list stale instead of presenting it as current.
                  'detail': f"{len(prow)} P jobs (QUEUE.md stale since {hm(mtime(qf)) if os.path.exists(qf) else '?'} — list may be old): " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open (+{hq_open_lessons} lessons)",
-                 'p_jobs': prow, 'queue_stale_since': hm(mtime(qf)) if os.path.exists(qf) else None,
+                 'p_jobs': prow, 'queue_stale_since': hmd(mtime(qf)) if os.path.exists(qf) else None, 'queue_age_min': round((NOW - mtime(qf)).total_seconds() / 60) if os.path.exists(qf) else None,  # v55: '12:46' hid it was yesterday
                  'hq_open': hq_open, 'hq_open_lessons': hq_open_lessons,
                  'source': src(qf, {'also': 'plans/hq/HQ.json'})})
     # context: job files front matter (the only state) — v19: STATS.csv +
@@ -1646,6 +1646,8 @@ def main():
         # Recompute by_pass from the same job files (family+status), bucketed
         # exactly like counts above, so by_pass sums to total.
         _bp = {}; _bowners = {'ravi': 0, 'noema': 0, 'unassigned': 0}; _braw = {}; _brev = [0, 0, 0]  # reviewed/effective/wrong, v52
+        _bod = {k: {'total': 0, 'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'reviewed': 0, 'effective': 0} for k in _bowners}  # v55 owner detail, latest scan
+        _brun_ids = []
         for _f in glob.glob(P + '/jobs/ctx/*.md'):
             _h = open(_f, errors='ignore').read(6000)  # status offset up to 3356; 1200 dropped 40 done rows
             _fam = re.search(r'^family:\s*(\S+)', _h, re.M)
@@ -1653,7 +1655,8 @@ def main():
             if not _stt: continue
             _ow2 = re.search(r'^owner:[ \t]*(\S*)', _h, re.M)
             _own2 = (_ow2.group(1).lower() if _ow2 else '')
-            _bowners['ravi' if _own2.startswith('ravi') else 'noema' if _own2 == 'noema' else 'unassigned'] += 1
+            _okey = 'ravi' if _own2.startswith('ravi') else 'noema' if _own2 == 'noema' else 'unassigned'
+            _bowners[_okey] += 1; _bod[_okey]['total'] += 1
             _s = _stt.group(1).lower(); _braw[_s] = _braw.get(_s, 0) + 1
             # v52: same gate as jobfile_review_scan (front matter only,
             # parseable updated required) — ungated parse read 808 reviewed
@@ -1666,11 +1669,13 @@ def main():
                 if _ef and _ef.group(1).lower() in ('yes', 'no', 'true', 'false'):
                     _fmv2 = _ef.group(1).lower()
                     _brev[0] += 1; _brev[1 if _fmv2 in ('yes', 'true') else 2] += 1
+                    _bod[_okey]['reviewed'] += 1; _bod[_okey]['effective'] += 1 if _fmv2 in ('yes', 'true') else 0
             # v53: body REVIEW verdict counts when fm has none (see scan)
             _bv2 = re.findall(r'^## REVIEW[^\n]*effective:[ \t]*(yes|no)\b', _h, re.M | re.I)
             _bodyv2 = _bv2[0].lower() if _bv2 else None  # v53: newest-first, first REVIEW wins
             if _fmv2 is None and _bodyv2 and re.search(r'^updated:\s*"?[\d-]{10} \d{2}:\d{2}', _fm, re.M):
                 _brev[0] += 1; _brev[1 if _bodyv2 == 'yes' else 2] += 1
+                _bod[_okey]['reviewed'] += 1; _bod[_okey]['effective'] += 1 if _bodyv2 == 'yes' else 0
             if _s == 'done-unreviewed' and _bodyv2: _s = 'done'  # v53: judged in body, not pending
             _k = ('skipped' if _s.startswith(('done-skip', 'skip-', 'skipped')) else 'done_unreviewed' if _s.startswith('done-unreviewed') else 'partial' if _s.startswith(('done-partial', 'partial'))
                   else 'duplicate' if _s.startswith('duplicate') else 'machine_checked' if _s.startswith('machine-checked')
@@ -1688,6 +1693,10 @@ def main():
             _row = _bp.setdefault(_pass,
                                   {'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0})
             _row[_k] += 1
+            if _k in _bod[_okey]: _bod[_okey][_k] += 1  # v55
+            if _s in ('running', 'claimed'):
+                _idm3 = re.search(r'^id:\s*(\S+)', _h, re.M)
+                _brun_ids.append(_idm3.group(1) if _idm3 else os.path.basename(_f)[:-3])
         if _bp:
             jl['by_pass'] = [{'pass': k, **v} for k, v in sorted(_bp.items(), key=lambda kv: -sum(kv[1].values()))]
             jl['by_pass_source'] = 'job files front matter (family+status, rescan seconds after counts)'
@@ -1730,6 +1739,23 @@ def main():
                            'running': _braw.get('running', 0), 'claimed': _braw.get('claimed', 0),
                            'statuses': _braw, 'reviewed': _brev[0], 'effective': _brev[1], 'wrong': _brev[2]})
                 if isinstance(ravi, dict): ravi['done_all_owners'] = jf['done']
+            # v55: swarms/ravi/origins followed the EARLIER scan while counts
+            # followed this rescan (08:37 counts.running=5 beside swarm
+            # statuses running1+claimed2, ravi.running=3, owners 2911/581
+            # beside by_owner 2909/583). Every panel = latest scan.
+            if isinstance(sw, dict) and isinstance(sw.get('scan'), dict):
+                sw['scan'].update({'total': _bps, 'statuses': _braw, 'by_owner': _bod,
+                                   'reviewed': _brev[0], 'effective': _brev[1], 'wrong': _brev[2]})
+                sw['sum_total'] = _bps; sw['running_ids_latest'] = _brun_ids
+            if isinstance(ravi, dict):
+                ravi.update({'done': _bod['ravi']['done'], 'running': _bod['ravi']['running'],
+                             'reviewed': _bod['ravi']['reviewed'], 'effective': _bod['ravi']['effective'],
+                             'pending_review': _bod['ravi']['done_unreviewed']})
+            if isinstance(og, dict):
+                for _r in og.get('rows', []):
+                    if _r.get('origin') == 'context':
+                        _r['running_now_count'] = len(_brun_ids)
+                        _r['detail'] = re.sub(r'\d+ running now', f"{len(_brun_ids)} running now", _r.get('detail', ''))
         # v20: name the view-vs-files drift explicitly so the page can flag it
         # (17:44: files 2317 vs view 2285, lag 32 rows / 14 done; the SWEEP that
         # regenerates the view died with run|793 at ~17:32 and has not rerun).
@@ -1819,7 +1845,19 @@ def main():
         _ns = nq['stats']
         if _ns.get('reviewed'):
             _ns['effective_of_reviewed_pct'] = round(100 * (_ns.get('effective') or 0) / _ns['reviewed'])
-        _ns['note'] = 'rows = sampled job list; effective counts reviewed rows only — pending-review is not a score'
+        # v55 SOURCE-ALIVE: STATS-NOEMA.csv unchanged since 12-11 20:48
+        # (~12h) read pending_review=454/effective 8% beside job-file Noema
+        # pending ~70/reviewed 25/effective 14, unlabelled. Label stale and
+        # carry the job-file truth beside it.
+        try: _na = round((NOW - mtime(C + '/STATS-NOEMA.csv')).total_seconds() / 60)
+        except Exception: _na = None
+        _ns['stats_age_min'] = max(0, _na) if _na is not None else None
+        _ns['stats_stale'] = bool(_na is not None and _na > 30)
+        _ns['stats_changed'] = hmd(mtime(C + '/STATS-NOEMA.csv')) if os.path.exists(C + '/STATS-NOEMA.csv') else None
+        _nb = ((sw.get('scan') or {}).get('by_owner') or {}).get('noema') if isinstance(sw, dict) else None
+        if _nb: _ns['jobfile'] = {**_nb, 'pending_review': _nb['done_unreviewed'],
+                                  'effective_of_reviewed_pct': round(100 * _nb['effective'] / _nb['reviewed']) if _nb['reviewed'] else None}
+        _ns['note'] = (f"STALE source STATS-NOEMA.csv changed {_ns['stats_changed']} ({_ns['stats_age_min']} min ago) — sampled list, not current; jobfile = owner=noema job files" if _ns['stats_stale'] else 'rows = sampled job list; effective counts reviewed rows only — pending-review is not a score')
         # v32: branch compare 304 read as '0 commits today' + raw error text;
         # unavailable is null, never zero.
         if any(isinstance(b, dict) and b.get('error') for b in (nq.get('branches') or [])):
@@ -1860,7 +1898,7 @@ def main():
         lessons = {'total': len(_uniq_ids), 'latest': max(_uniq_ids, key=lambda i: int(i[2:])) if _uniq_ids else None,  # v50: max id, not last-in-file (L-167 landed after L-170)
                    'duplicate_ids': _dup_ids,  # v39: dedupe must not hide id collisions (L-112 x2)
                    'dashboard_applied': len(_uniq_ids) - len(_missing),
-                   'dashboard_missing': _missing,
+                   'dashboard_missing': _missing, 'duplicate_count': len(_dup_ids),  # v55: 31 dup ids hid behind list
                    'source': {'file': 'plans/hq/LESSONS.md', 'read_at': hm(NOW)}}
     except Exception:
         pass
@@ -1878,6 +1916,17 @@ def main():
             # v52: headline follows the later tree scan (06:13 quality 23
             # beside beats/flow/tree 25, delta named but still two truths).
             sx['plan_ready_quality_scan'] = sx['plan_ready']; sx['plan_ready'] = _tpr
+            # v55 (L-205): bare plan_ready=47 (scorer) beside dispatcher
+            # 'plan-ready \u226428' (review-credited) read as two truths.
+            # Label both, parse credited from dispatcher LOG tail.
+            sx['plan_ready_scorer'] = _tpr; sx['plan_ready_label'] = 'scorer count (beat-file gate)'
+            try:
+                _dl = open(GOAL_HF + '/dispatcher/LOG.md', errors='ignore').read()[-20000:]
+                _cm = re.findall(r'plan-ready\s*(\u2264|<=)?\s*(\d+)', _dl)
+                if _cm:
+                    sx['plan_ready_credited'] = int(_cm[-1][1]); sx['plan_ready_credited_le'] = bool(_cm[-1][0])
+                    sx['plan_ready_credited_note'] = 'dispatcher LOG review-credited count (\u2264 = upper bound); scorer counts gate only, credited also needs review'
+            except Exception: pass
     except Exception:
         pass
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
@@ -2111,4 +2160,7 @@ def main():
     print(json.dumps({'ok': not errors, 'errors': errors, 'bytes': os.path.getsize(out)}))
 
 if __name__ == '__main__':
+    # L-200: --help must not run the collector (writes snapshot, burns GH calls)
+    if any(a in ('-h', '--help') for a in sys.argv[1:]):
+        print(__doc__); raise SystemExit(0)
     main()
