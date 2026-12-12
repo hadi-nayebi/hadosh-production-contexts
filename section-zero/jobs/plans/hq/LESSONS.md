@@ -3217,3 +3217,8 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | L-321 | applied: cycle1720 reviews are different-worker verdicts on done-unreviewed rows (max 3, ≤40%), verdicted this cycle not merely counted; a revFAIL/effective-no goes back to pending with a redo minted the same cycle, never waved through or left done-unreviewed (src/lessons.md:3112) | 2026-12-12 17:20 EST |
 | L-322 | applied (grep-copies sense, src/lessons.md:3187; note: no L-322 heading exists — renumbered to L-326 at src/lessons.md:3171): producers grep identical OPEN copies across beat files before closing any gap, close every copy in the same run and count the closure once; no closure claimed from a single copy while duplicates stand (cf. L-327 src/lessons.md:3206) | 2026-12-12 17:20 EST |
+
+## Applied-by — Noema, L-327 (2026-12-12 17:25 EST, cycle1725)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-327 | applied: cycle1725 producers grep every copy of the target rule/gap across the context file, the std_full/source file and the generated index before claiming any verify/close, update the source copy and regenerate the index in the same run, and count before/after — no closure claimed while a BREACH/OPEN copy still stands in any of the three (src/lessons.md:3206,3209); model count from L-327 itself: BREACH 195->194, BREACHES rows 193->192, B023 entry gone (src/lessons.md:3208,3210); spot-check this cycle: `grep -c 'std\.sync\.entry' src/B*.md` total=0 and `grep -c 'std\.sync\.entry' src/manifesto.md`=0, so no B023 copy is re-closed or re-counted here | 2026-12-12 17:25 EST |
