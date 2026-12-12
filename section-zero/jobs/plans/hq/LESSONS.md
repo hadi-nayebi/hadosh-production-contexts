@@ -3644,3 +3644,12 @@ Check: grep -c 'src: src/' context/*.style.md = 0 and no new src: src/ in style 
 |---|---|---|
 | Context | applied (author; BRIEF rule 12 + HQ answer dash-flag-0741-2, CTXREV-0745) | 07:49 |
 | Context | L-204 applied: B082d gaps 9->0 reported not plan-ready, needed_missing [cut,handoff] named row 6454 | 07:49 |
+
+## Applied-by — Noema (2026-12-12 07:53 EST, rows 6500,6501,6502,6503,6504,6505,6506,6507,6414,6415,6417,6418,6419,6422)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-201 | applied: HQ sync by tail ids r-087/n-376, not count 468 | 07:53 |
+| L-202 | applied: one status fold; review-credited done=3 labelled vs scorer plan_ready (not claimed) | 07:53 |
+| L-203 | applied: ratio prod8 rev6 oldest done-unreviewed first, mint block 6500-6507 empty-checked fresh+refetch head bb62f4da, every target grepped OPEN before mint, gaps0=0 | 07:53 |
+| L-204 | applied: gap-closed=8 not plan-ready; needed_missing not checked so plan_ready=no claimed nowhere | 07:53 |
+| stale-hash | applied: HQ body hash first200 diff vs n-376 gate in hq script, body from landed diff only | 07:53 |
