@@ -81,12 +81,16 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b058",
-      "why": "skeleton caption card on black (placeholder)"
+      "layer": "b058-void",
+      "why": "computer void background, first layer (LAYER-B058-1, reviewed yes)"
      },
      {
-      "layer": "b058-void",
-      "why": "computer void background (LAYER-B058-1)"
+      "layer": "b058-fan",
+      "why": "LAYER-B058-2 main assets: continued 13-arrow fan/axes/chips + sequential home/patrol wire cues above void, below caption card (B058.md EVENTS/PICTURE; ARC-8)"
+     },
+     {
+      "layer": "skel-cap-b058",
+      "why": "skeleton caption card (placeholder, transparent over picture)"
      }
     ]
    },
@@ -2162,6 +2166,998 @@
      380.490854
     ],
     "why": "LAYER-B058-1: computer void under B058, replacing skeleton black (context/B058.md PICTURE: near-black void, centred 13-arrow fan; b056-060.style.md:6 background = near-black void, no tray/room; ARC-8 back to local space, home vs patrol has no place on three axes). time = beats-table B058 film [375.551312, 382.624187] - 2.133333 (root-group node clock, same rule as b056/b059/b060-void), so it abuts b059-void start 380.490854 with no black gap at the B058>B059 seam. grade = inverse of root grade hold key (active from B056 on), same as b056/b059/b060-void, so the plate is not crushed to black. Caption card above it is transparent, so the void is the visible background."
+   },
+   {
+    "id": "b058-fan",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     373.417979,
+     380.490854
+    ],
+    "why": "LAYER-B058-2 main assets: B057's held 13-arrow fan + size/age/speed axes + houseboat/cutter chips continued unchanged across B057>B058 seam film 375.551312 (no re-entry, B058.md HANDOFF; 13-arrow rule hadi 2026-12-11 16:47), plus sequential home then patrol wire cues (cut 377.133-384.600 EVENTS; ARC-8 home vs patrol has no place on three axes), cues out before question, fan/axes/chips held static through question to B058>B059 seam film 382.624187 handing the same pose to B059 and on to B060 regroup start. Node time = film - 2.133333. No pulses (row 3226), camera locked (row 3225), no wording change.",
+    "children": [
+     {
+      "id": "b058-ray-canoe",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 547.7 418.3 M 557.0 403.0 L 547.7 418.3 L 565.5 416.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#77d4ae",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#77d4ae"
+       }
+      },
+      "why": "13-arrow local fan ray 'canoe' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-kayak",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 519.7 379.5 M 534.2 369.1 L 519.7 379.5 L 536.8 384.9 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#b6a4fc",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#b6a4fc"
+       }
+      },
+      "why": "13-arrow local fan ray 'kayak' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-galleon",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 843.8 382.4 M 827.0 388.6 L 843.8 382.4 L 828.8 372.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#efb26a",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#efb26a"
+       }
+      },
+      "why": "13-arrow local fan ray 'galleon' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-yacht",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 697.6 319.5 M 689.1 335.3 L 697.6 319.5 L 679.9 322.2 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#70ceef",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#70ceef"
+       }
+      },
+      "why": "13-arrow local fan ray 'yacht' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-runabout",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 411.1 227.7 M 428.9 228.7 L 411.1 227.7 L 420.9 242.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#f28ca7",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#f28ca7"
+       }
+      },
+      "why": "13-arrow local fan ray 'runabout' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-coracle",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 539.8 441.0 M 547.3 424.7 L 539.8 441.0 L 557.3 437.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#c4d981",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#c4d981"
+       }
+      },
+      "why": "13-arrow local fan ray 'coracle' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-longship",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 741.5 327.9 M 728.7 340.3 L 741.5 327.9 L 723.9 325.1 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#8dacf5",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#8dacf5"
+       }
+      },
+      "why": "13-arrow local fan ray 'longship' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-carrack",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 873.1 418.2 M 855.6 422.0 L 873.1 418.2 L 859.5 406.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#e9d584",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#e9d584"
+       }
+      },
+      "why": "13-arrow local fan ray 'carrack' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-trireme",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 808.1 297.7 M 795.9 310.7 L 808.1 297.7 L 790.4 295.7 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#cba4d4",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#cba4d4"
+       }
+      },
+      "why": "13-arrow local fan ray 'trireme' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-speedboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 560.0 202.7 M 574.4 213.4 L 560.0 202.7 L 560.1 220.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#79e0dc",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#79e0dc"
+       }
+      },
+      "why": "13-arrow local fan ray 'speedboat' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 569.7 519.9 M 568.8 502.0 L 569.7 519.9 L 583.4 508.5 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#efa17e",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#efa17e"
+       }
+      },
+      "why": "13-arrow local fan ray 'houseboat' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-hovercraft",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 632.1 229.2 M 641.1 244.7 L 632.1 229.2 L 625.1 245.6 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#c9cad2",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#c9cad2"
+       }
+      },
+      "why": "13-arrow local fan ray 'hovercraft' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-ray-cutter",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 640.0 360.0 L 575.7 516.0 M 574.4 498.2 L 575.7 516.0 L 589.2 504.3 Z",
+       "strokes": [
+        {
+         "color": "#000000",
+         "width": 8.0,
+         "opacity": 0.35,
+         "blur": 1.5,
+         "cap": "butt"
+        },
+        {
+         "color": "#bbd180",
+         "width": 5.0,
+         "cap": "butt"
+        }
+       ],
+       "fill": {
+        "color": "#bbd180"
+       }
+      },
+      "why": "13-arrow local fan ray 'cutter' (identities.py:6 palette; tip = render.py local_offsets(1) x1.3 about centre 640,360, D5 enlargement past cut 356x244px; houseboat/cutter tips stay nearly coincident, B057.md PICTURE). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-origin",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 634.5 360 A 5.5 5.5 0 1 0 645.5 360 A 5.5 5.5 0 1 0 634.5 360 Z",
+       "strokes": [],
+       "fill": {
+        "color": "#f8daff"
+       }
+      },
+      "why": "boat_origin dot (render.py:37-38 boat_origin radius 5.5, MEAN_INK (248,218,255)) at fan centre. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space)."
+     },
+     {
+      "id": "b058-axis-size",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "why": "measurement axis 'size' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.165, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space).",
+      "children": [
+       {
+        "id": "b058-axisline-size",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 991.0 396.4",
+         "strokes": [
+          {
+           "color": "#718079",
+           "width": 1.5,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "'size' axis line, held through B057 (axes hold through B059 in cut, B057.md NEIGHBOURS; B058 fan layer still owed)."
+       },
+       {
+        "id": "b058-label-size",
+        "type": "image",
+        "asset": "b057-label-size",
+        "box": [
+         944.0,
+         357.4,
+         94,
+         58
+        ],
+        "why": "axis cue 'size' label at render.py:131 AXIS_CUES shift (270, 28) x1.3; enters before live 'size' onset film 374.165 (Ravi take, not cut time); 1.15x pulse peaking 20ms before the word (render.py measurement_axes pulse, capped under 1.27x)."
+       }
+      ]
+     },
+     {
+      "id": "b058-axis-age",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "why": "measurement axis 'age' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.412, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space).",
+      "children": [
+       {
+        "id": "b058-axisline-age",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 357.9 414.6",
+         "strokes": [
+          {
+           "color": "#718079",
+           "width": 1.5,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "'age' axis line, held through B057 (axes hold through B059 in cut, B057.md NEIGHBOURS; B058 fan layer still owed)."
+       },
+       {
+        "id": "b058-label-age",
+        "type": "image",
+        "asset": "b057-label-age",
+        "box": [
+         311.4,
+         375.6,
+         93,
+         58
+        ],
+        "why": "axis cue 'age' label at render.py:131 AXIS_CUES shift (-217, 42) x1.3; enters before live 'age' onset film 374.412 (Ravi take, not cut time); no pulse: size-age-speed onsets <0.5s apart, middle pulse suppressed (LAYER-B057-4 spacing gate)."
+       }
+      ]
+     },
+     {
+      "id": "b058-axis-speed",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "why": "measurement axis 'speed' (render.py:132 measurement_axes line ink (113,128,121) from centre to AXIS_CUES shift x1.3), keyed to live speech word film 374.905, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space).",
+      "children": [
+       {
+        "id": "b058-axisline-speed",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 640.0 107.8",
+         "strokes": [
+          {
+           "color": "#718079",
+           "width": 1.5,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "'speed' axis line, held through B057 (axes hold through B059 in cut, B057.md NEIGHBOURS; B058 fan layer still owed)."
+       },
+       {
+        "id": "b058-label-speed",
+        "type": "image",
+        "asset": "b057-label-speed",
+        "box": [
+         569.5,
+         68.8,
+         141,
+         58
+        ],
+        "why": "axis cue 'speed' label at render.py:131 AXIS_CUES shift (0, -194) x1.3; enters before live 'speed' onset film 374.905 (Ravi take, not cut time); 1.15x pulse peaking 20ms before the word (render.py measurement_axes pulse, capped under 1.27x)."
+       }
+      ]
+     },
+     {
+      "id": "b058-leader-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 569.7 519.9 L 419.7 555.9",
+       "strokes": [
+        {
+         "color": "#93a298",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "shared-tip leader to houseboat chip (purpose_return.py mark() leader ink (147,162,152), offset (-150, 36) from tip (widened from cut (-82,36)/(81,38) render.py:202 so enlarged chips do not overlap)). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). Fades out film 376.55-376.85 before the home wire picture enters and back in 379.65-379.95 after patrol cue leaves, so no boat name is on screen while a boat picture is (Hadi rule); present at full strength at beat start (continuity) and through the three-axes question at the shared tip (B058.md tx.on_screen).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         1
+        ],
+        [
+         374.416667,
+         1
+        ],
+        [
+         374.716667,
+         0,
+         "smooth"
+        ],
+        [
+         377.516667,
+         0
+        ],
+        [
+         377.816667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-chip-houseboat",
+      "type": "image",
+      "asset": "b057-chip-houseboat",
+      "box": [
+       284.7,
+       523.9,
+       270,
+       64
+      ],
+      "why": "houseboat identity chip at tip+(-150, 36) (render.py:202 labels pair; identities.py:6 colour); in >=0.2s before live 'houseboat' film 371.947 fixing cut D6 late+tiny chips, 1.15x pulse peaking 20ms before the name, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). Fades out film 376.55-376.85 before the home wire picture enters and back in 379.65-379.95 after patrol cue leaves, so no boat name is on screen while a boat picture is (Hadi rule); present at full strength at beat start (continuity) and through the three-axes question at the shared tip (B058.md tx.on_screen).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         1
+        ],
+        [
+         374.416667,
+         1
+        ],
+        [
+         374.716667,
+         0,
+         "smooth"
+        ],
+        [
+         377.516667,
+         0
+        ],
+        [
+         377.816667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-leader-cutter",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 575.7 516.0 L 705.7 554.0",
+       "strokes": [
+        {
+         "color": "#93a298",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "shared-tip leader to cutter chip (purpose_return.py mark() leader ink (147,162,152), offset (130, 38) from tip (widened from cut (-82,36)/(81,38) render.py:202 so enlarged chips do not overlap)). Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). Fades out film 376.55-376.85 before the home wire picture enters and back in 379.65-379.95 after patrol cue leaves, so no boat name is on screen while a boat picture is (Hadi rule); present at full strength at beat start (continuity) and through the three-axes question at the shared tip (B058.md tx.on_screen).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         1
+        ],
+        [
+         374.416667,
+         1
+        ],
+        [
+         374.716667,
+         0,
+         "smooth"
+        ],
+        [
+         377.516667,
+         0
+        ],
+        [
+         377.816667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-chip-cutter",
+      "type": "image",
+      "asset": "b057-chip-cutter",
+      "box": [
+       619.7,
+       522.0,
+       172,
+       64
+      ],
+      "why": "cutter identity chip at tip+(130, 38) (render.py:202 labels pair; identities.py:6 colour); in >=0.2s before live 'cutter' film 372.933 fixing cut D6 late+tiny chips, 1.15x pulse peaking 20ms before the name, held through B058. Continued unchanged from b057-fan end state across B057>B058 seam film 375.551312 (B058.md HANDOFF: fan/axes/chips already held, no re-entry/re-pulse; b056-060.style.md rule 1 one held local space). Fades out film 376.55-376.85 before the home wire picture enters and back in 379.65-379.95 after patrol cue leaves, so no boat name is on screen while a boat picture is (Hadi rule); present at full strength at beat start (continuity) and through the three-axes question at the shared tip (B058.md tx.on_screen).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         1
+        ],
+        [
+         374.416667,
+         1
+        ],
+        [
+         374.716667,
+         0,
+         "smooth"
+        ],
+        [
+         377.516667,
+         0
+        ],
+        [
+         377.816667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-leader-home",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 330 560 L 565 522",
+       "strokes": [
+        {
+         "color": "#93a298",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "leader from home wire cue to the shared houseboat/cutter tip (572,518), tying the purpose difference to the one point the three axes cannot separate (B058.md PICTURE shared tip; cut patrol leader to chip).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         0
+        ],
+        [
+         374.716667,
+         0
+        ],
+        [
+         375.016667,
+         1,
+         "smooth"
+        ],
+        [
+         376.166667,
+         1
+        ],
+        [
+         376.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-wire-houseboat",
+      "type": "image",
+      "asset": "b058-wire-houseboat",
+      "box": [
+       30,
+       450,
+       420,
+       210
+      ],
+      "why": "home cue: grey-teal wire houseboat bottom-left (B058.md EVENTS home cue CONFIRMED; fleet.py:6 houseboat kind 'home', cabin box), regenerated from intake fleet.py drawing at native 630x315 instead of cut's soft 210x105 shown 140x60 (D8 defect not copied; MATERIAL_PROGRESSION stage 4 wireframe inside computer). In film 376.85-377.15, full before spoken 'home' ~377.25 (syllable-proportional, silencedetect -35dB sentence 375.801-377.454), out 378.30-378.55 before patrol cue; sequential, never together (GAPCLOSE-B058-1010).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         0
+        ],
+        [
+         374.716667,
+         0
+        ],
+        [
+         375.016667,
+         1,
+         "smooth"
+        ],
+        [
+         376.166667,
+         1
+        ],
+        [
+         376.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-label-home",
+      "type": "image",
+      "asset": "b058-label-home",
+      "box": [
+       70,
+       638,
+       136,
+       47
+      ],
+      "why": "'home' purpose label, 42px NotoSans-Bold in identity colour past cut 17px defect D8 / legibility 34px target (B058.md picture_defects; b056-060.style.md wireframes); enters with its wire cue >=0.2s before the spoken word, sequential never with the other cue (cut f_0092 patrol alone).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         0
+        ],
+        [
+         374.716667,
+         0
+        ],
+        [
+         375.016667,
+         1,
+         "smooth"
+        ],
+        [
+         376.166667,
+         1
+        ],
+        [
+         376.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-leader-patrol",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 950 560 L 580 522",
+       "strokes": [
+        {
+         "color": "#93a298",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "why": "leader from patrol wire cue to the shared houseboat/cutter tip (572,518), tying the purpose difference to the one point the three axes cannot separate (B058.md PICTURE shared tip; cut patrol leader to chip).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         0
+        ],
+        [
+         376.416667,
+         0
+        ],
+        [
+         376.716667,
+         1,
+         "smooth"
+        ],
+        [
+         377.266667,
+         1
+        ],
+        [
+         377.516667,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-wire-cutter",
+      "type": "image",
+      "asset": "b058-wire-cutter",
+      "box": [
+       830,
+       450,
+       420,
+       210
+      ],
+      "why": "patrol cue: wire cutter bottom-right with mast wire (B058.md EVENTS patrol cue CONFIRMED f_0092; fleet.py:6 cutter kind 'patrol', extra mast fleet.py:31-34), regenerated from intake fleet.py drawing at native 630x315 instead of cut's soft 210x105 (D8 not copied; MATERIAL_PROGRESSION stage 4). In film 378.55-378.85, full before spoken 'patrol' ~378.91 (syllable-proportional, silencedetect sentence 377.604-379.351), out 379.40-379.65 so cues are gone before the question hold (GAPCLOSE-B058-1045 static fan through question).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         0
+        ],
+        [
+         376.416667,
+         0
+        ],
+        [
+         376.716667,
+         1,
+         "smooth"
+        ],
+        [
+         377.266667,
+         1
+        ],
+        [
+         377.516667,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b058-label-patrol",
+      "type": "image",
+      "asset": "b058-label-patrol",
+      "box": [
+       1060,
+       638,
+       143,
+       57
+      ],
+      "why": "'patrol' purpose label, 42px NotoSans-Bold in identity colour past cut 17px defect D8 / legibility 34px target (B058.md picture_defects; b056-060.style.md wireframes); enters with its wire cue >=0.2s before the spoken word, sequential never with the other cue (cut f_0092 patrol alone).",
+      "tracks": {
+       "opacity": [
+        [
+         373.417979,
+         0
+        ],
+        [
+         376.416667,
+         0
+        ],
+        [
+         376.716667,
+         1,
+         "smooth"
+        ],
+        [
+         377.266667,
+         1
+        ],
+        [
+         377.516667,
+         0,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "b059-void",
@@ -9484,6 +10480,26 @@
    "src": "assets/computer/b060/label-transport.png",
    "sha256": "ab28cee31d7c87f8e2df62040ebbc89021a945eafedeebb5b97814f152d2f5ab",
    "note": "LAYER-B060-2 category label 'Transport' (purpose_return.py:132-148 caption, group colour #73d3a7 BGR-reversed RGB; enlarged to 42px NotoSans-Bold past cut 26px, legibility target 34px/floor 27px B060.md std.legibility; transparent, no plaque). PLAN keeps 4 category labels only, 14-name dump dropped (GAPCLOSE-B060-0835)."
+  },
+  "b058-wire-houseboat": {
+   "src": "assets/computer/b058/wire-houseboat.png",
+   "sha256": "816dc7e8774ab11af5a4d31998fb56bfd28287f2e0a10ec4ba5a7bf0802459ef",
+   "note": "LAYER-B058-2 home wire cue regenerated from assets-intake/computer/fleet.py houseboat kind 'home' drawing at native 630x315 (intake PNG is 210x105 downscale, cut showed it soft ~140x60 D8); MATERIAL_PROGRESSION stage 4 wireframe."
+  },
+  "b058-wire-cutter": {
+   "src": "assets/computer/b058/wire-cutter.png",
+   "sha256": "3b279d9ac974970110f43d33fc069cf62a99ab099d52f34456fb5e92a432513b",
+   "note": "LAYER-B058-2 patrol wire cue regenerated from assets-intake/computer/fleet.py cutter kind 'patrol' drawing at native 630x315 (intake PNG 210x105, D8 softness not copied); MATERIAL_PROGRESSION stage 4 wireframe."
+  },
+  "b058-label-home": {
+   "src": "assets/computer/b058/label-home.png",
+   "sha256": "47a9ff4d2937b064f1cfa08b89fc148e58c9941072aed2205cff035d4004855f",
+   "note": "LAYER-B058-2 'home' label 42px NotoSans-Bold identity salmon #efa17e (identities.py:6), past cut 17px D8."
+  },
+  "b058-label-patrol": {
+   "src": "assets/computer/b058/label-patrol.png",
+   "sha256": "058a85fb418ad2439396307cb99de0f0e538e751accc8f10f25ca3da237a023f",
+   "note": "LAYER-B058-2 'patrol' label 42px NotoSans-Bold identity green #bbd180 (identities.py:6), past cut 17px D8."
   }
  },
  "audio_runs": {
