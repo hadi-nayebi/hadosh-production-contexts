@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Unit 1 storyboard PDF, Ravi build v2.
+"""Unit 1 storyboard PDF, Ravi build v4 (merged with Noema v2; lettering per LETTERING_STANDARD.md).
 inputs: desc_v2.json (panels: words from captions.json, spoken times, keep-out boxes, what moves),
         consolidation.json (weighted score, computed here), groundtruth/v1 frames, groundtruth/captions.json.
 usage: build_pdf_ravi.py <frames_dir> <out.pdf> <version>     (DESC env = description json, default desc_v2.json)
 Layout (PANEL_SPEC.md): A4 landscape 300 dpi, cover/status page, 2x2 storyboard pages, timeline strip,
 written description, appendix. Max 2 balloons/panel, balloons only inside the still top band and never
 over a keep-out box (props / on-screen words); every placement is checked and printed.
-(v0/v1 builder kept as build_pdf_ravi_v1.py)"""
+(v0/v1 builder kept as build_pdf_ravi_v1.py, v2 as _v2.py, v3 as _v3.py)"""
 import json, sys, textwrap, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lettering as Lt
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__))
 fr, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -82,11 +83,12 @@ d.rounded_rectangle([mar, y, W // 2 - 40, HH - 90], 24, outline=(150, 150, 150),
 d.text((mar + 40, y + 30), 'Change log', font=fnt(48, True), fill=INK)
 cl = ["v1 vs v0: frames now from OUR player, not ChatGPT's cut; sign corrected to LANGUAGE MODELS; camera drop moved into the last line; unit end 40.09 s.",
       "v2 vs v1: B007 balloons corrected to the wording that actually plays (Hadi's revert, '...language model that researchers at Google built.'); every panel time is the real spoken time; every line re-described from the JSON timeline; balloons moved off props and on-screen words; linked balloons read with '...'; empty half page filled with a unit timeline; bigger panel captions; score added.",
-      "v3 vs v2: all 14 panels restyled as comic panels from our own frames (96% of details kept, 135/140 checklist points; drift only in effects: lamp reads as a bulb in P10/P11, flash glow spreads in P5, enlarged numbers turn yellow in P9, tray paler in P14 - being fixed)."]
+      "v3 vs v2: all 14 panels restyled as comic panels from our own frames (96% of details kept, 135/140 checklist points; drift only in effects: lamp reads as a bulb in P10/P11, flash glow spreads in P5, enlarged numbers turn yellow in P9, tray paler in P14 - being fixed).",
+      ] + [open(os.path.join(H, f'changelog_v{n}.txt')).read().strip() for n in range(4, int(ver.lstrip('v')) + 1) if os.path.exists(os.path.join(H, f'changelog_v{n}.txt'))]
 yy = y + 100
 for c in cl:
-    for i, l in enumerate(textwrap.wrap(c, 66)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(36), fill=(50, 50, 50)); yy += 48
-    yy += 16
+    for i, l in enumerate(textwrap.wrap(c, 74)): d.text((mar + 40, yy), ('• ' if i == 0 else '   ') + l, font=fnt(31), fill=(50, 50, 50)); yy += 40
+    yy += 12
 tx = W // 2 + 20
 d.text((tx, y + 30), 'Consolidated transcript (spoken times, s)', font=fnt(48, True), fill=INK)
 yy = y + 100
@@ -99,45 +101,57 @@ pages.append(pg)
 # ---------- storyboard pages ----------
 def panel_at(pg, d, p, x, y):
     im = Image.open(os.path.join(fr, f"p{p['panel']:02d}.jpg")).convert('RGB').resize((pw, ph))
-    balloon(im, p)
+    log, _ = Lt.place(im, p.get('balloons', [p['text']]), p['keepout']); LOG.append(f"P{p['panel']}: " + ' | '.join(log))
     pg.paste(im, (x, y)); d.rectangle([x, y, x + pw, y + ph], outline=INK, width=7)
     d.text((x + 4, y + ph + 16), f"P{p['panel']} · {p['beat']} · spoken {p['t0']:.2f}–{p['t1']:.2f} s · frame {p['frame_t']:.2f} s",
            font=fnt(44), fill=GREY)
 
+def draw_timeline(d, ty):
+    d.text((mar, ty), 'Unit 1 timeline (scene seconds): beats, spoken lines, what moves, panel moments', font=fnt(48, True), fill=INK)
+    x0, x1, T = mar + 230, W - mar - 20, 41.5
+    X = lambda t: x0 + (x1 - x0) * t / T
+    rows = {'beats': ty + 110, 'speech': ty + 230, 'moves': ty + 350, 'panels': ty + 700}
+    for name, ry in rows.items(): d.text((mar, ry + 12), name, font=fnt(40, True), fill=GREY)
+    for t in range(0, 42, 5):
+        d.line([X(t), ty + 95, X(t), ty + 800], fill=(225, 225, 225), width=3); d.text((X(t) - 20, ty + 810), f"{t}s", font=fnt(34), fill=GREY)
+    palette = [(238, 214, 170), (205, 225, 240)]
+    for i, (b, v) in enumerate(D['beats'].items()):
+        a, z = v['win']; z = min(z, 40.09)
+        d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=palette[i % 2], outline=(150, 150, 150), width=2)
+        lf = fnt(34, True); tw = d.textlength(b, font=lf)
+        if tw + 16 <= X(z) - X(a): d.text((X(a) + 8, rows['beats'] + 20), b, font=lf, fill=INK)
+        else: d.text((X(z) - tw - 6, rows['beats'] - 46), b, font=lf, fill=INK)   # narrow window: label above, right-aligned to the bar
+        d.rectangle([X(v['t0']), rows['speech'], X(v['t1']), rows['speech'] + 60], fill=(120, 150, 110))
+    ev = [(1.2, 'LLM'), (1.72, 'WORDS'), (2.47, 'NUMBERS'), (6.27, 'ENGLISH'), (9.6, '1,2,3 + curl'), (12.15, 'flash'),
+          (14.71, 'card'), (18.83, 'fork'), (21.79, 'CRT fork'), (25.59, 'pulses'), (28.77, 'LANGUAGE MODELS'),
+          (31.73, 'Google'), (34.23, 'props leave'), (37.53, 'tray'), (38.74, 'camera drop')]
+    for i, (t, lab) in enumerate(ev):
+        yy = rows['moves'] + (i % 4) * 75
+        d.ellipse([X(t) - 12, yy + 10, X(t) + 12, yy + 34], fill=(200, 110, 30)); d.text((X(t) + 18, yy), lab, font=fnt(34), fill=INK)
+    d.rectangle([X(38.74), rows['moves'] - 20, X(41.10), rows['moves'] - 5], fill=(200, 110, 30))
+    for p in P:
+        d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 16, rows['panels'] + 30), (X(p['frame_t']) + 16, rows['panels'] + 30)], fill=INK)
+        lab = f"{p['panel']}"; tw = d.textlength(lab, font=fnt(30, True))
+        lx = X(p['frame_t']) - tw / 2
+        if lx + tw > X(40.09) - 14: lx = X(40.09) - 14 - tw   # keep the number clear of the unit-end line
+        d.text((lx, rows['panels'] + 36), lab, font=fnt(30, True), fill=INK)
+    d.line([X(40.09), ty + 95, X(40.09), rows['panels'] - 14], fill=(200, 40, 40), width=6)   # stops above the panel markers
+    d.line([X(40.09), rows['panels'] + 80, X(40.09), ty + 800], fill=(200, 40, 40), width=6)
+    ul = 'unit ends 40.09'; d.line([X(40.09), ty + 800, X(40.09), ty + 860], fill=(200, 40, 40), width=6); d.text((X(40.09) - d.textlength(ul, font=fnt(34, True)) - 10, ty + 860), ul, font=fnt(34, True), fill=(200, 40, 40))
+
 top = 120 + (HH - 120 - 2 * (ph + strip) - gut) // 2 - 60
-for s in range(0, len(P), 4):
-    pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{math.ceil(len(P) / 4)}')
-    chunk = P[s:s + 4]
-    for k, p in enumerate(chunk):
-        panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut))
-    if len(chunk) <= 2:   # fill the empty half with the unit timeline strip
-        ty = top + ph + strip + gut + 40
-        d.text((mar, ty), 'Unit 1 timeline (scene seconds): beats, spoken lines, what moves, panel moments', font=fnt(48, True), fill=INK)
-        x0, x1, T = mar + 230, W - mar - 20, 41.5
-        X = lambda t: x0 + (x1 - x0) * t / T
-        rows = {'beats': ty + 110, 'speech': ty + 230, 'moves': ty + 350, 'panels': ty + 700}
-        for name, ry in rows.items(): d.text((mar, ry + 12), name, font=fnt(40, True), fill=GREY)
-        for t in range(0, 42, 5):
-            d.line([X(t), ty + 95, X(t), ty + 800], fill=(225, 225, 225), width=3); d.text((X(t) - 20, ty + 810), f"{t}s", font=fnt(34), fill=GREY)
-        palette = [(238, 214, 170), (205, 225, 240)]
-        for i, (b, v) in enumerate(D['beats'].items()):
-            a, z = v['win']; z = min(z, 40.09)
-            d.rectangle([X(a), rows['beats'], X(z), rows['beats'] + 80], fill=palette[i % 2], outline=(150, 150, 150), width=2)
-            d.text((X(a) + 8, rows['beats'] + 20), b, font=fnt(34, True), fill=INK)
-            d.rectangle([X(v['t0']), rows['speech'], X(v['t1']), rows['speech'] + 60], fill=(120, 150, 110))
-        ev = [(1.2, 'LLM'), (1.72, 'WORDS'), (2.47, 'NUMBERS'), (6.27, 'ENGLISH'), (9.6, '1,2,3 + curl'), (12.15, 'flash'),
-              (14.71, 'card'), (18.83, 'fork'), (21.79, 'CRT fork'), (25.59, 'pulses'), (28.77, 'LANGUAGE MODELS'),
-              (31.73, 'Google'), (34.23, 'props leave'), (37.53, 'tray'), (38.74, 'camera drop')]
-        for i, (t, lab) in enumerate(ev):
-            yy = rows['moves'] + (i % 4) * 75
-            d.ellipse([X(t) - 12, yy + 10, X(t) + 12, yy + 34], fill=(200, 110, 30)); d.text((X(t) + 18, yy), lab, font=fnt(34), fill=INK)
-        d.rectangle([X(38.74), rows['moves'] - 20, X(41.10), rows['moves'] - 5], fill=(200, 110, 30))
-        for p in P:
-            d.polygon([(X(p['frame_t']), rows['panels']), (X(p['frame_t']) - 16, rows['panels'] + 30), (X(p['frame_t']) + 16, rows['panels'] + 30)], fill=INK)
-            d.text((X(p['frame_t']) - 22, rows['panels'] + 36), f"{p['panel']}", font=fnt(30, True), fill=INK)
-        d.line([X(40.09), ty + 95, X(40.09), ty + 800], fill=(200, 40, 40), width=6)
-        d.text((X(40.09) - 250, ty + 60), 'unit ends 40.09', font=fnt(34, True), fill=(200, 40, 40))
-    pages.append(pg)
+if os.environ.get('COLLAGE'):
+    import collage
+    pages += collage.pages(P, fr, newp, header, fnt, LOG, Lt)
+    pg, d = newp(); header(d, 'timeline'); draw_timeline(d, 160); pages.append(pg)
+else:
+  for s in range(0, len(P), 4):
+      pg, d = newp(); header(d, f'storyboard {s // 4 + 1}/{math.ceil(len(P) / 4)}')
+      chunk = P[s:s + 4]
+      for k, p in enumerate(chunk):
+          panel_at(pg, d, p, mar + (k % 2) * (pw + gut), top + (k // 2) * (ph + strip + gut))
+      if len(chunk) <= 2: draw_timeline(d, top + ph + strip + gut + 40)
+      pages.append(pg)
 
 # ---------- written description ----------
 def textpage(title, items, hw=100, bw=112):
@@ -161,9 +175,16 @@ app = [
     "One clock (open): the film clock slows from 29.4 s, so every key after it shows about 2.13 s later than its JSON number (tray: JSON 34.63, seen 37.53; Google: seen 31.73, 0.76 s after the word 'Google'). The camera drop runs on its own clock (JSON 36.6–38.97, seen 38.74–41.10). To be reconciled into one clock before approval.",
     "Panel moments: P6 frame is 15.9 s, after its line ends (15.39), so the pencil line (15.15–15.76) shows. P11 frame is 32.8 s, just after its line ends (31.50), because Google only appears at 31.73–32.23. P13 frame is 38.3 s, after its line ends (37.72), to show the tray landed (37.53–37.90).",
     "Layout standard (PANEL_SPEC.md): A4 landscape, 2x2, 16:9 panels; at most 2 balloons and 30 words per panel, 20 words per balloon; balloons only on still background, never on a prop or on-screen word; linked balloons continue with '...'. Sources: Dark Horse script guide; Mort Weisinger via Alan Moore.",
-    "Comic test result: frame-to-comic keeps 96% of details (comic_test/RETENTION.md). Drawing a moment with NO frame from text alone kept only 60% (sign, lamp, card route and screen fork misplaced). Next test for frame-less parts: a layout sketch made from the scene JSON (which props, where, how big) as the base image, with these 14 comic panels as the asset sheet. Final version = pages as a real comic collage. Noema cross-check. Variants: none in Unit 1 yet; A/B versions get their own panel row.",
+    "Comic test result: frame-to-comic keeps 96% of details in v3 and all 4 named effect drifts are fixed in v4 (comic_test/RETENTION.md). Variants: none in Unit 1 yet; A/B versions get their own panel row.",
+] + json.load(open(os.path.join(H, 'appendix_v4.json'))) + [
     "Score (computed from consolidation.json): " + '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.0f}/{i['weight']}" for i in C['items']) + f". Total {score:.0f}%.",
 ]
 textpage('Appendix: sources, open items, metadata', [(f"{i + 1}.", a) for i, a in enumerate(app)])
+ba = os.path.join(H, 'comic_test', 'lettering_before_after.png')
+if os.path.exists(ba):
+    pg, d = newp(); header(d, 'appendix: lettering before / after')
+    d.text((mar, 120), 'Balloon lettering, P3: before (v3) and after (v4+, LETTERING_STANDARD.md, Noema\'s hand, toned down)', font=fnt(48, True), fill=INK)
+    im = Image.open(ba).convert('RGB'); sc = min((W - 2 * mar) / im.width, (HH - 320) / im.height); im = im.resize((int(im.width * sc), int(im.height * sc)))
+    pg.paste(im, (mar, 220)); d.text((mar, 230 + im.height), 'top: before   ·   bottom: after', font=fnt(40), fill=GREY); pages.append(pg)
 pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)
 print(out, len(pages), 'pages, score', round(score)); print('\n'.join(LOG))

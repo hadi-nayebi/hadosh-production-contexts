@@ -29,7 +29,8 @@ def clock_heading(text):
     that differs >1 min is replaced and kept as '(claimed ...)'."""
     real = _now()
     nowtxt = real.strftime('%Y-%m-%d %H:%M ') + (real.tzname() or 'EST')
-    text = text.replace('TIME-NOW', nowtxt)
+    # 14:17 L-281 was written '2026-12-12 TIME-NOW EST' -> doubled date and zone; absorb both around the token.
+    text = re.sub(r'(?:\d{4}-\d{2}-\d{2} )?TIME-NOW(?: E[SD]T)?', nowtxt, text)
     out = []
     for ln in text.split('\n'):
         if 'L-NEXT' in ln and ln.lstrip().startswith(('#', '-')):

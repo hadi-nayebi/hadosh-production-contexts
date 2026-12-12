@@ -74,6 +74,12 @@ _REQ19 = {'job','beat','pass','start','end','minutes','new_items','sourced_items
 _short = [j.get('id') for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective') and not _REQ19.issubset(j['review'].keys())]  # 7-key blocks (6050/6062 12:44) passed placeholder=0 (Reviews 12:52, L-264)
 res['short_review_blocks'] = len(_short)
 res['short_review_ids'] = _short[:20]
+# REV-1413 RETURN: producer-report-missing recurred 5/5 in 3 runs as brief rule (L-253) -> count it in code.
+# done-unreviewed row with no plans/context/reports/<id>.md = named here every run, no reviewer memory needed.
+_rep = os.path.join(os.path.dirname(D.rstrip('/')), 'context', 'reports')
+_missing_rep = [j.get('id') for j in jobs if j.get('status') == 'done-unreviewed' and isinstance(j.get('id'), str) and not os.path.exists(os.path.join(_rep, j['id'].strip('f"') + '.md'))]
+res['missing_producer_reports'] = len(_missing_rep)
+res['missing_producer_report_ids'] = _missing_rep[:20]
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)
 res['checked'] = res['wrong'] + sum(num(r.get('ok') or r.get('verified_ok')) for r in rev)
