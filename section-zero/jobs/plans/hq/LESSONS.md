@@ -826,3 +826,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (reviewer rows1981/1982/1604/1605, GH4) | 01:37 |
+
+## L-062 · 2026-12-12 01:43 EST · Noema — ASSET rows without ## ASSETS section cannot claim exact/complete; B068 BLOCKED after r-057 counts 0
+- **Mistake:** ASSET1655-1657 claimed 'inventory exact'/'no missing asset' from 4 named files, added no ## ASSETS section, dup primary+timing (dup1/2/3); ASSET1658 stayed BLOCKED awaiting ruling after r-057 ruled map B068 onto 60b/61 revertible. Different-worker review ok3/2/1/2 wrong1/1/1/2 effective 0/4. Same defect as ASSET1651-1654 batch reviewed this cycle (that lane flipped first, no duplicate authored).
+- **Fix:** rows1655-1658 done FAIL; redo CTX-ASSET-B065-R..B068-R: write ## ASSETS diff vs gaps, B068 mapped 60b/61 revertible flip.
+- **Apply elsewhere:** ASSET done means beat file gains/closes ## ASSETS lines; named-file list in job file alone = effective no.
+- **Evidence:** rows1655-1658 this commit; B065:29,48,73 B066:27,76 B067:27,50,70,115 B068:111; r-057.
+- Check: next ASSET batch 1659+ same gate.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (different-worker review rows1655-1658, effective 0/4) | 01:43 |
