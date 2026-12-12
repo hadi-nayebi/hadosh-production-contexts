@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-12 04:06 EST",
+ "refreshed": "2026-12-12 04:36 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -108,14 +108,14 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "81580e5",
-   "date": "2026-12-12T09:05:06Z",
-   "msg": "batch 04:05:04: 7 jobs (+825 -86 lines, 62 files)"
+   "sha": "93d27be",
+   "date": "2026-12-12T09:35:28Z",
+   "msg": "batch 04:35:25: 7 jobs (+202 -69 lines, 12 files)"
   },
   "muse/sz-dashboard": {
-   "sha": "625dc87",
-   "date": "2026-12-12T09:00:39Z",
-   "msg": "collector: v44 by_pass exact pending bucket + named status scan delta \u2014 pending-"
+   "sha": "339afd1",
+   "date": "2026-12-12T09:30:43Z",
+   "msg": "collector: v46 flags last-state-wins closed \u2014 escalated-then-closed row read ope"
   },
   "muse/sz-plans": {
    "sha": "2428928",
@@ -173,12 +173,72 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "00db55d",
-   "date": "2026-12-12T09:04:48Z",
-   "msg": "staging batch 04:04:48: 1 jobs, 19 files"
+   "sha": "058d649",
+   "date": "2026-12-12T09:34:48Z",
+   "msg": "staging batch 04:34:48: 2 jobs, 12 files"
   }
  },
  "recent_jobs": [
+  {
+   "sha": "93d27be",
+   "date": "2026-12-12T09:35:28Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:35:25: 7 jobs (+202 -69 lines, 12 files)"
+  },
+  {
+   "sha": "4d19f81",
+   "date": "2026-12-12T09:31:57Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:31:56: 5 jobs (+248 -78 lines, 58 files)"
+  },
+  {
+   "sha": "6364792",
+   "date": "2026-12-12T09:29:12Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:29:11: 2 jobs (+45 -8 lines, 3 files)"
+  },
+  {
+   "sha": "4f2c121",
+   "date": "2026-12-12T09:26:12Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:26:10: 4 jobs (+65 -2 lines, 5 files)"
+  },
+  {
+   "sha": "09c2443",
+   "date": "2026-12-12T09:23:19Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:23:17: 3 jobs (+212 -34 lines, 18 files)"
+  },
+  {
+   "sha": "2b52bf9",
+   "date": "2026-12-12T09:20:02Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:20:00: 10 jobs (+738 -280 lines, 35 files)"
+  },
+  {
+   "sha": "a932e0f",
+   "date": "2026-12-12T09:16:49Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:16:48: 16 jobs (+692 -165 lines, 41 files)"
+  },
+  {
+   "sha": "1ac2661",
+   "date": "2026-12-12T09:14:14Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:14:13: 3 jobs (+145 -19 lines, 50 files)"
+  },
+  {
+   "sha": "0f301a3",
+   "date": "2026-12-12T09:11:00Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:10:59: 3 jobs (+134 -76 lines, 4 files)"
+  },
+  {
+   "sha": "d78f046",
+   "date": "2026-12-12T09:08:14Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 04:08:11: 9 jobs (+249 -61 lines, 30 files)"
+  },
   {
    "sha": "81580e5",
    "date": "2026-12-12T09:05:06Z",
@@ -238,66 +298,6 @@
    "date": "2026-12-12T08:39:09Z",
    "who": "Muse (Ravi)",
    "msg": "batch 03:39:07: 6 jobs (+231 -127 lines, 30 files)"
-  },
-  {
-   "sha": "3390bc5",
-   "date": "2026-12-12T08:36:10Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:36:08: 11 jobs (+555 -178 lines, 75 files)"
-  },
-  {
-   "sha": "60541b9",
-   "date": "2026-12-12T08:30:11Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:30:09: 3 jobs (+64 -12 lines, 7 files)"
-  },
-  {
-   "sha": "c1ff8cd",
-   "date": "2026-12-12T08:27:05Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:27:05: 5 jobs (+88 -25 lines, 8 files)"
-  },
-  {
-   "sha": "4fcd879",
-   "date": "2026-12-12T08:24:08Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:24:06: 8 jobs (+461 -146 lines, 31 files)"
-  },
-  {
-   "sha": "8c244af",
-   "date": "2026-12-12T08:21:15Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:21:13: 9 jobs (+543 -113 lines, 54 files)"
-  },
-  {
-   "sha": "dbf4da8",
-   "date": "2026-12-12T08:18:21Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:18:19: 10 jobs (+468 -135 lines, 28 files)"
-  },
-  {
-   "sha": "59b851a",
-   "date": "2026-12-12T08:15:19Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:15:18: 2 jobs (+76 -41 lines, 40 files)"
-  },
-  {
-   "sha": "04d33ae",
-   "date": "2026-12-12T08:12:25Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:12:24: 4 jobs (+190 -83 lines, 10 files)"
-  },
-  {
-   "sha": "fc3c6f9",
-   "date": "2026-12-12T08:09:26Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:09:24: 8 jobs (+425 -182 lines, 54 files)"
-  },
-  {
-   "sha": "39a36e9",
-   "date": "2026-12-12T08:06:22Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 03:06:13: 7 jobs (+170 -21 lines, 16 files)"
   }
  ],
  "merge": {
@@ -356,7 +356,7 @@
   "archer-stage3d": "35139845f59ce5f881437df9e69d47abcfa53c07",
   "archer-video-study": "f5100b620f6ded92aaacbaa656547223dfbaa3ce",
   "codex/direction-decision-records": "b4a3e89c56bbdaab23fbc3b10cdadd9dedb87b13",
-  "codex/section-zero-in-the-computer": "2b5818d28ffa5c6818e15fda6c7fb2e9ce95f8d9",
+  "codex/section-zero-in-the-computer": "55ea1f59e5895d653abaee6356cdbcca39647e42",
   "dashboard": "f0cbb72df8cac68c6562c6a3ae5ae2f72a86a6f4",
   "docs/development-context": "06618564371544156d479449b349131a8bfef14d",
   "docs/song-workflow": "2d96dab8a0bac76c7d26ccb13f280f89f7578126",
@@ -366,9 +366,9 @@
   "muse/section-zero-polish": "cc698c665ce9fb0e890782b1ad72985abbbe4615",
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
-  "muse/sz-dashboard": "625dc876f737711bd9aae26a0c713eff39317da7",
-  "muse/sz-jobs": "81580e5a1355f16c0f577461582f474ccfa7ea6a",
-  "muse/sz-next": "00db55d0fff30931d136c0864a2a61a27a173720",
+  "muse/sz-dashboard": "339afd10239f6cc250fcdb9d9099e3c0da9a6079",
+  "muse/sz-jobs": "93d27be641789a2dbde1dcd16b93d2aa8aca30c1",
+  "muse/sz-next": "058d6497d2fb74f9af8cf8d2505ea93586f14db7",
   "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",

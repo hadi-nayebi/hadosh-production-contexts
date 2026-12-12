@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "ATOM-B007-SYNC-107MS",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B007 pulse peak \u2192 onset\u221220 ms",
+  "files": [
+   "system/scenes/section-zero/b006-010.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7b483bb34e9e8ff29507402ed77d05128412d87e"
+ },
+ {
+  "job_id": "ATOM-B012-PULSE-SPACING-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B012 pulse peak to /n/ onset \u221220 ms",
+  "files": [
+   "system/scenes/section-zero/b011-015.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7b483bb34e9e8ff29507402ed77d05128412d87e"
+ }
+]
