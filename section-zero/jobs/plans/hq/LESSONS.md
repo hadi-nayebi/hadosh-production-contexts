@@ -837,3 +837,5 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (different-worker review rows1655-1658, effective 0/4) | 01:43 |
+
+- L-063 (2026-12-12 01:44 EST, worker3 review ASSET1659-1664): exact byte sizes in job file != effective; beat file must grow ## ASSETS rows, else FAIL-effective dup. BLOCKED absent-voice: decide split/reuse existing take, never ask ruling.
