@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B079 (ALT-ADD-B079 row 5384, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B079 start 507.516 / B079a start 514.846, b076-080 07a7ef94; prep/manifest times 507.516/514.846); option-b beat unit U06; slot 7.33 s, option b length 8.5 s (+1.17 s vs slot if B picked, default A +0)."
+ ],
+ "variants": {
+  "alt-b079": {
+   "why": "B079 wording: A = current line (29 syl, 4.26 syl/s in 6.8 s slot, below band; repeats 'concept space'); B = 33 syl, Ravi take 5.11 syl/s speech-only (pauses excluded) in band 4.8-5.4, drops repeated 'concept space', 'more than three' contrasts the three chosen house-view directions with the full space and sets up B079a. Hadi picks in the video.",
+   "job": "ALT-ADD-B079",
+   "fork_beat": "B079",
+   "rejoin_beat": "B079a",
+   "fork": 507.516,
+   "rejoin": 514.846,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B079"
+     ],
+     "why": "The current film: B079 in b076-080.json, OLD wording stays default, never replaced."
+    },
+    {
+     "id": "b",
+     "label": "B · “many, many more than three”",
+     "picture": "own",
+     "length": 8.5,
+     "why": "One sentence only changed (scope minor): 'The concept space has room for many more.' -> 'But this space has room for many, many more than three.'; pace into band on the Ravi ALT take, never time-stretched.",
+     "src": "src: jobs/ctx/5384.md ALT-ADD-B079 (from TX-B079 row 5202); context/B079.md ## TX + CONCEPTS C076-080-4; HADI_ARC_20261211-1635.md:31-34 ARC-10; comment-ledger.md:32; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "beats": [
+      {
+       "id": "B079",
+       "unit": "U06",
+       "start": 0,
+       "end": 8.5,
+       "arc": "ARC-10",
+       "written": {
+        "narration": "This is our concept space. We chose three directions for this view of the houses. But this space has room for many, many more than three."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b079-b-black"
+         },
+         {
+          "layer": "alt-b079-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b079-b",
+        "pace_syll_s": 5.11
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b079-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        8.5
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b079-b-cap",
+       "type": "image",
+       "asset": "alt-b079-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        8.5
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b079-b",
+       "asset": "alt-b079-b-voice",
+       "time": [
+        0.25,
+        8.3
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b079-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b079-b-voice": {
+   "src": "assets/audio/voice/alt/B079-b_ravi.wav",
+   "sha256": "1501ba0954266659427fdd6a444ea19ff1cdbb2f6eac0f56d77d149a5f56489a",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 106, words exactly as the option's narration, never fal/clone, not time-stretched; 33 syll manual recount (6+13+14) / 6.46 s speech-only at -35 dBFS, pauses [0.44, 0.24, 0.38, 0.14, 0.15] s excluded, = 5.11 syll/s, band 4.8-5.4; 48 kHz mono 24-bit, 8.05 s file trimmed speech -0.2/+0.15 s, speech RMS -22.4 dBFS, peak -2.0 dBFS). Named like the future clone take B079-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b079-b-cap": {
+   "src": "assets/alt/captions/B079-b.png",
+   "sha256": "e5531a905e3a66ff7e8a8481913d8ed00eb95d0d2aa6385c73e48965f674c8a9",
+   "note": "A/B option caption card on black, header 'B079 · ARC-10 · version B', caption = NEW verbatim (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}
