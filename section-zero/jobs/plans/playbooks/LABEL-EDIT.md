@@ -1,5 +1,5 @@
 # LABEL-EDIT: change what a label or narration line says, or its legibility
-Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Target
 - Narration/caption text in JSON: **≤ 0:30 per line** (measured 2:59 for 7 fragments = 0:26 each, P065, n=1).
@@ -28,3 +28,6 @@ fragments, validator 0/0/0, commit 6319f25.
 
 ## Last step
 `sz_job.py job end $J --status done --effective "..." --lesson "LABEL-EDIT: ..."` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

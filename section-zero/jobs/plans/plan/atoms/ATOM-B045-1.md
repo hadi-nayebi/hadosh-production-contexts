@@ -1,0 +1,10 @@
+# ATOM-B045-1 — B045 camera → DUPLICATE / no key change (camera static = cut), no EXECUTE row
+- Asked: add a cited camera key (pose + time) for B045, source B045.md:75 conflicts[0].
+- Source row is NOT a camera row: conflicts[0] is hull IMAGE vs houseboat ARROW motion (ending.py demonstrate() L78–91), resolution already owned by PLN-B045 §3.1 (arrow-only gestures).
+- Camera sources agree it is static: B045.md visual[0] (cut frames 285.5–291.5 "camera fixed, same settled pose as the flower beats"); HADI row (AGENTS 10:21, "B045 has no camera move"); PLN-B045 §1 check (1) "settled flower pose, static", §2 MOTION "camera static", J1 "static camera".
+- Current staging (state.json head 6e1b5cb; rem system/scenes/section-zero/b040-045.json blob 50b53a7c = local mirror work/alt-land-b082-mirror, git hash-object equal):
+  - b040-045.json beats[B045] 296.205–301.399583 (post SKEL-FIX-B045-PACE clock; old held clock 299.037 not used) = skeleton layer skel-cap-b045 only; no picture node, no camera track in this fragment.
+  - The only camera is b036-040.json spaces.b036.camera.tracks (eye/target/f/center, 21 keys, spline); last key 255.503: eye [19.3118,-16.32233,4.28158], target [-2.92155,2.81867,1.71487], f 4047.935 (= ChatGPT world.json f 4047.93484 settled pose), center [640,247.146]; holds to end of film.
+- So the cut's camera for B045 (fixed settled pose) is already what staging gives once the picture lands; a B045 camera key would be a redundant duplicate hold key and invites a pop/stop at the junction. Picture (base plate on the held pose) is owned by PLN-B045 J1.
+- JSON change from this atom: none. If PLN-B045 EXECUTE builds B045 in its own space, it must reuse the spaces.b036 last-key pose exactly (delta 0 at 296.205), never a new key.
+- Verify: read spaces.b036.camera.tracks last keys above (255.503, no later key); grep b040-045.json for "camera" (only the B040 flash `why`); PLN-B045.md §1(1)/J1 static camera; future VERIFY of PLN-B045 J1 still at 296.205 vs cut 285.5 frame.

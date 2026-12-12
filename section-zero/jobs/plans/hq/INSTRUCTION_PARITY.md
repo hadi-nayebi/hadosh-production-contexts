@@ -1,6 +1,6 @@
 # INSTRUCTION_PARITY — every core rule × every teammate (Teamwork lane)
 
-Updated 2026-12-12 01:06 EST, TEAMWORK-AUDIT-0050. The rule text is in plans/hq/CORE_RULES.md.
+Updated 2026-12-12 01:46 EST, Teamwork audit 3 (R18 row re-measured from cron copies; earlier audits below). The rule text is in plans/hq/CORE_RULES.md.
 **Where each column lives:**
 - Ravi crons: saved cron bodies (`cron_view <id>`). Read-only copies are in goal crons/.
 - Dispatcher: goal hidden_files/dispatcher/BRIEF.md.
@@ -16,33 +16,31 @@ Updated 2026-12-12 01:06 EST, TEAMWORK-AUDIT-0050. The rule text is in plans/hq/
 | rule | TLDR | Manifesto | Context | Converge | Learning | Reviews | Dash-improve | Dash-refresh | Dispatcher | Teamwork | Noema |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | R1 act-shaped | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| R2 ✅ Fixed + Check | ✅ | ✅ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ❌ | ❌ |
+| R2 ✅ Fixed + Check | ✅ | ✅ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ❌ |
 | R3 fix review | ✅ | ✅ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | n/a | n/a | ✅ | ❌ |
 | R4 lessons TEACH/LEARN + Applied-by | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ❓ |
-| R5 moving numbers | ✅ | ❌ | ✅ | 🔧 | 🔧 | 🔧 | ✅ | 🔧 | ✅ | ❌ | ❌ |
+| R5 moving numbers | ✅ | 🔧 | ✅ | 🔧 | 🔧 | 🔧 | ✅ | 🔧 | ✅ | 🔧 | ❌ |
 | R6 honesty from files | ✅ | ✅ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ✅ | ❌ |
-| R7 shared rows, 1 row = 1 change | ✅ | ❌ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | n/a | ✅ | ✅ | ❌ |
-| R8 no packet chains | ❌ | ❌ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ✅ | ❌ |
-| R9 decide default, never blocked | ❌ | ❌ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ❌ | ❌ |
+| R7 shared rows, 1 row = 1 change | ✅ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | n/a | ✅ | ✅ | ❌ |
+| R8 no packet chains | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ✅ | ❌ |
+| R9 decide default, never blocked | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ❌ |
 | R10 measured autoscaler | ✅ | ✅ | 🔧 | n/a | 🔧 | n/a | 🔧 | n/a | ✅ | n/a | ❌ |
 | R11 batching/quota | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| R12 overrun → raise limit | ❌ | ❌ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ✅ | ❓ |
+| R12 overrun → raise limit | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ✅ | ❓ |
 | R13 same-run teaching (Noema) | ✅ | ✅ | 🔧 | ✅ | 🔧 | ✅ | ✅ | n/a | ✅ | ✅ | n/a |
 | R14 HQ mailbox | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔧 | ✅ | ✅ |
 | R15 voice note | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | n/a | n/a | ✅ | ❓ |
+| R16 job first | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ✅ | 🔧 | 🔧 |
+| R17 empty-job gate + output/cost | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | ❌ |
+| R18 self-review by different worker | 🔧 | ❌ | 🔧 | 🔧 | 🔧 | 🔧 | 🔧 | n/a | 🔧 | 🔧 | 🔧 |
 
 
 **Counts (Ravi side, 10 columns, n/a excluded):**
 - Missing before: **71**.
-- Missing after: **11**.
+- Missing after audit 1: **11**.
+- Missing after audit 2 (01:16): **0** Ravi-side (TLDR R8/R9/R12, manifesto R5/R7/R8/R9/R12, Teamwork R2/R5/R9 all added; cron diffs insertion-only vs backups in goal hidden_files/teamwork/).
 
-**Still missing (owner):**
-- sz-tldr-5min: R8, R9, R12.
-- sz-manifesto-hourly: R5, R7, R8, R9, R12.
-
-Ravi owns these two bodies and edits them often. They were left for his next body edit (add the same '📐 CORE RULES' step) so his edits don't get clobbered.
-
-**Teamwork cron:** R2, R5, R9 are this lane's own fix at its next run.
+**Still missing (owner):** none Ravi-side. sz-tldr-5min and sz-manifesto-hourly now open with the '📐 CORE RULES' paragraph naming their missing rules (verified cron_view + file diff insertion-only, 01:15-01:16). Teamwork cron body carries R2/R5/R9 explicitly.
 
 **Noema:** 10 ❌ of 15 from behaviour, 3 ❓. The t-001 order carries all of them.
 
@@ -59,3 +57,8 @@ Ravi owns these two bodies and edits them often. They were left for his next bod
 - Noema R13: she is supervised; she teaches back via lessons (R4).
 
 **Rule found contradicting Hadi:** 6 crons carried 'SELF-SHRINK … shrink its own work to fit the time limit', which contradicts Hadi's 23:50 order (L-029). They are now OVERRUN → run every step, report the duration, and ask HQ to raise the timeout.
+- R16 added 2026-12-12 01:23 EST (Hadi 01:17/01:18): JOB FIRST block at the very top of sz-ctx-hourly-review (N=3), sz-learning-loop (N=2), sz-reviews-git-memory (N=5), sz-dash-improve (1 fix + all alarms), sz-dash-refresh (refresh is the job), sz-teamwork-audit (1 line replaced); Noema via Drive HQ. TLDR, Manifesto, Converge still ❌: next Teamwork audit fixes them.
+- R16 for TLDR/Manifesto/Converge + R17 everywhere added 2026-12-12 01:28 EST by main chat (Hadi 01:26): JOB FIRST blocks with N (TLDR ≥3, Manifesto ≥2, Converge ≥1 merged sourced row), OUTPUT/COST first report line on all 9 crons, EMPTY-JOB GATE at top of dispatcher BRIEF.md; Noema via Drive HQ (column ❌ until her files show it).
+
+- R18 added 2026-12-12 01:41 EST by main chat (Hadi 01:32): every lane reviews its own finished rows with a different fresh worker from artifacts; kit plans/hq/lane_templates/NOEMA_SELF_REVIEW.md; Noema order in Drive HQ; Ravi dispatcher cross-checks 1 in 5 Noema yes verdicts (BRIEF.md NOEMA SELF-REVIEW CROSS-CHECK). 🔧 = next Teamwork audit verifies each lane.
+- Audit 3 (01:46 EST): R18 re-measured from saved cron copies (authority, L-065): present TLDR/Context/Converge/Learning/Reviews/Dash-improve/Teamwork + dispatcher BRIEF:17,98; **sz-manifesto-hourly ❌** (CORE paragraph still says 'all 17', no R18 line — fix: add R18 to its 📐 CORE RULES paragraph via cron_update, verify cron_view); sz-dash-refresh n/a (no own rows). Ravi-side missing: **1** (was claimed 0). Noema R18 🔧 by behaviour (different-worker reviews n-148..n-168) but BLOCKED/GH-cap faults remain (t-003).

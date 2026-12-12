@@ -1,5 +1,5 @@
 # COMPOSITE: an execute job made of other jobs (Hadi 03:30 EST 2026-12-11)
-Family: EXECUTE. Output: `EXE-<J>` (one log for the whole composite). One commit per composite on its job branch.
+Family: EXECUTE. Output: `EXE-<J>` (one log for the whole composite). One `stage_writer.py enqueue` per composite (muse/sz-next; no job branch).
 
 Workers are generic. A worker takes ONE job doc. If the doc is a composite, the worker walks its step list in order and,
 for each step, opens that step's playbook and follows it exactly (atomic playbooks: `JSON-1`, `ASSET-ADD`, `ASSET-SWAP`,
@@ -19,7 +19,7 @@ for each step, opens that step's playbook and follows it exactly (atomic playboo
 ## Composite job doc format (`plans/jobs/pending/P###.md`)
 ```
 # P### — <one line>
-- type: EXECUTE composite · from <PLN id + link> · branch muse/sz-<x> · locks <fragments>
+- type: EXECUTE composite · from <PLN id + link> · staging muse/sz-next via stage_writer.py (--base-from) · locks <fragments>
 - objective (50–100 words) · effectiveness metric: <metric> BEFORE <n> → target <n> (VERIFY measures)
 ## Steps
 | # | playbook | input (from step / file) | exact change | output (handed forward) | target |
@@ -76,3 +76,7 @@ Rules:
   after a VM replacement (P133). A build whose last tune was never frame-checked must say so; VERIFY renders those frames
   first (J0189 → J0200 found 2 labels under 27 px and 1 off-frame).
 - **End paused-for-verify, never integrate**; root include lines stay on the branch for the integrator (J0170–J0205).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on job branch → stage_writer
+- 2026-12-12 SWEEP-0135-B: removed: doc template names a per-job branch → sz-next

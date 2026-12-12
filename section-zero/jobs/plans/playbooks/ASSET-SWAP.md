@@ -1,5 +1,5 @@
 # ASSET-SWAP: point existing nodes at a better asset (same role, same place)
-Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Target
 Edit **≤ 0:40** (measured median 0:37, n=2: 0:14 for 9 re-points, ~1:00 for views + runabout). Self-check: warm PNG
@@ -29,3 +29,6 @@ v16 e98bb61, 21:13–21:14 (0:14): `apply_sticker.py` re-pointed 9 print layers 
 
 ## Last step
 `sz_job.py job end $J --status done --effective "..." --lesson "ASSET-SWAP: ..."` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

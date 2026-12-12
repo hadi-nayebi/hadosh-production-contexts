@@ -36,9 +36,9 @@ Planning rows are logged as PLAN/RES by the planning coordinator (42e986f8); no 
 3. Decide minor/standard choices yourself from STANDARDS.md (cite the clause); they auto-run. Only story-leading-edge choices
    (ending, text calculator, Attention, Prediction, wording/story) become proposals for Hadi.
 4. Review criteria for VERIFY (which checks matter most here).
-5. Iterate (≥ 2 passes against STANDARDS.md), write `plans/plan/PLN-<n>.md`, upload, commit, add rows to the dispatcher
-   queue (JOBS.md rows with status `queued`, one per execution-list row: `sz_job.py job start` is done by the worker; the
-   planner lists them in the doc's execution list with their playbook names).
+5. Iterate (≥ 2 passes against STANDARDS.md), write `plans/plan/PLN-<n>.md`, upload, commit, add one pending row
+   plans/jobs/ctx/<row>.md per execution-list row, each naming its target file, measurable change and playbook
+   (EMPTY-JOB GATE).
 
 ## Deviations
 An EXECUTE job that cannot follow a row writes why in its log and stops that row; the planner amends the doc (revision
@@ -57,3 +57,6 @@ Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --st
 - Load `plans/knowledge/SPACE3D.md` for any 3D/void beat: run `plans/knowledge/obs/space3d_census.py` — 3D only for true 3D data, 13 arrows/5–8 labels, rays ≥10 px / axes ≥4 px / leaders ≥4 px at 720p, ≥2 depth cues, 0 labelled things occluded, FOV stated in JSON.
 - Load `plans/knowledge/NARRATION.md` for any narration/audio beat: run `plans/knowledge/obs/narration_census.py` — running 110–140 wpm over ≥30 s (flag >170), speech 140–170 wpm, voice 4.8–5.4 syl/s, density ≤75%, new term ≤140 + ≥0.6 s pause.
 - Load `plans/knowledge/COLOUR.md` for any colour/emphasis beat: run `plans/knowledge/obs/colour_census.py` — categorical ≤6 target/≤8 hard per frame, 1 accent hue, colour never alone (2nd cue or lightness ≥3:1), meaningful graphics ≥3:1 vs bg, dim opacity 0.25–0.45 with 1 highlighted group, palette values in JSON.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: rows into legacy JOBS.md queue without target file → ctx rows with target + change

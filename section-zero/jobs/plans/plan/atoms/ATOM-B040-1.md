@@ -1,0 +1,11 @@
+# ATOM-B040-1 — pulse "picture" on B040 → DUPLICATE (cue already in JSON as the flash), no EXECUTE row
+- What was asked: one pulse on "picture" (peak = onset −20 ms, ≥0.5 s from any other cue, object on screen).
+- Source row: plans/context/B040.md:40 clock.held_film — pulse peak 279.817 → word 279.837 = HELD clock (muse/sz-beat-B040@6bcf6c5), superseded.
+- Current staging (muse/sz-next head 6e1b5cb, stage/state.json rem blobs b036-040.json 70db65bc / b040-045.json 50b53a7c; local copy work/alt-land-b082-mirror, same blob):
+  - beat B040 278.237→281.173 lives in system/scenes/section-zero/b040-045.json beats[B040]; "picture" onset film 278.967 (EXEC-B040-REPLACE-SKEL report :17-23).
+  - b036-040.json signals{} holds 12 pulses (b037/b038/b039/b041/b042); none in 278.237–281.173 — the held pulse-picture-b040 was stripped on purpose.
+  - The "picture" cue IS the snapshot flash: peak 278.8333 = round((278.967−0.12)·30)/30, shutter 278.7613 (b036-040.json _readme EXEC-B040-REPLACE-SKEL: "No picture pulse: the flash is the 'picture' cue (PLN-B040-043-v2 r2-D2)").
+- Why no new key: PLN-B040-043-v2.md:127 r2-D2 = one cue per mention; a pulse at 278.947 would sit 0.114 s after the flash peak (<0.5 s rule) and there is no single pulsable object (snapshot card appears AT the flash).
+- JSON change: none. Would-have-been path signals["pulse-picture-b040"] in system/scenes/section-zero/b036-040.json — must NOT be re-added.
+- Stale source to fix (context lane): B040.md:40 still lists held times + a pulse; current = flash cue, no pulse (EXEC-B040-REPLACE-SKEL).
+- Verify: `python3 -c "import json;print([k for k in json.load(open('system/scenes/section-zero/b036-040.json'))['signals'] if 'b040' in k])"` on any sz-next mirror → [] and _readme carries the r2-D2 line.

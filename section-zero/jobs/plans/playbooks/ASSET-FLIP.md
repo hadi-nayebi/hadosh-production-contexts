@@ -1,5 +1,5 @@
 # ASSET-FLIP: mirror an asset, or flip it (card turn) on screen
-Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Target
 Static mirror **≤ 0:30**; animated flip **≤ 2:00** (no measured rows yet, n=0: log it; first runs set the median).
@@ -27,3 +27,6 @@ PLN-P041 D4: three stickers turn edge-on at 128.633 s, 3-D boats turn in, stagge
 
 ## Last step
 `sz_job.py job end $J --status done --effective "..." --lesson "ASSET-FLIP: ..."` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

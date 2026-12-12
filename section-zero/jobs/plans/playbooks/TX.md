@@ -33,12 +33,14 @@ One job = one beat line. At most ONE wording change per job. Expected time: ≤ 
 ## TX-EXEC-<BEAT> (execute) — SUPERSEDED 2026-12-11 21:29 by ALT-ADD (playbooks/ALT.md): the take is made the same way, but wired as a new `variants` option, never over the current line. Kept below for the take/measure rules only.
 1. Make the take in Ravi's voice: `/opt/hatch/bin/tts speak --text-stdin --output <file>`, file named EXACTLY like the future clone file for that beat (same name the fragment's voice asset already uses, or the `voice/` naming in the fragment), so the clone is a one-for-one asset swap later.
 2. Measure: syllables/s over speech in band 4.8–5.4; level-scan times at −35 dB (CTX.md audio rule). Out of band → rewrite once, never time-stretch.
-3. Wire it on `muse/sz-next` ONLY (serialized writer, direct git-data API commit, parent = current head re-read): asset into `assets/`, the JSON voice/caption keys of that beat updated. Every line of the same part (unit) must play in Ravi's voice (Hadi 02:32: never mix clone and Ravi inside an iterating part) — if neighbours are clone takes, switch them to their Ravi takes in the same commit. Re-run `tools/music_fill.py` if the beat's length changed. Validator 0 errors.
-4. Create `TX-VERIFY-<BEAT>` (stage verify, tier T1) in the jobs commit.
 
-## TX-VERIFY-<BEAT> (verify)
-Render the beat ±1 neighbour as a review proxy at 390 px: caption matches the new words, voice ends inside the beat, gap to next line 0.6–1.2 s, pace in band, no clone/Ravi mix in the part, music joins on bar lines. Pass → hand to Ravi: Hadi hears it IN THE VIDEO (staging → Ravi check → live) before anything is final; the clone take is requested only after Hadi approves the wording.
 
 ## Effective (reviewer)
 - `keep`: effective only if the reason cites the measured pace AND what is on screen (a bare "fine" = not effective).
 - `change`: effective if OLD/NEW/reason/src are present, the scope rule holds, the new line measures in band, and an ALT-ADD row (not a replacement) was created.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: superseded TX-EXEC wiring via direct git-data commit → deleted (ALT-ADD lands via stage_writer)
+- 2026-12-12 SWEEP-0135-B: removed: superseded TX-VERIFY creation → deleted
+- 2026-12-12 SWEEP-0135-B: removed: superseded TX-VERIFY section → deleted
+- 2026-12-12 SWEEP-0135-B: removed: TX-VERIFY body (ALT-ADD effective rules cover it) → deleted

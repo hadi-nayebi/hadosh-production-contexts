@@ -205,6 +205,28 @@ def build(offline=False):
                     'first': p['first'], 'last': p['last'], 'min_since_last': round((now - last).total_seconds() / 60, 1),
                     'authors': sorted(p['authors']), 'status': j.get('status'), 'family': j.get('family'), 'lines_unknown': bool(p.get('unknown')),
                     'shas': sorted(p['shas'], key=lambda x: x.split(' ')[1])}  # FIX-1906: --job prints commit shas
+    # FIX-0140 (Reviews, Hadi 01:36 "identify every objectively incorrect way"): since FIX-2235 (22:35) jobs
+    # land in BATCH commits whose per-job credit lives in plans/jobs/ledger/*.json (pusher + stage ledgers);
+    # this function only parsed solo 'job:' commits, so every batch job read 0 growth and done_but_no_growth
+    # was ~200 false flags (165 'unattributed' batch commits). Credit ledger entries; jobs still in the
+    # pusher queue are 'queued' (landing owed), not 'no growth'.
+    ledger_credit, queued = {}, set()
+    for lf in glob.glob(L + 'jobs/ledger/*.json'):
+        try:
+            for e in json.load(open(lf)):
+                jid = e.get('job_id')
+                if not jid: continue
+                c = ledger_credit.setdefault(jid, {'added': 0, 'files': 0, 'staging': False})
+                c['added'] += int(e.get('lines_added') or 0) + sum(max(0, b[1] - b[0]) for b in (e.get('beat_bytes') or {}).values() if isinstance(b, list) and len(b) == 2)
+                c['files'] += len(e.get('files') or [])
+                if e.get('status') == 'landed-staging': c['staging'] = True
+        except Exception: pass
+    try:
+        for ln in open(L + 'context/gitq/QUEUE.jsonl'):
+            if ln.strip():
+                try: queued.add(json.loads(ln).get('job_id'))
+                except Exception: pass
+    except Exception: pass
     flags, notdone = [], []
     nowest = datetime.datetime.now(EST).replace(tzinfo=None)
     for jid, j in jobs.items():
@@ -227,10 +249,22 @@ def build(offline=False):
         if j.get('status') in ('done', 'done-unreviewed') and jid not in out:
             u = j.get('updated', '')
             if u >= '2026-12-11 15:48': notdone.append(jid)
+    def _credited(jid):
+        c = ledger_credit.get(jid)
+        if c and (c['added'] > 0 or c['staging']): return True
+        j = jobs.get(jid, {})   # SKEL/EXEC built directly on staging carry branch: muse/sz-next + commit: <sha>
+        if str(j.get('branch', '')).strip() == 'muse/sz-next' and len(str(j.get('commit', '')).strip()) >= 7: return True
+        rp = str(j.get('report') or '').strip().strip('"').split(' ')[0]   # report file that exists = real artifact
+        for cand in (rp, 'plans/' + rp if rp and not rp.startswith('plans/') else ''):
+            if cand.endswith('.md') and os.path.isfile(os.path.join(os.path.dirname(L.rstrip('/')), cand)): return True
+        return False
+    queued_owed = sorted(set(j for j in notdone if j in queued and not _credited(j)))
+    notdone = [j for j in notdone if not _credited(j) and j not in queued]
     fin = sorted([(v['last'], k) for k, v in out.items() if v['status'] in ('done', 'done-unreviewed')], reverse=True)
     return {'since': SINCE, 'commits_seen': len(shas), 'new_fetched': new, 'unattributed_commits': unattributed,
             'jobs_with_commits': len(out), 'family_expected_min': fexp, 'global_expected_min': gexp,
-            'running_no_commit_flags': flags, 'done_but_no_growth': sorted(set(notdone)),
+            'running_no_commit_flags': flags, 'done_but_no_growth': sorted(set(notdone)), 'done_queued_not_pushed': queued_owed,
+            'ledger_credited_jobs': len(ledger_credit),
             'last_finished': [dict(job=k, **out[k]) for _, k in fin[:5]], 'per_job': out, 'error': err}
 
 

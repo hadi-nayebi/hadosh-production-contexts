@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 06:12 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 06:43 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -304,7 +304,7 @@
 | 0300 | B052 | C | done-partial 21:05 CTX-C-B052 |
 | 0301 | B053 | C | pending |
 | 0302 | B054 | C | pending |
-| 0303 | B055 | C | done-partial 21:06 CTX-C-B055 |
+| 0303 | B055 | C | done 01:22 CTX-C-B055 |
 | 0304 | B056 | C | pending |
 | 0305 | B057 | C | pending |
 | 0306 | B058 | C | done-partial 21:09 CTX-C-B058 |
@@ -312,9 +312,9 @@
 | 0308 | B060 | C | done-partial 21:07 CTX-C-B060 |
 | 0309 | B061 | C | pending |
 | 0310 | B062 | C | pending |
-| 0311 | B063 | C | done-partial 21:08 CTX-C-B063 |
+| 0311 | B063 | C | done 01:22 CTX-C-B063 |
 | 0312 | B064 | C | pending |
-| 0313 | B065 | C | done-partial 21:06 CTX-C-B065 |
+| 0313 | B065 | C | done 01:22 CTX-C-B065 |
 | 0314 | B066 | C | pending |
 | 0315 | B067 | C | pending |
 | 0316 | B068 | C | done-partial 21:09 CTX-C-B068 |
@@ -325,10 +325,10 @@
 | 0321 | B075 | C | done-partial 21:12 CTX-C-B075 |
 | 0322 | B075a | C | pending |
 | 0323 | B076 | C | done-partial 21:08 CTX-C-B076 |
-| 0324 | B077 | C | done-partial 21:09 CTX-C-B077 |
+| 0324 | B077 | C | done 01:22 CTX-C-B077 |
 | 0325 | B078 | C | pending |
 | 0326 | B079 | C | pending |
-| 0327 | B079a | C | done-partial 21:10 CTX-C-B079a |
+| 0327 | B079a | C | done 01:22 CTX-C-B079a |
 | 0328 | B080 | C | pending |
 | 0329 | B081 | C | pending |
 | 0330 | B082 | C | pending |
@@ -365,7 +365,7 @@
 | 0361 | B094j | C | done-partial 21:14 CTX-C-B094j |
 | 0362 | B095 | C | pending |
 | 0363 | B096 | C | pending |
-| 0364 | B097 | C | done-partial 21:16 CTX-C-B097 |
+| 0364 | B097 | C | done 01:22 CTX-C-B097 |
 | 0365 | B097a | C | pending |
 | 0366 | B099 | C | pending |
 | 0367 | B102 | C | done-partial 21:17 CTX-C-B102 |
@@ -1673,7 +1673,7 @@
 | 1673 | B082a | ASSET | pending (12:51 HQ order) |
 | 1674 | B082b | ASSET | pending (12:51 HQ order) |
 | 1675 | B082c | ASSET | pending (12:51 HQ order) |
-| 1676 | B082d | ASSET | pending (12:51 HQ order) |
+| 1676 | B082d | ASSET | done 01:43 CTX-ASSET-B082d |
 | 1677 | B083 | ASSET | pending (12:51 HQ order) |
 | 1678 | B084 | ASSET | done 00:52 CTX-ASSET-B084 |
 | 1679 | B085 | ASSET | pending (12:51 HQ order) |
@@ -1752,42 +1752,42 @@
 | 1752 | B032>B033 | HAND | pending (12:51 HQ order) |
 | 1753 | B033>B034 | HAND | pending (12:51 HQ order) |
 | 1754 | B034>B035 | HAND | deferred 18:20 CTX-HAND-B034>B035 |
-| 1755 | B041>B042 | HAND | pending (12:51 HQ order) |
-| 1756 | B042>B043 | HAND | pending (12:51 HQ order) |
-| 1757 | B043>B044 | HAND | pending (12:51 HQ order) |
-| 1758 | B044>B045 | HAND | pending (12:51 HQ order) |
-| 1759 | B045>B046 | HAND | pending (12:51 HQ order) |
-| 1760 | B046>B047 | HAND | pending (12:51 HQ order) |
+| 1755 | B041>B042 | HAND | done 01:20 CTX-HAND-B041>B042 |
+| 1756 | B042>B043 | HAND | done 01:24 CTX-HAND-B042>B043 |
+| 1757 | B043>B044 | HAND | done 01:34 CTX-HAND-B043>B044 |
+| 1758 | B044>B045 | HAND | done 01:34 CTX-HAND-B044>B045 |
+| 1759 | B045>B046 | HAND | done 01:22 CTX-HAND-B045>B046 |
+| 1760 | B046>B047 | HAND | done 01:23 CTX-HAND-B046>B047 |
 | 1761 | B047>B048 | HAND | pending (12:51 HQ order) |
 | 1762 | B048>B049 | HAND | pending (12:51 HQ order) |
-| 1763 | B049>B050 | HAND | pending (12:51 HQ order) |
+| 1763 | B049>B050 | HAND | done 01:24 CTX-HAND-B049>B050 |
 | 1764 | B050>B051 | HAND | pending (12:51 HQ order) |
 | 1765 | B051>B052 | HAND | pending (12:51 HQ order) |
-| 1766 | B052>B053 | HAND | pending (12:51 HQ order) |
-| 1767 | B053>B054 | HAND | pending (12:51 HQ order) |
+| 1766 | B052>B053 | HAND | done 01:24 CTX-HAND-B052>B053 |
+| 1767 | B053>B054 | HAND | done 01:25 CTX-HAND-B053>B054 |
 | 1768 | B054>B055 | HAND | pending (12:51 HQ order) |
 | 1769 | B055>B056 | HAND | pending (12:51 HQ order) |
 | 1770 | B056>B057 | HAND | pending (12:51 HQ order) |
-| 1771 | B057>B058 | HAND | pending (12:51 HQ order) |
-| 1772 | B058>B059 | HAND | pending (12:51 HQ order) |
-| 1773 | B059>B060 | HAND | pending (12:51 HQ order) |
-| 1774 | B060>B061 | HAND | pending (12:51 HQ order) |
-| 1775 | B061>B062 | HAND | pending (12:51 HQ order) |
-| 1776 | B062>B063 | HAND | pending (12:51 HQ order) |
-| 1777 | B063>B064 | HAND | pending (12:51 HQ order) |
+| 1771 | B057>B058 | HAND | done 01:26 CTX-HAND-B057>B058 |
+| 1772 | B058>B059 | HAND | done 01:32 CTX-HAND-B058>B059 |
+| 1773 | B059>B060 | HAND | done 01:26 CTX-HAND-B059>B060 |
+| 1774 | B060>B061 | HAND | done 01:27 CTX-HAND-B060>B061 |
+| 1775 | B061>B062 | HAND | done 01:29 CTX-HAND-B061>B062 |
+| 1776 | B062>B063 | HAND | done 01:28 CTX-HAND-B062>B063 |
+| 1777 | B063>B064 | HAND | done 01:27 CTX-HAND-B063>B064 |
 | 1778 | B064>B065 | HAND | pending (12:51 HQ order) |
-| 1779 | B065>B066 | HAND | pending (12:51 HQ order) |
-| 1780 | B066>B067 | HAND | pending (12:51 HQ order) |
-| 1781 | B067>B068 | HAND | pending (12:51 HQ order) |
-| 1782 | B068>B071 | HAND | pending (12:51 HQ order) |
-| 1783 | B071>B072 | HAND | pending (12:51 HQ order) |
-| 1784 | B072>B073 | HAND | pending (12:51 HQ order) |
-| 1785 | B073>B074 | HAND | pending (12:51 HQ order) |
-| 1786 | B074>B075 | HAND | pending (12:51 HQ order) |
-| 1787 | B075>B075a | HAND | pending (12:51 HQ order) |
-| 1788 | B075a>B076 | HAND | pending (12:51 HQ order) |
-| 1789 | B076>B077 | HAND | pending (12:51 HQ order) |
-| 1790 | B077>B078 | HAND | pending (12:51 HQ order) |
+| 1779 | B065>B066 | HAND | done 01:29 CTX-HAND-B065>B066 |
+| 1780 | B066>B067 | HAND | done 01:29 CTX-HAND-B066>B067 |
+| 1781 | B067>B068 | HAND | done 01:31 CTX-HAND-B067>B068 |
+| 1782 | B068>B071 | HAND | done 01:31 CTX-HAND-B068>B071 |
+| 1783 | B071>B072 | HAND | done 01:33 CTX-HAND-B071>B072 |
+| 1784 | B072>B073 | HAND | done 01:34 CTX-HAND-B072>B073 |
+| 1785 | B073>B074 | HAND | done 01:34 CTX-HAND-B073>B074 |
+| 1786 | B074>B075 | HAND | done 01:36 CTX-HAND-B074>B075 |
+| 1787 | B075>B075a | HAND | done 01:35 CTX-HAND-B075>B075a |
+| 1788 | B075a>B076 | HAND | done 01:36 CTX-HAND-B075a>B076 |
+| 1789 | B076>B077 | HAND | done 01:37 CTX-HAND-B076>B077 |
+| 1790 | B077>B078 | HAND | done 01:38 CTX-HAND-B077>B078 |
 | 1791 | B078>B079 | HAND | pending (12:51 HQ order) |
 | 1792 | B079>B079a | HAND | pending (12:51 HQ order) |
 | 1793 | B079a>B080 | HAND | pending (12:51 HQ order) |
@@ -1906,7 +1906,7 @@
 | 1906 | B033 | CLK | pending (12:51 HQ order, missing row) |
 | 1907 | B034 | CLK | pending (12:51 HQ order, missing row) |
 | 1908 | B035 | CLK | done 21:59 CTX-CLK-B035 |
-| 1909 | B051 | CLK | pending (12:51 HQ order, missing row) |
+| 1909 | B051 | CLK | duplicate-done 01:42 CTX-CLK-B051 |
 | 1910 | B052 | CLK | pending (12:51 HQ order, missing row) |
 | 1911 | B053 | CLK | pending (12:51 HQ order, missing row) |
 | 1912 | B054 | CLK | pending (12:51 HQ order, missing row) |
@@ -2508,18 +2508,18 @@
 | 2528 | B104 | REVIEW-N | pending 19:10 REVIEW-N-N-364 |
 | 2529 | B107 | REVIEW-N | pending 19:10 REVIEW-N-N-367 |
 | 2530 | B110 | REVIEW-N | pending 19:10 REVIEW-N-N-370 |
-| 2531 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-373 |
-| 2532 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-376 |
-| 2533 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-379 |
-| 2534 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-382 |
-| 2535 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-385 |
-| 2536 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-388 |
-| 2537 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-391 |
-| 2538 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-394 |
-| 2539 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-397 |
-| 2540 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-400 |
-| 2541 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-403 |
-| 2542 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-406 |
+| 2531 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-373 |
+| 2532 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-376 |
+| 2533 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-379 |
+| 2534 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-382 |
+| 2535 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-385 |
+| 2536 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-388 |
+| 2537 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-391 |
+| 2538 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-394 |
+| 2539 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-397 |
+| 2540 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-400 |
+| 2541 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-403 |
+| 2542 | ALL | REVIEW-N | needs-target 01:38 REVIEW-N-N-406 |
 | 2543 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-409 |
 | 2544 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-412 |
 | 2545 | ALL | REVIEW-N | pending 19:10 REVIEW-N-N-415 |
@@ -2740,25 +2740,25 @@
 | 3089 | B082a | RECIPE-audio | done 01:11 RECIPE-AUDIO-B082a |
 | 3090 | B082b | RECIPE-audio | done 01:11 RECIPE-AUDIO-B082b |
 | 3091 | B082c | RECIPE-audio | done 01:12 RECIPE-AUDIO-B082c |
-| 3092 | B082d | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3093 | B086a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3094 | B086b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3095 | B086c | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3096 | B086d | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3097 | B086e | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3098 | B092a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3099 | B092b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3100 | B094a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3101 | B094b | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3102 | B094c | RECIPE-audio | RUNNING 01:12 RECIPE-AUDIO-B094c |
-| 3103 | B094d | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3104 | B094e | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3105 | B094f | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3106 | B094g | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3107 | B094h | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3108 | B094i | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3109 | B094j | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
-| 3110 | B097a | RECIPE-audio | pending 20:05 LAYERED-RECIPE (Hadi 20:00: copy the B036–B040 plan-ready recipe to every beat). Recipe: plans/context/PLAN_READY_RECIPE.md. |
+| 3092 | B082d | RECIPE-audio | done 01:14 RECIPE-AUDIO-B082d |
+| 3093 | B086a | RECIPE-audio | done 01:13 RECIPE-AUDIO-B086a |
+| 3094 | B086b | RECIPE-audio | done 01:13 RECIPE-AUDIO-B086b |
+| 3095 | B086c | RECIPE-audio | done 01:13 RECIPE-AUDIO-B086c |
+| 3096 | B086d | RECIPE-audio | done 01:14 RECIPE-AUDIO-B086d |
+| 3097 | B086e | RECIPE-audio | done 01:14 RECIPE-AUDIO-B086e |
+| 3098 | B092a | RECIPE-audio | done 01:14 RECIPE-AUDIO-B092a |
+| 3099 | B092b | RECIPE-audio | done 01:15 RECIPE-AUDIO-B092b |
+| 3100 | B094a | RECIPE-audio | done 01:15 RECIPE-AUDIO-B094a |
+| 3101 | B094b | RECIPE-audio | done 01:15 RECIPE-AUDIO-B094b |
+| 3102 | B094c | RECIPE-audio | done 01:14 RECIPE-AUDIO-B094c |
+| 3103 | B094d | RECIPE-audio | done 01:14 RECIPE-AUDIO-B094d |
+| 3104 | B094e | RECIPE-audio | done 01:17 RECIPE-AUDIO-B094e |
+| 3105 | B094f | RECIPE-audio | done 01:17 RECIPE-AUDIO-B094f |
+| 3106 | B094g | RECIPE-audio | done 01:16 RECIPE-AUDIO-B094g |
+| 3107 | B094h | RECIPE-audio | done 01:16 RECIPE-AUDIO-B094h |
+| 3108 | B094i | RECIPE-audio | done 01:17 RECIPE-AUDIO-B094i |
+| 3109 | B094j | RECIPE-audio | done 01:17 RECIPE-AUDIO-B094j |
+| 3110 | B097a | RECIPE-audio | done 01:19 RECIPE-AUDIO-B097a |
 | 3111 | ALL | TOOLS | done 23:26 CONVERGE-2007 |
 | 3112 | ALL | DISPATCH | done 20:07 DISPATCH-QUEUE-TIERS |
 | 3113 | B040-B044 | SKEL | deferred 20:12 SKEL-B040-BATCH |
@@ -2768,31 +2768,31 @@
 | 3117 | B040 | LAYER-camera | pending 20:13 LAYERED later layer 3/5 for B040 (camera). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3118 | B040 | LAYER-pulses | pending 20:13 LAYERED later layer 4/5 for B040 (pulses). Claim only when the gate holds (completeness.py says plan_ready yes for B040; ATOM jobs may land single settled items earlier). |
 | 3119 | B040 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B040 (pace). Claim only when the gate holds (SKEL-B040 is on muse/sz-next). |
-| 3120 | B041 | SKEL | done-partial 21:18 SKEL-B041 |
+| 3120 | B041 | SKEL | done 01:17 SKEL-B041 |
 | 3121 | B041 | LAYER-space | waiting-context 20:22 LAYER-B041-1 |
 | 3122 | B041 | LAYER-assets | waiting-context 20:22 LAYER-B041-2 |
 | 3123 | B041 | LAYER-camera | waiting-context 20:22 LAYER-B041-3 |
 | 3124 | B041 | LAYER-pulses | waiting-context 20:22 LAYER-B041-4 |
 | 3125 | B041 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B041 (pace). Claim only when the gate holds (SKEL-B041 is on muse/sz-next). |
-| 3126 | B042 | SKEL | done-partial 21:18 SKEL-B042 |
+| 3126 | B042 | SKEL | done 01:18 SKEL-B042 |
 | 3127 | B042 | LAYER-space | waiting-context 20:22 LAYER-B042-1 |
 | 3128 | B042 | LAYER-assets | waiting-context 20:22 LAYER-B042-2 |
 | 3129 | B042 | LAYER-camera | waiting-context 20:22 LAYER-B042-3 |
 | 3130 | B042 | LAYER-pulses | waiting-context 20:22 LAYER-B042-4 |
 | 3131 | B042 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B042 (pace). Claim only when the gate holds (SKEL-B042 is on muse/sz-next). |
-| 3132 | B043 | SKEL | done-partial 21:18 SKEL-B043 |
+| 3132 | B043 | SKEL | done 01:17 SKEL-B043 |
 | 3133 | B043 | LAYER-space | waiting-context 20:22 LAYER-B043-1 |
 | 3134 | B043 | LAYER-assets | waiting-context 20:22 LAYER-B043-2 |
 | 3135 | B043 | LAYER-camera | waiting-context 20:22 LAYER-B043-3 |
 | 3136 | B043 | LAYER-pulses | waiting-context 20:22 LAYER-B043-4 |
 | 3137 | B043 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B043 (pace). Claim only when the gate holds (SKEL-B043 is on muse/sz-next). |
-| 3138 | B044 | SKEL | done-partial 21:18 SKEL-B044 |
+| 3138 | B044 | SKEL | done 01:20 SKEL-B044 |
 | 3139 | B044 | LAYER-space | waiting-context 20:22 LAYER-B044-1 |
 | 3140 | B044 | LAYER-assets | waiting-context 20:22 LAYER-B044-2 |
 | 3141 | B044 | LAYER-camera | waiting-context 20:22 LAYER-B044-3 |
 | 3142 | B044 | LAYER-pulses | waiting-context 20:22 LAYER-B044-4 |
 | 3143 | B044 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B044 (pace). Claim only when the gate holds (SKEL-B044 is on muse/sz-next). |
-| 3144 | B045 | SKEL | done-partial 21:18 SKEL-B045 |
+| 3144 | B045 | SKEL | done 01:21 SKEL-B045 |
 | 3145 | B045 | LAYER-space | waiting-context 20:22 LAYER-B045-1 |
 | 3146 | B045 | LAYER-assets | waiting-context 20:22 LAYER-B045-2 |
 | 3147 | B045 | LAYER-camera | waiting-context 20:22 LAYER-B045-3 |
@@ -3624,9 +3624,9 @@
 | 5317 | B060 | SKEL-FIX | done 23:42 SKEL-FIX-B060 |
 | 5318 | B061 | SKEL-FIX | done 23:49 SKEL-FIX-B061 |
 | 5319 | B062 | SKEL-FIX | pending 22:05 SKEL-FIX-B062 |
-| 5320 | B063 | SKEL-FIX | pending 22:05 SKEL-FIX-B063 |
-| 5321 | B065 | SKEL-FIX | pending 22:05 SKEL-FIX-B065 |
-| 5322 | B066 | SKEL-FIX | pending 22:05 SKEL-FIX-B066 |
+| 5320 | B063 | SKEL-FIX | done 01:43 SKEL-FIX-B063 |
+| 5321 | B065 | SKEL-FIX | done 01:43 SKEL-FIX-B065 |
+| 5322 | B066 | SKEL-FIX | done 01:43 SKEL-FIX-B066 |
 | 5323 | B067 | SKEL-FIX | done 00:26 SKEL-FIX-B067 |
 | 5324 | B068 | SKEL-FIX | done 00:33 SKEL-FIX-B068 |
 | 5325 | B071 | SKEL-FIX | done 00:36 SKEL-FIX-B071 |
@@ -3709,8 +3709,8 @@
 | 5402 | B094i | ALT | done 23:04 ALT-ADD-B094i |
 | 5403 | B054 | SKEL-FIX | done 00:12 SKEL-FIX-B054-WORDS |
 | 5404 | B073 | SKEL-FIX | done 00:23 SKEL-FIX-B073-WORDS |
-| 5405 | B082b | SKEL-FIX | pending 22:25 EST SKEL-FIX-B082b-WORDS |
-| 5406 | B086a | SKEL-FIX | pending 22:25 EST SKEL-FIX-B086a-WORDS |
+| 5405 | B082b | SKEL-FIX | done 01:43 SKEL-FIX-B082b-WORDS |
+| 5406 | B086a | SKEL-FIX | done 01:43 SKEL-FIX-B086a-WORDS |
 | 5407 | B094f | SKEL-FIX | done 00:25 SKEL-FIX-B094f-WORDS |
 | 5408 | B094j | SKEL-FIX | done 00:22 SKEL-FIX-B094j-WORDS |
 | 5409 | B040-B109 | VERIFY-SKEL | done 23:43 SKEL-ASR |
@@ -4128,3 +4128,81 @@
 | 5822 | B082a | REVIEW | done 01:11 REVIEW-RECIPE-AUDIO-B082a |
 | 5823 | B082b | REVIEW | done 2026-12-12 01:12 REVIEW-RECIPE-AUDIO-B082b |
 | 5824 | B082c | REVIEW | done 01:12 REVIEW-RECIPE-AUDIO-B082c |
+| 5825 | B086a | REVIEW | done 01:13 REVIEW-RECIPE-AUDIO-B086a |
+| 5826 | B086c | REVIEW | done 01:13 REVIEW-RECIPE-AUDIO-B086c |
+| 5827 | B086b | REVIEW | done 01:13 REVIEW-RECIPE-AUDIO-B086b |
+| 5828 | B082d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B082d |
+| 5829 | B094c | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B094c |
+| 5830 | B086d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B086d: effective yes, 5 ok / 0 wrong, 4 new / 1 dup, 5 sourced, gaps_closed=1; status revert on 3096 fixed pending->done. See review block in plans/jobs/ctx/3096.md. |
+| 5831 | B036-B109 | TOOLS | pending 2026-12-12 01:14 LANDING-OWED-0059 |
+| 5832 | B041-B048 | TOOLS | pending 2026-12-12 01:14 NOEMA-CUMULATIVE-0059 |
+| 5833 | B041-B076 | TOOLS | pending 2026-12-12 01:14 NOEMA-ROW-SYNC-0108 |
+| 5834 | B041-B052 | REVIEW | pending 2026-12-12 01:14 REVIEW-N-U12-U15-0108 |
+| 5835 | B082-B094 | TOOLS | pending 2026-12-12 01:14 TLDR-0112-FLIPLAG |
+| 5836 | B094d | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B094d |
+| 5837 | B092a | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B092a |
+| 5838 | B086e | REVIEW | done 01:14 REVIEW-RECIPE-AUDIO-B086e |
+| 5839 | B092b | REVIEW | done 01:15 REVIEW-RECIPE-AUDIO-B092b |
+| 5840 | B094b | REVIEW | done 01:15 REVIEW-RECIPE-AUDIO-B094b |
+| 5841 | ALL | CTXREV | done 01:17 CTXSYNC-0115 — Context lane catch-up (Hadi 01:12): lessons L-023..L-048 Context rows, HQ acks, carry the CTXREV 20:37/22:37/23:40 edits that never landed, L-050 taught. |
+| 5842 | ALL | CTXREV | done 23:43 CTXREV-2340 — hourly context review: jobviews malformed-row crash fixed, views regenerated, lessons L-001..L-022 Context rows. Moved 2026-12-12 01:15 from non-numeric jobs/ctx/CTXREV-2340.md (row "none") into numeric row 5842 by CTXSYNC-0115, so jobstats/jobcommit can read it. |
+| 5843 | B094a | REVIEW | done 01:15 REVIEW-RECIPE-AUDIO-B094a |
+| 5844 | B094g | REVIEW | done 01:16 REVIEW-RECIPE-AUDIO-B094g |
+| 5845 | B094h | REVIEW | done 01:16 REVIEW-RECIPE-AUDIO-B094h |
+| 5846 | B094e | REVIEW | done 01:17 REVIEW-RECIPE-AUDIO-B094e |
+| 5847 | B041 | REVIEW | done 01:17 REVIEW-SKEL-B041 effective yes ok4 wrong2 (original pace 4.56 syl/s below 4.8-5.4, gap-before 1.0s vs 0.650 target; both already fixed by SKEL-FIX-B041 row 5301: pace 5.06, gap 0.650, no duplicate -R owed). Landed unit verified locally zero GitHub: push_log 851b83e batch b040-045 validator 0 errors, b040-045.json B041 unit + skel-cap-b041 on black, identity f1=f2 526 frames, still B041.png present. Local skel-wt wav is the original take (sha b794298c, 2.960s) not the fix take in JSON asset note (3d485ec4) - local worktree stale, fix verified in row 5301. |
+| 5848 | B094i | REVIEW | done 01:17 REVIEW-RECIPE-AUDIO-B094i |
+| 5849 | B094f | REVIEW | done 01:17 REVIEW-RECIPE-AUDIO-B094f |
+| 5850 | B043 | REVIEW | done 01:17 REVIEW-SKEL-B043 |
+| 5851 | B094j | REVIEW | done 01:17 REVIEW-RECIPE-AUDIO-B094j |
+| 5852 | B042 | REVIEW | done 01:18 REVIEW-SKEL-B042 |
+| 5853 | B042 | SKEL-FIX | done-partial 01:38 SKEL-FIX-B042-PACE |
+| 5854 | B097a | REVIEW | done 01:19 REVIEW-RECIPE-AUDIO-B097a |
+| 5855 | B045 | REVIEW | done 01:21 REVIEW-SKEL-B045 |
+| 5856 | B045 | SKEL-FIX | done-partial 01:41 SKEL-FIX-B045-PACE |
+| 5857 | B044 | REVIEW | done 01:20 REVIEW-SKEL-B044 |
+| 5858 | B041>B042 | REVIEW | done 01:20 REVIEW-CTX-HAND-B041-B042 |
+| 5859 | ALL | CTXREV | done 01:23 CTXWORK-0120 |
+| 5860 | B045>B046 | REVIEW | done 01:22 REVIEW-CTX-HAND-B045-B046 |
+| 5861 | B046>B047 | REVIEW | done 01:23 REVIEW-CTX-HAND-B046-B047 |
+| 5862 | B042>B043 | REVIEW | done 01:24 REVIEW-CTX-HAND-B042-B043 |
+| 5863 | ALL | HQ | done-partial 01:24 JOBFIRST-0125 |
+| 5864 | B049>B050 | REVIEW | done 01:24 REVIEW-CTX-HAND-B049-B050 |
+| 5865 | B052>B053 | REVIEW | done 01:24 REVIEW-CTX-HAND-B052-B053 |
+| 5866 | B053>B054 | REVIEW | done 01:25 REVIEW-CTX-HAND-B053-B054 |
+| 5867 | B051-B109 | CLK | done-partial 01:40 CTX-CLK-B051-B109 |
+| 5868 | B058 | REVIEW | done 01:26 REVIEW-CTX-HAND-B057-B058 |
+| 5869 | B059>B060 | REVIEW | done 01:26 REVIEW-CTX-HAND-B059-B060 |
+| 5870 | B060>B061 | REVIEW | done 01:27 REVIEW-CTX-HAND-B060-B061 |
+| 5871 | B063>B064 | REVIEW | done 01:27 REVIEW-CTX-HAND-B063-B064 |
+| 5872 | B062>B063 | REVIEW | done 01:28 REVIEW-CTX-HAND-B062-B063 |
+| 5873 | B061>B062 | REVIEW | done 01:29 REVIEW-CTX-HAND-B061-B062 |
+| 5874 | B065>B066 | REVIEW | done 01:29 REVIEW-CTX-HAND-B065-B066 |
+| 5875 | B066>B067 | REVIEW | done 01:29 REVIEW-CTX-HAND-B066-B067 |
+| 5876 | B108 | REVIEW | done 23:27 REVIEW-CTX-AUD-B108 — reviewed CTX-AUD-B108 (row 2365): effective yes, 4 ok / 1 wrong (fixed in context/B108.md) |
+| 5877 | ALL | REVIEW | done 23:28 REVIEW-FIX-1906 |
+| 5878 | B067>B068 | REVIEW | done 01:31 REVIEW-CTX-HAND-B067-B068 |
+| 5879 | B068>B071 | REVIEW | done 01:31 REVIEW-CTX-HAND-B068-B071 |
+| 5880 | B058>B059 | REVIEW | done 01:32 REVIEW-CTX-HAND-B058-B059 |
+| 5881 | none | TOOLS | done-partial 01:33 R17-GATE-0132 |
+| 5882 | B044>B045 | REVIEW | done 01:34 REVIEW-CTX-HAND-B044-B045 |
+| 5883 | B073>B074 | REVIEW | done 01:34 REVIEW-CTX-HAND-B073-B074 |
+| 5884 | B072>B073 | REVIEW | done 01:34 REVIEW-CTX-HAND-B072-B073 |
+| 5885 | B043>B044 | REVIEW | done 01:34 REVIEW-CTX-HAND-B043-B044 |
+| 5886 | ALL | TOOL | done-partial 01:35 NOEMA-SELFREVIEW-0133 |
+| 5887 | B074>B075 | REVIEW | done 01:36 REVIEW-CTX-HAND-B074-B075 |
+| 5888 | ALL | TOOLS | done 01:38 CONVERGE-0135 |
+| 5889 | ALL | CTXREV | done 2 EST CTXREV-0137 |
+| 5890 | B049 | GAPCLOSE | done-partial 1 EST GAPCLOSE-B049-CTXREV |
+| 5891 | B050 | GAPCLOSE | done-partial 9 EST GAPCLOSE-B050-CTXREV |
+| 5892 | B051 | GAPCLOSE | done-partial 9 EST GAPCLOSE-B051-CTXREV |
+| 5893 | B021 | ATOM | pending 01:44 ATOM-GAP-B021 |
+| 5894 | B022 | ATOM | pending 01:44 ATOM-DENSITY-B022 |
+| 5895 | B051 | RECIPE-HADI | pending 9 EST RECIPE-HADI-B051-RECALL |
+| 5896 | B021 | ATOM | pending 01:48 ATOM-CAPTION-B021 |
+| 5897 | B021 | LEARN | done 01:50 LEARN-0148 uptake/lessons/HQ for STD-B021 (2161) + STD-B022 (2162) |
+| 5898 | B042 | REVIEW | in-progress 01:41 REVIEW-SKEL-FIX-B042-PACE |
+| 5899 | ALL | FIX | done-partial 01:42 FIX-0140-GROWTH-CREDIT |
+| 5900 | ALL | CTX-TOOLS | done-partial 01:42 CTX-SCORER-CLOCK |
+| 5901 | ALL | SWEEP | done-partial 01:43 SWEEP-0135-B |
+| 5902 | B040 | CTX-CLK | RUNNING 01:43 CTX-CLK-B040-REPIN |

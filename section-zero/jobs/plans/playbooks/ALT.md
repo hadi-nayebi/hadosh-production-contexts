@@ -22,7 +22,7 @@ NO pop-up cards ever. One small lettered circle per option (A, B, C…) in the c
 3. Caption card (skeleton look, same generator as SKEL, header "version <X>") under `assets/alt/captions/`. sha256 for every asset.
 4. Option: `length` = 0.25 lead + take + 0.2 tail (or the beat's own length if picture "base" and pace allows), beats contiguous 0..length, nodes `[black, caption]` times 0..length, audio clip at 0.25 s, gain 0.891, `voices {"hadi": null, "ravi": <asset>}`. If the group does not exist yet, create it with the current line as inline option `a` (default) and set `fork`/`rejoin` = the beats' start times.
 5. `tools/validate_scene.py ROOT --no-smooth` → `SUMMARY 0 errors`; `tools/music_fill.py ROOT --check` current. Identity: player.html default frames before vs after equal at fork−1, fork+1, rejoin+1, 300 s.
-6. ONE git-data commit to `muse/sz-next` (re-read ref, parent = head, PATCH force:false; 422 = rebuild on the new head). Never live.
+6. Land on `muse/sz-next` ONLY via `python3 plans/context/stage_writer.py enqueue ALT-ADD-<BEAT> --root <mirror> --base-from <pristine> --msg "execute/ready: …" <rel paths>` (exit 5 = stale base → rebuild on the named copy). Never live, never a direct git-data commit.
 7. Job file: status done-unreviewed, body = group id, option ids, labels, both paces, staging link `https://hadi-nayebi.github.io/section-zero/?branch=muse/sz-next&t=<BEAT>&alt=<group>:<option>&full=1`. Create `ALT-SELECT-<group>` (status `waiting-hadi`) if none exists. `jobcommit.py ALT-ADD-<BEAT> "…" --files <job>`.
 
 ## ALT-SELECT-<group> — record Hadi's pick (status `waiting-hadi` until he picks)
@@ -46,3 +46,6 @@ ALT-ADD effective only if: sourced NEW line, take words == narration exactly, pa
 
 ## NO WAITING ON HADI FOR PICKS (Hadi 2026-12-11 23:02)
 ALT-SELECT rows are parked (status waiting-hadi) and never block anything. Never ask Hadi to choose. Keep adding ALT-ADD alternatives across the film; the default option plays. Hadi reviews many A/B forks in bulk on his own time and drops responses in main chat; only then run ALT-SELECT.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: direct git-data commit + ref PATCH to sz-next → stage_writer enqueue

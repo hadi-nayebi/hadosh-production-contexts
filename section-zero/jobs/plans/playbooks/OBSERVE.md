@@ -30,8 +30,8 @@ Load `plans/knowledge/STORY.md` for any story-structure check: run the story cen
 5. Recommended plans: each a one-paragraph instruction the PLAN job can take.
 5b. **Blind-spot check** (last section of every OBS): what was NOT looked at (ranges, audio, phone size, motion, legibility
    over time, ChatGPT comparison) and why. Hadi's flags are added as findings with his words and time.
-6. Write the doc to `plans/observe/OBS-<n>.md`, upload to Drive working/observe, commit via `sz_job.py commit` on a
-   `muse/sz-jobs` via one jobcommit.py at job end.
+6. Write the doc to `plans/observe/OBS-<n>.md`, upload to Drive working/observe, commit via one jobcommit.py at job end
+   (muse/sz-jobs).
 
 ## Worked example
 First real OBSERVE run: the B021–035 label-fade finding (Hadi caught it at B030; worker 450be33a fixed it). An OBSERVE job
@@ -50,3 +50,6 @@ Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --st
 - Load `plans/knowledge/SPACE3D.md` for any 3D/void beat: run `plans/knowledge/obs/space3d_census.py` — 3D only for true 3D data, 13 arrows/5–8 labels, rays ≥10 px / axes ≥4 px / leaders ≥4 px at 720p, ≥2 depth cues, 0 labelled things occluded, FOV stated in JSON.
 - Load `plans/knowledge/NARRATION.md` for any narration/audio beat: run `plans/knowledge/obs/narration_census.py` — running 110–140 wpm over ≥30 s (flag >170), speech 140–170 wpm, voice 4.8–5.4 syl/s, density ≤75%, new term ≤140 + ≥0.6 s pause.
 - Load `plans/knowledge/COLOUR.md` for any colour/emphasis beat: run `plans/knowledge/obs/colour_census.py` — categorical ≤6 target/≤8 hard per frame, 1 accent hue, colour never alone (2nd cue or lightness ≥3:1), meaningful graphics ≥3:1 vs bg, dim opacity 0.25–0.45 with 1 highlighted group, palette values in JSON.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: contradictory 'sz_job.py commit' + jobcommit in one step → jobcommit only

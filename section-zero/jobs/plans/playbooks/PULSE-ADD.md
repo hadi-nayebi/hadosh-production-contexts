@@ -1,5 +1,5 @@
 # PULSE-ADD: one pulse on one spoken mention
-Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 Full method and rules: `JSON-P.md` (this is its one-pulse atomic form).
 
 ## Target
@@ -29,3 +29,6 @@ measured peaks −20 ms on "numbers"/"galleon"/"yacht".
 
 ## Last step
 `sz_job.py job end $J --status done --effective "pulse offset <before>→<after> ms" --lesson "PULSE-ADD: ..."`.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

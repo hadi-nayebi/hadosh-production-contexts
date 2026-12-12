@@ -1,0 +1,136 @@
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 01:38 EST by plans/knowledge/obs/std_compact.py)
+
+One row per BREACH an STD job measured. HQ/PLAN turn rows into atomic jobs (HQ numbers them); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
+
+| beat | rule | measured | band | src |
+|---|---|---|---|---|
+| B001 | std.pacing.gap | 0.405 s (voice-01 end 4.895 s -> voice-02 start 5.3 s) | 0.6/0.8-1.0/1.2 s | audio_runs on b001-005.json@voice-01/voice-02 (clip times; waveform ce |
+| B001 | std.pacing.key_idea_hold | 0.405 s after the opening question | ~1.2 s | audio_runs on b001-005.json@voice-01/voice-02 |
+| B001 | std.pacing.min_gap | 0.405 s | >=0.6 s | audio_runs on b001-005.json@voice-01/voice-02 |
+| B001 | std.pacing.density | 82% film-wide (OBS_pacing census); B001 speech 4.895/5.267 s = 93% | <=75% | OBS_pacing_2026-12-11 + audio_runs on b001-005.json@voice-01 |
+| B002 | std.pacing.7 | film 82% | ≤75% | OBS_pacing_2026-12-11.md film-wide gap census (128 gaps) |
+| B002 | std.pacing.8 | 234 wpm (16 words / 4.10 s) | ≤140 wpm, flag >170 | live fragment b001-005.json beats[B002] start 5.267 end 9.367 + narrat |
+| B003 | std.pacing.gap | 0.307 s (voice-02 end 9.06 s -> voice-03 start 9.3666 s) | 0.6/0.8-1.0/1.2 s | audio_runs on b001-005.json@voice-02/voice-03 |
+| B003 | std.pacing.key_idea_hold | 0.41 s after the task line (voice-03 end 14.1566 s -> voice-04 start 14.5666 s) | ~1.2 s | audio_runs on b001-005.json@voice-03/voice-04 |
+| B003 | std.pacing.min_gap | 0.307 s | >=0.6 s | audio_runs on b001-005.json@voice-02/voice-03 |
+| B003 | std.pacing.density | 82% film-wide (OBS_pacing census); B003 speech 4.79/4.73 s = ~100% | <=75% | OBS_pacing_2026-12-11 + audio_runs on b001-005.json@voice-03 |
+| B003 | std.clutter.at_a_glance | 5 elements (4 layers + 1 text) | <=4 | frame_elements_census.py on b001-005.json@B003 9.367-14.1 |
+| B003 | std.legibility.caption_cps | 19.0 CPS (90 chars / 4.73 s) | <=17 CPS target / 20 cap | legibility_census.py B003 on b001-005.json@beats[B003] |
+| B003 | std.legibility.label_words | 7 words in raw on_screen_text string | <=3 words | legibility_census.py B003 on b001-005.json@beats[B003] |
+| B003 | std.legibility.label_chars | 59 chars in raw on_screen_text string | <=20 chars | legibility_census.py B003 on b001-005.json@beats[B003] |
+| B004 | std.pacing.gap | 0.410 s before (voice-03 end 14.1566 s -> voice-04 start 14.5666 s) and 1.060 s after (voice-04 end 15.6066 s  | 0.6/0.8-1.0/1.2 s | audio_runs on b001-005.json@voice-03/voice-04/voice-05 (clip times; wa |
+| B004 | std.pacing.min_gap | 0.410 s | >=0.6 s | audio_runs on b001-005.json@voice-03/voice-04 |
+| B004 | std.density.event_spacing | 0.11 s between card-reveal 14.71 s and pencil-entry 14.82 s | >=0.5 s | root cues on b001-005.json@card-reveal/pencil-entry |
+| B004 | std.sync.entry_lead | card-reveal 14.71 s, 0.143 s AFTER word onset 14.5666 s (pencil-entry 14.82 s, 0.253 s after) | entry start <= word - 0.2 s | root cues + audio_runs on b001-005.json@card-reveal/pencil-entry/voice |
+| B004 | std.motion.stagger | 110 ms between card-reveal 14.71 s and pencil-entry 14.82 s | 30-80 ms apart, run <=0.5 s | root cues on b001-005.json@card-reveal/pencil-entry |
+| B004 | std.motion.settle | 0.156 s between fork-motion 16.1 s and junction-trace 16.2564 s | >=0.5 s at rest before pulse/move | root cues on b001-005.json@fork-motion/junction-trace |
+| B004 | std.legibility.caption_cps | 20.1 CPS (22 chars / 1.1 s) | <=17 CPS target / 20 CPS cap | legibility_census.py B004 on b001-005.json@voice-04 |
+| B005 | std.pacing.gap | 1.06 s before (voice-04 end 15.6066 s -> voice-05 start 16.6666 s) and 0.353 s after (voice-05 end 19.8166 s - | 0.6/0.8-1.0/1.2 s | audio_runs on b001-005.json@voice-04/voice-05/voice-006 |
+| B005 | std.pacing.key_idea_hold | 0.353 s after the trouble line (voice-05 end 19.8166 s -> voice-006 start 20.17 s) | ~1.2 s | audio_runs on b001-005.json@voice-05/voice-006 |
+| B005 | std.pacing.min_gap | 0.353 s | >=0.6 s | audio_runs on b001-005.json@voice-05/voice-006 |
+| B005 | std.pacing.density | 78% (speech 3.15 s / beat 4.03 s); film-wide 82% | <=75% | audio_runs on b001-005.json@voice-05 + OBS_pacing_2026-12-11 |
+| B005 | std.pacing.voice_pace | 6.0 syl/s (19 syllables / 3.15 s speech; clip span 3.28 s gives 5.8) | 4.8-5.4 syl/s | audio_runs on b001-005.json@voice-05 + narration syllable count |
+| B005 | std.density.event_spacing | 0.128 s between fork-upper 18.83 s and fork-lower 18.9578 s | >=0.5 s apart, <=2/s | section-zero-b001-035.final.json@cues fork-upper/fork-lower |
+| B005 | std.motion.stagger | 128 ms between fork-upper 18.83 s and fork-lower 18.9578 s | 30-80 ms apart, run <=0.5 s | section-zero-b001-035.final.json@cues fork-upper/fork-lower |
+| B005 | std.motion.settle | 0.156 s between fork-motion 16.1 s and junction-trace 16.2564 s (fork chain landing into B005) | >=0.5 s at rest | section-zero-b001-035.final.json@cues fork-motion/junction-trace |
+| B005 | std.legibility.caption_cps | 21.0 CPS (69 chars / 3.28 s, legibility_census; placed span 3.15 s gives 21.9) | <=17 CPS target / 20 CPS cap | legibility_census.py B005 on b001-005.json@voice-05 |
+| B006 | std.pacing.key_idea_hold | 0.21 s after the "find the next move" line (voice-006 speech end 23.480 s -> voice-07 speech start 23.685 s) | ~1.2 s | speech.py (waveform) on b006-010.json@audio_runs voice-006/voice-07 |
+| B006 | std.pacing.min_gap | 0.21 s | >=0.6 s | speech.py (waveform) on b006-010.json@audio_runs voice-006/voice-07 |
+| B006 | std.pacing.density | 86% (B006 speech 3.11/3.60 s; film-wide 82%) | <=75% | OBS_pacing_2026-12-11 + speech.py on b006-010.json@voice-006 |
+| B006 | std.clutter.at_a_glance | 7 elements (6 layers + 1 text) | <=4 | frame_elements_census.py on b006-010.json@B006 20.3-23.9 |
+| B007 | std.pacing.gap_min | 0.21 s | ≥0.6 s | OBS_pacing_2026-12-11.md gap census @B007 line start 23.9 s |
+| B007 | std.pacing.density | 82% film-wide | ≤75% | OBS_pacing_2026-12-11.md (house gap census, 128 gaps) |
+| B007 | std.sync.lip_sync_fence | +107 ms | detect +45/−125 ms, accept +90/−185 ms | sync_census.py on pipeline/wt @pulse-numbers-b007 26.195 s |
+| B007 | std.sync.err_late | +107 ms (picture late / sound leads) | err late, never early | sync_census.py on pipeline/wt @pulse-numbers-b007 26.195 s |
+| B011 | std.pacing.gap_before | 0.18 s | 0.6/0.8–1.0/1.2 s | audio_runs voice-10 end 50.8117 → voice-11 start 50.986667 on b011-015 |
+| B011 | std.pacing.voice_pace | 4.39 syl/s (10 syl / 2.28 s clip) | 4.8–5.4 syl/s | audio_runs voice-11 on b011-015.json@50.987–53.267s |
+| B011 | std.story.payoff_gap | 'name' gap 24.1 s (4 beats) | 60/80–160/180 s | story_census.py on b011-015.json@B011→B015 |
+| B011 | std.voice.pace | 4.39 syl/s (10 syl / 2.28 s voice-11 clip) | 4.8–5.4 syl/s, never time-stretch | audio_runs voice-11 on b011-015.json@50.987–53.267s |
+| B012 | std.pacing.density | 96% (5.04 s speech / 5.23 s beat) | <=75% | audio_runs voice-12 on b011-015.json@54.278-59.512s |
+| B012 | std.pacing.voice_pace | 4.56 syl/s (23 syl / 5.04 s clip) | 4.8-5.4 syl/s | audio_runs voice-12 on b011-015.json@54.178-59.218s |
+| B012 | std.density.event_spacing | 3 events, 0.57 ev/s | <=2/s (>=0.5 s apart) | events_census.py + sync_census.py on b011-015.json@B012 (all 3 pulses  |
+| B012 | std.density.one_pulse | 3 pulses at one instant (pulse-2-b012, pulse-4-b012-13, pulse-8-b012-15 @55.488 s) | 1 pulse per onset, never two at once | sync_census.py on b011-015.json@55.488s |
+| B012 | std.sync.pulse_spacing | 0.000 s between pulse peaks (55.488 → 55.488, twice) | >=0.5 s apart | sync_census.py on b011-015.json@55.488s |
+| B012 | std.motion.ease_kind | 1 linear segment starting in beat (59.35->80.2 s, 20.85 s) | entry decelerate / exit accelerate / move standard, linear > | motion_census.py on b011-015.json@59.35s |
+| B012 | std.legibility.cps | 19.2 CPS (95 chars / 4.94 s) | <=17 target / 20 cap | legibility_census.py B012 on b011-015.json@54.278-59.512s |
+| B012 | std.transitions.hold | both sides <0.5 s event-free at B012 boundary (one of 6 failing: B009/B012/B013/B016/B017/B019) | >=0.5 s on at least one side | OBS_transitions_2026-12-11.md + transitions_census.py on b011-015.json |
+| B013 | std.pacing.density | 85% (6.23 s speech / 7.30 s beat) | <=75% | audio_runs voice-13 on b011-015.json@59.512-66.812s |
+| B013 | std.pacing.voice_pace | 4.01 syl/s (25 syl / 6.23 s clip; 4.31 on 5.8 s speech) | 4.8-5.4 syl/s | audio_runs voice-13 on b011-015.json@60.078-66.308s |
+| B013 | std.motion.ease_kind | 1 linear segment spanning beat (59.35->80.2 s, 20.85 s) | entry decelerate / exit accelerate / move standard, linear > | motion_census.py on b011-015.json@59.35s |
+| B013 | std.legibility.cps | 17.5 CPS (109 chars / 6.23 s) | <=17 target / 20 cap | legibility_census.py B013 on b011-015.json@59.512-66.812s |
+| B013 | std.attention.one_idea | 3 sentences | 1-2 sentences/beat | attention_census.py on b011-015.json@B013 |
+| B013 | std.transitions.hold | both sides <0.5 s event-free at B013 boundary (one of 6 failing: B009/B012/B013/B016/B017/B019) | >=0.5 s on at least one side | OBS_transitions_2026-12-11.md + transitions_census.py on b011-015.json |
+| B013 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 signpost per beat, spoken or visual | story_census.py on b011-015.json@B013 |
+| B013 | std.story.setup_payoff | 'twice' planted B013@59.5 s -> payoff B014, gap 7.3 s; 'anything' B013 -> B015 gap 15.4 s | every setup has a payoff beat, gap 60-180 s | story_census.py on b011-015.json@B013 |
+| B014 | std.pacing.density | 88% (7.13 s clip / 8.13 s beat) | ≤75% | audio_runs voice-14 on b011-015.json@66.945–74.075s |
+| B014 | std.legibility.caption_time | 7.13 s on screen | ≥0.83 / ≤7 s | legibility_census.py B014 on b011-015.json@66.945–74.075s |
+| B014 | std.attention.one_idea | 3 sentences | 1–2 sentences/beat | attention_census.py on b011-015.json@B014 (66.8–74.9s, 22 words) |
+| B014 | std.story.setup | 'watch' planted B014@66.8s, payoff B038@264.2s, reuses=1; 'labels'/'canoes' unclosed | every named setup has a payoff beat | story_census.py on b011-015.json@B014 |
+| B014 | std.story.payoff_gap | 'watch' gap 197.4 s (24 beats) | 60/80–160/180 s | story_census.py on b011-015.json@B014→B038 |
+| B015 | std.pacing.gap_after | 2.62 s (voice-15 end ~80.99 → voice-16 start 83.612) | 0.6/0.8–1.0/1.2 s | audio_runs on b011-015.json@81.0s + b016-020.json@83.6s |
+| B015 | std.pacing.gap_max | max gap 2.62 s | ≤1.2 s | audio_runs on b011-015.json@74.945–83.41s |
+| B015 | std.motion.ease_kind | linear segment 59.35–80.2 s (>0.3 s) spanning beat | entry decelerate / exit accelerate / move standard | motion_census.py on b011-015.json@74.945–80.2s |
+| B015 | std.legibility.cps | 21.9 CPS (130 chars / 5.95 s) | ≤17 target / 20 cap | legibility_census.py B015 on b011-015.json@74.945–83.41s |
+| B015 | std.story.signpost | 0 spoken signposts | ≥1 spoken or visual | story_census.py on b011-015.json@B015 |
+| B015 | std.narration.window_wpm | 171 wpm over ≥30 s window B011–B015 (93 words / 32.6 s) | 110–140 target, flag >170 | narration_census.py + attention_census.py words/durations on b011-015. |
+| B015 | std.narration.speech_wpm | 232 wpm (23 words / 5.95 s speech clip) | 140–170 wpm | audio_runs voice-15 on b011-015.json@75.037–80.99s |
+| B015 | std.narration.new_term_rate | quoted 'twice' first naming, beat running 163 wpm, gap after clip 2.62 s | beat ≤140 wpm + ≥0.6 s pause after term | narration_census.py + audio_runs on b011-015.json@B015 |
+| B016 | std.pacing.gap_before | 2.63 s (voice-15 end 80.986 → voice-16 start 83.612) | 0.6/0.8–1.0/1.2 s | audio_runs on b011-015.json+b016-020.json@80.986–83.612s |
+| B016 | std.pacing.gap_max | max gap 2.63 s | ≤1.2 s | audio_runs on b016-020.json@83.412–91.778s |
+| B016 | std.pacing.density | 88% (7.40 s clip / 8.37 s beat) | ≤75% | audio_runs voice-16 on b016-020.json@83.612–91.012s |
+| B016 | std.legibility.caption_time | 7.40 s on screen | ≥0.83 / ≤7 s | legibility_census.py B016 on b016-020.json@83.612–91.012s |
+| B016 | std.attention.one_idea | 3 sentences | 1–2 sentences/beat | attention_census.py on b016-020.json@B016 (83.4–91.8s, 23 words) |
+| B016 | std.transitions.hold | B016 among boundaries failing the hold check (B009/B012/B013/B016/B017/B019) | ≥0.5 s event-free on at least one side | transitions_census.py B016 on b016-020.json@B016 |
+| B016 | std.story.setup | 'size'→B017, 'larger'/'right'→B018, 'order'→B019 paid; 'carefully'/'choose'/'vessels'/'farther' unclosed | every named setup has a payoff beat | story_census.py on b016-020.json@B016 |
+| B016 | std.story.payoff_gap | 'size' gap 8.4 s, 'larger' 15.5 s, 'order' 23.4 s | 60/80–160/180 s | story_census.py on b016-020.json@B016→B017/B018/B019 |
+| B016 | std.narration.speech_wpm | 186 wpm (23 words / 7.40 s clip) | 140–170 wpm | audio_runs voice-16 on b016-020.json@83.612–91.012s |
+| B016 | std.narration.density | 88% (7.40 s speech / 8.37 s beat) | ≤75% | audio_runs voice-16 on b016-020.json@83.412–91.778s |
+| B016 | std.narration.new_term | new terms 'size'/'vessels' at 165 running wpm, 2.63 s pause before line | new term ≤140 wpm + ≥0.6 s pause | story_census.py + audio_runs on b016-020.json@B016 |
+| B017 | std.pacing.density | 86% (6.12 s clip / 7.10 s beat) | ≤75% | audio_runs voice-17 on b016-020.json@91.812–97.932s |
+| B017 | std.sync.pulse | pulse-guide-b017 peak 95.842 vs 'SIZE' onset 95.795 = +47 ms | −40..0 ms | sync_census.py on b016-020.json@B017 |
+| B017 | std.transitions.hold | B017 among boundaries failing the hold check (B009/B012/B013/B016/B017/B019) | ≥0.5 s event-free on at least one side | transitions_census.py B017 on b016-020.json@B017 + TRANSITIONS.md hold |
+| B017 | std.story.setup | 'line'/'show'→B022 paid; 'earlier'/'brings'/'mind' unclosed | every named setup has a payoff beat | story_census.py on b016-020.json@B017 |
+| B017 | std.story.payoff_gap | 'line'/'show' gap 39.7 s (B017→B022) | 60/80–160/180 s | story_census.py on b016-020.json@B017→B022 |
+| B017 | std.narration.speech_wpm | 216 wpm (22 words / 6.12 s clip) | 140–170 wpm | audio_runs voice-17 on b016-020.json@91.812–97.932s |
+| B017 | std.narration.density | 86% (6.12 s speech / 7.10 s beat) | ≤75% | audio_runs voice-17 on b016-020.json@91.778–98.878s |
+| B017 | std.narration.new_term | new term 'earlier era' at 186 running wpm, 0.80 s pause before line | new term ≤140 wpm + ≥0.6 s pause | story_census.py + audio_runs on b016-020.json@B017 |
+| B018 | std.pacing.gap_after | 0.50 s (voice-18 end 106.313 → voice-19 start 106.812) | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@106.313–106.812s |
+| B018 | std.pacing.density | 91% (7.24 s clip / 7.97 s beat) | ≤75% | audio_runs voice-18 on b016-020.json@99.078–106.313s |
+| B018 | std.legibility.caption_time | 7.24 s on screen | ≥0.83 / ≤7 s | legibility_census.py B018 on b016-020.json@99.078–106.313s |
+| B018 | std.attention.one_idea | 3 sentences | 1–2 sentences/beat | attention_census.py on b016-020.json@B018 (98.9–106.8s, 24 words) |
+| B018 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | ≥1 spoken or visual | story_census.py on b016-020.json@B018 |
+| B018 | std.story.setup | 'smaller'→B025, 'change'→B038 paid; 'left'/'moves'/'saying' unclosed | every named setup has a payoff beat | story_census.py on b016-020.json@B018 |
+| B018 | std.story.payoff_gap | 'smaller' gap 53.8 s, 'change' 165.3 s | 60/80–160/180 s | story_census.py on b016-020.json@B018→B025/B038 |
+| B018 | std.narration.speech_wpm | 199 wpm (24 words / 7.24 s clip) | 140–170 wpm | audio_runs voice-18 on b016-020.json@99.078–106.313s |
+| B018 | std.narration.density | 91% (7.24 s speech / 7.97 s beat) | ≤75% | audio_runs voice-18 on b016-020.json@98.878–106.845s |
+| B019 | std.pacing.gap_before | 0.50 s (voice-18 end 106.313 → voice-19 start 106.812) | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@106.313–106.812s |
+| B019 | std.pacing.gap_after | 0.43 s (voice-19 end 114.312 → voice-20 start 114.745) | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@114.312–114.745s |
+| B019 | std.pacing.density | 97% (7.50 s clip / 7.77 s beat) | ≤75% | audio_runs voice-19 on b016-020.json@106.812–114.312s |
+| B019 | std.legibility.caption_time | 7.47 s on screen | ≥0.83 / ≤7 s | legibility_census.py B019 on b016-020.json@106.812–114.312s |
+| B019 | std.transitions.hold | cue-based both-sides <0.5 s = 0 on re-run, but INDEX/TRANSITIONS census lists B019 among 6 failing boundaries  | ≥0.5 s event-free on at least one side | transitions_census.py B019 on b016-020.json@B019 + plans/knowledge/IND |
+| B019 | std.story.payoff_gap | 'meaning' gap 106.8 s in-window; 'order' gap 23.4 s below window | 60/80–160/180 s | story_census.py on b016-020.json@B016→B019 |
+| B019 | std.narration.speech_wpm | 184 wpm (23 words / 7.50 s clip) | 140–170 wpm | audio_runs voice-19 on b016-020.json@106.812–114.312s |
+| B019 | std.narration.density | 97% (7.50 s speech / 7.77 s beat) | ≤75% | audio_runs voice-19 on b016-020.json@106.845–114.612s |
+| B020 | std.pacing.gap_before | 0.43 s clip gap (voice-19 end 114.312 → voice-20 start 114.745); speech gap 0.94 s cut scan | 0.6/0.8–1.0/1.2 s | audio_runs on b016-020.json@114.312–114.745s + B020.md ## AUDIO lead g |
+| B020 | std.pacing.gap_after | 2.46 s speech tail (cut 119.38 → B021 121.84) | 1.5–2.0 s unit boundary | B020.md ## AUDIO tail gap (-35 dB scan) + knowledge/PACING.md:10 |
+| B020 | std.pacing.gap_max | max gap 2.46 s | ≤2.0 s unit boundary | B020.md ## AUDIO tail gap |
+| B020 | std.pacing.density | 79% (7.08 s clip / 8.97 s beat); speech-only 71% | ≤75% | audio_runs voice-20 on b016-020.json@114.745–121.825s + B020.md ## AUD |
+| B020 | std.sync.pulse | pulse-galleon-b020 peak 119.280 vs GAL-leon's onset 119.374 = −94 ms | −40..0 ms | sync_census.py on b016-020.json@B020 |
+| B020 | std.legibility.caption_time | 7.08 s on screen | ≥0.83 / ≤7 s | legibility_census.py B020 on b016-020.json@114.745–121.825s |
+| B020 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | ≥1 spoken or visual | story_census.py on b016-020.json@B020 |
+| B020 | std.story.setup | 'independently'/'represent' unclosed in live beats; independence question paid by B021 second number | every named setup has a payoff beat | story_census.py on b016-020.json@B020 |
+| B020 | std.narration.speech_wpm | 195 wpm (23 words census / 7.08 s clip; 21-word wording = 178 wpm) | 140–170 wpm | audio_runs voice-20 on b016-020.json@114.745–121.825s |
+| B020 | std.narration.new_term | 'era'/'independently' introduced with 0.94 s speech pause before line, beat pace 154 wpm | new term ≤140 wpm + ≥0.6 s pause | B020.md ## AUDIO lead gap + attention_census.py on b016-020.json@B020 |
+| B021 | std.pacing.gap_before | 2.46 s speech gap (B020 ends cut 119.38 -> B021 starts 121.84), unit boundary | 0.6/0.8-1.0/1.2 s (1.5-2.0 unit boundary) | B021.md ## AUDIO gap in (-35 dB scan) |
+| B021 | std.pacing.gap_max | max gap 2.46 s | <=2.0 s unit boundary / <=1.2 s between lines | B021.md ## AUDIO gap in (-35 dB scan) |
+| B021 | std.pacing.density | 76% (6.05 s speech / 7.93 s beat) | <=75% | B021.md ## AUDIO pace/density (-35 dB scan) |
+| B021 | std.pacing.voice_pace | 5.8 syl/s cut take (35 syl / 6.05 s speech, upper bound - threshold trims consonants) | 4.8-5.4 syl/s | B021.md ## AUDIO pace/density |
+| B021 | std.legibility.caption_time | 7.62 s on screen | >=0.83 / <=7 s | legibility_census.py B021 |
+| B021 | std.narration.speech_wpm | 278 wpm speech-only (28 words / 6.05 s speech) | 140-170 wpm | B021.md ## AUDIO pace/density (-35 dB scan) |
+| B021 | std.narration.new_term | 'plane'/'point' introduced at 212 wpm running, 2.46 s pause before line | new term <=140 wpm + >=0.6 s pause | B021.md ## AUDIO gap in + attention_census.py |
+| B022 | std.pacing.density | 82% (6.36 s clip / 7.73 s beat) | <=75% | B022.md voice asset 131.795-138.156 on b021-025.json |
+| B022 | std.pacing.voice_pace | 4.32 syl/s cut take (32 syl / 7.4 s speech) | 4.8-5.4 syl/s | B022.md TX-B022 pace (final_script syl/speech) |
+| B022 | std.legibility.caption_time | 7.13 s on screen | >=0.83 / <=7 s | legibility_census.py B022 |
+| B022 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 spoken or visual | story_census.py on b021-025.json@B022 |
+| B022 | std.narration.speech_wpm | 245 wpm clip (26 words / 6.36 s clip) | 140-170 wpm | B022.md voice asset 131.795-138.156 on b021-025.json |
+| B022 | std.narration.new_term | 'history' question introduced at 202 wpm running, 0.90 s pause before line | new term <=140 wpm + >=0.6 s pause | B021.md ## AUDIO gap out + attention_census.py |

@@ -1,4 +1,4 @@
-# PUSH / INTEGRATE: merge a PASSed stretch into the live branch
+# PUSH / INTEGRATE: move a PASSed muse/sz-next head onto the live branch
 Family: FIX (integrator only; one integrator at a time, normally Ravi or a worker Ravi names). Output: the integration
 commit (one version bump on Hadi's live player) + a line in the CONDENSED doc.
 
@@ -6,18 +6,15 @@ commit (one version bump on Hadi's live player) + a line in the CONDENSED doc.
 PUSH median **0:15** (n=4, IQR 0:13–0:17); plus the live check at 412×915 (CHK ~2–5 min incl. ~150 s first load).
 
 ## Preconditions (sz_job.py enforces 1–3)
-1. A REVIEW job on exactly the stretch branch head, status `pass`, sha in its commit column.
-2. The integration branch has not changed any of the same files since the stretch forked (else: `sz_job.py sync` the
-   stretch, re-review the merged result).
+1. A REVIEW job on exactly the muse/sz-next head being moved, status `pass`, sha in its commit column.
 3. No HQ.json; ≤ 300 files.
 4. No other integration in progress (one at a time).
 
 ## Steps
 ```
-python3 tools/sz_job.py integrate muse/sz-b021-025 --review J0007 -m "v17: B021-025 axis-label contrast + pulses"
+fast-forward muse/section-zero-polish to the reviewed muse/sz-next head after Ravi's phone + ear check (ref PATCH, force=false)
 ```
-→ ONE squashed commit on `muse/section-zero-polish` (message carries the version), then the stretch branch is merged
-forward to it (no force).
+→ live = the reviewed staging head (version on the card).
 Then: live player https://hadi-nayebi.github.io/section-zero/ (add `?t=B0NN`) at 412×915, screenshots across the changed
 beats and one outside them; look at every screenshot. Note: GitHub unauthenticated API limit 60/h per IP; space loads.
 Update CONDENSED; `job set <J> --status merged --commit <sha>` for the EXECUTE and REVIEW rows.
@@ -31,3 +28,10 @@ v12 efd3d11 (19:52:03–19:52:12, 9 s) via the git data API (blob → tree → c
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "PUSH-INTEGRATE: ..." --deliverable <Drive link>` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: integrates stretch branches (retired) → sz-next → live
+- 2026-12-12 SWEEP-0135-B: removed: precondition on stretch branch head → sz-next head
+- 2026-12-12 SWEEP-0135-B: removed: stretch-fork sync precondition → deleted
+- 2026-12-12 SWEEP-0135-B: removed: integrate a stretch branch → fast-forward from sz-next
+- 2026-12-12 SWEEP-0135-B: removed: squash + merge stretch branch forward → deleted

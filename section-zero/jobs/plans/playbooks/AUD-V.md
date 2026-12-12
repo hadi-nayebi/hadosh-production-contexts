@@ -1,5 +1,5 @@
 # AUD-V: voice line cut / clean / place
-Family: FIX. Output: `EXE-<J>` + voice asset. Commit on `muse/sz-<stretch>`.
+Family: FIX. Output: `EXE-<J>` + voice asset. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Expected duration
 Median **0:01** (n=1) for the cut itself; place + listen + validator ~1–2 min. Provisional.
@@ -36,3 +36,6 @@ B033 "Now, back to the tray." — line-b033b placed from the new clean take (m-m
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "AUD-V: ..." --deliverable <Drive link>` (COMMON §5).
 - Placing takes (J0107): work in a copy of pipeline/wt with a .sz_worktree.json state file (no fresh download); remove pipeline/wt untracked leftovers (old sfx/score-bed WAVs) before commit; locked builder fragments keep their windows, give them timeline.json.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

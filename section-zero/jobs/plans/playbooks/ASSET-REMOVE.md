@@ -1,5 +1,5 @@
 # ASSET-REMOVE: remove / hide an asset and clean the manifest
-Family: FIX. Output: `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: FIX. Output: `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Target
 Edit **≤ 0:30** (measured median 0:13, n=3: <0:01 dim keys removed, 0:13 nine glints removed, 0:34 B012 slip hidden).
@@ -29,3 +29,6 @@ no dangling signals.
 
 ## Last step
 `sz_job.py job end $J --status done --effective "..." --lesson "ASSET-REMOVE: ..."` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

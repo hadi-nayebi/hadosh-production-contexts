@@ -1,5 +1,5 @@
 # BL-S: Blender still(s) of an existing or own model (scripts OFF)
-Family: FIX. Output: `EXE-<J>` + rendered assets. Commit on `muse/sz-<stretch>`. RENDER-HEAVY (needs a render slot).
+Family: FIX. Output: `EXE-<J>` + rendered assets. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch). RENDER-HEAVY (needs a render slot).
 
 ## Expected duration
 Median **6:08** per job (n=2, IQR 4:45–7:30), **~155 s per image** (n=2). Plan render slots accordingly.
@@ -35,3 +35,6 @@ and places them. 3:23 and 8:52 for the two measured render runs.
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "BL-S: ..." --deliverable <Drive link>` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

@@ -1,0 +1,11 @@
+# ATOM-B044-2 — pulse on B044 → DUPLICATE (owned by PLN-B044 J4/J5; nothing on screen yet), no EXECUTE row
+- Asked: one pulse for the named on-screen object (peak = stressed onset −20 ms of the Ravi take, ≥0.5 s from any other cue, object on screen).
+- Source row: plans/context/B044.md:23 "picture reflected trace" (pair/beat41.py:88-93, pulse=smooth(t,.21,.55)·(1−smooth(t,.92,1.58))) — a trace animation on the pair-recipe clock, not a mention pulse; no film times in it, so nothing to re-derive from the old held clock (B044.md:42 295.187 superseded).
+- Current staging (state.json head 6e1b5cb; rem b040-045.json 50b53a7c, b036-040.json 70db65bc; mirror work/alt-land-b082-mirror, git hash-object equal both):
+  - B044 = 292.16→296.205 (beats[B044]); voice-b044 [292.16, 295.555167]; visual layers = skel-cap-b044 only.
+  - b040-045.json has NO `signals`/`events`/`cues` keys; b036-040.json signals hold no b043/b044/b045 key (only pulse-houseboat-b037, pulse-houseboat-b042 peak 284.44 → ring-houseboat in b039-map).
+  - nodes.film skel-black-b043-045 (full frame, time [284.532667, 299.26625]) covers the b039-map/world for all of B044 → no houseboat, hull or trace on screen ⇒ pulse rule ("only when narration names an on-screen object") cannot be met now.
+- Owner already exists: plan/PLN-B044.md §4 J4 (reflected trace on D5 param clock = this source row) and J5 (exactly two pulses "houseboat" tip (371,478) + "home" hull (356,399), onset −20 ms on OUR clip, ≥0.5 s apart), both after J3 hull lands; D7 forbids a third (cabin-light) pulse. Job row LAYER-B044-4 (3142, pulses) waiting-context too.
+- JSON change from this atom: none. A key here would duplicate J4/J5 mentions (one cue per mention).
+- Side defect seen (for SKEL/PLN-B044 T0, not this atom): skel-cap-b044 node time [290.026667, 294.071667] lags beat window 292.16→296.205 by −2.133 s (caption card shows B044 words during B043 voice); same offset on skel-cap-b043/b045.
+- Verify: on the 6e1b5cb mirror `python3 -c "import json;d=json.load(open('system/scenes/section-zero/b040-045.json'));print(sorted(d), [n['id'] for n in d['nodes']['film']])"` → no signals key, skel-black-b043-045 covers 292.16–296.205; grep PLN-B044.md lines 167-168 (J4/J5).

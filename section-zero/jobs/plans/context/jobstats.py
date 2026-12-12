@@ -24,7 +24,9 @@ def fm(path):
             if v == '': out[k] = {}; cur = k
             else: out[k] = v; cur = None
             sub = None
-    out['_landing_owed'] = bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
+    # Reviews-landing 01:30: only staging-writer families own a sz-next landing (stage_writer.py header); an OBSERVE row
+    # that merely MENTIONS another row's "landing owed" (RECIPE-AUDIO-B094a -> ALT-ADD-B094a) is not debt itself.
+    out['_landing_owed'] = str(out.get('family', '')).upper().startswith(('ALT', 'SKEL-FIX', 'ATOM', 'EXEC', 'LAYER', 'TX-EXEC')) and bool(re.search(r'landing owed|ONE writer lands|ONE WRITER lands|ready-to-land', t)) and not re.search(r'^LANDED .*sz-next|Landed commit:.*sz-next', t, re.M|re.I)  # landed rows keep old ready-to-land text; counting them inflates debt (22:57: 5305/5306/5427)
     return out
 jobs = [fm(p) for p in sorted(glob.glob(D + '*.md'))]
 from zoneinfo import ZoneInfo
@@ -62,10 +64,11 @@ def num(v):
     try: return int(str(v).strip())
     except Exception: return 0
 def _placeholder(r):  # exact-template block written FIRST by a reviewer who then died (L-045)
-    return str(r.get('minutes','')).strip() in ('0','0.0') and num(r.get('verified_ok'))==0 and num(r.get('verified_wrong'))==0 and num(r.get('new_items'))==0
+    return str(r.get('minutes','')).strip().strip('"\'') in ('0','0.0') and num(r.get('verified_ok'))==0 and num(r.get('verified_wrong'))==0 and num(r.get('new_items'))==0
 _allrev = [j['review'] for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective')]
 rev = [r for r in _allrev if not _placeholder(r)]
 res['placeholder_reviews'] = len(_allrev) - len(rev)
+res['placeholder_ids'] = [j.get('id') for j in jobs if isinstance(j.get('review'), dict) and j['review'].get('effective') and _placeholder(j['review'])]  # count must name rows (Reviews 01:13, L-048)
 res['reviewed'] = len(rev)
 res['effective'] = sum(1 for r in rev if r['effective'] == 'yes')
 res['wrong'] = sum(num(r.get('wrong') or r.get('verified_wrong')) for r in rev)

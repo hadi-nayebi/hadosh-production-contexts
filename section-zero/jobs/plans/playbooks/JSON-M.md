@@ -1,5 +1,5 @@
 # JSON-M: motion rewrite (path, arc, camera curve, clock retime)
-Family: FIX (EXECUTE). Output: `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: FIX (EXECUTE). Output: `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Expected duration
 Edit median **0:22** (n=4, IQR 0:11–0:33); plus a proxy RND-R 1:06 and a motion check (CHK median 1:29, n=16).
@@ -66,9 +66,12 @@ re-applied and validated in 41 s; pushed as v12 efd3d11 in 9 s.
 - Killing a still: a shared drift camera (`cameras` + `camera:` on the shot's top groups, keys = [cue, offset]) moves the whole shot as one; a long slow push alone is ~4 px/s and still reads (and detects) as frozen. Use per-channel Catmull-Rom with offset turn times so x/y/scale never stop together, design numerically first (corner speed 8–30 px/s per hold, label margins) — J0203 went 4 holds 3.4–8 s → longest 2.8 s with one render batch. The J0173 still detector ignores cameras: use plans/jobs/J0203-p126/stills_cam.py.
 - Ending a layer: end it where an opaque full-frame plate already covers it (P135: six tabletop layers ran to film end
   and leaked under B078's fade at 514.3; end = 240.75 under B036's plate), then check the NEXT seam for bare backdrop.
-- Lock held by a long job: build + commit on the job branch and get the REVIEW meanwhile; take the lock only for integrate (J0180 waited 0 min idle this way).
 - A `polylineSet` prim's set LINES draw at the prim's own opacity (default 1): its fills' opacity tracks do not fade them. Give outline lines their own set + prim with an opacity track, or they outlive the shape and pop at the next cut (J0217, B087→B088).
 - Warm fast lane frame number = scene time × 30 (not film time); match audit times to frames with one rendered pair first. Swap two different-width text tags with sequential fades (out, then in), never a crossfade: the crossfade left ghost letters (J0185).
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "JSON-M: ..." --deliverable <Drive link>` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch → stage_writer on sz-next
+- 2026-12-12 SWEEP-0135-B: removed: lesson 'commit on the job branch, lock for integrate' → deleted

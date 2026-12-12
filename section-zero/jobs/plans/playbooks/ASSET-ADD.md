@@ -1,5 +1,5 @@
 # ASSET-ADD: register a new asset and place it (image / audio / video file already made)
-Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Commit on `muse/sz-<stretch>`.
+Family: EXECUTE single (or a composite step). Output: a row in `EXE-<J>`. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Target
 Edit **≤ 0:30** (measured median 0:23, n=2: 0:08, 0:38). Self-check ≤ 0:15 (validator) + one warm PNG frame (8 s hold).
@@ -27,3 +27,6 @@ head in 0:38 (22:01:19–22:01:57).
 
 ## Last step
 `sz_job.py job end $J --status done --effective "..." --lesson "ASSET-ADD: ..."` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

@@ -1,0 +1,12 @@
+# ATOM-B041-2 — pulse on B041's named object → DUPLICATE (pulse-arrows-b041 already on staging), no EXECUTE row
+- Asked: one pulse for the named on-screen object (peak = stressed onset −20 ms of the Ravi take, ≥0.5 s from any other pulse).
+- Source row: plans/context/B041.md:60 assets_available[1] "sweep pulses film 280.42+" (B41-J1 timeline.json) = OLD held/planned clock (B041.md:22 planned "arrows" 282.558), superseded; current B041 starts 281.173.
+- Narration "Which two arrows still point almost the same way?" names one object: "arrows". "same" gets no pulse by plan (PLN-B041 D5, B041.md:223 — no answer leak).
+- Current staging (state.json head 6e1b5cb; rem b036-040.json 70db65bc, b040-045.json 50b53a7c; local mirror work/alt-land-b082-mirror, both blobs equal):
+  - system/scenes/section-zero/b036-040.json signals["pulse-arrows-b041"]: at ["say-arrows-b041", -0.15], attack 0.15 → peak 281.453 = waveform onset 281.473 − 20 ms (EXEC-B041 S0, B041.md:228).
+  - markers say-arrows-b041 281.453; neighbours pulse-map-b039 (274.15+) and pulse-houseboat-b042 peak 284.44 → 2.99 s apart (≥0.5 OK).
+  - b040-045.json signals{} empty (B041 pulses live in b036-040.json signals).
+- Why no new key: the one mention already has its one cue (one cue per mention); a second "arrows" pulse would break it; the 280.42 sweep times fall in B040 (278.237–281.173) on the current clock.
+- JSON change: none. Must NOT add another pulse for B041 "arrows" or a "same" pulse.
+- Stale source to fix (context lane): B041.md:60 still cites held "sweep pulses film 280.42+"; current = pulse-arrows-b041 peak 281.453.
+- Verify: `python3 -c "import json;print({k:v['at'] for k,v in json.load(open('system/scenes/section-zero/b036-040.json'))['signals'].items() if 'b041' in k})"` on any sz-next mirror → {'pulse-arrows-b041': ['say-arrows-b041', -0.15]} only.

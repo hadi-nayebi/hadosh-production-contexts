@@ -1,5 +1,5 @@
 # IMG-T: typeset / 2D image asset (sign, plaque, label, card)
-Family: FIX. Output: `EXE-<J>` + the asset file(s). Commit on `muse/sz-<stretch>`.
+Family: FIX. Output: `EXE-<J>` + the asset file(s). Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Expected duration
 No verified rows yet (STATS.md has no IMG-T). Approximate past job: ~20 min incl. live check (LANGUAGE MODELS sign,
@@ -33,3 +33,6 @@ LANGUAGE MODELS sign (B007): 2 images remade to match the old sign art, JSON box
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "IMG-T: ..." --deliverable <Drive link>` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next

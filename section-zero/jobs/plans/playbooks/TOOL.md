@@ -1,5 +1,5 @@
 # TOOL: generic player / pipeline tool change (live.js, player.js, audio.js, sz_job.py, render tools)
-Family: FIX (EXECUTE) or REVIEW. Output: `EXE-<J>` + tests. Commit on `muse/sz-tool-<name>`; integrate with a 🔧 card if
+Family: FIX (EXECUTE) or REVIEW. Output: `EXE-<J>` + tests. Land via `stage_writer.py enqueue` on muse/sz-next (no tool branches); it goes live with a 🔧 card if
 Hadi can see or hear it, `--no-card "tooling only"` otherwise. Created by CND-5 (TOOL was a legacy category with no
 playbook; 9 jobs condensed).
 
@@ -11,7 +11,7 @@ long tail was render/browser waits and merge conflicts, not code.
 Video-agnostic only: nothing about Section Zero goes in the tool (that's JSON/assets). One tool concern per job.
 
 ## Steps
-1. Job start, branch cut from the LATEST live head (integrate needs it; a sync does not move the merge base, J0116).
+1. Job start; pristine copy of the current muse/sz-next files you will edit (for `--base-from`).
    Work from a copy of `pipeline/wt`; never a fresh full download.
 2. Write the failing test first, as the user meets it: headless Chromium at 412×915, a real tap on Play, mocks for the
    failure (blocked audio, an audio clock at 1.5×, a stuck start, a missing picture). Clocks: mock on
@@ -52,3 +52,7 @@ commands unlisted; the label's promise proved per item.
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "TOOL: ..." --deliverable <link>` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: per-tool branch → stage_writer on sz-next
+- 2026-12-12 SWEEP-0135-B: removed: branch cut from live head → pristine sz-next copy

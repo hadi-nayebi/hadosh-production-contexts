@@ -1,0 +1,9 @@
+# REVIEW-SKEL-B043 — row 5850, review of SKEL-B043 row 3132, batch b040-045, claimed muse/sz-next 851b83e
+Verdict: effective yes, verified_ok 6, verified_wrong 1, new_items 2, duplicates 0, sourced_items 6, gaps_closed 0. Zero GitHub; local files only; no scene JSON writes; completeness.py not run.
+1. OK landed: goal hidden_files/stage/state.json rem hashes == local mirror work/alt-land-b068-mirror (git hash-object): b040-045.json 50b53a7c, B043_ravi.wav 54a03732, skeleton/captions/B043.png ad13d9a6, B042_ravi.wav 69a6c5a2.
+2. OK unit: beats[3] B043 286.666-292.160 ARC-4, skeleton.job SKEL-B043, narration "This cutter patrols the coast. On our map, it comes close to the houseboat in size, history, and speed."
+3. OK audio: voice-b043 [286.666,291.7745] gain 0.891, ravi set/hadi null; wav 5.1085 s 48 kHz mono 24-bit sha256 1f057cd7, mean -20.3 dB max -2.1 dB. This is the SKEL-FIX-B043 take superseding the original J0084 take.
+4. OK caption/still: node skel-cap-b043 [284.532667,290.026667] = beat -2.133333; PNG 1280x720 viewed, exact narration on black, header B043 ARC-4 skeleton; layered still B043.png exists 390x220.
+5. OK pace (new): hand 24 syl (AUD/PLAN recount; 25/26 overcount); silencedetect -35 dB d=0.05 silences 0.152+0.164+0.052+0.265=0.634 s, net 4.475 s, 24/4.475=5.36 syl/s in 4.8-5.4; lead 0.000 trail 0.265.
+6. OK gaps vs 0.650 target (new fine reading): in B042 speech end 285.884 -> B043 onset 286.666 = 0.782 s (+0.132, inside <=0.8 band; coarse >=0.2 s method = 0.650 exactly); out B043 speech end 291.510 -> B044 clip start 292.160 = 0.650 s. B044 current wav (rem 710fe6a3) has no local copy, so its lead/onset was not directly measurable locally.
+7. WRONG 1: original 851b83e build pace 4.32 / gap 1.06 (SKEL-REALCHECK) out of band — already fixed (new Ravi TTS, same words, never stretched) and reviewed effective in SKEL-FIX-B043 row 5303, so no -R owed. Validator/identity/RMS claims not re-run in this review.

@@ -9,10 +9,10 @@ Every job has its own **instruction doc** (written by the job that created it) a
 ## 1. Every job, start to end
 ```
 POL=~/workspace/section-zero/polish; T=$POL/pipeline/wt/tools        # tools (after the split lands: in your worktree, tools/)
-J=$(python3 $T/sz_job.py job start --family FIX --cat JSON-M --stretch b021-025 --agent <id8> --title "<short>" --branch muse/sz-b021-025)
+J=$(python3 $T/sz_job.py job start --family FIX --cat JSON-M --stretch b021-025 --agent <id8> --title "<short>")
 #   prints J00NN and appends a 'running' row to plans/JOBS.md with the real EST clock
 ...work...
-python3 $T/sz_job.py commit <worktree> -m "<what> (<instruction doc id>)" --job $J     # one commit on your job branch
+python3 $POL/plans/context/stage_writer.py enqueue $J --root <worktree> --base-from <pristine> --msg "execute/ready: <what>" <rel paths>   # lands on muse/sz-next; never a job branch
 python3 $T/sz_job.py job end $J --status done|pass|fail|blocked --deliverable "<Drive link of your output doc>"
 #   fills end/took in JOBS.md and appends the matching TIMINGS.md row (same clock readings)
 ```
@@ -132,8 +132,8 @@ CONDENSE GATE — PASS  (names the file + line edited in 3 and the evidence)
 2. **End the job:** `sz_job.py job end $J --status ... --effective "<effective: metric before→after | no effect: … |
    faked: … | pending: <metric> BEFORE <n> | n/a: why>" --lesson "<playbook>: old → new" | "none: <why>"
    --deliverable <Drive link>`. Both flags are required; the tool logs `plans/LESSONS.md`.
-3. If it prints **CONDENSE DUE: <category>** (5 jobs since the last condense), tell Ravi in your report; Ravi queues one
-   CONDENSED job for that category (it merges the 5 lessons into the playbook, re-measures the median, marks effectiveness,
+3. If it prints **CONDENSE DUE: <category>** (5 jobs since the last condense), create that CONDENSED row yourself (plans/jobs/ctx/<next row>.md,
+   target = that playbook; it merges the 5 lessons into the playbook, re-measures the median, marks effectiveness,
    then `sz_job.py lesson-condensed <cat> CND-<n>`).
 4. Add your doc's link to the `downstream:` line of the upstream doc.
 
@@ -149,3 +149,8 @@ Never `cp -al` (hard links) for a job copy: an in-place edit silently changes pi
 - **Validator wait (2026-12-11 10:55):** never `while pgrep -f validate_scene` — it matches its own shell and waits forever (killed BA-B040 at 11 min). Run the validator directly with `timeout 120`; if you must wait, use `pgrep -x python3 -a | grep validate_scene` for at most 60 s.
 
 - **Continuity check in every review (Hadi, 2026-12-11 11:00):** a fix that moves a prop must keep it where it is in the beats before and after (FIX-6 moved the leaf/key booklet onto the tray rim for safe area; reverted). Render the neighbour beats and compare prop position; continuity beats safe area.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: job start on a per-stretch branch → branch arg removed
+- 2026-12-12 SWEEP-0135-B: removed: commit on job branch → stage_writer enqueue
+- 2026-12-12 SWEEP-0135-B: removed: worker waits on Ravi to queue CONDENSED → worker creates the row

@@ -10,8 +10,7 @@ were one agent verifying + hand-merging two stretches in one root hold (overlapp
 never-checked frames and fixed 3 labels. CND-7: median 9:40 (n=7), pure delta/sync reviews 0:21–2:03.
 Target 8–15 min per stretch: one stretch per review job; generators re-run on a fresh live branch instead of hand-merges.
 Overruns are CPU load (4 validators in parallel: one run took 7:45) and lock waits, not checking.
-Build+review on the branch while a lock is held; take the lock only for the merge itself (`job resume` refuses a REVIEW
-job until P134: start a new REVIEW `--of <author job> --lock root` just for the merge, J0204). Check JSON first (P099 rule), render only flagged spots. Log each check row.
+Check JSON first (P099 rule), render only flagged spots. Log each check row.
 
 ## Scope (PIPELINE_LESSONS §3.6)
 - **Per change** (one EXECUTE commit): owner's-eye check = the changed beats rendered and played at 412×915 (proxy or live
@@ -37,8 +36,8 @@ effectiveness metric AFTER with the same command; record BEFORE and AFTER. A che
 finding; do not improvise it into the verdict. Steps below are the methods those list rows refer to.
 
 ## Inputs
-The commit sha on `muse/sz-<stretch>`, its instruction doc and execution log. The reviewer is never the executor.
-Work from a copy of `pipeline/wt` (= live) plus the branch's changed files; never a fresh full download.
+The staged change on `muse/sz-next` (stage_writer ledger entry), its instruction doc and execution log. The reviewer is never the executor.
+Work from a copy of the current muse/sz-next files plus the job's changed files; never a fresh full download.
 
 ## Four checks every review runs first (CND-3: each one caught a defect the author's own checks missed)
 A. **The label's promise, per item.** For any user-facing switch, mode, button or card, prove what the user gets in EACH
@@ -72,7 +71,7 @@ D. **Moving outlines vs labels, and readability of the move.** Pixel-scan the la
    caption box; a phone check caught them (07:17–07:29, P141).
 
 ## Steps
-1. Job start (`--family REVIEW --cat REVIEW`). `sz_job.py worktree muse/sz-<stretch> /tmp/$J/wt` (at the commit).
+1. Job start (`--family REVIEW --cat REVIEW`). Copy the staged files (muse/sz-next at the reviewed ledger entry) into /tmp/$J/wt.
 2. Validator: `0 errors, 0 warnings`, smoothness 0. Copy the SUMMARY line. Run ONE validator at a time on this VM
    (1.5 CPU): four in parallel took 7:45 for one run and one was killed (J0204); check `pgrep -f validate_scene` first.
    Before any frame request: `pgrep -f render_runner` and the warm server must be up — a VM replacement (~06:36) left
@@ -110,10 +109,6 @@ v16 check (5339e98b): renders 38–134 + identity 0–37/123.5–145 + 30 fps mo
 is now mandatory.
 
 ## Lessons (edited in place, newest wins; condensed CND-7)
-- Root sync 409 → 2-parent merge commit = live tree + stretch files + live root with only that stretch's `$include`
-  lines added (`plans/jobs/J0131-v036/syncmerge.py`); the diff must show only the includes. Live moves every few
-  minutes: re-read live inside the script, refuse only if live touched your files, then integrate at once
-  (`plans/jobs/J0125-p086v082/merge_now.py`; J0125 lost 4 races to hand merges).
 - Retiming a stretch to new takes: remap every key, not only the cues: offsets on changed beats by word-onset anchors,
   absolute space camera/point keys by the same old→new layout, then re-audit (cue-only retime left the camera still
   1.1 s and chips off-frame 13 frames, J0125). time_insert.py also adds holds to opening-only clocks; drop them when
@@ -139,10 +134,7 @@ is now mandatory.
 - Label placement vs arrows/safe area: run a grid-search placer over the label's visible window (J0211 plans/jobs/J0211-v082/placer.py) instead of hand offsets; residual hits mean the camera/timing or an ink-tag backing must change (generic param version for any stretch generator with off_* params: plans/jobs/J0230-v083/placer.py; J0230 cut B094e–j arrow hits 750→88, safe 320→13). A stretch built off-live never merges while a time insert holds root: its fragment is not in the insert's worktree and would land unshifted — PASS, write RESUME (regen with shifted end_t), merge after (J0230). Warm fast lane: when the warm scene load is >60 s, 10 frames/call gets killed at 120 s — use 5.
 - Label boxes vs arrow SHAFTS: now Check D (J0187). When a fix moves a label that the next stretch continues (J0177 reads
   P079's tr-tag), apply the same offset in the next stretch's fragment AND its generator params, or the join jumps (J0198:
-  225 px at 613.0 → 0). Branch behind live: first choice is re-running the stretch's generator on a fresh branch from
-  live (J0200); if that's not possible, `sz_job sync` 409 → `plans/jobs/J0198-v080/mergestretch.py BRANCH STRETCH`
-  (merge-base diff, additive root, slates dropped, then put root includes back in story order); `sync` crash 'not valid
-  JSON' → `wtpull.py WT BRANCH`. Both scripts are stopgaps until P134.
+  225 px at 613.0 → 0).
 - A paused picture at a slate beat's exact start shows the bare room: the card fades in from the beat start (by design of
   `gen_slates.py`, not a player bug; J0199). Check paused slate frames at start + 0.4 s; the blink between cards is P136.
 - Stretches built away from live (Noema): before anything else, check node `time` values against the slate they
@@ -161,3 +153,12 @@ Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --st
 ## NOVELTY GATE (FIX-2155-6, Hadi 21:52 "are we faking it"; SPOTCHECK-2155: 20/20 rows true, but restated-report rows and copies of rows already in the file were scored effective)
 Before `effective: yes`, check each counted row: does it add a NEW measurement, quote or source fact not already in the beat file before this job (grep the file's earlier lines)? Rows that restate the job's own report/log ("re-read verbatim", "gap CLOSED", one-line done notes) or copy another family's row (CLK repeating AUD times) count as duplicates. effective = yes only if ≥1 new fact closes a named gap; write `new_facts: N` and `duplicates: N` in the review block.
 - Load `plans/knowledge/COLOUR.md` for any colour/emphasis beat: run `plans/knowledge/obs/colour_census.py` — categorical ≤6 target/≤8 hard per frame, 1 accent hue, colour never alone (2nd cue or lightness ≥3:1), meaningful graphics ≥3:1 vs bg, dim opacity 0.25–0.45 with 1 highlighted group, palette values in JSON.
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: lock/merge-into-live procedure for reviewers (integration is Ravi's live push; staging is stage_writer) → deleted
+- 2026-12-12 SWEEP-0135-B: removed: (continuation of the lock/merge procedure) → kept only the check rule
+- 2026-12-12 SWEEP-0135-B: removed: review input on per-stretch branch → sz-next ledger entry
+- 2026-12-12 SWEEP-0135-B: removed: base = live → base = sz-next
+- 2026-12-12 SWEEP-0135-B: removed: worktree on per-stretch branch → copy from sz-next
+- 2026-12-12 SWEEP-0135-B: removed: hand-merge-into-live lesson (superseded by stage_writer + Ravi's live push) → deleted
+- 2026-12-12 SWEEP-0135-B: removed: branch-behind-live hand-merge stopgaps (stretch branches retired) → deleted

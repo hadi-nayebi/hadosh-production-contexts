@@ -1,5 +1,5 @@
 # IMG-C: cleanup / cutout / rectify of an existing original
-Family: FIX. Output: `EXE-<J>` + asset. Commit on `muse/sz-<stretch>`.
+Family: FIX. Output: `EXE-<J>` + asset. Land via `plans/context/stage_writer.py enqueue` on muse/sz-next (no stretch branch).
 
 ## Expected duration
 Median **1:00** (n=2, both approximate rows) per image incl. swap; a swap + re-render measured 33 s (REVIEW_WORKFLOW).
@@ -31,3 +31,6 @@ through the table plane, pure geometry + resampling, replacing room-55 (no mirro
 
 ## Last step
 Lesson (≤ 1 min, edit this playbook in place), then `sz_job.py job end $J --status ... --effective "..." --lesson "IMG-C: ..." --deliverable <Drive link>` (COMMON §5).
+
+## CHANGELOG
+- 2026-12-12 SWEEP-0135-B: removed: commit on per-stretch branch (three-branch model) → stage_writer enqueue on sz-next
