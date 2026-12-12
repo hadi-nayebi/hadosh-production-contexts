@@ -77,3 +77,9 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 - Ravi·Noema deep: sz-jobs today Ravi 8 · Noema 7 (was capped 748/252), ≥+note only if truncated. Quality deep: dead STATS_LATEST headline hidden, "dead 545m" deepest.
 - Live deep: staging mismatch "(rechecked 00:43)" amber — real lag, proposed to HQ. Ghost-cleaned line deepest when present.
 - Builder probe 390px snapshot id 177: 0 overflow, no console errors, EST. Lesson L-041: a cache key dropping since= serves the wrong window.
+
+## v21 — 2026-12-12 01:48 EST (hourly improve, collector v38 1157584)
+- FLAGS tile top screen (open count, red edge while escalate_due>0, amber unacked); rows owner/age/ack/delivered/escalate, closed folded.
+- WORKERS tile 8/8 green (dispatcher LOG/SLOTS, CORE R10); deep log time + all-agents-incl-side-chats.
+- Origins age_min beside status (amber ≥30m cadence lanes, Noema ineffective red); Live tile "stale Xm" beside recomputed staging age.
+- Builder probe 390px: FLAGS 5 red "4 escalate", WORKERS 8/8, LIVE 57m staging stale 5m, 0 overflow, EST. Lesson: stale last-good must recompute ages on serve, never freeze them.

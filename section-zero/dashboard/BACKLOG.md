@@ -1,5 +1,23 @@
 # Section Zero dashboard — BACKLOG (newest first; [x] = shipped, with date)
 
+## 2026-12-12 02:44 batch (hourly improve, collector v39 c18663e, snapshot 217; page edit building; GH remaining 4808 at start, mirror deferred reader cap)
+- [x] Noema origin 'ineffective' + done_60m=1 from stale local plans/ (DIAGNOSIS-0226) -> v39 verdict unverified stale-local, effective=null, effective_local_only kept; snapshot 217 origin unverified, inspect 390px Origins 5/6 green (row one tap deep)
+- [x] ghost SKEL-FIX-B084 status blocked read ghost_running=1 -> v39 ghost only running/claimed + ghost_dropped_status; snapshot 217 ghost=0 (L-118)
+- [x] CTX-CLK/CTX-CODE/CTX-TOOLS/SWEEP 'label owed' -> labelled + generic CTX- fallback; snapshot 217 label-owed=[]
+- [x] other_statuses summed 29 beside counts.other 28 (done-skip listed, counted skipped) -> excluded; snapshot 217 other={blocked:1, waiting-hadi:27}
+- [x] duplicate lesson ids hidden by dedupe -> lessons.duplicate_ids=[L-074,L-076,L-085,L-112,L-116]; by_pass +3 scan-timing silent -> by_pass_sum/delta/note (217 delta 0)
+- [ ] Page: Flags tile green with 4 escalated, '? unverified' chip, red Noema sub-line beside green Origins, amber Jobs unexplained -> artifact_edit building 02:44; verify 412x915 top + Origins/Jobs/Quality open
+- [ ] Mirror owed: c18663e local (reader cap cli 15/15); next ship mirrors HEAD once
+
+## 2026-12-12 01:42 batch (hourly improve, collector v38 1157584, snapshot 195; GH core.remaining 34 <800 local-only, mirror owed)
+- [x] stale last-good live ages froze at verify time (staging 32m shown 01:37 for 00:47 head = 50m) → v38 recomputes last_push_min_ago from head_time/date + stale_age_min; verified staging 52m at 01:39
+- [x] workers vs SLOTS invisible (CORE R10); spawns running 11-15 incl. side chats read as dispatcher workers → v38 workers panel from dispatcher/LOG.md slots line + SLOTS file: 8/8 delta 0, agents_running_all labelled separately
+- [x] HQ/MANIFESTO/TEAMWORK/TOOL families 'label owed' → labelled; verified 0 label-owed snapshot 195
+- [x] flags ack=false invisible as a number; delivered_at blank when HQ msg has no at stamp → v38 unacked=4, escalate_due, age_min per flag, delivered_at fallback + note
+- [x] origin ages hid in detail text (teamwork 23m 'active', 30m cadence) → v38 age_min on every origin row
+- [ ] Mirror owed: v38 local commit 1157584 (GH 34 remaining); next ship after quota reset mirrors HEAD once
+- [ ] Page v21 building: flags tile (open/unacked/escalate), workers 8/8, origin ages, stale age; verify 412x915 top + 2 levels
+
 ## 2026-12-12 00:36 batch (hourly improve, collector v33 + page v20 building; GH core.remaining 4796 at start, reader cap cli 15/15 binding for mirror)
 ### Collector (data) — v33 f8f17bb (verified snapshot 00:42:10 EST id 177, ok=true, errors=[]; counts sum=total=4036, swarm sum delta 0, plan_ready 7=completeness=tree)
 - [x] 2026-12-12 00:36 ✅ sz-jobs commits "today" Noema 252 + Ravi 748 = 1000 page cap at 00:37: ghbudget/collect caches drop since= from key, unwindowed list back to 22:49 yesterday served as today. v33 date-filters locally, truncation flag, since bucketed 10 min in path+key. Verified 7/8 truncated=false. Taught L-041

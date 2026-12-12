@@ -35,6 +35,13 @@ def mirror(msg):
     except Exception: last = 0
     if time.time() - last < 900:
         print(f'mirror deferred (last {int(time.time() - last)} s ago, min 900 s; local commit kept)'); return True
+    # FIX-0156 (Reviews, 2026-12-12 01:56): stop under the shared 800 floor and on any 403/429;
+    # 01:49-01:50 ship.py kept POSTing trees at 0 remaining (gitq/CALLERS.log). Local commit kept.
+    st0, rl = gh.call('GET', '/rate_limit')
+    try: rem = rl['resources']['core']['remaining']
+    except Exception: rem = 0
+    if st0 in (403, 429) or rem < 800:
+        print(f'mirror deferred (GitHub core remaining {rem}, floor 800; local commit kept)'); return True
     # v32: stamp only on success — a failed mirror (23:10 KeyError 'tree')
     # used to throttle its own retry for 15 min.
     st, ref = gh.call('GET', R + '/git/ref/heads/' + BR)
