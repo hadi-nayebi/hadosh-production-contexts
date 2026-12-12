@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "LAYER-B063-1",
+  "author": "ravi",
+  "files": [
+   "context/B063.md",
+   "jobs/ctx/3253.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B063.md": [
+    93457,
+    93888
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B063 computer void background landed (b063-void, sz-next 97dabfb); row 3253 done-unreviewed + B063.md applied note",
+  "enqueued_at": 1797100912.2299345
+ },
+ {
+  "job_id": "SYNC-MERGE-1344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3187.md",
+   "jobs/ctx/3247.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1344",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/comic_test/v4/media-generation-c05-v4-1797100762.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c09-v4-1797100765.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c09-v4b-1797100883.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c10-v4-1797100762.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c11-v4-1797100800.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c11-v4b-1797100879.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c14-v4-1797100759.json",
+   "context/units/unit-01/comic_test/v4/media-generation-c14-v4b-1797100876.json"
+  ],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
