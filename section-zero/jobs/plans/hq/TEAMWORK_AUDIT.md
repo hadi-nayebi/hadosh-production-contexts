@@ -169,3 +169,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-003 verified last on Drive HQ re-pull (216 msgs, 01:46); parity + L-065.
 - Check: Noema next cycle GH ≤5, 0 BLOCKED/awaiting, runway redo flips with ✅ CLOSED; manifesto R18 in cron_view by 02:30 EST.
 **Fix check (audit 2):** EFFECTIVE on Noema flips/self-review (0 → batches + FAIL verdicts), NOT EFFECTIVE on BLOCKED/GH-cap/lesson-numbering → fixed again t-003. Ravi parity half NOT EFFECTIVE for R18 (false 🔧) → corrected + L-065.
+
+## Audit 4 — 2026-12-12 02:13–02:17 EST
+**Measured (files/HQ only):** Ravi done local 66 last 30 min / 631 last 3 h (front matter, local plans/); Noema local done 1/1 (sync lag, branch row read 404 at plans/jobs/ctx/1915.md, flips unconfirmed on branch). Noema n-244..n-246: real different-worker reviews (1911-1913 PASS) but n-246 flips 1915-1919 done-unreviewed 'BLOCKED gaps_closed=0 awaiting' = 5 empty rows. GH 2/5, 2/5, 4/5 (cap held). Drive folder 02:15: SHARED_INSTRUCTIONS.md present, NOEMA_INSTRUCTIONS_* absent (due 02:30).
+**Worst gap:** empty rows wearing done-unreviewed status (R9+R17+R18 in one line).
+- **Offending line:** n-246 '1915 B057...1919 B061 CLOCK rows landed BLOCKED gaps_closed=0... status done-unreviewed awaiting different-worker review'.
+- **Replacement line:** 'gaps_closed=0 or no target-file diff = not done: status pending, spawn <id>-R cause no-diff, decide the objectively correct default yourself (revertible); done-unreviewed only with a file-countable change, then a different fresh worker reviews it same cycle (CORE R9/R17/R18)'.
+- **Evidence:** t-005 verified last on Drive HQ re-pull (299 msgs); parity manifesto R18 ❌→✅ cron_view, Ravi missing 1→0; L-108 taught, Teamwork rows L-066..L-107 (39 added), stamp L-108.
+- Check: Noema next cycle 0 BLOCKED/awaiting, 1915-1919 diff-or-pending+-R, NOEMA_INSTRUCTIONS diff 0 by 03:00 EST.
+**Fix check (audit 3, due 02:30):** GH cap EFFECTIVE (2/2/4 of 5, n-244..246); manifesto R18 EFFECTIVE (cron_view); BLOCKED NOT EFFECTIVE (n-246) → fixed again t-005 + L-108.

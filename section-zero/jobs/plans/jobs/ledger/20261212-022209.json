@@ -1,0 +1,401 @@
+[
+ {
+  "job_id": "TLDR-0200",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "close stale template gap lines B071/B072, L-076 taught, L-065..068 applied, HQ ack",
+  "enqueued_at": 1797058849.5840201
+ },
+ {
+  "job_id": "MANIFESTO-0200",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5943.md",
+   "manifesto/20261212-02.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B042.md": [
+    49667,
+    50080
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 02:00: B042/B045 9 gap closures, L-095",
+  "enqueued_at": 1797058956.5496018
+ },
+ {
+  "job_id": "CTX-HAND-B047>B048-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5922.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "observe/done-unreviewed: close OPEN-2 by 30fps frame scan: first stroke frame 298.467, exit fades 300.37-300.87, clean hold to turn 301.033; gaps 10->9"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW-5922 verdict",
+  "enqueued_at": 1797059099.8383868
+ },
+ {
+  "job_id": "CTX-C-B016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0264.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797059140.005396
+ },
+ {
+  "job_id": "CTX-C-B022",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0270.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797059141.5348227
+ },
+ {
+  "job_id": "PARITY-0200",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5945.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "Hadi 02:00: SHARED_INSTRUCTIONS.md identical Ravi/Noema except role block + builder/checker + parity row",
+  "enqueued_at": 1797059172.013029
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B073",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5947.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review 5326 SKEL-FIX-B073: effective yes (5.31 syl/s, gaps 0.650/0.596x4, validator 0 errors)",
+  "enqueued_at": 1797059557.3172202
+ },
+ {
+  "job_id": "CTX-C-B024",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0272.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797059587.3324656
+ },
+ {
+  "job_id": "CTX-C-B032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0280.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797059588.1310186
+ },
+ {
+  "job_id": "SKEL-FIX-B086",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5751.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: gap-in fix B086"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-5751 verdict",
+  "enqueued_at": 1797059780.5327203
+ },
+ {
+  "job_id": "CTX-C-B026",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-C-B026.md",
+   "jobs/ctx/0274.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "REVIEW-CTX-C-B026.md": [
+    0,
+    841
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B026 ravi-reviews-0213",
+  "enqueued_at": 1797059861.0549605
+ },
+ {
+  "job_id": "CTX-C-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "context/reports/REVIEW-CTX-C-B028.md",
+   "jobs/ctx/0276.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B028.md": [
+    18238,
+    19440
+   ],
+   "REVIEW-CTX-C-B028.md": [
+    0,
+    926
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B028 ravi-reviews-0213",
+  "enqueued_at": 1797059861.5149827
+ },
+ {
+  "job_id": "CTX-C-B030",
+  "author": "ravi",
+  "files": [
+   "context/B030.md",
+   "context/reports/REVIEW-CTX-C-B030.md",
+   "jobs/ctx/0278.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B030.md": [
+    16384,
+    17604
+   ],
+   "REVIEW-CTX-C-B030.md": [
+    0,
+    870
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B030 ravi-reviews-0213",
+  "enqueued_at": 1797059862.713586
+ },
+ {
+  "job_id": "CTX-C-B033",
+  "author": "ravi",
+  "files": [
+   "context/B033.md",
+   "context/reports/REVIEW-CTX-C-B033.md",
+   "jobs/ctx/0281.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B033.md": [
+    17806,
+    18186
+   ],
+   "REVIEW-CTX-C-B033.md": [
+    0,
+    586
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B033 ravi-reviews-0213",
+  "enqueued_at": 1797059863.7233388
+ },
+ {
+  "job_id": "CTX-C-B034",
+  "author": "ravi",
+  "files": [
+   "context/B034.md",
+   "context/reports/REVIEW-CTX-C-B034.md",
+   "jobs/ctx/0282.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B034.md": [
+    23343,
+    23417
+   ],
+   "REVIEW-CTX-C-B034.md": [
+    0,
+    733
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B034 ravi-reviews-0213",
+  "enqueued_at": 1797059865.0278776
+ },
+ {
+  "job_id": "SKEL-FIX-B099",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5717.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B099 pace 5.45->5.21 new Ravi take, gaps 0.598/0.730->0.650/0.615, enqueued 1797059926113",
+  "enqueued_at": 1797059939.3628669
+ },
+ {
+  "job_id": "SKEL-FIX-B096",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5940.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-5940 verdict",
+  "enqueued_at": 1797059978.222037
+ },
+ {
+  "job_id": "CTX-C-B052",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0300.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797060012.9232795
+ },
+ {
+  "job_id": "CTX-C-B060",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0308.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797060013.9297743
+ },
+ {
+  "job_id": "ATOM-B050-2-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5937.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ATOM-B050-2-X done-unreviewed: b050-void computer-void node + void.png enqueued to staging",
+  "enqueued_at": 1797060079.2024198
+ },
+ {
+  "job_id": "SKEL-FIX-B081",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5335.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "B081 pace 4.19->4.95 syl/s new Ravi take, gaps 0.650, stage-enqueued 1797060075955",
+  "enqueued_at": 1797060099.56091
+ },
+ {
+  "job_id": "SWEEP-0222",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10572,
+    10442
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
