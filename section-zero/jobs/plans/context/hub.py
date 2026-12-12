@@ -83,44 +83,66 @@ def refresh():
     if rem < 800:
         print(f'core.remaining={rem} < 800 — not refreshing; hub uses cached data.')
         return False
-    cache = {'refreshed': datetime.datetime.now(NY).strftime('%Y-%m-%d %H:%M EST'), 'branches': [], 'last': {}, 'recent_jobs': [], 'merge': {}}
-    for page in (1, 2, 3):
-        st, b = get(f'/repos/{REPO}/branches?per_page=100&page={page}')
-        if st != 200 or not b:
-            break
-        cache['branches'] += [x['name'] for x in b]
-        if len(b) < 100:
-            break
+    # GHBUDGET-1849: incremental. ONE matching-refs call gives every branch head; per-branch commit/tree
+    # calls only for branches whose head moved since the cached refresh. sz-jobs commits come from the
+    # pusher's local ledger (hidden_files/gitq/commits.jsonl), never from GitHub.
+    try: old = json.load(open(CACHE))
+    except Exception: old = {}
+    cache = {'refreshed': datetime.datetime.now(NY).strftime('%Y-%m-%d %H:%M EST'), 'branches': [],
+             'last': dict(old.get('last', {})), 'recent_jobs': old.get('recent_jobs', []),
+             'merge': dict(old.get('merge', {})), 'heads': {}}
+    st, refs = get(f'/repos/{REPO}/git/matching-refs/heads/')
+    if st == 200:
+        for r in refs:
+            cache['heads'][r['ref'][11:]] = r['object']['sha']
+        cache['branches'] = sorted(cache['heads'])
+    else:
+        cache['branches'] = old.get('branches', []); cache['heads'] = old.get('heads', {})
+    oldheads = old.get('heads', {})
+    moved = {b for b in cache['heads'] if cache['heads'][b] != oldheads.get(b)}
+    ledger = []
+    try:
+        for l in open(os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/commits.jsonl')):
+            try: ledger.append(json.loads(l))
+            except Exception: pass
+    except FileNotFoundError: pass
+    if ledger:
+        cache['recent_jobs'] = [{'sha': x['sha'][:7], 'date': x['date'], 'who': x['author'],
+                                 'msg': x['msg'].splitlines()[0][:90]} for x in ledger[-20:][::-1]]
     for br in KEY_BRANCHES:
+        if br == JB and ledger and cache['heads'].get(JB, '')[:7] == ledger[-1]['sha'][:7]:
+            x = ledger[-1]; cache['last'][br] = {'sha': x['sha'][:7], 'date': x['date'], 'msg': x['msg'].splitlines()[0][:80]}
+            continue
+        if br not in moved and br in cache['last']:
+            continue
         st, c = get(f'/repos/{REPO}/commits?sha={br}&per_page=1')
         if st == 200 and c:
             cm = c[0]['commit']
             cache['last'][br] = {'sha': c[0]['sha'][:7], 'date': cm['committer']['date'], 'msg': cm['message'].splitlines()[0][:80]}
-    st, c = get(f'/repos/{REPO}/commits?sha={JB}&per_page=20')
-    if st == 200:
-        cache['recent_jobs'] = [{'sha': x['sha'][:7], 'date': x['commit']['committer']['date'],
-                                 'who': x['commit']['author']['name'], 'msg': x['commit']['message'].splitlines()[0][:90]} for x in c]
-    # merge check: text blobs on a context branch that are in neither the video tree nor the jobs tree
-    trees = {}
-    for br in ['muse/section-zero-polish', JB]:
-        st, t = get(f'/repos/{REPO}/git/trees/{br}?recursive=1')
-        trees[br] = {x['sha'] for x in t.get('tree', []) if x['type'] == 'blob'} if st == 200 else set()
-        if st == 200 and br == JB:
-            jobnames = {x['path'].rsplit('/', 1)[-1] for x in t.get('tree', []) if x['type'] == 'blob'}
-    for br in CONTEXT_BRANCHES:
-        st, t = get(f'/repos/{REPO}/git/trees/{br}?recursive=1')
-        if st != 200:
-            continue
-        miss, diff = [], []
-        for x in t.get('tree', []):
-            if x['type'] != 'blob' or not x['path'].endswith(TEXT):
+    # merge check (text blobs on a context branch in neither the video tree nor the jobs tree):
+    # only for context branches whose head moved; needs the two base trees only then.
+    todo = [br for br in CONTEXT_BRANCHES if br in moved or br not in cache['merge']]
+    if todo:
+        trees = {}
+        for br in ['muse/section-zero-polish', JB]:
+            st, t = get(f'/repos/{REPO}/git/trees/{br}?recursive=1')
+            trees[br] = {x['sha'] for x in t.get('tree', []) if x['type'] == 'blob'} if st == 200 else set()
+            if st == 200 and br == JB:
+                jobnames = {x['path'].rsplit('/', 1)[-1] for x in t.get('tree', []) if x['type'] == 'blob'}
+        for br in todo:
+            st, t = get(f'/repos/{REPO}/git/trees/{br}?recursive=1')
+            if st != 200:
                 continue
-            if '/system/' in x['path'] or '/assets/' in x['path'] or x['path'].endswith('.final.json'):
-                continue  # video files: not context (context in them was migrated, MERGE-1830)
-            if x['sha'] in trees['muse/section-zero-polish'] or x['sha'] in trees[JB]:
-                continue
-            (diff if x['path'].rsplit('/', 1)[-1] in jobnames else miss).append(x['path'])
-        cache['merge'][br] = {'only_here': len(miss), 'other_version': len(diff), 'examples': miss[:8], 'truncated': t.get('truncated', False)}
+            miss, diff = [], []
+            for x in t.get('tree', []):
+                if x['type'] != 'blob' or not x['path'].endswith(TEXT):
+                    continue
+                if '/system/' in x['path'] or '/assets/' in x['path'] or x['path'].endswith('.final.json'):
+                    continue  # video files: not context (context in them was migrated, MERGE-1830)
+                if x['sha'] in trees['muse/section-zero-polish'] or x['sha'] in trees[JB]:
+                    continue
+                (diff if x['path'].rsplit('/', 1)[-1] in jobnames else miss).append(x['path'])
+            cache['merge'][br] = {'only_here': len(miss), 'other_version': len(diff), 'examples': miss[:8], 'truncated': t.get('truncated', False)}
     cache['calls'] = calls[0]
     json.dump(cache, open(CACHE, 'w'), indent=1)
     print(f'refreshed with {calls[0]} GitHub calls')

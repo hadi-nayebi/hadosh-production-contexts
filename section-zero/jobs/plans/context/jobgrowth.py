@@ -148,7 +148,7 @@ def build(offline=False):
     if not shas: shas = sorted(cache, key=lambda s: cache[s]['date'], reverse=True)
     now = datetime.datetime.now(datetime.timezone.utc)
     per = collections.defaultdict(lambda: {'commits': 0, 'added': 0, 'removed': 0, 'files': set(),
-                                           'beat_bytes': {}, 'first': None, 'last': None, 'authors': set(), 'steps': []})
+                                           'beat_bytes': {}, 'first': None, 'last': None, 'authors': set(), 'steps': [], 'shas': []})
     unattributed = 0
     for s in shas:
         c = cache.get(s)
@@ -156,7 +156,7 @@ def build(offline=False):
         m = JOBRE.match(c['msg']); tr = re.search(r'^job: (\S+)', c['msg'], re.M)
         jid = tr.group(1) if tr else (m.group(1) if m else None)
         if not jid: unattributed += 1; continue
-        p = per[jid]; p['commits'] += 1; p['authors'].add(c['author'])
+        p = per[jid]; p['commits'] += 1; p['authors'].add(c['author']); p['shas'].append(s[:7] + ' ' + c['date'] + ' ' + c['msg'].splitlines()[0][:80])
         for fn, a, d in c['files']:
             p['files'].add(fn.split('/')[-1]); p['added'] += a; p['removed'] += d
         for bb in re.findall(r'^beat-bytes: (\S+) (\d+)->(\d+)', c['msg'], re.M):
@@ -177,7 +177,8 @@ def build(offline=False):
                     'files': sorted(p['files']), 'beat_bytes': p['beat_bytes'],
                     'beat_growth': sum(b1 - b0 for b0, b1 in p['beat_bytes'].values()),
                     'first': p['first'], 'last': p['last'], 'min_since_last': round((now - last).total_seconds() / 60, 1),
-                    'authors': sorted(p['authors']), 'status': j.get('status'), 'family': j.get('family')}
+                    'authors': sorted(p['authors']), 'status': j.get('status'), 'family': j.get('family'),
+                    'shas': sorted(p['shas'], key=lambda x: x.split(' ')[1])}  # FIX-1906: --job prints commit shas
     flags, notdone = [], []
     nowest = datetime.datetime.now(EST).replace(tzinfo=None)
     for jid, j in jobs.items():
