@@ -12,6 +12,12 @@ L-203/L-212/L-242/L-247 each existed twice).
                                    TIME-NOW, or any typed stamp: off by >1 min it is replaced).
   lesson_id.py next                prints max+1 (informational only; use append to take it).
   lesson_id.py check               lists duplicate heading ids in LESSONS.md; exit 1 if any.
+  lesson_id.py renumber            under the same lock: renumbers every later duplicate
+                                   heading to max+1, max+2, ... and prints old->new.
+                                   (sz-dash 2026-12-12 18:33: the jobcommit LESSON GATE
+                                   told writers to renumber via this tool, but no such
+                                   command existed, so L-338 stayed duplicated and every
+                                   LESSONS.md commit was refused.)
 
 Never pick an id by reading the file yourself and typing max+1: two lanes doing that in the same
 minute is exactly how the duplicates happened.
@@ -71,6 +77,28 @@ def dups():
     return d
 
 
+HEAD_LINE = re.compile(r'^(?:#+ |- )\**(L-(\d+))\b')
+
+
+def renumber_text(text, start):
+    """Renumber later duplicate L-### headings in text, allocating from start.
+    Returns (new_text, [(old_id, new_id), ...]). First occurrence keeps its id."""
+    seen, moves, out, nxt = set(), [], [], start
+    for ln in text.split('\n'):
+        m = HEAD_LINE.match(ln)
+        if m:
+            n = int(m.group(2))
+            if n in seen:
+                new = 'L-%03d' % nxt; nxt += 1
+                ln = ln[:m.start(1)] + new + ln[m.end(1):]
+                moves.append((m.group(1), new))
+                seen.add(nxt - 1)
+            else:
+                seen.add(n)
+        out.append(ln)
+    return '\n'.join(out), moves
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if cmd == 'next':
@@ -79,6 +107,16 @@ def main():
         d = dups()
         print('duplicates: ' + (', '.join('L-%03d' % i for i in d) or 'none'))
         return 1 if d else 0
+    if cmd == 'renumber':
+        with open(LOCK, 'w') as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            text = open(LES, encoding='utf-8').read()
+            new_text, moves = renumber_text(text, max_id() + 1)
+            if moves:
+                with open(LES, 'w', encoding='utf-8') as f:
+                    f.write(new_text)
+            print('renumbered: ' + (', '.join('%s->%s' % m for m in moves) or 'none'))
+            return 0
     if cmd == 'append':
         text = open(sys.argv[2], encoding='utf-8').read()
         if 'L-NEXT' not in text:

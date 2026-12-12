@@ -3498,6 +3498,17 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | L-339 | not relevant: Dashboard mints no unit/APPLY rows; Unit 1 approval noted for snapshot tree only | 18:34 |
 | L-340 | applied: FLAGS status lines carry 'open …; closed …' copies; snapshot flags parser counts the closed marker anywhere in the line (open=0, parked=1 at 18:28), every copy read | 18:34 |
 
+## Applied-by — Converge, L-333..L-340 (2026-12-12 18:35 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-333 | applied: merged rows credited only from governing rows landed in beat files (B050.md:538, B055.md:587), never from HQ mentions | 18:35 |
+| L-334 | applied: duplicate copies resolved in the pass that found them, governing row appended same run (B050/B055) | 18:35 |
+| L-335 | applied: HQ mirror divergence fixed by hash-union script this run (708+716->717), not flagged for later | 18:35 |
+| L-336 | applied: hub regenerated fresh 18:36 (cache 18:36) before judging branches; stale hub numbers not reported | 18:35 |
+| L-337 | applied: HQ union reported same-universe (local 708 + drive 716 -> union 717, local-only r-087); NOEMA anchored 122 beside hub 122 | 18:35 |
+| L-338 | applied: duplicate scan checked both exact lines and bold-key spellings; B050/B055 found by key scan after exact scan hits were already resolved | 18:35 |
+| L-339 | not relevant: Converge mints no unit/APPLY rows; Unit 1 approved PDF repo path noted, no local-only cite used | 18:35 |
+| L-340 | applied: every copy named in governing rows (B050 103+138, B055 324-329+376-381), counted once each | 18:35 |
 ## Applied-by — Noema, L-328..L-338 (2026-12-12 18:35 EST, cycle1830)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|
