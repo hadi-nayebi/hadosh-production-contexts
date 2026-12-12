@@ -484,7 +484,7 @@
   // Fan's own glow is a NUMBER (blur px for its fill); an object glow on a fan also gives its strokes the TOOL-GLOW halo.
   // Prim kinds: line, arrow, polyline, fan, rightAngle, grid, polylineSet, frame (3 local axes), sphereDots, tree, leader, sprite.
   // Common prim fields: id, color (#hex or OKLab colour keys), width (px, floor 1.5), opacity, edge {color, width},
-  // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, color, solid, headOpacity,
+  // dash [on, off] (px), depthSort (node level, default true), tracks {draw, opacity, scale, width, color, solid, headOpacity,
   // carry, lift, dim, reduce}. Signals: tracks may be {base, add:[{signal, out}]} as everywhere in the player.
   // Node fields: stagger {tracks:[...], step, order?}; motionBlur {shutter (deg), samples}.
   function buildSpace3D(scene, n, el, w, h) {
@@ -684,7 +684,7 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: p.width === undefined ? 1.5 : p.width, alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
+      const st = { color, width: val(q, 'width', t, G, p.width === undefined ? 1.5 : p.width), alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
         strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
       // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
       const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;

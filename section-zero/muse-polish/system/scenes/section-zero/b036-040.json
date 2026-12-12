@@ -1,5 +1,5 @@
 {
-  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25.",
+  "_readme": "B036-B040 fragment: narration, Ravi placeholder voice, shutter (F1) + picture (F-MERGE): ChatGPT's own B036 camera move (scene.py camera(u), 4.77 s smoothstep from the B035 top-down pose to the low view of the table with the window behind) over a layered 3D world, then camera fixed; glaze boats, [6,2,3] chips, SPEED axis. F-MERGE3: B036-B038 only (B039/B040 come back as BEAT-ADD); SPEED axis on B037 \"reference speed\", lift on B038 \"Watch the speedboat rise\" (estimated from voice timing, verify by ear). BA-B039: B039 beat-add (13-ray map on the cut settled camera, speedboat group fades, green stem). | EXEC-B036-PARITY (PLAN 2440): camera keys on film time (start on voice), B035 map/chips gone by voice+0.52, scene.py grid/axes colours, History/Size ink + axis arrows, origin->boat vectors, right-angle marks on \"perpendicular\", progressive window blur. | EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; sb/sbChip lift keys on film time (+2.1333). | EXEC-B037-PARITY (PLAN PLN-B037-039-r2 J1-J4b + J6 B037 pulses): flat grid fades film 256.25-256.85, cyan lattice lifts with wave 257.29-258.29, boats ride the lift then split (speedboat z2.99 by 262.55, houseboat z1.07 by 263.95), chip 0->2->3 in B037, teal SPEED arrow to houseboat, dark SPEED label. Visual clock film=cut+12.25. | EXEC-B038-PARITY (PLN-B037-039-r2 J5a/J5b/J6-B038/J7-ray): speedboat +0.30 rise film 263.43-264.61 to z3.28977, orange foot ring/dashed pin lines/dots from 263.10, B038 pulses retimed to live voice onsets, B039 speedboat ray #6d3c0d. Visual clock film=cut+12.25.",
   "beats": [
     {
       "id": "B036",
@@ -1985,7 +1985,17 @@
                   0.88,
                   "smooth"
                 ]
-              ]
+              ],
+              "width": {
+                "base": 3,
+                "add": [
+                  {
+                    "signal": "pulse-directions-b038",
+                    "out": "scale",
+                    "gain": 6
+                  }
+                ]
+              }
             },
             "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice"
           },
@@ -2011,7 +2021,17 @@
                   0.88,
                   "smooth"
                 ]
-              ]
+              ],
+              "width": {
+                "base": 3,
+                "add": [
+                  {
+                    "signal": "pulse-directions-b038",
+                    "out": "scale",
+                    "gain": 6
+                  }
+                ]
+              }
             },
             "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice"
           },
@@ -2382,7 +2402,7 @@
           {
             "id": "perp-size",
             "kind": "rightAngle",
-            "at": "originBase",
+            "at": "origin",
             "axes": [
               [
                 1,
@@ -2428,14 +2448,24 @@
                   0,
                   "standard"
                 ]
-              ]
+              ],
+              "width": {
+                "base": 3,
+                "add": [
+                  {
+                    "signal": "pulse-perpendicular-b038",
+                    "out": "scale",
+                    "gain": 6
+                  }
+                ]
+              }
             },
-            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot)"
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift)"
           },
           {
             "id": "perp-history",
             "kind": "rightAngle",
-            "at": "originBase",
+            "at": "origin",
             "axes": [
               [
                 0,
@@ -2481,9 +2511,358 @@
                   0,
                   "standard"
                 ]
+              ],
+              "width": {
+                "base": 3,
+                "add": [
+                  {
+                    "signal": "pulse-perpendicular-b038",
+                    "out": "scale",
+                    "gain": 6
+                  }
+                ]
+              }
+            },
+            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot) | EXEC-B038-PARITY J6: bracket pulses on B038 \"perpendicular\" (drawn B036, held) | EXEC-B038-PARITY: bracket at the lifted origin (scene.py:118,168 center z=lifted grid), not the tray; B036 identical (origin z0.13 until lift)"
+          },
+          {
+            "id": "foot-ring-sb",
+            "kind": "polyline",
+            "points": [
+              [
+                0.98681,
+                -1.67449,
+                0.145
+              ],
+              [
+                0.9828,
+                -1.63889,
+                0.145
+              ],
+              [
+                0.97097,
+                -1.60507,
+                0.145
+              ],
+              [
+                0.9519,
+                -1.57473,
+                0.145
+              ],
+              [
+                0.92657,
+                -1.5494,
+                0.145
+              ],
+              [
+                0.89623,
+                -1.53033,
+                0.145
+              ],
+              [
+                0.86241,
+                -1.5185,
+                0.145
+              ],
+              [
+                0.82681,
+                -1.51449,
+                0.145
+              ],
+              [
+                0.79121,
+                -1.5185,
+                0.145
+              ],
+              [
+                0.75739,
+                -1.53033,
+                0.145
+              ],
+              [
+                0.72705,
+                -1.5494,
+                0.145
+              ],
+              [
+                0.70172,
+                -1.57473,
+                0.145
+              ],
+              [
+                0.68265,
+                -1.60507,
+                0.145
+              ],
+              [
+                0.67082,
+                -1.63889,
+                0.145
+              ],
+              [
+                0.66681,
+                -1.67449,
+                0.145
+              ],
+              [
+                0.67082,
+                -1.71009,
+                0.145
+              ],
+              [
+                0.68265,
+                -1.74391,
+                0.145
+              ],
+              [
+                0.70172,
+                -1.77425,
+                0.145
+              ],
+              [
+                0.72705,
+                -1.79958,
+                0.145
+              ],
+              [
+                0.75739,
+                -1.81865,
+                0.145
+              ],
+              [
+                0.79121,
+                -1.83048,
+                0.145
+              ],
+              [
+                0.82681,
+                -1.83449,
+                0.145
+              ],
+              [
+                0.86241,
+                -1.83048,
+                0.145
+              ],
+              [
+                0.89623,
+                -1.81865,
+                0.145
+              ],
+              [
+                0.92657,
+                -1.79958,
+                0.145
+              ],
+              [
+                0.9519,
+                -1.77425,
+                0.145
+              ],
+              [
+                0.97097,
+                -1.74391,
+                0.145
+              ],
+              [
+                0.9828,
+                -1.71009,
+                0.145
+              ],
+              [
+                0.98681,
+                -1.67449,
+                0.145
+              ]
+            ],
+            "color": "rgb(169,80,26)",
+            "width": 6,
+            "tracks": {
+              "opacity": [
+                [
+                  260.9667,
+                  0
+                ],
+                [
+                  261.2667,
+                  0.94,
+                  "smooth"
+                ],
+                [
+                  264.8667,
+                  0.94
+                ],
+                [
+                  265.5167,
+                  0,
+                  "smooth"
+                ]
+              ],
+              "width": {
+                "base": 6,
+                "add": [
+                  {
+                    "signal": "pulse-mark-b038",
+                    "out": "scale",
+                    "gain": 12
+                  }
+                ]
+              }
+            },
+            "_why": "EXEC-B038-PARITY J5b: orange ring at the speedboat tray pin, \"its mark stays put\" made clear (Hadi Doc 2026-12-07; scene.py:168 ellipse (169,80,26), enlarged to plan v3.2 >=34px@720p, >=6px stroke); on film 263.10-263.40, off 267.00-267.65 (cut 250.85-251.15 / 254.75-255.40)"
+          },
+          {
+            "id": "foot-line-sb",
+            "kind": "line",
+            "from": "pinSB",
+            "to": "tipSB",
+            "color": "rgb(169,80,26)",
+            "width": 3,
+            "dash": [
+              6,
+              5
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  260.9667,
+                  0
+                ],
+                [
+                  261.2667,
+                  0.94,
+                  "smooth"
+                ],
+                [
+                  264.8667,
+                  0.94
+                ],
+                [
+                  265.5167,
+                  0.66,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  0.66
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
               ]
             },
-            "_why": "EXEC-B036-PARITY I6: right angle between the tray axis and straight-up, drawn on \"perpendicular\" (live onset 256.273), held; marks sit at the origin as in scene.py corners (not the speedboat foot)"
+            "_why": "EXEC-B038-PARITY J5b: dashed foot line pin->tip (scene.py:166); bright with the ring, then the cut lift dash (scene.py:162, alpha 168/255) until the boats leave film 272.32-273.82"
+          },
+          {
+            "id": "foot-line-hb",
+            "kind": "line",
+            "from": "pinHB",
+            "to": "tipHB",
+            "color": "rgb(29,87,76)",
+            "width": 3,
+            "dash": [
+              6,
+              5
+            ],
+            "tracks": {
+              "opacity": [
+                [
+                  260.9667,
+                  0
+                ],
+                [
+                  261.2667,
+                  0.66,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  0.66
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B038-PARITY J5b: teal dashed line under the houseboat pin->tip (scene.py:162 lift dash), exits with the boats film 272.32-273.82"
+          },
+          {
+            "id": "foot-dot-sb",
+            "kind": "dots",
+            "names": [
+              "pinSB"
+            ],
+            "dotPx": 5,
+            "color": "rgb(169,80,26)",
+            "tracks": {
+              "opacity": [
+                [
+                  260.9667,
+                  0
+                ],
+                [
+                  261.2667,
+                  1,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  1
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
+              ],
+              "scale": {
+                "base": 1,
+                "add": [
+                  {
+                    "signal": "pulse-mark-b038",
+                    "out": "scale",
+                    "gain": 1
+                  }
+                ]
+              }
+            },
+            "_why": "EXEC-B038-PARITY J5b: dot on the speedboat tray pin (scene.py:162); pulses on \"mark\""
+          },
+          {
+            "id": "foot-dot-hb",
+            "kind": "dots",
+            "names": [
+              "pinHB"
+            ],
+            "dotPx": 5,
+            "color": "rgb(29,87,76)",
+            "tracks": {
+              "opacity": [
+                [
+                  260.9667,
+                  0
+                ],
+                [
+                  261.2667,
+                  1,
+                  "smooth"
+                ],
+                [
+                  270.1867,
+                  1
+                ],
+                [
+                  271.6867,
+                  0,
+                  "smooth"
+                ]
+              ]
+            },
+            "_why": "EXEC-B038-PARITY J5b: dot on the houseboat tray pin (scene.py:162)"
           },
           {
             "kind": "plane",
@@ -3009,7 +3388,17 @@
                   0,
                   "standard"
                 ]
-              ]
+              ],
+              "width": {
+                "base": 4,
+                "add": [
+                  {
+                    "signal": "pulse-axis-b038",
+                    "out": "scale",
+                    "gain": 8
+                  }
+                ]
+              }
             },
             "_why": "vertical Speed axis from the tray ORIGIN, perpendicular to History and Size; fades in voice+3.9..+4.4 (cut 242.38-242.88, film 254.633-255.133), cut colour/width/height measured at cut 243.48 | EXEC-B036-PARITY-R2 (was sbBase->axTop, popped in fully grown at film 258.6) | B039: fades as the 13-ray map grows",
             "head": {
@@ -3052,7 +3441,7 @@
                 "base": 1,
                 "add": [
                   {
-                    "signal": "pulse-axis-b038",
+                    "signal": "pulse-speed-b038",
                     "out": "scale",
                     "gain": 0.75
                   }
@@ -3154,11 +3543,6 @@
               "scale": {
                 "base": 1,
                 "add": [
-                  {
-                    "signal": "pulse-directions-b038",
-                    "out": "scale",
-                    "gain": 1
-                  },
                   {
                     "signal": "pulse-houseboat-b037",
                     "out": "scale",
@@ -3275,11 +3659,16 @@
                     "signal": "pulse-speedboat-b037",
                     "out": "scale",
                     "gain": 1
+                  },
+                  {
+                    "signal": "pulse-speedboat-b038",
+                    "out": "scale",
+                    "gain": 1
                   }
                 ]
               }
             },
-            "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038)"
+            "_why": "speedboat lifts on SPEED to [6,2,3] by 248 (one eased move) | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | R2: hull at pin -/+1.09*camera right (scene.py:179), cut framing | EXEC-B037-PARITY J3: lift moved into B037, z0.13->2.30 film 257.29-258.29 with the grid, ->2.99 by 262.55 (cut 245.04-250.71); +0.30 to tip-speedboat is plan J5a (B038) | EXEC-B038-PARITY J5a: +0.30 extra rise film 263.43-264.61 (cut 251.18-252.36, spatial.py extra) to tip-speedboat z3.28977"
           },
           {
             "id": "chip-c62",
@@ -3447,17 +3836,7 @@
                   0,
                   "standard"
                 ]
-              ],
-              "scale": {
-                "base": 1,
-                "add": [
-                  {
-                    "signal": "pulse-speed-b038",
-                    "out": "scale",
-                    "gain": 1
-                  }
-                ]
-              }
+              ]
             },
             "_why": "speedboat values chip from the cut (CP-O1); cross-fades 0.2 s between values; no houseboat chip (cut has none) | hangs just below the speedboat as in the cut (off the book corner), rides with it on the lift | B039: fades as the 13-ray map grows, as in cut 260-263 (speedboat leaves, its lift becomes the map's stem) | EXEC-B037-PARITY J4b: [6,2,3] from film 259.99 (cut 248.04), chip gone 262.02-262.52 (plan J4b)"
           }
@@ -3983,7 +4362,7 @@
             "kind": "arrow",
             "from": "origin",
             "to": "tip-speedboat",
-            "color": "#b8611f",
+            "color": "#6d3c0d",
             "width": 14,
             "head": {
               "length": 30,
@@ -4008,7 +4387,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow"
           },
           {
             "id": "tipdot-speedboat",
@@ -5257,26 +5636,26 @@
     "pulse-speed-b038": {
       "type": "pulse",
       "at": "say-speed-b038",
-      "amount": 0.4,
+      "amount": 0.2,
       "attack": 0.08,
       "release": 0.35,
-      "mention": "B038 \"Speed\": the [6,2,3] chip carries the speed value (whisper base.en +0.10 s)"
+      "mention": "B038 \"Speed\" (live onset 267.82): pulse peak onset-20ms (plan J6)"
     },
     "pulse-axis-b038": {
       "type": "pulse",
       "at": "say-axis-b038",
-      "amount": 0.4,
+      "amount": 0.2,
       "attack": 0.08,
       "release": 0.35,
-      "mention": "B038 \"axis\": the SPEED axis label (whisper base.en +0.10 s)"
+      "mention": "B038 \"axis\" (live onset 269.96): pulse peak onset-20ms (plan J6)"
     },
     "pulse-directions-b038": {
       "type": "pulse",
       "at": "say-directions-b038",
-      "amount": 0.3,
+      "amount": 0.2,
       "attack": 0.08,
       "release": 0.35,
-      "mention": "B038 \"both directions on the tray\": houseboat sits on the tray directions (whisper base.en +0.10 s)"
+      "mention": "B038 \"directions\" (live onset 271.68): pulse peak onset-20ms (plan J6)"
     },
     "pulse-speedboat-b037": {
       "type": "pulse",
@@ -5293,14 +5672,41 @@
       "attack": 0.08,
       "release": 0.35,
       "mention": "B037 \"houseboat\" (live onset 262.66): pulse peak onset-20ms (plan J6)"
+    },
+    "pulse-speedboat-b038": {
+      "type": "pulse",
+      "at": "say-speedboat-b038",
+      "amount": 0.2,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B038 \"speedboat\" (live onset 264.88): pulse peak onset-20ms (plan J6)"
+    },
+    "pulse-mark-b038": {
+      "type": "pulse",
+      "at": "say-mark-b038",
+      "amount": 0.2,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B038 \"mark\" (live onset 266.12): pulse peak onset-20ms (plan J6)"
+    },
+    "pulse-perpendicular-b038": {
+      "type": "pulse",
+      "at": "say-perpendicular-b038",
+      "amount": 0.2,
+      "attack": 0.08,
+      "release": 0.35,
+      "mention": "B038 \"perpendicular\" (live onset 270.74): pulse peak onset-20ms (plan J6)"
     }
   },
   "cues": {
-    "say-speed-b038": 265.7419,
-    "say-axis-b038": 267.7019,
-    "say-directions-b038": 269.6019,
+    "say-speed-b038": 267.8,
+    "say-axis-b038": 269.94,
+    "say-directions-b038": 271.66,
     "say-speedboat-b037": 260.68,
-    "say-houseboat-b037": 262.64
+    "say-houseboat-b037": 262.64,
+    "say-speedboat-b038": 264.86,
+    "say-mark-b038": 266.1,
+    "say-perpendicular-b038": 270.72
   },
   "tracks": {},
   "assets": {
@@ -6926,6 +7332,23 @@
               2.99
             ],
             "standard"
+          ],
+          [
+            263.43,
+            [
+              0.11565,
+              -2.50054,
+              2.99
+            ]
+          ],
+          [
+            264.61,
+            [
+              0.11565,
+              -2.50054,
+              3.28977
+            ],
+            "standard"
           ]
         ],
         "sbChip": [
@@ -7129,6 +7552,23 @@
               0.11565,
               -2.50054,
               2.99
+            ],
+            "standard"
+          ],
+          [
+            263.43,
+            [
+              0.11565,
+              -2.50054,
+              2.99
+            ]
+          ],
+          [
+            264.61,
+            [
+              0.11565,
+              -2.50054,
+              3.28977
             ],
             "standard"
           ]
@@ -7998,6 +8438,23 @@
               0.82681,
               -1.67449,
               2.99
+            ],
+            "standard"
+          ],
+          [
+            263.43,
+            [
+              0.82681,
+              -1.67449,
+              2.99
+            ]
+          ],
+          [
+            264.61,
+            [
+              0.82681,
+              -1.67449,
+              3.28977
             ],
             "standard"
           ]
