@@ -7,7 +7,7 @@
    "id": "B066",
    "unit": "U05",
    "start": 432.803582,
-   "end": 441.039,
+   "end": 439.475082,
    "arc": "ARC-9",
    "written": {
     "narration": "At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age."
@@ -31,7 +31,7 @@
   {
    "id": "B067",
    "unit": "U05",
-   "start": 441.039,
+   "start": 439.475082,
    "end": 446.369,
    "arc": "ARC-9",
    "written": {
@@ -134,7 +134,7 @@
     ],
     "time": [
      430.670249,
-     438.905667
+     437.341749
     ],
     "why": "SKEL-B066: caption card = the approved words, on black, until picture layers land."
    },
@@ -149,7 +149,7 @@
      720
     ],
     "time": [
-     438.905667,
+     437.341749,
      444.235667
     ],
     "why": "SKEL-B067: caption card = the approved words, on black, until picture layers land."
@@ -251,11 +251,11 @@
     "id": "voice-b067",
     "asset": "ravi-b067",
     "time": [
-     441.289,
-     446.169333
+     439.725082,
+     444.605415
     ],
     "gain": 0.891,
-    "why": "B067 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B067 line, Ravi placeholder SKEL-FIX-B067: onset = B066 speech end 439.268415 + 0.650 gap (clip lead 0.193333 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s speech-only in band, 5.12 at -40dB). Clip start = beat start + 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b067",

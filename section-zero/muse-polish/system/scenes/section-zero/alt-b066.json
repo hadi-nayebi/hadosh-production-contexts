@@ -1,7 +1,8 @@
 {
  "_readme": [
   "A/B variants for B066 (ALT-ADD-B066 row 5267, Hadi 2026-12-11 21:29/22:23: countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-11: fork/rejoin re-pinned to current staging clock (B066 start 434.309 / B067 start 441.039 in staging b066-071 fragment, was prep scene times 436.612/443.612, delta -2.303 s); option B beat unit U05 from that skeleton beat; slot 6.730 s, option b length 7.10 s (+0.37 s rejoin shift if B picked, default A +0).",
-  "SKEL-FIX-B066: fork re-pinned 434.309 -> 432.803582 (= new B066 start; B065 speech end 432.564394 + 0.650 gap - lead 0.160812 - 0.25); rejoin 441.039 unchanged (B067 start unchanged)."
+  "SKEL-FIX-B066: fork re-pinned 434.309 -> 432.803582 (= new B066 start; B065 speech end 432.564394 + 0.650 gap - lead 0.160812 - 0.25); rejoin 441.039 unchanged (B067 start unchanged).",
+  "SKEL-FIX-B067: rejoin 441.039 -> 439.475082 (= new B067 start; B066 speech end 439.268415 + 0.650 gap - lead 0.193333 - 0.25); fork 432.803582 unchanged."
  ],
  "assets": {
   "alt-b066-b-cap": {
@@ -118,7 +119,7 @@
      "why": "Exactly 1 phrase change, +\"very\"; emphasis matches zoom to the house arrow's tip / local homes map (floor area/age, ARC-9), same meaning, lifts pace 4.59 -> 5.32 syl/s. Length 7.10 = 0.25 lead + 6.65 take + 0.2 tail, 0.10 s over the beat's own 7.000 s, so picking B shifts everything after the rejoin by +0.10 s (player handles it); ALT-ADD runtime cost 0 s of the 20:00 cap until sequenced/decided."
     }
    ],
-   "rejoin": 441.039,
+   "rejoin": 439.475082,
    "rejoin_beat": "B067",
    "why": "B066 wording: A = current line (\"At the tip of the house arrow, we have a local map again. We can compare homes by floor area and age.\"); B = \"At the very tip of the house arrow, we have a local map again. We can compare homes by floor area and age.\" — one word matches the zoom to the tip and lifts pace 4.59 -> 5.32 syl/s. Hadi picks in the video."
   }

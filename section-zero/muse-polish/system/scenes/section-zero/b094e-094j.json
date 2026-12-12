@@ -283,8 +283,8 @@
   },
   "ravi-b094f": {
    "src": "assets/audio/voice/placeholder-ravi/B094f_ravi.wav",
-   "sha256": "7737105c5f2e6c8f915dcbc740f2d861b5de74662bebc00cb2b0b44d4019a520",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B094f exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "6636c007bc19574060a2cc1bb043ee9ad081d1f5e081781bf30e0d0df072e460",
+   "note": "Ravi TTS placeholder re-take (SKEL-FIX-B094f-WORDS, words == final_script B094f exactly, comma-pause hint after ness, speed 130, not time-stretched, ASR hears Ness/House Ness). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b094f": {
    "src": "assets/skeleton/captions/B094f.png",
@@ -354,10 +354,10 @@
     "asset": "ravi-b094f",
     "time": [
      690.398,
-     694.785792
+     694.875958
     ],
     "gain": 0.891,
-    "why": "B094f line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B094f line, Ravi placeholder re-take (SKEL-FIX-B094f-WORDS: ASR heard ness as nest; comma-pause pronunciation hint, same words, speed 130, pace 5.11 syl/s at -35 dB), back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b094f",

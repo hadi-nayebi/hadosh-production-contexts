@@ -1,0 +1,125 @@
+{
+ "_readme": [
+  "A/B variants for B077 (ALT-ADD-B077 row 5383, Hadi 2026-12-11 21:29/22:23: alternative transcripts/audio coexist; small A/B countdown circles in corner/control row before fork, no pop-up cards, circles reappear briefly at rejoin). Schema: compiler/v2/VARIANTS.md. Option A is the film itself (inline, default); B is a complete beat container on its own local clock (0 = fork). LANDED via stage queue 2026-12-12: fork/rejoin re-pinned at current staging skeleton clock (B077 start 494.656 / B078 start 501.246, b076-080 07a7ef94; prep/manifest times 494.656/501.246); option-b beat unit U05; slot 6.59 s, option b length 6.89 s (+0.3 s vs slot if B picked, default A +0)."
+ ],
+ "variants": {
+  "alt-b077": {
+   "why": "B077 wording: A = current line (28 syl, cut pace 5.75 syl/s above band); B drops 'and we' for 'to' (27 syl, Ravi take 4.97 syl/s speech-only in band 4.8-5.4) so the wood/brick/stone list lands sooner against the three material arrows. Hadi picks in the video.",
+   "job": "ALT-ADD-B077",
+   "fork_beat": "B077",
+   "rejoin_beat": "B078",
+   "fork": 494.656,
+   "rejoin": 501.246,
+   "default": "a",
+   "decided": null,
+   "options": [
+    {
+     "id": "a",
+     "label": "A · now",
+     "inline": true,
+     "beats": [
+      "B077"
+     ],
+     "why": "The current film: B077 in b076-080.json, OLD wording stays default, never replaced: \"The materials set them apart. Follow those small differences and we find directions for wood, brick, and stone.\""
+    },
+    {
+     "id": "b",
+     "label": "B · “differences to find”",
+     "picture": "own",
+     "length": 6.89,
+     "why": "Exactly one wording change: 'and we find' -> 'to find' (28->27 syl), same meaning, tightens clause; pace in band on the Ravi ALT take, never time-stretched. 'small differences' kept (echoes B075a, teaches difference->direction).",
+     "src": "src: jobs/ctx/5383.md ALT-ADD-B077 (from TX-B077 row 5200); context/B077.md AUDIO/EVENTS/CONCEPTS C076-080-2; final_script.json B075a/B076/B077/B078; HADI_ARC_20261211-1635.md ARC-9; hadi-chat 2026-12-11 21:10 TX + 21:29 ALT",
+     "beats": [
+      {
+       "id": "B077",
+       "unit": "U05",
+       "start": 0,
+       "end": 6.89,
+       "arc": "ARC-9",
+       "written": {
+        "narration": "The materials set them apart. Follow those small differences to find directions for wood, brick, and stone."
+       },
+       "visual": {
+        "layers": [
+         {
+          "layer": "alt-b077-b-black"
+         },
+         {
+          "layer": "alt-b077-b-cap"
+         }
+        ]
+       },
+       "audio": {
+        "voice": "voice-alt-b077-b",
+        "pace_syll_s": 4.97
+       }
+      }
+     ],
+     "nodes": [
+      {
+       "id": "alt-b077-b-black",
+       "type": "image",
+       "asset": "skel-black",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.89
+       ],
+       "why": "own picture: black under the caption (skeleton layer)"
+      },
+      {
+       "id": "alt-b077-b-cap",
+       "type": "image",
+       "asset": "alt-b077-b-cap",
+       "box": [
+        0,
+        0,
+        1280,
+        720
+       ],
+       "time": [
+        0,
+        6.89
+       ],
+       "why": "caption card = this option's words"
+      }
+     ],
+     "audio": [
+      {
+       "id": "voice-alt-b077-b",
+       "asset": "alt-b077-b-voice",
+       "time": [
+        0.25,
+        6.69
+       ],
+       "gain": 0.891,
+       "why": "this option's line, same 0.25 s lead and -1 dB gain as the skeleton beat",
+       "voices": {
+        "hadi": null,
+        "ravi": "alt-b077-b-voice",
+        "previous": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "assets": {
+  "alt-b077-b-voice": {
+   "src": "assets/audio/voice/alt/B077-b_ravi.wav",
+   "sha256": "280686358dbf57a8188ab090f451c94d5fb315c192db77da17e24963c9cd1e3b",
+   "note": "Ravi TTS draft for A/B (tts speak --speed 105, words exactly as the option's narration, not time-stretched, never fal/clone; manual recount 27 syl (The1 ma-te-ri-als4 set1 them1 a-part2 Fol-low2 those1 small1 dif-fer-en-ces4 to1 find1 di-rec-tions3 for1 wood1 brick1 and1 stone1) / 5.43 s speech-only at -35 dBFS (10 ms RMS, gaps<0.15 merged, segments 0.12-1.46/2.03-2.50/2.69-6.31, pauses 0.57+0.19 excluded; re-measured at landing, prep-review canonical) = 4.97 syl/s, band 4.8-5.4; 48 kHz mono 24-bit, 6.44 s file, speech RMS -20.1 dBFS, peak -1.73 dBFS). Named like the future clone take B077-b_hadi.wav, a one-for-one swap only if Hadi approves this wording."
+  },
+  "alt-b077-b-cap": {
+   "src": "assets/alt/captions/B077-b.png",
+   "sha256": "b6fb470952fedebf7fcba5462e663727160fd15bdfd8cc30f5e1209667b2ad77",
+   "note": "A/B option caption card on black, header 'B077 · ARC-9 · version B', NEW wording verbatim (skeleton placeholder; final render has no burned captions)"
+  }
+ }
+}

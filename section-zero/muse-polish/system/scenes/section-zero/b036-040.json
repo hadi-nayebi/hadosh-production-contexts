@@ -2349,7 +2349,7 @@
             "from": "tipSB",
             "to": "sb",
             "color": "rgb(153,77,31)",
-            "width": 3,
+            "width": 4,
             "tracks": {
               "opacity": [
                 [
@@ -2383,7 +2383,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "leader-houseboat",
@@ -2391,7 +2391,7 @@
             "from": "tipHB",
             "to": "hb",
             "color": "rgb(29,87,76)",
-            "width": 3,
+            "width": 4,
             "tracks": {
               "opacity": [
                 [
@@ -2414,7 +2414,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "origin-dot",
@@ -3962,7 +3962,7 @@
             "from": "origin",
             "to": "tip-speedboat",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -3990,17 +3990,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-houseboat-halo",
@@ -4008,7 +4008,7 @@
             "from": "origin",
             "to": "tip-houseboat",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4030,11 +4030,11 @@
                 "base": [
                   [
                     281.936667,
-                    12
+                    15
                   ],
                   [
                     282.616667,
-                    16,
+                    20,
                     "smoothstep"
                   ]
                 ],
@@ -4042,12 +4042,12 @@
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-canoe-halo",
@@ -4055,7 +4055,7 @@
             "from": "origin",
             "to": "tip-canoe",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4092,17 +4092,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-galleon-halo",
@@ -4110,7 +4110,7 @@
             "from": "origin",
             "to": "tip-galleon",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4147,17 +4147,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-yacht-halo",
@@ -4165,7 +4165,7 @@
             "from": "origin",
             "to": "tip-yacht",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4202,17 +4202,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-kayak-halo",
@@ -4220,7 +4220,7 @@
             "from": "origin",
             "to": "tip-kayak",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4257,17 +4257,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-runabout-halo",
@@ -4275,7 +4275,7 @@
             "from": "origin",
             "to": "tip-runabout",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4312,17 +4312,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-longship-halo",
@@ -4330,7 +4330,7 @@
             "from": "origin",
             "to": "tip-longship",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4367,17 +4367,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-coracle-halo",
@@ -4385,7 +4385,7 @@
             "from": "origin",
             "to": "tip-coracle",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4422,17 +4422,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-carrack-halo",
@@ -4440,7 +4440,7 @@
             "from": "origin",
             "to": "tip-carrack",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4477,17 +4477,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-trireme-halo",
@@ -4495,7 +4495,7 @@
             "from": "origin",
             "to": "tip-trireme",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4532,17 +4532,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-hovercraft-halo",
@@ -4550,7 +4550,7 @@
             "from": "origin",
             "to": "tip-hovercraft",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4587,17 +4587,17 @@
                 ]
               ],
               "width": {
-                "base": 12,
+                "base": 15,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           },
           {
             "id": "ray-cutter-halo",
@@ -4605,7 +4605,7 @@
             "from": "origin",
             "to": "tip-cutter",
             "color": "#f8e7c6",
-            "width": 12,
+            "width": 15,
             "head": {
               "length": 24,
               "width": 22
@@ -4636,11 +4636,11 @@
                 "base": [
                   [
                     281.936667,
-                    12
+                    15
                   ],
                   [
                     282.616667,
-                    16,
+                    20,
                     "smoothstep"
                   ]
                 ],
@@ -4648,12 +4648,12 @@
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 12
+                    "gain": 15
                   }
                 ]
               }
             },
-            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22"
+            "_why": "cream halo, own node under every ink ray (was interleaving and washing rays pale) | EXEC-B039-PARITY J7b/D2: halo weight 12px (was 22), head 24x22 | ATOM-SPACE3D-LINES2-B036-B040: halo width 12->15 px, tracks.width.base/gain scaled with ray (halo:ray ratio 1.5 kept)"
           }
         ],
         "why": "B039: cream halos of the 13-ray map, drawn under all ink (cut 260-266 s look)"
@@ -4711,7 +4711,7 @@
             "from": "origin",
             "to": "tip-speedboat",
             "color": "#93461f",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -4739,17 +4739,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B038-PARITY J7b/D7: ray colour #6d3c0d (cut (109,60,13)), continuous with the B037/B038 arrow | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-speedboat",
@@ -4784,7 +4784,7 @@
             "from": "tip-speedboat",
             "to": "chipedge-speedboat",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4810,7 +4810,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-speedboat",
@@ -4852,7 +4852,7 @@
             "from": "origin",
             "to": "tip-houseboat",
             "color": "#288055",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -4874,11 +4874,11 @@
                 "base": [
                   [
                     281.936667,
-                    8
+                    10
                   ],
                   [
                     282.616667,
-                    12,
+                    15,
                     "smoothstep"
                   ]
                 ],
@@ -4886,7 +4886,7 @@
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               },
@@ -4902,7 +4902,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b: opacity 1 from film 273.217, no double-fade (carried from B038) | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-houseboat",
@@ -4928,7 +4928,7 @@
             "from": "tip-houseboat",
             "to": "chipedge-houseboat",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4943,7 +4943,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-houseboat",
@@ -4985,7 +4985,7 @@
             "from": "origin",
             "to": "tip-canoe",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5022,17 +5022,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-canoe",
@@ -5070,7 +5070,7 @@
             "from": "tip-canoe",
             "to": "chipedge-canoe",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5096,7 +5096,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-canoe",
@@ -5138,7 +5138,7 @@
             "from": "origin",
             "to": "tip-galleon",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5175,17 +5175,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-galleon",
@@ -5223,7 +5223,7 @@
             "from": "tip-galleon",
             "to": "chipedge-galleon",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5249,7 +5249,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-galleon",
@@ -5291,7 +5291,7 @@
             "from": "origin",
             "to": "tip-yacht",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5328,17 +5328,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-yacht",
@@ -5376,7 +5376,7 @@
             "from": "tip-yacht",
             "to": "chipedge-yacht",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5402,7 +5402,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-yacht",
@@ -5444,7 +5444,7 @@
             "from": "origin",
             "to": "tip-kayak",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5481,17 +5481,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-kayak",
@@ -5529,7 +5529,7 @@
             "from": "tip-kayak",
             "to": "chipedge-kayak",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5555,7 +5555,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-kayak",
@@ -5597,7 +5597,7 @@
             "from": "origin",
             "to": "tip-runabout",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5634,17 +5634,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-runabout",
@@ -5682,7 +5682,7 @@
             "from": "tip-runabout",
             "to": "chipedge-runabout",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5708,7 +5708,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-runabout",
@@ -5750,7 +5750,7 @@
             "from": "origin",
             "to": "tip-longship",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5787,17 +5787,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-longship",
@@ -5835,7 +5835,7 @@
             "from": "tip-longship",
             "to": "chipedge-longship",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5861,7 +5861,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-longship",
@@ -5903,7 +5903,7 @@
             "from": "origin",
             "to": "tip-coracle",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -5940,17 +5940,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-coracle",
@@ -5988,7 +5988,7 @@
             "from": "tip-coracle",
             "to": "chipedge-coracle",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -6014,7 +6014,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-coracle",
@@ -6056,7 +6056,7 @@
             "from": "origin",
             "to": "tip-carrack",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -6093,17 +6093,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-carrack",
@@ -6141,7 +6141,7 @@
             "from": "tip-carrack",
             "to": "chipedge-carrack",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -6167,7 +6167,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-carrack",
@@ -6209,7 +6209,7 @@
             "from": "origin",
             "to": "tip-trireme",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -6246,17 +6246,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-trireme",
@@ -6294,7 +6294,7 @@
             "from": "tip-trireme",
             "to": "chipedge-trireme",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -6320,7 +6320,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-trireme",
@@ -6362,7 +6362,7 @@
             "from": "origin",
             "to": "tip-hovercraft",
             "color": "#27535b",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -6399,17 +6399,17 @@
                 ]
               ],
               "width": {
-                "base": 8,
+                "base": 10,
                 "add": [
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               }
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J2 (PLN-B042 D3/D6, ARC-4): non-pair dims on the one focus ease film 284.07->284.75 (node 281.936667->282.616667) to ray alpha 0.26 / tag alpha 0.30 (flower.py:40,47); alpha only, all 13 rays+tags stay | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-hovercraft",
@@ -6447,7 +6447,7 @@
             "from": "tip-hovercraft",
             "to": "chipedge-hovercraft",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -6473,7 +6473,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-hovercraft",
@@ -6515,7 +6515,7 @@
             "from": "origin",
             "to": "tip-cutter",
             "color": "#c18324",
-            "width": 8,
+            "width": 10,
             "head": {
               "length": 20,
               "width": 18
@@ -6546,11 +6546,11 @@
                 "base": [
                   [
                     281.936667,
-                    8
+                    10
                   ],
                   [
                     282.616667,
-                    12,
+                    15,
                     "smoothstep"
                   ]
                 ],
@@ -6558,7 +6558,7 @@
                   {
                     "signal": "pulse-arrows-b041",
                     "out": "scale",
-                    "gain": 8
+                    "gain": 10
                   }
                 ]
               },
@@ -6574,7 +6574,7 @@
                 ]
               ]
             },
-            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps"
+            "_why": "cut 270 s: thick dark teal rays (orange speedboat, green houseboat+cutter); w6 ink over w10 cream halo | BA-B039: pair stays teal until B042 names it | EXEC-B039-PARITY J7b/D2: ray weight 8px ink (was 14), head 20x18 | EXEC-B041 J2/J4 (PLN-B041 D2/D5, ARC-4): entry colour frozen to cut B040 exit (houseboat green 40,128,85 / cutter amber 193,131,36 / speedboat orange 147,70,31 / rest ink 39,83,91); width pulse +10% on \"arrows\" only, no \"same\" pulse (answer must stay open until B042) | EXEC-B042 J3 (PLN-B042 D3, ARC-4): pair ray eases to green (32,95,77) at 1.5x width on the one focus ease film 284.07->284.75 (node 281.936667->282.616667); entry colour eases, never snaps | ATOM-SPACE3D-LINES2-B036-B040: width 8->10 px at 720p, tracks.width.base/gain 8->10 (SPACE3D.md line_weight rays >=10; phone 3.22 px)"
           },
           {
             "id": "tipdot-cutter",
@@ -6603,7 +6603,7 @@
             "from": "tip-cutter",
             "to": "chipedge-cutter",
             "color": "#27535b",
-            "width": 3,
+            "width": 4,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -6618,7 +6618,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px) | ATOM-SPACE3D-LINES2-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight leaders >=4; phone 1.29 px)"
           },
           {
             "id": "chip-cutter",
