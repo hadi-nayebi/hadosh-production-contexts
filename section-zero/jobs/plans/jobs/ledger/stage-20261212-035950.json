@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "SKEL-FIX-B086a-B086b-SMALL",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "skel-fix/done-unreviewed: gap B086->B086a 0.627->0.650 (B086a+ chain +0.022917 s, 23 files); B086b caption boundary = voice-b086b start - 2.133333 (was +0.059 late); music_fill regenerated, validator ",
+  "files": [
+   "system/scenes/section-zero/alt-b086.json",
+   "system/scenes/section-zero/alt-b086b.json",
+   "system/scenes/section-zero/alt-b086d.json",
+   "system/scenes/section-zero/alt-b087.json",
+   "system/scenes/section-zero/alt-b089.json",
+   "system/scenes/section-zero/alt-b092a.json",
+   "system/scenes/section-zero/alt-b093.json",
+   "system/scenes/section-zero/alt-b094a.json",
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b083-086a.json",
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "ca0d91c5f38fdb17b41999212e9cf1c6fce48b68"
+ }
+]

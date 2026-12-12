@@ -1,0 +1,211 @@
+[
+ {
+  "job_id": "ATOM-B045-CAPTION-LEGIBILITY",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6021.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B045 caption contrast 2.02:1 (p90 1.08) at 296.5/299.5/301.9; no existing picture-backed caption treatment to copy -> no change, follow-up decision named"
+  ],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "timestamp fix 03:59",
+  "enqueued_at": 1797065960.333718
+ },
+ {
+  "job_id": "GAPCLOSE-B043-0313-R",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "jobs/ctx/6026.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "B043.md": [
+    57721,
+    63836
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B043: re-close 3 reopened lines with new measurements (staging B043->B044 gap 0.633+B044 lead, flagged; mint plates = art.py teal plaque palette; 0.5 s cut strip pass + 390px phone check); gaps_open 3->0",
+  "enqueued_at": 1797065968.0717154
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-B049-ANCHOR",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6014.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "verify/done: REVIEW yes/new: B049 bar-9 downbeat on voice onset 315.5298 (err +0.00003 s), cue edit generic, no-cue identical, validator 0 err",
+   "verify/done: REVIEW timestamp fix 03:59"
+  ],
+  "stage": "verify",
+  "status": "done",
+  "what": "REVIEW status-line time 03:59",
+  "enqueued_at": 1797065983.0640895
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-035950.json"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch ca0d91c ledger (1 jobs)",
+  "enqueued_at": 1797065990.4428992
+ },
+ {
+  "job_id": "TLDR-0357",
+  "author": "ravi",
+  "files": [
+   "context/B008.md",
+   "context/B014.md",
+   "context/B051.md",
+   "context/B053.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6042.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "B008.md": [
+    19934,
+    20042
+   ],
+   "B014.md": [
+    21491,
+    21590
+   ],
+   "B051.md": [
+    25625,
+    25642
+   ],
+   "B053.md": [
+    34861,
+    34988
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "close B008/B014/B051/B053 gap lines PLAN-decides; lessons L-141-143; HQ ack",
+  "enqueued_at": 1797066056.063924
+ },
+ {
+  "job_id": "SKEL-B051",
+  "author": "ravi",
+  "files": [
+   "context/B051.md",
+   "jobs/ctx/3180.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797066093.772204
+ },
+ {
+  "job_id": "SKEL-B052",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3186.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797066094.349232
+ },
+ {
+  "job_id": "MANIFESTO-0400",
+  "author": "ravi",
+  "files": [
+   "context/B046.md",
+   "context/B065.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6044.md",
+   "manifesto/20261212-04.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B046.md": [
+    46819,
+    47466
+   ],
+   "B065.md": [
+    21505,
+    22014
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797066097.2516997
+ },
+ {
+  "job_id": "SYNC-MERGE-0402",
+  "author": "ravi",
+  "files": [
+   "context/B082d.md",
+   "context/B094g.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B082d.md": [
+    24769,
+    24769
+   ],
+   "B094g.md": [
+    19175,
+    19175
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0402",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
