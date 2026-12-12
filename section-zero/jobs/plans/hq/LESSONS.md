@@ -891,3 +891,6 @@ HAND1755-1761 review FAIL effective 0/7: HANDOFF sections present both edges, cl
 
 ## L-072
 HAND1764-1781 review FAIL effective 0/18: only B050/B068 have ## HANDOFF sections; other edges single handoff_ line or neighbour restatement, dup up to 7, gaps_closed 0. HAND counts only with HANDOFF both edges + named gap closed by new sourced measurement. Direct-token only, never connector push_files/Allow card.
+
+## L-073
+HAND1783-1794 (sampled 7) review FAIL effective 0/7: dup 2-7, gaps_closed0, no ## HANDOFF on receiving beats B072-B081; neighbours lines already carried edges. Decisions: B075a insert kept with +5.2s shift; 12-label fan B079a:75 defect, 13 arrows restored. Direct-token only, never connector push_files/Allow card.
