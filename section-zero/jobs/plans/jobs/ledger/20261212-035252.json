@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "STD-B027",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/6035.md",
+   "jobs/ctx/6036.md",
+   "jobs/ctx/6037.md",
+   "knowledge/UPTAKE.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "Learning run: L-142, uptake, ATOM 6035-6037, HQ report",
+  "enqueued_at": 1797065406.6291454
+ },
+ {
+  "job_id": "SKEL-FIX-B083",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5340.md",
+   "jobs/ctx/5341.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW SKEL-FIX-B083+B084 rows 5340/5341: YES \u2014 gaps 1.999/1.006/0.892\u21920.650 measured, paces 4.89/4.86, ASR exact, B085+ \u22122.371980 exact, validator 0 err",
+  "enqueued_at": 1797065548.4205263
+ },
+ {
+  "job_id": "SYNC-MERGE-0352",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1531.md",
+   "jobs/ctx/1533.md",
+   "jobs/ctx/1535.md",
+   "jobs/ctx/1539.md",
+   "jobs/ctx/1564.md",
+   "jobs/ctx/1934.md",
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3152.md",
+   "jobs/ctx/3153.md",
+   "jobs/ctx/3154.md",
+   "jobs/ctx/3427.md",
+   "jobs/ctx/3428.md",
+   "jobs/ctx/3429.md",
+   "jobs/ctx/3430.md",
+   "jobs/ctx/4030.md",
+   "jobs/ctx/4050.md",
+   "jobs/ctx/4055.md",
+   "jobs/ctx/4056.md",
+   "jobs/ctx/4057.md",
+   "jobs/ctx/4061.md",
+   "jobs/ctx/4063.md",
+   "jobs/ctx/5019.md",
+   "jobs/ctx/5023.md",
+   "jobs/ctx/5026.md",
+   "jobs/ctx/5032.md",
+   "jobs/ctx/5035.md",
+   "jobs/ctx/5036.md",
+   "jobs/ctx/5037.md",
+   "jobs/ctx/5181.md",
+   "jobs/ctx/5185.md",
+   "jobs/ctx/5248.md",
+   "jobs/ctx/5961.md",
+   "jobs/ctx/6014.md",
+   "jobs/ctx/6023.md",
+   "jobs/ctx/6024.md",
+   "jobs/ctx/6025.md",
+   "jobs/ctx/6026.md",
+   "jobs/ctx/6027.md",
+   "jobs/ctx/6030.md",
+   "jobs/ctx/6032.md",
+   "jobs/ctx/6033.md",
+   "jobs/ctx/6034.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 42 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0352",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/AGENTS.md",
+   "context/COMPLETENESS.json",
+   "context/WORKER_BRIEF.md"
+  ],
+  "lines_added": 237,
+  "lines_removed": 202,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10248,
+    10266
+   ],
+   "WORKER_BRIEF.md": [
+    13311,
+    13558
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
