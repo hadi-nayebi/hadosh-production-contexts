@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "b094e-094j: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b094e-094j: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B094J-GAPS (row 5950, 2026-12-12): gaps (-35 dB d=0.05) B094i->B094j 0.449396 / B094j->B095 0.526146 -> 0.650 each; chain shifts B094j+ +0.200604, B095+ +0.123854 (total +0.324458 on B095 and every later fragment, alt, unit, duration); captions = voice start - 2.133333; takes unchanged, never time-stretched."
  ],
  "beats": [
   {
@@ -107,7 +108,7 @@
    "id": "B094i",
    "unit": "U07",
    "start": 704.909596,
-   "end": 710.537596,
+   "end": 710.7382,
    "arc": "ARC-14",
    "written": {
     "narration": "An invention is something new. One word carries it, new, and new plus ness is a real word."
@@ -131,8 +132,8 @@
   {
    "id": "B094j",
    "unit": "U07",
-   "start": 710.537596,
-   "end": 717.604596,
+   "start": 710.7382,
+   "end": 717.929054,
    "arc": "ARC-14",
    "written": {
     "narration": "Small and quick join too. Every ness arrow points one far way: the quality of being. That's where boatness pointed all along."
@@ -168,7 +169,7 @@
     ],
     "time": [
      679.719263,
-     715.471263
+     715.795721
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -248,7 +249,7 @@
     ],
     "time": [
      703.026263,
-     708.654263
+     708.854867
     ],
     "why": "SKEL-B094i: caption card = the approved words, on black, until picture layers land."
    },
@@ -263,8 +264,8 @@
      720
     ],
     "time": [
-     708.654263,
-     715.721263
+     708.854867,
+     716.045721
     ],
     "why": "SKEL-B094j: caption card = the approved words, on black, until picture layers land."
    }
@@ -413,8 +414,8 @@
     "id": "voice-b094j",
     "asset": "ravi-b094j",
     "time": [
-     710.787596,
-     717.600346
+     710.9882,
+     717.80095
     ],
     "gain": 0.891,
     "why": "B094j line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

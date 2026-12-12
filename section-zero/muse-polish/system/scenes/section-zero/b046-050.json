@@ -146,10 +146,10 @@
      720
     ],
     "time": [
-     300.045917,
+     303.53323,
      328.077251
     ],
-    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+    "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. Starts at B046 end (film 305.666563) so B046 keeps the B045 picture + b045-coords bracket it extends (SKEL-FIX-B046-BLACK-HANDOFF, GAPCLOSE-B046 6039)."
    },
    {
     "id": "b050-void",
@@ -180,7 +180,7 @@
     ],
     "time": [
      300.045917,
-     303.78323
+     303.53323
     ],
     "why": "SKEL-B046: caption card = the approved words, on black, until picture layers land."
    },
