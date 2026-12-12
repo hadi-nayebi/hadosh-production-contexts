@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "CTXREV-1243",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "context/B062.md",
+   "context/B065.md",
+   "context/B071.md",
+   "context/B081.md",
+   "context/B082.md",
+   "context/B086b.md",
+   "context/B086c.md",
+   "context/B092.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "context/B106.md",
+   "context/reports/REVIEW-CONVERGE-0935.md",
+   "context/reports/REVIEW-CONVERGE-1005.md",
+   "context/reports/REVIEW-MANIFESTO-1000.md",
+   "context/reports/REVIEW-TLDR-0942.md",
+   "context/reports/REVIEW-TLDR-1000.md",
+   "jobs/ctx/6946.md",
+   "jobs/ctx/6947.md",
+   "jobs/ctx/6948.md",
+   "jobs/ctx/6949.md"
+  ],
+  "lines_added": 261,
+  "lines_removed": 53,
+  "beat_bytes": {
+   "B061.md": [
+    121060,
+    121050
+   ],
+   "B062.md": [
+    83847,
+    83873
+   ],
+   "B065.md": [
+    120760,
+    120770
+   ],
+   "B071.md": [
+    107048,
+    107057
+   ],
+   "B081.md": [
+    121746,
+    121784
+   ],
+   "B082.md": [
+    103218,
+    104968
+   ],
+   "B086b.md": [
+    80745,
+    87553
+   ],
+   "B086c.md": [
+    70074,
+    78024
+   ],
+   "B092.md": [
+    131087,
+    131107
+   ],
+   "B094e.md": [
+    82626,
+    92602
+   ],
+   "B094f.md": [
+    84466,
+    86890
+   ],
+   "B106.md": [
+    76297,
+    76317
+   ],
+   "REVIEW-CONVERGE-0935.md": [
+    0,
+    1001
+   ],
+   "REVIEW-CONVERGE-1005.md": [
+    0,
+    879
+   ],
+   "REVIEW-MANIFESTO-1000.md": [
+    0,
+    1212
+   ],
+   "REVIEW-TLDR-0942.md": [
+    0,
+    1176
+   ],
+   "REVIEW-TLDR-1000.md": [
+    0,
+    1123
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "12 gaps closed B094e/B082/B086c/B086b plan-ready, REVIEW x5 yes, src:src sweep, L-265",
+  "enqueued_at": 1797098263.8083932
+ },
+ {
+  "job_id": "LAYER-B044-1",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/3139.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B044.md": [
+    71954,
+    73407
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "layer: B044 space",
+  "enqueued_at": 1797098468.557257
+ },
+ {
+  "job_id": "SYNC-MERGE-1302",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3187.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1303",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/desc_v0.json"
+  ],
+  "lines_added": 148,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

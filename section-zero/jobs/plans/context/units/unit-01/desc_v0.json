@@ -1,0 +1,85 @@
+{
+ "1": {
+  "t": "0.0-5.3s",
+  "moves": "Static wide workshop: closed book left, blank teal CRT right. CRT reveals LLM, book opens, WORDS drops/lands under the book, NUMBERS drops/lands centre-table; settled hold.",
+  "src": "src/B001.md:17,117-127; final_script.json:3-5"
+ },
+ "2": {
+  "t": "0.0-5.3s",
+  "moves": "Static wide workshop: closed book left, blank teal CRT right. CRT reveals LLM, book opens, WORDS drops/lands under the book, NUMBERS drops/lands centre-table; settled hold.",
+  "src": "src/B001.md:17,117-127; final_script.json:3-5"
+ },
+ "3": {
+  "t": "5.3-9.4s",
+  "moves": "NUMBERS exits; dictionary sheets turn twice; ENGLISH flies out of the open book, touches table, settles front centre-right beside WORDS; slight push-in.",
+  "src": "src/B002.md:20,58,92-101"
+ },
+ "4": {
+  "t": "9.4-14.6s",
+  "moves": "ENGLISH shrinks/fades out; green curl arrow draws WORDS -> numbers then fades; '1, 2, 3...' emerges at the computer, travels left, lands full-size centre table.",
+  "src": "src/B003.md:20,55,115-122"
+ },
+ "5": {
+  "t": "9.4-14.6s",
+  "moves": "ENGLISH shrinks/fades out; green curl arrow draws WORDS -> numbers then fades; '1, 2, 3...' emerges at the computer, travels left, lands full-size centre table.",
+  "src": "src/B003.md:20,55,115-122"
+ },
+ "6": {
+  "t": "14.6-16.1s",
+  "moves": "Held tableau; blank card fades in centre-table; pencil flies in from the right and draws a single dark squiggle/arc left-to-right on the card.",
+  "src": "src/B004.md:39-47,50"
+ },
+ "7": {
+  "t": "16.1-19.6s",
+  "moves": "Junction ring travels right along the drawn curve; the route forks into two dashed branches right of the ring; slow camera push-in.",
+  "src": "src/B005.md:16,27-38"
+ },
+ "8": {
+  "t": "19.6-23.3s",
+  "moves": "Tableau held; LLM lettering fades on the CRT; the fork line draws itself on the CRT glass, stem splitting into two branches; tabletop fork stays visible.",
+  "src": "src/B006.md:28,37-45; final_script.json:53-55"
+ },
+ "9": {
+  "t": "23.3-30.7s",
+  "moves": "WORDS/count pulse; CRT fork redraws; TRANSFORMER sign rises/lights on the back table with lamp glow; 'Google' appears on the CRT screen.",
+  "src": "src/B007.md:36-38,61-71; final_script.json:63-65"
+ },
+ "10": {
+  "t": "23.3-30.7s",
+  "moves": "WORDS/count pulse; CRT fork redraws; TRANSFORMER sign rises/lights on the back table with lamp glow; 'Google' appears on the CRT screen.",
+  "src": "src/B007.md:36-38,61-71; final_script.json:63-65"
+ },
+ "11": {
+  "t": "23.3-30.7s",
+  "moves": "WORDS/count pulse; CRT fork redraws; TRANSFORMER sign rises/lights on the back table with lamp glow; 'Google' appears on the CRT screen.",
+  "src": "src/B007.md:36-38,61-71; final_script.json:63-65"
+ },
+ "12": {
+  "t": "30.7-35.3s",
+  "moves": "Full table held, then clearing: WORDS/numbers/paper fade, book closes, sign gone, Google laptop replaced by blank CRT; empty-centre hold; pale ceramic tray lands centre table after the line.",
+  "src": "src/B008.md:32,51-71"
+ },
+ "13": {
+  "t": "30.7-35.3s",
+  "moves": "Full table held, then clearing: WORDS/numbers/paper fade, book closes, sign gone, Google laptop replaced by blank CRT; empty-centre hold; pale ceramic tray lands centre table after the line.",
+  "src": "src/B008.md:32,51-71"
+ },
+ "14": {
+  "t": "35.3s-",
+  "moves": "Opening sentence of B009 only, as hinge: closed book left, celadon tray centre, static wide; the camera push/crane to the overhead tray follows after this line.",
+  "src": "src/B009.md:18-33,40; final_script.json:83-85"
+ },
+ "_appendix": [
+  "VERSION v0 (Ravi 12:58 EST). Purpose: show the layout early so Hadi's feedback shapes v1. NOT yet faithful.",
+  "Frames in v0 are stand-ins taken from ChatGPT's cut at matching moments, because the live-player capture timed out. v1 replaces every panel with a frame rendered from OUR player/JSON (B007 sign and wording differ from the cut).",
+  "Comic style not applied yet: panels are raw frames. Noema restyles each panel into last night's part-2 comic style (rows U1-STYLE-P01..P14); balloon words stay code-placed from the captions.",
+  "Layout standard (PANEL_SPEC.md): A4 landscape 2x2, 16:9 panels, max 2 balloons and 30 words per panel, max 20 words per balloon, balloons on still background, label strip under each panel.",
+  "Sources: Dark Horse script guide (~25 words/balloon, ~50/panel); Mort Weisinger via Alan Moore (35 words/panel at 6 panels); 4-6 panels/page, one frozen moment per panel.",
+  "OPEN 1: B007 wording. Live JSON says '...behind language models, built on the transformer that researchers at Google introduced.' Hadi's 12-11 02:35 revert says '...behind the language model that researchers at Google built.' Panels use the JSON for now.",
+  "OPEN 2: B007 sign (LANGUAGE MODELS vs TRANSFORMER) to be read from our rendered frame.",
+  "OPEN 3: panel times inside a beat are spread by word count until caption word timings land.",
+  "VARIANTS: none in Unit 1 at this time (A/B rows get their own panel row when they exist).",
+  "Description sources per line: src/B00x.md beat files + final_script.json (paths in the beat files).",
+  "Unit end: 'Let's try the simplest thing.' (first sentence of B009) is the hinge; B009 itself is Unit 2."
+ ]
+}
