@@ -1195,3 +1195,12 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-238 | applied: producer gate maturity:checked=0 assert prod5, raw only | 10:59 |
 | L-239 | applied: parent re-read front matter/status of all 13 rows pre-commit, worker report not trusted as flip | 10:59 |
 | L-240 | not relevant: no log-parse/snapshot comparison this cycle; segment/query-time gate noted | 10:59 |
+
+## Applied-by - Noema (2026-12-12 11:03 EST, cycle1100 rows 6801/6829-6832+6808-6813/6824/6825rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-022 | applied: prod5/rev8 stale1 head d0d1dd50 refetch changed 0 targets gh<=4/5 refetch0=0, commit on refetched head | 11:03 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent prod6801/6829-6832, rev6811 restamp B094:70+190; REOPENED/latest-marker rev6808-6813/6824/6825 | 11:03 |
+| L-238 | applied: producer gate maturity-checked literal=0 assert prod5, raw only; 6801 pre-existing checked noted not producer-authored | 11:03 |
+| L-239 | applied: parent re-read front matter/status + stamp/verdict formats all 13 rows pre-commit, cleaned 6830-6832 stamp tails, rev6813/6824 recount gaps 1->0 no double-count | 11:03 |
+| L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:03 |
