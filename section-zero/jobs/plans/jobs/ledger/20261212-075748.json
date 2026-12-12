@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "CTX-CODE-B053-R",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "jobs/ctx/6468.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B053.md": [
+    82007,
+    83318
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B053 collapse dup PICTURE rows + CODE gap",
+  "enqueued_at": 1797080176.979717
+ },
+ {
+  "job_id": "SYNC-MERGE-0757",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6467.md",
+   "jobs/ctx/6469.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
