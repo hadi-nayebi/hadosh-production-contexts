@@ -7614,8 +7614,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B041 \"arrows\" waveform onset film 281.473 (clip 0.30s, 10ms RMS scan of placed B041_ravi.wav, EXEC-B041 S0)",
-      "sync": "peak = at+attack = 281.453 = onset - 20 ms (PLN-B041 D5); width/scale +10%, 0.15 in / 0.20 out; no pulse on \"same\""
+      "mention": "B041 \"arrows\" (AR-rows vowel onset after \"two\" /u/) stressed onset 281.2405 on the voice clock of this file (voice-b041 @280.708 + file 0.5325s, 2.5 ms-step 5 ms Hann scan of placed B041_ravi.wav, plays in both voice modes, hadi null; rows 6166/6170; old 0.30s was the \"two\" /t/)",
+      "sync": "peak = at+attack = 281.2205 = onset -20 ms (row 6170, retimed +0.2325 from -252.5 ms); width/scale +10%, 0.15 in / 0.20 out; no pulse on \"same\""
     },
     "pulse-houseboat-b042": {
       "type": "pulse",
@@ -7626,8 +7626,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B042 \"houseboat\" stressed onset film 284.46 (clip 0.46s, 10ms RMS+HF scan of placed B042_ravi.wav, EXEC-B042 T0; ASR used for word ID only)",
-      "sync": "peak = at+attack = 284.44 = onset - 20 ms (PLN-B042 D2); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.18s apart"
+      "mention": "B042 \"houseboat\" (HOUSE /h/ aspiration onset) stressed onset 284.0897 on the voice clock of this file (voice-b042 @283.464687 + file 0.625s ±10 ms, 5 ms Hann scan of placed B042_ravi.wav, both voice modes, hadi null; rows 6166/6170; ASR word ID only)",
+      "sync": "peak = at+attack = 284.0697 = onset -20 ms (row 6170, retimed +0.0947 from -114.7 ms); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.20s apart"
     },
     "pulse-cutter-b042": {
       "type": "pulse",
@@ -7638,8 +7638,8 @@
       "amount": 0.1,
       "attack": 0.15,
       "release": 0.2,
-      "mention": "B042 \"cutter\" stressed onset film 285.64 (clip 1.64s, 10ms RMS+HF scan of placed B042_ravi.wav, EXEC-B042 T0; ASR used for word ID only)",
-      "sync": "peak = at+attack = 285.62 = onset - 20 ms (PLN-B042 D2); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.18s apart"
+      "mention": "B042 \"cutter\" (CUT /k/ burst after closure 1.757-1.822) stressed onset 285.2897 on the voice clock of this file (voice-b042 @283.464687 + file 1.825s ±3 ms, 5 ms Hann scan of placed B042_ravi.wav, both voice modes, hadi null; rows 6166/6170; ASR word ID only)",
+      "sync": "peak = at+attack = 285.2697 = onset -20 ms (row 6170, retimed +0.1147 from -134.7 ms); ring r 4->11px + alpha envelope, one pulse per mention, peaks 1.20s apart"
     }
   },
   "cues": {
@@ -7652,9 +7652,9 @@
     "say-mark-b038": 265.7327,
     "say-perpendicular-b038": 270.5427,
     "say-map-b039": 273.765,
-    "say-arrows-b041": 280.988,
-    "say-houseboat-b042": 283.975,
-    "say-cutter-b042": 285.155
+    "say-arrows-b041": 281.2205,
+    "say-houseboat-b042": 284.0697,
+    "say-cutter-b042": 285.2697
   },
   "tracks": {},
   "assets": {
