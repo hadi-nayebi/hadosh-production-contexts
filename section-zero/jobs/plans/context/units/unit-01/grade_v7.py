@@ -53,7 +53,7 @@ def patch(pan, frm, box, fe, pe, log, name, soft=False):
     pan.paste(reg, (x0 + dx, y0 + dy), m)
     log.append(f'{name} box {box} shift ({dx},{dy}) corr {s:.2f}')
 
-for n in range(1, 15):
+for n in [int(x) for x in os.environ.get('ONLY', '').split(',') if x] or range(1, 15):
     name = f'p{n:02d}.jpg'
     base = os.path.join(H, 'comic_test/asp_v6/p02.jpg') if n == 2 else os.path.join(src, name)
     pan = Image.open(base).convert('RGB').resize((W, HH), Image.LANCZOS)

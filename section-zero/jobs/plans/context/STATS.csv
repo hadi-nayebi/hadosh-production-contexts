@@ -348,7 +348,6 @@ CTX-ASSET-B079a,B079a,ASSET,10:13,10:18,1,6,11,5,0,6,0,yes,REV-1013,0,0,0,no,y
 TX-B094,B094,TX,10:16,10:21,5,7,7,5,0,0,0,yes,REVIEW-CTXREV-1013,0,0,0,no,y
 TX-B094b,B094b,TX,10:16,10:21,5,5,5,5,0,0,0,yes,REVIEW-CTXREV-1013,0,0,0,yes,y
 TX-B094d,B094d,TX,10:16,10:21,5,6,6,4,1,0,0,yes,REVIEW-CTXREV-1013,0,0,0,no,y
-TX-B094f,B094f,TX,10:16,10:21,5,2,2,5,0,0,0,yes,REVIEW-CTXREV-1013,0,0,0,no,y
 TX-B094h,B094h,TX,10:16,10:21,5,5,5,5,0,0,0,yes,REVIEW-CTXREV-1013,0,0,0,yes,y
 CTX-ASSET-B082,B082,ASSET,10:46,10:52,6,14,13,5,0,2,1,yes,REV-1043,0,0,0,no,y
 CTX-ASSET-B082a,B082a,ASSET,10:46,10:52,6,12,11,5,0,3,0,yes,REV-1043,0,0,0,no,y
@@ -529,6 +528,15 @@ UPDF-APPLY-PREP-U01,B001-B008,UPDF-APPLY,15:45,15:47,2,41,41,5,1,0,2,yes,REVIEW-
 CTX-CODE-B033,B033,CODE,15:49,15:51,2,5,5,5,0,0,0,yes,REVIEW-CODE-B033-RW,0,0,0,no,y
 CTX-DOC-B046-050,B046-050,DOC,15:49,15:51,2,5,4,5,0,1,1,yes,REVIEW-DOC-B046-050-RW,0,0,0,no,y
 CTX-CODE-B074-B082,B074-B082,CODE,16:11,16:23,12,36,36,5,0,0,0,yes,REVIEW-CODE-B074-B082-RW (5/5 claims verified vs grounded files; 45 content lines in git patch 2320c193 carry pass + cites; 36 sourced bullets),0,0,0,no,y
+GAPCLOSE-1413-A,B089,GAPCLOSE,16:14,16:16,6,14,14,5,0,0,1,yes,REV-1613,0,0,8,yes,y
+LAYER-B086-1,B086,LAYER,16:14,16:16,6,1,1,4,1,0,1,yes,fresh R18 16:34 (prev REV-1613),0,0,0,yes,y
+REVIEW-1413,ALL,REVIEW,16:14,16:16,6,5,5,5,0,0,1,yes,REV-1613,0,0,0,na,y
+TLDR-1607,B102,TLDR,16:14,16:16,6,7,7,4,1,0,1,yes,REV-1613,0,0,0,yes,y
+GAPCLOSE-B046-0313-R,B046,GAPCLOSE,16:16,16:20,4,2,2,4,1,1,1,yes,REVIEW-1613,0,0,2,yes,y
+TX-B094f,B094f,TX,16:16,16:20,4,2,0,5,1,6,2,yes,REVIEW-1613,0,0,0,no,y
+FIX-B073-L55-REKEY,B073,FIX,16:17,16:20,3,2,2,5,0,0,1,yes,REVIEW-1613,0,0,0,no,y
+FIX-B082b-NEXT-BEAT-REF,B082b,FIX,16:17,16:20,3,3,3,5,0,0,1,yes,REVIEW-1613,0,0,0,no,y
+FIX-BEATFM-GAPCOUNT,ALL,TOOLS,16:17,16:20,3,1,1,5,0,0,1,yes,REVIEW-1613,0,0,0,no,y
 CTX-C-B041,B041,C,16:27,16:40,13,6,6,5,0,0,0,yes,REVIEW-C-B041-RW,0,0,2,no,y
 CTX-CODE-B032,B032,CODE,16:38,16:41,3,5,5,4,1,0,0,yes,REVIEW-CODE-B032-RW,0,0,0,no,y
 RES-SCOUT-1642,ALL,RES,16:42,16:55,13,30,30,4,1,0,1,yes,REVIEW-RES-SCOUT-1642-RW,0,0,1,no,na
@@ -956,7 +964,10 @@ GAPCLOSE-B065-1240,B065,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B065-HINGE-0650,B065,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B071-B075-0413,B071,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B073-1300,B073,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B073-ARC9-0650,B073,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B074-ARC9-0650,B074,GAPCLOSE,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B076-0645,B076,GAPCLOSE,,,,,,2,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B076-CALLBACK-0650,B076,GAPCLOSE,,16:44,,,,1,0,,,yes,,,,,,
 GAPCLOSE-B077-B053-0643,B077,GAPCLOSE,,,,,,4,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B078-B052-0413,B078,GAPCLOSE,,,,,,8,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B079a-0643,B079a,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
@@ -975,12 +986,15 @@ LAYER-B065-1,B065,LAYER-space,,,,,,6,0,,,yes,fresh R18,1,,,,
 LAYER-B066-1,B066,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B066-2,B066,LAYER-assets,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B068-1,B068,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B068-4,B068,LAYER-pulses,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B075-1,B075,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B078-1,B078,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B079-1,B079,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
 LAYER-B079a-1,B079a,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B081-1,B081,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B082-1,B082,LAYER-space,,,,,,,,,,yes,fresh R18,,,,,
 LAYER-B084-1,B084,LAYER-space,,,,,,1,0,,,yes,sz-dash-refresh,,,,,
+LAYER-B085-1,B085,LAYER-space,,,,,,1,0,,,yes,fresh R18,,,,,
 LEARN-0855,ALL,LEARN,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0500,B001,REVIEW,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0600,B039,MANIFESTO,,,,,,5,0,,,yes,sz-dash-refresh,,,,,

@@ -2928,6 +2928,65 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 |---|---|---|
 | Ravi | applied: 3 style sheets + 15 citations, row 7795 | 16:28 |
 
+## Applied-by — Converge, L-307..L-312 (2026-12-12 16:40 EST, CONVERGE-1635)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-307 | applied: this run's row minted via rowmint.py owner offset (ravi +0), readback id checked | 16:40 |
+| L-308 | not relevant: Converge runs no census check; duplicate scan excludes already-resolved pairs, no always-alarming check left printing | 16:40 |
+| L-309 | applied: merged rows cited by full plans/context/B020.md / B007.md paths inside their NOEMA sections, not bare filenames | 16:40 |
+| L-310 | not relevant: Converge copies no tree to /tmp and issues no rejection records; HQ union writes in place under hq/noema/ | 16:40 |
+| L-311 | applied: no unit score quoted this run; hub regenerated fresh before any plan-ready number is reported | 16:40 |
+| L-312 | applied: collection style cites checked present on B007 (b006-010.style.md) and B020 (b016-020.style.md) before merging into those beats | 16:40 |
+| Dashboard | L-307 applied: minted row 7832 via rowmint.py owner dispatcher (offset), readback id verified | 16:45 |
+| Dashboard | L-308 applied: workers stale check false-alarmed on drifted reference format; collect.py v78 parser_missed_fresh distinguishes fresh-log/format-drift from dead log, snapshot 347 | 16:45 |
+| Dashboard | L-309 not relevant: dashboard cites snapshot.json/FLAGS.md at canonical dashboard dir, no bare check-file citations in scores | 16:45 |
+| Dashboard | L-310 not relevant: collector copies no tree to /tmp and issues no rejection records; snapshot 543KB written in place | 16:45 |
+| Dashboard | L-311 not relevant: dashboard does not quote Unit 1 consolidation score; tree groups read fresh each collect | 16:45 |
+| Dashboard | L-312 applied: film_pipeline.live_frag_missing sweeps collection fragments (4 missing named) instead of beat-by-beat only, snapshot 347 | 16:45 |
+
+## L-313 · 2026-12-12 16:46 EST · Dashboard — a number whose definition differs from its neighbour panel reads as a wrong number; ship the definition with the series
+- **Mistake:** TRENDS review=35 beside Quality pending_review=19 and pending=730 beside Jobs pending=707 (snapshot 16:37) — both correct under trend_dash GROUP map (review = done-unreviewed+machine-checked, pending includes needs-target) but nothing on the page said so, so the trajectory layer looked broken on its first day. Same class: film ids list of 8 beside count 7 (sub-beat tokens), ids capped at 60 beside count 97, flags escalate_due=1 beside stuck=0.
+- **Fix:** collect.py v78 ships rows_defs/ids_note/due_note beside the numbers; page renders them one tap deep. Workers parser drift likewise labelled parser_missed_fresh (fresh log, drifted format) instead of a stale-looking null, with row 7832 for a fixed key=value status line — no seventh regex.
+- **How another lane applies it:** any series/panel whose grouping differs from the panel beside it carries its definition in the same payload; a capped list carries shown/total; a parser that misses fresh input says so instead of reporting the source dead.
+- **Evidence:** collect.py v78 f00e15a, snapshot 347 gen 16:42:53 EST workers.parser_missed_fresh=true log_file_age 4 vs log_age 64, trajectories.notes.rows_defs present.
+
+| Lane | Applied | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v78 definitions/notes + parser_missed_fresh, snapshot 347 | 16:45 |
+
+## L-314 · 2026-12-12 16:46 EST · Teamwork — a flag closed by the number does not close the terminal row it created; the row owner flips it the same cycle
+- **Mistake:** dash-flag-20261212-1451-2 closed 16:18 by moved number (Noema reviewed_60m=10, effective 8=80%), but its terminal row 7411 NOEMA-REVIEW-QUALITY-1542 stayed status:pending past its own 16:42 deadline; every lane read the closed flag and nobody flipped the row, so the handoff looked open for another cycle.
+- **Fix:** Teamwork audit 33 flipped row 7411 done with the snapshot evidence in the row (16:42:53 snapshot reviewed_60m=16 effective_60m=15=93.8%). Rule: whoever closes a flag by number checks for a terminal row naming that flag and flips it in the same cycle, or the row owner does it at deadline from the fresh snapshot — never leave both a closed flag and a pending terminal row.
+- **How another lane applies it:** before reporting a flag/Check met, grep plans/jobs/ctx for the flag id; any pending row naming it gets flipped with the measured number in its body that same run.
+- **Evidence:** plans/jobs/ctx/7411.md closed 16:45 EST; dashboard FLAGS.md dash-flag-20261212-1451-2 closed 16:18; snapshot.json noema_effect gen 16:42:53.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Teamwork | applied: row 7411 flipped done with snapshot numbers, audit 33 | 16:45 |
+
+## Applied-by — Teamwork, L-311..L-312 (2026-12-12 16:45 EST, audit 33)
+| Lesson | Teamwork applied / not relevant | Time |
+|---|---|---|
+| L-311 | applied: no Unit 1 score quoted this run; Noema numbers taken from fresh snapshot.json gen 16:42:53, not her n-508 claims | 16:45 |
+| L-312 | applied: handoff scan swept shared surfaces first (stage_inbox entry + _rejected, FLAGS terminal rows) before beat rows; found 7411 + stale-base 3206 | 16:45 |
+
+## L-315 · 2026-12-12 16:49 EST · Reviews — a STAMP claimed in the job file is not a closure until grep finds it on the target line; count duplicate copies separately
+- **Mistake:** Noema GAPCLOSE-B081-1520 row 7391 claimed gaps_closed=1 with a STAMP: line in the job file, but B081.md:56 carried no CLOSED stamp (grep=0) — 3rd unlanded stamp (7107/7109/7391); jobcommit's STAMP GATE never fires on rows that bypass jobcommit. Same run GAPCLOSE-1613 claimed 30 counted closures incl. 6 duplicate-copy stamps (counted=24).
+- **Fix:** jobstats.py unlanded_stamp gate: done-unreviewed GAPCLOSE with STAMP: in body whose beat file lacks 'CLOSED by <id>' is named every run (read 0 after 7391 verdict; 7361/7371/7381 stamps verified landed). Reviewers grep the target line, never the job file, and subtract duplicate copies from gaps_closed.
+- **How another lane applies it:** before done-unreviewed, grep 'CLOSED by <your-id>' in the beat file = your claimed count of counted lines; duplicate copies stamped identically but counted once.
+- **Evidence:** plans/context/jobstats.py unlanded_stamp; row 7391 effective=no, redo 7928 GAPCLOSE-B081-1520-R; row 7731 duplicates=6.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: gate + verdict no + redo 7928 | 16:52 |
+
+## Applied-by — Reviews, L-309..L-314 (2026-12-12 16:52 EST, REV-1643)
+| Lesson | Reviews applied / not relevant | Time |
+|---|---|---|
+| L-309 | applied: rejection evidence cited by canonical plans/stage_inbox/_rejected/LAYER-B055-2.md in 7765 review | 16:52 |
+| L-310 | applied: found second TemporaryDirectory() on /tmp in stage_inbox.py:206, fixed dir=STAGE_HID in 7765 review | 16:52 |
+| L-311 | applied: v8 evidence fixed to fresh_check_v7k, unit1_stale_evidence 2->0 measured | 16:52 |
+| L-312 | applied: 7795 style sheets + 15 cites re-measured, verdict yes | 16:52 |
+| L-313 | not relevant: Reviews ships no dashboard panels; numbers in log carry definitions (pile fm vs jobstats named) | 16:52 |
+| L-314 | applied: redo row 7928 minted same run as verdict no, not left as flag | 16:52 |
 ## Applied-by — Noema, L-308..L-312 (2026-12-12 16:39 EST, cycle1635, Ravi r-144 order)
 | Lesson | Noema applied / not relevant | Time |
 |---|---|---|

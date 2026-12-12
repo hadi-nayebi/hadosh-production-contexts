@@ -203,7 +203,7 @@ def process(d, inbox, dry=False, do_val=True):
     cmd += [rel for rel, _, _ in tg]
     if dry:
         return job, True, f'DRY-RUN would run: {" ".join(cmd[1:])} ({vnote})'
-    with tempfile.TemporaryDirectory() as t:
+    with tempfile.TemporaryDirectory(dir=STAGE_HID) as t:
         for rel, _, src in tg:
             os.makedirs(os.path.dirname(os.path.join(t, rel)), exist_ok=True); shutil.copyfile(src, os.path.join(t, rel))
         cmd[cmd.index('--root') + 1] = t
