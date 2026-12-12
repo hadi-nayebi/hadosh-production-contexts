@@ -1,0 +1,320 @@
+[
+ {
+  "job_id": "TLDR-0757",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "context/B094e.md",
+   "context/B094f.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6476.md",
+   "jobs/ctx/6477.md"
+  ],
+  "lines_added": 77,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B092.md": [
+    69785,
+    70266
+   ],
+   "B094e.md": [
+    38551,
+    38860
+   ],
+   "B094f.md": [
+    41330,
+    41911
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: B094h plan-ready scorer, B094f/B092 gaps->0, B094e gaps 2->1 not-in-cut stamps"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "lessons L-205 applied L-206 taught, HQ ack 0806, REVIEW row 6477",
+  "enqueued_at": 1797080517.9561796
+ },
+ {
+  "job_id": "CTX-STYLE-ORPHAN-AUDIT-B056-B080",
+  "author": "ravi",
+  "files": [
+   "context/b056-060.style.md",
+   "context/b056-b060.style.md",
+   "context/b071-075.style.md",
+   "context/b073-b076.style.md",
+   "context/b076-080.style.md",
+   "context/b077-b080.style.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "b056-060.style.md": [
+    3472,
+    6249
+   ],
+   "b056-b060.style.md": [
+    2228,
+    426
+   ],
+   "b071-075.style.md": [
+    7470,
+    10370
+   ],
+   "b073-b076.style.md": [
+    2589,
+    439
+   ],
+   "b076-080.style.md": [
+    7679,
+    11651
+   ],
+   "b077-b080.style.md": [
+    3450,
+    420
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fold B056/B073/B077 row-range orphan style sheets into canonical b056-060/b071-075/b076-080 (append-only, +35 lines), 3 SUPERSEDED stubs, 25/25 cites unmoved",
+  "enqueued_at": 1797080841.383809
+ },
+ {
+  "job_id": "CTX-STYLE-B097-B105-R",
+  "author": "ravi",
+  "files": [
+   "context/B097.md",
+   "jobs/ctx/6467.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B097.md": [
+    40865,
+    40928
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080852.763802
+ },
+ {
+  "job_id": "CTX-DOC-B061-065-R",
+  "author": "ravi",
+  "files": [
+   "context/B064.md",
+   "jobs/ctx/6469.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B064.md": [
+    46490,
+    46880
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080853.0983667
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-080744.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 1533cd1 ledger (1 jobs)",
+  "enqueued_at": 1797080864.0533016
+ },
+ {
+  "job_id": "RECIPE-HADI-B053",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3022.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080936.8152804
+ },
+ {
+  "job_id": "RECIPE-HADI-B054",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3023.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080937.0393817
+ },
+ {
+  "job_id": "CTX-STYLE-ORPHAN-AUDIT-B082d-B094g",
+  "author": "ravi",
+  "files": [
+   "context/B053.md",
+   "context/b081-085.style.md",
+   "context/b082d-b086.style.md",
+   "context/b086-090.style.md",
+   "context/b087-b092a.style.md",
+   "context/b091-095.style.md",
+   "context/b092b-b094b.style.md",
+   "context/b094c-b094g.style.md",
+   "jobs/ctx/6483.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 72,
+  "beat_bytes": {
+   "B053.md": [
+    88599,
+    89005
+   ],
+   "b081-085.style.md": [
+    8628,
+    10634
+   ],
+   "b082d-b086.style.md": [
+    2579,
+    406
+   ],
+   "b086-090.style.md": [
+    7381,
+    9515
+   ],
+   "b087-b092a.style.md": [
+    2656,
+    413
+   ],
+   "b091-095.style.md": [
+    10428,
+    13761
+   ],
+   "b092b-b094b.style.md": [
+    2921,
+    366
+   ],
+   "b094c-b094g.style.md": [
+    3604,
+    366
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "fold 4 row-range style orphans (B082d/B087/B092b/B094c rows) into canonical sheets by append, stubs, B053 cite re-point +3",
+  "enqueued_at": 1797080939.7957335
+ },
+ {
+  "job_id": "RECIPE-HADI-B051",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3020.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080951.7153263
+ },
+ {
+  "job_id": "RECIPE-HADI-B052",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3021.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797080951.958624
+ },
+ {
+  "job_id": "SYNC-MERGE-0809",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/B065.md",
+   "context/B080.md",
+   "context/B081.md",
+   "context/B082a.md",
+   "context/B084.md",
+   "context/B094.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B054.md": [
+    47568,
+    51762
+   ],
+   "B065.md": [
+    73484,
+    73670
+   ],
+   "B080.md": [
+    51954,
+    52166
+   ],
+   "B081.md": [
+    54698,
+    54900
+   ],
+   "B082a.md": [
+    55971,
+    56153
+   ],
+   "B084.md": [
+    35860,
+    36061
+   ],
+   "B094.md": [
+    48088,
+    48290
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0809",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub_cache.json"
+  ],
+  "lines_added": 111,
+  "lines_removed": 111,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

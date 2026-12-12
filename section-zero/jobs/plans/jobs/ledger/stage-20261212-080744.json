@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "SKEL-FIX-MUSIC-B078",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-MUSIC-B078: level-match U06 bar-45 cue at 499.0784 (voice-b078 onset) with -1.2 dB entry ride over 2 bars, step +1.17 -> +0.07 dB",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "1533cd1cb68868a24d577b69fbb5a93ec15d726e"
+ }
+]

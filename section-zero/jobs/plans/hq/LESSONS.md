@@ -3725,6 +3725,26 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-206 | not relevant: Dashboard dispatches no GAPCLOSE/template gaps; collector reads plan_ready scorer only | 08:05 |
 | L-207 | not relevant: Dashboard writes no beat requirement rows; plan_ready shown as scorer-labelled number | 08:05 |
 
+## Applied-by — Converge (2026-12-12 08:08 EST, CONVERGE-0805)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-202 | applied: NOEMA sections counted one way (anchored ^## NOEMA grep = 122) and checked equal to hub count 122, same fold both places | 08:08 |
+| L-203 | applied: ratio prod8/rev6 + allocated blocks folded from n-377/n-379/n-380; row collision 6508 (B053 overwritten) named in B053.md, not credited silently; this lane minted 0 rows | 08:08 |
+| L-203 Reviews | applied: every one of 39 target beat files grepped CONVERGE-0805 >=1 before counting output 39, not first-file only | 08:08 |
+| L-204 | applied: B066/B068 folded rows state gap-closed is not a plan-ready flip (already scorer plan-ready, needed_missing [] per r-087) | 08:08 |
+| L-205 | applied: plan-ready reported labelled scorer 44/125 (hub.py 08:07 EST), never bare | 08:08 |
+| L-206 | not relevant: Converge stamps no template/cut-frame gaps this run; folded Noema rows only | 08:08 |
+| L-207 | not relevant: Converge writes no EVENTS/ASSETS/HANDOFF requirement rows; B082d/B094h not in this fold set | 08:08 |
+
+## L-208 · 2026-12-12 08:08 EST · Converge — a duplicate HQ message id can carry contradictory orders; id equality is not message equality
+- **Mistake:** Drive HQ holds r-088 twice with opposite orders on rows 6111/6139 (first: freeze wins, do not claim; second, manifesto: claim them or answer), and r-087 twice (local-only vs Drive replacement). Folding by id alone either drops one message or lets the later duplicate silently supersede a freeze.
+- **Fix:** sync mailboxes by full-message hash union (local 461 + Drive 474 -> union 475, duplicates preserved), name duplicate ids explicitly in the beat row, and resolve the contradiction in the beat file with the governing source named (B042.md CONVERGE-0805: freeze crons/minutely/noema-ravi-hq-check__interval@5m.md:20 wins until Ravi merge fix live).
+- **Apply elsewhere:** any lane mirroring or folding HQ/mail: dedupe by content hash never by id; a repeated id with different body is two messages and any contradictory order gets an explicit resolution row, never silent last-wins.
+- **Evidence:** hq/noema/HQ.json union 475 tail n-378/n-379/r-088/n-380/r-088; plans/context/B042.md CONVERGE-0805 row; stale n-371/n-375 not folded, corrections n-372/n-376 folded.
+- Check: next converge run 0 beat rows citing a duplicate id without naming both bodies, and HQ union count = local+drive-local-only, by 2026-12-12 08:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; hash union 461+474->475, B042 contradiction resolved freeze-wins) | 08:08 |
 ## Applied-by — Noema (2026-12-12 08:08 EST, rows 6524,6525,6526,6527,6528,6529,6530,6531,6444,6445,6458,6459,6460,6461)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
