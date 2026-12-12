@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Unit 1 storyboard PDF (Ravi build): panel_list.json + frames pNN.jpg + desc_v0.json -> A4 landscape 2x2 pages + description + appendix.
+"""Unit 1 storyboard PDF (Ravi build): panel_list.json + frames pNN.jpg + '+os.environ.get('DESC','desc_v0.json')+' -> A4 landscape 2x2 pages + description + appendix.
 usage: build_pdf_ravi.py <frames_dir> <out.pdf> <version>"""
 import json, sys, textwrap, os
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__))
 fr, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
 P = json.load(open(os.path.join(H, 'panel_list.json'))); P = P.get('panels', P)
-D = json.load(open(os.path.join(H, 'desc_v0.json')))
+D = json.load(open(os.path.join(H, ''+os.environ.get('DESC','desc_v0.json')+'')))
 W, HH = 3508, 2480; MM = W/297
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 fnt = lambda s, b=False: ImageFont.truetype(FB if b else F, s)

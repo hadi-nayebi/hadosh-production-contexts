@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 17:41 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 18:12 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -1818,7 +1818,7 @@
 | 1818 | B094a>B094b | HAND | review-failed 05:00 CTX-HAND-B094a>B094b |
 | 1819 | B094b>B094c | HAND | review-failed 05:00 CTX-HAND-B094b>B094c |
 | 1820 | B094c>B094d | HAND | review-failed 05:00 CTX-HAND-B094c>B094d |
-| 1821 | B094d>B094e | HAND | done-partial 05:00 CTX-HAND-B094d>B094e |
+| 1821 | B094d>B094e | HAND | review-failed 05:00 CTX-HAND-B094d>B094e |
 | 1822 | B094e>B094f | HAND | review-failed 05:00 CTX-HAND-B094e>B094f |
 | 1823 | B094f>B094g | HAND | pending (12:51 HQ order) |
 | 1824 | B094g>B094h | HAND | pending (12:51 HQ order) |
@@ -2775,7 +2775,7 @@
 | 3124 | B041 | LAYER-pulses | pending 04:08 LAYER-B041-4 |
 | 3125 | B041 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B041 (pace). Claim only when the gate holds (SKEL-B041 is on muse/sz-next). |
 | 3126 | B042 | SKEL | done 01:18 SKEL-B042 |
-| 3127 | B042 | LAYER-space | done-partial 12:34 LAYER-B042-1 |
+| 3127 | B042 | LAYER-space | done 12:34 LAYER-B042-1 |
 | 3128 | B042 | LAYER-assets | pending 03:20 LAYER-B042-2 |
 | 3129 | B042 | LAYER-camera | pending 03:20 LAYER-B042-3 |
 | 3130 | B042 | LAYER-pulses | pending 03:20 LAYER-B042-4 |
@@ -2787,13 +2787,13 @@
 | 3136 | B043 | LAYER-pulses | pending 04:08 LAYER-B043-4 |
 | 3137 | B043 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B043 (pace). Claim only when the gate holds (SKEL-B043 is on muse/sz-next). |
 | 3138 | B044 | SKEL | done 01:20 SKEL-B044 |
-| 3139 | B044 | LAYER-space | claimed 05:00 LAYER-B044-1 |
+| 3139 | B044 | LAYER-space | done 13:09 LAYER-B044-1 |
 | 3140 | B044 | LAYER-assets | pending 03:20 LAYER-B044-2 |
 | 3141 | B044 | LAYER-camera | pending 03:20 LAYER-B044-3 |
 | 3142 | B044 | LAYER-pulses | pending 03:20 LAYER-B044-4 |
 | 3143 | B044 | LAYER-pace | pending 20:13 LAYERED later layer 5/5 for B044 (pace). Claim only when the gate holds (SKEL-B044 is on muse/sz-next). |
 | 3144 | B045 | SKEL | done 01:21 SKEL-B045 |
-| 3145 | B045 | LAYER-space | pending 04:08 LAYER-B045-1 |
+| 3145 | B045 | LAYER-space | claimed 05:00 LAYER-B045-1 |
 | 3146 | B045 | LAYER-assets | pending 04:08 LAYER-B045-2 |
 | 3147 | B045 | LAYER-camera | pending 04:08 LAYER-B045-3 |
 | 3148 | B045 | LAYER-pulses | pending 04:08 LAYER-B045-4 |
@@ -2883,7 +2883,7 @@
 | 3232 | B059 | LAYER-pulses | waiting-context 20:22 LAYER-B059-4 |
 | 3233 | B059 | LAYER-pace | done 03:33 LAYER-B059-5 |
 | 3234 | B060 | SKEL | done 06:22 SKEL-B060 |
-| 3235 | B060 | LAYER-space | claimed 05:00 LAYER-B060-1 |
+| 3235 | B060 | LAYER-space | done-partial 13:05 LAYER-B060-1 |
 | 3236 | B060 | LAYER-assets | pending 20:22 LAYER-B060-2 |
 | 3237 | B060 | LAYER-camera | pending 20:22 LAYER-B060-3 |
 | 3238 | B060 | LAYER-pulses | pending 20:22 LAYER-B060-4 |
@@ -2932,7 +2932,7 @@
 | 3281 | B067 | LAYER-pace | done 06:38 LAYER-B067-5 |
 | 3282 | B068 | SKEL | done 06:48 SKEL-B068 |
 | 3283 | B068 | LAYER-space | pending 20:22 LAYER-B068-1 |
-| 3284 | B068 | LAYER-assets | pending 20:22 LAYER-B068-2 |
+| 3284 | B068 | LAYER-assets | claimed 05:00 LAYER-B068-2 |
 | 3285 | B068 | LAYER-camera | pending 20:22 LAYER-B068-3 |
 | 3286 | B068 | LAYER-pulses | pending 20:22 LAYER-B068-4 |
 | 3287 | B068 | LAYER-pace | done 06:38 LAYER-B068-5 |
@@ -2944,7 +2944,7 @@
 | 3293 | B071 | LAYER-pace | done 06:38 LAYER-B071-5 |
 | 3294 | B072 | SKEL | pending 06:42 SKEL-B072 |
 | 3295 | B072 | LAYER-space | done 06:48 LAYER-B072-1 |
-| 3296 | B072 | LAYER-assets | pending 03:20 LAYER-B072-2 |
+| 3296 | B072 | LAYER-assets | claimed 05:00 LAYER-B072-2 |
 | 3297 | B072 | LAYER-camera | done 06:48 LAYER-B072-3 |
 | 3298 | B072 | LAYER-pulses | done 06:48 LAYER-B072-4 |
 | 3299 | B072 | LAYER-pace | done 06:48 LAYER-B072-5 |
@@ -4337,7 +4337,7 @@
 | 6047 | ALL | CTXREV | review-failed 08:15 CTXREV-0813 |
 | 6048 | B064 | GAPCLOSE | review-failed 08:15 GAPCLOSE-B064-B046-0813 |
 | 6049 | B094j | GAPCLOSE | done 0 EST GAPCLOSE-B094j-0813 |
-| 6050 | ALL | REVIEW | done-partial 08:20 REVIEW-CTXREV-0813 |
+| 6050 | ALL | REVIEW | done 12:44 REVIEW-CTXREV-0813 |
 | 6051 | B050 | GAPCLOSE | review-failed 09:35 TLDR-0832 |
 | 6052 | B050 | REVIEW | pending 08:32 REVIEW-TLDR-0832 |
 | 6053 | B042 | CONVERGE | review-failed 08:50 CONVERGE-0835 |
@@ -4349,7 +4349,7 @@
 | 6059 | ALL | CTXREV | done 12:36 CTXREV-0843 |
 | 6060 | B064 | GAPCLOSE | done 12:20 GAPCLOSE-0843-A |
 | 6061 | B061 | GAPCLOSE | done 0 EST GAPCLOSE-0843-B |
-| 6062 | ALL | REVIEW | done-partial 08:49 REVIEW-0843 |
+| 6062 | ALL | REVIEW | done 12:44 REVIEW-0843 |
 | 6063 |  | LEARN | done 12:36 LEARN-0855 |
 | 6064 | B077 | LAYER-camera | pending 13:49 LAYER-B077-3-R |
 | 6065 | B061 | W | pending 13:49 N-204-R-R |
@@ -4357,10 +4357,10 @@
 | 6067 | B041 | W | pending 13:49 N-258-R-R |
 | 6068 | B044 | W | pending 13:49 N-261-R-R |
 | 6069 | B054 | GAPCLOSE | done 12:20 TLDR-0842-R |
-| 6070 | B036 | GAPCLOSE | done-partial 09:05 TLDR-0857 |
+| 6070 | B036 | GAPCLOSE | done 12:52 TLDR-0857 |
 | 6071 | B036 | REVIEW | pending 09:05 REVIEW-TLDR-0857 |
-| 6072 | B051 | MANIFESTO | done-partial 09:06 MANIFESTO-0900 |
-| 6073 | B055 | CONVERGE | done-partial 09:05 CONVERGE-0905 |
+| 6072 | B051 | MANIFESTO | done 12:52 MANIFESTO-0900 |
+| 6073 | B055 | CONVERGE | done 12:52 CONVERGE-0905 |
 | 6074 | b066-070 | STD-T | done 09:17 STD-T-b066-070-R |
 | 6075 | B086 | ATOM | pending 2026-12-12 09:16 ATOM-B086-LABEL-CAP |
 | 6076 | B066 | ATOM | pending 2026-12-12 09:16 ATOM-B066-GAP-MAX |
@@ -4373,20 +4373,20 @@
 | 6083 | B080+B081+B086e+B092a | CTXREV | done 09:22 GAPCLOSE-STALE-STAMPS-0920 |
 | 6084 | ALL | CTXREV | done 09:22 REVIEW-CTXREV-0920 |
 | 6085 | B048 | TX | pending 09:24 TX-B048-R |
-| 6086 | B065 | GAPCLOSE | done-partial 09:21 TLDR-0912 |
-| 6087 | B093 | GAPCLOSE | done-partial 09:29 TLDR-0927 |
+| 6086 | B065 | GAPCLOSE | done 12:52 TLDR-0912 |
+| 6087 | B093 | GAPCLOSE | done 12:52 TLDR-0927 |
 | 6088 | B093 | REVIEW | pending 09:33 REVIEW-TLDR-0927 |
-| 6089 | B093 | CONVERGE | done-partial 09:36 CONVERGE-0935 |
+| 6089 | B093 | CONVERGE | done 09:36 CONVERGE-0935 |
 | 6090 | ALL | CTXREV | done 09:51 CTXREV-0943 |
-| 6091 | B050,B074 | CTXREV | done-partial 09:50 GAPCLOSE-B050-B074-0943 |
-| 6092 | B080,B092a | CTXREV | done-partial 09:48 GAPCLOSE-B080-B092a-0943 |
+| 6091 | B050,B074 | CTXREV | done 13:04 GAPCLOSE-B050-B074-0943 |
+| 6092 | B080,B092a | CTXREV | done 13:04 GAPCLOSE-B080-B092a-0943 |
 | 6093 | ALL | CTXREV | done-partial 09:48 REVIEW-CTXREV-0943 |
-| 6094 | B081 | GAPCLOSE | done-partial 09:50 TLDR-0942 |
+| 6094 | B081 | GAPCLOSE | done 09:50 TLDR-0942 |
 | 6095 | B081 | REVIEW | pending 09:50 REVIEW-TLDR-0942 |
 | 6096 | B076 | TX | pending 09:47 TX-B076-R |
 | 6097 | B078 | TX | pending 09:47 TX-B078-R |
 | 6098 | B060 | ASSET | pending 09:47 CTX-ASSET-B060-R |
-| 6099 | B062 | GAPCLOSE | done-partial 10:03 TLDR-1000 |
+| 6099 | B062 | GAPCLOSE | done 10:03 TLDR-1000 |
 | 6100 | B062 | REVIEW | pending 10:03 REVIEW-TLDR-1000 |
 | 6101 | B089 | PLAN | done 07:53 PLAN-B089-executable |
 | 6102 | B074 | PLAN | done 06:03 PLAN-B074-executable |
@@ -4565,8 +4565,8 @@
 | 6276 | B065+B078 | GAPCLOSE | done 07:21 GAPCLOSE-B065-B078-0713 |
 | 6277 | ALL | REVIEW | done 07:21 REVIEW-CTXREV-0713 |
 | 6278 | B061 | SRCADD | done 2 EST FMFIX-RENORM-5BEATS |
-| 6279 | B061 | MANIFESTO | done-partial 10:10 MANIFESTO-1000 |
-| 6280 | B067 | CONVERGE | done-partial 10:08 CONVERGE-1005 |
+| 6279 | B061 | MANIFESTO | done 10:10 MANIFESTO-1000 |
+| 6280 | B067 | CONVERGE | done 10:08 CONVERGE-1005 |
 | 6281 | ALL | CTXREV | done 10:24 CTXREV-1013 |
 | 6282 | B074,B081,B079a | GAPCLOSE | done-partial 10:18 GAPCLOSE-B074-B081-B079a-1013 |
 | 6283 | B080,B072 | GAPCLOSE | done-partial 10:20 GAPCLOSE-B080-B072-1013 |
@@ -4986,7 +4986,7 @@
 | 6907 | B075 | GAPCLOSE | done 12:29 GAPCLOSE-B075-1220 |
 | 6908 | B076 | GAPCLOSE | done 12:29 GAPCLOSE-B076-1220 |
 | 6909 | B077 | GAPCLOSE | done 12:29 GAPCLOSE-B077-1220 |
-| 6910 | B079 | GAPCLOSE | pending 12:33 GAPCLOSE-B079-1220 |
+| 6910 | B079 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B079-1220 |
 | 6911 | B085 | GAPCLOSE | done 12:29 GAPCLOSE-B085-1220 |
 | 6912 | B087 | GAPCLOSE | done 12:33 GAPCLOSE-B087-1225 |
 | 6913 | B089 | GAPCLOSE | done 12:33 GAPCLOSE-B089-1225 |
@@ -4994,14 +4994,14 @@
 | 6915 | B094 | GAPCLOSE | done 12:33 GAPCLOSE-B094-1225 |
 | 6916 | B095 | GAPCLOSE | done 12:33 GAPCLOSE-B095-1225 |
 | 6917 | B099 | GAPCLOSE | done 12:39 GAPCLOSE-B099-1230 |
-| 6918 | B102 | GAPCLOSE | pending 12:39 GAPCLOSE-B102-1230 |
+| 6918 | B102 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B102-1230 |
 | 6919 | B105 | GAPCLOSE | done 12:39 GAPCLOSE-B105-1230 |
-| 6920 | B106 | GAPCLOSE | done-partial 12:33 GAPCLOSE-B106-1230 |
-| 6921 | B107 | GAPCLOSE | done-partial 12:33 GAPCLOSE-B107-1230 |
-| 6922 | B108 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B108-1235 |
-| 6923 | B109 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B109-1235 |
-| 6924 | B058 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B058-1235 |
-| 6926 | B067 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B067-1235 |
+| 6920 | B106 | GAPCLOSE | done 12:45 GAPCLOSE-B106-1230 |
+| 6921 | B107 | GAPCLOSE | done 12:45 GAPCLOSE-B107-1230 |
+| 6922 | B108 | GAPCLOSE | done 12:45 GAPCLOSE-B108-1235 |
+| 6923 | B109 | GAPCLOSE | done 13:04 GAPCLOSE-B109-1235 |
+| 6924 | B058 | GAPCLOSE | done 13:04 GAPCLOSE-B058-1235 |
+| 6926 | B067 | GAPCLOSE | pending 13:04 GAPCLOSE-B067-1235 |
 | 6927 | B072 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B072-1235 |
 | 6928 | B075 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B075-1235 |
 | 6930 | B083 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B083-1235 |
@@ -5009,3 +5009,31 @@
 | 6932 | B096 | GAPCLOSE | done-partial 12:39 GAPCLOSE-B096-1235 |
 | 6933 | B105 | CONVERGE | pending 12:35 CONVERGE-1235 |
 | 6934 | — | TOOL | done-partial 12:50 DASH-FLAGS-1240 |
+| 6935 | B083 | STD | done 12:45 STD-CANON-B083 |
+| 6936 | B083 | ATOM | pending 12:45 ATOM-B083-CLUTTER |
+| 6937 | B084 | STD | done 12:45 STD-CANON-B084 |
+| 6938 | B084 | ATOM | pending 12:45 ATOM-B084-DENSITY |
+| 6939 | B061 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B061-1240 |
+| 6940 | B062 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B062-1240 |
+| 6941 | B063 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B063-1240 |
+| 6942 | B064 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B064-1240 |
+| 6943 | B065 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B065-1240 |
+| 6944 | B049 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B049-1240 |
+| 6945 | B051 | GAPCLOSE | done-partial 12:45 GAPCLOSE-B051-1240 |
+| 6946 | ALL | CTXREV | done 12:57 CTXREV-1243 |
+| 6947 | B094e+B082 | GAPCLOSE | done-partial 12:52 GAPCLOSE-1243-A |
+| 6948 | B086c+B086b | GAPCLOSE | done-partial 12:52 GAPCLOSE-1243-B |
+| 6949 | ALL | REVIEW | done-partial 12:55 REVIEW-1243 |
+| 6950 |  | STD | done 12:52 LEARN-1252 |
+| 6951 | B086e | GAPCLOSE | done-partial 12:53 TLDR-1253 |
+| 6952 | B086e | REVIEW | pending 12:53 REVIEW-TLDR-1253 |
+| 6953 | B071 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B071-1300 |
+| 6954 | B073 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B073-1300 |
+| 6955 | B074 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B074-1300 |
+| 6956 | B076 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B076-1300 |
+| 6957 | B077 | GAPCLOSE | done-partial 13:04 GAPCLOSE-B077-1300 |
+| 6958 | B095 | MANIFESTO | done-partial 13:08 MANIFESTO-1300 |
+| 6959 | B078 | CONVERGE | done-partial 13:10 CONVERGE-1305 |
+| 6960 | B082b/B082c/B094 | GAPCLOSE | done-partial 13:12 TLDR-1300 |
+| 6961 | B082b/B082c/B094 | REVIEW | pending 13:12 REVIEW-TLDR-1300 |
+| 6962 |  | STAGE | pending 13:11 STAGE-SYNC-1310 |

@@ -332,9 +332,14 @@ TX-B059,B059,plan,09:20,09:24,4,11,5,4,1,5,0,yes,CTXREV-0920,0,0,0,no,y
 TX-B065,B065,plan,09:20,09:24,4,6,4,4,1,2,0,yes,CTXREV-0920,0,0,0,no,y
 TX-B067,B067,plan,09:20,09:24,4,7,5,5,0,1,0,yes,CTXREV-0920,0,0,0,no,y
 TX-B075,B075,plan,09:20,09:24,4,5,4,4,1,4,0,yes,CTXREV-0920,0,0,0,no,y
+CONVERGE-0935,B093,CONVERGE,09:35,09:36,1,2,2,4,1,3,2,yes,REVIEW-1243,0,0,0,yes,y
 CTX-ASSET-B059,B059,ASSET,09:36,09:38,2,11,10,4,1,4,0,no,REV-0943,0,0,0,no,y
 CTX-ASSET-B060,B060,ASSET,09:38,09:39,1,17,16,4,1,0,0,no,REV-0943,0,0,0,no,y
 CTX-ASSET-B061,B061,ASSET,09:38,09:39,1,10,9,5,0,1,0,yes,REV-0943,0,0,0,no,y
+TLDR-0942,B081,GAPCLOSE,09:42,09:50,8,11,11,3,2,0,1,yes,REVIEW-1243,0,0,1,yes,y
+MANIFESTO-1000,B061,MANIFESTO,09:58,10:10,12,6,6,3,2,1,2,yes,REVIEW-1243,0,0,2,yes,y
+TLDR-1000,B062,GAPCLOSE,10:00,10:03,3,3,3,3,2,1,1,yes,REVIEW-1243,0,0,3,yes,y
+CONVERGE-1005,B067,CONVERGE,10:05,10:08,3,2,2,5,0,2,2,yes,REVIEW-1243,0,0,0,yes,y
 CTX-ASSET-B075a,B075a,ASSET,10:13,10:18,1,5,12,4,1,9,1,yes,REV-1013,0,0,0,no,y
 CTX-ASSET-B077,B077,ASSET,10:13,10:18,1,8,11,4,1,4,1,yes,REV-1013,0,0,0,no,y
 CTX-ASSET-B078,B078,ASSET,10:13,10:18,1,12,14,4,1,4,0,yes,REV-1013,0,0,0,no,y
@@ -416,6 +421,11 @@ CTX-H-B041-045,B041-B045,H,12:34:22,12:38:00,3.6,15,49,5,0,0,2,yes,"rv-ctx1489 (
 CPT-B021-B025,B021-B025,CPT,12:40:38,12:43:00,2.4,25,20,5,0,0,1,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; (8,-5) Doc note verified at source 2026-12-07T03:48:34Z; live fragment unopened, gap; concept bullets lack per-bullet pass tags)",0,0,0,no,na
 CLK-R-B044,B044,CLK-R,12:45:46,12:47:42,2.2,0,5,5,0,0,2,yes,"rv-review (5/5 ok; but 280.64/up? 283.92 in words.json; silence ends 280.96 per silencedetect -40dB; silence from 284.06; final_clock 280.933; spec 4:37.567; HANDOFF 4:37.58/4:41.79; CLOCK B044 280.74-284.02, B045 284.94)",0,0,2,no,na
 CPT-B026-B031,B026-B031,CPT,12:46:00,12:49:00,3.0,30,24,5,0,0,0,yes,"REVIEW-CPT-B021-B025-CPT-B026-B031 (5/5 ok; final_script cites 2 lines above text line, content holds; SOURCE_MAP radial/ for B031 verified; arrow symbol-change B014->B027 flagged; live fragment 404, gap)",0,0,0,no,na
+CONVERGE-0905,B055,CONVERGE,12:47,12:52,5,2,2,4,1,0,1,yes,ravi-reviews-1243,0,0,0,no,y
+MANIFESTO-0900,B051,MANIFESTO,12:47,12:52,5,4,3,4,1,2,1,yes,ravi-reviews-1243,0,0,3,no,y
+TLDR-0857,B036,GAPCLOSE,12:47,12:52,5,5,5,5,0,0,1,yes,ravi-reviews-1243,0,0,5,no,y
+TLDR-0912,B065,GAPCLOSE,12:47,12:52,5,5,5,5,0,0,1,yes,ravi-reviews-1243,0,0,5,no,y
+TLDR-0927,B093,GAPCLOSE,12:47,12:52,5,3,3,5,0,0,1,yes,ravi-reviews-1243,0,0,3,no,y
 CTX-C-B037-FRM,B037,C,12:50:22,12:55:40,5.3,15,15,4,1,0,1,yes,rv-2005,0,15,1,no,y
 CLK-R-B050,B050,CLK,12:56:55,12:58:58,2.1,0,5,5,0,0,0,yes,rv-2005,0,0,1,no,na
 CTX-C-B037-CTX,B037,C,12:57:34,13:02:40,5.1,9,9,5,0,0,1,yes,rv-2006,0,0,1,no,y
@@ -878,10 +888,12 @@ CTXREV-0843,ALL,CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 EXEC-B038-PARITY,B038,EXECUTE,,,,,,"J5a +0.30 rise to tip, J5b orange ring/dashes, J6 cues exact plan times, J7 ray colour, generic tracks.width; mean-abs improves every pair 264.7-271.2 (e.g. 15.72->15.44, 17.41->17.04); B036 maxdiff 0 to 255.2; validator 0 errors claimed, warnings 24->21",4,,,yes,,,,,,
 GAPCLOSE-0843-A,B064,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B043-B044-0413,B043,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B050-B074-0943,"B050,B074",CTXREV,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B071-B075-0413,B071,GAPCLOSE,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B077-B053-0643,B077,GAPCLOSE,,,,,,4,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B078-B052-0413,B078,GAPCLOSE,,,,,,8,0,,,yes,sz-dash-refresh,,,,,
 GAPCLOSE-B079a-0643,B079a,GAPCLOSE,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
+GAPCLOSE-B080-B092a-0943,"B080,B092a",CTXREV,,,,,,3,1,,,no,sz-dash-refresh,,,,,
 GAPCLOSE-B082d-0745,B082d,GAPCLOSE,,,,,,9,0,,,yes,sz-dash-refresh,,,,,
 LEARN-0855,ALL,LEARN,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 MANIFESTO-0500,B001,REVIEW,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
@@ -894,8 +906,10 @@ N-264-R,B047,observe,,,,,,0,1,,,no,sz-dash-refresh,,,,,
 PLAN-VERT-B037-B039-R2,"B037,B038,B039",PLAN,,,,,,5,1,,1,true,REVIEW-PLAN-VERT-B037-B039-R2-RW,0,,1,true,
 PLAN-VERT-B040-R2,B040,PLAN,,,,,,4,1,,1,true,REVIEW-PLAN-VERT-B040-R2-RW,0,,1,true,
 REVIEW-0745,ALL,REVIEW,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
+REVIEW-0843,ALL,REVIEW,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 REVIEW-CTX-CPT-B096-B100-RW,"B096,B097,B097a,B099",CPT,,,,,,5,0,,1,yes,ravi,0,,1,no,
 REVIEW-CTXREV-0643,ALL,REVIEW,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
+REVIEW-CTXREV-0813,ALL,REVIEW,,,,,,5,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B078,B078,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B079,B079,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,
 SKEL-B079a,B079a,execute,,,,,,3,0,,,yes,sz-dash-refresh,,,,,

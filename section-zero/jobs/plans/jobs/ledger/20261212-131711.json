@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "STD-CANON-B085",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "jobs/ctx/6963.md",
+   "jobs/ctx/6964.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B085.md": [
+    115303,
+    115339
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "renamed 9 bare bullets to std.* in B085, ATOM 6964",
+  "enqueued_at": 1797099376.041785
+ },
+ {
+  "job_id": "STD-CANON-B041",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/6965.md",
+   "jobs/ctx/6966.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B041.md": [
+    61506,
+    61510
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "renamed watch.b041 to std.watch.b041 in B041, ATOM 6966",
+  "enqueued_at": 1797099379.612905
+ },
+ {
+  "job_id": "SYNC-MERGE-1317",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6093.md",
+   "jobs/ctx/6282.md",
+   "jobs/ctx/6283.md",
+   "jobs/ctx/6285.md",
+   "jobs/ctx/6287.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1317",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/groundtruth/v1/INDEX.csv"
+  ],
+  "lines_added": 118,
+  "lines_removed": 61,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,0 +1,15 @@
+file,panel,beat,time_s,frame,reason
+p01.jpg,1,B001,1.9,57,"LLM revealed on CRT, screen awake, just before WORDS lands (crt-llm revealRight 1.2-1.66)"
+p02.jpg,2,B001,4.0,120,"WORDS + NUMBERS landed (words-label 1.72-2.33, numbers-label 2.47-2.93)"
+p03.jpg,3,B002,8.0,240,ENGLISH landed after page turns (english-label 6.27-7.0)
+p04.jpg,4,B003,10.6,318,"1,2,3 count landed, curl arrow (count-label 9.6-10.45, curl-arrow 9.6-10.4)"
+p05.jpg,5,B003,12.3,369,second CRT flash peak (flash2-glow peak 12.31)
+p06.jpg,6,B004,15.9,477,"card + pencil arrived, mark drawn (card 14.71-15.01, mark 15.15-15.76)"
+p07.jpg,7,B005,19.0,570,"route forked on card (junction-ring 16.72-18.04, writing-angle 16.52-19.71)"
+p08.jpg,8,B006,22.8,684,CRT fork diagram/step (b8 crt group)
+p09.jpg,9,B007,26.26,788,numbers pulse peak + numeral reflection (b8-numbers scale peak 26.257)
+p10.jpg,10,B007,29.5,885,"sign dropped, bulb lit (b8-transformer 28.73-29.26, bulb-lit peak 29.03)"
+p11.jpg,11,B007,32.8,984,Google on CRT (b8-google 31.73-32.23)
+p12.jpg,12,B008,35.0,1050,"handoff: words/numbers shrinking, writing set sliding (handoff 33.8-35.95)"
+p13.jpg,13,B008,38.3,1149,"tray landed, screen dark (tray-landing 37.53-38.08)"
+p14.jpg,14,B009,39.9,1197,camera push mid-way down to tray (push 38.74-41.1)
