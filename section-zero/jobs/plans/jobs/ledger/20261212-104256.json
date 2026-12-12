@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "CTX-ASSET-B092",
+  "author": "ravi",
+  "files": [
+   "context/B092.md",
+   "jobs/ctx/1689.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B092.md": [
+    87372,
+    99815
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B092 ASSETS: 20 rows (4 present, 10 missing, 7 not-needed), BGR tests, writer path, pace; gaps 0->0",
+  "enqueued_at": 1797090159.1569252
+ },
+ {
+  "job_id": "SYNC-MERGE-1042",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1683.md",
+   "jobs/ctx/1692.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
