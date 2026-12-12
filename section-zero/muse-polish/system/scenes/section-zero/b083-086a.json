@@ -107,7 +107,7 @@
    "id": "B086a",
    "unit": "U06",
    "start": 589.015,
-   "end": 595.009,
+   "end": 594.009,
    "arc": "ARC-12",
    "written": {
     "narration": "That step is a translation. Take the same step from house, and you land on casa."
@@ -143,7 +143,7 @@
     ],
     "time": [
      562.711667,
-     1000000000.0
+     591.875667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -223,7 +223,7 @@
     ],
     "time": [
      586.881667,
-     592.875667
+     591.875667
     ],
     "why": "SKEL-B086a: caption card = the approved words, on black, until picture layers land."
    }
