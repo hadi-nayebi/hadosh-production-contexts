@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "TLDR-1538",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "context/B107.md",
+   "jobs/ctx/7341.md",
+   "jobs/ctx/7351.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B099.md": [
+    62440,
+    63138
+   ],
+   "B107.md": [
+    65003,
+    65369
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B107+B099 gaps 1+2->0 plan-ready",
+  "enqueued_at": 1797107967.0552995
+ },
+ {
+  "job_id": "CONVERGE-1535",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B097a.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/7331.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 38,
+  "beat_bytes": {
+   "B041.md": [
+    61510,
+    62186
+   ],
+   "B097a.md": [
+    51068,
+    51802
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B097a+B041 duplicate resolutions counted once, hub 15:36, lessons L-293..L-300",
+  "enqueued_at": 1797107967.0655358
+ },
+ {
+  "job_id": "LAYER-B082-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3367.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: b082-void queued 1797107976485-LAYER-B082-1, blob 4d185761->66640f45, validator 0 err, seam luma continuous, identity pass",
+  "enqueued_at": 1797107989.6786144
+ },
+ {
+  "job_id": "SYNC-MERGE-1541",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "context/B083.md",
+   "jobs/ctx/3188.md",
+   "jobs/ctx/3272.md",
+   "jobs/ctx/3409.md",
+   "jobs/ctx/7166.md",
+   "jobs/ctx/7167.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 52,
+  "beat_bytes": {
+   "B059.md": [
+    114287,
+    114334
+   ],
+   "B083.md": [
+    125078,
+    125476
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1541",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/hub_cache.json",
+   "context/units/unit-01/appendix_apply_v7.json",
+   "context/units/unit-01/build_pdf_ravi_v6.py",
+   "context/units/unit-01/changelog_v7.txt",
+   "context/units/unit-01/comic_test/v7/media-generation-last-upload-handles.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p01-v7-1797107800.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p02-v7-1797107799.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p03-v7-1797107865.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p05-v7-1797107862.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p06-v7-1797107798.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p09-v7-1797107862.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p12-v7-1797107799.json",
+   "context/units/unit-01/comic_test/v7/media-generation-p13-v7-1797107863.json",
+   "context/units/unit-01/consolidation_v6.json"
+  ],
+  "lines_added": 480,
+  "lines_removed": 110,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

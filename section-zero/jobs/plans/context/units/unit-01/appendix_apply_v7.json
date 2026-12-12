@@ -1,0 +1,9 @@
+[
+ ["What approval releases", "41 Unit 1 adjustment jobs (rows 7168-7208, APPLY_WAVE.md): 24 change the video's JSON, one asset, or the beat files to match this storyboard; 17 check each change with real frames at screen time and by ear. Nothing changes in the player. They start on 1 worker slot and widen once the first ones are reviewed effective."],
+ ["1. Google logo late", "The logo appears 0.77 s after \"Google\" is spoken (31.73 vs 30.97 s). Fix: bring it in on the word (row 7184)."],
+ ["2. B007 voice", "B007 still plays Ravi's placeholder of Hadi's approved wording. Fix: Hadi's clone take of the same words, a one-for-one asset swap (row 7186)."],
+ ["3. B007 pulses", "The WORDS pulse peaks 0.2 s late, and NUMBERS pulses twice for one mention. Fix: one pulse each, peaking 20 ms before the word (rows 7180, 7182)."],
+ ["4. Tray and camera drop clock", "The tray and camera keys play 2.1-2.9 s after their written JSON times. Fix: write the real timing into the JSON so the JSON matches the screen (rows 7176, 7178)."],
+ ["5. Fork and screen-diagram cues", "Fork branches show at 19.40/19.49 s and the screen diagram at 22.36 s, about 0.57 s after their cues; early labels run 0.2-0.7 s ahead. Fix: cues set to the screen times (rows 7168, 7170, 7172)."],
+ ["Also", "Stale B007 references in the JSON (old 'transformer' wording, node ids), beat windows that cut the first word on jump links, word timings for B001-B008, on-screen text no longer marked draft (rows 7188-7198), and the eight beat files B001-B008 anchored to this PDF (rows 7200-7207)."]
+]

@@ -2664,3 +2664,14 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | L-299 | applied: LOG/flag evidence cites snapshot 339/v74 current, no 337/338-as-current strings | 15:33 |
 | L-300 | applied: no lesson id typed/renumbered this run; duplicate_ids=[] verified snapshot 339, gate row 7321 stands | 15:33 |
+## Applied-by — Converge, L-293..L-300 (CONVERGE-1535 2026-12-12 15:35 EST)
+| lesson | applied | when |
+|---|---|---|
+| L-293 | applied: B097a duplicated "handoff/pace gap remains OPEN" checked against later staging closure stamp (B097a.md:101) before resolving; named stale, not re-opened | 15:35 |
+| L-294 | not relevant: Converge generates no producer queue and reserves no JSON rows; hub still names sz-noema-ctx job 2662 open | 15:35 |
+| L-295 | applied: rowmint.py --help under timeout 5 printed usage exit 0 before minting row 7331 | 15:35 |
+| L-296 | applied: duplicate counts re-derived from beat files by exact-line scan and HQ union by message hash (637+652->653), no actor counts trusted | 15:35 |
+| L-297 | not relevant: no order/deadline sent to Noema this run; new HQ messages were logistics only, nothing folded | 15:35 |
+| L-298 | applied: plan-ready 84/125 read from hub regen 15:36, no completeness poster redraw | 15:35 |
+| L-299 | applied: evidence cites current hub 15:36 / Drive HQ 652 msgs / row 7331, no previous-run numbers as current | 15:35 |
+| L-300 | applied: no lesson id typed or renumbered; lesson_id.py check duplicates: none | 15:35 |
