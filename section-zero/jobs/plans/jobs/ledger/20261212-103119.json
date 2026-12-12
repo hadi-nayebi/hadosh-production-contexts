@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "TLDR-1012",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/B080.md",
+   "jobs/ctx/6285.md",
+   "jobs/ctx/6286.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B042.md": [
+    64054,
+    64368
+   ],
+   "B080.md": [
+    96998,
+    98725
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: B080 palette+halo gaps closed plan-ready, B042 OPEN-1 stamped"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "renumber 6786/6787->6285/6286 (Noema claimed 6786-6789 n-418 first), B080/B042 stamps fixed",
+  "enqueued_at": 1797088788.7591085
+ },
+ {
+  "job_id": "6171",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/B086c.md",
+   "context/B097.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B086a.md": [
+    36516,
+    47536
+   ],
+   "B086c.md": [
+    46443,
+    54596
+   ],
+   "B097.md": [
+    40928,
+    41038
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797088802.123892
+ },
+ {
+  "job_id": "CTX-ASSET-B086",
+  "author": "ravi",
+  "files": [
+   "context/B086.md",
+   "jobs/ctx/1680.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B086.md": [
+    47687,
+    54443
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B086 ## ASSETS: 12 rows + palette-order gap; gaps_open 5",
+  "enqueued_at": 1797089069.561261
+ },
+ {
+  "job_id": "CTX-ASSET-B086a",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS 18 rows (5 present/6 missing/7 not-needed), 3 OPEN gaps, scorer 0->3",
+  "enqueued_at": 1797089287.262274
+ },
+ {
+  "job_id": "CTX-ASSET-B086b",
+  "author": "ravi",
+  "files": [
+   "context/B086b.md",
+   "jobs/ctx/1682.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "B086b.md": [
+    49576,
+    57524
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS: 12 rows (4 present/5 missing/3 not-needed), 2 OPEN gaps (void grade level, material-stage label), gaps_open 0->2",
+  "enqueued_at": 1797089310.2559037
+ },
+ {
+  "job_id": "CTX-ASSET-B086c",
+  "author": "ravi",
+  "files": [
+   "context/B086c.md",
+   "jobs/ctx/1683.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B086c ASSETS: 15 rows (present 2/missing 9/not-needed 4), pair-only gold boatness fact, 1 OPEN asset gap",
+  "enqueued_at": 1797089372.930354
+ },
+ {
+  "job_id": "CTX-ASSET-B086d",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "jobs/ctx/1684.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B086d.md": [
+    48706,
+    56852
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B086d ASSETS: 13 rows (4 present/5 missing/2 not-needed), gold-source gap opened, callout fade 562.1-562.4 measured",
+  "enqueued_at": 1797089420.483433
+ },
+ {
+  "job_id": "SYNC-MERGE-1031",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "context/B089.md",
+   "context/B095.md",
+   "jobs/ctx/1685.md",
+   "jobs/ctx/1686.md",
+   "jobs/ctx/1687.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "B087.md": [
+    62743,
+    63013
+   ],
+   "B089.md": [
+    80928,
+    81350
+   ],
+   "B095.md": [
+    58982,
+    59022
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]
