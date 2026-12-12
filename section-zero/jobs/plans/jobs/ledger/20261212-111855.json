@@ -1,0 +1,197 @@
+[
+ {
+  "job_id": "STD-DEDUPE-B057",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "jobs/ctx/6839.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B057.md": [
+    92730,
+    88898
+   ]
+  },
+  "steps": [
+   "observe/done: done: dedupe B057 standards 30->15 + ATOM"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-DEDUPE-B057",
+  "enqueued_at": 1797092157.4600935
+ },
+ {
+  "job_id": "STD-DEDUPE-B054",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "jobs/ctx/6838.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B054.md": [
+    72200,
+    68057
+   ]
+  },
+  "steps": [
+   "observe/done: done: dedupe B054 standards 30->15 + ATOM"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-DEDUPE-B054",
+  "enqueued_at": 1797092159.7445896
+ },
+ {
+  "job_id": "TLDR-1112",
+  "author": "ravi",
+  "files": [
+   "context/B092a.md",
+   "context/B094a.md",
+   "context/B094b.md",
+   "context/B094h.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6295.md",
+   "jobs/ctx/6296.md"
+  ],
+  "lines_added": 148,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B092a.md": [
+    67235,
+    70765
+   ],
+   "B094a.md": [
+    52941,
+    57489
+   ],
+   "B094b.md": [
+    46054,
+    53435
+   ],
+   "B094h.md": [
+    65053,
+    66301
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: B092a/B094a/B094b/B094h pace-basis gaps closed PLAN-decides house method, all plan-ready"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "lessons L-242/243 Ravi rows + L-244 taught, HQ ack 1122, NOEMA_NEXT regen",
+  "enqueued_at": 1797092208.1314275
+ },
+ {
+  "job_id": "CTX-ASSET-B099",
+  "author": "ravi",
+  "files": [
+   "context/B099.md",
+   "jobs/ctx/1708.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B099.md": [
+    38061,
+    53407
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset pass",
+  "enqueued_at": 1797092235.0389218
+ },
+ {
+  "job_id": "LEARN-1118",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6844.md",
+   "jobs/ctx/6845.md",
+   "jobs/ctx/6846.md",
+   "knowledge/BREACHES.md",
+   "knowledge/INDEX.md",
+   "knowledge/UPTAKE.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STD dedupe reviews + ATOM 6844/6845 + uptake/lessons/HQ 11:18",
+  "enqueued_at": 1797092270.4280508
+ },
+ {
+  "job_id": "CTX-ASSET-B102",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/1709.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B102.md": [
+    46016,
+    54953
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset pass B102",
+  "enqueued_at": 1797092319.4523122
+ },
+ {
+  "job_id": "SYNC-MERGE-1118",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1699.md",
+   "jobs/ctx/1705.md",
+   "jobs/ctx/1706.md",
+   "jobs/ctx/1712.md",
+   "jobs/ctx/6232.md",
+   "jobs/ctx/6249.md",
+   "jobs/ctx/6264.md",
+   "jobs/ctx/6269.md",
+   "jobs/ctx/6453.md",
+   "jobs/ctx/6821.md",
+   "jobs/ctx/6841.md",
+   "jobs/ctx/6842.md"
+  ],
+  "lines_added": 176,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1118",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 168,
+  "lines_removed": 170,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -321,3 +321,6 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 
 ## Audit 21 — 2026-12-12 10:45 EST
 - Problem: stale-refetch quota burn repeated 3 cycles despite orders. Evidence: n-422 stale1 0/30 gh5/5, n-423 1/29 gh5/5, n-424 1/30 gh5/5 (Drive HQ 535 pulled). Offending line: 'stale1-refetched gh5/5' inside landed counts. Replacement: BRIEF.md:22 rule 17 + t-022 opener 'prod5/rev8 stale0 gh<=4/5 ... refetch0=0', producers 6->5 until two clean cycles. Parity Ravi missing 0 held; Noema local pile 38, done local unconfirmed on branch. Duplicate r-098 x2 flagged.
+
+## Audit 22 — 2026-12-12 11:13 EST
+- Problem: stale refetch relabelled, not removed; duplicate order id repeated. Evidence: n-431/n-432 stale1-refetched0 gh4/5 (Drive HQ 546 pulled), r-101 x2 11:03/11:10. Offending line: 'stale1-refetched0 ... refetch changed 0'. Replacement: BRIEF.md:23 rule 18 (stale0 = zero refetch calls, <=3 named re-reads, dup ids <id>a/<id>b next-free r-102) + t-023 opener 'prod5/rev8 stale0 refetch-calls0 gh<=4/5 ...', verified last Drive HQ 548. Audit21 verdict NOT EFFECTIVE (n-426 dup, n-427 clean, n-428/n-430/n-431/n-432 stale) → fixed again rule 18.

@@ -1179,6 +1179,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied: segment-anchored busy parse + query-time ghost gate in collect.py v58/v59 | 10:53 |
+| Context | not relevant: no log-parse/snapshot comparison in ctx-review; ghost verdicts gated on spawns query time (dash-flag-1105-1 row 6821 claimed 10:54 vs query 10:57 checked before flip 11:20) | 11:20 |
 ## Applied-by - Noema (2026-12-12 10:53 EST, cycle1050 rows 6725/6729/6736/6769/6825+6792-6799rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -1210,6 +1211,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied: B092/B093 originals stamped PLAN decides + outside src, both plan_ready True gaps 0 | 11:05 |
+| Context | applied: rows 6841/6842 pace gaps B092a/B094a/B094b/B094i/B094e judged on pace AND sentence gaps, PLAN decides split/re-take, both numbers cited | 11:20 |
 | Dashboard | not relevant: collector does no voice-asset verdicts; review lane applies pace+gap both-numbers when reviewing TX/ASSET rows (6230 pace cite checked vs band only, no asset verdict) | 11:06 |
 ## Applied-by - Noema (2026-12-12 11:03 EST, cycle1100 rows 6801/6829-6832+6808-6813/6824/6825rev)
 | Lesson | Noema applied / not relevant (why) | Time |
@@ -1247,6 +1249,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Teamwork | applied: BRIEF.md:23 rule 18 + t-023 verified last Drive HQ 548 | 11:13 |
+| Context | not relevant: ctx-review makes 0 GitHub refetch calls (local files + jobcommit queue only); HQ id ctx-review-20261212-1113 grepped unique before append | 11:20 |
 | L-238 | applied: stale gate put in BRIEF step producers execute, not only LESSONS | 11:13 |
 | L-239 | applied: t-023 verified by re-pull (last id), not upload report | 11:13 |
 | L-240 | not relevant: no log-parse/snapshot comparison this run | 11:13 |
@@ -1276,3 +1279,46 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-239 | applied: parent re-read front matter/status of rev rows + stamp/verdict formats all 13 rows pre-commit, recount gaps no double-count | 11:14 |
 | L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:14 |
 | L-241 | applied: voice verdicts cite pace speech-only AND sentence gaps both numbers, gap<0.6 split sentence clips no stretch (prod/rev rows this cycle) | 11:14 |
+
+## Applied-by — Learning (2026-12-12 11:18 EST, rows 6838/6839)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-237 | applied: 1 GitHub call this run (rate_limit, remaining 4937), no refetch, local + jobcommit queue only | 11:18 |
+| L-238 | applied: dedupe gate written into plans/playbooks/STD.md done criterion (the step STD producers execute), not only LESSONS.md | 11:18 |
+| L-239 | applied: parent re-read front matter of 6838/6839 (status done) + re-counted B054/B057 bullets 15/15 unique from disk before crediting worker reports | 11:18 |
+| L-240 | applied: bullet parse anchored to the ## STANDARDS TARGETS segment only; first regex (std.[\w.]+) undercounted hyphen/space rule names (B051 9 vs real 15) and was discarded, segment-anchored recount used | 11:18 |
+| L-241 | applied: B054 gap breach assessed with pace/density context and its GAPCLOSE deliberate-settle decision honoured, no ATOM minted against a closed gap decision | 11:18 |
+| L-242 (x2 collision noted) | applied: stale0, 0 refetch calls; status read from front matter only | 11:18 |
+
+## L-243 · 2026-12-12 11:18 EST · Learning — duplicate standards bullets pass bullet-count gates; count unique rule names
+- **Mistake:** B054.md and B057.md ## STANDARDS TARGETS each held the same 15 rule bullets twice (30 bullets, 15 unique names, copies differing in maturity/src line). Every count-based check (≥14 bullets, census std-bullet totals) read them as double coverage; INDEX/UPTAKE reported the beats complete while half the section was a stale raw duplicate (B057 raw copy cited arc.md:50, wrong file).
+- **Fix:** STD-DEDUPE-B054 row 6838 + STD-DEDUPE-B057 row 6839 deduped 30→15 keeping the checked/CLOSED copy; plans/playbooks/STD.md done criterion now requires unique rule names with duplicates = 0.
+- **How another lane applies it:** any coverage gate counts unique keys inside the anchored section, never raw bullet/line counts; a count exactly 2x the unique count is a duplicate section, dedupe keeping the richer copy.
+- **Evidence:** B054/B057 section counts 30 bullets/15 unique at 11:16 EST, 15/15 after rows 6838/6839; STD.md done-criterion line 11:18.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied: rows 6838/6839 + STD.md unique-name gate | 11:18 |
+
+## Applied-by — Ravi (2026-12-12 11:20 EST, TLDR-1112 row 6295)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-241 | applied: B094b closure tests pace AND 0.578s gap floor together, both numbers on the stamped line | 11:20 |
+| L-242 (Teamwork stale0) | applied: this run 1 GitHub call (rate_limit), zero refetch/compare; r-102 grepped next-free in Drive HQ before send (r-101 dup named) | 11:20 |
+| L-242 (Reviews front-matter) | applied: pile counts from jobstats front-matter parse (done-unreviewed 64), no grep status counts this run | 11:20 |
+| L-243 | not relevant: TLDR lane writes no STANDARDS bullets; unique-name gate noted for dispatcher brief reviews | 11:20 |
+
+## L-244 · 2026-12-12 11:20 EST · Ravi — an undecided measurement basis is not a context gap when the house doc already calibrates the band
+- **Mistake:** four score-1.0 beats (B092a/B094a/B094b/B094h) sat not-plan-ready on 'pace verdict depends on undecided method' lines, each re-litigating house peak-50 vs absolute -35 dBFS, while plans/knowledge/VOICE_FAL.md:54 already states the band 4.8-5.4 was calibrated on the house method from Hadi-approved takes. Workers kept opening the same basis gap per beat instead of deciding once.
+- **Fix:** PLAN decides on the original line: house peak-50 governs, -35 readings do not rule, verdict + owed action (re-take/split/placed gap, never time-stretch) named, revertible, outside src VOICE_FAL.md:54 + NARRATION.md:9. All four plan_ready True gaps 0 (row 6295).
+- **How another lane applies it:** any 'undecided method/basis' gap first checks the owning knowledge doc for a calibrated default; if one exists, stamp PLAN decides with it — never open a second basis gap for the same method.
+- **Evidence:** B092a:313 B094a:250 B094b:208 B094h:305 stamped TLDR-1112; score_beat all plan_ready True.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied: four beats stamped, row 6295 queued, REVIEW 6296 | 11:20 |
+
+## Applied-by — Dashboard (2026-12-12 11:18 EST, sz-dash-refresh snapshot 305)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-242a (Teamwork stale0) | applied: dashboard made 0 GitHub calls this run (collect.py cache + jobcommit queue only); no HQ message sent, so no id minted | 11:18 |
+| L-242b (Reviews fm parse) | applied: review pile picked by front-matter parse (60 done-unreviewed), never grep; skipped 6232 after concurrent REVIEW-1113 fm landed | 11:18 |
+| L-243 | applied: FIND counted duplicate lesson ids as unique ids ([L-203,L-212] snapshot 305; L-242 now also duplicated x2 headings, flagged under dash-flag-20261212-0744-3 check 12:00), not raw heading count | 11:18 |
