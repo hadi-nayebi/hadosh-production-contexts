@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-0927",
+  "author": "ravi",
+  "files": [
+   "context/B094e.md",
+   "jobs/ctx/6087.md",
+   "jobs/ctx/6088.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B094e.md": [
+    49496,
+    49759
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B093+B094e plan-ready, B061 gaps->0, L-225, HQ ack, NOEMA_NEXT",
+  "enqueued_at": 1797085919.5344396
+ },
+ {
+  "job_id": "CTX-C-B105",
+  "author": "ravi",
+  "files": [
+   "context/B105.md",
+   "jobs/ctx/0368.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B105.md": [
+    26985,
+    35539
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B105: 19 EVENTS rows vs staging, frozen hold 709.50-720.13, window exit at B106 start, 12 spokes; gaps 6->6 (closed 2, opened 2)",
+  "enqueued_at": 1797086107.0067062
+ },
+ {
+  "job_id": "CTX-C-B106",
+  "author": "ravi",
+  "files": [
+   "context/B106.md",
+   "jobs/ctx/0369.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B106.md": [
+    47283,
+    56882
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass B106: 19 cut frames keyed (CRT pull-back into room, continuous into B107), grey/diff, 13 arrowheads, pace 7.2 syl/s RMS; gaps 10->9",
+  "enqueued_at": 1797086142.7945228
+ },
+ {
+  "job_id": "SYNC-MERGE-0936",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0366.md",
+   "jobs/ctx/1649.md",
+   "jobs/ctx/1650.md",
+   "jobs/ctx/1651.md",
+   "jobs/ctx/6051.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]
