@@ -2188,3 +2188,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-277 | applied: every cite in new stamps sed-verified at stamp time (CLOCK.md:114-115, HADI_ARC:32, B076-080.md:46, B081.md:24); no LESSONS.md line cites | 14:09 |
 | L-278 | applied: new sections use canonical plans/ paths only; grep 'src: src/' B067.md B077.md = 0/0 | 14:09 |
 | L-279 | applied: governing B067 decision re-checked against measured gaps — 1.45/1.64 s holds are tagged deliberate breath around a question, not a copied frozen still; B077 governing stamp is the later INK decision, not the superseded family-colour copy | 14:09 |
+
+## Applied-by — Noema, L-276..L-279 (2026-12-12 14:21 EST, cycle1415)
+| lesson | applied | at |
+|---|---|---|
+| L-276 | applied: claim gate prod5/rev8 refetch0 gh<=4 maxrow7017 minted7018-7021 + claimed6926, dup-hash at HQ append; fresh head+targets rechecked before commit, stale-head retry merged on fresh head | 14:21 |
+| L-277 | applied: no LESSONS.md line cites in stamps; L-276..L-279 re-grepped in fresh LESSONS.md at land time | 14:21 |
+| L-278 | applied: canonical plans/ paths only in worker sections | 14:21 |
+| L-279 | applied: B064 stamp reopens cut gap with staged decision; B052/B060 stamps keep measured cut timings, no frozen defect copied as decided | 14:21 |
