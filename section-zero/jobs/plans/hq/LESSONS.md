@@ -1192,3 +1192,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 1831 HAND-B097a>B099 + 5168 TX-B044 landed/reviewed fresh in one batch: mediated handoff prompt parked ORDER OPEN; TX pace measured 6.18 above band never inverted row pace. Direct-token only, never connector/Allow card.
 - L-105 (2026-12-12 02:04 EST): Applied-by CTX-CLK-B051 redo + REVIEW-5168: L-065/L-066 cite file:line read, gaps_closed matches CLOSED marks in beat file; L-076 stale gaps[0] template marked CLOSED same job; L-067/r-060 real America/New_York stamp, never future/rounded.
 - L-106 2026-12-12 refill: done-unreviewed claim with 0 HANDOFF artifact in beat files = FAIL effective on review; redo in-file same batch, never re-claim (rows 1832/1835).
+- L-107 (2026-12-12 02:05 EST): CLK redo rows need pass-attributed ## CLOCK section in beat file, not prior-pass clock line; measured cut timing beats plan scene timing, live ABSENT = delta undefined never fabricated.
