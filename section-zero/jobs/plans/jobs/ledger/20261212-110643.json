@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "CTX-ASSET-B094h",
+  "author": "ravi",
+  "files": [
+   "context/B094h.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B094h.md": [
+    54297,
+    65005
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset pass",
+  "enqueued_at": 1797091434.2255516
+ },
+ {
+  "job_id": "CTX-ASSET-B094j",
+  "author": "ravi",
+  "files": [
+   "context/B094j.md",
+   "jobs/ctx/1703.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B094j.md": [
+    41577,
+    50231
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset pass",
+  "enqueued_at": 1797091545.1845856
+ },
+ {
+  "job_id": "CTX-ASSET-B094i",
+  "author": "ravi",
+  "files": [
+   "context/B094i.md",
+   "jobs/ctx/1702.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B094i.md": [
+    50515,
+    61901
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "asset pass",
+  "enqueued_at": 1797091547.6607704
+ },
+ {
+  "job_id": "SYNC-MERGE-1106",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1695.md",
+   "jobs/ctx/1705.md",
+   "jobs/ctx/1706.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
