@@ -1178,3 +1178,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-100
 5165 review PASS: TX keep verdict in-file fixes prior 0-line claim; pace band must name its clock (planned 2.2s vs cut speech 2.58s) or it mixes clocks. Direct-token only, never connector/Allow card.
+
+## L-101
+Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from internal pauses is PLAN pause fix not wording retake. Direct-token only, never connector/Allow card.
