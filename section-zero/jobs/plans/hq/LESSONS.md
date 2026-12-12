@@ -1663,4 +1663,14 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; B086d plan-ready, B071 assets) | 03:00 |
+
+## L-127 · 2026-12-12 03:04 EST · Dashboard — a status with a note is not the bare status
+- **Mistake:** snapshot 226 flags.open=5/unacked=1 while 6 flags were open/escalated and 2 unacked: dash-flag-20261212-0744-1 status "open (HQ id stamped 0744 UTC)" failed collect.py's exact `status == 'open'` match (same in escalate_due). Same snapshot: workers 6/6 read from dispatcher LOG 02:45 (16 min old) with no age/stale field.
+- **Fix:** collect.py c00c9ef matches status by prefix (startswith 'open') in open/unacked/escalate_due, and workers gains log_age_min + stale (>15 min); snapshot 227 flags.open=6, workers log_age_min=18 stale=true.
+- **Apply elsewhere:** any counter over human-written status text matches the leading token/prefix, never exact equality, unless the writer is machine-enforced; any panel value read from a log line carries that line's age + stale flag.
+- **Evidence:** snapshot 226 open=5 unacked=1 vs FLAGS.md 2 open + 4 escalated; collect.py c00c9ef; snapshot 227 open=6 escalated=4 workers stale=true.
+- Check: flags.open == count of FLAGS.md rows with status starting open/escalated, and workers.stale present whenever log_age_min>15, by 2026-12-12 03:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py c00c9ef, snapshot 227) | 03:04 |
 - L-127 (2026-12-12 03:03 EST): task0300mine 14 workers (11 producers 4055,4057,1957,1958,1961,1938,1930,1931,1932,1933,1934, reviews 4056,1959,1954 =3/14): gap lines closed in place=1, done-unreviewed=[1933], gaps_closed=0 stay pending-redo=[4055, 4057, 1957, 1958, 1961, 1938, 1930, 1931, 1932, 1934], reviews={4056: 'FAIL', 1959: 'FAIL', 1954: 'PASS'}, claim guard fresh head 1d3ebfdb, B041-B048 frozen, stale-running TX 5183/5185/5245/5248 + 4036 skipped duplicate guard. Applied-by: task0300mine (L-123/L-124 acked r-066).

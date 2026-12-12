@@ -1,0 +1,126 @@
+[
+ {
+  "job_id": "REVIEW-SKEL-B097a",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "pending",
+  "what": "objective rewritten measure-first, verdict once in front matter (placeholder cause removed)",
+  "enqueued_at": 1797062530.9215558
+ },
+ {
+  "job_id": "SKEL-FIX-B045-BLACKHOLE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5954.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-B045-BLACKHOLE: no change; black-b046-050 already = B046 start in film clock; caption/black-end clock defects + music finding logged",
+  "enqueued_at": 1797062608.5200584
+ },
+ {
+  "job_id": "MANIFESTO-0300",
+  "author": "ravi",
+  "files": [
+   "context/B086d.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5980.md",
+   "manifesto/20261212-03.md"
+  ],
+  "lines_added": 82,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B086d.md": [
+    26934,
+    29213
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 03:00 B086d plan-ready B071 assets L-126",
+  "enqueued_at": 1797062640.4532182
+ },
+ {
+  "job_id": "SKEL-FIX-B075a",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B075a.md",
+   "jobs/ctx/5328.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "SKEL-FIX-B075a.md": [
+    0,
+    3271
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B075a re-take 5.72->5.13 syl/s, gaps 0.289/0.289 balanced, enqueued 1797062634212",
+  "enqueued_at": 1797062658.8435402
+ },
+ {
+  "job_id": "CTX-C-B094j",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0361.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797062661.2073386
+ },
+ {
+  "job_id": "CTX-C-B094f",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0357.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797062662.0158708
+ },
+ {
+  "job_id": "SYNC-MERGE-0306",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5343.md",
+   "jobs/ctx/5856.md",
+   "jobs/ctx/5961.md",
+   "jobs/ctx/5962.md",
+   "jobs/ctx/5964.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ }
+]
