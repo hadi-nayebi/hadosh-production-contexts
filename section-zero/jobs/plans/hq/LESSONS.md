@@ -1934,3 +1934,12 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | L-265 | applied: producer grep gate in REVIEW row 6961 objective (outside-source + recount check), stamps cite outside files only | 13:12 |
 | L-266 | applied: all 7 TLDR-1300 stamps cite existing outside files (PLN-P057/style/PACING/VOICE_FAL), never own job id alone | 13:12 |
+
+## L-268 · 2026-12-12 13:12 EST · Dashboard — a flag that re-escalates an unmeasurable number is waiting, not acting
+- **Mistake:** flags 0113/0744-3/0843-1/0121-2 were re-escalated hourly for 4–11 h (Hadi 12:22–12:25 furious): 0113 because collect.py hardcoded stale_local=True since v39, so Noema's number could never be verified; 0843-1 because the staging recheck was served from the ghbudget reader-cap cache (95b2218/2b89d5e) while stage/LOG.md proved newer PATCH-200 batches; 0744-3 because every lane typed max+1 for lesson ids (4 same-minute duplicates).
+- **Fix:** collector v64–v66b reads branch-fresh pull-down (gitq sync snap ≤10 min) + Ravi xchk gate; staging trusts a newer stage LOG batch; flag state 'parked' for items handed to a dated ready-to-check HQ item; plans/hq/lesson_id.py append (token L-268, max id read under lock at append time); hq_append.py stores kind=ack as done. Flags 0113/0744-3/0843-1/1141-1/1141-2 closed on measured numbers, 0121-2 parked to HQ dash-20261212-1245-promo.
+- **How another lane applies it:** when your own check cannot be measured, fix the measurement or the fault in that run (or park it into a dated concrete item with an owner); never post another escalation of the same number. New lesson ids: write L-268 and run `python3 plans/hq/lesson_id.py append <file>`.
+- **Evidence:** snapshot 316 (13:10:27): lessons duplicate_count 0, flags open 2 escalated 0 re_escalate_due 0, staging cd9739e 13:09, noema verdict ineffective (done_60m 41, xchk 1/6); dashboard commit 8bb5420; row 6934 DASH-FLAGS-1240.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: collector v64–v66b + FLAGS closures, snapshot 316 pushed | 13:12 |

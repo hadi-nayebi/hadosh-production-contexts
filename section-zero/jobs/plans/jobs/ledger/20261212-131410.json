@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "6960",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B094.md",
+   "jobs/ctx/6960.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "B082b.md": [
+    97898,
+    98754
+   ],
+   "B082c.md": [
+    84206,
+    84206
+   ],
+   "B094.md": [
+    112899,
+    114059
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: create: STAGE-SYNC-1310 terminal flag action",
+  "enqueued_at": 1797099061.9094558
+ },
+ {
+  "job_id": "6962",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6962.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "create: STAGE-SYNC-1310 terminal flag action",
+  "enqueued_at": 1797099097.810262
+ },
+ {
+  "job_id": "DASH-FLAGS-1240",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "L-268 lesson + HQ lesson msg; FLAGS closures",
+  "enqueued_at": 1797099115.919288
+ },
+ {
+  "job_id": "TLDR-1300",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "context/B082c.md",
+   "context/B094.md",
+   "jobs/ctx/6960.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: B082b/B082c/B094 7 gap lines closed gaps0 row6960 REVIEW6961 L-267",
+  "enqueued_at": 1797099164.1180573
+ },
+ {
+  "job_id": "SYNC-MERGE-1314",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1821.md",
+   "jobs/ctx/3127.md",
+   "jobs/ctx/3139.md",
+   "jobs/ctx/3145.md",
+   "jobs/ctx/3235.md",
+   "jobs/ctx/3241.md",
+   "jobs/ctx/3284.md",
+   "jobs/ctx/3296.md",
+   "jobs/ctx/6089.md",
+   "jobs/ctx/6094.md",
+   "jobs/ctx/6099.md",
+   "jobs/ctx/6279.md",
+   "jobs/ctx/6280.md",
+   "jobs/ctx/6910.md",
+   "jobs/ctx/6918.md",
+   "jobs/ctx/6920.md",
+   "jobs/ctx/6921.md",
+   "jobs/ctx/6922.md",
+   "jobs/ctx/6923.md",
+   "jobs/ctx/6924.md",
+   "jobs/ctx/6926.md",
+   "jobs/ctx/6939.md",
+   "jobs/ctx/6940.md",
+   "jobs/ctx/6941.md",
+   "jobs/ctx/6942.md",
+   "jobs/ctx/6943.md",
+   "jobs/ctx/6944.md",
+   "jobs/ctx/6945.md",
+   "jobs/ctx/6947.md",
+   "jobs/ctx/6948.md",
+   "jobs/ctx/6949.md",
+   "jobs/ctx/6952.md",
+   "jobs/ctx/6953.md",
+   "jobs/ctx/6954.md",
+   "jobs/ctx/6955.md",
+   "jobs/ctx/6956.md",
+   "jobs/ctx/6957.md"
+  ],
+  "lines_added": 88,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 37 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1314",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
