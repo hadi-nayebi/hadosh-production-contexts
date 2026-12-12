@@ -17,6 +17,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b088-void",
+      "why": "shared computer-void space under B088 definition-words staging, replacing skeleton black (LAYER-B088-1; plans/context/b086-090.style.md:6 void background, rule 1 :17; plans/context/B088.md:60 card/words/beads hold on dark void); grade = b087-void"
+     },
+     {
       "layer": "skel-cap-b088",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -148,6 +152,44 @@
      641.33266
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b088-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     613.622596,
+     618.104929
+    ],
+    "why": "LAYER-B088-1 (row 3457): computer void under B088, replacing skeleton black with the settled inside-computer space; continues b087-void (b086b-087.json) unbroken across the B087>B088 seam. Grade copied exactly from neighbouring b087-void (b086b-087.json, itself = b086-void). Root time [613.622596, 618.104929] = film [615.755929, 620.238262] - 2.133333 (B088 beat start to skel-cap-b088 card end = beat end 619.988262 + 0.25). Sources: plans/context/b086-090.style.md:6 void background row (near-black teal-black constant, corners (0,4,6) at cut 555/562/575/583, no grade change across B086-B089) + rule 1 at b086-090.style.md:17 (void + coloured line work throughout); plans/context/B088.md:60 (cut 575.5-578.5 card/words/beads/gold arrow hold on void) + B088.md:136 (space = ARC-12 language space, no local-space fan)."
    },
    {
     "id": "skel-cap-b088",
