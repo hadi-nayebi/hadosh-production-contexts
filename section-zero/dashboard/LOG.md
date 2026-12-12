@@ -145,3 +145,7 @@
 2026-12-11 21:14:36 ok errors=[] collect_seconds=51 pushed_id=130
 2026-12-11 21:19:30 ok errors=[] collect=67s pushed id=131
 2026-12-11 21:27:36 ok=true errors=[] collect_seconds=93 (retry after 120s timeout) pushed_id=132
+2026-12-11 21:29 collector v27 shipped: jobstats attempt throttle after 21:22 collect timeout+93s retry; verify collect 24s ok
+2026-12-11 21:29:51 ok errors=[] collect=24s pushed_id=133
+2026-12-11 21:33:43 ok errors=[] collect_s=36 pushed_id=134
+2026-12-11 21:40:11 ok errors=[] collect=113s pushed_id=135

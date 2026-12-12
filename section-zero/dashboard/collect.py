@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 27
+VERSION = 28
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
 # "no data" panels. A quota failure must never blank the page: GitHub panels
@@ -475,11 +475,39 @@ def activity():
     log_changed = max(mtime(POL + '/TIMINGS.md'), mtime(POL + '/tldr/AGENT_LOG.md'))
     log_age = round((NOW - log_changed).total_seconds() / 60)
     log_stale = log_age > 15
-    return {'m5': win(5 / 60), 'h3': win(3), 'h24': win(24), 'hours': hours,
+    # v28: a TIMINGS.md touch (learning loop) cleared stale while windows
+    # still undercounted 100x (h3 2 vs agents 371). Stale also when agent
+    # records finished far more in 3 h than the logs contain.
+    try:
+        _aw3 = next(r for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', []) if r.get('win') == '3h')
+        if (_aw3.get('finished') or 0) > max(20, 5 * win(3)['jobs']):
+            log_stale = True
+    except Exception:
+        pass
+    m5, h3, h24 = win(5 / 60), win(3), win(24)
+    log_windows = None
+    if log_stale:
+        # v28: stale log windows contradicted agents panel 100x (h3 2 vs 356
+        # finished). Headline windows now come from spawns.json agent records;
+        # log windows kept one level deep for audit.
+        try:
+            aw = {r.get('win'): r for r in json.load(open(OUTDIR + '/spawns.json')).get('rows', [])}
+            def awin(key, old, win_min):
+                w = aw.get(key) or {}
+                if w.get('finished') is None: return old
+                return {'jobs': w.get('finished'), 'median_min': None, 'avg_min': None,
+                        'over5': w.get('over5'), 'over10': w.get('over10'),
+                        'avg_agents': round((w.get('agent_min') or 0) / win_min, 2), 'wasted_h': None,
+                        'failed_killed': w.get('failed_killed'), 'running': w.get('running')}
+            log_windows = {'m5': m5, 'h3': h3, 'h24': h24}
+            m5, h3, h24 = awin('5m', m5, 5), awin('3h', h3, 180), awin('24h', h24, 1440)
+        except Exception:
+            pass
+    return {'m5': m5, 'h3': h3, 'h24': h24, 'log_windows': log_windows, 'hours': hours,
             'started_not_ended_30m': len(open_starts),
-            'note': 'jobs = log rows with a start and an end; finished in window',
+            'note': 'jobs = agents finished in window (spawns.json) when logs stale; median/wasted unknown there' if log_windows else 'jobs = log rows with a start and an end; finished in window',
             'stale': log_stale, 'stale_since': hm(log_changed) if log_stale else None,
-            'stale_reason': 'TIMINGS.md + AGENT_LOG.md stopped updating — windows undercount; live counts are in the agents panel' if log_stale else None,
+            'stale_reason': 'log windows undercount vs agent records — headline windows from spawns.json, log windows in log_windows' if log_stale else None,
             'source': {'file': 'TIMINGS.md + tldr/AGENT_LOG.md', 'read_at': hm(NOW),
                        'file_changed': hm(log_changed)}}
 # ---------------- stretch board ----------------
@@ -528,7 +556,7 @@ def stretch(lv, bt, jl):
 # ---------------- Noema ----------------
 def noema(jl, sx):
     NQ = POL + '/hq/noema'
-    pull = subprocess.run(['bash', NQ + '/pull_hq.sh'], capture_output=True, text=True, timeout=90)
+    pull = subprocess.run(['bash', NQ + '/pull_hq.sh'], capture_output=True, text=True, timeout=20)  # v28: 90 s cap alone blew the 120 s refresh budget
     pulled_ok = pull.returncode == 0 and os.path.exists(NQ + '/drive_fresh.json') and mtime(NQ + '/drive_fresh.json') > NOW - datetime.timedelta(minutes=3)
     hq = json.load(open(NQ + '/drive_fresh.json')); msgs = hq.get('messages', hq) if isinstance(hq, dict) else hq
     isn = lambda x: str(x.get('from', '')).lower().startswith('noema')
@@ -711,6 +739,14 @@ SWARMS = [
  ('LEARN','hourly learning-loop run','knowledge docs + STD rows + HQ report','condense'),
  ('REVIEW-N','Noema job reports (sampled 1-in-3)','stats sheet (Noema sample)','verify'),
  ('CTX','context job files','beat file: context','observe'),
+ # v28: TX transcript atoms (Hadi 21:10) showed 124 pending 'unlabelled';
+ # ALT-* A/B fork jobs (Hadi 21:29) labelled before they land.
+ ('TX','beat transcript line','one wording change or keep + Ravi TTS take','execute'),
+ ('ALT-ADD','beat / unit version','new A/B alternative version','execute'),
+ ('ALT-SELECT','A/B alternatives','chosen version (default/decided)','execute'),
+ ('ALT-MERGE','A/B alternatives','merged version','execute'),
+ ('ALT-SEQUENCE','A/B alternatives','both versions in sequence','execute'),
+ ('ALT-DROP','A/B alternatives','alternative dropped','execute'),
 ]
 
 # v9: running agents (spawns.sql emits 'run|<id>|<created>|<prompt>' rows) for ghost checks
@@ -892,14 +928,14 @@ def swarms():
                                 ('EXEC-ATOM', 'execute', 'one atomic change on muse/sz-next'),
                                 ('VERIFY-ATOM', 'verify', 'atomic change checked')):
             if k.startswith(pre): return (k, k.lower().replace('-', ' ') + ' jobs', tgt, stage)
-        return (k, k, 'unlabelled', 'observe')
+        return (k, k.lower().replace('-', ' ') + ' jobs', 'new family — label owed in SWARMS', 'observe')
     for k0, srcl, tgt, stage in SWARMS + [_generic(k) for k in sorted(set(agg) | set(per) | set(jf_per)) if k not in known]:
         a = agg.get(k0, {'done': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0}); d = per.get(k0)
         j = jf_per.get(k0)
         if j and j.get('counts'):
             a = {**a, **j['counts']}  # v25: job-file buckets incl. deferred/waiting
         tot = sum(a.values())
-        if not tot and not d and not j: continue
+        if not tot: continue  # v28: QUEUE phantom row total 0
         lh = j['last_hour'] if j else 0
         out.append({'swarm': k0, 'from': srcl, 'to': tgt, 'stage': stage, **a, 'total': tot,
                     'finished_last_hour': lh,
@@ -910,8 +946,8 @@ def swarms():
                                   'why': 'STATS.csv has more reviewed rows than CTX_JOBLIST has done/partial rows for this family'}
                                  if d and d['rev'] > a['done'] + a['partial'] else None),
                     'warning': ('superseded by the 12:00 rule — context never writes scene JSON' if k0 == 'J' and a.get('skipped') else None)})
-    return {'swarms': out, 'running_now': run_now, 'owners': _owners,
-            'speed_source': 'job files front matter (updated + review blocks); STATS.csv frozen ' + hm(mtime(sf)) + ' — last_hour sums to origins ctx_h',
+    return {'swarms': out, 'sum_total': sum(r['total'] for r in out), 'running_now': run_now, 'owners': _owners,
+            'speed_source': 'job files front matter (updated + review blocks); STATS.csv changed ' + hm(mtime(sf)) + ' — last_hour sums to origins ctx_h',
             'source': src(f, {'also': 'STATS.csv ' + hm(mtime(sf)) + ' (mismatch check only) · swarm names from playbooks/CTX.md'})}
 
 def flow(bt, lv):
@@ -1002,7 +1038,7 @@ def origins(jl, sx, nq):
     except Exception: pass
     if hq_main_last is not None and (main_last is None or hq_main_last > main_last): main_last = hq_main_last
     rows.append({'origin': 'main', 'label': 'Main chat = HQ', 'last_activity': hm(main_last) if main_last else None,
-                 'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'silent',
+                 'last_hour_jobs': hq_acks_h, 'status': 'active' if hq_acks_h else 'hq silent', 'status_note': 'HQ.json/QUEUE only — main chat work elsewhere is not counted here',
                  'detail': f"{len(prow)} P jobs: " + '; '.join(f"{p['p']} {'held' if 'HELD' in p['status'] else 'done' if p['status'].lower().startswith('done') else 'pending' if 'pending' in p['status'].lower() else 'dispatched'}" for p in prow) + f"; {hq_open} HQ messages open",
                  'p_jobs': prow, 'source': src(qf, {'also': 'plans/hq/HQ.json'})})
     # context: job files front matter (the only state) — v19: STATS.csv +
@@ -1059,7 +1095,7 @@ def origins(jl, sx, nq):
     lmin = max(0, round((NOW - learn_last_dt).total_seconds() / 60)) if learn_last_dt else None
     learn_h = sum(1 for d in learn_docs if mtime(d) >= lo) if learn_docs else 0
     rows.append({'origin': 'learning', 'label': 'Learning side chat', 'last_activity': learn_last,
-                 'last_hour_jobs': learn_h, 'status': 'active' if (lmin is not None and lmin < 70) else 'silent',
+                 'last_hour_jobs': learn_h, 'status': 'active' if (lmin is not None and lmin < 30) else 'quiet' if (lmin is not None and lmin < 70) else 'silent',
                  'detail': f"last knowledge output {learn_last or 'none'} ({lmin} min ago); {len(learn_docs)} knowledge docs; newest {os.path.basename(learn_docs[-1]) if learn_docs else 'none'}",
                  'source': src(lf)})
     # reviews: v13 — the new loop sz-reviews-git-memory (Hadi 15:58) writes
@@ -1225,6 +1261,15 @@ def main():
     for d in (jl, sx):
         if isinstance(d, dict):
             for k in [k for k in d if k.startswith('_')]: d.pop(k)
+    if isinstance(sw, dict) and isinstance(jl, dict) and jl.get('total') is not None:
+        sw['jobs_total_delta'] = (sw.get('sum_total') or 0) - jl['total']  # v28: scan-timing delta, visible not hidden
+    if isinstance(nq, dict) and isinstance(nq.get('stats'), dict):
+        _ns = nq['stats']
+        if _ns.get('reviewed'):
+            _ns['effective_of_reviewed_pct'] = round(100 * (_ns.get('effective') or 0) / _ns['reviewed'])
+        _ns['note'] = 'rows = sampled job list; effective counts reviewed rows only — pending-review is not a score'
+        if not nq.get('branch_commits_today') and (nq.get('szjobs_commits_today') or {}).get('noema'):
+            nq['branch_commits_note'] = 'own branches 0/error today; her work lands on muse/sz-jobs (see szjobs_commits_today)'
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION,
             'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
