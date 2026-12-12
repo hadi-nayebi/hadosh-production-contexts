@@ -97,3 +97,4 @@ Source text: plans/hq/SHARED_INSTRUCTIONS.md, PARITY-SHA256 12526a13318ddb03a1f5
 - Audit 25 (12:47 EST): Ravi missing 0 held (cron_view TLDR/Manifesto CORE R1–R18 + JOB FIRST present); Noema dup-gate/ratio fault -> BRIEF rule 21 + t-026.
 - Audit 26 (13:15 EST): Ravi missing 0 held (cron_view TLDR/Manifesto JOB FIRST + CORE R1-R18 present); Noema ratio/hash gate fault -> BRIEF.md:27 rule 22 + t-027.
 - Audit 28 (14:15 EST): Ravi missing 0 held (no cron change measured; dispatcher BRIEF.md:29 rule 24 yield-gate added, grep-verified). Noema R16/R17 ❌ again by behaviour (n-473 compliant counts, 6111 skipped, gaps1, landed11/13) -> t-029 verified last Drive HQ 616.
+- Audit 29 (14:44 EST): Ravi missing 0 held (no cron change measured); dispatcher BRIEF rules 14/22/23/24 folded into claim_gate.py/jobcommit.py enforced-by lines, 47,024->42,982 B. Noema ordered t-NEXT to run gate_yield pre-claim.

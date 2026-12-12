@@ -170,6 +170,11 @@ def main(argv):
     if os.path.exists(pend):
         files += [os.path.realpath(L + x) for x in open(pend).read().split() if os.path.exists(L + x)]
         os.remove(pend)
+    # ID GATE (Teamwork audit 29): malformed front-matter id (row 7014 id: f"GAPCLOSE-...")
+    # breaks lookup/report; refuse until the id is a plain token matching the job id.
+    _fid = fmval(jt, 'id') or ''
+    if not re.match(r'^[A-Z0-9][A-Z0-9-]*$', _fid) or _fid != job_id:
+        print(f'jobcommit: REFUSED {job_id} - front-matter id {_fid!r} malformed or != job id; fix plans/jobs/ctx row id first'); return 6
     # CITE GATE (Hadi 2026-12-12 14:06: improve the checks, not more written rules). New invented
     # src: src/ cites, closures citing missing files, or sibling-only closures refuse the commit.
     cg = subprocess.run([sys.executable, os.path.join(L, 'context/citegate.py')] + [f for f in files if f.endswith('.md')],

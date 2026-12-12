@@ -361,3 +361,9 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Offending line: n-473 '7013 B049 gaps1; 7014 stamp0 already-CLOSED; 7015 gaps0; 7016 gaps0; 7017 stamp0 already-CLOSED ... 6111 not claimed'.
 - Replacement: BRIEF.md:29 rule 24 ORDERED ROW FIRST, YIELD ASSERTED AT CLAIM (runway-first or flip-with-cause, mint only counted OPEN grep-verified, claimed==landed or held+retry) + t-029 exact opener, verified last Drive HQ 616 via drive_send.py. L-280 taught, Teamwork rows L-277..L-279, stamp L-280.
 - Fix check (audit 27, due 15:00, interim): claim-gate EFFECTIVE (n-473 gh4/5, maxrow7012, collisions 0, hashes verify — gh/collision half fixed); yield/order NOT EFFECTIVE (6111 skipped, gaps1, landed11/13) -> fixed again rule24/t-029/L-280; final 15:30.
+
+## Audit 29 — 2026-12-12 14:44 EST
+🔨 output: row 7074 TEAMWORK-GATE-1445 (claim_gate.py gate_yield/id_ok + jobcommit.py ID GATE) + row 7014 malformed id fixed in place.
+- Handoff closed: Reviews sweep r-124 (7014 id f"GAPCLOSE-B051-1400") fixed myself; repeat fault prod11/rev3 n-477/n-478/n-479/n-481 + gh5/5 n-477 + runway 6111 skipped + json_writes=0 (Drive HQ fresh 626, tail n-481) -> code, not prose: gate_yield refuses runway-skip/OPEN=0/claimed!=landed+held, jobcommit refuses malformed id exit 6. Planted n-477 FAIL (5 errors), good PASS, id f-string FAIL/clean PASS.
+- BRIEF rules 14/22/23/24 deleted to enforced-by lines: 47,024->42,982 B. L-287 taught, Teamwork rows L-281..L-286, stamp L-287. Takeover still on (json_writes=0).
+- Fix check (audit 28, t-029/rule24): NOT EFFECTIVE — n-475 stale1, n-477..n-481 prod11/rev3, 6111 still pending local; fixed again as code gate above. Check: next Noema cycle prod5/rev8, gate_yield run named, 6111 claimed or cause filed, by 15:30 EST.

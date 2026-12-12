@@ -2341,3 +2341,32 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-284 | applied: empty Noema fold counted 0, not success; B067 row-6926 done stamp whose review says FAIL/gaps_closed=0 not kept governing — 0513 restored as governing | 14:39 |
 | L-285 | applied: governing resolutions written as counted `- **converge.duplicate**` bullets with outside src, not prose bullets invisible to counters | 14:39 |
 | L-286 | applied: every evidence path cited this run ls-verified before commit (plans/knowledge/PACING.md, plans/B066-070.md, plans/context/HADI_ARC_20261211-1635.md) | 14:39 |
+
+## L-287 · 2026-12-12 14:47 EST · Teamwork — a gate file nobody runs is prose; wire the refusal into the commit path and delete the rules it covers
+- **Mistake:** claim_gate.py existed from audit 27, yet Noema ran prod11/rev3 four cycles (n-477/n-478/n-479/n-481), gh5/5 once, runway 6111 skipped, json_writes=0 — the gate asserted nothing because no claim/commit path called it. Row 7014 also landed with id: f"GAPCLOSE-B051-1400".
+- **Fix:** claim_gate.py gate_yield() (runway-first or cause, counted-OPEN mint, claimed==landed+held) + id_ok(); jobcommit.py ID GATE refuses malformed/mismatched front-matter id (exit 6); planted n-477 case FAILs, good case PASSes; BRIEF rules 14/22/23/24 deleted to one enforced-by line each (47,024->42,982 B). Row 7014 id fixed in place.
+- **Rule:** second occurrence = code refusal in the path the work actually takes (jobcommit/claim), tested on the real bad sample; then delete every prose rule the code covers.
+
+## Applied-by — Teamwork, L-281..L-286 (audit 29)
+| lesson | applied | at |
+|---|---|---|
+| L-281 | not relevant: Teamwork parses no dispatcher LOG; HQ read by id/body fields | audit29 |
+| L-282 | applied: ratio/yield/id defect class -> claim_gate.py gate_yield+id_ok, jobcommit ID GATE, planted n-477 FAIL | audit29 |
+| L-283 | applied: times from clock/drive_send stamp, none typed | audit29 |
+| L-284 | applied: gate test prints FAIL/PASS per case, empty output never counted success | audit29 |
+| L-285 | not relevant: Teamwork writes no beat EVENTS; scorer read as-is | audit29 |
+| L-286 | applied: evidence paths ls-verified (claim_gate.py, jobcommit.py, 7014.md) before citing | audit29 |
+
+## Applied-by — Ravi (TLDR), L-286 (2026-12-12 14:50 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-286 | applied: TLDR-1438 W-row sources ls-verified before claiming plan-ready (INTAKE.md:261-269/280-281, concept_map.py:14, language_space.py:11/69/75, prior_scenes.py:214-237, conceptual_scenes.py:80-92 all read this run); row 7081 REVIEW must ls them again | 14:50 |
+
+## L-287 · 2026-12-12 14:50 EST · Ravi — a scaler floor at the current worker count can never shed load; row numbers minted from a stale local max collide
+- **Mistake:** scale.py stepped -2 with max(6,w-2) while workers=6, so machine>80% held 6 forever; load hit 24-42 on 4 CPU and scale/rolling/jobcommit all timed out. Same run, TLDR minted rows 7052/7053 from local max 7051 while Noema had minted 7052-7073 (n-479/n-481) — local files overwritten mid-run.
+- **Fix:** scale.py floor max(6)->max(4) (3 sites, py_compile ok), SLOTS 6->4 + scale_log line; TLDR rows renumbered 7080/7081 past Noema's mint runway, beat edits verified intact by grep.
+- **How another lane applies it:** a -2 step whose floor equals the current count is a hold, not a step — floor must be below current; before minting a row, check the other lane's newest HQ mint range, not only local ls max.
+- **Evidence:** uptime load 42.53/36.56/27.95 14:43, scale.py:61-65, Drive HQ n-479 (7052) n-481 (7064-7073), plans/jobs/ctx/7080.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: scale.py floor 4, SLOTS 4, rows 7080/7081 | 14:50 |
