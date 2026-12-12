@@ -775,10 +775,10 @@
     },
     "prims": [
      {
-      "id": "ray-canoe",
+      "id": "ray-b055-canoe",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-canoe",
+      "to": "tip-b055-canoe",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -804,10 +804,10 @@
       }
      },
      {
-      "id": "ray-kayak",
+      "id": "ray-b055-kayak",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-kayak",
+      "to": "tip-b055-kayak",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -833,10 +833,10 @@
       }
      },
      {
-      "id": "ray-galleon",
+      "id": "ray-b055-galleon",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-galleon",
+      "to": "tip-b055-galleon",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -862,10 +862,10 @@
       }
      },
      {
-      "id": "ray-yacht",
+      "id": "ray-b055-yacht",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-yacht",
+      "to": "tip-b055-yacht",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -891,10 +891,10 @@
       }
      },
      {
-      "id": "ray-runabout",
+      "id": "ray-b055-runabout",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-runabout",
+      "to": "tip-b055-runabout",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -920,10 +920,10 @@
       }
      },
      {
-      "id": "ray-coracle",
+      "id": "ray-b055-coracle",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-coracle",
+      "to": "tip-b055-coracle",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -949,10 +949,10 @@
       }
      },
      {
-      "id": "ray-longship",
+      "id": "ray-b055-longship",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-longship",
+      "to": "tip-b055-longship",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -978,10 +978,10 @@
       }
      },
      {
-      "id": "ray-carrack",
+      "id": "ray-b055-carrack",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-carrack",
+      "to": "tip-b055-carrack",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -1007,10 +1007,10 @@
       }
      },
      {
-      "id": "ray-trireme",
+      "id": "ray-b055-trireme",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-trireme",
+      "to": "tip-b055-trireme",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -1036,10 +1036,10 @@
       }
      },
      {
-      "id": "ray-speedboat",
+      "id": "ray-b055-speedboat",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-speedboat",
+      "to": "tip-b055-speedboat",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -1065,10 +1065,10 @@
       }
      },
      {
-      "id": "ray-houseboat",
+      "id": "ray-b055-houseboat",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-houseboat",
+      "to": "tip-b055-houseboat",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -1094,10 +1094,10 @@
       }
      },
      {
-      "id": "ray-hovercraft",
+      "id": "ray-b055-hovercraft",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-hovercraft",
+      "to": "tip-b055-hovercraft",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -1123,10 +1123,10 @@
       }
      },
      {
-      "id": "ray-cutter",
+      "id": "ray-b055-cutter",
       "kind": "arrow",
       "from": "o055",
-      "to": "tip-cutter",
+      "to": "tip-b055-cutter",
       "widthMode": "depth",
       "refDepth": 1000,
       "strokes": [
@@ -1181,7 +1181,7 @@
       }
      }
     ],
-    "why": "LAYER-B055-2: B055 main assets - 13-arrow fan copied from b052-fan (from o055, receded origin held) plus ray-boatness, the pale average arrow o055->tip-average (mean of the 13 tips) = what these boats share / boatness, ARC-7. Same time window as b055-void, 0.3 s smooth opacity fade-in. Boatness label and pulses are later LAYER rows, not this row."
+    "why": "LAYER-B055-2: B055 main assets - 13-arrow fan copied from b052-fan (from o055, receded origin held) plus ray-boatness, the pale average arrow o055->tip-average (mean of the 13 tips) = what these boats share / boatness, ARC-7. Same time window as b055-void, 0.3 s smooth opacity fade-in. Boatness label and pulses are later LAYER rows, not this row. Prim ids ray-b055-* and point names tip-b055-* namespaced (cycle1555 fix for validator 0->6: ray-*/tip-* duplicated b052-fan/spaces.b052 names verbatim)."
    },
    {
     "id": "skel-cap-b051",
@@ -1552,67 +1552,67 @@
      540,
      0
     ],
-    "tip-canoe": [
+    "tip-b055-canoe": [
      -38.53,
      0,
      -84.41
     ],
-    "tip-kayak": [
+    "tip-b055-kayak": [
      -71.92,
      0,
      -38.16
     ],
-    "tip-galleon": [
+    "tip-b055-galleon": [
      314.5,
      0,
      -41.63
     ],
-    "tip-yacht": [
+    "tip-b055-yacht": [
      140.12,
      0,
      33.39
     ],
-    "tip-runabout": [
+    "tip-b055-runabout": [
      -201.44,
      0,
      142.91
     ],
-    "tip-coracle": [
+    "tip-b055-coracle": [
      -47.93,
      0,
      -111.4
     ],
-    "tip-longship": [
+    "tip-b055-longship": [
      192.56,
      0,
      23.42
     ],
-    "tip-carrack": [
+    "tip-b055-carrack": [
      349.42,
      0,
      -84.21
     ],
-    "tip-trireme": [
+    "tip-b055-trireme": [
      271.98,
      0,
      59.44
     ],
-    "tip-speedboat": [
+    "tip-b055-speedboat": [
      -23.85,
      0,
      172.64
     ],
-    "tip-houseboat": [
+    "tip-b055-houseboat": [
      -12.37,
      0,
      -205.53
     ],
-    "tip-hovercraft": [
+    "tip-b055-hovercraft": [
      62.09,
      0,
      141.1
     ],
-    "tip-cutter": [
+    "tip-b055-cutter": [
      -5.15,
      0,
      -200.93

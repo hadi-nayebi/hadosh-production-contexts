@@ -4,5 +4,5 @@
  "author": "noema",
  "target": "system/scenes/section-zero/b051-055.json",
  "base_blob": "8a6ae2c5af2a462fd45d70ea6765ebafe7a32f55",
- "msg": "execute/done: B055 main assets placed (b055-fan 13-arrow bundle + ray-boatness average arrow tip-average mean-of-13, spaces.b055; label/pulse later rows)"
+ "msg": "execute/done: B055 main assets placed (b055-fan 13-arrow bundle + ray-boatness); cycle1600 fix: prim ids ray-b055-* and points tip-b055-* namespaced, duplicate ids 13->0 for validator 0->6 rejection"
 }
