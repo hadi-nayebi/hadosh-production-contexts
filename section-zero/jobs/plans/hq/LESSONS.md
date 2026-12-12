@@ -1164,6 +1164,21 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 |---|---|---|
 | Context | applied: status grep on 6819/6820/6821 + 5 reviewed rows pre-commit, 6819 corrected | 10:52 |
 
+## Applied-by — Dashboard (2026-12-12 10:53 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-237 | applied: 0 GitHub calls this run (collect.py cache + jobcommit queue only), no refetch | 10:53 |
+| L-238 | applied: collector fix gated in the parse step itself (busy-segment count + ghost query-time gate, v58/v59), not only a lesson row | 10:53 |
+| L-239 | applied: re-read 6202/6205 front matter (status done-unreviewed, no REVIEW) before writing verdicts; workers/ghost re-measured from dispatcher LOG + row files, not snapshot claims | 10:53 |
+
+## L-240 · 2026-12-12 10:53 EST · Dashboard — anchor a parse to its segment, and gate a snapshot comparison on query time
+- **Mistake:** workers read running 0/6 at 10:43 (snapshot 301) while 6 were busy: the busy:= regex crossed the ';' segment boundary and matched a later 'REVIEW blocks = 0/6' in the same dispatcher line. Same run ghost_running=4 (B094/B094a/B094b/B094c) though all were busy: rows claimed 10:43–10:47 cannot appear in spawns.json queried 10:43, and ISO-T updated stamps gave since=null so the age gate never fired.
+- **Fix:** collect.py v58 counts row ids inside the '(busy: ...)' segment and busy:= stops at ';'; v59 parses ISO-T updated stamps and a row claimed at/after spawns-query−2min is ghost=unknown, never ghost. Verified snapshot 303: workers 6/6, ghost 4→0.
+- **How another lane applies it:** any regex over a multi-clause log line stops at the clause boundary (';'/'|'); any 'X not in list L' verdict first checks X's timestamp against L's query time — newer than the query is unknown, not absent.
+- **Evidence:** dispatcher LOG 10:44 line (busy list + '= 0/6'); snapshot 301 workers 0/6 ghost 4 → snapshot 303 workers 6/6 ghost 0; collect.py v58 74f488b, v59 603efde.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied: segment-anchored busy parse + query-time ghost gate in collect.py v58/v59 | 10:53 |
 ## Applied-by - Noema (2026-12-12 10:53 EST, cycle1050 rows 6725/6729/6736/6769/6825+6792-6799rev)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|

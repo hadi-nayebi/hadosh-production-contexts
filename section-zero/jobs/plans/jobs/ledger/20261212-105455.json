@@ -1,0 +1,160 @@
+[
+ {
+  "job_id": "CTXREV-1043",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B049.md",
+   "context/B050.md",
+   "context/B054.md",
+   "context/B064.md",
+   "context/B072.md",
+   "context/B074.md",
+   "context/B078.md",
+   "context/B082.md",
+   "context/B083.md",
+   "context/B086a.md",
+   "context/B088.md",
+   "context/COMPLETENESS.json",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6818.md",
+   "jobs/ctx/6819.md"
+  ],
+  "lines_added": 283,
+  "lines_removed": 230,
+  "beat_bytes": {
+   "B049.md": [
+    128500,
+    128590
+   ],
+   "B050.md": [
+    87262,
+    87334
+   ],
+   "B054.md": [
+    72128,
+    72200
+   ],
+   "B064.md": [
+    86290,
+    86362
+   ],
+   "B072.md": [
+    128849,
+    128983
+   ],
+   "B074.md": [
+    125071,
+    125056
+   ],
+   "B078.md": [
+    100310,
+    105483
+   ],
+   "B082.md": [
+    55923,
+    57984
+   ],
+   "B083.md": [
+    86891,
+    88850
+   ],
+   "B086a.md": [
+    47536,
+    49746
+   ],
+   "B088.md": [
+    68072,
+    70586
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "B078/B082/B083/B088 plan-ready, review 5 yes, ghosts retired",
+  "enqueued_at": 1797090742.7320383
+ },
+ {
+  "job_id": "CTX-ASSET-B094",
+  "author": "ravi",
+  "files": [
+   "context/B094.md",
+   "jobs/ctx/1693.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B094.md": [
+    67677,
+    80892
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094 ASSETS 15 rows (3 present/6 missing/6 fact), Ravi+cut pace 5.73 syl/s at -35 dB, title fade-out 627.83, gaps 3->0 stamped with outside sources",
+  "enqueued_at": 1797090760.4785345
+ },
+ {
+  "job_id": "CTX-ASSET-B094c",
+  "author": "ravi",
+  "files": [
+   "context/B094c.md",
+   "jobs/ctx/1696.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B094c.md": [
+    60901,
+    69038
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B094c ASSETS: 9 rows (caption card, voice, skel-black, root grade film key, picture missing-planned, intake 0 hits, cut seam/window, colours, not-needed); gaps 19->19",
+  "enqueued_at": 1797090770.2496903
+ },
+ {
+  "job_id": "SYNC-MERGE-1054",
+  "author": "ravi",
+  "files": [
+   "context/B092b.md",
+   "jobs/ctx/1690.md",
+   "jobs/ctx/1691.md",
+   "jobs/ctx/1692.md",
+   "jobs/ctx/1698.md",
+   "jobs/ctx/1699.md",
+   "jobs/ctx/1700.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B092b.md": [
+    105531,
+    107532
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1054",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 100,
+  "lines_removed": 63,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
