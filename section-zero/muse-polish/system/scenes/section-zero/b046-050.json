@@ -7,7 +7,7 @@
    "id": "B046",
    "unit": "U04",
    "start": 301.399583,
-   "end": 309.527,
+   "end": 304.886896,
    "arc": "ARC-4",
    "written": {
     "narration": "To give purpose a direction of its own, we’d need a fourth number."
@@ -31,7 +31,7 @@
   {
    "id": "B047",
    "unit": "U04",
-   "start": 309.527,
+   "start": 304.886896,
    "end": 315.178,
    "arc": "ARC-4",
    "written": {
@@ -159,7 +159,7 @@
     ],
     "time": [
      299.26625,
-     307.393667
+     302.753563
     ],
     "why": "SKEL-B046: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,7 +174,7 @@
      720
     ],
     "time": [
-     307.393667,
+     302.753563,
      313.044667
     ],
     "why": "SKEL-B047: caption card = the approved words, on black, until picture layers land."
@@ -243,7 +243,7 @@
   "ravi-b047": {
    "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
    "sha256": "82e38adcf195d44da20998957c1277d21152067f4a9ee72276b6ed7b9f243b13",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B047 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B047 exactly, not time-stretched; SKEL-FIX-B047 2026-12-11: take kept, manual 24 syl pace 5.15 syl/s net speech (5.33 pauses excluded), lead 0.266/trail 0.277, -20.6 LUFS, sha unchanged). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b047": {
    "src": "assets/skeleton/captions/B047.png",
@@ -302,11 +302,11 @@
     "id": "voice-b047",
     "asset": "ravi-b047",
     "time": [
-     309.777,
-     314.977708
+     305.136896,
+     310.337604
     ],
     "gain": 0.891,
-    "why": "B047 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B047 line, Ravi placeholder, SKEL-FIX-B047: existing take kept (pace in band), clip shifted earlier by 4.640104 so onset (clip start + 0.266437 lead) = 305.403333, gap after B046 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b047",
