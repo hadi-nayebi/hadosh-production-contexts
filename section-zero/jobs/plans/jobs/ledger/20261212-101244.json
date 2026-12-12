@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "CTX-ASSET-B079a",
+  "author": "ravi",
+  "files": [
+   "context/B079a.md",
+   "jobs/ctx/1669.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B079a.md": [
+    68235,
+    75159
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B079a ASSETS: 10 rows (2 present/7 missing/1 not-needed), 2 OPEN gaps (house key text, boatness key), scorer 0->2",
+  "enqueued_at": 1797088209.6928642
+ },
+ {
+  "job_id": "CTX-ASSET-B080",
+  "author": "ravi",
+  "files": [
+   "context/B080.md",
+   "jobs/ctx/1670.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B080.md": [
+    86420,
+    93919
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory 11 rows, Ravi take pace 4.86 in band, BGR colour check cut@518.5, 2 gaps opened (activity/house palette, halo reuse)",
+  "enqueued_at": 1797088268.216437
+ },
+ {
+  "job_id": "SYNC-MERGE-1012",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1662.md",
+   "jobs/ctx/1663.md",
+   "jobs/ctx/1671.md",
+   "jobs/ctx/1672.md",
+   "jobs/ctx/1673.md",
+   "jobs/ctx/1674.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ }
+]
