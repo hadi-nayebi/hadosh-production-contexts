@@ -1262,3 +1262,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (collect.py da488c1, workers 8/8) | 02:11 |
+- L-108 (2026-12-12 02:18 EST): t-005 fix applied rows 1914-1922: gaps_closed=0/no-diff is not done (status pending + -R cause no-diff); done-unreviewed only with file-countable beat diff + CLOSED line, different fresh worker reviews next refill; verify pass-count at fresh head before claiming landed (parallel head moves lose appends). Applied-by: 1914-1922.
