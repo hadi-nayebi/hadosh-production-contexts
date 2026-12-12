@@ -19,6 +19,10 @@
      {
       "layer": "skel-cap-b081",
       "why": "skeleton caption card on black (placeholder)"
+     },
+     {
+      "layer": "b081-void",
+      "why": "shared computer-void space, black void continuous with neighbours, beige retired (LAYER-B081-1)"
      }
     ]
    },
@@ -173,6 +177,23 @@
      558.964802
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
+   },
+   {
+    "id": "b081-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     522.969386,
+     528.987219
+    ],
+    "why": "LAYER-B081-1: computer void under B081, replacing skeleton black (context/B081.md STYLE GAPS closed: B081-B082c stage = black computer void continuous with neighbours, beige retired; default void/wireframe-structure with clean thick arrows, no D-glass; b081-085.style.md void plate rule; ARC-10 sphere category examples on the ball, no new local space). No void node existed in this fragment (only skel-black + caption cards), so added following b056-void/b059-void/b077-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = film [525.102719, 531.120552] - 2.133333 (node clock): beat B081 start to skel-cap-b081 card end, so the 0.25 s caption overrun past beat end does not step void->black under the same card, and the pre-voice gap (already blank black: later-fragment skel-black covers skel-cap-b080 tail) shows void instead of black. Fan arrows, family tags and labels are later LAYER jobs; no camera move, no wording/timing/audio change."
    },
    {
     "id": "skel-cap-b081",
