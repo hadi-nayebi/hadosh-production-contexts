@@ -2461,6 +2461,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py v49 c837bc7, snapshot 252) | 05:17 |
+| Ravi | applied: TLDR age checks (HQ>10m, lesson>1h, ghost>10m) clamp future stamps to now before ageing; dispatcher LOG 05:31 vs now 05:31 no wrap | 05:31 |
 
 ## Applied-by — Dashboard, L-164,L-166,L-167,L-168 (2026-12-12 05:17 EST, sz-dash-refresh)
 | Lesson | Dashboard applied / not relevant (why) | Time |
@@ -2489,6 +2490,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Learning | applied (author; 11 relabels + compact rerun) | 05:21 |
+| Ravi | applied: B097 pace verdict vs hard cap 5.4 (6.0 syl/s speech-only = breach, TX 42 syl target 5.12), not vs target alone | 05:31 |
 
 ## L-167 · 2026-12-12 05:18 EST · Context — duplicate copies of one gap: stamp every copy, count counted lines only
 - **Mistake:** B094b carried the same gaps in GAPS and producer-section lines (9 CLOSED stamps for 4 completeness-counted gaps) and B067 likewise (6 for 4); stamping only the GAPS copy leaves a live-looking duplicate, counting stamps inflates gaps_closed.

@@ -1,0 +1,265 @@
+[
+ {
+  "job_id": "FIX-DENSITY-RULE-PIN",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/B002.md",
+   "context/B003.md",
+   "context/B005.md",
+   "context/B006.md",
+   "context/B007.md",
+   "context/B008.md",
+   "context/B009.md",
+   "context/B010.md",
+   "context/B012.md",
+   "context/B013.md",
+   "context/B014.md",
+   "context/B015.md",
+   "context/B016.md",
+   "context/B017.md",
+   "context/B018.md",
+   "context/B019.md",
+   "context/B020.md",
+   "context/B021.md",
+   "context/B022.md",
+   "context/B023.md",
+   "context/B024.md",
+   "context/B025.md",
+   "context/B026.md",
+   "context/B027.md",
+   "context/B028.md",
+   "context/B029.md",
+   "context/B030.md",
+   "context/B032.md",
+   "context/B033.md",
+   "jobs/ctx/6168.md",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B001.md",
+   "knowledge/std_full/B002.md",
+   "knowledge/std_full/B003.md",
+   "knowledge/std_full/B005.md",
+   "knowledge/std_full/B006.md",
+   "knowledge/std_full/B007.md",
+   "knowledge/std_full/B008.md",
+   "knowledge/std_full/B009.md",
+   "knowledge/std_full/B010.md",
+   "knowledge/std_full/B012.md",
+   "knowledge/std_full/B013.md",
+   "knowledge/std_full/B014.md",
+   "knowledge/std_full/B015.md",
+   "knowledge/std_full/B016.md",
+   "knowledge/std_full/B017.md",
+   "knowledge/std_full/B018.md",
+   "knowledge/std_full/B019.md",
+   "knowledge/std_full/B020.md",
+   "knowledge/std_full/B021.md",
+   "knowledge/std_full/B022.md",
+   "knowledge/std_full/B023.md",
+   "knowledge/std_full/B024.md",
+   "knowledge/std_full/B025.md",
+   "knowledge/std_full/B026.md",
+   "knowledge/std_full/B027.md",
+   "knowledge/std_full/B028.md",
+   "knowledge/std_full/B029.md",
+   "knowledge/std_full/B030.md",
+   "knowledge/std_full/B032.md",
+   "knowledge/std_full/B033.md",
+   "playbooks/STD.md"
+  ],
+  "lines_added": 173,
+  "lines_removed": 201,
+  "beat_bytes": {
+   "B001.md": [
+    26972,
+    27270
+   ],
+   "B002.md": [
+    29659,
+    30041
+   ],
+   "B003.md": [
+    27399,
+    27698
+   ],
+   "B005.md": [
+    22931,
+    22736
+   ],
+   "B006.md": [
+    21834,
+    21643
+   ],
+   "B007.md": [
+    17542,
+    17858
+   ],
+   "B008.md": [
+    20082,
+    20698
+   ],
+   "B009.md": [
+    23062,
+    24157
+   ],
+   "B010.md": [
+    18858,
+    19962
+   ],
+   "B012.md": [
+    22814,
+    23042
+   ],
+   "B013.md": [
+    20154,
+    20399
+   ],
+   "B014.md": [
+    21590,
+    21417
+   ],
+   "B015.md": [
+    21247,
+    21224
+   ],
+   "B016.md": [
+    20794,
+    20423
+   ],
+   "B017.md": [
+    19798,
+    19427
+   ],
+   "B018.md": [
+    24491,
+    24118
+   ],
+   "B019.md": [
+    22049,
+    22140
+   ],
+   "B020.md": [
+    24862,
+    24379
+   ],
+   "B021.md": [
+    21201,
+    20852
+   ],
+   "B022.md": [
+    22785,
+    22422
+   ],
+   "B023.md": [
+    18529,
+    18681
+   ],
+   "B024.md": [
+    23364,
+    22988
+   ],
+   "B025.md": [
+    18122,
+    18230
+   ],
+   "B026.md": [
+    25773,
+    25344
+   ],
+   "B027.md": [
+    20082,
+    19679
+   ],
+   "B028.md": [
+    25255,
+    23194
+   ],
+   "B029.md": [
+    15710,
+    15220
+   ],
+   "B030.md": [
+    20581,
+    20819
+   ],
+   "B032.md": [
+    25995,
+    26515
+   ],
+   "B033.md": [
+    22235,
+    21924
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "done: density rule pinned in STD.md; 28 density BREACH lines re-measured on playing takes (speech, pauses>=0.15 excluded) -> 11 real; 14 alias bullets removed; 6 clip-based pace lines corrected",
+  "enqueued_at": 1797071527.9898827
+ },
+ {
+  "job_id": "TLDR-0527",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/B086c.md",
+   "context/B097.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6171.md"
+  ],
+  "lines_added": 117,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B086a.md": [
+    22832,
+    26481
+   ],
+   "B086c.md": [
+    21115,
+    24356
+   ],
+   "B097.md": [
+    35223,
+    40344
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B097+B086a+B086c plan-ready rows+decisions, L-169/L-170 Ravi rows, HQ ack, NOEMA_NEXT",
+  "enqueued_at": 1797071601.8136134
+ },
+ {
+  "job_id": "ATOM-B037-B038-PULSE-RETIME",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6169.md",
+   "jobs/ctx/6170.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B037/B038 pulse retime: 7 pulses to -20 ms, 9 shapes to house; spool 1797071620415",
+  "enqueued_at": 1797071649.4893177
+ },
+ {
+  "job_id": "SWEEP-0534",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 113,
+  "lines_removed": 127,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
