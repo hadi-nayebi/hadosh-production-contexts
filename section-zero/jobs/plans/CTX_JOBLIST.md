@@ -56,7 +56,7 @@
 | 0052 | B052 | W | pending 15:53 CTX-W-B052 |
 | 0053 | B053 | W | pending 15:53 CTX-W-B053 |
 | 0054 | B054 | W | pending |
-| 0055 | B055 | W | pending |
+| 0055 | B055 | W | done-unreviewed (CTX-W-B055 owner:noema, 3 sourced, plan_ready:no) |
 | 0056 | B056 | W | pending |
 | 0057 | B057 | W | pending |
 | 0058 | B058 | W | pending |
