@@ -1,0 +1,31 @@
+[
+ {
+  "job_id": "SKEL-FIX-B068",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "plan/done-unreviewed: SKEL-FIX-B068 gap 2.550->0.650 pace 3.55->4.97 new Ravi take, alt-b068 fork re-pinned",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero/alt-b068.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B068_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "06ed8e65f7ce2287e330a196117283994529430c"
+ },
+ {
+  "job_id": "SKEL-FIX-B071",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "plan/done-unreviewed: SKEL-FIX-B071 gap 4.152->0.650 pace 5.29 in band take unchanged, alt-b068 rejoin re-pinned",
+  "files": [
+   "system/scenes/section-zero/b066-071.json",
+   "system/scenes/section-zero/alt-b068.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "06ed8e65f7ce2287e330a196117283994529430c"
+ }
+]

@@ -1,0 +1,11 @@
+# REVIEW-SKEL-B108 report
+start 00:28 end 00:32 EST 2026-12-12 (row 5671, review of SKEL-B108 row 3612, batch b102-109, sz-next fa19b6f). Review block written FIRST in jobs/ctx/3612.md (provisional), then local verification. Zero GitHub. Scratch plans/work/review-skel-b108/.
+1. Staging identity OK: hidden_files/stage/state.json rem = b102-109.json 33a1f74e, B108_ravi.wav 7ed4127e, skeleton/captions/B108.png 95bb148c; work/alt-wt (and 7 other mirrors) git hash-object identical. STAGE_QUEUE has 0 B108 entries.
+2. Beat unit OK: beats[4] B108 start 781.485 end 790.929 unit U08, skeleton.job SKEL-B108, narration == final_script idx 122 text. Note: JSON arc ARC-17, beat file B108.md arc re-tagged ARC-18 (ARC v2 draft) - not a defect of this job, LAYER jobs should carry ARC-18.
+3. Audio OK: voice-b108 [781.735, 790.728833] length 8.993833 = ffprobe 8.993833 s, 48 kHz mono; asset sha256 2b8a9765... matches the file; gain 0.891; voices.ravi set, hadi null.
+4. Caption OK: node skel-cap-b108 [779.351667, 788.795667] = beat times - 2.133333 (root clock); PNG 1280x720 RGBA shows the exact narration words + header "B108 · ARC-17 · skeleton".
+5. ASR OK: faster-whisper small.en int8 cpu_threads=1, ffmpeg 16 kHz f32: "So, a word's direction is never quite pure. The model has also learned an attention space, how much of every earlier word each new word should carry." = script (punctuation only).
+6. Pace OK: hand syllables 38 (11+12+15, every=2); silencedetect -35 dB d=0.05 silences 1.792687 s, net 7.201146 s -> 5.28 syl/s (37-39 syl -> 5.14-5.42). Lead 0.079 <=0.35, trail 0.114 <=0.5. SKEL-REALCHECK 4.55 excluded only long pauses; speech-only rule governs.
+7. WRONG gap: B107 speech end 781.285375-0.349667 = 780.935708; B108 onset 781.735+0.078833 = 781.813833; gap 0.878125 s vs target 0.650 (and >0.8 band). Fix = JSON timing only, B108 beat/clip/caption -0.228125 s (and downstream B109 re-pin), in existing SKEL-FIX-B108 row 5361. Outgoing B108->B109 gap 0.642 s.
+Validator not re-run: 3 validate_scene processes already running (playbook: one at a time); JSON loads cleanly.
+Verdict: effective yes (a tool sees the unit, take, caption and timing on staging; FIX-2155 new facts 2: speech-only pace 5.28 replaces the 4.55 premise; gap-in 0.878 measured), verified_ok 6, verified_wrong 1, duplicates 0, gaps_closed 0. No -R row.
