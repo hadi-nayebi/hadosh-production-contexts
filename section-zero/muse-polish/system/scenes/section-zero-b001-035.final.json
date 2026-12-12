@@ -28,7 +28,7 @@
   1280,
   720
  ],
- "duration": 802.859,
+ "duration": 803.638667,
  "background": "#020409",
  "title": "Section Zero - Beats 001-035 (0:00.000-4:00.145), faithful rebuild of the current cut",
  "objective": {
@@ -912,7 +912,7 @@
     "B048"
    ],
    "start": 230.235,
-   "end": 319.228,
+   "end": 320.007667,
    "theme_rules": {
     "motion_style": "lift: the speed axis rises out of the tray; arrows become 3D",
     "entrance_ease": "ease-out rise for the speed axis; pulse/ripple on the reference grid (#16)",
@@ -1084,8 +1084,8 @@
     "B049",
     "B077"
    ],
-   "start": 319.228,
-   "end": 501.246,
+   "start": 320.007667,
+   "end": 502.025667,
    "theme_rules": {
     "motion_style": "calm, precise vector motion: origin moves back, shafts line up, copies of steps travel to the common origin",
     "entrance_ease": "smooth ease-in-out (no bounce in concept space)",
@@ -1543,8 +1543,8 @@
     "B078",
     "B086e"
    ],
-   "start": 501.246,
-   "end": 616.176,
+   "start": 502.025667,
+   "end": 616.955667,
    "theme_rules": {
     "motion_style": "calm vector motion; families regroup; language neighbourhoods grow from a shared origin",
     "entrance_ease": "smooth ease-in-out",
@@ -1809,8 +1809,8 @@
     "B087",
     "B094j"
    ],
-   "start": 616.176,
-   "end": 719.517,
+   "start": 616.955667,
+   "end": 720.296667,
    "theme_rules": {
     "motion_style": "panel-based: word chips combine, arrows fan and sum",
     "entrance_ease": "unspecified in sources",
@@ -1971,8 +1971,8 @@
     "B095",
     "B109"
    ],
-   "start": 719.517,
-   "end": 802.859,
+   "start": 720.296667,
+   "end": 803.638667,
    "theme_rules": {
     "motion_style": "unspecified in sources",
     "entrance_ease": "unspecified in sources",
@@ -15281,7 +15281,7 @@
     "at": 314.1768,
     "xfade_beats": 2,
     "seam": 0.166,
-    "why": "anchor: bar 9 on B049 (314.500 s, downbeat -0.323 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
+    "why": "anchor: bar 9 on B049 (315.280 s, downbeat -1.103 s) - SKEL 2026-12-11: U05 (inside the computer) starts a score section on its first beat, so the longer film repeats the score in whole sections and never jumps back to bar 1 (bar 1 has no pre-roll for a crossfade: the player failed with a negative source offset)"
    },
    {
     "bars": [
@@ -15311,7 +15311,7 @@
     "at": 617.7343,
     "xfade_beats": 2,
     "seam": 0.167,
-    "why": "anchor: bar 9 on B087 (616.176 s, downbeat +1.558 s) - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
+    "why": "anchor: bar 9 on B087 (616.956 s, downbeat +0.779 s) - SKEL 2026-12-11: U07 dictionary / text calculator restarts the bar-9 section"
    },
    {
     "bars": [
@@ -15321,7 +15321,7 @@
     "at": 720.0968,
     "xfade_beats": 2,
     "seam": -0.253,
-    "why": "anchor: bar 45 on B095 (719.517 s, downbeat +0.580 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
+    "why": "anchor: bar 45 on B095 (720.297 s, downbeat -0.200 s) - SKEL 2026-12-11: U08 story / attention starts the bar-45 section"
    },
    {
     "bars": [
@@ -15331,13 +15331,13 @@
     "at": 783.6321,
     "xfade_beats": 2,
     "seam": -0.197,
-    "why": "anchor: bar 69 on (end) (802.859 s, downbeat -19.227 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
+    "why": "anchor: bar 69 on (end) (803.639 s, downbeat -20.007 s) - SKEL 2026-12-11: film continues through B109 (skeleton); the score's own outro closes on its downbeat after the last line, no fade."
    }
   ],
   "generated": {
    "by": "tools/music_fill.py",
    "times": "scene",
-   "end_s": 802.859,
+   "end_s": 803.639,
    "closing_downbeat_s": 804.81
   }
  },

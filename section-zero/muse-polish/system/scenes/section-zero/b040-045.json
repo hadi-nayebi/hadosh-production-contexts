@@ -120,7 +120,7 @@
    "id": "B044",
    "unit": "U04",
    "start": 292.16,
-   "end": 296.205,
+   "end": 296.205167,
    "arc": "ARC-4",
    "written": {
     "narration": "But the houseboat was designed to be a home. Where does that show up?"
@@ -144,8 +144,8 @@
   {
    "id": "B045",
    "unit": "U04",
-   "start": 296.205,
-   "end": 301.399583,
+   "start": 296.205167,
+   "end": 302.17925,
    "arc": "ARC-4",
    "written": {
     "narration": "Move it this way, and its size changes. This way changes its history. Lift it, and its speed changes."
@@ -213,7 +213,7 @@
     ],
     "time": [
      292.16,
-     295.815334
+     296.205167
     ],
     "why": "SKEL-B044: caption card = the approved words, on black, until picture layers land."
    },
@@ -228,8 +228,8 @@
      720
     ],
     "time": [
-     295.815334,
-     301.399583
+     296.205167,
+     302.17925
     ],
     "why": "SKEL-B045: caption card = the approved words, on black, until picture layers land."
    }
@@ -368,11 +368,11 @@
     "id": "voice-b045",
     "asset": "ravi-b045",
     "time": [
-     295.815334,
-     301.139417
+     296.205167,
+     301.52925
     ],
     "gain": 0.891,
-    "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule.",
+    "why": "B045 line, Ravi placeholder, SKEL-FIX-B045-PACE: new Ravi TTS take (speed 134, same final_script words, not time-stretched), clip centred between fixed B044 speech end 295.555167 and B046 onset 301.399583 so gaps balance 0.260/0.260 s (0.650 each unreachable with the slower in-band take). Gain = -1 dB rule. SKEL-FIX-B045-GAPS (row 5931, 2026-12-12): clip moved +0.389833 s to [296.205167, 301.52925] so gaps B044->B045 and B045->B046 are 0.650/0.650 s (-35 dBFS d=0.05); B046+ shifted +0.779667 s across later fragments. No re-take, no stretch.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b045",

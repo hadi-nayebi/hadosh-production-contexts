@@ -6,8 +6,8 @@
   {
    "id": "B061",
    "unit": "U05",
-   "start": 395.742853,
-   "end": 403.61454,
+   "start": 396.52252,
+   "end": 404.394207,
    "arc": "ARC-8",
    "written": {
     "narration": "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard."
@@ -31,8 +31,8 @@
   {
    "id": "B062",
    "unit": "U05",
-   "start": 403.61454,
-   "end": 410.740457,
+   "start": 404.394207,
+   "end": 411.520124,
    "arc": "ARC-8",
    "written": {
     "narration": "Look at the houseboat. That little step from the tip of boatness sets it apart. Where does that direction come from?"
@@ -56,8 +56,8 @@
   {
    "id": "B063",
    "unit": "U05",
-   "start": 410.740457,
-   "end": 418.418561,
+   "start": 411.520124,
+   "end": 419.198228,
    "arc": "ARC-8",
    "written": {
     "narration": "Let’s take a copy of that little step back to the common origin. As the copy grows, it still points the same way."
@@ -81,8 +81,8 @@
   {
    "id": "B064",
    "unit": "U05",
-   "start": 418.418561,
-   "end": 425.821269,
+   "start": 419.198228,
+   "end": 426.600936,
    "arc": "ARC-8",
    "written": {
     "narration": "That step points toward the idea of a house. It is part of what makes the houseboat a boat you can live on."
@@ -106,8 +106,8 @@
   {
    "id": "B065",
    "unit": "U05",
-   "start": 425.821269,
-   "end": 432.803582,
+   "start": 426.600936,
+   "end": 433.583249,
    "arc": "ARC-9",
    "written": {
     "narration": "As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average."
@@ -142,8 +142,8 @@
      720
     ],
     "time": [
-     393.60952,
-     430.670249
+     394.389187,
+     431.449916
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -158,8 +158,8 @@
      720
     ],
     "time": [
-     393.60952,
-     401.481207
+     394.389187,
+     402.260874
     ],
     "why": "SKEL-B061: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,8 +174,8 @@
      720
     ],
     "time": [
-     401.481207,
-     408.607124
+     402.260874,
+     409.386791
     ],
     "why": "SKEL-B062: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,8 +190,8 @@
      720
     ],
     "time": [
-     408.607124,
-     416.285228
+     409.386791,
+     417.064895
     ],
     "why": "SKEL-B063: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,8 +206,8 @@
      720
     ],
     "time": [
-     416.285228,
-     423.687936
+     417.064895,
+     424.467603
     ],
     "why": "SKEL-B064: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,8 +222,8 @@
      720
     ],
     "time": [
-     423.687936,
-     430.670249
+     424.467603,
+     431.449916
     ],
     "why": "SKEL-B065: caption card = the approved words, on black, until picture layers land."
    }
@@ -287,8 +287,8 @@
     "id": "voice-b061",
     "asset": "ravi-b061",
     "time": [
-     395.992853,
-     403.71454
+     396.77252,
+     404.494207
     ],
     "gain": 0.891,
     "why": "B061 line, Ravi placeholder SKEL-FIX-B061: onset = B060 speech end 395.516874 + 0.650 gap (clip lead 0.174021 at -35dB, d=0.05; take unchanged, pace 5.06 syl/s in band). Gain = -1 dB rule. SKEL-FIX-B061-TRAIL (row 5587): clip end 403.733478 -> 403.71454 = speech end 403.21454 + 0.5 trailing-silence limit (take tail beyond is silence).",
@@ -302,8 +302,8 @@
     "id": "voice-b062",
     "asset": "ravi-b062",
     "time": [
-     403.86454,
-     410.391957
+     404.644207,
+     411.171624
     ],
     "gain": 0.891,
     "why": "B062 line, Ravi placeholder SKEL-FIX-B062: onset = B061 speech end 403.21454 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.02 syl/s speech-only at -35 dB (4.89 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -317,8 +317,8 @@
     "id": "voice-b063",
     "asset": "ravi-b063",
     "time": [
-     410.990457,
-     418.018561
+     411.770124,
+     418.798228
     ],
     "gain": 0.891,
     "why": "B063 line, Ravi placeholder SKEL-FIX-B063: onset = B062 speech end 410.340457 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.18 syl/s speech-only in band, old take 5.53 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -332,8 +332,8 @@
     "id": "voice-b064",
     "asset": "ravi-b064",
     "time": [
-     418.668561,
-     425.421269
+     419.448228,
+     426.200936
     ],
     "gain": 0.891,
     "why": "B064 line, Ravi placeholder SKEL-FIX-B064: onset = B063 speech end 418.018561 + 0.650 gap (new take lead 0 at -35dB, d=0.05; pace 5.00 syl/s speech-only in band, old take 6.13 failed). Clip start = beat start + 0.25. Gain = -1 dB rule.",
@@ -347,8 +347,8 @@
     "id": "voice-b065",
     "asset": "ravi-b065",
     "time": [
-     426.071269,
-     432.564394
+     426.850936,
+     433.344061
     ],
     "gain": 0.891,
     "why": "B065 line, Ravi placeholder SKEL-FIX-B065: onset = B064 speech end 425.421269 + 0.650 gap; new Ravi TTS take of the same words (speed 104, lead 0), pace 5.09 syl/s speech-only at -35 dB (4.82 at -40), clip start = beat start + 0.25. Gain = -1 dB rule.",

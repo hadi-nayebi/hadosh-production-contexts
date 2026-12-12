@@ -6,8 +6,8 @@
   {
    "id": "B088",
    "unit": "U07",
-   "start": 620.866,
-   "end": 625.756,
+   "start": 621.645667,
+   "end": 626.535667,
    "arc": "ARC-12",
    "written": {
     "narration": "A vessel made to travel on water. Each word brings its own direction."
@@ -31,8 +31,8 @@
   {
    "id": "B089",
    "unit": "U07",
-   "start": 625.756,
-   "end": 629.087,
+   "start": 626.535667,
+   "end": 629.866667,
    "arc": "ARC-12",
    "written": {
     "narration": "Together, they point back toward the same idea."
@@ -56,8 +56,8 @@
   {
    "id": "B092",
    "unit": "U07",
-   "start": 629.087,
-   "end": 636.818,
+   "start": 629.866667,
+   "end": 637.597667,
    "arc": "ARC-12",
    "written": {
     "narration": "The definition describes a boat. Boatness is what boats share. Their meanings are related, so the two arrows land close."
@@ -81,8 +81,8 @@
   {
    "id": "B092a",
    "unit": "U07",
-   "start": 636.818,
-   "end": 644.097,
+   "start": 637.597667,
+   "end": 644.876667,
    "arc": "ARC-12",
    "written": {
     "narration": "Dictionaries go in circles. Every word is explained with other words, and each explanation should point where its word points."
@@ -106,8 +106,8 @@
   {
    "id": "B092b",
    "unit": "U07",
-   "start": 644.097,
-   "end": 649.41,
+   "start": 644.876667,
+   "end": 650.189667,
    "arc": "ARC-12",
    "written": {
     "narration": "Different words, same meaning: in about twelve thousand directions, they point nearly the same way."
@@ -142,8 +142,8 @@
      720
     ],
     "time": [
-     618.732667,
-     647.276667
+     619.512334,
+     648.056334
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -158,8 +158,8 @@
      720
     ],
     "time": [
-     618.732667,
-     623.622667
+     619.512334,
+     624.402334
     ],
     "why": "SKEL-B088: caption card = the approved words, on black, until picture layers land."
    },
@@ -174,8 +174,8 @@
      720
     ],
     "time": [
-     623.622667,
-     626.953667
+     624.402334,
+     627.733334
     ],
     "why": "SKEL-B089: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,8 +190,8 @@
      720
     ],
     "time": [
-     626.953667,
-     634.684667
+     627.733334,
+     635.464334
     ],
     "why": "SKEL-B092: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,8 +206,8 @@
      720
     ],
     "time": [
-     634.684667,
-     641.963667
+     635.464334,
+     642.743334
     ],
     "why": "SKEL-B092a: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,8 +222,8 @@
      720
     ],
     "time": [
-     641.963667,
-     647.276667
+     642.743334,
+     648.056334
     ],
     "why": "SKEL-B092b: caption card = the approved words, on black, until picture layers land."
    }
@@ -287,8 +287,8 @@
     "id": "voice-b088",
     "asset": "ravi-b088",
     "time": [
-     621.116,
-     625.555792
+     621.895667,
+     626.335459
     ],
     "gain": 0.891,
     "why": "B088 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -302,8 +302,8 @@
     "id": "voice-b089",
     "asset": "ravi-b089",
     "time": [
-     626.006,
-     628.886583
+     626.785667,
+     629.66625
     ],
     "gain": 0.891,
     "why": "B089 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -317,8 +317,8 @@
     "id": "voice-b092",
     "asset": "ravi-b092",
     "time": [
-     629.337,
-     636.617667
+     630.116667,
+     637.397334
     ],
     "gain": 0.891,
     "why": "B092 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -332,8 +332,8 @@
     "id": "voice-b092a",
     "asset": "ravi-b092a",
     "time": [
-     637.068,
-     643.896583
+     637.847667,
+     644.67625
     ],
     "gain": 0.891,
     "why": "B092a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
@@ -347,8 +347,8 @@
     "id": "voice-b092b",
     "asset": "ravi-b092b",
     "time": [
-     644.347,
-     649.209958
+     645.126667,
+     649.989625
     ],
     "gain": 0.891,
     "why": "B092b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",

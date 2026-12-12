@@ -6,8 +6,8 @@
   {
    "id": "B056",
    "unit": "U05",
-   "start": 362.651395,
-   "end": 369.50802,
+   "start": 363.431062,
+   "end": 370.287687,
    "arc": "ARC-8",
    "written": {
     "narration": "Look back along boatness. As the shafts line up, the pattern from our second workshop photograph comes back into view."
@@ -35,8 +35,8 @@
   {
    "id": "B057",
    "unit": "U05",
-   "start": 369.50802,
-   "end": 375.236645,
+   "start": 370.287687,
+   "end": 376.016312,
    "arc": "ARC-8",
    "written": {
     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
@@ -60,8 +60,8 @@
   {
    "id": "B058",
    "unit": "U05",
-   "start": 375.236645,
-   "end": 382.30952,
+   "start": 376.016312,
+   "end": 383.089187,
    "arc": "ARC-8",
    "written": {
     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
@@ -85,8 +85,8 @@
   {
    "id": "B059",
    "unit": "U05",
-   "start": 382.30952,
-   "end": 389.036999,
+   "start": 383.089187,
+   "end": 389.816666,
    "arc": "ARC-8",
    "written": {
     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
@@ -110,8 +110,8 @@
   {
    "id": "B060",
    "unit": "U05",
-   "start": 389.036999,
-   "end": 395.742853,
+   "start": 389.816666,
+   "end": 396.52252,
    "arc": "ARC-8",
    "written": {
     "narration": "Here we can choose a different view. Group the boats by purpose, and similar directions now mean similar uses."
@@ -146,8 +146,8 @@
      720
     ],
     "time": [
-     360.518062,
-     393.60952
+     361.297729,
+     394.389187
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -162,8 +162,8 @@
      720
     ],
     "time": [
-     360.518062,
-     367.374687
+     361.297729,
+     368.154354
     ],
     "why": "ATOM-B056-1: computer void under B056 (render.py:197-207 shot '51' drawn on void; notes.py shot_notes['51']); ARC-8 back to local space (context/B056.md:31 C056-060-1); node clock = film - 2.133333, same window as skel-cap-b056"
    },
@@ -178,8 +178,8 @@
      720
     ],
     "time": [
-     360.518062,
-     367.374687
+     361.297729,
+     368.154354
     ],
     "why": "SKEL-B056: caption card = the approved words, on black, until picture layers land."
    },
@@ -194,8 +194,8 @@
      720
     ],
     "time": [
-     367.374687,
-     373.103312
+     368.154354,
+     373.882979
     ],
     "why": "SKEL-B057: caption card = the approved words, on black, until picture layers land."
    },
@@ -210,8 +210,8 @@
      720
     ],
     "time": [
-     373.103312,
-     380.176187
+     373.882979,
+     380.955854
     ],
     "why": "SKEL-B058: caption card = the approved words, on black, until picture layers land."
    },
@@ -226,8 +226,8 @@
      720
     ],
     "time": [
-     380.176187,
-     386.903666
+     380.955854,
+     387.683333
     ],
     "why": "SKEL-B059: caption card = the approved words, on black, until picture layers land."
    },
@@ -242,8 +242,8 @@
      720
     ],
     "time": [
-     386.903666,
-     393.60952
+     387.683333,
+     394.389187
     ],
     "why": "SKEL-B060: caption card = the approved words, on black, until picture layers land."
    }
@@ -299,10 +299,6 @@
    "src": "assets/skeleton/captions/B060.png",
    "sha256": "e7861af49a31742668af89e3e041dc4db37fe09b4873ef45dee1c27eb09b5a7e",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
-  },
-  "computer-void": {
-   "src": "assets/computer/void.png",
-   "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
   }
  },
  "audio_runs": {
@@ -311,8 +307,8 @@
     "id": "voice-b056",
     "asset": "ravi-b056",
     "time": [
-     362.901395,
-     369.247728
+     363.681062,
+     370.027395
     ],
     "gain": 0.891,
     "why": "B056 line, Ravi placeholder SKEL-FIX-B056: onset = B055 speech end 362.251395 + 0.650 gap (lead 0). Gain = -1 dB rule.",
@@ -326,8 +322,8 @@
     "id": "voice-b057",
     "asset": "ravi-b057",
     "time": [
-     369.75802,
-     375.15802
+     370.537687,
+     375.937687
     ],
     "gain": 0.891,
     "why": "B057 line, Ravi placeholder SKEL-FIX-B057: onset = B056 speech end 369.247728 + 0.650 gap (clip lead 0.139708 at -35dB, d=0.05; take unchanged, pace 4.86 syl/s in band). Gain = -1 dB rule.",
@@ -341,8 +337,8 @@
     "id": "voice-b058",
     "asset": "ravi-b058",
     "time": [
-     375.486645,
-     382.126978
+     376.266312,
+     382.906645
     ],
     "gain": 0.891,
     "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
@@ -356,8 +352,8 @@
     "id": "voice-b059",
     "asset": "ravi-b059",
     "time": [
-     382.55952,
-     388.93902
+     383.339187,
+     389.718687
     ],
     "gain": 0.891,
     "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
@@ -371,8 +367,8 @@
     "id": "voice-b060",
     "asset": "ravi-b060",
     "time": [
-     389.286999,
-     395.516874
+     390.066666,
+     396.296541
     ],
     "gain": 0.891,
     "why": "B060 line, Ravi placeholder SKEL-FIX-B060: onset = clip start (lead 0) = B059 speech end 388.636999 + 0.650 gap. Gain = -1 dB rule.",
