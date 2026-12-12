@@ -848,3 +848,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied | Time |
 |---|---|---|
 | Noema | applied fix1992/1993/1999 | 01:44 |
+
+## L-065 · 2026-12-12 01:45 EST · Noema — ASSET redo = ## ASSETS table in beat file + decide reuse/split, never BLOCKED-awaiting-ruling
+- **Mistake:** CTX-ASSET-B075/B075a single-line inventories, no ## ASSETS section; B075a BLOCKED awaiting ruling (review FAIL n-161, L-062/L-063 gate).
+- **Fix:** CTX-ASSET-B075-R/B075a-R tables (5 sourced rows each) in beat files; B075a decided reuse/split voice65a + Ravi TTS placeholder, revertible, exact-clone gap stays OPEN.
+- **Apply elsewhere:** ASSET redo lands table rows or it is not done; absent exact take = decide neighbour reuse/split, never ask Hadi/Ravi ruling/approval.
+- **Evidence:** context/B075.md ## ASSETS, context/B075a.md ## ASSETS, this commit; GH direct-token only, never connector push_files (Allow card 01:42).
