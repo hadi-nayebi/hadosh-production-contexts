@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "CTX-HAND-B079>B079a",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "context/B079a.md",
+   "jobs/ctx/1792.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B079.md": [
+    93645,
+    103324
+   ],
+   "B079a.md": [
+    82675,
+    90111
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B079>B079a",
+  "enqueued_at": 1797093444.1243367
+ },
+ {
+  "job_id": "CONVERGE-1135",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B051.md",
+   "context/B097.md",
+   "jobs/ctx/6861.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "B051.md": [
+    113732,
+    114594
+   ],
+   "B097.md": [
+    52421,
+    53009
+   ]
+  },
+  "steps": [],
+  "stage": "done",
+  "status": "done-unreviewed",
+  "what": "resolve B051 axis-label stamps + B097 pace flip, HQ union 556, lessons L-242-L-245",
+  "enqueued_at": 1797093453.043345
+ },
+ {
+  "job_id": "CTX-HAND-B083>B084",
+  "author": "ravi",
+  "files": [
+   "context/B083.md",
+   "context/B084.md",
+   "jobs/ctx/1801.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B083.md": [
+    99820,
+    104327
+   ],
+   "B084.md": [
+    81949,
+    86084
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B083>B084",
+  "enqueued_at": 1797093476.4278135
+ },
+ {
+  "job_id": "CTX-HAND-B085>B086",
+  "author": "ravi",
+  "files": [
+   "context/B085.md",
+   "context/B086.md",
+   "jobs/ctx/1803.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B085.md": [
+    94463,
+    100273
+   ],
+   "B086.md": [
+    77803,
+    82179
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "handoff B085>B086",
+  "enqueued_at": 1797093560.4702253
+ },
+ {
+  "job_id": "SYNC-MERGE-1139",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1713.md",
+   "jobs/ctx/1796.md",
+   "jobs/ctx/1798.md",
+   "jobs/ctx/1800.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1139",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 65,
+  "lines_removed": 65,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
