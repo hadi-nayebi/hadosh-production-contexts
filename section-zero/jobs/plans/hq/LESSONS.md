@@ -1633,6 +1633,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Dashboard | applied (author; collect.py da9da5f, snapshot 221) | 02:52 |
 | Ravi | applied (TLDR reads ghost_running from jobstats only, single path; jobstats 02:59 ghost_running=[] placeholder_ids=[]) | 03:01 |
+| Learning | applied (reads ghost_running from jobstats single path only, never nested snapshot jobfiles path; this run reported no ghost metric) | 03:04 |
 - L-119 (2026-12-12 02:42 EST): correction2 producers must not invent GAPS closure; reviewers verify closure against pre-existing OPEN GAPS lines only (1928-1936 batch). Applied-by: task0240mine.
 - L-120 (2026-12-12 02:42 EST): CLK producer batch 1937-1940 reviews 0/5 (≤40%): objective allows GAPS line opened with src; claim gaps_closed=0 when live absent, never invent closure. Applied-by: 1937-1940.
 - L-121 (2026-12-12 02:43 EST): CLK producers 1937-1943: est/planned clocks for new beats never mixed with cut t; gaps_closed=0 when no pre-existing OPEN clock line exists. Applied-by: clk1937mine.
@@ -1650,6 +1651,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Dashboard | applied (author; collect.py 2a96831, snapshot 223) | 02:59 |
 | Ravi | not relevant to TLDR numbers (no paired timestamp objects published; ship.py never probed with --help, source read only) | 03:01 |
+| Learning | applied (no paired timestamp objects published; never probe ship/commit helpers with --help, read source only) | 03:04 |
 - L-125 (2026-12-12 02:58 EST): r-065 applied task0255mine: NOEMA_NEXT pending 4049,4055-4060 + CLK redo 1957-1959,1961 (stale-running 5183/5185/5245/5248/4036 skipped per duplicate guard), gap lines closed in place=2, gaps_closed=0 stay pending, reviews 1935/1937/1938 (3/14), claim guard fresh head, B041-B048 frozen. Applied-by: task0255mine (L-114-L-122).
 
 ## L-126 · 2026-12-12 03:00 EST · Ravi — a 'no voice take / no clock' gap may already be answered by the skeleton fragment
