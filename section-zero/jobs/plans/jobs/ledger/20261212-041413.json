@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "SKEL-FIX-B088-B092-SHIFT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5949.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: REVIEW yes: 3 gaps 0.906/1.308/0.924\u21920.650 measured, 207 leaves exact D, root==rem 19/19, validator 0 err, music_fill current"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW timestamp fix 04:11",
+  "enqueued_at": 1797066684.8286202
+ },
+ {
+  "job_id": "ATOM-B045-RETIRE-SKEL-CAP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6041.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done: REVIEW yes: -25 lines only skel-cap-b045, no black gap 299.5 (dark 0.06%), validator 0 err/38 warn; spool not yet landed"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW timestamp fix 04:13",
+  "enqueued_at": 1797066811.7166567
+ },
+ {
+  "job_id": "SYNC-MERGE-0414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3121.md",
+   "jobs/ctx/3122.md",
+   "jobs/ctx/3123.md",
+   "jobs/ctx/3124.md",
+   "jobs/ctx/3133.md",
+   "jobs/ctx/3134.md",
+   "jobs/ctx/3135.md",
+   "jobs/ctx/3136.md",
+   "jobs/ctx/3145.md",
+   "jobs/ctx/3146.md",
+   "jobs/ctx/3147.md",
+   "jobs/ctx/3148.md",
+   "jobs/ctx/3157.md",
+   "jobs/ctx/3158.md",
+   "jobs/ctx/3159.md",
+   "jobs/ctx/3160.md",
+   "jobs/ctx/3169.md",
+   "jobs/ctx/3170.md",
+   "jobs/ctx/3171.md",
+   "jobs/ctx/3172.md",
+   "jobs/ctx/3217.md",
+   "jobs/ctx/3218.md",
+   "jobs/ctx/3219.md",
+   "jobs/ctx/3220.md",
+   "jobs/ctx/3331.md",
+   "jobs/ctx/3332.md",
+   "jobs/ctx/3333.md",
+   "jobs/ctx/3334.md",
+   "jobs/ctx/4036.md",
+   "jobs/ctx/5017.md",
+   "jobs/ctx/5018.md",
+   "jobs/ctx/5019.md",
+   "jobs/ctx/5022.md",
+   "jobs/ctx/5026.md",
+   "jobs/ctx/5029.md",
+   "jobs/ctx/5030.md",
+   "jobs/ctx/5181.md",
+   "jobs/ctx/5183.md",
+   "jobs/ctx/5341.md",
+   "jobs/ctx/5663.md",
+   "jobs/ctx/5950.md",
+   "jobs/ctx/6025.md",
+   "jobs/ctx/6032.md",
+   "jobs/ctx/6101.md",
+   "jobs/ctx/6102.md",
+   "jobs/ctx/6103.md",
+   "jobs/ctx/6104.md"
+  ],
+  "lines_added": 119,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 47 files (branch+local merged / newest job state)"
+ }
+]
