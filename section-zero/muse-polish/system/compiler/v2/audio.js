@@ -5,7 +5,7 @@
  *   spec.audio  : clips {asset, time:[a,b] (scene s), sourceStart?, gain?, fadeIn?, fadeOut?,
  *                 fadeCurve? ("equalPower" default = quarter-sine, "linear"), gainKeys? [[t,g],...] (scene s)}
  *   spec.music  : one continuous music bus {asset, gain, grid {beat_s, bar_s, downbeat_s, ...},
- *                 edits [{bars:[a,b], at, pre_s?, xfade_beats?}], fadeOut? {at, dur}, duck? {source, depth_db,
+ *                 edits [{bars:[a,b], at, pre_s?, xfade_beats?}], gainKeys? [[t,g],...] (bus level ride, piecewise-linear, held flat outside), fadeOut? {at, dur}, duck? {source, depth_db,
  *                 attack_s, release_s, preroll_s, hold_s, rate_hz}}
  *   spec.master : {gain_db, limiter {ceiling_db, attack_ms, release_ms, oversample?}}
  *   VOICE MODES (generic; doc compiler/v2/VOICE_MODES.md): a clip may carry variants
@@ -20,7 +20,7 @@
  *    gainKeys are piecewise-linear ramps between keys, held flat before the first / after the last key.
  *  - Music bus: segment k plays file time fa - pre .. fb + post placed so bar a's downbeat lands at `at`;
  *    joins are equal-power (64-point quarter-sine) crossfades of xfade_beats beats centred on the join downbeat.
- *    Bus envelope E(t) = gain * 10^(D(t)/20) * fadeOut(t), sampled at duck.rate_hz: D = sidechain-style
+ *    Bus envelope E(t) = gain * gainKeys(t) * 10^(D(t)/20) * fadeOut(t), sampled at duck.rate_hz: D = sidechain-style
  *    auto-duck from the clip spans (merged when closer than hold_s; dB-linear attack after preroll, release),
  *    fadeOut = quarter-sine.
  *  - Master: static gain_db, then a look-ahead brick-wall TRUE-PEAK limiter (AudioWorklet 'muse-limiter'):
@@ -84,6 +84,7 @@
         if (v < D) D = v;
       }
       let E = (m.gain ?? 1) * Math.pow(10, D / 20);
+      if (m.gainKeys && m.gainKeys.length) E *= keyGain(m.gainKeys, t);   // JSON level-match ride on the bus (e.g. dip at a loud section join, recover over bars)
       const fo = m.fadeOut;
       if (fo && t >= fo.at) E *= qsin((fo.at + fo.dur - t) / fo.dur);
       return E;

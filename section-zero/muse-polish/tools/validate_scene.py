@@ -270,6 +270,11 @@ def main():
                 if not (isinstance(d.get(k), (int, float)) and d[k] >= 0): E(f'music.duck.{k} missing or negative')
         for k, e in enumerate(E_[1:], 1):
             if e.get('xfade_beats', 1) < 1: E(f'music.edits[{k}]: crossfade {e.get("xfade_beats")} beat < 1 beat')
+        gk = m.get('gainKeys')
+        if gk is not None:
+            if not (isinstance(gk, list) and gk and all(isinstance(k, list) and len(k) == 2 and all(isinstance(v, (int, float)) for v in k) and k[1] > 0 for k in gk)):
+                E('music.gainKeys: list of [t, g>0] pairs')
+            elif any(gk[i][0] >= gk[i + 1][0] for i in range(len(gk) - 1)): E('music.gainKeys: times not strictly increasing')
         if any(c.get('asset') == m.get('asset') for c in s.get('audio', [])): E('music asset also placed as a clip in "audio" (one continuous bed only)')
         gen = m.get('generated') or {}
         if m.get('plan'):                                  # edits are generated, never hand-written: stale = error

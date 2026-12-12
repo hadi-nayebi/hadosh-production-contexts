@@ -21,7 +21,7 @@ Audio clip fields (generic, same meaning as in player.html):
 
 Music bus (top-level "music", generic; IDENTICAL maths in player.html, see its header):
   music = {asset, gain (linear bed level), grid {bpm, beats_per_bar, beat_s, bar_s, downbeat_s, ...},
-           edits [{bars:[a,b], at, pre_s?, xfade_beats?}], fadeOut? {at, dur, curve}, duck? {...}}
+           edits [{bars:[a,b], at, pre_s?, xfade_beats?}], gainKeys? [[t,g],...] (bus level ride), fadeOut? {at, dur, curve}, duck? {...}}
   Segment k plays file time  fa - pre .. fb + post  placed so that bar a's downbeat is at timeline `at`
     (fa = downbeat_s + (a-1)*bar_s, fb = downbeat_s + b*bar_s; pre = pre_s, default half the crossfade into it;
      post = half the crossfade into the next segment, or to the end of the timeline for the last one).
@@ -29,7 +29,7 @@ Music bus (top-level "music", generic; IDENTICAL maths in player.html, see its h
     gain curves = 64-point quarter-sine tables, linearly interpolated (exactly what Web Audio's
     setValueCurveAtTime does), outgoing = mirror of incoming.
   Envelope E(t), sampled at duck.rate_hz on t_i = i / rate_hz (0 .. duration) and linearly interpolated between
-    samples (again exactly setValueCurveAtTime):  E = gain * 10^(D(t)/20) * fadeOut(t)
+    samples (again exactly setValueCurveAtTime):  E = gain * gainKeys(t) * 10^(D(t)/20) * fadeOut(t)
     D(t) (sidechain-style auto-duck, dB): spans = time ranges of every clip in "audio" (duck.source "audio"),
       merged when the gap between them is < hold_s; per span [s,e]: 0 dB before s-preroll_s, linear in dB down to
       depth_db at s-preroll_s+attack_s, held to e, linear back to 0 dB at e+release_s; D = min over spans.
@@ -125,6 +125,7 @@ def music_envelope(m, clips, dur):
                 np.where(t <= s1, d['depth_db'], np.where(t < r1, d['depth_db'] * (1 - (t - s1) / d['release_s']), 0.0))))
             D = np.minimum(D, v)
     E = m.get('gain', 1.0) * 10 ** (D / 20)
+    if m.get('gainKeys'): E = E * np.interp(t, [k[0] for k in m['gainKeys']], [k[1] for k in m['gainKeys']])
     fo = m.get('fadeOut')
     if fo:
         u = np.clip((fo['at'] + fo['dur'] - t) / fo['dur'], 0, 1)

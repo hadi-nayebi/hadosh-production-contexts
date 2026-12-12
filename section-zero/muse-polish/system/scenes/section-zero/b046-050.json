@@ -82,7 +82,7 @@
    "id": "B049",
    "unit": "U05",
    "start": 314.500104,
-   "end": 327.797,
+   "end": 322.833542,
    "arc": "ARC-5",
    "written": {
     "narration": "Remember this photograph? We gave each boat word two numbers. One for size, one for history. Together they gave the word a direction."
@@ -106,8 +106,8 @@
   {
    "id": "B050",
    "unit": "U05",
-   "start": 327.797,
-   "end": 334.247,
+   "start": 322.833542,
+   "end": 329.430917,
    "arc": "ARC-5",
    "written": {
     "narration": "Then we gave speed its own axis. That third number lifted some arrows above the plane and sent others below it."
@@ -143,7 +143,7 @@
     ],
     "time": [
      299.26625,
-     332.113667
+     327.297584
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -207,7 +207,7 @@
     ],
     "time": [
      312.366771,
-     325.663667
+     320.700209
     ],
     "why": "SKEL-B049: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,8 +222,8 @@
      720
     ],
     "time": [
-     325.663667,
-     332.113667
+     320.700209,
+     327.297584
     ],
     "why": "SKEL-B050: caption card = the approved words, on black, until picture layers land."
    }
@@ -272,8 +272,8 @@
   },
   "ravi-b050": {
    "src": "assets/audio/voice/placeholder-ravi/B050_ravi.wav",
-   "sha256": "49fceb3b137dd23f242d5c25a7f97968986f0105ae351e4b775fb89eccafcb49",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B050 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "cffba5000b0309ab4165b6c4d905385938edab8634eacdf6bb3d3617006cd3c4",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B050 2026-12-11: new take speed 112, words == final_script B050 exactly, not time-stretched; pace 5.30 syl/s manual 28 syl speech-only -35dB, 5.07 at -40dB, -21.0 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b050": {
    "src": "assets/skeleton/captions/B050.png",
@@ -347,11 +347,11 @@
     "id": "voice-b050",
     "asset": "ravi-b050",
     "time": [
-     328.047,
-     334.047292
+     323.083542,
+     329.272375
     ],
     "gain": 0.891,
-    "why": "B050 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B050 line, Ravi placeholder, SKEL-FIX-B050: new Ravi TTS take (speed 112, same final_script words, not time-stretched), clip shifted earlier so onset (clip start, lead 0) = 323.083542, gap after B049 speech = 0.65 s. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b050",
