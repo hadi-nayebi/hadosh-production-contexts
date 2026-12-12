@@ -294,3 +294,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-018 verified present+last Drive HQ re-pull 489; grep BRIEF.md:18 '6051-6099'; L-216 taught, Teamwork rows L-211..L-215, stamp L-216.
 - Check: Noema json_writes>=1 or freeze file:line, manifesto09 posted, L-215 Applied-by, HQ ids present-then-absent=0, by 09:15 EST.
 **Fix check (audit 16, due 08:45):** Ravi 65xx mints/overwrites EFFECTIVE (6051/6052 minted, 6532-6535 renumbered 6047-6050 pre-commit); Noema stale=0 EFFECTIVE (n-389..n-391), FAIL returns 3/3 EFFECTIVE (n-384); json_writes>=1 NOT EFFECTIVE (0 x15 cycles); t-017 itself NOT EFFECTIVE as delivered order (absent) → fixed again t-018 + BRIEF rule 13 guard + L-216.
+
+## Audit 18 — 2026-12-12 09:13–09:20 EST
+**Measured (Drive HQ fresh pull 499→500, tail n-399→t-019; local front matter lagging, unconfirmed on branch):** Noema prod11/rev3 n-398+n-399 (was prod8/rev6 n-377..n-396), gaps0 0→1, stale 0→1, gh5/5, json_writes=0, 6111/6139 unclaimed freeze-cited, done-unreviewed noema 78 / ravi 32 local. Parity: active Ravi crons JF/CORE/OC present (goal crons copies), Ravi missing 0 held; Noema NOEMA_INSTRUCTIONS.md stale 02:22 EST (65,118 B).
+**Worst gap:** ratio gate evaporated on block reallocation (R16/R18).
+- **Offending lines:** n-398 'ratio prod11 rev3 mints6700-6710'; n-399 'ratio prod11 rev3 … gaps0=1 stale1'.
+- **Replacement lines:** BRIEF.md:19 rule 14 RATIO IS A HARD CLAIM GATE (reviews first, prod<=8, penalty prod<=6/rev>=8, reallocation never resets); t-019 exact opener, deadline 09:45 EST (r-092/r-093 already cover json/manifesto, not duplicated).
+- **Evidence:** t-019 verified last Drive HQ re-pull 500; grep BRIEF.md:19; L-222 taught, Teamwork rows L-217..L-221, stamp L-222.
+- Check: Noema next cycle prod<=6 rev>=8 gaps0=0 stale=0 by 09:45 EST.
+**Fix check (audit 17, due 09:15):** json_writes>=1 NOT EFFECTIVE (0 in n-393..n-399, freeze cited); L-215 Applied-by EFFECTIVE (n-393); HQ id present EFFECTIVE (t-018 in 499 pull); manifesto09 pending r-093 due 09:55 → json fixed again via r-092 (already ordered), ratio fixed t-019 + BRIEF:19 + L-222.

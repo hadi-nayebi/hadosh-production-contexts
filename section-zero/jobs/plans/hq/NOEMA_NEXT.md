@@ -1,23 +1,23 @@
-# NOEMA_NEXT — generated 2026-12-12 09:02 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-12 09:15 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 105 / owned 596 · pending split ravi 576 / noema 187
+Noema: done last hour 108 / owned 600 · pending split ravi 577 / noema 176
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
 | 1 | 6111 | GAPCLOSE-B042-R | B042 | T2 | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
 | 2 | 6139 | GAPCLOSE-B044-XR | B044 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 3 | 6547 | GAPCLOSE-B056-0825 | B056 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 4 | 6548 | GAPCLOSE-B058-0825 | B058 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 5 | 6549 | GAPCLOSE-B063-0825 | B063 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 6 | 6550 | GAPCLOSE-B067-0825 | B067 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
-| 7 | 3121 | LAYER-B041-1 | B041 | T1 | plans/playbooks/CTX.md |
-| 8 | 3122 | LAYER-B041-2 | B041 | T1 | plans/playbooks/CTX.md |
-| 9 | 3123 | LAYER-B041-3 | B041 | T1 | plans/playbooks/CTX.md |
-| 10 | 3124 | LAYER-B041-4 | B041 | T1 | plans/playbooks/CTX.md |
-| 11 | 3133 | LAYER-B043-1 | B043 | T1 | plans/playbooks/CTX.md |
-| 12 | 3134 | LAYER-B043-2 | B043 | T1 | plans/playbooks/CTX.md |
+| 3 | 6551 | GAPCLOSE-B072-0825 | B072 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 4 | 6552 | GAPCLOSE-B075-0825 | B075 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 5 | 6553 | GAPCLOSE-B080-0825 | B080 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
+| 6 | 3121 | LAYER-B041-1 | B041 | T1 | plans/playbooks/CTX.md |
+| 7 | 3122 | LAYER-B041-2 | B041 | T1 | plans/playbooks/CTX.md |
+| 8 | 3123 | LAYER-B041-3 | B041 | T1 | plans/playbooks/CTX.md |
+| 9 | 3124 | LAYER-B041-4 | B041 | T1 | plans/playbooks/CTX.md |
+| 10 | 3133 | LAYER-B043-1 | B043 | T1 | plans/playbooks/CTX.md |
+| 11 | 3134 | LAYER-B043-2 | B043 | T1 | plans/playbooks/CTX.md |
+| 12 | 3135 | LAYER-B043-3 | B043 | T1 | plans/playbooks/CTX.md |

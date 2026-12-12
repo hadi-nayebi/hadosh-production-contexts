@@ -1,0 +1,294 @@
+[
+ {
+  "job_id": "CONVERGE-0905",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B055.md",
+   "context/B060.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6073.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B055.md": [
+    85661,
+    86818
+   ],
+   "B060.md": [
+    65110,
+    65734
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "resolved B055/B060 contradictory-duplicate pairs, HQ hash union 497 local mirror, lessons L-215-L-221, hub regen",
+  "enqueued_at": 1797084566.1065018
+ },
+ {
+  "job_id": "CTX-C-B092a",
+  "author": "ravi",
+  "files": [
+   "context/B092a.md",
+   "context/reports/REVIEW-CTX-C-B092a.md",
+   "jobs/ctx/0348.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B092a.md": [
+    40593,
+    49403
+   ],
+   "REVIEW-CTX-C-B092a.md": [
+    0,
+    565
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: C pass B092a: insertion seam keyed 608.5-613.0 (6 CONFIRMED/2 NEW/1 MISSING), gaps[1] closed in place, 2 gaps opened (syllables 30-31 vs 32; staging density 78.7%), scorer 3->4"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B092a yes 5/0 stale line closed (CTXREV-0913)",
+  "enqueued_at": 1797084771.808486
+ },
+ {
+  "job_id": "CTX-C-B094a",
+  "author": "ravi",
+  "files": [
+   "context/B094a.md",
+   "context/reports/REVIEW-CTX-C-B094a.md",
+   "jobs/ctx/0352.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B094a.md": [
+    37389,
+    43997
+   ],
+   "REVIEW-CTX-C-B094a.md": [
+    0,
+    540
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: C pass: cut keyed at B094a insertion seam 626.0-629.0 (CONF5/OFF2/MISS1/NEW1), staging unit recorded, gaps 0->1"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B094a yes 5/0 waiver removed (CTXREV-0913)",
+  "enqueued_at": 1797084807.7142854
+ },
+ {
+  "job_id": "STD-T-b066-070-R",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/6074.md",
+   "jobs/ctx/6076.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B068.md": [
+    62733,
+    64312
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: done: STD-T-b066-070-R standards targets B066-B068 + ATOM"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-T-b066-070-R",
+  "enqueued_at": 1797084981.7012408
+ },
+ {
+  "job_id": "STD-T-b086-090-R",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/B086b.md",
+   "context/B086d.md",
+   "context/B086e.md",
+   "context/B087.md",
+   "context/B088.md",
+   "context/B089.md",
+   "jobs/ctx/6075.md",
+   "jobs/ctx/6499.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B086a.md": [
+    34937,
+    36516
+   ],
+   "B086b.md": [
+    43180,
+    44759
+   ],
+   "B086d.md": [
+    47127,
+    48706
+   ],
+   "B086e.md": [
+    46096,
+    46108
+   ],
+   "B087.md": [
+    54881,
+    56460
+   ],
+   "B088.md": [
+    42395,
+    43974
+   ],
+   "B089.md": [
+    67125,
+    68704
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: done: STD-T-b086-090-R standards targets B086-B089 + ATOM"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-T-b086-090-R",
+  "enqueued_at": 1797084994.6275773
+ },
+ {
+  "job_id": "CTX-C-B086e",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "context/reports/REVIEW-CTX-C-B086e.md",
+   "jobs/ctx/0343.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-CTX-C-B086e.md": [
+    0,
+    568
+   ]
+  },
+  "steps": [
+   "observe/done: review CTX-C-B086e yes 5/0 (CTXREV-0913)"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B086e beat maturity checked (CTXREV-0913)",
+  "enqueued_at": 1797085038.9960153
+ },
+ {
+  "job_id": "CTX-C-B093",
+  "author": "ravi",
+  "files": [
+   "context/B093.md",
+   "context/reports/REVIEW-CTX-C-B093.md",
+   "jobs/ctx/0350.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B093.md": [
+    38648,
+    38676
+   ],
+   "REVIEW-CTX-C-B093.md": [
+    0,
+    485
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-C-B093 yes 5/0 (CTXREV-0913)",
+  "enqueued_at": 1797085076.5193172
+ },
+ {
+  "job_id": "CTX-C-B094c",
+  "author": "ravi",
+  "files": [
+   "context/B094c.md",
+   "jobs/ctx/0354.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B094c.md": [
+    50923,
+    58982
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "C pass: cut insertion point 626.41-628.63 + est window frames keyed, staging B094c timings, pace OFF at -35 dB; gaps[1] closed in place, gap.pace-35dB opened (19->19)",
+  "enqueued_at": 1797085081.2921574
+ },
+ {
+  "job_id": "N-310-R",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "context/reports/REVIEW-N-310-R.md",
+   "jobs/ctx/4063.md",
+   "jobs/ctx/6077.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B050.md": [
+    76122,
+    77430
+   ],
+   "REVIEW-N-310-R.md": [
+    0,
+    567
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review N-310-R no 3/2 self-cited dup, redo 6077 (CTXREV-0913)",
+  "enqueued_at": 1797085081.4868104
+ },
+ {
+  "job_id": "SYNC-MERGE-0918",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/0358.md",
+   "jobs/ctx/6125.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0918",
+  "author": "ravi",
+  "files": [
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
