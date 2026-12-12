@@ -32,7 +32,7 @@
    "id": "B057",
    "unit": "U05",
    "start": 369.50802,
-   "end": 380.508,
+   "end": 375.236645,
    "arc": "ARC-8",
    "written": {
     "narration": "Our workshop map had a limit. The houseboat and the cutter came close on size, age, and speed."
@@ -56,8 +56,8 @@
   {
    "id": "B058",
    "unit": "U05",
-   "start": 380.508,
-   "end": 387.468,
+   "start": 375.236645,
+   "end": 382.30952,
    "arc": "ARC-8",
    "written": {
     "narration": "One was designed to be a home. The other was built to patrol. Where could we put that difference on our three axes?"
@@ -81,8 +81,8 @@
   {
    "id": "B059",
    "unit": "U05",
-   "start": 387.468,
-   "end": 394.298,
+   "start": 382.30952,
+   "end": 389.036999,
    "arc": "ARC-8",
    "written": {
     "narration": "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once."
@@ -106,7 +106,7 @@
   {
    "id": "B060",
    "unit": "U05",
-   "start": 394.298,
+   "start": 389.036999,
    "end": 400.598,
    "arc": "ARC-8",
    "written": {
@@ -175,7 +175,7 @@
     ],
     "time": [
      367.374687,
-     378.374667
+     373.103312
     ],
     "why": "SKEL-B057: caption card = the approved words, on black, until picture layers land."
    },
@@ -190,8 +190,8 @@
      720
     ],
     "time": [
-     378.374667,
-     385.334667
+     373.103312,
+     380.176187
     ],
     "why": "SKEL-B058: caption card = the approved words, on black, until picture layers land."
    },
@@ -206,8 +206,8 @@
      720
     ],
     "time": [
-     385.334667,
-     392.164667
+     380.176187,
+     386.903666
     ],
     "why": "SKEL-B059: caption card = the approved words, on black, until picture layers land."
    },
@@ -222,7 +222,7 @@
      720
     ],
     "time": [
-     392.164667,
+     386.903666,
      398.464667
     ],
     "why": "SKEL-B060: caption card = the approved words, on black, until picture layers land."
@@ -252,8 +252,8 @@
   },
   "ravi-b058": {
    "src": "assets/audio/voice/placeholder-ravi/B058_ravi.wav",
-   "sha256": "f6c18cddd1e9ad00d7d8f04bab0677c711feb44eefce21d7afc3cdc0b1b90239",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B058 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B058 new take speed 108, same words as final_script B058, not time-stretched, pace 5.05 syl/s speech-only (-35dB; 4.87 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b058": {
    "src": "assets/skeleton/captions/B058.png",
@@ -272,8 +272,8 @@
   },
   "ravi-b060": {
    "src": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
-   "sha256": "59da49ec9b06eab1f1af367e6010d9a60b339cee045b95ab4c8e520065c7818c",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B060 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "1d65ac3c71e984a1f9fcf38ac769b29107e1a7887019198148f3118cc01d2387",
+   "note": "Ravi TTS placeholder, SKEL-FIX-B060 new take speed 104, same words as final_script B060, not time-stretched, pace 5.01 syl/s speech-only (-35dB; 4.94 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b060": {
    "src": "assets/skeleton/captions/B060.png",
@@ -317,11 +317,11 @@
     "id": "voice-b058",
     "asset": "ravi-b058",
     "time": [
-     380.758,
-     387.267792
+     375.486645,
+     382.126978
     ],
     "gain": 0.891,
-    "why": "B058 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B058 line, Ravi placeholder SKEL-FIX-B058: onset = clip start (lead 0) = B057 speech end 374.836645 + 0.650 gap. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b058",
@@ -332,11 +332,11 @@
     "id": "voice-b059",
     "asset": "ravi-b059",
     "time": [
-     387.718,
-     394.0975
+     382.55952,
+     388.93902
     ],
     "gain": 0.891,
-    "why": "B059 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B059 line, Ravi placeholder SKEL-FIX-B059: onset = B058 speech end 382.126978 + 0.650 gap (clip lead 0.217458 at -35dB, d=0.05; take unchanged, pace 5.37 syl/s in band). Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b059",
@@ -347,11 +347,11 @@
     "id": "voice-b060",
     "asset": "ravi-b060",
     "time": [
-     394.548,
-     400.398083
+     389.286999,
+     395.516874
     ],
     "gain": 0.891,
-    "why": "B060 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B060 line, Ravi placeholder SKEL-FIX-B060: onset = clip start (lead 0) = B059 speech end 388.636999 + 0.650 gap. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b060",

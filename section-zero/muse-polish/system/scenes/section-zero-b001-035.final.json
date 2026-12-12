@@ -15105,6 +15105,21 @@
  "music": {
   "asset": "workshop-score",
   "gain": 0.06,
+  "gainKeys": [
+   [
+    313.7356,
+    1.0
+   ],
+   [
+    314.618,
+    0.7079
+   ],
+   [
+    321.6775,
+    1.0
+   ]
+  ],
+  "gainKeysWhy": "SKEL-FIX-MUSIC-B048 row5307: level-match the bar-9 anchor join at 314.1768 s (B049/U05 start 314.500104): outgoing segment ends bar 45 (quiet tail), incoming bar 9 enters +4.18 dB (1 s RMS, score bus, no duck; was +4.81 dB at 317.7065 pre-B049-shift). Dip bus -3.0 dB across the 2-beat crossfade, recover linearly over 2 bars under B049 voice: jump +1.90 dB. Keys are absolute film times: if B049 start moves, shift keys by the join move (join = anchor downbeat). Longer xfade measured worse (+5.05 dB at 4 beats).",
   "grid": {
    "bpm": 67.994,
    "beats_per_bar": 4,

@@ -1969,7 +1969,7 @@
             "from": "origin",
             "to": "axisSizeTip",
             "color": "rgb(28,79,80)",
-            "width": 3,
+            "width": 4,
             "head": {
               "length": 14,
               "width": 12
@@ -1987,7 +1987,7 @@
                 ]
               ],
               "width": {
-                "base": 3,
+                "base": 4,
                 "add": [
                   {
                     "signal": "pulse-directions-b038",
@@ -1997,7 +1997,7 @@
                 ]
               }
             },
-            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice"
+            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice | ATOM-SPACE3D-LINES-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 1.29 px)"
           },
           {
             "id": "axis-arrow-history",
@@ -2005,7 +2005,7 @@
             "from": "origin",
             "to": "axisHistTip",
             "color": "rgb(28,79,80)",
-            "width": 3,
+            "width": 4,
             "head": {
               "length": 14,
               "width": 12
@@ -2023,7 +2023,7 @@
                 ]
               ],
               "width": {
-                "base": 3,
+                "base": 4,
                 "add": [
                   {
                     "signal": "pulse-directions-b038",
@@ -2033,7 +2033,7 @@
                 ]
               }
             },
-            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice"
+            "_why": "EXEC-B036-PARITY: the two carried dimensions as arrows from the origin (glaze scene.py:119-121, cut 239.0+) | EXEC-B037-PARITY J2a: re-rooted on the lifted origin, tip rides the lattice | ATOM-SPACE3D-LINES-B036-B040: width 3->4 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 1.29 px)"
           },
           {
             "id": "ink-history",
@@ -2349,7 +2349,7 @@
             "from": "tipSB",
             "to": "sb",
             "color": "rgb(153,77,31)",
-            "width": 2,
+            "width": 3,
             "tracks": {
               "opacity": [
                 [
@@ -2383,7 +2383,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B037-PARITY D7: colour -> #6d3c0d from film 256.85 (cut ray colour); B036 unchanged | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "leader-houseboat",
@@ -2391,7 +2391,7 @@
             "from": "tipHB",
             "to": "hb",
             "color": "rgb(29,87,76)",
-            "width": 2,
+            "width": 3,
             "tracks": {
               "opacity": [
                 [
@@ -2414,7 +2414,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry"
+            "_why": "EXEC-B036-PARITY-R2: short leader pin -> hull (scene.py:178-181, alpha 185/255 drawn at the vec fade) | EXEC-B039-PARITY J7b: fades film 273.217-273.717 as the B039 ray takes over the same geometry | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "origin-dot",
@@ -4507,7 +4507,7 @@
             "from": "tip-speedboat",
             "to": "chipedge-speedboat",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4522,7 +4522,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone"
+            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-speedboat",
@@ -4600,7 +4600,7 @@
             "from": "tip-houseboat",
             "to": "chipedge-houseboat",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4615,7 +4615,7 @@
                 ]
               ]
             },
-            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone"
+            "_why": "EXEC-B039-PARITY J7a: leader tip -> name plate edge, grows as the plate fades in after the picture is gone | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-houseboat",
@@ -4705,7 +4705,7 @@
             "from": "tip-canoe",
             "to": "chipedge-canoe",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4720,7 +4720,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-canoe",
@@ -4810,7 +4810,7 @@
             "from": "tip-galleon",
             "to": "chipedge-galleon",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4825,7 +4825,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-galleon",
@@ -4915,7 +4915,7 @@
             "from": "tip-yacht",
             "to": "chipedge-yacht",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -4930,7 +4930,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-yacht",
@@ -5020,7 +5020,7 @@
             "from": "tip-kayak",
             "to": "chipedge-kayak",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5035,7 +5035,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-kayak",
@@ -5125,7 +5125,7 @@
             "from": "tip-runabout",
             "to": "chipedge-runabout",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5140,7 +5140,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-runabout",
@@ -5230,7 +5230,7 @@
             "from": "tip-longship",
             "to": "chipedge-longship",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5245,7 +5245,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-longship",
@@ -5335,7 +5335,7 @@
             "from": "tip-coracle",
             "to": "chipedge-coracle",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5350,7 +5350,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-coracle",
@@ -5440,7 +5440,7 @@
             "from": "tip-carrack",
             "to": "chipedge-carrack",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5455,7 +5455,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-carrack",
@@ -5545,7 +5545,7 @@
             "from": "tip-trireme",
             "to": "chipedge-trireme",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5560,7 +5560,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-trireme",
@@ -5650,7 +5650,7 @@
             "from": "tip-hovercraft",
             "to": "chipedge-hovercraft",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5665,7 +5665,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-hovercraft",
@@ -5755,7 +5755,7 @@
             "from": "tip-cutter",
             "to": "chipedge-cutter",
             "color": "#27535b",
-            "width": 2,
+            "width": 3,
             "alpha": 0.86,
             "tracks": {
               "draw": [
@@ -5770,7 +5770,7 @@
                 ]
               ]
             },
-            "_why": "leader tip -> nearest chip edge (never through the name)"
+            "_why": "leader tip -> nearest chip edge (never through the name) | ATOM-SPACE3D-LINES-B036-B040: width 2->3 px at 720p (SPACE3D.md line_weight: leaders >=3, axes >=4; phone 0.97 px)"
           },
           {
             "id": "chip-cutter",
@@ -7093,6 +7093,104 @@
     "b036": {
       "camera": {
         "mode": "lookat",
+        "lens": {
+          "fovY_deg": {
+            "interp": "spline",
+            "keys": [
+              [
+                250.733,
+                35.638
+              ],
+              [
+                251.3786,
+                31.738
+              ],
+              [
+                251.667,
+                28.591
+              ],
+              [
+                251.8988,
+                26.002
+              ],
+              [
+                252.1027,
+                23.837
+              ],
+              [
+                252.2897,
+                22.001
+              ],
+              [
+                252.4657,
+                20.424
+              ],
+              [
+                252.6344,
+                19.057
+              ],
+              [
+                252.7981,
+                17.859
+              ],
+              [
+                252.9588,
+                16.802
+              ],
+              [
+                253.118,
+                15.863
+              ],
+              [
+                253.2772,
+                15.022
+              ],
+              [
+                253.4379,
+                14.266
+              ],
+              [
+                253.6016,
+                13.582
+              ],
+              [
+                253.7703,
+                12.96
+              ],
+              [
+                253.9463,
+                12.392
+              ],
+              [
+                254.1333,
+                11.872
+              ],
+              [
+                254.3372,
+                11.394
+              ],
+              [
+                254.569,
+                10.952
+              ],
+              [
+                254.8574,
+                10.544
+              ],
+              [
+                255.503,
+                10.164
+              ]
+            ]
+          },
+          "box_h": 720,
+          "eye_dist": [
+            8.5,
+            25.65
+          ],
+          "authority": "tracks.f",
+          "why": "ATOM-SPACE3D-LINES-B036-B040 (SPACE3D.md std.space3d.camera): FOV recorded in JSON. The player projects from tracks.f (focal px on the 720 px box; f wins over fovY), so this is the same lens as vertical FOV = 2*atan(360/f) per f key: 35.6 deg at the B036 drop narrowing to 10.2 deg (dolly-zoom with the eye pull-back). Change the lens by editing tracks.f and recomputing these keys; never add a live fovY track next to f."
+        },
         "tracks": {
           "eye": {
             "interp": "spline",
