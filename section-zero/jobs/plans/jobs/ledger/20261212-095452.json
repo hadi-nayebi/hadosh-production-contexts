@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "TLDR-0942",
+  "author": "ravi",
+  "files": [
+   "context/B081.md",
+   "context/B086e.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6095.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B081.md": [
+    74758,
+    76173
+   ],
+   "B086e.md": [
+    47394,
+    48719
+   ]
+  },
+  "steps": [],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "B081/B086e plan-ready, B061 ceramic gap closed, L-226..L-228",
+  "enqueued_at": 1797086888.1171143
+ },
+ {
+  "job_id": "CTX-ASSET-B066",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "jobs/ctx/1656.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B066.md": [
+    77709,
+    83411
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B066 ## ASSETS: 13 asset rows (8 missing in staging, 4 present), cut-px colour checks, 0 gaps",
+  "enqueued_at": 1797087157.688534
+ },
+ {
+  "job_id": "CTX-ASSET-B067",
+  "author": "ravi",
+  "files": [
+   "context/B067.md",
+   "jobs/ctx/1657.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B067.md": [
+    89227,
+    94940
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B067 ## ASSETS: 11 cut/code/staging asset rows, colours pixel-verified, scorer 0->0",
+  "enqueued_at": 1797087230.4063346
+ },
+ {
+  "job_id": "CTX-ASSET-B068",
+  "author": "ravi",
+  "files": [
+   "context/B068.md",
+   "jobs/ctx/1658.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B068.md": [
+    69588,
+    76967
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B068 ASSETS inventory: 16 rows cut vs code vs staging, colour reads verified by cut px",
+  "enqueued_at": 1797087238.9402685
+ },
+ {
+  "job_id": "CTX-ASSET-B071",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "jobs/ctx/1659.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B071.md": [
+    80082,
+    86739
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS inventory B071: 13 rows (7 cut picture assets all missing in staging, colours BGR-verified vs cut pixels, code-only items flagged do-not-add)",
+  "enqueued_at": 1797087274.799292
+ },
+ {
+  "job_id": "SYNC-MERGE-0954",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1660.md",
+   "jobs/ctx/1661.md",
+   "jobs/ctx/1662.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
