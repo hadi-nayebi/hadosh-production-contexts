@@ -1,36 +1,56 @@
-# Section Zero · Direction
+# Section Zero · Inside the computer
 
-**How would you turn a word into numbers?** is the 12:16.033 Direction cut of the Hadosh Academy workshop. It runs for 22,081 frames at 30 fps on a 1280 × 720 stage. The 105 active beats run from the opening workshop to the river.
+**How would you turn a word into numbers?** This review edit runs 13m 50.9s. It contains 124 beats and 24,927 frames at 1280 × 720, 30 fps. The map stays inside the computer through the last question.
 
-## Preview
+## Play
 
-Open the [full Direction HTML player](https://hadi-nayebi.github.io/workshop/direction/) for the hosted review. The 105-beat source on `section-zero/opening-1d` includes the compiler, the scene JSON and all 2,095 runtime assets. To review a local checkout, serve this directory with a local HTTP server, or open `index.html` in Chrome and select **Open project folder**. Use the on-screen controls for play, pause, seeking and fullscreen.
+Open `index.html` in desktop Chromium. Click **Open project folder**, select the folder that contains this file, then press **Play**. On a local HTTP server the project loads directly. WebGL must be available. Space or K toggles playback. Arrow keys seek five seconds. Home restarts the timeline. CC turns on the optional beat text.
 
-The HTML is the reusable compiler. This film's scene order, timing, compositions, keyframes, projected cameras and mix are in JSON. The asset directory contains the separate artwork, poses, meshes and sound files. The full MP4 is a render of the project.
+Use `?view=halo` for the alternate fourth-dimension view. With no parameter, the player uses the selection in `two-photographs.json`. The switches, their options and the edits they apply are in that file.
 
-## Scene files
+## Edit
 
-| Beats | JSON | Passage |
+Start with `video.json`. Its units array is the running order. Beat numbers are stable editorial identifiers, so the order can differ from numerical order. Old scene files outside this dependency graph belong to earlier cuts.
+
+| Start | Editable file | Picture |
 | --- | --- | --- |
-| 1–20 | `one-number-workshop.json` | Opening, dictionary, and one number |
-| 21–35 | `two-coordinate-tray.json` | Flat tray, size and history, radial map |
-| 36–47 | `third-axis-workshop.json`, with layer files in `scenes/` | Speed, third axis, and why purpose needs another direction |
-| 48 | `inside-the-crt.json` | Move past the tray to the CRT glass |
-| 49–56 | `boats-and-boatness.json` | Two photographs, measurement axes, and the shared boat direction |
-| 57–68 and 71–80 | `purpose-house-and-concepts.json` | Boat purposes, houseboat, the house neighborhood, and the English concept map |
-| 81–87 | `families-and-shared-language-atlas.json` | Concept families, twelve languages, and the dictionary handoff |
-| 88–99 | `dictionary-tokens-and-text-calculator.json` | Definitions, tokens, phrases, sentences, paragraphs, chapters, book |
-| 100–105 | `recap-and-model-width.json` | Local neighborhoods and 12,288 dimensions |
-| 106–107 | `window-and-river.json` | Bank in two contexts, the workshop return, and the river |
+| 0:00 | [one-number-workshop.json](one-number-workshop.json) | Room, dictionary and one number |
+| 2:01 | [two-coordinate-tray.json](two-coordinate-tray.json) | Tilt, size, history and thirteen rays |
+| 3:58 | [third-axis-workshop.json](third-axis-workshop.json) and [scenes](scenes/) | Speed, suspended grid, cutter and houseboat |
+| 5:00 | [inside-the-crt.json](inside-the-crt.json) | Camera move through the screen |
+| 5:07 | [two-photographs.json](two-photographs.json) | Two memories, fourth direction, fan and halo |
+| 6:10 | [purpose-and-house.json](purpose-and-house.json) | Rolling properties, purpose, house |
+| 7:14 | [thirteen-homes.json](thirteen-homes.json) | Homes, materials and concepts |
+| 8:56 | [sphere-and-languages.json](sphere-and-languages.json) | Stems, return to thirteen, languages |
+| 10:07 | [definition-and-highway.json](definition-and-highway.json) | Definitions, token neighborhoods, the suffix |
+| 11:25 | [one-crossing.json](one-crossing.json) | A story and a prompt |
+| 12:14 | [attention-and-prediction.json](attention-and-prediction.json) | Bank, attention, prediction and Section One |
 
-The source cut retired beats 69 and 70. Their numbers remain reserved in the editorial sequence.
+Times above are rounded down. The exact clock comes from JSON. Each beat uses global `startFrame` and `endFrameExclusive`. Scene animation keys and audio ranges use local seconds. Adjust the unit duration and corresponding frame boundaries together when retiming.
 
-## Editing
+- To move the first memory, edit `root.children[0].display.items[2].keys.p` in `two-photographs.json`. Each position is in stage pixels. Change the Y component of the keyed positions to lower or lift it.
+- To replace the photograph, change its `asset` ID or replace the file identified by `assets.registered-flat-photo.src` in `video.json`. The two photographs are fixed keepsakes. Replacing the depicted scene does not automatically reshoot a photograph.
+- To edit voice or music, change the scene's audio nodes. The first photograph's speech node is `B049-speech` in `editable-sound-mix`. Its file, timing and volume are independent. For captions, set the beat's `caption` or edit its fallback `narration`. Global appearance and startup visibility live in `video.json`.
+- Reload after editing. Local-folder playback requires selecting the folder again. Never edit an encoded export.
 
-`video.json` orders the scene groups, gives the viewport and frame rate, and registers shared assets. A scene's `beats` array gives the editorial text and exact global frame ranges. Its `cues` and layer times are local to that scene group. Each interval includes its starting frame and ends before its ending frame. The opening also maps scene-local time onto older approved picture keyframes using `visualTimeline`.
+## Check and capture
 
-Each layer has a stable `id`. Edit `box` to change its rectangle, `tracks` to change motion or visibility, or `asset` to swap a registered prop. Track keys contain time in seconds, value, and optionally an easing mode. `quad` keys project the four corners in clockwise order from top left. `mesh` reads the registered model and a camera track. `shape` stores points and stroke styles, and `text` stores individual labels. Registered view sequences keep set, tray, shadows, and vessel poses independently replaceable. Still photos serve as on-screen props in the computer recall.
+Run these commands from the project directory with Node.js, Chromium and FFmpeg with libx264 and AAC. The check has no package dependencies. For rendering, install Playwright and its browser or point the CHROMIUM environment variable at a compatible browser binary.
 
-Each beat has an individual WAV in `assets/narration/`. In its scene, the matching `Bnnn-speech` layer sets when it is heard. `editable-sound-mix` also contains the independent music and the original camera shutter cues. The river scene uses the closing narration without an added water effect. `sourceStart` sets the trim inside an asset. `gain` sets its level. No voice, music, or effect is baked into a picture asset.
+```sh
+node tools/check.cjs
+npm install --no-save --no-package-lock playwright@1.62.1
+npx playwright install chromium
+node tools/render.cjs review.mp4
+```
 
-The opening and workshop preserve older registered artwork. The computer passage and the closing camera move were reconstructed as layers from the archived source assets and the approved cut. They can be revised by editing the corresponding scene data.
+A short render across the computer transition is `node tools/render.cjs test.mp4 9210 9270`. The optional frame interval excludes its upper bound. A final query argument selects a variant, for example `node tools/render.cjs angle.mp4 10700 11000 view=halo`. Choose a new destination each time. Writes are local. The capture tool blocks external dependencies, advances the player one frame at a time and mixes its Web Audio graph offline. Rendering time, font metrics and encoded bytes can vary between machines.
+
+`node tools/check.cjs --files` lists the active dependency graph. It contains 1,182 files, including 1,150 registered media and geometry files. The portable bundle also includes this readme and the two tools. No previous movie is required.
+
+## Review limits
+
+- 102 beats use retained speech. 22 beats use motion, written language and music for a total of 120 seconds. The last audible voice ends at roughly 12:35.73. Run the check to list the exact visual-only IDs. Their narration fields supply optional reading text. The existing B055 recording names concept space early.
+- The opening uses layered artwork and a projective move. The tilt uses separate registered poses for nine elements. Boat rotations use discrete views. The CRT is a projected triangle mesh. Some angles require new artwork.
+- The map and prediction values illustrate a teaching example. The diagram does not report measurements from a running model. The 12,288 figure applies to the 175B GPT-3 model. See [Brown et al., table 2.1](https://arxiv.org/abs/2005.14165) and [Vaswani et al.](https://arxiv.org/abs/1706.03762).
+- Frame continuity, seek tests and audio comparisons do not replace a full listening pass or editorial approval.
