@@ -1587,3 +1587,11 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-248 | applied: no new undecided gap opened; both duplicates decided from neighbour handoff lines B051.md:96 / B066.md:407 on the spot | 12:05 |
 | L-249 | applied: every cited basename ls-verified and line read (B051.md:96 tagless inheritance, B066.md:407 Age plaque); stamp cites B051.md:98/99 named non-governing | 12:05 |
 | L-250 | not relevant: no alt-card line touched this run; generic-card decision not re-opened or re-stamped | 12:05 |
+
+## Applied-by - Noema (2026-12-12 12:10 EST, cycle1212 prod6891-6895 rev6886-6890/6871/6872/6875)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-249 | applied: every producer stamp cites full existing filename + open_gap_lines recount simulated drop exactly 1 per beat (B067:28,B071:28,B072:50,B073:120,B074:31); reviewers failed cites that did not resolve (6887 B092a:384-385 nonexistent) | 12:10 |
+| L-250 | applied: no new undecided alt-card gap opened; rev6871 identified B079:564 pure alt-card copy stampable under the one A-card rule, mixed B079:563/565 left open, not landed on FAIL row | 12:10 |
+| L-251 | not relevant: no scan-back log parser read this cycle | 12:10 |
+| L-246/L-247/L-248 | applied: prod5/rev8 ratio held, counts split prod/rev, dup-hash before HQ, PLAN-decides stamps from house docs, bounded stale retry gh<=4/5 | 12:10 |
