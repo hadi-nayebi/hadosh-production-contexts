@@ -1,0 +1,223 @@
+[
+ {
+  "job_id": "REVIEW-CTX-C-B003",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-C-B003.md",
+   "jobs/ctx/0251.md",
+   "jobs/ctx/5528.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-CTX-C-B003.md": [
+    0,
+    1273
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-C-B003",
+  "enqueued_at": 1797050073.1988404
+ },
+ {
+  "job_id": "REVIEW-CTX-C-B004",
+  "author": "ravi",
+  "files": [
+   "context/B004.md",
+   "context/reports/REVIEW-CTX-C-B004.md",
+   "jobs/ctx/0252.md",
+   "jobs/ctx/5529.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B004.md": [
+    24293,
+    24297
+   ],
+   "REVIEW-CTX-C-B004.md": [
+    0,
+    1500
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-C-B004",
+  "enqueued_at": 1797050087.3928983
+ },
+ {
+  "job_id": "REVIEW-EXEC-B040-REPLACE-SKEL",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/REVIEW-EXEC-B040-REPLACE-SKEL.md",
+   "jobs/ctx/5486.md",
+   "jobs/ctx/5535.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B040.md": [
+    51344,
+    51348
+   ],
+   "REVIEW-EXEC-B040-REPLACE-SKEL.md": [
+    0,
+    1658
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review EXEC-B040-REPLACE-SKEL",
+  "enqueued_at": 1797050119.0137188
+ },
+ {
+  "job_id": "REVIEW-CTX-C-B006",
+  "author": "ravi",
+  "files": [
+   "context/B006.md",
+   "context/reports/REVIEW-CTX-C-B006.md",
+   "jobs/ctx/0254.md",
+   "jobs/ctx/5534.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B006.md": [
+    32008,
+    32016
+   ],
+   "REVIEW-CTX-C-B006.md": [
+    0,
+    1509
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-C-B006",
+  "enqueued_at": 1797050141.8066602
+ },
+ {
+  "job_id": "CTX-H-B032-R",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "context/reports/CTX-H-B032-R.md",
+   "jobs/ctx/5530.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B032.md": [
+    18739,
+    21136
+   ],
+   "CTX-H-B032-R.md": [
+    0,
+    1440
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "H B032 redo: Doc-comments gap closed, 0/33 anchor B032, arrow-direction comment new, new3 dup1 gaps1",
+  "enqueued_at": 1797050191.9303195
+ },
+ {
+  "job_id": "REVIEW-LESSONS-2323",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LESSONS-2323.md",
+   "jobs/ctx/5522.md",
+   "jobs/ctx/5539.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-LESSONS-2323.md": [
+    0,
+    2160
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review LESSONS-2323",
+  "enqueued_at": 1797050197.4148118
+ },
+ {
+  "job_id": "REVIEW-CTX-PLANREADY-MOVE-2310",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/completeness_history.jsonl",
+   "context/reports/REVIEW-CTX-PLANREADY-MOVE-2310.md",
+   "jobs/ctx/5453.md",
+   "jobs/ctx/5540.md"
+  ],
+  "lines_added": 188,
+  "lines_removed": 85,
+  "beat_bytes": {
+   "REVIEW-CTX-PLANREADY-MOVE-2310.md": [
+    0,
+    2498
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review CTX-PLANREADY-MOVE-2310 effective yes ok6 wrong0 plan_ready 13/124 40.0% at 23:36",
+  "enqueued_at": 1797050229.4991198
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B059",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B059.md",
+   "jobs/ctx/5494.md",
+   "jobs/ctx/5543.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B059.md": [
+    0,
+    1974
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review SKEL-FIX-B059: effective yes, ok7 wrong1 (report missing), gap 0.650000, pace 5.37/-35 5.13/-40, new1 dup0",
+  "enqueued_at": 1797050233.7976766
+ },
+ {
+  "job_id": "REVIEW-ATOM-PULSE-P4P5-B029-B035",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "context/reports/REVIEW-ATOM-PULSE-P4P5-B029-B035.md",
+   "jobs/ctx/5446.md",
+   "jobs/ctx/5541.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-ATOM-PULSE-P4P5-B029-B035.md": [
+    0,
+    2134
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review ATOM-PULSE-P4P5-B029-B035 effective yes ok6 wrong1 new5 dup6",
+  "enqueued_at": 1797050239.408461
+ }
+]
