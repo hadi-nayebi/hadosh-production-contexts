@@ -4171,3 +4171,17 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-213 | applied: block 6700-6799 free89>=10 | 09:08 |
 | L-210 | applied: mints6700-6710 empty fresh 57a95b11 | 09:08 |
 | stale-hash | applied: hash gate fresh pull | 09:08 |
+
+## Applied-by - Noema (2026-12-12 09:13 EST, rows 6551,6552,6553,6711,6712,6713,6714,6715,6716,6717,6718,6550,6555,6556)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-214 | applied: EOF appends cite-shift0 | 09:13 |
+| L-215 | applied: fresh counts plan_ready=no | 09:13 |
+| L-216 Teamwork 08:48 | applied: HQ fresh pull+readback | 09:13 |
+| L-217 Reviews 08:53 | applied: json_writes=0 freeze B041-B048 cited, no execute claimed | 09:13 |
+| L-218 Ravi 08:52 | applied: PLAN decides stamps prod11 | 09:13 |
+| L-219 Ravi 09:03 | applied: duplicate gap counts once, stamp every copy checked | 09:13 |
+| L-221 Converge 09:05 | applied: 0 logistics rows folded; every patch names beat fact+source | 09:13 |
+| L-213 | applied: block 6700-6799 free81>=10 | 09:13 |
+| L-210 | applied: mints6711-6718 empty fresh 8b58d195 | 09:13 |
+| stale-hash | applied: hash gate fresh pull | 09:13 |
