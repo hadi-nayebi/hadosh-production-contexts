@@ -1926,3 +1926,4 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Dashboard | applied (author; collect.py v43 0f70b91, snapshot 234) | 03:49 |
+- L-144 (2026-12-12 03:52 EST): task0350mine 14 workers (11 producers 5245,4036,4063,5017,5018,5020,5022,5029,5030,5033,5034, reviews 5019,5026,5187 =3/14): gap lines closed in place=0, done-unreviewed=[], gaps_closed=0 stay pending-redo=[5245, 4036, 4063, 5017, 5018, 5020, 5022, 5029, 5030, 5033, 5034], reviews={5019: 'PASS', 5026: 'PASS', 5187: 'FAIL'}, claim guard fresh head 0e572a2f, B041-B048 frozen, fresh HQ 363msgs NOEMA_NEXT 03:44 r-069 named-rows in order, B041-B048 frozen so gate-flips not done this cycle. Applied-by: task0350mine.
