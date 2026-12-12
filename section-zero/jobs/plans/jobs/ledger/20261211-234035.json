@@ -1,0 +1,223 @@
+[
+ {
+  "job_id": "REVIEW-CONVERGE-2305",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-2305.md",
+   "jobs/ctx/5430.md",
+   "jobs/ctx/5545.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-2305.md": [
+    0,
+    1832
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CONVERGE-2305 effective yes 5 ok 0 wrong",
+  "enqueued_at": 1797050259.0844326
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261211-233822.json"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 7bcd23f ledger (1 jobs)",
+  "enqueued_at": 1797050302.799122
+ },
+ {
+  "job_id": "REVIEW-EXEC-B039-PARITY",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-EXEC-B039-PARITY.md",
+   "jobs/ctx/5252.md",
+   "jobs/ctx/5544.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-EXEC-B039-PARITY.md": [
+    0,
+    2624
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review EXEC-B039-PARITY effective no dup3 verified6",
+  "enqueued_at": 1797050302.9147582
+ },
+ {
+  "job_id": "ALT-ADD-B049",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5254.md",
+   "jobs/ctx/5549.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797050278095 fork 314.500104 rejoin 322.833542 validate 0 runtime unchanged; ALT-SELECT-B049 row 5549 parked",
+  "enqueued_at": 1797050310.4012127
+ },
+ {
+  "job_id": "REVIEW-CTX-H-B032-R",
+  "author": "ravi",
+  "files": [
+   "context/B032.md",
+   "context/reports/REVIEW-CTX-H-B032-R.md",
+   "jobs/ctx/5530.md",
+   "jobs/ctx/5547.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B032.md": [
+    21136,
+    21148
+   ],
+   "REVIEW-CTX-H-B032-R.md": [
+    0,
+    1338
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-H-B032-R effective yes 5/0",
+  "enqueued_at": 1797050339.0184631
+ },
+ {
+  "job_id": "REVIEW-ALT-UX-2223",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-UX-2223.md",
+   "jobs/ctx/5426.md",
+   "jobs/ctx/5546.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-ALT-UX-2223.md": [
+    0,
+    2283
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-UX-2223 effective yes 8ok/1wrong",
+  "enqueued_at": 1797050356.4962504
+ },
+ {
+  "job_id": "REVIEW-SKEL-ASR",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B042.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B045.md",
+   "context/B046.md",
+   "context/B047.md",
+   "context/B048.md",
+   "context/reports/REVIEW-SKEL-ASR.md",
+   "jobs/ctx/5409.md",
+   "jobs/ctx/5550.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B041.md": [
+    43879,
+    44560
+   ],
+   "B042.md": [
+    41180,
+    41424
+   ],
+   "B043.md": [
+    43654,
+    44160
+   ],
+   "B044.md": [
+    41493,
+    41744
+   ],
+   "B045.md": [
+    47426,
+    47728
+   ],
+   "B046.md": [
+    36256,
+    36496
+   ],
+   "B047.md": [
+    28447,
+    28983
+   ],
+   "B048.md": [
+    31163,
+    31358
+   ],
+   "REVIEW-SKEL-ASR.md": [
+    0,
+    2025
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-ASR effective yes 6 ok 0 wrong",
+  "enqueued_at": 1797050405.49777
+ },
+ {
+  "job_id": "SKEL-FIX-B060",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B060.md",
+   "jobs/ctx/5317.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "SKEL-FIX-B060.md": [
+    0,
+    1725
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: SKEL-FIX-B060 gap 6.071480->0.650 pace 5.01, stage enqueue 1797050400705-SKEL-FIX-B060",
+  "enqueued_at": 1797050421.1830883
+ },
+ {
+  "job_id": "SWEEP-2340",
+  "author": "ravi",
+  "files": [
+   "context/hub_cache.json"
+  ],
+  "lines_added": 70,
+  "lines_removed": 70,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

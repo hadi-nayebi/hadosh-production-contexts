@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "ALT-ADD-B049",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: ALT-ADD-B049 fork B049 314.500104 rejoin B050 322.833542 default A",
+  "files": [
+   "system/scenes/section-zero/alt-b049.json",
+   "system/scenes/assets/audio/voice/alt/B049-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B049-b.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "7bcd23f92fcea754502ccb68c34a724be6da1729"
+ }
+]
