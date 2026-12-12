@@ -1,6 +1,7 @@
 {
  "_readme": [
-  "b086b-087: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions)."
+  "b086b-087: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
+  "SKEL-FIX-B086b (row 5343, 2026-12-12): B086b new Ravi take 4.672542 s (23 syl / 4.374729 s speech = 5.26 syl/s, was 5.41); voice-b086b [595.038667, 599.772375] -> [594.979605, 599.652147]; speech gaps B086a->B086b 0.784 -> 0.650 s, B086b->B086c 0.581 -> 0.645 s; beat/caption times, B086c+ and fragment end unchanged, no cross-fragment re-pin."
  ],
  "beats": [
   {
@@ -232,8 +233,8 @@
  "assets": {
   "ravi-b086b": {
    "src": "assets/audio/voice/placeholder-ravi/B086b_ravi.wav",
-   "sha256": "d4ebce42b3c7f13ca24078e7b351428d7f9da3d4dd60fe1504eb309a121050a9",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B086b exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "a89c571084cb5e5d32d6cf4ae52fa4df6ef4ce8ca2bb711b2e2c141c5cfacb18",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B086b row 5343: re-take of the same final_script words, tts speak --speed 128, -50 dB end trim, two-pass loudnorm -20.5 LUFS TP -1.5, 48 kHz s24 mono, not time-stretched, ASR exact; previous take 5.41 syl/s at -35 dB). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b086b": {
    "src": "assets/skeleton/captions/B086b.png",
@@ -287,11 +288,11 @@
     "id": "voice-b086b",
     "asset": "ravi-b086b",
     "time": [
-     595.038667,
-     599.772375
+     594.979605,
+     599.652147
     ],
     "gain": 0.891,
-    "why": "B086b line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
+    "why": "B086b line, Ravi placeholder (SKEL-FIX-B086b row 5343: new same-words take tts --speed 128, 5.26 syl/s speech-only at -35 dB, lead/trail 0); clip start = B086a speech end 594.329605 + 0.650 s gap; clip end leaves 0.645 s to the unchanged B086c onset 600.297146. Beat, caption and B086c+ unchanged. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b086b",

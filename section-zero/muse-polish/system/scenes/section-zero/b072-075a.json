@@ -2,7 +2,8 @@
  "_readme": [
   "b072-075a: SKELETON beats (LAYERED-BUILD, Hadi 2026-12-11 20:00/20:04): beat unit + Ravi placeholder voice + caption card on black. Picture, camera, pulses arrive as later LAYER/ATOM jobs as context matures; caption cards are placeholders, never final (final render has no burned captions).",
   "SKEL-FIX-B073 (row 5326, 2026-12-12): B073 new Ravi take 6.1075 s (5.31 syl/s); B072->B073 speech gap 1.004 -> 0.650 s; B074/B075/B075a re-timed inside the fragment with equal speech gaps 0.596297 s up to the unchanged B076 onset 488.3675; fragment end 487.937 unchanged, no cross-fragment re-pin.",
-  "SKEL-FIX-B074 (row 5327, 2026-12-12): B074 new Ravi take 5.061708 s (5.15 syl/s, was 5.42); B073->B074 speech gap 0.596 -> 0.650 s, B074->B075 0.596 -> 0.640 s; B074 start 473.089443 -> 473.313354; B074 end, B075+ and fragment end unchanged, no cross-fragment re-pin."
+  "SKEL-FIX-B074 (row 5327, 2026-12-12): B074 new Ravi take 5.061708 s (5.15 syl/s, was 5.42); B073->B074 speech gap 0.596 -> 0.650 s, B074->B075 0.596 -> 0.640 s; B074 start 473.089443 -> 473.313354; B074 end, B075+ and fragment end unchanged, no cross-fragment re-pin.",
+  "SKEL-FIX-B075a (row 5328, 2026-12-12): B075a new Ravi take 5.063000 s (5.13 syl/s, was 5.72 at -35 dB; REALCHECK gap 0.865 already 0.596 after row 5326); B075->B075a and B075a->B076 speech gaps 0.596/0.596 -> 0.289/0.289 s balanced between fixed neighbours (0.650 each needs B076+ chain shift, separate job); B075a start 483.77662 -> 483.544693; B075a end, B076+ and fragment end unchanged, no cross-fragment re-pin."
  ],
  "beats": [
   {
@@ -84,7 +85,7 @@
    "id": "B075",
    "unit": "U05",
    "start": 478.940302,
-   "end": 483.77662,
+   "end": 483.544693,
    "arc": "ARC-9",
    "written": {
     "narration": "The other boats give us steps of their own. Some point toward sport, others toward transport."
@@ -108,7 +109,7 @@
   {
    "id": "B075a",
    "unit": "U05",
-   "start": 483.77662,
+   "start": 483.544693,
    "end": 488.716667,
    "arc": "ARC-9",
    "written": {
@@ -209,7 +210,7 @@
     ],
     "time": [
      479.190302,
-     484.02662
+     483.794693
     ],
     "why": "SKEL-B075: caption card = the approved words, on black, until picture layers land."
    },
@@ -224,7 +225,7 @@
      720
     ],
     "time": [
-     484.02662,
+     483.794693,
      488.966667
     ],
     "why": "SKEL-B075a: caption card = the approved words, on black, until picture layers land."
@@ -274,8 +275,8 @@
   },
   "ravi-b075a": {
    "src": "assets/audio/voice/placeholder-ravi/B075a_ravi.wav",
-   "sha256": "dfb052fd6e227d4077d7fc7af01668d3aafc720f456fdf4fde91e1a0301f22cc",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B075a exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "f3f4a9c0ffc05d92418d8838088b28a7d43bde3dfeba3429832761951760e8a2",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B075a row 5328: re-take of the same final_script words, tts speak --speed 116, -50 dB end trim, two-pass loudnorm -20.5 LUFS TP -1.5, 48 kHz s24 mono, not time-stretched; previous take 5.72 syl/s at -35 dB). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b075a": {
    "src": "assets/skeleton/captions/B075a.png",
@@ -349,11 +350,11 @@
     "id": "voice-b075a",
     "asset": "ravi-b075a",
     "time": [
-     484.02662,
-     488.62287
+     483.794693,
+     488.857693
     ],
     "gain": 0.891,
-    "why": "B075a line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule. SKEL-FIX-B073: re-timed +0.105953 s, speech gap before = 0.596297 s (B073 re-take absorbed inside b072-075a; B076 onset unchanged).",
+    "why": "B075a line, Ravi placeholder (SKEL-FIX-B075a row 5328: new same-words take tts --speed 116, 5.13 syl/s speech-only at -35 dB, lead/trail 0), clip centred between fixed neighbours B075 speech end 483.505219 and B076 onset 489.147167: speech gaps 0.289474 s in/out (0.650 each unreachable in-fragment, needs B076+ shift +0.721 s, separate job); beat start = clip - 0.25. Gain = -1 dB rule.",
     "voices": {
      "hadi": null,
      "ravi": "ravi-b075a",
