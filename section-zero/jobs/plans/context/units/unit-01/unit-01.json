@@ -59,6 +59,27 @@
       "sha256": "f499c1e352b7962d4bcc30b0b8c99c0f582339c9fa9d7072f632c2b991961e5e",
       "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-39d82362-3ad2-42c1-a561-4a830344ff73.webp",
       "transcript": "See if you can find the next move... transformers/Google... Let's try the simplest thing."
+    },
+    "unit-01-effects1": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-effects1.webp",
+      "bytes": 1073178,
+      "sha256": "5bf9121a4e2171615ca5f282b384255e5b8ea848ed2743d29a4798f3425f375c",
+      "effects": "opening: book opens, WORDS drop, NUMBERS land, LLM reveal",
+      "style": "part-2 comic, transcript-only balloons, visual effects shown"
+    },
+    "unit-01-effects2": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-effects2.webp",
+      "bytes": 1013198,
+      "sha256": "a708ab2581b776514a2af30ad71e7ce0462bc00f8e061c4106eaa1fe930eb334",
+      "effects": "task/fork: ENGLISH flies, arrow to numbers, card squiggle, fork route",
+      "style": "part-2 comic, transcript-only balloons, visual effects shown"
+    },
+    "unit-01-effects3": {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-effects3.webp",
+      "bytes": 942272,
+      "sha256": "91ec2c242b126d851a873f5a864eaabacf524e364e9c426ba6eaf5c9460bccb6",
+      "effects": "next move/transformers/table clears/tray appears, simplest thing",
+      "style": "part-2 comic, transcript-only balloons, visual effects shown"
     }
   },
   "validation": "transcript is most obvious text; minor artistic/motion elements only; clash = OPEN, never silently rewrite",
@@ -89,5 +110,30 @@
       "source_local": "/home/hatch/workspace/imagine_media/media-generation-create-multiple-images-in-the-0-39d82362-3ad2-42c1-a561-4a830344ff73.webp",
       "transcript": "See if you can find the next move... transformers/Google... Let's try the simplest thing."
     }
-  }
+  },
+  "effects_images": [
+    {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-effects1.webp",
+      "bytes": 1073178,
+      "sha256": "5bf9121a4e2171615ca5f282b384255e5b8ea848ed2743d29a4798f3425f375c",
+      "effects": "opening: book opens, WORDS drop, NUMBERS land, LLM reveal",
+      "style": "part-2 comic, transcript-only balloons, visual effects shown"
+    },
+    {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-effects2.webp",
+      "bytes": 1013198,
+      "sha256": "a708ab2581b776514a2af30ad71e7ce0462bc00f8e061c4106eaa1fe930eb334",
+      "effects": "task/fork: ENGLISH flies, arrow to numbers, card squiggle, fork route",
+      "style": "part-2 comic, transcript-only balloons, visual effects shown"
+    },
+    {
+      "path": "section-zero/jobs/plans/context/units/unit-01/unit-01-effects3.webp",
+      "bytes": 942272,
+      "sha256": "91ec2c242b126d851a873f5a864eaabacf524e364e9c426ba6eaf5c9460bccb6",
+      "effects": "next move/transformers/table clears/tray appears, simplest thing",
+      "style": "part-2 comic, transcript-only balloons, visual effects shown"
+    }
+  ],
+  "visual_effects_rule": "Hadi 2026-12-12 03:47 EST: infographic must show visual effects already in video (book opens, words drop, etc.), transcript balloons only, no extra labels",
+  "updated": "2026-12-12 03:49 EST"
 }

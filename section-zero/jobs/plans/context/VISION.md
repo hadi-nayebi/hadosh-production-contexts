@@ -169,3 +169,6 @@ Style preference: **part 2 of 2 comic style** for whole Unit 1 (B001-B008). Tran
 - Balloon 2: `section-zero/jobs/plans/context/units/unit-01/unit-01-balloon2.webp` (949268 B, sha256 3de90bc66fd78e51…) — Turn each word into numbers... Where would you begin? At a few points, we will stop...
 - Balloon 3: `section-zero/jobs/plans/context/units/unit-01/unit-01-balloon3.webp` (961874 B, sha256 f499c1e352b7962d…) — See if you can find the next move... transformers/Google... Let's try the simplest thing.
 - unit-01.json updated: style_preference + balloon_images. plan_ready=no json_writes=0
+
+### UNIT1-EFFECTS 2026-12-12 03:49 EST
+- Effects balloon images (book opens/words drop/fork/transformers/table clears): unit-01-effects1.webp, unit-01-effects2.webp, unit-01-effects3.webp in units/unit-01/; unit-01.json effects_images+visual_effects_rule updated. Transcript-only balloons, no extra labels.
