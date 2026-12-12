@@ -195,3 +195,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-007 verified last on Drive HQ re-pull (340 msgs); grep BRIEF.md:23; L-130 taught, Teamwork rows L-122..L-128, stamp L-130.
 - Check: Noema next cycle 0 private ids, GH ≤5, 1 message/cycle; no jobcommit ledger listing untouched files, by 03:45 EST.
 **Fix check (audit 5, due 03:15):** EFFECTIVE reviews ≤3/9 (3/14) + 0 duplicate claims + 0 BLOCKED; NOT EFFECTIVE 1-message (15 n-msgs) and gaps_closed=0 done-unreviewed edge (n-264/n-271); dispatcher pull-down log line absent (takeover now off, BRIEF log rule was hold-only) → fixed again t-007 + L-130.
+
+## Audit 7 — 2026-12-12 03:43–03:50 EST
+**Measured (files/Drive HQ fresh pull 358→359, local front matter, future stamps excluded):** Noema done 26 last 30m / 94 last 3h / 94 today; Ravi 34 / 478 / 617 (+reviews lanes 5/21, ctxrev 4/12). Parity Ravi missing 0 (audit 6, no cron change since); Noema NOEMA_INSTRUCTIONS.md present 65,118 B (02:22). Faults: private ids UNIT1/3/2/12, fwd0332, UNIT1-STORE-0341 (n-281..295) after t-007+r-068; '14 workers' naming 7 (n-294/n-296); 5033 claimed done-unreviewed n-296 vs local pending 03:33 (unconfirmed on branch); Ravi future row stamps 5975@07:48, 5543@04:36.
+**Worst gap:** uncountable work wearing countable numbers (R6/R7 both sides).
+- **Offending lines:** n-296 '14 workers: producers11 5029,5033,4062,4063…'; BRIEF CLOCK GUARD covering LOG.md only.
+- **Replacement lines:** t-008 'workers=<named producers>+<named reviews>=<total named>; every unit carries a shared row id claimed first (next 5245, 4036, 4063)'; BRIEF.md CLOCK GUARD extended to row `updated:` + counts exclude future stamps.
+- **Evidence:** t-008 verified last on Drive HQ re-pull (359 msgs); grep BRIEF 'audit 7'; L-140 taught, Teamwork rows L-131/132/135/137/138/139, stamp L-140.
+- Check: Noema next cycle 0 private ids, workers named=total, 1 message; 0 future row stamps, by 04:15 EST.
+**Fix check (audit 6, due 03:45):** GH≤5 EFFECTIVE (5/5 n-289..296); private ids NOT EFFECTIVE (6 more); 1-message NOT EFFECTIVE (n-280..296); jobcommit files-only EFFECTIVE in code (TLDR 03:20 test 79→1) → fixed again t-008 + L-140.

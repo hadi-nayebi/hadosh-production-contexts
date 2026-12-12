@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 03:18 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 03:46 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. Learning turns top breaches into ATOM rows itself (Stage 1b, next free numeric row, never waits for HQ ack); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -153,3 +153,11 @@ One row per BREACH an STD job measured. Learning turns top breaches into ATOM ro
 | B026 | std.pacing.voice_pace | 4.42 syl/s cut take (27 syl / 6.11 s speech; 4.77 excl. 0.45 s sentence pause) | 4.8-5.4 syl/s | B026.md ## AUDIO pace (cut) + TX-B026 pace |
 | B026 | std.sync.entry | ours size-line draw 159.33-161.33 finishes before ours voice-026 onset 161.120 (draw starts 1.79 s before spee | entries start >=0.2 s before the word, err late never early | B026.md ## EVENTS/## AUDIO ours + b021-025.json nodes[id=size-line] tr |
 | B026 | std.narration.speech_wpm | 221 wpm clip (23 words / 6.247 s ravi clip; cut 226 wpm) | 140-170 wpm | B026.md asset-voice-ravi on b026-030.json |
+| B027 | std.pacing.density | 88% (10.79 s caption/narration span / 12.33 s beat) | <=75% | legibility_census.py B027 on b026-030.json@B027 (167.2-179.5s) |
+| B027 | std.sync.entry | ours arrows group starts 166.733, 1.51 s before voice-027 clip start 168.246 (cut: dot on 'arrow', arrow 1 und | entries start >=0.2 s before the word, err late never early | B027.md ## AUDIO ours + ## EVENTS on b026-030.json@B027 |
+| B027 | std.legibility.caption_time | 10.79 s on screen | >=0.83 / <=7 s | legibility_census.py B027 on b026-030.json |
+| B027 | std.narration.speech_wpm | 195 wpm (35 words / 10.79 s caption/narration span) | 140-170 wpm | legibility_census.py B027 + attention_census.py on b026-030.json@B027 |
+| B028 | std.pacing.density | 81% (5.718 s ravi-b028 clip / 7.07 s beat; speech 5.8 s = 82%) | <=75% | B028.md ## ASSETS ravi-b028 + attention_census.py on b026-030.json@B02 |
+| B028 | std.pacing.voice_pace | 4.14 syl/s (24 syl / 5.8 s speech) | 4.8-5.4 syl/s | B028.md ## TX pace |
+| B028 | std.sync.entry | canoe-set opacity 170.20-171.13 + kayak-set 170.93-171.87 inside B027 window (167.212-171.046), ~8.4-9.3 s bef | entries start >=0.2 s before the word, err late never early; | B028.md ## OUR FRAMES entrance/arrows + b026-030.json nodes canoe-set/ |
+| B028 | std.narration.speech_wpm | 207 wpm (20 words / 5.8 s speech) | 140-170 wpm | B028.md ## TX pace (24 syl / 5.8 s) + attention_census.py words=20 on  |

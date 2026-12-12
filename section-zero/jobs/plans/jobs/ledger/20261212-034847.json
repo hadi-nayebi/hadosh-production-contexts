@@ -1,0 +1,307 @@
+[
+ {
+  "job_id": "CTX-P-B001",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "context/reports/REVIEW-CTX-P-B001.md",
+   "jobs/ctx/1506.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B001.md": [
+    26295,
+    26347
+   ],
+   "REVIEW-CTX-P-B001.md": [
+    0,
+    1313
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B001 (REVIEW-CTX-P-B001)",
+  "enqueued_at": 1797065145.8510606
+ },
+ {
+  "job_id": "CTX-P-B018",
+  "author": "ravi",
+  "files": [
+   "context/B018.md",
+   "context/reports/REVIEW-CTX-P-B018.md",
+   "jobs/ctx/1523.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B018.md": [
+    24154,
+    24491
+   ],
+   "REVIEW-CTX-P-B018.md": [
+    0,
+    1718
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B018 (REVIEW-CTX-P-B018)",
+  "enqueued_at": 1797065147.4062302
+ },
+ {
+  "job_id": "GAPCLOSE-B043-0313",
+  "author": "ravi",
+  "files": [
+   "context/B043.md",
+   "jobs/ctx/6006.md",
+   "jobs/ctx/6026.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B043.md": [
+    57002,
+    57721
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "review-failed",
+  "what": "review: NO \u2014 1 new (font md5), 3 dup, 3 wrong (L26 stale waiver, L59 wrong source vs cut mint plates, L60 waiver); reopened, redo row 6026",
+  "enqueued_at": 1797065149.9333568
+ },
+ {
+  "job_id": "GAPCLOSE-B044-0313",
+  "author": "ravi",
+  "files": [
+   "context/B044.md",
+   "jobs/ctx/6007.md",
+   "jobs/ctx/6027.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B044.md": [
+    56180,
+    56389
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "review-failed",
+  "what": "review: effective=no, 0 new facts; 4 lines reopened (gaps[0]/[1] stale F5 fragment vs staged 292.16, OPEN clock waiver, open_questions[1] own-src+conflict); redo row 6027",
+  "enqueued_at": 1797065158.6047297
+ },
+ {
+  "job_id": "CTX-P-B022",
+  "author": "ravi",
+  "files": [
+   "context/B022.md",
+   "context/reports/REVIEW-CTX-P-B022.md",
+   "jobs/ctx/1527.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B022.md": [
+    22757,
+    22785
+   ],
+   "REVIEW-CTX-P-B022.md": [
+    0,
+    1562
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B022 (REVIEW-CTX-P-B022)",
+  "enqueued_at": 1797065159.4324706
+ },
+ {
+  "job_id": "CTX-P-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "context/reports/REVIEW-CTX-P-B024.md",
+   "jobs/ctx/1529.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B024.md": [
+    23319,
+    23364
+   ],
+   "REVIEW-CTX-P-B024.md": [
+    0,
+    1458
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B024 (REVIEW-CTX-P-B024)",
+  "enqueued_at": 1797065178.8136601
+ },
+ {
+  "job_id": "STD-B027",
+  "author": "ravi",
+  "files": [
+   "context/B027.md",
+   "jobs/ctx/2167.md",
+   "jobs/ctx/6028.md",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B027.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B027.md": [
+    16545,
+    21466
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: STD-B027 standards + ATOM row",
+  "enqueued_at": 1797065190.8250637
+ },
+ {
+  "job_id": "STD-B028",
+  "author": "ravi",
+  "files": [
+   "context/B028.md",
+   "jobs/ctx/2168.md",
+   "jobs/ctx/6029.md",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B028.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B028.md": [
+    19440,
+    25255
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "done: STD-B028 standards + ATOM row",
+  "enqueued_at": 1797065199.752137
+ },
+ {
+  "job_id": "TLDR-0342",
+  "author": "ravi",
+  "files": [
+   "context/B086a.md",
+   "context/B086c.md",
+   "context/B093.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/3151.md",
+   "jobs/ctx/3152.md",
+   "jobs/ctx/3153.md",
+   "jobs/ctx/3154.md",
+   "jobs/ctx/3427.md",
+   "jobs/ctx/3428.md",
+   "jobs/ctx/3429.md",
+   "jobs/ctx/3430.md",
+   "jobs/ctx/6022.md",
+   "jobs/ctx/6023.md",
+   "jobs/ctx/6024.md"
+  ],
+  "lines_added": 159,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "B086a.md": [
+    20256,
+    20484
+   ],
+   "B086c.md": [
+    18579,
+    18807
+   ],
+   "B093.md": [
+    21114,
+    21471
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B093 gaps0-2 + B086a/B086c gaps1 closed in place (gaps_open 0), 8 gate-met rows pending, rows 6023/6024, L-137-140, HQ ack",
+  "enqueued_at": 1797065218.303971
+ },
+ {
+  "job_id": "CTX-P-B020",
+  "author": "ravi",
+  "files": [
+   "context/B020.md",
+   "context/reports/REVIEW-CTX-P-B020.md",
+   "jobs/ctx/1525.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "B020.md": [
+    23950,
+    24798
+   ],
+   "REVIEW-CTX-P-B020.md": [
+    0,
+    2192
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-P-B020 (REVIEW-CTX-P-B020)",
+  "enqueued_at": 1797065232.514456
+ },
+ {
+  "job_id": "SYNC-MERGE-0348",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "jobs/ctx/1531.md",
+   "jobs/ctx/1533.md",
+   "jobs/ctx/1535.md",
+   "jobs/ctx/1539.md",
+   "jobs/ctx/1564.md"
+  ],
+  "lines_added": 139,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B071.md": [
+    28276,
+    32265
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0348",
+  "author": "ravi",
+  "files": [
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
