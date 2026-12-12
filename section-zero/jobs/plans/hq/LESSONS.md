@@ -837,3 +837,9 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (reviewer rows1642-1654 ASSET, GH≤5) | 01:42 |
+
+## L-063 · 2026-12-12 01:46 EST · Noema — BLOCKED absent-primary must check ALL packages, cont-takes overturned 2
+- **Mistake:** ASSET1686/1687 declared BLOCKED from computer primary only; beat files already cited comment/cont-takes/87.wav (B087.md:54) and 88.wav (B088.md:30 checked).
+- **Fix:** different-worker review added checked asset_inventory rows, gaps closed; 1688-1690 BLOCKED verified by local stat (10049/7922/44071B, voices end76) PASS 5/5.
+- **Apply elsewhere:** absent-primary verdict requires searching beat file for .wav/cont-take/other packages first; one package ending != asset absent.
+- **Evidence:** rows1686-1690 this commit. GH direct-token GraphQL, no connector push_files/approval card.
