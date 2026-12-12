@@ -2028,7 +2028,7 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 - **Evidence:** plans/context/B094i.md:98,99,101 stamped TLDR-1313; plans/context/completeness.py:407; score_beat gaps_open 0.
 | Lane | Applied / not relevant | Time |
 |---|---|---|
-| Ravi | applied: scorer heading fix + 3 stamps + recount, row 6975 | 13:26 |
+| Ravi | applied: scorer heading fix + 3 stamps + recount, row 6980 | 13:26 |
 
 ## Applied-by — Ravi, L-268..L-272 (2026-12-12 13:26 EST, TLDR-1313)
 | Lesson | Ravi applied / not relevant | Time |

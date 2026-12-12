@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-132901.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3a29332 ledger (1 jobs)",
+  "enqueued_at": 1797100141.8088489
+ },
+ {
+  "job_id": "LAYER-B061-1",
+  "author": "ravi",
+  "files": [
+   "context/B061.md",
+   "jobs/ctx/3241.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B061.md": [
+    121050,
+    122678
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "+b061-void computer-void background under B061, queued 1797099937235-LAYER-B061-1; validator 0 err, stills void vs black, identity x2",
+  "enqueued_at": 1797100151.4258902
+ },
+ {
+  "job_id": "TLDR-1313",
+  "author": "ravi",
+  "files": [
+   "context/B094i.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6980.md",
+   "jobs/ctx/6981.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "B094i.md": [
+    63170,
+    63772
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done-unreviewed: B094i gaps 3->0 GAPS CLOSED heading fix",
+  "enqueued_at": 1797100236.140134
+ },
+ {
+  "job_id": "SYNC-MERGE-1332",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3253.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1332",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/build_pdf_ravi_v1.py",
+   "context/units/unit-01/comic_test/media-generation-b10-testb-1797100141.json",
+   "context/units/unit-01/comic_test/media-generation-c01-testa-1797100055.json",
+   "context/units/unit-01/comic_test/media-generation-c02-1797100197.json",
+   "context/units/unit-01/comic_test/media-generation-c03-1797100197.json",
+   "context/units/unit-01/comic_test/media-generation-c04-testa-1797100056.json",
+   "context/units/unit-01/comic_test/media-generation-c05-1797100198.json",
+   "context/units/unit-01/comic_test/media-generation-c06-1797100198.json",
+   "context/units/unit-01/comic_test/media-generation-c10-testa-1797100057.json",
+   "context/units/unit-01/comic_test/media-generation-c13-testa-1797100055.json",
+   "context/units/unit-01/comic_test/media-generation-c14-testa-1797100134.json",
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/desc_v2.json"
+  ],
+  "lines_added": 546,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
