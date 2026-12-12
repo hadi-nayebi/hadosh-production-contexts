@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "ROWFIX-7168",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "jobs/ctx/7361.md",
+   "jobs/ctx/7371.md",
+   "jobs/ctx/7381.md",
+   "jobs/ctx/7391.md",
+   "jobs/ctx/7401.md"
+  ],
+  "lines_added": 138,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B076.md": [
+    121336,
+    121336
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "restore Unit1 APPLY rows 7168/7169 + strip noema cycle1520 collisions from 7166/7167; GAPCLOSE sections moved to 7361/7371/7381/7391",
+  "enqueued_at": 1797108079.4683225
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-154127.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4f7b510 ledger (2 jobs)",
+  "enqueued_at": 1797108087.4546082
+ },
+ {
+  "job_id": "DASH-UNITS-7115",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7115.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "review effective yes: COMPLETENESS 21/21, snapshot340 tree.groups U1..U21 after v75 un-strip",
+  "enqueued_at": 1797108137.8750086
+ },
+ {
+  "job_id": "NOEMA-REVIEW-QUALITY-1542",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7411.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "pending",
+  "what": "terminal row dash-flag-1451-2: reviewed_60m 9 eff 5/9 xchk 1/6, deadline 16:42",
+  "enqueued_at": 1797108140.1631272
+ },
+ {
+  "job_id": "TLDR-1538",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "L-301 + NOEMA_NEXT regen",
+  "enqueued_at": 1797108180.4562602
+ },
+ {
+  "job_id": "SYNC-MERGE-1544",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3283.md",
+   "jobs/ctx/6056.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1544",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/build_pdf_ravi.py",
+   "context/units/unit-01/consolidation.json",
+   "stage_inbox/_rejected/LAYER-B055-2.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

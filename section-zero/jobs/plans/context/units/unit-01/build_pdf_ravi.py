@@ -181,6 +181,9 @@ app = [
     "Score (computed from consolidation.json): " + '; '.join(f"{mark(i['done'])} {i['label']} {i['weight'] * i['done']:.0f}/{i['weight']}" for i in C['items']) + f". Total {score:.0f}%.",
 ]
 textpage('Appendix: sources, open items, metadata', [(f"{i + 1}.", a) for i, a in enumerate(app)])
+ap = os.path.join(H, 'appendix_apply_v7.json')
+if os.path.exists(ap) and int(ver.lstrip('v')) >= 7:
+    textpage('Appendix: what approval releases', [tuple(x) for x in json.load(open(ap))])
 ct = os.path.join(H, 'CLOCK_TABLE.json')
 if os.path.exists(ct):
     rows = json.load(open(ct))

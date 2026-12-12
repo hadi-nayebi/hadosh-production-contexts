@@ -1,11 +1,11 @@
-# NOEMA_NEXT — generated 2026-12-12 15:25 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-12 15:40 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 71 / owned 728 · pending split ravi 625 / noema 64
+Noema: done last hour 73 / owned 736 · pending split ravi 626 / noema 64
 
 RESERVED SLOT (row 1, claim it FIRST every cycle until json_writes>=1): surfaced. A cycle without this
 stage_writer/JSON row claimed is refused by plans/context/claim_gate.py gate_json_slot().

@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "LAYER-B047-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B047-2 B047 bracket held to B047 end with exit fade + corner() axis strokes/right-angle marks on 'perpendicular' (ending.py:94-113)",
+  "files": [
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/section-zero/b040-045.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4f7b5104bda009c8526b3e3bc0bcbaaa6693fa49"
+ },
+ {
+  "job_id": "LAYER-B082-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B082 computer void (b082-void, = b081-void asset/box/grade) replaces skeleton black, node 528.987219-534.611053 (film 531.120552-536.744386); B081>B082 void seam continuous",
+  "files": [
+   "system/scenes/section-zero/b081-082d.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "4f7b5104bda009c8526b3e3bc0bcbaaa6693fa49"
+ }
+]

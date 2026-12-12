@@ -1,8 +1,8 @@
 {
  "unit": "unit-01",
- "version": "v6",
- "eta_final_est": "after Noema review + Hadi approval",
- "eta_note": "open: Noema review (noema_review_v6.md by 16:00 EST), Hadi approval",
+ "version": "v7",
+ "eta_final_est": "on Hadi approval",
+ "eta_note": "open: fresh check v7 (look issues), cross-check of merged PDF",
  "items": [
   {
    "id": "frames",
@@ -20,10 +20,10 @@
   },
   {
    "id": "fresh_check",
-   "label": "Every frame checked vs its panel by a fresh look",
-   "weight": 10,
-   "done": 1.0,
-   "evidence": "fresh_check_v5.md 13/14 + fresh_check_v6.md (P12 + 9 redone panels) 10/10 CONFIRMED, 0 content issues -> 14/14"
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.0,
+   "evidence": "v7: 8 panels redone from frames (P01 P02 P03 P05 P06 P09 P12 P13); fresh_check_v7.md pending"
   },
   {
    "id": "description",
@@ -55,7 +55,7 @@
   },
   {
    "id": "noema",
-   "label": "Noema cross-check (merged items)",
+   "label": "Cross-check of the merged PDF",
    "weight": 5,
    "done": 0.6,
    "evidence": "merge_v4.md: 4 items merged from Noema v2 (lettering, keywords, B001 split, cloud/colour+cites); her review of the merged PDF still owed; n-483/n-487 (P5 weakest, cursor-blink 'listening') folded as film proposal, credited; r-128 15:08 EST asks panel-by-panel review + 2 film questions in noema_review_v6.md by 16:00 EST"
@@ -70,10 +70,10 @@
   {
    "id": "approval",
    "label": "Hadi approval",
-   "weight": 5,
+   "weight": 1,
    "done": 0.0,
-   "evidence": "after final"
+   "evidence": "Hadi approval = the last 1% (Hadi 15:33)"
   }
  ],
- "cover_note": "Scene = live for B001\u2013B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  \u00b7  all times = screen clock"
+ "cover_note": "Scene = live for B001–B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  ·  all times = screen clock"
 }

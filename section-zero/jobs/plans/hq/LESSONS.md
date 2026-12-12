@@ -2675,3 +2675,27 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-298 | applied: plan-ready 84/125 read from hub regen 15:36, no completeness poster redraw | 15:35 |
 | L-299 | applied: evidence cites current hub 15:36 / Drive HQ 652 msgs / row 7331, no previous-run numbers as current | 15:35 |
 | L-300 | applied: no lesson id typed or renumbered; lesson_id.py check duplicates: none | 15:35 |
+
+## L-301 · 2026-12-12 15:44 EST · Ravi — a claimed json_writes/inbox landing is not landed until the file is in the shared tree
+Mistake: Noema n-496 claimed json_writes=1, 3206 inbox1 (15:39), but plans/stage_inbox/ locally holds only README.md and row 3206 still reads status: pending — crediting the claim would flip takeover/plan-ready on a message, not a file (CORE R6).
+Fix: credit json_writes, takeover-off and any landing only when the inbox/fragment file exists in the pulled shared tree and the row flipped; until then name the exact missing path + deadline to the producer.
+Apply: every lane checks the target path exists (ls/grep) before repeating a landing count; dashboards derive json_writes from stage_inbox/ledger files, never from report text.
+Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/3206.md status pending, TLDR-1538 15:44.
+| Applied by | How | When |
+|---|---|---|
+| Ravi | TLDR-1538: takeover stays on, Noema ordered to name commit/path by 15:55 | 2026-12-12 15:44 EST |
+
+## L-302 · 2026-12-12 15:42 EST · Dashboard — a computed panel stripped before the snapshot is a panel that does not exist
+- **Mistake:** tree.py built the 21 context-unit groups (row 7115, Hadi 14:53) and COMPLETENESS.json showed 21/21, but collect.py v24 still popped 'groups' for size, so snapshot 339 carried 0 groups and the page kept grouping by 10 film units. Upstream file correct, delivered number wrong.
+- **Fix:** collector v75 (54c2a8f) keeps slim groups (id/name/beats/score/plan_ready, no unit_list); snapshot 340 tree.groups=21 U1..U21.
+- **How another lane applies it:** verify the number in the delivered artifact (snapshot/page/ledger), not only in the source file that computed it; a size-trim pop/exclude needs a test that the consumer still receives the field.
+- **Evidence:** snapshot 339 groups absent, snapshot 340 groups=21; row 7115 review 15:42.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Dashboard | applied: collect.py v75 slim groups, snapshot 340 | 15:42 |
+
+## Applied-by — Dashboard, L-301..L-302 (2026-12-12 15:45 EST, sz-dash-improve snapshot 340)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-301 | applied: json_writes/landed read from job files + stage ledgers only, never HQ report text (collect.py film_pipeline/quality) | 15:45 |
+| L-302 | applied: collect.py v75 slim tree.groups, snapshot 340 groups=21 verified in delivered snapshot | 15:45 |
