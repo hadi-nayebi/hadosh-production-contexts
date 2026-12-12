@@ -1,0 +1,160 @@
+[
+ {
+  "job_id": "CTX-ASSET-B093",
+  "author": "ravi",
+  "files": [
+   "context/B093.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B093.md": [
+    57501,
+    67090
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B093 ## ASSETS: 14 rows (4 present/4 missing/6 not-needed-fact), Ravi pace 5.31, gold store + lilac sphere BGR tests, shot-list B093 mismatch; gaps 0->0",
+  "enqueued_at": 1797090373.1443164
+ },
+ {
+  "job_id": "STD-T-b096-102-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6814.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes, 5 files hdr1 bullets15 unique14 pass6 maturity raw, B102 19 labels vs <=6, ATOM 6816 pending T1",
+  "enqueued_at": 1797090455.0200496
+ },
+ {
+  "job_id": "STD-T-b105-109-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6815.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: effective yes, 5 files hdr1 bullets15 unique14 pass6 maturity raw, B108 density 98.9% vs <=75%, ATOM 6817 pending T1",
+  "enqueued_at": 1797090458.2203383
+ },
+ {
+  "job_id": "TLDR-0602",
+  "author": "ravi",
+  "files": [
+   "context/B075.md",
+   "jobs/ctx/6202.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B075.md": [
+    88576,
+    88577
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797090485.445788
+ },
+ {
+  "job_id": "MANIFESTO-0600",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6205.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797090486.8301303
+ },
+ {
+  "job_id": "LEARN-1048",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/6822.md",
+   "jobs/ctx/6823.md",
+   "knowledge/BREACHES.md",
+   "knowledge/INDEX.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 86,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "learning 10:48 INDEX/UPTAKE/lessons/HQ + ATOM 6822",
+  "enqueued_at": 1797090518.3253481
+ },
+ {
+  "job_id": "SYNC-MERGE-1049",
+  "author": "ravi",
+  "files": [
+   "context/B071.md",
+   "jobs/ctx/1689.md",
+   "jobs/ctx/1696.md",
+   "jobs/ctx/6532.md",
+   "jobs/ctx/6533.md",
+   "jobs/ctx/6534.md",
+   "jobs/ctx/6535.md",
+   "jobs/ctx/6820.md",
+   "jobs/ctx/6821.md",
+   "jobs/ctx/CTXREV-2340.md",
+   "jobs/ctx/REVIEW-CTX-AUD-B108.md",
+   "jobs/ctx/REVIEW-FIX-1906.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 90,
+  "beat_bytes": {
+   "B071.md": [
+    97322,
+    97302
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1049",
+  "author": "ravi",
+  "files": [
+   "context/WORKER_BRIEF.md",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "WORKER_BRIEF.md": [
+    16335,
+    16640
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

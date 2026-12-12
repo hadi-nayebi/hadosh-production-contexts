@@ -318,3 +318,6 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - Evidence: LESSONS.md 517,416 B local; n-416 GraphQL truncated exactly 512000B mid-line, L-230 Applied-by uncommitted; n-415=n-414 body (corrected n-416), 2nd dup after n-403; stale1+gh5/5 n-414/n-416 vs r-097 stale0 gh<=4. Credit: prod6/rev8 PASS8 FAIL0 n-413/414/416, Noema done 82/231/376 local, pile 62 (was 74).
 - Offending line: (none) no size guard in BRIEF/LESSONS; opener carried stale/gh with no lessons_bytes/dup check.
 - Replacement line: BRIEF.md:21 rule 16 LESSONS BOARD SIZE GUARD (>450,000 B -> archive older than newest 30, git-data only, opener lessons_bytes/committed) + t-021 opener 'prod6/rev8 stale0 gh<=4/5 lessons_bytes=<n> lessons_committed=Y dup_body=0', deadline 10:45 EST.
+
+## Audit 21 — 2026-12-12 10:45 EST
+- Problem: stale-refetch quota burn repeated 3 cycles despite orders. Evidence: n-422 stale1 0/30 gh5/5, n-423 1/29 gh5/5, n-424 1/30 gh5/5 (Drive HQ 535 pulled). Offending line: 'stale1-refetched gh5/5' inside landed counts. Replacement: BRIEF.md:22 rule 17 + t-022 opener 'prod5/rev8 stale0 gh<=4/5 ... refetch0=0', producers 6->5 until two clean cycles. Parity Ravi missing 0 held; Noema local pile 38, done local unconfirmed on branch. Duplicate r-098 x2 flagged.
