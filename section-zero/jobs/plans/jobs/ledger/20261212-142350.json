@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "LAYER-B064-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3259.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797103336.8341324
+ },
+ {
+  "job_id": "SYNC-MERGE-1423",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/3313.md",
+   "jobs/ctx/6977.md",
+   "jobs/ctx/6978.md",
+   "jobs/ctx/7007.md",
+   "jobs/ctx/7009.md",
+   "jobs/ctx/7013.md",
+   "jobs/ctx/7021.md",
+   "jobs/ctx/7022.md",
+   "jobs/ctx/7023.md",
+   "jobs/ctx/7024.md",
+   "jobs/ctx/7025.md"
+  ],
+  "lines_added": 279,
+  "lines_removed": 140,
+  "beat_bytes": {
+   "B060.md": [
+    92127,
+    92620
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1423",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/fresh_check_v4b.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 129,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "fresh_check_v4b.md": [
+    0,
+    9094
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
