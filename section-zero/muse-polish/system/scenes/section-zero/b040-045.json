@@ -32,7 +32,7 @@
    "id": "B041",
    "unit": "U04",
    "start": 281.173,
-   "end": 284.967,
+   "end": 284.0,
    "arc": "ARC-4",
    "written": {
     "narration": "Which two arrows still point almost the same way?"
@@ -56,7 +56,7 @@
   {
    "id": "B042",
    "unit": "U04",
-   "start": 284.967,
+   "start": 284.0,
    "end": 287.857,
    "arc": "ARC-4",
    "written": {
@@ -200,7 +200,7 @@
     ],
     "time": [
      279.039667,
-     282.833667
+     281.866667
     ],
     "why": "SKEL-B041: caption card = the approved words, on black, until picture layers land."
    },
@@ -215,7 +215,7 @@
      720
     ],
     "time": [
-     282.833667,
+     281.866667,
      285.723667
     ],
     "why": "SKEL-B042: caption card = the approved words, on black, until picture layers land."
@@ -297,8 +297,8 @@
   },
   "ravi-b042": {
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
-   "sha256": "212f80773e75bbf172653ceee410a5ed45efc7254f99ea37760363fd49ede6df",
-   "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B042 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists."
+   "sha256": "67216198f1f8a7058950dd842aeec4046e3153f928dbf01d82a7535bd5cbd585",
+   "note": "Ravi TTS placeholder (SKEL-FIX-B042 2026-12-11: new take speed 124, words == final_script B042 exactly, not time-stretched; pace 4.96 syl/s, -20.2 LUFS). One-for-one swap when the Hadi clone take of this wording exists."
   },
   "skel-cap-b042": {
    "src": "assets/skeleton/captions/B042.png",
@@ -372,8 +372,8 @@
     "id": "voice-b042",
     "asset": "ravi-b042",
     "time": [
-     285.217,
-     287.65675
+     284.0,
+     286.015917
     ],
     "gain": 0.891,
     "why": "B042 line, Ravi placeholder, back-to-back with a natural gap (SKEL). Gain = -1 dB rule.",
