@@ -28,7 +28,7 @@
       "startFrame": 4113,
       "endFrameExclusive": 4338,
       "narration": "Let’s use the space above the line for boats whose designs go back a long way, and the space below for more recent designs.",
-      "visualDirection": "Move galleon toward the longer-history part of the grid. The guide returns from its new position to the same size mark. The opposing labels identify longer history and more recent designs."
+      "visualDirection": "Keep the size fixed. Earlier designs sit above the reference at negative values. Time increases downward toward newer designs. Keep the coordinate label clear of its horizontal guide."
     },
     {
       "id": "B024",
@@ -16719,11 +16719,11 @@
                 "points": [
                   [
                     688,
-                    601
+                    237
                   ],
                   [
                     688,
-                    237
+                    601
                   ]
                 ],
                 "stroke": "#4d7766",
@@ -16869,8 +16869,8 @@
                   "background": "transparent"
                 },
                 "tracks": {
-                  "x": 654,
-                  "y": 491,
+                  "x": 648,
+                  "y": 455,
                   "opacity": [
                     [
                       15.84,
@@ -17034,6 +17034,43 @@
                     ],
                     [
                       48.64,
+                      0
+                    ]
+                  ]
+                }
+              },
+              {
+                "id": "history-plus-two",
+                "type": "text",
+                "text": "+2",
+                "css": {
+                  "width": "max-content",
+                  "height": "auto",
+                  "whiteSpace": "nowrap",
+                  "font": "600 24px system-ui",
+                  "color": "#1c463d",
+                  "padding": "2px 7px",
+                  "borderRadius": "4px",
+                  "background": "transparent"
+                },
+                "tracks": {
+                  "x": 627,
+                  "y": 517,
+                  "opacity": [
+                    [
+                      20.3,
+                      0
+                    ],
+                    [
+                      20.9,
+                      1
+                    ],
+                    [
+                      22.9,
+                      1
+                    ],
+                    [
+                      23.4,
                       0
                     ]
                   ]
@@ -17474,15 +17511,15 @@
               "y": [
                 [
                   8.183333333333337,
-                  463
+                  431
                 ],
                 [
                   17.146666666666658,
-                  463
+                  431
                 ],
                 [
                   18.546666666666656,
-                  330.77618364418936
+                  298.77618364418936
                 ]
               ],
               "opacity": [
@@ -20273,6 +20310,39 @@
                 "dash": [
                   6,
                   6
+                ]
+              },
+              {
+                "kind": "line",
+                "points": [
+                  [
+                    678,
+                    535.7
+                  ],
+                  [
+                    697,
+                    535.7
+                  ]
+                ],
+                "stroke": "#265948",
+                "width": 3,
+                "alpha": [
+                  [
+                    20.3,
+                    0
+                  ],
+                  [
+                    20.9,
+                    1
+                  ],
+                  [
+                    22.9,
+                    1
+                  ],
+                  [
+                    23.4,
+                    0
+                  ]
                 ]
               }
             ]
