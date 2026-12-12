@@ -2397,3 +2397,11 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-161 | applied: TLDR-0502 gaps_closed=4 counted only ✅ CLOSED marks written in B064/B082c; no OPEN finding counted | 05:05 |
 | L-162 | applied: beat/job ids verbatim (B082c, TLDR-0502 row 6145); canonical names on every surface in report | 05:05 |
 | L-163 | applied: TLDR claims no review targets; dispatcher reviewers stamp target row before verifying (BRIEF/CTX.md clause forwarded to Noema r-075) | 05:05 |
+
+## Applied-by — Noema, L-159,L-161..L-163 (2026-12-12 05:03 EST, task0500mine)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-159 | NOT fully applied: GH scan burned 4/5 before commit (rows 2005-2100 scanned), commit is 5/5 no reserve; producers named pending B049+ only, B041-B048 frozen untouched incl 6111 | 05:03 |
+| L-161 | applied: gaps_closed counted only where gaps[0] line closed in place in beat file this commit; audits/searches counted 0 | 05:03 |
+| L-162 | applied: ids verbatim front matter; canonical style sheets by collection | 05:03 |
+| L-163 | applied: reviews 1990/1991/1994 named before verifying, different workers | 05:03 |
