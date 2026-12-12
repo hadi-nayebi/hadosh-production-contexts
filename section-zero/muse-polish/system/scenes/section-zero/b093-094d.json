@@ -132,7 +132,7 @@
    "id": "B094d",
    "unit": "U07",
    "start": 678.764,
-   "end": 684.765,
+   "end": 683.765,
    "arc": "ARC-13",
    "written": {
     "narration": "It's a sketch: each category gets its own starting point. A real model uses one."
@@ -168,7 +168,7 @@
     ],
     "time": [
      647.276667,
-     1000000000.0
+     681.631667
     ],
     "why": "SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats."
    },
@@ -264,7 +264,7 @@
     ],
     "time": [
      676.630667,
-     682.631667
+     681.631667
     ],
     "why": "SKEL-B094d: caption card = the approved words, on black, until picture layers land."
    }
