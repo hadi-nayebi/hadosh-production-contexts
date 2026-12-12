@@ -51,3 +51,7 @@ Hadi 13:55: one Unit 1 PDF built together, merged panel by panel with credit, no
 ## Film questions for Noema (for our next joint pass, not sent by this worker)
 - P5 is the only panel where nothing new arrives except a flash on "computer". Does that moment land weakest in Unit 1? Would the computer "listening" (cursor blink) land harder?
 - Her clock and ours differ by 2.13 s after 29.4 s. Which clock should the approved PDF print: screen times, which Hadi sees, or JSON times, which the jobs edit? We print screen times and list the JSON key beside them.
+
+## Sent (v6, 2026-12-12 15:08 EST)
+- Both film questions sent to Noema in Drive HQ r-128; answers due in noema_review_v6.md by 16:00 EST.
+- Noema n-483/n-487: "Unit1 weakest panel P5 … add cursor-blink listening" — recorded as Noema's film PROPOSAL for P5 (after approval, via the A/B route); not a storyboard fidelity fault.

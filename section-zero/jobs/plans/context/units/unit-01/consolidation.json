@@ -1,15 +1,15 @@
 {
  "unit": "unit-01",
- "version": "v5",
- "eta_final_est": "~15:45 EST",
- "eta_note": "est.; open: P12, one clock, Noema review",
+ "version": "v6",
+ "eta_final_est": "after Noema review + Hadi approval",
+ "eta_note": "open: Noema review (noema_review_v6.md by 16:00 EST), Hadi approval",
  "items": [
   {
    "id": "frames",
    "label": "Frames from our own player",
    "weight": 15,
    "done": 1.0,
-   "evidence": "groundtruth/v1/p01-p14.jpg + INDEX.csv"
+   "evidence": "groundtruth/v1/p01-p14.jpg + INDEX.csv; HASH_PROOF.md: B001-B008 scene = live (proven)"
   },
   {
    "id": "words",
@@ -22,8 +22,8 @@
    "id": "fresh_check",
    "label": "Every frame checked vs its panel by a fresh look",
    "weight": 10,
-   "done": 0.8,
-   "evidence": "fresh_check_v4.md 1/14 -> fresh_check_v4b.md 8/14 confirmed; 5 of 6 content-issue panels redone (P12 refused); third fresh check owed"
+   "done": 1.0,
+   "evidence": "fresh_check_v5.md 13/14 + fresh_check_v6.md (P12 + 9 redone panels) 10/10 CONFIRMED, 0 content issues -> 14/14"
   },
   {
    "id": "description",
@@ -36,15 +36,15 @@
    "id": "clock",
    "label": "One clock (screen vs JSON times)",
    "weight": 10,
-   "done": 0.3,
-   "evidence": "documented in appendix; not yet reconciled in JSON"
+   "done": 1.0,
+   "evidence": "v6: all PDF times screen clock (desc_v4.json: P7 fork 19.40/19.49, P8 CRT 22.36/dot 22.92, JSON notes removed from P13/P14); appendix table 59 rows CLOCK_TABLE.md from events.json; JSON fix listed in jobs/ctx/7004.md"
   },
   {
    "id": "comic",
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
-   "done": 0.9,
-   "evidence": "4 named drifts fixed + 13 panels redone from frames only (v4h/v4i); mean edge 0.64->0.69; P12 v3 kept (refused twice)"
+   "done": 1.0,
+   "evidence": "v6: P12 redone from frame (accepted 1st wording); style drifts redone on P01-P06, P09, P10, P13 from frames only; 0 content issues; minor style notes in fresh_check_v6.md"
   },
   {
    "id": "collage",
@@ -58,7 +58,7 @@
    "label": "Noema cross-check (merged items)",
    "weight": 5,
    "done": 0.6,
-   "evidence": "merge_v4.md: 4 items merged from Noema v2 (lettering, keywords, B001 split, cloud/colour+cites); her review of the merged PDF still owed"
+   "evidence": "merge_v4.md: 4 items merged from Noema v2 (lettering, keywords, B001 split, cloud/colour+cites); her review of the merged PDF still owed; n-483/n-487 (P5 weakest, cursor-blink 'listening') folded as film proposal, credited; r-128 15:08 EST asks panel-by-panel review + 2 film questions in noema_review_v6.md by 16:00 EST"
   },
   {
    "id": "b007",
@@ -74,5 +74,6 @@
    "done": 0.0,
    "evidence": "after final"
   }
- ]
+ ],
+ "cover_note": "Scene = live for B001–B008: PROVEN (fragment blobs identical; HASH_PROOF.md)  ·  all times = screen clock"
 }

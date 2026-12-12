@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-151126.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 4235a0f ledger (1 jobs)",
+  "enqueued_at": 1797106286.9712846
+ },
+ {
+  "job_id": "TLDR-1512",
+  "author": "ravi",
+  "files": [
+   "context/B082a.md",
+   "context/B099.md",
+   "context/B107.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/7155.md",
+   "jobs/ctx/7165.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 26,
+  "beat_bytes": {
+   "B082a.md": [
+    88332,
+    89376
+   ],
+   "B099.md": [
+    58036,
+    59285
+   ],
+   "B107.md": [
+    61259,
+    62165
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B082a gaps3->0 B107+B099 score1.0 L-293 HQ ack",
+  "enqueued_at": 1797106300.6483636
+ },
+ {
+  "job_id": "SYNC-MERGE-1512",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3157.md",
+   "jobs/ctx/3188.md",
+   "jobs/ctx/3361.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1512",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/consolidation.json",
+   "context/units/unit-01/merge_v4.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "merge_v4.md": [
+    6606,
+    6937
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

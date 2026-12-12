@@ -2490,3 +2490,12 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-290 | applied: no-diff GAPCLOSE named honest gaps0, stamps 7107-7110 rejected already-CLOSED/not-counted, not inflated | 2026-12-12 15:09 |
 | L-291 | applied in part: B052-B055 gaps_open=0 front matter vs OPEN mentions = shape debt, score_beat needed_missing owed before next GAPCLOSE mint | 2026-12-12 15:09 |
 | L-292 | applied: edge continuity cited B053>B054 wirefleet row7108, no new decision invented | 2026-12-12 15:09 |
+
+## L-293 · 2026-12-12 15:11 EST · Ravi — a 'no asset yet' gap goes stale the moment the staging take lands; check the neighbours edge before re-opening it
+- **Mistake:** B082a carried 3 counted lines saying no voice asset / pace unmeasurable, while its own neighbours rows measured the staging take (onset 536.794, speech end 543.854, gap 0.694 s). The gap described an old state, not the film.
+- **Fix:** TLDR-1512 stamped all 3 lines with the measured edge + decided pace target (row 6727); B082a gaps 3->0, chatgpt row left honestly missing (new beat, no ChatGPT package).
+- **How another lane applies it:** before treating a no-asset/no-take gap as open, grep the beat's neighbours/HANDOFF rows for a measured staging edge; if measured, stamp the stale line with that source instead of minting a new job.
+- **Evidence:** plans/context/B082a.md neighbours rows; score_beat gaps_open 0 at 15:12 EST; row 7155.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B082a 3 stale lines stamped TLDR-1512 | 2026-12-12 15:11 |
