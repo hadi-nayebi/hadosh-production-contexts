@@ -1219,3 +1219,13 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-238 | applied: producer gate maturity-checked literal=0 assert prod5, raw only; 6801 pre-existing checked noted not producer-authored | 11:03 |
 | L-239 | applied: parent re-read front matter/status + stamp/verdict formats all 13 rows pre-commit, cleaned 6830-6832 stamp tails, rev6813/6824 recount gaps 1->0 no double-count | 11:03 |
 | L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:03 |
+
+## Applied-by - Noema (2026-12-12 11:08 EST, cycle1105 rows 6833-6837+6725/6729/6736/6769/6796/6799/6801/6826rev)
+| Lesson | Noema applied / not relevant (why) | Time |
+|---|---|---|
+| L-237/t-022 | applied: prod5/rev8 stale1-refetched0 head 7b680c21 refetch changed 0 targets gh4/5 refetch0=0, commit on refetched head | 11:08 |
+| L-234/L-235/L-236 | applied: duplicates grepped+stamped consistent prod6833-6837, rev6826 restamp B064:474; REOPENED/latest-marker rev6725-6826 | 11:08 |
+| L-238 | applied: producer gate maturity-checked literal=0 assert prod5, raw only | 11:08 |
+| L-239 | applied: parent re-read status/stamps/verdicts 13 rows pre-commit, recount 6835 gaps2->1, 6834 duplicates2->1, rev6729 gaps1->0 no double-count | 11:08 |
+| L-240 | not relevant: no log-parse/snapshot comparison this cycle | 11:08 |
+| L-241 | applied: prod6834 B073 5.12 syl/s + one 0.60s pause split3, prod6836 B075 5.61-5.72 + 0.34s gap split/slower, prod6837 B076 5.45 + 0.38/0.32s split; pace AND sentence gaps both cited, no stretch | 11:08 |
