@@ -1553,7 +1553,8 @@ def main():
             _hh, _mm = [int(v) for v in _vc.split(':')]
             _vt = NOW.replace(hour=_hh, minute=_mm, second=0, microsecond=0)
             _age = round((NOW - _vt).total_seconds() / 60)
-            if _age < 0: _age += 1440
+            if -5 <= _age < 0: _age = 0  # v40: view regenerated during collect (future by <5m) is age 0, not 1439 stale
+            elif _age < 0: _age += 1440
         except Exception:
             _vc = None; _age = None
         jl['drift'] = {'files_total': jf['total'], 'view_total': jl['view_total'],
@@ -1586,7 +1587,9 @@ def main():
             _sa = round((NOW - mtime(C + '/STATS.csv')).total_seconds() / 60)
         except Exception:
             _sa = None
-        sx['stats_age_min'] = _sa; sx['stats_stale'] = bool(_sa is not None and _sa > 15)
+        # v40: STATS.csv regenerated during the ~90s collect read stats_age_min=-1 unlabelled beside generated_at (03:13 snapshot, file 03:14)
+        sx['stats_age_future'] = bool(_sa is not None and _sa < 0)
+        sx['stats_age_min'] = max(0, _sa) if _sa is not None else None; sx['stats_stale'] = bool(_sa is not None and _sa > 15)
     if isinstance(jl, dict) and isinstance(sw, dict):
         # v19: ghost_running from jobstats (job files), not the STATS/view
         # running rows — the view keeps finished jobs as RUNNING for hours
@@ -1662,6 +1665,16 @@ def main():
     if isinstance(jl, dict) and isinstance(jf, dict) and jf.get('statuses'):
         jl['other_statuses'] = {k: v for k, v in jf['statuses'].items()
                                 if k not in ('done','done-unreviewed','pending','skipped','done-skip','duplicate','deferred','waiting-context','machine-checked','running','claimed')}  # v39: done-skip counts as skipped, listing it here summed other_statuses to 29 beside counts.other 28
+    # v40: plan_ready scanned twice (quality/beats early, tree late); a beat
+    # losing/gaining readiness mid-collect read 17 vs tree 16 silent (03:13).
+    try:
+        _tpr = ((vt or {}).get('video') or {}).get('plan_ready')
+        if isinstance(sx, dict) and _tpr is not None and sx.get('plan_ready') is not None:
+            sx['plan_ready_tree'] = _tpr
+            sx['plan_ready_scan_delta'] = _tpr - sx['plan_ready']
+            sx['plan_ready_note'] = 'delta = readiness changed between quality scan and later tree scan' if sx['plan_ready_scan_delta'] else None
+    except Exception:
+        pass
     snap = {'generated_at': NOW.strftime('%Y-%m-%d %H:%M:%S EST'), 'generated_hm': hm(NOW), 'collector_version': VERSION, 'lessons': lessons,
             'jobs': jl, 'quality': sx, 'beats': bt, 'live': lv, 'activity': ac, 'agents': sp, 'swarms': sw, 'flow': fl, 'lanes': ln, 'stretch': sb, 'noema': nq, 'ravi': ravi, 'origins': og, 'tree': vt,
             'errors': errors, 'recovered': recovered, 'runtime_s': round(_time.time() - T0, 1),
@@ -1737,7 +1750,13 @@ def main():
                 _last = _cand
                 break
         _tm = re.search(r'(\d{2}:\d{2})', _last)
-        snap['workers'] = {'running': int(_m.group(1)) if _m else None, 'slots': _slots,
+        _wage = None
+        if _tm:
+            _wh, _wm = [int(x) for x in _tm.group(1).split(':')]
+            _wd = NOW.replace(hour=_wh, minute=_wm, second=0, microsecond=0)
+            if _wd > NOW + datetime.timedelta(minutes=5): _wd -= datetime.timedelta(days=1)
+            _wage = max(0, round((NOW - _wd).total_seconds() / 60))
+        snap['workers'] = {'running': int(_m.group(1)) if _m else None, 'slots': _slots, 'log_age_min': _wage, 'stale': bool(_wage is not None and _wage > 15),
                            'log_slots': int(_m.group(2)) if _m else None, 'log_at': _tm.group(1) if _tm else None,
                            'delta': (int(_m.group(1)) - _slots) if _m else None,
                            'agents_running_all': (snap.get('jobs') or {}).get('running_agents'),
@@ -1792,11 +1811,13 @@ def main():
                 f['age_min'] = max(0, round((NOW - _d).total_seconds() / 60))
             except Exception:
                 f['age_min'] = None
-            f['escalate_due'] = bool(f['status'] == 'open' and not f.get('ack') and (f['age_min'] or 0) >= 30)
+            f['escalate_due'] = bool(f['status'].startswith('open') and not f.get('ack') and (f['age_min'] or 0) >= 30)
             if f.get('delivered') and not f.get('delivered_at'):
                 f['delivered_at'] = f['opened']; f['delivered_at_note'] = 'HQ message has no at stamp; opened time shown'
-        snap['flags'] = {'rows': fl, 'open': sum(f['status'] == 'open' or f['status'].startswith('escalated') for f in fl), 'escalated': sum(f['status'].startswith('escalated') for f in fl),
-                         'unacked': sum(f['status'] == 'open' and not f.get('ack') for f in fl),
+        # v41: status may carry a note ('open (HQ id stamped 0744 UTC)') — exact
+        # 'open' match dropped dash-flag-20261212-0744-1 from open/unacked (5/1 vs 6/2).
+        snap['flags'] = {'rows': fl, 'open': sum(f['status'].startswith('open') or f['status'].startswith('escalated') for f in fl), 'escalated': sum(f['status'].startswith('escalated') for f in fl),
+                         'unacked': sum(f['status'].startswith('open') and not f.get('ack') for f in fl),
                          'escalate_due': sum(bool(f.get('escalate_due')) for f in fl),
                          'closed': sum(f['status'].startswith('closed') for f in fl), 'source': 'dashboard/FLAGS.md (each flag also an HQ.json message to its owner)'}
     except Exception as e:
