@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "LEARN-VERIFY-6036",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7677.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 6036 B007 -26ms",
+  "enqueued_at": 1797110249.0550601
+ },
+ {
+  "job_id": "LEARN-VERIFY-6140",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/7687.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "verify 6140 B010 -20ms",
+  "enqueued_at": 1797110253.0739863
+ },
+ {
+  "job_id": "LAYER-B068-4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3286.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: pulses: one brick-group pulse queued 1797110094259 (blob 52c5783\u219215e1336); wood/stone/price/durability suppressed with reasons; validator same 1 known error; identity PASS"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797110267.3467407
+ },
+ {
+  "job_id": "LEARN-1617",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/7785.md",
+   "knowledge/UPTAKE.md",
+   "knowledge/obs/sync_census.py"
+  ],
+  "lines_added": 77,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "uptake lessons census fix HQ",
+  "enqueued_at": 1797110267.7965617
+ },
+ {
+  "job_id": "TEAMWORK-INBOX-TMP-1615",
+  "author": "ravi",
+  "files": [
+   "context/stage_inbox.py",
+   "jobs/ctx/7765.md",
+   "stage_inbox/_rejected/LAYER-B055-2.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stage_inbox validator overlay disk-backed temp (tmpfs ENOSPC left Noema blind on 3206); stale rejection records reprocess with error lines; 6 lines measured",
+  "enqueued_at": 1797110369.0502732
+ },
+ {
+  "job_id": "SYNC-MERGE-1620",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3189.md",
+   "jobs/ctx/3248.md",
+   "jobs/ctx/6039.md",
+   "jobs/ctx/6240.md",
+   "jobs/ctx/6274.md",
+   "jobs/ctx/6424.md",
+   "jobs/ctx/6434.md",
+   "jobs/ctx/7610.md"
+  ],
+  "lines_added": 114,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1620",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "context/units/unit-01/comic_test/v7/fresh_check_v7d.md",
+   "context/units/unit-01/fresh_check_v7b.md",
+   "context/units/unit-01/fresh_check_v7c.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "fresh_check_v7d.md": [
+    0,
+    3447
+   ],
+   "fresh_check_v7b.md": [
+    0,
+    687
+   ],
+   "fresh_check_v7c.md": [
+    0,
+    2176
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -99,14 +99,23 @@ def run_validator(tg):
                                capture_output=True, text=True, timeout=600)
         except subprocess.TimeoutExpired: return None
         m = re.search(r'SUMMARY (\d+) errors', r.stdout)
-        return int(m.group(1)) if m else None
+        if not m: return None
+        # TLDR-1607: keep the error lines; a count alone left Noema blind on 3206 (rejected twice, 0->6, no lines)
+        lines = [l.strip() for l in r.stdout.splitlines() if 'ERROR' in l or l.strip().startswith('- ')]
+        return int(m.group(1)), lines
     cache = os.path.join(STAGE_HID, 'inbox_validator_base.json')
     key = hashlib.sha1(b''.join(open(p, 'rb').read() for p in sorted(glob.glob(os.path.join(VAL_ROOT, 'system/scenes/**/*.json'), recursive=True)))).hexdigest()
     try: c = json.load(open(cache))
     except Exception: c = {}
-    if c.get('key') != key:
-        c = {'key': key, 'errors': errs_of(VAL_ROOT)}; json.dump(c, open(cache, 'w'))
-    with tempfile.TemporaryDirectory() as t:
+    if c.get('key') != key or 'error_lines' not in c:
+        got = errs_of(VAL_ROOT)
+        c = {'key': key, 'errors': got[0] if got else None, 'error_lines': got[1] if got else []}
+        json.dump(c, open(cache, 'w'))
+    # TEAMWORK-INBOX-TMP-1615: /tmp is a 512M tmpfs and system/scenes is 279M; copying it there
+    # died ENOSPC (16:16, /tmp 84% full) so Noema got a rejection count with no error lines.
+    # Overlay temp must be disk-backed under STAGE_HID.
+    os.makedirs(STAGE_HID, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=STAGE_HID) as t:
         for n in os.listdir(VAL_ROOT):
             if n != 'system': os.symlink(os.path.join(VAL_ROOT, n), os.path.join(t, n))
         os.mkdir(os.path.join(t, 'system'))
@@ -115,10 +124,13 @@ def run_validator(tg):
         shutil.copytree(os.path.join(VAL_ROOT, 'system/scenes'), os.path.join(t, 'system/scenes'))
         for rel, _, src in tg:
             os.makedirs(os.path.dirname(os.path.join(t, rel)), exist_ok=True); shutil.copyfile(src, os.path.join(t, rel))
-        after = errs_of(t)
-    if after is None: return None, 'validator did not finish'
+        got = errs_of(t)
+    if got is None: return None, 'validator did not finish'
+    after, after_lines = got
     base = c.get('errors')
-    if base is not None and after > base: return False, f'validator errors {base} -> {after} with the fragment'
+    if base is not None and after > base:
+        new = [l for l in after_lines if l not in set(c.get('error_lines') or [])]
+        return False, f'validator errors {base} -> {after} with the fragment; new: ' + (' | '.join(new[:12]) or 'lines not captured, rerun validator')
     return True, f'validator errors {base} -> {after}'
 
 
@@ -159,8 +171,16 @@ def conflict_line(job, why, dry):
 def process(d, inbox, dry=False, do_val=True):
     job = os.path.basename(d)
     h = entry_hash(d)
-    rh, _ = record_hash(inbox, job)
-    if rh == h: return None                                  # already processed, unchanged
+    rh, rpath = record_hash(inbox, job)
+    if rh == h:
+        # TEAMWORK-INBOX-TMP-1615: a rejection written before error lines were captured
+        # (validator count, no 'new:' lines) is not a usable answer; reprocess once so the
+        # record is rewritten with the actual lines instead of leaving the author blind.
+        if rpath and rpath.endswith('.md') and 'validator errors' in open(rpath).read() \
+                and 'new:' not in open(rpath).read():
+            pass
+        else:
+            return None                                       # already processed, unchanged
     try: meta = json.load(open(os.path.join(d, 'meta.json')))
     except Exception as ex:
         return job, False, write_record(inbox, job, False, h, [f'meta.json unreadable: {ex}'], dry)

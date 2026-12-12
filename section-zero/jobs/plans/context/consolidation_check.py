@@ -15,12 +15,16 @@ unit = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "unit
 data = json.loads((unit / "consolidation.json").read_text())
 ver = int(re.search(r"\d+", data.get("version", "v0")).group())
 existing = {p.name for p in unit.rglob("*") if p.is_file()}
+canonical = {p.name for p in unit.iterdir() if p.is_file()}
 defects = []
 for item in data.get("items", []):
     ev = item.get("evidence", "")
-    for name in re.findall(r"([\w.-]+\.(?:md|json|pdf|txt))\s+pending", ev):
+    for name in re.findall(r"([\w.-]+\.(?:md|json|pdf|txt))\s+(?:pending|running)", ev):
         if name in existing:
-            defects.append(f"{item['id']}: evidence says {name} pending but it exists under {unit}")
+            defects.append(f"{item['id']}: evidence says {name} pending/running but it exists under {unit}")
+    for name in re.findall(r"(fresh_check[\w.-]*\.md)", ev):
+        if name in existing and name not in canonical:
+            defects.append(f"{item['id']}: {name} exists only in a subdir, no canonical copy at {unit}/{name} (buried check, CTXREV-1613)")
     for kind, n in re.findall(r"(fresh_check|desc)_v(\d+)", ev):
         if int(n) < ver and kind == "fresh_check":
             defects.append(f"{item['id']}: evidence cites {kind}_v{n}, consolidation is v{ver}")

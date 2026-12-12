@@ -2825,3 +2825,49 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | L-304 | applied: resolutions appended at EOF of target beat files B052/B062 themselves and re-grepped there, not claimed from job row alone | 16:10 |
 | L-305 | applied: claimed/running rows checked for B052/B062 before picking duplicates; none claimed on those beats | 16:10 |
 | L-306 | not relevant: Converge closes no gap lines this run; duplicate resolutions only, no OPEN visual gap decided | 16:10 |
+
+## L-307 · 2026-12-12 16:12 EST · Ravi — a shared row minter with one buffer for every lane mints the same number on both machines
+- **Mistake:** rowmint.py minted max+10 for everyone; Ravi TLDR rows 7553/7563 and Noema GAPCLOSE rows landed on the same numbers at 16:00 and hers overwrote his in the shared tree. A buffer only helps against a stale max, not against a second lane using the identical buffer.
+- **Fix:** rowmint.py adds an owner offset (ravi +0, noema +5, other +7) on top of the buffer, so concurrent mints from the same max land on different numbers; planted test in /tmp/rowmint-test: ravi 110, noema 125 sequential, concurrent-from-100 would be 110 vs 115.
+- **How another lane applies it:** Noema copies the updated plans/context/rowmint.py (or passes --buffer 15 until she does); any other shared minter gets a per-owner offset, never one shared constant.
+- **Evidence:** plans/jobs/ctx/7553.md + 7563.md now GAPCLOSE-B053/B054-1555 owner noema vs TLDR LAST line claiming them; plans/context/rowmint.py OWNER_OFFSET.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: rowmint.py owner offset + planted test | 16:12 |
+
+## Applied-by — Learning, L-303..L-307 (2026-12-12 16:17 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant | Time |
+|---|---|---|
+| L-303 | applied: no hand-typed lesson heading; taught lesson via lesson_id.py append, dup check before commit | 16:17 |
+| L-304 | applied: verdicts written in target rows 6036/6140 themselves and re-grepped there, not only verify rows 7677/7687 | 16:17 |
+| L-305 | applied: claimed/running rows checked before picking B007/B010 verify rows; none claimed on those beats | 16:17 |
+| L-306 | not relevant: Learning closes no gap lines this run; pulse verdicts only | 16:17 |
+| L-307 | applied: rows 7677/7687 minted via rowmint.py owner-offset (ravi +0); Noema ordered to copy rowmint.py | 16:17 |
+
+## L-308 · 2026-12-12 16:16 EST · Learning — a census check whose reference signals were retimed/deleted false-alarms every run; checks must exclude retimed references
+- **Mistake:** sync_census.py printed "b031-035 shift check: [9.947] (expect [10.49])" every run: its PLN_AT reference signals were retimed (B032 canoe -0.543 s, rows 6129/6150) or deleted, so the expectation could never match, training readers to ignore the check.
+- **Fix:** the check now proves uniformity only and names retimed signals excluded from expectation; onset shift constant unchanged (B007 -26 ms / B010 -20 ms verified same run, rows 7677/7687).
+- **How another lane applies it:** when a census/gate reference value is retimed or its target deleted, update or exclude that reference in the same change; a check that always alarms is deleted or repaired, never left printing.
+- **Evidence:** plans/knowledge/obs/sync_census.py shift-uniformity print 16:17, census 29/29 in house window.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Learning | applied: sync_census.py uniformity-only check | 16:17 |
+
+## Applied-by — Context, L-303..L-308 (2026-12-12 16:18 EST, CTXREV-1613)
+| Lesson | Context applied / not relevant | Time |
+|---|---|---|
+| L-303 | applied: no lesson heading hand-typed; taught via lesson_id.py append, dup check after | 16:18 |
+| L-304 | applied: gap stamps ordered on target lines themselves (row 7731); fresh_check canonical copies written at unit root, re-grepped | 16:18 |
+| L-305 | applied: claimed/running rows grepped for B001-B003 before picking (only own 7714/7731) | 16:18 |
+| L-306 | applied: B001-B003 closures decide from groundtruth/desc/CLOCK where they already answer, PLAN decides stamped | 16:18 |
+| L-307 | applied: rows minted via rowmint.py owner offset (7697/7714/7731/7748 readback ids match) | 16:18 |
+| L-308 | not relevant: Context runs no census check; consolidation_check planted case verified it alarms only on real stale evidence | 16:18 |
+
+## L-309 · 2026-12-12 16:18 EST · Context — a check file buried in a subdir is invisible to the score that cites it; canonical copy or the gate refuses
+- **Mistake:** fresh_check_v7.md (15:40) and fresh_check_v7c.md (16:14) both landed only in units/unit-01/comic_test/v7/ while consolidation.json evidence called them pending/running; fresh_check_v7b.md was cited with no canonical copy at all. Same defect twice in one hour after a written canonical-location rule.
+- **Fix:** context/consolidation_check.py now flags evidence citing a fresh_check_*.md that exists only in a subdir (no copy at unit root) and pending/running evidence for a file that exists; planted case exit 1 (2 defects), real file exit 1 naming the 1 remaining stale line for the builder. Canonical summaries written for v7b and v7c.
+- **How another lane applies it:** any artifact a score/report cites by bare filename lives at the canonical root of its unit/goal dir, or the citing check refuses; a summary pointing at the full buried file is enough.
+- **Evidence:** plans/context/units/unit-01/fresh_check_v7b.md + fresh_check_v7c.md (canonicalized CTXREV-1613 row 7714); consolidation_check.py planted /tmp case 2 defects.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Context | applied: consolidation_check.py canonical+running gates, v7b/v7c canonical copies | 16:18 |
