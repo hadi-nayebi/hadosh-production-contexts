@@ -21,6 +21,314 @@
      {
       "layer": "b061-void",
       "why": "computer void background (LAYER-B061-1)"
+     },
+     {
+      "layer": "b061-fan",
+      "why": "LAYER-B061-2 main assets (group): carried B060 purpose fan/labels/chips, cruise swap, ceramic pair, settle into exact B062 fan; sources in node whys (B061.md HANDOFF/ASSETS/EVENTS, b061-065.style.md, purpose_return.py)"
+     },
+     {
+      "layer": "b061-fan-a",
+      "why": "B060-pose purpose fan (13 rays incl. cruise swap) held through B061, morphing to B062 pose film 402.85-403.929, then crossfading to the exact B062-width fan (b061-fan-b) so thickness/bevel do not pop at the seam (row 3248 caveat 1)."
+     },
+     {
+      "layer": "b061-halo",
+      "why": "origin halo carried from B060 (computer-origin-halo reused, purpose_return.py:116-117 glow); morphs to B062 halo box/centre in the settle so the seam does not pop."
+     },
+     {
+      "layer": "b061-ray-canoe",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-canoe",
+      "why": "arrowhead of b061-ray-canoe, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-kayak",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-kayak",
+      "why": "arrowhead of b061-ray-kayak, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-galleon",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-galleon",
+      "why": "arrowhead of b061-ray-galleon, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-yacht",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-yacht",
+      "why": "arrowhead of b061-ray-yacht, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-coracle",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-coracle",
+      "why": "arrowhead of b061-ray-coracle, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-longship",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #5eb7e6, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-longship",
+      "why": "arrowhead of b061-ray-longship, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-carrack",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-carrack",
+      "why": "arrowhead of b061-ray-carrack, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-trireme",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #5eb7e6, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-trireme",
+      "why": "arrowhead of b061-ray-trireme, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-speedboat",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-speedboat",
+      "why": "arrowhead of b061-ray-speedboat, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-houseboat",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #eac56f, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-houseboat",
+      "why": "arrowhead of b061-ray-houseboat, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-hovercraft",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-hovercraft",
+      "why": "arrowhead of b061-ray-hovercraft, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-cutter",
+      "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #5eb7e6, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md"
+     },
+     {
+      "layer": "b061-head-cutter",
+      "why": "arrowhead of b061-ray-cutter, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+     },
+     {
+      "layer": "b061-ray-runabout",
+      "why": "runabout sport ray carried from B060, then fades out film 399.75-400.10 as cruise ship swaps into the 13 when named (B061.md:238 cruise-swap-not-add, :450 PLAN decides; arc.md:51 the 13 need not be the same set); never a 14th ray."
+     },
+     {
+      "layer": "b061-head-runabout",
+      "why": "runabout arrowhead, fades with its ray in the cruise swap (B061.md:238/:450)."
+     },
+     {
+      "layer": "b061-ray-cruise-ship",
+      "why": "cruise-ship home ray swaps into the 13 displacing runabout, growing film 399.75-400.10, full before 'cruise' (~400.35, Ravi take sentence 3 onset film 400.19 by silencedetect) and beside houseboat in staying-aboard yellow #eac56f (B061.md:2"
+     },
+     {
+      "layer": "b061-head-cruise-ship",
+      "why": "cruise-ship arrowhead, appears as its ray finishes growing before 'cruise' (B061.md:238 swap-in); rides to B062 cruise tip in the settle."
+     },
+     {
+      "layer": "b061-origin",
+      "why": "shared origin dot carried from B060 (purpose_return.py:124), morphs to B062 origin (551.2,396.8) in the settle."
+     },
+     {
+      "layer": "b061-connector-patrol",
+      "why": "category connector 'patrol' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatne"
+     },
+     {
+      "layer": "b061-label-patrol",
+      "why": "category label 'patrol' carried from B060 at same box/asset (b060-label-patrol, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film "
+     },
+     {
+      "layer": "b061-connector-home",
+      "why": "category connector 'home' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatness"
+     },
+     {
+      "layer": "b061-label-home",
+      "why": "category label 'home' carried from B060 at same box/asset (b060-label-home, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403."
+     },
+     {
+      "layer": "b061-connector-sport",
+      "why": "category connector 'sport' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatnes"
+     },
+     {
+      "layer": "b061-label-sport",
+      "why": "category label 'sport' carried from B060 at same box/asset (b060-label-sport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 40"
+     },
+     {
+      "layer": "b061-connector-transport",
+      "why": "category connector 'transport' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boa"
+     },
+     {
+      "layer": "b061-label-transport",
+      "why": "category label 'transport' carried from B060 at same box/asset (b060-label-transport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves"
+     },
+     {
+      "layer": "b061-chip-houseboat",
+      "why": "'houseboat' identity chip carried from B060 end pose (handoff pair-labels-persist), fades film 399.25-399.55 before the ceramic boat pictures enter: no boat names while boat pictures are on screen (Hadi rule); cut chip fade superseded in B0"
+     },
+     {
+      "layer": "b061-leader-houseboat",
+      "why": "leader chip->tip for 'houseboat', fades with its chip before the ceramic pictures (no boat names with boat pictures)."
+     },
+     {
+      "layer": "b061-chip-cutter",
+      "why": "'cutter' identity chip carried from B060 end pose (handoff pair-labels-persist), fades film 399.25-399.55 before the ceramic boat pictures enter: no boat names while boat pictures are on screen (Hadi rule); cut chip fade superseded in B060,"
+     },
+     {
+      "layer": "b061-leader-cutter",
+      "why": "leader chip->tip for 'cutter', fades with its chip before the ceramic pictures (no boat names with boat pictures)."
+     },
+     {
+      "layer": "b061-ceramic-cruise",
+      "why": "glazed-ceramic cruise ship (intake computer/ceramics/cruise-ship.png 535x256, MATERIAL_PROGRESSION.md:65 B061 ceramic pair, style sheet material row PLAN keeps ceramic), top-right as cut (w.ceramic_pair centre ~(873,83) w171 at cut scale, e"
+     },
+     {
+      "layer": "b061-ceramic-houseboat",
+      "why": "glazed-ceramic houseboat (intake computer/ceramics/houseboat.png 535x293, MATERIAL_PROGRESSION.md:65), right of cruise ship as cut (w.ceramic_pair centre ~(1073,83) w147 cut scale, x1.3 framing), fades in film 400.30-400.75 before 'houseboa"
+     },
+     {
+      "layer": "b061-fan-b",
+      "why": "exact B062 fan geometry/style (row 3248) crossfading in aligned during the settle; at the seam it is pixel-identical to b062-fan's fan pieces."
+     },
+     {
+      "layer": "b061b-halo",
+      "why": "origin glow at the shared tail: purpose_return.py:116-117 glow radius 124*(1-.8*retreat) = 39 px at code t 90.66 (cut 410.333) x1.3 framing = 51 px; reuses B052 halo asset (reveal.py:39-47 formula, radius 192 px in 387 px image). (B061 sett"
+     },
+     {
+      "layer": "b061b-ray-canoe-shaft",
+      "why": "13-arrow purpose fan ray 'canoe' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29"
+     },
+     {
+      "layer": "b061b-ray-canoe-head",
+      "why": "arrowhead of b062-ray-canoe (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with "
+     },
+     {
+      "layer": "b061b-ray-kayak-shaft",
+      "why": "13-arrow purpose fan ray 'kayak' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29"
+     },
+     {
+      "layer": "b061b-ray-kayak-head",
+      "why": "arrowhead of b062-ray-kayak (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with "
+     },
+     {
+      "layer": "b061b-ray-galleon-shaft",
+      "why": "13-arrow purpose fan ray 'galleon' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes"
+     },
+     {
+      "layer": "b061b-ray-galleon-head",
+      "why": "arrowhead of b062-ray-galleon (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width wit"
+     },
+     {
+      "layer": "b061b-ray-yacht-shaft",
+      "why": "13-arrow purpose fan ray 'yacht' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29"
+     },
+     {
+      "layer": "b061b-ray-yacht-head",
+      "why": "arrowhead of b062-ray-yacht (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with "
+     },
+     {
+      "layer": "b061b-ray-coracle-shaft",
+      "why": "13-arrow purpose fan ray 'coracle' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes"
+     },
+     {
+      "layer": "b061b-ray-coracle-head",
+      "why": "arrowhead of b062-ray-coracle (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width wit"
+     },
+     {
+      "layer": "b061b-ray-longship-shaft",
+      "why": "13-arrow purpose fan ray 'longship' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.p"
+     },
+     {
+      "layer": "b061b-ray-longship-head",
+      "why": "arrowhead of b062-ray-longship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width wi"
+     },
+     {
+      "layer": "b061b-ray-carrack-shaft",
+      "why": "13-arrow purpose fan ray 'carrack' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes"
+     },
+     {
+      "layer": "b061b-ray-carrack-head",
+      "why": "arrowhead of b062-ray-carrack (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width wit"
+     },
+     {
+      "layer": "b061b-ray-trireme-shaft",
+      "why": "13-arrow purpose fan ray 'trireme' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py"
+     },
+     {
+      "layer": "b061b-ray-trireme-head",
+      "why": "arrowhead of b062-ray-trireme (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width wit"
+     },
+     {
+      "layer": "b061b-ray-speedboat-shaft",
+      "why": "13-arrow purpose fan ray 'speedboat' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.p"
+     },
+     {
+      "layer": "b061b-ray-speedboat-head",
+      "why": "arrowhead of b062-ray-speedboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width w"
+     },
+     {
+      "layer": "b061b-ray-houseboat-shaft",
+      "why": "13-arrow purpose fan ray 'houseboat' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py"
+     },
+     {
+      "layer": "b061b-ray-houseboat-head",
+      "why": "arrowhead of b062-ray-houseboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width w"
+     },
+     {
+      "layer": "b061b-ray-hovercraft-shaft",
+      "why": "13-arrow purpose fan ray 'hovercraft' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, no"
+     },
+     {
+      "layer": "b061b-ray-hovercraft-head",
+      "why": "arrowhead of b062-ray-hovercraft (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width "
+     },
+     {
+      "layer": "b061b-ray-cutter-shaft",
+      "why": "13-arrow purpose fan ray 'cutter' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:"
+     },
+     {
+      "layer": "b061b-ray-cutter-head",
+      "why": "arrowhead of b062-ray-cutter (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with"
+     },
+     {
+      "layer": "b061b-ray-cruise-ship-shaft",
+      "why": "13-arrow purpose fan ray 'cruise ship' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes."
+     },
+     {
+      "layer": "b061b-ray-cruise-ship-head",
+      "why": "arrowhead of b062-ray-cruise-ship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width"
+     },
+     {
+      "layer": "b061b-origin",
+      "why": "shared origin dot (purpose_return.py:181 circle r 3.6 ink (171,189,177) BGR) x1.3. (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 cavea"
+     },
+     {
+      "layer": "b061-leader-houseboat",
+      "why": "houseboat callout leader tip -> label (home_space.py:47 leader = label ink x0.43; code places label up-right of the tip [(1040,275),(1080,195)], purpose_return.py:129). (B061 settle copy fades in film 403.55-403.90 so the label is already u"
+     },
+     {
+      "layer": "b061-label-houseboat",
+      "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made "
      }
     ]
    },
@@ -669,6 +977,3173 @@
     "why": "LAYER-B061-1: computer void under B061 (context/B061.md ASSETS asset.void_bg: background = assets-intake/computer/Computer-void-start.png centre-inpainted (render.py:17-19), cut@403.5 near-black void behind the fan; b061-065.style.md background = dark void throughout, inherits b056-060 void). Reuses asset computer-void (registered b046-050.json), same recipe as b060-void/b059-void. time = beat B061 film [396.05752, 403.929207] - 2.133333 (node clock), so it abuts b060-void end 393.924187 with no black gap. grade = inverse of root grade hold key 250.17 (still active at B061), same as b056/b059/b060-void."
    },
    {
+    "id": "b061-fan",
+    "type": "group",
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     393.924187,
+     401.795874
+    ],
+    "children": [
+     {
+      "id": "b061-fan-a",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         401.316667,
+         1
+        ],
+        [
+         401.795874,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b061-halo",
+        "type": "image",
+        "asset": "computer-origin-halo",
+        "box": [
+         479,
+         199,
+         322,
+         322
+        ],
+        "why": "origin halo carried from B060 (computer-origin-halo reused, purpose_return.py:116-117 glow); morphs to B062 halo box/centre in the settle so the seam does not pop.",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           479
+          ],
+          [
+           401.795874,
+           390.2,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           199
+          ],
+          [
+           401.795874,
+           235.8,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.319,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-ray-canoe",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 517.2 384.3",
+         "strokes": [
+          {
+           "color": "#d679a8",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -134.656,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.3031,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-canoe",
+        "type": "path",
+        "box": [
+         495.2,
+         362.3,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 24.8 11.4 L 13.5 27.3 L 32.8 24.1 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#d679a8"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           495.2
+          ],
+          [
+           401.795874,
+           560.6,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           362.3
+          ],
+          [
+           401.795874,
+           396.1,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           21.0847
+          ],
+          [
+           401.795874,
+           -113.571,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-canoe, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-kayak",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 531.5 420.7",
+         "strokes": [
+          {
+           "color": "#d679a8",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -100.181,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.56,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-kayak",
+        "type": "path",
+        "box": [
+         509.5,
+         398.7,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 28.7 13.3 L 12.1 23.6 L 31.1 28.1 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#d679a8"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           509.5
+          ],
+          [
+           401.795874,
+           573.4,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           398.7
+          ],
+          [
+           401.795874,
+           428.6,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -20.0174
+          ],
+          [
+           401.795874,
+           -120.198,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-kayak, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-galleon",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 724.2 546.9",
+         "strokes": [
+          {
+           "color": "#73d3a7",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -35.471,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.0817,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-galleon",
+        "type": "path",
+        "box": [
+         674.6,
+         463.7,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 13.2 28.6 L 31.9 23.1 L 14.9 13.7 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#73d3a7"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           674.6
+          ],
+          [
+           401.795874,
+           720.7,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           463.7
+          ],
+          [
+           401.795874,
+           486.6,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           59.4867
+          ],
+          [
+           401.795874,
+           24.016,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-galleon, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-yacht",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 493.8 363.5",
+         "strokes": [
+          {
+           "color": "#d679a8",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -163.832,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.075,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-yacht",
+        "type": "path",
+        "box": [
+         471.8,
+         341.5,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 19.8 32.7 L 30.2 16.2 L 11.1 20.5 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#d679a8"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           471.8
+          ],
+          [
+           401.795874,
+           539.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           341.5
+          ],
+          [
+           401.795874,
+           377.6,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -146.2594
+          ],
+          [
+           401.795874,
+           -310.091,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-yacht, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-coracle",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 739.5 501.3",
+         "strokes": [
+          {
+           "color": "#73d3a7",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -26.169,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.5157,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-coracle",
+        "type": "path",
+        "box": [
+         717.5,
+         479.3,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 23.5 11.1 L 14.2 28.3 L 32.9 22.8 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#73d3a7"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           717.5
+          ],
+          [
+           401.795874,
+           759.0,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           479.3
+          ],
+          [
+           401.795874,
+           500.5,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -86.2008
+          ],
+          [
+           401.795874,
+           -112.37,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-coracle, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-longship",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 591.3 198.4",
+         "strokes": [
+          {
+           "color": "#5eb7e6",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #5eb7e6, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           50.789,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.0336,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-longship",
+        "type": "path",
+        "box": [
+         569.3,
+         176.4,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 16.6 31.6 L 31.5 19.0 L 12.1 17.3 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#5eb7e6"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           569.3
+          ],
+          [
+           401.795874,
+           626.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           176.4
+          ],
+          [
+           401.795874,
+           230.2,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -89.2209
+          ],
+          [
+           401.795874,
+           -38.432,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-longship, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-carrack",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 801.6 537.8",
+         "strokes": [
+          {
+           "color": "#73d3a7",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -20.027,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.2712,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-carrack",
+        "type": "path",
+        "box": [
+         763.0,
+         497.5,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 12.4 27.3 L 31.7 24.4 L 16.1 12.8 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#73d3a7"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           763.0
+          ],
+          [
+           401.795874,
+           799.6,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           497.5
+          ],
+          [
+           401.795874,
+           516.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           33.7074
+          ],
+          [
+           401.795874,
+           13.681,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-carrack, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-trireme",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 605.6 171.1",
+         "strokes": [
+          {
+           "color": "#5eb7e6",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #5eb7e6, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           43.467,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.0506,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-trireme",
+        "type": "path",
+        "box": [
+         583.6,
+         149.1,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 17.1 31.8 L 31.4 18.5 L 11.9 17.7 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#5eb7e6"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           583.6
+          ],
+          [
+           401.795874,
+           639.5,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           149.1
+          ],
+          [
+           401.795874,
+           205.9,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -79.9855
+          ],
+          [
+           401.795874,
+           -36.518,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-trireme, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-speedboat",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 493.0 457.6",
+         "strokes": [
+          {
+           "color": "#d679a8",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #d679a8, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -74.068,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.4579,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-speedboat",
+        "type": "path",
+        "box": [
+         487.4,
+         424.7,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 32.3 25.7 L 17.5 13.1 L 18.9 32.5 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#d679a8"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           487.4
+          ],
+          [
+           401.795874,
+           553.7,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           424.7
+          ],
+          [
+           401.795874,
+           451.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -96.6215
+          ],
+          [
+           401.795874,
+           -170.69,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-speedboat, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-houseboat",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 904.6 133.4",
+         "strokes": [
+          {
+           "color": "#eac56f",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #eac56f, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           12.335,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.2291,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-houseboat",
+        "type": "path",
+        "box": [
+         882.6,
+         111.4,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 18.4 11.7 L 18.0 31.2 L 32.1 17.7 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#eac56f"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           882.6
+          ],
+          [
+           401.795874,
+           906.4,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           111.4
+          ],
+          [
+           401.795874,
+           172.2,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           -154.309
+          ],
+          [
+           401.795874,
+           -141.974,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-houseboat, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-hovercraft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 822.7 481.8",
+         "strokes": [
+          {
+           "color": "#73d3a7",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #73d3a7, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -14.088,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.4701,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-hovercraft",
+        "type": "path",
+        "box": [
+         800.7,
+         459.8,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 30.0 29.5 L 21.4 12.0 L 15.0 30.4 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#73d3a7"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           800.7
+          ],
+          [
+           401.795874,
+           833.3,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           459.8
+          ],
+          [
+           401.795874,
+           483.1,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           127.1464
+          ],
+          [
+           401.795874,
+           113.059,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-hovercraft, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-cutter",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 545.8 159.4",
+         "strokes": [
+          {
+           "color": "#5eb7e6",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "carried from B060 end pose (row 3236: 4 purpose clusters, group colour #5eb7e6, purpose_return.py:16-17,24 BGR->RGB; B061.md handoff.in_collection_boundary no reset at fragment switch); holds frozen pose 84 through purpose examples (B061.md w.exit_and_camera, GAPCLOSE-B061-0845), then morphs film 402.85-403.929 to B062 local pose tip so B062 fan (row 3248) continues with no pop; 13 arrows (HADI_ARC_20261211-1635.md:48-51).",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           42.781,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.8494,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-cutter",
+        "type": "path",
+        "box": [
+         523.8,
+         137.4,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 18.1 11.7 L 18.2 31.2 L 32.0 17.5 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#5eb7e6"
+         }
+        },
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           523.8
+          ],
+          [
+           401.795874,
+           586.2,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           137.4
+          ],
+          [
+           401.795874,
+           195.4,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           132.4452
+          ],
+          [
+           401.795874,
+           175.226,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "arrowhead of b061-ray-cutter, rides its tip B060 pose -> B062 pose (render.py:27-35 head faces; B061.md handoff.in_collection_boundary)."
+       },
+       {
+        "id": "b061-ray-runabout",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 439.6 532.4",
+         "strokes": [
+          {
+           "color": "#d679a8",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "why": "runabout sport ray carried from B060, then fades out film 399.75-400.10 as cruise ship swaps into the 13 when named (B061.md:238 cruise-swap-not-add, :450 PLAN decides; arc.md:51 the 13 need not be the same set); never a 14th ray.",
+        "tracks": {
+         "opacity": [
+          [
+           397.616667,
+           1
+          ],
+          [
+           397.966667,
+           0,
+           "smooth"
+          ]
+         ]
+        }
+       },
+       {
+        "id": "b061-head-runabout",
+        "type": "path",
+        "box": [
+         555.0,
+         392.2,
+         44,
+         44
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 32.7 19.5 L 13.3 17.0 L 25.2 32.5 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#d679a8"
+         }
+        },
+        "tracks": {
+         "opacity": [
+          [
+           397.616667,
+           1
+          ],
+          [
+           397.966667,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "runabout arrowhead, fades with its ray in the cruise swap (B061.md:238/:450)."
+       },
+       {
+        "id": "b061-ray-cruise-ship",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "origin": [
+         0.5,
+         0.5
+        ],
+        "path": {
+         "d": "M 640.0 360.0 L 936.0 152.0",
+         "strokes": [
+          {
+           "color": "#eac56f",
+           "width": 5.0,
+           "cap": "butt"
+          }
+         ]
+        },
+        "tracks": {
+         "draw": [
+          [
+           397.616667,
+           0
+          ],
+          [
+           397.966667,
+           1,
+           "smooth"
+          ]
+         ],
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "angle": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           10.905,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           1.2412,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "cruise-ship home ray swaps into the 13 displacing runabout, growing film 399.75-400.10, full before 'cruise' (~400.35, Ravi take sentence 3 onset film 400.19 by silencedetect) and beside houseboat in staying-aboard yellow #eac56f (B061.md:238/:450 PLAN decides, concept C061-065-1 neighbours by shared use); morphs to B062 cruise tip in the settle."
+       },
+       {
+        "id": "b061-head-cruise-ship",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 936.0 152.0 L 920.5 175.1 L 909.0 158.8 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#eac56f"
+         }
+        },
+        "tracks": {
+         "opacity": [
+          [
+           397.816667,
+           0
+          ],
+          [
+           397.966667,
+           1,
+           "smooth"
+          ]
+         ],
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           24.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           60.8,
+           "smooth"
+          ]
+         ]
+        },
+        "why": "cruise-ship arrowhead, appears as its ray finishes growing before 'cruise' (B061.md:238 swap-in); rides to B062 cruise tip in the settle."
+       },
+       {
+        "id": "b061-origin",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 634.5 360 A 5.5 5.5 0 1 0 645.5 360 A 5.5 5.5 0 1 0 634.5 360 Z",
+         "strokes": [],
+         "fill": {
+          "color": "#f8daff"
+         }
+        },
+        "why": "shared origin dot carried from B060 (purpose_return.py:124), morphs to B062 origin (551.2,396.8) in the settle.",
+        "tracks": {
+         "x": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           -88.8,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           400.716667,
+           0
+          ],
+          [
+           401.795874,
+           36.8,
+           "smooth"
+          ]
+         ],
+         "scale": [
+          [
+           400.716667,
+           1
+          ],
+          [
+           401.795874,
+           0.85,
+           "smooth"
+          ]
+         ]
+        },
+        "origin": [
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      "why": "B060-pose purpose fan (13 rays incl. cruise swap) held through B061, morphing to B062 pose film 402.85-403.929, then crossfading to the exact B062-width fan (b061-fan-b) so thickness/bevel do not pop at the seam (row 3248 caveat 1)."
+     },
+     {
+      "id": "b061-connector-patrol",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 545.8 159.4 L 245 212",
+       "strokes": [
+        {
+         "color": "#366a85",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category connector 'patrol' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatness labels)."
+     },
+     {
+      "id": "b061-label-patrol",
+      "type": "image",
+      "asset": "b060-label-patrol",
+      "box": [
+       74.5,
+       186.5,
+       151,
+       51
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category label 'patrol' carried from B060 at same box/asset (b060-label-patrol, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+     },
+     {
+      "id": "b061-connector-home",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 904.6 133.4 L 845 205",
+       "strokes": [
+        {
+         "color": "#877240",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category connector 'home' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatness labels)."
+     },
+     {
+      "id": "b061-label-home",
+      "type": "image",
+      "asset": "b060-label-home",
+      "box": [
+       839.5,
+       181.5,
+       341,
+       61
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category label 'home' carried from B060 at same box/asset (b060-label-home, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+     },
+     {
+      "id": "b061-connector-sport",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 525.8 405.9 L 245 407",
+       "strokes": [
+        {
+         "color": "#7c4661",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category connector 'sport' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatness labels)."
+     },
+     {
+      "id": "b061-label-sport",
+      "type": "image",
+      "asset": "b060-label-sport",
+      "box": [
+       81.5,
+       377.0,
+       137,
+       60
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category label 'sport' carried from B060 at same box/asset (b060-label-sport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+     },
+     {
+      "id": "b061-connector-transport",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 761.0 497.1 L 950 468",
+       "strokes": [
+        {
+         "color": "#427a60",
+         "width": 1.5,
+         "cap": "butt"
+        }
+       ]
+      },
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category connector 'transport' carried from B060 (purpose_return.py:154-157), held through B061, dissolves film 403.25-403.75 after 'aboard' with the labels (cut dissolve w.exit_and_camera 7.65-8.20 beat clock; B062 keeps only houseboat/boatness labels)."
+     },
+     {
+      "id": "b061-label-transport",
+      "type": "image",
+      "asset": "b060-label-transport",
+      "box": [
+       966.0,
+       438.0,
+       228,
+       60
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         401.116667,
+         1
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "category label 'transport' carried from B060 at same box/asset (b060-label-transport, purpose_return.py:132-148; B061.md handoff.in_label_dump_persists, no re-dump at entry), held while goods/sport/patrol/staying-aboard are named, dissolves film 403.25-403.75 after 'aboard' (w.exit_and_camera). No pulse here (row 3244)."
+     },
+     {
+      "id": "b061-chip-houseboat",
+      "type": "image",
+      "asset": "b057-chip-houseboat",
+      "box": [
+       919.6,
+       37.4,
+       270,
+       64
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         397.116667,
+         1
+        ],
+        [
+         397.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "'houseboat' identity chip carried from B060 end pose (handoff pair-labels-persist), fades film 399.25-399.55 before the ceramic boat pictures enter: no boat names while boat pictures are on screen (Hadi rule); cut chip fade superseded in B060, exit here is the picture entry."
+     },
+     {
+      "id": "b061-leader-houseboat",
+      "type": "cord",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "from": "b061-chip-houseboat",
+      "to": "b061-head-houseboat",
+      "sag": 0,
+      "strokes": [
+       {
+        "color": "#93a298",
+        "width": 1.5,
+        "cap": "butt"
+       }
+      ],
+      "tracks": {
+       "catch": [
+        [
+         393.924187,
+         1
+        ],
+        [
+         401.795874,
+         1
+        ]
+       ],
+       "opacity": [
+        [
+         397.116667,
+         1
+        ],
+        [
+         397.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "leader chip->tip for 'houseboat', fades with its chip before the ceramic pictures (no boat names with boat pictures)."
+     },
+     {
+      "id": "b061-chip-cutter",
+      "type": "image",
+      "asset": "b057-chip-cutter",
+      "box": [
+       289.8,
+       87.4,
+       172,
+       64
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         397.116667,
+         1
+        ],
+        [
+         397.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "'cutter' identity chip carried from B060 end pose (handoff pair-labels-persist), fades film 399.25-399.55 before the ceramic boat pictures enter: no boat names while boat pictures are on screen (Hadi rule); cut chip fade superseded in B060, exit here is the picture entry."
+     },
+     {
+      "id": "b061-leader-cutter",
+      "type": "cord",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "from": "b061-chip-cutter",
+      "to": "b061-head-cutter",
+      "sag": 0,
+      "strokes": [
+       {
+        "color": "#93a298",
+        "width": 1.5,
+        "cap": "butt"
+       }
+      ],
+      "tracks": {
+       "catch": [
+        [
+         393.924187,
+         1
+        ],
+        [
+         401.795874,
+         1
+        ]
+       ],
+       "opacity": [
+        [
+         397.116667,
+         1
+        ],
+        [
+         397.416667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "leader chip->tip for 'cutter', fades with its chip before the ceramic pictures (no boat names with boat pictures)."
+     },
+     {
+      "id": "b061-ceramic-cruise",
+      "type": "image",
+      "asset": "b061-ceramic-cruise-ship",
+      "box": [
+       740,
+       37,
+       220,
+       105
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         397.416667,
+         0
+        ],
+        [
+         397.816667,
+         0.94,
+         "smooth"
+        ],
+        [
+         401.116667,
+         0.94
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "glazed-ceramic cruise ship (intake computer/ceramics/cruise-ship.png 535x256, MATERIAL_PROGRESSION.md:65 B061 ceramic pair, style sheet material row PLAN keeps ceramic), top-right as cut (w.ceramic_pair centre ~(873,83) w171 at cut scale, enlarged x1.3 framing), fades in film 399.55-399.95 full >=0.2 s before 'cruise' (~400.35), dissolves 403.25-403.75 after 'aboard' (w.exit_and_camera). No name label on it."
+     },
+     {
+      "id": "b061-ceramic-houseboat",
+      "type": "image",
+      "asset": "b061-ceramic-houseboat",
+      "box": [
+       985,
+       38,
+       190,
+       104
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         398.166667,
+         0
+        ],
+        [
+         398.616667,
+         0.94,
+         "smooth"
+        ],
+        [
+         401.116667,
+         0.94
+        ],
+        [
+         401.616667,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "glazed-ceramic houseboat (intake computer/ceramics/houseboat.png 535x293, MATERIAL_PROGRESSION.md:65), right of cruise ship as cut (w.ceramic_pair centre ~(1073,83) w147 cut scale, x1.3 framing), fades in film 400.30-400.75 before 'houseboat' (~401.0), dissolves 403.25-403.75 after 'aboard'. Pair = neighbours by shared use (concept C061-065-1). No name label on it."
+     },
+     {
+      "id": "b061-fan-b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         401.316667,
+         0
+        ],
+        [
+         401.795874,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b061b-halo",
+        "type": "image",
+        "asset": "computer-origin-halo",
+        "box": [
+         499.8,
+         345.4,
+         102.8,
+         102.8
+        ],
+        "why": "origin glow at the shared tail: purpose_return.py:116-117 glow radius 124*(1-.8*retreat) = 39 px at code t 90.66 (cut 410.333) x1.3 framing = 51 px; reuses B052 halo asset (reveal.py:39-47 formula, radius 192 px in 387 px image). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-canoe-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 573.8 412.1",
+         "strokes": [
+          {
+           "color": "#af638a",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#ee86ba",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 1.35,
+           "dy": -1.99
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'canoe' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-canoe-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 582.6 418.1 L 571.6 415.4 L 576.0 408.9 Z",
+         "strokes": [
+          {
+           "color": "#a35c80",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#e17fb0"
+         }
+        },
+        "why": "arrowhead of b062-ray-canoe (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-kayak-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 583.0 435.5",
+         "strokes": [
+          {
+           "color": "#af638a",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#ee86ba",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 1.85,
+           "dy": -1.52
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'kayak' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-kayak-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 595.4 450.6 L 577.4 440.1 L 588.6 431.0 Z",
+         "strokes": [
+          {
+           "color": "#a35c80",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#e17fb0"
+         }
+        },
+        "why": "arrowhead of b062-ray-kayak (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-galleon-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 719.4 495.0",
+         "strokes": [
+          {
+           "color": "#5ead89",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#80eab9",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 1.21,
+           "dy": -2.07
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'galleon' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-galleon-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 742.7 508.6 L 714.4 503.6 L 724.5 486.4 Z",
+         "strokes": [
+          {
+           "color": "#57a07f",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#79deaf"
+         }
+        },
+        "why": "arrowhead of b062-ray-galleon (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-yacht-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 558.8 398.8",
+         "strokes": [
+          {
+           "color": "#af638a",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#ee86ba",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 0.6,
+           "dy": -2.32
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'yacht' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-yacht-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 561.8 399.6 L 558.5 399.9 L 559.1 397.7 Z",
+         "strokes": [
+          {
+           "color": "#a35c80",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#e17fb0"
+         }
+        },
+        "why": "arrowhead of b062-ray-yacht (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-coracle-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 757.3 509.6",
+         "strokes": [
+          {
+           "color": "#5ead89",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#80eab9",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 1.15,
+           "dy": -2.11
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'coracle' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-coracle-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 781.0 522.5 L 752.5 518.3 L 762.1 500.8 Z",
+         "strokes": [
+          {
+           "color": "#57a07f",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#79deaf"
+         }
+        },
+        "why": "arrowhead of b062-ray-coracle (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-longship-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 633.7 274.6",
+         "strokes": [
+          {
+           "color": "#4d96bd",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#68cbff",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": -1.99,
+           "dy": -1.34
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'longship' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-longship-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 648.8 252.2 L 641.9 280.2 L 625.4 269.0 Z",
+         "strokes": [
+          {
+           "color": "#478baf",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#63c0f2"
+         }
+        },
+        "why": "arrowhead of b062-ray-longship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-carrack-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 797.7 526.2",
+         "strokes": [
+          {
+           "color": "#5ead89",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#80eab9",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 1.12,
+           "dy": -2.13
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'carrack' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-carrack-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 821.6 538.8 L 793.1 535.1 L 802.4 517.4 Z",
+         "strokes": [
+          {
+           "color": "#57a07f",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#79deaf"
+         }
+        },
+        "why": "arrowhead of b062-ray-carrack (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-trireme-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 646.8 250.5",
+         "strokes": [
+          {
+           "color": "#4d96bd",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#68cbff",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": -2.01,
+           "dy": -1.31
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'trireme' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-trireme-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 661.5 227.9 L 655.1 255.9 L 638.4 245.0 Z",
+         "strokes": [
+          {
+           "color": "#478baf",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#63c0f2"
+         }
+        },
+        "why": "arrowhead of b062-ray-trireme (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-speedboat-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 568.8 452.2",
+         "strokes": [
+          {
+           "color": "#af638a",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#ee86ba",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 2.29,
+           "dy": -0.73
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'speedboat' (group sport, purpose_return.py:16,24,120-123 colour BGR->RGB #d679a8); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-speedboat-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 575.7 473.8 L 560.8 454.8 L 576.8 449.7 Z",
+         "strokes": [
+          {
+           "color": "#a35c80",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#e17fb0"
+         }
+        },
+        "why": "arrowhead of b062-ray-speedboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-houseboat-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 904.6 207.0",
+         "strokes": [
+          {
+           "color": "#c0a25b",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#ffdb7b",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": -1.14,
+           "dy": -2.11
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'houseboat' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-houseboat-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 928.4 194.2 L 909.3 215.8 L 899.8 198.2 Z",
+         "strokes": [
+          {
+           "color": "#b29654",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#f6cf75"
+         }
+        },
+        "why": "arrowhead of b062-ray-houseboat (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-hovercraft-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 829.8 496.1",
+         "strokes": [
+          {
+           "color": "#5ead89",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#80eab9",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": 0.81,
+           "dy": -2.26
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'hovercraft' (group transport, purpose_return.py:16,24,120-123 colour BGR->RGB #73d3a7); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-hovercraft-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 855.3 505.1 L 826.5 505.5 L 833.2 486.6 Z",
+         "strokes": [
+          {
+           "color": "#57a07f",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#79deaf"
+         }
+        },
+        "why": "arrowhead of b062-ray-hovercraft (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-cutter-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 600.0 243.1",
+         "strokes": [
+          {
+           "color": "#4d96bd",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#68cbff",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": -2.29,
+           "dy": -0.73
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'cutter' (group patrol, purpose_return.py:16,24,120-123 colour BGR->RGB #5eb7e6); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-cutter-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 608.2 217.4 L 609.5 246.2 L 590.5 240.1 Z",
+         "strokes": [
+          {
+           "color": "#478baf",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#63c0f2"
+         }
+        },
+        "why": "arrowhead of b062-ray-cutter (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-cruise-ship-shaft",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 L 936.2 223.8",
+         "strokes": [
+          {
+           "color": "#c0a25b",
+           "width": 10,
+           "cap": "butt"
+          },
+          {
+           "color": "#ffdb7b",
+           "width": 4.6,
+           "cap": "butt",
+           "dx": -0.98,
+           "dy": -2.19
+          }
+         ]
+        },
+        "why": "13-arrow purpose fan ray 'cruise ship' (group home, purpose_return.py:16,24,120-123 colour BGR->RGB #eac56f); tip = ChatGPT purpose_return.scene probed at cut 410.333 / code t 90.66 (the local pose where both step endpoints are seen, notes.py:29-30), x1.3 about frame centre (D5 small-fan defect not copied, as B057). Width 10 + bevel stripe = existing thick 3D arrow style (b052-fan; Hadi LOOK 2026-12-11 00:53; SPACE3D std rays >=10 px). Cruise ship is the swapped-in member of the 13 (Hadi 13-arrow rule HADI_ARC_20261211-1635.md:48-51; B061.md:450 PLAN decides; B062.md GAPCLOSE-B062-0740 row 6451), displacing unlabelled runabout (smallest boatness-mean shift, 5.8 px of 13 candidates); stays unlabelled. (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-ray-cruise-ship-head",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 960.8 212.8 L 940.3 233.0 L 932.1 214.7 Z",
+         "strokes": [
+          {
+           "color": "#b29654",
+           "width": 1,
+           "cap": "butt"
+          }
+         ],
+         "fill": {
+          "color": "#f6cf75"
+         }
+        },
+        "why": "arrowhead of b062-ray-cruise-ship (render.py:27-34 head face col*1.05, edge col*.76; head <= 28% of shaft as code). (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       },
+       {
+        "id": "b061b-origin",
+        "type": "path",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "path": {
+         "d": "M 551.2 396.8 m -4.7 0 a 4.7 4.7 0 1 0 9.4 0 a 4.7 4.7 0 1 0 -9.4 0 Z",
+         "strokes": [
+          {
+           "color": "#b1bdab",
+           "width": 1
+          }
+         ],
+         "fill": {
+          "color": "#b1bdab"
+         }
+        },
+        "why": "shared origin dot (purpose_return.py:181 circle r 3.6 ink (171,189,177) BGR) x1.3. (B061 settle copy: crossfades in film 403.45-403.929 aligned over the morphed B060-width fan so B062 continues at full width with no seam pop, row 3248 caveat 1.)"
+       }
+      ],
+      "why": "exact B062 fan geometry/style (row 3248) crossfading in aligned during the settle; at the seam it is pixel-identical to b062-fan's fan pieces."
+     },
+     {
+      "id": "b061-leader-houseboat",
+      "type": "path",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "path": {
+       "d": "M 928.4 188.2 L 989.0 162.5",
+       "strokes": [
+        {
+         "color": "#68666a",
+         "width": 1.5,
+         "cap": "round"
+        }
+       ]
+      },
+      "why": "houseboat callout leader tip -> label (home_space.py:47 leader = label ink x0.43; code places label up-right of the tip [(1040,275),(1080,195)], purpose_return.py:129). (B061 settle copy fades in film 403.55-403.90 so the label is already up at the B062 seam, >0.2 s before B062 'houseboat' ~404.44; ceramic pictures are gone by then, so no name-with-picture conflict.)",
+      "tracks": {
+       "opacity": [
+        [
+         401.416667,
+         0
+        ],
+        [
+         401.766667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b061-label-houseboat",
+      "type": "image",
+      "asset": "label-void-houseboat",
+      "box": [
+       959.0,
+       92.5,
+       292,
+       95
+      ],
+      "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made with the exact void-label recipe (NotoSans-Bold 50 #F2EEF6, reproduces void-boatness/void-house to 0 alpha diff); 0.26 s before \"houseboat\". No boat pictures on screen in B062 (B062.md ASSETS not-on-screen row). (B061 settle copy fades in film 403.55-403.90 so the label is already up at the B062 seam, >0.2 s before B062 'houseboat' ~404.44; ceramic pictures are gone by then, so no name-with-picture conflict.)",
+      "tracks": {
+       "opacity": [
+        [
+         401.416667,
+         0
+        ],
+        [
+         401.766667,
+         1,
+         "smooth"
+        ]
+       ]
+      }
+     }
+    ],
+    "why": "LAYER-B061-2 main assets: B060 purpose fan (13 rays, 4 clusters) + category labels/connectors + houseboat/cutter chips carried across the fragment seam with no reset (B061.md handoff.in_collection_boundary/in_label_dump_persists); cruise ship swaps into the 13 for runabout when named (B061.md:238/:450); ceramic cruise+houseboat pair top-right (w.ceramic_pair, MATERIAL_PROGRESSION.md:65); chips exit before pictures (no boat names with boat pictures); labels/ceramics dissolve after 'aboard' (w.exit_and_camera); fan morphs + thickens into exact B062 fan and houseboat label fades in so neither seam pops (rows 3236/3248 caveats). No camera move (3243), no pulses (3244). Node time = film - 2.133333.",
+    "data": {
+     "shown_start": [
+      "canoe",
+      "kayak",
+      "galleon",
+      "yacht",
+      "coracle",
+      "longship",
+      "carrack",
+      "trireme",
+      "speedboat",
+      "houseboat",
+      "hovercraft",
+      "cutter",
+      "runabout"
+     ],
+     "shown_end": [
+      "canoe",
+      "kayak",
+      "galleon",
+      "yacht",
+      "coracle",
+      "longship",
+      "carrack",
+      "trireme",
+      "speedboat",
+      "houseboat",
+      "hovercraft",
+      "cutter",
+      "cruise-ship"
+     ],
+     "dropped_for_cruise": "runabout",
+     "word_film_est": {
+      "cruise": 400.35,
+      "houseboat": 401.0,
+      "aboard_end": 403.22
+     }
+    }
+   },
+   {
     "id": "b062-void",
     "type": "image",
     "asset": "computer-void",
@@ -698,20 +4173,7 @@
      401.795874,
      408.921791
     ],
-    "tracks": {
-     "opacity": [
-      [
-       401.795874,
-       0
-      ],
-      [
-       402.045874,
-       1,
-       "smooth"
-      ]
-     ]
-    },
-    "why": "LAYER-B062-2 main assets: ChatGPT computer beat \"55\" (notes.py:27-32) as JSON: 13-arrow purpose fan in purpose colours + origin halo/dot, boatness mean arrow + tip dot, dashed step boatness tip -> houseboat tip, houseboat + boatness labels only. Static local pose = intake purpose_return.scene geometry at cut 410.333 (code t 90.66), x1.3 framing; the cut camera turn (shot_clock.py poses 84 -> 85.8, B062.md CTX-C EVENTS camera row) is the separate camera layer, not baked here. Sits on b062-void, under the skeleton caption card. Fan fades in over the 0.25 s before the voice because B061 has no fan yet (LAYER-B061-2 owed; when it lands, carry its fan across the seam and drop this fade). Node time = film - 2.133333.",
+    "why": "LAYER-B062-2 main assets: ChatGPT computer beat \"55\" (notes.py:27-32) as JSON: 13-arrow purpose fan in purpose colours + origin halo/dot, boatness mean arrow + tip dot, dashed step boatness tip -> houseboat tip, houseboat + boatness labels only. Static local pose = intake purpose_return.scene geometry at cut 410.333 (code t 90.66), x1.3 framing; the cut camera turn (shot_clock.py poses 84 -> 85.8, B062.md CTX-C EVENTS camera row) is the separate camera layer, not baked here. Sits on b062-void, under the skeleton caption card. Fade-in dropped by LAYER-B061-2: B061 now carries the fan across the seam (b061-fan settles into this exact fan + houseboat label), so it starts at full opacity. Node time = film - 2.133333.",
     "data": {
      "pose_src": "assets-intake/computer/purpose_return.py scene() probed at code t 90.66 (cut 410.333); probe script plans/jobs/ctx/3248.md RESULT",
      "scale_vs_cut": 1.3,
@@ -3927,6 +7389,16 @@
    "src": "assets/skeleton/captions/B061.png",
    "sha256": "cb0848764138b081e0bd05e804bd0392cae8f35558a9619347f429f27258677f",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "b061-ceramic-cruise-ship": {
+   "src": "assets/computer/b061/ceramic-cruise-ship.png",
+   "sha256": "45aa0ee5b9b69c1266e641ba7db96b2e09651bf96aaaec895f2e266ad65ae795",
+   "note": "LAYER-B061-2: glazed-ceramic cruise ship, intake computer/ceramics/cruise-ship.png copied unchanged (535x256 RGBA; MATERIAL_PROGRESSION.md:65)."
+  },
+  "b061-ceramic-houseboat": {
+   "src": "assets/computer/b061/ceramic-houseboat.png",
+   "sha256": "3d8a4f067a938976158dd67d615eaddf3d65f88130993316bdb10a4ca02c6a45",
+   "note": "LAYER-B061-2: glazed-ceramic houseboat, intake computer/ceramics/houseboat.png copied unchanged (535x293 RGBA; MATERIAL_PROGRESSION.md:65)."
   },
   "ravi-b062": {
    "src": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
