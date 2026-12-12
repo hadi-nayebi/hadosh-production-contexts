@@ -52,17 +52,29 @@
    "visual": {
     "layers": [
      {
+      "layer": "b036-world",
+      "why": "LAYER-B047-1 (ARC-4): background/space = the shared B036-B045 3D room + tray held unchanged from B046 into B048; camera still, no move (B047.md PROPOSED '295.5-298.5 static ... camera still' + 'no camera move; B048 turn starts after 301.0', cut@295.0-298.37 pixel-identical held frame across the B046/B047 edge; b046-050.style.md rule 1 camera fixed, flower held; B048.md entry.py:85-87 first frame = B047's settled tabletop). skel-black-b046-050 removed (it only covered B047 after LAYER-B048-1's split), closing the B047>B048 black-to-map cut."
+     },
+     {
+      "layer": "b039-map-halo",
+      "why": "LAYER-B047-1: cream ray halos of the settled map held under the ink, same shared space as B046/B048 (ending.py:88,130 identity hand-off; b036-040.json node, time to 1e9)."
+     },
+     {
+      "layer": "b039-map",
+      "why": "LAYER-B047-1: settled 13-ray flower, houseboat+cutter selection held (B047.md PROPOSED 'flower, houseboat+cutter green, others dimmed', cut@295.5-298.5); 13 arrows kept (13-arrow rule); no boat pictures. Bracket [ size, history, speed, ? ] (b045-coords ends at B046 end) and the corner() axis strokes on 'perpendicular' (ending.py:94-113) are main-asset layers LAYER-B047-2+, not this background."
+     },
+     {
       "layer": "skel-cap-b047",
-      "why": "skeleton caption card on black (placeholder)"
+      "why": "skeleton caption card (placeholder, now over the shared space)"
      }
     ]
    },
    "skeleton": {
     "job": "SKEL-B047",
     "context": "plans/context/B047.md",
-    "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B047-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "plan_ready": "yes",
+    "maturity": "layer1-space",
+    "next": "LAYER-B047-2..5 (main assets: bracket [ size, history, speed, ? ] held from B046 + corner() axis strokes/right-angle marks on 'perpendicular' ending.py:94-113, both fading on one entry_start envelope; camera stays still; pace check)"
    }
   },
   {
@@ -159,22 +171,6 @@
  ],
  "nodes": {
   "film": [
-   {
-    "id": "skel-black-b046-050",
-    "type": "image",
-    "asset": "skel-black",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     303.06823,
-     308.642313
-    ],
-    "why": "LAYER-B048-1 2026-12-12 13:48: ends at B048 start (film 310.775646) so the settled shared space shows through B048; still covers B047 unchanged. SKEL background (node time = film - 2.133333, root group clock): black (scene background colour) over everything behind, so the B036-B040 world (time to 1e9) does not hold under skeleton beats. Starts at B046 end (film 305.666563) so B046 keeps the B045 picture + b045-coords bracket it extends (SKEL-FIX-B046-BLACK-HANDOFF, GAPCLOSE-B046 6039)."
-   },
    {
     "id": "skel-black-b049-050",
     "type": "image",
