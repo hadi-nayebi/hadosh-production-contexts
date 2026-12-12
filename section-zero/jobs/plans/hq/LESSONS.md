@@ -1168,3 +1168,6 @@ HAND1820 redo B094c>B094d: depth fan collapses to semi-origin dots then one soli
 
 ## L-096
 5165 TX-B041: TX keep verdict must land as ## TX in beat file; prior claims had 0 TX lines. Keep question when next beat names the pair — naming early spoils reveal/duplicates. Direct-token only, never connector/Allow card.
+
+## L-097
+5167 TX-B043: TX verdict must land as ## TX in beat file; prior done claims had 0 TX lines (FAIL). Keep when line names purpose + exact strip axes; pace below band from internal pauses is a PLAN pause fix, not a wording retake. Direct-token only, never connector/Allow card.
