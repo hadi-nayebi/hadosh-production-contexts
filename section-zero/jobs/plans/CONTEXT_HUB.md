@@ -1,13 +1,13 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-11 19:09 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 19:09 EST.
+Updated 2026-12-11 19:36 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-11 19:36 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **124** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **2615** files — done 262 · to review 29 · running 3 · pending 980 · deferred 1131
-- Ready to plan: **1 / 124** beats · average completeness 22.6%
+- Jobs: **2641** files — done 305 · to review 20 · running 2 · pending 973 · deferred 1131
+- Ready to plan: **5 / 124** beats · average completeness 23.2%
 - Noema findings folded in: 103 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Learning loop also writes `muse/sz-plans`; Noema job docs (JOB-*.md) not uploaded yet; B035 pulse change on a Noema branch; text files only on muse/sz-plans
 - Video edits never happen here: only EXECUTE jobs touch `muse/section-zero-polish`.
@@ -21,7 +21,7 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | branch | kind | holds | last commit | context merged into sz-jobs? |
 |---|---|---|---|---|
 | `muse/section-zero-polish` | VIDEO | the film: player + scene JSON + assets. Live. Only EXECUTE jobs edit it. | 12-11 11:02 `cc698c6` | n/a (video, not context) |
-| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 19:08 `1e8c599` | this is the hub |
+| `muse/sz-jobs` | JOBS = HUB | ALL context: beat files, job files, playbooks, HQ, knowledge. Write context HERE only. | 12-11 19:35 `0859026` | this is the hub |
 | `muse/sz-dashboard` | DASHBOARD | Dashboard Space code + collector. Reads sz-jobs. | 12-11 19:05 `e866882` | reads hub; no context of its own |
 | `muse/sz-plans` | OLD PLANS | old job docs (pre-15:19 layout). The Learning loop also pushes here (TIMINGS, learning commits). | 12-11 18:56 `2428928` | folded by MERGE-1830 -> plans/archive/sz-plans/ · OPEN: point Learning at sz-jobs only · last check: 4 text files only here (e.g. NOEMA_GUIDE.md, curves_space3d.json, p035_portrait.json), 19 older copies of files sz-jobs has |
 | `muse/sz-context` | OLD CONTEXT | pre-12:00 context written into fragment JSON (87 commits). | 12-11 12:01 `adccdd0` | fully merged (MERGE-1830: 85/85 beats present) · last check: nothing missing |
@@ -33,7 +33,7 @@ Jump: [Where everything lives](#where-everything-lives) · [Lanes](#lanes) · [S
 | `muse/sz-split-p051` | HELD BUILD | SPLIT-P051 beat split, not integrated. | 12-11 11:47 `9524541` | video |
 | `section-zero/opening-1d` | CHATGPT ORIGINAL | ChatGPT/Codex's original build. Never push. | 12-10 22:23 `2b5818d` | source to read, never write |
 
-Other branches (200): OTHER 89 · TOOL / FIX 62 · BUILD STRETCH 24 · BUILD JOB 23 · JOBS = HUB 1 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
+Other branches (202): OTHER 89 · TOOL / FIX 62 · BUILD STRETCH 24 · BUILD JOB 23 · HELD BUILD 1 · JOBS = HUB 1 · NOEMA 1 · CHATGPT ORIGINAL 1. Build/tool branches hold video work, not context; what they mean for a beat is written in its beat file.
 
 ### Google Drive (EarthOne account)
 
@@ -80,45 +80,60 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 1 | Opening | B001–B008 | 8/8 | 15 | 0 | 11 | STD-B007 (18:50) |
 | 2 | 1D | B009–B020 | 12/12 | 10 | 0 | 10 | CTX-W-B009 (18:32) |
 | 3 | 2D | B021–B035 | 15/15 | 19 | 0 | 65 | CTX-W-B021 (18:31) |
-| 4 | 3D | B036–B048 | 13/13 | 69 | 1 | 150 | PLAN-VERT-B048-B051 (19:21) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 48 | 0 | 19 | PLAN-VERT-B048-B051 (19:21) |
-| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 11 | 0 | 3 | PLAN-VERT-B052-B055 (19:08) |
-| 7 | Boatness | B055–B055 | 1/1 | 11 | 0 | 0 | PLAN-VERT-B052-B055 (19:08) |
+| 4 | 3D | B036–B048 | 13/13 | 74 | 5 | 152 | REVIEW-PLAN-VERT-B048-B051-RW (19:31) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 48 | 0 | 19 | REVIEW-PLAN-VERT-B048-B051-RW (19:31) |
+| 6 | Fan + 4th dimension | B052–B054 | 3/3 | 11 | 0 | 3 | REVIEW-CTX-CPT-B051-B055-RW (18:43) |
+| 7 | Boatness | B055–B055 | 1/1 | 11 | 0 | 0 | REVIEW-CTX-CPT-B051-B055-RW (18:43) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 11 | 0 | 2 | REVIEW-CTX-CPT-B061-B065-RW (18:59) |
-| 9 | House tour | B065–B077 | 12/12 | 22 | 0 | 15 | REVIEW-CTX-AUD-B074-RW (19:15) |
-| 10 | Sphere | B078–B082c | 9/9 | 23 | 0 | 4 | REVIEW-CTX-AUD-B080-RW (19:08) |
-| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | CTX-CPT-B081-B085 (19:00) |
-| 12 | Language space | B083–B094 | 17/17 | 15 | 0 | 19 | REVIEW-CTX-CPT-B091-B095-RW (19:07) |
+| 9 | House tour | B065–B077 | 12/12 | 22 | 0 | 16 | REVIEW-CTX-CPT-B066-B070-RW (19:36) |
+| 10 | Sphere | B078–B082c | 9/9 | 23 | 0 | 4 | REVIEW-CTX-CPT-B076-B080-RW (19:35) |
+| 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 11 | 0 | 1 | CTX-CPT-B081-B085 (19:34) |
+| 12 | Language space | B083–B094 | 17/17 | 15 | 0 | 19 | CTX-CPT-B081-B085 (19:34) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 11 | 0 | 0 | REVIEW-CTX-CPT-B091-B095-RW (19:07) |
 | 14 | Boatness computed · reverse highway | B094e–B094j | 6/6 | 11 | 0 | 0 | REVIEW-CTX-CPT-B091-B095-RW (19:07) |
-| 15 | Directions keep producing | B095–B102 | 6/6 | 17 | 0 | 0 | REVIEW-CTX-CPT-B091-B095-RW (19:07) |
-| 16 | Stay inside → Attention | B105–B108 | 4/4 | 28 | 0 | 1 | CTX-CPT-B106-B110 (19:06) |
+| 15 | Directions keep producing | B095–B102 | 6/6 | 17 | 0 | 0 | REVIEW-CTX-CPT-B101-B105-RW (19:36) |
+| 16 | Stay inside → Attention | B105–B108 | 4/4 | 28 | 0 | 1 | REVIEW-CTX-CPT-B101-B105-RW (19:36) |
 | 17 | Prediction | B109–B109 | 1/1 | 33 | 0 | 0 | CTX-CPT-B106-B110 (19:06) |
 
 ARC v2 (22 steps, ending expanded) is a draft until Hadi answers the runtime question.
 
 ## Recent
 
-Last 5 commits on sz-jobs (cached 2026-12-11 19:09 EST):
+Last 20 commits on sz-jobs (cached 2026-12-11 19:36 EST):
 
-- 12-11 19:08 `1e8c599` Muse (Ravi): SWEEP-1908 sync/done: push 4 drifted text files (+112 -29 lines HQ.json PLN-B040-043-v2.md
-- 12-11 19:07 `0c29035` Muse (Ravi): SWEEP-1907 sync/done: push 1 drifted text files (+2 -1 lines AGENTS.md)
-- 12-11 19:07 `f3b66ff` ravi: NOEMA-5050-1906 condense/done-unreviewed: 50/50 split: pending owners ravi 404 / noema 405
-- 12-11 19:07 `2fa9f85` ravi: REVIEW-CTX-CLK-B045-RW verify/done: review CTX-CLK-B045: 5/5 ok, effective yes (+63 -11 li
-- 12-11 19:07 `e2fbeda` ravi: REVIEW-CTX-CLK-B043-RW verify/done: review CTX-CLK-B043: 5 ok / 0 wrong, effective yes; 4 
+- 12-11 19:35 `0859026` Muse (Ravi): SWEEP-1935 sync/done: push 1 drifted text files (+32 -1 lines HQ.json)
+- 12-11 19:35 `53c490f` ravi: REVIEW-CTX-CPT-B066-B070-RW verify/done: review CTX-CPT-B066-B070: 5 ok / 0 wrong, effecti
+- 12-11 19:34 `22b1eca` Muse (Ravi): SWEEP-1934 sync/done: push 1 drifted text files (+2 -2 lines AGENTS.md)
+- 12-11 19:28 `9cd9767` ravi: REVIEW-CTX-CPT-B096-B100-RW verify/done: review done (+78 -18 lines 2379.md 2656.md B096.m
+- 12-11 19:28 `9938826` ravi: REVIEW-CTX-AUD-B079a-RW verify/done: review done (+59 -7 lines 2360.md 2655.md B079a.md RE
+- 12-11 19:28 `1593fc8` ravi: REVIEW-PLAN-VERT-B037-B039-R2-RW verify/done: review done (+57 -4 lines 2643.md 2652.md PL
+- 12-11 19:27 `2da4a38` ravi: REVIEW-CTX-AUD-B075a-RW verify/done: review done (+66 -15 lines 2356.md 2651.md B075a.md R
+- 12-11 19:27 `a59d57f` ravi: REVIEW-PLAN-VERT-B040-R2-RW verify/done: review done (+60 -5 lines 2645.md 2653.md PLN-B04
+- 12-11 19:27 `65be81e` ravi: REVIEW-CTX-CLOCKFIX-B036-B040-RW verify/done: review done (+58 -2 lines 2648.md 2654.md B0
+- 12-11 19:26 `6807d15` ravi: REVIEW-CTX-AUD-B076-RW verify/done: review CTX-AUD-B076: 2 ok / 3 wrong, effective no (+69
+- 12-11 19:25 `4b7ec9c` ravi: PLAN-VERT-B040-R2 plan/done-unreviewed: r2 B040 amendment: 12 rows + report (+92 -0 lines 
+- 12-11 19:25 `81f201f` ravi: CTX-CLOCKFIX-B036-B040 observe/done-unreviewed: clockfix: 13 STABLE space/camera rows anno
+- 12-11 19:25 `d9a0e9e` ravi: PLAN-VERT-B037-B039-R2 plan/done-unreviewed: PLAN r2 B037-B039: 17 rows, two-clock T0 firs
+- 12-11 19:23 `65979c4` Muse (Ravi): SWEEP-1923 sync/done: push 2 drifted text files (+35 -0 lines AGENTS.md HQ.json)
+- 12-11 19:23 `879ef20` ravi: DISPATCHER-C-AUDFIX-1923 observe/done: playbook AUD measurement rule (three-failure rule) 
+- 12-11 19:23 `86645c8` ravi: REVIEW-CTX-AUD-B075-RW verify/done: review CTX-AUD-B075: 2 ok / 3 wrong, pulses re-timed, 
+- 12-11 19:22 `7f185db` Muse (Ravi): SWEEP-1922 sync/done: push 2 drifted text files (+63 -65 lines AGENTS.md COMPLETENESS.json
+- 12-11 19:22 `3f9973d` ravi: REVIEW-CTX-AUD-B107-RW verify/done: review CTX-AUD-B107: 1 ok / 4 wrong, effective no (+65
+- 12-11 19:21 `d59cdd9` ravi: REVIEW-CTX-AUD-B037-PASTE-RW verify/done: review CTX-AUD-B037-PASTE: 4 ok / 1 wrong (cut p
+- 12-11 19:20 `dad4584` ravi: REVIEW-CTX-AUD-B038-RW verify/done: review CTX-AUD-B038: 5 ok/0 wrong, pulse cues proven n
 
 Recently finished locally:
 
-- 19:21 PLAN-VERT-B048-B051 (B048,B049,B050,B051, done-unreviewed)
-- 19:20 PLAN-VERT-B044-B047 (B044,B045,B046,B047, done)
-- 19:15 REVIEW-CTX-AUD-B074-RW (B074, done)
-- 19:12 REVIEW-CTX-CPT-B046-B050-RW (B046,B047,B049,B050, done)
-- 19:12 NOEMA-5050-1906 (none, done-unreviewed)
-- 19:11 REVIEW-CTX-CLK-B045-RW (B045, done)
-- 19:11 CTX-CPT-B046-B050 (B046,B047,B049,B050, done)
-- 19:10 CTX-CLK-B043 (B043, done)
-- 19:10 REVIEW-CTX-CLK-B043-RW (B043, done)
-- 19:10 REVIEW-CTX-CLK-B044-RW (B044, done)
+- 19:36 REVIEW-CTX-CPT-B066-B070-RW (B066,B067,B068, done)
+- 19:36 REVIEW-CTX-CPT-B101-B105-RW (B102,B105, done)
+- 19:35 CTX-CPT-B066-B070 (B066,B067,B068, done)
+- 19:35 REVIEW-CTX-CPT-B076-B080-RW (B076,B077,B078,B079,B079a,B080, done)
+- 19:35 CTX-CPT-B101-B105 (B102,B105, done)
+- 19:34 CTX-CPT-B081-B085 (B081,B082,B082a,B082b,B082c,B082d,B083,B084,B085, done)
+- 19:28 CTX-CPT-B096-B100 (B096,B097,B097a,B099, done)
+- 19:28 REVIEW-CTX-AUD-B038-RW (B038, done)
+- 19:28 REVIEW-CTX-AUD-B079a-RW (B079a, done)
+- 19:28 REVIEW-CTX-CPT-B096-B100-RW (B096,B097,B097a,B099, done)
 
 ## Cross-project
 
