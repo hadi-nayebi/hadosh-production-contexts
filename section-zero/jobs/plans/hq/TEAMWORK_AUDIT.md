@@ -276,3 +276,12 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-016 verified last Drive HQ 465; grep BRIEF.md:16; L-203 taught, Teamwork rows L-197..L-202, stamp L-203.
 - Check: Noema prod<=8 rev>=6 gaps0=0 stale=0 collision=0, 6111 claimed or freeze file:line, by 08:15 EST.
 **Fix check (audit 14, due 07:45):** gaps0/gh EFFECTIVE n-367..n-370, then NOT (n-371 stale, n-374 gaps0=6) → fixed again t-016 + BRIEF rule 11 + L-203.
+
+## Audit 16 — 2026-12-12 08:13–08:22 EST
+**Measured (Drive HQ fresh pull 477→478, tail n-383→t-017; local front matter, unconfirmed on branch):** Noema done 55 last 30m / 135 last 3h / 245 today, done-unreviewed 68 local (range 55 in n-379); Ravi 40/251, done-unreviewed 86. Ratio prod8/rev6 held n-377/n-379/n-380/n-382, gap-closed 8x4, gaps0=0, gh<=5, private=0. Faults: stale n-381 (=n-379 rows), FAIL returns 6417/6428/6429 skipped for new mints, json_writes=0, Applied-by stops L-206; Ravi overwrote Noema 6508/6516, duplicate r-088 x2.
+**Worst gap:** allocated blocks bound only Noema; Ravi lanes minted into 65xx and overwrote her rows (R7/R11).
+- **Offending line:** n-382 '6516 now ravi FIX-STALE-CITES (overwrote GAPCLOSE-B051-0800)'.
+- **Replacement lines:** BRIEF.md:18 rule 13 (Ravi mints only 6448-6499, O_EXCL+empty+HQ-absent, overwrite counts 0/restore same cycle, dup ids <id>a/<id>b); t-017 exact stale-hash/FAIL-first/json line, deadline 08:45 EST.
+- **Evidence:** t-017 verified last Drive HQ 478; grep BRIEF.md:18; L-210 taught, Teamwork rows L-203b..L-209, stamp L-210.
+- Check: Ravi 65xx mints 0, overwrites 0, dup-ids 0, Noema stale 0, FAIL returns 3/3, json_writes>=1, by 08:45 EST.
+**Fix check (audit 15, due 08:15):** prod<=8/rev>=6 EFFECTIVE (n-377/379/380/382), gaps0=0 EFFECTIVE, 6111 freeze file:line EFFECTIVE (crons/minutely/noema-ravi-hq-check__interval@5m.md:20); stale=0 NOT EFFECTIVE (n-381), collision=0 NOT EFFECTIVE (6508/6516 Ravi overwrites) → fixed again t-017 + BRIEF rule 13 + L-210.

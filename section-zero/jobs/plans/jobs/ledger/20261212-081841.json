@@ -1,0 +1,267 @@
+[
+ {
+  "job_id": "CPT-B011-B015-R-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6488.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "observe/reviewed-ineffective: review"
+  ],
+  "stage": "observe",
+  "status": "reviewed-ineffective",
+  "what": "review timestamp fix",
+  "enqueued_at": 1797081256.3356075
+ },
+ {
+  "job_id": "SKEL-FIX-MUSIC-B078-R",
+  "author": "ravi",
+  "files": [
+   "context/measure_music_stereo.py",
+   "hq/LESSONS.md",
+   "jobs/ctx/6486.md"
+  ],
+  "lines_added": 162,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: revert mono-sized gainKeys"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081291.8425543
+ },
+ {
+  "job_id": "TLDR-0812",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6490.md",
+   "jobs/ctx/6491.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [
+   "end/done-unreviewed: B092+B094e+B094f plan-ready sourced rows, plan-ready 44->47"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "L-212 taught, L-207..L-211 Ravi rows, HQ ack 0818, NOEMA_NEXT regen",
+  "enqueued_at": 1797081344.820617
+ },
+ {
+  "job_id": "TX-B097a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5241.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797081364.701988
+ },
+ {
+  "job_id": "TX-B102",
+  "author": "ravi",
+  "files": [
+   "context/B102.md",
+   "jobs/ctx/5243.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B102.md": [
+    44181,
+    44181
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: effective no",
+  "enqueued_at": 1797081364.999875
+ },
+ {
+  "job_id": "RECIPE-HADI-B094c",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3075.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081396.0267391
+ },
+ {
+  "job_id": "TEAMWORK-AUDIT-0050",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5807.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "review",
+  "enqueued_at": 1797081397.063109
+ },
+ {
+  "job_id": "REVIEW-N-CLOSURES-0030",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5676.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "review-failed",
+  "what": "review",
+  "enqueued_at": 1797081397.8246899
+ },
+ {
+  "job_id": "STD-B082c",
+  "author": "ravi",
+  "files": [
+   "context/B082c.md",
+   "jobs/ctx/6492.md",
+   "jobs/ctx/6494.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B082c.md": [
+    46772,
+    46772
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 16 STANDARDS TARGETS bullets B082c, density BREACH -> ATOM 6494",
+  "enqueued_at": 1797081431.5290983
+ },
+ {
+  "job_id": "STD-B082d",
+  "author": "ravi",
+  "files": [
+   "context/B082d.md",
+   "jobs/ctx/6493.md",
+   "jobs/ctx/6495.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B082d.md": [
+    50620,
+    55103
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: 16 STANDARDS TARGETS bullets B082d, pulse BREACH -> ATOM 6495, pace corrected L-211",
+  "enqueued_at": 1797081432.7396085
+ },
+ {
+  "job_id": "STD-T-b076-080",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "context/reports/REVIEW-STD-T-b076-080.md",
+   "jobs/ctx/2188.md",
+   "jobs/ctx/6497.md"
+  ],
+  "lines_added": 59,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B079.md": [
+    36688,
+    36904
+   ],
+   "REVIEW-STD-T-b076-080.md": [
+    0,
+    1111
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-T-b076-080 (REVIEW-0813)",
+  "enqueued_at": 1797081447.0554357
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-081744.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 95b2218 ledger (1 jobs)",
+  "enqueued_at": 1797081464.7205908
+ },
+ {
+  "job_id": "SYNC-MERGE-0818",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2187.md",
+   "jobs/ctx/2189.md",
+   "jobs/ctx/2190.md",
+   "jobs/ctx/2191.md",
+   "jobs/ctx/2192.md",
+   "jobs/ctx/2193.md",
+   "jobs/ctx/2194.md",
+   "jobs/ctx/2212.md",
+   "jobs/ctx/2295.md",
+   "jobs/ctx/6533.md",
+   "jobs/ctx/6534.md",
+   "jobs/ctx/6535.md"
+  ],
+  "lines_added": 228,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0818",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/INSTRUCTION_PARITY.md",
+   "hq/TEAMWORK_AUDIT.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 87,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

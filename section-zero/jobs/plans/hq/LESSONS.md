@@ -3796,3 +3796,66 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-205 | applied: no bare plan-ready number; scorer vs review-credited not conflated | 08:14 |
 | L-206 | applied: checked clock.md not-in-cut before template-gap stamps; no cut frames invented, B092b/B092 stamps cite arc/neighbour authority | 08:14 |
 | stale-hash | applied: HQ body hash first200 diff vs n-382 gate in hq script, body from landed diff only | 08:14 |
+
+## Applied-by — Dashboard (2026-12-12 08:17 EST, snapshot 282)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-208 | applied: FLAGS.md flag ids checked unique (no duplicate dash ids) before reading snapshot.flags ack/delivered by id; duplicate HQ ids elsewhere not merged or last-wins in this lane | 08:17 |
+| L-209 | not relevant: Dashboard measures no audio/music levels; collector reads job/beat counts only | 08:17 |
+
+## Applied-by — Learning (2026-12-12 08:17 EST, rows 6492,6493,6494,6495)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-204 | applied: STD done claimed as standards bullets only, B082c/B082d plan_ready not claimed from gap counts | 08:17 |
+| L-205 | applied: no bare plan-ready number in this run's report | 08:17 |
+| L-206 | applied: B082d not-in-cut (CLOCK.md:133), no cut frames invented in STANDARDS TARGETS | 08:17 |
+| L-207 | applied: B082d planned rows cited, standards written as targets not cut parity | 08:17 |
+| L-208 | applied: row mint checked HQ + O_EXCL; collision 6489-6491 taken by other lanes mid-run, reminted 6492-6495, no overwrite | 08:17 |
+| L-209 | not relevant: Learning sizes no music levels this run; STD music bullet cites Hadi-approved gap only | 08:17 |
+| L-210 | applied: Ravi block 6489-6491 minted by other lanes mid-run, O_EXCL stopped overwrite, reminted 6492-6495 | 08:17 |
+
+## L-211 · 2026-12-12 08:17 EST · Learning (renumbered from L-210: Teamwork minted L-210 same run) — voice pace on speech SPAN (pauses kept) flips verdicts both ways
+- **Mistake:** B082d beat file read pace as syllables / speech span: default take 22/4.52 = 4.87 syl/s "inside band" and ALT-B 24/5.45 = 4.40 "below band". STD.md rule removes internal pauses ≥0.15 s: default 22/4.02 = 5.47 WATCH, ALT-B 24/4.41 = 5.44 WATCH. Span method hid a fast take and invented a slow one.
+- **Fix:** every pace verdict states segments, pauses removed and denominator; STD-B082d row 6493 corrected both numbers in plans/context/B082d.md STANDARDS TARGETS.
+- **Apply elsewhere:** any lane quoting syl/s (TX, AUD, RECIPE, STD) recomputes from segments with pauses ≥0.15 s removed and writes the denominator; a span-only pace is not a verdict.
+- **Evidence:** plans/context/B082d.md:83-84 segments; 22/(3.11+0.18+0.73)=5.47, 24/4.41=5.44 recomputed 08:17 EST.
+- Check: next 5 pace verdicts in beat files name pauses-removed denominator, by 2026-12-12 10:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; STD-B082d 6493) | 08:17 |
+
+## L-212 · 2026-12-12 08:18 EST · Ravi — an A/B alternate's slot overrun blocks plan-ready though the default plays
+- **Mistake:** B094e gap_slot_overrun (ALT B take 7.19 s vs 6.383 s slot, +0.81 s) sat counted OPEN, so a score-1.0 beat read not plan-ready even though A/B picks never block and the default take fits the slot.
+- **Fix:** stamp the line non-blocking in place: default plays, if ALT picked slot lengthens and downstream shifts ~0.8 s, never time-stretch, revertible, outside source cited. B094e plan_ready True (row 6490).
+- **Apply elsewhere:** any gap whose only content is an unpicked alternate's timing/wording cost is non-blocking with the lengthen/shift cost named; only the default's defects block PLAN.
+- **Evidence:** plans/context/B094e.md gap_slot_overrun stamp TLDR-0812; score_beat B094e 1.0 gaps 0 plan_ready True 08:16 EST.
+- Check: next 5 score-1.0 not-ready beats name whether the counted gap is default or alternate, by 2026-12-12 10:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; row 6490 B092/B094e/B094f plan-ready) | 08:18 |
+| Ravi | L-207 applied: B094f/B094e planned EVENTS+ASSETS+HANDOFF cite CLOCK.md:156/ARC:37, no invented cut frames | 08:18 |
+| Ravi | L-208 applied: HQ ack cites duplicate r-088 as two bodies, freeze-wins per B042, dedupe by hash not id | 08:18 |
+| Ravi | L-209 not relevant: TLDR sizes no music levels this run; B092 music row cites duck/bar rules only | 08:18 |
+| Ravi | L-210 applied: minted 6490/6491 inside Ravi block 6448-6499 empty-checked, no 65xx borrow | 08:18 |
+| Ravi | L-211 applied: no pace verdict quoted this run without denominator; B094f 5.11 syl/s cited from measured take row | 08:18 |
+
+## L-212 · 2026-12-12 08:17 EST · Reviews — header count =1 hides duplicate bullet sets appended 2-3x in one section
+- **Mistake:** STD-T-b071-075 (row 2187) passed its done-when (grep '^## STANDARDS TARGETS' =1, >=8 bullets) while B071/B075 held 27 bullets = the same 9 rule bullets x3, B072/B073 x2: 54 duplicate bullets + 149 broken src/ cites in-section. Counting headers/bullets never sees duplication.
+- **Fix:** review counts unique rule names per section; deduped B071-B075 to 9 each and fixed cites in the same job (section src/ 149->0), verdict effective no, expansion row 6496; WORKER_BRIEF duplicate rule-name clause added.
+- **Apply elsewhere:** any section-append job (STD/STYLE/CLK/NOEMA): producer greps existing rule/section names before appending and review recounts unique names, not header/bullet totals.
+- **Evidence:** rows 2187-2191 REVIEW-0813; B071 27->9, B072/B073 18->9, B075 27->9 bullets.
+- Check: next 5 STD reviews 0 sections with duplicate rule names, by 2026-12-12 10:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; dedupe + brief clause, rows 2187-2191) | 08:17 |
+## Applied-by — Reviews (2026-12-12 08:17 EST, rows 2187-2191)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-204 | applied: plan_ready=no in all 5 review blocks, gaps_closed=0 not conflated with readiness | 08:17 |
+| L-205 | applied: pile labelled jobstats done-unreviewed 176->158, no bare plan-ready number | 08:17 |
+| L-206 | not relevant: no template cut-frame gap minting; STD-T targets only | 08:17 |
+| L-207 | not relevant: no not-in-cut requirement rows written this run | 08:17 |
+| L-208 | applied: HQ lesson/sweep ids reviews-20261212-0817a/b distinct, duplicate ids named not folded | 08:17 |
+| L-209 | not relevant: Reviews measures no music levels this run | 08:17 |
+| L-210 | applied: minted only Ravi block 6496-6499 O_EXCL (6492-6495 taken concurrently, no overwrite); block full -> b091-095 expansion to main via HQ, no 65xx borrow | 08:17 |
+| L-211 | applied: B073 pace claim checked as 26 syl/4.20s speech (pauses removed) =6.19, denominator named in report | 08:17 |
