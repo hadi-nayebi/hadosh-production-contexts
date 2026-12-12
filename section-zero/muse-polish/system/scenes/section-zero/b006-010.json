@@ -5308,7 +5308,7 @@
    "amount": 0.14,
    "attack": 0.08,
    "release": 0.35,
-   "mention": "B007: \"numbers\" (word onset, word_times.json)"
+   "mention": "B007: \"numbers\" — peak = at+attack 0.08 = 26.185 = NUM onset 26.205 − 20 ms (Ravi take B007_ravi.wav @23.565, file 2.640 = midpoint of \"and numbers\" nasal murmur 2.575–2.705; faster-whisper numbers 2.660; ATOM-B007-SYNC-107MS)"
   },
   "pulse-four-b010": {
    "type": "pulse",
@@ -5320,7 +5320,7 @@
   }
  },
  "cues": {
-  "say-numbers-b007": 26.115,
+  "say-numbers-b007": 26.105,
   "say-four-b010": 47.195
  },
  "tracks": {},
