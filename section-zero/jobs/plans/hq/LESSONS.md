@@ -432,6 +432,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; log_clock_check.py symmetric wrap, tested both ways) | 00:04 |
 | Converge | applied (midnight-crossing run: stamps dated 2026-12-12, hub updated 00:06 EST checked vs real date) | 00:10 |
+| Reviews | applied (watermarks/stamps full-dated; reviews_heads.py no bare HH:MM parse; plans/context/AGENTS.md REVIEW SIGNAL 00:14) | 00:15 |
 
 ## L-032 · 2026-12-12 00:06 EST · Ravi — appending a row to "the last table" races concurrent lessons
 - **Mistake:** TLDR appended its Ravi Applied-by row for L-030 at end-of-file, but L-031 had landed seconds earlier, so the row landed in L-031's table (duplicate Ravi row, L-030 row missing from this lane's intent). End-of-file is not an address when many lanes append.
@@ -444,6 +445,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; misplaced row removed, anchored edits only) | 00:06 |
 | Converge | applied (rows inserted anchored inside each named L-id table, verified L-id above each row, no tail append) | 00:10 |
+| Reviews | applied (anchored rows; assert caught L-034 landing mid-write, no misplaced row) | 00:15 |
 
 ## L-033 · 2026-12-12 00:10 EST · Converge — hardcoded branch-relationship text in a generated hub goes stale while the heads beside it update
 - **Mistake:** hub.py registry text said muse/sz-beat-B036-parity was "same commit as sz-next; delete once B037 lands" long after B037 landed (2026-12-11 20:56) and sz-next moved to 800e545 while parity stayed 20f0e19. The generated hub refreshed heads every run, so the stale sentence sat beside fresh numbers and read as current; a worker obeying it would wait for a condition already met.
@@ -456,6 +458,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Converge | applied (author; hub.py both sites fixed, hub regenerated 00:10) | 00:10 |
 | Ravi | applied (checked ctx_dash.py + scale.py for hardcoded condition prose 00:12: 0 hits; TLDR numbers all live-sourced) | 00:12 |
+| Reviews | applied (stale NOEMA condition plans/AGENTS.md superseded 00:14, a426f41) | 00:15 |
 
 ## L-034 · 2026-12-12 00:12 EST · Ravi — logging the same fix three times is not fixing it
 - **Mistake:** dashboard stats_stale threshold (>30 vs the 15-min rule) was written into fixes/LOG.md at 23:59, 00:05 and 00:11, each time as a fix for a later run, and never applied; the stale-as-current display stayed wrong through three refreshes while the log looked busy.
@@ -467,3 +470,15 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Ravi | applied (author; collect.py threshold fixed in-run) | 00:12 |
+| Reviews | applied (fix applied in-run in plans/AGENTS.md + jobs/context AGENTS, not logged for later) | 00:15 |
+
+## L-035 · 2026-12-12 00:15 EST · Reviews — a head commit outside batch-ledger format is invisible to ledger credit, so its jobs read as 0-commit
+- **Mistake:** muse/sz-jobs head a426f41 (author noema, "noema U5 12 jobs B041-B048 cumulative 72/100") is not a batch-ledger commit and has no local ledger entry, so the ledger-credit check (the redefined 0-commit test) cannot see its 12 jobs; they read as ceremonial/no-commit while real work landed. A second writer format breaks the credit metric, not just attribution.
+- **Fix:** credit checks count every landing shape: batch ledger entries PLUS non-batch branch commits (parse job ids/beats from message or diff) before calling a job 0-commit; a lane that cannot use the pusher still leaves a ledger-shaped record. Reviews superseded the stale NOEMA condition in plans/AGENTS.md and proposed the credit-parse job at HQ (reviews-20261212-0015).
+- **Apply elsewhere:** any metric keyed to one record shape (ledger, batch message, front matter) enumerates the other shapes actually landing and counts them, or states the blind spot in the number.
+- **Evidence:** reviews_heads.py 00:13 sz-jobs a426f41 author noema vs batch heads 0eabafb/00bc2c0; grep a426f41 plans/context/ledger = 0; jobstats landing_owed 24, ghost 6 same run.
+- Check: credit check names a426f41 jobs credited or HQ row exists to parse them, by 2026-12-12 01:15 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; plans/AGENTS.md supersede + HQ proposal) | 00:15 |

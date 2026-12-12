@@ -1,0 +1,10 @@
+# CTX-AUD-B076-R-R — AUD B076 redo-of-redo, 2026-12-12 00:13–00:14 EST
+Own strict scan REFUTES reviewer: 10 ms RMS fixed −35 dBFS governs, pause ≥0.2 s, segment end = last above-threshold frame-end. Segments 487.21–488.96 / 489.34–490.18 / 490.50–492.86; no RMS window after 492.85 >−35 (sliding max −35.16 at 493.001). Reviewer 493.03 = −40 RMS end, 493.09 = silencedetect peak silence_start. Gap after 1.24 s ⚠ (−40: 1.07), pace 27 syl by hand /4.95 s = 5.45 above 4.8–5.4 (−40: 5.24 in band, threshold-sensitive). Closed stale GAPS icon line by own YAVG scan. FIX-2155: new=4 (tail-max refutation, −40/silencedetect identity of reviewer ends, YAVG 4%/25% icon values, threshold-sensitivity), duplicates=3 (segment starts, 489.2–491.5 fade window, restored 492.86/1.24 values from CTX-AUD-B076-R).
+STATS new_items=4 sourced_items=4 events_added=0 gaps_closed=1 duplicates=3 playbook_defects=1 json_writes=0 plan_ready=no
+CLAIMS:
+1. Voice 487.21–492.86, segments 487.21–488.96/489.34–490.18/490.50–492.86 at −35 dBFS RMS; tail max −35.16 dB after 492.86 — src: review-cut-2e35928.mp4 484–497 s own 10 ms RMS scan, pause ≥0.2 s
+2. Reviewer 493.03 = −40 dB RMS frame-end (last above-−40 frame 493.02); 493.09 = silencedetect noise=-35dB:d=0.05 silence_start 493.095 — src: same scan −40 cross-check + silencedetect d=0.05
+3. Gap before 1.02 s (486.19→487.21), gap after 1.24 s (492.86→494.10), perceived ≈1.01 s after decay — src: same scan + silencedetect silence 493.095–494.097
+4. Pace 27 syl by hand, speech-only 4.95 s = 5.45 syl/s above band at −35; −40 speech-only 5.15 s = 5.24 in band — src: same scan + narration B076.md AUDIO cut_narration
+5. Icons not half at 489.40/full 490.0: YAVG 20.89@489.1, 21.43@489.4 (~4%), 24.41@490.0 (~25%), plateau 34.81–34.87@491.5–491.8, fade together 489.2–491.5 — src: review-cut-2e35928.mp4 0.1 s signalstats YAVG crop 180×520+30+100
+playbook fix: AUD MEASURE must forbid labelling a −40 RMS end or a silencedetect peak end as the −35 RMS segment end — that swap invented the B076 redo cause; state frame-end convention and report both thresholds when tail decay straddles −35.

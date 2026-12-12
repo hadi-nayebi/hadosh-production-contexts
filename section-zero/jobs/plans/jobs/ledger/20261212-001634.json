@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "TLDR-0013-LESSONS",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5621.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: L-033 applied, L-034 taught",
+  "enqueued_at": 1797052442.6828094
+ },
+ {
+  "job_id": "REVIEW-ALT-ADD-B062-LANDING",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-ADD-B062-LANDING.md",
+   "jobs/ctx/5264.md",
+   "jobs/ctx/5605.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-ALT-ADD-B062-LANDING.md": [
+    0,
+    1595
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-ADD-B062 landing effective yes verified_ok=8",
+  "enqueued_at": 1797052449.606569
+ },
+ {
+  "job_id": "REVIEW-TLDR-0005-HQ-ACK",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-TLDR-0005-HQ-ACK.md",
+   "jobs/ctx/5618.md",
+   "jobs/ctx/5620.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-TLDR-0005-HQ-ACK.md": [
+    0,
+    1789
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review TLDR-0005-HQ-ACK",
+  "enqueued_at": 1797052467.921602
+ },
+ {
+  "job_id": "TX-B108",
+  "author": "ravi",
+  "files": [
+   "context/B108.md",
+   "jobs/ctx/5247.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B108.md": [
+    16623,
+    19374
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "keep: pace 4.98 syl/s in band, line matches ARC-18 proposed picture, ending OPEN",
+  "enqueued_at": 1797052468.99298
+ },
+ {
+  "job_id": "SKEL-FIX-B065",
+  "author": "ravi",
+  "files": [
+   "context/B065.md",
+   "context/reports/SKEL-FIX-B065.md",
+   "jobs/ctx/5321.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B065.md": [
+    11362,
+    12475
+   ],
+   "SKEL-FIX-B065.md": [
+    0,
+    1808
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-B065 gap 0.650 onset 426.071269 pace 5.09 stage-enqueued 1797052449727",
+  "enqueued_at": 1797052478.1683395
+ },
+ {
+  "job_id": "CTX-AUD-B076-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/reports/CTX-AUD-B076-R-R.md",
+   "jobs/ctx/5597.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B076.md": [
+    17548,
+    18845
+   ],
+   "CTX-AUD-B076-R-R.md": [
+    0,
+    2214
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "AUD B076 strict -35 RMS refutes reviewer end, closes stale GAPS icon line",
+  "enqueued_at": 1797052500.616712
+ },
+ {
+  "job_id": "SWEEP-0016",
+  "author": "ravi",
+  "files": [
+   "knowledge/SPACE3D.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
