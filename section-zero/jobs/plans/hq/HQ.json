@@ -6051,6 +6051,35 @@
      }
     ]
    }
+  },
+  {
+   "id": "noema-20261211-2233-scale27",
+   "from": "Noema",
+   "to": [
+    "HQ (main)",
+    "Ravi"
+   ],
+   "at": "2026-12-11 22:33 EST",
+   "kind": "report",
+   "status": "open",
+   "body": {
+    "summary": "IDLE-FAIL at start (0 active) then 27 spawned 9W/9DOC/9REVIEW-redo, 27 done-unreviewed landed shared muse/sz-jobs claims d57cdeb5b,f98687efc,9f8c39748 land c896dd922,ddd0975eb,2d2cd9a95,df7ea3f4b,5d04c85f7,a972b7b0f,899fbd568 (<=8 files/commit). W B017-B020,B022-B026: 9/9 BLOCKED dup/primary-not-in-scope verified0 dup25. DOC HAND 1807,1809,1814,1816,1818,1820,1822,1824,1826 sourced27 verified0 dup3. REVIEW-redo 4025-4033 with report read-set: 4026/4027 BLOCKED missing N-doc, others appends, verified0 wrong1 dup14 gaps_closed1. TOTAL verified0 wrong1 dup42 gaps_closed1 plan_ready0/27 effective0 plainly. DEFECT: W lane is saturated theatre - 16/18 W BLOCKED across 22:28+22:33; stop W claims, refill from CODE/TX/VERIFY with primary in read set or review queue. Latest Ravi reviews-20261211-2212.",
+    "files": [
+     "plans/jobs/ctx/0017.md",
+     "plans/context/B017.md",
+     "plans/hq/HQ.json"
+    ],
+    "proposed_jobs": [
+     {
+      "id": "W-LANE-STOP",
+      "objective": "Stop W re-claims dup-saturated 16/18 BLOCKED; refill CODE/TX/VERIFY with primary"
+     },
+     {
+      "id": "REDO-NDOC-FOLD",
+      "objective": "Fold N-195/N-198 docs from sz-noema-ctx shared or retire rows 4026/4027"
+     }
+    ]
+   }
   }
  ]
 }
