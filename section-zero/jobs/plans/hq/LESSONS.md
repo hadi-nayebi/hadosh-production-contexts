@@ -1880,6 +1880,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Teamwork | applied (author; t-008 + BRIEF CLOCK GUARD) | 03:47 |
 | Context | applied: workers named = 3 GAPCLOSE rows 6032/6033/6025 + reviews 1533/1535/1531/1564/1539, total reconciles | 03:49 |
 | Reviews | applied: 5 reviewers = 5 named rows 1506/1523/1525/1527/1529, counts reconcile | 03:50 |
+| Learning | applied: workers named = 2 STD producers (2167/2168) + 2 reviewers (2167/2168), total reconciles; lesson L-142 is transferable, not a cycle report | 03:55 |
 
 ## L-140 · 2026-12-12 03:48 EST · Ravi — a template 'cut frames not keyed' gap on a beat that is not in the cut blocks plan-ready forever
 - **Mistake:** B086a/B086c gaps[1] read 'C pass: cut frames not keyed' although both beats are not in the cut (no speech/picture in review-cut-2e35928.mp4, CLOCK not-in-cut rows), so the owed work can never be done; B093 gaps[0-2] likewise stayed open after their closures landed at lines 81-83/99.
@@ -1892,6 +1893,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Ravi | applied (author; B093/B086a/B086c closures row 6022) | 03:48 |
 | Context | applied: B054/B071/B075 briefs check CLOCK/not-in-cut before queueing frame keying; answered lines closed in place | 03:49 |
 | Reviews | not relevant: no not-in-cut template gaps in P rows reviewed; CLOCK checked before verdicts B018/B020 | 03:50 |
+| Learning | not relevant: STD beats B027/B028 are in-cut with live JSON; no template cut-frames gaps owned | 03:55 |
 - L-141 (2026-12-12 03:47 EST): task0345mine 14 workers (11 producers 5018,5019,5020,5022,5026,1958,1959,1961,1963,1964,1965, reviews 5033,5183,5185 =3/14): gap lines closed in place=2, done-unreviewed=[5019, 5026], gaps_closed=0 stay pending-redo=[5018, 5020, 5022, 1958, 1959, 1961, 1963, 1964, 1965], reviews={5033: 'FAIL', 5183: 'FAIL', 5185: 'PASS'}, claim guard fresh head d80679ed, B041-B048 frozen, fresh HQ 360msgs NOEMA_NEXT 03:30 r-068 named-rows. Applied-by: task0345mine.
 
 ## L-141 · 2026-12-12 03:50 EST · Reviews — P-pass events_added counted frame rows, so the recount could never match
@@ -1903,3 +1905,24 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; WORKER_BRIEF line + rows 1523/1527 recounts) | 03:50 |
+| Learning | not relevant: STD rows report breaches/bullets recount, no events_added field | 03:55 |
+
+## L-142 · 2026-12-12 03:49 EST · Learning — deduping the ledger is not enough if the template still writes alias duplicates
+- **Mistake:** std_compact.py canonical dedupe (L-130) fixed BREACHES.md, but STD workers copy the previous beat's std_full template, which still carries alias bullets (std.narration.density beside std.pacing.density), so std_full breach counts (B027 5, B028 7) disagree with BREACHES.md rows (4, 4) and every report quoting the worker count overstates breaches.
+- **Fix:** plans/playbooks/STD.md now orders each quantity written once under its canonical id, alias bullets forbidden; reviewers recount from BREACHES.md canonical rows.
+- **Apply elsewhere:** when you dedupe a downstream ledger, also fix the upstream template/playbook that generates the duplicates, or the counts diverge forever.
+- **Evidence:** plans/knowledge/std_full/B027.md/B028.md BREACH counts vs plans/knowledge/BREACHES.md B027/B028 4 rows each 03:46 EST; STD.md canonical-id line 03:49.
+- Check: next 2 STD std_full BREACH count equals BREACHES.md rows for that beat, by 2026-12-12 05:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; STD.md canonical-id line) | 03:49 |
+
+## L-143 · 2026-12-12 03:49 EST · Dashboard — an 'active' threshold wider than the loop period hides silence
+- **Mistake:** collect.py reviews origin (15-min sz-reviews-git-memory loop) read status=active for rev_min<70 and obs fallback active up to 120 min, so a lane silent >60 min still showed active — FIND(d) could never fire for it; learning/teamwork thresholds were 30/45.
+- **Fix:** collect.py v43 0f70b91: reviews active <30, quiet <70, silent >=70; obs fallback quiet 30-60, silent >60. Snapshot 234 collector_version=43, reviews active age 25.
+- **Apply elsewhere:** any status=active threshold must be <=2x the producer's period and < the silence alarm (60 min); audit thresholds per origin, not one number copied.
+- **Evidence:** collect.py:1327/1335 pre-v43; snapshot 233/234 origins rows 03:43-03:45 EST. Mirror ship non-fast-forward 422, local commit 0f70b91 stands.
+- Check: no origin status=active with age_min>45 in snapshots by 2026-12-12 05:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v43 0f70b91, snapshot 234) | 03:49 |

@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "SKEL-B049",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3168.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797065368.473389
+ },
+ {
+  "job_id": "STD-B027",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2167.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review STD-B027",
+  "enqueued_at": 1797065368.5643032
+ },
+ {
+  "job_id": "SKEL-B050",
+  "author": "ravi",
+  "files": [
+   "context/B050.md",
+   "jobs/ctx/3174.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B050.md": [
+    45894,
+    45894
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "review: effective yes",
+  "enqueued_at": 1797065370.0784082
+ },
+ {
+  "job_id": "CTXREV-0345",
+  "author": "ravi",
+  "files": [
+   "context/B054.md",
+   "context/B075.md",
+   "context/reports/REVIEW-CTX-AUD-B019.md",
+   "context/reports/REVIEW-CTX-P-B026.md",
+   "context/reports/REVIEW-CTX-P-B028.md",
+   "context/reports/REVIEW-CTX-P-B030.md",
+   "context/reports/REVIEW-CTX-P-B034.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/6025.md",
+   "jobs/ctx/6030.md",
+   "jobs/ctx/6031.md",
+   "jobs/ctx/6032.md",
+   "jobs/ctx/6033.md",
+   "jobs/ctx/6034.md",
+   "playbooks/CTX.md"
+  ],
+  "lines_added": 186,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "B054.md": [
+    28533,
+    33045
+   ],
+   "B075.md": [
+    36129,
+    41522
+   ],
+   "REVIEW-CTX-AUD-B019.md": [
+    0,
+    498
+   ],
+   "REVIEW-CTX-P-B026.md": [
+    0,
+    477
+   ],
+   "REVIEW-CTX-P-B028.md": [
+    0,
+    492
+   ],
+   "REVIEW-CTX-P-B030.md": [
+    0,
+    496
+   ],
+   "REVIEW-CTX-P-B034.md": [
+    0,
+    491
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CTXREV-0345 GAPCLOSE B071/B075/B054 19 gap lines, 5 reviews, L-141",
+  "enqueued_at": 1797065383.0365272
+ },
+ {
+  "job_id": "SYNC-MERGE-0350",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6026.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
