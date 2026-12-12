@@ -152,7 +152,7 @@
      },
      {
       "layer": "b060-fan",
-      "why": "LAYER-B060-2 main assets: 13-ray purpose regroup + origin halo/dot + axes exit + riding houseboat/cutter chips + 4 category labels/connectors (B060.md ASSETS A2-A6; ARC-8 reorder by purpose; 13 arrows, cruise ship withheld to B061)"
+      "why": "LAYER-B060-2 main assets: 13-ray purpose regroup + origin halo/dot + axes exit + riding houseboat/cutter chips + 4 category labels/connectors (B060.md ASSETS A2-A6; ARC-8 reorder by purpose; 13 arrows, cruise ship withheld to B061); pulses row 3238: fan group on 'boats'/'directions', 4 category labels on 'uses' (SYNC.md rules 1/9)"
      }
     ]
    },
@@ -3312,7 +3312,29 @@
      387.218333,
      393.924187
     ],
-    "why": "LAYER-B060-2 main assets: held 13-arrow fan at B057 pose regrouping by purpose (ARC-8; B060.md ASSETS A2-A6, w.regroup_timing/groups_colours_rgb, handoff.in.regroup-sequence/pair-labels-persist; b056-060.style.md regroup row). 13 rays only, cruise ship enters in B061 when named (13-arrow rule). Axes fade during 'different view', tips regroup+recolour starting 0.24s before 'Group' (film 391.20-392.90), houseboat/cutter chips ride their tips apart, 4 category labels+connectors enter after settle (film 393.00-393.40) and hold to seam. Node time = B060 film [389.351666,396.05752]-2.133333. Fan present from beat start at B057 pose (B058/B059 fan continuation still owed by their rows, so it pops in at this seam until they land). Camera locked (row 3237), no pulses (row 3238).",
+    "origin": [
+     0.5,
+     0.5
+    ],
+    "tracks": {
+     "scale": [
+      [
+       389.518333,
+       1
+      ],
+      [
+       389.668333,
+       1.1,
+       "smooth"
+      ],
+      [
+       389.868333,
+       1,
+       "smooth"
+      ]
+     ]
+    },
+    "why": "LAYER-B060-2 main assets: held 13-arrow fan at B057 pose regrouping by purpose (ARC-8; B060.md ASSETS A2-A6, w.regroup_timing/groups_colours_rgb, handoff.in.regroup-sequence/pair-labels-persist; b056-060.style.md regroup row). 13 rays only, cruise ship enters in B061 when named (13-arrow rule). Axes fade during 'different view', tips regroup+recolour starting 0.24s before 'Group' (film 391.20-392.90), houseboat/cutter chips ride their tips apart, 4 category labels+connectors enter after settle (film 393.00-393.40) and hold to seam. Node time = B060 film [389.351666,396.05752]-2.133333. Fan present from beat start at B057 pose (B058/B059 fan continuation still owed by their rows, so it pops in at this seam until they land). Camera locked (row 3237). Pulses row 3238 (SYNC.md rules 1/9, shape 1->1.10->1, attack 0.15s, release 0.20s, no colour change; explicit scale keys, root pulse signals only reach b036-040): whole b060-fan group scales about frame centre (640,360)=fan origin so rays/heads/chips/connectors stay coherent (scaling rays alone would detach heads/connectors) on 'boats' (peak node 389.668333, film 391.802, 20ms before /b/ onset clip 2.220 in placed B060_ravi.wav voice film 389.601666; 13 rays+chips are the boats, regroup mid-flight) Directions pulse (stressed REC, peak node 391.743333, film 393.877, 20ms before /r/ onset clip 4.295; settled rays are the directions) is keyed per-node on rays/heads/connectors/chips instead of the group, so the already-entered category labels are not scaled on 'directions' (group-scaling them left a raster residue after release in the 390px check); heads/chips carry radial x/y keys about (640,360) so tips/leaders stay attached, labels pulse separately on 'uses'. No pulse on 'purpose' (peak would be film 392.227, 0.425s after boats peak <0.5s SYNC rule 9, and category labels do not enter until film 393.00-393.40; regroup motion itself cues it) or 'view'/'Group'/'similar' (no on-screen object named).",
     "data": {
      "boats": [
       "canoe",
@@ -3443,9 +3465,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-canoe-id",
@@ -3533,9 +3571,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-canoe-grp",
@@ -3623,9 +3677,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-canoe-id",
@@ -3672,6 +3742,20 @@
          390.767,
          495.2,
          "smooth"
+        ],
+        [
+         391.593333,
+         495.2
+        ],
+        [
+         391.743333,
+         482.92,
+         "smooth"
+        ],
+        [
+         391.943333,
+         495.2,
+         "smooth"
         ]
        ],
        "y": [
@@ -3696,6 +3780,20 @@
         ],
         [
          390.767,
+         362.3,
+         "smooth"
+        ],
+        [
+         391.593333,
+         362.3
+        ],
+        [
+         391.743333,
+         364.73,
+         "smooth"
+        ],
+        [
+         391.943333,
          362.3,
          "smooth"
         ]
@@ -3736,9 +3834,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-canoe-grp",
@@ -3785,6 +3899,20 @@
          390.767,
          495.2,
          "smooth"
+        ],
+        [
+         391.593333,
+         495.2
+        ],
+        [
+         391.743333,
+         482.92,
+         "smooth"
+        ],
+        [
+         391.943333,
+         495.2,
+         "smooth"
         ]
        ],
        "y": [
@@ -3809,6 +3937,20 @@
         ],
         [
          390.767,
+         362.3,
+         "smooth"
+        ],
+        [
+         391.593333,
+         362.3
+        ],
+        [
+         391.743333,
+         364.73,
+         "smooth"
+        ],
+        [
+         391.943333,
          362.3,
          "smooth"
         ]
@@ -3849,9 +3991,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'canoe' -> sport: start tip = b057-fan pose (identity #77d4ae, identities.py:6), end tip (517.2,384.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-kayak-shadow",
@@ -3930,9 +4088,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-kayak-id",
@@ -4020,9 +4194,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-kayak-grp",
@@ -4110,9 +4300,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-kayak-id",
@@ -4159,6 +4365,20 @@
          390.767,
          509.5,
          "smooth"
+        ],
+        [
+         391.593333,
+         509.5
+        ],
+        [
+         391.743333,
+         498.65,
+         "smooth"
+        ],
+        [
+         391.943333,
+         509.5,
+         "smooth"
         ]
        ],
        "y": [
@@ -4183,6 +4403,20 @@
         ],
         [
          390.767,
+         398.7,
+         "smooth"
+        ],
+        [
+         391.593333,
+         398.7
+        ],
+        [
+         391.743333,
+         404.77,
+         "smooth"
+        ],
+        [
+         391.943333,
          398.7,
          "smooth"
         ]
@@ -4223,9 +4457,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-kayak-grp",
@@ -4272,6 +4522,20 @@
          390.767,
          509.5,
          "smooth"
+        ],
+        [
+         391.593333,
+         509.5
+        ],
+        [
+         391.743333,
+         498.65,
+         "smooth"
+        ],
+        [
+         391.943333,
+         509.5,
+         "smooth"
         ]
        ],
        "y": [
@@ -4296,6 +4560,20 @@
         ],
         [
          390.767,
+         398.7,
+         "smooth"
+        ],
+        [
+         391.593333,
+         398.7
+        ],
+        [
+         391.743333,
+         404.77,
+         "smooth"
+        ],
+        [
+         391.943333,
          398.7,
          "smooth"
         ]
@@ -4336,9 +4614,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'kayak' -> sport: start tip = b057-fan pose (identity #b6a4fc, identities.py:6), end tip (531.5,420.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-galleon-shadow",
@@ -4417,9 +4711,25 @@
          0.6724,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-galleon-id",
@@ -4507,9 +4817,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-galleon-grp",
@@ -4597,9 +4923,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-galleon-id",
@@ -4646,6 +4988,20 @@
          390.767,
          674.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         674.6
+        ],
+        [
+         391.743333,
+         680.26,
+         "smooth"
+        ],
+        [
+         391.943333,
+         674.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -4670,6 +5026,20 @@
         ],
         [
          390.767,
+         463.7,
+         "smooth"
+        ],
+        [
+         391.593333,
+         463.7
+        ],
+        [
+         391.743333,
+         476.27,
+         "smooth"
+        ],
+        [
+         391.943333,
          463.7,
          "smooth"
         ]
@@ -4710,9 +5080,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-galleon-grp",
@@ -4759,6 +5145,20 @@
          390.767,
          674.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         674.6
+        ],
+        [
+         391.743333,
+         680.26,
+         "smooth"
+        ],
+        [
+         391.943333,
+         674.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -4783,6 +5183,20 @@
         ],
         [
          390.767,
+         463.7,
+         "smooth"
+        ],
+        [
+         391.593333,
+         463.7
+        ],
+        [
+         391.743333,
+         476.27,
+         "smooth"
+        ],
+        [
+         391.943333,
          463.7,
          "smooth"
         ]
@@ -4823,9 +5237,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'galleon' -> transport: start tip = b057-fan pose (identity #efb26a, identities.py:6), end tip (696.6,485.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-yacht-shadow",
@@ -4904,9 +5334,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-yacht-id",
@@ -4994,9 +5440,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-yacht-grp",
@@ -5084,9 +5546,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-yacht-id",
@@ -5133,6 +5611,20 @@
          390.767,
          471.8,
          "smooth"
+        ],
+        [
+         391.593333,
+         471.8
+        ],
+        [
+         391.743333,
+         457.18,
+         "smooth"
+        ],
+        [
+         391.943333,
+         471.8,
+         "smooth"
         ]
        ],
        "y": [
@@ -5157,6 +5649,20 @@
         ],
         [
          390.767,
+         341.5,
+         "smooth"
+        ],
+        [
+         391.593333,
+         341.5
+        ],
+        [
+         391.743333,
+         341.85,
+         "smooth"
+        ],
+        [
+         391.943333,
          341.5,
          "smooth"
         ]
@@ -5197,9 +5703,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-yacht-grp",
@@ -5246,6 +5768,20 @@
          390.767,
          471.8,
          "smooth"
+        ],
+        [
+         391.593333,
+         471.8
+        ],
+        [
+         391.743333,
+         457.18,
+         "smooth"
+        ],
+        [
+         391.943333,
+         471.8,
+         "smooth"
         ]
        ],
        "y": [
@@ -5270,6 +5806,20 @@
         ],
         [
          390.767,
+         341.5,
+         "smooth"
+        ],
+        [
+         391.593333,
+         341.5
+        ],
+        [
+         391.743333,
+         341.85,
+         "smooth"
+        ],
+        [
+         391.943333,
          341.5,
          "smooth"
         ]
@@ -5310,9 +5860,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'yacht' -> sport: start tip = b057-fan pose (identity #70ceef, identities.py:6), end tip (493.8,363.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-runabout-shadow",
@@ -5391,9 +5957,25 @@
          0.3143,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-runabout-id",
@@ -5481,9 +6063,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-runabout-grp",
@@ -5571,9 +6169,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-runabout-id",
@@ -5620,6 +6234,20 @@
          390.767,
          555.0,
          "smooth"
+        ],
+        [
+         391.593333,
+         555.0
+        ],
+        [
+         391.743333,
+         548.7,
+         "smooth"
+        ],
+        [
+         391.943333,
+         555.0,
+         "smooth"
         ]
        ],
        "y": [
@@ -5644,6 +6272,20 @@
         ],
         [
          390.767,
+         392.2,
+         "smooth"
+        ],
+        [
+         391.593333,
+         392.2
+        ],
+        [
+         391.743333,
+         397.62,
+         "smooth"
+        ],
+        [
+         391.943333,
          392.2,
          "smooth"
         ]
@@ -5684,9 +6326,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-runabout-grp",
@@ -5733,6 +6391,20 @@
          390.767,
          555.0,
          "smooth"
+        ],
+        [
+         391.593333,
+         555.0
+        ],
+        [
+         391.743333,
+         548.7,
+         "smooth"
+        ],
+        [
+         391.943333,
+         555.0,
+         "smooth"
         ]
        ],
        "y": [
@@ -5757,6 +6429,20 @@
         ],
         [
          390.767,
+         392.2,
+         "smooth"
+        ],
+        [
+         391.593333,
+         392.2
+        ],
+        [
+         391.743333,
+         397.62,
+         "smooth"
+        ],
+        [
+         391.943333,
          392.2,
          "smooth"
         ]
@@ -5797,9 +6483,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'runabout' -> sport: start tip = b057-fan pose (identity #f28ca7, identities.py:6), end tip (577.0,414.2) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-coracle-shadow",
@@ -5878,9 +6580,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-coracle-id",
@@ -5968,9 +6686,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-coracle-grp",
@@ -6058,9 +6792,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-coracle-id",
@@ -6107,6 +6857,20 @@
          390.767,
          717.5,
          "smooth"
+        ],
+        [
+         391.593333,
+         717.5
+        ],
+        [
+         391.743333,
+         727.45,
+         "smooth"
+        ],
+        [
+         391.943333,
+         717.5,
+         "smooth"
         ]
        ],
        "y": [
@@ -6131,6 +6895,20 @@
         ],
         [
          390.767,
+         479.3,
+         "smooth"
+        ],
+        [
+         391.593333,
+         479.3
+        ],
+        [
+         391.743333,
+         493.43,
+         "smooth"
+        ],
+        [
+         391.943333,
          479.3,
          "smooth"
         ]
@@ -6171,9 +6949,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-coracle-grp",
@@ -6220,6 +7014,20 @@
          390.767,
          717.5,
          "smooth"
+        ],
+        [
+         391.593333,
+         717.5
+        ],
+        [
+         391.743333,
+         727.45,
+         "smooth"
+        ],
+        [
+         391.943333,
+         717.5,
+         "smooth"
         ]
        ],
        "y": [
@@ -6244,6 +7052,20 @@
         ],
         [
          390.767,
+         479.3,
+         "smooth"
+        ],
+        [
+         391.593333,
+         479.3
+        ],
+        [
+         391.743333,
+         493.43,
+         "smooth"
+        ],
+        [
+         391.943333,
          479.3,
          "smooth"
         ]
@@ -6284,9 +7106,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'coracle' -> transport: start tip = b057-fan pose (identity #c4d981, identities.py:6), end tip (739.5,501.3) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-longship-shadow",
@@ -6365,9 +7203,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-longship-id",
@@ -6455,9 +7309,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-longship-grp",
@@ -6545,9 +7415,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-longship-id",
@@ -6594,6 +7480,20 @@
          390.767,
          569.3,
          "smooth"
+        ],
+        [
+         391.593333,
+         569.3
+        ],
+        [
+         391.743333,
+         564.43,
+         "smooth"
+        ],
+        [
+         391.943333,
+         569.3,
+         "smooth"
         ]
        ],
        "y": [
@@ -6618,6 +7518,20 @@
         ],
         [
          390.767,
+         176.4,
+         "smooth"
+        ],
+        [
+         391.593333,
+         176.4
+        ],
+        [
+         391.743333,
+         160.24,
+         "smooth"
+        ],
+        [
+         391.943333,
          176.4,
          "smooth"
         ]
@@ -6658,9 +7572,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-longship-grp",
@@ -6707,6 +7637,20 @@
          390.767,
          569.3,
          "smooth"
+        ],
+        [
+         391.593333,
+         569.3
+        ],
+        [
+         391.743333,
+         564.43,
+         "smooth"
+        ],
+        [
+         391.943333,
+         569.3,
+         "smooth"
         ]
        ],
        "y": [
@@ -6731,6 +7675,20 @@
         ],
         [
          390.767,
+         176.4,
+         "smooth"
+        ],
+        [
+         391.593333,
+         176.4
+        ],
+        [
+         391.743333,
+         160.24,
+         "smooth"
+        ],
+        [
+         391.943333,
          176.4,
          "smooth"
         ]
@@ -6771,9 +7729,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'longship' -> patrol: start tip = b057-fan pose (identity #8dacf5, identities.py:6), end tip (591.3,198.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-carrack-shadow",
@@ -6852,9 +7826,25 @@
          0.8972,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-carrack-id",
@@ -6942,9 +7932,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-carrack-grp",
@@ -7032,9 +8038,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-carrack-id",
@@ -7081,6 +8103,20 @@
          390.767,
          763.0,
          "smooth"
+        ],
+        [
+         391.593333,
+         763.0
+        ],
+        [
+         391.743333,
+         777.5,
+         "smooth"
+        ],
+        [
+         391.943333,
+         763.0,
+         "smooth"
         ]
        ],
        "y": [
@@ -7105,6 +8141,20 @@
         ],
         [
          390.767,
+         497.5,
+         "smooth"
+        ],
+        [
+         391.593333,
+         497.5
+        ],
+        [
+         391.743333,
+         513.45,
+         "smooth"
+        ],
+        [
+         391.943333,
          497.5,
          "smooth"
         ]
@@ -7145,9 +8195,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-carrack-grp",
@@ -7194,6 +8260,20 @@
          390.767,
          763.0,
          "smooth"
+        ],
+        [
+         391.593333,
+         763.0
+        ],
+        [
+         391.743333,
+         777.5,
+         "smooth"
+        ],
+        [
+         391.943333,
+         763.0,
+         "smooth"
         ]
        ],
        "y": [
@@ -7218,6 +8298,20 @@
         ],
         [
          390.767,
+         497.5,
+         "smooth"
+        ],
+        [
+         391.593333,
+         497.5
+        ],
+        [
+         391.743333,
+         513.45,
+         "smooth"
+        ],
+        [
+         391.943333,
          497.5,
          "smooth"
         ]
@@ -7258,9 +8352,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'carrack' -> transport: start tip = b057-fan pose (identity #e9d584, identities.py:6), end tip (785.0,519.5) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-trireme-shadow",
@@ -7339,9 +8449,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-trireme-id",
@@ -7429,9 +8555,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-trireme-grp",
@@ -7519,9 +8661,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-trireme-id",
@@ -7568,6 +8726,20 @@
          390.767,
          583.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         583.6
+        ],
+        [
+         391.743333,
+         580.16,
+         "smooth"
+        ],
+        [
+         391.943333,
+         583.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -7592,6 +8764,20 @@
         ],
         [
          390.767,
+         149.1,
+         "smooth"
+        ],
+        [
+         391.593333,
+         149.1
+        ],
+        [
+         391.743333,
+         130.21,
+         "smooth"
+        ],
+        [
+         391.943333,
          149.1,
          "smooth"
         ]
@@ -7632,9 +8818,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-trireme-grp",
@@ -7681,6 +8883,20 @@
          390.767,
          583.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         583.6
+        ],
+        [
+         391.743333,
+         580.16,
+         "smooth"
+        ],
+        [
+         391.943333,
+         583.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -7705,6 +8921,20 @@
         ],
         [
          390.767,
+         149.1,
+         "smooth"
+        ],
+        [
+         391.593333,
+         149.1
+        ],
+        [
+         391.743333,
+         130.21,
+         "smooth"
+        ],
+        [
+         391.943333,
          149.1,
          "smooth"
         ]
@@ -7745,9 +8975,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'trireme' -> patrol: start tip = b057-fan pose (identity #cba4d4, identities.py:6), end tip (605.6,171.1) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-speedboat-shadow",
@@ -7826,9 +9072,25 @@
          0.8883,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-speedboat-id",
@@ -7916,9 +9178,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-speedboat-grp",
@@ -8006,9 +9284,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-speedboat-id",
@@ -8055,6 +9349,20 @@
          390.767,
          487.4,
          "smooth"
+        ],
+        [
+         391.593333,
+         487.4
+        ],
+        [
+         391.743333,
+         474.34,
+         "smooth"
+        ],
+        [
+         391.943333,
+         487.4,
+         "smooth"
         ]
        ],
        "y": [
@@ -8079,6 +9387,20 @@
         ],
         [
          390.767,
+         424.7,
+         "smooth"
+        ],
+        [
+         391.593333,
+         424.7
+        ],
+        [
+         391.743333,
+         433.37,
+         "smooth"
+        ],
+        [
+         391.943333,
          424.7,
          "smooth"
         ]
@@ -8119,9 +9441,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-speedboat-grp",
@@ -8168,6 +9506,20 @@
          390.767,
          487.4,
          "smooth"
+        ],
+        [
+         391.593333,
+         487.4
+        ],
+        [
+         391.743333,
+         474.34,
+         "smooth"
+        ],
+        [
+         391.943333,
+         487.4,
+         "smooth"
         ]
        ],
        "y": [
@@ -8192,6 +9544,20 @@
         ],
         [
          390.767,
+         424.7,
+         "smooth"
+        ],
+        [
+         391.593333,
+         424.7
+        ],
+        [
+         391.743333,
+         433.37,
+         "smooth"
+        ],
+        [
+         391.943333,
          424.7,
          "smooth"
         ]
@@ -8232,9 +9598,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'speedboat' -> sport: start tip = b057-fan pose (identity #79e0dc, identities.py:6), end tip (509.4,446.7) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#d679a8 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-houseboat-shadow",
@@ -8313,9 +9695,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-houseboat-id",
@@ -8403,9 +9801,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-houseboat-grp",
@@ -8493,9 +9907,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-houseboat-id",
@@ -8542,6 +9972,20 @@
          390.767,
          882.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         882.6
+        ],
+        [
+         391.743333,
+         909.06,
+         "smooth"
+        ],
+        [
+         391.943333,
+         882.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -8566,6 +10010,20 @@
         ],
         [
          390.767,
+         111.4,
+         "smooth"
+        ],
+        [
+         391.593333,
+         111.4
+        ],
+        [
+         391.743333,
+         88.74,
+         "smooth"
+        ],
+        [
+         391.943333,
          111.4,
          "smooth"
         ]
@@ -8606,9 +10064,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-houseboat-grp",
@@ -8655,6 +10129,20 @@
          390.767,
          882.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         882.6
+        ],
+        [
+         391.743333,
+         909.06,
+         "smooth"
+        ],
+        [
+         391.943333,
+         882.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -8679,6 +10167,20 @@
         ],
         [
          390.767,
+         111.4,
+         "smooth"
+        ],
+        [
+         391.593333,
+         111.4
+        ],
+        [
+         391.743333,
+         88.74,
+         "smooth"
+        ],
+        [
+         391.943333,
          111.4,
          "smooth"
         ]
@@ -8719,9 +10221,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'houseboat' -> home: start tip = b057-fan pose (identity #efa17e, identities.py:6), end tip (904.6,133.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#eac56f (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-hovercraft-shadow",
@@ -8800,9 +10318,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-hovercraft-id",
@@ -8890,9 +10424,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-hovercraft-grp",
@@ -8980,9 +10530,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-hovercraft-id",
@@ -9029,6 +10595,20 @@
          390.767,
          800.7,
          "smooth"
+        ],
+        [
+         391.593333,
+         800.7
+        ],
+        [
+         391.743333,
+         818.97,
+         "smooth"
+        ],
+        [
+         391.943333,
+         800.7,
+         "smooth"
         ]
        ],
        "y": [
@@ -9053,6 +10633,20 @@
         ],
         [
          390.767,
+         459.8,
+         "smooth"
+        ],
+        [
+         391.593333,
+         459.8
+        ],
+        [
+         391.743333,
+         471.98,
+         "smooth"
+        ],
+        [
+         391.943333,
          459.8,
          "smooth"
         ]
@@ -9093,9 +10687,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-hovercraft-grp",
@@ -9142,6 +10752,20 @@
          390.767,
          800.7,
          "smooth"
+        ],
+        [
+         391.593333,
+         800.7
+        ],
+        [
+         391.743333,
+         818.97,
+         "smooth"
+        ],
+        [
+         391.943333,
+         800.7,
+         "smooth"
         ]
        ],
        "y": [
@@ -9166,6 +10790,20 @@
         ],
         [
          390.767,
+         459.8,
+         "smooth"
+        ],
+        [
+         391.593333,
+         459.8
+        ],
+        [
+         391.743333,
+         471.98,
+         "smooth"
+        ],
+        [
+         391.943333,
          459.8,
          "smooth"
         ]
@@ -9206,9 +10844,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'hovercraft' -> transport: start tip = b057-fan pose (identity #c9cad2, identities.py:6), end tip (822.7,481.8) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#73d3a7 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-cutter-shadow",
@@ -9287,9 +10941,25 @@
          1.0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade."
+      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Shadow shaft (b057 recipe), constant through colour crossfade. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-cutter-id",
@@ -9377,9 +11047,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-ray-cutter-grp",
@@ -9467,9 +11153,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group')."
+      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-cutter-id",
@@ -9516,6 +11218,20 @@
          390.767,
          523.8,
          "smooth"
+        ],
+        [
+         391.593333,
+         523.8
+        ],
+        [
+         391.743333,
+         514.38,
+         "smooth"
+        ],
+        [
+         391.943333,
+         523.8,
+         "smooth"
         ]
        ],
        "y": [
@@ -9540,6 +11256,20 @@
         ],
         [
          390.767,
+         137.4,
+         "smooth"
+        ],
+        [
+         391.593333,
+         137.4
+        ],
+        [
+         391.743333,
+         117.34,
+         "smooth"
+        ],
+        [
+         391.943333,
          137.4,
          "smooth"
         ]
@@ -9580,9 +11310,25 @@
          0,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-head-cutter-grp",
@@ -9629,6 +11375,20 @@
          390.767,
          523.8,
          "smooth"
+        ],
+        [
+         391.593333,
+         523.8
+        ],
+        [
+         391.743333,
+         514.38,
+         "smooth"
+        ],
+        [
+         391.943333,
+         523.8,
+         "smooth"
         ]
        ],
        "y": [
@@ -9653,6 +11413,20 @@
         ],
         [
          390.767,
+         137.4,
+         "smooth"
+        ],
+        [
+         391.593333,
+         137.4
+        ],
+        [
+         391.743333,
+         117.34,
+         "smooth"
+        ],
+        [
+         391.943333,
          137.4,
          "smooth"
         ]
@@ -9693,9 +11467,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction."
+      "why": "13-arrow purpose ray 'cutter' -> patrol: start tip = b057-fan pose (identity #bbd180, identities.py:6), end tip (545.8,159.4) = purpose_return.py:16-17 target recentred on the 13 (cruise ship excluded, 13-arrow rule Hadi 2026-12-11 16:47) x1.3 B057 framing; tip travels the straight blend of purpose_return.py ends=blend(side,pts,group) via angle+draw keys, colour crossfades identity->#5eb7e6 (group BGR tuple reversed to RGB, B060.md w.groups_colours_rgb) over regroup node 389.067-390.767 (film 391.20-392.90, starts before 'Group'). Arrowhead rides the tip, turning to the purpose direction. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-origin",
@@ -9999,6 +11789,20 @@
          390.767,
          919.6,
          "smooth"
+        ],
+        [
+         391.593333,
+         919.6
+        ],
+        [
+         391.743333,
+         961.06,
+         "smooth"
+        ],
+        [
+         391.943333,
+         919.6,
+         "smooth"
         ]
        ],
        "y": [
@@ -10025,10 +11829,40 @@
          390.767,
          37.4,
          "smooth"
+        ],
+        [
+         391.593333,
+         37.4
+        ],
+        [
+         391.743333,
+         8.34,
+         "smooth"
+        ],
+        [
+         391.943333,
+         37.4,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
         ]
        ]
       },
-      "why": "'houseboat' identity chip (reused b057 asset, identities.py:6 colour) rides its tip through the regroup with no exit in B060 (B060.md handoff.in.pair-labels-persist + TLDR-0742 labels: close on three axes -> apart by purpose on the same two named boats; supersedes cut chip fade A5). Start = b057 chip pose, end centre (1055,69) clear of category labels. No boat picture on screen, name label allowed."
+      "why": "'houseboat' identity chip (reused b057 asset, identities.py:6 colour) rides its tip through the regroup with no exit in B060 (B060.md handoff.in.pair-labels-persist + TLDR-0742 labels: close on three axes -> apart by purpose on the same two named boats; supersedes cut chip fade A5). Start = b057 chip pose, end centre (1055,69) clear of category labels. No boat picture on screen, name label allowed. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why). Chip x/y radial keys keep it riding its tip; cord leader follows by id."
      },
      {
       "id": "b060-leader-cutter",
@@ -10098,6 +11932,20 @@
          390.767,
          289.8,
          "smooth"
+        ],
+        [
+         391.593333,
+         289.8
+        ],
+        [
+         391.743333,
+         263.38,
+         "smooth"
+        ],
+        [
+         391.943333,
+         289.8,
+         "smooth"
         ]
        ],
        "y": [
@@ -10124,10 +11972,40 @@
          390.767,
          87.4,
          "smooth"
+        ],
+        [
+         391.593333,
+         87.4
+        ],
+        [
+         391.743333,
+         63.34,
+         "smooth"
+        ],
+        [
+         391.943333,
+         87.4,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
         ]
        ]
       },
-      "why": "'cutter' identity chip (reused b057 asset, identities.py:6 colour) rides its tip through the regroup with no exit in B060 (B060.md handoff.in.pair-labels-persist + TLDR-0742 labels: close on three axes -> apart by purpose on the same two named boats; supersedes cut chip fade A5). Start = b057 chip pose, end centre (376,119) clear of category labels. No boat picture on screen, name label allowed."
+      "why": "'cutter' identity chip (reused b057 asset, identities.py:6 colour) rides its tip through the regroup with no exit in B060 (B060.md handoff.in.pair-labels-persist + TLDR-0742 labels: close on three axes -> apart by purpose on the same two named boats; supersedes cut chip fade A5). Start = b057 chip pose, end centre (376,119) clear of category labels. No boat picture on screen, name label allowed. Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why). Chip x/y radial keys keep it riding its tip; cord leader follows by id."
      },
      {
       "id": "b060-connector-patrol",
@@ -10159,9 +12037,29 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on cutter; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence)."
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on cutter; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-label-patrol",
@@ -10184,9 +12082,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         393.008333,
+         1
+        ],
+        [
+         393.158333,
+         1.1,
+         "smooth"
+        ],
+        [
+         393.358333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'Patrol' at cut caption side/height (purpose_return.py:140-142 left cy 212), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). No pulse in B060 (w.label_hold_exit)."
+      "why": "category label 'Patrol' at cut caption side/height (purpose_return.py:140-142 left cy 212), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). Pulse row 3238 on 'uses' (SYNC.md rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change): all four category labels scale together, peak node 393.158333 (film 395.292, 20ms before /j/ onset of USES clip 5.710 in placed B060_ravi.wav voice film 389.601666), 1.415s after directions peak; labels are the uses on screen by then (entered film 393.00-393.40), connectors not pulsed (full-frame path, scaling would move the anchored endpoint, cf. row 3226 leaders). Cut held labels unpulsed in B060 (w.label_hold_exit) and pulsed them on B061 category words; house rule pulses a spoken mention of an on-screen object (b056-060.style.md motion row: static holds are defects, pulses on spoken mentions), so the all-uses pulse lands here and B061 individual category pulses remain owed by that beat's row."
      },
      {
       "id": "b060-connector-home",
@@ -10218,9 +12132,29 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on houseboat; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence)."
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on houseboat; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-label-home",
@@ -10243,9 +12177,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         393.008333,
+         1
+        ],
+        [
+         393.158333,
+         1.1,
+         "smooth"
+        ],
+        [
+         393.358333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'Staying aboard' at cut caption side/height (purpose_return.py:140-142 right cy 212), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). No pulse in B060 (w.label_hold_exit)."
+      "why": "category label 'Staying aboard' at cut caption side/height (purpose_return.py:140-142 right cy 212), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). Pulse row 3238 on 'uses' (SYNC.md rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change): all four category labels scale together, peak node 393.158333 (film 395.292, 20ms before /j/ onset of USES clip 5.710 in placed B060_ravi.wav voice film 389.601666), 1.415s after directions peak; labels are the uses on screen by then (entered film 393.00-393.40), connectors not pulsed (full-frame path, scaling would move the anchored endpoint, cf. row 3226 leaders). Cut held labels unpulsed in B060 (w.label_hold_exit) and pulsed them on B061 category words; house rule pulses a spoken mention of an on-screen object (b056-060.style.md motion row: static holds are defects, pulses on spoken mentions), so the all-uses pulse lands here and B061 individual category pulses remain owed by that beat's row."
      },
      {
       "id": "b060-connector-sport",
@@ -10277,9 +12227,29 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on group mean tip; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence)."
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on group mean tip; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-label-sport",
@@ -10302,9 +12272,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         393.008333,
+         1
+        ],
+        [
+         393.158333,
+         1.1,
+         "smooth"
+        ],
+        [
+         393.358333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'Sport' at cut caption side/height (purpose_return.py:140-142 left cy 407), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). No pulse in B060 (w.label_hold_exit)."
+      "why": "category label 'Sport' at cut caption side/height (purpose_return.py:140-142 left cy 407), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). Pulse row 3238 on 'uses' (SYNC.md rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change): all four category labels scale together, peak node 393.158333 (film 395.292, 20ms before /j/ onset of USES clip 5.710 in placed B060_ravi.wav voice film 389.601666), 1.415s after directions peak; labels are the uses on screen by then (entered film 393.00-393.40), connectors not pulsed (full-frame path, scaling would move the anchored endpoint, cf. row 3226 leaders). Cut held labels unpulsed in B060 (w.label_hold_exit) and pulsed them on B061 category words; house rule pulses a spoken mention of an on-screen object (b056-060.style.md motion row: static holds are defects, pulses on spoken mentions), so the all-uses pulse lands here and B061 individual category pulses remain owed by that beat's row."
      },
      {
       "id": "b060-connector-transport",
@@ -10336,9 +12322,29 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         391.593333,
+         1
+        ],
+        [
+         391.743333,
+         1.1,
+         "smooth"
+        ],
+        [
+         391.943333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on group mean tip; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence)."
+      "origin": [
+       0.5,
+       0.5
+      ],
+      "why": "one fine connector per category (purpose_return.py:154-157 guide ink 0.58x group colour), anchored on group mean tip; enters with labels after regroup settles, never while tips move (handoff.in.regroup-sequence). Pulse row 3238 on 'directions' stressed REC: scale 1->1.10->1, peak node 391.743333 (film 393.877, 20ms before /r/ onset clip 4.295 in placed B060_ravi.wav), attack 0.15s/release 0.20s, no colour change (SYNC.md rules 1/9; see b060-fan why)."
      },
      {
       "id": "b060-label-transport",
@@ -10361,9 +12367,25 @@
          1,
          "smooth"
         ]
+       ],
+       "scale": [
+        [
+         393.008333,
+         1
+        ],
+        [
+         393.158333,
+         1.1,
+         "smooth"
+        ],
+        [
+         393.358333,
+         1,
+         "smooth"
+        ]
        ]
       },
-      "why": "category label 'Transport' at cut caption side/height (purpose_return.py:140-142 right cy 468), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). No pulse in B060 (w.label_hold_exit)."
+      "why": "category label 'Transport' at cut caption side/height (purpose_return.py:140-142 right cy 468), enters as one set node 390.867-391.267 (film 393.00-393.40, after 'purpose', before 'directions'; motion first, words after, B060.md w.regroup_timing), held to beat end; B061 continuation/exit owned by b061-065 (handoff.no_fade_at_edge). Pulse row 3238 on 'uses' (SYNC.md rules 1/9, 1->1.10->1, attack 0.15s, release 0.20s, no colour change): all four category labels scale together, peak node 393.158333 (film 395.292, 20ms before /j/ onset of USES clip 5.710 in placed B060_ravi.wav voice film 389.601666), 1.415s after directions peak; labels are the uses on screen by then (entered film 393.00-393.40), connectors not pulsed (full-frame path, scaling would move the anchored endpoint, cf. row 3226 leaders). Cut held labels unpulsed in B060 (w.label_hold_exit) and pulsed them on B061 category words; house rule pulses a spoken mention of an on-screen object (b056-060.style.md motion row: static holds are defects, pulses on spoken mentions), so the all-uses pulse lands here and B061 individual category pulses remain owed by that beat's row."
      }
     ]
    },
