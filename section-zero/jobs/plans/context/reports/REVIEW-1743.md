@@ -1,0 +1,8 @@
+# REVIEW-1743 — 5 verdicts (2026-12-12 17:46-17:50 EST, measured from artifacts)
+- 6237 GAPCLOSE-B055-NAME-0650 B055 effective=yes verified 4/1 gaps_closed credited 0 (stamp B055.md:38 picks NEW default, src HADI_ARC_20261211-1635.md:31; line already CLOSED so counted drop 0 vs claimed 1; duplicate :39 ARC-8 mislabel remains; no report file)
+- 8029 GAPCLOSE-B089-1710 B089 effective=yes verified 4/1 gaps_closed credited 1 (stamp B089.md:485 gradual fade, src B092.md:75; review block written concurrently by sibling REV-1743 17:47, same verdict, not overwritten; REVIEW-1743 appended SUPERSEDED note to duplicate dep-3 copies B089.md:218/:369)
+- 8030 GAPCLOSE-B092-1710 B092 effective=yes verified 5/0 gaps_closed credited 0 (duplicate copy B092.md:579 stamped with 1213-B ruling, src VOICE_FAL.md:54; counted drop 0 by dedupe; no report file)
+- 8031 GAPCLOSE-B093-1710 B093 effective=no verified 3/2 gaps_closed credited 0 (re-stamp of already-CLOSED B093.md:457, identical 1213-A decision; B094:20 narration cite wrong, is :21; redo row 8260 GAPCLOSE-B093-1710-R pending)
+- 8032 GAPCLOSE-B059-1710-SKIP B059 effective=yes verified 5/0 gaps_closed credited 0 (honest skip: open_gap_lines(B059)=0, all cited lines stamped, CLOCK.md:106/B058.md:70/B060.md:64,74 verified; fm gaps_open:2 stale)
+- All five beats recomputed plan_ready=yes, open_gap_lines=0 (completeness.score_beat); front matter stale on B059/B089/B093.
+playbook fix: producer must run completeness.open_gap_lines on the target before stamping and refuse/skip lines already CLOSED or duplicate-of-closed (6237/8030/8031 all stamped such lines and claimed or implied counted closures) — a code check in the stamp path beats another brief rule.

@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "CTXREV-1743",
+  "author": "ravi",
+  "files": [
+   "context/B009.md",
+   "context/B010.md",
+   "context/B011.md",
+   "context/completeness.py",
+   "context/reports/REVIEW-1743.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/8192.md",
+   "jobs/ctx/8209.md",
+   "jobs/ctx/8226.md",
+   "jobs/ctx/8243.md",
+   "jobs/ctx/8260.md"
+  ],
+  "lines_added": 171,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "B009.md": [
+    25052,
+    26319
+   ],
+   "B010.md": [
+    19503,
+    21478
+   ],
+   "B011.md": [
+    20504,
+    21645
+   ],
+   "REVIEW-1743.md": [
+    0,
+    1715
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "8209 B007/B009 provenance +8226 B010/B011 gaps 11 closed +8243 reviews 4yes1no +completeness --gaps +L-331",
+  "enqueued_at": 1797116133.8477478
+ }
+]

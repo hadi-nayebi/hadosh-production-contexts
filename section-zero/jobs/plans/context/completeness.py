@@ -503,7 +503,12 @@ def detail(path):
     tab_rows = sum(1 for l in g('EVENTS') if l.strip().startswith('|') and not re.match(r'^\|[\s\-:|]+\|?$', l.strip()) and not re.match(r'^\|\s*event\s*\|', l.strip(), re.I))
     met['cut'] = tab_rows >= 5
     ours = len(re.findall(r'CTX-P-|P frame|ours@|our frames|jobs/CTX-P', text, re.I))
-    met['frames'] = None if n > BUILT_LAST else ours >= 3
+    # MANIFESTO-1800 (L-333): CTX-P citation lines are not frames. B019/B030/B035 scored frames=True
+    # (B019 plan-ready) while their own rows say the render was blocked / sheet never produced.
+    # An unclosed render-blocked marker refuses the row; a later successful sheet closes that line.
+    frames_blocked = any(re.search(r'render[- ]blocked|frames NOT obtained|sheet NOT produced|sheet owed|frames every 0\.5 s still owed', l, re.I)
+                         and not re.search(r'✅\s*CLOSED', l) for l in text.splitlines())
+    met['frames'] = None if n > BUILT_LAST else (ours >= 3 and not frames_blocked)
     live_rows = [l for l in _rowlines(g('STABLE')) if not re.search(r'not in the live video|nothing stable', l, re.I)
                  and LIVE_RX.search(l) and TIME_OR_ID_RX.search(l)]
     met['live'] = None if n > LIVE_LAST else len(live_rows) >= 3

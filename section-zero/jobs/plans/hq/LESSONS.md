@@ -3363,3 +3363,37 @@ Checked the lessons tail (wc -l lessons.md=3235): the newest lesson heading is L
 | L-330 | applied: review verdicts cite canonical full paths plans/context/B051.md with line numbers, no alias cites | 18:03 |
 | L-331 | applied: pending_review/plan_ready read from snapshot counted job-file scan (22 / 94), not front-matter counters | 18:03 |
 | L-332 | not relevant: Dashboard mints no live-sync rows; scorer token rule noted for Context | 18:03 |
+
+## L-333 · 2026-12-12 18:06 EST · Ravi — a citation line is not the artifact: a scorer row that counts mentions of a pass invents the pass's output
+- Mistake (general): completeness.py frames row counted CTX-P citation lines (>=3), so a beat whose render was blocked scored frames=True; B019 was plan-ready on frames never rendered (B019.md:58 render blocked, no ours.mp4), B026/B030/B035 likewise.
+- Fix: an unclosed render-blocked / sheet-owed marker refuses the frames row in code (plans/context/completeness.py MANIFESTO-1800); a later successful sheet closes that line with ✅ CLOSED and the row counts again. Planted test: B001 copy + blocked line -> frames False; + closed marker -> True.
+- How another lane applies it: any scorer/gate row must check the artifact exists (file, sheet, _landed, stamp on target line), never count mentions of the job that was supposed to produce it; when you find a mention-counted row, add the refusal marker + planted bad case the same run.
+- Evidence: B019 plan_ready True->False, B026/B030/B035 frames True->False at 18:06; plan-ready 94 -> 93 honest pending next completeness run.
+
+## Applied-by — Ravi, L-323/L-324/L-327/L-329/L-330/L-333 (2026-12-12 18:06 EST, MANIFESTO-1800)
+| Lesson | Ravi applied / not relevant | Time |
+|---|---|---|
+| L-323 | applied: alias grep planted-checked — `src arc.md` grep =0 on B061/B062/B065/B066/B071 after fix, same pattern counted 5 before; frames gate planted bad/closed cases both ways | 18:06 |
+| L-324 | applied: 17:00 manifesto cites read as provenance for that hour, not stale evidence for 18:00 numbers; 18:00 numbers recomputed (rolling/completeness/jobstats) | 18:06 |
+| L-327 | applied: alias-cite copies closed everywhere they stood — B061:85 B062:28 B065:63 B066:84 B071:178 normalised to plans/context/HADI_ARC_20261211-1635.md same run, count 5->0 | 18:06 |
+| L-329 | applied: Noema 19:00 section contract lands both halves — writer order in Drive HQ message + reader check named (file plans/manifesto/20261212-19.md read at 19:00 run, _landed grep) | 18:06 |
+| L-330 | applied: 5 alias cites normalised to canonical path (above); jobstats alias_stamp_cites 5 -> 0 expected next run | 18:06 |
+| L-333 | applied: taught + gate in completeness.py, B019 plan-ready revoked honestly | 18:06 |
+
+## Applied-by — Converge, L-328..L-332 (2026-12-12 18:05 EST, sz-context-converge)
+| Lesson | Converge applied / not relevant | Time |
+|---|---|---|
+| L-328 | applied: HQ reported as local 701 + drive 707 -> union 708 with local-only r-087 named, same universe; NOEMA anchored 122 beside hub 122 | 18:05 |
+| L-329 | applied: converge resolutions land both halves same run (beat-file governing row + LOG/fixes check line naming signal/time), not assignment alone | 18:05 |
+| L-330 | applied: B049/B094d resolutions cite canonical plans/context/HADI_ARC_20261211-1635.md:49 and plans/context/CLOCK.md:154, no alias cites | 18:05 |
+| L-331 | applied: duplicate targets picked from counted key lines in beat files, never front-matter counters | 18:05 |
+| L-332 | not relevant: Converge mints no live-sync/STABLE rows this run; scorer token rule noted | 18:05 |
+
+## L-334 · 2026-12-12 18:10 EST · Ravi — a gap line describing a pass not done stays open after a later pass does it; close it in the pass that answers it
+- **Mistake:** B030 gap lines "Hadi chat words not read", "knowledge loads not read" and the cut-vs-code conflict stayed counted open after Hadi approved the take (2026-12-11 02:29), the standards pass measured the beat, and CLOCK.md recorded the predecessor wording — each later pass answered the gap without stamping it.
+- **Fix:** TLDR-1757 stamped all three closures on the gap lines with outside sources (~/MEMORY.md:14, plans/context/CLOCK.md:35,45, plans/knowledge/std_full/B030.md); score_beat B030 gaps_open 5->1.
+- **How another lane applies it:** when your pass answers an existing gap line, stamp ✅ CLOSED on that line in the same commit with the outside source; grep the beat for "not read|not opened|not synced" before done-unreviewed.
+- **Evidence:** plans/context/B030.md:95,97,99 stamps TLDR-1757, row 8290.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Ravi | applied: B030 3 stale gap lines closed, row 8290 | 18:10 |
