@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""branchsync.py — merge-before-push + pull-down for muse/sz-jobs (SYNC-0231, 2026-12-12 02:35 EST).
+
+Why (DIAGNOSIS-0226): pusher.py uploaded whole LOCAL files for every queued path. Nothing pulled
+branch changes down, so local B041–B048 never had Noema's ## GAPCLOSE / ## TX sections and every
+Ravi batch touching them erased her work (e.g. 0fe079ad deleted the B044 TX block). 2,136 job
+files differed between branch and local.
+
+Rule now, every pusher cycle, before plan_batch:
+  base[path] = blob sha we last pushed or pulled (hidden_files/gitq/base.json).
+  remote == local                      -> in sync, base = it.
+  remote == base, local changed        -> ours is newer: push as before (only if queued).
+  remote changed, local == base        -> PULL: write remote into local (job files: jobguard,
+                                          newest full `updated` wins, body never stripped).
+  both changed                         -> 3-way merge (git merge-file, base = last known).
+                                          clean -> write merged locally + push it.
+                                          conflict -> hidden_files/gitq/CONFLICTS.jsonl, file skipped
+                                          (neither pushed nor overwritten).
+                                          job files: jobguard newest-wins instead of a text merge.
+  remote-only (no local file)          -> PULL (create local).
+Bootstrap (no base yet): remote blob already in our cache = ours (base = remote); otherwise foreign
+with unknown base -> job files jobguard; beat files context/B*.md 2-way line union (never drops a
+line); anything else -> conflict log, skipped.
+Remote contents come from ONE codeload tarball per head (public repo, 0 API calls); blobs whose
+sha does not match the read tree fall back to the pusher's cache_get (1 blob GET each).
+"""
+import os, re, io, json, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+L = os.path.realpath(os.path.expanduser('~/workspace/section-zero/polish/plans')) + '/'
+PRE = 'section-zero/jobs/plans/'
+HID = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/')
+CACHE = HID + 'cache/'
+BASE = HID + 'base.json'
+CONFLICTS = HID + 'CONFLICTS.jsonl'
+SNAP = HID + 'snapshot_head'
+TAR_URL = 'https://codeload.github.com/hadi-nayebi/hadosh-production-contexts/tar.gz/{}'
+
+
+def blob_sha(d): return hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
+
+
+def now():
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M:%S EST')
+
+
+def cache_has(s): return bool(s) and os.path.exists(CACHE + s)
+
+
+def cache_put(d):
+    os.makedirs(CACHE, exist_ok=True); s = blob_sha(d)
+    if not os.path.exists(CACHE + s): open(CACHE + s, 'wb').write(d)
+    return s
+
+
+def load_base():
+    try: return json.load(open(BASE))
+    except Exception: return None
+
+
+def save_base(b):
+    json.dump(b, open(BASE + '.tmp', 'w')); os.replace(BASE + '.tmp', BASE)
+
+
+def bootstrap(rem):
+    """First run: base from what we can prove (equal, or remote blob is one we pushed/read)."""
+    b = {}
+    for rp, rs in rem.items():
+        p = L + rp[len(PRE):]
+        if os.path.isfile(p) and blob_sha(open(p, 'rb').read()) == rs: b[rp] = rs
+        elif cache_has(rs): b[rp] = rs
+    save_base(b); return b
+
+
+def snapshot(head, rem):
+    """ONE tarball of `head` -> every matching blob into the cache. Returns blobs added."""
+    try:
+        if open(SNAP).read().strip() == head: return 0
+    except Exception: pass
+    want = {rs for rs in rem.values() if not cache_has(rs)}
+    if not want: open(SNAP, 'w').write(head); return 0
+    data = urllib.request.urlopen(TAR_URL.format(head), timeout=120).read()
+    n = 0
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tf:
+        for m in tf:
+            if not m.isfile(): continue
+            parts = m.name.split('/', 1)
+            if len(parts) < 2 or not parts[1].startswith(PRE): continue
+            d = tf.extractfile(m).read(); s = blob_sha(d)
+            if s in want and not cache_has(s): cache_put(d); n += 1
+    open(SNAP, 'w').write(head)
+    return n
+
+
+def conflict(rel, why, **kw):
+    with open(CONFLICTS, 'a') as f:
+        f.write(json.dumps(dict(at=now(), path=rel, why=why, **kw)) + '\n')
+
+
+def union2(remote, local):
+    """2-way line union: remote order, local-only lines inserted where they sit; nothing dropped."""
+    r, l = remote.splitlines(True), local.splitlines(True)
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, r, l, autojunk=False).get_opcodes():
+        if op == 'equal': out += r[i1:i2]
+        else: out += r[i1:i2] + l[j1:j2]
+    return ''.join(out)
+
+
+def merge3(local, base, remote):
+    with tempfile.TemporaryDirectory() as d:
+        fs = []
+        for n, v in (('l', local), ('b', base), ('r', remote)):
+            fp = os.path.join(d, n); open(fp, 'wb').write(v); fs.append(fp)
+        p = subprocess.run(['git', 'merge-file', '-p', '-L', 'ravi', '-L', 'base', '-L', 'branch'] + fs, capture_output=True)
+    return p.stdout, p.returncode   # rc 0 clean, >0 = number of conflicts, <0 error
+
+
+def reconcile(rem, queued, get_blob, in_scope=lambda rel: True):
+    """Returns dict(pulled, merged, local_wins, conflicts, skip=set(rels), push=set(rels), base=dict)."""
+    import sys; sys.path.insert(0, HERE); import jobguard
+    base = load_base()
+    if base is None: base = bootstrap(rem)
+    res = dict(pulled=0, created=0, merged=0, local_wins=0, conflicts=0, skip=set(), push=set(), kept=0)
+    for rp, rs in rem.items():
+        rel = rp[len(PRE):]
+        if not in_scope(rel): continue
+        p = L + rel
+        b = base.get(rp)
+        if not os.path.isfile(p):
+            d = get_blob(rs)
+            if d is None: continue
+            os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'wb').write(d)
+            base[rp] = rs; res['created'] += 1; continue
+        local = open(p, 'rb').read(); ls = blob_sha(local)
+        if ls == rs: base[rp] = rs; continue
+        remote_changed = (rs != b)
+        local_changed = (b is None) or (ls != b)
+        if not remote_changed:                                  # remote is ours; local edited since
+            if rel.startswith('jobs/ctx/') and rel not in queued:
+                rd = get_blob(rs)
+                if rd is not None:
+                    lt, rt = local.decode(errors='replace'), rd.decode(errors='replace')
+                    if jobguard.incoming_wins(rt, lt): res['push'].add(rel); res['local_wins'] += 1
+                    elif jobguard.incoming_wins(lt, rt): open(p, 'wb').write(rd); res['pulled'] += 1
+            continue                                            # queued: normal push path
+        theirs = get_blob(rs)
+        if theirs is None:
+            if rel in queued: res['skip'].add(rel); conflict(rel, 'remote blob unreadable', remote=rs)
+            continue
+        is_job = rel.startswith('jobs/ctx/')
+        if not local_changed:                                   # PULL
+            if is_job and not jobguard.incoming_wins(local.decode(errors='replace'), theirs.decode(errors='replace')):
+                res['kept'] += 1; res['push'].add(rel); continue
+            open(p, 'wb').write(theirs); base[rp] = rs; res['pulled'] += 1; continue
+        # both changed (or base unknown)
+        if is_job:
+            if jobguard.incoming_wins(local.decode(errors='replace'), theirs.decode(errors='replace')):
+                open(p, 'wb').write(theirs); base[rp] = rs; res['pulled'] += 1
+            else:
+                res['local_wins'] += 1; res['push'].add(rel)
+            continue
+        bd = get_blob(b) if b else None
+        if bd is not None:
+            out, rc = merge3(local, bd, theirs)
+            if rc == 0:
+                open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
+            conflict(rel, f'3-way conflict ({rc})', base=b, local=ls, remote=rs)
+            res['conflicts'] += 1; res['skip'].add(rel); continue
+        if re.match(r'context/B\d{3}[a-z]?\.md$', rel):          # bootstrap, unknown base
+            out = union2(theirs.decode(errors='replace'), local.decode(errors='replace')).encode()
+            open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
+        conflict(rel, 'both changed, base unknown', local=ls, remote=rs)
+        res['conflicts'] += 1; res['skip'].add(rel)
+    save_base(base); res['base'] = base
+    return res
+
+
+def mark_pushed(items):
+    """After a landed commit: base[path] = sha we pushed."""
+    b = load_base() or {}
+    for rp, txt in items.items(): b[rp] = blob_sha(txt.encode() if isinstance(txt, str) else txt)
+    save_base(b)

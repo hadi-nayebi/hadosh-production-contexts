@@ -391,6 +391,25 @@ def cycle(dry=False):
             head, tree = 'DRYRUN', 'DRYRUN'
         else:
             head, tree, rem = read_branch(api)
+            # SYNC-0231 (DIAGNOSIS-0226): merge-before-push + pull-down. Never upload a stale local
+            # file over a teammate's newer branch edit.
+            import branchsync
+            try: nsnap = branchsync.snapshot(head, rem)
+            except Exception as ex: nsnap = f'fail {type(ex).__name__}'
+            gets = [0]
+            def _gb(s):
+                if os.path.exists(CACHE + (s or '')): return open(CACHE + s, 'rb').read()
+                if gets[0] >= 20: return None          # snapshot missed it: at most 20 blob GETs/cycle
+                gets[0] += 1; return cache_get(api, s)
+            queued_rels = {r for _, _, rels in groups for r in rels}
+            sy = branchsync.reconcile(rem, queued_rels, _gb, in_scope)
+            groups = [(j, g, [r for r in rels if r not in sy['skip']]) for j, g, rels in groups]
+            extra = sorted(sy['push'] - queued_rels - sy['skip'])
+            if extra:
+                groups.append((f'SYNC-MERGE-{now_ny():%H%M}', {'msgs': [f'sync/done: merge-before-push {len(extra)} files (branch+local merged / newest job state)'],
+                                                             'author': 'ravi', 'entries': []}, extra))
+            notes.append(f"sync snap {nsnap} pulled {sy['pulled']} created {sy['created']} merged {sy['merged']} "
+                         f"localwins {sy['local_wins']} conflicts {sy['conflicts']} skipped {len(sy['skip'])} blobGET {gets[0]}")
         skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
@@ -439,6 +458,9 @@ def cycle(dry=False):
             if ok:
                 for rp, txt in items.items():
                     d = txt.encode(); rem[rp] = blob_sha(d); cache_put(d)
+                try:
+                    import branchsync; branchsync.mark_pushed(items)
+                except Exception as ex: notes.append(f'base update failed {ex}')
                 BRC.update(head=sha, tree=tsha, rem=rem)
                 try: json.dump(rem, open(HID + 'remote_map.json', 'w'))
                 except Exception: pass

@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 07:14 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-12 07:30 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -275,15 +275,15 @@
 | 0271 | B023 | C | pending |
 | 0272 | B024 | C | done 02:12 CTX-C-B024 |
 | 0273 | B025 | C | pending |
-| 0274 | B026 | C | done-partial 21:06 CTX-C-B026 |
+| 0274 | B026 | C | done 02:22 CTX-C-B026 |
 | 0275 | B027 | C | pending |
-| 0276 | B028 | C | done-partial 21:07 CTX-C-B028 |
+| 0276 | B028 | C | done 02:22 CTX-C-B028 |
 | 0277 | B029 | C | pending |
-| 0278 | B030 | C | done-partial 21:06 CTX-C-B030 |
+| 0278 | B030 | C | done 02:22 CTX-C-B030 |
 | 0279 | B031 | C | pending |
 | 0280 | B032 | C | done 02:12 CTX-C-B032 |
-| 0281 | B033 | C | done-partial 21:05 CTX-C-B033 |
-| 0282 | B034 | C | done-partial 21:05 CTX-C-B034 |
+| 0281 | B033 | C | done 02:22 CTX-C-B033 |
+| 0282 | B034 | C | done 02:22 CTX-C-B034 |
 | 0283 | B035 | C | pending |
 | 0284 | B036 | C | done 13:12 CTX-C-B036-R3 |
 | 0285 | B037 | C | deferred 18:20 CTX-C-B037-R0285 |
@@ -301,15 +301,15 @@
 | 0297 | B049 | C | deferred 18:20 CTX-C-B049 |
 | 0298 | B050 | C | deferred 18:20 CTX-C-B050 |
 | 0299 | B051 | C | pending |
-| 0300 | B052 | C | done-partial 21:05 CTX-C-B052 |
+| 0300 | B052 | C | done 02:20 CTX-C-B052 |
 | 0301 | B053 | C | pending |
 | 0302 | B054 | C | pending |
 | 0303 | B055 | C | done 01:22 CTX-C-B055 |
 | 0304 | B056 | C | pending |
 | 0305 | B057 | C | pending |
-| 0306 | B058 | C | done-partial 21:09 CTX-C-B058 |
+| 0306 | B058 | C | done 02:25 CTX-C-B058 |
 | 0307 | B059 | C | pending |
-| 0308 | B060 | C | done-partial 21:07 CTX-C-B060 |
+| 0308 | B060 | C | done 02:20 CTX-C-B060 |
 | 0309 | B061 | C | pending |
 | 0310 | B062 | C | pending |
 | 0311 | B063 | C | done 01:22 CTX-C-B063 |
@@ -317,14 +317,14 @@
 | 0313 | B065 | C | done 01:22 CTX-C-B065 |
 | 0314 | B066 | C | pending |
 | 0315 | B067 | C | pending |
-| 0316 | B068 | C | done-partial 21:09 CTX-C-B068 |
+| 0316 | B068 | C | done 02:30 CTX-C-B068 |
 | 0317 | B071 | C | pending |
 | 0318 | B072 | C | done-partial 21:10 CTX-C-B072 |
 | 0319 | B073 | C | pending |
 | 0320 | B074 | C | pending |
 | 0321 | B075 | C | done-partial 21:12 CTX-C-B075 |
 | 0322 | B075a | C | pending |
-| 0323 | B076 | C | done-partial 21:08 CTX-C-B076 |
+| 0323 | B076 | C | done 02:25 CTX-C-B076 |
 | 0324 | B077 | C | done 01:22 CTX-C-B077 |
 | 0325 | B078 | C | pending |
 | 0326 | B079 | C | pending |
@@ -334,7 +334,7 @@
 | 0330 | B082 | C | pending |
 | 0331 | B082a | C | done-partial 21:10 CTX-C-B082a |
 | 0332 | B082b | C | pending |
-| 0333 | B082c | C | done-partial 21:09 CTX-C-B082c |
+| 0333 | B082c | C | done 02:30 CTX-C-B082c |
 | 0334 | B082d | C | pending |
 | 0335 | B083 | C | pending |
 | 0336 | B084 | C | pending |
@@ -3633,19 +3633,19 @@
 | 5326 | B073 | SKEL-FIX | done 02:12 SKEL-FIX-B073 |
 | 5327 | B074 | SKEL-FIX | pending 22:05 SKEL-FIX-B074 |
 | 5328 | B075a | SKEL-FIX | pending 22:05 SKEL-FIX-B075a |
-| 5329 | B077 | SKEL-FIX | pending 22:05 SKEL-FIX-B077 |
+| 5329 | B077 | SKEL-FIX | done-partial 02:22 SKEL-FIX-B077 |
 | 5330 | B078 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B078 |
 | 5331 | B078 | SKEL-FIX | pending 22:05 SKEL-FIX-B078 |
 | 5332 | B079 | SKEL-FIX | pending 22:05 SKEL-FIX-B079 |
 | 5333 | B079a | SKEL-FIX | pending 22:05 SKEL-FIX-B079a |
 | 5334 | B080 | SKEL-FIX | pending 22:05 SKEL-FIX-B080 |
-| 5335 | B081 | SKEL-FIX | claimed 02:10 SKEL-FIX-B081 |
+| 5335 | B081 | SKEL-FIX | done-partial 02:21 SKEL-FIX-B081 |
 | 5336 | B082 | SKEL-FIX | pending 22:05 SKEL-FIX-B082 |
 | 5337 | B082a | SKEL-FIX | pending 22:05 SKEL-FIX-B082a |
 | 5338 | B082b | SKEL-FIX | pending 22:05 SKEL-FIX-B082b |
 | 5339 | B082c | SKEL-FIX | pending 22:05 SKEL-FIX-B082c |
 | 5340 | B083 | SKEL-FIX | pending 22:05 SKEL-FIX-B083 |
-| 5341 | B084 | SKEL-FIX | pending 22:05 SKEL-FIX-B084 |
+| 5341 | B084 | SKEL-FIX | RUNNING 02:23 SKEL-FIX-B084 |
 | 5342 | B086 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B086 |
 | 5343 | B086b | SKEL-FIX | pending 22:05 SKEL-FIX-B086b |
 | 5344 | B086c | SKEL-FIX | pending 22:05 SKEL-FIX-B086c |
@@ -3653,7 +3653,7 @@
 | 5346 | B086e | SKEL-FIX | pending 22:05 SKEL-FIX-B086e |
 | 5347 | B087 | SKEL-FIX | pending 22:05 SKEL-FIX-MUSIC-B087 |
 | 5348 | B088 | SKEL-FIX | pending 22:05 SKEL-FIX-B088 |
-| 5349 | B089 | SKEL-FIX | pending 22:05 SKEL-FIX-B089 |
+| 5349 | B089 | SKEL-FIX | deferred 02:22 SKEL-FIX-B089 |
 | 5350 | B092 | SKEL-FIX | pending 22:05 SKEL-FIX-B092 |
 | 5351 | B092a | SKEL-FIX | pending 22:05 SKEL-FIX-B092a |
 | 5352 | B092b | SKEL-FIX | pending 22:05 SKEL-FIX-B092b |
@@ -3662,7 +3662,7 @@
 | 5355 | B094e | SKEL-FIX | pending 22:05 SKEL-FIX-B094e |
 | 5356 | B094f | SKEL-FIX | pending 22:05 SKEL-FIX-B094f |
 | 5357 | B094g | SKEL-FIX | pending 22:05 SKEL-FIX-B094g |
-| 5358 | B097 | SKEL-FIX | pending 22:05 SKEL-FIX-B097 |
+| 5358 | B097 | SKEL-FIX | done 02:27 SKEL-FIX-B097 |
 | 5359 | B097a | SKEL-FIX | pending 22:05 SKEL-FIX-B097a |
 | 5360 | B107 | SKEL-FIX | pending 22:05 SKEL-FIX-B107 |
 | 5361 | B108 | SKEL-FIX | pending 22:05 SKEL-FIX-B108 |
@@ -4020,7 +4020,7 @@
 | 5714 | B094f | REVIEW | done 00:44 REVIEW-SKEL-B094f |
 | 5715 | B037 | REVIEW | done 00:40 REVIEW-GAPCLOSE-B037 |
 | 5716 | B094c | REVIEW | done 00:43 REVIEW-SKEL-B094c |
-| 5717 | B099 | SKEL-FIX | claimed 02:12 SKEL-FIX-B099 |
+| 5717 | B099 | SKEL-FIX | done 02:18 SKEL-FIX-B099 |
 | 5718 | B094d | REVIEW | done 00:43 REVIEW-SKEL-B094d |
 | 5719 | B094j | SKEL-FIX | pending 00:41 SKEL-FIX-B094j |
 | 5720 | B093 | REVIEW | done 00:43 REVIEW-SKEL-B093 |
@@ -4054,7 +4054,7 @@
 | 5748 | B086a | REVIEW | done 00:49 REVIEW-RECIPE-CHATGPT-B086a |
 | 5749 | B086c | REVIEW | done 2026-12-12 00:49 REVIEW-RECIPE-CHATGPT-B086c |
 | 5750 | B086d | REVIEW | done 00:50 REVIEW-RECIPE-CHATGPT-B086d |
-| 5751 | B086 | SKEL-FIX | claimed 02:12 SKEL-FIX-B086 |
+| 5751 | B086 | SKEL-FIX | done 02:20 SKEL-FIX-B086 |
 | 5752 | B085 | SKEL-FIX | pending 00:50 SKEL-FIX-B085-PACE |
 | 5753 | B087 | REVIEW | done 2026-12-12 00:50 REVIEW-RECIPE-CHATGPT-B087 |
 | 5754 | B086e | REVIEW | done 2026-12-12 00:51 REVIEW-RECIPE-CHATGPT-B086e |
@@ -4225,30 +4225,35 @@
 | 5919 | B027 | CLK | done-partial 01:56 CTX-B027-CLOCKFIX |
 | 5920 | B050>B051 | REVIEW | done 01:53 REVIEW-CTX-HAND-B050-B051 |
 | 5921 | B047>B048 | REVIEW | done 01:52 REVIEW-CTX-HAND-B047-B048 |
-| 5922 | B047>B048 | HAND | done-partial 02:04 CTX-HAND-B047>B048-R |
+| 5922 | B047>B048 | HAND | done 02:17 CTX-HAND-B047>B048-R |
 | 5923 | B048>B049 | REVIEW | done 01:55 REVIEW-CTX-HAND-B048-B049: effective yes (new 3 / dup 0 / wrong 0, gap B048 boundary closed, frame scan re-measured identical) |
 | 5924 | B054>B055 | REVIEW | done 01:53 REVIEW-CTX-HAND-B054-B055 |
 | 5925 | B051>B052 | REVIEW | done 01:53 REVIEW-CTX-HAND-B051-B052 |
 | 5926 | B056>B057 | REVIEW | done 01:57 REVIEW-CTX-HAND-B056-B057 |
-| 5927 | B043-B045 | SKEL-FIX | done-partial 02:03 SKEL-CAP-FIX-B043-B045 |
+| 5927 | B043-B045 | SKEL-FIX | done 02:16 SKEL-CAP-FIX-B043-B045 |
 | 5928 | B064>B065 | REVIEW | done 01:57 REVIEW-CTX-HAND-B064-B065 |
 | 5929 | B055>B056 | REVIEW | done 01:57 REVIEW-CTX-HAND-B055-B056 |
 | 5930 | B045 | REVIEW | done 01:56 REVIEW-SKEL-FIX-B045-PACE |
-| 5931 | B045 | SKEL-FIX | claimed 02:13 SKEL-FIX-B045-GAPS |
+| 5931 | B045 | SKEL-FIX | pending 02:24 SKEL-FIX-B045-GAPS |
 | 5932 | B050 | EXEC-ATOM | pending 01:59 EXEC-ATOM from ATOM-B050-1: add the ONE key `camera.turn` (node clock 320.956 k0 → 323.401 k1, yaw_to world.right, tilt 85°, smoothstep, pivot junction) to the B050 arrow picture node in system/scenes/section-zero/b046-050.json per plans/plan/atoms/ATOM-B050-1.md. If the node from ATOM-B050-2-X or the generic player support for `camera.turn` is absent, set waiting-context with waiting_for and stop. Then create ATOM-B050-1-V (VERIFY-ATOM: validator 0 errors, 390 px stills at film 323.0/324.3/325.6, identity render). |
 | 5933 | B076 | REVIEW | done 01:58 REVIEW-CTX-ASSET-B076 |
 | 5934 | B001 | REVIEW | done 01:59 REVIEW-CTX-L-B001: reviewed row 1838 CTX-L-B001 -> effective no. 0 rows with pass CTX-L-B001 in context/B001.md; the 4 sweep-counted lines are CTX-CLK-B001 rows citing plans/jobs/CTX-L-B001/b001-005.live.json. No redo (B001-B035 frozen). Zero GitHub, json_writes=0. |
 | 5935 | none | TOOLS | done-partial 02:00 FIX-OVERWRITE-0151 |
 | 5936 | ALL | CTX-TOOLS | done-partial 8 EST CTX-GITQ-DIRFIX |
-| 5937 | B050 | EXEC-ATOM | RUNNING 02:01 ATOM-B050-2-X |
+| 5937 | B050 | EXEC-ATOM | done-partial 02:21 ATOM-B050-2-X |
 | 5938 | B071-B072 | GAPCLOSE | done-partial 02:03 TLDR-0200 |
 | 5939 | B021 | REVIEW | done 01:59 REVIEW-STD-B021 |
-| 5940 | B096 | SKEL-FIX | done-partial 02:11 SKEL-FIX-B096 |
+| 5940 | B096 | SKEL-FIX | done 02:19 SKEL-FIX-B096 |
 | 5941 | B026 | CLK | done-partial 02:03 CTX-B026-CLOCKFIX |
-| 5942 | B056 | EXEC-ATOM | pending 02:00 EXEC-ATOM from ATOM-B056-1: once ATOM-B050-2-X has landed system/scenes/assets/computer/void.png, register assets["computer-void"] (same src + sha256) in system/scenes/section-zero/b056-060.json, add node `b056-void` (image, box [0,0,1280,720], time [360.518062, 367.374687] node clock) in nodes.film right after skel-black-b056-060 and before skel-cap-b056, and append layer b056-void to beats[B056].visual.layers — exactly per plans/plan/atoms/ATOM-B056-1.md, via stage_writer on muse/sz-next. Re-check staging blob (state.json rem) first; if b056-void already exists, close duplicate with evidence. If void.png is not on staging yet, leave pending (waiting on ATOM-B050-2-X). Then create ATOM-B056-1-V (VERIFY-ATOM: validator 0 errors, 390 px stills at film 365.0/370.5, corner px ≈(2,6,8), no centre dot, identity render). |
+| 5942 | B056 | EXEC-ATOM | done-partial 02:24 ATOM-B056-1-X |
 | 5943 |  | MANIFESTO | done-partial 02:00 MANIFESTO-0200 |
 | 5944 | B046-B109 | SKEL-FIX | pending 02:03 SKEL-CAP-FIX-B046-PLUS |
 | 5945 | ALL | TOOLS | done-partial 02:06 PARITY-0200 |
 | 5946 | ALL | TOOLS | done 02:10 CONVERGE-0205 |
 | 5947 | B073 | REVIEW | done 02:12 REVIEW-SKEL-FIX-B073: effective yes for row 5326 SKEL-FIX-B073 (pace 5.31 syl/s, words match, real TTS synthesis not stretch, gaps 0.650/0.596x4 <=0.8, B076 unchanged, alt-b074 re-pinned, validator 0 errors, spool!=base 3/3). Review block in jobs/ctx/5326.md. |
 | 5948 | B041-B044 | GAPCLOSE | done-partial 02:16 TLDR-0212 |
+| 5949 | B088 | SKEL-FIX | pending 2026-12-12 02:23 created by dispatcher E |
+| 5950 | B094j | SKEL-FIX | pending 2026-12-12 02:23 created by dispatcher E |
+| 5951 | B056 | VERIFY-ATOM | pending 02:23 VERIFY-ATOM for ATOM-B056-1-X (spool 1797060221499-ATOM-B056-1-X, b056-060.json sha 9957f573 base eb85ac61, void.png sha 7dcfe2c1): once landed, validator 0 errors on the landed staging root; read back node b056-void time == [360.518062, 367.374687] (or +0.779667 if row 5931 B046+ shift has landed and moved it with the fragment — state which clock) and assets["computer-void"].sha256 == sha256(system/scenes/assets/computer/void.png) == afc5c7a8; 390 px stills at film 365.0 (void, caption readable, no centre dot, corner px approx (2,6,8) +/-4, not pure 0) and 370.5 (B057 still black = node ends on time; shift both still times if 5931 landed); identity render pair framemd5 equal at 365.0. ALSO check the duplicate-registration hazard flagged in 5942: b046-050 (ATOM-B050-2-X) and b056-060 both register assets["computer-void"] and scene_include.expand raises '"computer-void" is defined twice' when both fragments are present — if the landed root fails to load, file the fix row (register once) instead of marking effective. Zero GitHub calls, nothing live. |
+| 5952 | B056 | EXEC-ATOM | done-partial 02:28 ATOM-VOID-REGISTER-ONCE |
+| 5953 | B041 | GAPCLOSE | done-partial 02:30 TLDR-0227 |

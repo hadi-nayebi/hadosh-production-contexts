@@ -13,3 +13,4 @@
 ## Ledger
 | time | beat | ARC | +s | reason |
 |---|---|---|---|---|
+| 2026-12-12 02:33 | B045 | ARC-4 | +0.779667 | SKEL-FIX-B045-GAPS (spool 1797060550843-SKEL-FIX-B045-GAPS): slower in-band B045 take 5.324083 s needs gaps 0.650/0.650; B046+ shifted uniformly; runtime 802.859 → 803.638667 s (13:23.639), reserve left 3:36.361 |
