@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NOEMA-U-B041",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 gaps[0] film_t0/offset closed: staging t0 281.173, offset +13.513s",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B041.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B042",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 OPEN-2 boundary closed at 274.067, argument starts B043",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B042.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 conflicts[0] closed: follow review/+workshop, pair/ not source",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 gaps[0] staging film_range 286.666-291.7745",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B044",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 OPEN-2 closed: no CRT dissolve, CRT entry B048 only",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B044.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B045A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 conflicts[0] closed: arrow-only, rebuild from demonstrate()",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B045A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B045B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 open_questions[0] axis mapping closed",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B045B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B046A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 open_questions[1] ? slide-revealed, no pulse",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B046A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B046C",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 gaps[5] C pass 0.5s sampling done",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B046C.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B047A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 OPEN-1 single axis colour recipe closed",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B047A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B047B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B047 room-vs-computer gap closed",
+  "files": [
+   "section-zero/jobs/plans/context/B047.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B047B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U-B048",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B048 picture boundary ~307.97 before B049 voice",
+  "files": [
+   "section-zero/jobs/plans/context/B048.md",
+   "section-zero/jobs/plans/context/noema-2354/job-NOEMA-U-B048.md"
+  ],
+  "author": "noema"
+ }
+]
