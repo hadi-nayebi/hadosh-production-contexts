@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "CONVERGE-0305",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub_cache.json",
+   "hq/HQ.json",
+   "jobs/ctx/6000.md"
+  ],
+  "lines_added": 95,
+  "lines_removed": 76,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "20 sourced Noema rows n-257..n-272 into B068/B072-B079a/B087-B089/B092/B093/B094a/B094i/B094j/B095, HQ sync 312->332, hub regen, L-116..L-128",
+  "enqueued_at": 1797062952.34344
+ },
+ {
+  "job_id": "SKEL-FIX-B075a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5328.md",
+   "jobs/ctx/6001.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "review: NO (gaps 0.289 below 0.650 target; B076+ chain shift -> row 6001)",
+  "enqueued_at": 1797062992.228494
+ },
+ {
+  "job_id": "VISION-0300",
+  "author": "ravi",
+  "files": [
+   "context/VISION.md",
+   "jobs/ctx/5999.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "VISION.md": [
+    13265,
+    17571
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "REVIEW verdict effective yes, 30 checked 1 wrong fixed",
+  "enqueued_at": 1797063108.0637932
+ },
+ {
+  "job_id": "VISION-MERGE-0308",
+  "author": "ravi",
+  "files": [
+   "context/VISION.md",
+   "jobs/ctx/6002.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "Noema intake findings merged into VISION.md, 7 moved 6 dropped 4 clashes",
+  "enqueued_at": 1797063113.7716746
+ }
+]

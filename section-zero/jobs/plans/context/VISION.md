@@ -1,3 +1,7 @@
+> **Vision lives here; beat files hold only beat context.**
+> Whole-video findings (Hadi's words, Noema's intake findings, clashes) go in this file, never in B###.md.
+> Beat files keep only rows about that one beat. (VISION-MERGE-0308, 2026-12-12 03:11 EST)
+
 # VISION.md — Hadi's vision for Section Zero, from his own words
 
 Job VISION-0300 · written 2026-12-12 ~03:10 EST by Ravi (subagent) · read-only synthesis.
@@ -32,7 +36,7 @@ Lines marked **INFERRED** are Ravi's reading, not Hadi's words.
 | B055 | Boatness introduced when the angle shows them all coming the same way; "a word you rarely hear" — made up on purpose, planted, paid off later, never lectured. | WALK §11; ARC-7; mem 12-11#L248 (00:48) |
 | B056–B062 | Back to local 3D: workshop limit of three; describe boats with more than three variables, show three at a time: slot-machine picks three properties, map reshapes, lands on PURPOSE. | WALK §12–13; mem 12-11#L313 (00:40); ARC-8 |
 | B060–B066 | Purpose points toward house; grow that direction, reveal the house, zoom into the house vector. | WALK §14 |
-| B066–B077 | House tour mirrors the boat tour (materials such as bricks; sorted by durability/price). | ARC-9; DOC "This and next few beats must update. We mention material…" (2026-12-07T05:14Z) |
+| B066–B077 | House tour mirrors the boat tour (materials such as bricks; sorted by durability/price). | ARC-9; DOC "This and next few beats must uodate. We mention material…" [sic] (2026-12-07T05:14Z) |
 | B075a | One line: inside one category smaller directions sort things into kinds. | DIRECTION.md KINDS-LINE (arc 00:33) |
 | B078–B082 | Concepts accumulate into a high-dimensional sphere; satellite fly-over; six concept islands; only stems seen, mostly perpendicular; ~12,000 dims. Calm, not crowded. | ARC-10; mem 12-10#L774 (22:43), #L806 (23:07); mem 12-11#L156 (23:57/00:03) |
 | B079 | "Add, this is the concept space." | DOC 2026-12-07T05:22Z |
@@ -91,3 +95,20 @@ Lines marked **INFERRED** are Ravi's reading, not Hadi's words.
 5. **B105 "Imagine…"** — Hadi: "Starting with imagine does not feel right" (anchored ~B052); B105 still opens with "Imagine" in the cut wording.
 6. **Callback count/placement** (one vs two; "token space" naming) — Hadi prefers the paper callback at attention; token space optional (END). OPEN.
 7. **Camera inside consolidated parts:** ChatGPT's B036 drop and Ravi's earlier added moves vs Hadi's "cut moves only" — resolved in favour of the cut's moves (mem 12-11#L1007).
+
+## 8. Noema intake findings (ChatGPT first 80%)
+Merged 2026-12-12 ~03:11 EST by VISION-MERGE-0308 from `context/CHATGPT_INTAKE_MAP.md` (Noema moved them out of B092–B095 herself at 03:08; HQ n-268/n-269, commits 481db57e / 745ad349). Verbatim, attributed; raw, unreviewed. Lines already covered above were dropped as duplicates (listed at the end).
+- (Noema n-268) **packages.checked**: local ChatGPT intake directories inventoried completely: oned 1269 files/114.2MB (973 webp, 92 json, 41 py, 39 wav, 18 pdf, 8 blend), computer 107/40.5MB (41 wav, 27 py, 22 png), glaze 70/41.5MB (43 png, 10 py, 2 mp4) — src: assets-intake/{oned,computer,glaze} walk 2026-12-12 — pass: CHATGPT0300 — maturity: raw
+- (Noema n-268) **timeline.oned**: oned/timeline.json = duration 120.467s, 20 tracks, 163 cues, 20 chapters, 977 assets; word-cue-driven picture (canoe/yacht/galleon values, brass rule, recap) — src: assets-intake/oned/timeline.json — pass: CHATGPT0300 — maturity: raw
+- (Noema n-268) **source_map.rule**: match package to beat BY SPEECH (INTAKE §3/§3b, ncc≥0.9 in 12:16 cut), NEVER by ChatGPT beat numbers (shifted); first-open full-review/timeline.json R-023 (107 beats, 736.03s, frames+narration+visualDirection) + master.mp4 cut + final_clock/spec/recognition — src: plans/context/SOURCE_MAP.md:1-3 — pass: CHATGPT0300 — maturity: raw
+- (Noema n-268) **job.definition**: guarantee/maximise Hadi intent = every PROPOSED row ARC-tagged + exact Hadi wording or raw-marked, cut wins over code, plan-ready gate before JSON, player watch/listen; build ARC-raw now + exact-words job in parallel upgrading raw→checked (98% SUPERSEDED: 12 missing; raw never JSON) — src: hadi-chat 2026-12-12 02:58-03:00 — pass: CHATGPT0300 — maturity: raw
+- (Noema n-268) **gap.open**: B090.md/B091.md absent at head 12f5b800 (B092 present) — neighbour handoff into B092 unverified, stays OPEN — src: muse/sz-jobs@12f5b800 tree check 2026-12-12 — pass: CHATGPT0300 — maturity: raw
+- (Noema n-269) **side_chat_explore**: Execute/Forward/Reviews/Learning explore HQ, ARC, walkthrough, Doc comments, cut; finish work before writing; conflicts OPEN, no-ARC-step=GAP — src: hadi-chat 2026-12-12 03:01 — pass: VISION-0302 — maturity: raw
+- (Noema n-269) **gate**: raw never JSON; exact Hadi words upgrade raw→checked; plan_ready=no until dated line + clock/events/handoff/voice/captions/assets/player — src: VISION-0302 — pass: VISION-0302 — maturity: raw
+- Dropped as duplicates of §2/§5/rule-above: hadi.vision (= §2 arc), arc_anchor (= §2 arc), hadi.rules 13-arrow part (= §5), source_split (= last-20% rule at top), the three identical VISION PICTURE copies in B093/B094/B095 (collapsed to one by Noema). Dropped as stale: ravi_material_owed (Ravi's material is this file, landed 03:10).
+
+## 9. Clashes (Noema intake vs Hadi's words) — OPEN, never worker-resolved
+1. **"Cut wins conflicts"** (Noema COMPARE table + job.definition "cut wins over code") vs Hadi: never copy what is objectively wrong from the cut (mem 12-10#L200), the cut's 12 arrows are wrong (DOC 05:33Z "Why twelve?"), and after ~9:24 the cut is not vision at all. Rule to use: cut wins over code only for the first ~80% and only where Hadi has no word; Hadi's words always win.
+2. **Sphere placement**: Noema defect.sphere files the sphere fly-over under "missing B087+"; Hadi puts the sphere right after boats and house, before language space (ARC-10, §2/§7 item 4). Placement is Hadi's, not B087+.
+3. **Voice rule**: Noema hadi.rules "RAVI ONLY = zero Hadi-clone… one clip = total FAIL" is stated as global; Hadi's rule is Ravi-only for a part *while its wording iterates*, clone swap once final, and the player keeps a MIXED mode (MEMORY.md, Hadi 2026-12-11 02:32). Needs scoping, not a global ban.
+4. **defect.five_missing** lists 3 of 5; the other two from §7 here are the fourth-dimension fan with dashed origin-to-origin lines (B053–B055) and the three-property slot machine landing on purpose → house (B058–B066).
