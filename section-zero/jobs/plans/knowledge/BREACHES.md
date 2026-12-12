@@ -1,4 +1,4 @@
-# BREACHES — open standards breaches in the live film (generated 2026-12-12 01:38 EST by plans/knowledge/obs/std_compact.py)
+# BREACHES — open standards breaches in the live film (generated 2026-12-12 02:40 EST by plans/knowledge/obs/std_compact.py)
 
 One row per BREACH an STD job measured. HQ/PLAN turn rows into atomic jobs (HQ numbers them); a fixed breach disappears on the STD re-run. WATCH lines stay in the beat files only.
 
@@ -134,3 +134,20 @@ One row per BREACH an STD job measured. HQ/PLAN turn rows into atomic jobs (HQ n
 | B022 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 spoken or visual | story_census.py on b021-025.json@B022 |
 | B022 | std.narration.speech_wpm | 245 wpm clip (26 words / 6.36 s clip) | 140-170 wpm | B022.md voice asset 131.795-138.156 on b021-025.json |
 | B022 | std.narration.new_term | 'history' question introduced at 202 wpm running, 0.90 s pause before line | new term <=140 wpm + >=0.6 s pause | B021.md ## AUDIO gap out + attention_census.py |
+| B023 | std.pacing.gap_before | 1.37 s (B022 speech ends cut 135.96 -> B023 starts 137.33) | 0.6/0.8-1.0/1.2 s (1.5-2.0 unit boundary) | B023.md ## AUDIO gap before (-35 dB scan) |
+| B023 | std.pacing.gap_after | 1.21 s (B023 ends cut 143.78 -> B024 starts 144.99; -40 dB check 1.02 s, threshold-sensitive) | 0.8-1.0 target / 1.2 cap | B023.md ## AUDIO gap after (-35/-40 dB scan) |
+| B023 | std.pacing.gap_max | max gap 1.37 s | <=2.0 s unit boundary / <=1.2 s between lines | B023.md ## AUDIO gaps (-35 dB scan) |
+| B023 | std.pacing.density | 89% (6.67 s Ravi take 139.470-146.139 / 7.50 s beat; cut speech 80%) | <=75% | B023.md ours clock voice-023 on b021-025.json |
+| B023 | std.sync.entry | 'More recent designs' fade starts 0.29 s AFTER 'below' (cut fade 142.54 vs word 142.25), completes at 'recent' | entries start >=0.2 s before word | B023.md ## AUDIO label sync (B021-025.md:26 fades + word_times.json) |
+| B023 | std.legibility.caption_time | 7.23 s on screen | >=0.83 / <=7 s | legibility_census.py B023 |
+| B023 | std.narration.speech_wpm | 216 wpm clip (24 words / 6.67 s Ravi take) | 140-170 wpm | B023.md ours clock voice-023 139.470-146.139 on b021-025.json |
+| B023 | std.narration.density | 89% (6.67 s Ravi take / 7.50 s beat) | <=75% | B023.md ours clock voice-023 on b021-025.json |
+| B023 | std.narration.new_term | era axis introduced at 192 wpm running, 1.37 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap before + attention_census.py |
+| B024 | std.pacing.gap_before | 1.21 s cut (B023 speech ends 143.78 -> B024 starts 144.99; -40 dB cross-check 1.02 s, threshold-sensitive) | 0.6/0.8-1.0/1.2 s (1.5-2.0 unit boundary) | B023.md ## AUDIO gap after (-35 dB scan) |
+| B024 | std.pacing.gap_max | max gap 1.21 s | <=2.0 s unit boundary / <=1.2 s between lines | B023.md ## AUDIO gap after (-35 dB scan) |
+| B024 | std.pacing.density | 84% (4.97 s ravi-b024 clip 147.126-152.096 / 5.90 s beat) | <=75% | B024.md voice asset times b021-025.json |
+| B024 | std.pacing.voice_pace | 4.19 syl/s cut take (26 syl / 6.2 s speech) | 4.8-5.4 syl/s | B024.md TX-B024 pace (final_script syl/speech) |
+| B024 | std.story.signpost | 0 spoken signposts (one of 21 beats with none) | >=1 spoken or visual | story_census.py on b021-025.json@B024 |
+| B024 | std.narration.speech_wpm | 241 wpm clip (20 words / 4.97 s ravi clip) | 140-170 wpm | B024.md voice asset 147.126-152.096 on b021-025.json |
+| B024 | std.narration.density | 84% (4.97 s clip / 5.90 s beat) | <=75% | B024.md voice asset 147.126-152.096 on b021-025.json |
+| B024 | std.narration.new_term | 'yacht' test introduced at 203 wpm running, 1.21 s pause before line | new term <=140 wpm + >=0.6 s pause | B023.md ## AUDIO gap after + attention_census.py |

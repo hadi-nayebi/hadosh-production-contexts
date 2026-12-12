@@ -1,0 +1,268 @@
+[
+ {
+  "job_id": "SKEL-FIX-B045-BLACKHOLE",
+  "author": "ravi",
+  "files": [
+   "context/B045.md",
+   "context/B046.md",
+   "jobs/ctx/5954.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B045.md": [
+    56241,
+    57360
+   ],
+   "B046.md": [
+    40357,
+    40880
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "pending",
+  "what": "dispatcher E: new row 5954 from REVIEW-5931 black hole",
+  "enqueued_at": 1797061062.958328
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-023756.json"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 00ee71f ledger (2 jobs)",
+  "enqueued_at": 1797061076.625297
+ },
+ {
+  "job_id": "CONVERGE-0235",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B053.md",
+   "context/B054.md",
+   "context/B055.md",
+   "context/B057.md",
+   "context/B058.md",
+   "context/B060.md",
+   "context/B061.md",
+   "context/B062.md",
+   "context/B063.md",
+   "context/B064.md",
+   "context/B065.md",
+   "context/B066.md",
+   "context/B067.md",
+   "context/B068.md",
+   "context/B071.md",
+   "context/B072.md",
+   "context/B077.md",
+   "context/B078.md",
+   "context/hub_cache.json",
+   "hq/HQ.json",
+   "jobs/ctx/5955.md"
+  ],
+  "lines_added": 156,
+  "lines_removed": 120,
+  "beat_bytes": {
+   "B053.md": [
+    27002,
+    27348
+   ],
+   "B054.md": [
+    28299,
+    28533
+   ],
+   "B055.md": [
+    29413,
+    29642
+   ],
+   "B057.md": [
+    20876,
+    25744
+   ],
+   "B058.md": [
+    17770,
+    17770
+   ],
+   "B060.md": [
+    20077,
+    20077
+   ],
+   "B061.md": [
+    12439,
+    12439
+   ],
+   "B062.md": [
+    22208,
+    22208
+   ],
+   "B063.md": [
+    20191,
+    20191
+   ],
+   "B064.md": [
+    24713,
+    24713
+   ],
+   "B065.md": [
+    21505,
+    21505
+   ],
+   "B066.md": [
+    17224,
+    17224
+   ],
+   "B067.md": [
+    21076,
+    21076
+   ],
+   "B068.md": [
+    19178,
+    19178
+   ],
+   "B071.md": [
+    21166,
+    21166
+   ],
+   "B072.md": [
+    29415,
+    29415
+   ],
+   "B077.md": [
+    31273,
+    31274
+   ],
+   "B078.md": [
+    19847,
+    19847
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "merged 23 Noema CLOCK rows B053-B078 n-244..n-256, B068 correction pending, HQ sync 312, L-115",
+  "enqueued_at": 1797061101.4469934
+ },
+ {
+  "job_id": "RECIPE-HADI-B057",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "context/b056-060.style.md",
+   "jobs/ctx/3026.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "b056-060.style.md": [
+    0,
+    3472
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B057 chatgpt+style+audio rows, b056-060 style sheet, gaps 4->1 score 66.7->100",
+  "enqueued_at": 1797061137.5231078
+ },
+ {
+  "job_id": "STD-B023",
+  "author": "ravi",
+  "files": [
+   "context/B023.md",
+   "jobs/ctx/2163.md",
+   "jobs/ctx/5956.md",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B023.md"
+  ],
+  "lines_added": 138,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B023.md": [
+    14479,
+    18529
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: B023 77 std bullets, 11 breaches, ATOM-SYNC-ENTRY-B023 row 5956",
+  "enqueued_at": 1797061165.4694326
+ },
+ {
+  "job_id": "STD-B024",
+  "author": "ravi",
+  "files": [
+   "context/B024.md",
+   "jobs/ctx/2164.md",
+   "jobs/ctx/5963.md",
+   "knowledge/BREACHES.md",
+   "knowledge/std_full/B024.md"
+  ],
+  "lines_added": 122,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B024.md": [
+    18938,
+    23319
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "done: B024 77 std bullets (15 BREACH), compact STANDARDS, ATOM-DENSITY-B024 row 5963",
+  "enqueued_at": 1797061185.3436944
+ },
+ {
+  "job_id": "ATOM-B050-2-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5937.md",
+   "jobs/ctx/5961.md",
+   "jobs/ctx/5962.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-5937 verdict + ATOM-B050-2-V",
+  "enqueued_at": 1797061186.5144954
+ },
+ {
+  "job_id": "SYNC-MERGE-0240",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3656.md",
+   "jobs/ctx/5944.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0240",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

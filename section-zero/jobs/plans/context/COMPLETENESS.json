@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 02:27 EST",
+ "generated": "2026-12-12 02:37 EST",
  "beats": 124,
  "overall": 62.1,
  "schema": "v2-11rows",
@@ -16,7 +16,7 @@
   "assets",
   "handoff"
  ],
- "plan_ready": 9,
+ "plan_ready": 10,
  "all_rows_met": 13,
  "req_overall": {
   "clock": 100.0,
@@ -93,7 +93,7 @@
   "handoff",
   "assets"
  ],
- "gaps_open": 513,
+ "gaps_open": 507,
  "checked_rows": 1394,
  "units": [
   {
@@ -166,7 +166,7 @@
    "score": 91.5,
    "live_beats": 6,
    "status": "part live",
-   "gaps_open": 53,
+   "gaps_open": 47,
    "checked": 468,
    "collections": [
     "b031-035",
@@ -1956,10 +1956,10 @@
     "assets": true,
     "handoff": true
    },
-   "gaps_open": 6,
-   "plan_ready": false,
+   "gaps_open": 0,
+   "plan_ready": true,
    "needed_missing": [],
-   "needed_gaps": 6,
+   "needed_gaps": 0,
    "ceremony_missing": [],
    "checked": 64,
    "clock_note": "CLOCK.md measured row",
