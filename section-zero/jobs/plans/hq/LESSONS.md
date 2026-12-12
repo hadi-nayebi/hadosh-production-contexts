@@ -938,3 +938,6 @@ HAND1813 B092>B092a: NEW insert inherits panel/fan, loop closes literally, OLD d
 
 ## L-085
 Review 1826 FAIL: empty-body done-unreviewed attempts:0 is not finished. HAND1827: ARC-14->15 edge = bundle settles behind DEF_TIP page lift, label swap quality-of-being -> lake crossing; picture gap closed, bridge-line/retime stay OPEN. Direct-token only, never connector push_files/Allow card.
+
+## L-085
+HAND1815 B092b>B093: NEW inserts must restore exact cut opening state of next cut beat; review1813 PASS. Assert status at apply, parallel lanes move head. Direct-token only, never connector push_files/Allow card.
