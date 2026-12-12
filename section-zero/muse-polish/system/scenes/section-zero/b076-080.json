@@ -145,6 +145,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b080-void",
+      "why": "shared computer-void space under B080 static arrow fan (LAYER-B080-1)"
+     },
+     {
       "layer": "skel-cap-b080",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -193,6 +197,23 @@
      496.484386
     ],
     "why": "LAYER-B077-1-R: shared computer void under B077, kept not re-established (context/B077.md space.decision/space.continuity/space.camera rows, row 3331: keep shared b076-080 void, frozen pose, 0 camera moves B076-B078, cut zoom-out is drift/defect; b076-080.style.md void background + camera rows). No void node existed in this fragment (only skel-black + caption cards), so added following b060-void/b061-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = beat B077 film [492.027719, 498.617719] - 2.133333 (node clock). No new motion, no camera move; cabin/manor, arrows and labels are later LAYER jobs."
+   },
+   {
+    "id": "b080-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     515.674386,
+     522.969386
+    ],
+    "why": "LAYER-B080-1: shared computer void under B080, replacing skeleton black (plans/context/B080.md picture_at_audio: one static fan of coloured 3D arrows in the black void, no motion/new element across the beat; DECIDED space: return tips to fan, do not redesign on the ball; plans/context/b076-080.style.md void background row near-black teal-black + rule 1 void and coloured line work throughout). No void node existed for B080 in this fragment (only skel-black + caption card), so added following b077-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, same grade matrix, after skel-black/b077-void and before caption cards. time = beat B080 film [517.807719, 525.102719] - 2.133333 (node clock). No new motion, no camera move; arrow fan and labels are later LAYER jobs."
    },
    {
     "id": "skel-cap-b076",

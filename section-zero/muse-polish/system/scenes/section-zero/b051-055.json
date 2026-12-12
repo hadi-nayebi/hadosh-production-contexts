@@ -94,6 +94,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b054-void",
+      "why": "LAYER-B054-1 background/space: shared computer void (style sheet b051-055 background row)"
+     },
+     {
       "layer": "skel-cap-b054",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -192,6 +196,44 @@
      338.928875
     ],
     "why": "LAYER-B052-1: shared computer void under B052 (b051-055.style.md background row: near-black void, inherits b046-050.style.md 'void background' near-black, cut@318.5; render.py:17-19 void = inpainted Computer-void-start). Same asset + inverse grade as b050-void / b056-void (counters root grade hold, row 5962) so the void reads continuous across the B05x collection. Background only: the origin halo, 13-arrow fan and the recede are later LAYER/ATOM rows (halo is the moving origin glow, not background). node clock = film - 2.133333 (B052 beat window, same clock as skel-black-b051-055); ARC-6."
+   },
+   {
+    "id": "b054-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     345.601354,
+     352.529812
+    ],
+    "why": "LAYER-B054-1: shared computer void under B054 (b051-055.style.md background row: near-black void, inherits b046-050 void background; B054 holds the same wide side-view space, no new camera move, plans/context/B054.md PICTURE/HANDOFF hand-in-state). Same asset + inverse grade as b052-void / b055-void so the void reads continuous across the collection and abuts b055-void exactly at the B054>B055 boundary. Background only: the 13-arrow bundle, wire-boat procession and tips pulse are later LAYER/ATOM rows. node clock = film - 2.133333 (B054 beat window 347.734687-354.663145, same clock as skel-black-b051-055); ARC-6."
    },
    {
     "id": "b055-void",
