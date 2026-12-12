@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "SKEL-FIX-B083",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SKEL-FIX-B083+B084: new Ravi takes B083 (4.89 syl/s) + B084 (4.86), same words, no stretch; gaps B082d->B083->B084->B085 = 0.650 s; B085+ shifted -2.37198 s (fragments, alts, units, duration, music_fi",
+  "files": [
+   "system/scenes/assets/audio/voice/placeholder-ravi/B083_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B084_ravi.wav",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/alt-b082d.json",
+   "system/scenes/section-zero/alt-b084.json",
+   "system/scenes/section-zero/alt-b086.json",
+   "system/scenes/section-zero/alt-b086b.json",
+   "system/scenes/section-zero/alt-b086d.json",
+   "system/scenes/section-zero/alt-b087.json",
+   "system/scenes/section-zero/alt-b089.json",
+   "system/scenes/section-zero/alt-b092a.json",
+   "system/scenes/section-zero/alt-b093.json",
+   "system/scenes/section-zero/alt-b094a.json",
+   "system/scenes/section-zero/alt-b094e.json",
+   "system/scenes/section-zero/alt-b094g.json",
+   "system/scenes/section-zero/alt-b094i.json",
+   "system/scenes/section-zero/alt-b095.json",
+   "system/scenes/section-zero/alt-b097.json",
+   "system/scenes/section-zero/alt-b099.json",
+   "system/scenes/section-zero/alt-b105.json",
+   "system/scenes/section-zero/b081-082d.json",
+   "system/scenes/section-zero/b083-086a.json",
+   "system/scenes/section-zero/b086b-087.json",
+   "system/scenes/section-zero/b088-092b.json",
+   "system/scenes/section-zero/b093-094d.json",
+   "system/scenes/section-zero/b094e-094j.json",
+   "system/scenes/section-zero/b095-099.json",
+   "system/scenes/section-zero/b102-109.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9a5abb9f530ba0dc4815822aeed59e57f126d9f3"
+ }
+]

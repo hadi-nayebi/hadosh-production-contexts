@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-034301.json"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 9a5abb9 ledger (1 jobs)",
+  "enqueued_at": 1797064981.4009054
+ },
+ {
+  "job_id": "SKEL-FIX-B083",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/5340.md",
+   "jobs/ctx/5341.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    2290,
+    2666
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "SKEL-FIX-B083+B084 rows 5340/5341: Ravi re-takes B083 4.89 + B084 4.86 syl/s, gaps 0.650 x3, B085+ -2.37198 s, runtime 13:21.988; enqueued 1797064947342",
+  "enqueued_at": 1797064982.5304308
+ },
+ {
+  "job_id": "SYNC-MERGE-0345",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1506.md",
+   "jobs/ctx/1523.md",
+   "jobs/ctx/1525.md",
+   "jobs/ctx/1527.md",
+   "jobs/ctx/1529.md",
+   "jobs/ctx/2167.md",
+   "jobs/ctx/2168.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ }
+]

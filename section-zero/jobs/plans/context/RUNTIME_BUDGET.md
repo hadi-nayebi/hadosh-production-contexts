@@ -15,3 +15,4 @@
 |---|---|---|---|---|
 | 2026-12-12 02:33 | B045 | ARC-4 | +0.779667 | SKEL-FIX-B045-GAPS (spool 1797060550843-SKEL-FIX-B045-GAPS): slower in-band B045 take 5.324083 s needs gaps 0.650/0.650; B046+ shifted uniformly; runtime 802.859 → 803.638667 s (13:23.639), reserve left 3:36.361 |
 | 2026-12-12 03:28 | B075a | ARC-9 | +0.721052 | restore 0.650 gaps after pace re-take, redo of 5328 — SKEL-FIX-B075a-R row 6001 (spool 1797064106304-SKEL-FIX-B075a-R): B075a clip +0.360526, B076+ shifted uniformly; runtime 803.638667 → 804.359719 s (13:24.360), reserve left 3:35.640 |
+| 2026-12-12 03:42 | B083+B084 | ARC-12 | -2.371980 | SKEL-FIX-B083+B084 rows 5340/5341 (spool 1797064947342-SKEL-FIX-B083): in-band Ravi re-takes B083 (6.279688 s, 4.89 syl/s) + B084 (5.083958 s, 4.86), gaps B082d→B083/B083→B084/B084→B085 0.650 (were 1.999/1.006/0.892); B085+ shifted uniformly; runtime 804.359719 → 801.987739 s (13:21.988), reserve left 3:38.012 |
