@@ -7,7 +7,7 @@ Same sources as ~/workspace/section-zero/polish/tldr/dash/ctx_dash.py.
 """
 import csv, re, os, glob, json, subprocess, datetime, sys, statistics, traceback, io
 
-VERSION = 53
+VERSION = 54
 GOAL_HF = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files')
 # v22: GitHub 403 (rate limit, exhausted 18:33 by 8 agents committing directly)
 # killed live/noema/tree outright and the refresh pushed a snapshot with three
@@ -1024,7 +1024,9 @@ def jobfile_review_scan():
         # 86 pending and every LAYER-* 85 pending while most were deferred
         # or waiting on context. Counted before the `updated` gate so a
         # file with no stamp still counts.
-        _b = ('done_unreviewed' if _seff == 'done-unreviewed' else 'machine_checked' if _seff == 'machine-checked'
+        # v54: 'claimed' is not a counts key, so claimed rows fell to 'other'
+        # (07:37 swarm running sum 0 beside counts.running 4 / running_now 4).
+        _b = ('running' if _seff in ('running', 'claimed') else 'done_unreviewed' if _seff == 'done-unreviewed' else 'machine_checked' if _seff == 'machine-checked'
               else 'waiting_context' if _seff == 'waiting-context' else 'waiting_hadi' if _seff == 'waiting-hadi'
               else 'skipped' if _seff in ('skipped', 'done-skip') or _seff.startswith('skip-')
               else 'duplicate' if _seff.startswith('duplicate')
@@ -1249,7 +1251,7 @@ def lanes():
         a = t(r.get('since') or '')
         if a:
             bars.append({'job': r.get('job'), 'swarm': r.get('swarm'),
-                         'a': round(max(0, (a - lo).total_seconds() / 60), 2), 'b': 60,
+                         'a': round(min(60, max(0, (a - lo).total_seconds() / 60)), 2), 'b': 60,  # v54: minute-ahead claim stamp read a=60.64>b=60
                          'state': 'running', 'ghost': is_ghost(r.get('job'), r.get('row'), AGENTS, r.get('since')),
                          'age_min': round(max(0, (NOW - a).total_seconds() / 60), 1)})
     jf_status = jobfile_status()
@@ -1675,7 +1677,15 @@ def main():
                   else 'deferred' if _s.startswith('deferred') else 'waiting_context' if _s == 'waiting-context'
                   else 'done' if _s.startswith('done') else 'running' if _s in ('running', 'claimed')
                   else 'pending' if _s == 'pending' else 'other')  # v44: pending-redo is counts.other (exact status), startswith put it in pending
-            _row = _bp.setdefault(_fam.group(1) if _fam else 'unlabelled',
+            # v54: by_pass used the raw family string while swarms fold via
+            # fam() — RECIPE-hadi done 0 beside swarm RECIPE-HADI done 58,
+            # LAYER-space vs LAYER-SPACE, CLK-ALL/CLK-2 split from CLK.
+            _famv = _fam.group(1) if _fam else 'unlabelled'
+            _pass = fam(_famv)
+            if _famv == 'CTX':
+                _idm2 = re.search(r'^id:\s*(\S+)', _h, re.M)
+                if _idm2: _pass = fam(_idm2.group(1)[4:].split('-')[0])
+            _row = _bp.setdefault(_pass,
                                   {'done': 0, 'done_unreviewed': 0, 'partial': 0, 'running': 0, 'pending': 0, 'skipped': 0, 'duplicate': 0, 'deferred': 0, 'waiting_context': 0, 'machine_checked': 0, 'other': 0})
             _row[_k] += 1
         if _bp:
@@ -1902,8 +1912,16 @@ def main():
             _ta = P + '/hq/TEAMWORK_AUDIT.md'
             _tl = mtime(_ta) if os.path.exists(_ta) else None
             _tage = max(0, round((NOW - _tl).total_seconds() / 60)) if _tl else None
+            _thq = 0  # v54: was null (blank tile) beside numeric origins
+            try:
+                _lo2 = NOW - datetime.timedelta(hours=1)
+                for _m2 in json.load(open(P + '/hq/HQ.json')).get('messages', []):
+                    try: _mt2 = datetime.datetime.strptime(str(_m2.get('at', ''))[:16], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+                    except Exception: continue
+                    if _mt2 >= _lo2 and 'Teamwork' in str(_m2.get('from', '')): _thq += 1
+            except Exception: pass
             snap['origins']['rows'].append({'origin': 'teamwork', 'label': 'Teamwork audit', 'last_activity': hm(_tl) if _tl else None,
-                'last_hour_jobs': None, 'age_min': _tage,
+                'last_hour_jobs': _thq, 'age_min': _tage,
                 'detail': f"last audit file change {hm(_tl) if _tl else 'none'} ({_tage} min ago); 30-min audit cadence",
                 'source': {'file': 'plans/hq/TEAMWORK_AUDIT.md', 'read_at': hm(NOW)},
                 'status': 'active' if _tl and _tl >= NOW - datetime.timedelta(minutes=45) else 'quiet', 'status_note': 'plans/hq/TEAMWORK_AUDIT.md mtime (30-min audit)'})
@@ -1974,6 +1992,21 @@ def main():
                         def __init__(s, a, b): s._g = (a, b)
                         def group(s, i): return s._g[i - 1]
                     _m = _M(_busy.group(2), _busy.group(1))
+                if not _m:
+                    # v54: format drifted again — 'slots 6 (6 busy: ...)',
+                    # 'busy: ... = 6/6', '(6/6 busy/running: ...)'. The x/y-only
+                    # scan fell back to 05:06 and read stale 151m / running
+                    # null at 07:37 while the LOG landed every minute at 6/6.
+                    _b2 = (re.search(r'slots (\d+) \((\d+) busy', _cand)
+                           or re.search(r'\((\d+)/(\d+) (?:busy|running)', _cand)
+                           or re.search(r'busy:[^|]*= (\d+)/(\d+)', _cand))
+                    if _b2:
+                        class _M2:
+                            def __init__(s, a, b): s._g = (a, b)
+                            def group(s, i): return s._g[i - 1]
+                        # 'slots N (M busy' groups are (slots, running); the
+                        # x/y forms are (running, slots).
+                        _m = _M2(_b2.group(2), _b2.group(1)) if _b2.re.pattern.startswith('slots') else _M2(_b2.group(1), _b2.group(2))
             if _m:
                 _last = _cand
                 break
