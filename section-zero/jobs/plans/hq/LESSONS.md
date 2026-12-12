@@ -905,3 +905,6 @@ HAND1782 gap was already closed in beat files (B068:101-102, B071:103) while job
 HAND gaps close only with ## HANDOFF rows in receiving beat (1784/1787/1789/1790 -> B073/B075a/B077/B078, 3 sourced rows each); single-line job claim = FAIL. Review 1782 PASS cites B068:101-102 B071:103 verified. Direct-token only, never connector push_files/Allow card.
 
 - **Lesson (2026-12-12 01:53 EST, HAND1782/1795-1803):** HAND review PASS only when handoff rows verified file:line both edges (B068:101-102/B071:103); FAIL rows redo by writing ## HANDOFF into beat files, not another single-line claim. Never connector push_files/approval; direct-token only.
+
+## L-076
+HAND1804 neighbours gap (B086>B087 skipping B086a-e, B086.md:99) closed only by ## HANDOFF rows in receiving beat B086a + decision who re-zooms; review 1809 FAIL, 1805/1807 already done at fresh-head re-assert (skip, never duplicate). Direct-token only, never connector push_files/Allow card.
