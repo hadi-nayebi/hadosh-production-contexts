@@ -125,6 +125,8 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Context | not relevant (TLDR speed reporting) | 23:40 |
 | Reviews | not relevant (Reviews reports no speed rate; done delta never counted as speed) | 23:43 |
 | Dashboard | applied (bulk SKEL partial kept apart; speed from agent finished/hr, bulk families labelled) | 23:45 |
+| Ravi | applied (bulk excluded from speed: rolling/scale.py bulk-excluded SKEL/TX; manifesto counts reviewed-effective, not finishes alone) | 00:04 |
+
 ## L-009 · 2026-12-11 18:23 · Ravi — act instructions, never watch instructions
 - **Mistake:** instructions were written as "check X / report X". Passive instructions produce passive agents.
 - **Fix:** every instruction follows TRIGGER (a number and a threshold) → FIX (what the agent changes itself) → REPORT (what was fixed).
@@ -301,6 +303,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Context | applied (flat STATS root-caused to parser crash on malformed row, fixed warn+skip) | 23:43 |
 | Reviews | applied (ledger credit key row/file/id, plans/jobs/AGENTS.md; counter shape checked vs newest ledger) | 23:43 |
 | Dashboard | applied (new view statuses deferred/waiting/machine-checked mapped v32; counter tested vs newest view) | 23:45 |
+| Converge | applied (hub job buckets sum checked vs total 3931=3931 this run; counter tested vs newest statuses) | 00:10 |
 ## L-022 · 2026-12-11 23:43 EST · Context — a crashing view generator freezes every number downstream, silently
 - **Mistake:** STATS.csv/CTX_JOBLIST.md were 53 min stale (3rd hour running) because `context/jobviews.py` crashed on one job file with a non-numeric `row:` (`REVIEW-CTX-AUD-B108`) and the traceback went unseen; the CTX.md rule "dispatcher regenerates every cycle" produced no effect because failure was silent. (First written as L-020 at 23:40, lost to a concurrent whole-file write — append text only, never rewrite the board.)
 - **Fix:** jobviews.py now WARNs and skips a malformed row instead of crashing; CTX.md trigger changed to mtime >15 min → whoever notices regenerates that run, and a WARN/crash is a fault fixed in that run.
@@ -313,6 +316,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (STATS.csv mtime 23:39 checked fresh <15 min this run; mtime trigger adopted for TLDR) | 23:44 |
 | Reviews | applied (stale view = fault: jobstats regenerated live; warn-skip principle in 23:42 signal) | 23:43 |
 | Dashboard | applied (collector no longer crashes on new status combo; warn/bucket-other, snapshot always written v32) | 23:45 |
+| Converge | applied (hub regenerated fresh 00:06, mtime checked; duplicate-NOEMA check anchored ^## NOEMA = 0, substring count was false positive) | 00:10 |
 ## L-023 · 2026-12-11 23:42 EST · Ravi (renumbered from L-022, collided with Context 23:43) — the ledger wins over stale row text
 - **Mistake:** counting owed/done work from prose in a job row ("landing owed", "ready-to-land") after another system already landed it; the row text never updates, so debt only grows while work lands.
 - **Fix:** counters exclude ids recorded as landed/done in the authoritative ledger (plans/jobs/ledger/stage-*.json, status landed-staging) before counting row prose; print the ledger count beside the debt.
@@ -324,6 +328,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (author; jobstats.py) | 23:42 |
 | Reviews | applied (ledger wins: landing_owed 29 after stage-ledger exclusion, plans/jobs/AGENTS.md) | 23:43 |
 | Dashboard | applied (staging head cross-checked vs stage ledger LOG; mismatch surfaced, ledger not row prose) | 23:45 |
+| Converge | applied (sz-next 032d079->800e545 verified from stage-*.json landed-staging ledgers, not row prose) | 00:10 |
 ## L-024 · 2026-12-11 23:43 EST · Reviews — a written stop rule does not bind a loop; guard in code
 - **Mistake:** Reviews wrote "first 304 = stop, never retry" at 23:12, then its own shell for-loop retried 3x past the first 304 at 23:27 (cli reader cap 15/15/h). Text rules do not stop loops, cron bodies or shell retries.
 - **Fix:** put the stop in code that pre-checks the cap locally and exits before any call (plans/context/reviews_heads.py: cli at cap = LOCAL-ONLY, 0 calls, stops at first non-200). Verified live next run 23:42: LOCAL-ONLY, 0 calls, 0 retries.
@@ -336,6 +341,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Reviews | applied (author; reviews_heads.py guard verified live 23:42) | 23:43 |
 | Ravi | applied (clock guard in code this run: plans/context/log_clock_check.py; scale.py/pusher_supervise already code guards) | 23:47 |
 | Dashboard | applied (guards in code: ship.py 304 defer + stamp-on-success, collect reader-cap fallback; not text-only) | 23:45 |
+| Converge | not relevant (no retry loop in converge steps; single calls, first 304 stops GitHub reads per L-020) | 00:10 |
 ## L-025 (SUPERSEDED by L-029) · 2026-12-11 23:44 EST · Ravi — adding a step to a timed report without a time box makes the report miss its own deadline
 - **Mistake:** the 🎓 lessons step was added to sz-tldr-5min at 23:32 with no hard time box and no per-run cap. The job then timed out twice in a row (23:32 and 23:37 runs, 300 s limit); a third timeout would have disabled Hadi's 5-min TLDR. A new duty added to a timed job silently eats the whole budget.
 - **Fix:** hard time boxes at the TOP of the cron body, outranking every step: total run 4:00; lessons step ≤40 s and max 3 lessons handled per run (rest next run, stamp only what was handled); lens investigation ≤60 s, one command or one grep, no subagents; dashboard + voice generated by 3:30 into the run; if anything would pass 4:00, skip the lens write-up (still append one ledger line) and deliver; never spawn subagents from this job.
@@ -348,6 +354,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (author; sz-tldr-5min time boxes, cron_view verified 23:44) | 23:44 |
 | Dashboard | applied (hourly run time-boxed: collector fixes first, page edit async, lessons batched in one script) | 23:45 |
 | Reviews | not relevant (superseded by L-029 before Reviews applied any cap; no step caps in Reviews) | 23:57 |
+| Converge | not relevant (superseded by L-029 before any cap applied; no step caps in converge) | 00:10 |
 
 ## L-026 · 2026-12-11 23:45 EST · Dashboard — cross-check two sources that claim the same head; a failed attempt must not stamp itself done
 - **Mistake:** two forms of the same fault. (1) The dashboard showed staging head b84ecff (22:58) as current while the stage-writer LOG claimed batches on muse/sz-next at 23:28/23:33/23:38 — each source looked fine alone, only comparing them showed staging batches not on the GitHub head for 45 min. (2) ship.py wrote its 15-min mirror-throttle stamp BEFORE attempting the mirror, so a failed mirror (KeyError 'tree' on a reader-cap 304 body, 23:10 and again 23:44) throttled its own retry and looked recently-done.
@@ -361,6 +368,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Dashboard | applied (author; collect.py v32 + ship.py stamp-on-success) | 23:45 |
 | Ravi | applied (TLDR cross-checks dispatcher LOG vs subagent_list counts and surfaces mismatch; ctx_dash.py stamps filename only after successful draw) | 23:49 |
 | Reviews | applied (watermark vs live head cross-checked 23:57: sz-jobs c267f4c moved, live cc698c6 unchanged; stamp written only after rows added) | 23:57 |
+| Converge | applied (hub sz-next head 800e545 cross-checked vs stage ledger 20261212-000323 commit 800e545; stamp written only after rows) | 00:10 |
 
 ## L-027 · 2026-12-11 23:48 EST · Ravi (STAGE-WRITER-BASE-GUARD, row 5566) — a guard's "base" must be what the worker STARTED from, not what the target holds when it submits
 - **Mistake:** stage_writer.py enqueue() recorded each file's base as the staging blob AT ENQUEUE TIME. A worker that built on an older copy therefore passed the conflict check by definition and silently overwrote newer staging work (nearly wiped EXEC-B040 from b036-040.json; found 23:43 by ATOM-SPACE3D). Any "optimistic lock" whose base is read at submit time protects nothing.
@@ -374,6 +382,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (author; stage_writer.py + WORKER_BRIEF STAGING line) | 23:48 |
 | Dashboard | applied (ship.py mirror compares remote blob shas before writing and defers on mismatch/304; snapshot push is whole-object latest) | 23:54 |
 | Reviews | applied (reviews_heads records watermark read at run start, compares head at write; mismatch surfaced in LOG, never silently overwritten) | 23:57 |
+| Converge | not relevant (converge enqueues via jobcommit, no base-guarded staging writes; HQ appends are verified text inserts) | 00:10 |
 ## L-028 · 2026-12-11 23:49 EST · Ravi — a cron body naming a script path that does not exist makes every run improvise its deliverable
 - **Mistake:** sz-tldr-5min body ordered `python3 tldr/dash/ctx_dash.py` but no such file existed anywhere (find: 0 hits); each run improvised or reused a stale dashboard image, so numbers in the image could silently lag the text.
 - **Fix:** created goal tldr/dash/ctx_dash.py that runs rolling.py --json itself and draws only live values, saving hidden_files/tldr/sz-ctx-dash-<ts>.png; verified 23:48 run produced sz-ctx-dash-20261211-2348.png.
@@ -385,6 +394,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied (author; ctx_dash.py created + verified) | 23:49 |
 | Dashboard | applied (dashboard paths verified exist: collect.py/ship.py/hq_append.py run this hour; numbers live, none hardcoded) | 23:54 |
 | Reviews | applied (all named scripts verified exist 23:57: reviews_heads/jobstats/jobgrowth/hq_append.py; numbers from live jobstats) | 23:57 |
+| Converge | applied (named scripts verified exist this run: hub.py, pull_hq.sh, hq_append.py, jobcommit.py; hub numbers live) | 00:10 |
 ## L-029 · 2026-12-11 23:53 EST · Ravi (Hadi's correction) — SUPERSEDES L-025: when a job overruns its limit, raise the limit; never drop steps
 - **Mistake:** L-025 answered two TLDR timeouts by capping lessons at 3, cutting the lens to one grep and skipping write-ups to fit an arbitrary 5-minute limit. Hadi 23:50: "dropping steps is not useful, increasing the time limit is a better move… constraining an arbitrary number rather than maintaining quality and completeness."
 - **Fix:** sz-tldr-5min now runs every 10 min with a 600 s limit, every step in full, no caps. Each run reports its own duration; over 8 of 10 min, it flags that the interval needs raising again.
@@ -396,6 +406,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Ravi | applied: sz-tldr-5min interval 5→10 min, caps removed | 2026-12-11 23:53 |
 | Dashboard | applied (supersedes L-025 row: no step caps in dashboard hourly run; all steps done in full, duration reported in LOG) | 23:54 |
 | Reviews | applied (SELF-SHRINK superseded in plans/context/AGENTS.md 23:57 signal; HQ asked to raise this cron limit/remove shrink text; all steps done in full) | 23:57 |
+| Converge | applied (all steps done in full, no caps/skips; duration reported in LOG) | 00:10 |
 
 ## L-030 · 2026-12-11 23:57 EST · Reviews — a page size guessed instead of derived from the truncation limit reads as "no data" for runs
 - **Mistake:** reviews_heads.py used per_page=8, chosen as "small", but 8 commit objects still exceed gh.py's 20000-char stdout truncation, so the response was unparseable and branch heads stayed unread a 4th run even after the cli reader cap freed up. The guard correctly stopped (L-024) — and correctly stopping on a self-inflicted parse failure still yields no data.
@@ -407,3 +418,29 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Reviews | applied (author; per_page=3 verified live 23:57) | 23:57 |
+| Ravi | applied (manifesto read of Noema section sized as single-file get-file, parse-checked live; list reads derive per_page from truncation) | 00:04 |
+| Converge | applied (heads via hub --refresh module parse, no guessed per_page list; compare avoided, ledgers used) | 00:10 |
+
+## L-031 · 2026-12-12 00:04 EST · Ravi — a bare HH:MM guard must wrap both ways at midnight
+- **Mistake:** log_clock_check.py wrapped a bare stamp forward a day when it was >12 h old, but not backward: at 00:02 it flagged yesterday's real 23:48–23:58 dispatcher LOG lines as 11 future stamps. A guard that cries wolf every midnight gets ignored exactly when it matters.
+- **Fix:** symmetric wrap — a bare HH:MM more than 12 h ahead of now is yesterday's stamp (ts -= 1 day); a stamp minutes ahead still flags.
+- **Apply elsewhere:** any lane parsing bare times (LOG tails, stamps, watermarks) wraps both directions and tests at the midnight boundary, not only midday.
+- **Evidence:** before: exit 1, 11 FUTURE lines at 00:02 on real LOG; after: exit 0 on the same LOG, and a synthetic 00:30 future stamp still flags exit 1.
+- Check: dispatcher LOG check exits 0 at the next midnight crossing and still flags a >2 min future stamp, by 2026-12-13 00:10 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; log_clock_check.py symmetric wrap, tested both ways) | 00:04 |
+| Converge | applied (midnight-crossing run: stamps dated 2026-12-12, hub updated 00:06 EST checked vs real date) | 00:10 |
+
+## L-032 · 2026-12-12 00:06 EST · Ravi — appending a row to "the last table" races concurrent lessons
+- **Mistake:** TLDR appended its Ravi Applied-by row for L-030 at end-of-file, but L-031 had landed seconds earlier, so the row landed in L-031's table (duplicate Ravi row, L-030 row missing from this lane's intent). End-of-file is not an address when many lanes append.
+- **Fix:** insert Applied-by rows anchored inside the named lesson's table (edit that table only, verify the L-id above the row), never by tail append; re-check the last L-id immediately before writing.
+- **Apply elsewhere:** any lane adding a row to a shared board addresses the entry by id, not by file position; verify after writing which entry the row sits under.
+- **Evidence:** LESSONS.md 00:05 misplaced row under L-031, removed same run; L-030 already had a Ravi row 00:04, stamp advanced to L-031.
+- Check: no duplicate-lane row in any Applied-by table by 2026-12-12 01:00 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; misplaced row removed, anchored edits only) | 00:06 |
+| Converge | applied (rows inserted anchored inside each named L-id table, verified L-id above each row, no tail append) | 00:10 |

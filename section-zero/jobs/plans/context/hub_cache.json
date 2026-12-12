@@ -1,5 +1,5 @@
 {
- "refreshed": "2026-12-11 23:35 EST",
+ "refreshed": "2026-12-12 00:06 EST",
  "branches": [
   "archer-stage3d",
   "archer-video-study",
@@ -107,9 +107,9 @@
    "msg": "FIX-6R: revert Noema FIX-6 closing-atlas x shift so B020 booklet sits beside the"
   },
   "muse/sz-jobs": {
-   "sha": "63222e8",
-   "date": "2026-12-12T04:34:37Z",
-   "msg": "batch 23:34:34: 41 jobs (+2127 -160 lines, 128 files)"
+   "sha": "03b7d8e",
+   "date": "2026-12-12T05:04:44Z",
+   "msg": "batch 00:04:42: 10 jobs (+414 -25 lines, 33 files)"
   },
   "muse/sz-dashboard": {
    "sha": "28e1212",
@@ -172,12 +172,66 @@
    "msg": "EXEC-B036-PARITY-R2: Speed axis from the origin at cut time; boat hulls on cut g"
   },
   "muse/sz-next": {
-   "sha": "032d079",
-   "date": "2026-12-12T04:33:17Z",
-   "msg": "staging batch 23:33:17: 2 jobs, 6 files"
+   "sha": "800e545",
+   "date": "2026-12-12T05:03:21Z",
+   "msg": "staging batch 00:03:21: 2 jobs, 7 files"
   }
  },
  "recent_jobs": [
+  {
+   "sha": "03b7d8e",
+   "date": "2026-12-12T05:04:44Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:04:42: 10 jobs (+414 -25 lines, 33 files)"
+  },
+  {
+   "sha": "a6af444",
+   "date": "2026-12-12T05:01:39Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 00:01:37: 7 jobs (+311 -25 lines, 26 files)"
+  },
+  {
+   "sha": "bbe3237",
+   "date": "2026-12-12T04:58:42Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:58:40: 6 jobs (+183 -15 lines, 20 files)"
+  },
+  {
+   "sha": "454d8f5",
+   "date": "2026-12-12T04:55:40Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:55:37: 17 jobs (+885 -52 lines, 61 files)"
+  },
+  {
+   "sha": "5a210c7",
+   "date": "2026-12-12T04:49:36Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:49:34: 11 jobs (+731 -34 lines, 34 files)"
+  },
+  {
+   "sha": "bfb4022",
+   "date": "2026-12-12T04:46:30Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:46:29: 15 jobs (+766 -48 lines, 40 files)"
+  },
+  {
+   "sha": "48f12ef",
+   "date": "2026-12-12T04:43:35Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:43:33: 10 jobs (+1049 -184 lines, 38 files)"
+  },
+  {
+   "sha": "b7f5994",
+   "date": "2026-12-12T04:40:36Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:40:35: 9 jobs (+422 -89 lines, 31 files)"
+  },
+  {
+   "sha": "7d9270a",
+   "date": "2026-12-12T04:37:34Z",
+   "who": "Muse (Ravi)",
+   "msg": "batch 23:37:33: 9 jobs (+580 -111 lines, 34 files)"
+  },
   {
    "sha": "63222e8",
    "date": "2026-12-12T04:34:37Z",
@@ -243,60 +297,6 @@
    "date": "2026-12-12T04:04:32Z",
    "who": "Muse (Ravi)",
    "msg": "batch 23:04:31: 10 jobs (+192 -33 lines, 12 files)"
-  },
-  {
-   "sha": "1e33ae8",
-   "date": "2026-12-12T04:01:33Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 23:01:31: 15 jobs (+213 -34 lines, 20 files)"
-  },
-  {
-   "sha": "0d74275",
-   "date": "2026-12-12T03:58:33Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 22:58:32: 6 jobs (+78 -13 lines, 7 files)"
-  },
-  {
-   "sha": "0a57c9d",
-   "date": "2026-12-12T03:55:31Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 22:55:30: 6 jobs (+93 -15 lines, 8 files)"
-  },
-  {
-   "sha": "849a56f",
-   "date": "2026-12-12T03:52:35Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 22:52:33: 35 jobs (+1447 -279 lines, 80 files)"
-  },
-  {
-   "sha": "de1df88",
-   "date": "2026-12-12T03:49:40Z",
-   "who": "Muse (Ravi)",
-   "msg": "batch 22:49:37: 39 jobs (+3930 -330 lines, 148 files)"
-  },
-  {
-   "sha": "a4672c5",
-   "date": "2026-12-12T03:33:25Z",
-   "who": "Muse (Ravi)",
-   "msg": "SWEEP-2233 sync/done: push 4 drifted text files (+76 -34 lines AGENTS.md AGENTS.md HQ.json"
-  },
-  {
-   "sha": "d3c3842",
-   "date": "2026-12-12T03:33:21Z",
-   "who": "ravi",
-   "msg": "SKEL-FIX-B086a-WORDS plan/pending: pending: ASR word mismatch B086a (SKEL-ASR) (+32 -0 lin"
-  },
-  {
-   "sha": "7883532",
-   "date": "2026-12-12T03:33:19Z",
-   "who": "ravi",
-   "msg": "SKEL-FIX-B082b-WORDS plan/pending: pending: ASR word mismatch B082b (SKEL-ASR) (+32 -0 lin"
-  },
-  {
-   "sha": "d56ca7e",
-   "date": "2026-12-12T03:33:16Z",
-   "who": "ravi",
-   "msg": "SKEL-FIX-B073-WORDS plan/pending: pending: ASR word mismatch B073 (SKEL-ASR) (+32 -0 lines"
   }
  ],
  "merge": {
@@ -365,8 +365,8 @@
   "muse/sz-beat-B036-parity": "20f0e19eeae61a182104c28c09d9818be578359a",
   "muse/sz-beat-B040": "6bcf6c53821f6d8b33548829302d1c60496d7f54",
   "muse/sz-dashboard": "28e121274861588676079e1604dacecee06f6be2",
-  "muse/sz-jobs": "63222e8059b379b13d86fc890d09a89d10c63485",
-  "muse/sz-next": "032d079fc45e130d328aae5ee346cfc17ce87fee",
+  "muse/sz-jobs": "03b7d8eea086b55c0c6184dbd35785e45db83cb2",
+  "muse/sz-next": "800e545aedfa60fcab56e642e1eadc19ebb57cdb",
   "muse/sz-noema-ctx": "8c45088e6d3adb586cbafd8ec97533e49eb9f344",
   "quadrillion/november-2026": "fcb30c5dfc950e0d566187737e9d0c7ba79f42b3",
   "quadrillion/rack-replay-dialogue": "011d63afe41f7a08af8a3e47cf94846c3034843f",

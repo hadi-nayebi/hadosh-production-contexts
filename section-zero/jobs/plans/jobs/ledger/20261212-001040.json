@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "MANIFESTO-0000",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5617.md",
+   "manifesto/20261212-00.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797052078.2861202
+ },
+ {
+  "job_id": "TLDR-0005-HQ-ACK",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/5618.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "ack 4 HQ reports + L-032 lesson",
+  "enqueued_at": 1797052123.2334602
+ },
+ {
+  "job_id": "SWEEP-0010",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hub_cache.json"
+  ],
+  "lines_added": 95,
+  "lines_removed": 95,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
