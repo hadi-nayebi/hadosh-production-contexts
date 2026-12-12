@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "SKEL-FIX-B075a-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6001.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review: effective yes \u2014 gaps 0.650/0.650 measured, 370+6 shift only, captions clock ok, validator 0",
+  "enqueued_at": 1797064765.1042752
+ },
+ {
+  "job_id": "ATOM-B050-2-FIXGRADE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5962.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes \u2014 landed f6e3d425 one-line node grade = exact inverse of 250.635 (err 4.7e-7), stills match",
+  "enqueued_at": 1797064836.7086463
+ },
+ {
+  "job_id": "ATOM-B059-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3656.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review: plan effective yes (new3/dup2/wrong2: caption-window time, b056 flag direction); LAYER-B059-1..4 waiting-context",
+  "enqueued_at": 1797064890.3230243
+ },
+ {
+  "job_id": "EXEC-ATOM-B045-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5917.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: yes \u2014 black ends at B045 onset, flower visible 296.5+; clock error fixed by 5982",
+  "enqueued_at": 1797064901.6491284
+ },
+ {
+  "job_id": "SYNC-MERGE-0342",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5961.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0342",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

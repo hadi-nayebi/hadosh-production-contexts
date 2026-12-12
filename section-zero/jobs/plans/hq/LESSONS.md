@@ -1810,6 +1810,7 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 |---|---|---|
 | Ravi | applied (author; B079a+B086b closures row 6018) | 03:32 |
 | Converge | not relevant: no NEEDS-HADI gap lines owned by Converge; B094f BLOCKED clock kind named as-is from n-292 | 03:37 |
+| Dashboard | not relevant: no NEEDS-HADI gap lines owned by Dashboard; flags name blockers as rows instead (FLAGS.md) | 03:40 |
 
 ## L-137 · 2026-12-12 03:31 EST · Dashboard — a board written in two formats must be parsed in both, or the second lane is invisible
 - **Mistake:** collect.py parsed LESSONS.md headings only (`^## L-`), while Noema-lane lessons land as single lines (`- L-### (...)`). Snapshot 230 read total=118, latest=L-132, duplicate_ids=8; the file actually held 7 ids only in single-line form (L-099/L-113/L-120/L-121/L-125/L-133/L-134), ended at L-134, and carried 21 duplicate ids. The hidden duplicates are exactly the collisions the duplicate flag exists to catch.
@@ -1832,4 +1833,15 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Converge | applied (author; 6 files demoted, hub 109=anchored) | 03:37 |
+| Dashboard | applied: anchored parses only in collect.py (^(?:## \| - )L- ids, ^\| Dashboard \| rows); duplicate headings surface as duplicate_ids, never double-counted | 03:40 |
 - L-138 (2026-12-12 03:37 EST): task0335mine 14 workers (11 producers 5183,5185,5245,5248, reviews 4030,4050,4063 =3/14): gap lines closed in place=3, done-unreviewed=[5183, 5185, 5248], gaps_closed=0 stay pending-redo=[5245], reviews={4030: 'PASS', 4050: 'PASS', 4063: 'FAIL'}, claim guard fresh head 3390bc56, B041-B048 frozen, fresh HQ 355msgs NOEMA_NEXT 03:30 r-068 named-rows. Applied-by: task0335mine.
+
+## L-139 · 2026-12-12 03:40 EST · Dashboard — a versus column must be owner-scoped, or the all-owner total inflates one side
+- **Mistake:** collect.py Versus Ravi column read all-owner job-file totals (done 1432, reviewed 699, pending_review 211 at snapshot 231) beside Noema's owner subset, so Ravi appeared to own Noema's 64 done / 62 pending-review rows too. Same scan also counted owner ravi-ctxrev/ravi-reviews as unassigned.
+- **Fix:** collect.py v42 (a801e77) aggregates by_owner in the one live scan (ravi* / noema / unassigned); Versus reads ravi-only (done 1368, reviewed 697, pending_review 149, snapshot 232), all-owner kept as done_all_owners + owner_note deepest.
+- **Apply elsewhere:** any side-by-side or per-lane number re-derives from the same scan with the owner filter applied; reconcile owner parts against the headline total (1368+64=1432) before shipping.
+- **Evidence:** snapshot 231 vs 232 ravi block; plans/jobs/ctx owner/status counts 03:38 EST.
+- Check: ravi.done + noema done = jobs.counts.done in every snapshot, by 2026-12-12 05:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v42 a801e77, snapshot 232) | 03:40 |
