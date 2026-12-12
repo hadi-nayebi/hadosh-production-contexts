@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "UNIT-NARR-U01",
+  "author": "ravi",
+  "files": [
+   "context/B001.md",
+   "jobs/ctx/6016.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B001.md": [
+    26024,
+    26024
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "Unit 1 opening narrative v2, checked against cut frames",
+  "enqueued_at": 1797064026.3401675
+ },
+ {
+  "job_id": "TLDR-0227-R",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "jobs/ctx/5953-R.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B041.md": [
+    55789,
+    57732
+   ]
+  },
+  "steps": [
+   "observe/done-unreviewed: re-close B041 handover (D6, gap before 0.65 staged) + gaps[0] staging offset +13.51 s; gaps_open 2->0"
+  ],
+  "stage": "observe",
+  "status": "done",
+  "what": "review: REVIEW-5953-R effective yes \u2014 L24/L64 sourced (D6 + staged blob 1087c50a, +13.513 s), gap-after open, Noema L241 +0.39 s conflict flagged",
+  "enqueued_at": 1797064029.532011
+ },
+ {
+  "job_id": "SKEL-FIX-B075a-R",
+  "author": "ravi",
+  "files": [
+   "context/RUNTIME_BUDGET.md",
+   "jobs/ctx/6001.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "RUNTIME_BUDGET.md": [
+    1999,
+    2290
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done-unreviewed",
+  "what": "B075a gaps 0.650/0.650: B076+ +0.721052s chain shift enqueued (1797064106304), runtime 804.360",
+  "enqueued_at": 1797064135.9194434
+ }
+]
