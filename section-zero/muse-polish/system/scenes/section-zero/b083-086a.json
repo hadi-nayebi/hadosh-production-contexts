@@ -47,6 +47,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b084-void",
+      "why": "shared computer-void space under B084 language-space charts, replacing skeleton black (LAYER-B084-1; plans/context/B084.md:101 style cite + plans/context/b081-085.style.md:6 void-plate background, not beige)"
+     },
+     {
       "layer": "skel-cap-b084",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -191,6 +195,44 @@
      566.056573
     ],
     "why": "LAYER-B083-1 (row 3397, taken from Noema): computer void under B083, replacing skeleton black with the settled inside-computer space. Sources: plans/context/B083.md:438 asset.void-plate (stage 4 inside-computer void, MISSING under B083, asset computer-void defined b046-050.json, graded node example there; cut@537.2 corner near-black teal) and B083.md:87 style cite; plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere, beige prototype only). Precedent b077-void/b080-void/b081-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a and before caption cards. time = film [561.098135, 568.189906] - 2.133333 (root picture clock) = [558.964802, 566.056573]: beat B083 start to skel-cap-b083 card end (beat end 567.939906 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B083 card, under the B082d card tail (skel-cap-b082d ends 559.214802), so no black flash at B082d>B083; at B083>B084 the void ends exactly as skel-cap-b084 starts (566.056573), stepping to B084's still-black skeleton until LAYER-B084-1. Arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
+   },
+   {
+    "id": "b084-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [
+     1.002004,
+     0,
+     0,
+     0,
+     0.046593,
+     0,
+     0.995124,
+     0,
+     0,
+     0.043387,
+     0,
+     0,
+     0.983961,
+     0,
+     0.069664,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     565.806573,
+     571.301406
+    ],
+    "why": "LAYER-B084-1 (row 3403): computer void under B084, replacing skeleton black with the settled inside-computer space and closing the B083>B084 void->black seam left by LAYER-B083-1. Sources: plans/context/B084.md:101 style cite (b081-085.style.md collection sheet: void plate) and B084.md:33-38 PICTURE (12 language local charts fanning out in language space, ARC-12); plans/context/b081-085.style.md:6 background row (inside-computer void plate, NOT beige stage; render.py loads Computer-void-start.png, every frame starts from that void copy) + rule 1 at b081-085.style.md:20 (void plate everywhere for B083-B085, beige prototype only). Precedent b077-void/b080-void/b081-void/b083-void: asset computer-void, full-frame box [0,0,1280,720], identical grade matrix, inserted after skel-black-b083-086a (here directly after b083-void) and before caption cards. time = film [567.939906, 573.434739] - 2.133333 (root picture clock) = [565.806573, 571.301406]: beat B084 start to skel-cap-b084 card end (beat end 573.184739 + 0.25 s card overrun), so the card does not step void->black under itself; void starts 0.25 s before the B084 card, under the B083 card tail and overlapping the identical b083-void plate, so no black flash at B083>B084; at B084>B085 the void ends exactly as skel-cap-b085 starts (571.301406), stepping to B085's still-black skeleton until LAYER-B085-1. Charts/arrows/surface/glow/labels are later LAYER jobs; no camera, wording, timing or audio change."
    },
    {
     "id": "skel-cap-b083",

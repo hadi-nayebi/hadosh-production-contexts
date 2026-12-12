@@ -120,6 +120,10 @@
    "visual": {
     "layers": [
      {
+      "layer": "b079a-void",
+      "why": "shared computer-void space under B079a, sphere grows from and returns to the fan on it (LAYER-B079a-1)"
+     },
+     {
       "layer": "skel-cap-b079a",
       "why": "skeleton caption card on black (placeholder)"
      }
@@ -197,6 +201,23 @@
      496.484386
     ],
     "why": "LAYER-B077-1-R: shared computer void under B077, kept not re-established (context/B077.md space.decision/space.continuity/space.camera rows, row 3331: keep shared b076-080 void, frozen pose, 0 camera moves B076-B078, cut zoom-out is drift/defect; b076-080.style.md void background + camera rows). No void node existed in this fragment (only skel-black + caption cards), so added following b060-void/b061-void precedent: asset computer-void (registered b046-050.json), full-frame box, same grade matrix (inverse of root grade hold), after skel-black and before caption cards. time = beat B077 film [492.027719, 498.617719] - 2.133333 (node clock). No new motion, no camera move; cabin/manor, arrows and labels are later LAYER jobs."
+   },
+   {
+    "id": "b079a-void",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     510.084386,
+     515.674386
+    ],
+    "why": "LAYER-B079a-1: shared computer void under B079a, replacing skeleton black (plans/context/b076-080.style.md void background row near-black teal-black + rule 4: B079a (new, no cut picture) inherits this sheet whole, same void/palette/origin, graded to one brightness level; plans/context/B079a.md HANDOFF handoff_in + DECIDED entry/exit picture: grows from and returns to the fan on the void, hands B080 its fan). Closes the black->void step at B079a>B080 (reviewer: B079a side luma 4.58 through film 517.5). Follows b077-void/b080-void precedent in this fragment: asset computer-void (registered b046-050.json), full-frame box, identical grade matrix, after skel-black and before caption cards. time = beat B079a film [512.217719, 517.807719] - 2.133333 (node clock), ending exactly where b080-void starts (515.674386), no gap/overlap. B079 (film 504.887719-512.217719) is still black, so the black->void seam now sits at B079>B079a (film 512.217719) until LAYER-B079-1. No new motion, no camera move; stems/sphere, arrows, labels are later LAYER jobs."
    },
    {
     "id": "b080-void",
