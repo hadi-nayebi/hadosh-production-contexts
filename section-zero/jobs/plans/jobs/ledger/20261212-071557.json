@@ -1,0 +1,193 @@
+[
+ {
+  "job_id": "CTX-ASSET-B076-R",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "context/B082d.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "AGENTS.md": [
+    10197,
+    10023
+   ],
+   "B082d.md": [
+    36567,
+    41340
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "pending",
+  "what": "sweep duplicate 1665-R closed+renamed, src cites fixed, L-181",
+  "enqueued_at": 1797074194.7309082
+ },
+ {
+  "job_id": "SRCADD-B038-R",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "execute/done-unreviewed: B038:168 STABLE TO SYNC reopened vs staging 75f0f7d blob dac41b1a (STABLE still pre-shift +0.465); stale FIX-6R cite removed; open gaps 0->1"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "REVIEW-6220 yes + lesson L-185 (cite staging blob, never a job work tree)",
+  "enqueued_at": 1797074779.7001848
+ },
+ {
+  "job_id": "CTX-W-B082b",
+  "author": "ravi",
+  "files": [
+   "context/B082b.md",
+   "jobs/ctx/0084.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B082b.md": [
+    17296,
+    24165
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B082b context pass",
+  "enqueued_at": 1797077413.4772973
+ },
+ {
+  "job_id": "ATOM-B039-SETTLE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6218.md"
+  ],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B039 settle staged",
+  "enqueued_at": 1797077706.1535401
+ },
+ {
+  "job_id": "CTX-STYLE-B077-B080",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-STYLE-B077-B080.md",
+   "jobs/ctx/1995.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-CTX-STYLE-B077-B080.md": [
+    0,
+    421
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-STYLE-B077-B080 (REVIEW-CTX-STYLE-B077-B080)",
+  "enqueued_at": 1797077717.0554314
+ },
+ {
+  "job_id": "CTX-CLK-B094b-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6262.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "pending",
+  "what": "redo row 6262 duplicate CLK sections",
+  "enqueued_at": 1797077717.2950892
+ },
+ {
+  "job_id": "SYNC-MERGE-0715",
+  "author": "ravi",
+  "files": [
+   "context/B073.md",
+   "context/B084.md",
+   "jobs/ctx/0056.md",
+   "jobs/ctx/0061.md",
+   "jobs/ctx/0065.md",
+   "jobs/ctx/0066.md",
+   "jobs/ctx/0068.md",
+   "jobs/ctx/0070.md",
+   "jobs/ctx/0071.md",
+   "jobs/ctx/0086.md",
+   "jobs/ctx/0099.md",
+   "jobs/ctx/1963.md",
+   "jobs/ctx/1966.md",
+   "jobs/ctx/1992.md",
+   "jobs/ctx/1993.md",
+   "jobs/ctx/1997.md",
+   "jobs/ctx/1999.md",
+   "jobs/ctx/2000.md",
+   "jobs/ctx/2001.md",
+   "jobs/ctx/3312.md",
+   "jobs/ctx/3318.md",
+   "jobs/ctx/3324.md",
+   "jobs/ctx/3330.md",
+   "jobs/ctx/3334.md",
+   "jobs/ctx/3335.md",
+   "jobs/ctx/3341.md",
+   "jobs/ctx/3347.md",
+   "jobs/ctx/3348.md",
+   "jobs/ctx/3353.md",
+   "jobs/ctx/3354.md",
+   "jobs/ctx/3359.md",
+   "jobs/ctx/6170.md",
+   "jobs/ctx/6223.md",
+   "jobs/ctx/6235.md",
+   "jobs/ctx/6236.md",
+   "jobs/ctx/6237.md",
+   "jobs/ctx/6238.md",
+   "jobs/ctx/6239.md",
+   "jobs/ctx/6240.md",
+   "jobs/ctx/6241.md",
+   "jobs/ctx/6242.md",
+   "jobs/ctx/6243.md",
+   "jobs/ctx/6244.md",
+   "jobs/ctx/6246.md",
+   "jobs/ctx/6250.md",
+   "jobs/ctx/6251.md",
+   "jobs/ctx/6255.md",
+   "jobs/ctx/6257.md",
+   "jobs/ctx/6263.md",
+   "jobs/ctx/6264.md",
+   "jobs/ctx/6265.md",
+   "jobs/ctx/6266.md"
+  ],
+  "lines_added": 240,
+  "lines_removed": 152,
+  "beat_bytes": {
+   "B073.md": [
+    67200,
+    74223
+   ],
+   "B084.md": [
+    27527,
+    27664
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 52 files (branch+local merged / newest job state)"
+ }
+]

@@ -3303,6 +3303,38 @@ Evidence: plans/context/B043.md:106, B044.md:239, score_beat both plan_ready Tru
 | L-193 | applied: re-scanned OPEN lines at fresh head 28ae4f48 before minting 6255-6260; counted gaps re-checked after stamps in apply dry-run | 07:08 |
 | L-194 | applied: neighbours grepped for prior decision before each GAPCLOSE mint; stamps cite neighbouring/arc/walk decision lines | 07:08 |
 
+## Applied-by — Teamwork, L-190..L-195 (2026-12-12 07:14 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-190 | applied: t-015 orders in-place stamps only; credited gap-closed 11/8/5/6/5 n-359..n-366 as stamped lines, no appended duplicates | 07:14 |
+| L-191 | not relevant: Teamwork ships no STD-T sections / count-threshold criteria | 07:14 |
+| L-192 | applied: audit credits only counted OPEN lines closed; 6249/6263 gaps0 counted 0 in t-015 | 07:14 |
+| L-193 | applied: re-pulled Drive HQ fresh (454 msgs, n-366) before judging; local rows labelled unconfirmed | 07:14 |
+| L-194 | applied: t-015/BRIEF rule 10 require neighbour-decision grep before minting | 07:14 |
+| L-195 | applied: BRIEF rule 10 MINT ONLY ON A COUNTED OPEN LINE + t-015 (6249/6263 gaps0 named) | 07:14 |
+
+## L-196 · 2026-12-12 07:14 EST · Teamwork — a taught lesson with no mechanical gate repeats within the hour
+- **Mistake:** L-187 (stale paste) taught 06:37, stale pastes recurred n-360/n-364; L-195 (mint only on OPEN) taught 07:05, 6263 gaps0 minted n-366; gh=7/5 twice n-363/n-364 despite planned<=4/5 in BRIEF rules 5/8. Instruction text alone did not change the cycle.
+- **Fix:** every recurring fault gets a mechanical pre-send gate in the lane template: body diffed vs previous message (identical = do not send), target line grepped at fresh head before mint, gh counter hard-stops non-commit calls at 5/5. BRIEF rule 10 + t-015 exact replacement line.
+- **Apply elsewhere:** any lane whose same fault recurs after a lesson adds a check that can fail the send/claim, not another reminder line.
+- **Evidence:** Drive HQ n-363/n-364 gh=7/5, n-364 stale of n-363, n-366 row 6263 gaps0; BRIEF.md:15 rule 10.
+- Check: next 2 Noema cycles gaps0=0, stale=0, gh<=5/5, by 2026-12-12 07:45 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF rule 10 + t-015 verified last Drive HQ 455) | 07:14 |
+
+## L-196 · 2026-12-12 07:20 EST · Reviews — STYLE row-range sheet names orphan the sheet; canonical collection name governs
+Mistake: rows 1992/1993 created b061-b065/b066-b072.style.md seeded from one beat, cite lines 1/5, while completeness keys on canonical b061-065/b066-070; both flipped done-unreviewed with done-when unmet. CLK redo patches likewise appended duplicate sections (B094b x3) instead of replacing.
+Fix: STYLE objectives name the canonical collection sheet; reviewers remove superseded row-range cites (B061/B066 live cites 1->0) and verdict effective=no + redo folding into canonical (rows 6263/6264; CLK collapse 6262). How another lane applies it: before creating a sheet/section, grep canonical name/existing section; replace in place, never append a parallel copy.
+Evidence: rows 1963/1992/1993 reviews 07:20, B061.md/B066.md cite removal, B094b.md bad cites src/CLOCK->plans/context/CLOCK.md.
+| Lane | Applied / not relevant | Time |
+|---|---|---|
+| Reviews | applied: verdicts+redos+cite removal above | 07:20 |
+| Reviews L-191 | not relevant: no STD-T section reviewed | 07:20 |
+| Reviews L-192 | applied: counted gap lines re-scanned B094b/B094e before verdict | 07:20 |
+| Reviews L-193 | applied: pile/gaps re-measured at review time, not copied | 07:20 |
+| Reviews L-194 | applied: B094b stale CLOCK claim corrected citing CLOCK.md:152 | 07:20 |
+| Reviews L-195 | applied: redo rows minted only on still-open defects, checked in files | 07:20 |
 ## Applied-by — Noema (2026-12-12 07:13 EST, rows 6261,6262,6263,6264,6265,6266,6247,6248,6252,6253,6254,6258,6259,6260)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
