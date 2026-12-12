@@ -1,0 +1,12 @@
+# CTX-CODE-B039-R-R — row 5590, redo of CTX-CODE-B039-R (cause: 0 new facts, re-tags only)
+Start 2026-12-11 23:57 EST, end 2026-12-12 00:00 EST. Source = ChatGPT code assets-intake/flower/flower.py (65 lines), flower/scene/style.py (10 lines); plate boxes recomputed with PIL 10.2 + /usr/share/fonts/truetype/noto/NotoSans-Regular.ttf (work/5590/plates.py → plates.txt, gaps.txt, nudge.py).
+Cause fixed: grepped B039.md first; no re-paste of visual[7]/[8]/assets_available[1] or PICTURE rows 91–106. Added 4 NEW PICTURE rows (plate padding/ink-bbox spec + measured sizes, carried pair fully drawn at reveal, draw order/leader under plate, 13th label lands 5.00 = cut 265.14), closed THIRTEEN-ARROW gap and ASSET text-chip half, and found that the 17:22 "rule 5 passes narrowly" row was WRONG (centre-distance estimate) — marked WRONG in place, new OPEN CLUTTER gap, 2 PROPOSED (tested JSON centre nudges; uniform plate height).
+STATS new_items=8 sourced_items=8 events_added=0 gaps_closed=2 duplicates=0 playbook_defects=1 json_writes=0 plan_ready=no
+playbook defect: spacing checks done on centre distances (CTX-C-B039-PASTE) instead of drawn boxes — CLUTTER rule 5 checks must recompute the box from the plate() code (textbbox + pad), not estimate.
+CLAIMS:
+1. Plate box = text ink bbox with anchor 'mm' on locations[n], padded (−8,−4,+8,+5), rounded r5 — src: flower/flower.py:19-21 (def plate, line 20 bb=(b[0]-8,b[1]-4,b[2]+8,b[3]+5))
+2. Font NotoSans Regular 32 → plates 97–177 px wide, 27 (canoe)–42 px high; speedboat (256,18,431,60), houseboat (283,462,460,496) — src: flower/scene/style.py:4; flower/flower.py:17,20; work/5590/plates.txt
+3. speedboat/houseboat (i<2): u=1, leader k=E(1,.45,1)=1, plate k=1 → fully drawn from first reveal frame, only 11 animate — src: flower/flower.py:29,36-37,44
+4. Arrows/leaders loop (:28) precede plates loop (:43); leader target = plate centre → leader end hidden under plate; carrack plate overlaps galleon's corner 16×2 px — src: flower/flower.py:28,37-39,43-48; work/5590/gaps.txt
+5. Cutter plate full at scene 3.80+1.20 = 5.00 = cut 265.14, matches cut chip-cutter full 265.1 → 2 carried + 11 new = 13 arrows/13 labels (THIRTEEN-ARROW closed) — src: flower/flower.py:29,44; context/B039.md ## EVENTS cutter chip row
+6. Rule 5 fails: longship–trireme 5 px, yacht–longship 5 px, speedboat top y=18, hovercraft top y=32 (< safe y 36); nudged centres give min gap 24 px, 0 outside safe area — src: plans/knowledge/CLUTTER.md:12; work/5590/nudge.py

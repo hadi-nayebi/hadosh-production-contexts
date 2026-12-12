@@ -6,7 +6,7 @@ branches retried 3 more times at 23:27 (cli 15/15/h, core.remaining 4810).
 A written rule does not bind a loop; this script does:
   1. Pre-checks ghbudget readers.json locally -- cli at cap = 0 API calls,
      prints LOCAL-ONLY and exits 0.
-  2. Otherwise calls gh.py sequentially, per_page=8, and STOPS at the
+  2. Otherwise calls gh.py sequentially, per_page=3, and STOPS at the
      first 304/non-200. Never loops past a refusal.
 Usage: reviews_heads.py [branch ...]   (default: the 4 review branches)
 """
@@ -42,7 +42,7 @@ def main():
         out = subprocess.run(
             ["python3", GH, "get",
              f"/repos/hadi-nayebi/hadosh-production-contexts/commits"
-             f"?sha={b}&per_page=8"],
+             f"?sha={b}&per_page=3"],
             capture_output=True, text=True, timeout=60).stdout
         try:
             d = json.loads(out)

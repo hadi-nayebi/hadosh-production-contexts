@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "SKEL-FIX-B062",
+  "author": "ravi",
+  "files": [
+   "context/reports/SKEL-FIX-B062.md",
+   "jobs/ctx/5319.md",
+   "jobs/ctx/5587.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "SKEL-FIX-B062.md": [
+    0,
+    4207
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B061->B062 gap 0.650 s, new B062 Ravi take 5.02 syl/s, alt-b062 fork re-pin, + row 5587 B061 trail 0.5; stage enqueue 1797051455415-SKEL-FIX-B062",
+  "enqueued_at": 1797051514.711208
+ },
+ {
+  "job_id": "REVIEW-CONVERGE-2135",
+  "author": "ravi",
+  "files": [
+   "context/B055.md",
+   "context/reports/REVIEW-CONVERGE-2135.md",
+   "jobs/ctx/5251.md",
+   "jobs/ctx/5599.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B055.md": [
+    21466,
+    21549
+   ],
+   "REVIEW-CONVERGE-2135.md": [
+    0,
+    1875
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CONVERGE-2135",
+  "enqueued_at": 1797051528.640596
+ },
+ {
+  "job_id": "REVIEW-CONVERGE-2105",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CONVERGE-2105.md",
+   "jobs/ctx/5124.md",
+   "jobs/ctx/5598.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-CONVERGE-2105.md": [
+    0,
+    2181
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CONVERGE-2105",
+  "enqueued_at": 1797051532.1980848
+ },
+ {
+  "job_id": "REVIEW-CTX-H-B036-040-R",
+  "author": "ravi",
+  "files": [
+   "context/B036.md",
+   "context/B037.md",
+   "context/B039.md",
+   "context/reports/REVIEW-CTX-H-B036-040-R.md",
+   "jobs/ctx/4010.md",
+   "jobs/ctx/5600.md",
+   "jobs/ctx/5602.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B036.md": [
+    74466,
+    74562
+   ],
+   "B037.md": [
+    71974,
+    72170
+   ],
+   "B039.md": [
+    64804,
+    69932
+   ],
+   "REVIEW-CTX-H-B036-040-R.md": [
+    0,
+    1478
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-H-B036-040-R: effective no (novelty, 3 dup gap ticks), redo 5602",
+  "enqueued_at": 1797051571.4341109
+ },
+ {
+  "job_id": "REVIEW-ALT-ADD-B066-LANDING",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-ADD-B066-LANDING.md",
+   "jobs/ctx/5267.md",
+   "jobs/ctx/5595.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-ALT-ADD-B066-LANDING.md": [
+    0,
+    902
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-ADD-B066 landing",
+  "enqueued_at": 1797051624.4966547
+ },
+ {
+  "job_id": "CTX-CODE-B039-R-R",
+  "author": "ravi",
+  "files": [
+   "context/B039.md",
+   "context/reports/CTX-CODE-B039-R-R.md",
+   "jobs/ctx/5590.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX-CODE-B039-R-R.md": [
+    0,
+    2538
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "CODE B039 redo: plate spec pad/ink-bbox sizes, carried pair, draw order, 13th label 5.00; closed THIRTEEN-ARROW + ASSET text-chip half; rule-5 plate overlap found (WRONG mark), 2 PROPOSED",
+  "enqueued_at": 1797051626.9915957
+ },
+ {
+  "job_id": "SWEEP-0001",
+  "author": "ravi",
+  "files": [
+   "context/AGENTS.md",
+   "context/reviews_heads.py",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "AGENTS.md": [
+    29484,
+    30307
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

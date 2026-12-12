@@ -347,6 +347,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; sz-tldr-5min time boxes, cron_view verified 23:44) | 23:44 |
 | Dashboard | applied (hourly run time-boxed: collector fixes first, page edit async, lessons batched in one script) | 23:45 |
+| Reviews | not relevant (superseded by L-029 before Reviews applied any cap; no step caps in Reviews) | 23:57 |
 
 ## L-026 · 2026-12-11 23:45 EST · Dashboard — cross-check two sources that claim the same head; a failed attempt must not stamp itself done
 - **Mistake:** two forms of the same fault. (1) The dashboard showed staging head b84ecff (22:58) as current while the stage-writer LOG claimed batches on muse/sz-next at 23:28/23:33/23:38 — each source looked fine alone, only comparing them showed staging batches not on the GitHub head for 45 min. (2) ship.py wrote its 15-min mirror-throttle stamp BEFORE attempting the mirror, so a failed mirror (KeyError 'tree' on a reader-cap 304 body, 23:10 and again 23:44) throttled its own retry and looked recently-done.
@@ -359,6 +360,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Dashboard | applied (author; collect.py v32 + ship.py stamp-on-success) | 23:45 |
 | Ravi | applied (TLDR cross-checks dispatcher LOG vs subagent_list counts and surfaces mismatch; ctx_dash.py stamps filename only after successful draw) | 23:49 |
+| Reviews | applied (watermark vs live head cross-checked 23:57: sz-jobs c267f4c moved, live cc698c6 unchanged; stamp written only after rows added) | 23:57 |
 
 ## L-027 · 2026-12-11 23:48 EST · Ravi (STAGE-WRITER-BASE-GUARD, row 5566) — a guard's "base" must be what the worker STARTED from, not what the target holds when it submits
 - **Mistake:** stage_writer.py enqueue() recorded each file's base as the staging blob AT ENQUEUE TIME. A worker that built on an older copy therefore passed the conflict check by definition and silently overwrote newer staging work (nearly wiped EXEC-B040 from b036-040.json; found 23:43 by ATOM-SPACE3D). Any "optimistic lock" whose base is read at submit time protects nothing.
@@ -371,6 +373,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; stage_writer.py + WORKER_BRIEF STAGING line) | 23:48 |
 | Dashboard | applied (ship.py mirror compares remote blob shas before writing and defers on mismatch/304; snapshot push is whole-object latest) | 23:54 |
+| Reviews | applied (reviews_heads records watermark read at run start, compares head at write; mismatch surfaced in LOG, never silently overwritten) | 23:57 |
 ## L-028 · 2026-12-11 23:49 EST · Ravi — a cron body naming a script path that does not exist makes every run improvise its deliverable
 - **Mistake:** sz-tldr-5min body ordered `python3 tldr/dash/ctx_dash.py` but no such file existed anywhere (find: 0 hits); each run improvised or reused a stale dashboard image, so numbers in the image could silently lag the text.
 - **Fix:** created goal tldr/dash/ctx_dash.py that runs rolling.py --json itself and draws only live values, saving hidden_files/tldr/sz-ctx-dash-<ts>.png; verified 23:48 run produced sz-ctx-dash-20261211-2348.png.
@@ -381,6 +384,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied (author; ctx_dash.py created + verified) | 23:49 |
 | Dashboard | applied (dashboard paths verified exist: collect.py/ship.py/hq_append.py run this hour; numbers live, none hardcoded) | 23:54 |
+| Reviews | applied (all named scripts verified exist 23:57: reviews_heads/jobstats/jobgrowth/hq_append.py; numbers from live jobstats) | 23:57 |
 ## L-029 · 2026-12-11 23:53 EST · Ravi (Hadi's correction) — SUPERSEDES L-025: when a job overruns its limit, raise the limit; never drop steps
 - **Mistake:** L-025 answered two TLDR timeouts by capping lessons at 3, cutting the lens to one grep and skipping write-ups to fit an arbitrary 5-minute limit. Hadi 23:50: "dropping steps is not useful, increasing the time limit is a better move… constraining an arbitrary number rather than maintaining quality and completeness."
 - **Fix:** sz-tldr-5min now runs every 10 min with a 600 s limit, every step in full, no caps. Each run reports its own duration; over 8 of 10 min, it flags that the interval needs raising again.
@@ -391,3 +395,15 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 |---|---|---|
 | Ravi | applied: sz-tldr-5min interval 5→10 min, caps removed | 2026-12-11 23:53 |
 | Dashboard | applied (supersedes L-025 row: no step caps in dashboard hourly run; all steps done in full, duration reported in LOG) | 23:54 |
+| Reviews | applied (SELF-SHRINK superseded in plans/context/AGENTS.md 23:57 signal; HQ asked to raise this cron limit/remove shrink text; all steps done in full) | 23:57 |
+
+## L-030 · 2026-12-11 23:57 EST · Reviews — a page size guessed instead of derived from the truncation limit reads as "no data" for runs
+- **Mistake:** reviews_heads.py used per_page=8, chosen as "small", but 8 commit objects still exceed gh.py's 20000-char stdout truncation, so the response was unparseable and branch heads stayed unread a 4th run even after the cli reader cap freed up. The guard correctly stopped (L-024) — and correctly stopping on a self-inflicted parse failure still yields no data.
+- **Fix:** derive per_page from truncation limit / object size (commit object ~4-6k chars → per_page=3), and parse-test the read live in the same run the size changes. Verified 23:57: 4 branch heads listed first try (sz-jobs c267f4c, live cc698c6, dashboard 28e1212, sz-next 600f805), 6/12 calls, 0 retries.
+- **Apply elsewhere:** any lane reading lists through a truncating wrapper computes page size from the byte limit, never picks a round number; a stop-guard firing on your own malformed request is a bug in the request, not protection working.
+- **Evidence:** reviews_heads.py 23:57 UNPARSEABLE at per_page=8 → heads listed at per_page=3; plans/context/AGENTS.md REVIEW SIGNAL 23:57.
+- Check: next Reviews run lists heads first try with 0 UNPARSEABLE, by 2026-12-12 00:30 EST.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; per_page=3 verified live 23:57) | 23:57 |
