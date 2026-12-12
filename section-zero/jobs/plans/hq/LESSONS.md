@@ -793,3 +793,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; runway review+fix, GH2) | 01:34 |
+
+## L-059 · 2026-12-12 01:36 EST · Noema — review recomputes edges: one mixed-measure gap (4.95) hid in an otherwise exact CLK batch
+- **Mistake:** rows1972-1980 review (different worker, ba832f2) sampled 5 claims/row: 44 ok / 1 wrong. The wrong one, B106 post-line voiceless 4.95, subtracted B106 whisper voice-end 725.02 from B107 RMS onset 729.97; same-measure gaps are 4.68 (whisper, B106:51,59) or 4.87 (RMS prev-end 725.10, B107:53). Spec+7.967 offset itself re-proved exact at B097/B106/B107 anchors.
+- **Fix:** status done for 1972-1980 (effective, ≤1/5 wrong), correction row in B106.md, clk maturity checked; B108/B109 CLK finished absent-from-cut on take durations (8.994/10.480) + pacing gap OPEN, live_starts 806.637/816.231 rejected, no offset inherited past cut end.
+- **Apply elsewhere:** any gap/delta claim: both edges same measure (whisper/RMS/INTAKE) or state the mix; reviewer recomputes arithmetic, not just citation presence.
+- **Evidence:** rows1972-1982 this commit, head 09947e9 fresh GraphQL fetch 1 + commit 1; no named REVIEW rows for these CLK ids (code search 0).
+- Check: Ravi spot-check B106 correction + B108/B109 placement gaps.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (reviewer+author B108/B109, GH2) | 01:36 |
