@@ -177,10 +177,23 @@ _WAIVER_SRC_RX = re.compile(r'\b[\w.-]+\.(?:md|json|py|txt|js|html|csv|ya?ml|mp4
 _WAIVER_ID_RX = re.compile(r'\b[nrtLm]-\d{2,4}\b|\b(?:CTX|CTXREV|XCHK|REVIEW|RECIPE|FIX|SKEL|ATOM|TX|ALT|PLN|VERIFY|OBSERVE|CONDENSE|EXEC|LAYER|SWEEP|P\d{3})-[A-Z0-9][\w-]*')  # case-sensitive job/msg ids (n-079, r-051, CTX-C-B012); OPEN-2 / beat ranges are not sources
 
 
+# TLDR-1032: a REOPENED / STILL OPEN marker AFTER the last waiver/closure stamp reopens the line.
+# Census: lines like B008.md:88 / B014.md:81 (PLAN decides ... OPEN (REOPENED by REVIEW-...)) and
+# B082c.md:68 (✅ CLOSED ... OPEN (REOPENED by REVIEW_1675)) scored closed on the earlier stamp;
+# dispatcher LOG 10:27 had to write REVIEW_1675 with an underscore to dodge it. Last marker wins:
+# a later re-close stamp after the reopen still closes (B041/B043/B044 pattern).
+_REOPEN_RX = re.compile(r'\bREOPENED\b|\bSTILL OPEN\b')
+
+def _reopened_after(line, pos):
+    return any(m.start() > pos for m in _REOPEN_RX.finditer(line))
+
 def waiver_ok(line, beat=None):
     """row 6174: True only for a reasoned, independently sourced waiver."""
-    m = NONBLOCK_RX.search(line)
-    if not m:
+    ms = list(NONBLOCK_RX.finditer(line))
+    if not ms:
+        return False
+    m = ms[-1]
+    if _reopened_after(line, m.start()):
         return False
     reason = re.sub(r'^[\s:;,\-\u2013\u2014(]+', '', line[m.end():])
     if len(re.findall(r'[A-Za-z]{2,}', reason)) < 3:
@@ -369,7 +382,10 @@ def closure_stamp(line):
 
 def closed_ok(line, beat=None):
     """row 6184: True only for a stamped AND independently sourced closure."""
-    return closure_stamp(line) and _outside_source(_strip_self_claims(line, beat), beat)  # row 6207: beat passed for image resolution
+    stamps = list(_CLOSE_STAMP_RX.finditer(_QUOTED_RX.sub(' ', line)))
+    if not stamps or _reopened_after(line, stamps[-1].start()):
+        return False  # TLDR-1032: last marker wins, REOPENED after the stamp = open
+    return _outside_source(_strip_self_claims(line, beat), beat)  # row 6207: beat passed for image resolution
 
 
 NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|idea\.|verdict|gaps_closed|gap_closed)', re.I)

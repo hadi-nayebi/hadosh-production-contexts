@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "TLDR-0542",
+  "author": "ravi",
+  "files": [
+   "context/B038.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "B038.md": [
+    81454,
+    81454
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797089482.6494715
+ },
+ {
+  "job_id": "TLDR-1032",
+  "author": "ravi",
+  "files": [
+   "context/B077.md",
+   "context/B086b.md",
+   "context/completeness.py",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/6288.md",
+   "jobs/ctx/6289.md"
+  ],
+  "lines_added": 91,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "B077.md": [
+    113163,
+    114187
+   ],
+   "B086b.md": [
+    57982,
+    58236
+   ]
+  },
+  "steps": [
+   "end/done-unreviewed: B072+B077+B086b plan-ready, 5 gap lines closed (3 duplicate copies + void/material PLAN decides)"
+  ],
+  "stage": "end",
+  "status": "done-unreviewed",
+  "what": "completeness last-marker-wins REOPENED fix + B086b re-close + L-234 + HQ ack + NOEMA_NEXT",
+  "enqueued_at": 1797089550.8545496
+ },
+ {
+  "job_id": "CTX-ASSET-B086e",
+  "author": "ravi",
+  "files": [
+   "context/B086e.md",
+   "jobs/ctx/1685.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B086e.md": [
+    50553,
+    61803
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "ASSETS B086e: 19 rows (present 4/missing 7/not-needed 6/test 1/note 1), 1 gap opened token pieces vs B094e split, gaps_open 2->1",
+  "enqueued_at": 1797089765.3424778
+ },
+ {
+  "job_id": "CTX-ASSET-B087",
+  "author": "ravi",
+  "files": [
+   "context/B087.md",
+   "jobs/ctx/1686.md"
+  ],
+  "lines_added": 33,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B087.md": [
+    66002,
+    77938
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "B087 ASSETS: 17 rows (present 5/missing 2/not-needed 8/facts 2), BGR path verified on card+gold, black spot = prior_scenes ROOT, 1 OPEN pace-basis gap",
+  "enqueued_at": 1797089782.2231495
+ },
+ {
+  "job_id": "SYNC-MERGE-1036",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/1681.md",
+   "jobs/ctx/1689.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1036",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 111,
+  "lines_removed": 64,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

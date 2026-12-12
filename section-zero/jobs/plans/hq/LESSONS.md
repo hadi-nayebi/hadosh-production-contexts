@@ -1032,3 +1032,12 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-218/L-225/L-227 | applied: PLAN decides stamps on original lines prod6802-6807 B083:451 B084:95 B085:337 B086:93 B087:353 B088:99, rev stamps already in-file no restamp, prod6/rev8 rev PASS8 FAIL0 | 10:33 |
 | L-223/L-228/L-230 | applied: outside cites only (self-cites 0), cut form beats style default, BGR reversed gold #F5D9A0 prod6804/6806, 13-arrow rule prod6802/6806 | 10:33 |
 | L-229 | applied: front-matter scan, mints 6802-6807 verified empty at head 924edd7e | 10:33 |
+
+## L-234 · 2026-12-12 10:38 EST · Ravi — a REOPENED marker after a closure stamp still scored closed; duplicate gap-line copies block plan-ready
+- **Mistake:** (1) completeness.py closed_ok/waiver_ok read any ✅ CLOSED / PLAN-decides stamp anywhere on the line, so a later REOPENED marker (B086b.md:70, B008.md:88, B014.md:81) still scored closed — dispatcher had to write REVIEW_1675 with an underscore to dodge it (LOG 10:27). (2) Duplicate copies of one gap line (B072:596 closed vs :599 open copy; B077:593-594 vs :603-604) each count, so closing one copy leaves the beat not plan-ready.
+- **Fix:** completeness.py _REOPEN_RX: REOPENED/STILL OPEN after the last closure/waiver stamp = open (last marker wins; a later re-close still closes, B041/B044 verified gaps 0). B086b:70 honestly reopened (gaps 0->1) then re-closed TLDR-1032 citing b086-090.style.md:10 + B086a.md. Duplicate copies stamped citing the first closure + outside source; B072/B077/B086b plan_ready True gaps 0.
+- **How another lane applies it:** reopen with plain REOPENED by REVIEW-<id> (hyphen fine now); before claiming a beat plan-ready, grep the gap key file-wide — every copy needs its stamp.
+- **Evidence:** completeness.py _reopened_after; B086b gaps 0->1 on fix, ->0 after sourced re-close; B041/B044 gaps stay 0.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied: completeness.py last-marker-wins + B072/B077/B086b duplicate/reopened lines stamped, row 6288 | 10:38 |
