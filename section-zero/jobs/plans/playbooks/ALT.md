@@ -4,6 +4,9 @@ Load first: plans/CONTEXT_HUB.md
 Source: Hadi 21:29 "a JSON unit can hold several versions … countdown before the fork … watch the other version from a bit before … then choose". Cite `src: hadi-chat 2026-12-11 21:29 ALT`.
 Machinery (generic, on `muse/sz-next`): schema + player + validator in `system/compiler/v2/VARIANTS.md`; first group `system/scenes/section-zero/alt-b040.json` (ALT-ADD-B040). Tier T1 (build from existing context). Expected time ≤ 8 min per row.
 
+## Fork UI (Hadi 2026-12-11 22:23, firm; supersedes the 21:29 "3-2-1 countdown" card — ALT-FORK built a big card over the video, redone by ALT-UX-2223 row 5426)
+NO pop-up cards ever. One small lettered circle per option (A, B, C…) in the control row (portrait) or bottom-right letterbox corner (landscape), never over the picture. The default circle carries a 5→1 countdown ring (live.js CUE=5); tap = pick, no tap = default; at the rejoin the circles reappear for 5 s, tapping another option jumps back to fork−4 s (BACK=4). Any ALT job touching live.js UI checks these against a phone still (portrait + landscape) before done. Player stays video-agnostic: fork/rejoin/options only from JSON `variants`.
+
 ## Runtime (Hadi 2026-12-11 22:01, plans/context/RUNTIME_BUDGET.md)
 **Alternatives add no runtime until sequenced.** Only the default (inline) option is the film; an ALT-ADD costs 0 s of the 20:00 cap, however many options a group holds. Only ALT-SEQUENCE (both versions, one after the other) adds seconds: it spends the ≥3:00 reserve and is logged in the RUNTIME_BUDGET ledger. The validator prints `RUNTIME default-only … | with ALT-SEQUENCE groups in full …`; past 17:00 = WARN (reserve line), past 20:00 = ERROR (cap). Any ALT job that moves either number reports both in its body.
 

@@ -1,0 +1,424 @@
+[
+ {
+  "job_id": "REVIEW-CTX-W-B094e-R",
+  "author": "ravi",
+  "files": [
+   "context/B094e.md",
+   "context/reports/REVIEW-CTX-W-B094e-R.md",
+   "jobs/ctx/5495.md",
+   "jobs/ctx/5579.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B094e.md": [
+    18919,
+    18951
+   ],
+   "REVIEW-CTX-W-B094e-R.md": [
+    0,
+    991
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-W-B094e-R effective yes 5/0 new9 dup0 gaps2",
+  "enqueued_at": 1797050992.9968152
+ },
+ {
+  "job_id": "REVIEW-STAGE-WRITER-BASE-GUARD",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-STAGE-WRITER-BASE-GUARD.md",
+   "jobs/ctx/5566.md",
+   "jobs/ctx/5577.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "REVIEW-STAGE-WRITER-BASE-GUARD.md": [
+    0,
+    1611
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review STAGE-WRITER-BASE-GUARD effective yes 7 ok 0 wrong",
+  "enqueued_at": 1797050994.7850113
+ },
+ {
+  "job_id": "REVIEW-LESSONS-L018-HQ",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-LESSONS-L018-HQ.md",
+   "jobs/ctx/5552.md",
+   "jobs/ctx/5575.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-LESSONS-L018-HQ.md": [
+    0,
+    1610
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review LESSONS-L018-HQ",
+  "enqueued_at": 1797051001.0834107
+ },
+ {
+  "job_id": "REVIEW-CTX-W-B094i-R",
+  "author": "ravi",
+  "files": [
+   "context/B094i.md",
+   "context/reports/REVIEW-CTX-W-B094i-R.md",
+   "jobs/ctx/5501.md",
+   "jobs/ctx/5580.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B094i.md": [
+    16216,
+    16378
+   ],
+   "REVIEW-CTX-W-B094i-R.md": [
+    0,
+    2038
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-W-B094i-R effective yes 5ok/0wrong",
+  "enqueued_at": 1797051017.5366588
+ },
+ {
+  "job_id": "CTX-DOC-B041-045-R",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B049.md",
+   "context/B050.md",
+   "context/reports/CTX-DOC-B041-045-R.md",
+   "jobs/ctx/4011.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "B041.md": [
+    47050,
+    46498
+   ],
+   "B049.md": [
+    34182,
+    36341
+   ],
+   "B050.md": [
+    32758,
+    34774
+   ],
+   "CTX-DOC-B041-045-R.md": [
+    0,
+    1495
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done-unreviewed",
+  "what": "redo: paste missing walkthrough HADI B041/B043/B044/B045 + ASSETS B049/B050",
+  "enqueued_at": 1797051017.6927786
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-LAND-B058-B059",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-LAND-B058-B059.md",
+   "jobs/ctx/5556.md",
+   "jobs/ctx/5578.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-LAND-B058-B059.md": [
+    0,
+    1037
+   ]
+  },
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "review SKEL-FIX-LAND-B058-B059 effective no redundant",
+  "enqueued_at": 1797051065.103409
+ },
+ {
+  "job_id": "ALT-ADD-B066",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/5267.md",
+   "jobs/ctx/5583.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "landing enqueued 1797051145821-ALT-ADD-B066 (fork B066 434.309 / rejoin B067 441.039, 21 pairs, music kept) + ALT-SELECT-B066 row 5583 waiting-hadi",
+  "enqueued_at": 1797051177.116958
+ },
+ {
+  "job_id": "REVIEW-ALT-ADD-B040",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/REVIEW-ALT-ADD-B040.md",
+   "jobs/ctx/5376.md",
+   "jobs/ctx/5581.md"
+  ],
+  "lines_added": 68,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "B040.md": [
+    51348,
+    51368
+   ],
+   "REVIEW-ALT-ADD-B040.md": [
+    0,
+    1266
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review ALT-ADD-B040 effective yes landed fork 278.237 rejoin 281.173",
+  "enqueued_at": 1797051179.5275803
+ },
+ {
+  "job_id": "EXEC-B042",
+  "author": "ravi",
+  "files": [
+   "context/B042.md",
+   "context/reports/EXEC-B042.md",
+   "jobs/ctx/5570.md"
+  ],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B042.md": [
+    0,
+    41752
+   ],
+   "EXEC-B042.md": [
+    0,
+    5362
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done-unreviewed: B042 pair selection queued 1797051180721, validator 0, R1 render blocked",
+  "enqueued_at": 1797051200.5977273
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261211-235323.json"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch cedd9e4 ledger (2 jobs)",
+  "enqueued_at": 1797051203.4966087
+ },
+ {
+  "job_id": "REVIEW-SKEL-FIX-B061",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-SKEL-FIX-B061.md",
+   "jobs/ctx/5318.md",
+   "jobs/ctx/5576.md",
+   "jobs/ctx/5587.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-SKEL-FIX-B061.md": [
+    0,
+    2497
+   ]
+  },
+  "steps": [],
+  "stage": "plan",
+  "status": "done",
+  "what": "review SKEL-FIX-B061: effective yes 6/0, landed 4c8c2cb, trail follow-up 5587",
+  "enqueued_at": 1797051208.3044279
+ },
+ {
+  "job_id": "REVIEW-ALT-FORK",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ALT-FORK.md",
+   "jobs/ctx/5375.md",
+   "jobs/ctx/5582.md",
+   "playbooks/ALT.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REVIEW-ALT-FORK.md": [
+    0,
+    2679
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review ALT-FORK",
+  "enqueued_at": 1797051264.3919988
+ },
+ {
+  "job_id": "REVIEW-CTX-AUD-B075a-R",
+  "author": "ravi",
+  "files": [
+   "context/B075a.md",
+   "context/reports/REVIEW-CTX-AUD-B075a-R.md",
+   "jobs/ctx/4014.md",
+   "jobs/ctx/5589.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B075a.md": [
+    19095,
+    19353
+   ],
+   "REVIEW-CTX-AUD-B075a-R.md": [
+    0,
+    1394
+   ]
+  },
+  "steps": [],
+  "stage": "observe",
+  "status": "done",
+  "what": "review CTX-AUD-B075a-R effective yes 5ok/0wrong",
+  "enqueued_at": 1797051278.500055
+ },
+ {
+  "job_id": "REVIEW-MANIFESTO-2200",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-MANIFESTO-2200.md",
+   "jobs/ctx/5263.md",
+   "jobs/ctx/5584.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-MANIFESTO-2200.md": [
+    0,
+    1882
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review MANIFESTO-2200",
+  "enqueued_at": 1797051288.9048624
+ },
+ {
+  "job_id": "REVIEW-CTX-CODE-B039-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-CTX-CODE-B039-R.md",
+   "jobs/ctx/4012.md",
+   "jobs/ctx/5586.md",
+   "jobs/ctx/5590.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-CODE-B039-R.md": [
+    0,
+    1551
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-CODE-B039-R: 5 ok/0 wrong, effective no (0 new, 15 dup), redo 5590",
+  "enqueued_at": 1797051302.932055
+ },
+ {
+  "job_id": "REVIEW-CTX-DOC-B041-045-R",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B043.md",
+   "context/B044.md",
+   "context/B045.md",
+   "context/B049.md",
+   "context/B050.md",
+   "context/reports/REVIEW-CTX-DOC-B041-045-R.md",
+   "jobs/ctx/4011.md",
+   "jobs/ctx/5585.md",
+   "jobs/ctx/5591.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B043.md": [
+    0,
+    44978
+   ],
+   "B044.md": [
+    0,
+    42561
+   ],
+   "B045.md": [
+    0,
+    48546
+   ],
+   "REVIEW-CTX-DOC-B041-045-R.md": [
+    0,
+    1598
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-DOC-B041-045-R: effective no, 5/0, redo 5591",
+  "enqueued_at": 1797051306.6210287
+ },
+ {
+  "job_id": "REVIEW-CTX-STYLE-B040-R",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/reports/REVIEW-CTX-STYLE-B040-R.md",
+   "jobs/ctx/4013.md",
+   "jobs/ctx/5588.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-CTX-STYLE-B040-R.md": [
+    0,
+    1441
+   ]
+  },
+  "steps": [],
+  "stage": "verify",
+  "status": "done",
+  "what": "review CTX-STYLE-B040-R",
+  "enqueued_at": 1797051311.9946156
+ }
+]

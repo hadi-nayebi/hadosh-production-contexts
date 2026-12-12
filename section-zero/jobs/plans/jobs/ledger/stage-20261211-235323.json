@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "ALT-ADD-B066",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "alt/land: ALT-ADD-B066 alt-b066 A/B (default A OLD, B 'very tip' Ravi take), fork B066 434.309 rejoin B067 441.039, root +variants/assets include (21 pairs, music gainKeys kept)",
+  "files": [
+   "system/scenes/section-zero/alt-b066.json",
+   "system/scenes/assets/audio/voice/alt/B066-b_ravi.wav",
+   "system/scenes/assets/alt/captions/B066-b.png",
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cedd9e48ab69935c44857b4ebc9c1afc83604fd0"
+ },
+ {
+  "job_id": "EXEC-B042",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B042 pair selection replaces skeleton (PLN-B042 D1-D8; focus ease dims 11, pair green 1.5x, active light-green Regular plates, tip rings on names, card departs), validator 0 e",
+  "files": [
+   "system/scenes/section-zero/b036-040.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/assets/cut-parity/b041-045/chip_houseboat_active.png",
+   "system/scenes/assets/cut-parity/b041-045/chip_cutter_active.png",
+   "system/scenes/assets/cut-parity/b041-045/MANIFEST.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "cedd9e48ab69935c44857b4ebc9c1afc83604fd0"
+ }
+]

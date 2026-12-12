@@ -1,0 +1,12 @@
+# REVIEW-SKEL-FIX-B061 (row 5576) — reviews SKEL-FIX-B061 (row 5318)
+2026-12-11 23:49–23:53 EST. Verdict: effective yes — verified_ok 6, verified_wrong 0, new sourced facts 1 (B060→B061 gap 5.505147 → 0.650000 s now on staging), duplicates 0, playbook_defects 1.
+1. Gap — ok. B060 take work/skelfix-b060/B060_new.wav sha256 1d65ac3c… == JSON assets.ravi-b060; dur 6.229875, no lead/trail silence at -35 dB d=0.05 → speech end = clip end 389.286999+6.229875 = 395.516874. B061 clip start 395.992853 + lead 0.174021 = onset 396.166874 → gap 0.650000 s.
+2. Pace — ok. B061_ravi.wav -35 dBFS d=0.05: lead 0.174021, trail 0.518937, 8 internal = 0.915396 → net 6.132271 s. Hand recount of final_script B061 (P062 final_script.json): 5 + 9 + 17 = 31 syl → 5.06 syl/s (in 4.8–5.4); -40 dB net 6.394437 → 4.85 (disclosed, in band).
+3. Same words, no stretch/clone — ok. Take unchanged (sha256 9921a94b… == JSON assets.ravi-b061.sha256), Ravi TTS placeholder J0084; JSON-only fix, no fal call.
+4. ASR — ok. faster-whisper small.en (numpy input; av.open path fails on metadata_errors kwarg in this venv) heard "Some boats carry goods, others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard." = final_script text (punctuation only).
+5. Chain — ok. b056-060-before git blob c6bb719c… = work/skelfix-b060/b056-060-new.json (SKEL-FIX-B060, landed 4e9026a 23:43); b061-065-before = ab5a247f…. Leaf diff 3 + 6 exactly as reported. New blobs eb85ac61… / b74bbf1a… == stage state.json rem; ledger stage-20261211-234840.json: SKEL-FIX-B061 landed-staging in batch 4c8c2cb (23:48:40) with ALT-ADD-B056/B062/B064 + EXEC-B041, none touching b056-060/b061-065. Queue now empty — nothing dropped.
+6. Hashes sha256 422ada28… / 2a0eb04a… on bases 570e68e7… / 47fb8629… — ok.
+OPEN: trailing_silence 0.518937 > 0.5 (a named MEASURED FAIL) left open although a clip-out JSON trim was allowed → follow-up row 5587 SKEL-FIX-B061-TRAIL (time[1] 403.733478 → 403.714540).
+FIX-2155: new fact = gap closed on staging (sourced: ledger + leaf diff + re-measure); pace fail closed by re-measure (realcheck 4.66 vs 5.06 governing -35 dB). Duplicates 0.
+playbook fix: SKEL-FIX workers must close EVERY named MEASURED FAIL in the job (trailing silence included, via clip-out trim) before done-unreviewed, or open the follow-up row themselves.
+Beat file: no bullets added by the worker (events_added 0) — no maturity flips.

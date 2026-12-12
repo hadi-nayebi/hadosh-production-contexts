@@ -1,0 +1,10 @@
+# REVIEW-CTX-W-B094i-R — review CTX-W-B094i-R (row 5501, B094i, W redo)
+Start 23:49 EST, end 23:50 EST. Review block written FIRST in 5501.md from report STATS, then 5 claims verified; provisional block agreed, only end/minutes amended. EVENTS recount: table has 4 pre-existing data rows, redo added 0 (events_added=0 correct, not copied blindly).
+1. OK gaps[0] CLOSED: INTAKE.md:280 B094 620.133 voice81, :281 B095 627.833, :295 totals 70 beats B036-107 (303 lines); my grep of assets-intake *.md/*.py/*.json/*.txt = 0 hits for the line and for "newness".
+2. OK concept_map.py:1 twelve concepts, :13 boatness (-5,95,'made') + house (-58,20,'made'), layout :13-17 (12 entries, no newness); grep -c B094|invention|newness = 0 in 150 lines.
+3. OK authority: final_script.json:1117 kind new, :1123 src est; OBS_ness-highway.md:8 wagon/perpendicular, :11 coinage honesty (:9/:12 blank — corrected cites hold); OBS_boatness-arc.md:25 newness real word.
+4. OK gaps[1] CLOSED N/A: cut B094 620.133->627.833 = 7.700 s old beat; B094i kind new, start 749.26 (final_script.json:1117,1122) — no cut frames exist to key.
+5. OK cut-window warning: 7.700 s vs dur 5.9 / speech 5.1 (final_script.json:1120-1122) — different beats.
+FIX-2155 new vs duplicates: 5 new sourced rows (intake exhaustion closing gaps[0], concept_map scope, gaps[1] N/A, cut-window warning, ARC-14 made-cluster idea at concept_map.py:13 + HADI_ARC:37); 4 duplicates restated in authority row and correctly not counted (SOURCE_MAP:26, final_script kind/src, OBS_boatness-arc:25, OBS_ness-highway:8/11 — all already in B094i.md pre-redo). >=1 new sourced fact closes a named gap (gaps[0], plus gaps[1]); W rule close >=2 gaps met.
+Verdict: effective yes, verified 5 ok / 0 wrong, new_items=5 sourced=5 duplicates=4 gaps_closed=2 events_added=0 json_writes=0 plan_ready=no authority_read=y. Maturity raw->checked on 6 redo bullets in B094i.md. No -R row needed.
+playbook fix: none — redo objective named the exact gap and corrected cites; FIX-2155 counting was honest.
