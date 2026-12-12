@@ -950,3 +950,6 @@ HAND1817 B094>B094a: calculator fade is exit, pull fan->ball with boatness ancho
 
 ## L-088
 HAND1818 redo B094a>B094b: burst state carries into nesting, no re-burst, cut707 donor picture only never timing; review1817 PASS both-edge HANDOFF. Est-only joins stay OPEN until Ravi takes, never borrow wav. Direct-token only, never connector push_files/Allow card.
+
+## L-089
+HAND1827 PASS ok4/wrong1 (gold unsourced) + HAND1833 mediated edge via cut beats, fan held, insets/labels to carriers, OPEN kept OPEN. Direct-token only, never connector/Allow card.
