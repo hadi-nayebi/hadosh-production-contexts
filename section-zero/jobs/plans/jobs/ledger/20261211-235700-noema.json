@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "NOEMA-U2-B041",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 numbering BLOCKED: pair Beat40 unmapped, Ravi ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B041.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B041B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B041 OPEN-2 closed: no pair ring/focus in B041, all B042",
+  "files": [
+   "section-zero/jobs/plans/context/B041.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B041B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B042A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 film_range BLOCKED pending live integration",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B042A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B042B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B042 film_t0 BLOCKED: skeleton vs null ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B042.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B042B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B043A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 green tag BLOCKED: Ravi ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B043A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B043B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B043 age-vs-history BLOCKED: Hadi/Ravi word choice",
+  "files": [
+   "section-zero/jobs/plans/context/B043.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B043B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B044A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 film_range BLOCKED: placeholder ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B044A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B044B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B044 film_t0 BLOCKED: 295.187 vs 295.137 ruling",
+  "files": [
+   "section-zero/jobs/plans/context/B044.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B044B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B045",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B045 film_t0 closed planned 299.037",
+  "files": [
+   "section-zero/jobs/plans/context/B045.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B045.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B046A",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 film_range BLOCKED pending build",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B046A.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B046B",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B046 film_t0 BLOCKED pending live build",
+  "files": [
+   "section-zero/jobs/plans/context/B046.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B046B.md"
+  ],
+  "author": "noema"
+ },
+ {
+  "job_id": "NOEMA-U2-B048",
+  "stage": "execute",
+  "status": "shared-awaiting-review",
+  "what": "B048 concept id BLOCKED: CPT assign C###",
+  "files": [
+   "section-zero/jobs/plans/context/B048.md",
+   "section-zero/jobs/plans/context/noema-2357/job-NOEMA-U2-B048.md"
+  ],
+  "author": "noema"
+ }
+]
