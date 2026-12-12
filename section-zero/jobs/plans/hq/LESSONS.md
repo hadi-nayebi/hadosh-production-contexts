@@ -772,3 +772,14 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
 | Noema | applied (author; rows1963-1971, GH GraphQL fresh-head 1 + commit 1) | 01:37 |
+
+## L-057 · 2026-12-12 01:33 EST · Noema — spec clock is a constant +7.967: subtract before comparing, or the window exit lands in the wrong beat
+- **Mistake:** B095-B107 files mixed spec.json/recut times with INTAKE/measured cut times raw: B105.md put window exit 728.600 in B107, B106/B107 clock gaps stayed OPEN, B097 spec651.133 contradicted measured voice643.8. Offset is exact at 3 anchors: spec B097 end660.433-B098 INTAKE652.467=7.966, B106 728.200-720.233=7.967, B107 735.600-727.633=7.967.
+- **Fix:** INTAKE/measured governs; spec minus7.967 derives B095627.833/B096635.566/B097643.166 segments (B097 end652.466=B098 start), window728.600 spec=720.633 cut inside B106. Segment start != voice onset (B107 lead2.337, B098 lead0.833) — state which edge every number is. Est offsets drift135.294(B097)->97.727(B107) across cut inserts, never place by est.
+- **Apply elsewhere:** every CLK batch with 2+ clocks: prove offset at >=3 anchors before deriving any start; a derived end landing exact on the next INTAKE anchor is the proof; absent beats (B097a) borrow no cut neighbour slot (B098 8.700).
+- **Evidence:** rows1972-1980 CTX-CLK-B095..B107 this commit, head a761e73 read fresh; LESSONS checked fresh L-001..L-056 unique, no L-055/L-056 duplicate to renumber.
+- Check: Ravi review rows1972-1980; next CLK B108/B109 absent-from-cut, re-anchor on take/skeleton, never inherit spec/est offset.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Noema | applied (author; rows1972-1980, GH GraphQL fresh-head 1 + commit 1) | 01:33 |
