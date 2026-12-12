@@ -157,6 +157,173 @@ def needed_rows(n):
 GAP_LINE_RX = re.compile(r'^\s*[-*]\s*(\[ \]\s*)?(\*\*)?(gaps\[[^\]]*\]|gaps\*{0,2}\s*:|open_questions(\[[^\]]*\])?|OPEN\b)'
                          r'|^\s*[-*]\s*\[ \]|^\s*[-*]\s*\*\*[^*]*\bOPEN\b[^*]*\*\*', re.I)
 NONBLOCK_RX = re.compile(r'PLAN must|PLAN decides|decide with PLAN|flag for PLAN|non-blocking|\bH2\b|chat wording verified in transcript', re.I)
+# FIX-COMPLETENESS-NONBLOCK row 6174 (2026-12-12, from 6108 XCHK): a bare waiver word ('non-blocking',
+# 'PLAN decides', ...) used to exempt any gap line, so self-sourced waivers marked beats plan-ready. A waiver now
+# exempts only when it carries (a) a reason: >=3 words after the phrase, and (b) a source that is not the claim
+# itself: another file[:line], a path, a row/job id, or a message id. Stripped first as self-claims: 'pass: <job>'
+# stamps, GAPCLOSE-* ids, and refs to the beat's own file (B042.md:36 cited from B042 = circular, 6108 verdict).
+# A bare 'src:' with only internal keys ('src: clock.live', 'src: rows above') is not a source. CLOSED rules untouched.
+_SELF_CLAIM_RX = re.compile(r'\bpass:\s*[\w./-]+|\bGAPCLOSE-[\w-]+', re.I)
+_WAIVER_SRC_RX = re.compile(r'\b[\w.-]+\.(?:md|json|py|txt|js|html|csv|ya?ml|mp4|wav|png|pdf|blend)\b(?::\d+)?'
+                            r'|\b(?:plans|context|jobs|assets|system|review|frames|units|workshop|assets-intake)/[\w.-]'
+                            r'|\b(?:row|rows|job)\s*#?\d{3,5}\b|\bblob\s+[0-9a-f]{7,}|@[0-9a-f]{7,}', re.I)
+_WAIVER_ID_RX = re.compile(r'\b[nrtLm]-\d{2,4}\b|\b(?:CTX|CTXREV|XCHK|REVIEW|RECIPE|FIX|SKEL|ATOM|TX|ALT|PLN|VERIFY|OBSERVE|CONDENSE|EXEC|LAYER|SWEEP|P\d{3})-[A-Z0-9][\w-]*')  # case-sensitive job/msg ids (n-079, r-051, CTX-C-B012); OPEN-2 / beat ranges are not sources
+
+
+def waiver_ok(line, beat=None):
+    """row 6174: True only for a reasoned, independently sourced waiver."""
+    m = NONBLOCK_RX.search(line)
+    if not m:
+        return False
+    reason = re.sub(r'^[\s:;,\-\u2013\u2014(]+', '', line[m.end():])
+    if len(re.findall(r'[A-Za-z]{2,}', reason)) < 3:
+        return False
+    return _outside_source(_strip_self_claims(line, beat), beat)
+
+
+def _strip_self_claims(line, beat=None):
+    """row 6174 (shared with the 6184 CLOSED rule): drop pass: stamps, GAPCLOSE-* ids, the beat's own file, its own job id."""
+    rest = _SELF_CLAIM_RX.sub(' ', line)
+    if beat:
+        # row 6184: whole tokens only, so a path that merely contains the id (plans/jobs/CTX-P-B036-R3/, plan/PLN-B041.md)
+        # is no longer mangled; src/<beat>.md (job source snapshot of this beat file) counts as the beat's own file.
+        rest = re.sub(r'(?<![\w/.-])(?:src/|(?:plans/)?context/)?%s\.md(?::[\d,;\- ]*\d)?' % re.escape(beat), ' ', rest)
+        rest = re.sub(r'(?<![\w/.-])[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*-%s(?:[->][\w>-]*)?(?![\w/.-])' % re.escape(beat), ' ', rest)  # the beat's own pass/job (CTX-C-B012 on B012, CTX-C-B039-PASTE, CTX-HAND-B041>B042)
+    return rest
+
+
+# FIX-COMPLETENESS-CLOSED-WORD row 6184 (2026-12-12, REVIEW-6174 caveat): a cited file counts as a source only if it
+# EXISTS. Path tokens are tried against polish/, plans/, plans/context/, section-zero/, section-zero/assets-intake/ and ~;
+# bare file names against a basename index of plans/context, plans/knowledge|plan|review|verify, polish top level,
+# section-zero/assets-intake, the live mirror pipeline/wt, .sz_jobs_base P062 (final_script.json) and ~/memory (jobs/, _archive*, work/ not indexed).
+# Unresolvable file names are not sources, except scene fragment names bNNN-NNN.json (they live on the GitHub
+# branches sz-next / section-zero-polish, not always in a local checkout).
+_HOME = os.path.expanduser('~/')
+_SZ = os.path.expanduser('~/workspace/section-zero/')
+_POLISH = _SZ + 'polish/'
+_SRC_ROOTS = [_POLISH, B, CTX, _SZ, _SZ + 'assets-intake/', _HOME]
+# row 6201 (REVIEW-6184): evidence images .jpg/.jpeg/.webp count too (sheet-R3.jpg, o_06.jpg).
+_FILE_TOK_RX = re.compile(r'(?<![\w/.-])((?:[\w.-]+/)*[\w.-]+\.(?:md|json|py|txt|js|html|csv|ya?ml|mp4|wav|png|jpe?g|webp|pdf|blend))\b', re.I)
+_IMG_EXT_RX = re.compile(r'\.(?:png|jpe?g|webp)$', re.I)
+# row 6201: a dated AND timed Hadi message (REVIEW-6184 false reopens). Accepted, after the self-claim strip:
+#   (a) the name 'Hadi' (or hadi-chat) + an adjacent '2026-MM-DD HH:MM' pair  ('per Hadi 2026-12-11 16:47', 'Hadi Doc … 2026-12-10 23:07');
+#   (b) 'hadi-chat 2026-MM-DD' + HH:MM times elsewhere in the same line   ('(02:27/10:14/…) — src: hadi-chat 2026-12-11');
+#   (c) an adjacent date-time pair naming Hadi's dictated arc step       ('2026-12-11 16:35 ARC-12').
+# Not accepted: a date alone; the all-caps '## HADI' section pointer as the name; a date-time that is the closing job's own
+# stamp ('CLOSED 2026-12-12 00:54 by …', 'CTX-H-B032-R 2026-12-11 23:36').
+_HADI_NAME_RX = re.compile(r'\bHadi\b|\bhadi-chat\b')
+_HHMM = r'(?:[01]\d|2[0-3]):[0-5]\d(?![\d:])'
+_HHMM_RX = re.compile(r'(?<![\d:.-])' + _HHMM)
+_DT_RX = re.compile(r'(?<![\w-])(?<!CLOSED )(?<!closed )(?<!RESOLVED )(?<!resolved )(?<!DECIDED )2026-\d\d-\d\d\s+' + _HHMM)
+_HADI_CHAT_DATE_RX = re.compile(r'\bhadi-chat\s+2026-\d\d-\d\d\b', re.I)
+_DT_ARC_RX = re.compile(r'(?<![\w-])2026-\d\d-\d\d\s+' + _HHMM + r'\s+ARC-\d')
+_CLOSE_DT_RX = re.compile(r'\b(?:CLOSED|RESOLVED|DECIDED|closed|resolved|decided)\s*\(?\s*2026-\d\d-\d\d\s+' + _HHMM)  # 'CLOSED (<own job, stripped> 2026-12-11 23:36)'
+_JOB_STAMP_RX = re.compile(r'\b[A-Z][A-Z0-9]*(?:-[\w>]+)+\s+(?=2026-\d\d-\d\d\s)')
+
+
+def _hadi_dated_timed(rest):
+    """row 6201: True when the line cites a dated, timed Hadi message (rules a-c above)."""
+    if _DT_ARC_RX.search(rest):
+        return True
+    if not _HADI_NAME_RX.search(rest):
+        return False
+    if _HADI_CHAT_DATE_RX.search(rest) and _HHMM_RX.search(re.sub(r'2026-\d\d-\d\d', ' ', rest)):
+        return True
+    rest = _CLOSE_DT_RX.sub(' ', _JOB_STAMP_RX.sub('JOBSTAMP_', rest))  # the closing job's own stamp is not Hadi's message
+    return bool(_DT_RX.search(rest))
+_DIR_TOK_RX = re.compile(r'(?<![\w/.-])((?:plans|context|jobs|assets|system|review|frames|units|workshop|assets-intake)/[\w./-]*[\w-])', re.I)
+# hadi-chat <date> <HH:MM> = a timestamped main-chat message (primary, checkable); a src: field naming the cut with a
+# timecode (src: cut @281.5 / cut frames 537-570) = a measurement on review-cut-2e35928.mp4.
+_OTHER_SRC_RX = re.compile(r'\bhadi-chat\s+2026-\d\d-\d\d\s+\d\d:\d\d|\bsrc:[^\u2014]*?\bcut\b[^\u2014]*?\b\d{3}(?:\.\d+)?\b|(?<![\w/-])b\d{3}-\d{3}\.json\b|\b(?:row|rows|job)\s*#?\d{3,5}\b|\b(?:blob|commit|frag_log|sha)\s+[0-9a-f]{7,}\b|@[0-9a-f]{7,}', re.I)
+_BASENAMES = None
+_JOB_IMAGES = None
+
+
+def _basenames():
+    global _BASENAMES
+    if _BASENAMES is None:
+        _BASENAMES = set()
+        for root, deep in ((CTX, True), (B + 'knowledge/', True), (B + 'plan/', True), (B + 'review/', True),
+                           (B + 'verify/', True), (B, False), (_POLISH, False), (_SZ + 'assets-intake/', True), (_POLISH + 'pipeline/wt/', True), (B + '.sz_jobs_base/jobs/P062-full-video/', True),
+                           (_HOME + 'memory/', True)):
+            for dp, dns, fns in os.walk(root):
+                _BASENAMES.update(fns)
+                if not deep:
+                    break
+    return _BASENAMES
+
+
+def _job_images():
+    """row 6201: basenames of evidence images under plans/jobs/** (symlinks not followed; built only when needed).
+    row 6207: {basename: [dir paths]} so a name with several copies can be tied to the line's beat."""
+    global _JOB_IMAGES
+    if _JOB_IMAGES is None:
+        _JOB_IMAGES = {}
+        for dp, dns, fns in os.walk(B + 'jobs/'):
+            for f in fns:
+                if _IMG_EXT_RX.search(f):
+                    _JOB_IMAGES.setdefault(f, []).append(dp)
+    return _JOB_IMAGES
+
+
+def _job_image_ok(tok, beat=None):
+    """row 6207 (REVIEW-6201: o_06.jpg had copies in CTX-P-B037 and CTX-P-B039): a bare image name with ONE copy under
+    plans/jobs/** resolves; with more than one copy it resolves only if a copy's path contains the line's beat id."""
+    paths = _job_images().get(tok)
+    if not paths:
+        return False
+    if len(paths) == 1:
+        return True
+    if not beat:
+        return False
+    brx = re.compile(r'(?<![A-Za-z0-9])%s(?![0-9a-z])' % re.escape(beat))
+    return any(brx.search(d[len(B):]) for d in paths)
+
+
+def _exists(tok, beat=None):
+    tok = tok.strip('./') if not tok.startswith('~/') else tok
+    if tok.startswith('~/'):
+        return os.path.exists(os.path.expanduser(tok))
+    if '/' in tok:
+        return any(os.path.exists(r + tok) for r in _SRC_ROOTS)
+    if tok in _basenames() or any(os.path.exists(r + tok) for r in _SRC_ROOTS[:3] + [_HOME]):  # ~/MEMORY.md etc.
+        return True
+    return bool(_IMG_EXT_RX.search(tok)) and _job_image_ok(tok, beat)  # row 6201/6207: bare evidence image under plans/jobs/**
+
+
+# row 6207 (REVIEW-6201): a Hadi time WITHOUT a date is a message reference only when it can be looked up:
+#   (d) the line names main-chat / runtime.messages AND gives a message time to the second (B037:259 '10:14:37 … runtime.messages');
+#   (e) 'Hadi HH:MM' whose HH:MM appears in the SAME beat file as a dated Hadi message ('2026-12-11 16:47 Hadi …', B082a:127).
+# A bare 'Hadi HH:MM' with neither stays open.
+_MSG_STORE_RX = re.compile(r'\bmain-chat\b|\bruntime\.messages\b', re.I)
+_HHMMSS_RX = re.compile(r'(?<![\d:.-])(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?![\d:])')
+_HADI_UNDATED_RX = re.compile(r'\bHadi\b[^\n\d]{0,12}?(?<![\d:.-])((?:[01]\d|2[0-3]):[0-5]\d)(?![\d:])')
+_FILE_HADI_TIMES = set()  # HH:MM of dated Hadi messages in the beat file being scored (set by open_gap_lines)
+
+
+def _set_file_hadi_times(text):
+    global _FILE_HADI_TIMES
+    ts = set()
+    for l in text.splitlines():
+        if _hadi_dated_timed(l):
+            ts.update(m.group(0)[-5:] for m in _DT_RX.finditer(l))
+    _FILE_HADI_TIMES = ts
+
+
+def _hadi_undated_ref(rest):
+    if _MSG_STORE_RX.search(rest) and _HHMMSS_RX.search(rest):
+        return True
+    return any(m.group(1) in _FILE_HADI_TIMES for m in _HADI_UNDATED_RX.finditer(rest))
+
+
+def _outside_source(rest, beat=None):
+    """True when the (self-claim-stripped) text names a source someone can open: an existing file/path,
+    a row/job number, a commit/blob hash, or a message/job id."""
+    if _OTHER_SRC_RX.search(rest) or _WAIVER_ID_RX.search(rest):
+        return True
+    if _hadi_dated_timed(rest) or _hadi_undated_ref(rest):  # row 6201 / 6207
+        return True
+    return any(_exists(m.group(1), beat) for rx in (_FILE_TOK_RX, _DIR_TOK_RX) for m in rx.finditer(rest))
 # SWEEP-0135-D (2026-12-12 01:40): word-bounded close words — the old CLOSED_RX matched 'unresolved' and 'not closed'
 # as CLOSED; '[x]' checkboxes count as closed.
 CLOSED_WB_RX = re.compile(r'\[x\]|(?<!un)(?<!not )\b(closed|resolved)\b|✅|DECIDED', re.I)
@@ -167,6 +334,36 @@ CLOSED_WB_RX = re.compile(r'\[x\]|(?<!un)(?<!not )\b(closed|resolved)\b|✅|DECI
 # record, not an open gap, even before someone stamps it closed.
 EXPLICIT_CLOSED_RX = re.compile(r'✅\s*CLOSED\b|(?<!un)(?<!not )\bRESOLVED\b', re.I)
 RULING_KEY_RX = re.compile(r'^[-*]\s*\*\*[^*]*\bruling\*\*\s*:', re.I)
+# FIX-COMPLETENESS-CLOSED-WORD row 6184 (2026-12-12, from 6108 XCHK + 6174 RESULT): EXPLICIT_CLOSED_RX/CLOSED_WB_RX
+# closed a gap line on ANY close word in prose (B042 L241 '... OPEN-1 anchor resolved final_clock ...'; 'undecided'
+# matched DECIDED; 'never worker-resolved' matched resolved). Now closed_ok(): a gap line closes only with
+# (a) a closure STAMP — a check mark, a ticked '[x]' box, a capital CLOSED/RESOLVED/DECIDED/SUPERSEDED marker, or a
+#     lowercase stamp form 'closed:' / 'closed by …' / 'closed 2026-…' / 'gap closed' — never inside quotes/backticks,
+#     never after not/half/partly/un-; AND
+# (b) an outside source left after the 6174 self-claim strip (pass: stamps, GAPCLOSE-* ids, the beat's own file,
+#     the beat's own job id): an existing file/path, row/job number, commit/blob hash, or message/job id.
+# The two old regexes stay defined (unused here) so nothing importing them breaks.
+_QUOTED_RX = re.compile(r'`[^`]*`|"[^"\n]*"|\u201c[^\u201d]*\u201d')
+_NEG = r'(?<![\w-])(?<![Nn]ot )(?<!NOT )(?<![Hh]alf )(?<!HALF )(?<![Pp]artly )(?<![Pp]artially )(?<![Nn]ever )(?<!none )(?<![Nn]othing )'
+_CLOSE_STAMP_RX = re.compile(r'\u2705|^\s*[-*]\s*\[x\]'
+                             r'|' + _NEG + r'(?:CLOSED|RESOLVED|DECIDED|SUPERSEDED)\b'
+                             r'|' + _NEG + r'(?:closed|resolved|decided)\s*(?::|by\b|\(?\d{4}-\d\d-\d\d)'
+                             # row 6207 (REVIEW-6201 B092a:68, B092b:83): markdown-bold stamp key '**closed**:'
+                             r'|(?<![Nn]ot )(?<![Nn]ever )(?<![Hh]alf )(?<![Pp]artly )(?<![\w-])\*\*(?:closed|resolved|CLOSED|RESOLVED)\*\*\s*:'
+                             # row 6207 (B094i:97/100): 'gaps[1]-CLOSED' / ']CLOSED' / 'x-CLOSED', not after not-/never-/half-/partly-/un-
+                             r'|(?<![Nn]ot-)(?<!NOT-)(?<![Nn]ever-)(?<!NEVER-)(?<![Hh]alf-)(?<!HALF-)(?<![Pp]artly-)(?<!PARTLY-)(?<![Uu]n-)(?<!UN-)(?<=[\]-])(?:CLOSED|RESOLVED)\b'
+                             r'|\bgaps?[ ._-](?:closed|ticked)\b(?!\s*[=:]?\s*\d)')  # row 6201: 'gaps_closed 0' / 'gaps_closed=0' is a stat, not a stamp
+
+
+def closure_stamp(line):
+    return bool(_CLOSE_STAMP_RX.search(_QUOTED_RX.sub(' ', line)))
+
+
+def closed_ok(line, beat=None):
+    """row 6184: True only for a stamped AND independently sourced closure."""
+    return closure_stamp(line) and _outside_source(_strip_self_claims(line, beat), beat)  # row 6207: beat passed for image resolution
+
+
 NOT_A_GAP_RX = re.compile(r'^[-*]\s*(\*\*)?(CORRECTED|idea\.|verdict|gaps_closed|gap_closed)', re.I)
 
 
@@ -177,6 +374,9 @@ def open_gap_lines(text):
     OPEN, so plain '- C pass … still owed' bullets under ## GAPS were invisible and B049/B050 read plan-ready
     while their own reviews said FAIL. AUDIO 'gaps' = silence measurements, not open items, so skipped there."""
     seen, out, in_gaps, in_audio = set(), [], False, False
+    _set_file_hadi_times(text)  # row 6207: dated Hadi message times of this file (rule e)
+    _bm = re.search(r'^beat:\s*(B\d{3}[a-z]?)\s*$', text[:600], re.M)  # row 6174: own-file refs are not waiver sources
+    beat = _bm.group(1) if _bm else None
     for l in text.splitlines():
         if l.startswith('## '):
             h = l[3:].split('(')[0].upper()
@@ -186,10 +386,10 @@ def open_gap_lines(text):
         t = l.strip()
         if not t.startswith(('- ', '* ')) or t.startswith('- {') or NOT_A_GAP_RX.match(t):
             continue
-        if EXPLICIT_CLOSED_RX.search(l) or RULING_KEY_RX.match(t):  # CTX-SCORER-CLOSED: closure/ruling beats the OPEN name
+        if closed_ok(l, beat) or RULING_KEY_RX.match(t):  # row 6184: stamped+sourced closure (was EXPLICIT_CLOSED_RX word) / ruling beats the OPEN name
             continue
         keyed = bool(GAP_LINE_RX.match(l)) and not in_audio
-        if (in_gaps or keyed) and not CLOSED_WB_RX.search(l) and not NONBLOCK_RX.search(l):
+        if (in_gaps or keyed) and not waiver_ok(l, beat):  # row 6174: was NONBLOCK_RX.search(l); row 6184: CLOSED_WB_RX word test removed (closed_ok above)
             k = t[:120]
             if k not in seen:
                 seen.add(k); out.append(l)

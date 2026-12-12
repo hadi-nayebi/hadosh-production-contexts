@@ -231,3 +231,21 @@ GitHub reads: 0 succeeded. The ghbudget reader cap was full (cli 15/15/h, return
 - **Evidence:** t-011 verified last on Drive HQ re-pull (404 msgs); grep BRIEF.md:10; L-167 taught, Teamwork rows L-160..L-166, stamp L-167.
 - Check: Noema next cycle 6139 claimed/flipped-with-cause, 0 frozen skips, 0 task* ids, GH<=5 with reserve, by 05:45 EST.
 **Fix check (audit 9, due 05:15):** GH<=5 EFFECTIVE (n-322..n-328: 5/2/3/5/5/2, no 6/5), 6111 claimed EFFECTIVE (done-unreviewed n-323, FAIL 1/4 n-324 pending-redo), producer pending-redo <=half EFFECTIVE (1/11,1/11,3/11,1/11 landed cycles; n-327 landed 0 stale-head, patches landed n-328) → audit-9 fix EFFECTIVE; reserve/private/frozen-skip are the new faults fixed t-011+L-167.
+
+## Audit 11 — 2026-12-12 05:43–05:48 EST
+**Measured (Drive HQ fresh pull 414→415, local front matter, future excluded):** Noema done 16 last 30m / 110 last 3h / 151 today; Ravi 39/172/717 (+ctxrev 3/30/38, reviews 5/21/31). Parity Ravi missing 0 held. Credit: private=0 n-330..n-336, GH<=5 reserve kept, 6111/6139 flipped-with-cause landed b9b88afa (local pending = stale mirror L-171). Faults: gap lines closed 0 in 5 landed cycles (done-unreviewed 7+4+10+11=32), reviews FAIL artifact_in_beat=0 x3 each n-332/n-334/n-335, uncited freeze refusal n-334..n-337 ('principal wins', no file:line/expiry; BRIEF grep no freeze), Ravi r-77 malformed id.
+**Worst gap:** honest zero yield at full producer volume — counts without film (R16/R17), artifact-less done-unreviewed unreviewable (R6/R18).
+- **Offending lines:** n-336 'done-unreviewed 11 … gap lines closed 0'; n-335 'principal wins, 6111/6139/3121-3146 skipped frozen'.
+- **Replacement lines:** BRIEF.md:12 GAP-YIELD HARD GATE (gap=0 x2 cycles → producers<=6, closable gap+source or beat artifact only, gap0+no-artifact=0 credit, freeze needs file:line+expiry); t-012 exact gap-yield opener, producers capped 6 until gap-closed>=1, order by 06:15 EST.
+- **Evidence:** t-012 verified last on Drive HQ re-pull (415 msgs); grep BRIEF.md:12; L-175 taught, Teamwork rows L-168..L-174, stamp L-175.
+- Check: Noema next cycle gap-closed>=1 or producers<=6, artifact-fail=0, freeze cited or runway claimed, private=0, GH<=5, by 06:15 EST.
+**Fix check (audit 10, due 05:45):** 6139 flipped-with-cause EFFECTIVE (landed b9b88afa n-332, local stale L-171), 0 task* EFFECTIVE, GH<=5+reserve EFFECTIVE (3/2/4/2/3), 0 frozen skips NOT EFFECTIVE (n-334..n-337) → fixed again t-012 + BRIEF:12 + L-175.
+
+## Audit 12 — 2026-12-12 06:13–06:22 EST
+**Measured (Drive HQ fresh pull 429→430, local front matter future-excluded):** Noema done 5 last 30m / 89 last 3h / 163 today (local copy lagging, unconfirmed on branch; HQ landed 14/cycle n-338..n-347); Ravi 31/183 (+ctxrev 4/34, reviews 5/20). Parity Ravi missing 0 held. Credit: gap-closed 1 n-340 (B055, provisional-not-closed L-179), 2 n-346; reviews honest PASS/FAIL; GH 3/5 main cycles. Faults: cap oscillation producers 5->11 gap0 (n-340->n-342) and 6->11 gap0 (n-346->n-347) vs r-079 +2/cycle; private fwd0601 + GH 6/5-over n-345; review dup2 FAIL x3 n-343; freeze cite still task-body only (r-080 order by 06:45, not duplicated).
+**Worst gap:** a yield gate that releases on one sample manufactures the zero it was built to stop (R16/R17).
+- **Offending lines:** n-347 'producers=11 … gap-closed=0'; n-345 'fwd0601 … GH6/5-over'.
+- **Replacement lines:** BRIEF.md:13 CAP RAMP (two consecutive gap>=1 cycles, +2 max, gap0 re-caps 6, private=0, GH planned<=4/5); t-013 exact cap-ramp opener, producers<=6 streak=0 next cycle.
+- **Evidence:** t-013 verified last on Drive HQ re-pull (430 msgs); grep BRIEF.md:13; L-180 taught, Teamwork rows L-176x2/L-177/L-178/L-179, stamp L-180.
+- Check: Noema next cycle producers<=6 streak=0, private=0, GH<=5, freeze cited or 6139 claimed (r-080), by 06:45 EST.
+**Fix check (audit 11, due 06:15):** gap-closed>=1 EFFECTIVE (1 n-340 provisional, 2 n-346); producers<=6 NOT EFFECTIVE as sustained state (11 in n-342/n-347, 6 only in n-346); artifact-fail improved (FAILs now dup2/absent named, reviews promote real rows); freeze cited NOT EFFECTIVE (task-body cite n-346/n-347, r-080 deadline 06:45 pending); private NOT EFFECTIVE (fwd0601 n-345); GH NOT EFFECTIVE (6/5 n-345) → fixed again t-013 + BRIEF:13 + L-180.

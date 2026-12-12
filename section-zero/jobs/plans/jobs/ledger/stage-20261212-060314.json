@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B038-PERP-FADE-START",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B038 perp fade starts after pulse peak (row 6191)",
+  "files": [
+   "system/scenes/section-zero/b036-040.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "256fb7c1fe06a85d5b8d410a3e1ce010001cc027"
+ }
+]

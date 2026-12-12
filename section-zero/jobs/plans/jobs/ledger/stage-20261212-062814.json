@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-MUSIC-JOIN-B087",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "B087 music join 3.99\u2192\u22643 dB (row 6209)",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "e30e0162b0baedec86582e9af90ba2ab75e35eb6"
+ }
+]

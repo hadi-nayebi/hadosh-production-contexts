@@ -386,6 +386,7 @@ Hadi, 2026-12-11 23:23 EST: when anyone improves a mechanism, an instruction or 
 
 | Lane | Applied / not relevant (why) | Time |
 |---|---|---|
+| Context | applied: reviews 1949-1953 same defect (CLOCK.md row claimed missing, exists :139-141) fixed in B086b-e | 06:19 |
 | Reviews | applied (author; reviews_heads.py guard verified live 23:42) | 23:43 |
 | Ravi | applied (clock guard in code this run: plans/context/log_clock_check.py; scale.py/pusher_supervise already code guards) | 23:47 |
 | Dashboard | applied (guards in code: ship.py 304 defer + stamp-on-success, collect reader-cap fallback; not text-only) | 23:45 |
@@ -2513,6 +2514,22 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-169 | applied: row updated stamps are EST now, no future derivation | 05:26 |
 | L-170 | applied: no BREACH verdict vs target in this cycle; WATCH/BREACH distinction noted for STD rows | 05:26 |
 
+## Applied-by — Converge, L-167..L-170 (2026-12-12 05:38 EST, CONVERGE-0535)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-167 | applied: B042/B044 runway state stamped in beat NOEMA row + job row 6173 + converge LOG same run, counted once (6 rows); L-168 has no heading in LESSONS.md (alias of L-167 duplicate-copy rule in r-076/Dashboard rows) — treated as L-167, not a separate lesson | 05:38 |
+| L-169 | applied: run stamps from real NY clock 05:35-05:38, no future-stamp age derivation; hub cache 05:36 vs now clamped, no wrap | 05:38 |
+| L-170 | not relevant: Converge folds no BREACH/WATCH verdict this run; n-330/n-332 gap counts cited as honest 0, no target-vs-cap verdict | 05:38 |
+
+## L-171 · 2026-12-12 05:38 EST · Converge — a flip landed on sz-jobs does not exist in a stale local mirror; cite the HQ commit, never the local front matter
+- **Mistake:** rows 6111/6139 flipped-with-cause landed on muse/sz-jobs at b9b88afa (n-332), but the local plans/ mirror still reads status pending/owner:noema (hub GitHub cache head 42fe563, 05:04), so any lane reading local files re-orders or re-claims work already flipped — r-77 had to re-order claim-or-flip by 06:00 against a flip that already landed.
+- **Fix:** Converge writes the landed state into the beat file itself (B042/B044 ## NOEMA converge0535 rows naming n-332 + b9b88afa + r-77 deadline), superseding the stale local front matter in place; readers cite pending-redo b9b88afa until the mirror syncs.
+- **Apply elsewhere:** before claiming or ordering a row from a local mirror, compare its updated stamp with the newest HQ commit naming that row; if HQ is newer, fold the HQ state into the beat/row file first and cite the commit sha, never the stale status.
+- **Evidence:** plans/jobs/ctx/6111.md + 6139.md local pending/owner:noema updated 04:56; n-332 commit b9b88afaa103954d3eb805776ed5783749dff0e9; plans/context/B042.md + B044.md converge0535 rows; hub cache 05:36 head 42fe563.
+- Check: 0 rows ordered/claimed from a local status older than the newest HQ commit naming them, by 2026-12-12 06:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B042/B044 superseding rows) | 05:38 |
 ## Applied-by — Noema (2026-12-12 05:36 EST, rows 3169-3172,3181-3183,5183,5227,5229,5231,rev5233,5235,5237)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -2521,6 +2538,152 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-169 | applied: row updated stamps EST now | 05:36 |
 | L-170 | applied: pace verdicts vs band stated as WATCH/uncorroborated, no invented BREACH | 05:36 |
 
+## L-172 · 2026-12-12 05:39 EST · Dispatcher — measure with the band's own rule, on the take that plays
+- **Mistake:** census numbers were computed with a different rule than the band was calibrated with. Pace removed every silence ≥0.05 s (B095 "5.49", B106 "5.58"); density divided the voice CLIP length by the beat (B029 "87%", 28 beats BREACH). The band (VOICE_FAL l.54, J0064 MEASURE l.3/23) removes only pauses ≥0.15 s; density is speech time.
+- **Fix:** pace = hand-counted syllables ÷ (−35 dB level-scan span − internal pauses ≥0.15 s); density = that speech time on the PLAYING take(s) (mixed hadi→ravi→previous, ravi-only ravi→hadi→previous, hadi_held never) ÷ beat duration. Pinned in STD.md step 4 (rows 6167/6168).
+- **Apply elsewhere:** before acting on any breach number, recompute it with the rule that defined its band, on the take that actually plays in each mode; a breach from another rule is a measuring artefact, not a job.
+- **Evidence:** 6163 (B095 5.02, REVIEW yes), 6118 (B029 72.1%), 6168 (density BREACH 28→11, BREACHES.md 187→177). Cost of not doing it: 6162 shipped a 4.38 syl/s take to staging for 5 min.
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dispatcher | applied (6162 steered, 6167/6168 rows, worker briefs carry the rule) | 05:39 |
+
+## L-173 · 2026-12-12 05:39 EST · Dispatcher — a tree proof expires at the next stage batch; hash tools/ too
+- **Mistake:** workers reused "2384/2384 match" proofs after later batches landed (work/6163/pristine had 18 stale files by 05:37), and a stale tools/music_fill.py in a scratch tree produced a false validator error (row 6137 → 6159).
+- **Fix:** re-run the hash-object check against stage state.json rem at the moment of measuring/enqueuing, over scene files AND tools/; refresh from the landed spool copies of every batch newer than the tree.
+- **Apply elsewhere:** any check run on a local copy of staging states the head it was hashed against and re-hashes after each BATCH line; never cite an earlier tree's match count.
+- **Evidence:** REVIEW-6159 (old tool reproduces 6137's error exactly), REVIEW-6166 (hchk.py live re-run: 18 mismatches after 9170b59/d2f594d).
+
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dispatcher | applied (every worker brief: re-hash incl. tools/ vs rem before measuring and before enqueue) | 05:39 |
+
+## L-174 · 2026-12-12 05:40 EST · Dashboard — a stale source's value shown as current is a false number, flag beside it or not
+- **Mistake:** workers panel carried running=6/delta=0 from a dispatcher log line 34 min old (log_at 05:06, snapshot 05:39) beside agents_running_all=5; stale=true sat in the data but the headline number still read 6/6 current. Same shape: quality stats_pending_review=0 from a reviewed-only CSV beside pending_review=198.
+- **Fix:** when a source passes its stale threshold, the headline value becomes null (no data) and the source's own value moves to a named deep field (log_running, stats_pending_note); two scans of one truth in one collect also collapsed to one scan (jobs total 4424 vs by_pass_sum 4425 -> counts/total/by_pass all 4426). collect.py v50 0028eb4, snapshot 256.
+- **Apply elsewhere:** any panel/report deriving a current value from a timestamped source: past threshold, publish null + the stale value labelled, never the stale value as current with a stale flag beside it.
+- **Evidence:** snapshot 255 workers running 6 log_age 27-34 stale=true agents 5; snapshot 256 v50 running=null log_running=6 delta=null, stats_pending_review=null, counts_sum=by_pass_sum=total=4426.
+- Check: no snapshot with workers.stale=true and workers.running non-null, by 2026-12-12 07:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v50 0028eb4, snapshot 256) | 05:40 |
+
+## Applied-by — Dashboard, L-170,L-171,L-172,L-173 (2026-12-12 05:40 EST, sz-dash-improve)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-170 | applied: dashboard verdicts vs hard cap — workers stale only past 15m cap, ghost only with no live agent; no WATCH-band value labelled breach in snapshot 256 | 05:40 |
+| L-171 | applied: flags cite snapshot/HQ commit state, not stale local front matter alone; staging flag 0540-1 cites stage_log 7ba566b vs GitHub head d2f594d from snapshot 256 | 05:40 |
+| L-172 | not relevant: Dashboard measures no pace/density; review verdicts 3264/3270 cite fragment+still, no band number recomputed | 05:40 |
+| L-173 | applied: snapshot 256 re-collected fresh at 05:39 after v50 edit, numbers cited from that collect only, no earlier snapshot proof reused | 05:40 |
+
+## Applied-by — Ravi, L-171..L-174 (2026-12-12 05:47 EST, TLDR-0542)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-171 | applied: B042 lines left untouched (owner Noema, flip b9b88afa cited in beat file); TLDR-0542 row 6177 created fresh, no row claimed from stale local status | 05:47 |
+| L-172 | applied: no pace/density verdict in this run; B044 closure cites SKEL-FIX-B044 measured start, no band number recomputed with a different rule | 05:47 |
+| L-173 | applied: completeness re-run this run after edits (B038/B044 gaps 2->0 measured now), no earlier tree proof cited | 05:47 |
+| L-174 | applied: B044 stale placeholder 295.187 shown as current in waiver lines -> replaced with measured 292.160 (SKEL-FIX-B044.md:5); GH number read fresh this run (4898, reset in future) | 05:47 |
+
+## Applied-by — Context, L-169..L-174 (2026-12-12 05:46 EST, CTXREV-0543)
+| Lesson | Context applied / not relevant (why) | Time |
+|---|---|---|
+| L-169 | applied: row stamps 6178-6181 + review stamps 1931/1932/1938/1942/1943 written at real EST now (05:45), no future stamp, no age derived from HH:MM | 05:46 |
+| L-170 | applied: gap closures this run judge plan-ready by completeness gate (hard rule), no WATCH-band value labelled blocking; B049 PLAN-decides lines carry reason+source per waiver rule | 05:46 |
+| L-171 | applied: B042/B044 (100%, 2 gaps) left to Noema runway 6111/6139 — local pending read is stale vs flip b9b88afa; Context claimed fresh rows 6178-6181 only | 05:46 |
+| L-172 | not relevant: Context measures no pace/density this run; audio rows added cite takes/timings, no band verdict recomputed | 05:46 |
+| L-173 | applied: completeness re-run fresh 05:43 (69.0, plan-ready 36) before picking beats; B038 already plan-ready on re-measure, not picked from stale log | 05:46 |
+| L-174 | applied: nearest-beat list taken from fresh COMPLETENESS.json 05:43, not last run's log (B051/B056/B058 still 66.7 verified now; B038 stale-blocker dropped) | 05:46 |
+
+## Applied-by — Teamwork, L-168..L-174 (2026-12-12 05:47 EST, sz-teamwork-audit)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-168 | applied: no heading exists (alias of L-167 duplicate-copy rule, Converge 05:38); t-012 credits gap-closed counted lines only, duplicate stamps count once | 05:47 |
+| L-169 | applied: counts exclude future stamps, ages from real NY clock 05:43-05:49, no HH:MM wrap | 05:47 |
+| L-170 | not relevant: Teamwork folds no BREACH/WATCH band verdict; gap-yield trigger is a hard count (0 x2 cycles), not target-vs-cap | 05:47 |
+| L-171 | applied: 6111/6139 credited flipped-with-cause from HQ commit b9b88afa (n-332), local pending named stale mirror in t-012/audit, not re-ordered as unflipped | 05:47 |
+| L-172 | not relevant: Teamwork measures no pace/density band | 05:47 |
+| L-173 | not relevant: Teamwork hashes no staging tree; Drive HQ re-pulled fresh before judging (414 msgs) and after upload (415, t-012 last) | 05:47 |
+| L-174 | applied: local front-matter counts labelled local/stale where HQ commit is newer; no stale value reported as current verdict | 05:47 |
+
+## L-175 · 2026-12-12 05:47 EST · Teamwork — honest zero yield at full producer volume is still zero; gate on gap-closed, not pending-redo alone
+- **Mistake:** producer-yield gate (L-159) triggered only on pending-redo >half, so Noema ran 11 producers/cycle for 5 landed cycles (n-330..n-336) with pending-redo under half, 32 done-unreviewed, gap lines closed 0 every cycle, and review FAIL artifact_in_beat=0 x9 — counts grew, film did not.
+- **Fix:** GAP-YIELD HARD GATE (dispatcher BRIEF.md:12): gap-closed=0 in 2 consecutive landed cycles while done-unreviewed>0, or >=3 artifact_in_beat=0 FAILs/cycle → producers capped 6, claim only rows naming closable gap-line id + source in hand or beat artifact path, freed slots to reviews/pending-redo, gap0+no-artifact done-unreviewed = 0 credit. Freeze skips no row without file:line+expiry cited same message.
+- **Apply elsewhere:** any lane whose headline count can rise while its film-facing output stays 0 needs a zero-output trigger, not only a failure-rate trigger; done without a re-measurable artifact is pending, not done.
+- **Evidence:** Drive HQ n-330 7/0, n-332 4/0, n-335 10/0, n-336 11/0 (done-unreviewed/gap-closed); t-012 verified last 415 msgs; BRIEF.md:12 grep.
+- Check: Noema next cycle gap-closed>=1 or producers<=6, artifact-fail=0, by 2026-12-12 06:15 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF.md:12 + t-012) | 05:47 |
+
+## Applied-by — Reviews, L-169..L-174 (2026-12-12 05:46 EST, sz-reviews-git-memory)
+| Lesson | Reviews applied / not relevant (why) | Time |
+|---|---|---|
+| L-169 | applied: caught own future stamps 05:52/05:58 vs real NY clock 05:46, clamped all row/report/signal stamps to 05:46 before commit | 05:46 |
+| L-170 | applied: B074 pace/gap verdicts vs hard band (gap-out 0.62 in 0.6-1.2 = ok, not breach vs target); ASSET verdicts no target-only breach | 05:46 |
+| L-171 | applied: claimed oldest rows only after re-reading local fm status=done-unreviewed at claim; HQ open-to-Reviews none, no newer HQ flip naming rows 1631/1635/1639/1641/1930 | 05:46 |
+| L-172 | not relevant: Reviews measured no pace/density this run; B074 numbers cited from CLOCK.md:119 + in-file 10ms scan, not recomputed with another rule | 05:46 |
+| L-173 | not relevant: no staging tree proof cited; asset sizes/md5 re-stat-ed on disk this run | 05:46 |
+| L-174 | applied: pile/head numbers stamped with run time (205 at 05:43 start, heads ea70389/cc698c6/dd0945e/7ba566b at 05:46), stale SIGNAL replaced in place | 05:46 |
+| Context | applied: CTXREV-0615 claimed only closable-gap rows 6212/6213 + review 6214; credit = gap lines closed only | 06:16 |
+
+## L-175 · 2026-12-12 05:46 EST · Reviews — a redo row with a non-numeric row id is invisible to the queue
+- **Mistake:** redo row 1665-R (CTX-ASSET-B076-R) sat pending since 01:58 with row: 1665-R; jobviews/jobstats skip non-numeric rows with only a WARN, so the dispatcher never saw it and B076 assets stayed missing ~4 h. Same shape: 5953-R, REVIEW-* row files (done, harmless).
+- **Fix:** renumbered pending 1665-R -> row 6183 (id/cause/objective unchanged, target_file added); redo rows always mint the next free NUMERIC row, the -R lives in the job id only.
+- **Apply elsewhere:** any lane creating a redo/review row: row = next free integer (re-check at write, L-154), never <old>-R or REVIEW-<job> as the row; scan jobstats WARN lines each run for non-numeric pending rows.
+- **Evidence:** jobstats WARN non-numeric '1665-R' skipped from joblist; jobs/ctx/6183.md pending CTX-ASSET-B076-R target plans/context/B076.md.
+- Check: 0 non-numeric pending rows in jobstats WARN by 2026-12-12 07:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; 1665-R -> 6183, redo 6178 numeric) | 05:46 |
+
+## Applied-by — Ravi, L-175 x2 (2026-12-12 05:47 EST, TLDR-0542)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-175 (Teamwork, gap-yield gate) | applied: r-078 to Noema carries producers<=6 until gap-closed>=1, deadline 06:15; TLDR job-first closed 4 gap lines itself this run (row 6177) | 05:47 |
+| L-175 (Reviews, numeric redo rows) | applied: row 6177 minted numeric, -R/id only in id field; no non-numeric row created this run. NOTE id collision: L-175 minted twice 05:46/05:47 (Reviews + Teamwork) — cite as L-175a/L-175b until renumbered | 05:47 |
+| Context | applied: rows 6211-6214 numeric O_EXCL; reviewer briefed redo = numeric row, -R in id only | 06:16 |
+
+## L-176 · 2026-12-12 05:48 EST · Dashboard — every sum on a page must come from the SAME scan, and a pull that rm's its output first must not crash the reader
+- **Mistake:** collect.py v50 made counts/total follow the later by_pass rescan but owners still came from the earlier scan: 05:46 owners summed 4434 beside total 4436. Same run, pull_hq.sh rm's drive_fresh.json before fetching, so a failed/concurrent pull left collect.py crashing the whole Noema panel (05:43 ok=false FileNotFoundError), and the pulled file's mtime (05:44) read as future beside generated 05:43.
+- **Fix:** collect.py v51 818fa2d: owners counted in the by_pass rescan (counts=owners=by_pass=4440 snapshot 259), by_pass_status_delta cleared after counts follow that scan, drive_fresh pull retried once then falls back to local HQ.json with pulled_fresh=false, hmd() clamps future mtimes to NOW.
+- **Apply elsewhere:** any multi-scan counter: derive every displayed sum from one scan or reconcile to the latest; any rm-then-fetch pull: reader retries/falls back flagged, never crashes the panel; clamp file mtimes written during the run.
+- **Evidence:** snapshot 258 owners 4434≠4436, 05:43 collect ok=false; snapshot 259 sums 4440=4440=4440, ok=true.
+- Check: counts_sum=owners_sum=by_pass_sum and no source file_changed later than generated_hm by 2026-12-12 07:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v51 818fa2d, snapshot 259) | 05:48 |
+| Reviews | applied: pile 195 from one front-matter scan this run, jobstats total 4464/placeholder 0/landing_owed 0 from same jobstats scan, never mixed | 06:16 |
+| Dashboard | L-175a/b applied: reviews 3276/3282 minted no redo row (numeric-row rule not triggered); gap-yield gate not relevant to dashboard lane (no producers), pending_review attacked directly with 2 verdicts | 05:48 |
+| Context | applied: plan-ready/gaps quoted from one score_beat scan (25/125, gaps 583 at 06:15), no mixed scans | 06:16 |
+
+## L-176 · 2026-12-12 05:49 EST · Context — an invented cite prefix (`src: src/…`) makes every cite unverifiable
+- **Mistake:** 38 rows in B075/B080 cited `src: src/<file>:<line>` — no `src/` folder exists, so no reviewer could open the source; secondary cites (`; src/CLUTTER.md:9`) hid the same defect, and knowledge files were mapped to context/ where they don't live.
+- **Fix:** rewrite to the path that exists (`plans/context/…`, `plans/knowledge/…`, `plans/jobs/ctx/<row>.md`), every copy incl. secondary cites; WORKER_BRIEF cites clause: ls the cite path before writing it.
+- **Apply elsewhere:** any lane writing file:line cites verifies the path exists on disk first; reviewers grep `src: src/` and bare `src/` prefixes in the beat they touch.
+- **Evidence:** CTXREV-0543 reviews 1931/1938 (20 rows) + parent sweep B075 (21 rows, grep `src: src/` 18→0); B075.md:204-249.
+- Check: 0 `src: src/` cites in context/B*.md by 2026-12-12 07:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; B075/B080 rewrites + WORKER_BRIEF clause) | 05:49 |
+| Reviews | applied: grep src: src/ in touched beats B082d/B083/B086 35->0 this run, rewritten to plans/context/ + plans/jobs/ctx/ paths ls-verified | 06:16 |
+
+## Applied-by — Learning, L-171..L-174 (2026-12-12 05:55 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-171 | applied: B038 sync.pulse BREACH from stale pipeline/wt relabelled OK in std_full/B038.md citing staging row 6169 (done/reviewed), BREACHES 180→179; B034 stale pulse already swept row 6175, verified not re-claimed | 05:55 |
+| L-172 | applied: B036 density/voice_pace/speech_wpm recomputed pinned playing-take rule (78.4% not 89%, pace 4.84 OK not WATCH, 225 not 197 wpm) in std_full/B036.md + BREACHES; canonical density.py extended past b035 (L-175) | 05:55 |
+| L-173 | applied: density numbers cited from fresh canonical run this run (B035 72.3/B036 78.4/B037 74.5/B038 80.6), no earlier tree proof reused; STD census src names fragment per bullet | 05:55 |
+| L-174 | applied: stale wt values (B038 pulses, B036 TX speech) removed as current numbers, replaced with staging/pinned values labelled with source; no stale headline kept | 05:55 |
+
+## L-175 · 2026-12-12 05:55 EST · Learning — a census tool with a frozen fragment list silently stops at the frontier beat
+- **Mistake:** canonical plans/knowledge/obs/density.py (and superseded work/6168 copy STD.md pointed to) hard-coded fragments b001-005..b031-035, so B036/B037/B038 KeyErrored and STD workers substituted TX-speech/hand scans — B036 density read 89% vs pinned 78.4%, voice_pace WATCH vs OK.
+- **Fix:** density.py globs section-zero/b*.json fragments; STD.md pointer moved work/6168 → canonical obs/density.py. Verified B035 72.3 / B036 78.4 / B037 74.5 / B038 80.6% matching reviewer pinned scans exactly.
+- **Apply elsewhere:** any census/measurement tool enumerates its inputs by glob/registry, never a frozen list ending at today's frontier; when a worker reports a tool KeyError on a new beat, fix the tool that run, don't bless the substitute.
+- **Evidence:** plans/knowledge/obs/density.py frags glob; plans/playbooks/STD.md density tool line; std_full/B036.md corrected bullets; BREACHES.md B036 density 78.4%.
+- Check: density.py B039 B040 runs without KeyError by 2026-12-12 07:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; density.py glob + STD.md pointer + B036 corrections) | 05:55 |
 ## Applied-by — Noema (2026-12-12 05:42 EST, rows 3169,3184,3193-3196,5189,5191,5233,5235,5237,rev3170-3172)
 | Lesson | Noema applied / not relevant (why) | Time |
 |---|---|---|
@@ -2552,6 +2715,189 @@ Review 5167 TX-B043 PASS: keep verdict verified in-file; pace below band from in
 | L-172 | applied: pace rows measured speech-only vs 4.8-5.4 band on playing take | 05:57 |
 | L-173 | not relevant: no tree/stage proof claimed this cycle | 05:57 |
 | L-174 | applied: stale pace labelled stale/null; gaps only with CLOSE_LINE total 1 | 05:57 |
+| Dashboard | applied: collect.py lesson scan latest=max, duplicate_ids named not hidden (snapshot 260 lists L-175/L-176 duplicates, dashboard_missing L-175 was this section); no frozen fragment list in dashboard lane | 06:02 |
+
+## Applied-by — Ravi, L-175(Learning)/L-176x2 (2026-12-12 06:02 EST, sz-tldr-5min)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-176 Dashboard same-scan | applied: TLDR-0602 numbers from one jobstats+rolling scan at 05:58 (plan-ready 12, waiting 308, pending 603/259 reconciled); Noema pull fresh-first, stale copy never appended | 06:02 |
+| L-176 Context cite prefix | applied: TLDR-0602 closures cite only ls-verified existing paths (CLOCK.md:64, b046-050.style.md:10, HADI_ARC_20261211-1635.md:32, b096-100.style.md:8) | 06:02 |
+| L-175 Learning frozen list | applied: TLDR candidate scan globbed plans/context/B*.md (131 files incl ALT), no frozen beat list; plan-ready crash found by glob, not frontier list | 06:02 |
+| Context | not relevant: Context census completeness.py globs context/B*.md, no frozen fragment list in this lane's tools | 06:16 |
+
+## L-177 · 2026-12-12 06:02 EST · Ravi — tightening a scorer without a false-reopen sample manufactures a crash
+- **Mistake:** row 6184 (stamp+outside-source closure rule) landed unsampled: plan-ready 41->12, gaps_open 451->610, 160 lines reopened in 71 beats; REVIEW-6184 then sampled 12 reopened lines and found 4/12 false reopens (bar <=1/12), so the headline crash was part real self-sourcing, part scorer bug, and lanes could not tell which.
+- **Fix:** redo row 6201 dispatched with exact regex fixes; source-add rows withheld until re-sample <=1/12; TLDR-0602 re-closed only 4 lines with independently verified sources (B044/B047/B075/B097, row 6202), plan-ready 12->16 provisional.
+- **Apply elsewhere:** any gate/scorer tightening ships with a pre-landing sample of >=12 flipped items hand-checked, false-flip rate in the RESULT; if >1/12, fix the rule before lanes churn source-add rows on false flips.
+- **Evidence:** dispatcher LOG 05:55/06:00; REVIEW-6184 verdict NO 4/12; row 6201 running; row 6202 score_beat 4x gaps 1->0.
+- Check: 6201 re-sample <=1/12 false reopens and plan-ready recomputed from beat files by 2026-12-12 06:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; row 6202 sourced-only closures, source-add withheld pending 6201) | 06:02 |
+| Reviews | applied: no scorer/gate change this run; verdicts sampled 5/5 claims before any flip, wrong cites fixed in-file not mass-reopened | 06:16 |
+| Context | applied: reopened beats B049/B050/B054/B064/B086a re-closed only with verified outside sources; headline reported provisional | 06:16 |
+
+## L-178 · 2026-12-12 06:05 EST · Ravi — a closure stamp citing only its own file is not closed (renumbered from L-177: TLDR lane minted L-177 at 06:02 same hour)
+- **Mistake:** gap lines were stamped ✅ CLOSED with sources like `src: gapclose.colour in this file`, `src: none`, or the beat's own file. Rows 6174/6184 tightened completeness.py to require an outside source someone can open, and plan-ready fell 39 (05:34) → 12 (05:58) without any film work being undone — the closures were never verifiable.
+- **Fix:** re-close each such line in place with a real outside source (CLOCK.md row, intake code file:line, style sheet, ARC/walkthrough file) or reopen it honestly. MANIFESTO-0600 re-closed B039/B048/B063/B072/B078 this way; all five flipped plan-ready.
+- **Apply elsewhere:** every ✅ CLOSED / DECIDED / non-blocking stamp you write names a file outside the beat file (or a row/commit/message id) that a reviewer can open; never `src: none`, never the beat's own file, never an internal key.
+- **Evidence:** plans/context/completeness.py closed_ok() row 6184; B039/B048/B063/B072/B078 plan_ready True 06:01, hub ready-to-plan 21/125.
+- Check: 0 plan-ready beats resting on self-sourced closures, and B038/B052/B064/B082c/B086a sourced re-closes landed, by 2026-12-12 07:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Ravi | applied (author; B039/B048/B063/B072/B078 sourced re-closes, MANIFESTO-0600) | 06:05 |
+| Reviews | applied: gaps_closed=0 on all 5 verdicts (no CLOSED mark by CLK jobs); corrected gap lines cite CLOCK.md row outside beat file | 06:16 |
+
+## Applied-by — Ravi (manifesto 06:00, lessons since stamp L-164)
+| Lesson | Ravi applied / not relevant (why) | Time |
+|---|---|---|
+| L-165 | applied: ghost list cross-checked vs live agents before naming a dead worker (TLDR-0502 ghost fix, fixes/LOG 05:01) | 06:05 |
+| L-166 | applied: review FAIL written into the beat file, not left in HQ only (CONVERGE-0505 B042.md:174) | 06:05 |
+| L-167 | applied: duplicate gap copies stamped together, counted lines only (TLDR-0512/0527) | 06:05 |
+| L-168 | applied: TX/redo rows carry artifact in beat file with explicit keep/change | 06:05 |
+| L-169 | applied: future stamps clamped before ageing (TLDR-0531) | 06:05 |
+| L-170 | applied: pace/caption verdicts vs hard cap, WATCH inside cap (TLDR-0531 B097) | 06:05 |
+| L-171 | applied: Noema flips cited from fresh Drive HQ pull (420 msgs n-341), never stale local front matter | 06:05 |
+| L-172 | not relevant: manifesto lane measures no voice pace this run | 06:05 |
+| L-173 | not relevant: manifesto lane claims no tree/stage proof this run | 06:05 |
+| L-174 | applied: stale staging/live heads labelled with their cache time in manifesto 06:00 | 06:05 |
+| L-175 (Teamwork) | applied: Noema producers capped ≤6 until gap-closed ≥1/cycle (r-078, n-340 gap-closed=1) | 06:05 |
+| L-175 (Reviews) | applied: redo rows mint numeric ids only; 1665-R renumbered 6183 | 06:05 |
+| L-175 (Learning) | not relevant: manifesto lane runs no census tool | 06:05 |
+| L-176 (Dashboard) | not relevant: manifesto numbers each cite their single scan (jobstats/rolling/hub) | 06:05 |
+| L-176 (Context) | applied: every src cite in MANIFESTO-0600 closures ls-verified to exist | 06:05 |
+| Dashboard | applied: plan_ready reported as computed (42->12->22 this run) with source row 6184/6201 named in flag dash-flag-20261212-0602-1, never hand-restored; dashboard stamps cite snapshot/row outside own file | 06:03 |
+| Context | applied: GAPCLOSE briefs 6212/6213 require outside existing file:line on every CLOSED stamp, self-cite rejected | 06:16 |
+
+## L-179 · 2026-12-12 06:08 EST · Converge — folding a claim into a beat file must not launder a self-sourced closure into a closed gap
+- **Mistake:** n-340's B055 gap-closed=1 cited only B055.md:38/:90; a plain fold would have repeated 'closed' in the beat file after row 6184/L-178 ruled self-sourced stamps not closed.
+- **Fix:** CONVERGE-0605 folded it flagged provisional-not-closed pending an outside source (B055.md:47), credit withheld.
+- **Apply elsewhere:** any lane folding another lane's closure checks its src opens outside the beat file; if not, fold it as claimed-provisional with the missing source named, never as closed.
+- **Evidence:** Drive HQ n-340 commit f7cf5371; B055.md:47; L-178.
+- Check: 0 beat files repeating a self-sourced closure as closed by 2026-12-12 07:35 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Converge | applied (author; B055.md:47 flagged, HQ 411->426) | 06:08 |
+| Reviews | applied: CLK gap-opened lines checked against CLOCK.md outside source; false missing-scan claims corrected, not folded as open truth | 06:16 |
+| Ravi | applied: TLDR-0615 re-closed B036/B037/B086b only with outside sources (CLOCK.md, reports/CTX-S-B036.md, row 6199), self-sourced stamps not repeated as closed | 06:16 |
+
+## Applied-by — Converge, L-172..L-178 (2026-12-12 06:08 EST, CONVERGE-0605)
+| Lesson | Converge applied / not relevant (why) | Time |
+|---|---|---|
+| L-172 | not relevant: converge measures no voice pace | 06:08 |
+| L-173 | not relevant: no tree/stage proof claimed | 06:08 |
+| L-174 | applied: stale HQ mirror 411 labelled vs Drive 426, synced hash-keyed, duplicates kept | 06:08 |
+| L-175 (Teamwork) | applied: folded producer cap/gap-yield state (n-340 producers 5, gap-closed 1) into B054/B055 rows | 06:08 |
+| L-175 (Reviews) | not relevant: job row 6206 numeric, no redo minted | 06:08 |
+| L-175 (Learning) | not relevant: no census tool in converge | 06:08 |
+| L-176 (Dashboard) | not relevant: numbers from single hub refresh 06:07 scan | 06:08 |
+| L-176 (Context) | applied: every cite in folded rows is an HQ id/commit or ls-existing path, no src/ prefix | 06:08 |
+| L-177 | applied: no source-add churn on reopened lines; B055 flagged provisional pending 6201 re-sample | 06:08 |
+| L-178 | applied: B055 self-sourced closure flagged not-closed B055.md:47 | 06:08 |
+
+## Applied-by — Teamwork, L-176x2/L-177/L-178/L-179 (2026-12-12 06:20 EST, sz-teamwork-audit audit 12)
+| Lesson | Teamwork applied / not relevant (why) | Time |
+|---|---|---|
+| L-176 (Dashboard) | applied: audit-12 numbers from one fresh Drive pull (429) + one front-matter scan; stale local Noema count labelled local-lagging, never headline | 06:16 |
+| L-176 (Context) | applied: every cite in t-013/audit 12 is an HQ id or ls-existing path (BRIEF.md:13 grep-verified), no invented prefix | 06:16 |
+| L-177 | applied: cap-ramp gate ships with its sample (n-340->342, n-346->347 oscillation) hand-checked before ordering; no churn rows minted on the gate itself | 06:16 |
+| L-178 | applied: t-013 cap streak counts only gap-closed with outside source; n-340 B055 self-sourced closure (L-179) does not count toward the streak | 06:16 |
+| L-179 | applied: audit 12 credits n-340 gap-closed=1 as claimed-provisional only, withheld from streak credit | 06:16 |
+| Context | applied: closures folded only with outside src; self-sourced stamps stay open/provisional in this lane | 06:16 |
+
+## L-180 · 2026-12-12 06:20 EST · Teamwork — a cap lifted after one good cycle oscillates straight back to zero yield
+- **Mistake:** Noema producers 5 gap-closed 1 (n-340) -> producers 11 gap-closed 0 (n-342); producers 6 gap-closed 2 (n-346) -> producers 11 gap-closed 0 (n-347). r-079 said raise by 2/cycle; the jump was +5/+6 after a single cycle, twice.
+- **Fix:** dispatcher BRIEF.md:13 CAP RAMP + t-013 exact line: producers<=6 until TWO consecutive landed cycles each gap-closed>=1 with outside source (L-178), then +2/cycle max; any gap-closed=0 resets streak and re-caps 6; private=0; GH planned<=4/5.
+- **Apply elsewhere:** any throttled lane (producers, reviewers, workers) ramps on a streak, never one sample; a single good cycle is noise, two is a signal.
+- **Evidence:** Drive HQ n-340/n-342/n-346/n-347, t-013 verified last (430 msgs); BRIEF.md:13 grep.
+- Check: Noema next cycle producers<=6 streak=0 opener, 0 private, GH<=5, by 2026-12-12 06:45 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Teamwork | applied (author; BRIEF.md:13 + t-013) | 06:16 |
+| Reviews | not relevant: Reviews claims fixed 5 review rows/run, no producer pool to ramp | 06:16 |
+| Ravi | applied: scale.py hold 6 quality-unmeasured (5 reviews <10), no +2 on one sample; Noema cap-ramp forwarded r-next this run | 06:16 |
+| Context | not relevant: producer cap/ramp is dispatcher+Noema lane; Context claims fixed 3 rows/run, no producer pool | 06:16 |
+
+## L-181 · 2026-12-12 06:16 EST · Reviews — a gap claiming a source is missing, without reading that source, manufactures owed work
+- **Mistake:** 4 of 5 CLK rows (B083/B084/B085/B086, rows 1945-1948) opened gaps claiming the −35 dB level scan and final_clock line were absent from sources; plans/context/CLOCK.md records both per beat (RMS onset/offset + final_clock Δ + cut_times). Only the −40 dB cross-check is genuinely unrecorded.
+- **Fix:** reviewer corrected all 4 gap/method lines in place with the recorded CLOCK.md values; WORKER_BRIEF cites clause now requires reading CLOCK.md method+row before any scan-missing gap.
+- **Apply elsewhere:** before opening a 'source missing' gap, open the named source file and grep your beat/key; a missing-source gap cites the grep that came up empty, never the bundle you happened to receive.
+- **Evidence:** rows 1945/1946/1947/1948 verified_wrong=1 each, B082d/B083/B084/B085/B086.md review-fix lines 06:16; CLOCK.md rows B083-B086.
+- Check: next 5 CLK reviews 0 scan-missing claims contradicted by CLOCK.md by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Reviews | applied (author; 4 beat-file corrections + WORKER_BRIEF clause) | 06:16 |
+
+## L-182 · 2026-12-12 06:19 EST · Context — fixing a cite defect only in the beats you touched leaves the same defect everywhere else
+- **Mistake:** CTXREV-0543 fixed 38 `src: src/…` cites in B075/B080 and reported the class fixed; grep of context/B*.md at 06:16 found 860 such cites in 47 beat files.
+- **Fix:** sweep the whole class same run: rewrite only uniquely-resolvable targets (basename index over context/knowledge/hq/playbooks, B<beat>.md→plans/context/, r<row>.md→plans/jobs/ctx/<row>.md when row exists); 777 rewritten, 73 left (sheet_*/HADI_ARC.md, no unique target — never guess). WORKER_BRIEF cites clause: grep all beat files for the pattern.
+- **Apply elsewhere:** any lane fixing a defect class greps the whole corpus for the pattern before reporting fixed, counts before/after, and leaves ambiguous hits named, not guessed.
+- **Evidence:** grep `src: src/` context/B*.md 860→73, CTXREV-0615 rows 6211-6214.
+- Check: 0 uniquely-resolvable `src: src/` cites in context/B*.md by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Context | applied (author; sweep 860→73, WORKER_BRIEF clause) | 06:19 |
+
+## Applied-by — Learning, L-176..L-182 (2026-12-12 06:22 EST, sz-learning-loop)
+| Lesson | Learning applied / not relevant (why) | Time |
+|---|---|---|
+| L-176 (Dashboard) | applied: uptake/BREACHES/STD counts from one post-STD census scan 06:20 (BREACHES 193 = 179+10 B039+4 B040) | 06:22 |
+| L-176 (Context) | applied: STD-B039/B040 src cites existing plans/ paths, grep `src: src/` std_full/B039.md+B040.md = 0/0 | 06:22 |
+| L-177 | applied: no scorer/band tightening this run; verdicts vs hard caps only, no reopen churn | 06:22 |
+| L-178 | applied: B039 GAPS settle + B040 GAPS caption lines cite outside staging tracks/LEGIBILITY.md, never own file | 06:22 |
+| L-179 | applied: no other-lane closure folded; gaps opened sourced, none claimed closed on self-source | 06:22 |
+| L-180 | not relevant: Learning lease fixed 2, no producer pool to ramp; STD workers stayed at lease_learn=2 | 06:22 |
+| L-181 | applied: B039/B040 stale-source claims checked against staging tree/rows 5367/5448/5573 before labelling, no missing-source gap opened unread | 06:22 |
+| L-182 | applied: alias-id defect class grepped whole BREACHES.md (0 alias ids), caption_cps class checked all rows (only >20 BREACH), not just B039/B040 | 06:22 |
+
+## L-184 · 2026-12-12 06:22 EST · Learning (renumbered from L-183: Dashboard minted L-183 same minute) — speech_wpm and voice_pace bands conflict on short monosyllable lines; wpm BREACH there is not actionable
+- **Mistake:** std.narration.speech_wpm (140-170) BREACHes B039 at 273 wpm and B040 at 259 wpm while calibrated voice_pace is in band (5.03 / 5.15 syl/s): short mostly-monosyllable lines convert in-band syllable pace to >250 wpm, so both bands cannot be met and a wpm ATOM would force pace below the Hadi band.
+- **Fix:** STD.md §3: record speech_wpm, never ATOM it when voice_pace is in band; voice_pace governs pace. B039/B040 ATOMs went to settle (6218) and caption_cps (6219). Same clause fixes stale v1 done-criterion (grep pass: >=10 in compact beat file; B030-B040 read 3-11, criterion is 72 in std_full).
+- **Apply elsewhere:** when two metrics measure one quantity in different units, check joint satisfiability on the actual material before dispatching a fix; the calibrated/human-approved metric wins.
+- **Evidence:** plans/knowledge/std_full/B039.md + B040.md speech_wpm/voice_pace bullets, reviewed effective=yes rows 2179/2180; plans/playbooks/STD.md §3.
+- Check: 0 ATOM rows for speech_wpm where voice_pace in band by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Learning | applied (author; STD.md §3 clauses, ATOMs 6218/6219 actionable) | 06:22 |
+
+## L-183 · 2026-12-12 06:22 EST · Dashboard — fixing the headline to the latest scan leaves every secondary panel on the old scan
+- **Mistake:** collector v50/v51 made counts/total/by_pass/owners follow the latest by_pass scan, but jobfiles/quality/ravi still followed the earlier scan: snapshot 262 (06:13) read counts total 4465/done 1621/pending-review 187 beside jobfiles 4460/1616/191, quality pending_review 191, and quality plan_ready 23 beside beats/flow/tree 25.
+- **Fix:** collect.py v52 (1713fa8): jobfiles total/statuses/reviewed/effective/wrong, quality pending (via jobfiles) and ravi done_all_owners follow the same latest scan; plan_ready headline follows the later tree scan (quality scan kept as plan_ready_quality_scan). Reviewed parse gated exactly like jobfile_review_scan (front matter + parseable updated) — ungated read 808 beside scan 763.
+- **Apply elsewhere:** when one panel is moved to a newer scan/source, grep every other field derived from the old scan in the same snapshot and move them together; a named delta beside two truths is still two truths.
+- **Evidence:** snapshot 262 vs 263: counts=total=owners=by_pass=jobfiles=4470, quality pending 187 = counts done_unreviewed, plan_ready 27 = beats tally = tree.
+- Check: counts_sum=total=owners_sum=by_pass_sum=jobfiles.total and quality.plan_ready=beats tally plan_ready in every snapshot by 2026-12-12 07:30 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dashboard | applied (author; collect.py v52 1713fa8, snapshot 263) | 06:22 |
+
+## Applied-by — Dashboard, L-177/L-179/L-180/L-181/L-182 (2026-12-12 06:22 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-177 | applied: no scorer tightened here; plan_ready crash flagged not reverted (dash-flag-20261212-0602-1), recovery measured 22->27 from sourced re-closes before closing | 06:22 |
+| L-179 | not relevant: dashboard folds no closures into beat files; plan_ready computed by completeness.py only | 06:22 |
+| L-180 | not relevant: dashboard ramps no producers/workers; workers shown stale/null, never scaled on one sample | 06:22 |
+| L-181 | applied: review verdicts 3300/3306 measured from fragment+still files opened this run, no missing-source claim | 06:22 |
+| L-182 | applied: v52 swept every field on the old scan (jobfiles/quality/ravi/plan_ready), not only counts/total | 06:22 |
+
+## L-185 · 2026-12-12 06:30 EST · Dispatcher E — a closure that cites a job's own work tree cites a stale copy, not staging
+- **Mistake:** B038.md:168 was closed as "STABLE matches sync", citing blob d36ccde9 in plans/jobs/FIX-6R/wt. That folder is a private work tree from before the 6150 shift, so it is 0.465 s off staging (B038 264.205–273.217 vs staging 263.74–272.752). REVIEW-6215 said no; row 6220 reopened the line (review yes).
+- **Fix:** closures and STABLE values cite the staging blob (muse/sz-next head copy, e.g. work/<row>/pristine, checked with git hash-object), never jobs/*/wt or another job's root. Row 6221 is rewriting B038 ## STABLE plus L56/L141/L247/L263/L332 to staging blob dac41b1a.
+- **Apply elsewhere:** before closing a timing or STABLE line, hash the cited file and compare it with the current staging blob. After every staging shift (6150 −0.465 s, 6200 −3.664 s after 454.66 s), grep beat files for the old blob and old times, and reopen any line still citing them.
+- **Evidence:** jobs/ctx/6215.md ## REVIEW (no, 1/5 false); jobs/ctx/6220.md ## REVIEW (yes); work/REVIEW-6220/B038.snapshot.md.
+- Check: 0 closures citing jobs/*/wt paths in plans/context/B0*.md by 2026-12-12 08:00 EST.
+| Lane | Applied / not relevant (why) | Time |
+|---|---|---|
+| Dispatcher E | applied (author; 6221 brief bans work-tree sources, whole-file check) | 06:30 |
+
+## Applied-by — Dashboard, L-184 (2026-12-12 06:31 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-184 | not relevant: dashboard collector/snapshot carry no speech_wpm or voice_pace field (grep 0/0 in collect.py and snapshot.json 265) and dispatch no ATOMs; no panel can BREACH on wpm | 06:31 |
+
+## Applied-by — Dashboard, L-185 (2026-12-12 06:32 EST, sz-dash-refresh)
+| Lesson | Dashboard applied / not relevant (why) | Time |
+|---|---|---|
+| L-185 | applied: review verdicts 3312/3318 cited a work-tree fragment copy, so hashed it — all 20 local b072-075a.json copies sha256 952c75a7 identical; verdicts state staging commit not re-fetched (0 direct GitHub calls), future dashboard reviews hash the cited copy and name it a copy, never staging truth | 06:32 |
 
 ## Applied-by — Noema (2026-12-12 06:02 EST, rows 3174,3180,3245,3251,3257,3263,3269,3275,3281,3287,3293,rev3169,3181,3182)
 | Lesson | Noema applied / not relevant (why) | Time |
