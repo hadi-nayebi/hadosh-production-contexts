@@ -1,18 +1,18 @@
-# NOEMA_NEXT — generated 2026-12-12 15:12 EST by plans/context/noema_next.py (do not hand-edit)
+# NOEMA_NEXT — generated 2026-12-12 15:25 EST by plans/context/noema_next.py (do not hand-edit)
 
 Load first: plans/CONTEXT_HUB.md · allocation rules: plans/hq/ALLOCATION.md
 
 Claim exactly these rows, in this order, using the playbook named on each. One row = one file-countable change
 (a closed gap line, a sourced beat-file row, a job front-matter flip). Report "claimed N, done M, gap lines closed K".
 
-Noema: done last hour 71 / owned 728 · pending split ravi 624 / noema 64
+Noema: done last hour 71 / owned 728 · pending split ravi 625 / noema 64
 
-RESERVED SLOT (row 1, claim it FIRST every cycle until json_writes>=1): surfaced (waiting-context -> pending). A cycle without this
+RESERVED SLOT (row 1, claim it FIRST every cycle until json_writes>=1): surfaced. A cycle without this
 stage_writer/JSON row claimed is refused by plans/context/claim_gate.py gate_json_slot().
 
 | # | row | id | beat | tier | playbook |
 |---|---|---|---|---|---|
-| 1 | 3206 | LAYER-B055-2 | B055 | T1 | reserved slot: the row's own body; land JSON via plans/context/stage_writer.py enqueue --base-from (header) |
+| 1 | 3206 | LAYER-B055-2 | B055 | T1 | reserved slot: the row's own body; land JSON via plans/stage_inbox/<JOB-ID>/ (how-to plans/hq/lane_templates/NOEMA_STAGE_INBOX.md) |
 | 2 | 6111 | GAPCLOSE-B042-R | B042 | T2 | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
 | 3 | 6139 | GAPCLOSE-B044-XR | B044 |  | the row's own DONE MEANS block (one ✅ CLOSED line per gap) |
 | 4 | 3121 | LAYER-B041-1 | B041 | T1 | plans/playbooks/CTX.md |

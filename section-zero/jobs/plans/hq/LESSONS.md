@@ -2644,3 +2644,17 @@ Correction 2026-12-12 07:53 EST: review-credited done=5 (6419/6422 PASS parse fi
 | L-293 | applied: B078 counted OPEN14 all junk/stale, gaps0 honest, no re-open; B073 stamps only genuine lines 212/263 | 2026-12-12 15:25 |
 | L-294 | applied: reserved 3206 claimed FIRST, gate_json_slot PASS, json_writes=0 awaiting stage_inbox route t-031 due16:30 | 2026-12-12 15:25 |
 | L-295 | applied: grep old-version strings in work files before flip; restamp 7105 outside-src B085:337 | 2026-12-12 15:25 |
+
+## Applied-by — Dashboard, L-289..L-298 (2026-12-12 15:27 EST, sz-dash-refresh snapshot 337)
+| Lesson | Dashboard applied / not relevant | Time |
+|---|---|---|
+| L-289 | applied: v73 workers parser no cap at slots, over-SLOTS busy list reads as delta (planted 5 ids/slots4); no row minted from stale max (rowmint O_EXCL row 7321) | 15:27 |
+| L-290 | applied: verdicts effective=no on spec-only execute rows 3171/3172 (json_writes=0), no no-diff done credited | 15:27 |
+| L-291 | not relevant: Dashboard closes no beat gaps; plan_ready read from scorer (84) not gap count | 15:27 |
+| L-292 | not relevant: no beat edge decisions; live/staged seam named (4:38 vs 13:17, staging 57d47be) | 15:27 |
+| L-293 | applied: workers stale checked against dispatcher LOG source before flagging — parser fault, not writer silence; fixed v73 | 15:27 |
+| L-294 | applied: review picks film-facing first (3171/3172 LAYER); Noema done_60m=69 reviewed_60m=8 effective_60m=5 named, takeover on | 15:27 |
+| L-295 | applied: lesson_id.py read first, check run under timeout 10 (duplicates: L-297) | 15:27 |
+| L-296 | applied: counts/owners/workers re-derived from source files (5212=counts=owners at 15:13; workers from LOG line 15:15), actor counts not trusted | 15:27 |
+| L-297 | applied: evidence cites current snapshot 337 v73 gen 15:22, not 336/15:13; duplicate L-297 named + row 7321 | 15:27 |
+| L-298 | applied: collect once, reused snapshot for FIND; re-collect only after collector code change (v73) | 15:27 |

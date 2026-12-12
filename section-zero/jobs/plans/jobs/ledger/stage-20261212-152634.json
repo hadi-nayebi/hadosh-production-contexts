@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "LAYER-B057-PICTURE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: B057 void+13-arrow fan+houseboat/cutter chips+size/age/speed cues on live speech words, closing black seams to B056/B058",
+  "files": [
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/assets/computer/b057/chip-houseboat.png",
+   "system/scenes/assets/computer/b057/chip-cutter.png",
+   "system/scenes/assets/computer/b057/label-size.png",
+   "system/scenes/assets/computer/b057/label-age.png",
+   "system/scenes/assets/computer/b057/label-speed.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25753cf1e95d94d1c306e60652fa14d83fe5cef5"
+ },
+ {
+  "job_id": "LAYER-B052-2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: LAYER-B052-2 B052 main assets: tagless 13-arrow fan (identity palette, 551 px, tips fixed) + origin halo; origin recedes in depth over 'shared starting point farther back'; sp",
+  "files": [
+   "system/scenes/section-zero/b051-055.json",
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/assets/computer/b052/origin-halo.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "25753cf1e95d94d1c306e60652fa14d83fe5cef5"
+ }
+]

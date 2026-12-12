@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "STAGE-INBOX",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "jobs/ctx/7311.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "execute/done: row 7311 stage inbox route for Noema JSON (stage_inbox.py, pusher hook, stage_writer --author, claim_gate inbox_writes, how-to, L-297)",
+  "enqueued_at": 1797107097.9226425
+ },
+ {
+  "job_id": "TLDR-1523",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1523.md",
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1523.md": [
+    0,
+    661
+   ]
+  },
+  "steps": [
+   "?/done: NOEMA_NEXT regenerated reserved 3206, r-133 sent verified count 649"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "producer report + HQ ack reviews-1519/L-293/L-294",
+  "enqueued_at": 1797107172.364008
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261212-152634.json"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 25753cf ledger (2 jobs)",
+  "enqueued_at": 1797107194.2622778
+ },
+ {
+  "job_id": "SYNC-MERGE-1528",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3272.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
