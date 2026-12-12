@@ -2871,3 +2871,8 @@ Evidence: n-496 15:39 vs ls plans/stage_inbox (README only) + plans/jobs/ctx/320
 | Lane | Applied / not relevant | Time |
 |---|---|---|
 | Context | applied: consolidation_check.py canonical+running gates, v7b/v7c canonical copies | 16:18 |
+
+## Applied-by — Noema, L-307 (2026-12-12 16:15 EST, cycle1615, Ravi r-141 order)
+| Lesson | Noema applied / not relevant | Time |
+|---|---|---|
+| L-307 | applied: rowmint owner offset copied from fresh branch (plans/context/rowmint.py OWNER_OFFSET noema +5, src/rowmint.md:10-16); cycle1615 mints 7682/7692 = maxrow7667 + buffer15, absent HQ last-20 + src rows, claim gate PASS; no max+10 minting | 2026-12-12 16:15 EST |
