@@ -12256,7 +12256,10 @@
                             "asset": "era-travel-right",
                             "box": [0, 0, 82, 30],
                             "time": ["era-move", "closing-cut"],
-                            "tracks": {}
+                            "tracks": {},
+                            "css": {
+                              "filter": "contrast(1.15) saturate(1.23) drop-shadow(0 0 1px #ffec8f) drop-shadow(0 0 3px #ffd76c)"
+                            }
                           }
                         ],
                         "tracks": {
@@ -12369,7 +12372,10 @@
                             "asset": "era-travel-left",
                             "box": [0, 0, 82, 30],
                             "time": ["era-move", "closing-cut"],
-                            "tracks": {}
+                            "tracks": {},
+                            "css": {
+                              "filter": "contrast(1.15) saturate(1.23) drop-shadow(0 0 1px #ffec8f) drop-shadow(0 0 3px #ffd76c)"
+                            }
                           }
                         ],
                         "tracks": {
@@ -12504,7 +12510,10 @@
                             ]
                           ]
                         },
-                        "origin": [0.5, 0.5]
+                        "origin": [0.5, 0.5],
+                        "css": {
+                          "filter": "contrast(1.15) saturate(1.23) drop-shadow(0 0 1px #ffec8f) drop-shadow(0 0 3px #ffd76c)"
+                        }
                       }
                     ]
                   },

@@ -159,11 +159,12 @@
   "captions": {
     "default": false,
     "style": {
-      "bottom": "5%",
-      "left": "10%",
-      "right": "10%",
-      "font": "500 clamp(12px,2.12vw,30px)/1.37 system-ui",
-      "textAlign": "center"
+      "bottom": "clamp(max(1.25vh, env(safe-area-inset-bottom)), 50vh - 28.125vw - 5px, max(14vh, 88px))",
+      "left": "3.5%",
+      "right": "3.5%",
+      "font": "500 clamp(12px, min(1.69vw, 3vh), 30px)/1.2 system-ui",
+      "textAlign": "center",
+      "textWrap": "balance"
     },
     "ink": {
       "color": "#f8f8f4",
